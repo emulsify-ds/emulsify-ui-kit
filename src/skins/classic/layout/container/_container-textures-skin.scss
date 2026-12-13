@@ -5,6 +5,14 @@
 $texture-url: '/assets/textures';
 
 @include skin {
+  .container[data-component-gradient='true'] {
+    background-image: linear-gradient(
+      118deg,
+      var(--clr-deep),
+      var(--clr-deep-highlight)
+    );
+  }
+
   @supports (mask-composite: intersect) {
     @media screen {
       .container[data-component-texture]:not(

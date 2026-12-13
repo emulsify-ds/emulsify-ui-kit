@@ -20,6 +20,10 @@ const paintName =
 const geometricName = /-(?:image|position|size|repeat)(?:-|$)/u;
 const paintFallback = /^(?:var|color-mix)\(.*\bvar\(\s*--clr-|^var\(\s*--clr-/u;
 const assetValue = /\b(?:url|src|image|(?:-webkit-)?image-set)\s*\(/iu;
+const lensFragments = new Map([
+  ['--glass-lens', 'url(#emulsify-lens)'],
+  ['--glass-lens-large', 'url(#emulsify-lens-large)'],
+]);
 const roleCall = /^var\(\s*(--clr-[a-z0-9-]+)\s*\)$/u;
 const mixSpace =
   /^(?:srgb(?:-linear)?|display-p3(?:-linear)?|a98-rgb|prophoto-rgb|rec2020|lab|oklab|xyz(?:-d(?:50|65))?|(?:hsl|hwb|lch|oklch)(?:\s+(?:shorter|longer|increasing|decreasing)\s+hue)?)$/iu;
@@ -187,7 +191,7 @@ export function parseSkinSettingsFile(css, { tokens, components }) {
       }
       if (Object.hasOwn(root, name))
         throw new Error(`Duplicate declaration for ${name}.`);
-      if (assetValue.test(value))
+      if (assetValue.test(value) && lensFragments.get(name) !== value)
         throw new Error(`${name} requires a CSS value without asset URLs.`);
       const type = names.get(name);
       if (type === 'color' && !usesRoles(value, roles)) {

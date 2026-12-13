@@ -1,6 +1,7 @@
 // Air skin for Hero.
 
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .hero {
@@ -16,5 +17,9 @@
 
   .hero__content {
     gap: space(20);
+  }
+
+  .hero__media {
+    @include glass.glass-context;
   }
 }

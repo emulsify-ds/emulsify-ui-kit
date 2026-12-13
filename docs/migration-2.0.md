@@ -126,6 +126,8 @@ Air is an independent skin with Mona Sans and its own type and corner values. Th
 
 If a typography override relied on `--lh-normal`, `--lh-tight`, or `--ls-0` to change a primary heading or display style, set that style's own `--lh-*` or `--ls-*` token. Semantic h1–h5 styles take their leading from `--lh-heading-h1` through `--lh-heading-h5`. Classic keeps its existing leading and tracking values.
 
+Both kit skins now draw Container sections with `container__gradient: true` and Tags with `color: highlight`. The gradient selects the dark variation of the section's theme and can sit behind a texture. Highlight Tags use the theme's highlight and highlight-text roles.
+
 ## Tokens
 
 Move project color and foundation token changes into a project-owned `brand.tokens.json` overlay. Put design values in your own skin as described in [Themes and skins](#themes-and-skins). Run `npm run tokens:build` to regenerate the Sass maps, theme properties, skin token modules, preview data, and theme metadata with Style Dictionary. Remove `figma.tokens.json`, `config/sd.config.json`, and `@tokens-studio/sd-transforms` from integrations that used the former build. The old `tokens:transform` and `style-dictionary:build` commands are replaced by `tokens:build`.

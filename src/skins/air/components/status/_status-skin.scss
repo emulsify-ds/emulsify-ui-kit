@@ -4,12 +4,21 @@
 
 @include skin {
   .status__message {
+    --local-status-border-color: color-mix(
+      in srgb,
+      var(--status-accent) 40%,
+      transparent
+    );
+
     @include status-accent('info', '--status-accent');
 
     padding: var(--status-padding, #{space(16)});
-    border-inline-start: var(--bw-lg) solid
-      var(--status-border-inline-start-color, var(--status-accent));
-    border-radius: var(--status-border-radius, var(--r-sm));
+    border: 1px solid var(--local-status-border-color);
+    border-inline-start-color: var(
+      --status-border-inline-start-color,
+      var(--local-status-border-color)
+    );
+    border-radius: var(--status-border-radius, var(--r-md));
     color: var(--status-color, var(--clr-body));
     background: var(
       --status-background,
@@ -21,6 +30,10 @@
         @include status-accent($type, '--status-accent');
       }
     }
+  }
+
+  .status__icon {
+    color: var(--status-accent);
   }
 
   .status__label {

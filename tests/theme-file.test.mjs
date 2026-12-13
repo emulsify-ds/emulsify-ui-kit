@@ -309,6 +309,42 @@ test('skin settings reject unknown names, lighting overrides, and nonportable de
     assert.throws(() => settingsCss(css), error);
 });
 
+test('skin settings allow the two Air lens fragments and reject other URLs', () => {
+  const context = {
+    ...settingsContext,
+    tokens: {
+      ...settingsContext.tokens,
+      skins: {
+        air: { hooks: ['--glass-lens', '--glass-lens-large'] },
+      },
+    },
+  };
+  const read = (declarations) =>
+    parseSkinSettingsFile(
+      `${settingsHeader}:root { ${declarations} }`,
+      context,
+    );
+  assert.deepEqual(
+    read(
+      '--glass-lens: url(#emulsify-lens); --glass-lens-large: url(#emulsify-lens-large);',
+    ).root,
+    {
+      '--glass-lens': 'url(#emulsify-lens)',
+      '--glass-lens-large': 'url(#emulsify-lens-large)',
+    },
+  );
+  for (const value of [
+    'url(#emulsify-lens-large)',
+    'url(./lens.svg#emulsify-lens)',
+    'url(https://example.com/lens.svg#emulsify-lens)',
+  ]) {
+    assert.throws(
+      () => read(`--glass-lens: ${value};`),
+      /without asset URLs/iu,
+    );
+  }
+});
+
 test('skin settings colour hooks accept roles and reject literal or unknown colours', () => {
   for (const value of [
     'var(--clr-link)',

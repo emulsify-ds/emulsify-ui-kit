@@ -9,6 +9,49 @@ import {
 } from './skin-settings-file.js';
 import { createStorybookTheming } from './storybook-theming.js';
 
+test('enables the Air lens only when the toolbar requests it', () => {
+  const lens =
+    '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><filter id="emulsify-lens"/><filter id="emulsify-lens-large"/></svg>';
+  const { globalTypes, initialGlobals, decorators } = createStorybookTheming({
+    lens,
+    skins: { activeSkin: 'classic', skins: [{ name: 'classic' }] },
+  });
+  const render = (mode) =>
+    decorators[0](() => 'preview', {
+      globals: { ...initialGlobals, lens: mode },
+    });
+  const definitions = () =>
+    document.body.querySelector('svg[data-emulsify-lens]');
+  const stylesheet = () =>
+    document.head.querySelector('style[data-emulsify-lens]');
+
+  try {
+    expect(initialGlobals.lens).toBe('off');
+    expect(globalTypes.lens.toolbar.items).toEqual([
+      { value: 'off', title: 'Off' },
+      { value: 'on', title: 'On' },
+    ]);
+    render('off');
+    expect(definitions()).toBeNull();
+    expect(stylesheet()).toBeNull();
+
+    render('on');
+    const svg = definitions();
+    expect(svg.getAttribute('aria-hidden')).toBe('true');
+    expect(svg.getAttribute('focusable')).toBe('false');
+    expect(svg.querySelectorAll('filter')).toHaveLength(2);
+    expect(stylesheet().textContent).toContain(
+      '--glass-lens-large: url(#emulsify-lens-large)',
+    );
+    render('on');
+    expect(definitions()).toBe(svg);
+  } finally {
+    render('off');
+  }
+  expect(definitions()).toBeNull();
+  expect(stylesheet()).toBeNull();
+});
+
 test('hides, observes, and restores theme and skin layers in their original order', async () => {
   const source = `
     @media all {

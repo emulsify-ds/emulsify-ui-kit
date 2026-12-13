@@ -18,6 +18,8 @@ import {
 
 const removedRules = [];
 const settingsStyle = 'style[data-emulsify-settings]';
+const lensStyle = 'style[data-emulsify-lens]';
+const lensSvg = 'svg[data-emulsify-lens]';
 const settingsGuide = 'guides-skin-settings--skin-settings';
 let observer;
 let hideSkin = false;
@@ -149,6 +151,7 @@ function setPreviewBrand(brand, css) {
  * @param {object} [options] - Storybook theme and skin settings.
  * @param {{[name: string]: string}} [options.brands] - Display names mapped to theme CSS.
  * @param {{[name: string]: string}} [options.settings] - Display names mapped to skin settings CSS.
+ * @param {string} [options.lens] - Inline Air lens filters for the optional toolbar control.
  * @param {object} [options.skins] - Core's virtual skin module.
  * @param {string} [options.skins.activeSkin] - Skin baked into the preview's stylesheets.
  * @param {{name: string, label: string}[]} [options.skins.skins] - Installed skin names and labels.
@@ -158,6 +161,7 @@ function setPreviewBrand(brand, css) {
 export function createStorybookTheming({
   brands = {},
   settings = {},
+  lens,
   skins: { activeSkin = 'none', skins = [], loadSkinStyles } = {},
 } = {}) {
   const skinItems = [];
@@ -328,6 +332,36 @@ export function createStorybookTheming({
   }
 
   /**
+   * Toggles the lens definitions and their local fragment references.
+   * @param {string} mode - The lens toolbar selection.
+   */
+  function applyLens(mode) {
+    const image = document.body.querySelector(lensSvg);
+    if (mode !== 'on') {
+      image?.remove();
+      document.head.querySelector(lensStyle)?.remove();
+      return;
+    }
+    if (image) return;
+
+    const svg = new DOMParser().parseFromString(
+      lens,
+      'image/svg+xml',
+    ).documentElement;
+    svg.setAttribute('data-emulsify-lens', '');
+    document.body.prepend(svg);
+
+    const style = document.createElement('style');
+    style.dataset.emulsifyLens = '';
+    style.textContent =
+      ':root { --glass-lens: url(#emulsify-lens); --glass-lens-large: url(#emulsify-lens-large); }';
+    document.head.insertBefore(
+      style,
+      document.head.querySelector(settingsStyle),
+    );
+  }
+
+  /**
    * Applies the guide's specimen skin or the selected toolbar skin.
    * @param {{name: string, css: string}} [loadedSkin] - Prefetched toolbar skin.
    */
@@ -380,8 +414,27 @@ export function createStorybookTheming({
           items: settingsItems,
         },
       },
+      ...(lens && {
+        lens: {
+          name: 'Lens',
+          description: 'Preview Air’s edge refraction in supported browsers.',
+          toolbar: {
+            icon: 'photo',
+            dynamicTitle: true,
+            items: [
+              { value: 'off', title: 'Off' },
+              { value: 'on', title: 'On' },
+            ],
+          },
+        },
+      }),
     },
-    initialGlobals: { skin: activeSkin, brand: 'emulsify', settings: 'none' },
+    initialGlobals: {
+      skin: activeSkin,
+      brand: 'emulsify',
+      settings: 'none',
+      ...(lens && { lens: 'off' }),
+    },
     loaders: [preloadSkin],
     decorators: [
       /**
@@ -394,12 +447,17 @@ export function createStorybookTheming({
        * @param {string} context.globals.brand - The selected brand.
        * @param {string} context.globals.skin - The selected skin.
        * @param {string} context.globals.settings - The selected settings.
+       * @param {string} [context.globals.lens] - The selected lens mode.
        * @param {object} [context.loaded] - Values from Storybook loaders.
        * @returns {React.ReactElement} The wrapped story.
        */
       (
         Story,
-        { id, globals: { brand, skin, settings: activeSettings }, loaded },
+        {
+          id,
+          globals: { brand, skin, settings: activeSettings, lens: lensMode },
+          loaded,
+        },
       ) => {
         if (selectedBrand === undefined) {
           window.addEventListener(customThemeChange, applyBrand);
@@ -422,6 +480,7 @@ export function createStorybookTheming({
         applyPreviewSkin(loaded?.emulsifySkin);
         applyBrand();
         applySettings();
+        if (lens) applyLens(lensMode);
         return Story();
       },
     ],

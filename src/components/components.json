@@ -2915,7 +2915,10 @@
         "customProperties": {
           "--code-background-color": "var(--clr-layer)",
           "--code-border-color": "var(--clr-border)",
-          "--code-border-radius": "var(--r-sm)",
+          "--code-border-radius": [
+            "var(--r-md)",
+            "var(--r-sm)"
+          ],
           "--code-color": "var(--clr-body)"
         },
         "customPropertyLayers": {
@@ -3212,28 +3215,43 @@
         },
         "customProperties": {
           "--cta-background-color": [
+            "#{glass.paint(control)}",
+            "#{glass.paint(primary)}",
             "transparent",
+            "var(--clr-background)",
             "var(--clr-link)"
           ],
           "--cta-background-color-hover": [
+            "#{glass.paint(control, $hover: true)}",
             "color-mix(in srgb, var(--clr-link) 8%, var(--clr-background))",
-            "color-mix(in srgb, var(--clr-link), var(--clr-body))"
+            "color-mix(in srgb, var(--clr-link), var(--clr-body))",
+            "var(--clr-background)",
+            "var(--clr-link)"
           ],
           "--cta-border-color": [
             "currentColor",
-            "transparent"
+            "transparent",
+            "var(--local-cta-glass-border-color, transparent)"
           ],
-          "--cta-border-radius": "var(--r-sm)",
+          "--cta-border-radius": [
+            "var(--r-md)",
+            "var(--r-sm)"
+          ],
           "--cta-color": [
             "var(--clr-background)",
+            "var(--clr-heading)",
             "var(--clr-link)"
           ],
           "--cta-color-hover": [
             "var(--clr-background)",
+            "var(--clr-heading)",
             "var(--clr-link-hover)"
           ],
           "--cta-gap": "#{space(8)}",
-          "--cta-padding": "#{space(8)} #{space(16)}"
+          "--cta-padding": [
+            "#{space(12)} #{space(24)}",
+            "#{space(8)} #{space(16)}"
+          ]
         },
         "customPropertyLayers": {
           "--cta-background-color": "skin",
@@ -3502,7 +3520,10 @@
         },
         "customProperties": {
           "--detail-list-color-suffix": "var(--clr-body)",
-          "--detail-list-rule": "var(--clr-border)"
+          "--detail-list-rule": [
+            "#{glass.hairline()}",
+            "var(--clr-border)"
+          ]
         },
         "customPropertyLayers": {
           "--detail-list-color-suffix": "skin",
@@ -8303,7 +8324,8 @@
           "--list-color": "var(--clr-body)",
           "--list-color-marker": [
             "color-mix(in srgb, var(--list-icon-status-color) 36%, var(--clr-body))",
-            "currentcolor"
+            "currentcolor",
+            "var(--clr-highlight)"
           ],
           "--list-padding-inline-start": "#{space(24)}"
         },
@@ -10307,8 +10329,14 @@
           ]
         },
         "customProperties": {
-          "--process-list-border-inline-start-color": "var(--clr-border)",
-          "--process-list-color-marker": "var(--clr-link)"
+          "--process-list-border-inline-start-color": [
+            "#{glass.hairline()}",
+            "var(--clr-border)"
+          ],
+          "--process-list-color-marker": [
+            "var(--clr-heading)",
+            "var(--clr-link)"
+          ]
         },
         "customPropertyLayers": {
           "--process-list-border-inline-start-color": "skin",
@@ -12613,8 +12641,14 @@
         },
         "customProperties": {
           "--status-background": "color-mix(in srgb, var(--status-accent) 10%, var(--clr-background))",
-          "--status-border-inline-start-color": "var(--status-accent)",
-          "--status-border-radius": "var(--r-sm)",
+          "--status-border-inline-start-color": [
+            "var(--local-status-border-color)",
+            "var(--status-accent)"
+          ],
+          "--status-border-radius": [
+            "var(--r-md)",
+            "var(--r-sm)"
+          ],
           "--status-color": "var(--clr-body)",
           "--status-padding": "#{space(16)}"
         },
@@ -12992,8 +13026,14 @@
           ]
         },
         "customProperties": {
-          "--table-border-color": "var(--clr-border)",
-          "--table-header-background": "color-mix(in srgb, var(--clr-primary) 12%, var(--clr-background))",
+          "--table-border-color": [
+            "#{glass.hairline()}",
+            "var(--clr-border)"
+          ],
+          "--table-header-background": [
+            "color-mix(in srgb, var(--clr-primary) 12%, var(--clr-background))",
+            "var(--clr-layer-1)"
+          ],
           "--table-padding": "#{space(12)}",
           "--table-stripe-background": "color-mix(in srgb, var(--clr-primary) 6%, var(--clr-background))"
         },
@@ -13483,9 +13523,11 @@
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-component-theme": [],
           "data-tag-color": [
             "dark",
             "green",
+            "highlight",
             "primary",
             "yellow"
           ],
@@ -13502,11 +13544,29 @@
           ]
         },
         "customProperties": {
-          "--tags-accent": "var(--local-tags-accent, var(--clr-background))",
-          "--tags-background": "color-mix(in srgb, var(--tags-accent, var(--local-tags-accent, var(--clr-background))) 16%, var(--clr-background))",
+          "--tags-accent": [
+            "var(--clr-layer)",
+            "var(--local-tags-accent)",
+            "var(--local-tags-accent, var(--clr-background))"
+          ],
+          "--tags-background": [
+            "color-mix(in srgb, var(--tags-accent, var(--clr-layer)) 16%, var(--clr-layer))",
+            "color-mix(in srgb, var(--tags-accent, var(--local-tags-accent, var(--clr-background))) 16%, var(--clr-background))",
+            "light-dark(color-mix(in srgb, var(--tags-accent, var(--local-tags-accent)) 14%, var(--clr-background)), color-mix(in srgb, var(--tags-accent, var(--local-tags-accent)) var(--local-tags-highlight-tint-dark, 28%), var(--clr-background)))",
+            "light-dark(color-mix(in srgb, var(--tags-accent, var(--local-tags-accent)) var(--local-tags-tint-light), var(--clr-background)), color-mix(in srgb, var(--tags-accent, var(--local-tags-accent)) var(--local-tags-tint-dark), var(--clr-background)))",
+            "var(--clr-background)"
+          ],
           "--tags-border-color": "var(--clr-link)",
-          "--tags-border-radius": "#{space(24)}",
-          "--tags-foreground": "var(--clr-body)",
+          "--tags-border-radius": [
+            "#{space(24)}",
+            "var(--r-sm)"
+          ],
+          "--tags-foreground": [
+            "var(--clr-body)",
+            "var(--clr-heading)",
+            "var(--clr-highlight-text)",
+            "var(--local-tags-color)"
+          ],
           "--tags-gap": "#{space(8)} #{space(12)}",
           "--tags-padding": "#{space(4)} #{space(12)}"
         },
@@ -14317,7 +14377,9 @@
         "block": "text",
         "elements": [],
         "modifiers": [],
-        "dataAttributes": {},
+        "dataAttributes": {
+          "data-list-style": []
+        },
         "customProperties": {
           "--formatted-text-color": "var(--clr-body)"
         },
@@ -15275,6 +15337,17 @@
           "default": "div"
         },
         {
+          "name": "container__gradient",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Brand gradient",
+          "description": "Paint a brand gradient behind the section. The section renders in its theme's dark variation, so text stays readable, and a texture draws over it.",
+          "required": false,
+          "default": false
+        },
+        {
           "name": "container__heading",
           "type": [
             "string",
@@ -15658,6 +15731,9 @@
           "data-component-bg": [
             "true"
           ],
+          "data-component-gradient": [
+            "true"
+          ],
           "data-component-layout": [
             "inline",
             "stacked"
@@ -15701,6 +15777,9 @@
             "full",
             "narrow",
             "wide"
+          ],
+          "data-cta-variant": [
+            "secondary"
           ]
         },
         "customProperties": {

@@ -76,7 +76,7 @@ foreach ($cases as $case) {
     $label = $case['label'];
     try {
         $props = render_markup_props($case, static fn (string $html) => new Markup($html, 'UTF-8'));
-        $html = $twig->render($prefix . $component, $props);
+        $html = $twig->render($case['template'] ?? $prefix . $component, $props);
         $results[] = ['component' => $component, 'label' => $label, 'html' => $html];
     } catch (Throwable $error) {
         fwrite(STDERR, "{$component} [{$label}]: {$error->getMessage()}\n");

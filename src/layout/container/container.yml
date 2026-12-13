@@ -45,6 +45,11 @@ props:
       title: Show background
       description: Paint the active theme's background on the outer wrapper.
       default: false
+    container__gradient:
+      type: [boolean, 'null']
+      title: Brand gradient
+      description: Paint a brand gradient behind the section. The section renders in its theme's dark variation, so text stays readable, and a texture draws over it.
+      default: false
     container__texture:
       type: [string, 'null']
       title: Background texture

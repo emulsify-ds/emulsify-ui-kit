@@ -10,7 +10,43 @@
   @include meta.load-css('../../../base/motion/motion-keyframes');
 
   :root {
+    --local-glass-control-blur: 10px;
+    --local-glass-panel-blur: 14px;
+    --local-glass-saturation: 160%;
+    --local-glass-lens: #{' '};
+    --local-glass-lens-large: #{' '};
+
     color-scheme: var(--clr-scheme);
+  }
+
+  :where(:root, [data-component-theme~='light']) {
+    --local-glass-opacity: 66%;
+    --local-glass-clear-opacity: 16%;
+    --local-glass-inverse-opacity: 86%;
+    --local-glass-photo-opacity: 76%;
+    --local-glass-photo-brightness: 1.7;
+    --local-glass-top-rim-opacity: 62%;
+    --local-glass-rim-opacity: 22%;
+    --local-glass-glow-opacity: 8%;
+    --local-glass-hairline-opacity: 16%;
+    --local-glass-ambient-shadow:
+      0 1px 2px color-mix(in srgb, black 8%, transparent),
+      0 10px 24px -12px color-mix(in srgb, black 34%, transparent);
+  }
+
+  :where([data-component-theme~='dark']) {
+    --local-glass-opacity: 88%;
+    --local-glass-clear-opacity: 32%;
+    --local-glass-inverse-opacity: 90%;
+    --local-glass-photo-opacity: 80%;
+    --local-glass-photo-brightness: 0.5;
+    --local-glass-top-rim-opacity: 28%;
+    --local-glass-rim-opacity: 14%;
+    --local-glass-glow-opacity: 5%;
+    --local-glass-hairline-opacity: 18%;
+    --local-glass-ambient-shadow:
+      0 1px 2px color-mix(in srgb, black 30%, transparent),
+      0 10px 24px -12px color-mix(in srgb, black 60%, transparent);
   }
 
   body {
@@ -22,5 +58,7 @@
 
   :where(a:not(.cta, [class*='__cta'])) {
     @include plain-link;
+
+    text-underline-offset: 0.2em;
   }
 }

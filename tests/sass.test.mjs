@@ -17,7 +17,11 @@ const sassOptions = {
   importers: [createSkinImporter({ projectDir, skin: 'classic' })],
 };
 
-for (const suite of ['base.test.scss', 'base-unlayered.test.scss']) {
+for (const suite of [
+  'base.test.scss',
+  'base-unlayered.test.scss',
+  'air-glass.test.scss',
+]) {
   sassTrue.runSass(
     { describe, it, sass },
     join(import.meta.dirname, suite),
@@ -179,6 +183,130 @@ describe('form control structure and skin', () => {
     assert.match(control, /padding: var\(--forms-padding,/u);
     assert.match(control, /::placeholder/u);
     assert.match(control, /:autofill/u);
+  });
+});
+
+describe('Air glass()', () => {
+  const source = "@use 'skins/air/lib/glass';";
+
+  it('scopes light and dark material values to the active variation', () => {
+    const { css } = sass.compileString("@use 'base/base';", {
+      loadPaths,
+      importers: [createSkinImporter({ projectDir, skin: 'air' })],
+    });
+    const light = css.match(
+      /:where\(:root, \[data-component-theme~=light\]\) \{([^}]+)\}/u,
+    );
+    const dark = css.match(
+      /:where\(\[data-component-theme~=dark\]\) \{([^}]+)\}/u,
+    );
+    for (const [match, tint, clear, brightness, hairline] of [
+      [light, 66, 16, 1.7, 16],
+      [dark, 88, 32, 0.5, 18],
+    ]) {
+      assert.ok(match);
+      assert.ok(match[1].includes(`--local-glass-opacity: ${tint}%;`));
+      assert.ok(match[1].includes(`--local-glass-clear-opacity: ${clear}%;`));
+      assert.ok(
+        match[1].includes(`--local-glass-photo-brightness: ${brightness};`),
+      );
+      assert.ok(
+        match[1].includes(`--local-glass-hairline-opacity: ${hairline}%;`),
+      );
+    }
+  });
+
+  for (const [surface, size, pixels, solid] of [
+    ['regular', 'panel', 14, '--clr-background'],
+    ['control', 'control', 10, '--clr-background'],
+    ['clear', 'panel', 14, '--clr-deep'],
+    ['media', 'control', 10, 'black'],
+    ['primary', 'control', 10, '--clr-link'],
+    ['inverse', 'panel', 14, '--clr-inverse-background'],
+    ['photo', 'panel', 14, '--clr-background'],
+  ]) {
+    it(`sets the ${surface} filter and fallbacks in both backdrop modes`, () => {
+      for (const backdrop of ['contextual', 'always']) {
+        const { css } = sass.compileString(
+          `${source} .material { @include glass.glass(${surface}, ${backdrop}); }`,
+          sassOptions,
+        );
+        const filterPrefix = `backdrop-filter: ${backdrop === 'contextual' ? 'var(--local-glass-context) ' : ''}`;
+        const lens = size === 'control' ? '--glass-lens' : '--glass-lens-large';
+        assert.ok(
+          css.includes(
+            `--local-glass-blur: var(--local-glass-${size}-blur, ${pixels}px);`,
+          ),
+        );
+        assert.ok(css.includes(`${filterPrefix}blur(var(--glass-blur,`));
+        assert.ok(css.includes(`${filterPrefix}var(${lens},`));
+        assert.ok(css.includes('saturate(var(--glass-saturation,'));
+        assert.match(
+          css,
+          /@supports not \(\(-webkit-touch-callout: none\) or \(-moz-orient: inline\)\)/u,
+        );
+        const solidValue = solid === 'black' ? solid : `var(${solid})`;
+        assert.ok(css.includes(`--local-glass-solid-paint: ${solidValue};`));
+        assert.match(
+          css,
+          /background-color: var\(--local-glass-solid-paint\)/u,
+        );
+        assert.match(
+          css,
+          /box-shadow: var\(--glass-shadow, var\(--local-glass-shadow\)\)/u,
+        );
+        assert.match(
+          css,
+          /@media \(prefers-reduced-transparency: reduce\) \{\s*\.material \{[^}]*background-color: var\(--local-glass-solid-paint\);[^}]*backdrop-filter: none;/u,
+        );
+        assert.match(
+          css,
+          /@container style\(--glass-blur: 0\) and style\(--glass-opacity: 100%\) \{\s*\.material \{[^}]*background-color: var\(--local-glass-solid-paint\);[^}]*backdrop-filter: none;/u,
+        );
+        assert.match(
+          css,
+          /@media \(forced-colors: active\) \{\s*\.material \{[^}]*border: 1px solid CanvasText;[^}]*backdrop-filter: none;/u,
+        );
+        assert.match(
+          css,
+          /@media print \{\s*\.material \{[^}]*background-color: transparent;[^}]*backdrop-filter: none;[^}]*box-shadow: none;/u,
+        );
+        assert.equal(
+          css.includes('brightness(var(--local-glass-photo-brightness, 1.7))'),
+          surface === 'photo',
+        );
+      }
+    });
+  }
+
+  it('preserves complete paint overrides in both states and fallbacks', () => {
+    const { css } = sass.compileString(
+      `${source}
+      .material {
+        @include glass.glass(primary, $paint: var(--cta-background-color), $solid-paint: var(--project-solid));
+
+        &:hover {
+          @include glass.glass-hover(primary, $paint: var(--cta-background-color-hover), $solid-paint: var(--project-solid-hover));
+        }
+      }`,
+      sassOptions,
+    );
+    assert.match(
+      css,
+      /@supports [^{]*\(color: light-dark\(white, black\)\) \{\s*\.material \{\s*--local-glass-paint: var\(--cta-background-color\);/u,
+    );
+    assert.match(
+      css,
+      /\.material \{[^}]*--local-glass-solid-paint: var\(--project-solid\);/u,
+    );
+    assert.match(
+      css,
+      /@supports \(color: light-dark\(white, black\)\) \{\s*\.material:hover \{\s*--local-glass-paint: var\(--cta-background-color-hover\);/u,
+    );
+    assert.match(
+      css,
+      /\.material:hover \{\s*--local-glass-solid-paint: var\(--project-solid-hover\);\s*--local-glass-glow-strength: 22%;/u,
+    );
   });
 });
 

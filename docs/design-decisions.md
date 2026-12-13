@@ -76,6 +76,16 @@ Choose Cast Iron for neutral page surfaces, Sea Salt for a quieter blue section,
 
 Use `space()` with a documented spacing value, `typography()` for a complete type style, and the Base mixins for focus and motion. Expose local custom properties when a component needs a scoped override. Use the existing role as its default so the override can be limited to one component or layout. Regenerate Base after token changes and run `npm run tokens:check`. [Base API](styling.md#base-api) · [Token build instructions](../README.md#rebuild-tokens-in-an-installed-theme)
 
+## Use glass where it shows something
+
+Blur samples what is already behind a surface and costs GPU time as that content moves. Choose the smallest surface where the backdrop helps separate a control or panel from what it covers.
+
+- **Always** blur menus, dropdowns, the select picker and combobox list, dialogs, sticky bars, floating controls, and controls over media.
+- **Contextually** blur cards, panels, Banner and Hero panels, contained Containers, Accordion groups, Audio Player, the Header bar, and buttons. Enable it over a texture, gradient, or media. Keep the tint, rims, and shadow on plain surfaces.
+- **Keep solid** body text, tables, code, form fields, status messages, and logos.
+
+Review text against the background the browser paints in each theme and variation. Check that a backdrop filter does not reposition a stretched link, tooltip, dropdown, or fixed child. Put the glass on a positioned decorative surface when the containing block needs to stay the same. [Air glass API and fallbacks](styling.md#glass-in-air)
+
 ## Respond to available width
 
 A component can appear in a page region, a column, or a sidebar at the same viewport width. Container queries let it respond to its actual space. [Query setup and breakpoint names](styling.md#base-api)

@@ -2,7 +2,12 @@
 
 @use '../../../../base' as *;
 @use '../../../../components/detail-list/detail-list-list' as *;
+@use '../../lib/glass';
 
 @include skin {
   @include detail-list-list-skin;
+
+  .detail-list__item {
+    border-block-end-color: var(--detail-list-rule, #{glass.hairline()});
+  }
 }

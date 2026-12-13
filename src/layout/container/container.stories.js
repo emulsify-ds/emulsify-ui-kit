@@ -92,6 +92,11 @@ export default {
         schema.props.properties.container__align_intro.enum.filter(Boolean),
       table: appearance,
     },
+    container__gradient: {
+      name: 'Brand Gradient',
+      control: 'boolean',
+      table: appearance,
+    },
     container__show_texture: {
       name: 'Show Background Texture',
       control: 'boolean',
@@ -133,6 +138,7 @@ export default {
     container__spacing: fixture.container__spacing,
     container__alignment: fixture.container__alignment,
     container__align_intro: fixture.container__align_intro,
+    container__gradient: fixture.container__gradient,
     container__show_texture: false,
     container__texture: 'waves',
     container__overline: fixture.container__overline,

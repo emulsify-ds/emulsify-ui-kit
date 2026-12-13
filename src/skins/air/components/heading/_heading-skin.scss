@@ -6,6 +6,7 @@
 @include skin {
   :where(.heading) {
     color: var(--heading-color, var(--clr-heading));
+    text-wrap: balance;
   }
 
   @each $size in (h1, h2, h3, h4, h5) {

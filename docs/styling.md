@@ -68,7 +68,7 @@ Each theme defines `--clr-layer-1`, `--clr-layer-2`, `--clr-field-1`, and `--clr
 
 Set `--forms-control-border`, `--forms-background-color`, or `--forms-border-radius` on an ancestor to adjust the shared form frame skin. Use `--forms-padding` for padding within the field. Keep at least 3:1 contrast between the field boundary and the adjacent colors.
 
-Use the status vocabulary for platform messages, Tags, and form feedback. Pair status icons with readable text, keep labels translatable through component props, and draw the icon and text with the body or heading role. Use the status accent for decoration. [Status vocabulary](../src/storybook/guides/Accessibility.mdx#show-status-without-relying-on-color)
+Use the status vocabulary for platform messages, Tags, and form feedback. Pair status icons with readable text and keep labels translatable through component props. Draw the text and default icon with the body or heading role. Air's Status uses the status accent for its decorative icon and retains the labeled body text. [Status vocabulary](../src/storybook/guides/Accessibility.mdx#show-status-without-relying-on-color)
 
 Use Announcement for published editorial notices. Normal, Important, and Emergency have fixed icons. Important and Emergency display translatable labels. Use `--clr-on-error` for text and icons on the Emergency surface. Emergency stays visible until the publisher removes it. [Announcement guidance](../src/storybook/guides/Accessibility.mdx#publish-editorial-announcements)
 
@@ -197,6 +197,64 @@ For example, after creating Studio with `npm run skin:new -- studio --extends cl
 ```
 
 Run `npm run tokens:build` after editing the sources. It writes each installed skin's resolved values to `src/skins/<skin>/base/_tokens-skin.scss`. Base loads this generated module through its token slot, and Storybook switches the values with the skin. The Base Sass functions use the contract's fallbacks when no skin supplies values. The `skin:new` command runs the token build and starts an extending skin with an empty token directory. Use `--copy` to duplicate another skin's token files. [Token build setup for installed themes](../README.md#rebuild-tokens-in-an-installed-theme)
+
+## Glass in Air
+
+Load `src/skins/air/lib/_glass.scss` by a relative Sass path from an Air module. Use `glass.glass($surface, $backdrop: contextual)` inside the module's skin layer. The material paints a tint, blurred backdrop, inset rims, and shadow. Choose the component's ink, radius, and layout separately.
+
+| Surface | Use |
+| --- | --- |
+| `regular` | Panels, cards, and menus with the background role |
+| `control` | Small controls and secondary buttons with 10px blur |
+| `clear` | Translucent controls on the brand gradient |
+| `media` | Dark clear controls over media in either variation |
+| `primary` | Filled buttons tinted with the link role |
+| `inverse` | Postcard panels with inverse ink |
+| `photo` | Panels over photographs with a variation-specific brightness adjustment |
+
+Use `glass.glass-hover()` for the regular, control, clear, or primary hover tint. `glass.paint()` supplies the recipe tint for a component hook fallback. Pass a complete custom tint as `$paint` and an opaque alternative as `$solid-paint` when a component exposes its own paint hook. Use `glass.hairline()` for thin lines on content surfaces. [Air recipe](2.0/theming-refactor.md#the-air-skin)
+
+Contextual glass blurs when its nearest paint context enables blur. Textured and gradient Containers, and wrappers with media behind the controls, enable it with `glass.glass-context()`. A skin that paints a solid surface resets the context with `glass.glass-context(false)`. Over plain surfaces, contextual glass retains its tint, rims, and shadow. Choose `$backdrop: always` for controls or panels over changing content, such as floating menus. Check fixed or absolute descendants before applying the filter to their ancestor. A positioned host's decorative pseudo-element can paint the glass while keeping the descendants in their original containing block. [Where to use glass](design-decisions.md#use-glass-where-it-shows-something)
+
+Contained sections keep overlays and stretched links in their original containing blocks. The texture uses `::before`, so a textured panel paints its glass on `::after`. A gradient panel without a texture uses an anchor-positioned pseudo-element on the outer Container. Browsers without CSS Anchor Positioning give that panel an opaque tint.
+
+Set Air's hooks on an ancestor or in Skin Settings.
+
+| Hook | Use |
+| --- | --- |
+| `--glass-blur` | Override the blur radius, normally 10px for controls and 14px for panels. |
+| `--glass-saturation` | Override backdrop saturation, normally 160%. |
+| `--glass-opacity` | Override the regular tint as a percentage, normally 66% in light and 88% in dark. |
+| `--glass-shadow` | Override the combined rims, inner glow, and ambient shadow. |
+| `--glass-lens`, `--glass-lens-large` | Opt into the inline SVG filters for controls and panels, respectively. |
+
+For solid Air, set `--glass-blur: 0` and `--glass-opacity: 100%` on `:root`. Where style queries are supported, every material uses its opaque paint and clears its backdrop filter. The fallback uses zero blur radius and an opaque regular tint. Set `--glass-shadow: none` to remove the rims and shadow too. Reduced Transparency and browsers without backdrop filters use an opaque tint. Clear glass uses the deep role to keep its light ink readable. Forced colors use a 1px CanvasText boundary. Print clears the tint, blur, and shadow.
+
+### Enable the lens
+
+Storybook's **Lens** toolbar is off by default. Select **On** or open a story with `?globals=skin:air;lens:on` to add the inline filters. The supported Chromium backdrop syntax adds edge refraction to the blur and saturation.
+
+Print the bundled `src/skins/air/lens/emulsify-lens.svg` once inside the page body. Then set the hooks in the project's stylesheet.
+
+```css
+:root {
+  --glass-lens: url(#emulsify-lens);
+  --glass-lens-large: url(#emulsify-lens-large);
+}
+```
+
+In Drupal, copy the SVG to the theme's templates directory and include it from `html.html.twig` using that theme's Twig namespace, for example `{% include '@your_theme/emulsify-lens.svg' %}`. Place the include next to `{{ page_top }}` so the filters are available across the page.
+
+In WordPress, print the package's SVG from the child theme's `wp_body_open` hook.
+
+```php
+add_action('wp_body_open', static function () {
+  $lens = get_stylesheet_directory() . '/src/skins/air/lens/emulsify-lens.svg';
+  if (is_readable($lens)) {
+    readfile($lens);
+  }
+});
+```
 
 ## Token tiers
 

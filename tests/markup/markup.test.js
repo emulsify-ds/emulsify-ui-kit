@@ -152,9 +152,10 @@ for (const [schemaFile, schema] of schemas) {
   const name = basename(dirname(schemaFile));
   const args = argsFromSchema(schema);
   const isLayout = schemaFile.startsWith('src/layout/');
-  const template = loadTemplate(
-    isLayout ? `@layout/${name}/${name}.twig` : `emulsify-ui-kit:${name}`,
-  );
+  const templateName = isLayout
+    ? `@layout/${name}/${name}.twig`
+    : `emulsify-ui-kit:${name}`;
+  const template = loadTemplate(templateName);
   const propsMap = schema.properties ?? {};
   const block = name.replaceAll('-', '_');
   const attributesProp = `${block}__attributes`;
@@ -183,11 +184,12 @@ for (const [schemaFile, schema] of schemas) {
     includeCount += includes.length;
     if (includes.length)
       expect(includes.map(checkProps.include).filter(Boolean)).toEqual([]);
-    if (!isLayout && renderCases) {
+    if (renderCases && (!isLayout || comparison?.includeLayout)) {
       const html = serializeMarkup(markup);
       renderCases.push({
         component: name,
         label,
+        template: isLayout ? templateName : undefined,
         props,
         html,
         markupPaths:
@@ -206,6 +208,39 @@ for (const [schemaFile, schema] of schemas) {
     test('schema args', () => {
       expect(renderCase('schema args', args, true)).toMatchSnapshot();
     });
+
+    if (isLayout && name === 'container') {
+      test.each([
+        ['gradient', {}, 'cast-iron dark'],
+        [
+          'textured gradient',
+          {
+            container__theme: 'sea-salt',
+            container__theme__variation: 'light',
+            container__texture: 'waves',
+          },
+          'sea-salt dark',
+        ],
+        [
+          'contained gradient',
+          { container__theme: 'pilot-light', container__style: 'contained' },
+          'pilot-light dark',
+        ],
+      ])('renders the Container %s', (label, overrides, theme) => {
+        const markup = renderCase(
+          label,
+          { ...args, ...overrides, container__gradient: true },
+          true,
+          { includeLayout: true },
+        );
+        expect(markup.firstElementChild.dataset).toMatchObject({
+          componentBg: 'true',
+          componentGradient: 'true',
+          componentTheme: theme,
+        });
+        expect(markup).toMatchSnapshot();
+      });
+    }
 
     const probe = markupProbes[name];
     if (probe) {

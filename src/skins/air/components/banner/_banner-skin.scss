@@ -1,5 +1,6 @@
 // Air skin for Banner.
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .container--banner {
@@ -7,6 +8,10 @@
       --container-texture-color,
       color-mix(in srgb, var(--clr-body) 12%, transparent)
     );
+
+    &:has(> .banner__background) {
+      @include glass.glass-context;
+    }
   }
 
   .banner {
@@ -14,6 +19,8 @@
   }
 
   .banner__content {
+    @include glass.glass-context(false);
+
     padding: var(--banner-padding, #{space(32)} #{space(12)});
     color: var(--clr-body);
     background-color: var(--banner-panel-background, var(--clr-background));
@@ -87,10 +94,16 @@
   }
 
   .banner__media {
+    @include glass.glass-context;
+
     > img.image,
     > .image__picture > img.image {
       border-radius: var(--banner-media-radius, var(--r-md));
     }
+  }
+
+  .banner__background {
+    @include glass.glass-context;
   }
 
   .banner__caption {

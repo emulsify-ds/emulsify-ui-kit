@@ -1,12 +1,14 @@
 // Air skin for Code.
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .code {
     @include layer-surface(var(--code-background-color, var(--clr-layer)));
+    @include glass.glass-context(false);
 
     border: thin solid var(--code-border-color, var(--clr-border));
-    border-radius: var(--code-border-radius, var(--r-sm));
+    border-radius: var(--code-border-radius, var(--r-md));
     color: var(--code-color, var(--clr-body));
   }
 
@@ -25,7 +27,8 @@
   .code__button:not([hidden]) {
     gap: space(4);
     padding: space(4) space(8);
-    border: var(--bw-sm) solid var(--clr-border);
+    border: var(--bw-sm) solid
+      var(--local-code-button-border-color, var(--clr-border));
     border-radius: var(--r-sm);
     font-family: inherit;
     font-size: font-size('small');
@@ -33,9 +36,22 @@
     color: var(--clr-link);
     background: var(--clr-layer);
 
-    &:hover {
+    &.code__button--toggle:hover {
       border-color: currentcolor;
       text-decoration: underline;
+    }
+  }
+
+  .code__button--copy:not([hidden]) {
+    --local-code-button-border-color: #{glass.hairline()};
+    @include glass.glass(control);
+
+    border-radius: var(--r-md);
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-heading);
+
+    &:is(:hover, :focus-visible) {
+      @include glass.glass-hover(control);
     }
   }
 
