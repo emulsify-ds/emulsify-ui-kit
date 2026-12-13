@@ -224,6 +224,21 @@ Set \\\`--fixture-inset\\\` on the root to change the inset.
   });
 });
 
+test('the index records control hooks read through the Air forms library', () => {
+  for (const name of ['forms', 'form-input', 'search']) {
+    const { styling } = components.find((component) => component.name === name);
+    for (const hook of [
+      '--forms-background-color',
+      '--forms-border-radius',
+      '--forms-control-border',
+      '--forms-padding',
+    ]) {
+      assert.equal(styling.customPropertyLayers[hook], 'skin');
+      assert.deepEqual(styling.customPropertySkins[hook], ['air', 'classic']);
+    }
+  }
+});
+
 test('the index describes Offcanvas and Teaser styling', () => {
   const { styling: offcanvas } = components.find(
     ({ name }) => name === 'offcanvas',

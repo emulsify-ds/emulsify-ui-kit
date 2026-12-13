@@ -168,6 +168,12 @@ const fieldControls = {
     control: 'boolean',
     table: behavior,
   },
+  form_input__show_password_toggle: {
+    name: 'Password Reveal',
+    control: 'boolean',
+    table: behavior,
+    if: { arg: 'inputType', eq: 'password' },
+  },
 };
 const optionalControls = [
   'form_input__label_style',
@@ -176,6 +182,7 @@ const optionalControls = [
   'form_input__readonly',
   'form_input__multiple',
   'form_input__searchable',
+  'form_input__show_password_toggle',
   'contactOptions',
 ];
 const textfieldControls = [
@@ -290,7 +297,7 @@ function preview(
 export const Textfield = preview(fixture.form_input__type, {
   labels: textfieldTypes,
   label: null,
-  controls: textfieldControls,
+  controls: [...textfieldControls, 'form_input__show_password_toggle'],
   loaders: [loadFormInputIcons],
   percy: {
     name: `${baseline}: Form Input`,

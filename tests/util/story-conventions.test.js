@@ -33,6 +33,7 @@ const navigationNames = {
   Social: 'Social Navigation',
 };
 const formInputsFile = 'src/components/forms/form-input/form-input.stories.js';
+const kitchenSinkFile = 'src/components/forms/forms.stories.js';
 const formInputStories = [
   'Checkbox',
   'Color',
@@ -149,7 +150,9 @@ for (const file of storyFiles) {
       ? formInputStories
       : teaserExamples
         ? Object.keys(teaserExampleTreatments)
-        : [segment];
+        : file === kitchenSinkFile
+          ? [segment, 'Kitchen sink on backgrounds']
+          : [segment];
     expect(names.sort()).toEqual(expected);
     if (formInputs) expect(meta.title).toBe('Components/Forms/Form Inputs');
     if (teaserExamples) expect(meta.title).toBe('Components/Teaser/Examples');

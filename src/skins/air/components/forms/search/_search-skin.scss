@@ -1,6 +1,7 @@
 // Air skin for Search.
 
 @use '../../../../../base' as *;
+@use '../../../lib/form-field' as field;
 
 @include skin {
   .search__panel {
@@ -20,15 +21,16 @@
     );
 
     border-color: var(--search-border-color-panel, var(--clr-border));
+    border-radius: var(--r-md);
   }
 
   .search__label {
-    font-size: font-size('caption');
-    font-weight: font-weight('primary-regular');
-    line-height: line-height('normal');
+    font-size: 0.9375rem;
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-heading);
   }
 
   .search__input {
-    @include form-control-skin;
+    @include field.control;
   }
 }

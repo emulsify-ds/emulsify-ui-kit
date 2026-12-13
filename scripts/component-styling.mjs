@@ -285,7 +285,7 @@ function stylesheetStyling(
         .map((node) => [node.params.split(/[\s(]/u, 1)[0], node]),
     ),
   );
-  for (const { source, layer, skin } of styles) {
+  for (const { source, layer, skin, libraries = [] } of styles) {
     const root = scss.parse(source);
     root.walkRules((rule) => {
       const selectors = parser.astSync(expandSelector(rule));
@@ -299,6 +299,14 @@ function stylesheetStyling(
     const localFallbacks = new Map();
     const reads = skin ? new Set() : undefined;
     stylesheetProperties(root, declarations, localFallbacks, reads);
+    for (const library of libraries) {
+      stylesheetProperties(
+        scss.parse(library),
+        declarations,
+        localFallbacks,
+        reads,
+      );
+    }
     if (layer) {
       const included = new Set();
       function readMixins(scope) {

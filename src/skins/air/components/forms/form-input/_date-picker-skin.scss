@@ -1,44 +1,58 @@
 // Air skin for Form Input Date and Time Picker.
 
 @use '../../../../../base' as *;
+@use '../../../lib/form-field' as field;
+@use '../../../lib/glass';
 
 @include skin {
   [data-form-input-picker-ready] {
     > .js-form-input__picker-source {
       // Preserve trigger clearance over the shared field padding in this layer.
-      padding-inline-end: var(--form-input-picker-target);
+      padding-inline-end: max(2.75rem, var(--form-input-picker-target));
     }
   }
 
   .form-input__picker-trigger:not([hidden]) {
     @include transition(background-color);
 
-    border-radius: var(--r-sm);
-    color: var(--clr-link);
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    border-radius: var(--r-md);
+    color: var(--clr-heading);
+
+    > .icon {
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+    }
 
     &:is(:hover, :focus-visible) {
-      background-color: color-mix(
-        in srgb,
-        var(--clr-link) 12%,
-        var(--clr-field)
-      );
+      background-color: color-mix(in srgb, var(--clr-body) 8%, transparent);
     }
   }
 
   .form-input__picker {
-    --form-input-picker-hover: color-mix(
-      in srgb,
-      var(--clr-link) 12%,
-      var(--clr-layer)
-    );
+    @include glass.glass(regular, $backdrop: always);
 
-    @include layer-surface;
-
-    border-color: var(--clr-secondary);
-    border-radius: var(--r-md);
+    border-color: var(--clr-border);
+    border-radius: var(--r-xl);
     color: var(--clr-body);
-    box-shadow: 0 space(8) space(24)
-      color-mix(in srgb, var(--clr-body) 22%, transparent);
+
+    &::backdrop {
+      background-color: color-mix(in srgb, var(--clr-deep) 40%, transparent);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+
+      @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+
+      @media print {
+        background-color: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
   }
 
   .form-input__picker-heading {
@@ -56,11 +70,12 @@
   .form-input__picker-button {
     @include transition((color, background-color));
 
+    min-block-size: 2.75rem;
     border-radius: var(--r-sm);
     color: var(--clr-body);
 
     &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled) {
-      background-color: var(--form-input-picker-hover);
+      background-color: var(--clr-layer-1);
     }
 
     &:is([aria-disabled='true'], :disabled) {
@@ -79,17 +94,18 @@
 
   .form-input__picker-day {
     &[aria-current='date'] {
-      text-decoration: underline;
+      border-color: var(--clr-border);
     }
 
     [aria-selected='true'] > & {
+      @include glass.glass(primary, $backdrop: always);
+
       border-color: var(--clr-link);
       font-weight: font-weight('primary-bold');
       color: var(--clr-background);
-      background-color: var(--clr-link);
 
-      &:is(:hover, :focus-visible) {
-        background-color: var(--clr-link-hover);
+      &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled) {
+        @include glass.glass-hover(primary);
       }
 
       @media (forced-colors: active) {
@@ -114,7 +130,7 @@
   }
 
   .form-input__picker-number {
-    @include form-control-skin;
+    @include field.control;
   }
 
   .form-input__picker-button {
@@ -122,18 +138,30 @@
   }
 
   .form-input__picker-button.form-input__picker-button--apply {
-    color: var(--clr-background);
-    background-color: var(--clr-link);
+    @include glass.glass(primary, $backdrop: always);
 
-    &:is(:hover, :focus-visible) {
-      color: var(--clr-background);
-      background-color: var(--clr-link-hover);
+    color: var(--clr-background);
+
+    &:is(:hover, :focus-visible):not(:disabled) {
+      @include glass.glass-hover(primary);
+    }
+
+    @media (forced-colors: active) {
+      border-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+      background-color: Highlight;
+
+      &:focus-visible {
+        outline-color: CanvasText;
+      }
     }
   }
 
   .form-input__picker-status:not(:empty) {
     margin-block-start: space(8);
-    font-size: font-size('small');
-    font-weight: font-weight('primary-bold');
+    font-size: 0.875rem;
+    font-weight: font-weight('primary-medium');
+    color: field.$error-ink;
   }
 }

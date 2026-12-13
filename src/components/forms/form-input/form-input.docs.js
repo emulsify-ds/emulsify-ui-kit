@@ -35,6 +35,7 @@ Tags and searchable selects keep the original named control as the source of sub
 Choose a text, date, time, or other native input type with \`form_input__type\`. In Storybook, use Input Type in Textfield, Checkbox, and Radio to switch between related variants. Textarea and Select also use the shared outline. Checkboxes and radios use a fieldset. Use \`form_input__style: 'tiles'\` to give their choices bordered tiles with optional descriptions. The switch uses a native checkbox with a labelled switch role, and the thumb and its icon communicate state.
 
 - **Tags** uses \`form_input__type: 'tags'\` for free entry. Choices populate its datalist. The field submits a comma-separated string, including when JavaScript is disabled.
+- **Password reveal** uses \`form_input__show_password_toggle: true\` on a password field. The button becomes available when its behavior attaches. Pass translated names with \`form_input__show_password_label\` and \`form_input__hide_password_label\`. Reset conceals the value again.
 - **Searchable Select** uses \`form_input__searchable: true\` on a select. The native single or multiple select is the fallback. Options can include a \`description\` and an \`image_src\`. The native option displays the label and description, and both versions submit its original value.
 - **Sortable Chips** are available for Tags and searchable multiple selects. Drag the grip or activate it to reveal Move earlier and Move later. Reordering Tags updates the submitted CSV. Reordering a searchable multiple select changes chip order while the form keeps native option order. Reset restores the field's initial values and chip order.
 - **Date and time pickers** enhance Date, Time, and Date and Time in Chromium and Safari. Date uses a compact calendar and selecting a day applies it. Time uses a 24-hour editor with an Apply button. Date and Time combines the calendar and time editor. Click the backdrop to dismiss the enhanced picker. The picker’s click handler supplies the same dismissal in Safari versions that lack \`closedby\`. Firefox uses its native picker. Month and Week use the platform's native field support. Without JavaScript the original inputs stay available for entry and submission.
@@ -61,6 +62,7 @@ In the date picker, arrow keys move by day or week, Home and End move within the
 - Check that the input type icon stays visible in high-contrast themes and is skipped by assistive technology.
 - Check floating labels on empty, focused, and filled fields. A long label should wrap without covering the input text.
 - Confirm that Tab reaches enabled controls, and that native keys operate switches, selects, ranges, and radio groups.
+- On an opt-in password field, use Tab to reach the visibility button and Space or Enter to reveal and conceal the value. Verify that the button retains focus and its accessible name describes the next action.
 - With VoiceOver or NVDA, check the label, open state, active suggestion, selection, chip removal and move announcements. Check the contact option's name and role.
 - Compare values with and without JavaScript, reset the form, and check Escape in a modal and a pane.
 - Open Date, Time, and Date and Time with the keyboard. Choose a value, then try Cancel, Escape, a backdrop click, a constrained value, and reset. On Safari, click the picker button to open it and confirm that focus returns to the button after dismissal. Verify that the original input submits the same format in the native and enhanced views.
@@ -110,7 +112,7 @@ Load the behavior shim first, then enqueue the built Form Input script as a modu
 
 ## Theming
 
-The field inherits color roles, color scheme, and the \`--forms-background-color\`, \`--forms-border-radius\`, and \`--forms-control-border\` hooks from Forms. The combobox and text field share the contextual \`--clr-field\` fill and focus outline. Suggestions and the date and time picker use \`--clr-layer\`. Number fields inside the time picker use \`--clr-field-2\` and read \`--forms-padding\`. Reduced motion keeps the final states, colors, and fades.
+The field inherits color roles, color scheme, and the \`--forms-background-color\`, \`--forms-border-radius\`, and \`--forms-control-border\` hooks from Forms. In Classic, the text field and combobox use the contextual \`--clr-field\` fill and the suggestions and date and time picker use \`--clr-layer\`. In Air, fields use a solid \`--clr-field-2\` fill and suggestions and pickers use regular glass. Number fields inside the time picker use \`--clr-field-2\` and read \`--forms-padding\`. Reduced motion keeps the final states, colors, and fades.
 
 Without the skin, structure keeps the visible field boundary, label placement, keyboard focus, and working date picker and searchable select on opaque system-color surfaces.
 

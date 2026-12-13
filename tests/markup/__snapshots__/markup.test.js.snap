@@ -8137,7 +8137,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion announcement audio-player back-to-top banner base code container cta disclosure footer form-input forms gallery header jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status summary-box table tabs tags teaser text video"
+          data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion announcement audio-player back-to-top banner base code container cta disclosure error-summary footer form-input forms gallery header jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status summary-box table tabs tags teaser text video"
         >
           <button
             aria-label="Copy --pal-brand-300"
@@ -8161,7 +8161,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #99d9f4
           </code>
           <p>
-            Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, video.
+            Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, video.
           </p>
         </li>
         <li
@@ -8279,7 +8279,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-brand-800 palette sets the 800 step of the brand blue ramp. announcement aside audio-player back-to-top banner base code container cta detail-list disclosure footer form-input forms gallery header jump-menu language link-group main offcanvas pager process-list resource-list search section slider social stats-group status summary-box table tabs tags teaser text video"
+          data-token-keywords="--pal-brand-800 palette sets the 800 step of the brand blue ramp. announcement aside audio-player back-to-top banner base code container cta detail-list disclosure error-summary footer form-input forms gallery header jump-menu language link-group main offcanvas pager process-list resource-list search section slider social stats-group status summary-box table tabs tags teaser text video"
         >
           <button
             aria-label="Copy --pal-brand-800"
@@ -8303,7 +8303,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #005f89
           </code>
           <p>
-            Used by announcement, aside, audio-player, back-to-top, banner, base, code, container, cta, detail-list, disclosure, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, pager, process-list, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, video.
+            Used by announcement, aside, audio-player, back-to-top, banner, base, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, pager, process-list, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, video.
           </p>
         </li>
         <li
@@ -8792,7 +8792,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-support-200 palette sets the 200 step of the violet support ramp. tags"
+          data-token-keywords="--pal-support-200 palette sets the 200 step of the violet support ramp. form-input tags"
         >
           <button
             aria-label="Copy --pal-support-200"
@@ -8816,12 +8816,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #efd3ec
           </code>
           <p>
-            Used by tags.
+            Used by form-input, tags.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-support-300 palette sets the 300 step of the violet support ramp. container list tags text"
+          data-token-keywords="--pal-support-300 palette sets the 300 step of the violet support ramp. container form-input list tags text"
         >
           <button
             aria-label="Copy --pal-support-300"
@@ -8845,12 +8845,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #dfa8d8
           </code>
           <p>
-            Used by container, list, tags, text.
+            Used by container, form-input, list, tags, text.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-support-400 palette sets the 400 step of the violet support ramp. container list tags text"
+          data-token-keywords="--pal-support-400 palette sets the 400 step of the violet support ramp. container form-input list tags text"
         >
           <button
             aria-label="Copy --pal-support-400"
@@ -8874,7 +8874,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #ce7cc5
           </code>
           <p>
-            Used by container, list, tags, text.
+            Used by container, form-input, list, tags, text.
           </p>
         </li>
         <li
@@ -8905,7 +8905,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-support-600 palette sets the 600 step of the violet support ramp. container list tags text"
+          data-token-keywords="--pal-support-600 palette sets the 600 step of the violet support ramp. container form-input list tags text"
         >
           <button
             aria-label="Copy --pal-support-600"
@@ -8929,7 +8929,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #ae259e
           </code>
           <p>
-            Used by container, list, tags, text.
+            Used by container, form-input, list, tags, text.
           </p>
         </li>
         <li
@@ -8960,7 +8960,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-support-800 palette sets the 800 step of the violet support ramp. tags"
+          data-token-keywords="--pal-support-800 palette sets the 800 step of the violet support ramp. form-input tags"
         >
           <button
             aria-label="Copy --pal-support-800"
@@ -8984,7 +8984,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #68165f
           </code>
           <p>
-            Used by tags.
+            Used by form-input, tags.
           </p>
         </li>
         <li
@@ -9331,7 +9331,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-neutral-700 palette sets the 700 step of the neutral gray ramp. accordion announcement audio-player banner base code container cta disclosure footer form-input forms gallery header heading jump-menu language main offcanvas process-list pull-quote resource-list search section slider social stats-group status summary-box table tabs tags teaser text video"
+          data-token-keywords="--pal-neutral-700 palette sets the 700 step of the neutral gray ramp. accordion announcement audio-player banner base code container cta disclosure error-summary footer form-input forms gallery header heading jump-menu language main offcanvas process-list pull-quote resource-list search section slider social stats-group status summary-box table tabs tags teaser text video"
         >
           <button
             aria-label="Copy --pal-neutral-700"
@@ -9355,7 +9355,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #212c31
           </code>
           <p>
-            Used by accordion, announcement, audio-player, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, heading, jump-menu, language, main, offcanvas, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, video.
+            Used by accordion, announcement, audio-player, banner, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, header, heading, jump-menu, language, main, offcanvas, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, video.
           </p>
         </li>
         <li
@@ -11608,7 +11608,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--fw-primary-bold skin sets the primary bold font weight. accordion announcement back-to-top banner breadcrumbs callout code container cta detail-list disclosure footer form-input forms heading jump-menu language link-group main offcanvas page-title pager process-list pull-quote section stats-group status summary-box table tabs teaser text text-with-media"
+          data-token-keywords="--fw-primary-bold skin sets the primary bold font weight. accordion announcement back-to-top banner breadcrumbs callout code container cta detail-list disclosure error-summary footer form-input forms heading jump-menu language link-group main offcanvas page-title pager process-list pull-quote search section stats-group status summary-box table tabs teaser text text-with-media"
         >
           <button
             aria-label="Copy --fw-primary-bold"
@@ -11655,7 +11655,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by accordion, announcement, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, footer, form-input, forms, heading, jump-menu, language, link-group, main, offcanvas, page-title, pager, process-list, pull-quote, section, stats-group, status, summary-box, table, tabs, teaser, text, text-with-media.
+            Used by accordion, announcement, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, heading, jump-menu, language, link-group, main, offcanvas, page-title, pager, process-list, pull-quote, search, section, stats-group, status, summary-box, table, tabs, teaser, text, text-with-media.
           </p>
         </li>
         <li
@@ -11810,7 +11810,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--fw-primary-medium skin sets the primary medium font weight. tags"
+          data-token-keywords="--fw-primary-medium skin sets the primary medium font weight. form-input forms tags"
         >
           <button
             aria-label="Copy --fw-primary-medium"
@@ -11857,7 +11857,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by tags.
+            Used by form-input, forms, tags.
           </p>
         </li>
         <li
@@ -13475,7 +13475,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--r-md skin sets the md corner radius. aside banner callout code cta footer form-input forms language offcanvas status table teaser"
+          data-token-keywords="--r-md skin sets the md corner radius. aside banner callout code cta error-summary footer form-input forms language offcanvas search status table teaser"
         >
           <button
             aria-label="Copy --r-md"
@@ -13522,12 +13522,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by aside, banner, callout, code, cta, footer, form-input, forms, language, offcanvas, status, table, teaser.
+            Used by aside, banner, callout, code, cta, error-summary, footer, form-input, forms, language, offcanvas, search, status, table, teaser.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--r-lg skin sets the lg corner radius. footer forms teaser"
+          data-token-keywords="--r-lg skin sets the lg corner radius. footer form-input forms teaser"
         >
           <button
             aria-label="Copy --r-lg"
@@ -13574,12 +13574,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by footer, forms, teaser.
+            Used by footer, form-input, forms, teaser.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--r-xl skin sets the extra-large corner radius for panels, banners, and dialogs. container"
+          data-token-keywords="--r-xl skin sets the extra-large corner radius for panels, banners, and dialogs. container form-input"
         >
           <button
             aria-label="Copy --r-xl"
@@ -13626,7 +13626,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by container.
+            Used by container, form-input.
           </p>
         </li>
         <li
@@ -18190,7 +18190,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-heading role sets the heading color in the active theme variation. accordion audio-player code container cta disclosure footer form-input heading jump-menu offcanvas process-list pull-quote section stats-group summary-box tags teaser text"
+          data-token-keywords="--clr-heading role sets the heading color in the active theme variation. accordion audio-player code container cta disclosure footer form-input forms heading jump-menu offcanvas process-list pull-quote search section stats-group summary-box tags teaser text"
         >
           <button
             aria-label="Copy --clr-heading"
@@ -18273,7 +18273,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by accordion, audio-player, code, container, cta, disclosure, footer, form-input, heading, jump-menu, offcanvas, process-list, pull-quote, section, stats-group, summary-box, tags, teaser, text.
+            Used by accordion, audio-player, code, container, cta, disclosure, footer, form-input, forms, heading, jump-menu, offcanvas, process-list, pull-quote, search, section, stats-group, summary-box, tags, teaser, text.
           </p>
         </li>
         <li
@@ -18366,7 +18366,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-background role sets the background color in the active theme variation. announcement audio-player banner base container cta disclosure footer form-input forms gallery header jump-menu language main offcanvas process-list resource-list search section slider social status summary-box table tabs tags teaser text video"
+          data-token-keywords="--clr-background role sets the background color in the active theme variation. announcement audio-player banner base container cta disclosure error-summary footer form-input forms gallery header jump-menu language main offcanvas process-list resource-list search section slider social status summary-box table tabs tags teaser text video"
         >
           <button
             aria-label="Copy --clr-background"
@@ -18449,7 +18449,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by announcement, audio-player, banner, base, container, cta, disclosure, footer, form-input, forms, gallery, header, jump-menu, language, main, offcanvas, process-list, resource-list, search, section, slider, social, status, summary-box, table, tabs, tags, teaser, text, video.
+            Used by announcement, audio-player, banner, base, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, main, offcanvas, process-list, resource-list, search, section, slider, social, status, summary-box, table, tabs, tags, teaser, text, video.
           </p>
         </li>
         <li
@@ -18542,7 +18542,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-layer-1 role sets the layer 1 color in the active theme variation. banner table"
+          data-token-keywords="--clr-layer-1 role sets the layer 1 color in the active theme variation. banner form-input forms table"
         >
           <button
             aria-label="Copy --clr-layer-1"
@@ -18625,7 +18625,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by banner, table.
+            Used by banner, form-input, forms, table.
           </p>
         </li>
         <li
@@ -21355,7 +21355,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-highlight role paints decorative accents, glows, and gradient stops. container list tags text"
+          data-token-keywords="--clr-highlight role paints decorative accents, glows, and gradient stops. container form-input list tags text"
         >
           <button
             aria-label="Copy --clr-highlight"
@@ -21438,7 +21438,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by container, list, tags, text.
+            Used by container, form-input, list, tags, text.
           </p>
         </li>
         <li
@@ -21528,7 +21528,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-highlight-text role colors highlight text, including overlines and tags. tags"
+          data-token-keywords="--clr-highlight-text role colors highlight text, including overlines and tags. form-input tags"
         >
           <button
             aria-label="Copy --clr-highlight-text"
@@ -21611,7 +21611,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by tags.
+            Used by form-input, tags.
           </p>
         </li>
         <li
@@ -22047,7 +22047,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-deep role paints the deep surface behind gradients and postcard panels. container"
+          data-token-keywords="--clr-deep role paints the deep surface behind gradients and postcard panels. container form-input"
         >
           <button
             aria-label="Copy --clr-deep"
@@ -22130,7 +22130,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by container.
+            Used by container, form-input.
           </p>
         </li>
         <li
@@ -24819,9 +24819,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the error summary background.
           </p>
-          <code>
-            var(--clr-layer)
-          </code>
+          <ul>
+            <li>
+              <code>
+                color-mix(in srgb, var(--local-error-summary-ink) 6%, var(--clr-background))
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-layer)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by error-summary.
           </p>
@@ -24848,9 +24857,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the error summary border inline start color.
           </p>
-          <code>
-            var(--error-summary-accent)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--error-summary-accent)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-error-summary-ink)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by error-summary.
           </p>
@@ -24877,9 +24895,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the error summary border radius.
           </p>
-          <code>
-            var(--r-sm)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--r-md)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--r-sm)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by error-summary.
           </p>
@@ -25051,9 +25078,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the forms background color.
           </p>
-          <code>
-            var(--clr-field)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-field)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-field-2)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by form-input, forms, search.
           </p>
@@ -25080,9 +25116,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the forms background color choice mark.
           </p>
-          <code>
-            var(--clr-body)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-background)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-body)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-forms-choice-mark)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by forms.
           </p>
@@ -25109,9 +25159,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the forms border radius.
           </p>
-          <code>
-            var(--r-sm)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--r-md)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--r-sm)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by form-input, forms, search.
           </p>
@@ -25141,12 +25200,17 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <ul>
             <li>
               <code>
+                var(--clr-border)
+              </code>
+            </li>
+            <li>
+              <code>
                 var(--forms-control-edge)
               </code>
             </li>
             <li>
               <code>
-                var(--clr-border)
+                var(--clr-link)
               </code>
             </li>
             <li>
@@ -25181,9 +25245,28 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the forms padding.
           </p>
-          <code>
-            #{space(4)} #{space(12)}
-          </code>
+          <ul>
+            <li>
+              <code>
+                #{space(4)} #{space(12)}
+              </code>
+            </li>
+            <li>
+              <code>
+                0 0.875rem
+              </code>
+            </li>
+            <li>
+              <code>
+                0.625rem 0.875rem
+              </code>
+            </li>
+            <li>
+              <code>
+                0.75rem 0.875rem
+              </code>
+            </li>
+          </ul>
           <p>
             Used by form-input, forms, search.
           </p>
@@ -34448,6 +34531,4139 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
               <div
                 class="description form-item--warning-message form-item__description"
                 id="reference-format--warning"
+              >
+                 Format warning. The preferred format is WS-204. 
+              </div>
+            </div>
+          </fieldset>
+          <button
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            type="submit"
+          >
+            <span
+              class="cta__label"
+            >
+              Submit
+            </span>
+          </button>
+          <button
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            type="reset"
+          >
+            <span
+              class="cta__label"
+            >
+              Reset
+            </span>
+          </button>
+          <button
+            class="cta cta--link"
+            data-cta-variant="link"
+            type="button"
+          >
+            <span
+              class="cta__label"
+            >
+              Review fields
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Forms/Kitchen Sink Form KitchenSinkOnBackgrounds 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-layout="stacked"
+      data-component-spacing="one"
+      data-component-style="contained"
+      data-component-texture="waves"
+      data-component-theme="cast-iron light"
+      data-component-width="content"
+      id="section-kitchen-sink-texture"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="js-search search"
+        >
+          <search
+            aria-label="Site search on a texture"
+            class="js-search__panel search__panel"
+          >
+            <form
+              action="/search"
+              class="search__form"
+              method="get"
+            >
+              <label
+                class="search__field"
+              >
+                <span
+                  class="search__label"
+                >
+                  Search this site
+                </span>
+                <input
+                  class="js-search__input search__input"
+                  name="keys"
+                  placeholder="Search resources…"
+                  type="search"
+                />
+              </label>
+              <button
+                class="cta search__submit"
+                data-cta-variant="primary"
+                type="submit"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Search
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="cta__icon icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+                  />
+                </svg>
+              </button>
+            </form>
+          </search>
+        </div>
+        <form
+          aria-labelledby="texture-kitchen-sink-form-heading"
+          class="forms"
+          method="post"
+        >
+          <h2
+            id="texture-kitchen-sink-form-heading"
+          >
+            Kitchen Sink Form on a texture
+          </h2>
+          <section
+            aria-labelledby="texture-kitchen-sink-errors-heading"
+            class="error-summary js-error-summary"
+            data-error-summary-focus="false"
+            id="texture-kitchen-sink-errors"
+            tabindex="-1"
+          >
+            <div
+              class="error-summary__header"
+            >
+              <svg
+                aria-hidden="true"
+                class="error-summary__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                />
+              </svg>
+              <h2
+                class="error-summary__heading error-summary__heading--h3 heading"
+                data-heading-style="h3"
+                id="texture-kitchen-sink-errors-heading"
+              >
+                There is a problem
+              </h2>
+            </div>
+            <ul
+              class="error-summary__list"
+            >
+              <li>
+                <a
+                  class="error-summary__link js-error-summary__link"
+                  href="#texture-registration-code"
+                >
+                  Enter the four-digit code from your invitation.
+                </a>
+              </li>
+              <li>
+                <a
+                  class="error-summary__link js-error-summary__link"
+                  href="#texture-confirmation-email"
+                >
+                  Use an email address with a full domain, such as guest@example.org.
+                </a>
+              </li>
+            </ul>
+          </section>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Text inputs
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-name"
+                >
+                  Full name
+                </label>
+                <input
+                  autocomplete="name"
+                  class="form-item__textfield"
+                  id="texture-name"
+                  name="name"
+                  type="text"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-email js-form-item js-form-type-email"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-email"
+                >
+                  Email address
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    aria-describedby="texture-email--description"
+                    autocomplete="email"
+                    class="form-item__textfield"
+                    id="texture-email"
+                    name="email"
+                    type="email"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="texture-email--description"
+                >
+                   We will send your confirmation to this address. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-password js-form-item js-form-type-password"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-password"
+                >
+                  New password
+                </label>
+                <div
+                  class="form-input__control form-input__control--password-reveal js-form-input__password-field"
+                >
+                  <input
+                    aria-describedby="texture-password--description"
+                    autocomplete="new-password"
+                    class="form-item__textfield js-form-input__password-source"
+                    id="texture-password"
+                    name="password"
+                    type="password"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"
+                    />
+                  </svg>
+                  <button
+                    aria-controls="texture-password"
+                    aria-label="Show password"
+                    class="form-input__password-toggle js-form-input__password-toggle"
+                    data-form-input-hide-password-label="Hide password"
+                    hidden=""
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"
+                      />
+                    </svg>
+                    <svg
+                      aria-hidden="true"
+                      class="icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="m644-428-58-58q9-47-27-88t-93-32l-58-58q17-8 34.5-12t37.5-4q75 0 127.5 52.5T660-500q0 20-4 37.5T644-428Zm128 126-58-56q38-29 67.5-63.5T832-500q-50-101-143.5-160.5T480-720q-29 0-57 4t-55 12l-62-62q41-17 84-25.5t90-8.5q151 0 269 83.5T920-500q-23 59-60.5 109.5T772-302Zm20 246L624-222q-35 11-70.5 16.5T480-200q-151 0-269-83.5T40-500q21-53 53-98.5t73-81.5L56-792l56-56 736 736-56 56ZM222-624q-29 26-53 57t-41 67q50 101 143.5 160.5T480-280q20 0 39-2.5t39-5.5l-36-38q-11 3-21 4.5t-21 1.5q-75 0-127.5-52.5T300-500q0-11 1.5-21t4.5-21l-84-82Zm319 93Zm-151 75Z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="texture-password--description"
+                >
+                   Use a passphrase you can remember. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-tel js-form-item js-form-type-tel"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-phone"
+                >
+                  Phone number
+                </label>
+                <div
+                  class="form-input__control"
+                  dir="ltr"
+                >
+                  <input
+                    autocomplete="tel"
+                    class="form-item__textfield"
+                    id="texture-phone"
+                    name="phone"
+                    type="tel"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-url js-form-item js-form-type-url"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-website"
+                >
+                  Website
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    autocomplete="url"
+                    class="form-item__textfield"
+                    id="texture-website"
+                    name="website"
+                    type="url"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-search js-form-item js-form-type-search"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-query"
+                >
+                  Find a topic
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="texture-query"
+                    name="query"
+                    type="search"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-number js-form-item js-form-type-number"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-seats"
+                >
+                  Seats needed
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="texture-seats"
+                    max="8"
+                    min="1"
+                    name="seats"
+                    step="1"
+                    type="number"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m240-160 40-160H120l20-80h160l40-160H180l20-80h160l40-160h80l-40 160h160l40-160h80l-40 160h160l-20 80H660l-40 160h160l-20 80H600l-40 160h-80l40-160H360l-40 160h-80Zm140-240h160l40-160H420l-40 160Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Label styles
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <div
+                  class="form-input__control form-input__control--floating"
+                >
+                  <label
+                    class="form-item__label"
+                    for="texture-preferred-name"
+                  >
+                    Preferred name
+                  </label>
+                  <input
+                    aria-describedby="texture-preferred-name--description"
+                    autocomplete="nickname"
+                    class="form-item__textfield"
+                    id="texture-preferred-name"
+                    name="preferred-name"
+                    placeholder="For example, Alex"
+                    type="text"
+                  />
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="texture-preferred-name--description"
+                >
+                   Enter the name you would like on your workshop badge. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <div
+                  class="form-input__control form-input__control--contained"
+                >
+                  <label
+                    class="form-item__label"
+                    for="texture-session-location"
+                  >
+                    Session location
+                  </label>
+                  <div
+                    class="form-item__dropdown"
+                  >
+                    <select
+                      class="form-item__select"
+                      id="texture-session-location"
+                      name="session-location"
+                    >
+                      <option
+                        selected="selected"
+                        value=""
+                      >
+                        Choose a location
+                      </option>
+                      <option
+                        value="library"
+                      >
+                        Library
+                      </option>
+                      <option
+                        value="community-center"
+                      >
+                        Community center
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Dates and times
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-date js-form-item js-form-type-date"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-start-date"
+                >
+                  Start date
+                </label>
+                <div
+                  class="form-input__control js-form-input__picker-field"
+                >
+                  <input
+                    class="form-item__textfield js-form-input__picker-source"
+                    id="texture-start-date"
+                    name="start-date"
+                    type="date"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                    />
+                  </svg>
+                  <button
+                    aria-expanded="false"
+                    aria-haspopup="dialog"
+                    aria-label="Choose Start date"
+                    class="form-input__picker-trigger js-form-input__picker-trigger"
+                    hidden=""
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                      />
+                    </svg>
+                  </button>
+                  <dialog
+                    aria-labelledby="texture-start-date--picker-heading"
+                    class="form-input__picker js-form-input__picker"
+                    closedby="any"
+                    data-form-input-invalid-label="Choose a value within the allowed range and interval."
+                    id="texture-start-date--picker"
+                  >
+                    <h2
+                      class="form-input__picker-heading"
+                      id="texture-start-date--picker-heading"
+                    >
+                      Choose Start date
+                    </h2>
+                    <div
+                      class="form-input__picker-nav"
+                    >
+                      <button
+                        aria-label="Previous month"
+                        class="form-input__picker-arrow form-input__picker-arrow--previous js-form-input__picker-previous"
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+                          />
+                        </svg>
+                      </button>
+                      <h3
+                        aria-atomic="true"
+                        aria-live="polite"
+                        class="form-input__picker-month js-form-input__picker-month"
+                        id="texture-start-date--picker-month"
+                      />
+                      <button
+                        aria-label="Next month"
+                        class="form-input__picker-arrow form-input__picker-arrow--next js-form-input__picker-next"
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                    <table
+                      aria-labelledby="texture-start-date--picker-month"
+                      class="form-input__picker-grid js-form-input__picker-grid"
+                      role="grid"
+                    />
+                    <div
+                      class="form-input__picker-actions"
+                    >
+                      <button
+                        class="form-input__picker-button js-form-input__picker-cancel"
+                        type="button"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </dialog>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-time js-form-item js-form-type-time"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-start-time"
+                >
+                  Start time
+                </label>
+                <div
+                  class="form-input__control js-form-input__picker-field"
+                >
+                  <input
+                    class="form-item__textfield js-form-input__picker-source"
+                    id="texture-start-time"
+                    name="start-time"
+                    type="time"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m612-292 56-56-148-148v-184h-80v216l172 172ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z"
+                    />
+                  </svg>
+                  <button
+                    aria-expanded="false"
+                    aria-haspopup="dialog"
+                    aria-label="Choose Start time"
+                    class="form-input__picker-trigger js-form-input__picker-trigger"
+                    hidden=""
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="m612-292 56-56-148-148v-184h-80v216l172 172ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z"
+                      />
+                    </svg>
+                  </button>
+                  <dialog
+                    aria-labelledby="texture-start-time--picker-heading"
+                    class="form-input__picker js-form-input__picker"
+                    closedby="any"
+                    data-form-input-invalid-label="Choose a value within the allowed range and interval."
+                    id="texture-start-time--picker"
+                  >
+                    <h2
+                      class="form-input__picker-heading"
+                      id="texture-start-time--picker-heading"
+                    >
+                      Choose Start time
+                    </h2>
+                    <div
+                      class="form-input__picker-time"
+                    >
+                      <label
+                        class="form-input__picker-time-field form-input__picker-time-field--hour"
+                      >
+                        <span>
+                          Hour (0–23)
+                        </span>
+                        <input
+                          class="form-input__picker-number js-form-input__picker-hour"
+                          disabled=""
+                          inputmode="numeric"
+                          max="23"
+                          min="0"
+                          step="1"
+                          type="number"
+                        />
+                      </label>
+                      <label
+                        class="form-input__picker-time-field form-input__picker-time-field--minute"
+                      >
+                        <span>
+                          Minute
+                        </span>
+                        <input
+                          class="form-input__picker-number js-form-input__picker-minute"
+                          disabled=""
+                          inputmode="numeric"
+                          max="59"
+                          min="0"
+                          step="1"
+                          type="number"
+                        />
+                      </label>
+                      <label
+                        class="form-input__picker-time-field form-input__picker-time-field--second"
+                        hidden=""
+                      >
+                        <span>
+                          Second
+                        </span>
+                        <input
+                          class="form-input__picker-number js-form-input__picker-second"
+                          disabled=""
+                          inputmode="decimal"
+                          max="59.999"
+                          min="0"
+                          step="any"
+                          type="number"
+                        />
+                      </label>
+                    </div>
+                    <div
+                      class="form-input__picker-status js-form-input__picker-status"
+                      role="status"
+                    />
+                    <div
+                      class="form-input__picker-actions"
+                    >
+                      <button
+                        class="form-input__picker-button js-form-input__picker-cancel"
+                        type="button"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        class="form-input__picker-button form-input__picker-button--apply js-form-input__picker-apply"
+                        type="button"
+                      >
+                        Apply
+                      </button>
+                    </div>
+                  </dialog>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-datetime-local js-form-item js-form-type-datetime-local"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-arrival"
+                >
+                  Local arrival date and time
+                </label>
+                <div
+                  class="form-input__control js-form-input__picker-field"
+                >
+                  <input
+                    class="form-item__textfield js-form-input__picker-source"
+                    id="texture-arrival"
+                    name="arrival"
+                    type="datetime-local"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                    />
+                  </svg>
+                  <button
+                    aria-expanded="false"
+                    aria-haspopup="dialog"
+                    aria-label="Choose Local arrival date and time"
+                    class="form-input__picker-trigger js-form-input__picker-trigger"
+                    hidden=""
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                      />
+                    </svg>
+                  </button>
+                  <dialog
+                    aria-labelledby="texture-arrival--picker-heading"
+                    class="form-input__picker js-form-input__picker"
+                    closedby="any"
+                    data-form-input-invalid-label="Choose a value within the allowed range and interval."
+                    id="texture-arrival--picker"
+                  >
+                    <h2
+                      class="form-input__picker-heading"
+                      id="texture-arrival--picker-heading"
+                    >
+                      Choose Local arrival date and time
+                    </h2>
+                    <div
+                      class="form-input__picker-nav"
+                    >
+                      <button
+                        aria-label="Previous month"
+                        class="form-input__picker-arrow form-input__picker-arrow--previous js-form-input__picker-previous"
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+                          />
+                        </svg>
+                      </button>
+                      <h3
+                        aria-atomic="true"
+                        aria-live="polite"
+                        class="form-input__picker-month js-form-input__picker-month"
+                        id="texture-arrival--picker-month"
+                      />
+                      <button
+                        aria-label="Next month"
+                        class="form-input__picker-arrow form-input__picker-arrow--next js-form-input__picker-next"
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                    <table
+                      aria-labelledby="texture-arrival--picker-month"
+                      class="form-input__picker-grid js-form-input__picker-grid"
+                      role="grid"
+                    />
+                    <div
+                      class="form-input__picker-time"
+                    >
+                      <label
+                        class="form-input__picker-time-field form-input__picker-time-field--hour"
+                      >
+                        <span>
+                          Hour (0–23)
+                        </span>
+                        <input
+                          class="form-input__picker-number js-form-input__picker-hour"
+                          disabled=""
+                          inputmode="numeric"
+                          max="23"
+                          min="0"
+                          step="1"
+                          type="number"
+                        />
+                      </label>
+                      <label
+                        class="form-input__picker-time-field form-input__picker-time-field--minute"
+                      >
+                        <span>
+                          Minute
+                        </span>
+                        <input
+                          class="form-input__picker-number js-form-input__picker-minute"
+                          disabled=""
+                          inputmode="numeric"
+                          max="59"
+                          min="0"
+                          step="1"
+                          type="number"
+                        />
+                      </label>
+                      <label
+                        class="form-input__picker-time-field form-input__picker-time-field--second"
+                        hidden=""
+                      >
+                        <span>
+                          Second
+                        </span>
+                        <input
+                          class="form-input__picker-number js-form-input__picker-second"
+                          disabled=""
+                          inputmode="decimal"
+                          max="59.999"
+                          min="0"
+                          step="any"
+                          type="number"
+                        />
+                      </label>
+                    </div>
+                    <div
+                      class="form-input__picker-status js-form-input__picker-status"
+                      role="status"
+                    />
+                    <div
+                      class="form-input__picker-actions"
+                    >
+                      <button
+                        class="form-input__picker-button js-form-input__picker-cancel"
+                        type="button"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        class="form-input__picker-button form-input__picker-button--apply js-form-input__picker-apply"
+                        type="button"
+                      >
+                        Apply
+                      </button>
+                    </div>
+                  </dialog>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-month js-form-item js-form-type-month"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-session-month"
+                >
+                  Session month
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="texture-session-month"
+                    name="session-month"
+                    type="month"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-week js-form-item js-form-type-week"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-session-week"
+                >
+                  Session week
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="texture-session-week"
+                    name="session-week"
+                    type="week"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Choices
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+              >
+                <input
+                  checked=""
+                  class="form-item__textfield"
+                  id="texture-newsletter"
+                  name="newsletter"
+                  type="checkbox"
+                  value="1"
+                />
+                <label
+                  class="form-item__label option"
+                  for="texture-newsletter"
+                >
+                  Send me the newsletter
+                </label>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+              >
+                <input
+                  checked=""
+                  class="form-item__textfield"
+                  id="texture-reminders"
+                  name="reminders"
+                  role="switch"
+                  switch=""
+                  type="checkbox"
+                  value="1"
+                />
+                <label
+                  class="form-item__label option"
+                  for="texture-reminders"
+                >
+                  Enable reminders
+                </label>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <fieldset
+                class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+                id="texture-topics"
+              >
+                <legend>
+                  <span>
+                    Workshop topics
+                  </span>
+                </legend>
+                <div
+                  class="form-item--checkboxes"
+                >
+                  <div
+                    class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+                  >
+                    <input
+                      checked=""
+                      class="form-item__textfield"
+                      id="texture-topics-1"
+                      name="topics"
+                      type="checkbox"
+                      value="repair"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="texture-topics-1"
+                    >
+                      Book repair
+                    </label>
+                  </div>
+                  <div
+                    class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+                  >
+                    <input
+                      class="form-item__textfield"
+                      id="texture-topics-2"
+                      name="topics"
+                      type="checkbox"
+                      value="print"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="texture-topics-2"
+                    >
+                      Printmaking
+                    </label>
+                  </div>
+                  <div
+                    class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+                  >
+                    <input
+                      class="form-item__textfield"
+                      disabled=""
+                      id="texture-topics-3"
+                      name="topics"
+                      type="checkbox"
+                      value="archives"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="texture-topics-3"
+                    >
+                      Community archives
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div
+              class="form-input"
+            >
+              <fieldset
+                class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+                id="texture-time-preference"
+              >
+                <legend>
+                  <span>
+                    Preferred time
+                  </span>
+                </legend>
+                <div
+                  class="form-item--radio form-radios"
+                >
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      checked=""
+                      class="form-item__textfield"
+                      id="texture-time-preference-1"
+                      name="time-preference"
+                      type="radio"
+                      value="morning"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="texture-time-preference-1"
+                    >
+                      Morning
+                    </label>
+                  </div>
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      class="form-item__textfield"
+                      id="texture-time-preference-2"
+                      name="time-preference"
+                      type="radio"
+                      value="afternoon"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="texture-time-preference-2"
+                    >
+                      Afternoon
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div
+              class="form-input"
+            >
+              <fieldset
+                class="form-fieldset form-item form-item--tiles form-wrapper js-form-item js-form-wrapper"
+                id="texture-visit-type"
+              >
+                <legend>
+                  <span>
+                    Visit type
+                  </span>
+                </legend>
+                <div
+                  class="form-item--radio form-radios"
+                >
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      aria-describedby="texture-visit-type-1--description"
+                      checked=""
+                      class="form-item__textfield"
+                      id="texture-visit-type-1"
+                      name="visit-type"
+                      type="radio"
+                      value="guided"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="texture-visit-type-1"
+                    >
+                      Guided visit
+                    </label>
+                    <div
+                      class="description form-item__description"
+                      id="texture-visit-type-1--description"
+                    >
+                       Join a member of staff for a tour. 
+                    </div>
+                  </div>
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      aria-describedby="texture-visit-type-2--description"
+                      class="form-item__textfield"
+                      id="texture-visit-type-2"
+                      name="visit-type"
+                      type="radio"
+                      value="independent"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="texture-visit-type-2"
+                    >
+                      Independent visit
+                    </label>
+                    <div
+                      class="description form-item__description"
+                      id="texture-visit-type-2--description"
+                    >
+                       Explore at your own pace. 
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-location"
+                >
+                  Workshop location
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select"
+                    id="texture-location"
+                    name="location"
+                  >
+                    <option
+                      selected="selected"
+                      value=""
+                    >
+                      Choose a location
+                    </option>
+                    <option
+                      value="library"
+                    >
+                      Library
+                    </option>
+                    <option
+                      value="community-center"
+                    >
+                      Community center
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-program"
+                >
+                  Program
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select"
+                    id="texture-program"
+                    name="program"
+                  >
+                    <optgroup
+                      label="Art"
+                    >
+                      <option
+                        value="drawing"
+                      >
+                        Drawing
+                      </option>
+                      <option
+                        value="painting"
+                      >
+                        Painting
+                      </option>
+                    </optgroup>
+                    <optgroup
+                      label="Writing"
+                    >
+                      <option
+                        value="poetry"
+                      >
+                        Poetry
+                      </option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-materials"
+                >
+                  Materials
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select"
+                    id="texture-materials"
+                    multiple=""
+                    name="materials"
+                  >
+                    <option
+                      selected="selected"
+                      value="paper"
+                    >
+                      Paper
+                    </option>
+                    <option
+                      value="pens"
+                    >
+                      Pens
+                    </option>
+                    <option
+                      value="ink"
+                    >
+                      Ink
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Searchable fields
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-interests"
+                  id="texture-interests--label"
+                >
+                  Interests
+                </label>
+                <input
+                  aria-describedby="texture-interests--description"
+                  class="form-item__textfield js-form-input__combobox"
+                  data-form-input-added-label="Added @value."
+                  data-form-input-move-earlier-label="Move earlier"
+                  data-form-input-move-later-label="Move later"
+                  data-form-input-moved-label="@value moved to position @position of @total."
+                  data-form-input-remove-label="Remove @value"
+                  data-form-input-removed-label="Removed @value."
+                  data-form-input-reorder-group-label="Reorder tags"
+                  data-form-input-reorder-label="Reorder @value"
+                  data-form-input-suggestions-label="Suggestions for @label"
+                  id="texture-interests"
+                  list="texture-interests--datalist"
+                  name="interests"
+                  type="text"
+                  value="Printmaking,Bookbinding,Typography"
+                />
+                 
+                <datalist
+                  id="texture-interests--datalist"
+                >
+                  <option
+                    value="Bookbinding"
+                  >
+                    Bookbinding
+                  </option>
+                  <option
+                    value="Letterpress"
+                  >
+                    Letterpress
+                  </option>
+                  <option
+                    value="Photography"
+                  >
+                    Photography
+                  </option>
+                  <option
+                    value="Printmaking"
+                  >
+                    Printmaking
+                  </option>
+                  <option
+                    value="Typography"
+                  >
+                    Typography
+                  </option>
+                </datalist>
+                <div
+                  class="description form-item__description"
+                  id="texture-interests--description"
+                >
+                   Add a tag or choose a suggestion. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-workshop"
+                  id="texture-workshop--label"
+                >
+                  Workshop
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select js-form-input__combobox"
+                    data-form-input-added-label="Added @value."
+                    data-form-input-remove-label="Remove @value"
+                    data-form-input-removed-label="Removed @value."
+                    data-form-input-suggestions-label="Suggestions for @label"
+                    id="texture-workshop"
+                    name="workshop"
+                  >
+                    <option
+                      selected="selected"
+                      value=""
+                    >
+                      Choose a workshop
+                    </option>
+                    <optgroup
+                      label="Book arts"
+                    >
+                      <option
+                        value="bookbinding"
+                      >
+                        Bookbinding
+                      </option>
+                      <option
+                        value="paper-repair"
+                      >
+                        Paper repair
+                      </option>
+                      <option
+                        value="typesetting"
+                      >
+                        Typesetting
+                      </option>
+                    </optgroup>
+                    <optgroup
+                      label="Print"
+                    >
+                      <option
+                        value="screen-printing"
+                      >
+                        Screen printing
+                      </option>
+                      <option
+                        value="letterpress"
+                      >
+                        Letterpress
+                      </option>
+                      <option
+                        value="linocut"
+                      >
+                        Linocut
+                      </option>
+                    </optgroup>
+                    <optgroup
+                      label="Image making"
+                    >
+                      <option
+                        value="photo"
+                      >
+                        Photography
+                      </option>
+                      <option
+                        value="drawing"
+                      >
+                        Drawing
+                      </option>
+                      <option
+                        value="watercolor"
+                      >
+                        Watercolor
+                      </option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-tools"
+                  id="texture-tools--label"
+                >
+                  Tools
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select js-form-input__combobox"
+                    data-form-input-added-label="Added @value."
+                    data-form-input-remove-label="Remove @value"
+                    data-form-input-removed-label="Removed @value."
+                    data-form-input-suggestions-label="Suggestions for @label"
+                    id="texture-tools"
+                    multiple=""
+                    name="tools"
+                  >
+                    <option
+                      selected="selected"
+                      value="paper"
+                    >
+                      Paper
+                    </option>
+                    <option
+                      selected="selected"
+                      value="thread"
+                    >
+                      Linen thread
+                    </option>
+                    <option
+                      value="ink"
+                    >
+                      Ink
+                    </option>
+                    <option
+                      value="brush"
+                    >
+                      Brush
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-contact-person"
+                  id="texture-contact-person--label"
+                >
+                  Workshop contact
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    aria-describedby="texture-contact-person--description"
+                    class="form-item__select js-form-input__combobox"
+                    data-form-input-added-label="Added @value."
+                    data-form-input-remove-label="Remove @value"
+                    data-form-input-removed-label="Removed @value."
+                    data-form-input-suggestions-label="Suggestions for @label"
+                    id="texture-contact-person"
+                    name="contact-person"
+                  >
+                    <option
+                      data-option-description="Collections archivist"
+                      data-option-image="./assets/images/example/watch-Image.png"
+                      data-option-label="Avery Morgan"
+                      value="avery-morgan"
+                    >
+                      Avery Morgan — Collections archivist
+                    </option>
+                    <option
+                      data-option-description="Community programs coordinator"
+                      data-option-image="./assets/images/example/watch-Image-1.png"
+                      data-option-label="Jordan Lee"
+                      selected="selected"
+                      value="jordan-lee"
+                    >
+                      Jordan Lee — Community programs coordinator
+                    </option>
+                    <option
+                      data-option-description="Book arts instructor"
+                      data-option-image="./assets/images/example/watch-Image-2.png"
+                      data-option-label="Sam Rivera"
+                      value="sam-rivera"
+                    >
+                      Sam Rivera — Book arts instructor
+                    </option>
+                  </select>
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="texture-contact-person--description"
+                >
+                   Search by name or role. 
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                More inputs
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-range js-form-item js-form-type-range"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-experience"
+                >
+                  Experience
+                </label>
+                <input
+                  class="form-item__textfield js-forms__range"
+                  id="texture-experience"
+                  max="10"
+                  min="0"
+                  name="experience"
+                  step="1"
+                  type="range"
+                  value="5"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-color js-form-item js-form-type-color"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-badge-color"
+                >
+                  Badge color
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="texture-badge-color"
+                  name="badge-color"
+                  type="color"
+                  value="#267fa2"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-file js-form-item js-form-type-file"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-images"
+                >
+                  Upload images
+                </label>
+                <input
+                  accept="image/*"
+                  class="form-item__textfield js-forms__file"
+                  id="texture-images"
+                  multiple=""
+                  name="images"
+                  type="file"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Long text
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-textarea js-form-item js-form-type-textarea"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-access-needs"
+                >
+                  Access needs
+                </label>
+                <div>
+                  <textarea
+                    aria-describedby="texture-access-needs--description"
+                    class="form-item__textarea form-item__textfield"
+                    id="texture-access-needs"
+                    name="access-needs"
+                    rows="4"
+                  />
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="texture-access-needs--description"
+                >
+                   Tell us how we can make the workshop accessible to you. 
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Field states
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label form-required js-form-required"
+                  for="texture-contact"
+                >
+                  Contact person 
+                  <span
+                    class="forms__required"
+                  >
+                    (required)
+                  </span>
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="texture-contact"
+                  name="contact"
+                  required=""
+                  type="text"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-registration-status"
+                >
+                  Registration status
+                </label>
+                <input
+                  class="form-item__textfield"
+                  disabled=""
+                  id="texture-registration-status"
+                  name="registration-status"
+                  type="text"
+                  value="Pending"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-reference"
+                >
+                  Reference number
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="texture-reference"
+                  name="reference"
+                  readonly=""
+                  type="text"
+                  value="WS-204"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-organization"
+                >
+                  Organization
+                </label>
+                <input
+                  autocomplete="organization"
+                  class="form-item__textfield"
+                  id="texture-organization"
+                  name="organization"
+                  placeholder="For example, a local library"
+                  type="text"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Validation messages
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-item--error form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-registration-code"
+                >
+                  Registration code
+                </label>
+                <input
+                  aria-describedby="texture-registration-code--error"
+                  aria-invalid="true"
+                  class="form-item__textfield"
+                  id="texture-registration-code"
+                  name="registration-code"
+                  type="text"
+                  value="204"
+                />
+                <div
+                  class="form-item--error-message"
+                  id="texture-registration-code--error"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                    />
+                  </svg>
+                  <div>
+                    Enter the four-digit code from your invitation.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-item--error form-type-email js-form-item js-form-type-email"
+              >
+                <label
+                  class="form-item__label"
+                  for="texture-confirmation-email"
+                >
+                  Confirmation email
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    aria-describedby="texture-confirmation-email--error"
+                    aria-invalid="true"
+                    class="form-item__textfield"
+                    id="texture-confirmation-email"
+                    name="confirmation-email"
+                    type="email"
+                    value="guest@example"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="form-item--error-message"
+                  id="texture-confirmation-email--error"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                    />
+                  </svg>
+                  <div>
+                    Use an email address with a full domain, such as guest@example.org.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-item js-form-item"
+            >
+              <label
+                class="form-item__label"
+                for="texture-reference-format"
+              >
+                Workshop reference
+              </label>
+              <input
+                aria-describedby="texture-reference-format--warning"
+                class="form-item__textfield"
+                id="texture-reference-format"
+                name="texture-reference-format"
+                type="text"
+                value="ws 204"
+              />
+              <div
+                class="description form-item--warning-message form-item__description"
+                id="texture-reference-format--warning"
+              >
+                 Format warning. The preferred format is WS-204. 
+              </div>
+            </div>
+          </fieldset>
+          <button
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            type="submit"
+          >
+            <span
+              class="cta__label"
+            >
+              Submit
+            </span>
+          </button>
+          <button
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            type="reset"
+          >
+            <span
+              class="cta__label"
+            >
+              Reset
+            </span>
+          </button>
+          <button
+            class="cta cta--link"
+            data-cta-variant="link"
+            type="button"
+          >
+            <span
+              class="cta__label"
+            >
+              Review fields
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-gradient="true"
+      data-component-layout="stacked"
+      data-component-spacing="one"
+      data-component-style="contained"
+      data-component-theme="cast-iron dark"
+      data-component-width="content"
+      id="section-kitchen-sink-gradient"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="js-search search"
+        >
+          <search
+            aria-label="Site search on a gradient"
+            class="js-search__panel search__panel"
+          >
+            <form
+              action="/search"
+              class="search__form"
+              method="get"
+            >
+              <label
+                class="search__field"
+              >
+                <span
+                  class="search__label"
+                >
+                  Search this site
+                </span>
+                <input
+                  class="js-search__input search__input"
+                  name="keys"
+                  placeholder="Search resources…"
+                  type="search"
+                />
+              </label>
+              <button
+                class="cta search__submit"
+                data-cta-variant="primary"
+                type="submit"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Search
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="cta__icon icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+                  />
+                </svg>
+              </button>
+            </form>
+          </search>
+        </div>
+        <form
+          aria-labelledby="gradient-kitchen-sink-form-heading"
+          class="forms"
+          method="post"
+        >
+          <h2
+            id="gradient-kitchen-sink-form-heading"
+          >
+            Kitchen Sink Form on a gradient
+          </h2>
+          <section
+            aria-labelledby="gradient-kitchen-sink-errors-heading"
+            class="error-summary js-error-summary"
+            data-error-summary-focus="false"
+            id="gradient-kitchen-sink-errors"
+            tabindex="-1"
+          >
+            <div
+              class="error-summary__header"
+            >
+              <svg
+                aria-hidden="true"
+                class="error-summary__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                />
+              </svg>
+              <h2
+                class="error-summary__heading error-summary__heading--h3 heading"
+                data-heading-style="h3"
+                id="gradient-kitchen-sink-errors-heading"
+              >
+                There is a problem
+              </h2>
+            </div>
+            <ul
+              class="error-summary__list"
+            >
+              <li>
+                <a
+                  class="error-summary__link js-error-summary__link"
+                  href="#gradient-registration-code"
+                >
+                  Enter the four-digit code from your invitation.
+                </a>
+              </li>
+              <li>
+                <a
+                  class="error-summary__link js-error-summary__link"
+                  href="#gradient-confirmation-email"
+                >
+                  Use an email address with a full domain, such as guest@example.org.
+                </a>
+              </li>
+            </ul>
+          </section>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Text inputs
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-name"
+                >
+                  Full name
+                </label>
+                <input
+                  autocomplete="name"
+                  class="form-item__textfield"
+                  id="gradient-name"
+                  name="name"
+                  type="text"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-email js-form-item js-form-type-email"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-email"
+                >
+                  Email address
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    aria-describedby="gradient-email--description"
+                    autocomplete="email"
+                    class="form-item__textfield"
+                    id="gradient-email"
+                    name="email"
+                    type="email"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="gradient-email--description"
+                >
+                   We will send your confirmation to this address. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-password js-form-item js-form-type-password"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-password"
+                >
+                  New password
+                </label>
+                <div
+                  class="form-input__control form-input__control--password-reveal js-form-input__password-field"
+                >
+                  <input
+                    aria-describedby="gradient-password--description"
+                    autocomplete="new-password"
+                    class="form-item__textfield js-form-input__password-source"
+                    id="gradient-password"
+                    name="password"
+                    type="password"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"
+                    />
+                  </svg>
+                  <button
+                    aria-controls="gradient-password"
+                    aria-label="Show password"
+                    class="form-input__password-toggle js-form-input__password-toggle"
+                    data-form-input-hide-password-label="Hide password"
+                    hidden=""
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"
+                      />
+                    </svg>
+                    <svg
+                      aria-hidden="true"
+                      class="icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="m644-428-58-58q9-47-27-88t-93-32l-58-58q17-8 34.5-12t37.5-4q75 0 127.5 52.5T660-500q0 20-4 37.5T644-428Zm128 126-58-56q38-29 67.5-63.5T832-500q-50-101-143.5-160.5T480-720q-29 0-57 4t-55 12l-62-62q41-17 84-25.5t90-8.5q151 0 269 83.5T920-500q-23 59-60.5 109.5T772-302Zm20 246L624-222q-35 11-70.5 16.5T480-200q-151 0-269-83.5T40-500q21-53 53-98.5t73-81.5L56-792l56-56 736 736-56 56ZM222-624q-29 26-53 57t-41 67q50 101 143.5 160.5T480-280q20 0 39-2.5t39-5.5l-36-38q-11 3-21 4.5t-21 1.5q-75 0-127.5-52.5T300-500q0-11 1.5-21t4.5-21l-84-82Zm319 93Zm-151 75Z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="gradient-password--description"
+                >
+                   Use a passphrase you can remember. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-tel js-form-item js-form-type-tel"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-phone"
+                >
+                  Phone number
+                </label>
+                <div
+                  class="form-input__control"
+                  dir="ltr"
+                >
+                  <input
+                    autocomplete="tel"
+                    class="form-item__textfield"
+                    id="gradient-phone"
+                    name="phone"
+                    type="tel"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-url js-form-item js-form-type-url"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-website"
+                >
+                  Website
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    autocomplete="url"
+                    class="form-item__textfield"
+                    id="gradient-website"
+                    name="website"
+                    type="url"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-search js-form-item js-form-type-search"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-query"
+                >
+                  Find a topic
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="gradient-query"
+                    name="query"
+                    type="search"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-number js-form-item js-form-type-number"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-seats"
+                >
+                  Seats needed
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="gradient-seats"
+                    max="8"
+                    min="1"
+                    name="seats"
+                    step="1"
+                    type="number"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m240-160 40-160H120l20-80h160l40-160H180l20-80h160l40-160h80l-40 160h160l40-160h80l-40 160h160l-20 80H660l-40 160h160l-20 80H600l-40 160h-80l40-160H360l-40 160h-80Zm140-240h160l40-160H420l-40 160Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Label styles
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <div
+                  class="form-input__control form-input__control--floating"
+                >
+                  <label
+                    class="form-item__label"
+                    for="gradient-preferred-name"
+                  >
+                    Preferred name
+                  </label>
+                  <input
+                    aria-describedby="gradient-preferred-name--description"
+                    autocomplete="nickname"
+                    class="form-item__textfield"
+                    id="gradient-preferred-name"
+                    name="preferred-name"
+                    placeholder="For example, Alex"
+                    type="text"
+                  />
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="gradient-preferred-name--description"
+                >
+                   Enter the name you would like on your workshop badge. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <div
+                  class="form-input__control form-input__control--contained"
+                >
+                  <label
+                    class="form-item__label"
+                    for="gradient-session-location"
+                  >
+                    Session location
+                  </label>
+                  <div
+                    class="form-item__dropdown"
+                  >
+                    <select
+                      class="form-item__select"
+                      id="gradient-session-location"
+                      name="session-location"
+                    >
+                      <option
+                        selected="selected"
+                        value=""
+                      >
+                        Choose a location
+                      </option>
+                      <option
+                        value="library"
+                      >
+                        Library
+                      </option>
+                      <option
+                        value="community-center"
+                      >
+                        Community center
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Dates and times
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-date js-form-item js-form-type-date"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-start-date"
+                >
+                  Start date
+                </label>
+                <div
+                  class="form-input__control js-form-input__picker-field"
+                >
+                  <input
+                    class="form-item__textfield js-form-input__picker-source"
+                    id="gradient-start-date"
+                    name="start-date"
+                    type="date"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                    />
+                  </svg>
+                  <button
+                    aria-expanded="false"
+                    aria-haspopup="dialog"
+                    aria-label="Choose Start date"
+                    class="form-input__picker-trigger js-form-input__picker-trigger"
+                    hidden=""
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                      />
+                    </svg>
+                  </button>
+                  <dialog
+                    aria-labelledby="gradient-start-date--picker-heading"
+                    class="form-input__picker js-form-input__picker"
+                    closedby="any"
+                    data-form-input-invalid-label="Choose a value within the allowed range and interval."
+                    id="gradient-start-date--picker"
+                  >
+                    <h2
+                      class="form-input__picker-heading"
+                      id="gradient-start-date--picker-heading"
+                    >
+                      Choose Start date
+                    </h2>
+                    <div
+                      class="form-input__picker-nav"
+                    >
+                      <button
+                        aria-label="Previous month"
+                        class="form-input__picker-arrow form-input__picker-arrow--previous js-form-input__picker-previous"
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+                          />
+                        </svg>
+                      </button>
+                      <h3
+                        aria-atomic="true"
+                        aria-live="polite"
+                        class="form-input__picker-month js-form-input__picker-month"
+                        id="gradient-start-date--picker-month"
+                      />
+                      <button
+                        aria-label="Next month"
+                        class="form-input__picker-arrow form-input__picker-arrow--next js-form-input__picker-next"
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                    <table
+                      aria-labelledby="gradient-start-date--picker-month"
+                      class="form-input__picker-grid js-form-input__picker-grid"
+                      role="grid"
+                    />
+                    <div
+                      class="form-input__picker-actions"
+                    >
+                      <button
+                        class="form-input__picker-button js-form-input__picker-cancel"
+                        type="button"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </dialog>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-time js-form-item js-form-type-time"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-start-time"
+                >
+                  Start time
+                </label>
+                <div
+                  class="form-input__control js-form-input__picker-field"
+                >
+                  <input
+                    class="form-item__textfield js-form-input__picker-source"
+                    id="gradient-start-time"
+                    name="start-time"
+                    type="time"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m612-292 56-56-148-148v-184h-80v216l172 172ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z"
+                    />
+                  </svg>
+                  <button
+                    aria-expanded="false"
+                    aria-haspopup="dialog"
+                    aria-label="Choose Start time"
+                    class="form-input__picker-trigger js-form-input__picker-trigger"
+                    hidden=""
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="m612-292 56-56-148-148v-184h-80v216l172 172ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z"
+                      />
+                    </svg>
+                  </button>
+                  <dialog
+                    aria-labelledby="gradient-start-time--picker-heading"
+                    class="form-input__picker js-form-input__picker"
+                    closedby="any"
+                    data-form-input-invalid-label="Choose a value within the allowed range and interval."
+                    id="gradient-start-time--picker"
+                  >
+                    <h2
+                      class="form-input__picker-heading"
+                      id="gradient-start-time--picker-heading"
+                    >
+                      Choose Start time
+                    </h2>
+                    <div
+                      class="form-input__picker-time"
+                    >
+                      <label
+                        class="form-input__picker-time-field form-input__picker-time-field--hour"
+                      >
+                        <span>
+                          Hour (0–23)
+                        </span>
+                        <input
+                          class="form-input__picker-number js-form-input__picker-hour"
+                          disabled=""
+                          inputmode="numeric"
+                          max="23"
+                          min="0"
+                          step="1"
+                          type="number"
+                        />
+                      </label>
+                      <label
+                        class="form-input__picker-time-field form-input__picker-time-field--minute"
+                      >
+                        <span>
+                          Minute
+                        </span>
+                        <input
+                          class="form-input__picker-number js-form-input__picker-minute"
+                          disabled=""
+                          inputmode="numeric"
+                          max="59"
+                          min="0"
+                          step="1"
+                          type="number"
+                        />
+                      </label>
+                      <label
+                        class="form-input__picker-time-field form-input__picker-time-field--second"
+                        hidden=""
+                      >
+                        <span>
+                          Second
+                        </span>
+                        <input
+                          class="form-input__picker-number js-form-input__picker-second"
+                          disabled=""
+                          inputmode="decimal"
+                          max="59.999"
+                          min="0"
+                          step="any"
+                          type="number"
+                        />
+                      </label>
+                    </div>
+                    <div
+                      class="form-input__picker-status js-form-input__picker-status"
+                      role="status"
+                    />
+                    <div
+                      class="form-input__picker-actions"
+                    >
+                      <button
+                        class="form-input__picker-button js-form-input__picker-cancel"
+                        type="button"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        class="form-input__picker-button form-input__picker-button--apply js-form-input__picker-apply"
+                        type="button"
+                      >
+                        Apply
+                      </button>
+                    </div>
+                  </dialog>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-datetime-local js-form-item js-form-type-datetime-local"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-arrival"
+                >
+                  Local arrival date and time
+                </label>
+                <div
+                  class="form-input__control js-form-input__picker-field"
+                >
+                  <input
+                    class="form-item__textfield js-form-input__picker-source"
+                    id="gradient-arrival"
+                    name="arrival"
+                    type="datetime-local"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                    />
+                  </svg>
+                  <button
+                    aria-expanded="false"
+                    aria-haspopup="dialog"
+                    aria-label="Choose Local arrival date and time"
+                    class="form-input__picker-trigger js-form-input__picker-trigger"
+                    hidden=""
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                      />
+                    </svg>
+                  </button>
+                  <dialog
+                    aria-labelledby="gradient-arrival--picker-heading"
+                    class="form-input__picker js-form-input__picker"
+                    closedby="any"
+                    data-form-input-invalid-label="Choose a value within the allowed range and interval."
+                    id="gradient-arrival--picker"
+                  >
+                    <h2
+                      class="form-input__picker-heading"
+                      id="gradient-arrival--picker-heading"
+                    >
+                      Choose Local arrival date and time
+                    </h2>
+                    <div
+                      class="form-input__picker-nav"
+                    >
+                      <button
+                        aria-label="Previous month"
+                        class="form-input__picker-arrow form-input__picker-arrow--previous js-form-input__picker-previous"
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+                          />
+                        </svg>
+                      </button>
+                      <h3
+                        aria-atomic="true"
+                        aria-live="polite"
+                        class="form-input__picker-month js-form-input__picker-month"
+                        id="gradient-arrival--picker-month"
+                      />
+                      <button
+                        aria-label="Next month"
+                        class="form-input__picker-arrow form-input__picker-arrow--next js-form-input__picker-next"
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                    <table
+                      aria-labelledby="gradient-arrival--picker-month"
+                      class="form-input__picker-grid js-form-input__picker-grid"
+                      role="grid"
+                    />
+                    <div
+                      class="form-input__picker-time"
+                    >
+                      <label
+                        class="form-input__picker-time-field form-input__picker-time-field--hour"
+                      >
+                        <span>
+                          Hour (0–23)
+                        </span>
+                        <input
+                          class="form-input__picker-number js-form-input__picker-hour"
+                          disabled=""
+                          inputmode="numeric"
+                          max="23"
+                          min="0"
+                          step="1"
+                          type="number"
+                        />
+                      </label>
+                      <label
+                        class="form-input__picker-time-field form-input__picker-time-field--minute"
+                      >
+                        <span>
+                          Minute
+                        </span>
+                        <input
+                          class="form-input__picker-number js-form-input__picker-minute"
+                          disabled=""
+                          inputmode="numeric"
+                          max="59"
+                          min="0"
+                          step="1"
+                          type="number"
+                        />
+                      </label>
+                      <label
+                        class="form-input__picker-time-field form-input__picker-time-field--second"
+                        hidden=""
+                      >
+                        <span>
+                          Second
+                        </span>
+                        <input
+                          class="form-input__picker-number js-form-input__picker-second"
+                          disabled=""
+                          inputmode="decimal"
+                          max="59.999"
+                          min="0"
+                          step="any"
+                          type="number"
+                        />
+                      </label>
+                    </div>
+                    <div
+                      class="form-input__picker-status js-form-input__picker-status"
+                      role="status"
+                    />
+                    <div
+                      class="form-input__picker-actions"
+                    >
+                      <button
+                        class="form-input__picker-button js-form-input__picker-cancel"
+                        type="button"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        class="form-input__picker-button form-input__picker-button--apply js-form-input__picker-apply"
+                        type="button"
+                      >
+                        Apply
+                      </button>
+                    </div>
+                  </dialog>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-month js-form-item js-form-type-month"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-session-month"
+                >
+                  Session month
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="gradient-session-month"
+                    name="session-month"
+                    type="month"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-week js-form-item js-form-type-week"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-session-week"
+                >
+                  Session week
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    class="form-item__textfield"
+                    id="gradient-session-week"
+                    name="session-week"
+                    type="week"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Choices
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+              >
+                <input
+                  checked=""
+                  class="form-item__textfield"
+                  id="gradient-newsletter"
+                  name="newsletter"
+                  type="checkbox"
+                  value="1"
+                />
+                <label
+                  class="form-item__label option"
+                  for="gradient-newsletter"
+                >
+                  Send me the newsletter
+                </label>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+              >
+                <input
+                  checked=""
+                  class="form-item__textfield"
+                  id="gradient-reminders"
+                  name="reminders"
+                  role="switch"
+                  switch=""
+                  type="checkbox"
+                  value="1"
+                />
+                <label
+                  class="form-item__label option"
+                  for="gradient-reminders"
+                >
+                  Enable reminders
+                </label>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <fieldset
+                class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+                id="gradient-topics"
+              >
+                <legend>
+                  <span>
+                    Workshop topics
+                  </span>
+                </legend>
+                <div
+                  class="form-item--checkboxes"
+                >
+                  <div
+                    class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+                  >
+                    <input
+                      checked=""
+                      class="form-item__textfield"
+                      id="gradient-topics-1"
+                      name="topics"
+                      type="checkbox"
+                      value="repair"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="gradient-topics-1"
+                    >
+                      Book repair
+                    </label>
+                  </div>
+                  <div
+                    class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+                  >
+                    <input
+                      class="form-item__textfield"
+                      id="gradient-topics-2"
+                      name="topics"
+                      type="checkbox"
+                      value="print"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="gradient-topics-2"
+                    >
+                      Printmaking
+                    </label>
+                  </div>
+                  <div
+                    class="form-item form-type-checkbox js-form-item js-form-type-checkbox"
+                  >
+                    <input
+                      class="form-item__textfield"
+                      disabled=""
+                      id="gradient-topics-3"
+                      name="topics"
+                      type="checkbox"
+                      value="archives"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="gradient-topics-3"
+                    >
+                      Community archives
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div
+              class="form-input"
+            >
+              <fieldset
+                class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+                id="gradient-time-preference"
+              >
+                <legend>
+                  <span>
+                    Preferred time
+                  </span>
+                </legend>
+                <div
+                  class="form-item--radio form-radios"
+                >
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      checked=""
+                      class="form-item__textfield"
+                      id="gradient-time-preference-1"
+                      name="time-preference"
+                      type="radio"
+                      value="morning"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="gradient-time-preference-1"
+                    >
+                      Morning
+                    </label>
+                  </div>
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      class="form-item__textfield"
+                      id="gradient-time-preference-2"
+                      name="time-preference"
+                      type="radio"
+                      value="afternoon"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="gradient-time-preference-2"
+                    >
+                      Afternoon
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div
+              class="form-input"
+            >
+              <fieldset
+                class="form-fieldset form-item form-item--tiles form-wrapper js-form-item js-form-wrapper"
+                id="gradient-visit-type"
+              >
+                <legend>
+                  <span>
+                    Visit type
+                  </span>
+                </legend>
+                <div
+                  class="form-item--radio form-radios"
+                >
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      aria-describedby="gradient-visit-type-1--description"
+                      checked=""
+                      class="form-item__textfield"
+                      id="gradient-visit-type-1"
+                      name="visit-type"
+                      type="radio"
+                      value="guided"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="gradient-visit-type-1"
+                    >
+                      Guided visit
+                    </label>
+                    <div
+                      class="description form-item__description"
+                      id="gradient-visit-type-1--description"
+                    >
+                       Join a member of staff for a tour. 
+                    </div>
+                  </div>
+                  <div
+                    class="form-item form-type-radio js-form-item js-form-type-radio"
+                  >
+                    <input
+                      aria-describedby="gradient-visit-type-2--description"
+                      class="form-item__textfield"
+                      id="gradient-visit-type-2"
+                      name="visit-type"
+                      type="radio"
+                      value="independent"
+                    />
+                    <label
+                      class="form-item__label option"
+                      for="gradient-visit-type-2"
+                    >
+                      Independent visit
+                    </label>
+                    <div
+                      class="description form-item__description"
+                      id="gradient-visit-type-2--description"
+                    >
+                       Explore at your own pace. 
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-location"
+                >
+                  Workshop location
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select"
+                    id="gradient-location"
+                    name="location"
+                  >
+                    <option
+                      selected="selected"
+                      value=""
+                    >
+                      Choose a location
+                    </option>
+                    <option
+                      value="library"
+                    >
+                      Library
+                    </option>
+                    <option
+                      value="community-center"
+                    >
+                      Community center
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-program"
+                >
+                  Program
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select"
+                    id="gradient-program"
+                    name="program"
+                  >
+                    <optgroup
+                      label="Art"
+                    >
+                      <option
+                        value="drawing"
+                      >
+                        Drawing
+                      </option>
+                      <option
+                        value="painting"
+                      >
+                        Painting
+                      </option>
+                    </optgroup>
+                    <optgroup
+                      label="Writing"
+                    >
+                      <option
+                        value="poetry"
+                      >
+                        Poetry
+                      </option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-materials"
+                >
+                  Materials
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select"
+                    id="gradient-materials"
+                    multiple=""
+                    name="materials"
+                  >
+                    <option
+                      selected="selected"
+                      value="paper"
+                    >
+                      Paper
+                    </option>
+                    <option
+                      value="pens"
+                    >
+                      Pens
+                    </option>
+                    <option
+                      value="ink"
+                    >
+                      Ink
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Searchable fields
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-interests"
+                  id="gradient-interests--label"
+                >
+                  Interests
+                </label>
+                <input
+                  aria-describedby="gradient-interests--description"
+                  class="form-item__textfield js-form-input__combobox"
+                  data-form-input-added-label="Added @value."
+                  data-form-input-move-earlier-label="Move earlier"
+                  data-form-input-move-later-label="Move later"
+                  data-form-input-moved-label="@value moved to position @position of @total."
+                  data-form-input-remove-label="Remove @value"
+                  data-form-input-removed-label="Removed @value."
+                  data-form-input-reorder-group-label="Reorder tags"
+                  data-form-input-reorder-label="Reorder @value"
+                  data-form-input-suggestions-label="Suggestions for @label"
+                  id="gradient-interests"
+                  list="gradient-interests--datalist"
+                  name="interests"
+                  type="text"
+                  value="Printmaking,Bookbinding,Typography"
+                />
+                 
+                <datalist
+                  id="gradient-interests--datalist"
+                >
+                  <option
+                    value="Bookbinding"
+                  >
+                    Bookbinding
+                  </option>
+                  <option
+                    value="Letterpress"
+                  >
+                    Letterpress
+                  </option>
+                  <option
+                    value="Photography"
+                  >
+                    Photography
+                  </option>
+                  <option
+                    value="Printmaking"
+                  >
+                    Printmaking
+                  </option>
+                  <option
+                    value="Typography"
+                  >
+                    Typography
+                  </option>
+                </datalist>
+                <div
+                  class="description form-item__description"
+                  id="gradient-interests--description"
+                >
+                   Add a tag or choose a suggestion. 
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-workshop"
+                  id="gradient-workshop--label"
+                >
+                  Workshop
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select js-form-input__combobox"
+                    data-form-input-added-label="Added @value."
+                    data-form-input-remove-label="Remove @value"
+                    data-form-input-removed-label="Removed @value."
+                    data-form-input-suggestions-label="Suggestions for @label"
+                    id="gradient-workshop"
+                    name="workshop"
+                  >
+                    <option
+                      selected="selected"
+                      value=""
+                    >
+                      Choose a workshop
+                    </option>
+                    <optgroup
+                      label="Book arts"
+                    >
+                      <option
+                        value="bookbinding"
+                      >
+                        Bookbinding
+                      </option>
+                      <option
+                        value="paper-repair"
+                      >
+                        Paper repair
+                      </option>
+                      <option
+                        value="typesetting"
+                      >
+                        Typesetting
+                      </option>
+                    </optgroup>
+                    <optgroup
+                      label="Print"
+                    >
+                      <option
+                        value="screen-printing"
+                      >
+                        Screen printing
+                      </option>
+                      <option
+                        value="letterpress"
+                      >
+                        Letterpress
+                      </option>
+                      <option
+                        value="linocut"
+                      >
+                        Linocut
+                      </option>
+                    </optgroup>
+                    <optgroup
+                      label="Image making"
+                    >
+                      <option
+                        value="photo"
+                      >
+                        Photography
+                      </option>
+                      <option
+                        value="drawing"
+                      >
+                        Drawing
+                      </option>
+                      <option
+                        value="watercolor"
+                      >
+                        Watercolor
+                      </option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-tools"
+                  id="gradient-tools--label"
+                >
+                  Tools
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    class="form-item__select js-form-input__combobox"
+                    data-form-input-added-label="Added @value."
+                    data-form-input-remove-label="Remove @value"
+                    data-form-input-removed-label="Removed @value."
+                    data-form-input-suggestions-label="Suggestions for @label"
+                    id="gradient-tools"
+                    multiple=""
+                    name="tools"
+                  >
+                    <option
+                      selected="selected"
+                      value="paper"
+                    >
+                      Paper
+                    </option>
+                    <option
+                      selected="selected"
+                      value="thread"
+                    >
+                      Linen thread
+                    </option>
+                    <option
+                      value="ink"
+                    >
+                      Ink
+                    </option>
+                    <option
+                      value="brush"
+                    >
+                      Brush
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-select js-form-item js-form-type-select"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-contact-person"
+                  id="gradient-contact-person--label"
+                >
+                  Workshop contact
+                </label>
+                <div
+                  class="form-item__dropdown"
+                >
+                  <select
+                    aria-describedby="gradient-contact-person--description"
+                    class="form-item__select js-form-input__combobox"
+                    data-form-input-added-label="Added @value."
+                    data-form-input-remove-label="Remove @value"
+                    data-form-input-removed-label="Removed @value."
+                    data-form-input-suggestions-label="Suggestions for @label"
+                    id="gradient-contact-person"
+                    name="contact-person"
+                  >
+                    <option
+                      data-option-description="Collections archivist"
+                      data-option-image="./assets/images/example/watch-Image.png"
+                      data-option-label="Avery Morgan"
+                      value="avery-morgan"
+                    >
+                      Avery Morgan — Collections archivist
+                    </option>
+                    <option
+                      data-option-description="Community programs coordinator"
+                      data-option-image="./assets/images/example/watch-Image-1.png"
+                      data-option-label="Jordan Lee"
+                      selected="selected"
+                      value="jordan-lee"
+                    >
+                      Jordan Lee — Community programs coordinator
+                    </option>
+                    <option
+                      data-option-description="Book arts instructor"
+                      data-option-image="./assets/images/example/watch-Image-2.png"
+                      data-option-label="Sam Rivera"
+                      value="sam-rivera"
+                    >
+                      Sam Rivera — Book arts instructor
+                    </option>
+                  </select>
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="gradient-contact-person--description"
+                >
+                   Search by name or role. 
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                More inputs
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-range js-form-item js-form-type-range"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-experience"
+                >
+                  Experience
+                </label>
+                <input
+                  class="form-item__textfield js-forms__range"
+                  id="gradient-experience"
+                  max="10"
+                  min="0"
+                  name="experience"
+                  step="1"
+                  type="range"
+                  value="5"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-color js-form-item js-form-type-color"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-badge-color"
+                >
+                  Badge color
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="gradient-badge-color"
+                  name="badge-color"
+                  type="color"
+                  value="#267fa2"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-file js-form-item js-form-type-file"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-images"
+                >
+                  Upload images
+                </label>
+                <input
+                  accept="image/*"
+                  class="form-item__textfield js-forms__file"
+                  id="gradient-images"
+                  multiple=""
+                  name="images"
+                  type="file"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Long text
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-textarea js-form-item js-form-type-textarea"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-access-needs"
+                >
+                  Access needs
+                </label>
+                <div>
+                  <textarea
+                    aria-describedby="gradient-access-needs--description"
+                    class="form-item__textarea form-item__textfield"
+                    id="gradient-access-needs"
+                    name="access-needs"
+                    rows="4"
+                  />
+                </div>
+                <div
+                  class="description form-item__description"
+                  id="gradient-access-needs--description"
+                >
+                   Tell us how we can make the workshop accessible to you. 
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Field states
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label form-required js-form-required"
+                  for="gradient-contact"
+                >
+                  Contact person 
+                  <span
+                    class="forms__required"
+                  >
+                    (required)
+                  </span>
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="gradient-contact"
+                  name="contact"
+                  required=""
+                  type="text"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-registration-status"
+                >
+                  Registration status
+                </label>
+                <input
+                  class="form-item__textfield"
+                  disabled=""
+                  id="gradient-registration-status"
+                  name="registration-status"
+                  type="text"
+                  value="Pending"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-reference"
+                >
+                  Reference number
+                </label>
+                <input
+                  class="form-item__textfield"
+                  id="gradient-reference"
+                  name="reference"
+                  readonly=""
+                  type="text"
+                  value="WS-204"
+                />
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-organization"
+                >
+                  Organization
+                </label>
+                <input
+                  autocomplete="organization"
+                  class="form-item__textfield"
+                  id="gradient-organization"
+                  name="organization"
+                  placeholder="For example, a local library"
+                  type="text"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <fieldset
+            class="form-fieldset form-item form-wrapper js-form-item js-form-wrapper"
+          >
+            <legend>
+              <span>
+                Validation messages
+              </span>
+            </legend>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-item--error form-type-text js-form-item js-form-type-text"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-registration-code"
+                >
+                  Registration code
+                </label>
+                <input
+                  aria-describedby="gradient-registration-code--error"
+                  aria-invalid="true"
+                  class="form-item__textfield"
+                  id="gradient-registration-code"
+                  name="registration-code"
+                  type="text"
+                  value="204"
+                />
+                <div
+                  class="form-item--error-message"
+                  id="gradient-registration-code--error"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                    />
+                  </svg>
+                  <div>
+                    Enter the four-digit code from your invitation.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-input"
+            >
+              <div
+                class="form-item form-item--error form-type-email js-form-item js-form-type-email"
+              >
+                <label
+                  class="form-item__label"
+                  for="gradient-confirmation-email"
+                >
+                  Confirmation email
+                </label>
+                <div
+                  class="form-input__control"
+                >
+                  <input
+                    aria-describedby="gradient-confirmation-email--error"
+                    aria-invalid="true"
+                    class="form-item__textfield"
+                    id="gradient-confirmation-email"
+                    name="confirmation-email"
+                    type="email"
+                    value="guest@example"
+                  />
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="form-item--error-message"
+                  id="gradient-confirmation-email--error"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                    />
+                  </svg>
+                  <div>
+                    Use an email address with a full domain, such as guest@example.org.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="form-item js-form-item"
+            >
+              <label
+                class="form-item__label"
+                for="gradient-reference-format"
+              >
+                Workshop reference
+              </label>
+              <input
+                aria-describedby="gradient-reference-format--warning"
+                class="form-item__textfield"
+                id="gradient-reference-format"
+                name="gradient-reference-format"
+                type="text"
+                value="ws 204"
+              />
+              <div
+                class="description form-item--warning-message form-item__description"
+                id="gradient-reference-format--warning"
               >
                  Format warning. The preferred format is WS-204. 
               </div>

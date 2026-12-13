@@ -10,6 +10,7 @@ import pa11y from 'pa11y';
 import { launch } from 'puppeteer';
 import projectConfig from '../config/emulsify-core/a11y.config.js';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
+import { reviewFormControlContrast } from './a11y-form-control-contrast.mjs';
 import { measureRenderedContrast } from './a11y-rendered-contrast.mjs';
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
 import {
@@ -67,8 +68,17 @@ const gradientStories = [
 ];
 const gradientSurface = '#section-sky[data-component-gradient="true"]';
 const linkGroupStory = 'components-link-group--link-group';
+const kitchenSinkBackgroundsStory =
+  'components-forms-kitchen-sink-form--kitchen-sink-on-backgrounds';
+const kitchenSinkBackgrounds =
+  '#section-kitchen-sink-texture, #section-kitchen-sink-gradient';
+const kitchenSinkTexture = {
+  selector: '#section-kitchen-sink-texture > .container__inner',
+  target: 'legend > span',
+};
 const measuredDefaults = [
   ...gradientStories,
+  kitchenSinkBackgroundsStory,
   ...(skin === 'air' ? [linkGroupStory] : []),
 ];
 const airPaintSurfaces = [
@@ -78,6 +88,8 @@ const airPaintSurfaces = [
   '.cta:is([data-cta-variant="primary"], [data-cta-variant="secondary"])',
   '.process-list__marker',
   '.code__button--copy',
+  '.form-input__combobox-options[role="listbox"]',
+  '.js-form-input__picker:modal',
 ].join(', ');
 const compact = { width: 480, height: 800 };
 const dialog = {
@@ -144,6 +156,12 @@ const teaserStory = 'components-teaser--teaser';
 const teaserResourcesStory = 'examples-teaser-grid--resources';
 const teaserStyles = ['minimal', 'framed', 'card', 'postcard', 'spotlight'];
 const storyStates = {
+  [kitchenSinkBackgroundsStory]: themeNames.map((themeName) => ({
+    label: `${themeName} forms on a texture and a gradient`,
+    args: `theme:${themeName}`,
+    expected: `#section-kitchen-sink-texture[data-component-theme~="${themeName}"][data-component-theme~="light"]`,
+    variations: [null],
+  })),
   ...Object.fromEntries(
     gradientStories.map((id) => [
       id,
@@ -537,7 +555,8 @@ const storyStates = {
     },
     {
       label: 'autoplay paused with stacked controls and a current/total pager',
-      args: 'slider__controls:stacked;slider__pager:current-total;slider__autoplay:!true',
+      // Let the audit pause autoplay before the finite slider can reach its end.
+      args: `slider__controls:stacked;slider__pager:current-total;slider__autoplay:!true;slider__autoplay_delay:${timeout}`,
       reducedMotion: 'no-preference',
       trigger:
         '[data-slider-ready] .js-slider__toggle[data-slider-playing="true"]',
@@ -959,14 +978,25 @@ const scans = [
  * @param {import('puppeteer').Page} page - The audited story.
  * @param {object[]} issues - Findings from the normal Axe scan.
  * @param {boolean} gradientStory - Whether to check the dedicated gradient.
+ * @param {string} [extraScope] - Additional painted surfaces for this story.
  * @returns {Promise<object[]>} Unresolved contrast reviews and other findings.
  */
-async function reviewRenderedSurfaceContrast(page, issues, gradientStory) {
+async function reviewRenderedSurfaceContrast(
+  page,
+  issues,
+  gradientStory,
+  extraScope,
+) {
   const candidates = issues.filter(
     ({ code, runnerExtras }) =>
       code === 'color-contrast' && runnerExtras?.needsFurtherReview,
   );
-  const scope = skin === 'air' ? airPaintSurfaces : gradientSurface;
+  const scope = [
+    skin === 'air' ? airPaintSurfaces : gradientSurface,
+    extraScope,
+  ]
+    .filter(Boolean)
+    .join(', ');
   const selections = await page.evaluate(
     (selectors, surface) =>
       selectors.filter((selector) =>
@@ -1013,7 +1043,7 @@ async function reviewRenderedSurfaceContrast(page, issues, gradientStory) {
 async function reviewTextureContrast(
   page,
   issues,
-  { selector = textureSurface, backdrop, layers = ['::before'] } = {},
+  { selector = textureSurface, backdrop, layers = ['::before'], target } = {},
 ) {
   // Axe leaves masked backgrounds for manual review. Re-run its contrast rule
   // against solid bounds of the actual texture blend to resolve these findings.
@@ -1024,12 +1054,19 @@ async function reviewTextureContrast(
   if (!candidates.length) return issues;
 
   const verified = await page.evaluate(
-    async (selector, backdrop, layers, candidates) => {
+    async (selector, backdrop, layers, candidates, target) => {
       const scope = document.querySelector(selector);
       if (!scope) throw new Error('Container texture surface is missing.');
-      const { backgroundColor } = getComputedStyle(
+      const targets = candidates.filter((candidate) => {
+        const element = document.querySelector(candidate);
+        return scope.contains(element) && (!target || element.matches(target));
+      });
+      if (!targets.length) return [];
+
+      const { backgroundColor, backgroundImage } = getComputedStyle(
         backdrop ? scope.closest(backdrop) : scope,
       );
+      if (target && backgroundImage !== 'none') return [];
       const masks = layers.map((layer) => getComputedStyle(scope, layer));
       if (masks.some(({ maskImage }) => maskImage === 'none')) {
         throw new Error('Container texture mask is missing.');
@@ -1067,6 +1104,9 @@ async function reviewTextureContrast(
 
       const style = document.createElement('style');
       document.head.append(style);
+      const auditScopes = target
+        ? targets.map((candidate) => document.querySelector(candidate))
+        : [scope];
       try {
         for (const bound of [Math.min, Math.max]) {
           const surface = [0, 1, 2].map((i) =>
@@ -1079,14 +1119,24 @@ async function reviewTextureContrast(
                 `:is(${selector})${layer} { content: none !important; }`,
             ),
           ].join(' ');
-          const { violations, incomplete } = await window.axe.run(scope, {
-            runOnly: ['color-contrast'],
-          });
-          if (violations.length || incomplete.length) return [];
+          for (const auditScope of auditScopes) {
+            const { violations, incomplete, passes } = await window.axe.run(
+              auditScope,
+              { runOnly: ['color-contrast'] },
+            );
+            if (violations.length || incomplete.length) return [];
+            if (target) {
+              const audited = passes
+                .flatMap(({ nodes }) => nodes)
+                .some(
+                  ({ target: [selector] }) =>
+                    document.querySelector(selector) === auditScope,
+                );
+              if (!audited) return [];
+            }
+          }
         }
-        return candidates.filter((candidate) =>
-          scope.contains(document.querySelector(candidate)),
-        );
+        return targets;
       } finally {
         style.remove();
       }
@@ -1095,6 +1145,7 @@ async function reviewTextureContrast(
     backdrop,
     layers,
     candidates.map((issue) => issue.selector),
+    target,
   );
 
   // Preserve original violations and findings from all other rules.
@@ -1105,63 +1156,68 @@ async function reviewTextureContrast(
 }
 
 async function reviewNativeListboxContrast(page, issues) {
-  const review = issues.find(
+  const reviews = issues.filter(
     ({ code, selector, runnerExtras }) =>
       code === 'color-contrast' &&
-      selector === '#materials' &&
+      /^#(?:(?:texture|gradient)-)?materials$/u.test(selector) &&
       runnerExtras?.needsFurtherReview,
   );
-  if (!review) return issues;
-
-  const verified = await page.$eval(review.selector, async (listbox) => {
-    // Axe samples the listbox center and finds one of the listbox's own options
-    // above it. Check the actual foreground and background of each option.
-    const { incomplete } = await window.axe.run(listbox, {
-      runOnly: ['color-contrast'],
-    });
-    const overlap = incomplete.some(({ nodes }) =>
-      nodes.some(
-        ({ target, any }) =>
-          target[0] === '#materials' &&
-          any.some(({ data }) => data?.messageKey === 'bgOverlap'),
-      ),
-    );
-    const { Color, flattenColors, getContrast } = window.axe.commons.color;
-    const color = (value) => new Color().parseString(value);
-    const options = Array.from(listbox.options);
-    if (
-      !overlap ||
-      !listbox.multiple ||
-      !options.some(({ selected }) => selected) ||
-      !options.some(({ selected }) => !selected)
-    ) {
-      return false;
-    }
-
-    function optionsMeetContrast() {
-      const tray = getComputedStyle(listbox);
-      const background = color(tray.backgroundColor);
-      if (tray.backgroundImage !== 'none' || background.alpha !== 1)
-        return false;
-      return options.every((option) => {
-        const style = getComputedStyle(option);
-        const surface = flattenColors(color(style.backgroundColor), background);
-        const text = flattenColors(color(style.color), surface);
-        return getContrast(surface, text) >= 4.5;
+  const resolved = new Set();
+  for (const review of reviews) {
+    const verified = await page.$eval(review.selector, async (listbox) => {
+      // Axe samples the listbox center and finds one of the listbox's own options
+      // above it. Check the actual foreground and background of each option.
+      const { incomplete } = await window.axe.run(listbox, {
+        runOnly: ['color-contrast'],
       });
-    }
+      const overlap = incomplete
+        .flatMap(({ nodes }) => nodes)
+        .some(
+          ({ target, any }) =>
+            target[0] === `#${listbox.id}` &&
+            any.some(({ data }) => data?.messageKey === 'bgOverlap'),
+        );
+      const { Color, flattenColors, getContrast } = window.axe.commons.color;
+      const color = (value) => new Color().parseString(value);
+      const options = Array.from(listbox.options);
+      if (
+        !overlap ||
+        !listbox.multiple ||
+        !options.some(({ selected }) => selected) ||
+        !options.some(({ selected }) => !selected)
+      ) {
+        return false;
+      }
 
-    const blurred = optionsMeetContrast();
-    listbox.focus({ preventScroll: true });
-    try {
-      return (
-        blurred && listbox === document.activeElement && optionsMeetContrast()
-      );
-    } finally {
-      listbox.blur();
-    }
-  });
-  return verified ? issues.filter((issue) => issue !== review) : issues;
+      function optionsMeetContrast() {
+        const tray = getComputedStyle(listbox);
+        const background = color(tray.backgroundColor);
+        if (tray.backgroundImage !== 'none' || background.alpha !== 1)
+          return false;
+        return options.every((option) => {
+          const style = getComputedStyle(option);
+          const surface = flattenColors(
+            color(style.backgroundColor),
+            background,
+          );
+          const text = flattenColors(color(style.color), surface);
+          return getContrast(surface, text) >= 4.5;
+        });
+      }
+
+      const blurred = optionsMeetContrast();
+      listbox.focus({ preventScroll: true });
+      try {
+        return (
+          blurred && listbox === document.activeElement && optionsMeetContrast()
+        );
+      } finally {
+        listbox.blur();
+      }
+    });
+    if (verified) resolved.add(review);
+  }
+  return issues.filter((issue) => !resolved.has(issue));
 }
 
 async function reviewOffscreenSlideContrast(page, issues) {
@@ -1748,18 +1804,29 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   // Axe reports these landmark rules at lower severities than Core retains.
   let findings = issues;
   const gradientStory = gradientStories.includes(id);
-  if (skin !== 'none' && (skin === 'air' || gradientStory))
+  const backgroundsStory = id === kitchenSinkBackgroundsStory;
+  if (backgroundsStory) {
+    findings = await reviewFormControlContrast(
+      page,
+      findings,
+      kitchenSinkBackgrounds,
+    );
+  }
+  if (skin !== 'none' && (skin === 'air' || gradientStory || backgroundsStory))
     findings = await reviewRenderedSurfaceContrast(
       page,
       findings,
       gradientStory,
+      backgroundsStory ? kitchenSinkBackgrounds : undefined,
     );
   if (footerTextureStories.includes(id)) {
     findings = await reviewTextureContrast(page, findings, footerTexture);
+  } else if (backgroundsStory && (skin ?? 'classic') === 'classic') {
+    findings = await reviewTextureContrast(page, findings, kitchenSinkTexture);
   } else if (state?.texture && skin !== 'none' && skin !== 'air') {
     findings = await reviewTextureContrast(page, findings);
   }
-  if (id === kitchenSinkStory) {
+  if (id === kitchenSinkStory || backgroundsStory) {
     findings = await reviewNativeListboxContrast(page, findings);
   }
   if (id === 'components-slider--slider') {

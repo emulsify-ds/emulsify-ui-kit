@@ -1,6 +1,7 @@
 // Air skin for Forms.
 
 @use '../../../../base' as *;
+@use '../../lib/form-field' as field;
 
 @include skin {
   :where(.form-item input, .form-item__textfield, .form-date, .form-time):where(
@@ -10,9 +11,8 @@
     [type='month'],
     [type='week']
   ) {
-    @include form-control-skin;
+    @include field.control;
 
-    padding-block: space(2);
     font-variant-numeric: tabular-nums;
 
     // Keep empty native date and time segments legible on their themed surface.
@@ -29,7 +29,9 @@
     &::-webkit-calendar-picker-indicator {
       @include transition((background-color, outline-offset));
 
-      border-radius: var(--r-sm);
+      padding: 0.625rem;
+      border-radius: var(--r-md);
+      color: var(--clr-heading);
     }
 
     &[type='datetime-local'] {
@@ -43,11 +45,7 @@
     &:enabled:not([readonly]) {
       &::-webkit-calendar-picker-indicator:hover,
       &::-webkit-calendar-picker-indicator:focus-visible {
-        background-color: color-mix(
-          in srgb,
-          var(--clr-primary) 16%,
-          var(--clr-field)
-        );
+        background-color: color-mix(in srgb, var(--clr-body) 8%, transparent);
       }
 
       // Browser engines expose different sets of date and time segments.

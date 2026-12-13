@@ -1,6 +1,7 @@
 // Air skin for Forms.
 
 @use '../../../../base' as *;
+@use '../../lib/form-field' as field;
 
 @include skin {
   :where(
@@ -8,16 +9,23 @@
     .form-item--checkbox__item input[type='checkbox'],
     input.form-checkbox
   ):not(:where([switch], [role='switch'])) {
-    &::after {
-      @include transition((opacity, clip-path));
+    --local-forms-choice-mark: var(--clr-background);
 
-      background-color: var(--forms-choice-mark);
+    &::after {
+      @include transition(opacity);
+
+      background-color: var(--local-forms-choice-mark-ink);
+      clip-path: none;
+      mask: field.$check-mark center / contain no-repeat;
     }
 
-    &:not(:checked, :indeterminate)::after {
-      @include motion-safe {
-        clip-path: polygon(0 53%, 13% 39%, 37% 63%, 37% 63%, 49% 77%, 37% 90%);
-      }
+    &:indeterminate::after {
+      clip-path: inset(42% 10%);
+      mask: none;
+    }
+
+    &:is(:checked, :indeterminate) {
+      --local-forms-choice-fill: var(--clr-link);
     }
   }
 
@@ -26,19 +34,66 @@
     .form-item--checkbox__item input[type='checkbox'],
     input.form-checkbox
   ):is([switch], [role='switch']) {
+    --local-forms-choice-fill: color-mix(
+      in srgb,
+      var(--clr-body) 10%,
+      var(--clr-background)
+    );
+    --local-forms-choice-mark: var(--local-forms-choice-edge);
+
+    inline-size: 3.125rem;
+    border-radius: calc(var(--r-sm) * 4 / 3);
+
     &::before {
-      border-radius: space(24);
+      inline-size: 3.125rem;
+      block-size: 1.75rem;
+      border-radius: inherit;
     }
 
     &::after {
-      @include transition((background-color, color, inset-inline-start));
+      @include transition((background-color, color, inset-inline-start), 160ms);
 
-      border-radius: 50%;
-      font-size: font-size('tiny');
+      inset-inline-start: -0.6875rem;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      border-radius: var(--r-sm);
+      font-size: 0.875rem;
       font-weight: font-weight('primary-bold');
       line-height: 1;
-      color: var(--forms-choice-surface);
-      background-color: var(--forms-choice-mark);
+      color: var(--clr-background);
+      background-color: var(--local-forms-choice-mark-ink);
+    }
+
+    &:checked::before {
+      box-shadow: inset 0 1px 2px color-mix(in srgb, black 18%, transparent);
+    }
+
+    &:checked::after {
+      inset-inline-start: 0.6875rem;
+      color: var(--clr-link);
+    }
+
+    &:checked {
+      --local-forms-choice-fill: var(--clr-link);
+      --local-forms-choice-mark: var(--clr-background);
+    }
+
+    @media (forced-colors: active) {
+      --local-forms-choice-fill: Canvas;
+      --local-forms-choice-mark: ButtonText;
+
+      &::after {
+        color: Canvas;
+      }
+
+      &:checked {
+        --local-forms-choice-fill: Highlight;
+        --local-forms-choice-mark: HighlightText;
+      }
+
+      &:checked::after {
+        color: Highlight;
+      }
     }
   }
 }
