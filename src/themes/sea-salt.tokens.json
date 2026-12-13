@@ -94,6 +94,36 @@
       "$value": "rgb(0% 62.353% 89.412% / 0.2)",
       "$type": "color",
       "$description": "Sets the texture color in Sea Salt light."
+    },
+    "highlight": {
+      "$value": "{palette.support.600}",
+      "$type": "color",
+      "$description": "Paints decorative accents, glows, and gradient stops."
+    },
+    "highlight-text": {
+      "$value": "{palette.support.800}",
+      "$type": "color",
+      "$description": "Colors highlight text, including overlines and tags."
+    },
+    "signal": {
+      "$value": "{palette.accent.600}",
+      "$type": "color",
+      "$description": "Colors decorative signals such as badge dots and date icons."
+    },
+    "signal-text": {
+      "$value": "{palette.accent.900}",
+      "$type": "color",
+      "$description": "Colors the text of signals such as New tags."
+    },
+    "deep": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Paints the deep surface behind gradients and Postcard panels."
+    },
+    "deep-highlight": {
+      "$value": "{palette.support.900}",
+      "$type": "color",
+      "$description": "Paints the deep highlight in the middle of gradients."
     }
   },
   "dark": {
@@ -191,6 +221,36 @@
       "$value": "rgb(40% 77.255% 93.725% / 0.12)",
       "$type": "color",
       "$description": "Sets the texture color in Sea Salt dark."
+    },
+    "highlight": {
+      "$value": "{palette.support.400}",
+      "$type": "color",
+      "$description": "Paints decorative accents, glows, and gradient stops."
+    },
+    "highlight-text": {
+      "$value": "{palette.support.200}",
+      "$type": "color",
+      "$description": "Colors highlight text, including overlines and tags."
+    },
+    "signal": {
+      "$value": "{palette.accent.600}",
+      "$type": "color",
+      "$description": "Colors decorative signals such as badge dots and date icons."
+    },
+    "signal-text": {
+      "$value": "{palette.accent.100}",
+      "$type": "color",
+      "$description": "Colors the text of signals such as New tags."
+    },
+    "deep": {
+      "$value": "{palette.brand.900}",
+      "$type": "color",
+      "$description": "Paints the deep surface behind gradients and Postcard panels."
+    },
+    "deep-highlight": {
+      "$value": "{palette.support.900}",
+      "$type": "color",
+      "$description": "Paints the deep highlight in the middle of gradients."
     }
   }
 }

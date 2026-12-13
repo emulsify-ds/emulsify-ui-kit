@@ -134,6 +134,58 @@
         "$description": "Sets the 1000 step of the accent orange ramp."
       }
     },
+    "support": {
+      "100": {
+        "$value": "#f7e9f5",
+        "$type": "color",
+        "$description": "Sets the 100 step of the violet support ramp."
+      },
+      "200": {
+        "$value": "#efd3ec",
+        "$type": "color",
+        "$description": "Sets the 200 step of the violet support ramp."
+      },
+      "300": {
+        "$value": "#dfa8d8",
+        "$type": "color",
+        "$description": "Sets the 300 step of the violet support ramp."
+      },
+      "400": {
+        "$value": "#ce7cc5",
+        "$type": "color",
+        "$description": "Sets the 400 step of the violet support ramp."
+      },
+      "500": {
+        "$value": "#be51b1",
+        "$type": "color",
+        "$description": "Sets the 500 step of the violet support ramp."
+      },
+      "600": {
+        "$value": "#ae259e",
+        "$type": "color",
+        "$description": "Sets the 600 step of the violet support ramp."
+      },
+      "700": {
+        "$value": "#8b1e7e",
+        "$type": "color",
+        "$description": "Sets the 700 step of the violet support ramp."
+      },
+      "800": {
+        "$value": "#68165f",
+        "$type": "color",
+        "$description": "Sets the 800 step of the violet support ramp."
+      },
+      "900": {
+        "$value": "#460f3f",
+        "$type": "color",
+        "$description": "Sets the 900 step of the violet support ramp."
+      },
+      "1000": {
+        "$value": "#230720",
+        "$type": "color",
+        "$description": "Sets the 1000 step of the violet support ramp."
+      }
+    },
     "neutral": {
       "75": {
         "$value": "#f0f1f2",

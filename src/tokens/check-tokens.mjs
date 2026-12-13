@@ -51,8 +51,10 @@ async function readAuditThemes() {
         '--out',
         directory,
       ]);
-      return JSON.parse(await readFile(join(directory, 'tokens.json'), 'utf8'))
-        .themes;
+      const { themes } = JSON.parse(
+        await readFile(join(directory, 'tokens.json'), 'utf8'),
+      );
+      return { themes };
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
@@ -61,7 +63,7 @@ async function readAuditThemes() {
   const tokens = JSON.parse(
     await readFile(new URL('tokens.json', tokensDir), 'utf8'),
   );
-  if (!args.theme) return tokens.themes;
+  if (!args.theme) return { themes: tokens.themes };
 
   const [foundation, theme, source] = await Promise.all([
     readFile(new URL('_custom-properties.scss', tokensDir), 'utf8'),
@@ -69,7 +71,7 @@ async function readAuditThemes() {
     readFile(args.theme, 'utf8'),
   ]);
   const overrides = parseThemeFile(source, tokens);
-  if (!Object.keys(tokens.themes).length) return {};
+  if (!Object.keys(tokens.themes).length) return { themes: {} };
   const resolved = resolveThemeFile(foundation + theme, tokens, overrides);
   const palette = (values) =>
     Object.fromEntries(
@@ -99,7 +101,7 @@ async function readAuditThemes() {
       }
     }
   }
-  return themes;
+  return { themes, bareDark: palette(resolved.bare.dark) };
 }
 
 function color(palette, role, theme, variation) {
@@ -115,7 +117,8 @@ function color(palette, role, theme, variation) {
   return value;
 }
 
-const themeEntries = Object.entries((await readAuditThemes()) ?? {});
+const { themes, bareDark } = await readAuditThemes();
+const themeEntries = Object.entries(themes);
 if (themeEntries.length === 0) {
   console.log(
     'No named themes are installed. Use the browser audit for the System theme.',
@@ -126,19 +129,33 @@ if (themeEntries.length === 0) {
 const failures = [];
 let total = 0;
 for (const [theme, values] of themeEntries) {
+  const dark =
+    theme === ':root' || theme === '[data-component-theme]'
+      ? bareDark
+      : values.dark;
   for (const variation of ['light', 'dark']) {
     const palette = values[variation];
     if (!palette) continue;
-    for (const [foreground, surface, minimum] of contrastPairs) {
+    for (const [
+      foreground,
+      surface,
+      minimum,
+      foregroundVariation,
+    ] of contrastPairs) {
       total += 1;
-      const ink = color(palette, foreground, theme, variation);
+      const ink = color(
+        foregroundVariation ? dark : palette,
+        foreground,
+        theme,
+        foregroundVariation ?? variation,
+      );
       const backdrop = color(palette, surface, theme, variation);
       const ratio = contrastRatio(ink, backdrop);
       if (ratio < minimum) {
         failures.push({
           theme,
           variation,
-          foreground: `${foreground} ${ink}`,
+          foreground: `${foregroundVariation ? `${foregroundVariation} ` : ''}${foreground} ${ink}`,
           background: `${surface} ${backdrop}`,
           contrast: `${ratio.toFixed(3)}:1`,
           required: `${minimum}:1`,

@@ -3,6 +3,7 @@
  */
 
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { copyFile, cp, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -104,6 +105,57 @@ test('a brand overlay can rename, add and remove themes and change their palette
   const colors = read(join(project, 'src/base/colors/colors.stories.js'));
   assert.match(colors, /export const Pumice = colorStory\('pumice'\);/);
   assert.doesNotMatch(colors, /export const (?:CastIron|SeaSalt)/);
+});
+
+test('building the 19-role fixture derives each new role from the merged theme', async (t) => {
+  const output = await mkdtemp(join(tmpdir(), 'emulsify-legacy-theme-'));
+  t.after(() => rm(output, { recursive: true, force: true }));
+  const fixture = join(
+    import.meta.dirname,
+    'fixtures/tokens/brand.tokens.json',
+  );
+  const original = readJson(fixture).themes;
+  const report = execFileSync(
+    process.execPath,
+    ['src/tokens/build-tokens.mjs', '--overlay', fixture, '--out', output],
+    { cwd: root, encoding: 'utf8' },
+  );
+  const { themes, themeRoleValues } = readJson(join(output, 'tokens.json'));
+  for (const [name, theme] of Object.entries(original)) {
+    for (const variation of ['light', 'dark']) {
+      assert.equal(Object.keys(theme[variation]).length, 19);
+      assert.match(
+        report,
+        new RegExp(
+          `Derived ${name} ${variation} roles: highlight, highlight-text, signal, signal-text, deep, deep-highlight\\.`,
+        ),
+      );
+      const palette = themes[name][variation];
+      const dark = themes[name].dark;
+      assert.deepEqual(
+        [
+          palette.highlight,
+          palette['highlight-text'],
+          palette.signal,
+          palette['signal-text'],
+          palette.deep,
+          palette['deep-highlight'],
+        ],
+        [
+          palette.link,
+          palette.link,
+          palette.primary,
+          palette.heading,
+          dark.background,
+          dark['layer-2'],
+        ],
+      );
+      assert.equal(
+        themeRoleValues[name][variation]['deep-highlight'],
+        themeRoleValues[name].dark['layer-2'],
+      );
+    }
+  }
 });
 
 test('the brand overlay reports unknown tokens, missing roles and an invalid default', async () => {

@@ -313,6 +313,8 @@ const storyStates = {
       label: 'item opened',
       trigger: '.js-accordion__toggle[aria-expanded="false"]',
       updated: expanded,
+      // Check the opened button after its hover color transition settles.
+      settled: `.js-accordion__toggle${expanded}:hover`,
     },
     {
       label: 'bulk expanded',
@@ -1179,8 +1181,9 @@ async function reviewFlatSurfaceTextContrast(page, issues, surfaceRule) {
 
         const foreground = getComputedStyle(element).color;
         const background = getComputedStyle(paper).backgroundColor;
-        const rgba = /^rgba?\(/u;
-        if (![foreground, background].every((value) => rgba.test(value)))
+        // The System theme's color-mix() values serialize as color(srgb …).
+        const srgb = /^(?:rgba?\(|color\(srgb )/u;
+        if (![foreground, background].every((value) => srgb.test(value)))
           continue;
         const ink = new Color().parseString(foreground);
         const fill = new Color().parseString(background);

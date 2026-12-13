@@ -182,7 +182,7 @@ export function sectionThemeCss(settings, tokens) {
 function roleTokenValue(value) {
   const palette = /^var\(--pal-([a-z0-9-]+)\)$/u.exec(value)?.[1];
   if (!palette) return value;
-  const path = palette.replace(/^(brand|accent|neutral)-(\d+)$/u, '$1.$2');
+  const path = palette.replace(/-(?=\d+$)/u, '.');
   return `{palette.${path}}`;
 }
 

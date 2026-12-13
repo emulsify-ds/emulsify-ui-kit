@@ -218,6 +218,31 @@ test('tokens:check rejects a CSS theme when a resolved foreground fails contrast
   }
 });
 
+test('tokens:check tests dark ink on deep surfaces even in a light variation', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'emulsify-deep-contrast-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const file = join(directory, 'bright-deep-surface.css');
+  await writeFile(
+    file,
+    header +
+      ':root { --pal-support-900: #fcfcfc; }\n' +
+      '[data-component-theme~="cast-iron"][data-component-theme~="light"] { --clr-deep: var(--pal-white); }\n',
+  );
+
+  const result = spawnSync(
+    process.execPath,
+    ['src/tokens/check-tokens.mjs', '--theme', file],
+    { encoding: 'utf8' },
+  );
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(
+    result.stdout,
+    /cast-iron[^\n]+light[^\n]+dark body #ffffff[^\n]+deep #ffffff/u,
+  );
+  assert.match(result.stdout, /dark heading[^\n]+deep-highlight #fcfcfc/u);
+  assert.match(result.stderr, /token contrast checks failed/u);
+});
+
 const settingsContext = {
   tokens: {
     ...tokens,
