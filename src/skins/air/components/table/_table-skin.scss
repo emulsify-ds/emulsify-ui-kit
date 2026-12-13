@@ -1,0 +1,10 @@
+// Air skin for Table.
+
+@use '../../../../base' as *;
+
+@include skin {
+  :where(table).table,
+  .text-field table {
+    @include table-styles($include-structure: false);
+  }
+}

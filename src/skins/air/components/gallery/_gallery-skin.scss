@@ -1,0 +1,10 @@
+// Air skin for Gallery.
+
+@use '../../../../base' as *;
+
+@include skin {
+  .gallery__heading,
+  .gallery__text {
+    margin-block: 0 space(16);
+  }
+}
