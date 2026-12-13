@@ -26,6 +26,13 @@
     &:disabled {
       cursor: not-allowed;
     }
+
+    &[data-cta-variant='primary'],
+    &[data-cta-variant='secondary'] {
+      @media (forced-colors: active) {
+        border: 1px solid CanvasText;
+      }
+    }
   }
 
   .cta__label {
