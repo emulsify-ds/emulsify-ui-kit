@@ -4,7 +4,7 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import figma from '../../../config/configma.json' with { type: 'json' };
-import { tokenRows } from '../../util/token-story.js';
+import { tokenRows, withSkinValues } from '../../util/token-story.js';
 import template from './typography.twig';
 import tokens from '../tokens/tokens.json' with { type: 'json' };
 
@@ -16,14 +16,17 @@ export default {
 
 export const Typography = {
   args: {
-    styles: tokens.typography,
+    styles: Object.keys(tokens.typography),
     sections: [
-      { title: 'Font families', rows: tokenRows(tokens.fontFamilies, 'ff') },
-      { title: 'Font sizes', rows: tokenRows(tokens.fontSizes, 'fs') },
-      { title: 'Font weights', rows: tokenRows(tokens.fontWeights, 'fw') },
-      { title: 'Line heights', rows: tokenRows(tokens.lineHeights, 'lh') },
-      { title: 'Letter spacing', rows: tokenRows(tokens.letterSpacings, 'ls') },
-    ],
+      ['Font families', tokens.fontFamilies, 'ff'],
+      ['Font sizes', tokens.fontSizes, 'fs'],
+      ['Font weights', tokens.fontWeights, 'fw'],
+      ['Line heights', tokens.lineHeights, 'lh'],
+      ['Letter spacing', tokens.letterSpacings, 'ls'],
+    ].map(([title, values, prefix]) => ({
+      title,
+      rows: withSkinValues(tokenRows(values, prefix), tokens),
+    })),
   },
   parameters: { design: { type: 'figma', url: figma.url + figma.typography } },
 };

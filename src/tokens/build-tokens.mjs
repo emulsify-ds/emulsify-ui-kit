@@ -13,6 +13,10 @@ import { writeThemeRules } from '../util/theme-file.js';
 import { readSkinTokens } from './read-skin-tokens.mjs';
 import { readTokenSource } from './read-token-source.mjs';
 import { writeThemeMetadata } from './theme-metadata.mjs';
+import {
+  additionalThemeRoles,
+  deriveThemeRoles,
+} from './theme-role-defaults.mjs';
 import { addTokenReaders, readPublicTokenHooks } from './token-readers.mjs';
 
 const project = new URL('../../', import.meta.url);
@@ -35,6 +39,8 @@ async function resolveTokens(tokens) {
   const dictionary = new StyleDictionary({ tokens, platforms: { css: {} } });
   return (await dictionary.getPlatformTokens('css')).allTokens;
 }
+
+deriveThemeRoles(tokens.themes, (message) => console.log(message));
 
 const allTokens = await resolveTokens({
   ...tokens,
@@ -172,6 +178,7 @@ const themeRoles = [
   'error',
   'on-error',
   'texture',
+  ...Object.keys(additionalThemeRoles),
 ];
 const roles = [...themeRoles].sort().join();
 for (const [theme, { light, dark }] of Object.entries(themes)) {
@@ -434,10 +441,13 @@ function colorReference(name, description, valueFor) {
 const opposite = (variation) => (variation === 'light' ? 'dark' : 'light');
 for (const role of themeRoles) {
   const label = role.replaceAll('-', ' ');
+  const description =
+    additionalThemeRoles[role]?.description ??
+    `Sets the ${label} color in the active theme variation.`;
   tokenReference.push(
     colorReference(
       role,
-      `Sets the ${label} color in the active theme variation.`,
+      description,
       (theme, variation) => themes[theme][variation][role],
     ),
     colorReference(

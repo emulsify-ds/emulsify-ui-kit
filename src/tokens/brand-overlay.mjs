@@ -2,6 +2,8 @@
  * @file Applies an installed project's DTCG overrides to the kit token source.
  */
 
+import { additionalThemeRoles } from './theme-role-defaults.mjs';
+
 const themeNamePattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const reservedThemeNames = ['light', 'dark', 'standard', 'inverse', 'default'];
 
@@ -51,6 +53,32 @@ function mergeTokens(source, patch, path, complete = false) {
     }
   }
   return result;
+}
+
+/** Accept new roles on old sources, and let new themes derive omitted roles. */
+function mergeThemeTokens(source, patch, path, complete) {
+  const base = { ...source };
+  for (const variation of ['light', 'dark']) {
+    if (!isGroup(base[variation])) continue;
+
+    const roles = { ...base[variation] };
+    const overrides = patch?.[variation];
+    for (const [role, { description }] of Object.entries(
+      additionalThemeRoles,
+    )) {
+      if (isGroup(overrides) && Object.hasOwn(overrides, role)) {
+        roles[role] ??= {
+          $type: 'color',
+          $value: '',
+          $description: description,
+        };
+      } else if (complete) {
+        delete roles[role];
+      }
+    }
+    base[variation] = roles;
+  }
+  return mergeTokens(base, patch, path, complete);
 }
 
 /**
@@ -106,7 +134,12 @@ export function mergeBrandOverlay(source, overlay) {
         `Create a starter theme with npm run theme:new before adding "${name}" in an overlay.`,
       );
     }
-    configured[name] = mergeTokens(base, overrides, `themes.${name}`, !exists);
+    configured[name] = mergeThemeTokens(
+      base,
+      overrides,
+      `themes.${name}`,
+      !exists,
+    );
   }
   const selected = themeNames.map((name) => {
     if (!Object.hasOwn(configured, name)) {

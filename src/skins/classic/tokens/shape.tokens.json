@@ -11,6 +11,10 @@
     "lg": {
       "$value": "1.25rem",
       "$type": "dimension"
+    },
+    "xl": {
+      "$value": "{radius.lg}",
+      "$type": "dimension"
     }
   },
   "border": {

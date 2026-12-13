@@ -16,11 +16,12 @@ import { resolvedSectionThemes } from './theme-builder-section-themes.js';
 import {
   buildThemeDeclarations,
   normalizeThemeSettings,
+  rampFamilies,
+  rampToken,
   themeBuilderDefaults,
   themeBuilderRamp,
 } from './theme-builder-state.js';
 
-const families = ['brand', 'accent', 'neutral'];
 const defaults = themeBuilderDefaults(tokens);
 const controllers = new WeakMap();
 
@@ -60,8 +61,9 @@ function tokenField(name, label) {
  */
 export function themeBuilderContext() {
   const palettes = [];
-  for (const family of families) {
+  for (const family of rampFamilies) {
     const steps = Object.keys(themeBuilderRamp(defaults, family));
+    if (steps.length === 0) continue;
     const fields = [];
     for (const step of steps) {
       fields.push(
@@ -78,12 +80,15 @@ export function themeBuilderContext() {
   }
   const status = [];
   for (const name of Object.keys(defaults)) {
-    if (/^--pal-(?:success|info|warning|error(?:-dark)?)$/u.test(name))
+    if (!rampToken.test(name))
       status.push(tokenField(name, title(name.slice(6))));
   }
   const pairs = [];
-  for (const [foreground, surface] of contrastPairs) {
-    pairs.push(`${title(foreground)} on ${title(surface)}`);
+  for (const [foreground, surface, , foregroundVariation] of contrastPairs) {
+    const qualifier = foregroundVariation
+      ? title(foregroundVariation) + ' '
+      : '';
+    pairs.push(qualifier + title(foreground) + ' on ' + title(surface));
   }
   return {
     ...themingSpecimenContext(),
@@ -123,22 +128,31 @@ function updateContrast(root) {
   const { defaultView } = root.ownerDocument;
   const groups = root.querySelectorAll('[data-theme-builder-probe-scheme]');
   const matrix = root.querySelectorAll('[data-theme-builder-result]');
-  let failures = 0;
-  for (const [column, probe] of [...groups].entries()) {
+  const palettes = new Map();
+  for (const probe of groups) {
     const colors = {};
     for (const sample of probe.querySelectorAll('[data-theme-builder-probe]')) {
       colors[sample.dataset.themeBuilderProbe] =
         defaultView.getComputedStyle(sample).color;
     }
+    palettes.set(probe.dataset.componentTheme, colors);
+  }
+
+  let failures = 0;
+  for (const [column, [scope, colors]] of [...palettes].entries()) {
+    const [theme] = scope.split(' ');
     for (const [
       row,
-      [foreground, surface, minimum],
+      [foreground, surface, minimum, foregroundVariation],
     ] of contrastPairs.entries()) {
       const cell = matrix[row * groups.length + column];
+      const ink = foregroundVariation
+        ? palettes.get(theme + ' ' + foregroundVariation)
+        : colors;
       let label = 'Unavailable';
       let passed = false;
       try {
-        const ratio = contrastRatio(colors[foreground], colors[surface]);
+        const ratio = contrastRatio(ink?.[foreground], colors[surface]);
         label = `${ratio.toFixed(2)}:1`;
         passed = ratio >= minimum;
       } catch {
@@ -273,7 +287,7 @@ export function initThemeBuilder(
       input.value = settings.seeds[input.dataset.seed] ?? '';
     for (const input of tokenInputs) {
       const token = input.dataset.token;
-      const inheritsRamp = /^--pal-(?:brand|accent|neutral)-\d+$/u.test(token);
+      const inheritsRamp = rampToken.test(token);
       input.value =
         settings.overrides[token] ?? (inheritsRamp ? '' : (base[token] ?? ''));
     }
@@ -335,7 +349,7 @@ export function initThemeBuilder(
     );
     for (const input of tokenInputs) {
       const token = input.dataset.token;
-      if (/^--pal-(?:brand|accent|neutral)-\d+$/u.test(token)) {
+      if (rampToken.test(token)) {
         input.placeholder = generated[token] ?? base[token];
       }
     }

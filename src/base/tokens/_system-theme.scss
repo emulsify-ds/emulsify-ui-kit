@@ -1,3 +1,11 @@
+// System color keywords resolve against the element's color scheme.
+@mixin deep-surfaces($surface, $ink) {
+  --clr-deep: #{$surface};
+  --clr-deep-highlight: color-mix(in srgb, #{$surface} 95%, #{$ink});
+  --clr-inverse-deep: var(--clr-deep);
+  --clr-inverse-deep-highlight: var(--clr-deep-highlight);
+}
+
 :root {
   --clr-scheme: light dark;
   --clr-inverse-scheme: light dark;
@@ -12,7 +20,7 @@
   --clr-primary: LinkText;
   --clr-secondary: color-mix(in srgb, CanvasText 82%, GrayText);
   --clr-link: LinkText;
-  --clr-link-hover: color-mix(in srgb, LinkText 65%, CanvasText);
+  --clr-link-hover: color-mix(in srgb, var(--clr-link) 65%, CanvasText);
   --clr-focus: CanvasText;
   --clr-success: color-mix(in srgb, CanvasText 55%, seagreen);
   --clr-info: color-mix(in srgb, CanvasText 55%, dodgerblue);
@@ -20,6 +28,10 @@
   --clr-error: color-mix(in srgb, CanvasText 75%, crimson);
   --clr-on-error: Canvas;
   --clr-texture: color-mix(in srgb, CanvasText 12%, transparent);
+  --clr-highlight: var(--clr-link);
+  --clr-highlight-text: var(--clr-link);
+  --clr-signal: Mark;
+  --clr-signal-text: CanvasText;
 
   // Keep native controls in the active scheme when inverting the role colors.
   --clr-inverse-body: Canvas;
@@ -41,14 +53,49 @@
   --clr-inverse-error: color-mix(in srgb, Canvas 75%, crimson);
   --clr-inverse-on-error: CanvasText;
   --clr-inverse-texture: color-mix(in srgb, Canvas 12%, transparent);
+  --clr-inverse-highlight: var(--clr-inverse-link);
+  --clr-inverse-highlight-text: var(--clr-inverse-link);
+  --clr-inverse-signal: Mark;
+  --clr-inverse-signal-text: Canvas;
+
+  @include deep-surfaces(CanvasText, Canvas);
 
   color-scheme: var(--clr-scheme);
+}
+
+@supports (color: light-dark(black, white)) {
+  :root {
+    // Some browsers keep LinkText blue even when Canvas switches to dark.
+    --clr-link: light-dark(
+      LinkText,
+      color-mix(in srgb, CanvasText 72%, LinkText)
+    );
+  }
+}
+
+@supports (color: AccentColor) {
+  :root {
+    --clr-highlight: color-mix(in srgb, CanvasText 65%, AccentColor);
+    --clr-inverse-highlight: color-mix(in srgb, Canvas 65%, AccentColor);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    @include deep-surfaces(Canvas, CanvasText);
+  }
 }
 
 @each $scheme in light, dark {
   [data-component-theme~='#{$scheme}'] {
     --clr-scheme: #{$scheme};
     --clr-inverse-scheme: #{$scheme};
+
+    @if $scheme == dark {
+      @include deep-surfaces(Canvas, CanvasText);
+    } @else {
+      @include deep-surfaces(CanvasText, Canvas);
+    }
 
     color-scheme: var(--clr-scheme);
   }

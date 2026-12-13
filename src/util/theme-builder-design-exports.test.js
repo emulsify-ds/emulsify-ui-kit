@@ -21,12 +21,13 @@ function sampleTheme() {
       overrides: {
         '--pal-brand-800': '#265d2d',
         '--pal-brand-850': '#265d2d',
+        '--pal-support-400': '#ce859c',
       },
       sectionThemes: [
         {
           name: 'cast-iron',
           source: 'cast-iron',
-          light: { link: '--pal-brand-850' },
+          light: { link: '--pal-brand-850', highlight: '--pal-support-400' },
         },
         { name: 'sea-salt', source: 'sea-salt' },
         { name: 'blue-plate', source: 'blue-plate' },
@@ -84,6 +85,16 @@ test('Figma exports only the palette and each colour role mode', () => {
       },
     },
   });
+  expect(palette['pal-support-400'].$value.hex).toBe('#ce859c');
+  expect(light['clr-highlight']).toMatchObject({
+    $value: palette['pal-support-400'].$value,
+    $extensions: {
+      'com.figma.aliasData': { targetVariableName: 'pal-support-400' },
+    },
+  });
+  expect(dark['clr-inverse-highlight'].$value).toEqual(
+    light['clr-highlight'].$value,
+  );
   expect(dark['clr-link'].$value).toEqual(palette['pal-brand-300'].$value);
   expect(light['clr-layer'].$value).toEqual(light['clr-layer-1'].$value);
   expect(light['clr-field'].$value).toEqual(light['clr-field-1'].$value);
@@ -136,6 +147,13 @@ test('Tokens Studio exports only palette and colour role sets in lookup order', 
     ...$themes.map(({ id }) => `roles/${id}`),
   ]);
   expect(sets.palette['pal-brand-800'].$value).toBe('#265d2d');
+  expect(sets.palette['pal-support-400'].$value).toBe('#ce859c');
+  expect(sets['roles/cast-iron-light']['clr-highlight'].$value).toBe(
+    '{pal-support-400}',
+  );
+  expect(sets['roles/cast-iron-dark']['clr-inverse-highlight'].$value).toBe(
+    '{pal-support-400}',
+  );
   expect(sets['roles/cast-iron-light']['clr-link'].$value).toBe(
     '{pal-brand-850}',
   );

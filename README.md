@@ -199,7 +199,7 @@ import StudioSettings from '../../../src/tokens/studio-settings.css?raw';
 import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
 import * as skins from 'virtual:emulsify-skins';
 
-export const { globalTypes, initialGlobals, decorators } =
+export const { globalTypes, initialGlobals, loaders, decorators } =
   createStorybookTheming({
     brands: { Studio },
     skins,

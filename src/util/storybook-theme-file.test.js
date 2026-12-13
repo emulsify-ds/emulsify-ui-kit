@@ -73,11 +73,24 @@ test('exports role edits in CSS and reserves theme roster changes for the overla
   const sectionThemes = [];
   for (const name of Object.keys(tokens.themes))
     sectionThemes.push({ name, source: name });
-  sectionThemes[0].light = { focus: '--pal-brand-950' };
-  const edited = { name: 'Woodland', sectionThemes };
+  sectionThemes[0].light = {
+    focus: '--pal-brand-950',
+    'highlight-text': '--pal-support-700',
+  };
+  const edited = {
+    name: 'Woodland',
+    seeds: { support: '#b0466e' },
+    overrides: { '--pal-support-700': '#773049' },
+    sectionThemes,
+  };
   const css = exportBuilderCss(edited, tokens, '2.0.0');
   expect(css).toContain('--clr-focus: var(--pal-brand-950);');
   expect(css).toContain('--clr-inverse-focus: var(--pal-brand-950);');
+  expect(css).toContain('--pal-support-700: #773049;');
+  expect(css).toContain('--clr-highlight-text: var(--pal-support-700);');
+  expect(css).toContain(
+    '--clr-inverse-highlight-text: var(--pal-support-700);',
+  );
   expect(importBuilderTheme(css, tokens).sectionThemes).toEqual(sectionThemes);
 
   sectionThemes[0].name = 'woodland';
@@ -87,6 +100,11 @@ test('exports role edits in CSS and reserves theme roster changes for the overla
   const overlay = exportBuilderOverlay(edited, tokens);
   expect(JSON.parse(overlay).themes.woodland.light.focus.$value).toBe(
     '{palette.brand.950}',
+  );
+  const definitions = JSON.parse(overlay);
+  expect(definitions.palette.support['700'].$value).toBe('#773049');
+  expect(definitions.themes.woodland.light['highlight-text'].$value).toBe(
+    '{palette.support.700}',
   );
   expect(importBuilderTheme(overlay, tokens).sectionThemes).toEqual(
     sectionThemes,

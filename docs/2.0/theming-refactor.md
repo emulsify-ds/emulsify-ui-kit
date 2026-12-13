@@ -50,7 +50,7 @@ Structure reads custom properties with neutral fallbacks where layout math depen
 
 | Tier | Contract |
 | --- | --- |
-| Palette | `--pal-brand-*`, `--pal-accent-*`, and `--pal-neutral-*` keep the existing steps, alongside `--pal-white`, `--pal-black`, and status colors. |
+| Palette | `--pal-brand-*`, `--pal-accent-*`, `--pal-neutral-*`, and `--pal-support-*` supply palette steps, alongside `--pal-white`, `--pal-black`, and status colors. |
 | Roles | Keep short-named role tokens and set them per theme. |
 | Hooks | Use `--<block>-<property>[-<state>]`. Skin hooks carry design values, and the skin reads them with a role fallback. Structure hooks carry layout values, such as widths, sizes, offsets, z-index and display, and structure reads them with a fallback that works without the skin. A component never declares its own hooks, so a hook set on any ancestor wins. The Styling API marks each hook's layer. |
 
@@ -118,6 +118,50 @@ Keep `emulsify-skin:` URLs in slots. Skin modules load Base and each other with 
 
 A project's **theme file** is plain, unlayered CSS that overrides palette steps and role mappings. A **skin settings file** is plain, unlayered CSS that sets skin tokens, density, and documented hooks on the root. Both formats work with every skin and theme. Use Theme Builder for color and Skin Settings to adjust the look. [Theme Builder](../styling.md#theme-builder) · [Skin Settings](../styling.md#skin-settings)
 
+### The Air skin
+
+Air starts from an independent copy of Classic. It uses the local Mona Sans variable font for body and headings and keeps Source Serif 4 for secondary type. Body copy uses weight 400 and line height 1.5. Bold is 650 and medium is 550.
+
+| Type styles | Leading | Tracking |
+| --- | --- | --- |
+| Colossus, uber, hero, display | 1.1 | −0.03em |
+| H1 and H2 | 1.1 | −0.02em |
+| H3 | 1.25 | −0.02em |
+| H4 and H5 | 1.25 | −0.01em |
+
+The radius scale is 6, 10, 20, and 24px at a 16px root. Use sm for marks, knobs, and tags, md for controls, lg for cards and media, and xl for panels, banners, and dialogs.
+
+The violet support ramp has ten steps, from `--pal-support-100` through `--pal-support-1000`. Use the `highlight` role for glows and accents, and `highlight-text` for highlight text. Use `signal` for decorative gold marks and `signal-text` for text. The `deep` and `deep-highlight` roles supply dark surfaces with dark-variation text roles. [Theme role mappings and derived defaults](../styling.md#air-color-roles)
+
+Use glass where a surface can reveal what's behind it.
+
+- **Always** on menus and dropdowns, the select picker and combobox list, dialogs, sticky bars, floating controls, and controls over media.
+- **Contextual** on card and panel surfaces, Banner and Hero panels, Container's contained style, Accordion groups, Audio Player, the Header bar, and buttons. Blur over textures, the gradient, and media. Keep the tint, rims, and shadow on solid backgrounds.
+- **Never** on body text, tables, code, form fields, status messages, or the logo.
+
+Use 10px blur for controls and 14px for panels and cards. Set saturation to 160%.
+
+| Surface | Light variation | Dark variation |
+| --- | --- | --- |
+| Regular | Background role at 66% | Background role at 88% |
+| Clear over the gradient | White at 16% with white text | Black at 32% with white text |
+| Media controls | Black at 32% with white text | Black at 32% with white text |
+| Primary | Link role at 90% with background-role text | Link role at 90% with background-role text |
+| Inverse | Deep at 86% with inverse text roles | Inverse background at 90% with inverse text roles |
+| Photo | Backdrop brightened 1.7×, then background role at 76% | Backdrop darkened to 0.5×, then background role at 80% |
+
+Draw the rims as inset shadows. Use a white top highlight at `0 1px 0` and 62% in light or 28% in dark. Primary uses 42%. Use a white bottom edge at `0 -1px 0` and 10%. Draw the white outline at `0 0 0 1px` and 22% in light or 14% in dark. Draw the white inner glow at `0 0 18px` and 8% in light or 5% in dark.
+
+Use an outer black shadow at `0 1px 2px` and 8% plus `0 10px 24px -12px` and 34% in light. In dark, use those same sizes with 30% and 60%. On hover, raise the regular tint by eight percentage points and take clear glass to white 24% in light or black 40% in dark. Primary tint reaches 100% on hover and focus. Draw hairlines in the body color at 16% in light and 18% in dark. Keep buttons and controls free of gloss gradients.
+
+With Reduce Transparency or without backdrop-filter support, use the tint at full strength without blur. Keep a visible boundary on every glass surface in forced colors. Print omits glass.
+
+Keep the logo flat in `currentColor` and center it vertically. Container adds `container__gradient` in step 96e and Banner adds `banner__gradient` in step 96h. Every kit skin draws the gradient, and sections that use it render in the dark variation.
+
+Measure text contrast against the backdrop that actually paints. Meet 4.5:1 for text and 3:1 for large text and boundaries in every theme, variation, and brand. Respect reduced motion on hover. Air buttons and navigation links are at least 44px tall. The 24px and 48px accessibility floors stay in structure.
+
+Classic remains the default until step 96j. Each step's default-skin comparison stays clean apart from its new stories and any explicitly approved token metadata. Structure only keeps matching the same baseline for rendered styles.
+
 ### Scripts and installation
 
 - Step 96a adds `theme:new` and `theme:remove`.
@@ -154,7 +198,7 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 96a · Themes · `2.0/96a-themes`
 - [x] 96b · Skin packages · `2.0/96b-skin-packages`
 - [x] 96c · Skin tokens · `2.0/96c-skin-tokens`
-- [ ] 96d · Air tokens · `2.0/96d-air-tokens`
+- [x] 96d · Air tokens · `2.0/96d-air-tokens`
 - [ ] 96e · Air glass · `2.0/96e-air-glass`
 - [ ] 96f · Air forms · `2.0/96f-air-forms`
 - [ ] 96g · Air teasers · `2.0/96g-air-teasers`

@@ -25,6 +25,7 @@ export const themeBuilderPresets = {
       brand: '#4f9b4f',
       accent: '#d7a42c',
       neutral: '#625b4e',
+      support: '#b0466e',
     },
     overrides: {
       // Preserve the hand-tuned sample palette at every step.
@@ -75,6 +76,18 @@ export const themeBuilderPresets = {
           900: '#181912',
           1000: '#0f100b',
         },
+        support: {
+          100: '#f7eaee',
+          200: '#f0d5dc',
+          300: '#dfadbc',
+          400: '#ce859c',
+          500: '#bc6180',
+          600: '#b0466e',
+          700: '#893454',
+          800: '#66263e',
+          900: '#451929',
+          1000: '#230b13',
+        },
       }),
     },
   },
@@ -84,6 +97,7 @@ export const themeBuilderPresets = {
       brand: '#8b60bb',
       accent: '#46ad9d',
       neutral: '#586479',
+      support: '#c8643a',
     },
     overrides: {
       // Preserve the hand-tuned sample palette at every step.
@@ -133,6 +147,18 @@ export const themeBuilderPresets = {
           800: '#1a2232',
           900: '#151b27',
           1000: '#0c1019',
+        },
+        support: {
+          100: '#f9ebe5',
+          200: '#f3d6cb',
+          300: '#e4af9a',
+          400: '#d68768',
+          500: '#c8643a',
+          600: '#b44300',
+          700: '#913400',
+          800: '#6d2601',
+          900: '#491903',
+          1000: '#250b03',
         },
       }),
     },

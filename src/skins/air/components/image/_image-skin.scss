@@ -1,0 +1,11 @@
+// Air skin for Image.
+
+@use '../../../../base' as *;
+
+@include skin {
+  .image__caption {
+    margin-block-start: space(12);
+    font-size: font-size('small');
+    color: var(--image-color-caption, var(--clr-body));
+  }
+}

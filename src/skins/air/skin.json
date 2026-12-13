@@ -1,0 +1,11 @@
+{
+  "name": "air",
+  "label": "Air",
+  "description": "Mona Sans, a violet support palette and glass surfaces.",
+  "assets": [
+    "assets/fonts/mona-sans",
+    "assets/fonts/source-serif-4",
+    "assets/textures"
+  ],
+  "hooks": []
+}

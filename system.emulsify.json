@@ -70,7 +70,7 @@
           "name": "skins",
           "path": "./src/skins",
           "destinationPath": "./src/skins",
-          "description": "The Classic skin package with its DTCG token values and the default skin setting."
+          "description": "The Classic and Air skin packages with their DTCG token values and the default skin setting."
         },
         {
           "name": "util",
@@ -82,7 +82,7 @@
           "name": "fonts",
           "path": "./assets/fonts",
           "destinationPath": "./assets/fonts",
-          "description": "Inter and Source Serif 4 font files and their license notices."
+          "description": "Inter, Mona Sans, and Source Serif 4 font files and their license notices."
         },
         {
           "name": "textures",
