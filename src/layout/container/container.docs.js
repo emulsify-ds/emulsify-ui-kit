@@ -38,6 +38,8 @@ Choose \`narrow\`, \`content\`, \`wide\`, or \`full\` for width and \`left\`, \`
 
 Use \`container__intro__position\` to place the introduction before or after the main content in reading order. It defaults to \`before\`.
 
+Set \`container__gradient: true\` to paint a brand gradient. Container keeps the selected theme, or uses the default, and switches this section to its dark variation. Add a texture to draw it over the gradient. See [the gradient examples](?path=/story/examples-container--gradient).
+
 Use \`container__texture\` to choose Waves, Blueprint, Dot Grid, or Contour, or leave the default of \`none\`. The \`contained\` style confines the texture to the inner panel. In Storybook, the Container story starts with Cast Iron light and paints the selected theme's background automatically. The Appearance controls reveal Background Texture when Show Background Texture is on. The Content controls edit the introduction.
 
 ## Accessibility

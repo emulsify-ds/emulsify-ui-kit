@@ -1,0 +1,16 @@
+// Paint the brand ground using the active theme's roles.
+@mixin brand-gradient {
+  background-image:
+    radial-gradient(
+      40% 80% at 88% 18%,
+      color-mix(in srgb, var(--clr-signal) 38%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      118deg,
+      var(--clr-deep) 0%,
+      var(--clr-deep-highlight) 58%,
+      color-mix(in srgb, var(--clr-highlight) 80%, var(--clr-deep-highlight))
+        100%
+    );
+}

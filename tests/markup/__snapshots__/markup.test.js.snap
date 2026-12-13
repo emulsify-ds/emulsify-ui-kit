@@ -36074,6 +36074,313 @@ exports[`Examples/Basic basic 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Examples/Container Gradient 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container container--with-bg js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-bg="true"
+          data-component-gradient="true"
+          data-component-layout="stacked"
+          data-component-spacing="two"
+          data-component-style="none"
+          data-component-theme="cast-iron dark"
+          data-component-width="content"
+          id="section-sky"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="container__intro"
+            >
+              <h2
+                class="container__heading"
+              >
+                Find your place under the stars
+              </h2>
+            </div>
+            <p>
+              Explore the night sky with guides from the planetarium. 
+              <a
+                href="#section-sky"
+              >
+                Read the visitor guide
+              </a>
+               before you arrive.
+            </p>
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="#section-sky"
+            >
+              <span
+                class="cta__label"
+              >
+                Get tickets
+              </span>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="#section-sky"
+            >
+              <span
+                class="cta__label"
+              >
+                Browse events
+              </span>
+            </a>
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="#section-sky"
+            >
+              <span
+                class="cta__label"
+              >
+                See opening hours
+              </span>
+            </a>
+            <a
+              class="cta cta--clean"
+              data-cta-variant="clean"
+              href="#section-sky"
+            >
+              <span
+                class="cta__label"
+              >
+                Visitor information
+              </span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Examples/Container GradientContained 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container container--with-bg js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-bg="true"
+          data-component-gradient="true"
+          data-component-layout="stacked"
+          data-component-spacing="two"
+          data-component-style="contained"
+          data-component-theme="cast-iron dark"
+          data-component-width="content"
+          id="section-sky"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="container__intro"
+            >
+              <h2
+                class="container__heading"
+              >
+                Find your place under the stars
+              </h2>
+            </div>
+            <p>
+              Explore the night sky with guides from the planetarium. 
+              <a
+                href="#section-sky"
+              >
+                Read the visitor guide
+              </a>
+               before you arrive.
+            </p>
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="#section-sky"
+            >
+              <span
+                class="cta__label"
+              >
+                Get tickets
+              </span>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="#section-sky"
+            >
+              <span
+                class="cta__label"
+              >
+                Browse events
+              </span>
+            </a>
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="#section-sky"
+            >
+              <span
+                class="cta__label"
+              >
+                See opening hours
+              </span>
+            </a>
+            <a
+              class="cta cta--clean"
+              data-cta-variant="clean"
+              href="#section-sky"
+            >
+              <span
+                class="cta__label"
+              >
+                Visitor information
+              </span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Examples/Container GradientWithTexture 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="none"
+      data-component-theme="cast-iron light"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container container--with-bg js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-bg="true"
+          data-component-gradient="true"
+          data-component-layout="stacked"
+          data-component-spacing="two"
+          data-component-style="none"
+          data-component-texture="waves"
+          data-component-theme="cast-iron dark"
+          data-component-width="content"
+          id="section-sky"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="container__intro"
+            >
+              <h2
+                class="container__heading"
+              >
+                Find your place under the stars
+              </h2>
+            </div>
+            <p>
+              Explore the night sky with guides from the planetarium. 
+              <a
+                href="#section-sky"
+              >
+                Read the visitor guide
+              </a>
+               before you arrive.
+            </p>
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="#section-sky"
+            >
+              <span
+                class="cta__label"
+              >
+                Get tickets
+              </span>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="#section-sky"
+            >
+              <span
+                class="cta__label"
+              >
+                Browse events
+              </span>
+            </a>
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="#section-sky"
+            >
+              <span
+                class="cta__label"
+              >
+                See opening hours
+              </span>
+            </a>
+            <a
+              class="cta cta--clean"
+              data-cta-variant="clean"
+              href="#section-sky"
+            >
+              <span
+                class="cta__label"
+              >
+                Visitor information
+              </span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Examples/Documentation Page DocumentationPage 1`] = `
 <DocumentFragment>
   <div
@@ -171800,6 +172107,190 @@ exports[`src/layout/container/container.yml container__width = null 1`] = `
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/container/container.yml renders the Container contained gradient 1`] = `
+<DocumentFragment>
+  <div
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-gradient="true"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="contained"
+    data-component-theme="pilot-light dark"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/container/container.yml renders the Container gradient 1`] = `
+<DocumentFragment>
+  <div
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-gradient="true"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-theme="cast-iron dark"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/container/container.yml renders the Container textured gradient 1`] = `
+<DocumentFragment>
+  <div
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-gradient="true"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-texture="waves"
+    data-component-theme="sea-salt dark"
     data-component-width="content"
   >
     <div

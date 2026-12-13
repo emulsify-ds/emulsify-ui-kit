@@ -72,6 +72,28 @@ test.each([true, 'true'])('paints the background for %j', (value) => {
 });
 
 test.each([
+  [{}, 'cast-iron dark'],
+  [{ container__theme__variation: 'light' }, 'cast-iron dark'],
+  [
+    { container__theme: 'sea-salt', container__theme__variation: 'light' },
+    'sea-salt dark',
+  ],
+])('uses dark theme roles for a gradient with %j', (props, theme) => {
+  const container = renderContainer({ ...props, container__gradient: true });
+
+  expect(container.dataset.componentTheme).toBe(theme);
+  expect(container.dataset.componentGradient).toBe('true');
+  expect(container.dataset.componentBg).toBe('true');
+});
+
+test.each([false, null])('leaves the gradient off for %j', (gradient) => {
+  const container = renderContainer({ container__gradient: gradient });
+
+  expect(container.dataset.componentGradient).toBeUndefined();
+  expect(container.dataset.componentTheme).toBeUndefined();
+});
+
+test.each([
   ['default', 'cast-iron light'],
   ['inverse', 'cast-iron dark'],
   ['standard', 'cast-iron light'],
@@ -92,6 +114,7 @@ test('keeps an explicitly requested variation without an installed theme', () =>
     [{ container__theme: 'inverse' }, 'dark'],
     [{ container__theme: 'default' }, 'light'],
     [{ container__theme__variation: 'dark' }, 'dark'],
+    [{ container__gradient: true }, 'dark'],
     [{}, undefined],
   ]) {
     document.body.innerHTML = unthemed.render(props);

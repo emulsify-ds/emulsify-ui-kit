@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @file Renders shared component cases through Drupal's SDC render element.
+ * @file Renders shared SDC and layout cases through Drupal.
  */
 
 use Drupal\Core\Render\Component\Exception\InvalidComponentException;
@@ -25,7 +25,8 @@ $components = [];
 foreach (\Drupal::service('plugin.manager.sdc')->getAllComponents() as $component) {
   $components[$component->getPluginId()] = $component;
 }
-$names = array_unique(array_column($cases, 'component'));
+$componentCases = array_filter($cases, static fn (array $case): bool => !isset($case['template']));
+$names = array_unique(array_column($componentCases, 'component'));
 foreach ($names as $name) {
   $component = $components["$theme:$name"] ?? NULL;
   if (!$component?->metadata->mandatorySchemas) {
@@ -76,7 +77,11 @@ try {
     $label = $case['label'];
     try {
       $props = render_markup_props($case, Markup::create(...));
-      $results[] = ['component' => $name, 'label' => $label, 'html' => $render($name, $props)];
+      // Layouts use the registered Twig namespace rather than an SDC ID.
+      $html = isset($case['template'])
+        ? \Drupal::service('twig')->render($case['template'], $props)
+        : $render($name, $props);
+      $results[] = ['component' => $name, 'label' => $label, 'html' => $html];
     }
     catch (Throwable $failure) {
       $messages = [];
@@ -87,7 +92,7 @@ try {
     }
   }
 
-  printf("Rendered %d/%d cases through the component render element.\n", count($results), count($cases));
+  printf("Rendered %d/%d component and layout cases through Drupal.\n", count($results), count($cases));
   foreach ($errors as $message => $failedCases) {
     fprintf(STDERR, "FAIL (%d cases) %s\n%s\n", count($failedCases), implode(', ', array_slice($failedCases, 0, 4)), $message);
   }
