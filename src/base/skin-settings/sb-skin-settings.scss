@@ -1,0 +1,27 @@
+@use '../spacing/space' as *;
+
+.sb-skin-settings {
+  [data-skin-settings-token-fields] fieldset {
+    min-inline-size: 0;
+    margin-block: space(8);
+    padding: space(8);
+    border: 1px solid color-mix(in srgb, CanvasText 35%, Canvas);
+  }
+
+  [data-skin-settings-token-fields] legend {
+    padding-inline: space(4);
+    font-weight: 650;
+  }
+
+  [data-skin-settings-density-fields] {
+    margin-block: space(8);
+  }
+
+  [data-skin-settings-token-fields] p,
+  .sb-theme-builder__field > span:last-child {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+}

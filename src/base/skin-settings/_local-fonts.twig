@@ -1,0 +1,53 @@
+{#
+ # Storybook font helper. File bytes stay in the browser’s local specimen.
+ #}
+{% set skin_settings_fonts__base_class = 'sb-theme-builder' %}
+{% set skin_settings_fonts__group_attributes = { class: bem('group', [], skin_settings_fonts__base_class) } %}
+<details {{ add_attributes(skin_settings_fonts__group_attributes) }} data-skin-settings-fonts>
+  <summary>Local Font Preview</summary>
+  <p id="skin-settings-font-help">Select WOFF2, WOFF, TTF, or OTF fonts on this device. The specimen uses your selected files until you clear the preview or leave the story. Add the font stacks to your draft to keep their family names for export.</p>
+  {% set skin_settings_fonts__helper_attributes = { class: bem('font-helper', [], skin_settings_fonts__base_class) } %}
+  <div {{ add_attributes(skin_settings_fonts__helper_attributes) }} data-skin-settings-local-fonts>
+    {% set skin_settings_fonts__fields_attributes = { class: bem('fields', [], skin_settings_fonts__base_class) } %}
+    <div {{ add_attributes(skin_settings_fonts__fields_attributes) }}>
+      {% set skin_settings_fonts__field_attributes = { class: bem('field', [], skin_settings_fonts__base_class), for: 'skin-settings-body-font' } %}
+      <label {{ add_attributes(skin_settings_fonts__field_attributes) }}>
+        <span>Body Font File</span>
+        <input id="skin-settings-body-font" type="file" accept=".woff2,.woff,.ttf,.otf" data-font-token="--ff-body" aria-describedby="skin-settings-font-help">
+      </label>
+      {% set skin_settings_fonts__field_attributes = { class: bem('field', [], skin_settings_fonts__base_class), for: 'skin-settings-heading-font' } %}
+      <label {{ add_attributes(skin_settings_fonts__field_attributes) }}>
+        <span>Heading Font File</span>
+        <input id="skin-settings-heading-font" type="file" accept=".woff2,.woff,.ttf,.otf" data-font-token="--ff-heading" aria-describedby="skin-settings-font-help">
+      </label>
+    </div>
+    <div data-skin-settings-font-actions>
+      {% set skin_settings_fonts__actions_attributes = { class: bem('actions', [], skin_settings_fonts__base_class) } %}
+      <div {{ add_attributes(skin_settings_fonts__actions_attributes) }}>
+        <button type="button" data-font-action="clear">Clear Local Font Preview</button>
+      </div>
+      <div data-skin-settings-font-snippets hidden>
+        {% set skin_settings_fonts__field_attributes = { class: bem('field', [], skin_settings_fonts__base_class), for: 'skin-settings-font-css' } %}
+        <label {{ add_attributes(skin_settings_fonts__field_attributes) }}>
+          <span>Font Face and Stacks CSS</span>
+          <textarea id="skin-settings-font-css" rows="8" readonly data-skin-settings-font-css></textarea>
+        </label>
+        {% set skin_settings_fonts__field_attributes = { class: bem('field', [], skin_settings_fonts__base_class), for: 'skin-settings-font-preload' } %}
+        <label {{ add_attributes(skin_settings_fonts__field_attributes) }}>
+          <span>Font Preload HTML</span>
+          <textarea id="skin-settings-font-preload" rows="3" readonly data-skin-settings-font-preload></textarea>
+        </label>
+        {% set skin_settings_fonts__actions_attributes = { class: bem('actions', [], skin_settings_fonts__base_class) } %}
+        <div {{ add_attributes(skin_settings_fonts__actions_attributes) }}>
+          {% set skin_settings_fonts__copy_attributes = { class: bem('js-copy-trigger') } %}
+          <button type="button" {{ add_attributes(skin_settings_fonts__copy_attributes) }} data-copy-font-css>Copy Font CSS</button>
+          <button type="button" {{ add_attributes(skin_settings_fonts__copy_attributes) }} data-copy-font-preload>Copy Font Preload HTML</button>
+          <button type="button" data-font-action="use">Use These Font Stacks</button>
+        </div>
+        <p>Serve the fonts from your theme’s <code>assets/fonts/</code> directory. Use the same public URL in the CSS and preload. Preload only fonts needed on first paint.</p>
+      </div>
+    </div>
+    {% set skin_settings_fonts__status_attributes = { class: bem('input-status', [], skin_settings_fonts__base_class) } %}
+    <p role="status" {{ add_attributes(skin_settings_fonts__status_attributes) }} data-skin-settings-font-status></p>
+  </div>
+</details>
