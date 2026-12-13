@@ -14138,24 +14138,32 @@
           ]
         },
         "customProperties": {
-          "--teaser-accent-color": "var(--clr-link)",
+          "--teaser-accent-color": [
+            "var(--clr-highlight)",
+            "var(--clr-link)"
+          ],
           "--teaser-background": [
+            "#{glass.paint($surface)}",
             "transparent",
             "var(--clr-background)",
-            "var(--clr-layer)"
+            "var(--clr-layer)",
+            "var(--local-teaser-solid-paint, var(--clr-background))"
           ],
           "--teaser-border-color": [
+            "#{glass.hairline()}",
             "transparent",
             "var(--clr-border)",
             "var(--clr-heading)"
           ],
           "--teaser-box-shadow": [
             "0 1px 2px color-mix(in oklab, black 8%, transparent), 0 8px 24px color-mix(in oklab, black 12%, transparent)",
-            "0 2px 4px color-mix(in oklab, black 12%, transparent), 0 16px 36px color-mix(in oklab, black 22%, transparent)"
+            "0 2px 4px color-mix(in oklab, black 12%, transparent), 0 16px 36px color-mix(in oklab, black 22%, transparent)",
+            "var(--glass-shadow, var(--local-glass-shadow))"
           ],
           "--teaser-box-shadow-hover": [
             "0 2px 4px color-mix(in oklab, black 12%, transparent), 0 12px 32px color-mix(in oklab, black 22%, transparent)",
-            "0 4px 8px color-mix(in oklab, black 14%, transparent), 0 20px 40px color-mix(in oklab, black 28%, transparent)"
+            "0 4px 8px color-mix(in oklab, black 14%, transparent), 0 20px 40px color-mix(in oklab, black 28%, transparent)",
+            "var(--glass-shadow, var(--local-glass-shadow), 0 8px 20px -12px color-mix(in srgb, black 32%, transparent))"
           ],
           "--teaser-color": "var(--clr-body)",
           "--teaser-gap": [
@@ -14163,8 +14171,12 @@
             "#{space(24)}",
             "0"
           ],
-          "--teaser-glow": "var(--local-teaser-glow-image)",
+          "--teaser-glow": [
+            "none",
+            "var(--local-teaser-glow-image)"
+          ],
           "--teaser-padding": [
+            "#{space(12)} #{space(12)} #{space(20)}",
             "#{space(20)}",
             "#{space(24)}",
             "#{space(8)}"
@@ -14215,6 +14227,9 @@
           "--teaser-glow": [
             "air",
             "classic"
+          ],
+          "--teaser-padding": [
+            "air"
           ],
           "--teaser-radius": [
             "air",

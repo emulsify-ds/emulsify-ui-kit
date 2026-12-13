@@ -95,7 +95,9 @@ $surfaces: (
   $surface,
   $backdrop: contextual,
   $paint: null,
-  $solid-paint: null
+  $solid-paint: null,
+  $background-property: background-color,
+  $shadow: null
 ) {
   $settings: -surface($surface);
   $blur: var(--local-glass-panel-blur, 14px);
@@ -138,8 +140,8 @@ $surfaces: (
       color-mix(in srgb, white var(--local-glass-glow-strength), transparent),
     var(--local-glass-ambient-shadow);
 
-  background-color: var(--local-glass-solid-paint);
-  box-shadow: var(--glass-shadow, var(--local-glass-shadow));
+  #{$background-property}: var(--local-glass-solid-paint);
+  box-shadow: $shadow or var(--glass-shadow, var(--local-glass-shadow));
 
   @if $surface == inverse and not $solid-paint {
     @supports (color: light-dark(white, black)) {
@@ -153,7 +155,7 @@ $surfaces: (
     and (color: light-dark(white, black)) {
     --local-glass-paint: #{$tint};
 
-    background-color: var(--local-glass-paint);
+    #{$background-property}: var(--local-glass-paint);
     -webkit-backdrop-filter: $context $filter;
     backdrop-filter: $context $filter;
 
@@ -165,27 +167,27 @@ $surfaces: (
   }
 
   @media (prefers-reduced-transparency: reduce) {
-    background-color: var(--local-glass-solid-paint);
+    #{$background-property}: var(--local-glass-solid-paint);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
   @container style(--glass-blur: 0) and style(--glass-opacity: 100%) {
-    background-color: var(--local-glass-solid-paint);
+    #{$background-property}: var(--local-glass-solid-paint);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
   @media (forced-colors: active) {
     border: 1px solid CanvasText;
-    background-color: Canvas;
+    #{$background-property}: Canvas;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: none;
   }
 
   @media print {
-    background-color: transparent;
+    #{$background-property}: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: none;

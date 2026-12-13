@@ -287,10 +287,14 @@ test('the index describes Offcanvas and Teaser styling', () => {
     'var(--clr-background)',
     'var(--clr-layer)',
   ]);
-  assert.equal(
-    teaser.customProperties['--teaser-glow'],
+  assert.deepEqual(teaser.customProperties['--teaser-glow'], [
+    'none',
     'var(--local-teaser-glow-image)',
-  );
+  ]);
+  assert.deepEqual(teaser.customPropertySkins['--teaser-glow'], [
+    'air',
+    'classic',
+  ]);
   assert.ok(!('--teaser-media-ratio' in teaser.customProperties));
 });
 
