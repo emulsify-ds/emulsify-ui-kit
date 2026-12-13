@@ -7,5 +7,36 @@
     "assets/fonts/source-serif-4",
     "assets/textures"
   ],
-  "hooks": []
+  "hooks": [
+    {
+      "name": "--glass-blur",
+      "type": "dimension",
+      "default": ["10px on controls", "14px on panels"],
+      "description": "Set the backdrop blur radius. Use 0 with 100% tint opacity for a solid surface."
+    },
+    {
+      "name": "--glass-saturation",
+      "type": "dimension",
+      "default": "160%",
+      "description": "Set the saturation of colors behind the glass."
+    },
+    {
+      "name": "--glass-opacity",
+      "type": "dimension",
+      "default": ["66% in light", "88% in dark"],
+      "description": "Set the regular tint opacity as a percentage."
+    },
+    {
+      "name": "--glass-shadow",
+      "description": "Replace the combined inset rims, glow and outer shadow."
+    },
+    {
+      "name": "--glass-lens",
+      "description": "Set url(#emulsify-lens) to refract control edges in Chromium when the Air lens SVG is present."
+    },
+    {
+      "name": "--glass-lens-large",
+      "description": "Set url(#emulsify-lens-large) to refract panel edges in Chromium when the Air lens SVG is present."
+    }
+  ]
 }

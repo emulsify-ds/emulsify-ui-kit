@@ -21,6 +21,12 @@ import '../../../src/util/copy-usage.js';
 
 window.once = once;
 
+const airLensPath = '../../../src/skins/air/lens/emulsify-lens.svg';
+const lensFiles = import.meta.glob(
+  '../../../src/skins/*/lens/emulsify-lens.svg',
+  { eager: true, query: '?raw', import: 'default' },
+);
+
 /**
  * Adds the maturity notice before Storybook's default Autodocs page.
  *
@@ -56,6 +62,7 @@ function ComponentDocsPage() {
 const theming = createStorybookTheming({
   brands: { Basil, Plum },
   settings: { Serif, Rounded },
+  lens: lensFiles[airLensPath],
   skins,
 });
 export const { globalTypes, initialGlobals, loaders } = theming;
