@@ -1,0 +1,9 @@
+// Classic styles Detail List.
+
+@use '../../../../base' as *;
+
+@include skin {
+  .detail-list__suffix {
+    color: var(--detail-list-color-suffix, var(--clr-body));
+  }
+}

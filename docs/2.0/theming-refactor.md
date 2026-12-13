@@ -39,12 +39,12 @@ Structure reads custom properties with neutral fallbacks where layout math depen
 
 - Name the partials `_<name>-structure.scss` and `_<name>-skin.scss`. Use hyphens to avoid the Sass namespace collisions caused by dotted names.
 - Keep `<name>.scss` as the stable entry point. It contains only `@use` statements, with structure partials first and skin partials second. Treat the entry as fixed after the split.
-- Start every Emulsify skin partial with `// emulsify-skin:` on its first line.
+- Keep the design in a module in each kit skin and load it through the matching slot.
 - Use Base's structure, skin, and layer mixins.
 
 ## Removing the Emulsify design
 
-`npm run skin:remove [names…]` replaces the named Emulsify skin partials with empty partials so the entry files still compile. Only partials with the Emulsify header are eligible for replacement. Omit the names to remove every Emulsify skin, including Base's, along with the Emulsify fonts and textures. Storybook's **Structure only** control previews the same result.
+`npm run skin:use none` compiles all slots as empty stylesheets while keeping installed skins available. Storybook's **Structure only** control previews the same result. [Skin commands](../styling.md#skins)
 
 ## Tokens
 
@@ -96,7 +96,7 @@ src/skins/
 
 ### Resolving a skin
 
-Emulsify Core 4.7.0 resolves slots from step 96b. Each slot contains one Sass line, `@forward 'emulsify-skin:<path>/<name>-skin';`, where `<path>` is the slot's folder relative to `src`. Core looks for `src/skins/<skin>/<path>/_<name>-skin.scss` in the active skin and follows its `extends` chain when a module is missing. The slot is empty when the chain has no matching module or the active skin is `none`.
+Emulsify Core 5.0 resolves slots starting in step 96b. Each slot contains one Sass line, `@forward 'emulsify-skin:<path>/<name>-skin';`, where `<path>` is the slot's folder relative to `src`. Core looks for `src/skins/<skin>/<path>/_<name>-skin.scss` in the active skin and follows its `extends` chain when a module is missing. The slot is empty when the chain has no matching module or the active skin is `none`.
 
 Core takes the first available setting in this order.
 
@@ -152,7 +152,7 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 95 · Theme builder · `2.0/95-theme-builder`
 - [x] 96 · Theme builder extras · `2.0/96-theme-builder-extras`
 - [x] 96a · Themes · `2.0/96a-themes`
-- [ ] 96b · Skin packages · `2.0/96b-skin-packages`
+- [x] 96b · Skin packages · `2.0/96b-skin-packages`
 - [ ] 96c · Skin tokens · `2.0/96c-skin-tokens`
 - [ ] 96d · Air tokens · `2.0/96d-air-tokens`
 - [ ] 96e · Air glass · `2.0/96e-air-glass`
@@ -164,10 +164,11 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [ ] 97 · Skins and themes through the CLI · `2.0/97-cli-skins-themes`
 - [x] 98 · Core lint preset, folded into 96b
 - [ ] 99 · Docs · `2.0/99-docs`
+- [ ] 99a · Pin the published Emulsify Core 5.0 release
 - [ ] 100 · Release · `2.0/100-release`
 
 ### Companion work
 
-- Emulsify Core 4.7.0 supplies the skin importer, Storybook stylesheets, and the lint preset.
+- Emulsify Core 5.0 supplies the skin importer, Storybook stylesheets, and the lint preset.
 - Emulsify CLI 2.6.0 installs and manages skins and themes and tracks files in a lock file.
 - Document the new theming options in the Drupal and WordPress starters.

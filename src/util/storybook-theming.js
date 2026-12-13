@@ -72,18 +72,19 @@ function removeHiddenLayersFromSheet(sheet, visited) {
  */
 function removeHiddenLayers() {
   const visited = new Set();
-  for (const sheet of document.styleSheets)
-    removeHiddenLayersFromSheet(sheet, visited);
+  const skin = document.head.querySelector('style[data-emulsify-skin]');
+  for (const sheet of document.styleSheets) {
+    if (sheet !== skin?.sheet) removeHiddenLayersFromSheet(sheet, visited);
+  }
 }
 
 /**
  * Applies the selected layers and watches for styles that Vite adds or reloads.
  *
- * @param {string} skin - The current Storybook Skin global.
+ * @param {boolean} nextHideSkin - Whether to hide the built skin layers.
  * @param {string} brand - The current Storybook Brand global.
  */
-function setPreviewLayers(skin, brand) {
-  const nextHideSkin = skin === 'none';
+function setPreviewLayers(nextHideSkin, brand) {
   const nextHideThemes = brand === 'none';
   if (hideSkin === nextHideSkin && hideThemes === nextHideThemes) return;
 
@@ -138,10 +139,25 @@ function setPreviewBrand(brand, css) {
 /**
  * Creates preview annotations for the kit's skin and optional project brands.
  *
- * @param {{[name: string]: string}} [brands] - Display names mapped to theme CSS.
+ * @param {object} [options] - Storybook theme and skin settings.
+ * @param {{[name: string]: string}} [options.brands] - Display names mapped to theme CSS.
+ * @param {object} [options.skins] - Core's virtual skin module.
+ * @param {string} [options.skins.activeSkin] - Skin baked into the preview's stylesheets.
+ * @param {{name: string, label: string}[]} [options.skins.skins] - Installed skin names and labels.
+ * @param {function(string): Promise<string>} [options.skins.loadSkinStyles] - Loads an alternate skin stylesheet.
  * @returns {object} Storybook global types, initial globals, and decorators.
  */
-export function createStorybookTheming(brands = {}) {
+export function createStorybookTheming({
+  brands = {},
+  skins: { activeSkin = 'none', skins = [], loadSkinStyles } = {},
+} = {}) {
+  const skinItems = [];
+  const skinNames = new Set(['none']);
+  for (const { name, label } of skins) {
+    skinItems.push({ value: name, title: label });
+    skinNames.add(name);
+  }
+  skinItems.push({ value: 'none', title: 'Structure only' });
   const themes = new Map();
   const brandItems = [{ value: 'emulsify', title: 'Emulsify' }];
   for (const [title, css] of Object.entries(brands)) {
@@ -178,6 +194,43 @@ export function createStorybookTheming(brands = {}) {
   brandItems.push({ value: 'none', title: 'No theme' });
 
   let selectedBrand;
+  let selectedSkin;
+
+  /**
+   * Loads the requested alternate skin and marks it ready for browser checks.
+   *
+   * @param {string} skin - Selected skin name.
+   * @returns {Promise<void>} Resolves after the selection has been applied.
+   */
+  async function applySkin(skin) {
+    if (selectedSkin === skin) return;
+    selectedSkin = skin;
+
+    const head = document.head;
+    head.removeAttribute('data-emulsify-skin');
+    head.querySelector('style[data-emulsify-skin]')?.remove();
+    if (skin === activeSkin || skin === 'none') {
+      head.dataset.emulsifySkin = skin;
+      return;
+    }
+
+    const style = document.createElement('style');
+    style.dataset.emulsifySkin = skin;
+    head.append(style);
+    try {
+      const css = await loadSkinStyles(skin);
+      // Changing the selection removes its stylesheet, even while it loads.
+      if (!style.isConnected) return;
+      style.textContent = css;
+      head.dataset.emulsifySkin = skin;
+    } catch (error) {
+      if (!style.isConnected) return;
+      style.remove();
+      selectedSkin = undefined;
+      setPreviewLayers(activeSkin === 'none', selectedBrand);
+      console.error(`Could not load the Storybook skin "${skin}".`, error);
+    }
+  }
 
   /** Uses the tab's temporary preview or the Brand toolbar selection. */
   function applyBrand() {
@@ -212,14 +265,11 @@ export function createStorybookTheming(brands = {}) {
     globalTypes: {
       skin: {
         name: 'Skin',
-        description: 'Preview the Emulsify design or the component structure.',
+        description: 'Preview an installed skin or the component structure.',
         toolbar: {
           icon: 'paintbrush',
           dynamicTitle: true,
-          items: [
-            { value: 'emulsify', title: 'Emulsify' },
-            { value: 'none', title: 'Structure only' },
-          ],
+          items: skinItems,
         },
       },
       brand: {
@@ -233,7 +283,7 @@ export function createStorybookTheming(brands = {}) {
         },
       },
     },
-    initialGlobals: { skin: 'emulsify', brand: 'emulsify' },
+    initialGlobals: { skin: activeSkin, brand: 'emulsify' },
     decorators: [
       /**
        * Applies the selected theme before the story renders.
@@ -249,7 +299,12 @@ export function createStorybookTheming(brands = {}) {
         if (selectedBrand === undefined)
           window.addEventListener(customThemeChange, applyBrand);
         selectedBrand = brand ?? 'emulsify';
-        setPreviewLayers(skin, selectedBrand);
+        const previewSkin = skinNames.has(skin) ? skin : activeSkin;
+        setPreviewLayers(
+          previewSkin === 'none' || previewSkin !== activeSkin,
+          selectedBrand,
+        );
+        void applySkin(previewSkin);
         applyBrand();
         return Story();
       },

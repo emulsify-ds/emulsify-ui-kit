@@ -6,7 +6,10 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
-import { storybookGlobals, waitForPreviewBrand } from './storybook-globals.mjs';
+import {
+  storybookGlobals,
+  waitForPreviewGlobals,
+} from './storybook-globals.mjs';
 
 const corePackage = import.meta.resolve('@emulsify/core/package.json');
 const { startStorybookServer } = await import(
@@ -170,7 +173,7 @@ async function measure(browser, baseUrl, { id, viewport }) {
           ?.textContent,
     );
     if (storyError) throw new Error(`Storybook preview error: ${storyError}`);
-    await waitForPreviewBrand(page, values.brand);
+    await waitForPreviewGlobals(page, values);
     const measurements = await page.evaluate(() =>
       window.storybookLayoutResult(),
     );

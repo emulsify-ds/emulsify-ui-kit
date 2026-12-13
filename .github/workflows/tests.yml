@@ -303,48 +303,8 @@ jobs:
             throw new Error(`Starter package.json is missing declared packages: ${missing.join(', ')}`);
           }
           NODE
-      - name: Remove Emulsify skins and design assets
-        if: matrix.skin == 'none'
+      - name: Install starter dependencies and pinned Emulsify Core
         working-directory: ${{ matrix.directory }}
-        run: |
-          node --input-type=module <<'NODE'
-          import { execFileSync } from 'node:child_process';
-          import { existsSync, readFileSync, readdirSync } from 'node:fs';
-          import { join } from 'node:path';
-
-          const assets = ['assets/fonts', 'assets/textures'];
-          const header = Buffer.from('// emulsify-skin:');
-          const generated = new Set(['node_modules', '.git', '.out', 'dist', 'components']);
-          function themeFiles(directory = '.') {
-            return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-              if (directory === '.' && generated.has(entry.name)) return [];
-              const path = join(directory, entry.name);
-              if (entry.isDirectory()) return themeFiles(path);
-              return entry.isFile() ? [path] : [];
-            });
-          }
-          const skinFiles = () => themeFiles()
-            .filter((file) => readFileSync(file).subarray(0, header.length).equals(header));
-          const installed = skinFiles();
-          if (!installed.length || !assets.every((path) => existsSync(path))) {
-            throw new Error('Expected installed skin partials, fonts, and textures before removal.');
-          }
-          execFileSync(process.execPath, ['./scripts/emulsify-skin.mjs', 'remove'], { stdio: 'inherit' });
-          const remaining = [...skinFiles(), ...assets.filter((path) => existsSync(path))];
-          if (remaining.length) throw new Error('Emulsify design files remain: ' + remaining.join(', '));
-
-          for (const file of installed) {
-            if (!/^\/\/ Skin for [^\r\n]+\r?\n?$/.test(readFileSync(file, 'utf8'))) {
-              throw new Error('Expected an empty skin partial at ' + file);
-            }
-          }
-          console.log(`Verified ${installed.length} empty partials and removed fonts and textures`);
-          NODE
-      - name: Build installed starter
-        working-directory: ${{ matrix.directory }}
-        env:
-          STARTER_PLATFORM: ${{ matrix.platform }}
-          STARTER_SKIN: ${{ matrix.skin }}
         run: |
           if [ ! -d node_modules ]; then
             if [ -f package-lock.json ]; then
@@ -353,6 +313,33 @@ jobs:
               npm install
             fi
           fi
+          core_source="$(node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const lock = JSON.parse(readFileSync(join(process.env.GITHUB_WORKSPACE, 'package-lock.json'), 'utf8'));
+          const specifier = lock.packages['node_modules/@emulsify/core']?.resolved;
+          if (!/^git\+https:\/\/github\.com\/emulsify-ds\/emulsify-core\.git#[a-f0-9]{40}$/.test(specifier)) {
+            throw new Error('Expected an HTTPS Emulsify Core git commit in the kit lockfile');
+          }
+          console.log(specifier);
+          NODE
+          )"
+          npm install --no-save "@emulsify/core@$core_source"
+      - name: Select Structure only
+        if: matrix.skin == 'none'
+        working-directory: ${{ matrix.directory }}
+        run: |
+          test -f src/skins/classic/skin.json
+          test -d assets/fonts
+          test -d assets/textures
+          npm pkg set 'scripts.skin:use=node ./scripts/emulsify-skin.mjs use'
+          npm run skin:use none
+      - name: Build installed starter
+        working-directory: ${{ matrix.directory }}
+        env:
+          STARTER_PLATFORM: ${{ matrix.platform }}
+          STARTER_SKIN: ${{ matrix.skin }}
+        run: |
           if [ "$STARTER_SKIN" = none ]; then
             # The Drupal starter's Storybook build includes the asset build.
             npm run storybook-build
@@ -364,6 +351,30 @@ jobs:
             fi
             npm run storybook-build --if-present
           fi
+      - name: Verify Structure-only CSS
+        if: matrix.skin == 'none'
+        working-directory: ${{ matrix.directory }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { globSync, readFileSync } from 'node:fs';
+          import { createRequire } from 'node:module';
+          const require = createRequire(import.meta.resolve('@emulsify/core/package.json'));
+          const { parse } = require('postcss-scss');
+          const skinBlocks = [];
+          for (const directory of ['dist', '.out']) {
+            const files = globSync(`${directory}/**/*.css`);
+            if (!files.length) throw new Error('No compiled CSS found in ' + directory);
+            for (const file of files) {
+              parse(readFileSync(file, 'utf8'), { from: file }).walkAtRules(/^layer$/i, (rule) => {
+                if (rule.nodes && /(?:^|\.)skin(?:\.|$)/u.test(rule.params.trim())) {
+                  skinBlocks.push(`${file}:${rule.source.start.line}`);
+                }
+              });
+            }
+            console.log(`Scanned ${files.length} CSS files in ${directory}`);
+          }
+          if (skinBlocks.length) throw new Error('Unexpected skin layer blocks in ' + skinBlocks.join(', '));
+          NODE
       - name: Package built Drupal starter
         if: matrix.platform == 'drupal'
         run: |

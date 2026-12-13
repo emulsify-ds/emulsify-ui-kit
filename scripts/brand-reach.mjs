@@ -6,10 +6,13 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
-import { storybookGlobals, waitForPreviewBrand } from './storybook-globals.mjs';
+import {
+  storybookGlobals,
+  waitForPreviewGlobals,
+} from './storybook-globals.mjs';
 
 const usage =
-  'Usage: npm run test:brand-reach -- --brand <name> [--storybook-dir <dir>]';
+  'Usage: npm run test:brand-reach -- --brand <name> [--skin <name|none>] [--storybook-dir <dir>]';
 const groups = new Set(['Components', 'Layout', 'Examples']);
 const variations = ['light', 'dark'];
 const viewport = { width: 1280, height: 800 };
@@ -264,7 +267,7 @@ async function checkStory(
   browser,
   baseUrl,
   { story, variation },
-  brand,
+  settings,
   palette,
   allow,
 ) {
@@ -275,7 +278,7 @@ async function checkStory(
       id: story,
       viewMode: 'story',
       args: `themeVariation:${variation}`,
-      globals: storybookGlobals({ brand }),
+      globals: storybookGlobals(settings),
     });
     await page.setViewport(viewport);
     await page.emulateMediaFeatures([
@@ -295,7 +298,7 @@ async function checkStory(
           ?.textContent,
     );
     if (storyError) throw new Error(`Storybook preview error: ${storyError}`);
-    await waitForPreviewBrand(page, brand);
+    await waitForPreviewGlobals(page, settings);
     await page.waitForNetworkIdle({ idleTime: 250, timeout });
     await page.evaluate(() => document.fonts.ready);
     const matches = await page.evaluate(
@@ -356,6 +359,7 @@ async function run() {
   const { values } = parseArgs({
     options: {
       brand: { type: 'string' },
+      skin: { type: 'string' },
       'storybook-dir': { type: 'string', default: '.out' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -366,7 +370,7 @@ async function run() {
   }
   const { brand, 'storybook-dir': directory } = values;
   if (!brand || brand === 'emulsify') throw new Error(usage);
-  storybookGlobals({ brand });
+  storybookGlobals(values);
 
   const [index, tokens, allow] = await Promise.all(
     [
@@ -416,7 +420,7 @@ async function run() {
         browser,
         server.baseUrl,
         checks[0],
-        brand,
+        values,
         palette,
         allow,
       ),
@@ -430,7 +434,7 @@ async function run() {
           browser,
           server.baseUrl,
           checks[index],
-          brand,
+          values,
           palette,
           allow,
         );

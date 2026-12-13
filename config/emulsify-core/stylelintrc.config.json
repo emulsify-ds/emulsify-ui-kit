@@ -3,7 +3,6 @@
     "../../node_modules/@emulsify/core/config/.stylelintrc.json",
     "./stylelint-clean-order.config.mjs"
   ],
-  "plugins": ["./stylelint-structure-skin.mjs"],
   "rules": {
     "at-rule-empty-line-before": null,
     "no-duplicate-selectors": null,
@@ -31,18 +30,43 @@
       "files": ["../../src/**/*-structure.scss"],
       "reportDescriptionlessDisables": true,
       "rules": {
-        "emulsify/structure-skin": "structure"
+        "emulsify/structure-skin": [
+          "structure",
+          {
+            "palettePatterns": ["^--pal-"],
+            "structureColorProperties": ["^--clr-focus$"],
+            "importantExceptions": [
+              {
+                "file": "**/src/base/_base-structure.scss",
+                "property": "outline",
+                "selector": "^:focus-visible$"
+              },
+              {
+                "file": "**/src/base/_base-structure.scss",
+                "property": "position",
+                "selector": "^\\.(?:visually-hidden|sr-only)$",
+                "value": "absolute"
+              }
+            ]
+          }
+        ]
       }
     },
     {
-      "files": ["../../src/**/*-skin.scss"],
+      "files": ["../../src/**/*-skin.scss", "../../src/skins/**/*.scss"],
       "reportDescriptionlessDisables": true,
       "rules": {
-        "emulsify/structure-skin": "skin"
+        "emulsify/structure-skin": [
+          "skin",
+          { "palettePatterns": ["^--pal-"], "rolePatterns": ["^--clr-"] }
+        ]
       }
     },
     {
-      "files": ["../../src/components/**/*.scss"],
+      "files": [
+        "../../src/components/**/*.scss",
+        "../../src/skins/*/components/**/*.scss"
+      ],
       "rules": {
         "color-no-hex": true
       }

@@ -1152,6 +1152,17 @@ test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
 });
 
+test('component and layout skin modules use current tokens', () => {
+  const issues = [];
+  for (const file of globSync('src/skins/*/{components,layout}/**/*.scss', {
+    cwd: root,
+  })) {
+    const path = join(root, file);
+    checkScss(read(path), path, (issue) => issues.push(`${file}: ${issue}`));
+  }
+  assertNoIssues(issues);
+});
+
 function checkMediaProps(component, properties, leafKeys) {
   if (mediaLeaves.includes(component)) return [];
   const issues = [];

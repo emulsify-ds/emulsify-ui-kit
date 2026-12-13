@@ -133,7 +133,7 @@ The Base Sass API supplies `structure($scope: components)`, `skin($scope: compon
 
 Base loads the vendored Normalize reset in `emulsify.components.structure` so its type selectors keep their existing precedence alongside component rules. The root query container and global focus treatment live in `emulsify.base.structure`.
 
-Choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Emulsify** to restore them. The direct URL uses `?globals=skin:none`. The preview removes the Base skin and component colors, typography, and decorative rules. Run `npm run a11y -- --skin none` and `npm run test:layout -- --skin none` to check the same preview.
+Choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Classic** to restore the original design. The direct URL uses `?globals=skin:none`. Run `npm run a11y -- --skin none` and `npm run test:layout -- --skin none` to check the same preview.
 
 ### Platform defaults
 
@@ -146,17 +146,37 @@ Keep layout, state, behavior hooks, and accessibility floors in structure. This 
 
 Check text that overlaps an image or comes up to a scrollport's edge. Where structure needs a surface for legibility, use `Canvas` and `CanvasText` together with the active color scheme. Keep enough inset for font overhang. In the Slider audit, recheck fully offscreen contrast findings with the slide in view so axe can measure the actual foreground and background.
 
-The Sass entry loads `_<name>-structure.scss` before `_<name>-skin.scss` with `@use`. Each partial imports the Base API and wraps its emitted CSS in `@include structure { … }` or `@include skin { … }`. Use hyphens in partial names. Container pairs its main, introduction, and texture partials. Its layout entry loads all three structure partials before their skin partners. Keep the selectors and their order wherever they affect the cascade.
-
-Start each Emulsify skin partial with `// emulsify-skin: The Emulsify UI Kit design for <Name>. npm run skin:remove replaces this file with an empty one.` The command uses that header to identify the files it can replace. Run `npm run skin:remove -- --dry-run` to see the planned changes. [Installed-theme setup](../README.md#start-with-structure-only)
+The Sass entry loads `_<name>-structure.scss` before the `_<name>-skin.scss` slot with `@use`. The structure partial imports Base and wraps CSS in `@include structure { … }`. The active skin supplies a corresponding module that imports Base and wraps its CSS in `@include skin { … }`. Use hyphens in partial names. Container pairs its main, introduction, and texture partials. Its layout entry loads all three structure partials before their slots. Keep the selectors and their order wherever they affect the cascade. [Slot paths and skin packages](#skins)
 
 Name new hooks `--<block>-<property>[-<state>]` using the CSS property name. Read skin hooks with role fallbacks. Read structure hooks, such as widths, offsets, display, and size, with usable defaults that work without a skin. Gap, padding, and margin hooks belong in skin when their purpose is visual. Use them in structure when layout math depends on them, as with Teaser's overlapping media and content. Skin may set `gap`, `row-gap`, and `column-gap`.
 
 A component reads its own hooks with a fallback so values set on an ancestor can win. Use a private `--local-<block>-<name>` when a variant supplies the default or several selectors share it. Read it as `var(--<hook>, var(--local-<block>-<name>, <fallback>))`. Accordion uses this pattern for its rule color. Container declares `--content-width-*` once on `:root` in structure, so any ancestor can rescope the widths. A parent can set a child's hook in the appropriate layer, such as Announcement setting CTA's colors in skin or a component sizing its Icon in structure. Preserve existing hook spellings. The split contract records their exceptions.
 
-The contract checks paired partials, entry order, layer wrappers, skin headers, and hook names across all components and layouts. It also compiles the kit stylesheets and checks that their rules stay within the kit's layers, with `emulsify.platform` reserved for projects and `sb-` styles free to style Storybook directly. Stylelint checks design declarations in structure and layout declarations in skin. Position decorative pseudo-elements in skin when needed. Avoid palette tokens and keep `!important` for the documented Base accessibility rules. Give any lint disable a reason. Run `npm run components:index` so the Styling API identifies each hook's layer. Update the component's Theming section with the behavior that structure preserves.
+The contract checks slot paths, entry order, layer wrappers, kit skin completeness, and hook names across components and layouts. It compiles the kit with each skin and with none to check that rules stay within the kit's layers. Reserve `emulsify.platform` for projects. Storybook-only `sb-` styles can style Storybook directly. Core's Stylelint rule checks design declarations in structure and layout declarations in skin. Position decorative pseudo-elements in skin when needed. Avoid palette tokens and keep `!important` for the documented Base accessibility rules. Give any lint disable a reason. Run `npm run components:index` so the Styling API shows each hook's layer and which skin modules read it. Update the component's Theming section with the behavior that structure preserves.
 
-Capture parity against the untouched build before splitting. Compare again after rebuilding, including hover and focus-visible. When moving a rule changes which declaration wins, restore the original result. Verify the physical removal in a disposable copy. Run `npm run validate` and exercise `npm run a11y` and `npm run test:layout` in both skin modes. [Parity workflow](#check-computed-style-parity)
+Capture parity against the untouched build before splitting. Compare again after rebuilding, including hover and focus-visible. When moving a rule changes which declaration wins, restore the original result. Verify a structure-only build in a disposable copy. Run `npm run validate` and exercise `npm run a11y` and `npm run test:layout` in both skin modes. [Parity workflow](#check-computed-style-parity)
+
+## Skins
+
+Classic supplies the kit's original design, including Inter, Source Serif 4, and Container textures. Its `skin.json` lists the assets it owns. Each kit skin has a module for every slot. Project skins can supply only the modules they change and inherit the rest.
+
+Source slots stay beside their structure partials. For example, `src/components/cta/_cta-skin.scss` forwards `emulsify-skin:components/cta/cta-skin`. Core fills it with `src/skins/<skin>/components/cta/_cta-skin.scss`. Put `emulsify-skin:` URLs only in slots. Load shared Base and other Sass from modules using relative paths. With a partial skin, Core checks the active package first and follows its `extends` chain. An empty module ends that lookup without emitting CSS.
+
+Core checks `EMULSIFY_SKIN`, the project's `system.skin`, and the default from `src/skins/skins.json` in that order. With no setting, Core uses the only installed skin or `none` when several or none are installed.
+
+| Command | Use |
+| --- | --- |
+| `npm run skin:list` | Show installed skins, their parents, and how Core selects the active skin. |
+| `npm run skin:new -- studio --extends classic` | Make Studio inherit Classic. Use `--copy classic` for an independent copy and `--label Studio` to set its display name. |
+| `npm run skin:use studio` | Select Studio in project configuration and restart the dev build and Storybook. Use `none` for Structure only. |
+| `npm run skin:override -- cta --skin studio` | Copy the inherited CTA modules to Studio for editing. |
+| `npm run skin:clear -- cta --skin studio` | Write empty modules that leave CTA unstyled in Studio. |
+| `npm run skin:remove -- studio` | Delete an inactive package with no descendants and remove its unshared asset folders. |
+| `npm run skin:check` | Validate installed packages, parents, modules, and assets. |
+
+Without `--skin`, override and clear edit the active package. Use the name found in the component index. For example, `base` selects Navigation Base and `--base` selects the shared Base stylesheet. Use `--dry-run` with commands that write or remove files. [Installed-theme scripts](../README.md#start-with-structure-only)
+
+The Storybook **Skin** toolbar shows installed packages by label and offers **Structure only**. It defaults to the configured skin, and `?globals=skin:studio` opens a story with Studio. Browser checks accept the same skin names through `--skin`. Add the installed theme's toolbar using Core's `virtual:emulsify-skins` module. [Preview setup](../README.md#preview-a-brand-in-storybook)
 
 ## Token tiers
 
@@ -221,13 +241,14 @@ Run `npm run tokens:check -- --theme src/tokens/studio.css` to validate the file
 
 Basil and Plum provide matching color-only CSS files and DTCG overlays. The repository tests check contrast in each format and compare their resolved values. [Basil CSS](../src/storybook/brands/basil.css) · [Basil overlay](../tests/fixtures/brands/basil.tokens.json) · [Plum CSS](../src/storybook/brands/plum.css) · [Plum overlay](../tests/fixtures/brands/plum.tokens.json)
 
-In an installed theme's `config/emulsify-core/storybook/preview.js`, import the CSS as text and call `createStorybookTheming()` with a map from brand names to theme CSS. If the preview already exports globals or decorators, merge in the returned values and include its decorators alongside yours.
+In an installed theme's `config/emulsify-core/storybook/preview.js`, import the CSS as text and pass a map from brand names to theme CSS as `brands`. If the preview already exports globals or decorators, merge in the returned values and include its decorators alongside yours.
 
 ```js
 import Studio from '../../../src/tokens/studio.css?raw';
 import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
+import * as skins from 'virtual:emulsify-skins';
 
-const theming = createStorybookTheming({ Studio });
+const theming = createStorybookTheming({ brands: { Studio }, skins });
 export const { globalTypes, initialGlobals, decorators } = theming;
 ```
 
@@ -275,7 +296,7 @@ npm run storybook-build
 npm run test:parity -- --compare "$parity_dir/before.json.gz" --report "$parity_dir/report.json"
 ```
 
-The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. Use `--skin none` to request Structure only or `--brand <name>` to select a preview brand. Use the same skin and brand for both captures.
+The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. Use `--skin <name|none>` to request an installed skin or Structure only, or `--brand <name>` to select a preview brand. Use the same skin and brand for both captures.
 
 Treat any reported difference as a regression unless the step calls for it. Pass `--allow <file>` to accept specified changes. The file is a JSON array of entries with regular expressions for `story`, `element`, and `property`, and a short `reason`. All three patterns must match a difference. The report still includes allowed changes and their reasons. Add the comparison result and explain each expected change in the PR.
 

@@ -6,7 +6,10 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { launch } from 'puppeteer';
 import { elementKey } from './style-parity-model.mjs';
-import { storybookGlobals, waitForPreviewBrand } from './storybook-globals.mjs';
+import {
+  storybookGlobals,
+  waitForPreviewGlobals,
+} from './storybook-globals.mjs';
 
 const corePackage = import.meta.resolve('@emulsify/core/package.json');
 const { startStorybookServer } = await import(
@@ -279,7 +282,7 @@ async function captureStory(
   browser,
   baseUrl,
   { story, viewport, variation },
-  { globals, brand },
+  { globals, skin, brand },
 ) {
   const page = await browser.newPage({ type: 'window' });
   const size = `${viewport.width}x${viewport.height}`;
@@ -309,7 +312,7 @@ async function captureStory(
           ?.textContent,
     );
     if (storyError) throw new Error(`Storybook preview error: ${storyError}`);
-    await waitForPreviewBrand(page, brand);
+    await waitForPreviewGlobals(page, { skin, brand });
     await page.waitForFunction(prepareMedia, { timeout });
     await page.waitForNetworkIdle({ idleTime: 250, timeout });
     await page.evaluate(settlePreview);
@@ -365,7 +368,7 @@ export async function captureStyles(
           browser,
           server.baseUrl,
           checks[index],
-          { globals, brand },
+          { globals, skin, brand },
         );
         cases[index] = await mapCase(captured, index);
       }

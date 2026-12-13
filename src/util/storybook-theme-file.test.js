@@ -29,6 +29,11 @@ const settings = {
   },
 };
 
+const skins = {
+  activeSkin: 'classic',
+  skins: [{ name: 'classic', label: 'Classic' }],
+};
+
 test('exports and restores only the builder’s colour settings', () => {
   const expected = normalizeThemeSettings(
     { name: settings.name, seeds: settings.seeds },
@@ -146,12 +151,13 @@ test('keeps the draft in memory when storage is unavailable', () => {
 test('updates the Custom toolbar brand and retains a configured project brand', () => {
   const project = ':root { --pal-brand-400: #252525; }';
   const { globalTypes, decorators } = createStorybookTheming({
-    Custom: project,
+    brands: { Custom: project },
+    skins,
   });
   const [decorate] = decorators;
   /** Returns the fixture story content. @returns {string} Fixture text. */
   const story = () => 'preview';
-  const globals = { brand: 'custom', skin: 'emulsify' };
+  const globals = { brand: 'custom', skin: 'classic' };
   expect(globalTypes.brand.toolbar.items).toContainEqual({
     value: 'custom-project',
     title: 'Custom (Project)',
@@ -176,8 +182,8 @@ test('applies a tab snapshot across stories and clears it without resetting the 
   const basil = ':root { --pal-brand-400: #252525; }';
   const {
     decorators: [decorate],
-  } = createStorybookTheming({ Basil: basil });
-  const context = { globals: { brand: 'basil', skin: 'emulsify' } };
+  } = createStorybookTheming({ brands: { Basil: basil }, skins });
+  const context = { globals: { brand: 'basil', skin: 'classic' } };
   /** Returns a fixture without additional preview markup. @returns {null} Empty story. */
   const story = () => null;
   const reopenedPreview = {

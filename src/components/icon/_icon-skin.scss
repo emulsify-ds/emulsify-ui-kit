@@ -1,8 +1,2 @@
-// emulsify-skin: The Emulsify UI Kit design for Icon. npm run skin:remove replaces this file with an empty one.
-@use '../../base' as *;
-
-@include skin {
-  :where(.icon) {
-    --local-icon-size: #{space(24)};
-  }
-}
+// The active skin styles Icon.
+@forward 'emulsify-skin:components/icon/icon-skin';

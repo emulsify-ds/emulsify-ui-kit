@@ -14,6 +14,8 @@ test('hides, observes, and restores theme and skin layers in their original orde
   `;
   const initial = document.createElement('style');
   const late = document.createElement('style');
+  const pending = [];
+  const alternateSkin = '@layer emulsify.base.skin { body { color: red; } }';
   initial.textContent = source;
   late.textContent = source;
   document.head.append(initial);
@@ -34,8 +36,18 @@ test('hides, observes, and restores theme and skin layers in their original orde
 
   const {
     globalTypes,
+    initialGlobals,
     decorators: [decorate],
-  } = createStorybookTheming();
+  } = createStorybookTheming({
+    skins: {
+      activeSkin: 'classic',
+      skins: [
+        { name: 'classic', label: 'Classic' },
+        { name: 'demo', label: 'Demo' },
+      ],
+      loadSkinStyles: () => new Promise((resolve) => pending.push(resolve)),
+    },
+  });
   const foundation = 'emulsify.tokens';
   const themes = 'emulsify.themes';
   const skin = 'emulsify.base.skin';
@@ -49,11 +61,17 @@ test('hides, observes, and restores theme and skin layers in their original orde
     decorate(story, { globals: { brand, skin: skinMode } });
 
   try {
+    expect(initialGlobals.skin).toBe('classic');
+    expect(globalTypes.skin.toolbar.items).toEqual([
+      { value: 'classic', title: 'Classic' },
+      { value: 'demo', title: 'Demo' },
+      { value: 'none', title: 'Structure only' },
+    ]);
     expect(globalTypes.brand.toolbar.items).toContainEqual({
       value: 'none',
       title: 'No theme',
     });
-    select('none', 'emulsify');
+    select('none', 'classic');
     expect(document.head.hasAttribute('data-emulsify-theme-none')).toBe(true);
     expect(layers(initial)).toEqual([foundation, skin]);
 
@@ -66,11 +84,36 @@ test('hides, observes, and restores theme and skin layers in their original orde
     select('emulsify', 'none');
     expect(document.head.hasAttribute('data-emulsify-theme-none')).toBe(false);
     expect(layers(initial)).toEqual([foundation, themes]);
-    select('emulsify', 'emulsify');
+    select('emulsify', 'demo');
+    expect(document.head.hasAttribute('data-emulsify-skin')).toBe(false);
+    expect(layers(initial)).toEqual([foundation, themes]);
+    select('emulsify', 'none');
+    select('emulsify', 'demo');
+    pending[0]('@layer emulsify.base.skin { body { color: blue; } }');
+    await Promise.resolve();
+    expect(document.head.hasAttribute('data-emulsify-skin')).toBe(false);
+    expect(
+      document.head.querySelector('style[data-emulsify-skin="demo"]')
+        .textContent,
+    ).toBe('');
+    pending[1](alternateSkin);
+    await Promise.resolve();
+    await Promise.resolve();
+    const alternate = document.head.querySelector(
+      'style[data-emulsify-skin="demo"]',
+    );
+    expect(document.head.dataset.emulsifySkin).toBe('demo');
+    expect(alternate.sheet.cssRules[0].name).toBe(skin);
+    select('none', 'demo');
+    expect(layers(initial)).toEqual([foundation]);
+    expect(alternate.sheet.cssRules[0].name).toBe(skin);
+
+    select('emulsify', 'classic');
+    expect(alternate.isConnected).toBe(false);
     expect(layers(initial)).toEqual([foundation, themes, skin]);
     expect(layers(late)).toEqual([foundation, themes, skin]);
   } finally {
-    select('emulsify', 'emulsify');
+    select('emulsify', 'classic');
     initial.remove();
     late.remove();
     delete globalThis.CSSLayerBlockRule;

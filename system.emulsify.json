@@ -67,6 +67,12 @@
           "description": "The DTCG palette and light and dark themes."
         },
         {
+          "name": "skins",
+          "path": "./src/skins",
+          "destinationPath": "./src/skins",
+          "description": "The Classic skin package and the default skin setting."
+        },
+        {
           "name": "util",
           "path": "./src/util",
           "destinationPath": "./src/util",
@@ -90,7 +96,7 @@
           "name": "emulsify-skin",
           "path": "./scripts/emulsify-skin.mjs",
           "destinationPath": "./scripts/emulsify-skin.mjs",
-          "description": "Removes the Emulsify skin partials from an installed theme."
+          "description": "Lists, creates, selects, edits, removes, and checks skin packages."
         },
         {
           "name": "emulsify-theme",

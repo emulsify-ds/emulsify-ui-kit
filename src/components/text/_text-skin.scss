@@ -1,11 +1,2 @@
-// emulsify-skin: The Emulsify UI Kit design for Text. npm run skin:remove replaces this file with an empty one.
-
-@use '../../base' as *;
-
-@include skin {
-  .text,
-  .text-long,
-  .ck-content {
-    @include formatted-text($include-structure: false);
-  }
-}
+// The active skin styles Text.
+@forward 'emulsify-skin:components/text/text-skin';

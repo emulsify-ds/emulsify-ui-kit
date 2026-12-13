@@ -158,6 +158,7 @@ function classifyImport(
     !explicitPackage &&
     (/^(?:\.{1,2}(?:\/|$)|\/(?!\/)|sass:)/.test(path) ||
       (!directive && path === 'virtual:emulsify-twig-asset-sources') ||
+      (directive === 'forward' && path.startsWith('emulsify-skin:')) ||
       aliases.some((alias) => path === alias || path.startsWith(`${alias}/`)) ||
       (directive &&
         (path.includes('*') || resolvesLocalSass(path, file, root, directive))))

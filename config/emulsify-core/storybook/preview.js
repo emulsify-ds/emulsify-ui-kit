@@ -5,6 +5,7 @@
 import { createElement, Fragment } from 'react';
 import { DocsPage, useOf } from '@storybook/addon-docs/blocks';
 import { create } from 'storybook/theming';
+import * as skins from 'virtual:emulsify-skins';
 import componentIndex from '../../../src/components/components.json';
 import { componentStatusNotice } from '../../../src/util/component-docs.js';
 import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
@@ -50,7 +51,7 @@ function ComponentDocsPage() {
   );
 }
 
-const theming = createStorybookTheming({ Basil, Plum });
+const theming = createStorybookTheming({ brands: { Basil, Plum }, skins });
 export const { globalTypes, initialGlobals } = theming;
 
 export const decorators = [

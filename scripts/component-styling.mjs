@@ -277,6 +277,7 @@ function stylesheetStyling(
 ) {
   const parser = selectorParser();
   const hookLayers = new Map();
+  const hookSkins = new Map();
   const sharedMixins = new Map(
     sharedStyles.flatMap((root) =>
       root.nodes
@@ -284,7 +285,7 @@ function stylesheetStyling(
         .map((node) => [node.params.split(/[\s(]/u, 1)[0], node]),
     ),
   );
-  for (const { source, layer } of styles) {
+  for (const { source, layer, skin } of styles) {
     const root = scss.parse(source);
     root.walkRules((rule) => {
       const selectors = parser.astSync(expandSelector(rule));
@@ -296,7 +297,8 @@ function stylesheetStyling(
       });
     });
     const localFallbacks = new Map();
-    stylesheetProperties(root, declarations, localFallbacks);
+    const reads = skin ? new Set() : undefined;
+    stylesheetProperties(root, declarations, localFallbacks, reads);
     if (layer) {
       const included = new Set();
       function readMixins(scope) {
@@ -304,7 +306,7 @@ function stylesheetStyling(
           const mixin = sharedMixins.get(params.split(/[\s(]/u, 1)[0]);
           if (!mixin || included.has(mixin)) return;
           included.add(mixin);
-          stylesheetProperties(mixin, declarations, localFallbacks);
+          stylesheetProperties(mixin, declarations, localFallbacks, reads);
           readMixins(mixin);
         });
       }
@@ -314,8 +316,9 @@ function stylesheetStyling(
       add(fallbacks, name, values);
       if (layer) add(hookLayers, name, [layer]);
     }
+    for (const name of reads ?? []) add(hookSkins, name, [skin]);
   }
-  return hookLayers;
+  return { hookLayers, hookSkins };
 }
 
 function cssValue(source) {
@@ -329,7 +332,7 @@ function cssValue(source) {
     .trim();
 }
 
-function stylesheetProperties(root, declarations, fallbacks) {
+function stylesheetProperties(root, declarations, fallbacks, reads) {
   root.walk(({ type, name, params, prop, value }) => {
     const surface =
       type === 'atrule' &&
@@ -343,13 +346,14 @@ function stylesheetProperties(root, declarations, fallbacks) {
       const comma = node.nodes.findIndex(
         ({ type, value }) => type === 'div' && value === ',',
       );
-      if (comma < 0) return;
-      const property = parseValue.stringify(node.nodes.slice(0, comma)).trim();
-      if (customPropertyName.test(property)) {
+      const argument = comma < 0 ? node.nodes : node.nodes.slice(0, comma);
+      const property = parseValue.stringify(argument).trim();
+      if (!customPropertyName.test(property)) return;
+      reads?.add(property);
+      if (comma >= 0)
         add(fallbacks, property, [
           cssValue(parseValue.stringify(node.nodes.slice(comma + 1))),
         ]);
-      }
     });
   });
 }
@@ -513,7 +517,7 @@ export function extractComponentStyling({
     );
   }
   const sharedStylesheets = sharedStyles.map((source) => scss.parse(source));
-  const hookLayers = stylesheetStyling(
+  const { hookLayers, hookSkins } = stylesheetStyling(
     styles,
     classes,
     data,
@@ -554,6 +558,11 @@ export function extractComponentStyling({
         : [];
     }),
   );
+  const customPropertySkins = Object.fromEntries(
+    Object.keys(customProperties)
+      .filter((name) => hookSkins.has(name))
+      .map((name) => [name, sorted(hookSkins.get(name))]),
+  );
 
   return {
     block,
@@ -566,6 +575,7 @@ export function extractComponentStyling({
     ...(Object.keys(customPropertyLayers).length
       ? { customPropertyLayers }
       : {}),
+    ...(Object.keys(customPropertySkins).length ? { customPropertySkins } : {}),
     hooks: sorted(hooks),
     sharedClasses: sorted(sharedClasses),
   };

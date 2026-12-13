@@ -1,0 +1,11 @@
+// Classic styles Text.
+
+@use '../../../../base' as *;
+
+@include skin {
+  .text,
+  .text-long,
+  .ck-content {
+    @include formatted-text($include-structure: false);
+  }
+}

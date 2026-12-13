@@ -11,7 +11,10 @@ import { launch } from 'puppeteer';
 import projectConfig from '../config/emulsify-core/a11y.config.js';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
-import { storybookGlobals, waitForPreviewBrand } from './storybook-globals.mjs';
+import {
+  storybookGlobals,
+  waitForPreviewGlobals,
+} from './storybook-globals.mjs';
 
 const corePackage = import.meta.resolve('@emulsify/core/package.json');
 const { default: coreConfig } = await import(
@@ -29,7 +32,7 @@ const {
 const { values } = parseArgs({
   options: { skin: { type: 'string' }, brand: { type: 'string' } },
 });
-const { skin, brand } = values;
+const { skin } = values;
 const globals = storybookGlobals(values);
 
 applyProjectA11yConfig(projectConfig);
@@ -1471,7 +1474,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   ]);
   await page.goto(url.href, { waitUntil: 'networkidle2', timeout, signal });
   await waitForPreview(page, signal, true);
-  await waitForPreviewBrand(page, brand);
+  await waitForPreviewGlobals(page, values);
   if (state?.scrollTop) {
     await page.evaluate(
       (top) => window.scrollTo({ top, behavior: 'instant' }),

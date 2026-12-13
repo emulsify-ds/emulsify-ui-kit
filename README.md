@@ -191,28 +191,38 @@ Add `src/tokens/brand.tokens.json` for project overrides. Run `npm run tokens:bu
 
 ### Preview a brand in Storybook
 
-Base installs **Guides → Theme Builder**. Use Emulsify Core 4.6.0 or later to load project preview annotations. Add the kit's Brand and Skin controls in `config/emulsify-core/storybook/preview.js`. Import an exported CSS theme as text to offer it as a named brand.
+Base installs **Guides → Theme Builder**. The kit requires Emulsify Core 5.0 or later. Add the kit's Brand and Skin controls in `config/emulsify-core/storybook/preview.js`. Import an exported CSS theme as text to offer it as a named brand.
 
 ```js
 import Studio from '../../../src/tokens/studio.css?raw';
 import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
+import * as skins from 'virtual:emulsify-skins';
 
 export const { globalTypes, initialGlobals, decorators } =
-  createStorybookTheming({ Studio });
+  createStorybookTheming({ brands: { Studio }, skins });
 ```
 
-Merge these annotations with any globals and decorators you already export. Call `createStorybookTheming()` without a brand map if you only want the kit's defaults and the builder's Custom option. In Theme Builder, use **Apply to Storybook** to try a draft in the current tab and **Clear Preview** to restore the selected Brand. **Brand → Custom** continues to use the saved draft. [Edit and export a theme](docs/styling.md#theme-builder)
+Merge these annotations with any globals and decorators you already export. Call `createStorybookTheming({ skins })` for the kit's default Brand choices. In Theme Builder, use **Apply to Storybook** to try a draft in the current tab and **Clear Preview** to restore the selected Brand. **Brand → Custom** continues to use the saved draft. [Edit and export a theme](docs/styling.md#theme-builder)
 
 ### Start with structure only
 
-Preview **Structure only** in Storybook's Skin toolbar. In an installed theme, add `"skin:remove": "node ./scripts/emulsify-skin.mjs remove"` to `package.json` scripts.
+Preview **Structure only** in Storybook's Skin toolbar. In an installed theme, add the skin commands to `package.json`.
 
-```sh
-npm run skin:remove -- --dry-run
-npm run skin:remove -- cta teaser
+```json
+{
+  "scripts": {
+    "skin:check": "node ./scripts/emulsify-skin.mjs check",
+    "skin:clear": "node ./scripts/emulsify-skin.mjs clear",
+    "skin:list": "node ./scripts/emulsify-skin.mjs list",
+    "skin:new": "node ./scripts/emulsify-skin.mjs new",
+    "skin:override": "node ./scripts/emulsify-skin.mjs override",
+    "skin:remove": "node ./scripts/emulsify-skin.mjs remove",
+    "skin:use": "node ./scripts/emulsify-skin.mjs use"
+  }
+}
 ```
 
-Pass component or layout names to replace their Emulsify skins with empty partials. `base` selects Navigation Base. `--global` selects the global Base skin. Without arguments, the command removes every installed Emulsify skin and the bundled fonts and textures. Use `--dry-run` to preview the exact files and directories. Keep your design in the partials after the tool replaces the Emulsify header. [Structure and skin guide](docs/styling.md#splitting-a-component)
+Run `npm run skin:use none` to compile structure only and keep the installed skin packages available. Run `npm run skin:use classic` to restore Classic. Restart the dev build and Storybook after changing the configured skin. Use `npm run skin:clear -- cta teaser` to leave selected components unstyled in the active skin. [Skin commands and authoring](docs/styling.md#skins)
 
 ### Use a licensed secondary font
 
