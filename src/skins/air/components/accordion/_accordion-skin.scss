@@ -1,65 +1,86 @@
 // Air skin for Accordion.
 
 @use '../../../../base' as *;
-
-$rule-color: color-mix(in srgb, var(--clr-primary) 25%, transparent);
+@use '../../lib/glass';
 
 @include skin {
   .accordion {
-    --local-accordion-rule-color: #{$rule-color};
+    --local-accordion-rule-color: #{glass.hairline()};
+    --local-accordion-gap: #{space(12)};
+    --local-accordion-padding-block: #{space(16)};
 
     color: var(--clr-body);
   }
 
   .accordion__items {
-    border-block-start: var(--bw-sm) solid
-      var(
-        --accordion-rule-color,
-        var(--local-accordion-rule-color, #{$rule-color})
-      );
+    --local-accordion-glass-paint: color-mix(
+      in srgb,
+      var(--clr-layer) var(--glass-opacity, var(--local-glass-opacity, 66%)),
+      transparent
+    );
+    @include glass.glass(
+      regular,
+      $paint: var(--local-accordion-glass-paint),
+      $solid-paint: var(--clr-layer)
+    );
+
+    padding: space(4) space(20);
+    border-radius: var(--r-lg);
   }
 
-  .accordion__item {
-    border-block-end: var(--bw-sm) solid
-      var(
-        --accordion-rule-color,
-        var(--local-accordion-rule-color, #{$rule-color})
-      );
+  .accordion__item + .accordion__item {
+    border-block-start: var(--bw-sm) solid
+      var(--accordion-rule-color, var(--local-accordion-rule-color));
   }
 
   .accordion__item__heading {
-    @include h5;
-
+    font-family: font-family('heading');
+    font-size: 1.0625rem;
+    font-weight: font-weight('primary-bold');
+    line-height: line-height('normal');
     color: var(--clr-heading);
   }
 
   .accordion__item__heading--static {
-    padding-block: var(--accordion-padding-block, #{space(20)});
+    padding-block: var(
+      --accordion-padding-block,
+      var(--local-accordion-padding-block)
+    );
   }
 
   .accordion__item .accordion__item__cta {
-    gap: var(--accordion-gap, #{space(24)});
-    padding-block: var(--accordion-padding-block, #{space(20)});
+    gap: var(--accordion-gap, var(--local-accordion-gap));
+    min-block-size: max(44px, 2.75rem);
+    padding-block: var(
+      --accordion-padding-block,
+      var(--local-accordion-padding-block)
+    );
     color: inherit;
     letter-spacing: inherit;
-
-    &:is(:hover, :focus-visible) {
-      color: var(--clr-secondary);
-    }
 
     &[data-cta-variant='clean']:is(:hover, :focus-visible) .cta__label {
       text-decoration: none;
     }
 
     .cta__icon {
-      @include transition(transform);
+      color: var(--clr-link);
+    }
 
-      color: var(--clr-secondary);
+    // Replace the decorative chevron where CSS can draw SVG paths.
+    @supports (d: path('M0 0')) {
+      .cta__icon path {
+        d: path('M440-680h80v160h160v80H520v160h-80v-160H280v-80h160Z');
+      }
+
+      &[aria-expanded='true'] .cta__icon path {
+        d: path('M280-520h400v80H280Z');
+      }
     }
   }
 
   .accordion__item__panel__inner {
-    padding-block-end: space(24);
+    padding-block-end: space(20);
+    color: var(--clr-body);
   }
 
   .accordion__controls {
@@ -69,6 +90,7 @@ $rule-color: color-mix(in srgb, var(--clr-primary) 25%, transparent);
   .accordion__controls .accordion__controls__cta {
     @include body-s;
 
+    min-block-size: max(44px, 2.75rem);
     padding-inline: space(16);
     color: var(--clr-secondary);
 
