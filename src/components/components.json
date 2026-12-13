@@ -12916,13 +12916,21 @@
         "block": "summary-box",
         "elements": [
           "summary-box__body",
+          "summary-box__heading",
           "summary-box__text"
         ],
         "modifiers": [],
         "dataAttributes": {},
         "customProperties": {
-          "--summary-box-background": "var(--clr-layer)",
-          "--summary-box-border-color": "var(--clr-link)",
+          "--summary-box-background": [
+            "#{glass.paint(regular)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
+          "--summary-box-border-color": [
+            "var(--clr-link)",
+            "var(--local-summary-box-border-color)"
+          ],
           "--summary-box-gap": "#{space(16)}",
           "--summary-box-padding": "#{space(24)}"
         },
