@@ -1,5 +1,5 @@
 /**
- * @file Checks built theme pairs against the kit's WCAG contrast thresholds.
+ * @file Checks theme contrast and portable skin settings declarations.
  */
 
 import { execFile } from 'node:child_process';
@@ -10,14 +10,35 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import { contrastRatio } from '../util/color.js';
 import { contrastPairs, contrastRoles } from '../util/contrast-rules.js';
+import { parseSkinSettingsFile } from '../util/skin-settings-file.js';
 import { parseThemeFile, resolveThemeFile } from '../util/theme-file.js';
+import { readSkinMetadata } from './read-skin-tokens.mjs';
 
 const { values: args } = parseArgs({
-  options: { theme: { type: 'string' }, overlay: { type: 'string' } },
+  options: {
+    theme: { type: 'string' },
+    overlay: { type: 'string' },
+    settings: { type: 'string' },
+  },
 });
-if (args.theme && args.overlay)
-  throw new Error('Use either --theme or --overlay.');
+if (Object.keys(args).length > 1)
+  throw new Error('Choose one of --theme, --overlay, and --settings.');
 const tokensDir = new URL('../base/tokens/', import.meta.url);
+
+if (args.settings !== undefined) {
+  const [css, rawTokens, index, skins] = await Promise.all([
+    readFile(args.settings, 'utf8'),
+    readFile(new URL('tokens.json', tokensDir), 'utf8'),
+    readFile(new URL('../components/components.json', import.meta.url), 'utf8'),
+    readSkinMetadata(),
+  ]);
+  const { skin, version } = parseSkinSettingsFile(css, {
+    tokens: { ...JSON.parse(rawTokens), skins },
+    components: JSON.parse(index),
+  });
+  console.log(`Skin settings for ${skin} are valid (UI Kit ${version}).`);
+  process.exit(0);
+}
 
 async function readAuditThemes() {
   if (args.overlay) {
