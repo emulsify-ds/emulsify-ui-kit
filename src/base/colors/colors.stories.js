@@ -13,6 +13,13 @@ export default {
   render: renderTwig(template),
 };
 
+const supportPrefix = '--pal-support-';
+const supportPalette = Object.fromEntries(
+  tokens.reference
+    .filter(({ name }) => name.startsWith(supportPrefix))
+    .map(({ name, value }) => [name.slice(supportPrefix.length), value]),
+);
+
 function colorStory(theme) {
   const { label, light, dark } = tokens.themes[theme];
   return {
@@ -21,19 +28,29 @@ function colorStory(theme) {
       description:
         'Each ratio compares the role with its variation’s background. Layer and Field rows show the two fills used for each. The texture swatch shows the translucent role over the background.',
       sections: [
-        ['Light', light],
-        ['Dark', dark],
-      ].map(([title, colors]) => ({
-        title: `${title} · ${colors.background}`,
-        themeScope: `${theme} ${title.toLowerCase()}`,
-        rows: tokenRows(colors, 'clr', 'color').map((row) => ({
-          ...row,
-          contrast:
-            row.name === 'texture'
-              ? undefined
-              : contrastRatio(row.value, colors.background).toFixed(2),
+        ...[
+          ['Light', light],
+          ['Dark', dark],
+        ].map(([title, colors]) => ({
+          title: `${title} · ${colors.background}`,
+          themeScope: `${theme} ${title.toLowerCase()}`,
+          rows: tokenRows(colors, 'clr', 'color').map((row) => ({
+            ...row,
+            contrast:
+              row.name === 'texture'
+                ? undefined
+                : contrastRatio(row.value, colors.background).toFixed(2),
+          })),
         })),
-      })),
+        ...(theme === tokens.defaultTheme
+          ? [
+              {
+                title: 'Support palette',
+                rows: tokenRows(supportPalette, 'pal-support', 'color'),
+              },
+            ]
+          : []),
+      ],
     },
   };
 }

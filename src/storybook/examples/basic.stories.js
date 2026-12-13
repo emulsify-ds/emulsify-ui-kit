@@ -8,7 +8,7 @@ import docs from './basic.docs.js';
 import template from './basic.twig';
 import data from './basic.yml';
 import { footer, menu_items } from './home.yml';
-import { brandSnapshots } from './brand-snapshots.component.js';
+import { exampleSnapshots } from './example-snapshots.component.js';
 import '../../components/cta/cta.js';
 import '../../components/navigation/base/base.js';
 import '../../components/navigation/main/main.js';
@@ -21,7 +21,7 @@ export default {
   tags: ['autodocs'],
   parameters: {
     docs,
-    percy: brandSnapshots,
+    percy: exampleSnapshots,
     layout: 'fullscreen',
     hasPageMain: true,
     controls: { include: ['themeVariation'] },

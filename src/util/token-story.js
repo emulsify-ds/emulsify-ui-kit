@@ -29,4 +29,33 @@ export function tokenRows(tokens, prefix, sample) {
   );
 }
 
+/**
+ * Add the installed skin values when a token has more than one value.
+ *
+ * @param {object[]} rows - Preview rows from tokenRows.
+ * @param {object} tokens - Generated token data and skin metadata.
+ * @returns {object[]} Rows for the token stories.
+ */
+export function withSkinValues(rows, tokens) {
+  const valuesByUsage = new Map();
+  for (const { name, tier, value } of tokens.reference) {
+    if (tier === 'skin') valuesByUsage.set(`var(${name})`, value);
+  }
+
+  const result = [];
+  for (const row of rows) {
+    const values = valuesByUsage.get(row.usage) ?? {};
+    if (new Set(Object.values(values)).size < 2) {
+      result.push(row);
+      continue;
+    }
+    const skinValues = [];
+    for (const [name, value] of Object.entries(values)) {
+      skinValues.push({ label: tokens.skins[name]?.label ?? name, value });
+    }
+    result.push({ ...row, skinValues });
+  }
+  return result;
+}
+
 export { contrastRatio } from './color.js';
