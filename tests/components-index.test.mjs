@@ -283,14 +283,24 @@ test('the index describes Offcanvas and Teaser styling', () => {
     'spotlight',
   ]);
   assert.deepEqual(teaser.customProperties['--teaser-background'], [
+    '#{glass.paint($surface)}',
     'transparent',
     'var(--clr-background)',
     'var(--clr-layer)',
+    'var(--local-teaser-solid-paint, var(--clr-background))',
   ]);
-  assert.equal(
-    teaser.customProperties['--teaser-glow'],
+  assert.deepEqual(teaser.customPropertySkins['--teaser-background'], [
+    'air',
+    'classic',
+  ]);
+  assert.deepEqual(teaser.customProperties['--teaser-glow'], [
+    'none',
     'var(--local-teaser-glow-image)',
-  );
+  ]);
+  assert.deepEqual(teaser.customPropertySkins['--teaser-glow'], [
+    'air',
+    'classic',
+  ]);
   assert.ok(!('--teaser-media-ratio' in teaser.customProperties));
 });
 

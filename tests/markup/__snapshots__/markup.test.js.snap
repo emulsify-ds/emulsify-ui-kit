@@ -8050,7 +8050,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-brand-175 palette sets the 175 step of the brand blue ramp. aside back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list search stats-group summary-box table tags teaser text text-with-media"
+          data-token-keywords="--pal-brand-175 palette sets the 175 step of the brand blue ramp. aside back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list resource-list search stats-group summary-box table tags teaser text text-with-media"
         >
           <button
             aria-label="Copy --pal-brand-175"
@@ -8074,12 +8074,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #d3effb
           </code>
           <p>
-            Used by aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, search, stats-group, summary-box, table, tags, teaser, text, text-with-media.
+            Used by aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, resource-list, search, stats-group, summary-box, table, tags, teaser, text, text-with-media.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-brand-200 palette sets the 200 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner callout code container cta disclosure error-summary footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group summary-box table tabs tags teaser text text-with-media video"
+          data-token-keywords="--pal-brand-200 palette sets the 200 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner callout code container cta disclosure error-summary footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group summary-box table tabs tags teaser text text-with-media video"
         >
           <button
             aria-label="Copy --pal-brand-200"
@@ -8103,7 +8103,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #ccecfa
           </code>
           <p>
-            Used by accordion, announcement, aside, audio-player, back-to-top, banner, callout, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, summary-box, table, tabs, tags, teaser, text, text-with-media, video.
+            Used by accordion, announcement, aside, audio-player, back-to-top, banner, callout, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, summary-box, table, tabs, tags, teaser, text, text-with-media, video.
           </p>
         </li>
         <li
@@ -8137,7 +8137,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion announcement audio-player back-to-top banner base code container cta disclosure error-summary footer form-input forms gallery header jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status summary-box table tabs tags teaser text video"
+          data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base callout code container cta disclosure error-summary footer form-input forms gallery header jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status summary-box table tabs tags teaser text text-with-media video"
         >
           <button
             aria-label="Copy --pal-brand-300"
@@ -8161,7 +8161,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #99d9f4
           </code>
           <p>
-            Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, video.
+            Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, text-with-media, video.
           </p>
         </li>
         <li
@@ -8279,7 +8279,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-brand-800 palette sets the 800 step of the brand blue ramp. announcement aside audio-player back-to-top banner base code container cta detail-list disclosure error-summary footer form-input forms gallery header jump-menu language link-group main offcanvas pager process-list resource-list search section slider social stats-group status summary-box table tabs tags teaser text video"
+          data-token-keywords="--pal-brand-800 palette sets the 800 step of the brand blue ramp. announcement aside audio-player back-to-top banner base callout code container cta detail-list disclosure error-summary footer form-input forms gallery header jump-menu language link-group main offcanvas pager process-list resource-list search section slider social stats-group status summary-box table tabs tags teaser text text-with-media video"
         >
           <button
             aria-label="Copy --pal-brand-800"
@@ -8303,7 +8303,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #005f89
           </code>
           <p>
-            Used by announcement, aside, audio-player, back-to-top, banner, base, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, pager, process-list, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, video.
+            Used by announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, pager, process-list, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, text-with-media, video.
           </p>
         </li>
         <li
@@ -8366,7 +8366,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-brand-885 palette sets the 885 step of the brand blue ramp. aside back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list search stats-group summary-box table tags teaser text text-with-media"
+          data-token-keywords="--pal-brand-885 palette sets the 885 step of the brand blue ramp. aside back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list resource-list search stats-group summary-box table tags teaser text text-with-media"
         >
           <button
             aria-label="Copy --pal-brand-885"
@@ -8390,7 +8390,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #004969
           </code>
           <p>
-            Used by aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, search, stats-group, summary-box, table, tags, teaser, text, text-with-media.
+            Used by aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, resource-list, search, stats-group, summary-box, table, tags, teaser, text, text-with-media.
           </p>
         </li>
         <li
@@ -8424,7 +8424,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-brand-950 palette sets the 950 step of the brand blue ramp. aside back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list search stats-group summary-box table tags teaser text text-with-media"
+          data-token-keywords="--pal-brand-950 palette sets the 950 step of the brand blue ramp. aside back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list resource-list search stats-group summary-box table tags teaser text text-with-media"
         >
           <button
             aria-label="Copy --pal-brand-950"
@@ -8448,7 +8448,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #003046
           </code>
           <p>
-            Used by aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, search, stats-group, summary-box, table, tags, teaser, text, text-with-media.
+            Used by aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, resource-list, search, stats-group, summary-box, table, tags, teaser, text, text-with-media.
           </p>
         </li>
         <li
@@ -8511,7 +8511,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-accent-200 palette sets the 200 step of the accent orange ramp. aside back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list search stats-group summary-box table tags teaser text text-with-media"
+          data-token-keywords="--pal-accent-200 palette sets the 200 step of the accent orange ramp. aside back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list resource-list search stats-group summary-box table tags teaser text text-with-media"
         >
           <button
             aria-label="Copy --pal-accent-200"
@@ -8535,7 +8535,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #ffedcd
           </code>
           <p>
-            Used by aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, search, stats-group, summary-box, table, tags, teaser, text, text-with-media.
+            Used by aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, resource-list, search, stats-group, summary-box, table, tags, teaser, text, text-with-media.
           </p>
         </li>
         <li
@@ -8792,7 +8792,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-support-200 palette sets the 200 step of the violet support ramp. form-input tags"
+          data-token-keywords="--pal-support-200 palette sets the 200 step of the violet support ramp. form-input tags teaser"
         >
           <button
             aria-label="Copy --pal-support-200"
@@ -8816,12 +8816,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #efd3ec
           </code>
           <p>
-            Used by form-input, tags.
+            Used by form-input, tags, teaser.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-support-300 palette sets the 300 step of the violet support ramp. container form-input list tags text"
+          data-token-keywords="--pal-support-300 palette sets the 300 step of the violet support ramp. container form-input list stats-group tags teaser text text-with-media"
         >
           <button
             aria-label="Copy --pal-support-300"
@@ -8845,12 +8845,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #dfa8d8
           </code>
           <p>
-            Used by container, form-input, list, tags, text.
+            Used by container, form-input, list, stats-group, tags, teaser, text, text-with-media.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-support-400 palette sets the 400 step of the violet support ramp. container form-input list tags text"
+          data-token-keywords="--pal-support-400 palette sets the 400 step of the violet support ramp. container form-input list stats-group tags teaser text text-with-media"
         >
           <button
             aria-label="Copy --pal-support-400"
@@ -8874,7 +8874,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #ce7cc5
           </code>
           <p>
-            Used by container, form-input, list, tags, text.
+            Used by container, form-input, list, stats-group, tags, teaser, text, text-with-media.
           </p>
         </li>
         <li
@@ -8905,7 +8905,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-support-600 palette sets the 600 step of the violet support ramp. container form-input list tags text"
+          data-token-keywords="--pal-support-600 palette sets the 600 step of the violet support ramp. container form-input list stats-group tags teaser text text-with-media"
         >
           <button
             aria-label="Copy --pal-support-600"
@@ -8929,7 +8929,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #ae259e
           </code>
           <p>
-            Used by container, form-input, list, tags, text.
+            Used by container, form-input, list, stats-group, tags, teaser, text, text-with-media.
           </p>
         </li>
         <li
@@ -8960,7 +8960,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-support-800 palette sets the 800 step of the violet support ramp. form-input tags"
+          data-token-keywords="--pal-support-800 palette sets the 800 step of the violet support ramp. form-input tags teaser"
         >
           <button
             aria-label="Copy --pal-support-800"
@@ -8984,7 +8984,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #68165f
           </code>
           <p>
-            Used by form-input, tags.
+            Used by form-input, tags, teaser.
           </p>
         </li>
         <li
@@ -9044,7 +9044,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-neutral-75 palette sets the 75 step of the neutral gray ramp. aside back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list search stats-group summary-box table tags teaser text text-with-media"
+          data-token-keywords="--pal-neutral-75 palette sets the 75 step of the neutral gray ramp. aside back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list resource-list search stats-group summary-box table tags teaser text text-with-media"
         >
           <button
             aria-label="Copy --pal-neutral-75"
@@ -9068,12 +9068,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #f0f1f2
           </code>
           <p>
-            Used by aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, search, stats-group, summary-box, table, tags, teaser, text, text-with-media.
+            Used by aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, resource-list, search, stats-group, summary-box, table, tags, teaser, text, text-with-media.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-neutral-100 palette sets the 100 step of the neutral gray ramp. accordion audio-player banner code container cta disclosure footer form-input forms heading jump-menu offcanvas process-list pull-quote search section stats-group summary-box tags teaser text"
+          data-token-keywords="--pal-neutral-100 palette sets the 100 step of the neutral gray ramp. accordion audio-player banner code container cta disclosure footer form-input forms heading jump-menu link-group offcanvas process-list pull-quote search section stats-group summary-box tags teaser text"
         >
           <button
             aria-label="Copy --pal-neutral-100"
@@ -9097,7 +9097,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #eaebec
           </code>
           <p>
-            Used by accordion, audio-player, banner, code, container, cta, disclosure, footer, form-input, forms, heading, jump-menu, offcanvas, process-list, pull-quote, search, section, stats-group, summary-box, tags, teaser, text.
+            Used by accordion, audio-player, banner, code, container, cta, disclosure, footer, form-input, forms, heading, jump-menu, link-group, offcanvas, process-list, pull-quote, search, section, stats-group, summary-box, tags, teaser, text.
           </p>
         </li>
         <li
@@ -9302,7 +9302,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-neutral-600 palette sets the 600 step of the neutral gray ramp. accordion aside audio-player back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list pull-quote search stats-group summary-box table tags teaser text text-with-media video"
+          data-token-keywords="--pal-neutral-600 palette sets the 600 step of the neutral gray ramp. accordion aside audio-player back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list pull-quote resource-list search stats-group summary-box table tags teaser text text-with-media video"
         >
           <button
             aria-label="Copy --pal-neutral-600"
@@ -9326,12 +9326,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #29373d
           </code>
           <p>
-            Used by accordion, aside, audio-player, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, pull-quote, search, stats-group, summary-box, table, tags, teaser, text, text-with-media, video.
+            Used by accordion, aside, audio-player, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, pull-quote, resource-list, search, stats-group, summary-box, table, tags, teaser, text, text-with-media, video.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--pal-neutral-700 palette sets the 700 step of the neutral gray ramp. accordion announcement audio-player banner base code container cta disclosure error-summary footer form-input forms gallery header heading jump-menu language main offcanvas process-list pull-quote resource-list search section slider social stats-group status summary-box table tabs tags teaser text video"
+          data-token-keywords="--pal-neutral-700 palette sets the 700 step of the neutral gray ramp. accordion announcement aside audio-player banner base callout code container cta disclosure error-summary footer form-input forms gallery header heading jump-menu language link-group main offcanvas process-list pull-quote resource-list search section slider social stats-group status summary-box table tabs tags teaser text text-with-media video"
         >
           <button
             aria-label="Copy --pal-neutral-700"
@@ -9355,7 +9355,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             #212c31
           </code>
           <p>
-            Used by accordion, announcement, audio-player, banner, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, header, heading, jump-menu, language, main, offcanvas, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, video.
+            Used by accordion, announcement, aside, audio-player, banner, base, callout, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, header, heading, jump-menu, language, link-group, main, offcanvas, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, text-with-media, video.
           </p>
         </li>
         <li
@@ -9757,7 +9757,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--space-2 role sets the 2 step of the spacing scale. audio-player back-to-top base disclosure form-input forms jump-menu list offcanvas process-list resource-list section summary-box table text video"
+          data-token-keywords="--space-2 role sets the 2 step of the spacing scale. audio-player back-to-top base disclosure form-input forms jump-menu list offcanvas process-list resource-list section summary-box table teaser text video"
         >
           <button
             aria-label="Copy --space-2"
@@ -9781,7 +9781,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             0.125rem
           </code>
           <p>
-            Used by audio-player, back-to-top, base, disclosure, form-input, forms, jump-menu, list, offcanvas, process-list, resource-list, section, summary-box, table, text, video.
+            Used by audio-player, back-to-top, base, disclosure, form-input, forms, jump-menu, list, offcanvas, process-list, resource-list, section, summary-box, table, teaser, text, video.
           </p>
         </li>
         <li
@@ -9844,7 +9844,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--space-12 role sets the 12 step of the spacing scale. announcement aside audio-player back-to-top banner callout code cta disclosure error-summary footer form-input forms grid header hero image jump-menu language offcanvas page-title process-list pull-quote resource-list search section slider status summary-box table tabs tags teaser text video"
+          data-token-keywords="--space-12 role sets the 12 step of the spacing scale. announcement aside audio-player back-to-top banner callout code cta disclosure error-summary footer form-input forms grid header hero image jump-menu language offcanvas page-title process-list pull-quote resource-list search section slider status summary-box table tabs tags teaser text text-with-media video"
         >
           <button
             aria-label="Copy --space-12"
@@ -9868,7 +9868,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             0.75rem
           </code>
           <p>
-            Used by announcement, aside, audio-player, back-to-top, banner, callout, code, cta, disclosure, error-summary, footer, form-input, forms, grid, header, hero, image, jump-menu, language, offcanvas, page-title, process-list, pull-quote, resource-list, search, section, slider, status, summary-box, table, tabs, tags, teaser, text, video.
+            Used by announcement, aside, audio-player, back-to-top, banner, callout, code, cta, disclosure, error-summary, footer, form-input, forms, grid, header, hero, image, jump-menu, language, offcanvas, page-title, process-list, pull-quote, resource-list, search, section, slider, status, summary-box, table, tabs, tags, teaser, text, text-with-media, video.
           </p>
         </li>
         <li
@@ -9989,7 +9989,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--space-40 role sets the 40 step of the spacing scale. audio-player banner base callout container footer form-input forms gallery grid jump-menu main pull-quote search section slider social text-with-media"
+          data-token-keywords="--space-40 role sets the 40 step of the spacing scale. audio-player banner base callout container footer form-input forms gallery grid jump-menu main pull-quote search section slider social teaser text-with-media"
         >
           <button
             aria-label="Copy --space-40"
@@ -10013,7 +10013,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             2.5rem
           </code>
           <p>
-            Used by audio-player, banner, base, callout, container, footer, form-input, forms, gallery, grid, jump-menu, main, pull-quote, search, section, slider, social, text-with-media.
+            Used by audio-player, banner, base, callout, container, footer, form-input, forms, gallery, grid, jump-menu, main, pull-quote, search, section, slider, social, teaser, text-with-media.
           </p>
         </li>
         <li
@@ -10076,7 +10076,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--space-64 role sets the 64 step of the spacing scale. accordion announcement audio-player back-to-top banner form-input text-with-media video"
+          data-token-keywords="--space-64 role sets the 64 step of the spacing scale. accordion announcement audio-player back-to-top banner form-input teaser text-with-media video"
         >
           <button
             aria-label="Copy --space-64"
@@ -10100,7 +10100,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             4rem
           </code>
           <p>
-            Used by accordion, announcement, audio-player, back-to-top, banner, form-input, text-with-media, video.
+            Used by accordion, announcement, audio-player, back-to-top, banner, form-input, teaser, text-with-media, video.
           </p>
         </li>
         <li
@@ -10163,7 +10163,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--space-120 role sets the 120 step of the spacing scale. banner footer form-input forms gallery grid header search"
+          data-token-keywords="--space-120 role sets the 120 step of the spacing scale. banner footer form-input forms gallery grid header search teaser"
         >
           <button
             aria-label="Copy --space-120"
@@ -10187,7 +10187,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             7.5rem
           </code>
           <p>
-            Used by banner, footer, form-input, forms, gallery, grid, header, search.
+            Used by banner, footer, form-input, forms, gallery, grid, header, search, teaser.
           </p>
         </li>
         <li
@@ -10730,7 +10730,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--ff-heading skin sets the heading font family. accordion container disclosure footer form-input forms heading offcanvas process-list stats-group summary-box text"
+          data-token-keywords="--ff-heading skin sets the heading font family. accordion container disclosure footer form-input forms heading offcanvas process-list stats-group summary-box teaser text"
         >
           <button
             aria-label="Copy --ff-heading"
@@ -10777,7 +10777,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by accordion, container, disclosure, footer, form-input, forms, heading, offcanvas, process-list, stats-group, summary-box, text.
+            Used by accordion, container, disclosure, footer, form-input, forms, heading, offcanvas, process-list, stats-group, summary-box, teaser, text.
           </p>
         </li>
         <li
@@ -10886,7 +10886,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--fs-caption skin sets the caption font size. announcement audio-player back-to-top banner callout container disclosure embed footer form-input forms jump-menu offcanvas page-title process-list pull-quote search summary-box tags teaser text text-with-media"
+          data-token-keywords="--fs-caption skin sets the caption font size. announcement audio-player back-to-top banner callout container disclosure embed footer form-input forms jump-menu offcanvas page-title process-list pull-quote resource-list search summary-box tags teaser text text-with-media"
         >
           <button
             aria-label="Copy --fs-caption"
@@ -10933,7 +10933,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by announcement, audio-player, back-to-top, banner, callout, container, disclosure, embed, footer, form-input, forms, jump-menu, offcanvas, page-title, process-list, pull-quote, search, summary-box, tags, teaser, text, text-with-media.
+            Used by announcement, audio-player, back-to-top, banner, callout, container, disclosure, embed, footer, form-input, forms, jump-menu, offcanvas, page-title, process-list, pull-quote, resource-list, search, summary-box, tags, teaser, text, text-with-media.
           </p>
         </li>
         <li
@@ -11608,7 +11608,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--fw-primary-bold skin sets the primary bold font weight. accordion announcement back-to-top banner breadcrumbs callout code container cta detail-list disclosure error-summary footer form-input forms heading jump-menu language link-group main offcanvas page-title pager process-list pull-quote search section stats-group status summary-box table tabs teaser text text-with-media"
+          data-token-keywords="--fw-primary-bold skin sets the primary bold font weight. accordion announcement back-to-top banner breadcrumbs callout code container cta detail-list disclosure error-summary footer form-input forms heading jump-menu language link-group main offcanvas page-title pager process-list pull-quote resource-list search section stats-group status summary-box table tabs teaser text text-with-media"
         >
           <button
             aria-label="Copy --fw-primary-bold"
@@ -11655,7 +11655,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by accordion, announcement, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, heading, jump-menu, language, link-group, main, offcanvas, page-title, pager, process-list, pull-quote, search, section, stats-group, status, summary-box, table, tabs, teaser, text, text-with-media.
+            Used by accordion, announcement, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, heading, jump-menu, language, link-group, main, offcanvas, page-title, pager, process-list, pull-quote, resource-list, search, section, stats-group, status, summary-box, table, tabs, teaser, text, text-with-media.
           </p>
         </li>
         <li
@@ -11810,7 +11810,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--fw-primary-medium skin sets the primary medium font weight. form-input forms tags"
+          data-token-keywords="--fw-primary-medium skin sets the primary medium font weight. form-input forms resource-list tags teaser"
         >
           <button
             aria-label="Copy --fw-primary-medium"
@@ -11857,7 +11857,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by form-input, forms, tags.
+            Used by form-input, forms, resource-list, tags, teaser.
           </p>
         </li>
         <li
@@ -12713,7 +12713,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--lh-heading-h3 skin sets the line height for the semantic h3 type style. container disclosure heading offcanvas process-list summary-box text"
+          data-token-keywords="--lh-heading-h3 skin sets the line height for the semantic h3 type style. container disclosure heading offcanvas process-list summary-box teaser text"
         >
           <button
             aria-label="Copy --lh-heading-h3"
@@ -12760,7 +12760,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by container, disclosure, heading, offcanvas, process-list, summary-box, text.
+            Used by container, disclosure, heading, offcanvas, process-list, summary-box, teaser, text.
           </p>
         </li>
         <li
@@ -13267,7 +13267,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--ls-h3 skin sets the letter spacing for the primary h3 type styles. container disclosure heading offcanvas process-list summary-box text"
+          data-token-keywords="--ls-h3 skin sets the letter spacing for the primary h3 type styles. container disclosure heading offcanvas process-list summary-box teaser text"
         >
           <button
             aria-label="Copy --ls-h3"
@@ -13314,7 +13314,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by container, disclosure, heading, offcanvas, process-list, summary-box, text.
+            Used by container, disclosure, heading, offcanvas, process-list, summary-box, teaser, text.
           </p>
         </li>
         <li
@@ -13475,7 +13475,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--r-md skin sets the md corner radius. aside banner callout code cta error-summary footer form-input forms language offcanvas search status table teaser"
+          data-token-keywords="--r-md skin sets the md corner radius. aside banner callout code cta error-summary footer form-input forms language link-group offcanvas search status table teaser"
         >
           <button
             aria-label="Copy --r-md"
@@ -13522,12 +13522,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by aside, banner, callout, code, cta, error-summary, footer, form-input, forms, language, offcanvas, search, status, table, teaser.
+            Used by aside, banner, callout, code, cta, error-summary, footer, form-input, forms, language, link-group, offcanvas, search, status, table, teaser.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--r-lg skin sets the lg corner radius. footer form-input forms teaser"
+          data-token-keywords="--r-lg skin sets the lg corner radius. aside callout footer form-input forms stats-group summary-box teaser text-with-media"
         >
           <button
             aria-label="Copy --r-lg"
@@ -13574,7 +13574,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by footer, form-input, forms, teaser.
+            Used by aside, callout, footer, form-input, forms, stats-group, summary-box, teaser, text-with-media.
           </p>
         </li>
         <li
@@ -17471,7 +17471,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="typography.h3 type style combines the shared typography properties for this style. container disclosure heading offcanvas process-list summary-box text"
+          data-token-keywords="typography.h3 type style combines the shared typography properties for this style. container disclosure heading offcanvas process-list summary-box teaser text"
         >
           <button
             aria-label="Copy typography.h3"
@@ -17518,7 +17518,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by container, disclosure, heading, offcanvas, process-list, summary-box, text.
+            Used by container, disclosure, heading, offcanvas, process-list, summary-box, teaser, text.
           </p>
         </li>
         <li
@@ -18190,7 +18190,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-heading role sets the heading color in the active theme variation. accordion audio-player code container cta disclosure footer form-input forms heading jump-menu offcanvas process-list pull-quote search section stats-group summary-box tags teaser text"
+          data-token-keywords="--clr-heading role sets the heading color in the active theme variation. accordion audio-player code container cta disclosure footer form-input forms heading jump-menu link-group offcanvas process-list pull-quote search section stats-group summary-box tags teaser text"
         >
           <button
             aria-label="Copy --clr-heading"
@@ -18273,7 +18273,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by accordion, audio-player, code, container, cta, disclosure, footer, form-input, forms, heading, jump-menu, offcanvas, process-list, pull-quote, search, section, stats-group, summary-box, tags, teaser, text.
+            Used by accordion, audio-player, code, container, cta, disclosure, footer, form-input, forms, heading, jump-menu, link-group, offcanvas, process-list, pull-quote, search, section, stats-group, summary-box, tags, teaser, text.
           </p>
         </li>
         <li
@@ -18366,7 +18366,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-background role sets the background color in the active theme variation. announcement audio-player banner base container cta disclosure error-summary footer form-input forms gallery header jump-menu language main offcanvas process-list resource-list search section slider social status summary-box table tabs tags teaser text video"
+          data-token-keywords="--clr-background role sets the background color in the active theme variation. announcement aside audio-player banner base callout container cta disclosure error-summary footer form-input forms gallery header jump-menu language link-group main offcanvas process-list resource-list search section slider social stats-group status summary-box table tabs tags teaser text text-with-media video"
         >
           <button
             aria-label="Copy --clr-background"
@@ -18449,7 +18449,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by announcement, audio-player, banner, base, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, main, offcanvas, process-list, resource-list, search, section, slider, social, status, summary-box, table, tabs, tags, teaser, text, video.
+            Used by announcement, aside, audio-player, banner, base, callout, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, process-list, resource-list, search, section, slider, social, stats-group, status, summary-box, table, tabs, tags, teaser, text, text-with-media, video.
           </p>
         </li>
         <li
@@ -21355,7 +21355,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-highlight role paints decorative accents, glows, and gradient stops. container form-input list tags text"
+          data-token-keywords="--clr-highlight role paints decorative accents, glows, and gradient stops. container form-input list stats-group tags teaser text text-with-media"
         >
           <button
             aria-label="Copy --clr-highlight"
@@ -21438,12 +21438,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by container, form-input, list, tags, text.
+            Used by container, form-input, list, stats-group, tags, teaser, text, text-with-media.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-highlight role sets the highlight color in the opposite theme variation."
+          data-token-keywords="--clr-inverse-highlight role sets the highlight color in the opposite theme variation. teaser"
         >
           <button
             aria-label="Copy --clr-inverse-highlight"
@@ -21525,10 +21525,13 @@ exports[`Base/Token Reference TokenReference 1`] = `
               </code>
             </dd>
           </dl>
+          <p>
+            Used by teaser.
+          </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-highlight-text role colors highlight text, including overlines and tags. form-input tags"
+          data-token-keywords="--clr-highlight-text role colors highlight text, including overlines and tags. form-input tags teaser"
         >
           <button
             aria-label="Copy --clr-highlight-text"
@@ -21611,12 +21614,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by form-input, tags.
+            Used by form-input, tags, teaser.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-highlight-text role sets the highlight text color in the opposite theme variation."
+          data-token-keywords="--clr-inverse-highlight-text role sets the highlight text color in the opposite theme variation. teaser"
         >
           <button
             aria-label="Copy --clr-inverse-highlight-text"
@@ -21698,10 +21701,13 @@ exports[`Base/Token Reference TokenReference 1`] = `
               </code>
             </dd>
           </dl>
+          <p>
+            Used by teaser.
+          </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-signal role colors decorative signals such as badge dots and date icons. tags"
+          data-token-keywords="--clr-signal role colors decorative signals such as badge dots and date icons. tags teaser"
         >
           <button
             aria-label="Copy --clr-signal"
@@ -21784,7 +21790,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by tags.
+            Used by tags, teaser.
           </p>
         </li>
         <li
@@ -22047,7 +22053,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-deep role paints the deep surface behind gradients and postcard panels. container form-input"
+          data-token-keywords="--clr-deep role paints the deep surface behind gradients and postcard panels. container form-input teaser"
         >
           <button
             aria-label="Copy --clr-deep"
@@ -22130,7 +22136,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by container, form-input.
+            Used by container, form-input, teaser.
           </p>
         </li>
         <li
@@ -22393,7 +22399,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-scheme role sets the active color scheme. announcement aside back-to-top banner callout code container disclosure error-summary footer form-input forms gallery header jump-menu language link-group main offcanvas process-list search stats-group summary-box teaser text text-with-media"
+          data-token-keywords="--clr-scheme role sets the active color scheme. announcement aside back-to-top banner callout code container disclosure error-summary footer form-input forms gallery header jump-menu language link-group main offcanvas process-list resource-list search stats-group summary-box teaser text text-with-media"
         >
           <button
             aria-label="Copy --clr-scheme"
@@ -22476,7 +22482,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by announcement, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, process-list, search, stats-group, summary-box, teaser, text, text-with-media.
+            Used by announcement, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, process-list, resource-list, search, stats-group, summary-box, teaser, text, text-with-media.
           </p>
         </li>
         <li
@@ -22569,7 +22575,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-layer role sets the default surface color on the current layer. aside back-to-top callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list search stats-group summary-box tags teaser text text-with-media"
+          data-token-keywords="--clr-layer role sets the default surface color on the current layer. aside back-to-top callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list resource-list search stats-group summary-box tags teaser text text-with-media"
         >
           <button
             aria-label="Copy --clr-layer"
@@ -22652,7 +22658,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </dd>
           </dl>
           <p>
-            Used by aside, back-to-top, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, search, stats-group, summary-box, tags, teaser, text, text-with-media.
+            Used by aside, back-to-top, callout, code, container, disclosure, error-summary, footer, form-input, forms, language, link-group, main, offcanvas, process-list, resource-list, search, stats-group, summary-box, tags, teaser, text, text-with-media.
           </p>
         </li>
         <li
@@ -23024,9 +23030,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the aside background.
           </p>
-          <code>
-            var(--clr-layer)
-          </code>
+          <ul>
+            <li>
+              <code>
+                #{glass.paint(control)}
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-background)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-layer)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by aside.
           </p>
@@ -23053,9 +23073,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the aside border color.
           </p>
-          <code>
-            var(--clr-border)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-border)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-aside-border-color)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by aside.
           </p>
@@ -23082,9 +23111,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the aside border radius.
           </p>
-          <code>
-            var(--r-md)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--r-lg)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--r-md)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by aside.
           </p>
@@ -23816,9 +23854,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the callout background.
           </p>
-          <code>
-            var(--clr-layer)
-          </code>
+          <ul>
+            <li>
+              <code>
+                #{glass.paint(regular)}
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-background)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-layer)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by callout.
           </p>
@@ -23912,9 +23964,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the callout radius.
           </p>
-          <code>
-            var(--r-md)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--r-lg)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--r-md)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by callout.
           </p>
@@ -24247,7 +24308,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--cta-background-color hook adjusts the cta background color. base cta"
+          data-token-keywords="--cta-background-color hook adjusts the cta background color. base cta link-group"
         >
           <button
             aria-label="Copy --cta-background-color"
@@ -24295,12 +24356,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
           </ul>
           <p>
-            Used by base, cta.
+            Used by base, cta, link-group.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--cta-background-color-hover hook adjusts the cta background color hover. cta"
+          data-token-keywords="--cta-background-color-hover hook adjusts the cta background color hover. cta link-group"
         >
           <button
             aria-label="Copy --cta-background-color-hover"
@@ -24348,12 +24409,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
           </ul>
           <p>
-            Used by cta.
+            Used by cta, link-group.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--cta-border-color hook adjusts the cta border color. cta"
+          data-token-keywords="--cta-border-color hook adjusts the cta border color. cta link-group"
         >
           <button
             aria-label="Copy --cta-border-color"
@@ -24391,7 +24452,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
           </ul>
           <p>
-            Used by cta.
+            Used by cta, link-group.
           </p>
         </li>
         <li
@@ -24434,7 +24495,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--cta-color hook adjusts the cta color. cta"
+          data-token-keywords="--cta-color hook adjusts the cta color. cta link-group"
         >
           <button
             aria-label="Copy --cta-color"
@@ -24472,12 +24533,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
           </ul>
           <p>
-            Used by cta.
+            Used by cta, link-group.
           </p>
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--cta-color-hover hook adjusts the cta color hover. cta"
+          data-token-keywords="--cta-color-hover hook adjusts the cta color hover. cta link-group"
         >
           <button
             aria-label="Copy --cta-color-hover"
@@ -24515,7 +24576,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
           </ul>
           <p>
-            Used by cta.
+            Used by cta, link-group.
           </p>
         </li>
         <li
@@ -26175,9 +26236,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the link group border color.
           </p>
-          <code>
-            var(--clr-border)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-border)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-link-group-border-color)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by link-group.
           </p>
@@ -26204,9 +26274,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the link group border inline start color.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--link-group-border-color, var(--local-link-group-border-color))
+              </code>
+            </li>
+          </ul>
           <p>
             Used by link-group.
           </p>
@@ -26233,9 +26312,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the link group border radius.
           </p>
-          <code>
-            var(--r-sm)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--r-md)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--r-sm)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by link-group.
           </p>
@@ -26262,9 +26350,28 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the link group box background.
           </p>
-          <code>
-            var(--clr-layer)
-          </code>
+          <ul>
+            <li>
+              <code>
+                #{glass.paint(regular)}
+              </code>
+            </li>
+            <li>
+              <code>
+                #{glass.paint(regular, $hover: true)}
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-background)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-layer)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by link-group.
           </p>
@@ -27202,9 +27309,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the resource list background type.
           </p>
-          <code>
-            color-mix(in srgb, var(--clr-body) 8%, var(--clr-background))
-          </code>
+          <ul>
+            <li>
+              <code>
+                color-mix(in srgb, var(--clr-body) 8%, var(--clr-background))
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-resource-list-type-background)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by resource-list.
           </p>
@@ -27666,9 +27782,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the stats group accent.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-stats-group-accent)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by stats-group.
           </p>
@@ -27695,9 +27820,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the stats group background.
           </p>
-          <code>
-            var(--clr-layer)
-          </code>
+          <ul>
+            <li>
+              <code>
+                #{glass.paint(regular)}
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-background)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-layer)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by stats-group.
           </p>
@@ -27945,9 +28084,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the summary box background.
           </p>
-          <code>
-            var(--clr-layer)
-          </code>
+          <ul>
+            <li>
+              <code>
+                #{glass.paint(regular)}
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-background)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-layer)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by summary-box.
           </p>
@@ -27974,9 +28127,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the summary box border color.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-summary-box-border-color)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by summary-box.
           </p>
@@ -28609,9 +28771,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the teaser accent color.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-highlight)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by teaser.
           </p>
@@ -28641,6 +28812,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <ul>
             <li>
               <code>
+                #{glass.paint($surface)}
+              </code>
+            </li>
+            <li>
+              <code>
                 transparent
               </code>
             </li>
@@ -28652,6 +28828,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
             <li>
               <code>
                 var(--clr-layer)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-teaser-solid-paint, var(--clr-background))
               </code>
             </li>
           </ul>
@@ -28682,6 +28863,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the teaser border color.
           </p>
           <ul>
+            <li>
+              <code>
+                #{glass.hairline()}
+              </code>
+            </li>
             <li>
               <code>
                 transparent
@@ -28735,6 +28921,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0 2px 4px color-mix(in oklab, black 12%, transparent), 0 16px 36px color-mix(in oklab, black 22%, transparent)
               </code>
             </li>
+            <li>
+              <code>
+                var(--glass-shadow, var(--local-glass-shadow))
+              </code>
+            </li>
           </ul>
           <p>
             Used by teaser.
@@ -28771,6 +28962,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
             <li>
               <code>
                 0 4px 8px color-mix(in oklab, black 14%, transparent), 0 20px 40px color-mix(in oklab, black 28%, transparent)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--glass-shadow, var(--local-glass-shadow), 0 8px 20px -12px color-mix(in srgb, black 32%, transparent))
               </code>
             </li>
           </ul>
@@ -28872,9 +29068,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the teaser glow.
           </p>
-          <code>
-            var(--local-teaser-glow-image)
-          </code>
+          <ul>
+            <li>
+              <code>
+                none
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-teaser-glow-image)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by teaser.
           </p>
@@ -28902,6 +29107,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Adjusts the teaser padding.
           </p>
           <ul>
+            <li>
+              <code>
+                #{space(12)} #{space(12)} #{space(20)}
+              </code>
+            </li>
             <li>
               <code>
                 #{space(20)}
@@ -29064,9 +29274,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the text with media spotlight background.
           </p>
-          <code>
-            var(--clr-layer)
-          </code>
+          <ul>
+            <li>
+              <code>
+                #{glass.paint(regular)}
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-background)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-layer)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by text-with-media.
           </p>
@@ -29122,9 +29346,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the text with media spotlight shadow.
           </p>
-          <code>
-            0 #{space(8)} #{space(24)} color-mix(in srgb, var(--clr-body) 20%, transparent)
-          </code>
+          <ul>
+            <li>
+              <code>
+                0 #{space(8)} #{space(24)} color-mix(in srgb, var(--clr-body) 20%, transparent)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--glass-shadow, var(--local-glass-shadow))
+              </code>
+            </li>
+          </ul>
           <p>
             Used by text-with-media.
           </p>
@@ -38963,6 +39196,907 @@ exports[`Components/Teaser/Examples NewsPost 1`] = `
         </article>
       </div>
     </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Teaser/Examples OnBackgrounds 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <section
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-layout="stacked"
+      data-component-spacing="one"
+      data-component-style="none"
+      data-component-theme="cast-iron light"
+      data-component-width="wide"
+      id="section-teasers-plain"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="container__intro"
+        >
+          <h2
+            class="container__heading"
+          >
+            On the plain page background
+          </h2>
+        </div>
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="4"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            style="align-items: start"
+          >
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="landscape"
+              data-teaser-style="minimal"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__media"
+                  data-teaser-media="plain-image"
+                >
+                  <img
+                    alt="Glacial lakes in Patagonia"
+                    class="image teaser__image"
+                    height="400"
+                    loading="lazy"
+                    src="assets/images/example/gallery/patagonia-thumb.webp"
+                    width="600"
+                  />
+                </div>
+                <div
+                  class="teaser__content"
+                >
+                  <p
+                    class="teaser__overline"
+                  >
+                    News
+                  </p>
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                     
+                    <a
+                      class="teaser__heading-link"
+                      href="./?path=/story/components-gallery--gallery"
+                    >
+                      A new look at Patagonia’s glacial lakes
+                    </a>
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      See how the glacial lakes have grown in twenty years.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="portrait"
+              data-teaser-style="framed"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__media"
+                  data-teaser-media="plain-image"
+                >
+                  <img
+                    alt="Dunes in the Namib Desert"
+                    class="image teaser__image"
+                    height="400"
+                    loading="lazy"
+                    src="assets/images/example/gallery/namib-dunes-thumb.webp"
+                    width="600"
+                  />
+                </div>
+                <div
+                  class="teaser__content"
+                >
+                  <p
+                    class="teaser__overline"
+                  >
+                    Report
+                  </p>
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                    Namib Sand Sea imagery
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      A field guide to dune patterns.
+                    </p>
+                  </div>
+                  <div
+                    class="teaser__actions"
+                  >
+                    <a
+                      class="teaser__file"
+                      href="./assets/images/example/gallery/namib-dunes.webp"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="file-icon icon teaser__file-icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"
+                        />
+                      </svg>
+                       Download Namib Sand Sea imagery (WebP)
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="landscape"
+              data-teaser-preset="event"
+              data-teaser-style="card"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__media"
+                  data-teaser-media="plain-image"
+                >
+                  <img
+                    alt="Mount St. Helens from orbit"
+                    class="image teaser__image"
+                    height="400"
+                    loading="lazy"
+                    src="assets/images/example/gallery/mount-st-helens-thumb.webp"
+                    width="600"
+                  />
+                </div>
+                <div
+                  class="teaser__content"
+                >
+                  <p
+                    class="teaser__overline"
+                  >
+                    Field trip
+                  </p>
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                    Mount St. Helens field workshop
+                  </h3>
+                  <time
+                    class="teaser__date"
+                    datetime="2027-06-12"
+                  >
+                    June 12, 2027
+                  </time>
+                  <dl
+                    class="teaser__meta"
+                  >
+                    <div
+                      class="teaser__meta-item"
+                    >
+                      <dt>
+                        <svg
+                          aria-hidden="true"
+                          class="icon meta-icon teaser__meta-icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="m612-292 56-56-148-148v-184h-80v216l172 172ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z"
+                          />
+                        </svg>
+                         Time
+                      </dt>
+                      <dd>
+                        10:00 a.m.
+                      </dd>
+                    </div>
+                    <div
+                      class="teaser__meta-item"
+                    >
+                      <dt>
+                        <svg
+                          aria-hidden="true"
+                          class="icon meta-icon teaser__meta-icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M480-480q33 0 56.5-23.5T560-560q0-33-23.5-56.5T480-640q-33 0-56.5 23.5T400-560q0 33 23.5 56.5T480-480Zm0 294q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 106Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z"
+                          />
+                        </svg>
+                         Location
+                      </dt>
+                      <dd>
+                        Mount St. Helens
+                      </dd>
+                    </div>
+                  </dl>
+                  <div
+                    class="teaser__actions"
+                  >
+                    <ul
+                      class="teaser__links"
+                      role="list"
+                    >
+                      <li>
+                        <a
+                          class="teaser__link"
+                          href="./?path=/story/examples-event-page--event-page"
+                        >
+                          Details
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="teaser__link"
+                          href="./?path=/story/components-forms-kitchen-sink-form--kitchen-sink-form"
+                        >
+                          Register
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="landscape"
+              data-teaser-style="postcard"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__media"
+                  data-teaser-media="plain-image"
+                >
+                  <img
+                    alt="The aurora above the Earth at night"
+                    class="image teaser__image"
+                    height="400"
+                    loading="lazy"
+                    src="assets/images/example/gallery/aurora-thumb.webp"
+                    width="600"
+                  />
+                </div>
+                <div
+                  class="teaser__content"
+                >
+                  <p
+                    class="teaser__overline"
+                  >
+                    Event
+                  </p>
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                     
+                    <a
+                      class="teaser__heading-link"
+                      href="./?path=/story/components-gallery--gallery"
+                    >
+                      Night sky Fridays
+                    </a>
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      Join us in the planetarium from 7 to 10 p.m.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-layout="stacked"
+      data-component-spacing="one"
+      data-component-style="none"
+      data-component-texture="waves"
+      data-component-theme="cast-iron light"
+      data-component-width="wide"
+      id="section-teasers-texture"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="container__intro"
+        >
+          <h2
+            class="container__heading"
+          >
+            On a ground with the waves texture
+          </h2>
+        </div>
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-column-focus="2"
+          data-grid-columns="2"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="focus"
+        >
+          <div
+            class="grid__inner"
+            style="align-items: start"
+          >
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="landscape"
+              data-teaser-style="spotlight"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__media"
+                  data-teaser-media="plain-image"
+                >
+                  <img
+                    alt="Dunes in the Namib Desert"
+                    class="image teaser__image"
+                    height="400"
+                    loading="lazy"
+                    src="assets/images/example/gallery/namib-dunes-thumb.webp"
+                    width="600"
+                  />
+                </div>
+                <div
+                  class="teaser__content"
+                >
+                  <p
+                    class="teaser__overline"
+                  >
+                    Exhibition
+                  </p>
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                    Deserts that move
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p>
+                      See how wind shapes the Namib Desert.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="teaser"
+              data-teaser-layout="inline"
+              data-teaser-media-alignment="left"
+              data-teaser-media-shape="square"
+              data-teaser-preset="navigation"
+              data-teaser-style="card"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__media"
+                  data-teaser-media="plain-image"
+                >
+                  <img
+                    alt="Monterrey and the Sierra Madre from orbit"
+                    class="image teaser__image"
+                    height="400"
+                    loading="lazy"
+                    src="assets/images/example/gallery/monterrey-thumb.webp"
+                    width="600"
+                  />
+                </div>
+                <div
+                  class="teaser__content"
+                >
+                  <p
+                    class="teaser__overline"
+                  >
+                    News
+                  </p>
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                     
+                    <a
+                      class="teaser__heading-link teaser__heading-link--stretched"
+                      href="./?path=/story/components-gallery--gallery"
+                    >
+                      Monterrey, mapped from the space station 
+                      <svg
+                        aria-hidden="true"
+                        class="heading-arrow icon teaser__heading-arrow"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                        />
+                      </svg>
+                    </a>
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      See how the city climbs into the Sierra Madre.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-gradient="true"
+      data-component-layout="stacked"
+      data-component-spacing="one"
+      data-component-style="none"
+      data-component-texture="waves"
+      data-component-theme="cast-iron dark"
+      data-component-width="wide"
+      id="section-teasers-gradient"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="container__intro"
+        >
+          <h2
+            class="container__heading"
+          >
+            On a brand gradient with the waves texture
+          </h2>
+        </div>
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-column-focus="1"
+          data-grid-columns="2"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="focus"
+        >
+          <div
+            class="grid__inner"
+            style="align-items: start"
+          >
+            <article
+              class="teaser"
+              data-teaser-layout="inline"
+              data-teaser-media-alignment="left"
+              data-teaser-media-shape="landscape"
+              data-teaser-style="postcard"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__media"
+                  data-teaser-media="plain-image"
+                >
+                  <img
+                    alt="Mount St. Helens from orbit"
+                    class="image teaser__image"
+                    height="400"
+                    loading="lazy"
+                    src="assets/images/example/gallery/mount-st-helens-thumb.webp"
+                    width="600"
+                  />
+                </div>
+                <div
+                  class="teaser__content"
+                >
+                  <p
+                    class="teaser__overline"
+                  >
+                    Talk
+                  </p>
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                     
+                    <a
+                      class="teaser__heading-link"
+                      href="./?path=/story/examples-event-page--event-page"
+                    >
+                      Mount St. Helens, forty-seven years on
+                    </a>
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      Learn how the forest came back after 1980.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="landscape"
+              data-teaser-preset="navigation"
+              data-teaser-style="postcard"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__content"
+                >
+                  <p
+                    class="teaser__overline"
+                  >
+                    Support
+                  </p>
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                     
+                    <a
+                      class="teaser__heading-link teaser__heading-link--stretched"
+                      href="./?path=/story/examples-basic--basic"
+                    >
+                      Help keep the planetarium free for schools 
+                      <svg
+                        aria-hidden="true"
+                        class="heading-arrow icon teaser__heading-arrow"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                        />
+                      </svg>
+                    </a>
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      Your gift funds school visits.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-layout="stacked"
+      data-component-spacing="one"
+      data-component-style="none"
+      data-component-theme="cast-iron dark"
+      data-component-width="wide"
+      id="section-teasers-dark"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="container__intro"
+        >
+          <h2
+            class="container__heading"
+          >
+            In the dark variation
+          </h2>
+        </div>
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="half"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+            style="align-items: start"
+          >
+            <article
+              class="teaser"
+              data-teaser-layout="inline"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="landscape"
+              data-teaser-preset="result"
+              data-teaser-style="minimal"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__content"
+                >
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                     
+                    <a
+                      class="teaser__heading-link"
+                      href="./?path=/story/components-gallery--gallery"
+                    >
+                      Aurora photography from the space station
+                    </a>
+                  </h3>
+                  <p
+                    class="teaser__display-url"
+                  >
+                    example.org › galleries › earth-from-orbit
+                  </p>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      How astronauts photograph the northern lights from orbit.
+                    </p>
+                  </div>
+                  <dl
+                    class="teaser__meta"
+                  >
+                    <div
+                      class="teaser__meta-item"
+                    >
+                      <dt>
+                        Type
+                      </dt>
+                      <dd>
+                        Gallery
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </article>
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="circle"
+              data-teaser-preset="profile"
+              data-teaser-style="card"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__media"
+                  data-teaser-media="plain-image"
+                >
+                  <img
+                    alt=""
+                    class="image teaser__image"
+                    height="300"
+                    loading="lazy"
+                    src="assets/images/example/watch-Image.png"
+                    width="300"
+                  />
+                </div>
+                <div
+                  class="teaser__content"
+                >
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                    Eara Mclusky
+                  </h3>
+                  <p
+                    class="teaser__subheading"
+                  >
+                    Science outreach coordinator
+                  </p>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      Eara runs workshops that make science easier to explore.
+                    </p>
+                  </div>
+                  <div
+                    class="teaser__actions"
+                  >
+                    <ul
+                      class="teaser__links"
+                      role="list"
+                    >
+                      <li>
+                        <a
+                          class="teaser__link"
+                          href="mailto:eara@example.org"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="icon link-icon teaser__link-icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                            />
+                          </svg>
+                           Email
+                          <span
+                            class="teaser__link-context visually-hidden"
+                          >
+                             Eara Mclusky
+                          </span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="teaser__link"
+                          href="tel:+12025550123"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="icon link-icon teaser__link-icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z"
+                            />
+                          </svg>
+                           Call
+                          <span
+                            class="teaser__link-context visually-hidden"
+                          >
+                             Eara Mclusky
+                          </span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="landscape"
+              data-teaser-style="spotlight"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__media"
+                  data-teaser-media="plain-image"
+                >
+                  <img
+                    alt="A Caribbean reef from orbit"
+                    class="image teaser__image"
+                    height="400"
+                    loading="lazy"
+                    src="assets/images/example/gallery/caribbean-thumb.webp"
+                    width="600"
+                  />
+                </div>
+                <div
+                  class="teaser__content"
+                >
+                  <p
+                    class="teaser__overline"
+                  >
+                    Gallery
+                  </p>
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                    Reefs from the station window
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      Shallow seas glow turquoise in this series.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 </DocumentFragment>
 `;

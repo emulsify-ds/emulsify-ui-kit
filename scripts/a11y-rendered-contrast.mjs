@@ -51,6 +51,10 @@ function prepareMeasurements(selectors, filePart) {
       if (!node.textContent.trim()) continue;
       const parent = node.parentElement;
       if (parent.closest(':disabled, [aria-disabled="true"]')) continue;
+      const context = parent.closest('.visually-hidden, .sr-only');
+      // The kit clips these accessible names to an empty rectangle.
+      if (context && getComputedStyle(context).clipPath === 'inset(50%)')
+        continue;
       const style = getComputedStyle(parent);
       if (style.visibility !== 'visible') continue;
       const ancestors = [];

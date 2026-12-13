@@ -1,5 +1,6 @@
 // Air skin for Callout.
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .callout {
@@ -7,12 +8,31 @@
 
     gap: var(--callout-gap, #{space(24)});
     padding: var(--callout-padding, #{space(24)});
-    border-radius: var(--callout-radius, var(--r-md));
+    border-radius: var(--callout-radius, var(--r-lg));
     color: var(--clr-body);
-    background: var(--callout-background, var(--clr-layer));
 
-    @include breakpoint('md') {
-      padding: var(--callout-padding, #{space(40)});
+    // Keep the panel solid when its own Container already paints a ground.
+    &:where([data-component-bg='true'] > .container__inner > *) {
+      @include glass.glass-context(false);
+
+      background: var(--callout-background, var(--clr-layer));
+    }
+
+    &:not(:where([data-component-bg='true'] > .container__inner > *)) {
+      --local-callout-background: var(
+        --callout-background,
+        #{glass.paint(regular)}
+      );
+      --local-callout-background-solid: var(
+        --callout-background,
+        var(--clr-background)
+      );
+      @include glass.glass(
+        regular,
+        $paint: var(--local-callout-background),
+        $solid-paint: var(--local-callout-background-solid),
+        $background-property: background
+      );
     }
   }
 

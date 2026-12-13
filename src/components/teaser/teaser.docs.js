@@ -52,7 +52,7 @@ Every style works with both layouts. Stacked puts media above the copy. Inline p
 
 Use \`teaser__preset\` to set content and layout defaults. Choose any treatment with \`teaser__style\`.
 
-In Storybook, find Event, News Post, Profile, Resource, and Search Result under **Components → Teaser → Examples**. Each preview pairs a content type with a fixed style and layout at Narrow width. Use the theme and variation controls to see it in each palette.
+In Storybook, find Event, News Post, Profile, Resource, Search Result, and On backgrounds under **Components → Teaser → Examples**. Use the theme and variation controls to see each example in its own palette. [On backgrounds](./?path=/story/components-teaser-examples--on-backgrounds)
 
 | Preset | When to use it |
 | --- | --- |
@@ -145,7 +145,9 @@ Minimal inherits the containing surface. Framed paints the theme's background in
 
 Without the skin, Teaser keeps its responsive media and copy layout, stretched links, minimum targets, and visible focus treatment.
 
-Set \`--teaser-glow\` to customize the decorative gradient or set it to \`none\` to remove it. The glow takes its color from the primary role of the surface. Check contrast across the gradient when changing it. Use \`--teaser-accent-color\` for Spotlight's top band. Customize surfaces and edges with \`--teaser-background\`, \`--teaser-border-color\`, and \`--teaser-radius\`. Use \`--teaser-color\` for text color and \`--teaser-box-shadow\` and \`--teaser-box-shadow-hover\` for the Card and Spotlight shadows. Teaser uses the \`--teaser-padding\` and \`--teaser-gap\` structure hooks to align and overlap media with copy.
+Air draws Framed, Card, and Spotlight with regular glass and Postcard with inverse glass. A stretched Spotlight uses an opaque tint when CSS Anchor Positioning is unavailable. The Profile strip and text-only Postcard use the highlight role for their glow.
+
+Set \`--teaser-glow\` to customize the decorative gradient or set it to \`none\` to remove it. Classic takes the glow color from the primary role. Check contrast across the gradient when changing it. Use \`--teaser-accent-color\` for Spotlight's accent above the copy. Customize surfaces and edges with \`--teaser-background\`, \`--teaser-border-color\`, and \`--teaser-radius\`. Use \`--teaser-color\` for text color and \`--teaser-box-shadow\` and \`--teaser-box-shadow-hover\` for the Card and Spotlight shadows. Teaser uses the \`--teaser-padding\` and \`--teaser-gap\` structure hooks to align and overlap media with copy.
 
 ${componentStyling('teaser')}
 

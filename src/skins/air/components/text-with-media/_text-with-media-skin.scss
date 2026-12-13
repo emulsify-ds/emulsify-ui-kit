@@ -1,45 +1,102 @@
 // Air skin for Text with Media.
 
 @use '../../../../base' as *;
+@use '../../lib/glass';
+
+@mixin -spotlight-glass {
+  --local-text-with-media-panel-paint: var(
+    --text-with-media-spotlight-background,
+    #{glass.paint(regular)}
+  );
+  --local-text-with-media-panel-solid-paint: var(
+    --text-with-media-spotlight-background,
+    var(--clr-background)
+  );
+  --local-text-with-media-panel-shadow: var(
+    --text-with-media-spotlight-shadow,
+    var(--glass-shadow, var(--local-glass-shadow))
+  );
+
+  @include glass.glass(
+    regular,
+    $paint: var(--local-text-with-media-panel-paint),
+    $solid-paint: var(--local-text-with-media-panel-solid-paint),
+    $shadow: var(--local-text-with-media-panel-shadow)
+  );
+
+  border-radius: var(--r-lg);
+}
+
+@mixin -spotlight-bar {
+  content: '';
+  inline-size: 2.25rem;
+  block-size: 0.1875rem;
+  border-radius: 0.125rem;
+  background-color: var(--clr-highlight);
+}
 
 @include skin {
   .text-with-media[data-component-display='spotlight'] {
-    --text-with-media-panel-background: var(
-      --text-with-media-spotlight-background,
-      var(--clr-layer)
-    );
-    --text-with-media-panel-shadow: var(
-      --text-with-media-spotlight-shadow,
-      0 #{space(8)} #{space(24)}
-        color-mix(in srgb, var(--clr-body) 20%, transparent)
-    );
-
     > .text-with-media__body {
-      @include layer-surface(var(--text-with-media-panel-background));
+      @include layer-surface($background-color: null);
+      @include -spotlight-glass;
 
       color: inherit;
-      box-shadow: var(--text-with-media-panel-shadow);
+
+      &::before {
+        @include -spotlight-bar;
+
+        display: block;
+        margin-block-end: space(12);
+      }
     }
 
     &:has(> .text-with-media__media:not(:only-child)) {
       @include breakpoint('md') {
+        // Structure places the panel behind the copy and keeps interactive
+        // media and captions above it.
         &::before {
-          color-scheme: inherit;
-          background-color: var(--text-with-media-panel-background);
-          box-shadow: var(--text-with-media-panel-shadow);
+          @include -spotlight-glass;
         }
 
         > .text-with-media__header {
           color: inherit;
           color-scheme: inherit;
+
+          &::before {
+            @include -spotlight-bar;
+          }
         }
 
         > .text-with-media__body {
+          border: 0;
           background-color: transparent;
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
           box-shadow: none;
+        }
+
+        &:has(> .text-with-media__header) > .text-with-media__body::before {
+          content: none;
         }
       }
     }
+
+    // Only an ordinary, unlinked image sits behind the overlapping panel.
+    &:has(
+        > .text-with-media__media
+          > :is(img.image, figure.image__figure):only-child
+      ):not(:has(> .text-with-media__media .image__link)) {
+      @include breakpoint('md') {
+        &::before {
+          @include glass.glass-context;
+        }
+      }
+    }
+  }
+
+  .text-with-media__media :where(img, video, iframe, .video__player) {
+    border-radius: var(--r-lg);
   }
 
   .text-with-media__header {

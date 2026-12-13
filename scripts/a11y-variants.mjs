@@ -76,10 +76,14 @@ const kitchenSinkTexture = {
   selector: '#section-kitchen-sink-texture > .container__inner',
   target: 'legend > span',
 };
+const teaserBackgroundsStory = 'components-teaser-examples--on-backgrounds';
+const teaserProfileStory = 'components-teaser-examples--profile';
+const teaserBackgrounds = '#section-teasers-texture, #section-teasers-gradient';
 const measuredDefaults = [
   ...gradientStories,
   kitchenSinkBackgroundsStory,
-  ...(skin === 'air' ? [linkGroupStory] : []),
+  teaserBackgroundsStory,
+  ...(skin === 'air' ? [linkGroupStory, teaserProfileStory] : []),
 ];
 const airPaintSurfaces = [
   gradientSurface,
@@ -90,6 +94,13 @@ const airPaintSurfaces = [
   '.code__button--copy',
   '.form-input__combobox-options[role="listbox"]',
   '.js-form-input__picker:modal',
+  '.teaser:is([data-teaser-style="framed"], [data-teaser-style="card"], [data-teaser-style="postcard"], [data-teaser-style="spotlight"])',
+  '.callout',
+  '.summary-box',
+  '.aside',
+  '[data-link-group-display="boxes"] .link-group__link',
+  '.stats-group__item',
+  '.text-with-media[data-component-display="spotlight"]',
 ].join(', ');
 const compact = { width: 480, height: 800 };
 const dialog = {
@@ -728,6 +739,23 @@ const storyStates = {
       focus: '.teaser__heading-link',
     },
   ],
+  [teaserBackgroundsStory]: themeNames.map((name) => ({
+    label: `${name} teasers on four backgrounds`,
+    args: `theme:${name}`,
+    expected: `#section-teasers-texture[data-component-theme~="${name}"]`,
+    texture: true,
+  })),
+  'components-text-with-media--text-with-media':
+    skin === 'air'
+      ? [
+          {
+            label: 'spotlight panel overlapping an image',
+            args: 'text_with_media__display:spotlight',
+            expected:
+              ':has(.text-with-media[data-component-display="spotlight"])',
+          },
+        ]
+      : [],
   'components-text--text': [
     {
       label: 'formatted table and captioned image',
@@ -1805,6 +1833,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   let findings = issues;
   const gradientStory = gradientStories.includes(id);
   const backgroundsStory = id === kitchenSinkBackgroundsStory;
+  const teasersOnBackgrounds = id === teaserBackgroundsStory;
   if (backgroundsStory) {
     findings = await reviewFormControlContrast(
       page,
@@ -1812,12 +1841,22 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
       kitchenSinkBackgrounds,
     );
   }
-  if (skin !== 'none' && (skin === 'air' || gradientStory || backgroundsStory))
+  if (
+    skin !== 'none' &&
+    (skin === 'air' ||
+      gradientStory ||
+      backgroundsStory ||
+      teasersOnBackgrounds)
+  )
     findings = await reviewRenderedSurfaceContrast(
       page,
       findings,
       gradientStory,
-      backgroundsStory ? kitchenSinkBackgrounds : undefined,
+      backgroundsStory
+        ? kitchenSinkBackgrounds
+        : teasersOnBackgrounds
+          ? teaserBackgrounds
+          : undefined,
     );
   if (footerTextureStories.includes(id)) {
     findings = await reviewTextureContrast(page, findings, footerTexture);
@@ -1862,7 +1901,11 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
       reason: 'elmPartiallyObscured',
     });
   }
-  if (id === teaserStory || id === teaserResourcesStory) {
+  if (
+    id === teaserStory ||
+    id === teaserResourcesStory ||
+    teasersOnBackgrounds
+  ) {
     findings = await reviewTeaserGlowContrast(page, findings);
   }
   return findings

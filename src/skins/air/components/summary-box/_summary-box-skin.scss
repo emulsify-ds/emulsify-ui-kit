@@ -1,15 +1,41 @@
 // Air skin for Summary Box.
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .summary-box {
-    @include layer-surface(var(--summary-box-background, var(--clr-layer)));
+    --local-summary-box-background: var(
+      --summary-box-background,
+      #{glass.paint(regular)}
+    );
+    --local-summary-box-background-solid: var(
+      --summary-box-background,
+      var(--clr-background)
+    );
+    --local-summary-box-border-color: #{glass.hairline()};
+    @include layer-surface($background-color: null);
 
     gap: var(--summary-box-gap, #{space(16)});
     padding: var(--summary-box-padding, #{space(24)});
-    border-inline-start: space(4) solid
-      var(--summary-box-border-color, var(--clr-link));
+    border: 1px solid var(--local-summary-box-border-color);
+    border-inline-start-color: var(
+      --summary-box-border-color,
+      var(--local-summary-box-border-color)
+    );
+    border-radius: var(--r-lg);
     color: var(--clr-body);
+
+    & {
+      @include glass.glass(
+        regular,
+        $paint: var(--local-summary-box-background),
+        $solid-paint: var(--local-summary-box-background-solid)
+      );
+    }
+  }
+
+  .summary-box__heading {
+    font-weight: font-weight('primary-bold');
   }
 
   :where(.summary-box__text) {

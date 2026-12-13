@@ -887,9 +887,19 @@
         "modifiers": [],
         "dataAttributes": {},
         "customProperties": {
-          "--aside-background": "var(--clr-layer)",
-          "--aside-border-color": "var(--clr-border)",
-          "--aside-border-radius": "var(--r-md)",
+          "--aside-background": [
+            "#{glass.paint(control)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
+          "--aside-border-color": [
+            "var(--clr-border)",
+            "var(--local-aside-border-color)"
+          ],
+          "--aside-border-radius": [
+            "var(--r-lg)",
+            "var(--r-md)"
+          ],
           "--aside-gap": "#{space(24)}",
           "--aside-padding": "#{space(24)}"
         },
@@ -2669,15 +2679,26 @@
           "callout__overline"
         ],
         "modifiers": [],
-        "dataAttributes": {},
+        "dataAttributes": {
+          "data-component-bg": [
+            "true"
+          ]
+        },
         "customProperties": {
-          "--callout-background": "var(--clr-layer)",
+          "--callout-background": [
+            "#{glass.paint(regular)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
           "--callout-gap": "#{space(24)}",
           "--callout-padding": [
             "#{space(24)}",
             "#{space(40)}"
           ],
-          "--callout-radius": "var(--r-md)"
+          "--callout-radius": [
+            "var(--r-lg)",
+            "var(--r-md)"
+          ]
         },
         "customPropertyLayers": {
           "--callout-background": "skin",
@@ -8199,16 +8220,33 @@
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-cta-variant": [
+            "primary"
+          ],
           "data-link-group-display": [
             "boxes",
             "button"
           ]
         },
         "customProperties": {
-          "--link-group-border-color": "var(--clr-border)",
-          "--link-group-border-inline-start-color": "var(--clr-link)",
-          "--link-group-border-radius": "var(--r-sm)",
-          "--link-group-box-background": "var(--clr-layer)",
+          "--link-group-border-color": [
+            "var(--clr-border)",
+            "var(--local-link-group-border-color)"
+          ],
+          "--link-group-border-inline-start-color": [
+            "var(--clr-link)",
+            "var(--link-group-border-color, var(--local-link-group-border-color))"
+          ],
+          "--link-group-border-radius": [
+            "var(--r-md)",
+            "var(--r-sm)"
+          ],
+          "--link-group-box-background": [
+            "#{glass.paint(regular)}",
+            "#{glass.paint(regular, $hover: true)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
           "--link-group-padding": "#{space(16)} #{space(24)}"
         },
         "customPropertyLayers": {
@@ -10988,7 +11026,10 @@
         "modifiers": [],
         "dataAttributes": {},
         "customProperties": {
-          "--resource-list-background-type": "color-mix(in srgb, var(--clr-body) 8%, var(--clr-background))",
+          "--resource-list-background-type": [
+            "color-mix(in srgb, var(--clr-body) 8%, var(--clr-background))",
+            "var(--local-resource-list-type-background)"
+          ],
           "--resource-list-border-radius-type": "var(--r-sm)",
           "--resource-list-color-meta": "var(--clr-body)"
         },
@@ -12513,8 +12554,15 @@
           ]
         },
         "customProperties": {
-          "--stats-group-accent": "var(--clr-link)",
-          "--stats-group-background": "var(--clr-layer)",
+          "--stats-group-accent": [
+            "var(--clr-link)",
+            "var(--local-stats-group-accent)"
+          ],
+          "--stats-group-background": [
+            "#{glass.paint(regular)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
           "--stats-group-metric": "var(--clr-heading)",
           "--stats-group-padding": "#{space(24)}"
         },
@@ -12905,13 +12953,21 @@
         "block": "summary-box",
         "elements": [
           "summary-box__body",
+          "summary-box__heading",
           "summary-box__text"
         ],
         "modifiers": [],
         "dataAttributes": {},
         "customProperties": {
-          "--summary-box-background": "var(--clr-layer)",
-          "--summary-box-border-color": "var(--clr-link)",
+          "--summary-box-background": [
+            "#{glass.paint(regular)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
+          "--summary-box-border-color": [
+            "var(--clr-link)",
+            "var(--local-summary-box-border-color)"
+          ],
           "--summary-box-gap": "#{space(16)}",
           "--summary-box-padding": "#{space(24)}"
         },
@@ -14138,24 +14194,32 @@
           ]
         },
         "customProperties": {
-          "--teaser-accent-color": "var(--clr-link)",
+          "--teaser-accent-color": [
+            "var(--clr-highlight)",
+            "var(--clr-link)"
+          ],
           "--teaser-background": [
+            "#{glass.paint($surface)}",
             "transparent",
             "var(--clr-background)",
-            "var(--clr-layer)"
+            "var(--clr-layer)",
+            "var(--local-teaser-solid-paint, var(--clr-background))"
           ],
           "--teaser-border-color": [
+            "#{glass.hairline()}",
             "transparent",
             "var(--clr-border)",
             "var(--clr-heading)"
           ],
           "--teaser-box-shadow": [
             "0 1px 2px color-mix(in oklab, black 8%, transparent), 0 8px 24px color-mix(in oklab, black 12%, transparent)",
-            "0 2px 4px color-mix(in oklab, black 12%, transparent), 0 16px 36px color-mix(in oklab, black 22%, transparent)"
+            "0 2px 4px color-mix(in oklab, black 12%, transparent), 0 16px 36px color-mix(in oklab, black 22%, transparent)",
+            "var(--glass-shadow, var(--local-glass-shadow))"
           ],
           "--teaser-box-shadow-hover": [
             "0 2px 4px color-mix(in oklab, black 12%, transparent), 0 12px 32px color-mix(in oklab, black 22%, transparent)",
-            "0 4px 8px color-mix(in oklab, black 14%, transparent), 0 20px 40px color-mix(in oklab, black 28%, transparent)"
+            "0 4px 8px color-mix(in oklab, black 14%, transparent), 0 20px 40px color-mix(in oklab, black 28%, transparent)",
+            "var(--glass-shadow, var(--local-glass-shadow), 0 8px 20px -12px color-mix(in srgb, black 32%, transparent))"
           ],
           "--teaser-color": "var(--clr-body)",
           "--teaser-gap": [
@@ -14163,8 +14227,12 @@
             "#{space(24)}",
             "0"
           ],
-          "--teaser-glow": "var(--local-teaser-glow-image)",
+          "--teaser-glow": [
+            "none",
+            "var(--local-teaser-glow-image)"
+          ],
           "--teaser-padding": [
+            "#{space(12)} #{space(12)} #{space(20)}",
             "#{space(20)}",
             "#{space(24)}",
             "#{space(8)}"
@@ -14215,6 +14283,9 @@
           "--teaser-glow": [
             "air",
             "classic"
+          ],
+          "--teaser-padding": [
+            "air"
           ],
           "--teaser-radius": [
             "air",
@@ -14865,9 +14936,16 @@
             "#{space(48)}",
             "#{space(64)}"
           ],
-          "--text-with-media-spotlight-background": "var(--clr-layer)",
+          "--text-with-media-spotlight-background": [
+            "#{glass.paint(regular)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
           "--text-with-media-spotlight-overlap": "var(--text-with-media-panel-size)",
-          "--text-with-media-spotlight-shadow": "0 #{space(8)} #{space(24)} color-mix(in srgb, var(--clr-body) 20%, transparent)"
+          "--text-with-media-spotlight-shadow": [
+            "0 #{space(8)} #{space(24)} color-mix(in srgb, var(--clr-body) 20%, transparent)",
+            "var(--glass-shadow, var(--local-glass-shadow))"
+          ]
         },
         "customPropertyLayers": {
           "--grid-spacing": "structure",

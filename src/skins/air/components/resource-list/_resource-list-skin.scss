@@ -1,10 +1,20 @@
 // Air skin for Resource List.
 
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .resource-list__heading {
     margin-block-end: space(24);
+  }
+
+  .resource-list__list {
+    gap: space(12);
+  }
+
+  .resource-list__item + .resource-list__item {
+    padding-block-start: space(12);
+    border-block-start: 1px solid glass.hairline();
   }
 
   .resource-list__meta {
@@ -12,14 +22,23 @@
   }
 
   .resource-list__type {
-    padding: space(2) space(8);
+    --local-resource-list-type-background: var(--clr-layer);
+
+    padding: space(4) space(12);
     border-radius: var(--resource-list-border-radius-type, var(--r-sm));
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-medium');
 
     // Keep Mona Sans glyph bounds within the tinted label.
     line-height: line-height('normal');
+    color-scheme: var(--clr-scheme);
     background: var(
       --resource-list-background-type,
-      color-mix(in srgb, var(--clr-body) 8%, var(--clr-background))
+      var(--local-resource-list-type-background)
     );
+  }
+
+  .resource-list__link {
+    font-weight: font-weight('primary-bold');
   }
 }
