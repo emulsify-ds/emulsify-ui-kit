@@ -4,12 +4,23 @@
 
 @include skin {
   .embed__media :is(iframe, embed, object) {
+    border-radius: var(--embed-border-radius, var(--r-lg));
+  }
+
+  .container[data-component-width='full']
+    > .container__inner
+    > .embed
+    > .embed__media
+    :is(iframe, embed, object) {
     border-radius: var(--embed-border-radius, 0);
   }
 
   .embed__caption {
     margin-block-start: space(16);
     font-size: font-size('caption');
-    color: var(--embed-color-caption, var(--clr-body));
+    color: var(
+      --embed-color-caption,
+      color-mix(in srgb, var(--clr-body) 80%, var(--clr-background))
+    );
   }
 }
