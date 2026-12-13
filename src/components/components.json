@@ -684,6 +684,8 @@
         },
         "customProperties": {
           "--announcement-accent": [
+            "color-mix(in srgb, var(--clr-warning) 30%, var(--clr-body))",
+            "transparent",
             "var(--clr-link)",
             "var(--local-announcement-accent, var(--clr-warning))"
           ],
@@ -694,7 +696,8 @@
           "--announcement-border-color": "var(--clr-border)",
           "--announcement-icon-color": [
             "var(--clr-background)",
-            "var(--clr-body)"
+            "var(--clr-body)",
+            "var(--clr-highlight)"
           ]
         },
         "customPropertyLayers": {
@@ -1338,8 +1341,14 @@
         },
         "customProperties": {
           "--audio-player-control-color": "var(--local-audio-player-control-color)",
-          "--audio-player-progress-color": "var(--clr-body)",
-          "--audio-player-waveform-color": "color-mix(in srgb, var(--clr-body), var(--clr-background))"
+          "--audio-player-progress-color": [
+            "var(--clr-body)",
+            "var(--clr-link)"
+          ],
+          "--audio-player-waveform-color": [
+            "color-mix(in srgb, var(--clr-body) 30%, transparent)",
+            "color-mix(in srgb, var(--clr-body), var(--clr-background))"
+          ]
         },
         "customPropertyLayers": {
           "--audio-player-control-color": "skin",
@@ -1618,6 +1627,17 @@
           "default": []
         },
         {
+          "name": "banner__gradient",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Brand gradient",
+          "description": "Paint the section's brand gradient and use the dark variation. In Overlay, the gradient replaces the decorative media.",
+          "required": false,
+          "default": false
+        },
+        {
           "name": "banner__heading",
           "type": [
             "string",
@@ -1879,17 +1899,38 @@
           "data-banner-style": [
             "color-block",
             "overlay"
+          ],
+          "data-component-bg": [
+            "true"
+          ],
+          "data-component-gradient": [
+            "true"
+          ],
+          "data-component-texture": [],
+          "data-component-width": [
+            "full"
+          ],
+          "data-cta-variant": [
+            "link",
+            "secondary"
           ]
         },
         "customProperties": {
           "--banner-gap": "0",
           "--banner-media-position": "center top",
-          "--banner-media-radius": "var(--r-md)",
+          "--banner-media-radius": [
+            "var(--r-lg)",
+            "var(--r-md)"
+          ],
           "--banner-padding": [
             "#{space(32)} #{space(12)}",
             "#{space(32)} #{space(40)}"
           ],
-          "--banner-panel-background": "var(--clr-background)",
+          "--banner-panel-background": [
+            "#{$solid}",
+            "#{-banner-paint($surface)}",
+            "var(--clr-background)"
+          ],
           "--container-texture-color": "color-mix(in srgb, var(--clr-body) 12%, transparent)"
         },
         "customPropertyLayers": {
@@ -4093,6 +4134,9 @@
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-component-width": [
+            "full"
+          ],
           "data-embed-ratio": [
             "1-1",
             "16-9",
@@ -4101,8 +4145,14 @@
           ]
         },
         "customProperties": {
-          "--embed-border-radius": "0",
-          "--embed-color-caption": "var(--clr-body)"
+          "--embed-border-radius": [
+            "0",
+            "var(--r-lg)"
+          ],
+          "--embed-color-caption": [
+            "color-mix(in srgb, var(--clr-body) 80%, var(--clr-background))",
+            "var(--clr-body)"
+          ]
         },
         "customPropertyLayers": {
           "--embed-border-radius": "skin",
@@ -5976,8 +6026,14 @@
         },
         "customProperties": {
           "--gallery-background-color-expand": "var(--clr-background)",
-          "--gallery-border-radius-expand": "var(--r-sm)",
-          "--gallery-color-expand": "var(--clr-link)"
+          "--gallery-border-radius-expand": [
+            "var(--r-md)",
+            "var(--r-sm)"
+          ],
+          "--gallery-color-expand": [
+            "var(--clr-link)",
+            "white"
+          ]
         },
         "customPropertyLayers": {
           "--gallery-background-color-expand": "skin",
@@ -5986,7 +6042,6 @@
         },
         "customPropertySkins": {
           "--gallery-background-color-expand": [
-            "air",
             "classic"
           ],
           "--gallery-border-radius-expand": [
@@ -6878,7 +6933,8 @@
             "image",
             "none",
             "video"
-          ]
+          ],
+          "data-video-playing": []
         },
         "customProperties": {
           "--hero-color": "var(--clr-body)",
@@ -7325,7 +7381,10 @@
         "modifiers": [],
         "dataAttributes": {},
         "customProperties": {
-          "--image-color-caption": "var(--clr-body)"
+          "--image-color-caption": [
+            "color-mix(in srgb, var(--clr-body) 80%, var(--clr-background))",
+            "var(--clr-body)"
+          ]
         },
         "customPropertyLayers": {
           "--image-color-caption": "skin"
@@ -10758,7 +10817,10 @@
           ]
         },
         "customProperties": {
-          "--pull-quote-accent-color": "var(--clr-primary)",
+          "--pull-quote-accent-color": [
+            "var(--clr-highlight)",
+            "var(--clr-primary)"
+          ],
           "--pull-quote-border-radius": "50%",
           "--pull-quote-column-gap": [
             "#{space(16)}",
@@ -12081,8 +12143,14 @@
           ]
         },
         "customProperties": {
-          "--slider-border-radius-control": "var(--r-sm)",
-          "--slider-color-pager-dot": "var(--clr-link)",
+          "--slider-border-radius-control": [
+            "var(--r-md)",
+            "var(--r-sm)"
+          ],
+          "--slider-color-pager-dot": [
+            "var(--clr-border)",
+            "var(--clr-link)"
+          ],
           "--slider-gap": "var(--local-slider-gap, 1rem)",
           "--slider-viewport-background": "var(--clr-background)"
         },
@@ -15342,10 +15410,16 @@
           "--video-backdrop": "black",
           "--video-background-color-play": "var(--clr-secondary)",
           "--video-background-color-play-hover": "color-mix(in srgb, var(--clr-secondary) 85%, var(--clr-body))",
-          "--video-border-radius-play": "50%",
+          "--video-border-radius-play": [
+            "50%",
+            "var(--r-md)"
+          ],
           "--video-color-caption": "var(--clr-body)",
           "--video-color-credit": "var(--clr-secondary)",
-          "--video-color-play": "var(--clr-background)"
+          "--video-color-play": [
+            "var(--clr-background)",
+            "white"
+          ]
         },
         "customPropertyLayers": {
           "--video-backdrop": "skin",
@@ -15362,11 +15436,9 @@
             "classic"
           ],
           "--video-background-color-play": [
-            "air",
             "classic"
           ],
           "--video-background-color-play-hover": [
-            "air",
             "classic"
           ],
           "--video-border-radius-play": [

@@ -73,6 +73,8 @@ $surfaces: (
       $opacity: min(100%, calc(#{$opacity} + 8%));
     } @else if $surface == clear {
       $opacity: calc(#{$opacity} + 8%);
+    } @else if $surface == media {
+      $opacity: 40%;
     } @else if $surface == primary {
       @return $tint;
     }
@@ -119,6 +121,9 @@ $surfaces: (
   }
   @if $surface == photo {
     $brightness: brightness(var(--local-glass-photo-brightness, 1.7));
+  } @else if $surface == media {
+    // The 32% tint alone cannot give white icons 3:1 over a white frame.
+    $brightness: brightness(0.8);
   }
   @if $surface == primary {
     $top-rim: 42%;
@@ -204,5 +209,15 @@ $surfaces: (
   }
   @if $surface == primary {
     --local-glass-glow-strength: 22%;
+  }
+}
+
+@mixin media-focus {
+  // Either ring remains visible when the image behind the control changes.
+  @media screen and (forced-colors: none) {
+    box-shadow:
+      0 0 0 2px white,
+      0 0 0 4px black,
+      var(--glass-shadow, var(--local-glass-shadow));
   }
 }

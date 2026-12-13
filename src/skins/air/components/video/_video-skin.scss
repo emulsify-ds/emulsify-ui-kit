@@ -15,25 +15,40 @@
     @include transition((opacity, visibility), 200ms);
   }
 
-  .video__play {
-    &:focus-visible .video__play-icon {
-      box-shadow:
-        0 0 0 space(2) var(--clr-background),
-        0 0 0 space(8) var(--clr-secondary);
-    }
-
-    &:hover .video__play-icon {
-      background-color: var(
-        --video-background-color-play-hover,
-        color-mix(in srgb, var(--clr-secondary) 85%, var(--clr-body))
-      );
-    }
+  .video__player {
+    border-radius: var(--r-lg);
   }
 
   .video__play-icon {
-    border-radius: var(--video-border-radius-play, 50%);
-    color: var(--video-color-play, var(--clr-background));
-    background-color: var(--video-background-color-play, var(--clr-secondary));
+    @include glass.glass(
+      media,
+      always,
+      $paint: var(--video-background-color-play, #{glass.paint(media)}),
+      $solid-paint: var(--video-background-color-play, black)
+    );
+
+    inline-size: max(72px, 4.5rem);
+    block-size: max(72px, 4.5rem);
+    border-radius: var(--video-border-radius-play, var(--r-md));
+    color: var(--video-color-play, white);
+
+    .video__play:hover & {
+      @include glass.glass-hover(
+        media,
+        $paint: var(
+            --video-background-color-play-hover,
+            #{glass.paint(media, $hover: true)}
+          ),
+        $solid-paint: var(
+            --video-background-color-play-hover,
+            var(--video-background-color-play, black)
+          )
+      );
+    }
+
+    .video__play:focus-visible & {
+      @include glass.media-focus;
+    }
   }
 
   .video__toggle {

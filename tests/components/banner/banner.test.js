@@ -55,6 +55,7 @@ test('uses the default section layout and inherits the theme when no theme is su
     componentTexture: 'dot-grid',
   });
   expect(section.dataset.componentTheme).toBeUndefined();
+  expect(section.dataset.componentGradient).toBeUndefined();
   expect(section.querySelector('.banner').dataset.bannerStyle).toBe(
     'color-block',
   );
@@ -255,6 +256,65 @@ test.each([
   const section = renderBanner({ banner__style: 'overlay', ...props });
   expect(section.querySelector('.banner').dataset.bannerStyle).toBe(
     'color-block',
+  );
+});
+
+test.each(['color-block', 'overlay'])(
+  'uses its theme’s dark variation for a gradient %s banner',
+  (style) => {
+    const section = renderBanner({
+      banner__style: style,
+      banner__theme: 'sea-salt',
+      banner__theme__variation: 'light',
+      banner__gradient: true,
+      banner__show_background: false,
+      banner__texture: 'waves',
+      banner__image: {
+        src: '/workshop.jpg',
+        alt: 'A camera on a tripod',
+      },
+    });
+
+    expect(section.dataset).toMatchObject({
+      componentTheme: 'sea-salt dark',
+      componentBg: 'true',
+      componentGradient: 'true',
+      componentTexture: 'waves',
+    });
+    expect(section.querySelector('.banner').dataset.bannerStyle).toBe(style);
+    expect(section.querySelector('.banner__background')).toBeNull();
+    expect(Boolean(section.querySelector('.banner__media img'))).toBe(
+      style === 'color-block',
+    );
+  },
+);
+
+test('uses the default dark theme for a media-free gradient Overlay', () => {
+  const section = renderBanner({
+    banner__style: 'overlay',
+    banner__gradient: true,
+    banner__media_type: 'none',
+    banner__texture: 'none',
+  });
+
+  expect(section.dataset.componentTheme).toBe('cast-iron dark');
+  expect(section.dataset.componentGradient).toBe('true');
+  expect(section.dataset.componentTexture).toBeUndefined();
+  expect(section.querySelector('.banner').dataset.bannerStyle).toBe('overlay');
+});
+
+test('keeps a composed media slot in a gradient Color Block', () => {
+  const section = renderBanner({
+    banner__style: 'overlay',
+    banner__gradient: true,
+    banner__media_content: '<span>Composed media</span>',
+  });
+
+  expect(section.querySelector('.banner').dataset.bannerStyle).toBe(
+    'color-block',
+  );
+  expect(section.querySelector('.banner__media').textContent.trim()).toBe(
+    'Composed media',
   );
 });
 

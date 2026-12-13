@@ -27,6 +27,7 @@ const {
   banner__alignment,
   banner__media_type,
   banner__style,
+  banner__gradient,
   banner__texture,
   banner__video: video,
   banner__ctas: actions,
@@ -69,6 +70,7 @@ export default {
       : themeControls.args.theme,
     themeVariation: 'dark',
     banner__style,
+    banner__gradient,
     banner__texture,
     banner__alignment,
     banner__overline,
@@ -89,6 +91,11 @@ export default {
         labels: { 'color-block': 'Color Block', overlay: 'Overlay' },
       },
       options: properties.banner__style.enum.filter(Boolean),
+      table: appearance,
+    },
+    banner__gradient: {
+      name: 'Brand Gradient',
+      control: 'boolean',
       table: appearance,
     },
     banner__texture: {

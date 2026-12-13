@@ -17,6 +17,7 @@
  # - banner__theme: Cast Iron, Sea Salt, Blue Plate, or Pilot Light. Omit both theme props to inherit the surrounding theme.
  # - banner__theme__variation: Light or dark color roles for the section.
  # - banner__show_background: Paint the active theme's background on the section.
+ # - banner__gradient: Paint the brand gradient in the dark variation. In Overlay, the gradient replaces decorative cover media.
  # - banner__texture: Decorative pattern on the section background. Use none for a plain background.
  # - banner__spacing: Section spacing preset from Container.
  # - banner__container__modifiers: Additional BEM modifiers applied to the section alongside the banner modifier.
@@ -47,10 +48,12 @@
   {% block banner__media_content %}{{ banner__media_content }}{% endblock %}
 {% endset %}
 {% set banner_wants_overlay = banner__style == 'overlay' and banner_media_slot|trim is empty %}
+{% set banner_gradient = banner__gradient is same as(true) %}
+{% set banner_gradient_overlay = banner_wants_overlay and banner_gradient %}
 {% set banner_media %}
   {% if banner_media_slot|trim is not empty %}
     {{ banner_media_slot }}
-  {% elseif banner_media_type == 'video' and video.sources is not empty %}
+  {% elseif not banner_gradient_overlay and banner_media_type == 'video' and video.sources is not empty %}
     {{ include('emulsify-ui-kit:video', {
       video__sources: video.sources,
       video__title: video.title|default('Banner video'),
@@ -64,7 +67,7 @@
       video__loop: banner_wants_overlay,
       video__decorative: banner_wants_overlay,
     }, with_context: false) }}
-  {% elseif banner_media_type == 'image' and image.src %}
+  {% elseif not banner_gradient_overlay and banner_media_type == 'image' and image.src %}
     {{ include('emulsify-ui-kit:image', {
       image__src: image.src,
       image__alt: image.alt|default(''),
@@ -78,9 +81,9 @@
     }, with_context: false) }}
   {% endif %}
 {% endset %}
-{% set banner_overlay = banner_wants_overlay and banner_media|trim is not empty %}
+{% set banner_overlay = banner_wants_overlay and (banner_gradient or banner_media|trim is not empty) %}
 {% set banner_background %}
-  {% if banner_overlay %}
+  {% if banner_overlay and not banner_gradient %}
     {% set banner__background_attributes = { class: bem('background', [], banner__base_class) } %}
     <div {{ add_attributes(banner__background_attributes) }}>{{ banner_media }}</div>
   {% endif %}
@@ -170,6 +173,7 @@
   container__show_background: banner__show_background is defined and banner__show_background is not same as(null) ? banner__show_background : true,
   container__spacing: banner__spacing|default('two'),
   container__texture: banner__texture|default('dot-grid'),
+  container__gradient: banner_gradient,
   container__id: banner__id,
   container__modifiers: banner__container__modifiers|default([])|merge(['banner']),
   container__attributes: banner__attributes,

@@ -1,6 +1,7 @@
 // Air skin for Announcement.
 
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .container.container--announcement[data-announcement-type] {
@@ -8,8 +9,16 @@
       var(--announcement-border-color, var(--clr-border));
 
     &[data-component-bg='true'][data-announcement-type='normal'] {
+      // Let a painted announcement use its parent's context for the backdrop.
+      --local-glass-context: inherit;
+      @include glass.glass(
+        regular,
+        $paint: var(--announcement-background, #{glass.paint(regular)}),
+        $solid-paint: var(--announcement-background, var(--clr-background))
+      );
+
+      border-radius: var(--r-lg);
       color-scheme: var(--clr-scheme);
-      background-color: var(--announcement-background, var(--clr-background));
     }
 
     &[data-announcement-type='important'] {
@@ -18,7 +27,7 @@
       border-block-start: var(--bw-lg) solid
         var(
           --announcement-accent,
-          var(--local-announcement-accent, var(--clr-warning))
+          color-mix(in srgb, var(--clr-warning) 30%, var(--clr-body))
         );
       color-scheme: var(--clr-scheme);
       background-color: var(
@@ -85,8 +94,8 @@
 
   .announcement__icon-tile {
     border-radius: 50%;
-    color: var(--announcement-icon-color, var(--clr-background));
-    background-color: var(--announcement-accent, var(--clr-link));
+    color: var(--announcement-icon-color, var(--clr-highlight));
+    background-color: var(--announcement-accent, transparent);
   }
 
   .announcement__text {
@@ -100,6 +109,36 @@
   }
 
   .announcement__close > .cta {
+    @include glass.glass(
+      control,
+      $paint: var(--cta-background-color, #{glass.paint(control)}),
+      $solid-paint: var(--cta-background-color, var(--clr-background))
+    );
+
     gap: 0;
+    border-color: var(--cta-border-color, #{glass.hairline()});
+    border-width: var(--bw-sm);
+    border-radius: var(--cta-border-radius, var(--r-md));
+    color: var(--cta-color, var(--clr-heading));
+
+    &:is(:hover, :focus-visible) {
+      @include glass.glass-hover(
+        control,
+        $paint: var(
+            --cta-background-color-hover,
+            #{glass.paint(control, $hover: true)}
+          ),
+        $solid-paint: var(
+            --cta-background-color-hover,
+            var(--cta-background-color, var(--clr-background))
+          )
+      );
+
+      color: var(--cta-color-hover, var(--clr-heading));
+    }
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+    }
   }
 }

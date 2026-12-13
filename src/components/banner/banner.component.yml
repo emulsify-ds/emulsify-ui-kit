@@ -256,6 +256,11 @@ props:
       title: Show background
       description: Paint the active theme's background on the section.
       default: true
+    banner__gradient:
+      type: [boolean, 'null']
+      title: Brand gradient
+      description: Paint the section's brand gradient and use the dark variation. In Overlay, the gradient replaces the decorative media.
+      default: false
     banner__texture:
       type: [string, 'null']
       title: Texture

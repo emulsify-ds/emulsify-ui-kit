@@ -1,21 +1,25 @@
 // Air skin for Audio Player.
 
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .audio-player {
     // Supply themed canvas defaults while the probe stays usable without this skin.
     --local-audio-player-waveform-color: var(
       --audio-player-waveform-color,
-      color-mix(in srgb, var(--clr-body), var(--clr-background))
+      color-mix(in srgb, var(--clr-body) 30%, transparent)
     );
     --local-audio-player-progress-color: var(
       --audio-player-progress-color,
-      var(--clr-body)
+      var(--clr-link)
     );
-    --local-audio-player-control-color: var(--clr-heading);
+    --local-audio-player-control-color: var(--clr-background);
+    @include glass.glass(regular);
 
     gap: space(8);
+    padding: space(16);
+    border-radius: var(--r-lg);
   }
 
   // Override the library's background-detected theme with the component's roles.
@@ -32,7 +36,21 @@
     --waveform-track-gap: #{space(12)};
 
     .waveform-btn {
+      --wfp-btn-size: #{target-size(48)};
+      @include glass.glass(primary);
+
+      border-color: transparent;
+      border-radius: var(--r-md);
       opacity: 1;
+      transition-property: color, background-color, box-shadow, transform;
+
+      &:enabled:is(:hover, :focus-visible) {
+        @include glass.glass-hover(primary);
+      }
+
+      @media (forced-colors: active) {
+        border-color: CanvasText;
+      }
     }
 
     .waveform-info {
@@ -45,10 +63,14 @@
       gap: space(2);
     }
 
-    .waveform-artist,
+    .waveform-artist {
+      font-size: font-size(x-small);
+    }
+
     .waveform-time,
     .waveform-hover-time {
-      font-size: font-size(x-small);
+      font-size: font-size(caption);
+      font-variant-numeric: tabular-nums;
     }
 
     .waveform-ctrl {

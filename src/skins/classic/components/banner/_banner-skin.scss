@@ -7,6 +7,14 @@
       --container-texture-color,
       color-mix(in srgb, var(--clr-body) 12%, transparent)
     );
+
+    &[data-component-gradient='true'] {
+      --local-container-texture-color: color-mix(
+        in srgb,
+        white 14%,
+        transparent
+      );
+    }
   }
 
   .banner {

@@ -242,6 +242,41 @@ for (const [schemaFile, schema] of schemas) {
       });
     }
 
+    if (name === 'banner') {
+      test.each([
+        ['color-block', 'none'],
+        ['color-block', 'waves'],
+        ['overlay', 'none'],
+        ['overlay', 'waves'],
+      ])('renders the Banner %s gradient with texture %s', (style, texture) => {
+        const markup = renderCase(
+          style + ' gradient with texture ' + texture,
+          {
+            ...args,
+            banner__style: style,
+            banner__gradient: true,
+            banner__texture: texture,
+            banner__theme: 'sea-salt',
+            banner__theme__variation: 'light',
+          },
+          true,
+        );
+        const section = markup.firstElementChild;
+        expect(section.dataset).toMatchObject({
+          componentBg: 'true',
+          componentGradient: 'true',
+          componentTheme: 'sea-salt dark',
+        });
+        expect(section.dataset.componentTexture).toBe(
+          texture === 'none' ? undefined : texture,
+        );
+        expect(section.querySelector('.banner').dataset.bannerStyle).toBe(
+          style,
+        );
+        expect(markup).toMatchSnapshot();
+      });
+    }
+
     const probe = markupProbes[name];
     if (probe) {
       test('trusted markup and plain strings have explicit PHP expectations', () => {

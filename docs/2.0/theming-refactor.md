@@ -145,7 +145,7 @@ Use 10px blur for controls and 14px for panels and cards. Set saturation to 160%
 | --- | --- | --- |
 | Regular | Background role at 66% | Background role at 88% |
 | Clear over the gradient | White at 16% with white text | Black at 32% with white text |
-| Media controls | Black at 32% with white text | Black at 32% with white text |
+| Media controls | Black at 32% over 80% backdrop brightness, with white icons | Black at 32% over 80% backdrop brightness, with white icons |
 | Primary | Link role at 90% with background-role text | Link role at 90% with background-role text |
 | Inverse | Deep at 86% with inverse text roles | Inverse background at 90% with inverse text roles |
 | Photo | Backdrop brightened 1.7×, then background role at 76% | Backdrop darkened to 0.5×, then background role at 80% |
@@ -202,7 +202,7 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 96e · Air glass · `2.0/96e-air-glass`
 - [x] 96f · Air forms · `2.0/96f-air-forms`
 - [x] 96g · Air teasers · `2.0/96g-air-teasers`
-- [ ] 96h · Air sections · `2.0/96h-air-sections`
+- [x] 96h · Air sections · `2.0/96h-air-sections`
 - [ ] 96i · Air navigation · `2.0/96i-air-navigation`
 - [ ] 96j · Air default · `2.0/96j-air-default`
 - [ ] 97 · Skins and themes through the CLI · `2.0/97-cli-skins-themes`

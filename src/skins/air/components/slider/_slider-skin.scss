@@ -1,6 +1,7 @@
 // Air skin for Slider.
 
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .slider__heading,
@@ -25,7 +26,36 @@
 
     .slider__control,
     .slider__toggle {
-      border-radius: var(--slider-border-radius-control, var(--r-sm));
+      @include glass.glass(
+        control,
+        $paint: var(--cta-background-color, #{glass.paint(control)}),
+        $solid-paint: var(--cta-background-color, var(--clr-background))
+      );
+
+      inline-size: max(44px, 2.75rem);
+      block-size: max(44px, 2.75rem);
+      border-radius: var(--slider-border-radius-control, var(--r-md));
+      color: var(--cta-color, var(--clr-heading));
+
+      &:enabled:is(:hover, :focus-visible) {
+        @include glass.glass-hover(
+          control,
+          $paint: var(
+              --cta-background-color-hover,
+              #{glass.paint(control, $hover: true)}
+            ),
+          $solid-paint: var(
+              --cta-background-color-hover,
+              var(--cta-background-color, var(--clr-background))
+            )
+        );
+
+        color: var(--cta-color-hover, var(--clr-heading));
+      }
+
+      &:disabled {
+        box-shadow: none;
+      }
     }
 
     .slider__pager--current-total {
@@ -34,11 +64,24 @@
 
     .slider__pager-dot {
       border-radius: 50%;
-      color: var(--slider-color-pager-dot, var(--clr-link));
+      color: var(--slider-color-pager-dot, var(--clr-border));
 
       &::before {
-        border-width: var(--bw-md);
-        border-radius: 50%;
+        box-sizing: border-box;
+        inline-size: 0.375rem;
+        block-size: 0.375rem;
+        border-width: 1px;
+        border-radius: var(--r-sm);
+        background-color: currentcolor;
+      }
+
+      &[aria-current] {
+        color: var(--slider-color-pager-dot, var(--clr-link));
+
+        &::before {
+          inline-size: space(16);
+          block-size: 0.375rem;
+        }
       }
     }
 
