@@ -44,7 +44,7 @@ const views = [
  * @param {import('puppeteer').Browser} browser - Browser shared with the story audit.
  * @param {string} baseUrl - URL of the running Storybook.
  * @param {object} [options] - Options for Storybook stories embedded in Docs.
- * @param {string} [options.globals] - Encoded Storybook Skin and Brand globals.
+ * @param {string} [options.globals] - Encoded Storybook preview globals.
  * @returns {Promise<boolean>} Whether every view passes.
  */
 export async function auditStorybookInterface(

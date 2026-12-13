@@ -35,6 +35,7 @@ const usage = `Usage: npm run test:parity -- [--capture <file>] [--compare <file
   --report <file>         Save the run summary and all differences as JSON.
   --skin <name|none>     Request an installed skin or Structure only.
   --brand <name>         Request a sample or project brand.
+  --settings <name>      Request sample or project skin settings.
 `;
 
 async function outputPath(file) {
@@ -126,6 +127,7 @@ async function run() {
       report: { type: 'string' },
       skin: { type: 'string' },
       brand: { type: 'string' },
+      settings: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
   });
@@ -174,6 +176,7 @@ async function run() {
   const after = await captureStyles(values['storybook-dir'], {
     skin: values.skin,
     brand: values.brand,
+    settings: values.settings,
     async mapCase(entry) {
       validateCapture({ version: 1, cases: [entry] });
       return { key: caseKey(entry), archive: await encodeCase(entry) };

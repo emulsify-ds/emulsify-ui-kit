@@ -1,7 +1,12 @@
 /**
- * @file Checks that the two preview layer controls can be switched independently.
+ * @file Checks that the preview layer controls can be switched independently.
  */
 
+import tokens from '../base/tokens/tokens.json' with { type: 'json' };
+import {
+  writeSkinSettingsFile,
+  writeSkinSettingsDraft,
+} from './skin-settings-file.js';
 import { createStorybookTheming } from './storybook-theming.js';
 
 test('hides, observes, and restores theme and skin layers in their original order', async () => {
@@ -112,6 +117,20 @@ test('hides, observes, and restores theme and skin layers in their original orde
     expect(alternate.isConnected).toBe(false);
     expect(layers(initial)).toEqual([foundation, themes, skin]);
     expect(layers(late)).toEqual([foundation, themes, skin]);
+
+    decorate(story, {
+      id: 'guides-skin-settings--skin-settings',
+      globals: { skin: 'classic' },
+    });
+    window.dispatchEvent(
+      new CustomEvent('emulsify:skin-settings-skin-change', { detail: 'none' }),
+    );
+    expect(layers(initial)).toEqual([foundation, themes]);
+    decorate(story, {
+      id: 'components-cta--cta',
+      globals: { skin: 'classic' },
+    });
+    expect(layers(initial)).toEqual([foundation, themes, skin]);
   } finally {
     select('emulsify', 'classic');
     initial.remove();
@@ -119,4 +138,58 @@ test('hides, observes, and restores theme and skin layers in their original orde
     delete globalThis.CSSLayerBlockRule;
     delete layer.prototype.name;
   }
+});
+
+test('applies settings after the brand, updates Custom, and removes None', () => {
+  const serif = ':root { --ff-heading: Georgia, serif; }';
+  const rounded = ':root { --r-md: 1rem; }';
+  const {
+    globalTypes,
+    initialGlobals,
+    decorators: [decorate],
+  } = createStorybookTheming({
+    brands: {
+      Basil: ':root { --pal-brand-800: #265d2d; }',
+      Plum: ':root { --pal-brand-800: #4d268f; }',
+    },
+    settings: { Serif: serif, Rounded: rounded },
+    skins: {
+      activeSkin: 'classic',
+      skins: [{ name: 'classic', label: 'Classic' }],
+    },
+  });
+  const select = (brand, settings) =>
+    decorate(() => 'preview', {
+      globals: { brand, settings, skin: 'classic' },
+    });
+  const stylesheet = () =>
+    document.head.querySelector('style[data-emulsify-settings]');
+
+  expect(initialGlobals.settings).toBe('none');
+  expect(globalTypes.settings.toolbar.items).toEqual([
+    { value: 'none', title: 'None' },
+    { value: 'serif', title: 'Serif' },
+    { value: 'rounded', title: 'Rounded' },
+    { value: 'custom', title: 'Custom' },
+  ]);
+  select('basil', 'serif');
+  expect(stylesheet().textContent).toBe(serif);
+  select('plum', 'rounded');
+  expect(stylesheet().textContent).toBe(rounded);
+  expect(stylesheet().previousElementSibling.dataset.emulsifyBrand).toBe(
+    'plum',
+  );
+
+  select('emulsify', 'custom');
+  const draft = writeSkinSettingsFile(
+    { skin: 'classic', version: '2.0.0', root: { '--r-md': '2rem' } },
+    { tokens },
+  );
+  writeSkinSettingsDraft(window, draft, { tokens });
+  expect(stylesheet().textContent).toBe(draft);
+  expect(stylesheet().dataset.emulsifySettings).toBe('custom');
+
+  select('emulsify', 'none');
+  expect(stylesheet()).toBeNull();
+  expect(document.head.dataset.emulsifySettings).toBe('none');
 });

@@ -21,6 +21,7 @@ const { values } = parseArgs({
     report: { type: 'string' },
     skin: { type: 'string' },
     brand: { type: 'string' },
+    settings: { type: 'string' },
   },
 });
 const globals = storybookGlobals(values);
@@ -34,7 +35,8 @@ const stories = Object.values(entries).filter(
   ({ id, title, type }) =>
     type === 'story' &&
     (groups.has(title.split('/')[0]) ||
-      id === 'guides-theme-builder--theme-builder'),
+      id === 'guides-theme-builder--theme-builder' ||
+      id === 'guides-skin-settings--skin-settings'),
 );
 if (!stories.length)
   throw new Error('No stories found in the Storybook index.');

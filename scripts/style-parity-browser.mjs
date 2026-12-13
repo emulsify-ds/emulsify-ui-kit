@@ -282,7 +282,7 @@ async function captureStory(
   browser,
   baseUrl,
   { story, viewport, variation },
-  { globals, skin, brand },
+  { globals, skin, brand, settings },
 ) {
   const page = await browser.newPage({ type: 'window' });
   const size = `${viewport.width}x${viewport.height}`;
@@ -312,7 +312,7 @@ async function captureStory(
           ?.textContent,
     );
     if (storyError) throw new Error(`Storybook preview error: ${storyError}`);
-    await waitForPreviewGlobals(page, { skin, brand });
+    await waitForPreviewGlobals(page, { skin, brand, settings });
     await page.waitForFunction(prepareMedia, { timeout });
     await page.waitForNetworkIdle({ idleTime: 250, timeout });
     await page.evaluate(settlePreview);
@@ -332,9 +332,9 @@ async function captureStory(
 
 export async function captureStyles(
   storybookDir,
-  { skin, brand, mapCase = (entry) => entry } = {},
+  { skin, brand, settings, mapCase = (entry) => entry } = {},
 ) {
-  const globals = storybookGlobals({ skin, brand });
+  const globals = storybookGlobals({ skin, brand, settings });
   const { entries } = JSON.parse(
     await readFile(join(storybookDir, 'index.json'), 'utf8'),
   );
@@ -368,7 +368,7 @@ export async function captureStyles(
           browser,
           server.baseUrl,
           checks[index],
-          { globals, skin, brand },
+          { globals, skin, brand, settings },
         );
         cases[index] = await mapCase(captured, index);
       }

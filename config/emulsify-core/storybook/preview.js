@@ -11,6 +11,8 @@ import { componentStatusNotice } from '../../../src/util/component-docs.js';
 import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
 import Basil from '../../../src/storybook/brands/basil.css?raw';
 import Plum from '../../../src/storybook/brands/plum.css?raw';
+import Rounded from '../../../src/storybook/settings/rounded.css?raw';
+import Serif from '../../../src/storybook/settings/serif.css?raw';
 import { docsPalette } from './theme-colors.js';
 
 // The package export omits the leading `./` required by Vite.
@@ -51,7 +53,11 @@ function ComponentDocsPage() {
   );
 }
 
-const theming = createStorybookTheming({ brands: { Basil, Plum }, skins });
+const theming = createStorybookTheming({
+  brands: { Basil, Plum },
+  settings: { Serif, Rounded },
+  skins,
+});
 export const { globalTypes, initialGlobals } = theming;
 
 export const decorators = [
