@@ -3,6 +3,7 @@
  */
 
 import { fileURLToPath } from 'node:url';
+import { listSkins, resolveActiveSkin } from '@emulsify/core/skins';
 
 export default {
   addons: ['@storybook/addon-docs'],
@@ -13,14 +14,42 @@ const sourcePath = fileURLToPath(
 ).replaceAll('\\', '/');
 const componentRoots = ['base/', 'layout/', 'components/'];
 
-export function extendConfig(config) {
+export function extendConfig(config, { env }) {
   const storyGlobs = config.stories.filter((glob) => typeof glob === 'string');
   const componentStories = componentRoots.flatMap((root) =>
     storyGlobs.filter((glob) => glob.startsWith(`${sourcePath}${root}`)),
   );
+  const hasClassic = listSkins(env.projectDir).some(
+    ({ name }) => name === 'classic',
+  );
+  const classicIsActive =
+    hasClassic && resolveActiveSkin(env.projectDir).name === 'classic';
+  const classicFontBase = classicIsActive
+    ? './dist/assets/fonts/inter'
+    : './assets/fonts/inter';
 
   return {
     ...config,
+    previewHead: hasClassic
+      ? (head) => `${config.previewHead(head)}
+<script>
+  (() => {
+    const skin = new URLSearchParams(location.search).get('globals')
+      ?.split(';').find((entry) => entry.startsWith('skin:'))?.slice(5);
+    if (skin ? skin !== 'classic' : !${classicIsActive}) return;
+
+    for (const weight of ['Regular', 'Bold']) {
+      const font = document.createElement('link');
+      font.rel = 'preload';
+      font.as = 'font';
+      font.type = 'font/woff2';
+      font.crossOrigin = 'anonymous';
+      font.href = '${classicFontBase}/Inter-' + weight + '.woff2';
+      document.head.append(font);
+    }
+  })();
+</script>`
+      : config.previewHead,
     staticDirs: [
       ...(config.staticDirs ?? []),
       {
