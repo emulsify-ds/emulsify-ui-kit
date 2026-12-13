@@ -14936,9 +14936,16 @@
             "#{space(48)}",
             "#{space(64)}"
           ],
-          "--text-with-media-spotlight-background": "var(--clr-layer)",
+          "--text-with-media-spotlight-background": [
+            "#{glass.paint(regular)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
           "--text-with-media-spotlight-overlap": "var(--text-with-media-panel-size)",
-          "--text-with-media-spotlight-shadow": "0 #{space(8)} #{space(24)} color-mix(in srgb, var(--clr-body) 20%, transparent)"
+          "--text-with-media-spotlight-shadow": [
+            "0 #{space(8)} #{space(24)} color-mix(in srgb, var(--clr-body) 20%, transparent)",
+            "var(--glass-shadow, var(--local-glass-shadow))"
+          ]
         },
         "customPropertyLayers": {
           "--grid-spacing": "structure",
