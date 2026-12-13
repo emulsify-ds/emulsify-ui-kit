@@ -22809,9 +22809,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the accordion gap.
           </p>
-          <code>
-            #{space(24)}
-          </code>
+          <ul>
+            <li>
+              <code>
+                #{space(24)}
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-accordion-gap)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by accordion.
           </p>
@@ -22838,9 +22847,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the accordion padding block.
           </p>
-          <code>
-            #{space(20)}
-          </code>
+          <ul>
+            <li>
+              <code>
+                #{space(20)}
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-accordion-padding-block)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by accordion.
           </p>
@@ -22867,9 +22885,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the accordion rule color.
           </p>
-          <code>
-            var(--local-accordion-rule-color, #{$rule-color})
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--local-accordion-rule-color)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-accordion-rule-color, #{$rule-color})
+              </code>
+            </li>
+          </ul>
           <p>
             Used by accordion.
           </p>
@@ -23452,9 +23479,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the back to top border radius.
           </p>
-          <code>
-            50%
-          </code>
+          <ul>
+            <li>
+              <code>
+                50%
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--r-md)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by back-to-top.
           </p>
@@ -23481,9 +23517,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the back to top color.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-heading)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by back-to-top.
           </p>
@@ -23510,9 +23555,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the back to top color hover.
           </p>
-          <code>
-            var(--clr-link-hover)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-heading)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-link-hover)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by back-to-top.
           </p>
@@ -23745,9 +23799,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the base background image scroll control.
           </p>
-          <code>
-            linear-gradient(var(--base-scroll-fade-direction), $scroll-surface space(32), transparent)
-          </code>
+          <ul>
+            <li>
+              <code>
+                linear-gradient(var(--base-scroll-fade-direction), $scroll-surface space(32), transparent)
+              </code>
+            </li>
+            <li>
+              <code>
+                none
+              </code>
+            </li>
+          </ul>
           <p>
             Used by base.
           </p>
@@ -23774,9 +23837,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the base menu toggle background.
           </p>
-          <code>
-            transparent
-          </code>
+          <ul>
+            <li>
+              <code>
+                transparent
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-layer)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by main.
           </p>
@@ -23803,9 +23875,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the base scroll control background.
           </p>
-          <code>
-            var(--clr-background)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-background)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-base-scroll-list-surface, #{$scroll-surface})
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-base-scroll-surface, var(--clr-background))
+              </code>
+            </li>
+          </ul>
           <p>
             Used by base, jump-menu.
           </p>
@@ -23832,9 +23918,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the breadcrumbs color.
           </p>
-          <code>
-            var(--clr-body)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-body)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-border)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-heading)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by breadcrumbs.
           </p>
@@ -24800,9 +24900,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the disclosure border color.
           </p>
-          <code>
-            var(--clr-border)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-border)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-disclosure-border-color)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by disclosure.
           </p>
@@ -24829,9 +24938,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the disclosure color.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-disclosure-color)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by disclosure.
           </p>
@@ -24858,9 +24976,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the disclosure color hover.
           </p>
-          <code>
-            var(--clr-link-hover)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-link-hover)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-disclosure-color-hover)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by disclosure.
           </p>
@@ -25135,9 +25262,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the footer background color identifier.
           </p>
-          <code>
-            var(--clr-layer)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-layer)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-footer-identifier-background)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by footer.
           </p>
@@ -25164,9 +25300,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the footer color.
           </p>
-          <code>
-            var(--clr-body)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-body)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-footer-identifier-body)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by footer.
           </p>
@@ -25609,9 +25754,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the header border.
           </p>
-          <code>
-            var(--clr-border)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-border)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-header-border)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by header.
           </p>
@@ -25946,9 +26100,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the jump menu border inline start color current.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-jump-menu-border-inline-start-color-current)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by jump-menu.
           </p>
@@ -26047,9 +26210,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the language background color.
           </p>
-          <code>
-            var(--clr-background)
-          </code>
+          <ul>
+            <li>
+              <code>
+                transparent
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-background)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by language.
           </p>
@@ -26076,9 +26248,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the language background color current.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-layer)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by language.
           </p>
@@ -26163,9 +26344,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the language border color.
           </p>
-          <code>
-            var(--clr-border)
-          </code>
+          <ul>
+            <li>
+              <code>
+                #{glass.hairline()}
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-border)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by language.
           </p>
@@ -26229,6 +26419,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li>
               <code>
+                var(--r-md)
+              </code>
+            </li>
+            <li>
+              <code>
                 var(--r-sm)
               </code>
             </li>
@@ -26259,9 +26454,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the language color.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-heading)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by language.
           </p>
@@ -26288,9 +26492,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the language color current.
           </p>
-          <code>
-            var(--clr-background)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-background)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-heading)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by language.
           </p>
@@ -26317,9 +26530,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the language color hover.
           </p>
-          <code>
-            var(--clr-link-hover)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-heading)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-link-hover)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by language.
           </p>
@@ -26667,9 +26889,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the main border color panel.
           </p>
-          <code>
-            var(--clr-border)
-          </code>
+          <ul>
+            <li>
+              <code>
+                #{glass.hairline()}
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-border)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by main.
           </p>
@@ -26696,9 +26927,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the main border radius panel.
           </p>
-          <code>
-            var(--r-sm)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--r-lg)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--r-sm)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by main.
           </p>
@@ -26725,9 +26965,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the main color link.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-body)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-main-color-link)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by main.
           </p>
@@ -26754,9 +27008,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the main color link hover.
           </p>
-          <code>
-            var(--clr-link-hover)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-heading)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-link-hover)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by main.
           </p>
@@ -26812,9 +27075,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the offcanvas backdrop.
           </p>
-          <code>
-            color-mix(in srgb, var(--clr-background) 45%, transparent)
-          </code>
+          <ul>
+            <li>
+              <code>
+                color-mix(in srgb, var(--clr-background) 45%, transparent)
+              </code>
+            </li>
+            <li>
+              <code>
+                color-mix(in srgb, var(--clr-deep) 40%, transparent)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by offcanvas.
           </p>
@@ -26899,9 +27171,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the offcanvas border radius.
           </p>
-          <code>
-            var(--r-md)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--r-md)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--r-xl)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by offcanvas.
           </p>
@@ -27131,9 +27412,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the pager border radius.
           </p>
-          <code>
-            var(--r-sm)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--r-md)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--r-sm)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by pager.
           </p>
@@ -27611,9 +27901,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the section background color current.
           </p>
-          <code>
-            color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))
-          </code>
+          <ul>
+            <li>
+              <code>
+                color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-layer)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by section.
           </p>
@@ -27640,9 +27939,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the section border inline start color current.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-section-border-inline-start-color-current)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by section.
           </p>
@@ -27832,9 +28140,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the social border radius.
           </p>
-          <code>
-            var(--r-sm)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--r-md)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--r-sm)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by social.
           </p>
@@ -27861,9 +28178,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the social color.
           </p>
-          <code>
-            var(--clr-link)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-heading)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--clr-link)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by social.
           </p>
@@ -28494,9 +28820,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the tabs background color hover.
           </p>
-          <code>
-            color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))
-          </code>
+          <ul>
+            <li>
+              <code>
+                color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-tabs-background-color-hover)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by tabs.
           </p>
@@ -28523,9 +28858,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the tabs background color selected.
           </p>
-          <code>
-            color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))
-          </code>
+          <ul>
+            <li>
+              <code>
+                color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-tabs-background-color-selected)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by tabs.
           </p>
@@ -28552,9 +28896,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the tabs border color.
           </p>
-          <code>
-            var(--clr-border)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-border)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-tabs-border-color)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by tabs.
           </p>
@@ -28610,9 +28963,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <p>
             Adjusts the tabs color.
           </p>
-          <code>
-            var(--clr-body)
-          </code>
+          <ul>
+            <li>
+              <code>
+                var(--clr-body)
+              </code>
+            </li>
+            <li>
+              <code>
+                var(--local-tabs-color)
+              </code>
+            </li>
+          </ul>
           <p>
             Used by tabs.
           </p>
