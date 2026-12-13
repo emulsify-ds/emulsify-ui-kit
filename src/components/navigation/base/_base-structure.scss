@@ -120,7 +120,7 @@ $scroll-control-width: space(40);
     }
 
     @media (forced-colors: active) {
-      border: var(--bw-sm) solid ButtonText;
+      border: var(--bw-sm, 1px) solid ButtonText;
 
       .cta__icon {
         fill: ButtonText;

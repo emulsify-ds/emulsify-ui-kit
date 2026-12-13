@@ -1,5 +1,5 @@
 /**
- * @file Presents the searchable reference for built palette, role, and hook tokens.
+ * @file Presents the searchable reference for built theme, foundation, and skin tokens.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -9,8 +9,18 @@ import template from './reference.twig';
 const rows = tokens.reference.map((token) => {
   const { name, tier, description, value, components } = token;
   const fallbacks = Array.isArray(value) ? value : null;
+  const skinValues =
+    tier === 'skin' || tier === 'type style'
+      ? [
+          ...Object.entries(value).map(([skin, value]) => ({
+            label: tokens.skins[skin].label,
+            value,
+          })),
+          { label: 'Neutral fallback', value: token.neutral },
+        ]
+      : null;
   const values =
-    value && typeof value === 'object' && !fallbacks
+    value && typeof value === 'object' && !fallbacks && !skinValues
       ? Object.entries(value).map(([theme, variations]) => ({
           label: tokens.themes[theme].label,
           ...variations,
@@ -18,6 +28,7 @@ const rows = tokens.reference.map((token) => {
       : null;
   return {
     ...token,
+    skinValues,
     values,
     fallbacks,
     usage: token.usage ?? (name.startsWith('--') ? `var(${name})` : name),

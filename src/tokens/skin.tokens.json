@@ -1,12 +1,12 @@
 {
   "font-family": {
     "primary": {
-      "$value": "Inter, system-ui, sans-serif",
+      "$value": "system-ui, sans-serif",
       "$type": "fontFamily",
       "$description": "Sets the primary font family."
     },
     "secondary": {
-      "$value": "'Source Serif 4', Georgia, serif",
+      "$value": "system-ui, sans-serif",
       "$type": "fontFamily",
       "$description": "Sets the secondary font family."
     },
@@ -23,12 +23,12 @@
   },
   "font-size": {
     "tiny": {
-      "$value": "0.625rem",
+      "$value": "0.75rem",
       "$type": "dimension",
       "$description": "Sets the tiny font size."
     },
     "x-small": {
-      "$value": "0.75rem",
+      "$value": "0.8125rem",
       "$type": "dimension",
       "$description": "Sets the x small font size."
     },
@@ -38,62 +38,62 @@
       "$description": "Sets the caption font size."
     },
     "small": {
-      "$value": "1rem",
+      "$value": "0.9375rem",
       "$type": "dimension",
       "$description": "Sets the small font size."
     },
     "body": {
-      "$value": "1.125rem",
+      "$value": "1rem",
       "$type": "dimension",
       "$description": "Sets the body font size."
     },
     "lead": {
-      "$value": "1.5rem",
+      "$value": "1.25rem",
       "$type": "dimension",
       "$description": "Sets the lead font size."
     },
     "h5": {
-      "$value": "1.3125rem",
+      "$value": "1.125rem",
       "$type": "dimension",
       "$description": "Sets the h5 font size."
     },
     "h4": {
-      "$value": "1.625rem",
+      "$value": "1.25rem",
       "$type": "dimension",
       "$description": "Sets the h4 font size."
     },
     "h3": {
-      "$value": "1.9375rem",
+      "$value": "1.5rem",
       "$type": "dimension",
       "$description": "Sets the h3 font size."
     },
     "h2": {
-      "$value": "2.3125rem",
+      "$value": "1.75rem",
       "$type": "dimension",
       "$description": "Sets the h2 font size."
     },
     "h1": {
-      "$value": "3rem",
+      "$value": "2rem",
       "$type": "dimension",
       "$description": "Sets the h1 font size."
     },
     "display": {
-      "$value": "4rem",
+      "$value": "2.25rem",
       "$type": "dimension",
       "$description": "Sets the display font size."
     },
     "hero": {
-      "$value": "5rem",
+      "$value": "2.5rem",
       "$type": "dimension",
       "$description": "Sets the hero font size."
     },
     "uber": {
-      "$value": "7rem",
+      "$value": "3rem",
       "$type": "dimension",
       "$description": "Sets the uber font size."
     },
     "colossus": {
-      "$value": "8.75rem",
+      "$value": "3.5rem",
       "$type": "dimension",
       "$description": "Sets the colossus font size."
     }
@@ -110,7 +110,7 @@
       "$description": "Sets the primary bold font weight."
     },
     "secondary-regular": {
-      "$value": "500",
+      "$value": "400",
       "$type": "fontWeight",
       "$description": "Sets the secondary regular font weight."
     },
@@ -127,17 +127,17 @@
   },
   "line-height": {
     "none": {
-      "$value": "1",
+      "$value": "1.5",
       "$type": "number",
       "$description": "Sets the none line height."
     },
     "tight": {
-      "$value": "1.25",
+      "$value": "1.5",
       "$type": "number",
       "$description": "Sets the tight line height."
     },
     "snug": {
-      "$value": "1.37",
+      "$value": "1.5",
       "$type": "number",
       "$description": "Sets the snug line height."
     },
@@ -147,12 +147,12 @@
       "$description": "Sets the normal line height."
     },
     "relaxed": {
-      "$value": "1.75",
+      "$value": "1.5",
       "$type": "number",
       "$description": "Sets the relaxed line height."
     },
     "loose": {
-      "$value": "2",
+      "$value": "1.5",
       "$type": "number",
       "$description": "Sets the loose line height."
     }
@@ -164,7 +164,7 @@
       "$description": "Keeps the font’s default letter spacing."
     },
     "tight": {
-      "$value": "-0.1875rem",
+      "$value": "0",
       "$type": "dimension",
       "$description": "Sets the tight letter spacing."
     }
@@ -2735,6 +2735,114 @@
         "$type": "string",
         "$description": "Sets the text transform for the overline type style."
       }
+    }
+  },
+  "radius": {
+    "sm": {
+      "$value": "0",
+      "$type": "dimension",
+      "$description": "Sets the sm corner radius."
+    },
+    "md": {
+      "$value": "0",
+      "$type": "dimension",
+      "$description": "Sets the md corner radius."
+    },
+    "lg": {
+      "$value": "0",
+      "$type": "dimension",
+      "$description": "Sets the lg corner radius."
+    }
+  },
+  "border": {
+    "sm": {
+      "$value": "1px",
+      "$type": "dimension",
+      "$description": "Sets the sm border width."
+    },
+    "md": {
+      "$value": "2px",
+      "$type": "dimension",
+      "$description": "Sets the md border width."
+    },
+    "lg": {
+      "$value": "5px",
+      "$type": "dimension",
+      "$description": "Sets the lg border width."
+    }
+  },
+  "opacity": {
+    "0": {
+      "$value": "0",
+      "$type": "number",
+      "$description": "Sets opacity to 0 percent."
+    },
+    "10": {
+      "$value": "0.1",
+      "$type": "number",
+      "$description": "Sets opacity to 10 percent."
+    },
+    "20": {
+      "$value": "0.2",
+      "$type": "number",
+      "$description": "Sets opacity to 20 percent."
+    },
+    "30": {
+      "$value": "0.3",
+      "$type": "number",
+      "$description": "Sets opacity to 30 percent."
+    },
+    "40": {
+      "$value": "0.4",
+      "$type": "number",
+      "$description": "Sets opacity to 40 percent."
+    },
+    "50": {
+      "$value": "0.5",
+      "$type": "number",
+      "$description": "Sets opacity to 50 percent."
+    },
+    "60": {
+      "$value": "0.6",
+      "$type": "number",
+      "$description": "Sets opacity to 60 percent."
+    },
+    "70": {
+      "$value": "0.7",
+      "$type": "number",
+      "$description": "Sets opacity to 70 percent."
+    },
+    "80": {
+      "$value": "0.8",
+      "$type": "number",
+      "$description": "Sets opacity to 80 percent."
+    },
+    "90": {
+      "$value": "0.9",
+      "$type": "number",
+      "$description": "Sets opacity to 90 percent."
+    },
+    "100": {
+      "$value": "1",
+      "$type": "number",
+      "$description": "Sets opacity to 100 percent."
+    }
+  },
+  "motion": {
+    "duration": {
+      "$value": "0s",
+      "$type": "duration",
+      "$description": "Sets the default motion duration."
+    },
+    "easing": {
+      "$value": "cubic-bezier(0, 0, 1, 1)",
+      "$type": "cubicBezier",
+      "$description": "Sets the default motion easing curve."
+    },
+    "easing-enter": {
+      "$value": "cubic-bezier(0, 0, 1, 1)",
+      "$type": "cubicBezier",
+      "$description": "Sets the easing curve for entrances."
     }
   }
 }

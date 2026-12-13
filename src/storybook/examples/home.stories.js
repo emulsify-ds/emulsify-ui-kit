@@ -17,7 +17,14 @@ import '../../components/header/header.js';
 export default {
   title: 'Examples/Home',
   parameters: {
-    percy: brandSnapshots,
+    percy: {
+      ...brandSnapshots,
+      additionalSnapshots: [
+        ...brandSnapshots.additionalSnapshots,
+        { suffix: ' (Serif)', globals: { settings: 'serif' } },
+        { suffix: ' (Rounded)', globals: { settings: 'rounded' } },
+      ],
+    },
     layout: 'fullscreen',
     hasPageMain: true,
     controls: { include: ['themeVariation'] },

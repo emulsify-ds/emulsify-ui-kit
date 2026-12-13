@@ -13,20 +13,25 @@ export function extendConfig() {
   return {
     plugins: [
       {
-        name: 'emulsify-preview-brand-assets',
+        name: 'emulsify-preview-preset-assets',
         apply: 'build',
         writeBundle: {
           order: 'post',
           sequential: true,
           /**
-           * Keeps the raw theme files out of Core's automatic dist CSS loader.
+           * Keeps opt-in presets out of Core's automatic dist CSS loader.
            *
            * @param {object} output - The resolved Rollup output.
            * @param {string} output.dir - The generated asset directory.
            */
           handler({ dir }) {
-            for (const filename of ['basil.css', 'plum.css']) {
-              rmSync(join(dir, 'examples/brands', filename), { force: true });
+            for (const path of [
+              'examples/brands/basil.css',
+              'examples/brands/plum.css',
+              'examples/settings/serif.css',
+              'examples/settings/rounded.css',
+            ]) {
+              rmSync(join(dir, path), { force: true });
             }
           },
         },

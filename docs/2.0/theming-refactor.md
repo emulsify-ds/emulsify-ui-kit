@@ -75,7 +75,7 @@ Skins get colors from theme roles. Themes have no dependency on skins, so every 
 
 - A **theme** is a named set of light and dark role mappings. Components keep their theme props and use them to choose an installed theme.
 - A **brand** swaps the palette, as Basil and Plum do.
-- A **skin** is a package of styles. **Skin settings** customize its type, shape, space, motion, effects, and component hooks. The Skin Settings tool arrives in step 96c.
+- A **skin** is a package of styles. **Skin settings** customize its type, shape, space, motion, effects, and component hooks.
 - A **slot** is a component's `_<name>-skin.scss` partial. A **module** is a skin's stylesheet for that slot. Slots stay in the component folders so the entry files remain stable.
 
 ```text
@@ -91,7 +91,7 @@ src/skins/
     components/               mirrors src/components/
     layout/                   mirrors src/layout/
     lib/                      optional skin-specific Sass
-    tokens/                   added in step 96c
+    tokens/                   DTCG skin token overrides
 ```
 
 ### Resolving a skin
@@ -114,9 +114,9 @@ Keep `emulsify-skin:` URLs in slots. Skin modules load Base and each other with 
 
 - A theme sets every role in both variations and passes `npm run tokens:check`. Palette and role sources live in `src/themes`. With no installed theme, Base's System theme supplies every color role.
 - A skin reads colors from roles and may remap one role to another. It honors documented component hooks, uses the shared token names, meets WCAG AA contrast with every bundled theme and brand, and passes the boundary lint.
-- Foundation tokens live in `src/tokens`. Step 96c puts skin token names, including type, shape, motion, and opacity, in a shared contract in `src/tokens` and their values in each skin. Component hooks keep their existing ownership.
+- Foundation tokens live in `src/tokens`. The contract in `src/tokens/skin.tokens.json` defines skin token names, neutral values, and typography styles. Values resolve from the contract through the skin's inheritance chain to its own token files. Component hooks keep their existing ownership. [Skin token contract](../styling.md#skin-tokens)
 
-A project's **theme file** is plain, unlayered CSS that overrides palette steps and role mappings. From step 96c, a **skin settings file** is plain, unlayered CSS that sets skin tokens, density, and component hooks. Both formats work with every skin and theme. Use the Theme Builder for color and, from step 96c, Skin Settings for the look.
+A project's **theme file** is plain, unlayered CSS that overrides palette steps and role mappings. A **skin settings file** is plain, unlayered CSS that sets skin tokens, density, and documented hooks on the root. Both formats work with every skin and theme. Use Theme Builder for color and Skin Settings to adjust the look. [Theme Builder](../styling.md#theme-builder) · [Skin Settings](../styling.md#skin-settings)
 
 ### Scripts and installation
 
@@ -153,7 +153,7 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 96 · Theme builder extras · `2.0/96-theme-builder-extras`
 - [x] 96a · Themes · `2.0/96a-themes`
 - [x] 96b · Skin packages · `2.0/96b-skin-packages`
-- [ ] 96c · Skin tokens · `2.0/96c-skin-tokens`
+- [x] 96c · Skin tokens · `2.0/96c-skin-tokens`
 - [ ] 96d · Air tokens · `2.0/96d-air-tokens`
 - [ ] 96e · Air glass · `2.0/96e-air-glass`
 - [ ] 96f · Air forms · `2.0/96f-air-forms`

@@ -1,5 +1,5 @@
 /**
- * @file Checks portable CSS theme validation and token resolution.
+ * @file Checks portable CSS theme and skin settings validation and token resolution.
  */
 
 import assert from 'node:assert/strict';
@@ -9,6 +9,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
+import {
+  parseSkinSettingsFile,
+  writeSkinSettingsFile,
+} from '../src/util/skin-settings-file.js';
 import {
   parseThemeFile,
   resolveThemeFile,
@@ -64,7 +68,7 @@ test('theme CSS directs noncolour tokens and hooks to skin settings', () => {
   })) {
     assert.throws(
       () => css(`:root { ${name}: ${value}; }`),
-      /skin settings file \(step 96c\)/iu,
+      /skin settings file/iu,
     );
   }
   assert.throws(
@@ -209,6 +213,137 @@ test('tokens:check rejects a CSS theme when a resolved foreground fails contrast
     assert.equal(result.status, 1, result.stderr);
     assert.match(result.stdout, /cast-iron/u);
     assert.match(result.stderr, /token contrast checks failed/u);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+const settingsContext = {
+  tokens: {
+    ...tokens,
+    skins: {
+      studio: {
+        hooks: [{ name: '--studio-ink', type: 'color' }, '--studio-blur'],
+      },
+    },
+  },
+  components: JSON.parse(
+    await readFile(
+      new URL('../src/components/components.json', import.meta.url),
+      'utf8',
+    ),
+  ),
+};
+const settingsHeader =
+  '/* emulsify-skin-settings: {"skin":"none","version":"2.0.0","settings":{}} */\n';
+const settingsCss = (source) =>
+  parseSkinSettingsFile(settingsHeader + source, settingsContext);
+
+test('skin settings round trip skin metadata, foundation tokens, and documented hooks', () => {
+  const draft = {
+    skin: 'studio',
+    version: '2.0.0',
+    settings: { density: 0.875, note: 'closing comment */ stays in data' },
+    root: {
+      '--ff-heading': "'Source Serif 4', Georgia, serif",
+      '--space-section': 'var(--space-48)',
+      '--content-width': '60rem',
+      '--cta-color': 'var(--clr-link)',
+      '--studio-ink':
+        'color-mix(in oklch shorter hue, var(--clr-body) 75%, transparent)',
+      '--studio-blur': '8px',
+    },
+  };
+  assert.deepEqual(
+    parseSkinSettingsFile(
+      writeSkinSettingsFile(draft, settingsContext),
+      settingsContext,
+    ),
+    draft,
+  );
+  assert.equal(settingsCss(':root {}').skin, 'none');
+});
+
+test('skin settings reject unknown names, lighting overrides, and nonportable declarations', () => {
+  for (const [css, error] of [
+    [':root { --r-mdd: 4px; }', /did you mean --r-md/iu],
+    [':root { --r-md: round; }', /requires a valid dimension/iu],
+    [':root { --cta-colour: var(--clr-link); }', /did you mean --cta-color/iu],
+    [':root { --pal-brand-800: #222; }', /unknown skin token or hook/iu],
+    [':root { --clr-link: #fff; }', /unknown skin token or hook/iu],
+    [':root { color: red; }', /only CSS custom properties/iu],
+    [':root { --r-md: 1rem !important; }', /!important/iu],
+    [':root { --cta-gap: url("//example.com/track"); }', /asset URLs/iu],
+    [
+      ':root { --cta-gap: url("//example.com/track"); --cta-gap: 1rem; }',
+      /duplicate declaration/iu,
+    ],
+    ['main { --r-md: 1px; }', /use :root/iu],
+    ['@layer tokens { :root { --r-md: 1px; } }', /invalid CSS/iu],
+  ])
+    assert.throws(() => settingsCss(css), error);
+});
+
+test('skin settings colour hooks accept roles and reject literal or unknown colours', () => {
+  for (const value of [
+    'var(--clr-link)',
+    'color-mix(in srgb, var(--clr-background), currentColor)',
+    'color-mix(in srgb, transparent, var(--clr-background) 50%)',
+  ])
+    assert.equal(
+      settingsCss(`:root { --cta-color: ${value}; }`).root['--cta-color'],
+      value,
+    );
+
+  for (const value of [
+    '#fff',
+    'var(--pal-brand-800)',
+    'var(--clr-unknown)',
+    'var(--clr-link, #555)',
+    'color-mix(in srgb, var(--clr-link), red)',
+    'color-mix(in srgb, transparent, currentColor)',
+    'color-mix(in srgb, var(--clr-link) 120%, transparent)',
+  ])
+    assert.throws(
+      () => settingsCss(`:root { --cta-color: ${value}; }`),
+      /requires a colour role/iu,
+    );
+  assert.throws(
+    () => settingsCss(':root { --forms-control-border: red; }'),
+    /requires a colour role/iu,
+  );
+  assert.throws(
+    () => settingsCss(':root { --studio-ink: red; }'),
+    /requires a colour role/iu,
+  );
+});
+
+test('tokens:check validates skin settings and keeps its audit modes exclusive', async () => {
+  const directory = await mkdtemp(
+    join(tmpdir(), 'emulsify-settings-check-test-'),
+  );
+  const file = join(directory, 'settings.css');
+  const check = (...args) =>
+    spawnSync(
+      process.execPath,
+      ['src/tokens/check-tokens.mjs', '--settings', file, ...args],
+      { encoding: 'utf8' },
+    );
+  try {
+    await writeFile(
+      file,
+      settingsHeader +
+        ':root { --space-24: 2rem; --cta-color: var(--clr-link); }',
+    );
+    const valid = check();
+    assert.equal(valid.status, 0, valid.stderr);
+    assert.match(valid.stdout, /skin settings for none are valid/iu);
+    assert.match(check('--theme', file).stderr, /choose one of/iu);
+
+    await writeFile(file, settingsHeader + ':root { --cta-color: red; }');
+    const invalid = check();
+    assert.equal(invalid.status, 1);
+    assert.match(invalid.stderr, /requires a colour role/iu);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

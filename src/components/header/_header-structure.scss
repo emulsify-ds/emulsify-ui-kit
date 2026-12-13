@@ -4,7 +4,7 @@
   .header {
     position: relative;
     container-type: inline-size;
-    border-block-end: var(--bw-sm) solid transparent;
+    border-block-end: var(--bw-sm, 1px) solid transparent;
     color: CanvasText;
     color-scheme: var(--clr-scheme);
     background-color: Canvas;

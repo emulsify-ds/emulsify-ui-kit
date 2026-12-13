@@ -1,9 +1,14 @@
 /**
- * @file Shares Skin and Brand controls across Storybook previews.
+ * @file Shares Skin, Brand, and Settings controls across Storybook previews.
  */
 
+import components from '../components/components.json' with { type: 'json' };
 import summary from '../components/components.summary.json' with { type: 'json' };
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
+import {
+  readSkinSettingsDraft,
+  skinSettingsChange,
+} from './skin-settings-file.js';
 import {
   customThemeChange,
   exportBuilderCss,
@@ -12,6 +17,8 @@ import {
 } from './storybook-theme-file.js';
 
 const removedRules = [];
+const settingsStyle = 'style[data-emulsify-settings]';
+const settingsGuide = 'guides-skin-settings--skin-settings';
 let observer;
 let hideSkin = false;
 let hideThemes = false;
@@ -133,14 +140,15 @@ function setPreviewBrand(brand, css) {
   style.dataset.emulsifyBrand = brand;
   style.textContent = css;
   current?.remove();
-  document.head.append(style);
+  document.head.insertBefore(style, document.head.querySelector(settingsStyle));
 }
 
 /**
- * Creates preview annotations for the kit's skin and optional project brands.
+ * Creates preview annotations for installed skins, brands, and their settings.
  *
  * @param {object} [options] - Storybook theme and skin settings.
  * @param {{[name: string]: string}} [options.brands] - Display names mapped to theme CSS.
+ * @param {{[name: string]: string}} [options.settings] - Display names mapped to skin settings CSS.
  * @param {object} [options.skins] - Core's virtual skin module.
  * @param {string} [options.skins.activeSkin] - Skin baked into the preview's stylesheets.
  * @param {{name: string, label: string}[]} [options.skins.skins] - Installed skin names and labels.
@@ -149,6 +157,7 @@ function setPreviewBrand(brand, css) {
  */
 export function createStorybookTheming({
   brands = {},
+  settings = {},
   skins: { activeSkin = 'none', skins = [], loadSkinStyles } = {},
 } = {}) {
   const skinItems = [];
@@ -193,8 +202,28 @@ export function createStorybookTheming({
   brandItems.push({ value: 'custom', title: 'Custom' });
   brandItems.push({ value: 'none', title: 'No theme' });
 
+  const presets = new Map();
+  const settingsItems = [{ value: 'none', title: 'None' }];
+  for (const [title, css] of Object.entries(settings)) {
+    const value = title.toLowerCase().trim().replace(/\s+/gu, '-');
+    if (
+      !/^[a-z0-9-]+$/u.test(value) ||
+      value === 'none' ||
+      value === 'custom' ||
+      presets.has(value)
+    )
+      throw new Error(`Invalid or duplicate Storybook settings name: ${title}`);
+    presets.set(value, css);
+    settingsItems.push({ value, title });
+  }
+  settingsItems.push({ value: 'custom', title: 'Custom' });
+
   let selectedBrand;
   let selectedSkin;
+  let selectedSettings;
+  let toolbarSkin;
+  let guideSkin;
+  let storyId;
 
   /**
    * Loads the requested alternate skin and marks it ready for browser checks.
@@ -216,7 +245,7 @@ export function createStorybookTheming({
 
     const style = document.createElement('style');
     style.dataset.emulsifySkin = skin;
-    head.append(style);
+    head.insertBefore(style, head.querySelector(settingsStyle));
     try {
       const css = await loadSkinStyles(skin);
       // Changing the selection removes its stylesheet, even while it loads.
@@ -261,6 +290,45 @@ export function createStorybookTheming({
     );
   }
 
+  /** Applies the selected unlayered settings after the brand. */
+  function applySettings() {
+    const { head } = document;
+    const css =
+      selectedSettings === 'custom'
+        ? readSkinSettingsDraft(window, { tokens, components })?.css
+        : presets.get(selectedSettings);
+    const current = head.querySelector(settingsStyle);
+    if (!css) current?.remove();
+    else if (
+      current?.textContent !== css ||
+      current.dataset.emulsifySettings !== selectedSettings
+    ) {
+      const style = document.createElement('style');
+      style.dataset.emulsifySettings = selectedSettings;
+      style.textContent = css;
+      current?.remove();
+      head.append(style);
+    }
+    head.dataset.emulsifySettings = selectedSettings;
+  }
+
+  /** Applies the guide's specimen skin or the selected toolbar skin. */
+  function applyPreviewSkin() {
+    const skin = guideSkin ?? toolbarSkin;
+    setPreviewLayers(skin === 'none' || skin !== activeSkin, selectedBrand);
+    void applySkin(skin);
+  }
+
+  /**
+   * Changes the guide specimen skin without changing Storybook globals.
+   * @param {CustomEvent} event - The skin selected by the guide.
+   */
+  function applyGuideSkin(event) {
+    if (storyId !== settingsGuide || !skinNames.has(event.detail)) return;
+    guideSkin = event.detail;
+    applyPreviewSkin();
+  }
+
   return {
     globalTypes: {
       skin: {
@@ -282,30 +350,52 @@ export function createStorybookTheming({
           items: brandItems,
         },
       },
+      settings: {
+        name: 'Settings',
+        description: 'Apply settings to the current skin and theme.',
+        toolbar: {
+          icon: 'cog',
+          dynamicTitle: true,
+          items: settingsItems,
+        },
+      },
     },
-    initialGlobals: { skin: activeSkin, brand: 'emulsify' },
+    initialGlobals: { skin: activeSkin, brand: 'emulsify', settings: 'none' },
     decorators: [
       /**
        * Applies the selected theme before the story renders.
        *
        * @param {Function} Story - The rendered Storybook story.
        * @param {object} context - The Storybook context.
+       * @param {string} context.id - The Storybook story ID.
        * @param {object} context.globals - Storybook preview globals.
        * @param {string} context.globals.brand - The selected brand.
        * @param {string} context.globals.skin - The selected skin.
+       * @param {string} context.globals.settings - The selected settings.
        * @returns {React.ReactElement} The wrapped story.
        */
-      (Story, { globals: { brand, skin } }) => {
-        if (selectedBrand === undefined)
+      (Story, { id, globals: { brand, skin, settings: activeSettings } }) => {
+        if (selectedBrand === undefined) {
           window.addEventListener(customThemeChange, applyBrand);
+          window.addEventListener(skinSettingsChange, applySettings);
+          window.addEventListener(
+            'emulsify:skin-settings-skin-change',
+            applyGuideSkin,
+          );
+        }
         selectedBrand = brand ?? 'emulsify';
-        const previewSkin = skinNames.has(skin) ? skin : activeSkin;
-        setPreviewLayers(
-          previewSkin === 'none' || previewSkin !== activeSkin,
-          selectedBrand,
-        );
-        void applySkin(previewSkin);
+        selectedSettings =
+          activeSettings === 'custom' || presets.has(activeSettings)
+            ? activeSettings
+            : 'none';
+        const nextToolbarSkin = skinNames.has(skin) ? skin : activeSkin;
+        if (storyId !== id || toolbarSkin !== nextToolbarSkin)
+          guideSkin = undefined;
+        toolbarSkin = nextToolbarSkin;
+        storyId = id;
+        applyPreviewSkin();
         applyBrand();
+        applySettings();
         return Story();
       },
     ],

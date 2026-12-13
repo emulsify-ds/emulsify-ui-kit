@@ -143,6 +143,8 @@ const storybookUtilFiles = new Set([
   'copy-usage.js',
   'material-symbols-browser.js',
   'motion-demo.js',
+  'skin-settings.js',
+  'theme-builder.js',
   'token-story.js',
 ]);
 const moduleExtensions = [

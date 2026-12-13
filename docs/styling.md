@@ -178,19 +178,39 @@ Without `--skin`, override and clear edit the active package. Use the name found
 
 The Storybook **Skin** toolbar shows installed packages by label and offers **Structure only**. It defaults to the configured skin, and `?globals=skin:studio` opens a story with Studio. Browser checks accept the same skin names through `--skin`. Add the installed theme's toolbar using Core's `virtual:emulsify-skins` module. [Preview setup](../README.md#preview-a-brand-in-storybook)
 
+### Skin tokens
+
+The DTCG contract in `src/tokens/skin.tokens.json` defines the type, shape, motion, and opacity tokens, their types and descriptions, and neutral fallbacks. The shared typography styles reference the contract's type tokens. For example, `primary-h1-bold` uses `--ff-primary`, `--fw-primary-bold`, `--lh-normal`, `--fs-h1`, and `--ls-0`. Change the referenced values in the skin to update the style.
+
+Put overrides in `src/skins/<skin>/tokens/*.tokens.json`. Resolution starts with the neutral defaults, applies ancestor overrides from the oldest parent forward, and finishes with the selected skin's own overrides. Use existing token paths and types. The build rejects unknown names, invalid values, and inheritance cycles.
+
+For example, after creating Studio with `npm run skin:new -- studio --extends classic`, save the following as `src/skins/studio/tokens/shape.tokens.json`. Studio keeps Classic's other values and changes `--r-md` to `1rem`.
+
+```json
+{
+  "radius": {
+    "md": { "$type": "dimension", "$value": "1rem" }
+  }
+}
+```
+
+Run `npm run tokens:build` after editing the sources. It writes each installed skin's resolved values to `src/skins/<skin>/base/_tokens-skin.scss`. Base loads this generated module through its token slot, and Storybook switches the values with the skin. The Base Sass functions use the contract's fallbacks when no skin supplies values. The `skin:new` command runs the token build and starts an extending skin with an empty token directory. Use `--copy` to duplicate another skin's token files. [Token build setup for installed themes](../README.md#rebuild-tokens-in-an-installed-theme)
+
 ## Token tiers
 
 | Tier | Use |
 | --- | --- |
 | Palette | Set the brand, accent, or neutral steps, white and black, and the status colors. Palette properties begin with `--pal-` and are declared on `:root`. |
-| Roles | Choose the color a theme uses for each purpose with `--clr-*`. Light and dark theme blocks reference the palette for their normal and inverse roles. Texture tints stay literal because their translucent colors have no palette step. Shared type, spacing, border, opacity, and motion values also keep their short names. |
+| Roles | Choose the color a theme uses for each purpose with `--clr-*`. Light and dark theme blocks reference the palette for their normal and inverse roles. Texture tints stay literal because their translucent colors have no palette step. |
+| Foundation | Share spacing and section rhythm, breakpoints, content widths, and focus ring measurements across skins and themes. |
+| Skin | Set typography, radii, border widths, opacity, and motion for each skin. [Skin token contract](#skin-tokens) |
 | Hooks | Override a documented component property such as `--heading-color` on the component or an ancestor. The kit reads the hook with a fallback. |
 
 Set `--pal-brand-800` on `:root` to replace that step wherever a normal or inverse role uses it. Set `--ff-heading` to change heading type styles or `--ff-body` to change the inherited body font. Set `--space-section` to control section rhythm. It defaults to `--space-32`, with smaller section spacing below `md`. The focus ring uses `--bw-focus` and `--focus-offset` with the policy above.
 
 ### Build tokens with a project overlay
 
-The DTCG sources in `src/themes/` hold the palette and light and dark theme variations. Typography, spacing, shape, opacity, motion, and breakpoints live in `src/tokens/`. Style Dictionary resolves their references. Run `npm run tokens:build` to regenerate the Base Sass maps and CSS, `tokens.json`, the schema theme enums, and `src/base/_themes.twig`.
+The DTCG sources in `src/themes/` hold the palette and light and dark theme variations. Base's foundation sources and the neutral skin contract live in `src/tokens/`. Style Dictionary resolves their references. Run `npm run tokens:build` to regenerate the Base Sass maps and CSS, each skin's token module, `tokens.json`, the schema theme enums, and `src/base/_themes.twig`.
 
 Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply a complete light and dark role set when adding a theme. Use `$extensions["org.emulsify"].themes` to select the ordered theme names and `defaultTheme` to choose one of them. Theme names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, and `default` are reserved. Remove a name from the list to omit the theme from the build. Bare `light` and `dark` wrappers use the configured default when one is installed.
 
@@ -210,7 +230,7 @@ Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's s
 
 Run `npm run tokens:check` after building. It checks the standard text and link roles at 4.5:1 against the background, layers, and fields. It also checks text on error and the 3:1 border and focus pairs. Review textured surfaces and component states in Storybook too.
 
-Use **Base → Token Reference** to filter by name, tier, or component and copy token references. The reference is also available in `tokens.json`. The usage list follows static Sass and CSS references, including Base functions and mixins. A style can also inherit values from its ancestors. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+Use **Base → Token Reference** to filter by name, tier, or component and copy token references. Skin entries show each installed skin's resolved value and the neutral fallback. The reference is also available in `tokens.json`. The usage list follows static Sass and CSS references in component styles and skin modules, including Base functions and mixins. A style can also inherit values from its ancestors. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
 
 ## Installed themes and the System fallback
 
@@ -224,7 +244,7 @@ Run `npm run theme:new -- <name> [--from <theme>]` to copy the role mapping from
 
 ## Theme files
 
-A theme file is plain, unlayered CSS you can load alongside the kit in a site or a Storybook preview. Start with a comment in the form `/* Emulsify theme: Studio (UI Kit 2.0.0) */` using your brand name and the kit version. Set palette steps on `:root`. Remap color roles on an exact two-attribute selector that names the theme and variation. Use only custom property declarations and omit `!important`. Use the project DTCG overlay for non-color tokens today. Skin settings files take those values and hooks starting in step 96c.
+A theme file is plain, unlayered CSS you can load alongside the kit in a site or a Storybook preview. Start with a comment in the form `/* Emulsify theme: Studio (UI Kit 2.0.0) */` using your brand name and the kit version. Set palette steps on `:root`. Remap color roles on an exact two-attribute selector that names the theme and variation. Use only custom property declarations and omit `!important`. Use a [skin settings file](#skin-settings-files) to adjust the look.
 
 ```css
 /* Emulsify theme: Studio (UI Kit 2.0.0) */
@@ -256,13 +276,9 @@ Use **Brand → Studio** to apply the file or **Brand → Emulsify** to restore 
 
 ## Theme Builder
 
-Open **Guides → Theme Builder** to edit brand, accent, and neutral ramps, status colors, and section theme roles. The type, shape, spacing, motion, local font, and hook panels still affect preview and will move to Skin Settings in step 96c. Start from Emulsify, Basil, or Plum. Each ramp follows the lightness and relative chroma of the Emulsify ramp, uses the seed's hue, and reduces chroma where a color would fall outside sRGB. The nearest lightness step can retain the seed exactly. Override individual steps to tune the result.
+Open **Guides → Theme Builder** to edit brand, accent, and neutral ramps, status colors, and section theme roles. Start from Emulsify, Basil, or Plum. Each ramp follows the lightness and relative chroma of the Emulsify ramp, uses the seed's hue, and reduces chroma where a color would fall outside sRGB. The nearest lightness step can retain the seed exactly. Override individual steps to tune the result.
 
 Choose a theme and variation in the specimen and check the live contrast matrix. Select **Apply to Storybook**, then browse the stories in the same tab. The applied settings survive a reload in that tab. Apply again to preview later edits. **Clear Preview** restores the selected Brand and keeps your draft, and closing the tab ends the preview. Copy or download the CSS theme file for a site, or export `brand.tokens.json` and run the token build. Color exports carry only color settings. Paste either export or load it from a file to continue editing. [Add the Storybook Brand control to an installed theme](../README.md#preview-a-brand-in-storybook)
-
-### Component hooks
-
-Open **Component Hooks** and filter by component or hook name. The editor shows each hook’s documented fallback and the layer that reads it. Choose **Everywhere** to set a root value or pick a named theme and variation. Empty a field to restore its default. Follow **View Component With Custom Brand** to see the draft on a component story. These edits stay available in the current preview. Skin Settings will export them from step 96c.
 
 ### Section themes
 
@@ -276,9 +292,43 @@ Both exports include role remaps to existing themes. CSS remaps target wrappers 
 
 **Download Tokens Studio JSON** contains the palette set and one color role set and theme entry for each variation. Select W3C DTCG as the plugin’s token format and import the JSON as a single file. [Tokens Studio token format](https://docs.tokens.studio/manage-settings/token-format)
 
+## Skin settings files
+
+A skin settings file is plain, unlayered CSS. Set skin tokens, space and section rhythm, content widths, and documented component or skin hooks on `:root`. Start with a metadata comment containing the skin slug, UI Kit version, and saved tool settings. Use custom property declarations without `!important`.
+
+```css
+/* emulsify-skin-settings: {"skin":"classic","version":"2.0.0","settings":{}} */
+
+:root {
+  --r-md: 1rem;
+  --space-section: var(--space-48);
+  --cta-background-color: var(--clr-link);
+}
+```
+
+Color hooks accept a role such as `var(--clr-link)` or a `color-mix()` that combines a role with another role, `transparent`, or `currentColor`. An alias set on `:root` resolves there against the root theme, then descendants inherit the resolved value. To resolve a hook against the roles of a particular section, declare the alias on that theme wrapper in project CSS.
+
+Run `npm run tokens:check -- --settings ./studio-settings.css` to validate the file. For a site, load the settings stylesheet alongside your compiled kit CSS. In Storybook, register it through the Settings control. The preview applies the selected settings after the brand stylesheet. **Settings → None** clears settings overrides. **Serif** uses serif headings, square corners, and roomy spacing. **Rounded** uses rounder corners and compact spacing. These samples work with the available skins and brands. [Serif settings](../src/storybook/settings/serif.css) · [Rounded settings](../src/storybook/settings/rounded.css) · [Preview setup](../README.md#preview-a-brand-in-storybook)
+
+Run `npm run a11y -- --settings serif` and `npm run test:layout -- --settings serif` to check a preset, or use `rounded` for the other sample.
+
+## Skin Settings
+
+Open **Guides → Skin Settings** and choose an installed skin. Choose a theme and variation for the specimen, then edit type, shape, motion, and opacity under **Skin Tokens**. **Density** scales the spacing steps and adjusts section rhythm and widths. In **Skin and Component Hooks**, filter by component or hook to find documented overrides for the selected skin. Clear a token or hook value to restore its default.
+
+The tool keeps the draft in browser storage when available. Choose **Settings → Custom** to use it across Storybook or follow **View Component With Custom Settings** from the hooks panel. Choose **None** again to clear the preview while keeping the draft.
+
+| Export | Use |
+| --- | --- |
+| **Copy Settings CSS** or **Download Settings CSS** | Apply the complete draft, including token, density, and hook overrides. |
+| **Download Skin Tokens** | Save explicitly edited skin tokens as a DTCG file in `src/skins/<skin>/tokens/` and run the token build. Density and hook edits go in the CSS file. |
+| **Download Figma ZIP** | Import Type, Shape and Space, and Motion as separate Figma Variables collections. The export uses the effective token and density values. |
+
+Use **Import Settings** to open or paste a CSS settings file or DTCG token file. CSS restores the full draft. A token file updates its listed skin values in the current draft.
+
 ### Local fonts
 
-Under **Type → Local Font Preview**, select a WOFF2, WOFF, TTF, or OTF file for body or headings. The font renders in the specimen in the current page. **Use These Font Stacks** saves the family names and fallbacks in the draft. Reloading clears the selected files.
+Under **Local Font Preview**, select a WOFF2, WOFF, TTF, or OTF file for body or headings. The font renders in the specimen in the current page. **Use These Font Stacks** saves the family names and fallbacks in the draft. Reloading clears the selected files.
 
 Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` stacks, and the preload markup. Serve the fonts from your theme’s `assets/fonts/` directory and use the same public URL in CSS and the preload. In Drupal, attach the CSS library after Base through `*.libraries.yml` and add preloads with an `html_head` attachment. In WordPress, enqueue the child theme CSS after Base and use the `wp_preload_resources` filter for preloads.
 
@@ -296,7 +346,7 @@ npm run storybook-build
 npm run test:parity -- --compare "$parity_dir/before.json.gz" --report "$parity_dir/report.json"
 ```
 
-The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. Use `--skin <name|none>` to request an installed skin or Structure only, or `--brand <name>` to select a preview brand. Use the same skin and brand for both captures.
+The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. Use `--skin <name|none>`, `--brand <name>`, or `--settings <name>` to select a preview combination. Use the same settings for both captures.
 
 Treat any reported difference as a regression unless the step calls for it. Pass `--allow <file>` to accept specified changes. The file is a JSON array of entries with regular expressions for `story`, `element`, and `property`, and a short `reason`. All three patterns must match a difference. The report still includes allowed changes and their reasons. Add the comparison result and explain each expected change in the PR.
 

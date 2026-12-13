@@ -189,7 +189,7 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
 
   .teaser[data-teaser-style='framed'] {
     // Keep the media bleed in step with the panel padding.
-    --local-teaser-mat-inset: calc(#{space(8)} + var(--bw-sm));
+    --local-teaser-mat-inset: calc(#{space(8)} + var(--bw-sm, 1px));
     --local-teaser-frame-bleed: calc(
       var(--local-teaser-mat-inset) - var(--teaser-padding, #{space(24)})
     );

@@ -31,8 +31,8 @@
 
     cursor: pointer;
     position: absolute;
-    inset-block-end: calc(var(--bw-sm) * 2);
-    inset-inline-end: var(--bw-sm);
+    inset-block-end: calc(var(--bw-sm, 1px) * 2);
+    inset-inline-end: var(--bw-sm, 1px);
     display: grid;
     place-items: center;
     inline-size: var(--form-input-picker-target, space(40));
@@ -66,7 +66,7 @@
     );
     margin: 0;
     padding: space(12);
-    border: var(--bw-sm) solid currentcolor;
+    border: var(--bw-sm, 1px) solid currentcolor;
     color: CanvasText;
     color-scheme: var(--clr-scheme);
     background-color: Canvas;
@@ -102,7 +102,7 @@
     min-inline-size: space(32);
     min-block-size: space(32);
     padding: space(4);
-    border: var(--bw-sm) solid transparent;
+    border: var(--bw-sm, 1px) solid transparent;
     font: inherit;
     background: transparent;
     outline-offset: 0;

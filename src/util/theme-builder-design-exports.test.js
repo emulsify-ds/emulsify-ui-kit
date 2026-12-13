@@ -21,9 +21,6 @@ function sampleTheme() {
       overrides: {
         '--pal-brand-800': '#265d2d',
         '--pal-brand-850': '#265d2d',
-        '--ff-heading': 'Source Serif 4, Georgia, serif',
-        '--space-section': '3rem',
-        '--mo-duration': '150ms',
       },
       sectionThemes: [
         {
@@ -35,12 +32,6 @@ function sampleTheme() {
         { name: 'blue-plate', source: 'blue-plate' },
         { name: 'pilot-light', source: 'pilot-light' },
       ],
-      hooks: {
-        root: { '--cta-background-color': '#265d2d' },
-        themes: {
-          'cast-iron': { dark: { '--cta-background-color': '#8cd29c' } },
-        },
-      },
     },
     tokens,
   );

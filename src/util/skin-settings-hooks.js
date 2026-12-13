@@ -1,5 +1,5 @@
 /**
- * @file Edits a component's documented hooks in the Theme Builder.
+ * @file Edits documented skin and component hooks in the Skin Settings tool.
  */
 
 import index from '../components/components.json' with { type: 'json' };
@@ -35,29 +35,15 @@ function componentStory(component, stories) {
  * @param {Function} previewComponent - Refreshes an active preview on navigation.
  * @returns {Function} Refresh the visible input values from the draft.
  */
-export function initThemeBuilderHooks(panel, builder, previewComponent) {
+export function initSkinSettingsHooks(panel, builder, previewComponent) {
   if (panels.has(panel)) return panels.get(panel);
   const document = panel.ownerDocument;
   const component = panel.querySelector('[data-hook-component]');
   const search = panel.querySelector('[data-hook-search]');
-  const scope = panel.querySelector('[data-hook-scope]');
   const fields = panel.querySelector('[data-hook-fields]');
   const status = panel.querySelector('[data-hook-status]');
   const link = panel.querySelector('[data-hook-story]');
   const stories = new Map();
-
-  /**
-   * Finds or creates the hook map for the current scope.
-   * @param {object} hooks - Draft hooks by scope.
-   * @returns {object} Hook values for the current scope.
-   */
-  function selectedHooks(hooks) {
-    if (scope.value === 'root') return (hooks.root ??= {});
-    const [theme, variation] = scope.value.split(':');
-    const themes = (hooks.themes ??= {});
-    if (!Object.hasOwn(themes, theme)) themes[theme] = {};
-    return (themes[theme][variation] ??= {});
-  }
 
   /**
    * Populate a select while preserving its current option when possible.
@@ -79,29 +65,66 @@ export function initThemeBuilderHooks(panel, builder, previewComponent) {
     const entry = componentsByName.get(component.value);
     const id = entry && componentStory(entry, stories);
     link.hidden = !id;
-    if (id) link.href = `./?path=/story/${id}&globals=brand:custom`;
+    if (id) {
+      const { skin } = builder.getSettings();
+      link.href = `./?path=/story/${id}&globals=skin:${skin};settings:custom`;
+    }
+  }
+
+  /**
+   * Reads the named hooks for the currently chosen skin package.
+   * @returns {Array} Skin hook names, defaults, and descriptions.
+   */
+  function skinHooks() {
+    const { skin } = builder.getSettings();
+    const hooks = [];
+    for (const hook of tokens.skins?.[skin]?.hooks ?? []) {
+      hooks.push(typeof hook === 'string' ? { name: hook } : hook);
+    }
+    return hooks;
+  }
+
+  /**
+   * Returns the current component or skin group and its documented controls.
+   * @returns {object} Group label and hooks.
+   */
+  function selectedGroup() {
+    if (component.value === ':skin') {
+      const { skin } = builder.getSettings();
+      return { title: tokens.skins[skin]?.label ?? skin, hooks: skinHooks() };
+    }
+    const entry = componentsByName.get(component.value);
+    const hooks = [];
+    for (const [name, fallback] of Object.entries(
+      entry?.styling?.customProperties ?? {},
+    )) {
+      hooks.push({
+        name,
+        default: fallback,
+        layer: entry.styling.customPropertyLayers[name],
+      });
+    }
+    return { title: entry?.title ?? '', hooks };
   }
 
   /** Render the matching fields and their documented fallback and layer. */
   function renderFields() {
-    const entry = componentsByName.get(component.value);
-    if (!entry) {
-      fields.replaceChildren();
-      updateLink();
-      return;
-    }
+    const group = selectedGroup();
     const query = search.value.trim().toLowerCase();
-    const saved = selectedHooks(builder.getSettings().hooks ?? {});
+    const saved = builder.getSettings().overrides;
     const edits = [];
-    for (const [name, fallback] of Object.entries(
-      entry.styling.customProperties,
-    )) {
-      if (!entry.title.toLowerCase().includes(query) && !name.includes(query))
+    for (const {
+      name,
+      default: fallback,
+      layer = 'skin',
+      description,
+    } of group.hooks) {
+      if (!group.title.toLowerCase().includes(query) && !name.includes(query))
         continue;
       const label = document.createElement('label');
       const input = document.createElement('input');
       const details = document.createElement('span');
-      const id = `theme-builder-hook-${name.slice(2)}`;
+      const id = `skin-settings-hook-${name.slice(2)}`;
       label.className = 'sb-theme-builder__field';
       input.value = saved[name] ?? '';
       input.autocomplete = 'off';
@@ -109,7 +132,13 @@ export function initThemeBuilderHooks(panel, builder, previewComponent) {
       input.setAttribute('aria-describedby', id);
       details.className = 'sb-theme-builder__hook-info';
       details.id = id;
-      details.textContent = `${entry.styling.customPropertyLayers[name]} · Default: ${[fallback].flat().join(' or ')}`;
+      details.textContent = [
+        layer,
+        fallback && `Default: ${[fallback].flat().join(' or ')}`,
+        description,
+      ]
+        .filter(Boolean)
+        .join(' · ');
       label.append(name, input);
       const field = document.createElement('div');
       field.append(label, details);
@@ -119,23 +148,18 @@ export function initThemeBuilderHooks(panel, builder, previewComponent) {
     updateLink();
   }
 
-  /** Populate the scopes from the current draft and show matching components. */
+  /** Shows the matching skin and component hook groups. */
   function refresh() {
-    const settings = builder.getSettings();
-    const scopes = [['root', 'Everywhere']];
-    const names = settings.sectionThemes ? [] : Object.keys(tokens.themes);
-    for (const { name } of settings.sectionThemes ?? []) names.push(name);
-    for (const name of names) {
-      for (const variation of ['light', 'dark']) {
-        scopes.push([
-          `${name}:${variation}`,
-          `${tokens.themes[name]?.label ?? name} · ${variation}`,
-        ]);
-      }
-    }
-    setOptions(scope, scopes);
     const query = search.value.trim().toLowerCase();
     const options = [];
+    const { skin } = builder.getSettings();
+    const skinLabel = tokens.skins?.[skin]?.label ?? skin;
+    for (const { name } of skinHooks()) {
+      if (name.includes(query) || skinLabel.toLowerCase().includes(query)) {
+        options.push([':skin', `${skinLabel} Skin`]);
+        break;
+      }
+    }
     for (const { name, title, styling } of components) {
       const hooks = Object.keys(styling?.customProperties ?? {});
       if (
@@ -146,7 +170,7 @@ export function initThemeBuilderHooks(panel, builder, previewComponent) {
       }
     }
     setOptions(component, options);
-    status.textContent = options.length ? '' : 'No matching component hooks.';
+    status.textContent = options.length ? '' : 'No matching hooks.';
     renderFields();
   }
 
@@ -159,7 +183,7 @@ export function initThemeBuilderHooks(panel, builder, previewComponent) {
     const { hookName } = target.dataset;
     if (!hookName) return;
     const settings = builder.getSettings();
-    const values = selectedHooks((settings.hooks ??= {}));
+    const { overrides: values } = settings;
     const value = target.value.trim();
     if (value) values[hookName] = value;
     else delete values[hookName];
@@ -167,7 +191,7 @@ export function initThemeBuilderHooks(panel, builder, previewComponent) {
       builder.setSettings(settings);
       target.removeAttribute('aria-invalid');
       status.textContent = value
-        ? `${hookName} updated.`
+        ? `${hookName} set to ${value}.`
         : `${hookName} restored to its default.`;
     } catch (error) {
       target.setAttribute('aria-invalid', 'true');
@@ -176,8 +200,7 @@ export function initThemeBuilderHooks(panel, builder, previewComponent) {
   }
 
   search.addEventListener('input', refresh);
-  for (const select of [scope, component])
-    select.addEventListener('change', renderFields);
+  component.addEventListener('change', renderFields);
   fields.addEventListener('change', save);
 
   link.addEventListener('click', previewComponent);

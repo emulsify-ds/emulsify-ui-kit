@@ -30,7 +30,11 @@ const {
 } = await import(new URL('./scripts/a11y.js', corePackage));
 
 const { values } = parseArgs({
-  options: { skin: { type: 'string' }, brand: { type: 'string' } },
+  options: {
+    skin: { type: 'string' },
+    brand: { type: 'string' },
+    settings: { type: 'string' },
+  },
 });
 const { skin } = values;
 const globals = storybookGlobals(values);
@@ -107,6 +111,11 @@ const themeBuilderStory = 'guides-theme-builder--theme-builder';
 const themeBuilderReady = {
   variations: [null],
   ready: '.js-theme-builder[data-ready]',
+};
+const skinSettingsStory = 'guides-skin-settings--skin-settings';
+const skinSettingsReady = {
+  variations: [null],
+  ready: '.js-skin-settings[data-ready]',
 };
 const motionStory = 'base-motion--motion';
 const motionPreview = { variations: [null] };
@@ -199,11 +208,30 @@ const storyStates = {
       args: `preset:${preset}`,
       label: `theme builder with the ${preset} preset`,
     })),
-    ...['hooks', 'sections', 'exports', 'fonts'].map((panel) => ({
+    ...['sections', 'exports'].map((panel) => ({
       ...themeBuilderReady,
       args: `panel:${panel}`,
       viewport: { width: 320, height: 800 },
       label: `theme builder with the ${panel} panel open`,
+    })),
+  ],
+  [skinSettingsStory]: [
+    { ...skinSettingsReady, label: 'skin settings loaded' },
+    {
+      ...skinSettingsReady,
+      label: 'skin settings at 320 CSS pixels',
+      viewport: { width: 320, height: 800 },
+    },
+    ...['Serif', 'Rounded'].map((preset) => ({
+      ...skinSettingsReady,
+      args: `preset:${preset}`,
+      label: `skin settings with the ${preset} preset`,
+    })),
+    ...['tokens', 'density', 'hooks', 'fonts'].map((panel) => ({
+      ...skinSettingsReady,
+      args: `panel:${panel}`,
+      viewport: { width: 320, height: 800 },
+      label: `skin settings with the ${panel} panel open`,
     })),
   ],
   'layout-container--container': [
@@ -1703,6 +1731,7 @@ try {
             ...footerTextureStories,
             iconBrowserStory,
             themeBuilderStory,
+            skinSettingsStory,
             motionStory,
           ].includes(id),
       )

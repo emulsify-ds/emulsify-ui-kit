@@ -6,10 +6,12 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import {
   copyFileSync,
+  cpSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   renameSync,
   rmSync,
   symlinkSync,
@@ -18,6 +20,8 @@ import {
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
+import { createSkinImporter } from '@emulsify/core/skins';
+import { compileString } from 'sass';
 
 const source = resolve(import.meta.dirname, '..');
 const script = 'scripts/emulsify-skin.mjs';
@@ -27,6 +31,7 @@ const settings = 'src/skins/skins.json';
 const classic = 'src/skins/classic';
 const demo = 'src/skins/demo';
 const base = 'base/_base-skin.scss';
+const skinTokens = 'base/_tokens-skin.scss';
 const navigation = 'components/navigation/base/_base-skin.scss';
 const cta = 'components/cta/_cta-skin.scss';
 const container = 'layout/container/_container-skin.scss';
@@ -39,11 +44,27 @@ const colors = '.sample { color: var(--clr-body); }\n';
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'emulsify-skin-test-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const path of [projectFile, index, script]) {
+  for (const path of [
+    projectFile,
+    index,
+    script,
+    `src/${skinTokens}`,
+    'src/base/_config.scss',
+    'src/base/utility/_layers.scss',
+  ]) {
     const destination = join(root, path);
     mkdirSync(dirname(destination), { recursive: true });
     copyFileSync(join(source, path), destination);
   }
+  for (const path of [
+    'src/tokens',
+    'src/util',
+    'src/themes',
+    join(classic, 'tokens'),
+  ]) {
+    cpSync(join(source, path), join(root, path), { recursive: true });
+  }
+  symlinkSync(join(source, 'node_modules'), join(root, 'node_modules'));
   writeJson(root, settings, { default: 'classic' });
   writeJson(root, join(classic, 'skin.json'), {
     name: 'classic',
@@ -88,8 +109,8 @@ function write(root, path, contents) {
 const writeJson = (root, path, data) =>
   write(root, path, JSON.stringify(data, null, 2) + '\n');
 
-function run(root, args, { status = 0, skin = '' } = {}) {
-  const result = spawnSync(process.execPath, [script, ...args], {
+function run(root, args, { status = 0, skin = '', file = script } = {}) {
+  const result = spawnSync(process.execPath, [file, ...args], {
     cwd: root,
     env: { ...process.env, EMULSIFY_SKIN: skin },
     encoding: 'utf8',
@@ -118,6 +139,8 @@ test('lists skins, inheritance and the source that chose the active one', (t) =>
   assert.match(preview, /Would create src\/skins\/demo/);
   assert.ok(!exists(root, demo));
   run(root, ['new', 'demo', '--extends', 'classic', '--label', 'Demo']);
+  assert.deepEqual(readdirSync(join(root, demo, 'tokens')), []);
+  assert.match(read(root, join(demo, skinTokens)), /--r-md: 0\.625rem;/u);
   assert.deepEqual(readJson(root, join(demo, 'skin.json')), {
     name: 'demo',
     label: 'Demo',
@@ -178,6 +201,10 @@ test('copy keeps modules, skin libraries, asset declarations and inheritance', (
   );
   assert.equal(read(root, join(demo, 'lib/_helper.scss')), '$token: 1;\n');
   assert.equal(read(root, join(demo, 'base/_fonts.scss')), '.fonts {}\n');
+  assert.equal(
+    read(root, join(demo, 'tokens/shape.tokens.json')),
+    read(root, join(classic, 'tokens/shape.tokens.json')),
+  );
 
   run(root, ['new', 'child', '--extends', 'classic']);
   run(root, ['new', 'clone', '--copy', 'child']);
@@ -369,7 +396,7 @@ test('check rejects bad metadata, inheritance, assets and unmatched or nested sk
   run(root, ['new', 'demo', '--extends', 'classic']);
   assert.match(
     run(root, ['check']),
-    /Checked 2 skin package\(s\) against 8 slot/,
+    /Checked 2 skin package\(s\) against 9 slot/,
   );
 
   const data = readJson(root, join(demo, 'skin.json'));
@@ -398,6 +425,81 @@ test('check rejects bad metadata, inheritance, assets and unmatched or nested sk
   assert.match(
     run(root, ['check'], { status: 1 }),
     /Only a slot can load an emulsify-skin:/,
+  );
+});
+
+test('a child overrides one skin token without changing the inherited tokens', (t) => {
+  const root = fixture(t);
+  const build = 'src/tokens/build-tokens.mjs';
+  run(root, ['new', 'demo', '--extends', 'classic']);
+  const local = join(demo, 'tokens/shape.tokens.json');
+  writeJson(root, local, { radius: { md: { $value: '1rem' } } });
+  run(root, [], { file: build });
+
+  const compile = (skin) =>
+    compileString("@use 'base/tokens-skin';", {
+      loadPaths: [join(root, 'src')],
+      importers: [createSkinImporter({ projectDir: root, skin })],
+    }).css;
+  const classicCss = compile('classic');
+  const demoCss = compile('demo');
+  assert.match(
+    classicCss,
+    /@layer emulsify\.base\.skin \{[\s\S]+--r-md: 0\.625rem;/u,
+  );
+  assert.equal(
+    demoCss,
+    classicCss.replace('--r-md: 0.625rem;', '--r-md: 1rem;'),
+  );
+  assert.doesNotMatch(compile('none'), /--r-md/);
+  const built = readJson(root, 'src/base/tokens/tokens.json');
+  assert.deepEqual(
+    built.reference.find(({ name }) => name === '--r-md').value,
+    {
+      classic: '0.625rem',
+      demo: '1rem',
+    },
+  );
+  assert.deepEqual(built.skins.demo, {
+    label: 'demo',
+    hooks: [],
+    extends: 'classic',
+  });
+  assert.doesNotMatch(
+    read(root, 'src/base/tokens/_custom-properties.scss'),
+    /--r-md/,
+  );
+  run(root, ['clear', '--base', '--skin', 'demo']);
+  assert.equal(compile('demo'), demoCss);
+
+  writeJson(root, local, { radius: { unknown: { $value: '1rem' } } });
+  assert.match(
+    run(root, [], { file: build, status: 1 }),
+    /unknown token "radius\.unknown"/u,
+  );
+  writeJson(root, local, { radius: { md: { $value: 'purple' } } });
+  assert.match(
+    run(root, [], { file: build, status: 1 }),
+    /"radius\.md" must have type "dimension"/u,
+  );
+  writeJson(root, local, {
+    radius: { md: { $value: '1rem', $type: 'color' } },
+  });
+  assert.match(
+    run(root, [], { file: build, status: 1 }),
+    /"radius\.md" must have type "dimension"/u,
+  );
+  writeJson(root, join(classic, 'skin.json'), {
+    ...readJson(root, join(classic, 'skin.json')),
+    extends: 'demo',
+  });
+  assert.match(
+    run(root, [], { file: build, status: 1 }),
+    /Skin inheritance cycle: classic -> demo -> classic/u,
+  );
+  assert.equal(
+    read(root, join(demo, skinTokens)).includes('--r-md: 1rem;'),
+    true,
   );
 });
 

@@ -41,21 +41,21 @@ function fontSnippets(name) {
 /**
  * Enables file preview and optional draft stack edits through native controls.
  * @param {HTMLElement} canvas - Storybook preview canvas.
- * @param {object} builder - Theme Builder controller for draft settings.
+ * @param {object} builder - Skin Settings controller for draft settings.
  */
-export function initThemeBuilderFonts(canvas, builder) {
-  const panel = canvas.querySelector('[data-theme-builder-local-fonts]');
+export function initSkinSettingsFonts(canvas, builder) {
+  const panel = canvas.querySelector('[data-skin-settings-local-fonts]');
   if (!panel || panel.hasAttribute('data-fonts-ready')) return;
   panel.setAttribute('data-fonts-ready', '');
   const specimen = canvas.querySelector('[data-theme-builder-specimen]');
   const { ownerDocument } = panel;
   const view = ownerDocument.defaultView;
   const inputs = [...panel.querySelectorAll('input[type="file"]')];
-  const actions = panel.querySelector('[data-theme-builder-font-actions]');
-  const status = panel.querySelector('[data-theme-builder-font-status]');
-  const snippets = panel.querySelector('[data-theme-builder-font-snippets]');
-  const css = panel.querySelector('[data-theme-builder-font-css]');
-  const preload = panel.querySelector('[data-theme-builder-font-preload]');
+  const actions = panel.querySelector('[data-skin-settings-font-actions]');
+  const status = panel.querySelector('[data-skin-settings-font-status]');
+  const snippets = panel.querySelector('[data-skin-settings-font-snippets]');
+  const css = panel.querySelector('[data-skin-settings-font-css]');
+  const preload = panel.querySelector('[data-skin-settings-font-preload]');
   const loaded = new Map();
 
   const observer = new view.MutationObserver(

@@ -54,9 +54,10 @@ function suggestion(name, candidates) {
  * Separate simple CSS blocks and their declarations, keeping quoted values intact.
  *
  * @param {string} source - CSS following any file header.
+ * @param {boolean} [rejectDuplicates] - Whether to reject repeated declarations.
  * @returns {Array} Selector and declaration map for each block.
  */
-function blocks(source) {
+function blocks(source, rejectDuplicates = false) {
   const comments = new RegExp(quoted + '|/\\*[\\s\\S]*?\\*/', 'gu');
   const css = source
     .replace(
@@ -110,6 +111,9 @@ function blocks(source) {
         );
       if (!value || /[!\\]|\/\*/u.test(value.replace(strings, ''))) {
         throw new Error(name + ' requires a plain value without !important.');
+      }
+      if (rejectDuplicates && Object.hasOwn(properties, name)) {
+        throw new Error(`Duplicate declaration for ${name}.`);
       }
       properties[name] = value;
     }
@@ -165,7 +169,7 @@ export function parseThemeFile(css, tokens) {
       const isRole = tier === 'role' && key.startsWith('--clr-');
       if (tier !== 'palette' && !isRole) {
         throw new Error(
-          `${key} belongs in a skin settings file (step 96c). Theme files set colour only.`,
+          `${key} belongs in a skin settings file. Theme files set colour only.`,
         );
       }
       if (isRole && key.endsWith('-scheme')) {
@@ -192,6 +196,12 @@ export function parseThemeFile(css, tokens) {
   }
   return { name: name.trim(), version, root, themes };
 }
+
+export {
+  blocks as readCustomPropertyBlocks,
+  suggestion as suggestName,
+  writeRule as writeCustomPropertyRule,
+};
 
 /**
  * Serialize a block while keeping values inside their own declarations.

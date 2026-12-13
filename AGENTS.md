@@ -33,8 +33,8 @@ The kit requires Emulsify Core 5.0 or later at release. Until then, it installs 
 | `npm run skin:use none` | Set the configured skin to Structure only. [Skin commands](docs/styling.md#skins) |
 | `npm run theme:new -- <name>` | Add a DTCG theme and rebuild the tokens. Use `--from <theme>` for a specific source theme. |
 | `npm run theme:remove -- --dry-run` | Preview removal of the named themes or of all themes and the palette. [Theme scripts](docs/styling.md#installed-themes-and-the-system-fallback) |
-| `npm run tokens:build` | Build Base tokens and theme metadata from the DTCG source. |
-| `npm run tokens:check` | Check text, borders, and focus contrast in the generated theme variations or with a CSS theme file or DTCG overlay. [Theme files](docs/styling.md#theme-files) |
+| `npm run tokens:build` | Build Base tokens, skin token modules, and theme metadata from the DTCG source. |
+| `npm run tokens:check` | Check theme contrast and validate CSS skin settings with `--settings <file>`. [Theme files](docs/styling.md#theme-files) · [Skin settings files](docs/styling.md#skin-settings-files) |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
 The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It audits Storybook with both Classic and Structure only, checks unlayered builds with `$layers: false`, and builds and renders a Drupal starter with `skin:use none`. It renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
@@ -44,11 +44,11 @@ The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 
 | Path | Purpose |
 | --- | --- |
 | `src/components/` | Component source, metadata, templates, styles, scripts, docs, stories, and the full and compact component indexes. |
-| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. `src/base/theme-builder/` contains the Storybook Theme Builder. The Twig namespace is `@base`. |
+| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Storybook editors live in `theme-builder/` and `skin-settings/`. The Twig namespace is `@base`. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
-| `src/tokens/` | DTCG foundation token sources, overlay loading, and token build and contrast checks. |
+| `src/tokens/` | DTCG foundation sources, the neutral skin contract in `skin.tokens.json`, overlay loading, and the token build and checks. |
 | `src/themes/` | The DTCG palette, named color role mappings, and their order and default. |
-| `src/skins/` | Skin packages. Each component's design is a module in Classic, loaded through the slot in the source component. |
+| `src/skins/` | Skin packages with component modules and skin-specific values under `<skin>/tokens/`. |
 | `src/util/` | Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself. A component's script bundles what it imports from here. |
 | `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
 | `assets/` | Fonts, icons, images, audio, and video. |

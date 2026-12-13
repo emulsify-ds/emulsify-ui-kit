@@ -1,0 +1,109 @@
+{% set skin_settings__base_class = 'sb-theme-builder' %}
+{% set skin_settings__attributes = { class: bem(skin_settings__base_class, [], '', ['sb-skin-settings', 'js-skin-settings']) } %}
+{% set skin_settings__header_attributes = { class: bem('header', [], skin_settings__base_class) } %}
+{% set skin_settings__workspace_attributes = { class: bem('workspace', [], skin_settings__base_class) } %}
+{% set skin_settings__controls_attributes = { class: bem('controls', [], skin_settings__base_class) } %}
+{% set skin_settings__fields_attributes = { class: bem('fields', [], skin_settings__base_class) } %}
+{% set skin_settings__input_status_attributes = { class: bem('input-status', [], skin_settings__base_class) } %}
+{% set skin_settings__group_attributes = { class: bem('group', [], skin_settings__base_class) } %}
+{% set skin_settings__preview_attributes = { class: bem('preview', [], skin_settings__base_class) } %}
+{% set skin_settings__preview_controls_attributes = { class: bem('preview-controls', [], skin_settings__base_class) } %}
+{% set skin_settings__transfer_attributes = { class: bem('transfer', [], skin_settings__base_class) } %}
+{% set skin_settings__actions_attributes = { class: bem('actions', [], skin_settings__base_class) } %}
+{% set skin_settings__copy_attributes = { class: bem('js-copy-trigger') } %}
+<section {{ add_attributes(skin_settings__attributes) }} aria-labelledby="skin-settings-heading">
+  <header {{ add_attributes(skin_settings__header_attributes) }}>
+    <h1 id="skin-settings-heading">Skin Settings</h1>
+    <p>Adjust an installed skin, preview the changes, and export them for your project.</p>
+  </header>
+
+  <div {{ add_attributes(skin_settings__workspace_attributes) }}>
+    <section {{ add_attributes(skin_settings__controls_attributes) }} aria-labelledby="skin-settings-controls-heading">
+      <h2 id="skin-settings-controls-heading">Settings</h2>
+      {% set skin_settings__field_attributes = { class: bem('field', [], skin_settings__base_class) } %}
+      <div {{ add_attributes(skin_settings__fields_attributes) }}>
+        <label {{ add_attributes(skin_settings__field_attributes) }}>Skin
+          <select data-skin-settings-skin>
+            {% for name, skin in skins %}
+              <option value="{{ name }}">{{ skin.label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label {{ add_attributes(skin_settings__field_attributes) }}>Preset
+          <select data-skin-settings-preset>
+            <option disabled>Custom</option>
+            {% for preset in presets %}
+              <option>{{ preset }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <p {{ add_attributes(skin_settings__input_status_attributes) }} data-skin-settings-status role="status"></p>
+      <details {{ add_attributes(skin_settings__group_attributes) }} data-skin-settings-tokens>
+        <summary>Skin Tokens</summary>
+        <p>Leave a value blank to keep the selected skin’s default.</p>
+        <div data-skin-settings-token-fields></div>
+      </details>
+      <details {{ add_attributes(skin_settings__group_attributes) }} data-skin-settings-density>
+        <summary>Density</summary>
+        <div {{ add_attributes(skin_settings__fields_attributes) }}>
+          <label {{ add_attributes(skin_settings__field_attributes) }}>Spacing Factor
+            <input type="number" min="0.25" max="4" step="any" value="1" data-skin-settings-factor aria-describedby="skin-settings-factor-help">
+          </label>
+          <p id="skin-settings-factor-help">1 keeps the original spacing. Use a factor between 0.25 and 4.</p>
+        </div>
+        <div {{ add_attributes(skin_settings__fields_attributes) }} data-skin-settings-density-fields></div>
+      </details>
+      {{ include('@base/skin-settings/_component-hooks.twig', {}, with_context: false) }}
+      {{ include('@base/skin-settings/_local-fonts.twig', {}, with_context: false) }}
+    </section>
+
+    <section {{ add_attributes(skin_settings__preview_attributes) }} aria-labelledby="skin-settings-preview-heading">
+      <h2 id="skin-settings-preview-heading">Component Preview</h2>
+      <div {{ add_attributes(skin_settings__preview_controls_attributes) }}>
+        <label {{ add_attributes(skin_settings__field_attributes) }}>Theme
+          <select data-skin-settings-theme>
+            {% for theme in themes %}
+              {% set skin_settings__option_attributes = { value: theme.name, selected: theme.selected } %}
+              <option {{ add_attributes(skin_settings__option_attributes) }}>{{ theme.label }}</option>
+            {% else %}
+              <option value="">System</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label {{ add_attributes(skin_settings__field_attributes) }}>Variation
+          <select data-skin-settings-variation>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
+      <div data-skin-settings-paint>
+        {{ include('@base/theme-builder/_specimen.twig', { specimen_prefix: 'skin-settings', specimen_scope: default_scope }, with_context: false) }}
+      </div>
+    </section>
+  </div>
+
+  <section {{ add_attributes(skin_settings__transfer_attributes) }} aria-labelledby="skin-settings-transfer-heading" data-skin-settings-transfer>
+    <h2 id="skin-settings-transfer-heading">Import and Export</h2>
+    <p>Choose Custom in the Storybook Settings toolbar to try your draft across the library.</p>
+    <p>Use CSS for your full draft. The skin token file includes token edits for your skin’s <code>tokens/</code> directory.</p>
+    <div {{ add_attributes(skin_settings__actions_attributes) }}>
+      <button type="button" {{ add_attributes(skin_settings__copy_attributes) }} data-skin-settings-action="copy-css">Copy Settings CSS</button>
+      <button type="button" data-skin-settings-action="download-css">Download Settings CSS</button>
+      <button type="button" data-skin-settings-action="download-tokens">Download Skin Tokens</button>
+      <button type="button" data-skin-settings-action="download-figma">Download Figma ZIP</button>
+    </div>
+    <details>
+      <summary>Import Settings</summary>
+      <label {{ add_attributes(skin_settings__field_attributes) }}>Settings File
+        <input type="file" accept=".css,.json,text/css,application/json" data-skin-settings-file>
+      </label>
+      <label {{ add_attributes(skin_settings__field_attributes) }}>Paste Settings CSS or Token JSON
+        <textarea rows="5" data-skin-settings-paste spellcheck="false"></textarea>
+      </label>
+      <button type="button" data-skin-settings-action="import">Import Pasted Settings</button>
+    </details>
+    <p role="status" data-skin-settings-transfer-status></p>
+  </section>
+</section>

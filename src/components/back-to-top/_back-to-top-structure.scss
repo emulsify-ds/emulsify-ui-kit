@@ -14,7 +14,7 @@
     margin-inline-start: auto;
 
     // Keep the floating link legible over the content behind it.
-    border: var(--bw-sm) solid currentcolor;
+    border: var(--bw-sm, 1px) solid currentcolor;
     color: CanvasText;
     text-decoration: none;
     color-scheme: var(--clr-scheme);
@@ -73,7 +73,7 @@
     inline-size: max-content;
     max-inline-size: calc(100vi - space(64));
     padding: 1px 2px;
-    border: var(--bw-sm) solid currentcolor;
+    border: var(--bw-sm, 1px) solid currentcolor;
     color: CanvasText;
     overflow-wrap: anywhere;
     opacity: 0;

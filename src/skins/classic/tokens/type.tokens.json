@@ -1,0 +1,140 @@
+{
+  "font-family": {
+    "primary": {
+      "$value": "Inter, system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "secondary": {
+      "$value": "'Source Serif 4', Georgia, serif",
+      "$type": "fontFamily"
+    },
+    "body": {
+      "$value": "{font-family.primary}",
+      "$type": "fontFamily"
+    },
+    "heading": {
+      "$value": "{font-family.primary}",
+      "$type": "fontFamily"
+    }
+  },
+  "font-size": {
+    "tiny": {
+      "$value": "0.625rem",
+      "$type": "dimension"
+    },
+    "x-small": {
+      "$value": "0.75rem",
+      "$type": "dimension"
+    },
+    "caption": {
+      "$value": "0.875rem",
+      "$type": "dimension"
+    },
+    "small": {
+      "$value": "1rem",
+      "$type": "dimension"
+    },
+    "body": {
+      "$value": "1.125rem",
+      "$type": "dimension"
+    },
+    "lead": {
+      "$value": "1.5rem",
+      "$type": "dimension"
+    },
+    "h5": {
+      "$value": "1.3125rem",
+      "$type": "dimension"
+    },
+    "h4": {
+      "$value": "1.625rem",
+      "$type": "dimension"
+    },
+    "h3": {
+      "$value": "1.9375rem",
+      "$type": "dimension"
+    },
+    "h2": {
+      "$value": "2.3125rem",
+      "$type": "dimension"
+    },
+    "h1": {
+      "$value": "3rem",
+      "$type": "dimension"
+    },
+    "display": {
+      "$value": "4rem",
+      "$type": "dimension"
+    },
+    "hero": {
+      "$value": "5rem",
+      "$type": "dimension"
+    },
+    "uber": {
+      "$value": "7rem",
+      "$type": "dimension"
+    },
+    "colossus": {
+      "$value": "8.75rem",
+      "$type": "dimension"
+    }
+  },
+  "font-weight": {
+    "primary-regular": {
+      "$value": "400",
+      "$type": "fontWeight"
+    },
+    "primary-bold": {
+      "$value": "700",
+      "$type": "fontWeight"
+    },
+    "secondary-regular": {
+      "$value": "500",
+      "$type": "fontWeight"
+    },
+    "secondary-bold": {
+      "$value": "700",
+      "$type": "fontWeight"
+    },
+    "secondary-normal": {
+      "$value": "400",
+      "$type": "fontWeight"
+    }
+  },
+  "line-height": {
+    "none": {
+      "$value": "1",
+      "$type": "number"
+    },
+    "tight": {
+      "$value": "1.25",
+      "$type": "number"
+    },
+    "snug": {
+      "$value": "1.37",
+      "$type": "number"
+    },
+    "normal": {
+      "$value": "1.5",
+      "$type": "number"
+    },
+    "relaxed": {
+      "$value": "1.75",
+      "$type": "number"
+    },
+    "loose": {
+      "$value": "2",
+      "$type": "number"
+    }
+  },
+  "letter-spacing": {
+    "0": {
+      "$value": "0",
+      "$type": "dimension"
+    },
+    "tight": {
+      "$value": "-0.1875rem",
+      "$type": "dimension"
+    }
+  }
+}

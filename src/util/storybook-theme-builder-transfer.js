@@ -5,14 +5,13 @@
 import summary from '../components/components.summary.json' with { type: 'json' };
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import './copy-usage.js';
+import { downloadStorybookFile } from './storybook-download.js';
 import {
   exportFigmaVariables,
   exportTokensStudio,
 } from './theme-builder-design-exports.js';
 import { resolveBuilderDesignTheme } from './theme-builder-design-model.js';
 import { initThemeBuilder } from './theme-builder.js';
-import { initThemeBuilderHooks } from './theme-builder-hooks.js';
-import { initThemeBuilderFonts } from './theme-builder-fonts.js';
 import { hasSectionThemeTopologyChange } from './theme-builder-section-themes.js';
 import {
   exportBuilderCss,
@@ -25,34 +24,6 @@ import {
 } from './storybook-theme-file.js';
 
 const transferListeners = new WeakMap();
-
-/**
- * Downloads a theme export directly from the preview.
- * @param {Document} document - Storybook preview document.
- * @param {string|Uint8Array} content - CSS, JSON, or ZIP export.
- * @param {string} name - Filename proposed by the browser.
- * @param {string} type - Export MIME type.
- */
-function downloadTheme(document, content, name, type) {
-  const view = document.defaultView;
-  const url = view.URL.createObjectURL(new view.Blob([content], { type }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  document.body.append(link);
-  try {
-    link.click();
-  } finally {
-    link.remove();
-    view.setTimeout(
-      /** Releases the temporary URL after the browser starts the download. */
-      () => {
-        view.URL.revokeObjectURL(url);
-      },
-      0,
-    );
-  }
-}
 
 /**
  * Initializes the story's builder with a saved draft and its transfer controls.
@@ -68,8 +39,6 @@ export function initThemeBuilderTransfer(
 ) {
   const document = canvas.ownerDocument;
   const view = document.defaultView;
-  const hooks = canvas.querySelector('[data-theme-builder-hooks]');
-  let refreshHooks;
   let updateExports;
   const builder = initThemeBuilder(canvas, {
     initialSettings: initialSettings ??
@@ -82,21 +51,9 @@ export function initThemeBuilderTransfer(
      */
     onChange: (settings) => {
       saveBuilderSettings(view, settings, tokens);
-      if (!hooks?.contains(document.activeElement)) refreshHooks?.();
       updateExports?.(settings);
     },
   });
-  /** Refresh the applied draft before opening the component story. */
-  function previewComponent() {
-    if (readThemePreview(view, tokens)) {
-      setThemePreview(view, builder.getSettings(), tokens);
-    }
-  }
-
-  if (hooks) {
-    refreshHooks = initThemeBuilderHooks(hooks, builder, previewComponent);
-  }
-  initThemeBuilderFonts(canvas, builder);
   const panel = canvas.querySelector('[data-theme-builder-transfer]');
   const file = panel.querySelector('[data-theme-builder-file]');
   const paste = panel.querySelector('[data-theme-builder-paste]');
@@ -186,7 +143,7 @@ export function initThemeBuilderTransfer(
           const resolved = resolveBuilderDesignTheme(settings, tokens);
           const figma = format === 'figma';
           const name = figma ? 'figma-variables.zip' : 'tokens-studio.json';
-          downloadTheme(
+          downloadStorybookFile(
             document,
             figma
               ? exportFigmaVariables(tokens, resolved)
@@ -209,7 +166,7 @@ export function initThemeBuilderTransfer(
             .replace(/[^a-z0-9]+/gu, '-')
             .replace(/^-|-$/gu, '');
           const name = css ? `${slug || 'theme'}.css` : 'brand.tokens.json';
-          downloadTheme(
+          downloadStorybookFile(
             document,
             content,
             name,

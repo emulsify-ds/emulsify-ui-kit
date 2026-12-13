@@ -21,7 +21,7 @@
     box-sizing: border-box;
     max-inline-size: 100%;
     min-block-size: target-size(48);
-    border: var(--bw-sm) solid currentcolor;
+    border: var(--bw-sm, 1px) solid currentcolor;
   }
 
   .language__code {
@@ -92,7 +92,7 @@
       justify-content: space-between;
       inline-size: 100%;
       min-block-size: target-size(48);
-      border-width: var(--bw-sm);
+      border-width: var(--bw-sm, 1px);
 
       &::before {
         content: '';
@@ -144,7 +144,7 @@
 
     > .language__menu-list-wrapper {
       // Keep panel text and its border distinct from content underneath.
-      border: var(--bw-sm) solid currentcolor;
+      border: var(--bw-sm, 1px) solid currentcolor;
       color: CanvasText;
       color-scheme: var(--clr-scheme);
       background-color: Canvas;

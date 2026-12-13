@@ -23,7 +23,7 @@
     max-inline-size: 100%;
     margin: 0;
     padding: 0;
-    border: var(--bw-sm) solid currentColor;
+    border: var(--bw-sm, 1px) solid currentColor;
 
     // Pair the system colors with the dialog theme so its focus ring stays legible.
     color: CanvasText;
@@ -80,11 +80,11 @@
       block-size: 100dvh;
       max-block-size: 100dvh;
       border: 0;
-      border-left: var(--bw-sm) solid currentColor;
+      border-left: var(--bw-sm, 1px) solid currentColor;
 
       &[data-offcanvas-direction='left'] {
         inset: 0 auto 0 0;
-        border-right: var(--bw-sm) solid currentColor;
+        border-right: var(--bw-sm, 1px) solid currentColor;
         border-left: 0;
       }
 
@@ -97,12 +97,12 @@
 
       &[data-offcanvas-direction='top'] {
         inset: 0 0 auto;
-        border-bottom: var(--bw-sm) solid currentColor;
+        border-bottom: var(--bw-sm, 1px) solid currentColor;
       }
 
       &[data-offcanvas-direction='bottom'] {
         inset: auto 0 0;
-        border-top: var(--bw-sm) solid currentColor;
+        border-top: var(--bw-sm, 1px) solid currentColor;
       }
     }
   }
@@ -144,7 +144,7 @@
   .offcanvas__suffix {
     flex: none;
     padding: 4px;
-    border-block-start: var(--bw-sm) solid currentColor;
+    border-block-start: var(--bw-sm, 1px) solid currentColor;
   }
 
   @media (scripting: enabled) {
