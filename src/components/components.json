@@ -11026,7 +11026,10 @@
         "modifiers": [],
         "dataAttributes": {},
         "customProperties": {
-          "--resource-list-background-type": "color-mix(in srgb, var(--clr-body) 8%, var(--clr-background))",
+          "--resource-list-background-type": [
+            "color-mix(in srgb, var(--clr-body) 8%, var(--clr-background))",
+            "var(--local-resource-list-type-background)"
+          ],
           "--resource-list-border-radius-type": "var(--r-sm)",
           "--resource-list-color-meta": "var(--clr-body)"
         },
