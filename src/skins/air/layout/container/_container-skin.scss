@@ -65,15 +65,18 @@
 
   @media screen {
     // Paint on a pseudo-element so the panel keeps its original containing block.
-    @supports (anchor-scope: --container-glass-panel) and (top: anchor(top)) {
+    // Keep the custom anchor name out of the feature test after minification.
+    @supports (anchor-scope: none) and (top: anchor(top)) {
       .container[data-component-style='contained']:not(
           [data-component-texture]
         ) {
+        --local-container-glass-panel-anchor: --container-glass-panel;
+
         isolation: isolate;
-        anchor-scope: --container-glass-panel;
+        anchor-scope: var(--local-container-glass-panel-anchor);
 
         > .container__inner {
-          anchor-name: --container-glass-panel;
+          anchor-name: var(--local-container-glass-panel-anchor);
           background-color: transparent;
         }
 
@@ -85,7 +88,7 @@
           position: absolute;
           z-index: -1;
           inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
-          position-anchor: --container-glass-panel;
+          position-anchor: var(--local-container-glass-panel-anchor);
           border-radius: var(--r-xl);
         }
       }
