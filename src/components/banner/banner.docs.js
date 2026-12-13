@@ -30,7 +30,7 @@ Use Hero when the introduction needs a display heading with a configurable level
 
 The copy panel holds the overline, heading, supporting text, and actions. In Color Block, media takes about two-thirds of the row on wider sections. The media slot accepts composed markup, and the caption slot supplies a figure caption for that media. In Overlay, a built-in image or native video covers the outer Container edge to edge, with the texture over it. The copy panel and any caption stay within the Container's inner width. The caption has its own solid background.
 
-A single action uses the filled primary CTA style. Two actions use stacked link-style CTAs with an arrow or the supplied icon on the right. Destination actions remain links for keyboard and assistive technology.
+In Classic, a single action uses the filled primary CTA style. Two actions use stacked link-style CTAs with an arrow or the supplied icon on the right. In Air, the first action uses primary glass. The second uses a text link in an ordinary Color Block, regular glass over a photo, and clear glass over a gradient. Destination actions remain links for keyboard and assistive technology.
 
 Pass the rendered introduction in \`banner__text\`. The introduction, media and caption keep their own styles.
 
@@ -118,7 +118,9 @@ Map a post title, image, and destination to props. Set the media type to video f
 
 Set the shared section width, spacing, and theme props. The banner inherits surrounding color roles when both theme props are omitted. In Overlay, the width setting still sizes the inner content area. Set \`banner__texture\` to \`waves\`, \`blueprint\`, \`dot-grid\`, \`contour\`, or \`none\`. The neutral theme tint gives Overlay media a subtle texture. Use \`--container-texture-color\` on the section wrapper to change the tint, or choose \`none\` to remove the texture.
 
-In Color Block, the copy panel uses the opposite variation of the same named theme, and its heading uses that panel's body color. Overlay uses the Container's palette and its standard heading color. For example, in a Sea Salt dark section, Color Block uses a Sea Salt light panel and Overlay uses a Sea Salt dark panel. Both panels have an opaque fill by default. Scope \`--banner-panel-background\` to customize the copy panel fill, and check text contrast again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap, \`--banner-media-radius\` for Color Block media corners, and \`--banner-media-position\` for the crop position. The default crop position is center top.
+In Classic, Color Block uses the opposite variation of the named theme and Overlay uses the surrounding variation. Classic paints both panels with opaque fills. In Air, Color Block uses the section's theme roles and regular glass. Air Overlay uses photo glass over media. Over the brand gradient, both Air styles use clear glass and white text. Air rounds the panel and Color Block media at the lg radius and non-full-width sections at the xl radius.
+
+Scope \`--banner-panel-background\` to customize the copy panel fill, and check text contrast again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap, \`--banner-media-radius\` for Color Block media corners, and \`--banner-media-position\` for the crop position. The default crop position is center top.
 
 Set \`--banner-padding\` for the copy panel inset. The texture tint hook can be set on the section or an ancestor.
 

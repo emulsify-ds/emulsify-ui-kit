@@ -1,6 +1,68 @@
 // Air skin for Banner.
+
 @use '../../../../base' as *;
 @use '../../lib/glass';
+
+@function -banner-paint($surface, $hover: false) {
+  @if $surface != clear {
+    @return glass.paint($surface, $hover: $hover);
+  }
+
+  // Banner's gradient always uses the dark variation. Give the clear tint a
+  // single color so minification cannot split light-dark() inside color-mix().
+  $opacity: var(--local-glass-clear-opacity, 32%);
+  @if $hover {
+    $opacity: calc(#{$opacity} + 8%);
+  }
+
+  @return color-mix(in srgb, black #{$opacity}, transparent);
+}
+
+@mixin -panel-glass($surface, $solid: var(--clr-background)) {
+  --local-banner-panel-paint: var(
+    --banner-panel-background,
+    #{-banner-paint($surface)}
+  );
+  --local-banner-panel-solid: var(--banner-panel-background, #{$solid});
+
+  @include glass.glass(
+    $surface,
+    $paint: var(--local-banner-panel-paint),
+    $solid-paint: var(--local-banner-panel-solid)
+  );
+}
+
+@mixin -banner-action($surface, $ink, $solid, $border: glass.hairline()) {
+  @include glass.glass(
+    $surface,
+    $paint: var(--cta-background-color, #{-banner-paint($surface)}),
+    $solid-paint: var(--cta-background-color, #{$solid})
+  );
+
+  min-block-size: max(44px, 2.75rem);
+  padding: var(--cta-padding, #{space(12)} #{space(24)});
+  border: var(--bw-sm) solid var(--cta-border-color, #{$border});
+  border-radius: var(--cta-border-radius, var(--r-md));
+  font-weight: font-weight('primary-bold');
+  color: var(--cta-color, #{$ink});
+
+  .cta__label {
+    text-decoration: none;
+  }
+
+  &:where(:hover, :focus-visible) {
+    @include glass.glass-hover(
+      $surface,
+      $paint: var(
+          --cta-background-color-hover,
+          #{-banner-paint($surface, $hover: true)}
+        ),
+      $solid-paint: var(--cta-background-color-hover, #{$solid})
+    );
+
+    color: var(--cta-color-hover, #{$ink});
+  }
+}
 
 @include skin {
   .container--banner {
@@ -9,8 +71,24 @@
       color-mix(in srgb, var(--clr-body) 12%, transparent)
     );
 
+    &:not([data-component-width='full']) {
+      border-radius: var(--r-xl);
+    }
+
     &:has(> .banner__background) {
       @include glass.glass-context;
+    }
+
+    // The Container texture recipe supplies this wash when texture is present.
+    &[data-component-bg='true']:not(
+        [data-component-texture],
+        [data-component-gradient='true']
+      ):has(> .container__inner > .banner[data-banner-style='color-block']) {
+      background-image: linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--clr-highlight) 12%, var(--clr-background)),
+        var(--clr-background) 62%
+      );
     }
   }
 
@@ -19,39 +97,57 @@
   }
 
   .banner__content {
-    @include glass.glass-context(false);
+    @include layer-surface($background-color: null);
 
     padding: var(--banner-padding, #{space(32)} #{space(12)});
+    border-radius: var(--r-lg);
     color: var(--clr-body);
-    background-color: var(--banner-panel-background, var(--clr-background));
-
-    [data-banner-style='color-block'] > & {
-      --clr-background: var(--clr-inverse-background);
-      --clr-body: var(--clr-inverse-body);
-      --clr-border: var(--clr-inverse-border);
-      --clr-error: var(--clr-inverse-error);
-      --clr-field-1: var(--clr-inverse-field-1);
-      --clr-field-2: var(--clr-inverse-field-2);
-      --clr-field: var(--clr-field-1);
-      --clr-focus: var(--clr-inverse-focus);
-      --clr-heading: var(--clr-inverse-heading);
-      --clr-info: var(--clr-inverse-info);
-      --clr-layer-1: var(--clr-inverse-layer-1);
-      --clr-layer-2: var(--clr-inverse-layer-2);
-      --clr-layer: var(--clr-layer-1);
-      --clr-link: var(--clr-inverse-link);
-      --clr-link-hover: var(--clr-inverse-link-hover);
-      --clr-primary: var(--clr-inverse-primary);
-      --clr-scheme: var(--clr-inverse-scheme);
-      --clr-secondary: var(--clr-inverse-secondary);
-      --clr-success: var(--clr-inverse-success);
-      --clr-texture: var(--clr-inverse-texture);
-      --clr-warning: var(--clr-inverse-warning);
-      --heading-color: var(--clr-body);
-    }
 
     @include breakpoint('md') {
       padding: var(--banner-padding, #{space(32)} #{space(40)});
+    }
+  }
+
+  .container--banner:not([data-component-gradient='true'])
+    > .container__inner
+    > .banner[data-banner-style='color-block']
+    > .banner__content {
+    @include -panel-glass(regular);
+  }
+
+  .container--banner:not([data-component-gradient='true'])
+    > .container__inner
+    > .banner[data-banner-style='overlay']
+    > .banner__content {
+    @include -panel-glass(photo);
+
+    .banner__actions > .cta[data-cta-variant='link']:nth-child(2) {
+      @include -banner-action(
+        control,
+        var(--clr-heading),
+        var(--clr-background)
+      );
+    }
+  }
+
+  .container--banner[data-component-gradient='true']
+    > .container__inner
+    > .banner
+    > .banner__content {
+    --heading-color: white;
+    --formatted-text-color: white;
+
+    @include -panel-glass(clear, var(--clr-deep));
+
+    color: white;
+
+    .banner__actions > .cta[data-cta-variant='link']:nth-child(2) {
+      @include -banner-action(clear, white, var(--clr-deep));
+    }
+
+    .cta[data-cta-variant='secondary'] {
+      --cta-background-color: #{-banner-paint(clear)};
+      --cta-background-color-hover: #{-banner-paint(clear, $hover: true)};
     }
   }
 
@@ -59,6 +155,8 @@
     @include overline;
 
     margin: 0 0 space(8);
+    font-weight: font-weight('primary-bold');
+    text-transform: none;
   }
 
   .banner__heading {
@@ -87,6 +185,16 @@
         margin-block-start: space(40);
       }
     }
+
+    // Banner keeps both native link variants in its shared markup.
+    > .cta[data-cta-variant='link']:first-child {
+      @include -banner-action(
+        primary,
+        var(--clr-background),
+        var(--clr-link),
+        transparent
+      );
+    }
   }
 
   .banner__background > .video > .video__player {
@@ -97,8 +205,9 @@
     @include glass.glass-context;
 
     > img.image,
-    > .image__picture > img.image {
-      border-radius: var(--banner-media-radius, var(--r-md));
+    > .image__picture > img.image,
+    > .video > .video__player {
+      border-radius: var(--banner-media-radius, var(--r-lg));
     }
   }
 
