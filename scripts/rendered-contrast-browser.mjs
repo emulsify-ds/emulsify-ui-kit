@@ -1,0 +1,603 @@
+/** @file Samples visible story text against the preview Chromium actually paints. */
+import { createContrastMeter } from './rendered-contrast-metrics.mjs';
+
+/** @param {import('puppeteer').Page} page - A preview page before navigation. */
+export function trackPreviewImages(page) {
+  const pending = new Map();
+  page.on('request', (request) => {
+    // CSS masks and backgrounds also request images. Media can stay open.
+    if (request.resourceType() === 'image') {
+      pending.set(request, Promise.withResolvers());
+    }
+  });
+  function finish(request) {
+    pending.get(request)?.resolve();
+    pending.delete(request);
+  }
+  page.on('requestfinished', finish);
+  page.on('requestfailed', finish);
+
+  return async () => {
+    do {
+      await Promise.all([...pending.values()].map(({ promise }) => promise));
+      // Give completed images a paint, including resources started by layout.
+      await page.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          ),
+      );
+    } while (pending.size);
+  };
+}
+
+async function waitForStoryAssets() {
+  for (const image of document.images) image.loading = 'eager';
+  await Promise.all(
+    [...document.images].map((image) => image.decode().catch(() => {})),
+  );
+  // A preview can contain streaming media. Load its typical text backdrop
+  // independently so long-running media requests do not delay sampling.
+  await Promise.all(
+    [...document.querySelectorAll('video[poster]')].map((video) => {
+      const poster = new Image();
+      poster.src = video.poster;
+      return poster.decode().catch(() => {});
+    }),
+  );
+  await document.fonts.ready;
+}
+
+async function waitForStoryTransitions() {
+  // A theme or current-item change can start separate ink and surface
+  // transitions. Pair both colors after the rendered state settles.
+  let active;
+  do {
+    active = document
+      .getAnimations()
+      .filter(
+        (animation) =>
+          animation instanceof CSSTransition &&
+          animation.playState === 'running' &&
+          Number.isFinite(animation.effect?.getComputedTiming().endTime),
+      );
+    await Promise.allSettled(active.map((transition) => transition.finished));
+  } while (active.length);
+}
+
+function collectRuns() {
+  const root = document.querySelector('#storybook-root');
+  const documentBox = {
+    left: 0,
+    right: innerWidth,
+    top: 0,
+    bottom: Math.max(innerHeight, document.documentElement.scrollHeight),
+  };
+  const canvas = document.createElement('canvas');
+  canvas.width = 1;
+  canvas.height = 1;
+  const color = canvas.getContext('2d', { willReadFrequently: true });
+  const range = document.createRange();
+  const runs = [];
+  const styles = new Map();
+  const geometry = new Map();
+
+  function styleOf(element) {
+    if (!styles.has(element)) styles.set(element, getComputedStyle(element));
+    return styles.get(element);
+  }
+
+  function rectOf(box) {
+    return {
+      left: box.left + scrollX,
+      right: box.right + scrollX,
+      top: box.top + scrollY,
+      bottom: box.bottom + scrollY,
+    };
+  }
+
+  function intersect(box, limits) {
+    const clipped = {
+      left: Math.max(box.left, limits.left),
+      right: Math.min(box.right, limits.right),
+      top: Math.max(box.top, limits.top),
+      bottom: Math.min(box.bottom, limits.bottom),
+    };
+    return clipped.right > clipped.left && clipped.bottom > clipped.top
+      ? clipped
+      : null;
+  }
+
+  function clippingInset(value, bounds) {
+    const inset = /^inset\(([^)]+)\)$/u
+      .exec(value)?.[1]
+      ?.split(' ')
+      .filter(Boolean);
+    if (
+      !inset?.every((part) => /^-?[\d.]+(?:px|%)$/u.test(part)) ||
+      inset.length > 4
+    )
+      return null;
+    const [a, b = a, c = a, d = b] = inset;
+    const length = (part, size) =>
+      part.endsWith('%')
+        ? (Number.parseFloat(part) * size) / 100
+        : Number.parseFloat(part);
+    const width = bounds.right - bounds.left;
+    const height = bounds.bottom - bounds.top;
+    return {
+      top: bounds.top + length(a, height),
+      right: bounds.right - length(b, width),
+      bottom: bounds.bottom - length(c, height),
+      left: bounds.left + length(d, width),
+    };
+  }
+
+  function paintBounds(element) {
+    if (!element) return { bounds: documentBox, opacity: 1 };
+    if (geometry.has(element)) return geometry.get(element);
+    const parent = paintBounds(element.parentElement);
+    const css = styleOf(element);
+    let { bounds } = parent;
+    const opacity = parent.opacity * Number(css.opacity);
+    // Hidden-until-found content can still return Range rectangles without paint.
+    if (css.display === 'none' || css.contentVisibility === 'hidden')
+      bounds = null;
+    if (bounds && opacity > 0) {
+      const rect = rectOf(element.getBoundingClientRect());
+      if (
+        element !== document.documentElement &&
+        element !== document.body &&
+        css.display !== 'contents'
+      ) {
+        const x = css.overflowX !== 'visible';
+        const y = css.overflowY !== 'visible';
+        if (x || y) {
+          const left = rect.left + element.clientLeft;
+          const top = rect.top + element.clientTop;
+          bounds = intersect(bounds, {
+            left: x ? left : -Infinity,
+            right: x ? left + element.clientWidth : Infinity,
+            top: y ? top : -Infinity,
+            bottom: y ? top + element.clientHeight : Infinity,
+          });
+        }
+      }
+      const inset = clippingInset(css.clipPath, rect);
+      if (inset && bounds) bounds = intersect(bounds, inset);
+      if (/^rect\(0px, 0px, 0px, 0px\)$/u.test(css.clip)) bounds = null;
+    }
+    const entry = { bounds, opacity };
+    geometry.set(element, entry);
+    return entry;
+  }
+
+  function selectorOf(element) {
+    if (element.id) return `#${CSS.escape(element.id)}`;
+    const parent = element.parentElement;
+    if (!parent || parent === root.parentElement) return element.localName;
+    const siblings = [...parent.children].filter(
+      (child) => child.localName === element.localName,
+    );
+    const part =
+      siblings.length > 1
+        ? `${element.localName}:nth-of-type(${siblings.indexOf(element) + 1})`
+        : element.localName;
+    return `${selectorOf(parent)} > ${part}`;
+  }
+
+  function addRun(element, css, text, boxes, kind = '') {
+    const { bounds, opacity } = paintBounds(element);
+    if (!bounds || !opacity || css.visibility !== 'visible') return;
+    const clipped = boxes.map((box) => intersect(box, bounds)).filter(Boolean);
+    if (!clipped.length) return;
+    const svgText = element.namespaceURI === 'http://www.w3.org/2000/svg';
+    color.clearRect(0, 0, 1, 1);
+    color.fillStyle = 'transparent';
+    color.fillStyle = svgText ? css.fill : css.webkitTextFillColor || css.color;
+    color.fillRect(0, 0, 1, 1);
+    const [red, green, blue, alpha] = color.getImageData(0, 0, 1, 1).data;
+    let coverage = (alpha / 255) * opacity;
+    if (svgText) coverage *= Number(css.fillOpacity);
+    if (kind === '::placeholder' || kind === '::before')
+      coverage *= Number(css.opacity);
+    const size = Number.parseFloat(css.fontSize);
+    const bold = Number.parseFloat(css.fontWeight) >= 700;
+    const minimum = size >= 24 || (size >= 18.66 && bold) ? 3 : 4.5;
+    const reason =
+      !coverage && css.backgroundClip === 'text'
+        ? 'Text uses a background fill'
+        : undefined;
+    if (!coverage && !reason) return;
+    runs.push({
+      selector: selectorOf(element) + kind,
+      paint: svgText ? 'svg' : kind.slice(2) || 'text',
+      text: text.trim().replace(/\s+/gu, ' ').slice(0, 100),
+      ink: [red, green, blue, coverage],
+      boxes: clipped,
+      minimum,
+      ...(reason && { reason }),
+    });
+  }
+
+  const inactive = (element) =>
+    element.closest(':disabled, [aria-disabled="true"]') ||
+    element.closest('label')?.control?.matches(':disabled');
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const element = node.parentElement;
+    if (
+      !node.textContent.trim() ||
+      !element ||
+      inactive(element) ||
+      element.closest('script,style,textarea,option,datalist')
+    )
+      continue;
+    range.selectNodeContents(node);
+    addRun(
+      element,
+      styleOf(element),
+      node.textContent,
+      [...range.getClientRects()].map(rectOf),
+    );
+  }
+
+  for (const marker of root.querySelectorAll(
+    '[data-process-list-style="numbered"] > li > .process-list__marker',
+  )) {
+    const item = marker.parentElement;
+    const list = item.parentElement;
+    const items = [...list.children].filter((child) => child.matches('li'));
+    const css = getComputedStyle(marker, '::before');
+    if (css.content !== 'counter(list-item)') continue;
+    // The structure centers the generated counter inside this marker box.
+    addRun(
+      marker,
+      css,
+      String(list.start + items.indexOf(item)),
+      [rectOf(marker.getBoundingClientRect())],
+      '::before',
+    );
+  }
+
+  // Native control values are outside the DOM text tree. Mirror their font and
+  // wrapping into a hidden box so the same Range coordinates can be sampled.
+  const mirror = document.createElement('div');
+  Object.assign(mirror.style, {
+    position: 'fixed',
+    visibility: 'hidden',
+    pointerEvents: 'none',
+    margin: '0',
+    padding: '0',
+    border: '0',
+    boxSizing: 'content-box',
+  });
+  document.body.append(mirror);
+  try {
+    for (const field of root.querySelectorAll('input, textarea, select')) {
+      if (inactive(field)) continue;
+      const type = field.type;
+      const css = styleOf(field);
+      if (
+        css.visibility !== 'visible' ||
+        !field.getClientRects().length ||
+        /^(?:hidden|checkbox|radio|range|color|image)$/.test(type)
+      )
+        continue;
+      let text = field.value;
+      if (field instanceof HTMLSelectElement) {
+        if (field.multiple || field.size > 1) {
+          for (const option of field.options) {
+            if (inactive(option)) continue;
+            addRun(option, styleOf(option), option.label, [
+              rectOf(option.getBoundingClientRect()),
+            ]);
+          }
+          continue;
+        }
+        if (field.querySelector('selectedcontent')?.textContent.trim())
+          continue;
+        text = [...field.selectedOptions]
+          .map((option) => option.label)
+          .join('\n');
+      }
+      if (type === 'password' && text) text = '•'.repeat(text.length);
+      if (!text && type === 'date') text = 'mm/dd/yyyy';
+      if (!text && type === 'time') text = '--:-- --';
+      if (!text && type === 'datetime-local') text = 'mm/dd/yyyy, --:-- --';
+      if (!text && type === 'month') text = '--------- ----';
+      if (!text && type === 'week') text = 'Week --, ----';
+      const placeholder = !text && Boolean(field.placeholder);
+      if (placeholder) text = field.placeholder;
+      const ink = placeholder ? getComputedStyle(field, '::placeholder') : css;
+      const rect = field.getBoundingClientRect();
+      const left =
+        rect.left +
+        field.clientLeft +
+        (Number.parseFloat(css.paddingLeft) || 0);
+      const right =
+        rect.left +
+        field.clientLeft +
+        field.clientWidth -
+        (Number.parseFloat(css.paddingRight) || 0);
+      const top =
+        rect.top + field.clientTop + (Number.parseFloat(css.paddingTop) || 0);
+      const bottom =
+        rect.top +
+        field.clientTop +
+        field.clientHeight -
+        (Number.parseFloat(css.paddingBottom) || 0);
+      if (left >= right || top >= bottom) continue;
+      const bounds = rectOf({ left, right, top, bottom });
+      const multiline = field instanceof HTMLTextAreaElement;
+      const lineHeight =
+        Number.parseFloat(ink.lineHeight) ||
+        Number.parseFloat(ink.fontSize) * 1.2;
+      const centered = ['submit', 'reset', 'button'].includes(type);
+      function addFieldText(
+        label,
+        style,
+        kind,
+        x = left,
+        width = right - left,
+      ) {
+        if (!label?.trim()) return;
+        Object.assign(mirror.style, {
+          top: `${multiline ? top - field.scrollTop : top + (bottom - top - lineHeight) / 2}px`,
+          left: `${x - (field.scrollLeft || 0)}px`,
+          width: `${width}px`,
+          fontFamily: style.fontFamily,
+          fontSize: style.fontSize,
+          fontStretch: style.fontStretch,
+          fontStyle: style.fontStyle,
+          fontWeight: style.fontWeight,
+          lineHeight: `${lineHeight}px`,
+          letterSpacing: style.letterSpacing,
+          wordSpacing: style.wordSpacing,
+          textTransform: style.textTransform,
+          textAlign: centered ? 'center' : style.textAlign,
+          direction: style.direction,
+          whiteSpace: multiline ? 'pre-wrap' : 'pre',
+          overflowWrap: multiline ? 'break-word' : 'normal',
+        });
+        mirror.textContent = label;
+        range.selectNodeContents(mirror);
+        const boxes = [...range.getClientRects()]
+          .map((box) => intersect(rectOf(box), bounds))
+          .filter(Boolean);
+        addRun(field, style, label, boxes, kind);
+      }
+      if (type === 'file') {
+        const buttonStyle = getComputedStyle(field, '::file-selector-button');
+        const buttonText = field.multiple ? 'Choose Files' : 'Choose File';
+        color.font = `${buttonStyle.fontWeight} ${buttonStyle.fontSize} ${buttonStyle.fontFamily}`;
+        const labelWidth = color.measureText(buttonText).width;
+        const paddingLeft = Number.parseFloat(buttonStyle.paddingLeft) || 0;
+        const buttonEnd =
+          left +
+          labelWidth +
+          paddingLeft +
+          (Number.parseFloat(buttonStyle.paddingRight) || 0) +
+          (Number.parseFloat(buttonStyle.marginRight) || 0) +
+          8;
+        addFieldText(
+          buttonText,
+          buttonStyle,
+          '::file-selector-button',
+          left + paddingLeft,
+          labelWidth,
+        );
+        addFieldText(
+          field.files?.[0]?.name ?? 'No file chosen',
+          css,
+          '',
+          buttonEnd,
+          right - buttonEnd,
+        );
+      } else {
+        addFieldText(text, ink, placeholder ? '::placeholder' : '');
+      }
+    }
+  } finally {
+    mirror.remove();
+  }
+  return { runs, width: innerWidth, height: documentBox.bottom };
+}
+
+const muteInk = `
+  #storybook-root,
+  #storybook-root *,
+  #storybook-root *::before,
+  #storybook-root *::after,
+  #storybook-root *::placeholder,
+  #storybook-root *::file-selector-button,
+  #storybook-root *::-webkit-datetime-edit {
+    -webkit-text-fill-color: transparent !important;
+    text-decoration-color: transparent !important;
+    caret-color: transparent !important;
+    text-shadow: none !important;
+  }
+  #storybook-root *::marker { color: transparent !important; }
+  #storybook-root svg text, #storybook-root svg tspan {
+    fill: transparent !important;
+    stroke: transparent !important;
+  }
+`;
+
+const probeInk = `
+  :root { --contrast-probe-ink: black; }
+  #storybook-root [data-rendered-contrast-ink~='text'],
+  #storybook-root [data-rendered-contrast-ink~='text']::-webkit-datetime-edit,
+  #storybook-root [data-rendered-contrast-ink~='before']::before,
+  #storybook-root [data-rendered-contrast-ink~='placeholder']::placeholder,
+  #storybook-root [data-rendered-contrast-ink~='file-selector-button']::file-selector-button {
+    -webkit-text-fill-color: var(--contrast-probe-ink) !important;
+  }
+  #storybook-root [data-rendered-contrast-ink~='svg'] {
+    fill: var(--contrast-probe-ink) !important;
+  }
+`;
+
+async function capturePixels(page, clip) {
+  const screenshot = await page.screenshot({
+    clip,
+    captureBeyondViewport: true,
+    encoding: 'base64',
+  });
+  return page.evaluateHandle(async (png) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${png}`;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, 0, 0);
+    return context.getImageData(0, 0, canvas.width, canvas.height);
+  }, screenshot);
+}
+
+async function confirmCandidates(page, candidates, background, meter) {
+  // Use the minimum rectangle contrast to find candidates, then the fifth
+  // percentile of painted glyphs. Borders and line-box whitespace only
+  // nominate a candidate and cannot produce a contrast finding on their own.
+  const clip = await page.evaluate((targets) => {
+    let left = Infinity;
+    let top = Infinity;
+    let right = 0;
+    let bottom = 0;
+    for (const { selector, paint, boxes } of targets) {
+      const element = document.querySelector(selector.split('::')[0]);
+      if (!element) continue;
+      const previous = element.getAttribute('data-rendered-contrast-ink') ?? '';
+      element.setAttribute(
+        'data-rendered-contrast-ink',
+        `${previous} ${paint}`,
+      );
+      for (const box of boxes) {
+        left = Math.min(left, Math.floor(box.left));
+        top = Math.min(top, Math.floor(box.top));
+        right = Math.max(right, Math.ceil(box.right));
+        bottom = Math.max(bottom, Math.ceil(box.bottom));
+      }
+    }
+    return Number.isFinite(left)
+      ? { x: left, y: top, width: right - left, height: bottom - top }
+      : null;
+  }, candidates);
+  if (!clip) return [];
+
+  const probe = await page.addStyleTag({ content: probeInk });
+  let black;
+  let white;
+  try {
+    for (const color of ['black', 'white']) {
+      await probe.evaluate((style, paint) => {
+        style.sheet.cssRules[0].style.setProperty(
+          '--contrast-probe-ink',
+          paint,
+        );
+      }, color);
+      const pixels = await capturePixels(page, clip);
+      if (color === 'black') black = pixels;
+      else white = pixels;
+    }
+    return await page.evaluate(
+      ({ candidates, clip }, pixels, dark, light, meter) => {
+        const glyphs = {
+          black: dark.data,
+          white: light.data,
+          width: dark.width,
+          left: clip.x,
+          top: clip.y,
+        };
+        return candidates.map((run) => meter.sample(pixels, run, { glyphs }));
+      },
+      { candidates, clip },
+      background,
+      black,
+      white,
+      meter,
+    );
+  } finally {
+    await probe.evaluate((style) => {
+      style.remove();
+      for (const element of document.querySelectorAll(
+        '[data-rendered-contrast-ink]',
+      )) {
+        element.removeAttribute('data-rendered-contrast-ink');
+      }
+    });
+    await black?.dispose();
+    await white?.dispose();
+  }
+}
+
+/**
+ * @param {import('puppeteer').Page} page - A loaded Storybook preview.
+ * @param {Function} [phase] - Names and bounds each browser stage.
+ * @param {Function} [waitForImages] - Waits for CSS image requests and their paint.
+ */
+export async function measurePageContrast(
+  page,
+  phase = (_label, run) => run(),
+  waitForImages = () => {},
+) {
+  await phase('Waiting for images and fonts', () =>
+    page.evaluate(waitForStoryAssets),
+  );
+  await phase('Waiting for CSS images to paint', waitForImages);
+  await phase('Waiting for story transitions', () =>
+    page.evaluate(waitForStoryTransitions),
+  );
+  const { runs, width, height } = await phase('Reading story text', () =>
+    page.evaluate(collectRuns),
+  );
+  const meter = await page.evaluateHandle(createContrastMeter);
+  const mute = await page.addStyleTag({ content: muteInk });
+  let background;
+  try {
+    background = await phase('Capturing the backdrop', () =>
+      capturePixels(page, { x: 0, y: 0, width, height }),
+    );
+    const needsGlyphs = await page.evaluate(
+      (pixels, runs, meter) =>
+        runs.map(
+          (run) =>
+            !run.reason &&
+            (meter.sample(pixels, run, { fraction: 0 }) ?? 0) < run.minimum,
+        ),
+      background,
+      runs,
+      meter,
+    );
+    const candidates = runs.filter((_, index) => needsGlyphs[index]);
+    const ratios = candidates.length
+      ? await phase('Capturing candidate glyphs', () =>
+          confirmCandidates(page, candidates, background, meter),
+        )
+      : [];
+    const findings = [];
+    let candidate = 0;
+    for (const [index, { selector, text, minimum, reason }] of runs.entries()) {
+      if (!reason && !needsGlyphs[index]) continue;
+      const ratio = reason ? null : (ratios[candidate] ?? null);
+      if (!reason) candidate += 1;
+      if (ratio !== null && ratio >= minimum) continue;
+      findings.push({
+        selector,
+        text,
+        minimum,
+        ratio,
+        reason:
+          reason ??
+          (ratio === null ? 'Could not locate painted glyphs' : undefined),
+      });
+    }
+    return { runs: runs.length, findings };
+  } finally {
+    await mute.evaluate((element) => element.remove());
+    await background?.dispose();
+    await meter.dispose();
+  }
+}
