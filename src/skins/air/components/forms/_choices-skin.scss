@@ -1,6 +1,7 @@
 // Air skin for Forms.
 
 @use '../../../../base' as *;
+@use '../../lib/form-field' as field;
 
 @include skin {
   :where(
@@ -10,27 +11,20 @@
     input.form-checkbox,
     input.form-radio
   ) {
-    --forms-choice-edge: var(--forms-control-border, var(--clr-border));
-    --forms-choice-accent: var(--clr-link);
-    --forms-choice-surface: var(--forms-background-color, var(--clr-field));
-    --forms-choice-fill: color-mix(
-      in srgb,
-      var(--clr-primary) 20%,
-      var(--forms-background-color, var(--clr-field))
+    --local-forms-choice-edge: #{field.$border};
+    --local-forms-choice-fill: var(
+      --forms-background-color,
+      var(--clr-field-2)
     );
-    --forms-choice-hover: color-mix(
+    --local-forms-choice-hover: color-mix(
       in srgb,
-      var(--clr-primary) 8%,
-      var(--forms-background-color, var(--clr-field))
+      var(--clr-body) 4%,
+      var(--local-forms-choice-fill)
     );
-    --forms-choice-mark: var(
+    --local-forms-choice-mark: var(--clr-background);
+    --local-forms-choice-mark-ink: var(
       --forms-background-color-choice-mark,
-      var(--clr-body)
-    );
-    --forms-choice-error: color-mix(
-      in srgb,
-      var(--clr-error) 24%,
-      var(--clr-body)
+      var(--local-forms-choice-mark)
     );
 
     @include transition(outline-offset);
@@ -40,67 +34,50 @@
     &::before {
       @include transition((background-color, border-color, box-shadow));
 
-      border-color: var(--forms-choice-edge);
-      border-width: var(--bw-sm);
+      inline-size: 1.375rem;
+      block-size: 1.375rem;
+      border-color: var(--local-forms-choice-edge);
+      border-width: 1.5px;
       border-radius: var(--r-sm);
-      background-color: var(--forms-choice-surface);
+      background-color: var(--local-forms-choice-fill);
     }
 
-    &:hover:enabled:not(:checked, [type='checkbox']:indeterminate) {
-      --forms-choice-surface: var(--forms-choice-hover);
+    &:hover:enabled:not(:checked, [type='checkbox']:indeterminate)::before {
+      background-color: var(--local-forms-choice-hover);
     }
 
     &:is(:checked, [type='checkbox']:indeterminate) {
-      --forms-choice-edge: var(--forms-choice-accent);
-      --forms-choice-surface: var(--forms-choice-fill);
+      --local-forms-choice-edge: var(--clr-link);
     }
 
     &:is([aria-invalid='true'], .error, :user-invalid)::before,
     .form-item--error &::before {
-      border-color: var(--forms-choice-error);
-      box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-choice-error);
+      border-color: field.$error-ink;
+      border-width: 2px;
     }
 
     @media (forced-colors: active) {
-      --forms-choice-edge: CanvasText;
-      --forms-choice-accent: Highlight;
-      --forms-choice-surface: Canvas;
-      --forms-choice-hover: Canvas;
-      --forms-choice-fill: Highlight;
-      --forms-choice-mark: CanvasText;
-      --forms-choice-error: CanvasText;
+      --local-forms-choice-mark-ink: var(--local-forms-choice-mark);
+      --local-forms-choice-edge: ButtonText;
+      --local-forms-choice-fill: Canvas;
+      --local-forms-choice-hover: Canvas;
+      --local-forms-choice-mark: ButtonText;
 
       &:is(:checked, [type='checkbox']:indeterminate) {
-        --forms-choice-mark: HighlightText;
-
-        &::before {
-          border-color: var(--forms-choice-edge);
-          background-color: var(--forms-choice-surface);
-        }
+        --local-forms-choice-edge: Highlight;
+        --local-forms-choice-fill: Highlight;
+        --local-forms-choice-mark: HighlightText;
       }
 
       &:disabled:not(:checked, [type='checkbox']:indeterminate) {
-        --forms-choice-edge: GrayText;
+        --local-forms-choice-edge: GrayText;
       }
 
       &:is([aria-invalid='true'], .error, :user-invalid)::before,
       .form-item--error &::before {
-        border-width: var(--bw-md);
+        border-color: CanvasText;
       }
     }
-  }
-
-  :where(
-      .form-type-checkbox,
-      .js-form-type-checkbox,
-      .form-item--checkbox__item,
-      .form-type-radio,
-      .js-form-type-radio,
-      .form-item--radio__item
-    )
-    > label:not(.visually-hidden) {
-    font-size: font-size('caption');
-    font-weight: font-weight('primary-regular');
   }
 
   :where(.form-item--tiles)
@@ -112,34 +89,45 @@
       .form-type-radio,
       .js-form-type-radio
     ) {
-    @include transition(
-      (background-color, border-color, box-shadow, outline-offset, translate)
-    );
-    @include layer-surface;
+    @include field.frame;
 
-    border-color: var(--forms-control-border, var(--clr-secondary));
-    border-radius: var(--r-md);
+    padding: 0.875rem;
+
+    > label:not(.visually-hidden) {
+      font-weight: font-weight('primary-bold');
+      color: var(--clr-heading);
+    }
 
     &:hover:has(> input:enabled) {
-      box-shadow: 0 space(4) space(12)
-        color-mix(in srgb, var(--clr-secondary) 18%, transparent);
-
-      @include motion-safe {
-        translate: 0 calc(-1 * space(2));
-      }
+      background-color: field.$hover-fill;
     }
 
     &:has(> input:checked) {
-      border-color: color-mix(
-        in srgb,
-        var(--clr-primary) 35%,
-        var(--clr-secondary)
-      );
+      border-color: var(--clr-link);
+      border-width: 2px;
       background-color: color-mix(
         in srgb,
-        var(--clr-primary) 12%,
-        var(--clr-layer)
+        var(--clr-link) 10%,
+        var(--local-forms-field-fill)
       );
+
+      // Leave the native input, label and description in their existing cells.
+      &::after {
+        pointer-events: none;
+        content: '✓' / '';
+        display: grid;
+        grid-area: 1 / 3;
+        place-items: center;
+        place-self: start end;
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        border-radius: var(--r-sm);
+        font-size: 0.875rem;
+        font-weight: font-weight('primary-bold');
+        line-height: 1;
+        color: var(--forms-background-color-choice-mark, var(--clr-background));
+        background-color: var(--clr-link);
+      }
     }
   }
 }

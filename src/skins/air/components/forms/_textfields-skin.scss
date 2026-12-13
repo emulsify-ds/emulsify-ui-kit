@@ -1,20 +1,20 @@
 // Air skin for Forms.
 
 @use '../../../../base' as *;
+@use '../../lib/form-field' as field;
 
 @include skin {
   :where(.form-item) {
+    @include field.validation-inks;
+
     color: var(--clr-body);
   }
 
   :where(.form-item__label, .form-item > label) {
-    font-size: font-size('caption');
-    font-weight: font-weight('primary-regular');
+    font-size: 0.9375rem;
+    font-weight: font-weight('primary-bold');
     line-height: line-height('normal');
-  }
-
-  :where(.form-item > label.option) {
-    font-weight: font-weight('primary-regular');
+    color: var(--clr-heading);
   }
 
   :where(
@@ -36,68 +36,56 @@
     .form-url,
     .form-item textarea
   ) {
-    @include form-control-skin;
+    @include field.control;
+  }
+
+  :where(.form-item textarea) {
+    min-block-size: 7rem;
+    padding: var(--forms-padding, 0.75rem 0.875rem);
+    line-height: line-height('normal');
   }
 
   :where(.form-item__description, .form-item .description) {
-    font-size: font-size('small');
-    color: var(--clr-secondary);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  :where(.form-item--error-message, .form-item--warning-message) {
+    border-inline-start-width: 2px;
+    font-size: 0.875rem;
+    font-weight: font-weight('primary-medium');
+    line-height: 1.35;
   }
 
   :where(.form-item--error-message) {
-    @include status-accent('error', '--forms-error-accent');
     @include slide-in('top', 4, $opacity: true);
 
-    border-inline-start-color: color-mix(
-      in srgb,
-      var(--forms-error-accent) 36%,
-      var(--clr-body)
-    );
-    font-size: font-size('small');
-    font-weight: font-weight('primary-bold');
-    color: var(--clr-body);
+    border-inline-start-color: field.$error-ink;
+    color: field.$error-ink;
   }
 
   :where(.form-item--warning-message) {
-    border-inline-start-color: color-mix(
-      in srgb,
-      var(--clr-warning) 36%,
-      var(--clr-body)
-    );
-    font-size: font-size('small');
-    color: var(--clr-body);
-    color-scheme: var(--clr-scheme);
-    background-color: color-mix(
-      in srgb,
-      var(--clr-warning) 10%,
-      var(--clr-background)
-    );
+    border-inline-start-color: field.$warning-ink;
+    color: field.$warning-ink;
+
+    &::before {
+      content: '';
+      display: inline-block;
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      margin-inline-end: 0.5rem;
+      vertical-align: -0.2em;
+      background-color: currentcolor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 1 21h22L12 2zm0 4 7.5 13h-15L12 6zm-1 3v5h2V9h-2zm0 6.5v2h2v-2h-2z'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    }
   }
 
   :where(.forms__required) {
-    --forms-required-ink: color-mix(
-      in srgb,
-      var(--clr-error) 18%,
-      var(--clr-body)
-    );
-
-    border-radius: var(--r-sm);
-    font-size: font-size('x-small');
-    font-weight: font-weight('primary-regular');
-    color: var(--forms-required-ink);
-    color-scheme: var(--clr-scheme);
-    background-color: color-mix(
-      in srgb,
-      var(--clr-error) 8%,
-      var(--clr-background)
-    );
-
-    // Keep the browser's color-scheme resolution when the theme varies by wrapper.
-    @supports (color: light-dark(black, white)) {
-      color: light-dark(
-        color-mix(in srgb, var(--clr-error) 78%, var(--clr-body)),
-        var(--forms-required-ink)
-      );
-    }
+    padding: 0;
+    border: 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--clr-body);
   }
 }

@@ -1,0 +1,114 @@
+@use '../../../base' as *;
+
+$check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m3 8 3 3 7-7'/%3E%3C/svg%3E");
+$border: var(--forms-control-border, var(--clr-border));
+$focus-border: var(--clr-focus);
+$hover-fill: color-mix(
+  in srgb,
+  var(--clr-body) 4%,
+  var(--local-forms-field-fill)
+);
+$disabled-fill: color-mix(in srgb, var(--clr-body) 7%, var(--clr-background));
+$disabled-ink: color-mix(in srgb, var(--clr-body) 52%, var(--clr-background));
+$disabled-border: color-mix(
+  in srgb,
+  var(--clr-body) 18%,
+  var(--clr-background)
+);
+$error-ink: var(
+  --local-forms-error-ink,
+  color-mix(in srgb, var(--clr-error) 15%, var(--clr-body))
+);
+$warning-ink: var(
+  --local-forms-warning-ink,
+  color-mix(in srgb, var(--clr-warning) 30%, var(--clr-body))
+);
+
+@mixin validation-inks {
+  @supports (color: light-dark(white, black)) {
+    --local-forms-error-ink: light-dark(
+      color-mix(in srgb, var(--clr-error) 36%, var(--clr-body)),
+      color-mix(in srgb, var(--clr-error) 15%, var(--clr-body))
+    );
+    --local-forms-warning-ink: light-dark(
+      color-mix(in srgb, var(--clr-warning) 30%, var(--clr-body)),
+      color-mix(in srgb, var(--clr-warning) 36%, var(--clr-body))
+    );
+  }
+}
+
+@mixin frame {
+  --local-forms-field-border: #{$border};
+  --local-forms-field-fill: var(--forms-background-color, var(--clr-field-2));
+
+  @include transition(
+    (background-color, border-color, box-shadow, outline-offset)
+  );
+
+  border-color: var(--local-forms-field-border);
+  border-width: 1.5px;
+  border-radius: var(--forms-border-radius, var(--r-md));
+  color-scheme: var(--clr-scheme);
+  background-color: var(--local-forms-field-fill);
+}
+
+@mixin control {
+  @include frame;
+
+  min-block-size: 3rem;
+  padding: var(--forms-padding, 0 0.875rem);
+  font-size: max(1rem, 1em);
+  color: var(--clr-body);
+
+  &::placeholder {
+    color: color-mix(
+      in srgb,
+      var(--clr-body) 70%,
+      var(--local-forms-field-fill)
+    );
+    opacity: 1;
+  }
+
+  &:hover:enabled:not([readonly]) {
+    background-color: $hover-fill;
+  }
+
+  &[readonly] {
+    background-color: color-mix(
+      in srgb,
+      var(--clr-body) 5%,
+      var(--local-forms-field-fill)
+    );
+  }
+
+  &:focus {
+    border-color: $focus-border;
+  }
+
+  &:disabled {
+    border-color: $disabled-border;
+    color: $disabled-ink;
+    opacity: 1;
+    background-color: $disabled-fill;
+  }
+
+  &:is(:autofill, :-webkit-autofill) {
+    box-shadow: 0 0 0 var(--bw-md)
+      color-mix(in srgb, var(--clr-info) 48%, var(--clr-body));
+  }
+
+  :where(.form-item:has(> .form-item--warning-message)) &:enabled {
+    border-color: $warning-ink;
+    border-width: 2px;
+  }
+
+  &:is([aria-invalid='true'], .error, :user-invalid),
+  .form-item--error & {
+    border-color: $error-ink;
+    border-width: 2px;
+
+    @media (forced-colors: active) {
+      outline: 2px solid CanvasText;
+    }
+  }
+}

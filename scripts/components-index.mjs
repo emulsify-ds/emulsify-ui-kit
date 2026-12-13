@@ -216,6 +216,12 @@ export function generateComponentIndexes(root = process.cwd()) {
   for (const manifest of sourcesIn(['src/skins/*/skin.json'])) {
     const folder = dirname(manifest);
     const skin = basename(folder);
+    const libraries = new Map(
+      sourcesIn([`${folder}/lib/**/*.scss`]).map((file) => [
+        joinPosix(dirname(file), basename(file, '.scss').replace(/^_/u, '')),
+        read(file),
+      ]),
+    );
     for (const file of sourcesIn([
       `${folder}/{components,layout}/**/_*-skin.scss`,
     ])) {
@@ -223,10 +229,16 @@ export function generateComponentIndexes(root = process.cwd()) {
       const owners = path.startsWith(`${layoutRoot}/`) ? layouts : components;
       const component = findComponent(path, owners);
       if (component) {
+        const source = read(file);
         stylingSources.get(component.path).styles.push({
-          source: read(file),
+          source,
           layer: 'skin',
           skin,
+          libraries: [...source.matchAll(/^\s*@use\s+['"](\.[^'"]+)['"]/gmu)]
+            .map(([, specifier]) =>
+              libraries.get(joinPosix(dirname(file), specifier)),
+            )
+            .filter(Boolean),
         });
       }
     }
