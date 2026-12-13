@@ -6,6 +6,6 @@ export const exampleSnapshots = {
   additionalSnapshots: [
     { suffix: ' (Basil)', globals: { brand: 'basil' } },
     { suffix: ' (Plum)', globals: { brand: 'plum' } },
-    { suffix: ' (Air)', globals: { skin: 'air' } },
+    { suffix: ' (Classic)', globals: { skin: 'classic' } },
   ],
 };
