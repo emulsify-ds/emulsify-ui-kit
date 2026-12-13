@@ -87,12 +87,16 @@ const kitchenSinkTexture = {
 const teaserBackgroundsStory = 'components-teaser-examples--on-backgrounds';
 const teaserProfileStory = 'components-teaser-examples--profile';
 const teaserBackgrounds = '#section-teasers-texture, #section-teasers-gradient';
+const headerStory = 'components-header--header';
+const tabsStory = 'components-tabs--tabs';
 const measuredDefaults = [
   ...gradientStories,
   ...bannerGradientStories,
   kitchenSinkBackgroundsStory,
   teaserBackgroundsStory,
-  ...(skin === 'air' ? [linkGroupStory, teaserProfileStory] : []),
+  ...(skin === 'air'
+    ? [linkGroupStory, teaserProfileStory, headerStory, tabsStory]
+    : []),
 ];
 const airPaintSurfaces = [
   gradientSurface,
@@ -107,6 +111,7 @@ const airPaintSurfaces = [
   'dialog.offcanvas__dialog:is(:modal, :popover-open)',
   '.accordion__items',
   '.disclosure[data-disclosure-style="default"] > .disclosure__details',
+  '.tabs__tab[aria-selected="true"]',
   '.back-to-top',
   '.container[data-component-style="contained"] > .container__inner',
   '.cta:is([data-cta-variant="primary"], [data-cta-variant="secondary"])',
@@ -520,7 +525,7 @@ const storyStates = {
     },
   ],
 
-  'components-tabs--tabs': [
+  [tabsStory]: [
     {
       trigger: '.js-tabs__tab[aria-selected="false"]',
       updated: '[aria-selected="true"]',
@@ -921,7 +926,7 @@ const storyStates = {
       expected: ':has(.form-input__control--contained select)',
     },
   ],
-  'components-header--header': [
+  [headerStory]: [
     {
       label: 'compact',
       args: 'width:narrow',
@@ -1058,14 +1063,25 @@ async function reviewRenderedSurfaceContrast(
   ]
     .filter(Boolean)
     .join(', ');
-  const selections = await page.evaluate(
-    (selectors, surface) =>
-      selectors.filter((selector) =>
-        document.querySelector(selector)?.closest(surface),
-      ),
-    candidates.map(({ selector }) => selector),
-    scope,
+  const selectionByIssue = new Map(
+    await page.evaluate(
+      (selectors, surface) =>
+        selectors.flatMap((selector) => {
+          // Pa11y emits literal IDs, including the colons in Tabs IDs.
+          const id = /^#([^\s]+)(.*)$/u.exec(selector);
+          const target =
+            id && document.getElementById(id[1])
+              ? `#${CSS.escape(id[1])}${id[2]}`
+              : selector;
+          return document.querySelector(target)?.closest(surface)
+            ? [[selector, target]]
+            : [];
+        }),
+      candidates.map(({ selector }) => selector),
+      scope,
+    ),
   );
+  const selections = [...selectionByIssue.values()];
   if (requiredSurface) selections.push(requiredSurface);
   if (!selections.length) return issues;
   const measurements = new Map(
@@ -1075,7 +1091,7 @@ async function reviewRenderedSurfaceContrast(
   );
   const result = issues.filter((issue) => {
     if (!candidates.includes(issue)) return true;
-    const measured = measurements.get(issue.selector);
+    const measured = measurements.get(selectionByIssue.get(issue.selector));
     return !(
       measured?.complete &&
       measured.ratios.length &&
