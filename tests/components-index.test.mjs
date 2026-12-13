@@ -283,9 +283,15 @@ test('the index describes Offcanvas and Teaser styling', () => {
     'spotlight',
   ]);
   assert.deepEqual(teaser.customProperties['--teaser-background'], [
+    '#{glass.paint($surface)}',
     'transparent',
     'var(--clr-background)',
     'var(--clr-layer)',
+    'var(--local-teaser-solid-paint, var(--clr-background))',
+  ]);
+  assert.deepEqual(teaser.customPropertySkins['--teaser-background'], [
+    'air',
+    'classic',
   ]);
   assert.deepEqual(teaser.customProperties['--teaser-glow'], [
     'none',

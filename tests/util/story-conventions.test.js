@@ -46,6 +46,7 @@ const formInputStories = [
 ];
 const teaserExamplesFile =
   'src/components/teaser/examples/teaser-examples.stories.js';
+const teaserBackgroundsName = 'On backgrounds';
 const teaserExampleTreatments = {
   Event: {
     preset: 'event',
@@ -74,6 +75,41 @@ const teaserExampleTreatments = {
     'media-alignment': 'right',
   },
 };
+
+function expectTeaserBackgrounds(markup, { theme, themeVariation }) {
+  const preview = document.createElement('template');
+  preview.innerHTML = markup;
+  const bands = [...preview.content.querySelectorAll('section')];
+  expect(
+    bands.map(({ id, dataset }) => [
+      id,
+      dataset.componentTheme,
+      dataset.componentTexture,
+      dataset.componentGradient,
+    ]),
+  ).toEqual([
+    [
+      'section-teasers-plain',
+      `${theme} ${themeVariation}`,
+      undefined,
+      undefined,
+    ],
+    [
+      'section-teasers-texture',
+      `${theme} ${themeVariation}`,
+      'waves',
+      undefined,
+    ],
+    ['section-teasers-gradient', `${theme} dark`, 'waves', 'true'],
+    ['section-teasers-dark', `${theme} dark`, undefined, undefined],
+  ]);
+  for (const style of ['minimal', 'framed', 'card', 'postcard', 'spotlight']) {
+    expect(markup).toContain(`data-teaser-style="${style}"`);
+  }
+  for (const preset of ['event', 'navigation', 'profile', 'result']) {
+    expect(markup).toContain(`data-teaser-preset="${preset}"`);
+  }
+}
 
 function isTitleCase(label) {
   return (
@@ -149,7 +185,10 @@ for (const file of storyFiles) {
     const expected = formInputs
       ? formInputStories
       : teaserExamples
-        ? Object.keys(teaserExampleTreatments)
+        ? [
+            ...Object.keys(teaserExampleTreatments),
+            teaserBackgroundsName,
+          ].sort()
         : file === kitchenSinkFile
           ? [segment, 'Kitchen sink on backgrounds']
           : [segment];
@@ -240,7 +279,9 @@ for (const file of storyFiles) {
         expect(markup).not.toContain(
           'An error occurred whilst rendering Twig story',
         );
-        if (teaserExamples) {
+        if (teaserExamples && story.name === teaserBackgroundsName) {
+          expectTeaserBackgrounds(markup, values);
+        } else if (teaserExamples) {
           const treatment = teaserExampleTreatments[storyName];
           for (const [attribute, value] of Object.entries(treatment)) {
             expect(markup).toContain(`data-teaser-${attribute}="${value}"`);

@@ -3,6 +3,8 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
+import containerTwig from '../../../layout/container/container.twig';
+import gridTwig from '../../../layout/grid/grid.twig';
 import { withStorybookContainer } from '../../../util/storybookContainer.js';
 import { createContainerThemeControls } from '../../../util/storybookContainerControls.js';
 import teaserTwig from '../teaser.twig';
@@ -146,3 +148,237 @@ export const Resource = example('Resource', {
     size: '169 KB',
   },
 });
+
+// Tags are optional in installed themes.
+const optionalTemplates = import.meta.env
+  ? import.meta.glob('../../tags/tags.twig', { eager: true })
+  : {};
+const tagsTwig = optionalTemplates['../../tags/tags.twig']?.default;
+
+const galleryStory = './?path=/story/components-gallery--gallery';
+
+function galleryImage(name, alt) {
+  return {
+    src: `assets/images/example/gallery/${name}-thumb.webp`,
+    alt,
+    width: 600,
+    height: 400,
+  };
+}
+
+function renderOnBackgrounds({ theme, themeVariation }) {
+  const namib = galleryImage('namib-dunes', 'Dunes in the Namib Desert');
+  const workshop = galleryImage(
+    'mount-st-helens',
+    'Mount St. Helens from orbit',
+  );
+  const aurora = galleryImage('aurora', 'The aurora above the Earth at night');
+  const cardTags =
+    tagsTwig?.({
+      tags__items: [
+        { title: 'Family', color: 'highlight' },
+        { title: 'New', color: 'yellow' },
+      ],
+    }) ?? '';
+  const bands = [
+    {
+      id: 'plain',
+      title: 'On the plain page background',
+      columns: 4,
+      teasers: [
+        {
+          teaser__overline: 'News',
+          teaser__heading: 'A new look at Patagonia’s glacial lakes',
+          teaser__url: galleryStory,
+          teaser__content:
+            'See how the glacial lakes have grown in twenty years.',
+          teaser__image: galleryImage(
+            'patagonia',
+            'Glacial lakes in Patagonia',
+          ),
+        },
+        {
+          teaser__style: 'framed',
+          teaser__media__shape: 'portrait',
+          teaser__overline: 'Report',
+          teaser__heading: 'Namib Sand Sea imagery',
+          teaser__content: 'A field guide to dune patterns.',
+          teaser__file: {
+            url: './assets/images/example/gallery/namib-dunes.webp',
+            type: 'WebP',
+          },
+          teaser__image: namib,
+        },
+        {
+          teaser__style: 'card',
+          teaser__preset: 'event',
+          teaser__overline: 'Field trip',
+          teaser__heading: 'Mount St. Helens field workshop',
+          teaser__date: { datetime: '2027-06-12', label: 'June 12, 2027' },
+          teaser__meta: [
+            { label: 'Time', value: '10:00 a.m.', icon: 'clock' },
+            { label: 'Location', value: 'Mount St. Helens', icon: 'location' },
+          ],
+          teaser__links: [
+            {
+              content: 'Details',
+              url: './?path=/story/examples-event-page--event-page',
+            },
+            {
+              content: 'Register',
+              url: './?path=/story/components-forms-kitchen-sink-form--kitchen-sink-form',
+            },
+          ],
+          teaser__image: workshop,
+        },
+        {
+          teaser__style: 'postcard',
+          teaser__overline: 'Event',
+          teaser__heading: 'Night sky Fridays',
+          teaser__content: 'Join us in the planetarium from 7 to 10 p.m.',
+          teaser__url: galleryStory,
+          teaser__image: aurora,
+        },
+      ],
+    },
+    {
+      id: 'texture',
+      title: 'On a ground with the waves texture',
+      texture: 'waves',
+      columns: 2,
+      focus: 2,
+      teasers: [
+        {
+          teaser__style: 'spotlight',
+          teaser__overline: 'Exhibition',
+          teaser__heading: 'Deserts that move',
+          teaser__summary_content:
+            '<p>See how wind shapes the Namib Desert.</p>' + cardTags,
+          teaser__image: namib,
+        },
+        {
+          teaser__style: 'card',
+          teaser__preset: 'navigation',
+          teaser__layout: 'inline',
+          teaser__media__shape: 'square',
+          teaser__media__alignment: 'left',
+          teaser__overline: 'News',
+          teaser__heading: 'Monterrey, mapped from the space station',
+          teaser__content: 'See how the city climbs into the Sierra Madre.',
+          teaser__url: galleryStory,
+          teaser__image: galleryImage(
+            'monterrey',
+            'Monterrey and the Sierra Madre from orbit',
+          ),
+        },
+      ],
+    },
+    {
+      id: 'gradient',
+      title: 'On a brand gradient with the waves texture',
+      texture: 'waves',
+      gradient: true,
+      columns: 2,
+      focus: 1,
+      teasers: [
+        {
+          teaser__style: 'postcard',
+          teaser__layout: 'inline',
+          teaser__media__alignment: 'left',
+          teaser__overline: 'Talk',
+          teaser__heading: 'Mount St. Helens, forty-seven years on',
+          teaser__content: 'Learn how the forest came back after 1980.',
+          teaser__url: './?path=/story/examples-event-page--event-page',
+          teaser__image: workshop,
+        },
+        {
+          teaser__style: 'postcard',
+          teaser__preset: 'navigation',
+          teaser__overline: 'Support',
+          teaser__heading: 'Help keep the planetarium free for schools',
+          teaser__content: 'Your gift funds school visits.',
+          teaser__url: './?path=/story/examples-basic--basic',
+        },
+      ],
+    },
+    {
+      id: 'dark',
+      title: 'In the dark variation',
+      variation: 'dark',
+      columns: 3,
+      teasers: [
+        {
+          teaser__preset: 'result',
+          teaser__layout: 'inline',
+          teaser__heading: 'Aurora photography from the space station',
+          teaser__display_url: 'example.org › galleries › earth-from-orbit',
+          teaser__content:
+            'How astronauts photograph the northern lights from orbit.',
+          teaser__url: galleryStory,
+          teaser__meta: [{ label: 'Type', value: 'Gallery' }],
+        },
+        {
+          teaser__style: 'card',
+          teaser__preset: 'profile',
+          teaser__layout: 'stacked',
+          teaser__heading: 'Eara Mclusky',
+          teaser__subheading: 'Science outreach coordinator',
+          teaser__content:
+            'Eara runs workshops that make science easier to explore.',
+          teaser__image: {
+            src: 'assets/images/example/watch-Image.png',
+            decorative: true,
+            width: 300,
+            height: 300,
+          },
+          teaser__links: [
+            { content: 'Email', url: 'mailto:eara@example.org', icon: 'mail' },
+            { content: 'Call', url: 'tel:+12025550123', icon: 'call' },
+          ],
+        },
+        {
+          teaser__style: 'spotlight',
+          teaser__overline: 'Gallery',
+          teaser__heading: 'Reefs from the station window',
+          teaser__content: 'Shallow seas glow turquoise in this series.',
+          teaser__image: galleryImage(
+            'caribbean',
+            'A Caribbean reef from orbit',
+          ),
+        },
+      ],
+    },
+  ];
+
+  return bands
+    .map(
+      ({ id, title, variation, texture, gradient, columns, focus, teasers }) =>
+        containerTwig({
+          container__element: 'section',
+          container__id: `teasers-${id}`,
+          container__heading: title,
+          container__theme: theme,
+          container__theme__variation: variation ?? themeVariation,
+          container__width: 'wide',
+          container__show_background: true,
+          container__texture: texture,
+          container__gradient: gradient,
+          container__content: gridTwig({
+            grid__columns: columns,
+            grid__spacing: 'half',
+            grid__type: focus ? 'focus' : 'equal',
+            grid__column_focus: focus,
+            grid__inner__attributes: { style: 'align-items: start' },
+            grid__inner__content: teasers
+              .map((teaser) => teaserTwig(teaser))
+              .join(''),
+          }),
+        }),
+    )
+    .join('');
+}
+
+export const OnBackgrounds = {
+  name: 'On backgrounds',
+  render: renderTwig(renderOnBackgrounds),
+};
