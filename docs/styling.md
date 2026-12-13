@@ -218,7 +218,7 @@ Contextual glass blurs when its nearest paint context enables blur. Textured and
 
 Contained sections keep overlays and stretched links in their original containing blocks. The texture uses `::before`, so a textured panel paints its glass on `::after`. A gradient panel without a texture uses an anchor-positioned pseudo-element on the outer Container. Browsers without CSS Anchor Positioning give that panel an opaque tint.
 
-Header paints its bar on `::before` so the existing Search panel and navigation keep their positioning. If your project makes Header sticky, include `sticky` in `header__modifiers` to enable blur as content passes behind it. The sticky Jump Menu bar also paints on `::before` so it can retain its scroll controls and add an ambient shadow when stuck. Main and Language paint their own floating panels. Offcanvas paints glass on the native dialog or pane, with a separate scrim behind it.
+Header paints its bar on `::before` so the existing Search panel and navigation keep their positioning. If your project makes Header sticky, include `sticky` in `header__modifiers` to enable blur as content passes behind it. The sticky Jump Menu bar also paints on `::before` so it can retain its scroll controls and add an ambient shadow when stuck. The scroller clips link paint at the edges occupied by its glass buttons. Its existing focus behavior reveals each focused link in the clear area. Main and Language paint their own floating panels. Offcanvas paints glass on the native dialog or pane, with a separate scrim behind it.
 
 Header and Footer center the supplied Logo in the branding row. The bundled monochrome wordmark in `assets/images/logo-text-monochrome.svg` uses a dark or white fill according to the surrounding color scheme.
 

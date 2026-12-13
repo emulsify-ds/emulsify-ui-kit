@@ -89,6 +89,7 @@ const teaserProfileStory = 'components-teaser-examples--profile';
 const teaserBackgrounds = '#section-teasers-texture, #section-teasers-gradient';
 const headerStory = 'components-header--header';
 const tabsStory = 'components-tabs--tabs';
+const jumpMenuStory = 'components-navigation-jump-menu--jump-menu';
 const measuredDefaults = [
   ...gradientStories,
   ...bannerGradientStories,
@@ -107,7 +108,7 @@ const airPaintSurfaces = [
   '.main-nav[data-menu-mode="inline"] .main-nav__item--level-0 > .main-nav__menu-list',
   '.main-nav[data-menu-mode="compact"] > .main-nav__menu-list-wrapper',
   '.language[data-language-display="dropdown"] > .language__menu-list-wrapper',
-  '.jump-menu[data-jump-menu-layout="bar"]',
+  '.jump-menu[data-jump-menu-layout="bar"] > .jump-menu__heading',
   'dialog.offcanvas__dialog:is(:modal, :popover-open)',
   '.accordion__items',
   '.disclosure[data-disclosure-style="default"] > .disclosure__details',
@@ -472,7 +473,7 @@ const storyStates = {
       focus: '.breadcrumbs .js-menu__scroll[data-menu-scroll="previous"]',
     },
   ],
-  'components-navigation-jump-menu--jump-menu': [
+  [jumpMenuStory]: [
     {
       label: 'bar generated from heading targets',
       args: 'jump_menu__layout:bar;generateFromHeadings:true',
@@ -1372,6 +1373,112 @@ async function reviewOffscreenSlideContrast(page, issues) {
   );
 }
 
+async function reviewJumpMenuScrollContrast(page, issues) {
+  const candidates = issues.filter(
+    ({ code, runnerExtras }) =>
+      code === 'color-contrast' && runnerExtras?.needsFurtherReview,
+  );
+  if (!candidates.length) return issues;
+
+  function menuLinkBounds(link) {
+    const scroller = link.closest(
+      '.jump-menu[data-jump-menu-layout="bar"] .base-menu__scroller',
+    );
+    if (!scroller || !link.matches('.jump-menu__link')) return null;
+    const frame = scroller.getBoundingClientRect();
+    const clip = getComputedStyle(scroller).clipPath;
+    const inset = /^inset\(([\d.]+px(?: [\d.]+px){0,3})\)$/u.exec(clip);
+    if (clip !== 'none' && !inset) return null;
+    const [top, right = top, bottom = top, left = right] = (inset?.[1] ?? '0px')
+      .split(' ')
+      .map(Number.parseFloat);
+    const start = Math.max(0, frame.left + left);
+    const end = Math.min(innerWidth, frame.right - right);
+    const range = document.createRange();
+    range.selectNodeContents(link);
+    const lines = [...range.getClientRects()].filter(
+      ({ width, height }) => width && height,
+    );
+    if (
+      !lines.length ||
+      lines.some(
+        (line) =>
+          line.top < Math.max(0, frame.top + top) ||
+          line.bottom > Math.min(innerHeight, frame.bottom - bottom),
+      )
+    )
+      return null;
+    const ink = range.getBoundingClientRect();
+    return {
+      hidden: lines.every((line) => line.right <= start || line.left >= end),
+      fullyRevealed: lines.every(
+        (line) => line.left >= start && line.right <= end,
+      ),
+      delta: (ink.left + ink.right - start - end) / 2,
+    };
+  }
+
+  const verified = new Set();
+  const passes = (measurement) =>
+    measurement?.complete &&
+    measurement.ratios.length &&
+    measurement.ratios.every(({ ratio, minimum }) => ratio >= minimum);
+  for (const issue of candidates) {
+    const { selector } = issue;
+    const bounds = await page.$eval(selector, menuLinkBounds);
+    if (!bounds) continue;
+    // Check any paint in the original state, then reveal clipped text in the
+    // scroller and check the entire link against the live surface.
+    if (!bounds.hidden) {
+      const [painted] = await measureRenderedContrast(
+        page,
+        [selector],
+        null,
+        true,
+      );
+      if (!passes(painted)) continue;
+      if (bounds.fullyRevealed) {
+        verified.add(issue);
+        continue;
+      }
+    }
+    const position = await page.$eval(
+      selector,
+      async (link, left) => {
+        const scroller = link.closest('.base-menu__scroller');
+        const original = scroller.scrollLeft;
+        scroller.scrollBy({ left, behavior: 'instant' });
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        return original;
+      },
+      bounds.delta,
+    );
+    try {
+      if (!(await page.$eval(selector, menuLinkBounds))?.fullyRevealed)
+        continue;
+      const [painted] = await measureRenderedContrast(
+        page,
+        [selector],
+        null,
+        true,
+      );
+      if (passes(painted)) verified.add(issue);
+    } finally {
+      await page.$eval(
+        selector,
+        async (link, left) => {
+          link
+            .closest('.base-menu__scroller')
+            .scrollTo({ left, behavior: 'instant' });
+          await new Promise((resolve) => requestAnimationFrame(resolve));
+        },
+        position,
+      );
+    }
+  }
+  return issues.filter((issue) => !verified.has(issue));
+}
+
 async function reviewFlatSurfaceTextContrast(page, issues, surfaceRule) {
   const candidates = issues.filter(
     ({ code, runnerExtras }) =>
@@ -1923,6 +2030,12 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   }
   if (id === 'components-slider--slider') {
     findings = await reviewOffscreenSlideContrast(page, findings);
+  }
+  if (
+    skin === 'air' &&
+    (id === jumpMenuStory || id === 'examples-locations-page--locations-page')
+  ) {
+    findings = await reviewJumpMenuScrollContrast(page, findings);
   }
   if (id === 'components-offcanvas--offcanvas' && state === dialog) {
     findings = await reviewFlatSurfaceTextContrast(page, findings, {
