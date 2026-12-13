@@ -35,6 +35,13 @@
     );
   }
 
+  @include test.it('darkens media glass to a forty percent tint on hover') {
+    @include test.assert-equal(
+      glass.paint(media, $hover: true),
+      string.unquote('color-mix(in srgb, black 40%, transparent)')
+    );
+  }
+
   @include test.it('adds eight points to the regular and clear hover tints') {
     @include test.assert-equal(
       glass.paint(control, $hover: true),

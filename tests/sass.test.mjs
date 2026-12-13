@@ -275,6 +275,7 @@ describe('Air glass()', () => {
           css.includes('brightness(var(--local-glass-photo-brightness, 1.7))'),
           surface === 'photo',
         );
+        assert.equal(css.includes('brightness(0.8)'), surface === 'media');
       }
     });
   }
