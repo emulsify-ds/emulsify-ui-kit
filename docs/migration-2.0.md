@@ -110,31 +110,41 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 
 ## Themes and skins
 
+### Choose a skin
+
+Air is the default skin for builds and Storybook. It uses Mona Sans, glass surfaces, and violet and gold accents from the theme roles. To keep the 1.x design with Inter, run `npm run skin:use classic` and restart the development build and Storybook. Pick **Classic** in the **Skin** toolbar to compare previews.
+
+Component designs live in skin packages under `src/skins`, and each component's `_<name>-skin.scss` is a slot that Emulsify Core 5.0 or later fills from the active skin. Move local design changes into the corresponding modules in your own skin, and make it extend Classic when you want to keep its other styles.
+
+The former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. In Storybook, pass `{ brands, skins, settings }` to `createStorybookTheming()` using the `virtual:emulsify-skins` export. [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-a-brand-in-storybook)
+
+### Move theme colors and skin settings
+
 Move the DTCG palette and named color sources from `src/tokens/` to `src/themes/`. Name each theme `<name>.tokens.json` and put its palette in `palette.tokens.json`. Move the source theme order and default from the palette extension into `src/themes/themes.json` if you configure them at source. Project DTCG overlays in `src/tokens/brand.tokens.json` continue to use their existing extension settings.
 
 The color sources build into `emulsify.themes`, after `emulsify.tokens` and before `emulsify.base.structure`. Update any layer order statement copied into project stylesheets. With no named theme installed, the System theme supplies light and dark roles from CSS system colors.
 
+The support ramp and six roles are available to every skin. Existing custom themes can keep their original 19 roles. The token build derives highlight and highlight-text from link, signal from primary, signal-text from heading, deep from dark background, and deep-highlight from dark layer-2. Override those six roles when a theme needs different colors. [Air color roles](styling.md#air-color-roles)
+
 Theme files and Theme Builder exports carry color only. Keep palette overrides on the root and color role remaps on named theme variations. Move type, shape, spacing, motion, opacity, and hook CSS overrides into a skin settings file. To recreate the sample designs, pair Basil with Serif or Plum with Rounded. [Theme file format](styling.md#theme-files) · [Skin settings file format](styling.md#skin-settings-files)
-
-Component designs live in skin packages under `src/skins`, and each component's `_<name>-skin.scss` is a slot that Emulsify Core 5.0 or later fills from the active skin. The 1.x design is the Classic skin. Move local design changes into the corresponding modules in your own skin, and make it extend Classic when you want to keep its other styles.
-
-The former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. In Storybook, pass `{ brands, skins, settings }` to `createStorybookTheming()` using the `virtual:emulsify-skins` export. [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-a-brand-in-storybook)
 
 Type, shape, motion, and opacity tokens belong to the skin. Their names, neutral fallbacks, and shared type style definitions are in `src/tokens/skin.tokens.json`. Move existing skin token values from `src/tokens/brand.tokens.json` to `src/skins/<skin>/tokens/*.tokens.json`, keeping their DTCG paths and types. Spacing, breakpoints, content widths, and focus ring measurements remain foundation tokens. Run `npm run tokens:build` to regenerate every skin's token module. Use **Guides → Skin Settings** to carry adjustments between a skin and a settings file. [Skin token overrides](styling.md#skin-tokens) · [Skin Settings](styling.md#skin-settings)
 
-Air is an independent skin with Mona Sans and its own type and corner values. The support ramp and six roles are available to every skin. Existing custom themes can keep their original 19 roles. The token build derives highlight and highlight-text from link, signal from primary, signal-text from heading, deep from dark background, and deep-highlight from dark layer-2. Override those six roles when a theme needs different colors. [Air color roles](styling.md#air-color-roles)
-
 If a typography override relied on `--lh-normal`, `--lh-tight`, or `--ls-0` to change a primary heading or display style, set that style's own `--lh-*` or `--ls-*` token. Semantic h1–h5 styles take their leading from `--lh-heading-h1` through `--lh-heading-h5`. Classic keeps its existing leading and tracking values.
 
+### Review Air surfaces and shared options
+
 Both kit skins now draw Container sections with `container__gradient: true` and Tags with `color: highlight`. The gradient selects the dark variation of the section's theme and can sit behind a texture. Highlight Tags use the theme's highlight and highlight-text roles.
+
+Both skins support `banner__gradient: true`. The gradient uses the Banner theme's dark variation and can be paired with a texture. Overlay uses it in place of decorative cover media. Color Block keeps its inline media.
 
 Air uses solid fields with visible boundaries and glass for floating option lists and the date picker. Preview form controls on both backgrounds in **Kitchen sink on backgrounds**. Form Input supports `form_input__show_password_toggle: true` on password fields in either skin. The reveal button has a 44px target in Air and appears when JavaScript attaches.
 
 Air uses contextual glass on Teaser and related card surfaces. Existing component hooks still work. Check their values on a plain page, a texture, and a brand gradient in [Teaser → Examples → On backgrounds](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/components-teaser-examples--on-backgrounds).
 
-Both skins support `banner__gradient: true`. The gradient uses the Banner theme's dark variation and can be paired with a texture. Overlay uses it in place of decorative cover media. Color Block keeps its inline media.
-
 In Air, navigation dropdowns, Offcanvas panels, and the sticky Jump Menu bar use glass. Header’s bar uses contextual glass. If your project sets sticky positioning on Header, include `sticky` in `header__modifiers` to enable blur over the page. Footer keeps its themed surface and uses the dark variation's text roles on its identifier strip. [Glass in Air](styling.md#glass-in-air)
+
+Air’s optional lens uses the inline SVG filters and is off by default. Use the glass hooks to adjust blur, tint, saturation, or shadow. Check the actual rendered text in your themes and brands before publishing a custom skin. [Lens setup](styling.md#enable-the-lens) · [Rendered contrast](styling.md#check-rendered-contrast)
 
 ## Tokens
 

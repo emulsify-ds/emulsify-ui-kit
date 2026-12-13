@@ -4,6 +4,8 @@
 
 Build Drupal themes with Single Directory Components, a shared token system, and Storybook. The same Twig templates work in WordPress with Timber. Standalone Twig support is experimental in 2.0. The kit includes layout primitives, light and dark themes, and accessible components for content, navigation, and forms.
 
+Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for the original Inter design, or use Structure only as the foundation for your own skin. [Skin selection and authoring](docs/styling.md#skins)
+
 - [Storybook](https://emulsify-ds.github.io/emulsify-ui-kit/)
 - [Figma UI Kit](https://www.figma.com/community/file/1141071510618977331)
 - [Contributor setup](AGENTS.md)
@@ -326,7 +328,7 @@ for checkout, the version commit, tags, and the GitHub release; it falls back to
 
 Emulsify UI Kit is licensed under GPL-3.0-or-later. [License text](LICENSE)
 
-Inter is distributed under the SIL Open Font License 1.1. [Inter license](assets/fonts/inter/OFL.txt)
+Mona Sans in Air and Inter in Classic are distributed under the SIL Open Font License 1.1. [Mona Sans license](assets/fonts/mona-sans/OFL.txt) · [Inter license](assets/fonts/inter/OFL.txt)
 
 Source Serif 4 is distributed under the SIL Open Font License 1.1. [Source Serif 4 license](assets/fonts/source-serif-4/OFL.txt)
 

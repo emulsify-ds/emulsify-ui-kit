@@ -204,7 +204,7 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 96g · Air teasers · `2.0/96g-air-teasers`
 - [x] 96h · Air sections · `2.0/96h-air-sections`
 - [x] 96i · Air navigation · `2.0/96i-air-navigation`
-- [ ] 96j · Air default · `2.0/96j-air-default`
+- [x] 96j · Air default · `2.0/96j-air-default`
 - [ ] 97 · Skins and themes through the CLI · `2.0/97-cli-skins-themes`
 - [x] 98 · Core lint preset, folded into 96b
 - [ ] 99 · Docs · `2.0/99-docs`
