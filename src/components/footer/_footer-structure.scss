@@ -60,6 +60,11 @@
     max-inline-size: min(100%, 34ch);
   }
 
+  .footer__branding .logo__link {
+    display: flex;
+    inline-size: fit-content;
+  }
+
   .footer__menus {
     gap: space(8) space(24);
   }
@@ -105,6 +110,10 @@
       @include grid-tracks(3);
 
       align-items: start;
+    }
+
+    .footer__branding {
+      align-self: center;
     }
 
     .footer__primary > :only-child {

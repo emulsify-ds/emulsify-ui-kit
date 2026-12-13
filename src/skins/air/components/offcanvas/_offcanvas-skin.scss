@@ -1,35 +1,83 @@
 // Air skin for Offcanvas.
 
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .offcanvas__dialog {
     --offcanvas-enter-transform: scale(0.98);
+    --local-offcanvas-border-radius: var(
+      --offcanvas-border-radius,
+      var(--r-xl)
+    );
 
     @include layer-surface(var(--offcanvas-background, var(--clr-layer)));
 
     border-color: var(--offcanvas-border-color, var(--clr-border));
-    border-radius: var(--offcanvas-border-radius, var(--r-md));
+    border-radius: var(--local-offcanvas-border-radius);
     color: var(--clr-body);
 
-    &:is(:modal, :popover-open)::backdrop {
-      background-color: var(
-        --offcanvas-backdrop,
-        color-mix(in srgb, var(--clr-background) 45%, transparent)
+    &:is(:modal, :popover-open) {
+      @include glass.glass(
+        regular,
+        always,
+        $paint: var(--offcanvas-background, #{glass.paint(regular)}),
+        $solid-paint: var(--offcanvas-background, var(--clr-background))
       );
-      backdrop-filter: blur(3px);
 
-      @include motion-safe {
-        animation: offcanvas-backdrop-enter var(--mo-duration)
-          var(--mo-easing-enter);
+      // Keep small links legible on light glass over a dark page.
+      :where(.offcanvas__text a[href]:not(.cta, [class*='__cta'])) {
+        --local-offcanvas-link-color: var(--clr-link);
+
+        @supports (color: light-dark(white, black)) {
+          --local-offcanvas-link-ink: light-dark(
+            color-mix(
+              in srgb,
+              var(--local-offcanvas-link-color) 80%,
+              var(--clr-heading)
+            ),
+            var(--local-offcanvas-link-color)
+          );
+
+          color: var(--local-offcanvas-link-ink);
+        }
+
+        &:where(:hover, :focus-visible) {
+          --local-offcanvas-link-color: var(--clr-link-hover);
+        }
+      }
+
+      &::backdrop {
+        background-color: var(
+          --offcanvas-backdrop,
+          color-mix(in srgb, var(--clr-deep) 40%, transparent)
+        );
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+
+        @include motion-safe {
+          animation: offcanvas-backdrop-enter var(--mo-duration)
+            var(--mo-easing-enter);
+        }
+
+        @media (prefers-reduced-transparency: reduce),
+          (forced-colors: active),
+          print {
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+          animation: none;
+        }
+
+        @media print {
+          background-color: transparent;
+        }
       }
     }
   }
 
   .offcanvas[data-offcanvas-ready]
     > .offcanvas__dialog:is([open], :popover-open) {
-    box-shadow: 0 space(8) space(24)
-      color-mix(in srgb, var(--clr-background) 40%, transparent);
+    border-color: var(--offcanvas-border-color, var(--clr-border));
 
     @include motion-safe {
       animation: offcanvas-enter var(--mo-duration) var(--mo-easing-enter);
@@ -39,32 +87,31 @@
     &[data-offcanvas-type='pane'] {
       --offcanvas-enter-transform: translateX(100%);
 
-      border-color: currentColor;
-      border-left-color: var(--offcanvas-border-color, var(--clr-border));
-      border-radius: 0;
+      // Clear the corners on the physical edge where structure docks the pane.
+      &[data-offcanvas-direction='right'] {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
 
       &[data-offcanvas-direction='left'] {
         --offcanvas-enter-transform: translateX(-100%);
 
-        border-right-color: var(--offcanvas-border-color, var(--clr-border));
-        border-left-color: currentColor;
-      }
-
-      &[data-offcanvas-direction='top'],
-      &[data-offcanvas-direction='bottom'] {
-        border-left-color: currentColor;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
       }
 
       &[data-offcanvas-direction='top'] {
         --offcanvas-enter-transform: translateY(-100%);
 
-        border-bottom-color: var(--offcanvas-border-color, var(--clr-border));
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
       }
 
       &[data-offcanvas-direction='bottom'] {
         --offcanvas-enter-transform: translateY(100%);
 
-        border-top-color: var(--offcanvas-border-color, var(--clr-border));
+        border-bottom-right-radius: 0;
+        border-bottom-left-radius: 0;
       }
     }
   }
@@ -73,6 +120,11 @@
   .offcanvas__content,
   .offcanvas__suffix {
     padding: space(24);
+  }
+
+  .gallery__offcanvas .offcanvas__dialog:modal .offcanvas__header {
+    // Gallery has no visible heading. Reserve room for its image attribution.
+    padding-block: space(12);
   }
 
   .offcanvas__heading {
@@ -86,7 +138,19 @@
   }
 
   .offcanvas__close {
+    @include glass.glass(control, always);
+
+    min-inline-size: max(44px, 2.75rem);
+    min-block-size: max(44px, 2.75rem);
     padding: space(8);
+    border-radius: var(--r-md);
+    color: var(--clr-heading);
+
+    &:is(:hover, :focus-visible) {
+      @include glass.glass-hover(control);
+
+      color: var(--clr-heading);
+    }
   }
 
   :where(.offcanvas__text) {
@@ -106,6 +170,7 @@
 
   @keyframes offcanvas-backdrop-enter {
     from {
+      -webkit-backdrop-filter: blur(0);
       backdrop-filter: blur(0);
     }
   }

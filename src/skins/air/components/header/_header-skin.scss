@@ -1,11 +1,78 @@
 // Air skin for Header.
 
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .header {
-    border-block-end-color: var(--header-border, var(--clr-border));
+    --local-header-border: #{glass.hairline()};
+    --local-header-background: #{glass.paint(regular)};
+
+    // Keep the positioned search and navigation panels outside the filter.
+    isolation: isolate;
+    border-block-end-color: var(--header-border, var(--local-header-border));
+    border-radius: var(--r-lg);
     color: var(--header-color, var(--clr-body));
-    background-color: var(--header-background, var(--clr-background));
+    background-color: transparent;
+
+    &::before {
+      @include glass.glass(
+        regular,
+        $paint: var(--header-background, var(--local-header-background)),
+        $solid-paint: var(--header-background, var(--clr-background))
+      );
+
+      pointer-events: none;
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-radius: inherit;
+    }
+
+    @media (forced-colors: active) {
+      border-block-end-color: CanvasText;
+
+      &::before {
+        border: 0;
+      }
+    }
+  }
+
+  // The project supplies sticky positioning. This modifier enables its blur.
+  .header--sticky {
+    @include glass.glass-context;
+  }
+
+  .header__drawer > .offcanvas__trigger {
+    --local-header-menu-paint: #{glass.paint(control)};
+
+    @include glass.glass(
+      control,
+      $paint: var(--cta-background-color, var(--local-header-menu-paint)),
+      $solid-paint: var(--cta-background-color, var(--clr-background))
+    );
+
+    min-block-size: 44px;
+    padding: var(--cta-padding, #{space(8)} #{space(12)});
+    border-color: var(--cta-border-color, #{glass.hairline()});
+    font-weight: font-weight('primary-medium');
+    color: var(--cta-color, var(--clr-heading));
+
+    &:is(:hover, :focus-visible) {
+      @include glass.glass-hover(
+        control,
+        $paint: var(
+            --cta-background-color-hover,
+            #{glass.paint(control, $hover: true)}
+          )
+      );
+
+      color: var(--cta-color-hover, var(--clr-heading));
+    }
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+    }
   }
 }

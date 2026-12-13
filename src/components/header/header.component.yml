@@ -53,7 +53,7 @@ props:
           description: Public image URL for the logo.
           format: uri-reference
           pattern: '\S'
-          examples: [assets/images/logo-text.svg]
+          examples: [assets/images/logo-text-monochrome.svg]
         alt:
           type: string
           title: Alternative text
@@ -79,7 +79,7 @@ props:
           minimum: 1
           default: null
       examples:
-        - src: /assets/images/logo-text.svg
+        - src: /assets/images/logo-text-monochrome.svg
           alt: Emulsify UI Kit home
           url: /
           width: 175

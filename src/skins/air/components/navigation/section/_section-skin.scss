@@ -1,6 +1,7 @@
 // Air skin for Section Navigation.
 
 @use '../../../../../base' as *;
+@use '../../../lib/glass';
 
 @include skin {
   .section {
@@ -8,10 +9,10 @@
   }
 
   .section__heading {
-    border-block-end: var(--bw-sm) solid
-      color-mix(in srgb, var(--clr-border) 45%, transparent);
+    border-block-end: var(--bw-sm) solid glass.hairline();
 
     > a {
+      min-block-size: max(44px, 2.75rem);
       color: var(--clr-heading);
       text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 
@@ -23,11 +24,7 @@
   }
 
   .section__menu-list:not(.section__menu-list--level-0) {
-    border-inline-start-color: color-mix(
-      in srgb,
-      var(--clr-border) 45%,
-      transparent
-    );
+    border-inline-start-color: glass.hairline();
   }
 
   .section__item--active-trail > .section__menu-list {
@@ -39,25 +36,31 @@
   }
 
   .section__item-label {
-    border-radius: var(--r-sm);
+    border-radius: var(--r-md);
 
     &:has(> [aria-current='page']) {
       background-color: var(
         --section-background-color-current,
-        color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))
+        var(--clr-layer)
       );
     }
   }
 
   .section__link,
   .section__placeholder {
-    border-radius: var(--r-sm);
+    min-block-size: max(44px, 2.75rem);
+    border-radius: var(--r-md);
+    font-weight: font-weight('primary-medium');
 
     &[aria-current='page'] {
+      --local-section-border-inline-start-color-current: var(--clr-highlight);
+
+      padding-inline-start: calc(#{space(12)} - 3px);
       border-inline-start-color: var(
         --section-border-inline-start-color-current,
-        var(--clr-link)
+        var(--local-section-border-inline-start-color-current)
       );
+      border-inline-start-width: 3px;
       font-weight: font-weight('primary-bold');
       color: var(--clr-heading);
     }
@@ -79,7 +82,8 @@
   .section__toggle.cta {
     @include transition((color, background-color, border-color));
 
-    border-radius: var(--r-sm);
+    min-block-size: max(44px, 2.75rem);
+    border-radius: var(--r-md);
     color: var(--clr-link);
 
     &:where(:hover, :focus-visible) {

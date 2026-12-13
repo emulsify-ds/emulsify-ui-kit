@@ -251,13 +251,16 @@ async function comparePixels({ black, white, muted, clip, runs }) {
  * @param {import('puppeteer').Page} page - A ready Storybook preview.
  * @param {string[]} selectors - Reported text targets.
  * @param {string|null} [filePart=null] - A native filename or button to measure.
+ * @param {boolean} [viewportOnly=false] - Preserve a scroller's paint and position.
  * @returns {Promise<object[]>} Coverage and ratios for each target.
  */
 export async function measureRenderedContrast(
   page,
   selectors,
   filePart = null,
+  viewportOnly = false,
 ) {
+  const captureViewport = Boolean(filePart) || viewportOnly;
   async function capture(paint, clip) {
     await page.evaluate(
       async (color, settle) => {
@@ -272,10 +275,10 @@ export async function measureRenderedContrast(
         }
       },
       paint,
-      Boolean(filePart),
+      captureViewport,
     );
     return page.screenshot(
-      filePart
+      captureViewport
         ? { encoding: 'base64' }
         : {
             clip,
@@ -318,6 +321,14 @@ export async function measureRenderedContrast(
       filePart,
     );
     if (!clip) return [];
+    const bounds = viewportOnly
+      ? await page.evaluate(() => ({
+          x: scrollX,
+          y: scrollY,
+          width: innerWidth,
+          height: innerHeight,
+        }))
+      : (viewport?.clip ?? clip);
     const black = await capture('black', clip);
     const white = await capture('white', clip);
     const muted = await capture('muted', clip);
@@ -325,7 +336,7 @@ export async function measureRenderedContrast(
       black,
       white,
       muted,
-      clip: viewport?.clip ?? clip,
+      clip: bounds,
       runs,
     });
   } finally {

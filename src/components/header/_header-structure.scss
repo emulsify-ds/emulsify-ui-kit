@@ -56,6 +56,11 @@
     block-size: auto;
   }
 
+  .header__branding .logo__link {
+    display: flex;
+    inline-size: fit-content;
+  }
+
   .header__drawer {
     --offcanvas-modal-width: 28rem;
   }

@@ -1,8 +1,12 @@
 // Air skin for Navigation Base.
 
 @use '../../../../../base' as *;
+@use '../../../lib/glass';
 
-$scroll-surface: var(--base-scroll-control-background, var(--clr-background));
+$scroll-surface: var(
+  --base-scroll-control-background,
+  var(--local-base-scroll-surface, var(--clr-background))
+);
 
 @include skin {
   // Clear a disappearing overlay immediately when a link gains focus.
@@ -17,37 +21,36 @@ $scroll-surface: var(--base-scroll-control-background, var(--clr-background));
       > .base-menu__scroll-area
       > .base-menu__scroller
       > .base-menu__list {
-      // Match the controls' surface behind links clipped by the scrollport.
-      background-color: $scroll-surface;
+      // Jump Menu paints the surface once, on the bar behind the scrollport.
+      background-color: var(
+        --base-scroll-control-background,
+        var(--local-base-scroll-list-surface, #{$scroll-surface})
+      );
     }
   }
 
   .base-menu__scroll-control.cta {
-    --base-scroll-fade-direction: to right;
-
-    opacity: 0;
-    background-color: var(--cta-background-color, transparent);
-    background-image: var(
-      --base-background-image-scroll-control,
-      linear-gradient(
-        var(--base-scroll-fade-direction),
-        $scroll-surface space(32),
-        transparent
-      )
+    --local-base-scroll-control-paint: color-mix(
+      in srgb,
+      #{$scroll-surface} var(--glass-opacity, var(--local-glass-opacity, 66%)),
+      transparent
     );
+
+    @include glass.glass(
+      control,
+      always,
+      $paint: var(
+          --cta-background-color,
+          var(--local-base-scroll-control-paint)
+        ),
+      $solid-paint: var(--cta-background-color, #{$scroll-surface})
+    );
+
+    border-radius: var(--r-md);
+    color: var(--cta-color, var(--clr-heading));
+    opacity: 0;
+    background-image: var(--base-background-image-scroll-control, none);
     transition: none;
-
-    &[data-menu-scroll='next'] {
-      --base-scroll-fade-direction: to left;
-    }
-
-    [data-menu-scroll-direction='rtl'] > & {
-      --base-scroll-fade-direction: to left;
-
-      &[data-menu-scroll='next'] {
-        --base-scroll-fade-direction: to right;
-      }
-    }
 
     .cta__icon {
       fill: currentColor;
@@ -64,6 +67,10 @@ $scroll-surface: var(--base-scroll-control-background, var(--clr-background));
     @media (forced-colors: active) {
       color: ButtonText;
       background: ButtonFace;
+    }
+
+    @media print {
+      background-image: none;
     }
   }
 

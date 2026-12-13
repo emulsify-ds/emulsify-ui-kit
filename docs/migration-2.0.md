@@ -134,6 +134,8 @@ Air uses contextual glass on Teaser and related card surfaces. Existing componen
 
 Both skins support `banner__gradient: true`. The gradient uses the Banner theme's dark variation and can be paired with a texture. Overlay uses it in place of decorative cover media. Color Block keeps its inline media.
 
+In Air, navigation dropdowns, Offcanvas panels, and the sticky Jump Menu bar use glass. Header’s bar uses contextual glass. If your project sets sticky positioning on Header, include `sticky` in `header__modifiers` to enable blur over the page. Footer keeps its themed surface and uses the dark variation's text roles on its identifier strip. [Glass in Air](styling.md#glass-in-air)
+
 ## Tokens
 
 Move project color and foundation token changes into a project-owned `brand.tokens.json` overlay. Put design values in your own skin as described in [Themes and skins](#themes-and-skins). Run `npm run tokens:build` to regenerate the Sass maps, theme properties, skin token modules, preview data, and theme metadata with Style Dictionary. Remove `figma.tokens.json`, `config/sd.config.json`, and `@tokens-studio/sd-transforms` from integrations that used the former build. The old `tokens:transform` and `style-dictionary:build` commands are replaced by `tokens:build`.
