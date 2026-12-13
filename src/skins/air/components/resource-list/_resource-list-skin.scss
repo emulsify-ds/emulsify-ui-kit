@@ -14,6 +14,9 @@
   .resource-list__type {
     padding: space(2) space(8);
     border-radius: var(--resource-list-border-radius-type, var(--r-sm));
+
+    // Keep Mona Sans glyph bounds within the tinted label.
+    line-height: line-height('normal');
     background: var(
       --resource-list-background-type,
       color-mix(in srgb, var(--clr-body) 8%, var(--clr-background))

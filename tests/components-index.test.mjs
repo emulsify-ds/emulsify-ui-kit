@@ -248,6 +248,7 @@ test('the index describes Offcanvas and Teaser styling', () => {
     'var(--clr-layer)',
   );
   assert.deepEqual(offcanvas.customPropertySkins['--offcanvas-background'], [
+    'air',
     'classic',
   ]);
   assert.equal(

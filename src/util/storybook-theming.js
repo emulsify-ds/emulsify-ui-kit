@@ -226,12 +226,27 @@ export function createStorybookTheming({
   let storyId;
 
   /**
+   * Loads an alternate skin before the preview paints the story.
+   *
+   * @param {object} context - The Storybook loader context.
+   * @param {object} context.globals - Storybook preview globals.
+   * @param {string} context.globals.skin - The selected skin.
+   * @returns {Promise<object>} Stylesheet to apply during the first render.
+   */
+  async function preloadSkin({ globals: { skin } }) {
+    if (!skinNames.has(skin) || skin === activeSkin || skin === 'none')
+      return {};
+    return { emulsifySkin: { name: skin, css: await loadSkinStyles(skin) } };
+  }
+
+  /**
    * Loads the requested alternate skin and marks it ready for browser checks.
    *
    * @param {string} skin - Selected skin name.
+   * @param {string} [preloadedCss] - Styles already fetched by the loader.
    * @returns {Promise<void>} Resolves after the selection has been applied.
    */
-  async function applySkin(skin) {
+  async function applySkin(skin, preloadedCss) {
     if (selectedSkin === skin) return;
     selectedSkin = skin;
 
@@ -247,7 +262,7 @@ export function createStorybookTheming({
     style.dataset.emulsifySkin = skin;
     head.insertBefore(style, head.querySelector(settingsStyle));
     try {
-      const css = await loadSkinStyles(skin);
+      const css = preloadedCss ?? (await loadSkinStyles(skin));
       // Changing the selection removes its stylesheet, even while it loads.
       if (!style.isConnected) return;
       style.textContent = css;
@@ -312,11 +327,17 @@ export function createStorybookTheming({
     head.dataset.emulsifySettings = selectedSettings;
   }
 
-  /** Applies the guide's specimen skin or the selected toolbar skin. */
-  function applyPreviewSkin() {
+  /**
+   * Applies the guide's specimen skin or the selected toolbar skin.
+   * @param {{name: string, css: string}} [loadedSkin] - Prefetched toolbar skin.
+   */
+  function applyPreviewSkin(loadedSkin) {
     const skin = guideSkin ?? toolbarSkin;
     setPreviewLayers(skin === 'none' || skin !== activeSkin, selectedBrand);
-    void applySkin(skin);
+    void applySkin(
+      skin,
+      loadedSkin?.name === skin ? loadedSkin.css : undefined,
+    );
   }
 
   /**
@@ -361,6 +382,7 @@ export function createStorybookTheming({
       },
     },
     initialGlobals: { skin: activeSkin, brand: 'emulsify', settings: 'none' },
+    loaders: [preloadSkin],
     decorators: [
       /**
        * Applies the selected theme before the story renders.
@@ -372,9 +394,13 @@ export function createStorybookTheming({
        * @param {string} context.globals.brand - The selected brand.
        * @param {string} context.globals.skin - The selected skin.
        * @param {string} context.globals.settings - The selected settings.
+       * @param {object} [context.loaded] - Values from Storybook loaders.
        * @returns {React.ReactElement} The wrapped story.
        */
-      (Story, { id, globals: { brand, skin, settings: activeSettings } }) => {
+      (
+        Story,
+        { id, globals: { brand, skin, settings: activeSettings }, loaded },
+      ) => {
         if (selectedBrand === undefined) {
           window.addEventListener(customThemeChange, applyBrand);
           window.addEventListener(skinSettingsChange, applySettings);
@@ -393,7 +419,7 @@ export function createStorybookTheming({
           guideSkin = undefined;
         toolbarSkin = nextToolbarSkin;
         storyId = id;
-        applyPreviewSkin();
+        applyPreviewSkin(loaded?.emulsifySkin);
         applyBrand();
         applySettings();
         return Story();

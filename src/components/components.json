@@ -335,12 +335,15 @@
         },
         "customPropertySkins": {
           "--accordion-gap": [
+            "air",
             "classic"
           ],
           "--accordion-padding-block": [
+            "air",
             "classic"
           ],
           "--accordion-rule-color": [
+            "air",
             "classic"
           ]
         },
@@ -702,15 +705,19 @@
         },
         "customPropertySkins": {
           "--announcement-accent": [
+            "air",
             "classic"
           ],
           "--announcement-background": [
+            "air",
             "classic"
           ],
           "--announcement-border-color": [
+            "air",
             "classic"
           ],
           "--announcement-icon-color": [
+            "air",
             "classic"
           ]
         },
@@ -895,18 +902,23 @@
         },
         "customPropertySkins": {
           "--aside-background": [
+            "air",
             "classic"
           ],
           "--aside-border-color": [
+            "air",
             "classic"
           ],
           "--aside-border-radius": [
+            "air",
             "classic"
           ],
           "--aside-gap": [
+            "air",
             "classic"
           ],
           "--aside-padding": [
+            "air",
             "classic"
           ]
         },
@@ -1326,12 +1338,15 @@
         },
         "customPropertySkins": {
           "--audio-player-control-color": [
+            "air",
             "classic"
           ],
           "--audio-player-progress-color": [
+            "air",
             "classic"
           ],
           "--audio-player-waveform-color": [
+            "air",
             "classic"
           ]
         },
@@ -1470,24 +1485,31 @@
         },
         "customPropertySkins": {
           "--back-to-top-background-color": [
+            "air",
             "classic"
           ],
           "--back-to-top-background-color-hover": [
+            "air",
             "classic"
           ],
           "--back-to-top-border-color": [
+            "air",
             "classic"
           ],
           "--back-to-top-border-color-hover": [
+            "air",
             "classic"
           ],
           "--back-to-top-border-radius": [
+            "air",
             "classic"
           ],
           "--back-to-top-color": [
+            "air",
             "classic"
           ],
           "--back-to-top-color-hover": [
+            "air",
             "classic"
           ]
         },
@@ -1870,15 +1892,19 @@
         },
         "customPropertySkins": {
           "--banner-media-radius": [
+            "air",
             "classic"
           ],
           "--banner-padding": [
+            "air",
             "classic"
           ],
           "--banner-panel-background": [
+            "air",
             "classic"
           ],
           "--container-texture-color": [
+            "air",
             "classic"
           ]
         },
@@ -2215,9 +2241,11 @@
         },
         "customPropertySkins": {
           "--base-background-image-scroll-control": [
+            "air",
             "classic"
           ],
           "--base-scroll-control-background": [
+            "air",
             "classic"
           ]
         },
@@ -2354,12 +2382,15 @@
         },
         "customPropertySkins": {
           "--breadcrumbs-color": [
+            "air",
             "classic"
           ],
           "--breadcrumbs-font-weight-current": [
+            "air",
             "classic"
           ],
           "--breadcrumbs-gap": [
+            "air",
             "classic"
           ]
         },
@@ -2656,15 +2687,19 @@
         },
         "customPropertySkins": {
           "--callout-background": [
+            "air",
             "classic"
           ],
           "--callout-gap": [
+            "air",
             "classic"
           ],
           "--callout-padding": [
+            "air",
             "classic"
           ],
           "--callout-radius": [
+            "air",
             "classic"
           ]
         },
@@ -2891,15 +2926,19 @@
         },
         "customPropertySkins": {
           "--code-background-color": [
+            "air",
             "classic"
           ],
           "--code-border-color": [
+            "air",
             "classic"
           ],
           "--code-border-radius": [
+            "air",
             "classic"
           ],
           "--code-color": [
+            "air",
             "classic"
           ]
         },
@@ -3208,27 +3247,35 @@
         },
         "customPropertySkins": {
           "--cta-background-color": [
+            "air",
             "classic"
           ],
           "--cta-background-color-hover": [
+            "air",
             "classic"
           ],
           "--cta-border-color": [
+            "air",
             "classic"
           ],
           "--cta-border-radius": [
+            "air",
             "classic"
           ],
           "--cta-color": [
+            "air",
             "classic"
           ],
           "--cta-color-hover": [
+            "air",
             "classic"
           ],
           "--cta-gap": [
+            "air",
             "classic"
           ],
           "--cta-padding": [
+            "air",
             "classic"
           ]
         },
@@ -3463,9 +3510,11 @@
         },
         "customPropertySkins": {
           "--detail-list-color-suffix": [
+            "air",
             "classic"
           ],
           "--detail-list-rule": [
+            "air",
             "classic"
           ]
         },
@@ -3676,12 +3725,15 @@
         },
         "customPropertySkins": {
           "--disclosure-border-color": [
+            "air",
             "classic"
           ],
           "--disclosure-color": [
+            "air",
             "classic"
           ],
           "--disclosure-color-hover": [
+            "air",
             "classic"
           ]
         },
@@ -4016,9 +4068,11 @@
         },
         "customPropertySkins": {
           "--embed-border-radius": [
+            "air",
             "classic"
           ],
           "--embed-color-caption": [
+            "air",
             "classic"
           ]
         },
@@ -4193,15 +4247,19 @@
         },
         "customPropertySkins": {
           "--error-summary-background": [
+            "air",
             "classic"
           ],
           "--error-summary-border-inline-start-color": [
+            "air",
             "classic"
           ],
           "--error-summary-border-radius": [
+            "air",
             "classic"
           ],
           "--error-summary-padding": [
+            "air",
             "classic"
           ]
         },
@@ -4559,12 +4617,15 @@
         },
         "customPropertySkins": {
           "--footer-background-color": [
+            "air",
             "classic"
           ],
           "--footer-background-color-identifier": [
+            "air",
             "classic"
           ],
           "--footer-color": [
+            "air",
             "classic"
           ]
         },
@@ -5253,15 +5314,19 @@
         },
         "customPropertySkins": {
           "--forms-background-color": [
+            "air",
             "classic"
           ],
           "--forms-border-radius": [
+            "air",
             "classic"
           ],
           "--forms-control-border": [
+            "air",
             "classic"
           ],
           "--forms-padding": [
+            "air",
             "classic"
           ]
         },
@@ -5413,18 +5478,23 @@
         },
         "customPropertySkins": {
           "--forms-background-color": [
+            "air",
             "classic"
           ],
           "--forms-background-color-choice-mark": [
+            "air",
             "classic"
           ],
           "--forms-border-radius": [
+            "air",
             "classic"
           ],
           "--forms-control-border": [
+            "air",
             "classic"
           ],
           "--forms-padding": [
+            "air",
             "classic"
           ]
         },
@@ -5794,12 +5864,15 @@
         },
         "customPropertySkins": {
           "--gallery-background-color-expand": [
+            "air",
             "classic"
           ],
           "--gallery-border-radius-expand": [
+            "air",
             "classic"
           ],
           "--gallery-color-expand": [
+            "air",
             "classic"
           ]
         },
@@ -6150,12 +6223,15 @@
         },
         "customPropertySkins": {
           "--header-background": [
+            "air",
             "classic"
           ],
           "--header-border": [
+            "air",
             "classic"
           ],
           "--header-color": [
+            "air",
             "classic"
           ]
         },
@@ -6343,6 +6419,7 @@
         },
         "customPropertySkins": {
           "--heading-color": [
+            "air",
             "classic"
           ]
         },
@@ -6694,9 +6771,11 @@
         },
         "customPropertySkins": {
           "--hero-color": [
+            "air",
             "classic"
           ],
           "--hero-gap": [
+            "air",
             "classic"
           ]
         },
@@ -7131,6 +7210,7 @@
         },
         "customPropertySkins": {
           "--image-color-caption": [
+            "air",
             "classic"
           ]
         },
@@ -7478,18 +7558,23 @@
         },
         "customPropertySkins": {
           "--base-scroll-control-background": [
+            "air",
             "classic"
           ],
           "--jump-menu-background-color": [
+            "air",
             "classic"
           ],
           "--jump-menu-border-block-end-color-current": [
+            "air",
             "classic"
           ],
           "--jump-menu-border-inline-start-color-current": [
+            "air",
             "classic"
           ],
           "--jump-menu-color": [
+            "air",
             "classic"
           ]
         },
@@ -7695,33 +7780,43 @@
         },
         "customPropertySkins": {
           "--language-background-color": [
+            "air",
             "classic"
           ],
           "--language-background-color-current": [
+            "air",
             "classic"
           ],
           "--language-background-color-hover": [
+            "air",
             "classic"
           ],
           "--language-background-color-panel": [
+            "air",
             "classic"
           ],
           "--language-border-color": [
+            "air",
             "classic"
           ],
           "--language-border-color-hover": [
+            "air",
             "classic"
           ],
           "--language-border-radius": [
+            "air",
             "classic"
           ],
           "--language-color": [
+            "air",
             "classic"
           ],
           "--language-color-current": [
+            "air",
             "classic"
           ],
           "--language-color-hover": [
+            "air",
             "classic"
           ]
         },
@@ -8024,18 +8119,23 @@
         },
         "customPropertySkins": {
           "--link-group-border-color": [
+            "air",
             "classic"
           ],
           "--link-group-border-inline-start-color": [
+            "air",
             "classic"
           ],
           "--link-group-border-radius": [
+            "air",
             "classic"
           ],
           "--link-group-box-background": [
+            "air",
             "classic"
           ],
           "--link-group-padding": [
+            "air",
             "classic"
           ]
         },
@@ -8214,12 +8314,15 @@
         },
         "customPropertySkins": {
           "--list-color": [
+            "air",
             "classic"
           ],
           "--list-color-marker": [
+            "air",
             "classic"
           ],
           "--list-padding-inline-start": [
+            "air",
             "classic"
           ]
         },
@@ -8558,21 +8661,27 @@
         },
         "customPropertySkins": {
           "--base-menu-toggle-background": [
+            "air",
             "classic"
           ],
           "--main-border-color-panel": [
+            "air",
             "classic"
           ],
           "--main-border-radius-panel": [
+            "air",
             "classic"
           ],
           "--main-color-link": [
+            "air",
             "classic"
           ],
           "--main-color-link-hover": [
+            "air",
             "classic"
           ],
           "--main-nav-panel-background": [
+            "air",
             "classic"
           ]
         },
@@ -9298,18 +9407,23 @@
         },
         "customPropertySkins": {
           "--offcanvas-backdrop": [
+            "air",
             "classic"
           ],
           "--offcanvas-background": [
+            "air",
             "classic"
           ],
           "--offcanvas-border-color": [
+            "air",
             "classic"
           ],
           "--offcanvas-border-radius": [
+            "air",
             "classic"
           ],
           "--offcanvas-color-heading": [
+            "air",
             "classic"
           ]
         },
@@ -9629,9 +9743,11 @@
         },
         "customPropertySkins": {
           "--page-title-color": [
+            "air",
             "classic"
           ],
           "--page-title-gap": [
+            "air",
             "classic"
           ]
         },
@@ -9872,15 +9988,19 @@
         },
         "customPropertySkins": {
           "--pager-border-color-current": [
+            "air",
             "classic"
           ],
           "--pager-border-radius": [
+            "air",
             "classic"
           ],
           "--pager-color": [
+            "air",
             "classic"
           ],
           "--pager-font-weight-current": [
+            "air",
             "classic"
           ]
         },
@@ -10196,9 +10316,11 @@
         },
         "customPropertySkins": {
           "--process-list-border-inline-start-color": [
+            "air",
             "classic"
           ],
           "--process-list-color-marker": [
+            "air",
             "classic"
           ]
         },
@@ -10506,15 +10628,19 @@
         },
         "customPropertySkins": {
           "--pull-quote-accent-color": [
+            "air",
             "classic"
           ],
           "--pull-quote-border-radius": [
+            "air",
             "classic"
           ],
           "--pull-quote-column-gap": [
+            "air",
             "classic"
           ],
           "--pull-quote-text-color": [
+            "air",
             "classic"
           ]
         },
@@ -10765,12 +10891,15 @@
         },
         "customPropertySkins": {
           "--resource-list-background-type": [
+            "air",
             "classic"
           ],
           "--resource-list-border-radius-type": [
+            "air",
             "classic"
           ],
           "--resource-list-color-meta": [
+            "air",
             "classic"
           ]
         },
@@ -10997,24 +11126,31 @@
         },
         "customPropertySkins": {
           "--forms-background-color": [
+            "air",
             "classic"
           ],
           "--forms-border-radius": [
+            "air",
             "classic"
           ],
           "--forms-control-border": [
+            "air",
             "classic"
           ],
           "--forms-padding": [
+            "air",
             "classic"
           ],
           "--search-background-color-panel": [
+            "air",
             "classic"
           ],
           "--search-border-color-panel": [
+            "air",
             "classic"
           ],
           "--search-padding-panel": [
+            "air",
             "classic"
           ]
         },
@@ -11224,9 +11360,11 @@
         },
         "customPropertySkins": {
           "--section-background-color-current": [
+            "air",
             "classic"
           ],
           "--section-border-inline-start-color-current": [
+            "air",
             "classic"
           ]
         },
@@ -11795,12 +11933,15 @@
         },
         "customPropertySkins": {
           "--slider-border-radius-control": [
+            "air",
             "classic"
           ],
           "--slider-color-pager-dot": [
+            "air",
             "classic"
           ],
           "--slider-viewport-background": [
+            "air",
             "classic"
           ]
         },
@@ -11943,15 +12084,19 @@
         },
         "customPropertySkins": {
           "--social-background-hover": [
+            "air",
             "classic"
           ],
           "--social-border-radius": [
+            "air",
             "classic"
           ],
           "--social-color": [
+            "air",
             "classic"
           ],
           "--social-color-hover": [
+            "air",
             "classic"
           ]
         },
@@ -12261,15 +12406,19 @@
         },
         "customPropertySkins": {
           "--stats-group-accent": [
+            "air",
             "classic"
           ],
           "--stats-group-background": [
+            "air",
             "classic"
           ],
           "--stats-group-metric": [
+            "air",
             "classic"
           ],
           "--stats-group-padding": [
+            "air",
             "classic"
           ]
         },
@@ -12478,18 +12627,23 @@
         },
         "customPropertySkins": {
           "--status-background": [
+            "air",
             "classic"
           ],
           "--status-border-inline-start-color": [
+            "air",
             "classic"
           ],
           "--status-border-radius": [
+            "air",
             "classic"
           ],
           "--status-color": [
+            "air",
             "classic"
           ],
           "--status-padding": [
+            "air",
             "classic"
           ]
         },
@@ -12643,15 +12797,19 @@
         },
         "customPropertySkins": {
           "--summary-box-background": [
+            "air",
             "classic"
           ],
           "--summary-box-border-color": [
+            "air",
             "classic"
           ],
           "--summary-box-gap": [
+            "air",
             "classic"
           ],
           "--summary-box-padding": [
+            "air",
             "classic"
           ]
         },
@@ -12847,15 +13005,19 @@
         },
         "customPropertySkins": {
           "--table-border-color": [
+            "air",
             "classic"
           ],
           "--table-header-background": [
+            "air",
             "classic"
           ],
           "--table-padding": [
+            "air",
             "classic"
           ],
           "--table-stripe-background": [
+            "air",
             "classic"
           ]
         },
@@ -13171,18 +13333,23 @@
         },
         "customPropertySkins": {
           "--tabs-background-color-hover": [
+            "air",
             "classic"
           ],
           "--tabs-background-color-selected": [
+            "air",
             "classic"
           ],
           "--tabs-border-color": [
+            "air",
             "classic"
           ],
           "--tabs-border-color-selected": [
+            "air",
             "classic"
           ],
           "--tabs-color": [
+            "air",
             "classic"
           ]
         },
@@ -13354,24 +13521,31 @@
         },
         "customPropertySkins": {
           "--tags-accent": [
+            "air",
             "classic"
           ],
           "--tags-background": [
+            "air",
             "classic"
           ],
           "--tags-border-color": [
+            "air",
             "classic"
           ],
           "--tags-border-radius": [
+            "air",
             "classic"
           ],
           "--tags-foreground": [
+            "air",
             "classic"
           ],
           "--tags-gap": [
+            "air",
             "classic"
           ],
           "--tags-padding": [
+            "air",
             "classic"
           ]
         },
@@ -13863,27 +14037,35 @@
         },
         "customPropertySkins": {
           "--teaser-accent-color": [
+            "air",
             "classic"
           ],
           "--teaser-background": [
+            "air",
             "classic"
           ],
           "--teaser-border-color": [
+            "air",
             "classic"
           ],
           "--teaser-box-shadow": [
+            "air",
             "classic"
           ],
           "--teaser-box-shadow-hover": [
+            "air",
             "classic"
           ],
           "--teaser-color": [
+            "air",
             "classic"
           ],
           "--teaser-glow": [
+            "air",
             "classic"
           ],
           "--teaser-radius": [
+            "air",
             "classic"
           ]
         },
@@ -14144,6 +14326,7 @@
         },
         "customPropertySkins": {
           "--formatted-text-color": [
+            "air",
             "classic"
           ]
         },
@@ -14542,12 +14725,15 @@
         },
         "customPropertySkins": {
           "--text-with-media-gap-actions": [
+            "air",
             "classic"
           ],
           "--text-with-media-spotlight-background": [
+            "air",
             "classic"
           ],
           "--text-with-media-spotlight-shadow": [
+            "air",
             "classic"
           ]
         },
@@ -14940,24 +15126,31 @@
         },
         "customPropertySkins": {
           "--video-backdrop": [
+            "air",
             "classic"
           ],
           "--video-background-color-play": [
+            "air",
             "classic"
           ],
           "--video-background-color-play-hover": [
+            "air",
             "classic"
           ],
           "--video-border-radius-play": [
+            "air",
             "classic"
           ],
           "--video-color-caption": [
+            "air",
             "classic"
           ],
           "--video-color-credit": [
+            "air",
             "classic"
           ],
           "--video-color-play": [
+            "air",
             "classic"
           ]
         },
@@ -15542,21 +15735,27 @@
         },
         "customPropertySkins": {
           "--container-background-color": [
+            "air",
             "classic"
           ],
           "--container-border-color": [
+            "air",
             "classic"
           ],
           "--container-color": [
+            "air",
             "classic"
           ],
           "--container-gap": [
+            "air",
             "classic"
           ],
           "--container-padding": [
+            "air",
             "classic"
           ],
           "--container-texture-color": [
+            "air",
             "classic"
           ]
         },

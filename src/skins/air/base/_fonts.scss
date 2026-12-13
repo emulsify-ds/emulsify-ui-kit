@@ -1,95 +1,69 @@
 $font-url: '/assets/fonts';
 
-/* Inter */
+/* Mona Sans */
 
 @font-face {
-  font-family: Inter;
-  font-weight: 900;
+  font-family: 'Mona Sans';
+  font-weight: 200 900;
   font-style: normal;
   font-display: swap;
-  src:
-    url('#{$font-url}/inter/Inter-Black.woff2') format('woff2'),
-    url('#{$font-url}/inter/Inter-Black.ttf') format('truetype');
+  font-stretch: 75% 125%;
+  src: url('#{$font-url}/mona-sans/MonaSans-Roman.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: Inter;
-  font-weight: 700;
-  font-style: normal;
+  font-family: 'Mona Sans';
+  font-weight: 200 900;
+  font-style: italic;
   font-display: swap;
-  src:
-    url('#{$font-url}/inter/Inter-Bold.woff2') format('woff2'),
-    url('#{$font-url}/inter/Inter-Bold.ttf') format('truetype');
+  font-stretch: 75% 125%;
+  src: url('#{$font-url}/mona-sans/MonaSans-Italic.woff2') format('woff2');
+}
+
+/* Match advance widths for Air's text weights before the webfont loads. */
+
+@font-face {
+  font-family: 'Mona Sans Fallback';
+  font-weight: 200 500;
+  font-style: normal;
+  ascent-override: 104.23%;
+  descent-override: 30.6%;
+  line-gap-override: 0%;
+  size-adjust: 104.57%;
+  src: local('Arial'), local('Liberation Sans');
 }
 
 @font-face {
-  font-family: Inter;
-  font-weight: 800;
+  font-family: 'Mona Sans Fallback';
+  font-weight: 501 599;
   font-style: normal;
-  font-display: swap;
-  src:
-    url('#{$font-url}/inter/Inter-ExtraBold.woff2') format('woff2'),
-    url('#{$font-url}/inter/Inter-ExtraBold.ttf') format('truetype');
+  ascent-override: 102.48%;
+  descent-override: 30.08%;
+  line-gap-override: 0%;
+  size-adjust: 106.37%;
+  src: local('Arial'), local('Liberation Sans');
 }
 
 @font-face {
-  font-family: Inter;
-  font-weight: 200;
+  font-family: 'Mona Sans Fallback';
+  font-weight: 600 900;
   font-style: normal;
-  font-display: swap;
-  src:
-    url('#{$font-url}/inter/Inter-ExtraLight.woff2') format('woff2'),
-    url('#{$font-url}/inter/Inter-ExtraLight.ttf') format('truetype');
+  ascent-override: 111.63%;
+  descent-override: 32.77%;
+  line-gap-override: 0%;
+  size-adjust: 97.64%;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
 }
 
 @font-face {
-  font-family: Inter;
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-  src:
-    url('#{$font-url}/inter/Inter-Light.woff2') format('woff2'),
-    url('#{$font-url}/inter/Inter-Light.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: Inter;
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  src:
-    url('#{$font-url}/inter/Inter-Medium.woff2') format('woff2'),
-    url('#{$font-url}/inter/Inter-Medium.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: Inter;
+  font-family: 'Mona Sans Fallback';
   font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src:
-    url('#{$font-url}/inter/Inter-Regular.woff2') format('woff2'),
-    url('#{$font-url}/inter/Inter-Regular.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: Inter;
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  src:
-    url('#{$font-url}/inter/Inter-SemiBold.woff2') format('woff2'),
-    url('#{$font-url}/inter/Inter-SemiBold.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: Inter;
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-  src:
-    url('#{$font-url}/inter/Inter-Thin.woff2') format('woff2'),
-    url('#{$font-url}/inter/Inter-Thin.ttf') format('truetype');
+  font-style: italic;
+  ascent-override: 105.4%;
+  descent-override: 30.94%;
+  line-gap-override: 0%;
+  size-adjust: 103.41%;
+  src: local('Arial Italic'), local('Liberation Sans Italic');
 }
 
 /* Source Serif 4 */

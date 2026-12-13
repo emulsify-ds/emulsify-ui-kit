@@ -1,9 +1,9 @@
 {
   "name": "air",
   "label": "Air",
-  "description": "The Emulsify UI Kit 1.x design: Inter, Source Serif 4 and the original component styles.",
+  "description": "Mona Sans, a violet support palette and glass surfaces.",
   "assets": [
-    "assets/fonts/inter",
+    "assets/fonts/mona-sans",
     "assets/fonts/source-serif-4",
     "assets/textures"
   ],

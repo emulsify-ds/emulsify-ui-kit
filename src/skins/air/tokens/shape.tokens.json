@@ -1,7 +1,7 @@
 {
   "radius": {
     "sm": {
-      "$value": "0.25rem",
+      "$value": "0.375rem",
       "$type": "dimension"
     },
     "md": {
@@ -10,6 +10,10 @@
     },
     "lg": {
       "$value": "1.25rem",
+      "$type": "dimension"
+    },
+    "xl": {
+      "$value": "1.5rem",
       "$type": "dimension"
     }
   },

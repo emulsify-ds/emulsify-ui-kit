@@ -151,7 +151,7 @@ test('new components meet the contract after replacing scaffold placeholders', a
         stylesheet(`_${component}-skin.scss`),
         `// The active skin styles ${entry.title}.\n@forward 'emulsify-skin:components/${componentPath}/${component}-skin';\n`,
       );
-      for (const skin of ['classic', 'second']) {
+      for (const skin of ['air', 'classic', 'second']) {
         assert.equal(
           readFileSync(
             join(

@@ -1,7 +1,7 @@
 {
   "font-family": {
     "primary": {
-      "$value": "Inter, system-ui, sans-serif",
+      "$value": "'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif",
       "$type": "fontFamily"
     },
     "secondary": {
@@ -85,7 +85,7 @@
       "$type": "fontWeight"
     },
     "primary-bold": {
-      "$value": "700",
+      "$value": "650",
       "$type": "fontWeight"
     },
     "secondary-regular": {
@@ -98,6 +98,10 @@
     },
     "secondary-normal": {
       "$value": "400",
+      "$type": "fontWeight"
+    },
+    "primary-medium": {
+      "$value": "550",
       "$type": "fontWeight"
     }
   },
@@ -125,6 +129,62 @@
     "loose": {
       "$value": "2",
       "$type": "number"
+    },
+    "colossus": {
+      "$value": "1.1",
+      "$type": "number"
+    },
+    "uber": {
+      "$value": "1.1",
+      "$type": "number"
+    },
+    "hero": {
+      "$value": "1.1",
+      "$type": "number"
+    },
+    "display": {
+      "$value": "1.1",
+      "$type": "number"
+    },
+    "h1": {
+      "$value": "1.1",
+      "$type": "number"
+    },
+    "h2": {
+      "$value": "1.1",
+      "$type": "number"
+    },
+    "h3": {
+      "$value": "1.25",
+      "$type": "number"
+    },
+    "h4": {
+      "$value": "1.25",
+      "$type": "number"
+    },
+    "h5": {
+      "$value": "1.25",
+      "$type": "number"
+    },
+    "heading-h1": {
+      "$value": "{line-height.h1}",
+      "$type": "number"
+    },
+    "heading-h2": {
+      "$value": "{line-height.h2}",
+      "$type": "number"
+    },
+    "heading-h3": {
+      "$value": "{line-height.h3}",
+      "$type": "number"
+    },
+    "heading-h4": {
+      "$value": "{line-height.h4}",
+      "$type": "number"
+    },
+    "heading-h5": {
+      "$value": "{line-height.h5}",
+      "$type": "number"
     }
   },
   "letter-spacing": {
@@ -134,6 +194,42 @@
     },
     "tight": {
       "$value": "-0.1875rem",
+      "$type": "dimension"
+    },
+    "colossus": {
+      "$value": "-0.03em",
+      "$type": "dimension"
+    },
+    "uber": {
+      "$value": "-0.03em",
+      "$type": "dimension"
+    },
+    "hero": {
+      "$value": "-0.03em",
+      "$type": "dimension"
+    },
+    "display": {
+      "$value": "-0.03em",
+      "$type": "dimension"
+    },
+    "h1": {
+      "$value": "-0.02em",
+      "$type": "dimension"
+    },
+    "h2": {
+      "$value": "-0.02em",
+      "$type": "dimension"
+    },
+    "h3": {
+      "$value": "-0.02em",
+      "$type": "dimension"
+    },
+    "h4": {
+      "$value": "-0.01em",
+      "$type": "dimension"
+    },
+    "h5": {
+      "$value": "-0.01em",
       "$type": "dimension"
     }
   }

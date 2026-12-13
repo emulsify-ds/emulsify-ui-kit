@@ -58,7 +58,7 @@ const theming = createStorybookTheming({
   settings: { Serif, Rounded },
   skins,
 });
-export const { globalTypes, initialGlobals } = theming;
+export const { globalTypes, initialGlobals, loaders } = theming;
 
 export const decorators = [
   ...theming.decorators,

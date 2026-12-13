@@ -42,6 +42,7 @@ test('hides, observes, and restores theme and skin layers in their original orde
   const {
     globalTypes,
     initialGlobals,
+    loaders: [preload],
     decorators: [decorate],
   } = createStorybookTheming({
     skins: {
@@ -131,6 +132,24 @@ test('hides, observes, and restores theme and skin layers in their original orde
       globals: { skin: 'classic' },
     });
     expect(layers(initial)).toEqual([foundation, themes, skin]);
+
+    expect(await preload({ globals: { skin: 'classic' } })).toEqual({});
+    const globals = { skin: 'demo' };
+    const loading = preload({ globals });
+    pending[2](alternateSkin);
+    const loaded = await loading;
+    decorate(
+      () => {
+        expect(document.head.dataset.emulsifySkin).toBe('demo');
+        expect(
+          document.head.querySelector('style[data-emulsify-skin="demo"]')
+            .textContent,
+        ).toBe(alternateSkin);
+        return story();
+      },
+      { globals, loaded },
+    );
+    expect(pending).toHaveLength(3);
   } finally {
     select('emulsify', 'classic');
     initial.remove();
