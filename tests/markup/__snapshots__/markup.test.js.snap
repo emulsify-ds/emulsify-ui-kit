@@ -23701,7 +23701,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li>
               <code>
-                #{glass.paint($surface)}
+                #{-banner-paint($surface)}
               </code>
             </li>
             <li>
