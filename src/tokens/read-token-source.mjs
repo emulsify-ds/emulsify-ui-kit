@@ -6,14 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { mergeBrandOverlay } from './brand-overlay.mjs';
 import { readThemeSources } from './read-theme-sources.mjs';
 
-const sourceFiles = [
-  'type',
-  'space',
-  'shape',
-  'opacity',
-  'motion',
-  'breakpoints',
-];
+const sourceFiles = ['space', 'focus', 'breakpoints'];
 
 export async function readTokenSource(
   sourceDir = new URL('./', import.meta.url),

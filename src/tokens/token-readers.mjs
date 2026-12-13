@@ -82,6 +82,7 @@ function styleReferences(source, typography, mixins, seen = new Set()) {
         : typeStyles(style ?? mixin, scss);
     for (const styleName of styles) {
       const declarations = Object.values(typography[styleName] ?? {});
+      if (declarations.length) names.add(`typography.${styleName}`);
       for (const [, name] of declarations.join(' ').matchAll(cssVariables)) {
         names.add(name);
       }

@@ -11,7 +11,7 @@
   }
 
   .search__toggle:not([hidden]) + .search__panel:not([hidden]) {
-    border: var(--bw-sm) solid currentcolor;
+    border: var(--bw-sm, 1px) solid currentcolor;
     background-color: Canvas;
   }
 

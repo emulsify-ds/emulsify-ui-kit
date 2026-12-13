@@ -56,7 +56,7 @@
       :is(input, textarea, select):is([aria-invalid='true'], :user-invalid)
     ) {
       @media (forced-colors: active) {
-        outline: var(--bw-sm) solid CanvasText;
+        outline: var(--bw-sm, 1px) solid CanvasText;
       }
     }
 

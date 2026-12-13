@@ -59,12 +59,14 @@ $available-height: calc(
   .jump-menu__menu-list.jump-menu__menu-list--level-1 {
     margin-block: space(2) space(8);
     margin-inline-start: space(12);
-    padding-inline-start: calc(#{space(8)} + var(--bw-md) - var(--bw-sm));
-    border-inline-start: var(--bw-sm) solid currentColor;
+    padding-inline-start: calc(
+      #{space(8)} + var(--bw-md, 2px) - var(--bw-sm, 1px)
+    );
+    border-inline-start: var(--bw-sm, 1px) solid currentColor;
 
     &:has([aria-current='true']) {
       padding-inline-start: space(8);
-      border-inline-start-width: var(--bw-md);
+      border-inline-start-width: var(--bw-md, 2px);
     }
 
     .jump-menu__link {

@@ -126,7 +126,7 @@
     min-inline-size: 0;
     margin: 0;
     padding: space(8);
-    border: var(--bw-sm) solid currentColor;
+    border: var(--bw-sm, 1px) solid currentColor;
     outline-offset: 0;
 
     > label:not(.visually-hidden) {

@@ -2,6 +2,7 @@
  * @file Manages skin packages in the kit and installed projects.
  */
 
+import { execFileSync } from 'node:child_process';
 import {
   lstatSync,
   mkdirSync,
@@ -31,6 +32,8 @@ const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
 const stylesheet = /\.(?:scss|sass|css)$/u;
 const slotPartial = /^_.+-skin\.scss$/u;
 const slotForward = /^@forward\s+['"]emulsify-skin:([\w/-]+)['"];\s*$/mu;
+const tokenSlot = 'base/tokens-skin';
+const tokenModule = join('base', '_tokens-skin.scss');
 const usage = `Usage: node scripts/emulsify-skin.mjs <command>
   list
   new <name> [--extends <skin> | --copy <skin>] [--label <text>]
@@ -371,7 +374,7 @@ function showChanges(plan, dryRun) {
   }
 }
 
-function addSkin(directory, skins, name, options) {
+function addSkin(directory, skins, name, options, buildTokens) {
   assertName(name);
   const target = resolveInside(directory, name);
   if (checked(target)) throw new Error(`Skin "${name}" already exists.`);
@@ -401,7 +404,12 @@ function addSkin(directory, skins, name, options) {
     copy === undefined
       ? []
       : files(inherited.directory)
-          .filter((path) => path !== join(inherited.directory, 'skin.json'))
+          .filter(
+            (path) =>
+              !['skin.json', tokenModule].includes(
+                relative(inherited.directory, path),
+              ),
+          )
           .map((path) => {
             const destination = relative(inherited.directory, path);
             const contents = readFileSync(path);
@@ -418,12 +426,22 @@ function addSkin(directory, skins, name, options) {
       const scratch = mkdtempSync(join(directory, '.emulsify-skin-'));
       try {
         writeFileSync(join(scratch, 'skin.json'), json(data));
+        mkdirSync(join(scratch, 'tokens'));
         for (const [name, contents] of copies) {
           const destination = resolveInside(scratch, name);
           mkdirSync(dirname(destination), { recursive: true });
           writeFileSync(destination, contents);
         }
         renameSync(scratch, target);
+        try {
+          execFileSync(process.execPath, [buildTokens], {
+            cwd: root,
+            stdio: 'inherit',
+          });
+        } catch (error) {
+          rmSync(target, { recursive: true, force: true });
+          throw error;
+        }
       } finally {
         rmSync(scratch, { recursive: true, force: true });
       }
@@ -438,6 +456,7 @@ function changeModules(command, names, options, structure, skins, active) {
   const [skin, ...parents] = skinChain(skins, selected);
   return namedSlots(structure, names, options.base).flatMap(
     ({ name, title }) => {
+      if (name === tokenSlot) return [];
       const own = findModule(skin.directory, name);
       if (command === 'clear') {
         const path = own ?? canonicalModule(skin.directory, name);
@@ -631,7 +650,16 @@ function run() {
       return;
     }
     case 'new':
-      showChanges(addSkin(directory, skins, names[0], options), dryRun);
+      showChanges(
+        addSkin(
+          directory,
+          skins,
+          names[0],
+          options,
+          join(sourceRoot, 'tokens', 'build-tokens.mjs'),
+        ),
+        dryRun,
+      );
       return;
     case 'use': {
       const [name] = names;

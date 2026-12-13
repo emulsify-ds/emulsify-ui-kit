@@ -19,7 +19,7 @@
     overflow-wrap: anywhere;
 
     &[aria-current='page'] {
-      border: var(--bw-sm) solid currentcolor;
+      border: var(--bw-sm, 1px) solid currentcolor;
     }
   }
 

@@ -6,7 +6,7 @@
     min-inline-size: 0;
     margin: 0 0 space(24);
     padding: space(16);
-    border: var(--bw-sm) solid currentColor;
+    border: var(--bw-sm, 1px) solid currentColor;
 
     > legend {
       max-inline-size: 100%;

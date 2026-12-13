@@ -46,7 +46,7 @@
       optgroup:not(:first-child) {
         margin-block-start: space(4);
         padding-block-start: space(4);
-        border-block-start: var(--bw-sm) solid currentColor;
+        border-block-start: var(--bw-sm, 1px) solid currentColor;
       }
 
       option {

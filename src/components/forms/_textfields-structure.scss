@@ -61,7 +61,7 @@
     margin-block: space(8);
     padding-block: space(4);
     padding-inline-start: space(8);
-    border-inline-start: var(--bw-md) solid currentColor;
+    border-inline-start: var(--bw-md, 2px) solid currentColor;
     overflow-wrap: anywhere;
 
     > .icon {
@@ -72,13 +72,13 @@
   :where(.form-item--warning-message) {
     margin-block: space(8);
     padding: space(8) space(12);
-    border-inline-start: var(--bw-md) solid currentColor;
+    border-inline-start: var(--bw-md, 2px) solid currentColor;
     overflow-wrap: anywhere;
   }
 
   :where(.forms__required) {
     padding-inline: space(4);
-    border: var(--bw-sm) solid currentColor;
+    border: var(--bw-sm, 1px) solid currentColor;
   }
 
   :where(label.form-required, legend.form-required):has(

@@ -17,7 +17,14 @@
         {% include '../../util/_copy-usage.twig' with { label: row.name, usage: row.usage } only %}
         <strong>{{ row.tier|capitalize }}</strong>
         <p>{{ row.description|e }}</p>
-        {% if row.values %}
+        {% if row.skinValues %}
+          <dl>
+            {% for skin in row.skinValues %}
+              <dt>{{ skin.label|e }}</dt>
+              <dd><code>{{ skin.value|e }}</code></dd>
+            {% endfor %}
+          </dl>
+        {% elseif row.values %}
           <dl>
             {% for theme in row.values %}
               <dt>{{ theme.label|e }}</dt>

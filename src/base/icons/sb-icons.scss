@@ -31,7 +31,7 @@
   th,
   td {
     padding: space(8);
-    border-block-end: var(--bw-sm) solid var(--clr-border);
+    border-block-end: var(--bw-sm, 1px) solid var(--clr-border);
   }
 
   .sb-copy-trigger {
@@ -42,8 +42,8 @@
     max-inline-size: 100%;
     min-block-size: target-size(24);
     padding: space(4) space(8);
-    border: var(--bw-sm) solid currentcolor;
-    border-radius: var(--r-sm);
+    border: var(--bw-sm, 1px) solid currentcolor;
+    border-radius: var(--r-sm, 0.25rem);
     color: var(--clr-link);
     text-align: start;
     background-color: transparent;

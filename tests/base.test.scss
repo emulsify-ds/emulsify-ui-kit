@@ -212,7 +212,7 @@
   @include test.it('uses the font size property with a token fallback') {
     @include test.assert-equal(
       base.font-size('body'),
-      var(--fs-body, 1.125rem)
+      var(--fs-body, 1rem)
     );
   }
 
@@ -230,10 +230,10 @@
       }
 
       @include test.expect {
-        font-family: var(--ff-heading, Inter, system-ui, sans-serif);
+        font-family: var(--ff-heading, system-ui, sans-serif);
         font-weight: var(--fw-primary-bold, 700);
-        line-height: var(--lh-none, 1);
-        font-size: var(--fs-h1, 3rem);
+        line-height: var(--lh-none, 1.5);
+        font-size: var(--fs-h1, 2rem);
         letter-spacing: var(--ls-0, 0);
       }
     }

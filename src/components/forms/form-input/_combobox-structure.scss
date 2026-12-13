@@ -31,7 +31,7 @@
       &:has(> input[aria-invalid='true']),
       .form-item--error & {
         @media (forced-colors: active) {
-          outline: var(--bw-md) solid CanvasText;
+          outline: var(--bw-md, 2px) solid CanvasText;
         }
       }
 
@@ -63,7 +63,7 @@
         inline-size: space(8);
         block-size: space(8);
         border: solid currentcolor;
-        border-width: 0 var(--bw-md) var(--bw-md) 0;
+        border-width: 0 var(--bw-md, 2px) var(--bw-md, 2px) 0;
       }
     }
 
@@ -110,7 +110,7 @@
     align-items: center;
     max-inline-size: 100%;
     padding: space(2) space(4);
-    border: var(--bw-sm) solid currentcolor;
+    border: var(--bw-sm, 1px) solid currentcolor;
     overflow-wrap: anywhere;
 
     &[data-form-input-removing] {
@@ -171,7 +171,7 @@
 
     min-block-size: space(32);
     padding: space(4) space(8);
-    border: var(--bw-sm) solid currentcolor;
+    border: var(--bw-sm, 1px) solid currentcolor;
     font: inherit;
 
     &:disabled {
@@ -198,7 +198,7 @@
     );
     margin: 0;
     padding: space(4);
-    border: var(--bw-sm) solid currentcolor;
+    border: var(--bw-sm, 1px) solid currentcolor;
     color: CanvasText;
     list-style: none;
     color-scheme: var(--clr-scheme);
@@ -225,7 +225,7 @@
     box-sizing: border-box;
     min-block-size: space(40);
     padding: space(8);
-    border-inline-start: var(--bw-md) solid transparent;
+    border-inline-start: var(--bw-md, 2px) solid transparent;
     overflow-wrap: anywhere;
 
     &:not([aria-disabled='true']):is(:hover, [aria-selected='true']) {
@@ -279,7 +279,7 @@
 
   .form-input__combobox-validation {
     padding-inline-start: space(8);
-    border-inline-start: var(--bw-md) solid currentcolor;
+    border-inline-start: var(--bw-md, 2px) solid currentcolor;
     overflow-wrap: anywhere;
   }
 }
