@@ -1,10 +1,13 @@
 // Air skin for Video.
 
 @use '../../../../base' as *;
+@use '../../lib/glass';
 
 @include skin {
   .video__player,
   .video__placeholder {
+    @include glass.glass-context;
+
     background-color: var(--video-backdrop, black);
   }
 
