@@ -93,6 +93,8 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 
 Use `npm run test:layout -- --report <file>` to save per-story measurements and the elements that moved. The layout job attaches the same report to its workflow run.
 
+When changing Air navigation or page chrome, check opened menus and sheets with the keyboard and measure any contrast reviews against the browser-painted surface. Verify that sticky glass leaves the scroll controls, anchor positions, and destination focus visible.
+
 ## Browser support
 
 Target Baseline Widely available. Use newer features as progressive enhancements that preserve today's behavior where support is missing, without polyfills. [Baseline](https://web.dev/baseline) · [Platform features and fallbacks](docs/design-decisions.md#enhance-with-platform-features)
