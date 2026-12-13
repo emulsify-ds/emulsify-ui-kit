@@ -164,7 +164,7 @@ This will make your own copy of the repo and push the code to Netlify, where you
 
 First, get your own copy of the [Emulsify UI kit](https://www.figma.com/community/file/1141071510618977331) from the Figma community.
 
-The kit's Design Tokens Community Group (DTCG) files are the source of truth. Color lives in `src/themes/` and the shared foundation and design tokens live in `src/tokens/`. After 2.0, Figma and Tokens Studio will be updated from those files.
+The kit's Design Tokens Community Group (DTCG) files are the source of truth. Color lives in `src/themes/`. Foundation tokens and the skin token contract live in `src/tokens/`. Each skin supplies its own values under `src/skins/<skin>/tokens/`. After 2.0, Figma and Tokens Studio will be updated from those files.
 
 ### Rebuild tokens in an installed theme
 
@@ -187,22 +187,27 @@ Add these scripts to the theme's `package.json`.
 }
 ```
 
-Add `src/tokens/brand.tokens.json` for project overrides. Run `npm run tokens:build` to regenerate the Base token files and theme metadata, then run `npm run tokens:check` before rebuilding your stylesheets. [Token tiers and overlay format](docs/styling.md#token-tiers)
+Add `src/tokens/brand.tokens.json` for project color and foundation overrides. Put skin token changes in your skin's `tokens/` directory. Run `npm run tokens:build` to regenerate the Base token files, skin token modules, and theme metadata, then run `npm run tokens:check` before rebuilding your stylesheets. [Token tiers and overlay format](docs/styling.md#token-tiers)
 
 ### Preview a brand in Storybook
 
-Base installs **Guides → Theme Builder**. The kit requires Emulsify Core 5.0 or later. Add the kit's Brand and Skin controls in `config/emulsify-core/storybook/preview.js`. Import an exported CSS theme as text to offer it as a named brand.
+Base installs **Guides → Theme Builder** and **Guides → Skin Settings**. The kit requires Emulsify Core 5.0 or later. Add the Brand, Skin, and Settings controls in `config/emulsify-core/storybook/preview.js`. Import exported CSS as text to make it available in the relevant toolbar.
 
 ```js
 import Studio from '../../../src/tokens/studio.css?raw';
+import StudioSettings from '../../../src/tokens/studio-settings.css?raw';
 import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
 import * as skins from 'virtual:emulsify-skins';
 
 export const { globalTypes, initialGlobals, decorators } =
-  createStorybookTheming({ brands: { Studio }, skins });
+  createStorybookTheming({
+    brands: { Studio },
+    skins,
+    settings: { Studio: StudioSettings },
+  });
 ```
 
-Merge these annotations with any globals and decorators you already export. Call `createStorybookTheming({ skins })` for the kit's default Brand choices. In Theme Builder, use **Apply to Storybook** to try a draft in the current tab and **Clear Preview** to restore the selected Brand. **Brand → Custom** continues to use the saved draft. [Edit and export a theme](docs/styling.md#theme-builder)
+Merge these annotations with any globals and decorators you already export. In Theme Builder, use **Apply to Storybook** to try a draft in the current tab and **Clear Preview** to restore the selected Brand. **Brand → Custom** continues to use the saved color draft. In Skin Settings, choose **Settings → Custom** to try your current draft alongside the selected brand and skin, or **Settings → None** to clear its overrides. [Theme Builder](docs/styling.md#theme-builder) · [Skin Settings](docs/styling.md#skin-settings)
 
 ### Start with structure only
 
@@ -241,7 +246,7 @@ Source Serif 4 is the default secondary font. To use a font licensed for your si
 }
 ```
 
-To change the generated default, set `font-family.secondary` in `src/tokens/brand.tokens.json` and run `npm run tokens:build`. Keep your licensed font files and `@font-face` rules in your theme.
+To change the generated default, set `font-family.secondary` in your skin's `tokens/` directory and run `npm run tokens:build`. Keep your licensed font files and `@font-face` rules in your theme. [Skin token overrides](docs/styling.md#skin-tokens)
 
 ## Creating a component
 

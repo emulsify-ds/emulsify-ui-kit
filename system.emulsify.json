@@ -46,7 +46,7 @@
           "name": "base",
           "path": "./src/base",
           "destinationPath": "./src/base",
-          "description": "Shared Sass functions, mixins, base styles, and the Storybook Theme Builder."
+          "description": "Shared Sass functions, mixins, base styles, and the Storybook Theme Builder and Skin Settings guides."
         },
         {
           "name": "layout",
@@ -58,7 +58,7 @@
           "name": "tokens",
           "path": "./src/tokens",
           "destinationPath": "./src/tokens",
-          "description": "DTCG token sources and the Base token build and contrast scripts."
+          "description": "DTCG foundation sources, the skin token contract, and the token build and checks."
         },
         {
           "name": "themes",
@@ -70,7 +70,7 @@
           "name": "skins",
           "path": "./src/skins",
           "destinationPath": "./src/skins",
-          "description": "The Classic skin package and the default skin setting."
+          "description": "The Classic skin package with its DTCG token values and the default skin setting."
         },
         {
           "name": "util",
