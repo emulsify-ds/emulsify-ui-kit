@@ -101,4 +101,22 @@
       }
     }
   }
+
+  .form-input__control--password-reveal > input {
+    padding-inline: space(12) 48px;
+  }
+
+  .form-input__password-toggle:not([hidden]):enabled {
+    border-radius: var(--r-sm);
+    color: var(--clr-link);
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--clr-link) 12%, transparent);
+      background-clip: content-box;
+    }
+
+    @media (forced-colors: active) {
+      color: ButtonText;
+    }
+  }
 }

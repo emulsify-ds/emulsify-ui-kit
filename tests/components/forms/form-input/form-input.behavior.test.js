@@ -11,6 +11,12 @@ await import('../../../../src/components/forms/form-input/form-input.js');
 const behavior = Drupal.behaviors.emulsifyFormInput;
 
 const fixtures = {
+  password: `<div class="js-form-input__password-field">
+    <label for="password">New password</label>
+    <input type="password" id="password" name="password" class="js-form-input__password-source">
+    <button type="button" hidden class="js-form-input__password-toggle"
+      aria-label="Show password" data-form-input-hide-password-label="Hide password"></button>
+    </div>`,
   tags: `<label for="tags">Topics</label>
     <input class="js-form-input__combobox" id="tags" name="tags" value="HTML" list="topics"
       data-form-input-remove-label="Delete @value">
@@ -80,6 +86,61 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
+test('toggles password visibility while keeping focus, name and value', () => {
+  const { form } = mount(fixtures.password);
+  const input = form.querySelector('input');
+  const button = form.querySelector('button');
+  input.value = 'sample password';
+  expect(button.hidden).toBe(false);
+  button.focus();
+  button.click();
+  expect(input.type).toBe('text');
+  expect(button.getAttribute('aria-label')).toBe('Hide password');
+  expect(button.hasAttribute('data-form-input-password-visible')).toBe(true);
+  expect([...new FormData(form)]).toEqual([['password', 'sample password']]);
+  expect(document.activeElement).toBe(button);
+
+  input.disabled = true;
+  button.click();
+  expect(input.type).toBe('text');
+  input.disabled = false;
+  button.click();
+  expect(input.type).toBe('password');
+  expect(button.getAttribute('aria-label')).toBe('Show password');
+  button.click();
+  form.reset();
+  expect(input.type).toBe('password');
+  expect(input.value).toBe('');
+
+  behavior.attach(form);
+  button.click();
+  expect(input.type).toBe('text');
+  behavior.detach(form, {}, 'unload');
+  expect(button.hidden).toBe(true);
+  expect(input.type).toBe('password');
+  button.click();
+  expect(input.type).toBe('password');
+});
+
+test('keeps password visibility available only while the field is enabled', async () => {
+  const { form } = mount(
+    fixtures.password.replace('type="password"', 'type="password" disabled'),
+  );
+  const input = form.querySelector('input');
+  const button = form.querySelector('button');
+  expect(button.disabled).toBe(true);
+
+  input.disabled = false;
+  await Promise.resolve();
+  expect(button.disabled).toBe(false);
+
+  input.disabled = true;
+  await Promise.resolve();
+  expect(button.disabled).toBe(true);
+  button.click();
+  expect(input.type).toBe('password');
+});
+
 test('keeps a CSV input named, uses the label, and commits both suggestions and free entry', () => {
   const { form, editor, list, source, status } = mount(fixtures.tags);
   const label = form.querySelector('label');
@@ -145,6 +206,10 @@ test('preserves native select state and emits native events for a detailed optio
   expect(source.options[2].parentElement.label).toBe('North');
   expect(submitted).toEqual([source]);
   expect(editor.getAttribute('aria-describedby')).toBe('help');
+  editor.click();
+  expect(
+    list.querySelector('[data-form-input-option-current]').textContent,
+  ).toContain('Seattle');
 });
 
 test('moves tags in submission order and multiple select chips in presentation order', () => {

@@ -169,4 +169,65 @@
       }
     }
   }
+
+  .form-input__control--password-reveal {
+    &:is(.form-input__control--contained, .form-input__control--floating) {
+      --form-input-label-inset: #{space(12)};
+
+      > .form-item__label {
+        padding-inline-end: 48px;
+      }
+    }
+
+    > input {
+      min-block-size: 44px;
+      padding-inline: space(12) 48px;
+    }
+
+    > .icon {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline: auto space(12);
+      translate: 0 -50%;
+      margin-inline-start: 0;
+    }
+
+    &:has(> .form-input__password-toggle:not([hidden])) > .icon {
+      visibility: hidden;
+    }
+  }
+
+  .form-input__password-toggle:not([hidden]) {
+    @include focus;
+
+    cursor: pointer;
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 2px;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 2px;
+    border: 0;
+    color: CanvasText;
+    background-color: transparent;
+    outline-offset: -2px;
+
+    &:disabled {
+      cursor: not-allowed;
+      color: GrayText;
+    }
+
+    > .icon {
+      --icon-size: 20px;
+    }
+
+    &:not([data-form-input-password-visible]) > .icon:last-child,
+    &[data-form-input-password-visible] > .icon:first-child {
+      display: none;
+    }
+  }
 }

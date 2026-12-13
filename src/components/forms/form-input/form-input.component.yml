@@ -125,6 +125,21 @@ props:
       title: Searchable select
       description: Whether JavaScript adds search to a select without changing its submitted values.
       default: false
+    form_input__show_password_toggle:
+      type: [boolean, 'null']
+      title: Password reveal
+      description: Whether to offer a button that reveals and conceals a password.
+      default: false
+    form_input__show_password_label:
+      type: [string, 'null']
+      title: Show password label
+      description: Accessible name of the password button when the password is concealed.
+      default: Show password
+    form_input__hide_password_label:
+      type: [string, 'null']
+      title: Hide password label
+      description: Accessible name of the password button when the password is visible.
+      default: Hide password
     form_input__options:
       type: [array, 'null']
       title: Options

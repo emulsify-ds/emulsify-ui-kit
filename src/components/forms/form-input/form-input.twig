@@ -19,6 +19,9 @@
  # - form_input__readonly: Whether supported inputs can be read and submitted without editing.
  # - form_input__multiple: Whether a select or file field accepts multiple values.
  # - form_input__searchable: Whether JavaScript adds search to a select without changing its submitted values.
+ # - form_input__show_password_toggle: Whether to offer a button that reveals and conceals a password.
+ # - form_input__show_password_label: Accessible name of the password button when the password is concealed.
+ # - form_input__hide_password_label: Accessible name of the password button when the password is visible.
  # - form_input__options: Choices for selects, checkboxes, and radios, or suggestions for tags.
  # - form_input__suggestions_label: Name of the suggestions list. Use @label for the field label.
  # - form_input__remove_label: Name of a remove button. Use @value for the value label.
@@ -62,6 +65,7 @@
 {% set searchable = type == 'select' and form_input__searchable %}
 {% set combobox = tags or searchable %}
 {% set picker = type in ['date', 'time', 'datetime-local'] %}
+{% set reveal_password = type == 'password' and form_input__show_password_toggle is same as(true) %}
 {% set native_type = tags ? 'text' : (type == 'switch' ? 'checkbox' : type) %}
 {% set tiles = group and form_input__style == 'tiles' %}
 {% set show_label = form_input__show_label is not same as(false) %}
@@ -132,6 +136,9 @@
       'aria-invalid': form_input__error ? 'true' : null,
       'aria-describedby': described_by,
     } %}
+    {% if reveal_password %}
+      {% set control_attributes = control_attributes|merge({class: ['js-form-input__password-source']}) %}
+    {% endif %}
     {% if combobox %}
       {% set control_attributes = control_attributes|merge({
         class: ['js-form-input__combobox'],
@@ -228,8 +235,10 @@
     {% set icon = icons[type]|default(null) %}
     {% if icon or integrated_label %}
       {% set framed_control -%}
+        {% set control_modifiers = (integrated_label ? [label_style] : [])|merge(reveal_password ? ['password-reveal'] : []) %}
+        {% set control_classes = picker ? ['js-form-input__picker-field'] : (reveal_password ? ['js-form-input__password-field'] : []) %}
         {% set form_input__control_attributes = {
-          class: bem('control', integrated_label ? [label_style] : [], form_input__base_class, picker ? ['js-form-input__picker-field'] : []),
+          class: bem('control', control_modifiers, form_input__base_class, control_classes),
           dir: type == 'tel' ? 'ltr' : null,
         } %}
         <div {{ add_attributes(form_input__control_attributes) }}>
@@ -240,6 +249,14 @@
               icon__name: icon,
               icon__decorative: true,
             }, with_context: false) }}
+          {% endif %}
+          {% if reveal_password %}
+            {%- include '@components/forms/form-input/_password-reveal.twig' with {
+              field_id: field_id,
+              disabled: form_input__disabled,
+              show_label: form_input__show_password_label|default('Show password'),
+              hide_label: form_input__hide_password_label|default('Hide password'),
+            } only -%}
           {% endif %}
           {% if picker %}
             {{ include('@components/forms/form-input/_date-picker.twig', {

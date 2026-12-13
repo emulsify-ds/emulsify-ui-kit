@@ -108,6 +108,38 @@ test('adds decorative icons to semantic text, date, and time fields', () => {
   }
 });
 
+test('offers a labelled password button only when the password field opts in', () => {
+  const props = {
+    form_input__type: 'password',
+    form_input__name: 'new-password',
+    form_input__show_password_label: 'Show the new password',
+    form_input__hide_password_label: 'Hide the new password',
+  };
+  const field = render({ ...props, form_input__show_password_toggle: true });
+  const button = field.querySelector('button');
+  expect(button.type).toBe('button');
+  expect(button.hidden).toBe(true);
+  expect(button.getAttribute('aria-controls')).toBe('new-password');
+  expect(button.getAttribute('aria-label')).toBe('Show the new password');
+  expect(button.dataset.formInputHidePasswordLabel).toBe(
+    'Hide the new password',
+  );
+  const icons = button.querySelectorAll(
+    'svg.icon[aria-hidden="true"][focusable="false"] > path',
+  );
+  expect(icons).toHaveLength(2);
+  expect(icons[0].getAttribute('d')).not.toBe(icons[1].getAttribute('d'));
+  expect(field.querySelector('input').type).toBe('password');
+  expect(render(props).querySelector('button')).toBeNull();
+  expect(
+    render({
+      ...props,
+      form_input__type: 'text',
+      form_input__show_password_toggle: true,
+    }).querySelector('button'),
+  ).toBeNull();
+});
+
 test('places a floating label before its input and keeps the placeholder, icon, and error association', () => {
   const field = render({
     form_input__type: 'tel',

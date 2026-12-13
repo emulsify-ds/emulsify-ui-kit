@@ -22,6 +22,8 @@ Forms adds `js-forms__range` and `js-forms__file` through its input partial. `em
 
 Form Input can enhance native Date, Time, and Date and Time controls with a themed picker. Keep the native named input available for direct entry, constraint validation, and submission. The picker trigger appears only after the behavior attaches.
 
+Use `form_input__show_password_toggle: true` to offer a visibility button on a password field. The same behavior shows the button after attachment. It toggles the type of the original named field and conceals the value on form reset or behavior unload.
+
 Use [Error Summary](../src/components/forms/error-summary/error-summary.docs.js) after a failed form submission. Supply plain messages with control or group IDs, and keep the related inline errors with their fields. The component takes focus and its links move focus to the invalid control. The integration owns server validation and prefixes the document title with `Error: ` when it returns errors.
 
 Code uses its local behavior for clipboard feedback and the optional height toggle. Pass `code__label` to name the preformatted region, and use `code__attributes` for attributes on the outer wrapper. Load the behavior on HTTPS or localhost to enable clipboard writes.

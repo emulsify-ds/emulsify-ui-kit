@@ -3,8 +3,8 @@
  * listbox. The combobox manages keyboard focus, selection and tag reordering;
  * the native field retains its form value and validation. The
  * same behavior attaches dialogs to .js-form-input__picker-field, keeping the
- * native date or time input editable. The emulsify-form-input once() key
- * scopes enhancement and unload cleanup for both controls.
+ * native date or time input editable, and adds opt-in password visibility.
+ * The emulsify-form-input once() key scopes enhancement and unload cleanup.
  */
 
 /*! @license @github/combobox-nav
@@ -34,7 +34,8 @@
 import Combobox from '@github/combobox-nav';
 import { enhanceDatePicker } from '../../../util/formInputDatePicker.js';
 
-const selector = '.js-form-input__combobox, .js-form-input__picker-field';
+const selector =
+  '.js-form-input__combobox, .js-form-input__picker-field, .js-form-input__password-field';
 const onceKey = 'emulsify-form-input';
 const cleanupByControl = new WeakMap();
 
@@ -56,9 +57,12 @@ Drupal.behaviors.emulsifyFormInput = {
    */
   attach(context) {
     for (const control of once(onceKey, controlsIn(context))) {
-      const cleanup = control.matches('.js-form-input__picker-field')
-        ? enhanceDatePicker(control)
-        : enhanceCombobox(control);
+      let enhance = enhanceCombobox;
+      if (control.matches('.js-form-input__picker-field'))
+        enhance = enhanceDatePicker;
+      else if (control.matches('.js-form-input__password-field'))
+        enhance = enhancePasswordReveal;
+      const cleanup = enhance(control);
       if (cleanup) cleanupByControl.set(control, cleanup);
     }
   },
@@ -77,6 +81,69 @@ Drupal.behaviors.emulsifyFormInput = {
     }
   },
 };
+
+/**
+ * Lets a visitor inspect the original field without altering its submitted value.
+ * @param {Element} frame - Password field and its visibility button.
+ * @returns {Function|undefined} Cleanup when the frame contains the native controls.
+ */
+function enhancePasswordReveal(frame) {
+  const input = frame.querySelector('.js-form-input__password-source');
+  const button = frame.querySelector('.js-form-input__password-toggle');
+  if (!input || !button) return undefined;
+
+  const controller = new AbortController();
+  const { signal } = controller;
+  const showLabel = button.getAttribute('aria-label');
+  const hideLabel = button.dataset.formInputHidePasswordLabel;
+
+  /**
+   * Synchronizes the type, accessible name, and visible icon.
+   * @param {boolean} visible - Whether to reveal the password.
+   */
+  function setVisible(visible) {
+    input.type = visible ? 'text' : 'password';
+    button.setAttribute('aria-label', visible ? hideLabel : showLabel);
+    button.toggleAttribute('data-form-input-password-visible', visible);
+  }
+
+  /** Synchronizes availability when an integration changes the native field. */
+  function syncAvailability() {
+    button.disabled = input.disabled;
+  }
+
+  const observer = new MutationObserver(syncAvailability);
+  observer.observe(input, { attributeFilter: ['disabled'] });
+  syncAvailability();
+
+  button.addEventListener(
+    'click',
+    /** Toggles visibility through the native button. */
+    () => {
+      if (!isDisabled(input)) setVisible(input.type === 'password');
+    },
+    { signal },
+  );
+  input.form?.addEventListener(
+    'reset',
+    /** Conceals the password on reset. */
+    () => {
+      setVisible(false);
+    },
+    { signal },
+  );
+  button.hidden = false;
+
+  /** Restores the native password field before unload. */
+  function cleanup() {
+    observer.disconnect();
+    controller.abort();
+    setVisible(false);
+    button.hidden = true;
+  }
+
+  return cleanup;
+}
 
 const labels = {
   suggestions: 'Suggestions for @label',
@@ -684,6 +751,10 @@ function enhanceCombobox(source) {
       const item = create('li', 'option');
       item.id = `${list.id}-${index}`;
       item.dataset.formInputOption = key;
+      item.toggleAttribute(
+        'data-form-input-option-current',
+        !multiple && selected.includes(key),
+      );
       item.setAttribute('role', 'option');
       if (isDisabled(option)) item.setAttribute('aria-disabled', 'true');
       if (
