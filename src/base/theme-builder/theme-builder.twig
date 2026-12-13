@@ -89,40 +89,7 @@
           </div>
         </details>
       </details>
-      {% set theme_builder__group_attributes = { class: bem('group', [], theme_builder__base_class) } %}
-      <details {{ add_attributes(theme_builder__group_attributes) }}>
-        <summary>Type</summary>
-        {% set theme_builder__fields_attributes = { class: bem('fields', [], theme_builder__base_class) } %}
-        <div {{ add_attributes(theme_builder__fields_attributes) }}>
-          {% for field in type %}{{ fields.token_field(field, field.value) }}{% endfor %}
-        </div>
-        {{ include('@base/theme-builder/_local-fonts.twig', {}, with_context: false) }}
-      </details>
-      {% set theme_builder__group_attributes = { class: bem('group', [], theme_builder__base_class) } %}
-      <details {{ add_attributes(theme_builder__group_attributes) }}>
-        <summary>Shape and Space</summary>
-        {% set theme_builder__help_attributes = { class: bem('help', [], theme_builder__base_class) } %}
-        <p {{ add_attributes(theme_builder__help_attributes) }} id="theme-builder-space-help">Use CSS lengths such as 1rem or 24px. Section rhythm also accepts a spacing reference such as var(--space-32).</p>
-        {% set theme_builder__fields_attributes = { class: bem('fields', [], theme_builder__base_class) } %}
-        <div {{ add_attributes(theme_builder__fields_attributes) }}>
-          {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}
-          <label {{ add_attributes(theme_builder__field_attributes) }} for="theme-builder-spacing-scale">
-            <span>Spacing Factor</span>
-            <input id="theme-builder-spacing-scale" type="number" min="0.25" max="4" step="any" value="1" aria-describedby="theme-builder-space-help theme-builder-input-status">
-          </label>
-          {% for field in shape %}{{ fields.token_field(field, field.value) }}{% endfor %}
-        </div>
-      </details>
-      {% set theme_builder__group_attributes = { class: bem('group', [], theme_builder__base_class) } %}
-      <details {{ add_attributes(theme_builder__group_attributes) }}>
-        <summary>Motion</summary>
-        {% set theme_builder__fields_attributes = { class: bem('fields', [], theme_builder__base_class) } %}
-        <div {{ add_attributes(theme_builder__fields_attributes) }}>
-          {% for field in motion %}{{ fields.token_field(field, field.value) }}{% endfor %}
-        </div>
-      </details>
       {% include './_section-themes.twig' with { themes: themes } only %}
-      {{ include('@base/theme-builder/_component-hooks.twig', {}, with_context: false) }}
     </form>
 
     {% set theme_builder__preview_attributes = { class: bem('preview', [], theme_builder__base_class) } %}
@@ -173,98 +140,10 @@
           {% endfor %}
         </div>
 
-        {% set theme_builder__specimen_attributes = { class: bem('specimen', [], theme_builder__base_class) } %}
-        <div {{ add_attributes(theme_builder__specimen_attributes) }} data-theme-builder-specimen data-preview-width="content"
-          data-component-theme="{{ default_scope }}">
-          {% set theme_builder__specimen_inner_attributes = { class: bem('specimen-inner', [], theme_builder__base_class) } %}
-          <div {{ add_attributes(theme_builder__specimen_inner_attributes) }} id="theme-builder-specimen">
-            {{ include('emulsify-ui-kit:breadcrumbs', {
-              breadcrumbs__items: [{text:'Collections', url:'#theme-builder-specimen'}, {text:'Modern Craft'}],
-              breadcrumbs__label: 'Collection breadcrumb',
-            }, {with_context: false, ignore_missing: true}) }}
-            {% set heading = include('emulsify-ui-kit:heading', {
-              heading__content: 'Modern Craft', heading__level: 3, heading__modifiers: ['h1'],
-            }, {with_context: false, ignore_missing: true}) %}
-            {% if heading is empty %}<h3>Modern Craft</h3>{% else %}{{ heading }}{% endif %}
-            {{ include('emulsify-ui-kit:heading', {
-              heading__content: 'Objects for Everyday Life', heading__level: 4, heading__modifiers: ['h2'],
-            }, {with_context: false, ignore_missing: true}) }}
-            {% set heading_scale %}
-              {% for style in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] %}
-                {{ include('emulsify-ui-kit:heading', {
-                  heading__content: style|upper ~ ' Style', heading__level: 4, heading__modifiers: [style],
-                }, {with_context: false, ignore_missing: true}) }}
-              {% endfor %}
-            {% endset %}
-            {% if heading_scale|trim %}
-              <details>
-                <summary>Heading Scale</summary>
-                {{ heading_scale }}
-              </details>
-            {% endif %}
-            {% set intro %}
-              <p>Explore how useful objects take shape, from the makers’ tools to the colors and materials they choose.</p>
-            {% endset %}
-            {% set text = include('emulsify-ui-kit:text', {
-              text__formatted_content: intro, text__spacing: 'none', text__width: 'full',
-            }, {with_context: false, ignore_missing: true}) %}
-            {% if text is empty %}{{ intro }}{% else %}{{ text }}{% endif %}
-            {% set theme_builder__actions_attributes = { class: bem('actions', [], theme_builder__base_class) } %}
-            <div {{ add_attributes(theme_builder__actions_attributes) }}>
-              {% for variant in ['primary', 'secondary', 'link', 'clean'] %}
-                {{ include('emulsify-ui-kit:cta', {
-                  cta__text: variant|capitalize, cta__element: 'a', cta__url: '#theme-builder-samples',
-                  cta__modifiers: [variant],
-                }, {with_context: false, ignore_missing: true}) }}
-              {% endfor %}
-            </div>
-            {{ include('emulsify-ui-kit:announcement', {
-              announcement__heading: 'New This Season', announcement__heading_level: 4,
-              announcement__content: 'The studio is open for tours on Saturday.',
-              announcement__id: 'theme-builder', announcement__show_background: true, announcement__spacing: 'half',
-              announcement__width: 'full',
-            }, {with_context: false, ignore_missing: true}) }}
-            <div id="theme-builder-samples">
-              {{ include('emulsify-ui-kit:teaser', {
-                teaser__heading: 'Inside the Studio', teaser__heading_level: 4, teaser__show_media: false,
-                teaser__content: 'Meet the makers working in clay, wood, and glass.', teaser__url: '#theme-builder-visit',
-                teaser__style: 'card', teaser__id: 'theme-builder',
-              }, {with_context: false, ignore_missing: true}) }}
-            </div>
-            {{ include('emulsify-ui-kit:tags', {
-              tags__items: [{title: 'Ceramics'}, {title: 'Woodwork'}, {title: 'Glass'}],
-            }, {with_context: false, ignore_missing: true}) }}
-            <section aria-label="Visit Details" id="theme-builder-visit">
-              {{ include('emulsify-ui-kit:tabs', {
-                tabs__id: 'theme-builder', tabs__heading: 'Plan a Visit', tabs__heading_level: 4,
-                tabs__spacing: 'none', tabs__width: 'full',
-                tabs__items: [{id: 'hours', label: 'Hours', content: 'Open 10 a.m. to 4 p.m.'}, {id: 'access', label: 'Access', content: 'The studio has step-free access.'}],
-              }, {with_context: false, ignore_missing: true}) }}
-              {{ include('emulsify-ui-kit:accordion', {
-                accordion__id: 'theme-builder', accordion__heading: 'Studio Tours', accordion__heading_level: 4,
-                accordion__spacing: 'none', accordion__width: 'full',
-                accordion__items: [{id: 'booking', heading: 'How Do I Book?', content: 'Reserve a time online or at the front desk.'}, {id: 'groups', heading: 'Can Groups Visit?', content: 'Ask about tours for groups of ten or more.'}],
-              }, {with_context: false, ignore_missing: true}) }}
-            </section>
-            {% set email = include('emulsify-ui-kit:form-input', {
-              form_input__id: 'theme-builder-specimen-email', form_input__name: 'preview-email',
-              form_input__type: 'email', form_input__label: 'Email Address',
-              form_input__value: 'visitor@', form_input__error: 'Enter a complete email address.',
-            }, {with_context: false, ignore_missing: true}) %}
-            {% if email is empty %}
-              {% set theme_builder__field_attributes = { class: bem('field', [], theme_builder__base_class) } %}
-              <label {{ add_attributes(theme_builder__field_attributes) }}>Email Address
-                <input type="email" value="visitor@" aria-invalid="true" aria-describedby="theme-builder-specimen-email-error">
-              </label>
-              <p id="theme-builder-specimen-email-error">Enter a complete email address.</p>
-            {% else %}{{ email }}{% endif %}
-            {{ include('emulsify-ui-kit:table', {
-              table__caption: 'Saturday Workshops',
-              table__header: ['Workshop', 'Duration'],
-              table__rows: [{cells: ['Make a Cup', '45 minutes']}, {cells: ['Carve a Spoon', '60 minutes']}],
-            }, {with_context: false, ignore_missing: true}) }}
-          </div>
-        </div>
+        {{ include('@base/theme-builder/_specimen.twig', {
+          specimen_prefix: 'theme-builder',
+          specimen_scope: default_scope,
+        }, {with_context: false}) }}
 
         <div data-theme-builder-probes data-theme-names="{{ theme_names }}" hidden>
           {% for theme in themes %}
@@ -325,7 +204,6 @@
     </div>
     <p role="status" data-theme-builder-preview-status></p>
     <p data-theme-builder-overlay-only hidden>Added, renamed, or removed section themes need the token overlay and a token rebuild.</p>
-    <p>Exports include palette colours and colour roles. Keep previewing type, shape, spacing, motion, fonts, and component hooks here until they move to Skin Settings.</p>
     {% set theme_builder__actions_attributes = { class: bem('actions', [], theme_builder__base_class) } %}
     <div {{ add_attributes(theme_builder__actions_attributes) }}>
       {% set theme_builder__copy_attributes = { class: bem('js-copy-trigger') } %}

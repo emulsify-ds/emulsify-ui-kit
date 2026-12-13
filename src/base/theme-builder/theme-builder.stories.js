@@ -3,51 +3,22 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
-import { loadStorybookIcons } from '../../util/storybookIcons.js';
 import { initThemeBuilderTransfer } from '../../util/storybook-theme-builder-transfer.js';
+import { loadThemingSpecimen } from '../../util/storybook-theming-specimen.js';
 import { themeBuilderPresets } from '../../util/storybook-theme-presets.js';
 import { themeBuilderContext } from '../../util/theme-builder.js';
 import template from './theme-builder.twig';
 
 const context = themeBuilderContext();
 const panelSelectors = {
-  hooks: '[data-theme-builder-hooks]',
   sections: '[data-theme-builder-section-themes]',
   exports: '[data-theme-builder-design-exports]',
-  fonts: '[data-theme-builder-local-fonts]',
 };
 
 export default {
   title: 'Guides/Theme Builder',
   parameters: { controls: { disable: true } },
-  // Twig refreshes its markup as inline SVG sources arrive. Load the specimen
-  // icons first so it leaves the builder's initialized controls in place.
-  loaders: [
-    async () => {
-      // Base ships independently of the specimen's optional components.
-      const behaviors = import.meta.glob([
-        '../../components/accordion/accordion.js',
-        '../../components/cta/cta.js',
-        '../../components/navigation/base/base.js',
-        '../../components/table/table.js',
-        '../../components/tabs/tabs.js',
-      ]);
-      // Standalone Storybook needs the shim before evaluating component scripts.
-      await import('../../util/behaviors.js');
-      await Promise.all([
-        ...Object.values(behaviors).map((load) => load()),
-        loadStorybookIcons([
-          'arrow-right',
-          'chevron-down',
-          'chevron-left',
-          'chevron-right',
-          'circle-exclamation',
-          'circle-info',
-          'mail',
-        ]),
-      ]);
-    },
-  ],
+  loaders: [loadThemingSpecimen],
   render: renderTwig(() => template(context)),
 };
 
@@ -60,10 +31,8 @@ export const ThemeBuilder = {
       additionalSnapshots: [
         { suffix: ' (Basil)', args: { preset: 'Basil' } },
         { suffix: ' (Plum)', args: { preset: 'Plum' } },
-        { suffix: ' (Component Hooks)', args: { panel: 'hooks' } },
         { suffix: ' (Section Themes)', args: { panel: 'sections' } },
         { suffix: ' (Design Tool Exports)', args: { panel: 'exports' } },
-        { suffix: ' (Local Font Preview)', args: { panel: 'fonts' } },
       ],
     },
   },

@@ -23,26 +23,6 @@ const appliedSettings = new WeakMap();
 export const customThemeChange = 'emulsify:custom-theme-change';
 
 /**
- * Keeps the settings that belong in a portable colour export.
- * @param {object} settings - Normalized builder draft.
- * @returns {object} Palette and section theme settings.
- */
-function portableSettings(settings) {
-  const { name, seeds, exactSeed, overrides, sectionThemes } = settings;
-  const colors = {};
-  for (const [token, value] of Object.entries(overrides)) {
-    if (token.startsWith('--pal-')) colors[token] = value;
-  }
-  return {
-    name,
-    seeds,
-    exactSeed,
-    overrides: colors,
-    ...(sectionThemes && { sectionThemes }),
-  };
-}
-
-/**
  * Writes the builder's CSS delta in the portable theme file format.
  * @param {object} settings - Builder control values.
  * @param {object} tokens - Generated Base tokens.
@@ -59,43 +39,21 @@ export function exportBuilderCss(
 ) {
   const canonical = normalizeThemeSettings(settings, tokens);
   const themes = sectionThemeCss(canonical, tokens);
-  if (preview) {
-    for (const [name, scopes] of Object.entries(
-      canonical.hooks?.themes ?? {},
-    )) {
-      if (!Object.hasOwn(tokens.themes, name)) continue;
-      if (!Object.hasOwn(themes, name)) themes[name] = {};
-      for (const [variation, values] of Object.entries(scopes)) {
-        themes[name][variation] = { ...themes[name][variation], ...values };
-      }
-    }
-    return writeThemeRules({
-      root: {
-        ...buildThemeDeclarations(canonical, tokens),
-        ...canonical.hooks?.root,
-      },
-      themes,
-    });
-  }
+  const root = buildThemeDeclarations(canonical, tokens);
+  if (preview) return writeThemeRules({ root, themes });
   if (hasSectionThemeTopologyChange(canonical, tokens)) {
     throw new Error(
       'Export the token overlay to apply added, renamed, or removed section themes.',
     );
   }
-  const portable = portableSettings(canonical);
   const css = writeThemeFile(
-    {
-      name: portable.name,
-      version,
-      root: buildThemeDeclarations(portable, tokens),
-      themes,
-    },
+    { name: canonical.name, version, root, themes },
     tokens,
   );
   // The comment can contain a literal slash in a string without closing early.
   const metadata = JSON.stringify({
     version: builderVersion,
-    ...portable,
+    ...canonical,
   }).replaceAll('*/', '*\\u002f');
   const end = css.indexOf('\n');
   return `${css.slice(0, end)}\n/* emulsify-theme-builder: ${metadata} */${css.slice(end)}`;
@@ -108,8 +66,8 @@ export function exportBuilderCss(
  * @returns {string} Project overlay with serialized builder settings.
  */
 export function exportBuilderOverlay(settings, tokens) {
-  const portable = portableSettings(normalizeThemeSettings(settings, tokens));
-  const declarations = buildThemeDeclarations(portable, tokens);
+  const canonical = normalizeThemeSettings(settings, tokens);
+  const declarations = buildThemeDeclarations(canonical, tokens);
   const overlay = {};
   for (const [name, value] of Object.entries(declarations).sort()) {
     const [key, step] = name.slice('--pal-'.length).split(/-(?=\d+$)/u);
@@ -118,7 +76,7 @@ export function exportBuilderOverlay(settings, tokens) {
     group[step ?? key] = { $value: value, $type: 'color' };
   }
   const sectionThemes =
-    portable.sectionThemes && sectionThemeOverlay(portable, tokens);
+    canonical.sectionThemes && sectionThemeOverlay(canonical, tokens);
   if (sectionThemes && Object.keys(sectionThemes.themes).length) {
     overlay.themes = sectionThemes.themes;
   }
@@ -128,7 +86,7 @@ export function exportBuilderOverlay(settings, tokens) {
         themes: sectionThemes.themeNames,
         defaultTheme: sectionThemes.defaultTheme,
       }),
-      builder: { version: builderVersion, ...portable },
+      builder: { version: builderVersion, ...canonical },
     },
   };
   return `${JSON.stringify(overlay, null, 2)}\n`;
@@ -207,7 +165,7 @@ export function importBuilderTheme(text, tokens) {
       tokens,
     );
     if (comparable(theme) === comparable(expected)) {
-      return normalizeThemeSettings(portableSettings(settings), tokens);
+      return settings;
     }
   }
   throw new Error(
@@ -225,6 +183,23 @@ function storageKey(view) {
 }
 
 /**
+ * Restore the color portion of a draft saved before Skin Settings was added.
+ *
+ * @param {string} value - Serialized state from browser storage.
+ * @param {object} tokens - Generated Base tokens.
+ * @returns {object} Theme settings accepted by the current builder.
+ */
+function readStoredMetadata(value, tokens) {
+  const metadata = JSON.parse(value);
+  if (metadata?.spacingScale !== undefined && metadata.overrides) {
+    for (const name of Object.keys(metadata.overrides)) {
+      if (!name.startsWith('--pal-')) delete metadata.overrides[name];
+    }
+  }
+  return readMetadata(metadata, tokens);
+}
+
+/**
  * Reads the preview's current builder draft, including with storage disabled.
  * @param {Window} view - Storybook preview window.
  * @param {object} tokens - Generated Base tokens.
@@ -234,7 +209,7 @@ export function readBuilderSettings(view, tokens) {
   if (previewSettings.has(view)) return previewSettings.get(view);
   try {
     const value = view.localStorage.getItem(storageKey(view));
-    return value ? readMetadata(JSON.parse(value), tokens) : undefined;
+    return value ? readStoredMetadata(value, tokens) : undefined;
   } catch {
     return undefined;
   }
@@ -270,7 +245,7 @@ export function readThemePreview(view, tokens) {
   if (appliedSettings.has(view)) return appliedSettings.get(view);
   try {
     const value = view.sessionStorage.getItem(`${storageKey(view)}:preview`);
-    return value ? readMetadata(JSON.parse(value), tokens) : undefined;
+    return value ? readStoredMetadata(value, tokens) : undefined;
   } catch {
     return undefined;
   }

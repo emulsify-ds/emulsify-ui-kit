@@ -18,15 +18,7 @@ import { normalizeThemeSettings } from './theme-builder-state.js';
 const settings = {
   name: 'River $&',
   seeds: { brand: '#224488' },
-  spacingScale: 1.25,
-  overrides: {
-    '--content-width': '56rem',
-    '--ff-heading': 'Source Serif 4, Georgia, serif',
-    '--mo-duration': '500ms',
-    '--mo-easing': 'cubic-bezier(0.2, 0, 0.2, 1)',
-    '--r-md': '0',
-    '--space-section': 'var(--space-48)',
-  },
+  overrides: { '--pal-brand-800': '#224488' },
 };
 
 const skins = {
@@ -35,10 +27,7 @@ const skins = {
 };
 
 test('exports and restores only the builder’s colour settings', () => {
-  const expected = normalizeThemeSettings(
-    { name: settings.name, seeds: settings.seeds },
-    tokens,
-  );
+  const expected = normalizeThemeSettings(settings, tokens);
   const css = exportBuilderCss(settings, tokens, '2.0.0');
   const json = exportBuilderOverlay(settings, tokens);
   expect(css).toContain('/* Emulsify theme: River $& (UI Kit 2.0.0) */');
@@ -60,30 +49,24 @@ test('exports and restores only the builder’s colour settings', () => {
   expect(importBuilderTheme(json, tokens)).toEqual(expected);
 });
 
-test('previews root and scoped component hooks without exporting them', () => {
-  const draft = {
-    name: 'Studio',
-    hooks: {
-      root: { '--cta-background-color': 'var(--pal-brand-800)' },
-      themes: { 'sea-salt': { dark: { '--cta-background-color': '#225544' } } },
-    },
+test('restores only color from a draft saved before Skin Settings', () => {
+  const sameOrigin = { pathname: '/storybook/iframe.html' };
+  const metadata = JSON.stringify({
+    version: 1,
+    ...settings,
+    spacingScale: 1.25,
+    overrides: { ...settings.overrides, '--content-width': '56rem' },
+    hooks: { root: { '--cta-background-color': 'var(--clr-link)' } },
+  });
+  const saved = { getItem: () => metadata };
+  const view = {
+    location: sameOrigin,
+    localStorage: saved,
+    sessionStorage: saved,
   };
-  const css = exportBuilderCss(draft, tokens, '2.0.0');
-  const overlay = exportBuilderOverlay(draft, tokens);
-  const preview = exportBuilderCss(draft, tokens, '2.0.0', { preview: true });
-  expect(preview).toContain('--cta-background-color: var(--pal-brand-800);');
-  expect(preview).toContain(
-    '[data-component-theme~="sea-salt"][data-component-theme~="dark"] {\n  --cta-background-color: #225544;',
-  );
-  for (const output of [css, overlay]) {
-    expect(output).not.toContain('--cta-background-color');
-    expect(importBuilderTheme(output, tokens).hooks).toBeUndefined();
-  }
-  draft.hooks.root['--cta-background-color'] =
-    'url(https://example.invalid/demo)';
-  expect(() => exportBuilderCss(draft, tokens, '2.0.0')).toThrow(
-    'without asset URLs',
-  );
+  const expected = normalizeThemeSettings(settings, tokens);
+  expect(readBuilderSettings(view, tokens)).toEqual(expected);
+  expect(readThemePreview(view, tokens)).toEqual(expected);
 });
 
 test('exports role edits in CSS and reserves theme roster changes for the overlay', () => {
@@ -125,7 +108,7 @@ test('rejects unsafe settings and edited declarations before import', () => {
   overlay.$extensions['org.emulsify'].builder.overrides['--ff-heading'] =
     'url(https://example.invalid/font)';
   expect(() => importBuilderTheme(JSON.stringify(overlay), tokens)).toThrow(
-    'Enter a valid value for --ff-heading.',
+    'Unknown Theme Builder token --ff-heading.',
   );
 });
 
@@ -170,7 +153,7 @@ test('updates the Custom toolbar brand and retains a configured project brand', 
   saveBuilderSettings(window, settings, tokens);
   expect(
     document.head.querySelector('[data-emulsify-brand="custom"]').textContent,
-  ).toContain('--content-width: 56rem');
+  ).toContain('--pal-brand-800: #224488');
   decorate(story, { globals: { ...globals, brand: 'custom-project' } });
   expect(
     document.head.querySelector('[data-emulsify-brand="custom-project"]')
@@ -196,13 +179,13 @@ test('applies a tab snapshot across stories and clears it without resetting the 
   expect(readThemePreview(reopenedPreview, tokens)).toEqual(
     normalizeThemeSettings(settings, tokens),
   );
-  const edited = { ...settings, overrides: { '--content-width': '60rem' } };
+  const edited = { ...settings, overrides: { '--pal-brand-800': '#335599' } };
   saveBuilderSettings(window, edited, tokens);
   decorate(story, context);
   expect(
     document.head.querySelector('[data-emulsify-brand="theme-builder-preview"]')
       .textContent,
-  ).toContain('--content-width: 56rem');
+  ).toContain('--pal-brand-800: #224488');
 
   setThemePreview(window, undefined, tokens);
   expect(readThemePreview(reopenedPreview, tokens)).toBeUndefined();

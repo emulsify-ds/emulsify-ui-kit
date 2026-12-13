@@ -5,6 +5,7 @@
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import { contrastRatio } from './color.js';
 import { contrastPairs, contrastRoles } from './contrast-rules.js';
+import { themingSpecimenContext } from './storybook-theming-specimen.js';
 import {
   initSectionThemeEditor,
   paintSectionTheme,
@@ -75,82 +76,38 @@ export function themeBuilderContext() {
       fields,
     });
   }
-  const type = [
-    tokenField('--ff-body', 'Body Font Stack'),
-    tokenField('--ff-heading', 'Heading Font Stack'),
-  ];
   const status = [];
   for (const name of Object.keys(defaults)) {
-    if (name.startsWith('--fw-'))
-      type.push(tokenField(name, `${title(name.slice(5))} Weight`));
     if (/^--pal-(?:success|info|warning|error(?:-dark)?)$/u.test(name))
       status.push(tokenField(name, title(name.slice(6))));
-  }
-  const themes = [];
-  for (const [name, { label }] of Object.entries(tokens.themes)) {
-    themes.push({ name, label, selected: name === tokens.defaultTheme });
   }
   const pairs = [];
   for (const [foreground, surface] of contrastPairs) {
     pairs.push(`${title(foreground)} on ${title(surface)}`);
   }
   return {
+    ...themingSpecimenContext(),
     palettes,
-    type,
     status,
-    themes,
     theme_names: Object.keys(tokens.themes).join(' '),
     pairs,
     roles: contrastRoles,
-    default_scope: `${tokens.defaultTheme} light`,
-    shape: [
-      tokenField('--r-sm', 'Small Radius'),
-      tokenField('--r-md', 'Medium Radius'),
-      tokenField('--r-lg', 'Large Radius'),
-      tokenField('--bw-sm', 'Small Border Width'),
-      tokenField('--bw-md', 'Medium Border Width'),
-      tokenField('--bw-lg', 'Large Border Width'),
-      tokenField('--bw-focus', 'Focus Ring Width'),
-      tokenField('--focus-offset', 'Focus Ring Offset'),
-      tokenField('--space-section', 'Section Rhythm'),
-      tokenField('--content-width-narrow', 'Narrow Content Width'),
-      tokenField('--content-width', 'Content Width'),
-      tokenField('--content-width-wide', 'Wide Content Width'),
-      tokenField('--content-width-full', 'Full Content Width'),
-    ],
-    motion: [
-      tokenField('--mo-duration', 'Duration'),
-      tokenField('--mo-easing', 'Easing'),
-      tokenField('--mo-easing-enter', 'Entrance Easing'),
-    ],
   };
 }
 
 /**
- * Read project width defaults that predate the width token metadata.
+ * Read the complete palette, including colors without an editor control.
  *
  * @param {HTMLElement} root - Builder for the active iframe.
- * @returns {object} Runtime root values with initial spacing links intact.
+ * @returns {object} Palette defaults for the specimen and contrast probes.
  */
 function previewDefaults(root) {
-  const values = {};
+  const values = { ...defaults };
   const style = root.ownerDocument.defaultView.getComputedStyle(root);
-  // The specimen and contrast probes need the draft's palette even when the
-  // preview has removed the themes layer. Include the non-editable colors.
+  // Keep the specimen available when the preview has removed the themes layer.
   for (const { name, tier, value } of tokens.reference) {
-    if (tier === 'palette' && !Object.hasOwn(defaults, name)) {
+    if (tier === 'palette' && !Object.hasOwn(values, name)) {
       values[name] = style.getPropertyValue(name).trim() || String(value);
-    }
-  }
-  for (const [token, value] of Object.entries(defaults)) {
-    values[token] = value.startsWith('#{')
-      ? style.getPropertyValue(token).trim()
-      : value;
-  }
-  for (const [step, value] of Object.entries(tokens.spacing)) {
-    if (step !== 'section' && value === tokens.spacing.section) {
-      values['--space-section'] = `var(--space-${step})`;
-      break;
     }
   }
   return values;
@@ -234,7 +191,6 @@ export function initThemeBuilder(
   const preset = root.querySelector('#theme-builder-preset');
   const themeName = root.querySelector('#theme-builder-name');
   const exactSeed = root.querySelector('#theme-builder-exact-seed');
-  const spacingScale = root.querySelector('#theme-builder-spacing-scale');
   const theme = root.querySelector('#theme-builder-theme');
   const variation = root.querySelector('#theme-builder-variation');
   const previewWidth = root.querySelector('#theme-builder-preview-width');
@@ -246,7 +202,6 @@ export function initThemeBuilder(
   const tokenInputs = form.querySelectorAll('[data-token]');
   const base = previewDefaults(root);
   const changed = new Set();
-  const scopedHooks = new Set();
   let settings = normalizeThemeSettings(initialSettings, tokens);
   let declarations = buildThemeDeclarations(settings, tokens);
   let frame;
@@ -282,19 +237,10 @@ export function initThemeBuilder(
     for (const [token, value] of Object.entries({
       ...base,
       ...declarations,
-      ...settings.hooks?.root,
     })) {
       if (!value) continue;
       stage.style.setProperty(token, value);
       changed.add(token);
-    }
-    for (const hook of scopedHooks) specimen.style.removeProperty(hook);
-    scopedHooks.clear();
-    for (const [hook, value] of Object.entries(
-      settings.hooks?.themes?.[theme.value]?.[variation.value] ?? {},
-    )) {
-      specimen.style.setProperty(hook, value);
-      scopedHooks.add(hook);
     }
     specimen.dataset.componentTheme = `${theme.value} ${variation.value}`;
     specimen.dataset.previewWidth = previewWidth.value;
@@ -323,7 +269,6 @@ export function initThemeBuilder(
   function syncControls() {
     themeName.value = settings.name;
     exactSeed.checked = settings.exactSeed;
-    spacingScale.value = settings.spacingScale;
     for (const input of seedInputs)
       input.value = settings.seeds[input.dataset.seed] ?? '';
     for (const input of tokenInputs) {
@@ -332,12 +277,7 @@ export function initThemeBuilder(
       input.value =
         settings.overrides[token] ?? (inheritsRamp ? '' : (base[token] ?? ''));
     }
-    for (const input of [
-      ...seedInputs,
-      ...tokenInputs,
-      themeName,
-      spacingScale,
-    ])
+    for (const input of [...seedInputs, ...tokenInputs, themeName])
       markInvalid(input);
     notice.textContent = '';
     syncSectionThemeEditor();
@@ -421,8 +361,6 @@ export function initThemeBuilder(
       else delete next.overrides[dataset.token];
     } else if (target === themeName) {
       next.name = value;
-    } else if (target === spacingScale) {
-      next.spacingScale = target.valueAsNumber;
     } else if (target === exactSeed) {
       next.exactSeed = target.checked;
     } else {
