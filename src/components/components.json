@@ -887,9 +887,19 @@
         "modifiers": [],
         "dataAttributes": {},
         "customProperties": {
-          "--aside-background": "var(--clr-layer)",
-          "--aside-border-color": "var(--clr-border)",
-          "--aside-border-radius": "var(--r-md)",
+          "--aside-background": [
+            "#{glass.paint(control)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
+          "--aside-border-color": [
+            "var(--clr-border)",
+            "var(--local-aside-border-color)"
+          ],
+          "--aside-border-radius": [
+            "var(--r-lg)",
+            "var(--r-md)"
+          ],
           "--aside-gap": "#{space(24)}",
           "--aside-padding": "#{space(24)}"
         },
