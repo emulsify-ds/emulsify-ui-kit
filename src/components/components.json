@@ -7745,7 +7745,13 @@
           "data-menu-icon-only": [
             "true"
           ],
-          "data-menu-scroll": [],
+          "data-menu-scroll": [
+            "next",
+            "previous"
+          ],
+          "data-menu-scroll-direction": [
+            "rtl"
+          ],
           "data-menu-scroll-start": [
             "end",
             "start"
