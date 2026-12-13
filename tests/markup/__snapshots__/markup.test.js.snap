@@ -44282,6 +44282,73 @@ exports[`Examples/Sections Testimonials 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Examples/Tags Highlight 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-spacing="one"
+      data-component-theme="cast-iron light"
+      data-component-width="content"
+    >
+      <div
+        class="container__inner"
+      >
+        <ul
+          class="tags"
+          role="list"
+        >
+           
+          <li
+            class="tags__item"
+          >
+            <span
+              class="js-tags__link tags__link"
+            >
+              Exhibition
+            </span>
+          </li>
+          <li
+            class="tags__item"
+          >
+            <a
+              class="js-tags__link tags__link"
+              data-tag-color="highlight"
+              href="/topics/family"
+            >
+              Family
+            </a>
+          </li>
+          <li
+            class="tags__item"
+          >
+            <span
+              class="js-tags__link tags__link"
+              data-tag-color="yellow"
+            >
+              New
+            </span>
+          </li>
+          <li
+            class="tags__item"
+          >
+            <span
+              class="js-tags__link tags__link"
+            >
+              Free with admission
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Examples/Teaser Grid Resources 1`] = `
 <DocumentFragment>
   <div

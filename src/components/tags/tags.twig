@@ -32,7 +32,7 @@
         {% set tag_status = item_status in ['neutral', 'info', 'success', 'warning', 'error'] ? item_status : null %}
         {% set tag_color = tag_status ? '' : item.color|default('')|trim %}
         {% set tag_icon = statuses.icon(tag_status)|trim %}
-        {% set is_palette_color = tag_color in ['primary', 'dark', 'yellow', 'green'] %}
+        {% set is_palette_color = tag_color in ['primary', 'dark', 'yellow', 'green', 'highlight'] %}
         {% set tag_element = tag_url ? 'a' : 'span' %}
         {% set tags__item_attributes = { class: bem('item', [], tags__base_class) } %}
         <li {{ add_attributes(tags__item_attributes) }}>

@@ -35,7 +35,7 @@ props:
           color:
             type: [string, 'null']
             title: Color accent
-            description: One of primary, dark, yellow, green, or a CSS color for a custom tint.
+            description: One of primary, dark, yellow, green, highlight, or a CSS color for a custom tint.
           status:
             type: [string, 'null']
             title: Status

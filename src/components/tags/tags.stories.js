@@ -18,6 +18,7 @@ const accentedItems = [
   { title: 'History', color: 'dark' },
   { title: 'Events', color: 'yellow', url: '/topics/events' },
   { title: 'Outdoors', color: 'green', url: '/topics/outdoors' },
+  { title: 'Family', color: 'highlight', url: '/topics/family' },
   { title: 'Making', color: 'rebeccapurple', url: '/topics/making' },
 ];
 const statusItems = [

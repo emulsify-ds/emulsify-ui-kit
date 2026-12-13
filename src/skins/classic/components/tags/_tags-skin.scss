@@ -3,6 +3,16 @@
 @use '../../../../base' as *;
 
 @include skin {
+  :where([data-component-theme]):has(.tags__link[data-tag-color='highlight']) {
+    --local-tags-highlight-tint-dark: 28%;
+
+    &:where(
+      [data-component-theme~='blue-plate'][data-component-theme~='dark']
+    ) {
+      --local-tags-highlight-tint-dark: 9%;
+    }
+  }
+
   .tags {
     gap: var(--tags-gap, #{space(8)} #{space(12)});
   }
@@ -37,6 +47,32 @@
 
     &[data-tag-color='green'] {
       --local-tags-accent: var(--clr-success);
+    }
+
+    &[data-tag-color='highlight'] {
+      --local-tags-accent: var(--clr-highlight);
+
+      color: var(--tags-foreground, var(--clr-highlight-text));
+      background-color: var(--tags-background, var(--clr-background));
+
+      @supports (color: light-dark(white, black)) {
+        background-color: var(
+          --tags-background,
+          light-dark(
+            color-mix(
+              in srgb,
+              var(--tags-accent, var(--local-tags-accent)) 14%,
+              var(--clr-background)
+            ),
+            color-mix(
+              in srgb,
+              var(--tags-accent, var(--local-tags-accent))
+                var(--local-tags-highlight-tint-dark, 28%),
+              var(--clr-background)
+            )
+          )
+        );
+      }
     }
 
     @each $type, $role in $status-accents {

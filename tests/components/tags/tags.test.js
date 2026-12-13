@@ -90,6 +90,20 @@ test('keeps the color of a tag with an unsupported status', () => {
   expect(tag.querySelector('svg')).toBeNull();
 });
 
+test('renders highlight as a named color and lets a status override it', () => {
+  const list = render({
+    tags__items: [
+      { title: 'Family', color: 'highlight' },
+      { title: 'Confirmed', color: 'highlight', status: 'success' },
+    ],
+  });
+  const [highlight, status] = list.querySelectorAll('.tags__link');
+  expect(highlight.dataset.tagColor).toBe('highlight');
+  expect(highlight.dataset.tagCustomColor).toBeUndefined();
+  expect(status.dataset.tagStatus).toBe('success');
+  expect(status.dataset.tagColor).toBeUndefined();
+});
+
 test('skips blank labels, escapes text, and renders unsupported URLs as static labels', () => {
   const list = render({
     tags__items: [
