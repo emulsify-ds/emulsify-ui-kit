@@ -8220,16 +8220,33 @@
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-cta-variant": [
+            "primary"
+          ],
           "data-link-group-display": [
             "boxes",
             "button"
           ]
         },
         "customProperties": {
-          "--link-group-border-color": "var(--clr-border)",
-          "--link-group-border-inline-start-color": "var(--clr-link)",
-          "--link-group-border-radius": "var(--r-sm)",
-          "--link-group-box-background": "var(--clr-layer)",
+          "--link-group-border-color": [
+            "var(--clr-border)",
+            "var(--local-link-group-border-color)"
+          ],
+          "--link-group-border-inline-start-color": [
+            "var(--clr-link)",
+            "var(--link-group-border-color, var(--local-link-group-border-color))"
+          ],
+          "--link-group-border-radius": [
+            "var(--r-md)",
+            "var(--r-sm)"
+          ],
+          "--link-group-box-background": [
+            "#{glass.paint(regular)}",
+            "#{glass.paint(regular, $hover: true)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
           "--link-group-padding": "#{space(16)} #{space(24)}"
         },
         "customPropertyLayers": {
