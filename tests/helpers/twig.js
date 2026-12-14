@@ -55,13 +55,17 @@ export function readTwigAsset(path) {
 export function createTwigTestRenderer({
   source = readTwigAsset,
   onComponentInclude,
+  themeMacros,
 } = {}) {
   const twig = registerTwigExtensions(requireCore('twig').factory());
   let loadCached;
   const templates = new Map();
   const modules = {};
   for (const file of files) {
-    const path = resolve(root, file);
+    const path =
+      file === 'src/base/_themes.twig' && themeMacros
+        ? resolve(themeMacros)
+        : resolve(root, file);
     const render = (props) => {
       const template =
         loadCached(path) ??

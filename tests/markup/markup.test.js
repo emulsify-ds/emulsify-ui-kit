@@ -83,6 +83,24 @@ const checkProps = createPropChecks(schemas);
 const casesFile = process.env.EMULSIFY_RENDER_CASES_FILE;
 const resultsFile = process.env.EMULSIFY_RENDER_RESULTS_FILE;
 const renderCases = casesFile && !resultsFile ? [] : null;
+// Keep the kit's snapshots intact. Export the same cases for a structure-only
+// starter using its generated default and variation-only theme props.
+const themeMacros = process.env.EMULSIFY_SYSTEM_THEMES;
+const systemRenderer =
+  renderCases && themeMacros ? createTwigTestRenderer({ themeMacros }) : null;
+
+function systemProps(props, schema) {
+  const result = { ...props };
+  for (const [key, value] of Object.entries(props)) {
+    if (!key.endsWith('__theme') || !value || ['light', 'dark'].includes(value))
+      continue;
+    result[key] = null;
+    const variation = key + '__variation';
+    if (schema.properties[variation]) result[variation] ??= 'light';
+  }
+  return result;
+}
+
 const includePairs = new Set();
 let includeCount = 0;
 
@@ -185,17 +203,30 @@ for (const [schemaFile, schema] of schemas) {
     if (includes.length)
       expect(includes.map(checkProps.include).filter(Boolean)).toEqual([]);
     if (renderCases && (!isLayout || comparison?.includeLayout)) {
-      const html = serializeMarkup(markup);
+      const inputs = systemRenderer ? systemProps(props, schema) : props;
+      const output = systemRenderer
+        ? normalize(systemRenderer.loadTemplate(templateName)(fresh(inputs)))
+        : markup;
+      if (systemRenderer) {
+        for (const section of output.querySelectorAll(
+          '[data-component-theme]',
+        )) {
+          expect(section.dataset.componentTheme.trim()).toMatch(
+            /^(light|dark)$/u,
+          );
+        }
+      }
+      const html = serializeMarkup(output);
       renderCases.push({
         component: name,
         label,
         template: isLayout ? templateName : undefined,
-        props,
+        props: inputs,
         html,
         markupPaths:
           comparison?.plainHtml !== undefined
             ? []
-            : markupPropPaths(schema, props),
+            : markupPropPaths(schema, inputs),
         expectedPhpHtml: comparison
           ? (comparison.plainHtml ?? html)
           : undefined,
