@@ -23921,12 +23921,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <ul>
             <li>
               <code>
-                var(--clr-body)
+                color-mix(in srgb, var(--clr-border), var(--clr-body))
               </code>
             </li>
             <li>
               <code>
-                var(--clr-border)
+                var(--clr-body)
               </code>
             </li>
             <li>
