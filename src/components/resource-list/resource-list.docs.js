@@ -31,7 +31,7 @@ The container holds an optional heading and one list. Each item has a plain link
 
 ## Variants
 
-Omit metadata for a compact list of links. Use the shared container width, spacing, and theme props to fit the surrounding layout.
+Omit metadata for a compact list of links. Use the shared container width, spacing, and colorway props to fit the surrounding layout.
 
 ## Accessibility
 
@@ -46,7 +46,7 @@ Resources use native links in list order, with file information in the same link
 - Use the keyboard to tab through each resource in order and follow the links with Enter.
 - With a screen reader, verify the list, optional section name, and each link name including supplied file details.
 - At 400% zoom, confirm that long titles and metadata wrap in reading order.
-- Check contrast for titles, metadata, and visible link focus in light and dark themes.
+- Check contrast for titles, metadata, and visible link focus in light and dark variations.
 
 ## Content guidelines
 
@@ -82,7 +82,7 @@ Map each media or link field to a resource record with at least title and URL.
 
 ## Theming
 
-The section inherits its surrounding theme by default. Supply the shared theme props to choose a named theme and its light or dark variation. The Base stylesheet provides link underline and focus styles.
+The section inherits its surrounding colorway by default. Supply the shared colorway props to choose a named colorway and its light or dark variation. The Base stylesheet provides link underline and focus styles.
 
 Structure keeps the list and metadata layout, wraps long titles and metadata, and preserves the link target size.
 

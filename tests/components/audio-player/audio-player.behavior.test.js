@@ -288,20 +288,20 @@ test('destroys a disconnected player before attaching to Storybook replacement m
   expect(construct).toHaveBeenCalledTimes(2);
 });
 
-test('resolves local theme colors again and redraws each mounted waveform', async () => {
+test('redraws only waveforms inside a changed colorway', async () => {
   const { root } = createPlayer();
-  const theme = document.createElement('div');
-  document.body.append(theme);
-  theme.append(root);
-  theme.dataset.componentTheme = 'cast-iron light';
+  const scope = document.createElement('div');
+  document.body.append(scope);
+  scope.append(root);
+  scope.dataset.componentColorway = 'cast-iron light';
   const waveform =
     'var(--audio-player-waveform-color, var(--local-audio-player-waveform-color, currentColor))';
   const progress =
     'var(--audio-player-progress-color, var(--local-audio-player-progress-color, currentColor))';
   jest.spyOn(window, 'getComputedStyle').mockImplementation((probe) => {
     const dark =
-      probe.parentElement.parentElement === theme &&
-      theme.dataset.componentTheme === 'cast-iron dark';
+      probe.parentElement.parentElement === scope &&
+      scope.dataset.componentColorway === 'cast-iron dark';
     const colors = {
       [waveform]: dark ? 'white' : 'gray',
       [progress]: dark ? 'silver' : 'black',
@@ -309,18 +309,28 @@ test('resolves local theme colors again and redraws each mounted waveform', asyn
     return { color: colors[probe.style.color] };
   });
 
+  const sibling = createPlayer();
   behavior.attach(root);
+  behavior.attach(sibling.root);
+  const neighbor = construct.mock.results[1].value;
   const player = construct.mock.results[0].value;
   expect(player.options.waveformColor).toBe('gray');
   expect(player.options.progressColor).toBe('black');
   expect(player.refreshTheme).not.toHaveBeenCalled();
 
-  theme.dataset.componentTheme = 'cast-iron dark';
+  scope.dataset.componentColorway = 'cast-iron dark';
   await Promise.resolve();
 
   expect(player.options.waveformColor).toBe('white');
   expect(player.options.progressColor).toBe('silver');
   expect(player.refreshTheme).toHaveBeenCalledTimes(1);
+  expect(neighbor.refreshTheme).not.toHaveBeenCalled();
+
+  delete scope.dataset.componentColorway;
+  await Promise.resolve();
+  expect(player.options.waveformColor).toBe('gray');
+  expect(player.refreshTheme).toHaveBeenCalledTimes(2);
+  expect(neighbor.refreshTheme).not.toHaveBeenCalled();
 });
 
 test('leaves a transcript-only component intact', () => {

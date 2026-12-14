@@ -13,10 +13,8 @@ import { exampleSnapshots } from '../example-snapshots.component.js';
 
 const themeControls = createContainerThemeControls({ componentName: 'Page' });
 
-export const pageArgs = { themeVariation: themeControls.args.themeVariation };
-export const pageArgTypes = {
-  themeVariation: themeControls.argTypes.themeVariation,
-};
+export const pageArgs = themeControls.args;
+export const pageArgTypes = themeControls.argTypes;
 export const pageParameters = {
   percy: exampleSnapshots,
   layout: 'fullscreen',

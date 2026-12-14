@@ -43,7 +43,7 @@ On narrow sections the icon and close button share the top row, with the copy an
 
 ## Variants
 
-The band defaults to wide content, half spacing, and a painted background. It inherits the enclosing theme when both theme props are unset. Choose the type with \`announcement__type\`.
+The band defaults to wide content, half spacing, and a painted background. It inherits the enclosing colorway when both colorway props are unset. Choose the type with \`announcement__type\`.
 
 | Type | Use | Icon and label |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ Place a site alert in reading order before the Header. Place page or section not
 - Tab to the links and then to the close button. On separate visits, activate it with Enter and Space. Confirm the band disappears, its controls leave the tab order, and focus lands on the next available control on the page. Check the previous control fallback when the notice is last.
 - With a screen reader, check the section label when an anchor is supplied, the heading and link labels, and the close button name. Confirm the tile and close icons are skipped as decorative.
 - At 400% zoom, check that the copy and actions wrap without horizontal scrolling and the close button remains reachable. In forced colors, check that both icons and the focus indicator are visible.
-- Check contrast for text, links, icon tiles, and focus indicators in Normal, Important, and Emergency in light and dark themes.
+- Check contrast for text, links, icon tiles, and focus indicators in Normal, Important, and Emergency in light and dark variations.
 - Confirm Emergency stays visible without a close button, including when an earlier notice with the same ID was dismissed.
 - Dismiss Normal and Important, then reload using each memory mode. Try an ID change and a browser that blocks storage.
 - Disable JavaScript and confirm the notice and its links remain available.
@@ -81,7 +81,7 @@ Explain what changed, who it affects, and what people should do. Give the notice
 
 ## Integration
 
-Use \`announcement__id\` for a stable \`#section-{id}\` anchor and section label. Set width, spacing, theme, and theme variation through the corresponding section props. Supply up to two \`{ content, url, icon?, icon_position? }\` objects in \`announcement__ctas\`.
+Use \`announcement__id\` for a stable \`#section-{id}\` anchor and section label. Set width, spacing, colorway and variation through the corresponding section props. Supply up to two \`{ content, url, icon?, icon_position? }\` objects in \`announcement__ctas\`.
 
 Select a published notice that applies to the current page and is within its publication window. Render a site-wide alert immediately before the Header. Render a page or section notice in the affected content.
 
@@ -110,8 +110,8 @@ Render \`announcement\` with the consuming theme's SDC prefix from editorial con
   announcement__important_label: 'Important'|t,
   announcement__width: 'wide',
   announcement__spacing: 'half',
-  announcement__theme: 'sea-salt',
-  announcement__theme__variation: 'dark',
+  announcement__colorway: 'sea-salt',
+  announcement__colorway__variation: 'dark',
   announcement__dismissible: true,
   announcement__dismiss_label: 'Dismiss announcement'|t,
 }, with_context: false) }}
@@ -129,8 +129,8 @@ Supply the notice title and message from a published post or block. Resolve sche
   announcement__type: 'normal',
   announcement__width: 'wide',
   announcement__spacing: 'half',
-  announcement__theme: 'pilot-light',
-  announcement__theme__variation: 'light',
+  announcement__colorway: 'pilot-light',
+  announcement__colorway__variation: 'light',
   announcement__dismissible: true,
   announcement__dismiss_label: __('Dismiss announcement', 'textdomain'),
 }, with_context: false) }}
@@ -138,7 +138,7 @@ Supply the notice title and message from a published post or block. Resolve sche
 
 ## Theming
 
-Normal uses the active theme's background when \`announcement__show_background\` is enabled. Important paints a warning tint and adds a stripe. Scope \`--announcement-background\` to the section to override either painted surface. The Normal and Important icon tiles use \`--announcement-accent\` and \`--announcement-icon-color\`. Emergency uses \`--clr-error\` for its surface and \`--clr-on-error\` for text and icons. Use \`--announcement-border-color\` for the Normal and Important divider. Verify text, icon, and focus contrast when overriding colors. Keep the fixed icon shapes and descriptive labels.
+Normal uses the active colorway's background when \`announcement__show_background\` is enabled. Important paints a warning tint and adds a stripe. Scope \`--announcement-background\` to the section to override either painted surface. The Normal and Important icon tiles use \`--announcement-accent\` and \`--announcement-icon-color\`. Emergency uses \`--clr-error\` for its surface and \`--clr-on-error\` for text and icons. Use \`--announcement-border-color\` for the Normal and Important divider. Verify text, icon, and focus contrast when overriding colors. Keep the fixed icon shapes and descriptive labels.
 
 Structure keeps the type label and icon in the reading flow, the actions apart, and the dismiss button reachable by keyboard.
 
@@ -148,7 +148,7 @@ ${componentStyling('announcement')}
 
 ## Changes from 1.x
 
-Move the title to \`announcement__heading\` and navigation actions to \`announcement__ctas\`. Use \`announcement__type\` in place of the variant, status, or icon controls. For an existing light or dark notice, start with Normal and select the matching theme variation. Important is for editorial priority. Emergency is for urgent notices that must stay visible. The full-width section receives \`announcement__attributes\` and the behavior hook. A dismissible notice has an icon-only close button with a name that includes its heading.
+Move the title to \`announcement__heading\` and navigation actions to \`announcement__ctas\`. Use \`announcement__type\` in place of the variant, status, or icon controls. For an existing light or dark notice, start with Normal and select the matching colorway variation. Important is for editorial priority. Emergency is for urgent notices that must stay visible. The full-width section receives \`announcement__attributes\` and the behavior hook. A dismissible notice has an icon-only close button with a name that includes its heading.
 `,
   },
 };

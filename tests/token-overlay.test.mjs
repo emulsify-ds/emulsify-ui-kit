@@ -222,8 +222,8 @@ test('a brand overlay can rename, add and remove colorways and change their pale
   await cp(join(root, 'src/base/colors'), join(project, 'src/base/colors'), {
     recursive: true,
   });
-  const offcanvas = 'src/components/offcanvas/offcanvas.component.yml';
-  await cp(join(root, offcanvas), join(project, offcanvas));
+  const banner = 'src/components/banner/banner.component.yml';
+  await cp(join(root, banner), join(project, banner));
   const thirdParty = join(
     project,
     'src/components/header/header.component.yml',
@@ -231,17 +231,13 @@ test('a brand overlay can rename, add and remove colorways and change their pale
   await mkdir(join(project, 'src/components/header'), { recursive: true });
   const other =
     'props:\n  properties:\n    vendor__theme:\n      enum: [day, night]\n' +
-    '    header__theme:\n      enum: [company, department]\n';
+    '    header__theme:\n      enum: [company, department]\n' +
+    '    header__colorway:\n      enum: [blue, yellow]\n';
   await writeFile(thirdParty, other);
   await writeColorwayMetadata(project, colorwayNames, defaultColorway);
   assert.equal(read(thirdParty), other);
-  const props = parseYaml(read(join(project, offcanvas))).props.properties;
-  assert.deepEqual(props.offcanvas__theme.enum, [
-    ...colorwayNames,
-    'light',
-    'dark',
-    null,
-  ]);
+  const props = parseYaml(read(join(project, banner))).props.properties;
+  assert.deepEqual(props.banner__colorway.enum, [...colorwayNames, null]);
   assert.ok(
     read(join(project, 'src/base/_colorways.twig')).includes(
       '{% macro default() %}forge{% endmacro %}',
@@ -360,17 +356,18 @@ test('a Theme Builder overlay compiles renamed and added section colorways into 
     base.reference.find(({ name }) => name === '--pal-brand-1000').value,
   );
 
-  const header = 'src/components/header/header.component.yml';
+  const container = 'src/layout/container/container.yml';
   await Promise.all([
-    cp(join(root, header), join(project, header)),
+    cp(join(root, container), join(project, container)),
     cp(join(root, 'src/base/colors'), join(project, 'src/base/colors'), {
       recursive: true,
     }),
   ]);
   await writeColorwayMetadata(project, colorwayNames, defaultColorway);
-  const { header__theme: theme } = parseYaml(read(join(project, header))).props
-    .properties;
-  assert.deepEqual(theme.enum, ['forge', 'grove', null]);
+  const { container__colorway: colorway } = parseYaml(
+    read(join(project, container)),
+  ).props.properties;
+  assert.deepEqual(colorway.enum, ['forge', 'grove', null]);
   const twig = read(join(project, 'src/base/_colorways.twig'));
   assert.ok(twig.includes('{% macro default() %}forge{% endmacro %}'));
   assert.ok(twig.includes('{% macro names() %}forge grove{% endmacro %}'));

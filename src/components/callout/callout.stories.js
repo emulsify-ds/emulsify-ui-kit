@@ -55,8 +55,8 @@ export default {
         ...fixture,
         ...args,
         callout__width: width,
-        callout__theme: theme,
-        callout__theme__variation: themeVariation,
+        callout__colorway: theme,
+        callout__colorway__variation: themeVariation,
         callout__show_background: true,
         callout__ctas: showPrimaryCta ? shownActions : [],
       });

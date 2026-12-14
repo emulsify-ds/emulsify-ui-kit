@@ -24,8 +24,8 @@ const schemaUrl =
 const placeholder = (text) => `TODO(scaffold): ${text}`;
 const sectionPropNames = [
   'width',
-  'theme',
-  'theme__variation',
+  'colorway',
+  'colorway__variation',
   'show_background',
   'spacing',
   'id',
@@ -228,7 +228,7 @@ ${placeholder(navigation ? `Provide \`${prop('items')}\` to build the links and 
 
 ## Variants
 
-${placeholder(section ? 'Use the container width, theme, and spacing props to adapt the section.' : 'The component has a single presentation.')}
+${placeholder(section ? 'Use the Container width, colorway, and spacing props to adapt the section.' : 'The component has a single presentation.')}
 
 ## Accessibility
 
@@ -239,7 +239,7 @@ ${placeholder('Describe the semantics, keyboard behavior, content requirements, 
 - Use the keyboard to check focus order, visible focus, and activation of each control.
 - With a screen reader, check reading order, labels, and states.
 - At 400% zoom, check that content reflows and remains operable.
-- Check text, controls, and focus contrast in light and dark themes.
+- Check text, controls, and focus contrast in light and dark variations.
 
 ## Content guidelines
 
@@ -328,13 +328,13 @@ export default {
   parameters: { docs },
   render: renderTwig(${
     section
-      ? `({ width: sectionWidth, theme: sectionTheme, themeVariation, ...args }) =>
+      ? `({ width: sectionWidth, theme: sectionColorway, themeVariation, ...args }) =>
     template({
       ...fixture,
       ...args,
       ${prop('width')}: sectionWidth,
-      ${prop('theme')}: sectionTheme,
-      ${prop('theme__variation')}: themeVariation,
+      ${prop('colorway')}: sectionColorway,
+      ${prop('colorway__variation')}: themeVariation,
       ${prop('show_background')}: true,
     })`
       : 'withStorybookContainer((args) => template({ ...fixture, ...args }))'

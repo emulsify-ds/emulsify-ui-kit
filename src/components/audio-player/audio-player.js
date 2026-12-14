@@ -1,10 +1,11 @@
 /**
- * @file Enhances .js-audio-player with a themed waveform and native fallback.
+ * @file Enhances .js-audio-player with a colorway-aware waveform and native fallback.
  *
  * Drupal.behaviors.emulsifyAudioPlayer uses the emulsify-audio-player once key
  * to upgrade each .js-audio-player__waveform mount. It gets playback preferences
  * and the selected URL from .js-audio-player__audio and .js-audio-player__source,
- * and reads data-audio-player-* options from the root. The library handles
+ * and reads data-audio-player-* options from the root. Changes to a parent
+ * Container's data-component-colorway repaint the waveform. The library handles
  * keyboard seeking and playback. Its visible icon supplies the current button
  * name, and the enhanced group keeps the native player's accessible name.
  * Detach and Storybook rerenders destroy the library's off-screen audio.
@@ -64,7 +65,7 @@ function namedIcon(path, label) {
 /**
  * Resolves the component's inherited color hooks for the canvas.
  *
- * @param {Element} root - Component inside the active theme scope.
+ * @param {Element} root - Component inside the active colorway scope.
  * @returns {{waveformColor: string, progressColor: string}} Canvas color values.
  */
 function canvasColors(root) {
@@ -72,7 +73,7 @@ function canvasColors(root) {
   probe.hidden = true;
   root.append(probe);
 
-  // CSS variables resolve on an element in the theme scope. The canvas
+  // CSS variables resolve on an element in the colorway scope. The canvas
   // accepts the resulting color strings, including colors from color-mix().
   probe.style.color =
     'var(--audio-player-waveform-color, var(--local-audio-player-waveform-color, currentColor))';
@@ -85,18 +86,31 @@ function canvasColors(root) {
 }
 
 /**
- * Re-resolves color hooks after a page or nested theme changes.
+ * Repaint players inside a changed Container, including when a scope is removed.
+ *
+ * @param {MutationRecord[]} changes - Container colorway changes in this document.
  */
-function refreshColors() {
+function refreshColors(changes) {
   for (const root of enhancedRoots) {
-    if (!root.isConnected) continue;
+    if (
+      !root.isConnected ||
+      !changes.some(
+        /**
+         * Check whether this Container supplies colors to the player.
+         * @param {MutationRecord} change - An observed attribute mutation.
+         * @returns {boolean} Whether the player is inside the changed Container.
+         */
+        ({ target }) => target.contains(root),
+      )
+    )
+      continue;
     const { player } = cleanups.get(root);
     Object.assign(player.options, canvasColors(root));
     player.refreshTheme();
   }
 }
 
-const themeObserver = new MutationObserver(refreshColors);
+const colorwayObserver = new MutationObserver(refreshColors);
 
 /**
  * Releases the enhancement and allows the root to attach again later.
@@ -110,7 +124,7 @@ function release(root) {
     cleanup.restoreNative();
     cleanups.delete(root);
     enhancedRoots.delete(root);
-    if (!enhancedRoots.size) themeObserver.disconnect();
+    if (!enhancedRoots.size) colorwayObserver.disconnect();
   }
   once.remove(behaviorId, root);
 }
@@ -154,7 +168,7 @@ function enhance(root) {
   let player;
   try {
     // The mount has no package-specific settings. The component owns the
-    // enabled controls, localized labels and theme colors.
+    // enabled controls, localized labels and colorway colors.
     player = new WaveformPlayer(mount, {
       url,
       waveformStyle: dataset.audioPlayerWaveformStyle || 'mirror',
@@ -213,9 +227,9 @@ function enhance(root) {
   cleanups.set(root, { player, restoreNative });
   enhancedRoots.add(root);
   if (enhancedRoots.size === 1) {
-    themeObserver.observe(root.ownerDocument.documentElement, {
+    colorwayObserver.observe(root.ownerDocument.documentElement, {
       attributes: true,
-      attributeFilter: ['data-component-theme'],
+      attributeFilter: ['data-component-colorway'],
       subtree: true,
     });
   }

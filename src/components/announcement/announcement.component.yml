@@ -94,22 +94,22 @@ props:
       description: Maximum inline size of the inner wrapper.
       enum: [narrow, content, wide, full, null]
       default: wide
-    announcement__theme:
+    announcement__colorway:
       type: [string, 'null']
-      title: Theme
-      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      title: Colorway
+      description: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
       enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
       default: null
-    announcement__theme__variation:
+    announcement__colorway__variation:
       type: [string, 'null']
-      title: Theme variation
-      description: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
+      title: Colorway variation
+      description: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
       enum: [light, dark, null]
       default: null
     announcement__show_background:
       type: [boolean, 'null']
       title: Show background
-      description: Paint the active theme's background on a normal announcement.
+      description: Paint the active colorway's background on a normal announcement.
       default: true
     announcement__spacing:
       type: [string, 'null']

@@ -83,7 +83,7 @@ function expectTeaserBackgrounds(markup, { theme, themeVariation }) {
   expect(
     bands.map(({ id, dataset }) => [
       id,
-      dataset.componentTheme,
+      dataset.componentColorway,
       dataset.componentTexture,
       dataset.componentGradient,
     ]),
@@ -142,8 +142,48 @@ function variantArgs(args, argTypes, key, value) {
   return { ...args, [arg]: otherValue, [key]: value };
 }
 
-const { templates } = createTwigTestRenderer();
+const { templates, loadTemplate } = createTwigTestRenderer();
 mockStoryModules(templates);
+const { selectSpecimenColorway } =
+  await import('../../src/util/storybook-theming-specimen.js');
+
+test('Home selects a colorway and keeps only its Hero and Footer dark', () => {
+  const render = loadTemplate('@examples/examples/home.twig');
+  const preview = document.createElement('div');
+  preview.innerHTML = render({ theme: 'sea-salt', themeVariation: 'light' });
+  const selections = [...preview.querySelectorAll('[data-component-colorway]')];
+  expect(selections.map((node) => node.dataset.componentColorway)).toEqual([
+    'sea-salt light',
+    'sea-salt dark',
+    'sea-salt dark',
+  ]);
+  expect(selections[0]).toBe(preview.firstElementChild);
+  expect(selections[1].id).toBe('section-home-introduction');
+  expect(selections[2].querySelector('footer')).not.toBeNull();
+  const grid = preview.querySelector('#student-stories .js-container');
+  expect(grid.closest('[data-component-colorway]')).toBe(selections[0]);
+});
+
+test('editor colorway changes reuse the live specimen in a real Container', () => {
+  const render = loadTemplate('@base/theme-builder/_specimen.twig');
+  const preview = document.createElement('div');
+  preview.innerHTML = render({ specimen_prefix: 'preview' });
+  const specimen = preview.querySelector('[data-theme-builder-specimen]');
+  const field = specimen.querySelector('input');
+  field.value = 'local edit';
+
+  const initial = selectSpecimenColorway(specimen, 'cast-iron', 'light');
+  expect(initial).toBe(preview.firstElementChild);
+  const next = selectSpecimenColorway(specimen, 'blue-plate', 'dark');
+  expect(next).toBe(preview.firstElementChild);
+  expect(next).not.toBe(initial);
+  expect(
+    next.matches('.js-container[data-component-colorway="blue-plate dark"]'),
+  ).toBe(true);
+  expect(next.querySelector('input')).toBe(field);
+  expect(field.value).toBe('local edit');
+  expect(selectSpecimenColorway(specimen, 'blue-plate', 'dark')).toBe(next);
+});
 
 const storyFiles = [
   ...globSync('src/{components,layout}/**/*.stories.js', {
@@ -239,8 +279,8 @@ for (const file of storyFiles) {
           ).toBe(true);
         }
 
-        expect(argTypes.theme.name).toBe(name + ' Theme');
-        expect(argTypes.themeVariation.name).toBe(name + ' Theme Variation');
+        expect(argTypes.theme.name).toBe(name + ' Colorway');
+        expect(argTypes.themeVariation.name).toBe(name + ' Colorway Variation');
         if (argTypes.width) expect(argTypes.width.name).toBe(name + ' Width');
         if (teaserExamples) {
           expect(Object.keys(argTypes).sort()).toEqual([
@@ -279,6 +319,14 @@ for (const file of storyFiles) {
         expect(markup).not.toContain(
           'An error occurred whilst rendering Twig story',
         );
+        const preview = document.createElement('template');
+        preview.innerHTML = markup;
+        const selected = preview.content.querySelectorAll(
+          '[data-component-colorway]',
+        );
+        expect(selected.length).toBeGreaterThan(0);
+        for (const scope of selected)
+          expect(scope.classList.contains('js-container')).toBe(true);
         if (teaserExamples && story.name === teaserBackgroundsName) {
           expectTeaserBackgrounds(markup, values);
         } else if (teaserExamples) {
@@ -289,7 +337,7 @@ for (const file of storyFiles) {
           expect(markup).toContain('<img ');
           expect(markup).toContain('data-component-width="narrow"');
           expect(markup).toContain(
-            `data-component-theme="${values.theme} ${values.themeVariation}"`,
+            `data-component-colorway="${values.theme} ${values.themeVariation}"`,
           );
         }
       });

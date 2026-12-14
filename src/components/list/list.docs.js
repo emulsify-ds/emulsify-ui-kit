@@ -62,7 +62,7 @@ An icon is decorative by default. If it adds information, give the item an \`ico
 - With a screen reader, verify the list type, item count, and nesting, including plain and inline styling.
 - Check that labels on meaningful icons are read before their items and decorative icons stay silent.
 - At 400% zoom, check marker placement and wrapping for long and nested items.
-- Check contrast for item text, markers that convey meaning, and link focus in light and dark themes.
+- Check contrast for item text, markers that convey meaning, and link focus in light and dark variations.
 
 ## Content guidelines
 

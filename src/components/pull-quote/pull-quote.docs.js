@@ -23,7 +23,7 @@ Use Pull Quote to highlight a short excerpt in its own section. Use a native \`<
 
 ## Anatomy & composition
 
-Container supplies width, spacing, and theme around a figure. The figure holds a native \`<blockquote>\` and, when attribution has content, a caption. The caption presents the speaker's name and subtitle as text. HTML reserves \`<cite>\` for the title of a work. Use the attribution slot when the source calls for a title.
+Container supplies width, spacing, and colorway around a figure. The figure holds a native \`<blockquote>\` and, when attribution has content, a caption. The caption presents the speaker's name and subtitle as text. HTML reserves \`<cite>\` for the title of a work. Use the attribution slot when the source calls for a title.
 
 Pass the source URL in \`pull_quote__source_url\`. The component accepts relative, HTTP, and HTTPS URLs and puts an accepted value in the quote's \`cite\` attribute. Browsers do not display that attribute as a source link.
 
@@ -37,7 +37,7 @@ Markup supplied as \`pull_quote__quote\` or in the quote, attribution, and image
 
 Choose Quote Mark for the default decorative opening mark or Bar for an inline-start rule. An optional Avatar sits beside the attribution and needs a caption. A Portrait appears above the quotation in a narrow container and sits beside it from the medium container breakpoint. It can appear without a caption.
 
-The section defaults to content width, one spacing unit, and a transparent background. It inherits the surrounding theme. Use the width, theme, variant, and image controls to review these options in Storybook.
+The section defaults to content width, one spacing unit, and a transparent background. It inherits the surrounding colorway. Use the width, colorway, variant, and image controls to review these options in Storybook.
 
 ## Accessibility
 
@@ -50,7 +50,7 @@ When the pull quote repeats text that is already on the page, you can set \`aria
 - In both image layouts, check that assistive technology reads the quote and attribution in order and skips the decorative mark and images with empty alternatives.
 - Tab through links supplied in the quote or attribution. Verify visible focus and confirm a plain quotation adds no tab stop.
 - At 400% zoom, check that long quotes and names wrap and that the portrait fits above the text without horizontal scrolling.
-- Check the text and link contrast in light and dark themes.
+- Check the text and link contrast in light and dark variations.
 
 ## Content guidelines
 
@@ -97,7 +97,7 @@ With Timber, pass plain attribution values. Sanitize the quote in PHP with \`$co
 
 ## Theming
 
-Scope \`--pull-quote-text-color\` and \`--pull-quote-accent-color\` to the figure or a wrapper. They default to \`--clr-heading\` and \`--clr-primary\`. The name uses the body color and the subtitle uses the secondary color. Use the shared Container props to set the section's width, theme, background, spacing, and anchor. Keep the accent decorative and verify text contrast when overriding color roles.
+Scope \`--pull-quote-text-color\` and \`--pull-quote-accent-color\` to the figure or a wrapper. They default to \`--clr-heading\` and \`--clr-primary\`. The name uses the body color and the subtitle uses the secondary color. Use the shared Container props to set the section's width, colorway, background, spacing, and anchor. Keep the accent decorative and verify text contrast when overriding color roles.
 
 Structure keeps the quotation, attribution, avatar, and portrait arranged and sized when the skin is removed.
 

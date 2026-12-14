@@ -41,8 +41,8 @@ export default {
       ...fixture,
       ...args,
       link_group__width: width,
-      link_group__theme: theme,
-      link_group__theme__variation: themeVariation,
+      link_group__colorway: theme,
+      link_group__colorway__variation: themeVariation,
       link_group__show_background: true,
       link_group__nav_label:
         args.link_group__display === 'boxes'

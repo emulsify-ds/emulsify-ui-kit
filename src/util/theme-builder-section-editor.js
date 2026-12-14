@@ -101,8 +101,7 @@ export function syncSectionThemeContrast(root, { themes, roleValues }, tokens) {
     for (const theme of themes) {
       for (const variation of themeVariations) {
         const probe = ownerDocument.createElement('div');
-        probe.dataset.themeBuilderProbeScheme = '';
-        probe.dataset.componentTheme = `${theme} ${variation}`;
+        probe.dataset.themeBuilderProbeScheme = `${theme} ${variation}`;
         for (const role of contrastRoles) {
           const sample = ownerDocument.createElement('span');
           sample.dataset.themeBuilderProbe = role;
@@ -127,7 +126,7 @@ export function syncSectionThemeContrast(root, { themes, roleValues }, tokens) {
   }
 
   for (const probe of container.children) {
-    const [theme, variation] = probe.dataset.componentTheme.split(' ');
+    const [theme, variation] = probe.dataset.themeBuilderProbeScheme.split(' ');
     paintSectionTheme(probe, roleValues[theme], variation);
   }
 }

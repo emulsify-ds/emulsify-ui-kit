@@ -57,7 +57,7 @@ Background video starts muted only when the viewer allows motion. Its toggle off
 - When supplying player or artwork markup, repeat the focus and playback checks with the rendered fields in place. Confirm that the player is usable if the provider requires consent first.
 - With a screen reader, confirm the video title, the play button label, and the available playback and caption controls. Review captions and descriptions against the media.
 - At 400% zoom, confirm the player and its controls fit and remain reachable.
-- Check contrast for captions, playback controls, and visible focus against their surfaces in light and dark themes.
+- Check contrast for captions, playback controls, and visible focus against their surfaces in light and dark variations.
 - Enable reduced motion before loading a background video, then check that it stays paused until activated. Start playback and verify the pause toggle and its updated label.
 
 ## Content guidelines
@@ -115,7 +115,7 @@ Pass the attachment URL, MIME type, and caption track records as plain data to T
 
 ## Theming
 
-Use the parent block and additional classes for placement. Scope \`--video-backdrop\` to change the player backdrop from its default black. The playback control and focus indicator use inherited theme roles.
+Use the parent block and additional classes for placement. Scope \`--video-backdrop\` to change the player backdrop from its default black. The playback control and focus indicator use inherited color roles.
 
 Structure keeps the player aspect ratio, playback states, and visible keyboard-operable controls.
 

@@ -15,9 +15,9 @@
  # - accordion__collapse_all_label: Visible label for the button that closes all panels.
  # - accordion__width: Width of the shared layout container.
  # - accordion__alignment: Horizontal alignment of the layout container.
- # - accordion__theme: Named theme. Omit both theme props to inherit the surrounding theme.
- # - accordion__theme__variation: Light or dark variation of the theme.
- # - accordion__show_background: Paint the active theme's background on the section.
+ # - accordion__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - accordion__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - accordion__show_background: Paint the active colorway's background on the section.
  # - accordion__spacing: Vertical spacing around the section.
  # - accordion__container__modifiers: BEM modifiers applied to the container.
  # - accordion__blockname: Optional parent BEM block name.
@@ -89,8 +89,8 @@
   container__text: accordion__text,
   container__width: accordion__width|default('content'),
   container__alignment: accordion__alignment|default('center'),
-  container__theme: accordion__theme,
-  container__theme__variation: accordion__theme__variation,
+  container__colorway: accordion__colorway,
+  container__colorway__variation: accordion__colorway__variation,
   container__show_background: accordion__show_background,
   container__spacing: accordion__spacing|default('two'),
   container__content: accordion_markup,

@@ -184,18 +184,6 @@ props:
       title: Parent organization label
       description: Accessible name for the identifier section.
       default: Parent organization
-    footer__theme:
-      type: [string, 'null']
-      title: Theme
-      description: Named theme for the footer. Omit both theme props to inherit.
-      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
-      default: null
-    footer__theme__variation:
-      type: [string, 'null']
-      title: Theme variation
-      description: Color variation for the chosen theme. A variation alone uses Cast Iron.
-      enum: [light, dark, null]
-      default: null
     footer__width:
       type: [string, 'null']
       title: Width

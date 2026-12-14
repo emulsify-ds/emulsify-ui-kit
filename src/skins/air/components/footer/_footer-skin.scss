@@ -135,13 +135,13 @@
   }
 
   // The deep strip always needs dark-variation ink, including when Footer
-  // inherits its theme from a page shell or the System color scheme.
-  @scope ([data-component-theme~='dark']) to ([data-component-theme~='light']) {
+  // inherits its colorway from a page shell or the System color scheme.
+  @scope ([data-component-colorway~='dark']) to ([data-component-colorway~='light']) {
     @include -identifier-current-ink;
   }
 
   @media (prefers-color-scheme: dark) {
-    @scope (:root) to ([data-component-theme~='light']) {
+    @scope (:root) to ([data-component-colorway~='light']) {
       @include -identifier-current-ink;
     }
   }

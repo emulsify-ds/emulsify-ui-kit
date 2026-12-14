@@ -25,7 +25,7 @@
         $solid-paint: var(--offcanvas-background, var(--clr-background))
       );
 
-      // Keep small links legible on light glass over a dark page.
+      // The sheet can extend past a light Container onto a dark System page.
       :where(.offcanvas__text a[href]:not(.cta, [class*='__cta'])) {
         --local-offcanvas-link-color: var(--clr-link);
 
@@ -33,8 +33,8 @@
           --local-offcanvas-link-ink: light-dark(
             color-mix(
               in srgb,
-              var(--local-offcanvas-link-color) 80%,
-              var(--clr-heading)
+              var(--local-offcanvas-link-color) 40%,
+              var(--clr-body)
             ),
             var(--local-offcanvas-link-color)
           );

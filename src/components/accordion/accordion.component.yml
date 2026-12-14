@@ -118,20 +118,22 @@ props:
       description: Horizontal alignment of the layout container.
       enum: [left, center, right, null]
       default: center
-    accordion__theme:
+    accordion__colorway:
       type: [string, 'null']
-      title: Theme
-      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      title: Colorway
+      description: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
       enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
-    accordion__theme__variation:
+      default: null
+    accordion__colorway__variation:
       type: [string, 'null']
-      title: Theme variation
-      description: Light or dark variation of the theme.
+      title: Colorway variation
+      description: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
       enum: [light, dark, null]
+      default: null
     accordion__show_background:
       type: [boolean, 'null']
       title: Show background
-      description: Paint the active theme's background on the section.
+      description: Paint the active colorway's background on the section.
       default: false
     accordion__spacing:
       type: [string, 'null']

@@ -6,8 +6,7 @@ const header =
   /^\/\*\s*Emulsify theme: ([^\r\n]+?) \(UI Kit (\d+\.\d+\.\d+(?:-[\w.-]+)?(?:\+[\w.-]+)?)\)\s*\*\//u;
 const property = /^--[a-z][a-z0-9-]*$/u;
 const scoped =
-  /^\[data-component-theme~=(["'])([a-z][a-z0-9-]*)\1\]\[data-component-theme~=(["'])(light|dark)\3\]$/u;
-const bare = /^\[data-component-theme=(["'])(light|dark)\1\]$/u;
+  /^\[data-component-colorway~=(["'])([a-z][a-z0-9-]*)\1\]\[data-component-colorway~=(["'])(light|dark)\3\]$/u;
 const quoted = /"(?:\\[\s\S]|[^"\\\r\n])*"|'(?:\\[\s\S]|[^'\\\r\n])*'/u.source;
 const strings = new RegExp(quoted, 'gu');
 const aliases = {
@@ -148,6 +147,10 @@ export function parseThemeFile(css, tokens) {
   for (const [selector, declarations] of blocks(
     source.slice(match[0].length),
   )) {
+    if (selector.startsWith('[data-component-theme'))
+      throw new Error(
+        'Unsupported theme selector. Replace data-component-theme with data-component-colorway on the Container.',
+      );
     const scope = selector.match(scoped);
     if (selector !== ':root' && !scope)
       throw new Error('Unsupported theme selector: ' + selector + '.');
@@ -240,9 +243,9 @@ export function writeThemeRules({ root = {}, themes = {} }) {
   for (const [slug, variations] of Object.entries(themes).sort()) {
     for (const [variation, declarations] of Object.entries(variations).sort()) {
       const selector =
-        '[data-component-theme~="' +
+        '[data-component-colorway~="' +
         slug +
-        '"][data-component-theme~="' +
+        '"][data-component-colorway~="' +
         variation +
         '"]';
       if (!scoped.test(selector))
@@ -376,26 +379,29 @@ function resolveScope(values) {
  * @param {string} baseCss - Generated foundation and theme declarations.
  * @param {object} tokens - Generated tokens.json.
  * @param {object} [theme] - Parsed project theme file.
- * @returns {object} Effective root, name-qualified theme and bare variation values.
+ * @returns {object} Effective root palette and name-qualified colorway values.
  */
 export function resolveThemeFile(baseCss, tokens, theme = {}) {
   const scopes = new Map();
   for (const [selectors, declarations] of blocks(
     baseCss.replace(/^\/\/[^\n]*\n/gmu, ''),
   )) {
+    // Project hooks can refer to System colors resolved only in the browser.
+    // Only palette and role declarations contribute to a named colorway.
+    const colors = {};
+    for (const [key, value] of Object.entries(declarations)) {
+      if (key.startsWith('--pal-') || key.startsWith('--clr-'))
+        colors[key] = value;
+    }
     for (const part of selectors.split(',')) {
       const selector = part.trim();
       const named = selector.match(scoped);
-      const variation = selector.match(bare);
-      const key = named
-        ? named[2] + ':' + named[4]
-        : (variation?.[2] ?? selector);
-      scopes.set(key, { ...scopes.get(key), ...declarations });
+      const key = named ? named[2] + ':' + named[4] : selector;
+      scopes.set(key, { ...scopes.get(key), ...colors });
     }
   }
 
   const root = resolveScope({
-    ...aliases,
     ...scopes.get(':root'),
     ...theme.root,
   });
@@ -415,9 +421,5 @@ export function resolveThemeFile(baseCss, tokens, theme = {}) {
       dark: resolve(name + ':dark', theme.themes?.[name]?.dark),
     };
   }
-  return {
-    root,
-    themes: named,
-    bare: { light: resolve('light'), dark: resolve('dark') },
-  };
+  return { root, themes: named };
 }

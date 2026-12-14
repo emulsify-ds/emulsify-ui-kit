@@ -99,11 +99,10 @@ test('serves a labelled inline dialog and hides both CTA controls before enhance
     offcanvas__id: 'workshop-15',
     offcanvas__heading_level: 3,
     offcanvas__show_heading: false,
-    offcanvas__theme__variation: 'dark',
     offcanvas__suffix: '<p>Workshop footer.</p>',
   });
 
-  expect(wrapper.dataset.componentTheme).toBe('cast-iron dark');
+  expect(wrapper.dataset.componentColorway).toBeUndefined();
   expect(dialog.open).toBe(true);
   expect(dialog.hasAttribute('aria-modal')).toBe(false);
   expect(dialog.id).toBe('workshop-15');
@@ -185,21 +184,6 @@ test.each([
   const { trigger } = render({ offcanvas__trigger__style: style });
 
   expect(trigger.dataset.ctaVariant).toBe(expected);
-});
-
-test.each([
-  ['sea-salt', null, 'sea-salt light'],
-  ['blue-plate', 'dark', 'blue-plate dark'],
-  ['light', null, 'cast-iron light'],
-  ['dark', null, 'cast-iron dark'],
-  [null, null, undefined],
-])('scopes theme %s with variation %s', (theme, variation, expected) => {
-  const { wrapper } = render({
-    offcanvas__theme: theme,
-    offcanvas__theme__variation: variation,
-  });
-
-  expect(wrapper.dataset.componentTheme).toBe(expected);
 });
 
 test.each([

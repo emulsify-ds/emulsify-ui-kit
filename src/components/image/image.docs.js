@@ -47,7 +47,7 @@ The browser displays the image and its native text alternative without JavaScrip
 - Use the keyboard to tab to linked images and activate them with Enter. Check that unlinked images add no tab stop.
 - With a screen reader, verify the image alternative or link name and check that decorative images are skipped.
 - At 400% zoom, check that the image fits and its caption and credit wrap.
-- Check caption, credit, and link focus contrast in light and dark themes.
+- Check caption, credit, and link focus contrast in light and dark variations.
 
 ## Content guidelines
 
@@ -94,7 +94,7 @@ Capture the rendered thumbnail markup with Twig. Pass the capture to the slot al
 
 ## Theming
 
-Use the parent block and additional classes for placement. The figcaption inherits the theme's body color. The \`image__caption-text\` and \`image__credit\` classes apply to the default text spans.
+Use the parent block and additional classes for placement. In Air, captions mix the body color into the background at 80%. An open Gallery uses the full body color for legibility when the dialog extends past its Container. The \`image__caption-text\` and \`image__credit\` classes apply to the default text spans.
 
 Structure keeps responsive media sized to its container and places the credit on its own line.
 

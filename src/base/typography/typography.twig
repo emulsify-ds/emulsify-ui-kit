@@ -1,10 +1,5 @@
-{% import '@base/_colorways.twig' as colorways %}
 {% set typography__base_class = typography__base_class|default('sb-token-story') %}
-{% set typography__attributes = {
-  class: bem(typography__base_class),
-  'data-component-theme': colorways.default() ~ ' light',
-} %}
-<section {{ add_attributes(typography__attributes) }}>
+{% set content %}
   <h1>Typography</h1>
   <h2>Type styles</h2>
   {% set typography__grid_attributes = {
@@ -27,4 +22,12 @@
     {% endfor %}
   </ul>
   {% include '../../util/_token-groups.twig' with { sections: sections } only %}
-</section>
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__width: 'full',
+  container__spacing: 'none',
+  container__colorway__variation: 'light',
+  container__inner__additional_classes: [typography__base_class],
+  container__content: content,
+}, with_context: false) }}

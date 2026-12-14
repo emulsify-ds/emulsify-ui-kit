@@ -46,8 +46,8 @@
       hero__heading_level: 1,
       hero__text: 'Explore four places photographed from the International Space Station. Look for the marks left by ice, wind, and volcanic eruptions.',
       hero__width: 'wide',
-      hero__theme: 'blue-plate' in colorways.names()|split(' ') ? 'blue-plate' : null,
-      hero__theme__variation: themeVariation|default('light'),
+      hero__colorway: 'blue-plate' in colorways.names()|split(' ') ? 'blue-plate' : null,
+      hero__colorway__variation: themeVariation|default('light'),
       hero__image: {
         src: 'assets/images/example/gallery/caribbean.webp',
         alt: 'Turquoise Caribbean waters and islands seen through the space station’s cupola',
@@ -93,13 +93,14 @@
       callout__ctas: [{ content: 'Email the museum', url: 'mailto:visits@example.org' }],
     }, with_context: false) }}
   </main>
-  {{ include('@examples/examples/pages/_page-footer.twig', {}, with_context: false) }}
+  {{ include('@examples/examples/pages/_page-footer.twig', { theme: theme }, with_context: false) }}
 {% endset %}
 
 {{ include('@layout/container/container.twig', {
   container__width: 'full',
   container__spacing: 'none',
-  container__theme__variation: themeVariation|default('light'),
+  container__colorway: theme,
+  container__colorway__variation: themeVariation|default('light'),
   container__show_background: true,
   container__content: page,
 }, with_context: false) }}

@@ -6,7 +6,9 @@
   --clr-inverse-deep-highlight: var(--clr-deep-highlight);
 }
 
-:root {
+// A selection resets inherited roles even when no named mappings are installed.
+:root,
+[data-component-colorway] {
   --clr-scheme: light dark;
   --clr-inverse-scheme: light dark;
   --clr-body: CanvasText;
@@ -64,7 +66,8 @@
 }
 
 @supports (color: light-dark(black, white)) {
-  :root {
+  :root,
+  [data-component-colorway] {
     // Some browsers keep LinkText blue even when Canvas switches to dark.
     --clr-link: light-dark(
       LinkText,
@@ -74,7 +77,8 @@
 }
 
 @supports (color: AccentColor) {
-  :root {
+  :root,
+  [data-component-colorway] {
     --clr-highlight: color-mix(in srgb, CanvasText 65%, AccentColor);
     --clr-inverse-highlight: color-mix(in srgb, Canvas 65%, AccentColor);
   }
@@ -87,7 +91,7 @@
 }
 
 @each $scheme in light, dark {
-  [data-component-theme~='#{$scheme}'] {
+  [data-component-colorway~='#{$scheme}'] {
     --clr-scheme: #{$scheme};
     --clr-inverse-scheme: #{$scheme};
 
@@ -96,7 +100,5 @@
     } @else {
       @include deep-surfaces(CanvasText, Canvas);
     }
-
-    color-scheme: var(--clr-scheme);
   }
 }

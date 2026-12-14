@@ -43,7 +43,7 @@ Give each search landmark a distinct name when using several on one page. When p
 - Use the keyboard to open the disclosure with Enter and Space, confirm focus reaches the input, submit a query, and test Escape and return focus.
 - With a screen reader, verify the search landmark, input label, submit name, and disclosure state.
 - At 400% zoom, check that the input, submit button, and their focus indicators remain visible and usable.
-- Check contrast for text, control boundaries, and visible focus in light and dark themes.
+- Check contrast for text, control boundaries, and visible focus in light and dark variations.
 - Disable JavaScript and verify the form can still be reached and submitted.
 
 ## Content guidelines

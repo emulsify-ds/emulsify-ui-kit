@@ -50,18 +50,6 @@ props:
       description: Width of a modal. Null uses the inherited dialog width or the default 48rem.
       enum: [narrow, content, wide, full, null]
       default: null
-    offcanvas__theme:
-      type: [string, 'null']
-      title: Theme
-      description: Optional named theme. The light and dark values select the corresponding variation of the default theme.
-      enum: [cast-iron, sea-salt, blue-plate, pilot-light, light, dark, null]
-      default: null
-    offcanvas__theme__variation:
-      type: [string, 'null']
-      title: Theme variation
-      description: Color variation for the dialog and trigger.
-      enum: [light, dark, null]
-      default: null
     offcanvas__trigger__text:
       type: [string, 'null']
       title: Trigger label

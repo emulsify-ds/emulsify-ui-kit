@@ -71,7 +71,7 @@ The rendered heading and links are available without JavaScript. Use meaningful 
 - Use the keyboard to tab through both actions and follow each link with Enter. Check their order against the callout copy.
 - With a screen reader, check the heading and action names, including any repeated actions elsewhere on the page.
 - At 400% zoom, check that the heading, text, and actions wrap within the container.
-- Check text and focus contrast against each callout background in light and dark themes.
+- Check text and focus contrast against each callout background in light and dark variations.
 
 ## Content guidelines
 
@@ -111,7 +111,7 @@ Map an editor's heading, copy, and CTA destination. The section's attributes app
 
 ## Theming
 
-Inherit the surrounding theme or set \`callout__theme\` and \`callout__theme__variation\`. The panel paints the current raised surface role. Use the local \`--callout-background\` and \`--callout-radius\` properties to customize it.
+Inherit the surrounding colorway or set \`callout__colorway\` and \`callout__colorway__variation\`. The panel paints the current raised surface role. Use the local \`--callout-background\` and \`--callout-radius\` properties to customize it.
 
 Use \`--callout-gap\` and \`--callout-padding\` to tune the panel spacing.
 

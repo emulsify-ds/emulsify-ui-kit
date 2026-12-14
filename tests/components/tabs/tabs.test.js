@@ -83,8 +83,8 @@ test('renders the APG relationships with a visible tab list and one selected pan
   const container = render({
     tabs__heading: 'Visiting the library',
     tabs__heading_level: 2,
-    tabs__theme: 'cast-iron',
-    tabs__theme__variation: 'dark',
+    tabs__colorway: 'cast-iron',
+    tabs__colorway__variation: 'dark',
     tabs__show_background: true,
     tabs__width: 'narrow',
     tabs__alignment: 'right',
@@ -93,7 +93,7 @@ test('renders the APG relationships with a visible tab list and one selected pan
   });
   const { list, tabs, panels } = parts(container);
   expect(container.id).toBe('section-library-visit');
-  expect(container.dataset.componentTheme).toBe('cast-iron dark');
+  expect(container.dataset.componentColorway).toBe('cast-iron dark');
   expect(container.dataset.componentWidth).toBe('narrow');
   expect(container.dataset.componentAlignment).toBe('right');
   expect(container.dataset.componentSpacing).toBe('half');

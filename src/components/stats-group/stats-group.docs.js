@@ -54,7 +54,7 @@ The trend text follows the metric in reading order. It communicates the whole ch
 - With a screen reader, verify the group heading, terms, and values, including units.
 - Verify that each trend is read after its metric and includes the comparison period.
 - At 400% zoom, confirm large values and long labels wrap without obscuring adjacent content.
-- Check value and label contrast against the section background in light and dark themes.
+- Check value and label contrast against the section background in light and dark variations.
 - Verify the values are visible with JavaScript disabled and with reduced motion enabled.
 
 ## Content guidelines

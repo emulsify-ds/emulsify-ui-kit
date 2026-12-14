@@ -3,7 +3,7 @@
 The classes, modifiers, data attributes, and custom properties in a component's **Styling API** are its public selectors and theme hooks. Find them at the end of Theming in Storybook Docs or under `styling` in `src/components/components.json`. For stable components and layout primitives, removing or renaming any of these requires a major release and migration notes. Keep `js-` behavior hooks intact and style through the documented CSS API. Describe theme hooks with a default declaration in the Theming prose so they are included. Run `npm run components:index` and review the index diff after changing these sources.
 
 - Set colors with `var(--clr-*)` and use `color-mix()` for alpha. Avoid hex and 1.x token names.
-- Set `color-scheme: var(--clr-scheme)` when painting a themed surface. Transparent wrappers inherit their ancestor's color scheme.
+- A selected Container sets `color-scheme: var(--clr-scheme)` even when transparent. Descendants inherit it. Match the scheme when painting an inverse surface.
 - Use `space()` for spacing with pixel keys from its scale. Avoid off-scale pixel values.
 - Use `breakpoint()` inside the selector it styles. Prefer putting declarations directly inside the mixin call. Repeat the call inside each selector when several selectors need the same breakpoint.
 - Put Sass variables, custom properties, and blockless includes before CSS declarations. Group declarations by positioning, layout and box model, typography, visual properties, and animation. Put nested selectors and includes with blocks after declarations. Run `npm run lint-styles -- --fix` to apply the order.
@@ -23,9 +23,41 @@ The classes, modifiers, data attributes, and custom properties in a component's 
 }
 ```
 
+## Container colorways
+
+Only `@layout/container/container.twig` sets `data-component-colorway`. Sections such as Banner forward `banner__colorway` and `banner__colorway__variation` to their own Container. Header, Footer and Offcanvas inherit. To select colors at the call site, capture the component and pass it to a full-width Container with no extra spacing.
+
+```twig
+{% set site_footer %}
+  {{ include('my_theme:footer', footer_props, with_context: false) }}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__width: 'full',
+  container__spacing: 'none',
+  container__colorway: 'sea-salt',
+  container__colorway__variation: 'dark',
+  container__show_background: true,
+  container__content: site_footer,
+}, with_context: false) }}
+```
+
+Use your installed component ID. Keep a neutral `div` wrapper so the component retains its own landmark. For a sticky Header, put the selection on a Container that spans the scroll region. Include the Offcanvas trigger and dialog together and keep their IDs.
+
+| Selection | Result |
+| --- | --- |
+| Neither prop | Inherit the closest selection or System and the device scheme. |
+| Name only | Use that installed colorway in light. |
+| Variation only | Use the installed default in light or dark as requested. |
+| Both | Select that pair, for example `data-component-colorway="sea-salt dark"`. |
+| Gradient | Keep the selected name or use the default. Paint the gradient in dark. |
+
+Use names from the generated schema. A retired name falls back at render time to the configured default, then the first installed colorway, then System. With no installed names, an explicit selection sets only `light` or `dark` on the Container. Unwrapped content remains on System.
+
+Each selection resets the regular and inverse roles, focus color, layer and field steps, and the scheme for native controls. Nested sections and siblings keep their own selections. `container__show_background` controls paint separately. On a transparent section, check contrast against the actual surface behind the text.
+
 ## Base API
 
-Import the API with `@use '../../base' as *;`, adjusting the relative path for nested components. Load `src/base/base.scss` as the global stylesheet to provide the token properties. Set `data-component-theme="cast-iron light"` or `data-component-theme="cast-iron dark"` on the wrapper. Sea Salt (`sea-salt`), Blue Plate (`blue-plate`), and Pilot Light (`pilot-light`) work with the same two variations. Without a wrapper, the root uses Cast Iron light in the bundled kit. Base supplies the System theme whenever no named theme is installed.
+Import the API with `@use '../../base' as *;`, adjusting the relative path for nested components. Load `src/base/base.scss` as the global stylesheet to provide the token properties. Base supplies System roles at the root, even when named colorways are installed. Choose a [Container colorway](#container-colorways) to change them locally.
 
 The global stylesheet establishes a root query container for standalone components. Add `container-type: inline-size` to a closer wrapper when a component should respond to that wrapper's width. The root also enables scroll-state queries where supported and keeps the inline-size fallback. A query styles descendants of the container that establishes it. Use `$media: true` for viewport rules.
 
@@ -45,7 +77,7 @@ The global stylesheet establishes a root query container for standalone componen
 | `str-replace($string, $search, $replace: '')` | Replace all occurrences of a substring. |
 | `safe-map-get($map, $key, $label: 'value', $fn-name: 'safe-map-get')` | Look up a Sass map entry and raise a Sass error for a missing key or invalid map. |
 | `focus`, `focus-styles`, `visually-hidden` | Apply the shared solid focus outline, reuse its outline declarations, or hide content visually while keeping it available to assistive technology. |
-| `layer-surface($background: var(--clr-layer))` | Paint a raised surface with the current layer or a component hook. Its contents use the second layer and field roles until a new theme starts. |
+| `layer-surface($background: var(--clr-layer))` | Paint a raised surface with the current layer or a component hook. Its contents use the second layer and field roles until a new colorway starts. |
 | `form-control-structure`, `form-control-skin` | Use the structure mixin for field sizing, the boundary and focus ring, and readonly and disabled states. Use the skin mixin for type, padding, the surface, and visual state cues. `form-control` applies both to text fields, textareas, and selects. |
 | `form-control-frame-structure`, `form-control-frame-skin` | Use these for an integrated label and field that share a boundary. Structure draws the 1px boundary. Skin sets its visual treatment and the shared fill and transition. `form-control-frame` applies both. |
 | `status-accent($type, $property)`, `$status-accents` | Assign a status accent to a component custom property. Use neutral, info, success, warning, and error. Neutral uses a transparent accent. |
@@ -64,7 +96,7 @@ The global stylesheet establishes a root query container for standalone componen
 
 Motion timing defaults to `var(--mo-duration)` and a zero delay. `--mo-easing` supplies the standard curve and `--mo-easing-enter` supplies the entrance curve. Waiting entrance states apply only when motion is allowed.
 
-Each theme defines `--clr-layer-1`, `--clr-layer-2`, `--clr-field-1`, and `--clr-field-2`. Use `layer-surface` to paint raised surfaces and `--clr-field` to paint form fields. The contextual roles start at step 1 on the page root and at each explicit theme, and stop at step 2 inside raised surfaces. Use the body and heading roles for text and keep a visible border where a surface or control needs one.
+Each colorway defines `--clr-layer-1`, `--clr-layer-2`, `--clr-field-1`, and `--clr-field-2`. Use `layer-surface` to paint raised surfaces and `--clr-field` to paint form fields. The contextual roles start at step 1 on the page root and at each explicit colorway, and stop at step 2 inside raised surfaces. Use the body and heading roles for text and keep a visible border where a surface or control needs one.
 
 Set `--forms-control-border`, `--forms-background-color`, or `--forms-border-radius` on an ancestor to adjust the shared form frame skin. Use `--forms-padding` for padding within the field. Keep at least 3:1 contrast between the field boundary and the adjacent colors.
 
@@ -129,7 +161,7 @@ The kit leaves `emulsify.platform` empty. Put parent theme or third-party defaul
 @import url('platform-defaults.css') layer(emulsify.platform);
 ```
 
-The Base Sass API supplies `structure($scope: components)`, `skin($scope: components)`, and `layer($name)`. Pass `base` for Base's scope and use `layer(tokens)` for foundation, `layer(themes)` for the palette and named color roles, and `layer(utilities)` for utilities. Keep Sass module loads and mixin definitions outside layer wrappers. Set `$layers: false` in `src/base/_config.scss` and rebuild to emit unlayered CSS in a project that needs the previous cascade behavior.
+The Base Sass API supplies `structure($scope: components)`, `skin($scope: components)`, and `layer($name)`. Pass `base` for Base's scope and use `layer(tokens)` for foundation, `layer(colorways)` for the palette and named color roles, and `layer(utilities)` for utilities. Keep Sass module loads and mixin definitions outside layer wrappers. Set `$layers: false` in `src/base/_config.scss` and rebuild to emit unlayered CSS in a project that needs the previous cascade behavior.
 
 Base loads the vendored Normalize reset in `emulsify.components.structure` so its type selectors keep their existing precedence alongside component rules. The root query container and global focus treatment live in `emulsify.base.structure`.
 
@@ -296,7 +328,7 @@ Set `--pal-brand-800` on `:root` to replace that step wherever a normal or inver
 
 The DTCG sources in `src/colorways/` hold the palette and light and dark colorway variations. Base's foundation sources and the neutral skin contract live in `src/tokens/`. Style Dictionary resolves their references. Run `npm run tokens:build` to regenerate the Base Sass maps and CSS, each skin's token module, `tokens.json`, the schema colorway enums, and `src/base/_colorways.twig`.
 
-Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply the original light and dark roles when adding a colorway. You can define the six [Air color roles](#air-color-roles) or use the derived defaults. Use `$extensions["org.emulsify"].colorways` to select the ordered colorway names and `defaultColorway` to choose one of them. Colorway names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, `default`, `all`, `none`, `system`, and `palette` are reserved. Remove a name from the list to omit the colorway from the build. Bare `light` and `dark` wrappers use the configured default when one is installed.
+Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply the original light and dark roles when adding a colorway. You can define the six [Air color roles](#air-color-roles) or use the derived defaults. Use `$extensions["org.emulsify"].colorways` to select the ordered colorway names and `defaultColorway` to choose one of them. Colorway names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, `default`, `all`, `none`, `system`, and `palette` are reserved. Remove a name from the list to omit the colorway from the build. Pass a variation alone to Container to use the configured default.
 
 ```json
 {
@@ -345,7 +377,7 @@ The support ramp provides ten violet steps, `--pal-support-100` through `--pal-s
 
 ## Theme files
 
-A theme file is plain, unlayered CSS you can load alongside the kit in a site or a Storybook preview. Start with a comment in the form `/* Emulsify theme: Studio (UI Kit 2.0.0) */` using your brand name and the kit version. Set palette steps on `:root`. Remap color roles on an exact two-attribute selector that names the theme and variation. Use only custom property declarations and omit `!important`. Use a [skin settings file](#skin-settings-files) to adjust the look.
+A theme file is plain, unlayered CSS you can load alongside the kit in a site or a Storybook preview. Start with a comment in the form `/* Emulsify theme: Studio (UI Kit 2.0.0) */` using your brand name and the kit version. Set palette steps on `:root`. Remap color roles on an exact two-attribute selector that names the Container colorway and variation. Use only custom property declarations and omit `!important`. Use a [skin settings file](#skin-settings-files) to adjust the look.
 
 ```css
 /* Emulsify theme: Studio (UI Kit 2.0.0) */
@@ -353,7 +385,7 @@ A theme file is plain, unlayered CSS you can load alongside the kit in a site or
   --pal-brand-800: #265d2d;
 }
 
-[data-component-theme~='blue-plate'][data-component-theme~='dark'] {
+[data-component-colorway~='blue-plate'][data-component-colorway~='dark'] {
   --clr-link: var(--pal-brand-175);
 }
 ```
@@ -407,7 +439,7 @@ A skin settings file is plain, unlayered CSS. Set skin tokens, space and section
 }
 ```
 
-Color hooks accept a role such as `var(--clr-link)` or a `color-mix()` that combines a role with another role, `transparent`, or `currentColor`. An alias set on `:root` resolves there against the root theme, then descendants inherit the resolved value. To resolve a hook against the roles of a particular section, declare the alias on that theme wrapper in project CSS.
+Color hooks accept a role such as `var(--clr-link)` or a `color-mix()` that combines a role with another role, `transparent`, or `currentColor`. An alias set on `:root` resolves there against System at the root, then descendants inherit the resolved value. To resolve a hook against the roles of a particular section, declare the alias on that Container in project CSS.
 
 Run `npm run tokens:check -- --settings ./studio-settings.css` to validate the file. For a site, load the settings stylesheet alongside your compiled kit CSS. In Storybook, register it through the Settings control. The preview applies the selected settings after the brand stylesheet. **Settings → None** clears settings overrides. **Serif** uses serif headings, square corners, and roomy spacing. **Rounded** uses rounder corners and compact spacing. These samples work with the available skins and brands. [Serif settings](../src/storybook/settings/serif.css) · [Rounded settings](../src/storybook/settings/rounded.css) · [Preview setup](../README.md#preview-a-brand-in-storybook)
 
@@ -435,7 +467,7 @@ Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` st
 
 ## Check rendered contrast
 
-Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers across Components, Layout, and Examples at 1280 × 800 with reduced motion. The default matrix covers Air, Classic, each named light and dark theme, Emulsify, Basil, Plum, and the System theme. It also checks Air Examples with Serif and Rounded.
+Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers across Components, Layout, and Examples at 1280 × 800 with reduced motion. The default matrix covers Air, Classic, each named light and dark colorway, Emulsify, Basil, Plum, and the System theme. It also checks Air Examples with Serif and Rounded.
 
 The audit waits for fonts, images including CSS textures and video posters, and finite transitions. It records text colour and opacity, hides the ink, and samples the actual background pixels under each text run. When a text rectangle includes pixels below the threshold, the audit confirms where the glyphs paint before calculating the fifth percentile. This keeps borders and line spacing out of the measurement. Ordinary text requires 4.5:1 and large text requires 3:1. Disabled controls are exempt. An approved exemption needs an exact story ID, a selector, and a reason in `tests/fixtures/rendered-contrast-allow.json`. The report keeps failures and exemptions visible.
 

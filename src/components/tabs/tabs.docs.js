@@ -64,7 +64,7 @@ Inactive panels use \`hidden="until-found"\` and leave the tab order. In support
 - Use the keyboard to use Tab to reach the selected tab, then check Left and Right Arrow wrapping and Home and End. Tab onwards into the current panel.
 - With a screen reader, verify the tab-list name, selected state, and the panel’s name.
 - At 400% zoom, check that tab labels wrap and focus remains visible as panels change.
-- Check contrast for labels, selected states, and focus indicators in light and dark themes.
+- Check contrast for labels, selected states, and focus indicators in light and dark variations.
 - Disable JavaScript and verify every panel remains available in reading order.
 - In a browser with findable panel support, search for text in an inactive panel and verify its tab becomes selected. Use Tab to check that only the selected panel is in the tab order.
 
@@ -117,7 +117,7 @@ Prepare the panels as items with stable IDs, labels, and rendered content, or fi
 
 ## Theming
 
-Tabs inherit the active light or dark theme. The shared Container props set the width, alignment, theme, and spacing.
+Tabs inherit the active light or dark variation. The shared Container props set the width, alignment, colorway, and spacing.
 
 Without the skin, structure keeps the wrapping tablist, 48-pixel targets, selected-tab underline, and panel visibility, including the view without JavaScript.
 

@@ -1,10 +1,5 @@
-{% import '@base/_colorways.twig' as colorways %}
 {% set example__base_class = example__base_class|default('example') %}
-{% set example__attributes = {
-  class: bem(example__base_class),
-  'data-component-theme': themeVariation ? colorways.default() ~ ' ' ~ themeVariation : null,
-} %}
-<div {{ add_attributes(example__attributes) }}>
+{% set page %}
   {{ include('@examples/examples/assets/_header.twig', {
     menu_items: menu_items,
     themeVariation: themeVariation,
@@ -28,7 +23,8 @@
       hero__image: {
         src: 'assets/images/example/hero.jpg',
       },
-      hero__theme__variation: 'dark',
+      hero__colorway: theme,
+      hero__colorway__variation: 'dark',
       hero__show_background: true,
       hero__width: 'wide',
     }, with_context: false) }}
@@ -58,5 +54,15 @@
       callout__ctas: [{ content: 'Explore undergraduate courses', url: './?path=/story/examples-basic--basic' }],
     }, with_context: false) }}
   </main>
-  {{ include('emulsify-ui-kit:footer', footer, with_context: false) }}
-</div>
+  {{ include('@examples/examples/pages/_page-footer.twig', { footer: footer, theme: theme }, with_context: false) }}
+{% endset %}
+
+{{ include('@layout/container/container.twig', {
+  container__additional_classes: [example__base_class],
+  container__width: 'full',
+  container__spacing: 'none',
+  container__colorway: theme,
+  container__colorway__variation: themeVariation|default('light'),
+  container__show_background: true,
+  container__content: page,
+}, with_context: false) }}

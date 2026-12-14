@@ -85,24 +85,7 @@ async function readAuditColorways() {
     ]),
   );
 
-  // Audit the bare wrappers and root too when their roles differ from the named default.
-  for (const [scope, values] of [
-    [':root', { light: resolved.root }],
-    ['[data-component-theme]', resolved.bare],
-  ]) {
-    for (const [variation, properties] of Object.entries(values)) {
-      const colors = palette(properties);
-      if (
-        Object.entries(colors).some(
-          ([role, value]) =>
-            value !== colorways[tokens.defaultColorway][variation][role],
-        )
-      ) {
-        (colorways[scope] ??= {})[variation] = colors;
-      }
-    }
-  }
-  return { colorways, bareDark: palette(resolved.bare.dark) };
+  return { colorways };
 }
 
 function color(palette, role, colorway, variation) {
@@ -118,7 +101,7 @@ function color(palette, role, colorway, variation) {
   return value;
 }
 
-const { colorways, bareDark } = await readAuditColorways();
+const { colorways } = await readAuditColorways();
 const colorwayEntries = Object.entries(colorways);
 if (colorwayEntries.length === 0) {
   console.log(
@@ -130,10 +113,6 @@ if (colorwayEntries.length === 0) {
 const failures = [];
 let total = 0;
 for (const [colorway, values] of colorwayEntries) {
-  const dark =
-    colorway === ':root' || colorway === '[data-component-theme]'
-      ? bareDark
-      : values.dark;
   for (const variation of ['light', 'dark']) {
     const palette = values[variation];
     if (!palette) continue;
@@ -145,7 +124,7 @@ for (const [colorway, values] of colorwayEntries) {
     ] of contrastPairs) {
       total += 1;
       const ink = color(
-        foregroundVariation ? dark : palette,
+        foregroundVariation ? values.dark : palette,
         foreground,
         colorway,
         foregroundVariation ?? variation,

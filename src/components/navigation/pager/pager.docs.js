@@ -44,7 +44,7 @@ Use a distinct landmark label when the page includes more than one pager. Native
 - Use the keyboard to tab through the available page and directional links and follow them with Enter.
 - With a screen reader, verify first, previous, next, and last labels, the current-page announcement, and the landmark name.
 - At 400% zoom, verify wrapped page links remain in reading order and operable.
-- Check contrast for directional icons, page indicators, and visible focus in light and dark themes.
+- Check contrast for directional icons, page indicators, and visible focus in light and dark variations.
 
 ## Content guidelines
 
@@ -84,7 +84,7 @@ Map your query's pagination to a current page and a page-number-to-link map. Map
 
 ## Theming
 
-Pager uses the active theme's text, link, and focus roles. The links wrap at narrow widths.
+Pager uses the active colorway's text, link, and focus roles. The links wrap at narrow widths.
 
 Structure keeps the links large enough to activate, marks the current page with a border, and mirrors the directional glyphs in right-to-left layouts.
 

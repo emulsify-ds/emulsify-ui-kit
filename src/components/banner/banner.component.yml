@@ -241,20 +241,22 @@ props:
       description: Maximum width of the section content.
       enum: [narrow, content, wide, full, null]
       default: wide
-    banner__theme:
+    banner__colorway:
       type: [string, 'null']
-      title: Theme
-      description: Cast Iron, Sea Salt, Blue Plate, or Pilot Light. Omit both theme props to inherit the surrounding theme.
+      title: Colorway
+      description: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
       enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
-    banner__theme__variation:
+      default: null
+    banner__colorway__variation:
       type: [string, 'null']
-      title: Theme variation
-      description: Light or dark color roles for the section.
+      title: Colorway variation
+      description: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
       enum: [light, dark, null]
+      default: null
     banner__show_background:
       type: [boolean, 'null']
       title: Show background
-      description: Paint the active theme's background on the section.
+      description: Paint the active colorway's background on the section.
       default: true
     banner__gradient:
       type: [boolean, 'null']

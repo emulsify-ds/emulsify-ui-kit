@@ -10,9 +10,9 @@ Use the Grid layout primitive for a collection of items that share a layout, suc
 
 ## Give sections a container
 
-Every section includes `@layout/container/container.twig` and passes its captured markup as `container__content`. Container defines the width, alignment, vertical rhythm, theme scope, and section anchor. These controls behave consistently whether a section contains a heading, media, or a collection. Forward the shared props and caller attributes through the include.
+Every section includes `@layout/container/container.twig` and passes its captured markup as `container__content`. Container defines the width, alignment, vertical rhythm, colorway scope, and section anchor. These controls behave consistently whether a section contains a heading, media, or a collection. Forward the shared props and caller attributes through the include.
 
-Column content such as Teaser and Aside inherits the surrounding theme and placement. A nested Container would add another layer of spacing and width constraints. Container, Grid, and Placeholder are layout primitives included by path. The CLI installs them as a directory.
+Column content such as Teaser and Aside inherits the surrounding colorway and placement. A nested Container would add another layer of spacing and width constraints. Container, Grid, and Placeholder are layout primitives included by path. The CLI installs them as a directory.
 
 ## Keep headings with their content
 
@@ -24,7 +24,7 @@ Accordion places each item’s toggle inside a semantic heading so the item appe
 
 | Need | Component or primitive | How to choose |
 | --- | --- | --- |
-| Width, theme, spacing, and section boundaries | [Container](../src/layout/container/container.docs.js) | Use it to give one section a shared width, theme, and outer spacing. |
+| Width, colorway, spacing, and section boundaries | [Container](../src/layout/container/container.docs.js) | Use it to give one section a shared width, colorway, and outer spacing. |
 | Responsive columns | [Grid](../src/layout/grid/grid.docs.js), [placement mixins](#choose-a-layout) | Grid lays out repeated items with the same column rules. Use the placement mixins to assign spans and starting tracks to different parts of a component. |
 | Temporary layout content during development | [Placeholder](../src/layout/placeholder/placeholder.docs.js) | Reserve a visible area for content while building a layout. |
 | A page heading or a section introduction | [Page Title](../src/components/page-title/page-title.docs.js), [Hero](../src/components/hero/hero.docs.js), [Banner](../src/components/banner/banner.docs.js) | Page Title renders the page’s `h1` and can show breadcrumbs. Hero provides a display heading and an optional tall layout. Banner puts media beside a contrasting copy panel in Color Block or places a panel in the section’s palette over an edge-to-edge decorative image or native video in Overlay. |
@@ -68,9 +68,9 @@ Follow the [shared prop contracts](prop-contracts.md) for prop names and types, 
 
 ## Style with tokens
 
-The token build resolves the repository's DTCG files into Sass maps, CSS custom properties, and Storybook preview data. Components inherit semantic color roles such as `--clr-body`, `--clr-background`, and `--clr-focus`. Each theme supplies those roles in light and dark using references to the palette where available. [Token tiers](styling.md#token-tiers)
+The token build resolves the repository's DTCG files into Sass maps, CSS custom properties, and Storybook preview data. Components inherit semantic color roles such as `--clr-body`, `--clr-background`, and `--clr-focus`. System provides the root defaults. Each selected Container supplies those roles in light and dark using references to the palette where available. [Token tiers](styling.md#token-tiers)
 
-Use the background role for a page or section, `layer-surface` for a raised surface, and the contextual field role for field fills. Each theme defines two steps. A raised surface paints its current step and passes the second step to its content. Nesting stays at step 2 and choosing a new theme resets the context to step 1. Keep semantic tints for feedback and use a border on controls and surfaces that need a visible edge.
+Use the background role for a page or section, `layer-surface` for a raised surface, and the contextual field role for field fills. Each colorway defines two steps. A raised surface paints its current step and passes the second step to its content. Nesting stays at step 2 and choosing a new colorway resets the context to step 1. Keep semantic tints for feedback and use a border on controls and surfaces that need a visible edge.
 
 Choose Cast Iron for neutral page surfaces, Sea Salt for a quieter blue section, and Blue Plate for a feature with a soft blue surface in light mode or deep blue in dark mode. Pilot Light pairs a warm cream surface with orange accents in light and a navy surface with orange text in dark. Pair the selected roles with their background. Use Waves or Contour for organic lines, Blueprint for a fading grid, or Dot Grid for an evenly spaced pattern. Keep textures decorative and verify that the text roles still reach 4.5:1 if you override the tint. The brand colors, wave tile, and blueprint pattern come from the Emulsify website. [Emulsify website source](https://github.com/emulsify-ds/emulsify-website)
 

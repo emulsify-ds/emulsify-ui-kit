@@ -22,8 +22,8 @@ test('renders numbered steps and rich text in a Container section', () => {
       { heading: 'Check your email', date: 'May 15', datetime: '2026-05-15' },
     ],
     process_list__width: 'wide',
-    process_list__theme: 'sea-salt',
-    process_list__theme__variation: 'dark',
+    process_list__colorway: 'sea-salt',
+    process_list__colorway__variation: 'dark',
     process_list__show_background: true,
     process_list__spacing: 'half',
     process_list__id: 'application',
@@ -40,7 +40,7 @@ test('renders numbered steps and rich text in a Container section', () => {
   );
   expect(section.dataset).toMatchObject({
     componentWidth: 'wide',
-    componentTheme: 'sea-salt dark',
+    componentColorway: 'sea-salt dark',
     componentBg: 'true',
     componentSpacing: 'half',
     example: 'value',

@@ -46,9 +46,9 @@ Set \`banner__media_type\` to \`image\`, \`video\`, or \`none\`. Image is the de
 
 In Color Block, the media sits to the left of the copy from the medium container breakpoint and above the copy at narrower widths. The copy comes first in reading order in both styles. Set \`banner__alignment\` to \`left\`, \`center\`, or \`right\` to align the copy and actions. From the medium breakpoint, the same setting positions the Overlay panel within the inner content area.
 
-Set \`banner__gradient: true\` to paint the brand gradient in the selected theme's dark variation. In Overlay the gradient replaces decorative cover media. Color Block keeps its inline media. Set \`banner__texture: 'waves'\` for a texture above the gradient, or use \`none\` for plain color. See the [Overlay](?path=/story/examples-banner--overlay-gradient) and [Color Block](?path=/story/examples-banner--color-block-gradient) gradient examples.
+Set \`banner__gradient: true\` to paint the brand gradient in the selected colorway's dark variation. In Overlay the gradient replaces decorative cover media. Color Block keeps its inline media. Set \`banner__texture: 'waves'\` for a texture above the gradient, or use \`none\` for plain color. See the [Overlay](?path=/story/examples-banner--overlay-gradient) and [Color Block](?path=/story/examples-banner--color-block-gradient) gradient examples.
 
-Banner defaults to wide width, left alignment, two spacing units, and a Dot Grid texture. The Banner story starts in Sea Salt dark with Color Block, an image, and one action. Its labelled controls let you change the style, theme, texture, alignment, media, and actions.
+Banner defaults to wide width, left alignment, two spacing units, and a Dot Grid texture. The Banner story starts in Sea Salt dark with Color Block, an image, and one action. Its labelled controls let you change the style, colorway, texture, alignment, media, and actions.
 
 ## Accessibility
 
@@ -64,7 +64,7 @@ CTA actions follow source order and use their native keyboard behavior. Static t
 - With a screen reader, check the heading, section name, action labels, and informational media alternatives. Confirm decorative Overlay media is skipped and its playback button announces Play or Pause as appropriate.
 - Load an Overlay video with reduced motion enabled. Confirm playback stays paused until requested, and use the keyboard to play and pause the video.
 - At 400% zoom, check that content wraps and media controls fit the banner.
-- Check text and link contrast against the panel and caption backgrounds in every theme you use. Text needs at least 4.5:1. Check visible focus indicators against the surfaces they touch.
+- Check text and link contrast against the panel and caption backgrounds in every colorway you use. Text needs at least 4.5:1. Check visible focus indicators against the surfaces they touch.
 
 ## Content guidelines
 
@@ -116,9 +116,9 @@ Map a post title, image, and destination to props. Set the media type to video f
 
 ## Theming
 
-Set the shared section width, spacing, and theme props. The banner inherits surrounding color roles when both theme props are omitted. In Overlay, the width setting still sizes the inner content area. Set \`banner__texture\` to \`waves\`, \`blueprint\`, \`dot-grid\`, \`contour\`, or \`none\`. The neutral theme tint gives Overlay media a subtle texture. Use \`--container-texture-color\` on the section wrapper to change the tint, or choose \`none\` to remove the texture.
+Set the shared section width, spacing, and colorway props. The banner inherits surrounding color roles when both colorway props are omitted. In Overlay, the width setting still sizes the inner content area. Set \`banner__texture\` to \`waves\`, \`blueprint\`, \`dot-grid\`, \`contour\`, or \`none\`. The neutral colorway tint gives Overlay media a subtle texture. Use \`--container-texture-color\` on the section wrapper to change the tint, or choose \`none\` to remove the texture.
 
-In Classic, Color Block uses the opposite variation of the named theme and Overlay uses the surrounding variation. Classic paints both panels with opaque fills. In Air, Color Block uses the section's theme roles and regular glass. Air Overlay uses photo glass over media. Over the brand gradient, both Air styles use clear glass and white text. Air rounds the panel and Color Block media at the lg radius and non-full-width sections at the xl radius.
+In Classic, Color Block uses the opposite variation of the named colorway and Overlay uses the surrounding variation. Classic paints both panels with opaque fills. In Air, Color Block uses the section's color roles and regular glass. Air Overlay uses photo glass over media. Over the brand gradient, both Air styles use clear glass and white text. Air rounds the panel and Color Block media at the lg radius and non-full-width sections at the xl radius.
 
 Scope \`--banner-panel-background\` to customize the copy panel fill, and check text contrast again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap, \`--banner-media-radius\` for Color Block media corners, and \`--banner-media-position\` for the crop position. The default crop position is center top.
 

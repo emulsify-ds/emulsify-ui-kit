@@ -50,7 +50,7 @@ for (const name of names) {
     assert.ok(tokens.colorways[name][mode].background);
     assert.ok(
       css.includes(
-        `[data-component-theme~='${name}'][data-component-theme~='${mode}']`,
+        `[data-component-colorway~='${name}'][data-component-colorway~='${mode}']`,
       ),
     );
   }

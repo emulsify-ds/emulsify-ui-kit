@@ -40,7 +40,7 @@ Set an item’s \`status\` to \`neutral\`, \`info\`, \`success\`, \`warning\`, o
 
 ## Accessibility
 
-Tags preserve list semantics with markers hidden. Links have a visible underline and focus indicator. Static labels stay outside the tab order. Labels use theme foreground colors, including when an accent is present.
+Tags preserve list semantics with markers hidden. Links have a visible underline and focus indicator. Static labels stay outside the tab order. Labels use colorway foreground colors, including when an accent is present.
 
 Links use their native keyboard behavior. Give each status tag a title that describes the state, such as “Payment overdue.” Its icon and tint support that label. The list, status icons, and valid links render without JavaScript. Check custom colors wherever they are configured.
 
@@ -52,7 +52,7 @@ Removal links include the visually hidden \`tags__remove_label\` before each vis
 - With a screen reader, confirm the list structure and the meaning of each link label.
 - Activate a removal link and check that it removes the named filter and preserves the others.
 - At 400% zoom, verify the tags wrap and their labels and focus rings remain visible.
-- Check contrast for default and custom accents, text, links, and visible focus in light and dark themes.
+- Check contrast for default and custom accents, text, links, and visible focus in light and dark variations.
 
 ## Content guidelines
 
@@ -87,7 +87,7 @@ Map term names and links to title and URL pairs. Pass a rendered custom list thr
 
 ## Theming
 
-The component inherits the theme and uses its body, background, and focus roles. A status icon uses the same foreground ink as its text. For local adjustments, scope \`--tags-foreground\`, \`--tags-background\`, or \`--tags-border-color\`. Verify contrast when overriding these values.
+The component inherits the colorway and uses its body, background, and focus roles. A status icon uses the same foreground ink as its text. For local adjustments, scope \`--tags-foreground\`, \`--tags-background\`, or \`--tags-border-color\`. Verify contrast when overriding these values.
 
 Set \`--tags-accent\` to adjust the tint before it is mixed with the background. An individual custom color supplied in the tag data takes precedence. Without the skin, the list still wraps, retains its status and remove icons, and keeps removable links keyboard-focusable with a 24px minimum target.
 
@@ -95,7 +95,7 @@ ${componentStyling('tags')}
 
 ## Changes from 1.x
 
-Rename \`items\` to \`tags__items\`, the \`tags__items\` block to \`tags__items_content\`, and \`tags__addition_classes\` to \`tags__additional_classes\`. Use \`tags__blockname\` or \`tags__additional_classes\` in place of \`tags__base_class\`. Color values tint the background while the theme controls the text color.
+Rename \`items\` to \`tags__items\`, the \`tags__items\` block to \`tags__items_content\`, and \`tags__addition_classes\` to \`tags__additional_classes\`. Use \`tags__blockname\` or \`tags__additional_classes\` in place of \`tags__base_class\`. Color values tint the background while the colorway controls the text color.
 `,
   },
 };

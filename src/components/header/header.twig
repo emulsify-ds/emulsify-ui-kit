@@ -14,8 +14,6 @@
  # - header__search__label: Accessible name for the Search input.
  # - header__search__action: Destination for the built-in GET form.
  # - header__search__input_name: Query parameter submitted by the built-in form.
- # - header__theme: Named theme. Omit both theme props to inherit the surrounding theme.
- # - header__theme__variation: Inherit the surrounding theme or set a light or dark appearance.
  # - header__submenu_label: Text following an item title in its submenu disclosure label.
  # - header__close_label: Text on the compact menu close button.
  # - header__search__submit_label: Text on the search submit button.
@@ -33,7 +31,6 @@
  # - header__search_content: Replace the whole search region, including its toggle. Not formatted.
  # - header__search_form_content: Replace the built-in GET form while retaining the Search disclosure. Not formatted.
  #}
-{% import '@base/_colorways.twig' as colorways %}
 
 {% set header__base_class = header__base_class|default('header') %}
 {% set header_id = header__id|default('site-header')|trim ?: 'site-header' %}
@@ -48,11 +45,6 @@
   class: bem(header__base_class, header__modifiers, header__blockname, header__classes),
   id: header__attributes.id|default(header_id),
 }) %}
-{% if header__theme or header__theme__variation %}
-  {% set header__attributes = header__attributes|merge({
-    'data-component-theme': header__theme|default(colorways.default()) ~ ' ' ~ (header__theme__variation == 'dark' ? 'dark' : 'light'),
-  }) %}
-{% endif %}
 
 {% set logo = header__logo|default({}) %}
 {% set logo_markup %}

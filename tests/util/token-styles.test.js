@@ -1,8 +1,23 @@
 /**
- * @file Verifies the generated palette and theme selectors.
+ * @file Verifies the generated palette and colorway selectors.
  */
 
 import { readFileSync } from 'node:fs';
+import { createTwigTestRenderer } from '../helpers/twig.js';
+
+const container = createTwigTestRenderer().loadTemplate(
+  '@layout/container/container.twig',
+);
+
+function selection(colorway, variation) {
+  const template = document.createElement('template');
+  template.innerHTML = container({
+    container__colorway: colorway,
+    container__colorway__variation: variation,
+    container__content: 'Example',
+  });
+  return template.content.firstElementChild;
+}
 
 const css = readFileSync(
   new URL('../../src/base/tokens/_colorway-properties.scss', import.meta.url),
@@ -19,7 +34,7 @@ beforeAll(() => {
 
 afterAll(() => stylesheet.remove());
 
-test('both variations of every theme reference the same root brand step', () => {
+test('both variations of every colorway reference the same root brand step', () => {
   const rules = [...stylesheet.sheet.cssRules];
   const palette = rules.find((rule) => rule.selectorText === ':root');
   expect(palette.style.getPropertyValue('--pal-brand-800')).toBe('#005f89');
@@ -34,10 +49,8 @@ test('both variations of every theme reference the same root brand step', () => 
     ['pilot-light light', 'link'],
     ['pilot-light dark', 'inverse-link'],
   ];
-  const wrapper = document.createElement('div');
-
   for (const [theme, role] of cases) {
-    wrapper.dataset.componentTheme = theme;
+    const wrapper = selection(...theme.split(' '));
     const values = rules
       .filter((rule) => wrapper.matches(rule.selectorText))
       .map((rule) => rule.style.getPropertyValue(`--clr-${role}`));
@@ -46,24 +59,25 @@ test('both variations of every theme reference the same root brand step', () => 
 });
 
 test.each(['light', 'dark'])(
-  'matches a bare %s attribute only with the corresponding Cast Iron selector',
+  'resolves %s alone through Container, leaving the root and bare variation unselected',
   (variation) => {
-    const wrapper = document.createElement('div');
     const rules = [...stylesheet.sheet.cssRules].filter((rule) =>
       rule.style.getPropertyValue('--clr-scheme'),
     );
-    const matches = (theme) => {
-      wrapper.dataset.componentTheme = theme;
-      return rules.filter((rule) => wrapper.matches(rule.selectorText));
-    };
-
-    const bare = matches(variation);
-    expect(bare).toHaveLength(1);
-    expect(matches(`cast-iron ${variation}`)).toEqual(bare);
-    for (const theme of ['sea-salt', 'blue-plate', 'pilot-light']) {
-      const named = matches(`${theme} ${variation}`);
+    const matches = (node) =>
+      rules.filter((rule) => node.matches(rule.selectorText));
+    expect(matches(document.documentElement)).toHaveLength(0);
+    expect(matches(selection())).toHaveLength(0);
+    const bare = document.createElement('div');
+    bare.setAttribute('data-component-colorway', variation);
+    expect(matches(bare)).toHaveLength(0);
+    const selected = matches(selection(null, variation));
+    expect(selected).toHaveLength(1);
+    expect(matches(selection('cast-iron', variation))).toEqual(selected);
+    for (const colorway of ['sea-salt', 'blue-plate', 'pilot-light']) {
+      const named = matches(selection(colorway, variation));
       expect(named).toHaveLength(1);
-      expect(named[0]).not.toBe(bare[0]);
+      expect(named[0]).not.toBe(selected[0]);
     }
   },
 );

@@ -54,8 +54,8 @@ export default {
         ...fixture,
         ...args,
         banner__width: width,
-        banner__theme: theme,
-        banner__theme__variation: themeVariation,
+        banner__colorway: theme,
+        banner__colorway__variation: themeVariation,
         banner__video: { ...video, show_placeholder: showVideoPlaceholder },
         banner__ctas: showPrimaryCta
           ? actions.slice(0, showSecondaryCta ? 2 : 1)

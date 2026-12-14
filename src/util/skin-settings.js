@@ -24,7 +24,10 @@ import {
   skinSettingsPresets,
 } from './skin-settings-presets.js';
 import { downloadStorybookFile } from './storybook-download.js';
-import { themingSpecimenContext } from './storybook-theming-specimen.js';
+import {
+  selectSpecimenColorway,
+  themingSpecimenContext,
+} from './storybook-theming-specimen.js';
 
 const context = { tokens, components };
 const skinTokens = [];
@@ -218,7 +221,6 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
   const theme = get('[data-skin-settings-theme]');
   const variation = get('[data-skin-settings-variation]');
   const specimen = get('[data-theme-builder-specimen]');
-  const paint = get('[data-skin-settings-paint]');
   const hooks = get('[data-skin-settings-hooks]');
   const status = get('[data-skin-settings-status]');
   const transfer = get('[data-skin-settings-transfer]');
@@ -249,17 +251,24 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
     );
   }
 
-  /** Paints the specimen and keeps current control values and defaults visible. */
-  function refresh() {
-    skin.value = draft.skin;
-    factor.value = String(draft.density);
+  /** Resolve role-based hooks on the selected Container, including after a switch. */
+  function paintSpecimen() {
+    const paint = selectSpecimenColorway(
+      specimen,
+      theme.value,
+      variation.value,
+    );
     const values = settingsDeclarations(draft, tokens);
     paint.removeAttribute('style');
     for (const [name, value] of Object.entries(values))
       paint.style.setProperty(name, value);
-    specimen.dataset.componentTheme = [theme.value, variation.value]
-      .filter(Boolean)
-      .join(' ');
+  }
+
+  /** Paints the specimen and keeps current control values and defaults visible. */
+  function refresh() {
+    skin.value = draft.skin;
+    factor.value = String(draft.density);
+    paintSpecimen();
     for (const token of [...skinTokens, ...densityTokens]) {
       const input = get(`[data-skin-token="${token.name}"]`);
       const value = tokenDefault(token, draft.skin);
@@ -355,9 +364,7 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
         for (const { name } of spacing) delete next.overrides[name];
         announcement = `Spacing factor set to ${factor.value}.`;
       } else if (target === theme || target === variation) {
-        specimen.dataset.componentTheme = [theme.value, variation.value]
-          .filter(Boolean)
-          .join(' ');
+        paintSpecimen();
         status.textContent = `Previewing ${theme.selectedOptions[0].text}, ${variation.value}.`;
         return;
       } else if (target.dataset.skinToken) {

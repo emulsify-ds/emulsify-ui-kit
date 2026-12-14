@@ -60,7 +60,7 @@ Without JavaScript, listeners use the browser's native audio controls. Their nam
 - Start the player muted and confirm you can unmute it. Hide the info row and confirm the native controls remain available.
 - Disable JavaScript and verify the native controls and transcript link work.
 - At 400% zoom, verify that the waveform and controls fit and the transcript link wraps.
-- In light and dark themes, check text, the play button, waveform progress, and visible focus for contrast. Inspect the native controls in the browsers you support.
+- In light and dark variations, check text, the play button, waveform progress, and visible focus for contrast. Inspect the native controls in the browsers you support.
 
 ## Content guidelines
 
@@ -111,13 +111,13 @@ Load the behavior shim before the component scripts. Resolve the waveform player
 
 ## Theming
 
-Set the hooks on the player to override its theme defaults.
+Set the hooks on the player to override its color defaults.
 
 - \`--audio-player-waveform-color\` defaults to an equal sRGB mix of \`--clr-body\` and \`--clr-background\`.
 - \`--audio-player-progress-color\` defaults to \`--clr-body\`.
 - \`--audio-player-control-color\` defaults to \`--clr-heading\`.
 
-The info row uses \`--clr-body\` for the title and \`--clr-secondary\` for the artist and time. The tooltip pairs \`--clr-background\` text with \`--clr-heading\`. Focus uses \`--clr-focus\`. The native controls follow the browser's appearance, and the transcript link inherits the theme's link styles.
+The info row uses \`--clr-body\` for the title and \`--clr-secondary\` for the artist and time. The tooltip pairs \`--clr-background\` text with \`--clr-heading\`. Focus uses \`--clr-focus\`. The native controls follow the browser's appearance, and the transcript link inherits the colorway's link styles.
 
 Without the skin, structure keeps the vendor stylesheet, waveform and playback controls, keyboard focus, and native audio fallback.
 

@@ -16,8 +16,6 @@
  # - footer__identifier_url: Optional URL for the parent organization.
  # - footer__identifier_links: Related policy or resource links for the parent organization.
  # - footer__identifier_label: Accessible name for the identifier section.
- # - footer__theme: Named theme for the footer. Omit both theme props to inherit.
- # - footer__theme__variation: Color variation for the chosen theme. A variation alone uses Cast Iron.
  # - footer__width: Maximum width of the content inside the footer.
  # - footer__id: Optional stable page-unique ID for the footer.
  # - footer__base_class: Replaces the component’s own BEM classes for theme styling.
@@ -32,7 +30,6 @@
  # - footer__suffix_content: Rendered content after the footer rows. Not formatted.
  #}
 {% import '@base/_url.twig' as urls %}
-{% import '@base/_colorways.twig' as colorways %}
 
 {% set footer__base_class = footer__base_class|default('footer') %}
 {% set footer__attributes = footer__attributes|default([]) %}
@@ -47,11 +44,6 @@
   id: footer__attributes.id|default(footer__id|default(null)),
   'data-footer-layout': footer__layout,
 }) %}
-{% if footer__theme or footer__theme__variation %}
-  {% set footer__attributes = footer__attributes|merge({
-    'data-component-theme': footer__theme|default(colorways.default()) ~ ' ' ~ (footer__theme__variation == 'dark' ? 'dark' : 'light'),
-  }) %}
-{% endif %}
 
 {% set logo = footer__logo|default({}) %}
 {% set logo_markup %}

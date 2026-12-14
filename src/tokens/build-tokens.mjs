@@ -313,16 +313,8 @@ const colorwayRoleValues = Object.fromEntries(
 
 function colorBlock(colorway, variation) {
   const inverse = variation === 'light' ? 'dark' : 'light';
-  const selectors = [
-    `[data-component-theme~='${colorway}'][data-component-theme~='${variation}']`,
-  ];
-  if (colorway === defaultColorway) {
-    selectors.push(`[data-component-theme='${variation}']`);
-    if (variation === 'light') selectors.unshift(':root');
-  }
-
   return [
-    `${selectors.join(',\n')} {`,
+    `[data-component-colorway~='${colorway}'][data-component-colorway~='${variation}'] {`,
     `  --clr-scheme: ${variation};`,
     `  --clr-inverse-scheme: ${inverse};`,
     ...customProperties('clr', colorwayRoleValues[colorway][variation]),

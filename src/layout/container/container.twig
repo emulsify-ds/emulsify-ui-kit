@@ -1,19 +1,19 @@
 {#
- # Constrains section content and applies a theme and vertical spacing.
+ # Sets section width, vertical spacing and an optional colorway.
  #
  # Props:
  # - container__element: Semantic HTML element for the outer wrapper.
  # - container__id: Stable page-unique suffix for the section anchor.
  # - container__width: Maximum inline size of the inner wrapper.
  # - container__alignment: Horizontal placement of the inner wrapper.
- # - container__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.
- # - container__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses the default theme.
- # - container__show_background: Paint the active theme's background on the outer wrapper.
- # - container__gradient: Paint a brand gradient behind the section. The section renders in its theme's dark variation, so text stays readable, and a texture draws over it.
+ # - container__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - container__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - container__show_background: Paint the active colorway's background on the outer wrapper.
+ # - container__gradient: Paint a brand gradient behind the section. The section renders in its colorway's dark variation, so text stays readable, and a texture draws over it.
  # - container__texture: Decorative pattern on the container's background surface.
  # - container__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
  # - container__layout: Stack the introduction and content or lay them out side by side at the medium container breakpoint.
- # - container__style: The contained style gives the inner wrapper a themed background and inset padding.
+ # - container__style: The contained style gives the inner wrapper a background in the local colorway and inset padding.
  # - container__align_intro: Text alignment inside the introduction.
  # - container__overline: Short lead-in above the heading.
  # - container__heading: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
@@ -62,29 +62,21 @@
 {% set container__width = legacy_widths[container__width]|default(container__width) %}
 {% set container__width = container__width in ['narrow', 'content', 'wide', 'full'] ? container__width : 'content' %}
 
-{% set theme_tokens = container__theme|default('')|trim|split(' ') %}
-{% set theme_name = theme_tokens|first %}
-{% set theme_variation = theme_tokens|last %}
-{% if theme_name in ['standard', 'inverse'] %}
-  {% set theme_variation = theme_name == 'inverse' ? 'dark' : 'light' %}
-  {% set theme_name = colorways.default() %}
-{% elseif theme_name in ['default', 'light', 'dark'] %}
-  {% set theme_name = colorways.default() %}
-{% endif %}
-{% set theme_variation = container__theme__variation|default(theme_variation) %}
 {% set gradient = container__gradient is same as(true) %}
+{% set colorway = container__colorway|default('')|trim %}
+{% set scope = null %}
+{% if gradient or colorway or container__colorway__variation %}
+  {% set name = colorway and colorway in colorways.names()|split(' ') ? colorway : colorways.default() %}
+  {% set variation = gradient or container__colorway__variation == 'dark' ? 'dark' : 'light' %}
+  {# Without installed names, select just the System variation. #}
+  {% set scope = (name ~ ' ' ~ variation)|trim %}
+{% endif %}
 
 {% set container__modifiers = container__modifiers|default([]) %}
 {% set container__attributes = container__attributes|default([]) %}
 {% if gradient or container__show_background is same as(true) or container__show_background is same as('true') %}
   {% set container__modifiers = container__modifiers|merge(['with-bg']) %}
   {% set container__attributes = container__attributes|merge({'data-component-bg': 'true'}) %}
-{% endif %}
-{% if gradient or theme_tokens|first or container__theme__variation %}
-  {% set theme_variation = gradient or theme_variation == 'dark' ? 'dark' : 'light' %}
-  {% set container__attributes = container__attributes|merge({
-    'data-component-theme': (theme_name|default(colorways.default()) ~ ' ' ~ theme_variation)|trim,
-  }) %}
 {% endif %}
 {% if container__id is not empty and container__attributes.id is empty %}
   {% set container__attributes = container__attributes|merge({'id': 'section-' ~ container__id}) %}
@@ -99,6 +91,7 @@
 {% set container__attributes = container__attributes|merge({
   'class': bem(container__base_class, container__modifiers, container__blockname, container__classes),
   'data-component-width': container__width,
+  'data-component-colorway': scope,
   'data-component-alignment': container__alignment|default('center'),
   'data-align-container-intro': container__align_intro|default('left'),
   'data-component-layout': container__layout|default('stacked'),

@@ -42,8 +42,8 @@ function gradientExample(style, texture = 'none') {
         banner__gradient: true,
         banner__texture: texture,
         banner__width: width,
-        banner__theme: theme,
-        banner__theme__variation: themeVariation,
+        banner__colorway: theme,
+        banner__colorway__variation: themeVariation,
       }),
     ),
   };

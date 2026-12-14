@@ -45,7 +45,7 @@ The heading, supporting copy, and links render without JavaScript. Keep navigati
 - Use the keyboard to tab through the breadcrumbs, CTAs, and media controls in the page’s reading order.
 - With a screen reader, verify the single main h1 and any breadcrumb landmark, link names, or media alternatives.
 - At 400% zoom, check that the title, description, actions, and media fit the available width.
-- Check contrast for heading, copy, links, and focus indicators in light and dark themes.
+- Check contrast for heading, copy, links, and focus indicators in light and dark variations.
 
 ## Content guidelines
 
@@ -85,7 +85,7 @@ Use the queried post title and optional rendered breadcrumb and description slot
 
 ## Theming
 
-Page Title uses the active theme's body and heading roles. Set the shared Container props for section width, spacing, theme variation, and background.
+Page Title uses the active colorway's body and heading roles. Set the shared Container props for section width, spacing, colorway variation, and background.
 
 Structure keeps the breadcrumb, copy, actions, and media in their responsive layout, including either inline media alignment.
 

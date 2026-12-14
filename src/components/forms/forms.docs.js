@@ -50,7 +50,7 @@ After someone changes and leaves an invalid field, the browser can apply an erro
 - Use the keyboard to use Tab and Shift+Tab through each field and use the native keys for changing values and submitting.
 - With a screen reader, verify labels, legends, required states, descriptions, and error messages.
 - At 400% zoom, check wrapping and make sure every input, error, and button remains visible.
-- Check contrast for text, boundaries, error states, and focus indicators in light and dark themes.
+- Check contrast for text, boundaries, error states, and focus indicators in light and dark variations.
 - Leave an edited email field with an invalid value and check the thicker border. Check that an untouched required field keeps its normal appearance.
 - Submit an invalid value with JavaScript enabled and disabled. Confirm errors remain associated with the field and previously entered values are retained.
 
@@ -170,9 +170,9 @@ When rendering field partials directly, give each one a plain attribute map. For
 
 ## Theming
 
-Text fields, textareas, selects, and choices use the active theme's \`--clr-field\` fill. Range tracks, file controls, and color swatch surrounds use it too. The fill advances to \`--clr-field-2\` inside a raised surface such as a contained section, an Offcanvas dialog, or a choice tile. Disabled text fields use the theme background and secondary text. Single-line text, date, and time fields share a 48px minimum height with labels above. An integrated label and its 40px input row share one frame. Labels use regular-weight caption type. Checkboxes and radios draw a compact 20px shape inside a 44px input. The switch draws a compact track inside the same target, and the thumb's position and mark show its state. Set \`--forms-control-border\` to override the default boundary. Keep at least 3:1 contrast against the field fill and adjacent surface.
+Text fields, textareas, selects, and choices use the active colorway's \`--clr-field\` fill. Range tracks, file controls, and color swatch surrounds use it too. The fill advances to \`--clr-field-2\` inside a raised surface such as a contained section, an Offcanvas dialog, or a choice tile. Disabled text fields use the colorway background and secondary text. Single-line text, date, and time fields share a 48px minimum height with labels above. An integrated label and its 40px input row share one frame. Labels use regular-weight caption type. Checkboxes and radios draw a compact 20px shape inside a 44px input. The switch draws a compact track inside the same target, and the thumb's position and mark show its state. Set \`--forms-control-border\` to override the default boundary. Keep at least 3:1 contrast against the field fill and adjacent surface.
 
-Date and time fields use the active Container palette for their surface and the controls the browser exposes to CSS. They pass the theme's light or dark scheme to the browser, which determines the native popup's appearance. Single selects get a themed picker with padded options, group dividers, and trailing checkmarks where \`appearance: base-select\` is supported. Sized and multiple selects remain native with their own list spacing.
+Date and time fields use the active Container palette for their surface and the controls the browser exposes to CSS. They pass the colorway's light or dark scheme to the browser, which determines the native popup's appearance. Single selects get a themed picker with padded options, group dividers, and trailing checkmarks where \`appearance: base-select\` is supported. Sized and multiple selects remain native with their own list spacing.
 
 The field fill deepens on hover. Errors have a thicker validation edge. Keyboard focus shows a solid ring immediately. Its offset eases outward when motion is allowed and reaches its final position immediately under reduced motion. Choice marks, switch thumb, tiles, picker, and range thumb follow the same preference. The stylesheet recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
 

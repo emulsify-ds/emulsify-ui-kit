@@ -23,7 +23,15 @@
     font-size: font-size('caption');
     color: var(
       --image-color-caption,
-      color-mix(in srgb, var(--clr-body) 80%, var(--clr-background))
+      var(
+        --local-image-color-caption,
+        color-mix(in srgb, var(--clr-body) 80%, var(--clr-background))
+      )
     );
+
+    // A Gallery dialog can extend beyond its Container over a dark System page.
+    :where(.gallery__offcanvas dialog:modal) & {
+      --local-image-color-caption: var(--clr-body);
+    }
   }
 }

@@ -16,7 +16,7 @@ Use an enum for a choice between named options such as position. Reserve names t
 | `<block>__ctas` | Render up to two `{ content, url, icon?, icon_position? }` items with `cta`. Map `content` to `cta__text` and forward the other item keys to their `cta__*` props. |
 | `<block>__image`, `<block>__video`, `<block>__logo` | Pass one nullable object per media component, with keys such as `src`, `alt`, or `sources` from Image, Video, or Logo. |
 | `<block>__media_content` | Provide this slot for composed media. |
-| `__width`, `__theme`, `__theme__variation`, `__show_background`, `__spacing`, `__id`, `__container__modifiers` | Prefix each with the block name and forward through the shared container contract. Omitting the theme and variation inherits the enclosing theme. |
+| `__width`, `__colorway`, `__colorway__variation`, `__show_background`, `__spacing`, `__id`, `__container__modifiers` | Prefix each with the block name and forward through the shared container contract. Omit both colorway props to inherit the enclosing Container or System. |
 | `__base_class` | Replace the component's root and element BEM classes with names the theme styles. Static `js-` hooks keep the stock block name. |
 | `__blockname` | Nest the root under a parent BEM block. The root carries `<parent>__<base>` and any nested modifier classes alongside `<base>`. |
 | `__additional_classes` | Add classes to the component's BEM root while keeping its existing names. |
@@ -26,6 +26,8 @@ Use an enum for a choice between named options such as position. Reserve names t
 Declare forwarded media as closed objects with `additionalProperties: false`. Copy the supported leaf prop definitions onto unprefixed keys, and map each key explicitly when including the leaf. Keep parent-specific defaults in the template. Hero also accepts the parent-only `background` key in its video object.
 
 Include `@layout/container/container.twig` for sections and forward the shared props to the corresponding `container__*` keys. `__container__modifiers` maps to `container__modifiers`. Use `narrow`, `content`, `wide`, or `full` for width. Set vertical spacing through `container__spacing` and keep modifiers for component-specific classes. Capture the composed markup and pass it as `container__content`. For repeated items with equal or focused columns, include `@layout/grid/grid.twig` and pass the direct grid items as `grid__content`.
+
+Only [Container](styling.md#container-colorways) emits `data-component-colorway`. A name alone selects light. A variation alone selects the installed default or System. Header, Footer and Offcanvas inherit from the caller. Keep their landmarks and triggers inside the caller’s existing layout.
 
 Include `'emulsify-ui-kit:cta'` for calls to action. Use an anchor for navigation, a button for actions, and a span for a presentational label inside a linked composite. Use a plain anchor for text links. The Base stylesheet provides their color, underline, and focus styles.
 

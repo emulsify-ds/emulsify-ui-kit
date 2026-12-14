@@ -39,7 +39,7 @@ Place one Footer after the page's main landmark and outside sectioning elements 
 - Confirm that the page has one contentinfo landmark and that navigation landmarks have distinct names.
 - Tab through the links in reading order and check that focus stays visible.
 - At 320 CSS pixels and 400% zoom, check wrapping and access to every link.
-- Check text, icons, borders, and focus in light and dark themes and in forced colors.
+- Check text, icons, borders, and focus in light and dark variations and in forced colors.
 
 ## Content guidelines
 
@@ -125,7 +125,7 @@ Render the Footer outside the page's main element. Pass the logo and other optio
 
 ## Theming
 
-Footer inherits the surrounding theme when both theme props are omitted. Set \`footer__theme\` and \`footer__theme__variation\` to apply a theme on the landmark. The width controls the inner layout and defaults to wide. The background layers a subtle gradient over Container’s Waves texture. Both use the active theme’s texture color.
+Footer inherits the enclosing Container’s colors. To select a separate colorway, wrap the whole footer in a Container with \`container__colorway\`, \`container__colorway__variation\`, \`container__width: 'full'\` and \`container__spacing: 'none'\`. Keep the footer outside the main element. The width controls the inner layout and defaults to wide. The background layers a subtle gradient over Container’s Waves texture. Both use the active colorway’s texture color.
 
 Structure keeps the responsive link groups, wrapping, and keyboard target sizes on a neutral surface.
 

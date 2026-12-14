@@ -50,8 +50,8 @@ export default {
       template({
         ...fixture,
         resource_list__width: width,
-        resource_list__theme: theme,
-        resource_list__theme__variation: themeVariation,
+        resource_list__colorway: theme,
+        resource_list__colorway__variation: themeVariation,
         resource_list__show_background: true,
         resource_list__heading: showHeading ? heading : null,
         resource_list__items: showItemDetails

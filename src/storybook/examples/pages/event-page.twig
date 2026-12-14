@@ -58,12 +58,13 @@
       ],
     }, with_context: false) }}
   </main>
-  {{ include('@examples/examples/pages/_page-footer.twig', {}, with_context: false) }}
+  {{ include('@examples/examples/pages/_page-footer.twig', { theme: theme }, with_context: false) }}
 {% endset %}
 {{ include('@layout/container/container.twig', {
   container__width: 'full',
   container__spacing: 'none',
-  container__theme__variation: themeVariation|default('light'),
+  container__colorway: theme,
+  container__colorway__variation: themeVariation|default('light'),
   container__show_background: true,
   container__content: page,
 }, with_context: false) }}

@@ -218,10 +218,9 @@ function twigStyling(
         ) {
           const [expression] = parts(tokens.slice(index + 2), ',', '}', 2);
           if (dataName.test(key)) {
-            // Theme names come from callers and can include custom palettes.
+            // Container composes the installed name and variation at render time.
             const values =
-              key === 'data-component-theme' &&
-              parts(expression, '~').length > 1
+              key === 'data-component-colorway'
                 ? []
                 : twigValues(expression, bindings, known).filter(Boolean);
             add(data, key, values);

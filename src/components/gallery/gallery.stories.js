@@ -118,8 +118,8 @@ export default {
         gallery__text:
           'Explore dunes, waterways, and mountains photographed from the International Space Station.',
         gallery__width: width,
-        gallery__theme: theme,
-        gallery__theme__variation: themeVariation,
+        gallery__colorway: theme,
+        gallery__colorway__variation: themeVariation,
         gallery__show_background: true,
         gallery__items: galleryItems
           .slice(0, imageCount)

@@ -98,22 +98,22 @@ props:
       description: Horizontal placement of the inner container.
       enum: [left, center, right, null]
       default: center
-    tabs__theme:
+    tabs__colorway:
       type: [string, 'null']
-      title: Theme
-      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      title: Colorway
+      description: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
       enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
       default: null
-    tabs__theme__variation:
+    tabs__colorway__variation:
       type: [string, 'null']
-      title: Theme variation
-      description: Choose a light or dark variation for the container.
+      title: Colorway variation
+      description: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
       enum: [light, dark, null]
       default: null
     tabs__show_background:
       type: [boolean, 'null']
       title: Show background
-      description: Paint the active theme's background on the section.
+      description: Paint the active colorway's background on the section.
       default: false
     tabs__spacing:
       type: [string, 'null']

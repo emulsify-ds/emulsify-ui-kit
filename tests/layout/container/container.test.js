@@ -20,8 +20,8 @@ test('writes the section id and layout attributes on the wrapper', () => {
     container__id: 'overview',
     container__width: 'wide',
     container__alignment: 'right',
-    container__theme: 'cast-iron',
-    container__theme__variation: 'dark',
+    container__colorway: 'cast-iron',
+    container__colorway__variation: 'dark',
     container__spacing: 'three-bottom',
     container__show_background: true,
     container__attributes: { 'aria-label': 'Overview' },
@@ -33,7 +33,7 @@ test('writes the section id and layout attributes on the wrapper', () => {
   expect(container.id).toBe('section-overview');
   expect(container.getAttribute('aria-label')).toBe('Overview');
   expect(container.dataset).toMatchObject({
-    componentTheme: 'cast-iron dark',
+    componentColorway: 'cast-iron dark',
     componentWidth: 'wide',
     componentAlignment: 'right',
     componentSpacing: 'three-bottom',
@@ -46,19 +46,27 @@ test('writes the section id and layout attributes on the wrapper', () => {
 });
 
 test.each([
-  [{ container__theme: 'cast-iron' }, 'cast-iron light'],
-  [{ container__theme: 'sea-salt' }, 'sea-salt light'],
-  [{ container__theme: 'blue-plate' }, 'blue-plate light'],
+  [{ container__colorway: 'cast-iron' }, 'cast-iron light'],
+  [{ container__colorway: 'sea-salt' }, 'sea-salt light'],
+  [{ container__colorway: 'blue-plate' }, 'blue-plate light'],
   [
-    { container__theme: 'pilot-light', container__theme__variation: 'dark' },
+    {
+      container__colorway: 'pilot-light',
+      container__colorway__variation: 'dark',
+    },
     'pilot-light dark',
   ],
-  [{ container__theme__variation: 'dark' }, 'cast-iron dark'],
-  [{ container__theme: null, container__theme__variation: null }, undefined],
-])('composes or inherits the theme for %j', (props, expected) => {
+  [{ container__colorway__variation: 'dark' }, 'cast-iron dark'],
+  [{}, undefined],
+  [{ container__colorway: 'retired' }, 'cast-iron light'],
+  [
+    { container__colorway: null, container__colorway__variation: null },
+    undefined,
+  ],
+])('composes or inherits the colorway for %j', (props, expected) => {
   const container = renderContainer(props);
 
-  expect(container.dataset.componentTheme).toBe(expected);
+  expect(container.dataset.componentColorway).toBe(expected);
   expect(container.dataset.componentWidth).toBe('content');
   expect(container.dataset.componentSpacing).toBe('one');
   expect(container.dataset.componentBg).toBeUndefined();
@@ -69,19 +77,23 @@ test.each([true, 'true'])('paints the background for %j', (value) => {
 
   expect(container.classList.contains('container--with-bg')).toBe(true);
   expect(container.dataset.componentBg).toBe('true');
+  expect(container.dataset.componentColorway).toBeUndefined();
 });
 
 test.each([
   [{}, 'cast-iron dark'],
-  [{ container__theme__variation: 'light' }, 'cast-iron dark'],
+  [{ container__colorway__variation: 'light' }, 'cast-iron dark'],
   [
-    { container__theme: 'sea-salt', container__theme__variation: 'light' },
+    {
+      container__colorway: 'sea-salt',
+      container__colorway__variation: 'light',
+    },
     'sea-salt dark',
   ],
-])('uses dark theme roles for a gradient with %j', (props, theme) => {
+])('uses dark colorway roles for a gradient with %j', (props, colorway) => {
   const container = renderContainer({ ...props, container__gradient: true });
 
-  expect(container.dataset.componentTheme).toBe(theme);
+  expect(container.dataset.componentColorway).toBe(colorway);
   expect(container.dataset.componentGradient).toBe('true');
   expect(container.dataset.componentBg).toBe('true');
 });
@@ -90,38 +102,107 @@ test.each([false, null])('leaves the gradient off for %j', (gradient) => {
   const container = renderContainer({ container__gradient: gradient });
 
   expect(container.dataset.componentGradient).toBeUndefined();
-  expect(container.dataset.componentTheme).toBeUndefined();
+  expect(container.dataset.componentColorway).toBeUndefined();
 });
 
-test.each([
-  ['default', 'cast-iron light'],
-  ['inverse', 'cast-iron dark'],
-  ['standard', 'cast-iron light'],
-  ['dark', 'cast-iron dark'],
-  ['light', 'cast-iron light'],
-])('maps the legacy theme %s to %s', (theme, expected) => {
-  const container = renderContainer({ container__theme: theme });
-  expect(container.dataset.componentTheme).toBe(expected);
-});
-
-test('keeps an explicitly requested variation without an installed theme', () => {
+function withColorways(names, defaultName) {
   const source = readFileSync(template.path, 'utf8').replace(
     /\{% import '@base\/_colorways\.twig' as colorways %\}/u,
-    '{% macro default() %}{% endmacro %}{% import _self as colorways %}',
+    `{% macro default() %}${defaultName}{% endmacro %}{% macro names() %}${names.join(' ')}{% endmacro %}{% import _self as colorways %}`,
   );
-  const unthemed = compileTemplate(source);
+  return compileTemplate(source);
+}
+
+test('validates complete names against a custom install and falls back to its own default', () => {
+  const custom = withColorways(['orchard', 'river-stone'], 'river-stone');
+  for (const [props, expected] of [
+    [{ container__colorway: 'orchard' }, 'orchard light'],
+    [{ container__colorway: 'river' }, 'river-stone light'],
+    [{ container__colorway: 'orchard dark' }, 'river-stone light'],
+    [
+      {
+        container__colorway: 'cast-iron',
+        container__colorway__variation: 'dark',
+      },
+      'river-stone dark',
+    ],
+    [{ container__colorway__variation: 'dark' }, 'river-stone dark'],
+  ]) {
+    document.body.innerHTML = custom.render(props);
+    expect(document.body.firstElementChild.dataset.componentColorway).toBe(
+      expected,
+    );
+  }
+});
+
+test('keeps an explicitly requested variation without installed colorways', () => {
+  const system = withColorways([], '');
   for (const [props, variation] of [
-    [{ container__theme: 'inverse' }, 'dark'],
-    [{ container__theme: 'default' }, 'light'],
-    [{ container__theme__variation: 'dark' }, 'dark'],
+    [{ container__colorway: 'retired' }, 'light'],
+    [
+      {
+        container__colorway: 'retired',
+        container__colorway__variation: 'dark',
+      },
+      'dark',
+    ],
+    [{ container__colorway__variation: 'dark' }, 'dark'],
     [{ container__gradient: true }, 'dark'],
     [{}, undefined],
   ]) {
-    document.body.innerHTML = unthemed.render(props);
-    expect(document.body.firstElementChild.dataset.componentTheme).toBe(
+    document.body.innerHTML = system.render(props);
+    expect(document.body.firstElementChild.dataset.componentColorway).toBe(
       variation,
     );
   }
+});
+
+test.each([
+  [
+    'header',
+    'header',
+    { header__id: 'site-header', header__skip_target: 'main' },
+  ],
+  [
+    'footer',
+    'footer',
+    { footer__width: 'wide', footer__legal_text: 'Example' },
+  ],
+  ['offcanvas', 'dialog', { offcanvas__heading: 'Details' }],
+])(
+  '%s inherits the enclosing Container without creating its own scope',
+  (name, selector, props) => {
+    const child = loadTemplate('emulsify-ui-kit:' + name);
+    const section = renderContainer({
+      container__colorway: 'pilot-light',
+      container__colorway__variation: 'dark',
+      container__width: 'full',
+      container__spacing: 'none',
+      container__content: child.render(props),
+    });
+    expect(section.dataset.componentColorway).toBe('pilot-light dark');
+    expect(
+      section.querySelector(selector).closest('[data-component-colorway]'),
+    ).toBe(section);
+    expect(section.querySelector('[data-component-colorway]')).toBeNull();
+  },
+);
+
+test('keeps a nested selection independent of its parent and sibling', () => {
+  const inner = template.render({
+    container__colorway: 'blue-plate',
+    container__colorway__variation: 'dark',
+  });
+  const sibling = template.render({ container__show_background: true });
+  const section = renderContainer({
+    container__colorway: 'sea-salt',
+    container__content: inner + sibling,
+  });
+  const [selected, inherited] = section.querySelectorAll('.js-container');
+  expect(section.dataset.componentColorway).toBe('sea-salt light');
+  expect(selected.dataset.componentColorway).toBe('blue-plate dark');
+  expect(inherited.dataset.componentColorway).toBeUndefined();
+  expect(inherited.closest('[data-component-colorway]')).toBe(section);
 });
 
 test.each([

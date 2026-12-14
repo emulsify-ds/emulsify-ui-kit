@@ -47,7 +47,7 @@ Native cells and headers keep their relationships without JavaScript. The focusa
 - At an overflowing width, tab to the labelled scroll region, scroll with the keyboard, and then tab out.
 - With a screen reader, verify the caption and row and column header associations.
 - At 400% zoom, check that any horizontal scrolling stays inside the table region and content is reachable.
-- Check contrast for header and cell text, separators that convey meaning, and scroll-region focus in light and dark themes.
+- Check contrast for header and cell text, separators that convey meaning, and scroll-region focus in light and dark variations.
 - Disable JavaScript and verify the table caption, header relationships, and data are still rendered.
 
 ## Content guidelines
@@ -85,7 +85,7 @@ Map table field data to columns and rows. Supply a descriptive caption and use a
 
 ## Theming
 
-The table inherits the surrounding theme. Override \`--table-header-background\` and \`--table-stripe-background\` to change the surfaces. Set \`--table-border-color\` or \`--table-padding\` to adjust the cell borders or inset.
+The table inherits the surrounding colorway. Override \`--table-header-background\` and \`--table-stripe-background\` to change the surfaces. Set \`--table-border-color\` or \`--table-padding\` to adjust the cell borders or inset.
 
 Structure keeps the table layout, a small gap between cell contents, and keyboard scrolling for wide tables.
 

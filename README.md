@@ -2,7 +2,7 @@
 
 # Emulsify UI Kit 2.0
 
-Build Drupal themes with Single Directory Components, a shared token system, and Storybook. The same Twig templates work in WordPress with Timber. Standalone Twig support is experimental in 2.0. The kit includes layout primitives, light and dark themes, and accessible components for content, navigation, and forms.
+Build Drupal themes with Single Directory Components, a shared token system, and Storybook. The same Twig templates work in WordPress with Timber. Standalone Twig support is experimental in 2.0. The kit includes layout primitives, light and dark colorways, and accessible components for content, navigation, and forms.
 
 Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for the original Inter design, or use Structure only as the foundation for your own skin. [Skin selection and authoring](docs/styling.md#skins)
 
@@ -187,6 +187,10 @@ First, get your own copy of the [Emulsify UI kit](https://www.figma.com/communit
 
 The kit's Design Tokens Community Group (DTCG) files are the source of truth. Color lives in `src/colorways/`. Foundation tokens and the skin token contract live in `src/tokens/`. Each skin supplies its own values under `src/skins/<skin>/tokens/`. After 2.0, Figma and Tokens Studio will be updated from those files.
 
+### Choose colors for a section
+
+Unwrapped content uses System colors and follows the device scheme. Render [Container](docs/styling.md#container-colorways) with `container__colorway: 'sea-salt'` and `container__colorway__variation: 'dark'` to select that pair. Set `container__show_background: true` to paint the surface. Sections such as Banner forward the same options with their own prefix. Omit both colorway props to inherit.
+
 ### Rebuild tokens in an installed theme
 
 Install Style Dictionary in the theme root to run the shared token build.
@@ -208,7 +212,7 @@ Add these scripts to the theme's `package.json`.
 }
 ```
 
-Add `src/tokens/brand.tokens.json` for project color and foundation overrides. Put skin token changes in your skin's `tokens/` directory. Run `npm run tokens:build` to regenerate the Base token files, skin token modules, and theme metadata, then run `npm run tokens:check` before rebuilding your stylesheets. [Token tiers and overlay format](docs/styling.md#token-tiers)
+Add `src/tokens/brand.tokens.json` for project color and foundation overrides. Put skin token changes in your skin's `tokens/` directory. Run `npm run tokens:build` to regenerate the Base token files, skin token modules, and colorway metadata, then run `npm run tokens:check` before rebuilding your stylesheets. [Token tiers and overlay format](docs/styling.md#token-tiers)
 
 ### Preview a brand in Storybook
 

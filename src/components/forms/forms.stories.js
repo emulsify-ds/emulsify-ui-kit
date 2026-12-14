@@ -454,8 +454,8 @@ function renderKitchenSinkOnBackgrounds({
       const gradient = background === 'gradient';
       return containerTwig({
         container__id: `kitchen-sink-${background}`,
-        container__theme: themeName,
-        container__theme__variation: gradient ? 'dark' : 'light',
+        container__colorway: themeName,
+        container__colorway__variation: gradient ? 'dark' : 'light',
         container__gradient: gradient,
         container__texture: gradient ? null : 'waves',
         container__style: 'contained',

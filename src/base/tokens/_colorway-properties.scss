@@ -60,9 +60,7 @@
   --pal-error-dark: #d80f0f;
 }
 
-:root,
-[data-component-theme~='cast-iron'][data-component-theme~='light'],
-[data-component-theme='light'] {
+[data-component-colorway~='cast-iron'][data-component-colorway~='light'] {
   --clr-scheme: light;
   --clr-inverse-scheme: dark;
   --clr-body: var(--pal-neutral-900);
@@ -117,8 +115,7 @@
   --clr-inverse-deep-highlight: var(--pal-support-900);
 }
 
-[data-component-theme~='cast-iron'][data-component-theme~='dark'],
-[data-component-theme='dark'] {
+[data-component-colorway~='cast-iron'][data-component-colorway~='dark'] {
   --clr-scheme: dark;
   --clr-inverse-scheme: light;
   --clr-body: var(--pal-white);
@@ -173,7 +170,7 @@
   --clr-inverse-deep-highlight: var(--pal-support-900);
 }
 
-[data-component-theme~='sea-salt'][data-component-theme~='light'] {
+[data-component-colorway~='sea-salt'][data-component-colorway~='light'] {
   --clr-scheme: light;
   --clr-inverse-scheme: dark;
   --clr-body: var(--pal-brand-1000);
@@ -228,7 +225,7 @@
   --clr-inverse-deep-highlight: var(--pal-support-900);
 }
 
-[data-component-theme~='sea-salt'][data-component-theme~='dark'] {
+[data-component-colorway~='sea-salt'][data-component-colorway~='dark'] {
   --clr-scheme: dark;
   --clr-inverse-scheme: light;
   --clr-body: var(--pal-white);
@@ -283,7 +280,7 @@
   --clr-inverse-deep-highlight: var(--pal-support-900);
 }
 
-[data-component-theme~='blue-plate'][data-component-theme~='light'] {
+[data-component-colorway~='blue-plate'][data-component-colorway~='light'] {
   --clr-scheme: light;
   --clr-inverse-scheme: dark;
   --clr-body: var(--pal-brand-1000);
@@ -338,7 +335,7 @@
   --clr-inverse-deep-highlight: var(--pal-support-900);
 }
 
-[data-component-theme~='blue-plate'][data-component-theme~='dark'] {
+[data-component-colorway~='blue-plate'][data-component-colorway~='dark'] {
   --clr-scheme: dark;
   --clr-inverse-scheme: light;
   --clr-body: var(--pal-white);
@@ -393,7 +390,7 @@
   --clr-inverse-deep-highlight: var(--pal-support-900);
 }
 
-[data-component-theme~='pilot-light'][data-component-theme~='light'] {
+[data-component-colorway~='pilot-light'][data-component-colorway~='light'] {
   --clr-scheme: light;
   --clr-inverse-scheme: dark;
   --clr-body: var(--pal-brand-1000);
@@ -448,7 +445,7 @@
   --clr-inverse-deep-highlight: var(--pal-support-900);
 }
 
-[data-component-theme~='pilot-light'][data-component-theme~='dark'] {
+[data-component-colorway~='pilot-light'][data-component-colorway~='dark'] {
   --clr-scheme: dark;
   --clr-inverse-scheme: light;
   --clr-body: var(--pal-white);

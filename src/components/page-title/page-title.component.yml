@@ -74,21 +74,22 @@ props:
       description: Alignment of the container's inner wrapper.
       enum: [left, center, right, null]
       default: center
-    page_title__theme:
+    page_title__colorway:
       type: [string, 'null']
-      title: Theme
-      description: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
+      title: Colorway
+      description: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
       default: null
-    page_title__theme__variation:
+    page_title__colorway__variation:
       type: [string, 'null']
-      title: Theme variation
-      description: Light or dark color roles.
+      title: Colorway variation
+      description: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
       enum: [light, dark, null]
       default: null
     page_title__show_background:
       type: [boolean, 'null']
       title: Show background
-      description: Paint the active theme's background on the section.
+      description: Paint the active colorway's background on the section.
       default: false
     page_title__spacing:
       type: [string, 'null']

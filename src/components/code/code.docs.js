@@ -31,7 +31,7 @@ The snippet slot preserves the markup and its formatting inside the preformatted
 
 ## Variants
 
-The panel uses the surrounding light or dark theme. Long lines scroll inside the panel. Copy is on by default. Set \`code__show_copy_button: false\` to omit the button.
+The panel uses the surrounding light or dark variation. Long lines scroll inside the panel. Copy is on by default. Set \`code__show_copy_button: false\` to omit the button.
 
 Set \`code__max_lines\` to an initial height in lines. A longer sample scrolls within that height. The enhanced Show all lines button switches between the capped and full heights.
 
@@ -52,7 +52,7 @@ The Copy button appears when the behavior attaches. Its name joins its visible l
 - Activate Copy twice and check that each result is announced. Check that a rejected clipboard write reports a failure and keeps focus on the button.
 - Expand and collapse a capped example with the keyboard. With JavaScript disabled, scroll the capped region and select its source text.
 - At 400% zoom, confirm any horizontal scrolling stays inside the code region.
-- Check contrast for code text and the region’s visible focus indicator in light and dark themes.
+- Check contrast for code text and the region’s visible focus indicator in light and dark variations.
 
 ## Content guidelines
 

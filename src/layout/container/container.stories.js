@@ -1,5 +1,5 @@
 /**
- * @file Previews Container content, named themes, and textures in Storybook.
+ * @file Previews Container content, named colorways, and textures in Storybook.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -43,9 +43,9 @@ export default {
         ...fixture,
         ...args,
         container__width: width,
-        container__theme: theme,
-        container__theme__variation: themeVariation,
-        container__show_background: Boolean(theme),
+        container__colorway: theme,
+        container__colorway__variation: themeVariation,
+        container__show_background: true,
         container__texture: container__show_texture
           ? args.container__texture
           : 'none',

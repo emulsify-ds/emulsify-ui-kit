@@ -40,8 +40,8 @@ export default {
     template({
       ...fixture,
       detail_list__width: width,
-      detail_list__theme: theme,
-      detail_list__theme__variation: themeVariation,
+      detail_list__colorway: theme,
+      detail_list__colorway__variation: themeVariation,
       detail_list__show_background: true,
     }),
   ),

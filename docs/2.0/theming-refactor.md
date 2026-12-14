@@ -1,6 +1,6 @@
 # Emulsify 2.0 · Structure, skins and colorways
 
-**14 December 2026 · Next up is [97d](refinement-prompts.md#97d-container-scope).** [Step 97](https://github.com/emulsify-ds/emulsify-ui-kit/pull/301) is complete. Work through [97a–97l](#active-refinement) before resuming the [postponed release work](#postponed-release-work). Step 98 shipped in 96b.
+**14 December 2026 · Next up is [97e](refinement-prompts.md#97e-storybook-controls).** [Step 97](https://github.com/emulsify-ds/emulsify-ui-kit/pull/301) is complete. Work through [97a–97l](#active-refinement) before resuming the [postponed release work](#postponed-release-work). Step 98 shipped in 96b.
 
 This roadmap describes the target. The [styling guide](../styling.md) describes the current build. Until each migration lands, use the existing names and commands in the guide. [Copy one implementation prompt](refinement-prompts.md) at a time.
 
@@ -90,7 +90,7 @@ Only [Container](../../src/layout/container/container.twig) establishes a named 
 | Gradient | Keep the selected name and force dark for the gradient surface. Preserve the toolbar choice for other sections. |
 | Missing or retired name | Validate against installed names. Fall back to the configured default, then the first installed name, then System. Reject invalid names in authoring and schema checks. |
 
-For example, a Sea Salt light section can contain a Blue Plate dark promotion. Its following paragraph stays Sea Salt light. An adjacent Pilot Light section and the page outside both are unchanged. Background paint, texture and width stay separate choices. The root fallback and missing-name behavior are proposed defaults to test against existing integrations.
+For example, a Sea Salt light section can contain a Blue Plate dark promotion. Its following paragraph stays Sea Salt light. An adjacent Pilot Light section and the page outside both are unchanged. Background paint, texture and width stay separate choices. With no installed names, a selected Container sets just the System variation. See [how to migrate existing selections](../migration-2.0.md#move-color-selection-to-container).
 
 ### Public migration
 
@@ -247,7 +247,7 @@ Mark a step complete only after verifying it. The step links open the correspond
 - [x] [97a · Structure](refinement-prompts.md#97a-structure) — Verify the CSS each component ships and close any layout or accessibility gaps.
 - [x] [97b · CLI compatibility](refinement-prompts.md#97b-cli-compatibility) — Verified [CLI #391](https://github.com/emulsify-ds/emulsify-cli/pull/391) at [`b33bc55`](https://github.com/emulsify-ds/emulsify-cli/commit/b33bc5563cc3cccc7b5dc44170862821aa5708fc) with both manifest formats and an edited step-97 install.
 - [x] [97c · Colorway sources](refinement-prompts.md#97c-colorway-sources) — Switch the kit's manifest, token build, scripts and install checks.
-- [ ] [97d · Container scope](refinement-prompts.md#97d-container-scope) — Move color selection to Container and migrate public props, markup and consumers.
+- [x] [97d · Container scope](refinement-prompts.md#97d-container-scope) — Move color selection to Container and migrate public props, markup and consumers.
 - [ ] [97e · Storybook controls](refinement-prompts.md#97e-storybook-controls) — Set preview defaults in the toolbar and migrate the browser checks.
 - [ ] [97f · Colorway Builder](refinement-prompts.md#97f-colorway-builder) — Share Container's installed choices, retire sample presets and preserve exports.
 - [ ] [97g · Skin Settings](refinement-prompts.md#97g-skin-settings) — Apply and clear settings across Storybook from the page.

@@ -39,7 +39,7 @@ test('theme CSS round trips root palette tokens and scoped colour role remaps', 
       /* Replace only the darker end of the brand ramp. */
       --pal-brand-800: #265d2d;
     }
-    [data-component-theme~='blue-plate'][data-component-theme~="dark"] {
+    [data-component-colorway~='blue-plate'][data-component-colorway~="dark"] {
       --clr-link: var(--pal-brand-100);
     }
   `);
@@ -74,7 +74,7 @@ test('theme CSS directs noncolour tokens and hooks to skin settings', () => {
   assert.throws(
     () =>
       css(
-        '[data-component-theme~="blue-plate"][data-component-theme~="light"] { --cta-color: #111; }',
+        '[data-component-colorway~="blue-plate"][data-component-colorway~="light"] { --cta-color: #111; }',
       ),
     /skin settings/iu,
   );
@@ -85,7 +85,7 @@ test('theme CSS directs noncolour tokens and hooks to skin settings', () => {
   assert.throws(
     () =>
       css(
-        '[data-component-theme~="blue-plate"][data-component-theme~="light"] { --clr-scheme: dark; }',
+        '[data-component-colorway~="blue-plate"][data-component-colorway~="light"] { --clr-scheme: dark; }',
       ),
     /selected theme variation/iu,
   );
@@ -96,8 +96,8 @@ test('theme CSS rejects selectors, non-token declarations and unsupported priori
     'main',
     ':root, main',
     ':root main',
-    '[data-component-theme~="dark"]',
-    '[data-component-theme="blue-plate"][data-component-theme="light"]',
+    '[data-component-colorway~="dark"]',
+    '[data-component-colorway="blue-plate"][data-component-colorway="light"]',
     '@layer emulsify.tokens',
   ]) {
     assert.throws(
@@ -105,6 +105,13 @@ test('theme CSS rejects selectors, non-token declarations and unsupported priori
       /unsupported theme selector/iu,
     );
   }
+  assert.throws(
+    () =>
+      css(
+        '[data-component-theme~="blue-plate"][data-component-theme~="light"] { --clr-body: #111; }',
+      ),
+    /replace data-component-theme with data-component-colorway/iu,
+  );
   assert.throws(() => css('@import "theme.css";'), /invalid css/iu);
   assert.throws(
     () => css(':root { color: red; }'),
@@ -121,7 +128,7 @@ test('theme CSS rejects selectors, non-token declarations and unsupported priori
   assert.throws(
     () =>
       css(
-        '[data-component-theme~="blue-plate"][data-component-theme~="light"] { --pal-brand-100: #fff; }',
+        '[data-component-colorway~="blue-plate"][data-component-colorway~="light"] { --pal-brand-100: #fff; }',
       ),
     /only role tokens/iu,
   );
@@ -148,7 +155,7 @@ test('theme CSS suggests corrections for unknown token and theme names', () => {
   assert.throws(
     () =>
       css(
-        '[data-component-theme~="blue-plte"][data-component-theme~="dark"] { --clr-link: #fff; }',
+        '[data-component-colorway~="blue-plte"][data-component-colorway~="dark"] { --clr-link: #fff; }',
       ),
     /did you mean blue-plate/iu,
   );
@@ -158,14 +165,17 @@ test('a theme override resolves palette chains, fallbacks, and scope-specific co
   const theme = css(
     ':root { --pal-brand-800: var(--pal-brand-700); --pal-brand-700: #111;' +
       ' --pal-brand-600: var(--absent, var(--pal-brand-700)); }' +
-      ' [data-component-theme~="cast-iron"][data-component-theme~="dark"] { --clr-link: var(--pal-brand-800); }',
+      ' [data-component-colorway~="cast-iron"][data-component-colorway~="dark"] { --clr-link: var(--pal-brand-800); }',
   );
   const built = resolveThemeFile(base, tokens);
   const result = resolveThemeFile(base, tokens, theme);
-  assert.equal(result.root['--clr-link'], '#111111');
+  assert.equal(
+    Object.keys(result.root).some((name) => name.startsWith('--clr-')),
+    false,
+  );
+  assert.equal(result.themes['cast-iron'].light['--clr-link'], '#111111');
   assert.equal(result.root['--pal-brand-600'], '#111111');
   assert.equal(result.themes['cast-iron'].dark['--clr-link'], '#111111');
-  assert.equal(result.bare.dark['--clr-link'], built.bare.dark['--clr-link']);
   assert.equal(
     result.themes['sea-salt'].dark['--clr-link'],
     built.themes['sea-salt'].dark['--clr-link'],
@@ -196,6 +206,14 @@ test('a theme override resolves palette chains, fallbacks, and scope-specific co
   );
 });
 
+test('a System hook at the root stays outside named colorway calculations', () => {
+  const project = base + ':root { --cta-color: var(--clr-link); }';
+  assert.deepEqual(
+    resolveThemeFile(project, tokens),
+    resolveThemeFile(base, tokens),
+  );
+});
+
 test('tokens:check rejects a CSS theme when a resolved foreground fails contrast', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'emulsify-theme-check-test-'));
   const file = join(directory, 'poor-contrast.css');
@@ -203,7 +221,7 @@ test('tokens:check rejects a CSS theme when a resolved foreground fails contrast
     await writeFile(
       file,
       header +
-        '[data-component-theme~="cast-iron"][data-component-theme~="light"] { --clr-link: var(--pal-white); }\n',
+        '[data-component-colorway~="cast-iron"][data-component-colorway~="light"] { --clr-link: var(--pal-white); }\n',
     );
     const result = spawnSync(
       process.execPath,
@@ -226,7 +244,7 @@ test('tokens:check tests dark ink on deep surfaces even in a light variation', a
     file,
     header +
       ':root { --pal-support-900: #fcfcfc; }\n' +
-      '[data-component-theme~="cast-iron"][data-component-theme~="light"] { --clr-deep: var(--pal-white); }\n',
+      '[data-component-colorway~="cast-iron"][data-component-colorway~="light"] { --clr-deep: var(--pal-white); }\n',
   );
 
   const result = spawnSync(

@@ -39,7 +39,7 @@ Keep inline errors next to their fields. Associate messages with the controls us
 - Submit invalid values and check that the summary receives visible focus. Tab to each link and activate it with Enter.
 - Confirm the focused control and its label or legend are visible. Test choice groups and any enhanced input.
 - With a screen reader, check the region name, the links, and the error and label after following each link.
-- Check fragment links with JavaScript disabled. Check reflow at 400% zoom and visibility in dark themes and forced colors.
+- Check fragment links with JavaScript disabled. Check reflow at 400% zoom and visibility in dark variations and forced colors.
 
 ## Content guidelines
 
@@ -187,7 +187,7 @@ Timber::render( 'registration.twig', $context );
 
 ## Theming
 
-The summary uses the layer surface and its text and link roles. The error accent and icon identify the status. Check the links and the focus indicator when changing the surrounding theme.
+The summary uses the layer surface and its text and link roles. The error accent and icon identify the status. Check the links and the focus indicator when changing the surrounding colorway.
 
 Structure keeps the heading and error icon together, the links spaced, and the focus indicator visible when the summary receives focus.
 

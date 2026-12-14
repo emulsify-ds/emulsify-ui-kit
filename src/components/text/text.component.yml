@@ -1,6 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Text
-description: Renders a complete formatted text field inside a themed section.
+description: Renders a complete formatted text field inside a section.
 group: Components
 status: stable
 props:
@@ -45,20 +45,22 @@ props:
       description: Alignment of the container within the available space.
       enum: [left, center, right, null]
       default: center
-    text__theme:
+    text__colorway:
       type: [string, 'null']
-      title: Theme
-      description: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
-      examples: [cast-iron]
-    text__theme__variation:
+      title: Colorway
+      description: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
+      default: null
+    text__colorway__variation:
       type: [string, 'null']
-      title: Theme variation
-      description: Optional light or dark container theme variation.
+      title: Colorway variation
+      description: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
       enum: [light, dark, null]
+      default: null
     text__show_background:
       type: [boolean, 'null']
       title: Show background
-      description: Paint the active theme's background on the section.
+      description: Paint the active colorway's background on the section.
       default: false
     text__spacing:
       type: [string, 'null']

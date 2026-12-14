@@ -9,8 +9,6 @@
  # - offcanvas__type: Display the dialog as a pane or modal.
  # - offcanvas__direction: Viewport edge where the pane opens.
  # - offcanvas__width: Width of a modal. Null uses the inherited dialog width or the default 48rem.
- # - offcanvas__theme: Optional named theme. The light and dark values select the corresponding variation of the default theme.
- # - offcanvas__theme__variation: Color variation for the dialog and trigger.
  # - offcanvas__trigger__text: Label of the trigger button. Defaults to the heading.
  # - offcanvas__trigger__style: Visual style of the CTA trigger button.
  # - offcanvas__content: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
@@ -28,7 +26,6 @@
  # - offcanvas__body_content: Rendered content, such as other components; not formatted.
  # - offcanvas__footer_content: Rendered content that replaces the default dialog footer; not formatted.
  #}
-{% import '@base/_colorways.twig' as colorways %}
 
 {% set offcanvas__base_class = offcanvas__base_class|default('offcanvas') %}
 {% set heading = offcanvas__heading|default('')|trim|default(offcanvas__heading_fallback_text|default('Details')) %}
@@ -39,9 +36,6 @@
 {% set direction = offcanvas__direction in ['top', 'right', 'bottom', 'left'] ? offcanvas__direction : 'right' %}
 {% set width = offcanvas__width in ['narrow', 'content', 'wide', 'full'] ? offcanvas__width : null %}
 
-{% set theme = offcanvas__theme|default('') %}
-{% set theme_name = theme and theme not in ['light', 'dark'] ? theme : colorways.default() %}
-{% set variation = offcanvas__theme__variation|default(theme in ['light', 'dark'] ? theme : 'light') %}
 {% set offcanvas__attributes = offcanvas__attributes|default([]) %}
 {% set offcanvas__classes = offcanvas__attributes.class|default([]) %}
 {% if offcanvas__classes is not iterable %}
@@ -51,11 +45,6 @@
 {% set offcanvas__attributes = offcanvas__attributes|merge({
   class: bem(offcanvas__base_class, offcanvas__modifiers, offcanvas__blockname, offcanvas__classes),
 }) %}
-{% if theme or offcanvas__theme__variation %}
-  {% set offcanvas__attributes = offcanvas__attributes|merge({
-    'data-component-theme': theme_name ~ ' ' ~ (variation == 'dark' ? 'dark' : 'light'),
-  }) %}
-{% endif %}
 
 {% set trigger_content %}
   {% block offcanvas__trigger_content %}{{ offcanvas__trigger_content }}{% endblock %}

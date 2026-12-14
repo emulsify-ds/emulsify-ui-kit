@@ -13,9 +13,9 @@
  # - tabs__display: Horizontal layout with an underline marking the selected tab.
  # - tabs__width: Maximum width of the layout container.
  # - tabs__alignment: Horizontal placement of the inner container.
- # - tabs__theme: Named theme. Omit both theme props to inherit the surrounding theme.
- # - tabs__theme__variation: Choose a light or dark variation for the container.
- # - tabs__show_background: Paint the active theme's background on the section.
+ # - tabs__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - tabs__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - tabs__show_background: Paint the active colorway's background on the section.
  # - tabs__spacing: Vertical spacing preset from the container component.
  # - tabs__container__modifiers: Additional BEM modifiers on the section container.
  # - tabs__blockname: Optional parent BEM block name.
@@ -148,8 +148,8 @@
   container__attributes: tabs__attributes,
   container__width: tabs__width|default('wide'),
   container__alignment: tabs__alignment|default('center'),
-  container__theme: tabs__theme,
-  container__theme__variation: tabs__theme__variation,
+  container__colorway: tabs__colorway,
+  container__colorway__variation: tabs__colorway__variation,
   container__show_background: tabs__show_background,
   container__spacing: tabs__spacing,
   container__id: valid_instance ? tabs_id : null,

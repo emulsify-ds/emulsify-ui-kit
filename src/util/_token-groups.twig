@@ -3,10 +3,10 @@
     <h2>{{ section.title }}</h2>
   {% endif %}
   {% set token__grid_attributes = {
-    class: bem('sb-token-grid'),
+    class: bem('sb-token-grid', section.colorway ? ['scoped'] : []),
     role: 'list',
-    'data-component-theme': section.themeScope|default(null),
   } %}
+  {% set grid %}
   <ul {{ add_attributes(token__grid_attributes) }}>
     {% for row in section.rows %}
       {% set token__card_attributes = { class: bem('sb-token-card') } %}
@@ -34,4 +34,16 @@
       </li>
     {% endfor %}
   </ul>
+  {% endset %}
+  {% if section.colorway %}
+    {{ include('@layout/container/container.twig', {
+      container__width: 'full',
+      container__spacing: 'none',
+      container__colorway: section.colorway,
+      container__colorway__variation: section.variation,
+      container__content: grid,
+    }, with_context: false) }}
+  {% else %}
+    {{ grid }}
+  {% endif %}
 {% endfor %}

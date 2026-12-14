@@ -9,18 +9,18 @@ export default {
     component: `
 ## Overview
 
-Container sets the width, theme, and spacing for a page section. Use Cast Iron for neutral surfaces, Sea Salt for a quieter blue section, and Blue Plate for a feature with a soft blue surface in light mode or deep blue in dark mode. Pilot Light pairs a warm cream surface with orange accents in light and a navy surface with orange text in dark. Every theme comes in light and dark.
+Container sets the width, colorway, and spacing for a page section. Use Cast Iron for neutral surfaces, Sea Salt for a quieter blue section, and Blue Plate for a feature with a soft blue surface in light mode or deep blue in dark mode. Pilot Light pairs a warm cream surface with orange accents in light and a navy surface with orange text in dark. Every colorway comes in light and dark.
 
 ### When to use
 
-- Give related content a shared maximum width, theme, and spacing.
+- Give related content a shared maximum width, colorway, and spacing.
 - Paint a section background across the available width while keeping the content on a readable line.
 - Place an introduction next to the content when there is room for both.
 
 ### When not to use
 
 - Use Grid to arrange a collection of items in responsive columns.
-- Use a component's own width and theme options when it already supplies a section wrapper.
+- Use a component's own width and colorway options when it already supplies a section wrapper.
 
 ## Anatomy & composition
 
@@ -38,9 +38,9 @@ Choose \`narrow\`, \`content\`, \`wide\`, or \`full\` for width and \`left\`, \`
 
 Use \`container__intro__position\` to place the introduction before or after the main content in reading order. It defaults to \`before\`.
 
-Set \`container__gradient: true\` to paint a brand gradient. Container keeps the selected theme, or uses the default, and switches this section to its dark variation. Add a texture to draw it over the gradient. See [the gradient examples](?path=/story/examples-container--gradient).
+Set \`container__gradient: true\` to paint a brand gradient. Container keeps the selected colorway, or uses the default, and switches this section to its dark variation. Add a texture to draw it over the gradient. See [the gradient examples](?path=/story/examples-container--gradient).
 
-Use \`container__texture\` to choose Waves, Blueprint, Dot Grid, or Contour, or leave the default of \`none\`. The \`contained\` style confines the texture to the inner panel. In Storybook, the Container story starts with Cast Iron light and paints the selected theme's background automatically. The Appearance controls reveal Background Texture when Show Background Texture is on. The Content controls edit the introduction.
+Use \`container__texture\` to choose Waves, Blueprint, Dot Grid, or Contour, or leave the default of \`none\`. The \`contained\` style confines the texture to the inner panel. In Storybook, the Container story starts with Cast Iron light and paints the selected colorway's background automatically. The Appearance controls reveal Background Texture when Show Background Texture is on. The Content controls edit the introduction.
 
 ## Accessibility
 
@@ -48,7 +48,7 @@ Choose a wrapper element appropriate to the page structure. Use a heading level 
 
 The container itself adds no keyboard stop. Choose landmark elements only when they support the page structure and give each important region a useful name. Child content and links remain available without JavaScript. The enhancement marks viewport state for optional effects.
 
-The texture conveys no information. It disappears in print, forced colors, and browsers without mask support. The built-in tint keeps body, heading, link, hovered link, and secondary text at 4.5:1 or higher over a fully visible line of the texture when the section paints its theme background.
+The texture conveys no information. It disappears in print, forced colors, and browsers without mask support. The built-in tint keeps body, heading, link, hovered link, and secondary text at 4.5:1 or higher over a fully visible line of the texture when the section paints its colorway background.
 
 ### Testing checklist
 
@@ -70,13 +70,13 @@ Pass slot variables by name when including this layout (\`container__prefix\`, \
 
 In a Drupal template, pass the CMS attributes as \`container__attributes: attributes.toArray()\` and isolate the component's context.
 
-Include \`@layout/container/container.twig\` by path. Pass a rendered field in \`container__text\` for the introduction and the rendered section body in the content slot. For a heading or subheading with markup, pass safe processed text limited to phrasing content. Map Drupal selection fields to the theme, variation, and texture strings.
+Include \`@layout/container/container.twig\` by path. Pass a rendered field in \`container__text\` for the introduction and the rendered section body in the content slot. For a heading or subheading with markup, pass safe processed text limited to phrasing content. Map Drupal selection fields to the colorway, variation, and texture strings.
 
 \`\`\`twig
 {{ include('@layout/container/container.twig', {
   container__attributes: attributes.toArray(),
-  container__theme: 'sea-salt',
-  container__theme__variation: 'light',
+  container__colorway: 'sea-salt',
+  container__colorway__variation: 'light',
   container__show_background: true,
   container__texture: 'waves',
   container__text: content.field_section_intro,
@@ -94,8 +94,8 @@ Register the layout directory as a Twig namespace. In PHP, set \`$context['intro
   container__text: section_intro,
   container__heading: __('Related events', 'textdomain'),
   container__attributes: { id: 'related-events' },
-  container__theme: 'pilot-light',
-  container__theme__variation: 'dark',
+  container__colorway: 'pilot-light',
+  container__colorway__variation: 'dark',
   container__show_background: true,
   container__texture: 'blueprint',
   rendered_events: rendered_events,
@@ -108,9 +108,11 @@ Register the layout directory as a Twig namespace. In PHP, set \`$context['intro
 
 Without its skin, Container keeps the width limits, alignment, section spacing, and responsive arrangement.
 
-The painted section or contained panel uses \`color-scheme: var(--clr-scheme)\` to match native controls and scrollbars to its variation. Transparent sections inherit the surrounding color scheme.
+A selected Container sets the color scheme for native controls and scrollbars even when it paints no background.
 
-Pass the theme and its \`light\` or \`dark\` variation to set the local color roles. Without either prop, the container inherits the current roles. Enable \`container__show_background\` to paint the active theme background across the section. The contained style paints the current raised surface on the inner panel and advances its content to the second layer and field roles. \`--container-texture-color\` defaults to \`--clr-texture\`, which uses the primary role at 20% opacity in light and 12% in dark. The wave tile and the Blueprint pattern come from the Emulsify website. [Emulsify website source](https://github.com/emulsify-ds/emulsify-website)
+Set \`container__colorway\` to an installed name. A name alone selects light. Set \`container__colorway__variation\` to \`light\` or \`dark\`. A variation alone uses the installed default. When both props are omitted, content inherits the nearest selection or the device’s System colors. A nested selection resets the color roles for its own descendants. Each selection emits \`data-component-colorway\` on the outer wrapper. If a stored name is missing, Twig uses the configured default, then the first installed name, then System. With System alone the attribute contains only the variation.
+
+Enable \`container__show_background\` to paint the active colorway background across the section. The contained style paints the current raised surface on the inner panel and advances its content to the second layer and field roles. \`--container-texture-color\` defaults to \`--clr-texture\`, which uses the primary role at 20% opacity in light and 12% in dark. The wave tile and the Blueprint pattern come from the Emulsify website. [Emulsify website source](https://github.com/emulsify-ds/emulsify-website)
 
 Rescope the width limits with \`--content-width-narrow\`, \`--content-width\`, \`--content-width-wide\`, or \`--content-width-full\`.
 
@@ -118,7 +120,7 @@ ${componentStyling('container', 'layouts')}
 
 ## Changes from 1.x
 
-Use \`container__width\` and \`container__alignment\` in an embed. Move padding modifiers to \`container__spacing\`. The prefix renders above the inner wrapper. The introduction link renders when its URL and label are both supplied or when its block is filled. Cast Iron is the page palette, and the former standard and inverse values map to its light and dark variations. Use \`container__texture\` for the built-in decorative patterns.
+Use \`container__width\` and \`container__alignment\` in an embed. Move padding modifiers to \`container__spacing\`. The prefix renders above the inner wrapper. The introduction link renders when its URL and label are both supplied or when its block is filled. Convert standard and inverse to light and dark in the variation prop. Split a combined value such as sea-salt dark into separate name and variation props. Use \`container__texture\` for the built-in decorative patterns.
 `,
   },
 };

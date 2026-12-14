@@ -31,7 +31,7 @@ Process List presents a sequence of steps or milestones. Each step can have its 
 
 ## Anatomy & composition
 
-The Container sets the section width, spacing, and theme. The optional section heading and introduction precede an ordered list. Supply steps through \`process_list__items\` as maps with \`heading\`, \`content\`, \`date\`, and \`datetime\`. The introduction in \`process_list__text\` and each item's \`content\` accept trusted rich text, formatted like Text.
+The Container sets the section width, spacing, and colorway. The optional section heading and introduction precede an ordered list. Supply steps through \`process_list__items\` as maps with \`heading\`, \`content\`, \`date\`, and \`datetime\`. The introduction in \`process_list__text\` and each item's \`content\` accept trusted rich text, formatted like Text.
 
 Pass complete list items through \`process_list__items_content\` to replace the generated steps. Supply direct \`li\` children and their headings. Rendered slot content keeps its own formatting.
 
@@ -108,7 +108,7 @@ foreach (get_field('process_steps') ?: [] as $row) {
 
 ## Theming
 
-Process List uses the shared Container props and the active theme's color roles. The connector uses the border role. Rich text in the introduction and generated steps uses the same prose formatting as Text.
+Process List uses the shared Container props and the active colorway’s roles. The connector uses the border role. Rich text in the introduction and generated steps uses the same prose formatting as Text.
 
 Generated steps slide in briefly as a group, and marker geometry transitions when the style changes in place. Both motions respect the reader's reduced-motion preference.
 

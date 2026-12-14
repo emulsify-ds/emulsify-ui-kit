@@ -97,32 +97,24 @@ props:
         - full
         - null
       default: content
-    detail_list__theme:
-      type:
-        - string
-        - 'null'
-      title: Theme
-      description: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
+    detail_list__colorway:
+      type: [string, 'null']
+      title: Colorway
+      description: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
       default: null
-    detail_list__theme__variation:
-      type:
-        - string
-        - 'null'
-      title: Theme variation
-      description: >-
-        Color variation for the chosen theme. Defaults to light when a theme is
-        set.
-      enum:
-        - light
-        - dark
-        - null
+    detail_list__colorway__variation:
+      type: [string, 'null']
+      title: Colorway variation
+      description: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+      enum: [light, dark, null]
       default: null
     detail_list__show_background:
       type:
         - boolean
         - 'null'
       title: Show background
-      description: Paint the active theme's background on the section.
+      description: Paint the active colorway's background on the section.
       default: false
     detail_list__spacing:
       type:

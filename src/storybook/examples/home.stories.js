@@ -14,6 +14,8 @@ import '../../components/offcanvas/offcanvas.js';
 import '../../components/forms/search/search.js';
 import '../../components/header/header.js';
 
+const pageControls = createContainerThemeControls({ componentName: 'Page' });
+
 export default {
   title: 'Examples/Home',
   parameters: {
@@ -29,10 +31,8 @@ export default {
     hasPageMain: true,
     controls: { include: ['themeVariation'] },
   },
-  argTypes: {
-    themeVariation: createContainerThemeControls({ componentName: 'Page' })
-      .argTypes.themeVariation,
-  },
+  args: pageControls.args,
+  argTypes: pageControls.argTypes,
   render: renderTwig(template),
 };
 

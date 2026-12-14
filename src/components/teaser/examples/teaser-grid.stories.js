@@ -23,7 +23,13 @@ export default {
     layout: 'fullscreen',
     controls: { include: ['width', 'theme', 'themeVariation', 'columns'] },
   },
-  render: renderTwig(teaserGridTwig),
+  render: renderTwig(({ theme, themeVariation, ...args }) =>
+    teaserGridTwig({
+      ...args,
+      teaser_grid__colorway: theme,
+      teaser_grid__colorway__variation: themeVariation,
+    }),
+  ),
   args: {
     ...themeControls.args,
     ...widthControls.args,

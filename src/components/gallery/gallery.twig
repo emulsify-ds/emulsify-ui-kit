@@ -12,9 +12,9 @@
  # - gallery__open_label: Action text read before the thumbnail description.
  # - gallery__close_label: Label of the button that closes a larger view.
  # - gallery__width: Maximum width of the layout container.
- # - gallery__theme: Named theme. Omit both theme props to inherit the surrounding theme.
- # - gallery__theme__variation: Section theme variation. Omit to inherit.
- # - gallery__show_background: Paint the active theme's background on the section.
+ # - gallery__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - gallery__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - gallery__show_background: Paint the active colorway's background on the section.
  # - gallery__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
  # - gallery__id: Stable unique suffix for the section, heading, and gallery controls.
  # - gallery__container__modifiers: BEM modifiers for the layout container.
@@ -76,8 +76,8 @@
   container__attributes: gallery__attributes|default([]),
   container__id: gallery__id,
   container__width: width,
-  container__theme: gallery__theme,
-  container__theme__variation: gallery__theme__variation,
+  container__colorway: gallery__colorway,
+  container__colorway__variation: gallery__colorway__variation,
   container__show_background: gallery__show_background,
   container__spacing: gallery__spacing|default('one'),
   container__modifiers: gallery__container__modifiers,

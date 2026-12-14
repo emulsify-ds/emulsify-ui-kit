@@ -25,6 +25,20 @@ function firstDifference(expected, actual) {
   return [index + 1, excerpt(expected), excerpt(actual)];
 }
 
+// The PHP and JS renderers can differ in whitespace around SVGs. Compare
+// scope owners and values independently in every case, including those with
+// known differences elsewhere in their markup.
+function colorwayScopes(markup) {
+  return Array.from(
+    markup.querySelectorAll('[data-component-colorway]'),
+    (element) => [
+      element.localName,
+      element.classList.contains('js-container'),
+      element.dataset.componentColorway,
+    ],
+  );
+}
+
 export function compareRenderResults(casesFile, resultsFile, normalize) {
   const cases = JSON.parse(readFileSync(casesFile, 'utf8'));
   const results = JSON.parse(readFileSync(resultsFile, 'utf8'));
@@ -55,9 +69,22 @@ export function compareRenderResults(casesFile, resultsFile, normalize) {
         `Missing or invalid PHP result for ${component} (${label}).`,
       );
     }
-    const actual = serializeMarkup(normalize(result.html));
+    const actualMarkup = normalize(result.html);
+    const actual = serializeMarkup(actualMarkup);
     const expected = expectedPhpHtml ?? html;
     if (actual !== expected) {
+      if (
+        expected.includes('data-component-colorway') ||
+        actual.includes('data-component-colorway')
+      ) {
+        const from = JSON.stringify(colorwayScopes(normalize(expected)));
+        const to = JSON.stringify(colorwayScopes(actualMarkup));
+        if (from !== to) {
+          markupFailures.push(
+            `${component} (${label}) colorway scopes: expected ${from}, rendered ${to}`,
+          );
+        }
+      }
       const [offset, excerpt, rendered] = firstDifference(expected, actual);
       differences.push(
         `| ${component} | ${label.replaceAll('|', '&#124;')} | ${offset} | <code>${excerpt}</code> | <code>${rendered}</code> |`,

@@ -78,9 +78,7 @@
           </select>
         </label>
       </div>
-      <div data-skin-settings-paint>
-        {{ include('@base/theme-builder/_specimen.twig', { specimen_prefix: 'skin-settings', specimen_scope: default_scope }, with_context: false) }}
-      </div>
+      {{ include('@base/theme-builder/_specimen.twig', { specimen_prefix: 'skin-settings' }, with_context: false) }}
     </section>
   </div>
 

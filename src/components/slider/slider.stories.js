@@ -250,8 +250,8 @@ export default {
         slider__heading: heading,
         slider__text: introduction,
         slider__width: width,
-        slider__theme: theme,
-        slider__theme__variation: themeVariation,
+        slider__colorway: theme,
+        slider__colorway__variation: themeVariation,
         slider__show_background: true,
         slider__items: items.slice(0, slideCount).map((props) => ({
           content: slideTemplate(props),

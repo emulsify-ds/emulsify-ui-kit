@@ -54,7 +54,7 @@ The trail is a native navigation list and the current location is plain text. Gi
 - With a screen reader, confirm the breadcrumb landmark name, list order, and current page announcement.
 - At 400% zoom, check that the current page is visible on load and that focusing each ancestor keeps it clear of the scroll buttons.
 - Check the order and directional button names in a right-to-left layout.
-- Check contrast for trail text, links, and their focus indicators in light and dark themes.
+- Check contrast for trail text, links, and their focus indicators in light and dark variations.
 
 ## Content guidelines
 
@@ -92,7 +92,7 @@ Build a plain list of ancestors with text and optional URL strings. Include the 
 
 ## Theming
 
-The trail inherits text, link, and focus colors from the active theme. Use a shared Container around it when the page needs a width or background.
+The trail inherits text, link, and focus colors from the active colorway. Use a shared Container around it when the page needs a width or background.
 
 Structure keeps the trail on a single scrolling row with separators, link targets, and a plain-text current page.
 

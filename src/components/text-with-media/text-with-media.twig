@@ -14,9 +14,9 @@
  # - text_with_media__image: Image data forwarded to Image.
  # - text_with_media__video: Video data forwarded to Video.
  # - text_with_media__width: Width of the section container.
- # - text_with_media__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
- # - text_with_media__theme__variation: Color variation for the section theme.
- # - text_with_media__show_background: Paint the active theme's background on the section.
+ # - text_with_media__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - text_with_media__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - text_with_media__show_background: Paint the active colorway's background on the section.
  # - text_with_media__spacing: Vertical padding option from the shared container.
  # - text_with_media__id: Stable page-unique suffix for the section anchor.
  # - text_with_media__container__modifiers: BEM modifiers applied to the shared container.
@@ -143,8 +143,8 @@
 {{ include('@layout/container/container.twig', {
   container__attributes: text_with_media__attributes,
   container__width: text_with_media__width,
-  container__theme: text_with_media__theme,
-  container__theme__variation: text_with_media__theme__variation,
+  container__colorway: text_with_media__colorway,
+  container__colorway__variation: text_with_media__colorway__variation,
   container__show_background: text_with_media__show_background,
   container__spacing: text_with_media__spacing,
   container__id: text_with_media__id,
