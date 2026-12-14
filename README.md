@@ -18,34 +18,51 @@ Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for t
 
 - Node.js 24.13.0 or later. The repository selects Node 24 LTS in `.nvmrc`.
 - Browsers that support Baseline Widely available features. [Browser support policy](AGENTS.md#browser-support)
-- Emulsify CLI 2.5.1 or later to install this system and rewrite component IDs.
+- Emulsify CLI 2.6.0 or later to install this system and rewrite component IDs.
 
 ## Get started
 
 ### Use the Emulsify CLI
 
-Run these commands from the directory where you want to create a starter project. For Drupal:
+Choose the design when running `emulsify system install`. The `--all` flag selects components. Skin and theme choices are independent.
+
+| Install flags | Result |
+| --- | --- |
+| No design flags | Air and all four themes |
+| `--skin classic` | Classic with Inter and all four themes |
+| `--skin none --themes none` | Structure only, using System colors with no bundled fonts or textures |
+| `--themes cast-iron` | Air with only Cast Iron |
+
+Use `--themes cast-iron,sea-salt` for a subset, `--themes all` for every theme, or `--themes none` for System colors. Run the token build after installation and after changing themes. It regenerates the CSS tokens, schema choices and Twig defaults from the installed files.
+
+For Drupal, start in the directory where you want to create the project.
 
 ```sh
-npm install -g @emulsify/cli@2.5.1
+npm install -g @emulsify/cli@2.6.0
 emulsify init "Emulsify Drupal Starter" . --platform drupal --yes
 cd emulsify_drupal_starter
 emulsify system install \
   --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
   --checkout 2.0.0 --all --yes
+npm install -D 'style-dictionary@^5.8.0'
+npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
+npm run tokens:build
 ```
 
-Pin a release tag to install the same version of the kit across environments.
+Pin a release tag to install the same version across environments. Commit `emulsify.lock.json` with `project.emulsify.json` so reinstalls can preserve edits and restore missing files. [Reinstalling the kit](docs/migration-2.0.md#reinstall-the-kit)
 
 For WordPress, install the Emulsify parent theme and initialize a child theme under `wp-content/themes/`. [Emulsify WordPress](https://github.com/emulsify-ds/emulsify-wordpress)
 
 ```sh
-npm install -g @emulsify/cli@2.5.1
+npm install -g @emulsify/cli@2.6.0
 emulsify init "Emulsify WordPress Starter" . --platform wordpress --yes
 cd emulsify-wordpress-starter
 emulsify system install \
   --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
   --checkout 2.0.0 --all --yes
+npm install -D 'style-dictionary@^5.8.0'
+npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
+npm run tokens:build
 npm run build
 ```
 
@@ -213,7 +230,9 @@ Merge these annotations with any globals and decorators you already export. In T
 
 ### Start with structure only
 
-Preview **Structure only** in Storybook's Skin toolbar. In an installed theme, add the skin commands to `package.json`.
+For a fresh project, pass `--skin none --themes none` at install. For an existing install, `emulsify skin use none` turns off the skin while retaining installed packages. To switch from Air to Classic, run `emulsify skin add classic` and `emulsify skin use classic`. Restart the dev build and Storybook. Preview **Structure only** in Storybook's Skin toolbar.
+
+For local skin development or projects without the CLI, add the kit's skin commands to `package.json`.
 
 ```json
 {
@@ -229,7 +248,7 @@ Preview **Structure only** in Storybook's Skin toolbar. In an installed theme, a
 }
 ```
 
-Run `npm run skin:use none` to compile structure only and keep the installed skin packages available. Run `npm run skin:use classic` to restore Classic. Restart the dev build and Storybook after changing the configured skin. Use `npm run skin:clear -- cta teaser` to leave selected components unstyled in the active skin. [Skin commands and authoring](docs/styling.md#skins)
+Run `npm run skin:use none` to compile structure only and keep the installed skin packages available. Run `npm run skin:use classic` if Classic is installed. Restart the dev build and Storybook after changing the configured skin. Use `npm run skin:clear -- cta teaser` to leave selected components unstyled in the active skin. [Skin commands and authoring](docs/styling.md#skins)
 
 ### Use a licensed secondary font
 

@@ -15,7 +15,7 @@ If install directories nest, every entry whose directory contains the importing 
 3. Add the same range to `npmDependencies` on the component's entry. If other entries declare a compatible range for the same package, the CLI selects the narrower range. The root `package.json` uses that exact range string.
 4. Name the package in the `## Integration` section of the component's `.docs.js`. Explain how it is used in the supported CMS integrations.
 5. Run `npm run validate` and `npm run storybook-build`. Check the emitted assets and verify the component with keyboard input and with JavaScript disabled.
-6. In a Drupal starter with Emulsify CLI 2.5.1 or later, install the system from your branch without `--all`. Preview the optional component with `emulsify component install <name> --dry-run`.
+6. In a Drupal starter with Emulsify CLI 2.6.0 or later, install the system from your branch without `--all`. Preview the optional component with `emulsify component install <name> --dry-run`.
 7. Name the package in the PR so consumers can review what the installer will add.
 
 Installed stories, docs, and tests can use relative imports, `@emulsify/core` and its subpaths, and the packages declared by their component. Tests can also import Node built-ins. Keep suites that need additional test tools under the repo's `tests/` directory.
@@ -83,7 +83,7 @@ Update the root `package.json`, lockfile, and manifest together. Remove an unuse
 
 ## Install a component that uses a package
 
-Use Emulsify CLI 2.5.1 or later with this kit. CLI 2.5.0 introduced support for `npmDependencies`, and versions before that reject manifests that declare npm dependencies. The installer needs a valid `package.json` at the project root.
+Use Emulsify CLI 2.6.0 or later with this kit. CLI 2.5.0 introduced support for `npmDependencies`, and versions before that reject manifests that declare npm dependencies. The installer needs a valid `package.json` at the project root.
 
 | Status | Result |
 | --- | --- |
@@ -91,4 +91,4 @@ Use Emulsify CLI 2.5.1 or later with this kit. CLI 2.5.0 introduced support for 
 | Already in package.json | The existing package spec satisfies the required range. |
 | Needs attention | The CLI keeps the existing spec and prints a command for you to review. |
 
-For npm, the CLI runs `npm install` once after adding missing packages. For pnpm, Yarn, or Bun, it saves the dependencies and prints the matching command for you to run. Check the package statuses with `emulsify component install <name> --dry-run`. Use `--skip-npm` with either install command to copy files and review the package command before running it. If you copy source by hand, install the declared packages and ranges in the theme root before building the assets. [CLI npm package documentation](https://github.com/emulsify-ds/emulsify-cli/blob/c313ac1aed08858ef20e6d969a2253f49be74d0a/docs/components.md#npm-packages)
+For npm, the CLI runs `npm install --ignore-scripts` once after adding missing packages. For pnpm, Yarn, or Bun, it saves the dependencies and prints the matching command for you to run. Check the package statuses with `emulsify component install <name> --dry-run`. Use `--skip-npm` with either install command to copy files and review the package command before running it. If you copy source by hand, install the declared packages and ranges in the theme root before building the assets. [CLI npm package documentation](https://github.com/emulsify-ds/emulsify-cli/blob/5fb8dca138763d58bf2dc362d11edc6af5f5245c/docs/components.md#npm-packages)

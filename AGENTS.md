@@ -8,9 +8,22 @@ Emulsify UI Kit is a public Twig component library with Storybook and Drupal Sin
 
 Run commands from the repository root. `nvm use` selects Node 24 LTS from `.nvmrc`. The minimum version is 24.13.0. Run `npm ci` to install the locked dependencies.
 
-Install the kit with Emulsify CLI 2.5.1 or later. [Installation commands](README.md#use-the-emulsify-cli)
+At release, install the kit with Emulsify CLI 2.6.0 or later. [Installation commands](README.md#use-the-emulsify-cli)
 
 The kit requires Emulsify Core 5.0 or later at release. Until then, it installs `@emulsify/core` from `feat/skins` over HTTPS at the commit pinned in `package-lock.json`. Move the pin intentionally with `npm update @emulsify/core` and verify that the lockfile retains the HTTPS URL.
+
+Until step 99b, CI packs `feat/skins-and-themes` over HTTPS once per workflow. Only move `EMULSIFY_CLI_COMMIT` in `.github/workflows/tests.yml` intentionally. The branch still reports the previous release version, so leave `minimumCliVersion` unset until the npm release. To use the CI build in the current shell without changing the global CLI, run these commands from the kit root after `nvm use`.
+
+```sh
+pin=$(awk '/^ +EMULSIFY_CLI_COMMIT:/{print $2}' .github/workflows/tests.yml)
+scratch=$(mktemp -d)
+git clone https://github.com/emulsify-ds/emulsify-cli.git "$scratch/cli"
+(cd "$scratch/cli" && git checkout --detach "$pin" && npm ci && npm run build && npm pack --pack-destination "$scratch")
+npm install --prefix "$scratch/prefix" "$scratch"/emulsify-cli-*.tgz
+export PATH="$scratch/prefix/node_modules/.bin:$PATH"
+```
+
+The CLI installs Air and all themes by default. Use `--skin classic`, `--themes cast-iron`, or `--skin none --themes none` at install. Run `npm run tokens:build` in the starter after configuring the [installed-theme scripts](README.md#rebuild-tokens-in-an-installed-theme). Keep `emulsify.lock.json` across reinstalls.
 
 | Command | Use |
 | --- | --- |
@@ -38,7 +51,7 @@ The kit requires Emulsify Core 5.0 or later at release. Until then, it installs 
 | `npm run tokens:check` | Check theme contrast and validate CSS skin settings with `--settings <file>`. [Theme files](docs/styling.md#theme-files) · [Skin settings files](docs/styling.md#skin-settings-files) |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
-The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It audits Storybook with both Classic and Structure only, checks unlayered builds with `$layers: false`, and builds and renders a Drupal starter with `skin:use none`. It renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
+The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It audits Storybook with both Classic and Structure only, checks unlayered builds with `$layers: false`, and builds Drupal with the default, Classic, structure-only and single-theme selections. It checks skin switching, asset removal and reinstalls, then renders the default and structure-only starters with strict schemas. It renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
 
 ## Directory map
 

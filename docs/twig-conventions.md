@@ -8,7 +8,7 @@
 - A main template reads its declared props and slots, local variables, macro arguments, and Twig's special variables `loop`, `_self`, and `_context`. Map CMS variables to the declared inputs in the integrating template.
 - Express variants with data attributes and keep the markup structure consistent across variants.
 - Derive IDs from a stable prop. Avoid `random()`.
-- Include a component's main template as `'emulsify-ui-kit:<name>'`. Take the name from the component's schema basename, for example `'emulsify-ui-kit:main'` for `navigation/main`. Emulsify CLI 2.5.1 or later rewrites quoted IDs to the installed project's machine name.
+- Include a component's main template as `'emulsify-ui-kit:<name>'`. Take the name from the component's schema basename, for example `'emulsify-ui-kit:main'` for `navigation/main`. Emulsify CLI 2.6.0 or later rewrites quoted IDs to the installed project's machine name.
 - Keep `@layout/…` paths for layout primitives, `@components/…` paths for partials, and their existing paths for Storybook-only templates. Keep `with_context: false` on include calls and `only` on include tags.
 - Name slots `<block>__<thing>_content` and keep their names distinct from props. A component's main template defines blocks for its declared slots. Each slot block prints its own slot variable and can supply fallback markup. Capture child content with `set` and pass it to `include()` as a named slot variable. Integrators and Storybook templates can also override a slot block with `embed`.
 

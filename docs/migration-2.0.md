@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Use Node.js 24.13.0 or later and install the system with Emulsify CLI 2.5.1 or later. That release rewrites component IDs to the project's machine name. The CLI installs `@arraypress/waveform-player` at `2.1.0` when it installs Audio Player. If you copy source by hand, install `@arraypress/waveform-player@2.1.0` in your theme before building. [CLI 2.5.1 release notes](https://github.com/emulsify-ds/emulsify-cli/releases/tag/v2.5.1) · [Component npm package guide](component-npm-packages.md)
+Use Node.js 24.13.0 or later and install the system with Emulsify CLI 2.6.0 or later. The CLI rewrites component IDs to the project's machine name. The CLI installs `@arraypress/waveform-player` at `2.1.0` when it installs Audio Player. If you copy source by hand, install `@arraypress/waveform-player@2.1.0` in your theme before building. [Component npm package guide](component-npm-packages.md)
 
 To rebuild tokens in an installed theme, add `style-dictionary` as a development dependency. [Theme token setup](../README.md#rebuild-tokens-in-an-installed-theme)
 
@@ -112,11 +112,21 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 
 ### Choose a skin
 
-Air is the default skin for builds and Storybook. It uses Mona Sans, glass surfaces, and violet and gold accents from the theme roles. To keep the 1.x design with Inter, run `npm run skin:use classic` and restart the development build and Storybook. Pick **Classic** in the **Skin** toolbar to compare previews.
+Air is the default skin for builds and Storybook. It uses Mona Sans, glass surfaces, and violet and gold accents from the theme roles. To keep the 1.x design with Inter, install with `--skin classic`. After a default install, run `emulsify skin add classic` followed by `emulsify skin use classic`. Restart the development build and Storybook. Pick **Classic** in the **Skin** toolbar to compare installed skins.
+
+The CLI records `system.skin` in `project.emulsify.json`. Use `emulsify skin list` to see available and installed skins, `emulsify skin use none` to disable the design, and `emulsify skin remove classic` to remove an inactive, unmodified Classic and its unshared assets.
+
+Install with `--themes cast-iron,sea-salt` to limit named themes. Omitting the flag installs all four. Use `--skin none --themes none` for structure alone on System colors. Manage named themes with `emulsify theme list`, `emulsify theme add blue-plate`, and `emulsify theme remove blue-plate`. [Set up the token build](../README.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build` after installation and each theme change.
 
 Component designs live in skin packages under `src/skins`, and each component's `_<name>-skin.scss` is a slot that Emulsify Core 5.0 or later fills from the active skin. Move local design changes into the corresponding modules in your own skin, and make it extend Classic when you want to keep its other styles.
 
-The former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. In Storybook, pass `{ brands, skins, settings }` to `createStorybookTheming()` using the `virtual:emulsify-skins` export. [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-a-brand-in-storybook)
+For projects using the kit scripts without the CLI, the former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. In Storybook, pass `{ brands, skins, settings }` to `createStorybookTheming()` using the `virtual:emulsify-skins` export. [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-a-brand-in-storybook)
+
+### Reinstall the kit
+
+Commit `emulsify.lock.json` alongside `project.emulsify.json`. The lock records the repository, checkout, installed selections and each file's owner and SHA-256 after the CLI rewrites component IDs. Keep the lock across `emulsify system detach`, then repeat the install with your chosen flags and checkout.
+
+A reinstall updates unchanged files, restores missing ones and reports edited files with the cached copies to compare. It keeps the last installed hash for edits. A pre-existing file without a lock entry is protected unless it matches the incoming file. Preview a component reinstall with `emulsify component install cta --force --dry-run`. Even with `--force`, the CLI keeps local edits. Use `--discard-changes` only when you intend to replace those files.
 
 ### Move theme colors and skin settings
 
