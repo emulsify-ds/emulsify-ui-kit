@@ -206,6 +206,7 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 96i · Air navigation · `2.0/96i-air-navigation`
 - [x] 96j · Air default · `2.0/96j-air-default`
 - [x] 97 · Skins and themes through the CLI · `2.0/97-cli-skins-themes`
+- [x] 97a · Structure · `2.0/97a-structure`
 - [x] 98 · Core lint preset, folded into 96b
 - [ ] 99 · Docs · `2.0/99-docs`
 - [ ] 99a · Pin the published Emulsify Core 5.0 release

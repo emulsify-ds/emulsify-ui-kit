@@ -229,8 +229,11 @@ jobs:
           if (layered.length) throw new Error('Unexpected @layer rules in ' + layered.join(', '));
           NODE
           }
-          npm run build
-          check_unlayered_css dist
+          for skin in air classic none; do
+            EMULSIFY_SKIN="$skin" npm run build
+            check_unlayered_css dist
+            node tests/cli/verify-structure.mjs --unlayered
+          done
           npm run storybook-build
           check_unlayered_css dist .out
   cli-build:
@@ -374,6 +377,7 @@ jobs:
         run: |
           if [ "$STARTER_PLATFORM" = drupal ]; then
             npm run build
+            node "$GITHUB_WORKSPACE/tests/cli/verify-structure.mjs"
             npm run storybook-build
           else
             if [ "$STARTER_PLATFORM" = none ]; then
