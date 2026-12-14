@@ -33,9 +33,11 @@ Use **Container Colorway** and **Container Colorway Variation** in the Storybook
 
 <a href="./?path=/story/examples-home--home&globals=colorway:blue-plate;colorwayVariation:dark" target="_top">Preview Blue Plate in dark</a> · <a href="./?path=/story/examples-home--home&globals=colorway:sea-salt;colorwayVariation:light" target="_top">Preview Sea Salt in light</a>
 
-## Preview a palette
+## Colorway Builder
 
-Open **Guides → Theme Builder** and choose **Apply to Storybook** to try a palette in this tab. **Clear Preview** restores the installed palette. Use **Skin Settings** for type, shape, spacing, motion, fonts and hooks.
+Open <a target="_top" href="./?path=/story/guides-colorway-builder--colorway-builder">Guides → Colorway Builder</a>. Under **Container Colorways**, choose a **Container Colorway** and **Container Colorway Variation** to remap a role locally. Use **Shared Palette** to change a step everywhere it is used. Check the contrast matrix for both variations.
+
+Choose **Apply to Storybook** to try your edits on installed colorways in this tab. **Clear Preview** restores installed colors and keeps your draft. Import a saved CSS or DTCG export to continue. New names stay in the editor until you save the overlay to `src/tokens/brand.tokens.json`, run `npm run tokens:build` and rebuild Storybook. Use **Skin Settings** for type, shape, spacing, motion, fonts and hooks.
 
 Run `npm run tokens:check -- --theme <file>` before loading a palette and its role remaps in a project. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
 

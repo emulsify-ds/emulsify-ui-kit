@@ -216,7 +216,7 @@ Add `src/tokens/brand.tokens.json` for project color and foundation overrides. P
 
 ### Preview colorways in Storybook
 
-Base installs **Guides → Theme Builder** and **Guides → Skin Settings**. The kit requires Emulsify Core 5.0 or later. Add Skin, Container Colorway, Container Colorway Variation and Settings in `config/emulsify-core/storybook/preview.js`. Storybook reads the colorway labels, order and default from the generated tokens. With no installed names, the toolbar offers System.
+Base installs **Guides → Colorway Builder** and **Guides → Skin Settings**. The kit requires Emulsify Core 5.0 or later. Add Skin, Container Colorway, Container Colorway Variation and Settings in `config/emulsify-core/storybook/preview.js`. Storybook reads the colorway labels, order and default from the generated tokens. With no installed names, the toolbar offers System.
 
 ```js
 import StudioSettings from '../../../src/tokens/studio-settings.css?raw';
@@ -230,7 +230,7 @@ export const { globalTypes, initialGlobals, loaders, decorators } =
   });
 ```
 
-Merge these annotations with any globals and decorators you already export. In Theme Builder, use **Apply to Storybook** to try a draft in the current tab and **Clear Preview** to restore the installed palette. In Skin Settings, choose **Settings → Custom** to try your current draft alongside the selected colorway and skin, or **Settings → None** to clear its overrides. [Theme Builder](docs/styling.md#theme-builder) · [Skin Settings](docs/styling.md#skin-settings)
+Merge these annotations with any globals and decorators you already export. In Colorway Builder, remap a role for one Container Colorway or edit the shared palette. Use **Apply to Storybook** to try a draft in the current tab and **Clear Preview** to restore the installed palette. In Skin Settings, choose **Settings → Custom** to try your current draft alongside the selected colorway and skin, or **Settings → None** to clear its overrides. [Colorway Builder](docs/styling.md#colorway-builder) · [Skin Settings](docs/styling.md#skin-settings)
 
 ### Start with structure only
 

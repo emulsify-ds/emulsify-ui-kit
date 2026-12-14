@@ -1,6 +1,6 @@
 # Emulsify 2.0 · Structure, skins and colorways
 
-**14 December 2026 · Next up is [97f](refinement-prompts.md#97f-colorway-builder).** [Step 97](https://github.com/emulsify-ds/emulsify-ui-kit/pull/301) is complete. Work through [97a–97l](#active-refinement) before resuming the [postponed release work](#postponed-release-work). Step 98 shipped in 96b.
+**14 December 2026 · Next up is [97g](refinement-prompts.md#97g-skin-settings).** [Step 97](https://github.com/emulsify-ds/emulsify-ui-kit/pull/301) is complete. Work through [97a–97l](#active-refinement) before resuming the [postponed release work](#postponed-release-work). Step 98 shipped in 96b.
 
 This roadmap describes the target. The [styling guide](../styling.md) describes the current build. Until each migration lands, use the existing names and commands in the guide. [Copy one implementation prompt](refinement-prompts.md) at a time.
 
@@ -249,7 +249,7 @@ Mark a step complete only after verifying it. The step links open the correspond
 - [x] [97c · Colorway sources](refinement-prompts.md#97c-colorway-sources) — Switch the kit's manifest, token build, scripts and install checks.
 - [x] [97d · Container scope](refinement-prompts.md#97d-container-scope) — Move color selection to Container and migrate public props, markup and consumers.
 - [x] [97e · Storybook controls](refinement-prompts.md#97e-storybook-controls) — Set preview defaults in the toolbar and migrate the browser checks.
-- [ ] [97f · Colorway Builder](refinement-prompts.md#97f-colorway-builder) — Share Container's installed choices, retire sample presets and preserve exports.
+- [x] [97f · Colorway Builder](refinement-prompts.md#97f-colorway-builder) — Share Container's installed choices, retire sample presets and preserve exports.
 - [ ] [97g · Skin Settings](refinement-prompts.md#97g-skin-settings) — Apply and clear settings across Storybook from the page.
 - [ ] [97h · Editor components](refinement-prompts.md#97h-editor-components) — Compose both editors from kit components and address verified gaps.
 - [ ] [97i · Air refraction](refinement-prompts.md#97i-air-refraction) — Deliver automatic edge refraction and remove the preview switch.

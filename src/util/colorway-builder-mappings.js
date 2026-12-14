@@ -1,17 +1,32 @@
 /**
- * @file Validates edited section themes and maps roles to CSS and DTCG.
+ * @file Validates edited Container Colorways and maps roles to CSS and DTCG.
  */
 
 import { isColorwayName } from '../tokens/brand-overlay.mjs';
 
-export const themeVariations = ['light', 'dark'];
+export const colorwayVariations = ['light', 'dark'];
+
+/**
+ * Use the installed label or title-case a draft slug, role or variation.
+ * @param {string} slug - Colorway name or token identifier.
+ * @param {object} [tokens] - Generated Base tokens for installed colorways.
+ * @returns {string} Human-readable label.
+ */
+export function colorwayLabel(slug, tokens) {
+  const label = tokens?.colorways[slug]?.label;
+  if (label) return label;
+  const words = [];
+  for (const word of slug.split('-'))
+    words.push(word.charAt(0).toUpperCase() + word.slice(1));
+  return words.join(' ');
+}
 
 /**
  * List the installed palette properties available as role mappings.
  * @param {object} tokens - Generated Base token data.
  * @returns {string[]} Palette custom properties.
  */
-export function sectionThemePalette(tokens) {
+export function colorwayPalette(tokens) {
   const properties = [];
   for (const { name, tier } of tokens.reference) {
     if (tier === 'palette') properties.push(name);
@@ -20,30 +35,30 @@ export function sectionThemePalette(tokens) {
 }
 
 /**
- * Return the editable roster, including the installed themes of a fresh draft.
+ * Return the editable roster, including the installed colorways of a fresh draft.
  * @param {object} settings - Validated builder settings.
  * @param {object} tokens - Generated Base token data.
- * @returns {object[]} Ordered theme records with their installed source.
+ * @returns {object[]} Ordered colorway records with their installed source.
  */
-export function editableSectionThemes(settings, tokens) {
-  if (settings.sectionThemes !== undefined) return settings.sectionThemes;
-  const themes = [];
+export function editableColorways(settings, tokens) {
+  if (settings.colorways !== undefined) return settings.colorways;
+  const colorways = [];
   for (const name of Object.keys(tokens.colorways))
-    themes.push({ name, source: name });
-  return themes;
+    colorways.push({ name, source: name });
+  return colorways;
 }
 
 /**
  * Determine whether the roster requires rebuilding Twig and schema metadata.
  * @param {object} settings - Validated builder settings.
  * @param {object} tokens - Generated Base token data.
- * @returns {boolean} Whether the order, names, or identity of themes changed.
+ * @returns {boolean} Whether the order, names, or identity of colorways changed.
  */
-export function hasSectionThemeTopologyChange(settings, tokens) {
-  if (settings.sectionThemes === undefined) return false;
+export function hasColorwayTopologyChange(settings, tokens) {
+  if (settings.colorways === undefined) return false;
   const installed = Object.keys(tokens.colorways);
-  if (settings.sectionThemes.length !== installed.length) return true;
-  for (const [index, { name, source }] of settings.sectionThemes.entries()) {
+  if (settings.colorways.length !== installed.length) return true;
+  for (const [index, { name, source }] of settings.colorways.entries()) {
     if (name !== installed[index] || source !== name) return true;
   }
   return false;
@@ -51,7 +66,7 @@ export function hasSectionThemeTopologyChange(settings, tokens) {
 
 /**
  * Reject untrusted nesting before reading an optional role map.
- * @param {*} value - Proposed theme entry or role map.
+ * @param {*} value - Proposed colorway entry or role map.
  * @returns {boolean} Whether it is a non-array object.
  */
 function isMap(value) {
@@ -60,38 +75,47 @@ function isMap(value) {
 
 /**
  * Validate edited names and palette remaps against the installed tokens.
- * @param {object[]|undefined} sectionThemes - Proposed section theme roster.
+ * @param {object[]|undefined} entries - Proposed Container Colorways.
  * @param {object} tokens - Generated Base token data.
  * @returns {object[]|undefined} Canonical edits, if any.
  */
-export function normalizeSectionThemes(sectionThemes, tokens) {
-  if (sectionThemes === undefined) return undefined;
-  if (!Array.isArray(sectionThemes) || sectionThemes.length === 0) {
-    throw new Error('Keep at least one section theme.');
+export function normalizeColorways(entries, tokens) {
+  if (entries === undefined) return undefined;
+  if (!Array.isArray(entries) || entries.length === 0) {
+    throw new Error('Keep at least one Container Colorway.');
   }
 
-  const palette = new Set(sectionThemePalette(tokens));
+  const palette = new Set(colorwayPalette(tokens));
   const names = new Set();
-  const themes = [];
+  const colorways = [];
   let changed = false;
-  for (const entry of sectionThemes) {
-    if (!isMap(entry)) throw new Error('Section themes must be objects.');
+  for (const entry of entries) {
+    if (!isMap(entry)) throw new Error('Container Colorways must be objects.');
     const { name, source } = entry;
     if (!isColorwayName(name)) {
       throw new Error('Use a unique lowercase slug such as woodland-green.');
     }
     if (names.has(name))
-      throw new Error(`Section theme ${name} already exists.`);
+      throw new Error(`Container Colorway ${name} already exists.`);
     if (
       typeof source !== 'string' ||
       !Object.hasOwn(tokens.colorways, source)
     ) {
-      throw new Error(`Unknown installed source theme for ${name}.`);
+      throw new Error(
+        `Cannot restore ${name} from "${source}". Choose an installed Container Colorway as its source or install it and rebuild the tokens.`,
+      );
+    }
+    for (const key of Object.keys(entry)) {
+      if (!['name', 'source', ...colorwayVariations].includes(key)) {
+        throw new Error(
+          `Unknown setting "${key}" for ${name}. Use light or dark for Container Colorway Variation.`,
+        );
+      }
     }
     names.add(name);
 
-    const theme = { name, source };
-    for (const variation of themeVariations) {
+    const colorway = { name, source };
+    for (const variation of colorwayVariations) {
       const mapping = entry[variation];
       if (mapping === undefined) continue;
       if (!isMap(mapping)) {
@@ -109,47 +133,46 @@ export function normalizeSectionThemes(sectionThemes, tokens) {
       }
       if (roles.length) {
         changed = true;
-        theme[variation] = Object.fromEntries(roles.sort());
+        colorway[variation] = Object.fromEntries(roles.sort());
       }
     }
-    themes.push(theme);
+    colorways.push(colorway);
   }
-  return changed ||
-    hasSectionThemeTopologyChange({ sectionThemes: themes }, tokens)
-    ? themes
+  return changed || hasColorwayTopologyChange({ colorways }, tokens)
+    ? colorways
     : undefined;
 }
 
 /**
- * Resolve the theme roster and all role values while preserving palette references.
+ * Resolve the colorway roster and all role values while preserving palette references.
  * @param {object} settings - Validated builder settings.
  * @param {object} tokens - Generated Base token data.
- * @returns {object} Theme order, effective default, and CSS role values.
+ * @returns {object} Colorway order, effective default, and CSS role values.
  */
-export function resolvedSectionThemes(settings, tokens) {
-  const roster = editableSectionThemes(settings, tokens);
-  const themes = [];
+export function resolvedColorways(settings, tokens) {
+  const roster = editableColorways(settings, tokens);
+  const colorways = [];
   const values = [];
   let inheritedDefault;
-  for (const theme of roster) {
-    const { name, source } = theme;
-    themes.push(name);
+  for (const colorway of roster) {
+    const { name, source } = colorway;
+    colorways.push(name);
     if (source === tokens.defaultColorway) inheritedDefault ??= name;
     const variations = {};
-    for (const variation of themeVariations) {
+    for (const variation of colorwayVariations) {
       const roles = { ...tokens.colorwayRoleValues[source][variation] };
-      for (const [role, step] of Object.entries(theme[variation] ?? {})) {
+      for (const [role, step] of Object.entries(colorway[variation] ?? {})) {
         roles[role] = `var(${step})`;
       }
       variations[variation] = roles;
     }
     values.push([name, variations]);
   }
-  const defaultTheme = themes.includes(tokens.defaultColorway)
+  const defaultColorway = colorways.includes(tokens.defaultColorway)
     ? tokens.defaultColorway
-    : (inheritedDefault ?? themes[0]);
+    : (inheritedDefault ?? colorways[0] ?? '');
   const roleValues = Object.fromEntries(values);
-  return { defaultTheme, themes, roleValues };
+  return { defaultColorway, colorways, roleValues };
 }
 
 /**
@@ -158,23 +181,23 @@ export function resolvedSectionThemes(settings, tokens) {
  * @param {object} tokens - Generated Base token data.
  * @returns {object} Theme-file role remaps by name and variation.
  */
-export function sectionThemeCss(settings, tokens) {
-  const themes = [];
-  for (const entry of settings.sectionThemes ?? []) {
+export function colorwayCss(settings, tokens) {
+  const colorways = [];
+  for (const entry of settings.colorways ?? []) {
     const { name, source } = entry;
     if (name !== source || !Object.hasOwn(tokens.colorways, name)) continue;
     const declarations = { light: {}, dark: {} };
-    for (const [index, variation] of themeVariations.entries()) {
-      const opposite = themeVariations[1 - index];
+    for (const [index, variation] of colorwayVariations.entries()) {
+      const opposite = colorwayVariations[1 - index];
       for (const [role, step] of Object.entries(entry[variation] ?? {})) {
         declarations[variation][`--clr-${role}`] = `var(${step})`;
         declarations[opposite][`--clr-inverse-${role}`] = `var(${step})`;
       }
     }
     if (Object.keys(declarations.light).length)
-      themes.push([name, declarations]);
+      colorways.push([name, declarations]);
   }
-  return Object.fromEntries(themes);
+  return Object.fromEntries(colorways);
 }
 
 /**
@@ -190,22 +213,22 @@ function roleTokenValue(value) {
 }
 
 /**
- * Write changed roles and complete definitions for new or renamed themes.
+ * Write changed roles and complete definitions for new or renamed colorways.
  * @param {object} settings - Validated builder settings.
  * @param {object} tokens - Generated Base token data.
- * @returns {object} DTCG theme patch, theme names, and default.
+ * @returns {object} DTCG colorway patch, colorway names, and default.
  */
-export function sectionThemeOverlay(settings, tokens) {
+export function colorwayOverlay(settings, tokens) {
   const {
-    defaultTheme,
-    themes: themeNames,
+    defaultColorway,
+    colorways: colorwayNames,
     roleValues,
-  } = resolvedSectionThemes(settings, tokens);
-  const themes = [];
-  for (const entry of settings.sectionThemes ?? []) {
+  } = resolvedColorways(settings, tokens);
+  const colorways = [];
+  for (const entry of settings.colorways ?? []) {
     const { name, source } = entry;
     const variations = [];
-    for (const variation of themeVariations) {
+    for (const variation of colorwayVariations) {
       const roles = roleValues[name][variation];
       const keys =
         name === source
@@ -222,11 +245,12 @@ export function sectionThemeOverlay(settings, tokens) {
         variations.push([variation, definitions]);
       }
     }
-    if (variations.length) themes.push([name, Object.fromEntries(variations)]);
+    if (variations.length)
+      colorways.push([name, Object.fromEntries(variations)]);
   }
   return {
-    colorways: Object.fromEntries(themes),
-    colorwayNames: themeNames,
-    defaultColorway: defaultTheme,
+    colorways: Object.fromEntries(colorways),
+    colorwayNames,
+    defaultColorway,
   };
 }

@@ -9,41 +9,38 @@ import { downloadStorybookFile } from './storybook-download.js';
 import {
   exportFigmaVariables,
   exportTokensStudio,
-} from './theme-builder-design-exports.js';
-import { resolveBuilderDesignTheme } from './theme-builder-design-model.js';
-import { initThemeBuilder } from './theme-builder.js';
-import { hasSectionThemeTopologyChange } from './theme-builder-section-themes.js';
+} from './colorway-builder-design-exports.js';
+import { resolveBuilderDesignColorway } from './colorway-builder-design-model.js';
+import { initColorwayBuilder } from './colorway-builder.js';
+import { hasColorwayTopologyChange } from './colorway-builder-mappings.js';
 import {
   exportBuilderCss,
   exportBuilderOverlay,
-  importBuilderTheme,
+  importBuilderColorway,
   readBuilderSettings,
-  readThemePreview,
+  readColorwayPreview,
   saveBuilderSettings,
-  setThemePreview,
-} from './storybook-theme-file.js';
+  setColorwayPreview,
+} from './storybook-colorway-file.js';
 
 const transferListeners = new WeakMap();
 
 /**
  * Initializes the story's builder with a saved draft and its transfer controls.
  * @param {HTMLElement} canvas - Storybook canvas element.
- * @param {object} [options] - Story preset options.
+ * @param {object} [options] - Story capture options.
  * @param {object} [options.initialSettings] - Explicit story settings for a capture.
- * @param {object} [options.presets] - Named preset settings.
- * @returns {object} Theme Builder controller.
+ * @returns {object} Colorway Builder controller.
  */
-export function initThemeBuilderTransfer(
-  canvas,
-  { initialSettings, presets } = {},
-) {
+export function initColorwayBuilderTransfer(canvas, { initialSettings } = {}) {
   const document = canvas.ownerDocument;
   const view = document.defaultView;
   let updateExports;
-  const builder = initThemeBuilder(canvas, {
-    initialSettings: initialSettings ??
-      readBuilderSettings(view, tokens) ?? { name: 'Emulsify' },
-    presets,
+  const notices = [];
+  const report = notices.push.bind(notices);
+  const builder = initColorwayBuilder(canvas, {
+    initialSettings:
+      initialSettings ?? readBuilderSettings(view, tokens, report) ?? {},
     /**
      * Stores the updated draft.
      * @param {object} settings - Updated settings.
@@ -54,23 +51,25 @@ export function initThemeBuilderTransfer(
       updateExports?.(settings);
     },
   });
-  const panel = canvas.querySelector('[data-theme-builder-transfer]');
-  const file = panel.querySelector('[data-theme-builder-file]');
-  const paste = panel.querySelector('[data-theme-builder-paste]');
-  const status = panel.querySelector('[data-theme-builder-transfer-status]');
+  const panel = canvas.querySelector('[data-colorway-builder-transfer]');
+  const file = panel.querySelector('[data-colorway-builder-file]');
+  const paste = panel.querySelector('[data-colorway-builder-paste]');
+  const status = panel.querySelector('[data-colorway-builder-transfer-status]');
   const previewStatus = panel.querySelector(
-    '[data-theme-builder-preview-status]',
+    '[data-colorway-builder-preview-status]',
   );
-  const overlayOnly = panel.querySelector('[data-theme-builder-overlay-only]');
+  const overlayOnly = panel.querySelector(
+    '[data-colorway-builder-overlay-only]',
+  );
   const cssButtons = panel.querySelectorAll(
-    '[data-theme-builder-action$="-css"]',
+    '[data-colorway-builder-action$="-css"]',
   );
   /**
    * Keep the applicable export formats and note aligned with the draft.
    * @param {object} settings - Current builder settings.
    */
   updateExports = (settings) => {
-    const needsOverlay = hasSectionThemeTopologyChange(settings, tokens);
+    const needsOverlay = hasColorwayTopologyChange(settings, tokens);
     overlayOnly.hidden = !needsOverlay;
     for (const button of cssButtons) button.disabled = needsOverlay;
   };
@@ -83,13 +82,13 @@ export function initThemeBuilderTransfer(
 
   /** Announces the applied snapshot when the reader returns to the builder. */
   function announcePreview() {
-    const preview = readThemePreview(view, tokens);
+    const preview = readColorwayPreview(view, tokens, report);
     if (preview && document.head.hasAttribute('data-emulsify-system')) {
       previewStatus.textContent = `System colors are active. ${preview.name} needs an installed colorway.`;
       return;
     }
     previewStatus.textContent =
-      preview && document.head.querySelector('[data-emulsify-theme-preview]')
+      preview && document.head.querySelector('[data-emulsify-colorway-preview]')
         ? `${preview.name} is applied in this tab.`
         : '';
   }
@@ -98,25 +97,32 @@ export function initThemeBuilderTransfer(
    * Applies a complete imported draft after all file and setting checks pass.
    * @param {string} text - CSS or JSON to import.
    */
-  function importTheme(text) {
-    const settings = importBuilderTheme(text, tokens);
+  function importDraft(text) {
+    const messages = [];
+    const settings = importBuilderColorway(
+      text,
+      tokens,
+      messages.push.bind(messages),
+    );
     builder.setSettings(settings);
-    status.textContent = `Imported ${settings.name}.`;
+    status.textContent = [`Imported ${settings.name}.`, ...messages].join(' ');
   }
 
   panel.addEventListener(
     'click',
     /**
-     * Responds to a theme transfer button.
+     * Responds to a colorway transfer button.
      * @param {MouseEvent} event - Transfer button activation.
      */
     (event) => {
-      const button = event.target.closest('button[data-theme-builder-action]');
+      const button = event.target.closest(
+        'button[data-colorway-builder-action]',
+      );
       if (!button) return;
-      const [action, format] = button.dataset.themeBuilderAction.split('-');
+      const [action, format] = button.dataset.colorwayBuilderAction.split('-');
       try {
         if (action === 'apply') {
-          setThemePreview(view, builder.getSettings(), tokens);
+          setColorwayPreview(view, builder.getSettings(), tokens);
           announcePreview();
           if (!previewStatus.textContent) {
             previewStatus.textContent =
@@ -125,19 +131,19 @@ export function initThemeBuilderTransfer(
           return;
         }
         if (action === 'clear') {
-          setThemePreview(view, undefined, tokens);
+          setColorwayPreview(view, undefined, tokens);
           previewStatus.textContent =
             'Preview cleared. Your draft is still available.';
           return;
         }
         if (action === 'import') {
           sequence += 1;
-          importTheme(paste.value);
+          importDraft(paste.value);
           return;
         }
         const settings = builder.getSettings();
         if (action === 'design') {
-          const resolved = resolveBuilderDesignTheme(settings, tokens);
+          const resolved = resolveBuilderDesignColorway(settings, tokens);
           const figma = format === 'figma';
           const name = figma ? 'figma-variables.zip' : 'tokens-studio.json';
           downloadStorybookFile(
@@ -162,7 +168,7 @@ export function initThemeBuilderTransfer(
             .toLowerCase()
             .replace(/[^a-z0-9]+/gu, '-')
             .replace(/^-|-$/gu, '');
-          const name = css ? `${slug || 'theme'}.css` : 'brand.tokens.json';
+          const name = css ? `${slug || 'colorway'}.css` : 'brand.tokens.json';
           downloadStorybookFile(
             document,
             content,
@@ -181,7 +187,7 @@ export function initThemeBuilderTransfer(
 
   file.addEventListener(
     'change',
-    /** Reads the selected theme file and reports import errors. */
+    /** Reads the selected colorway file and reports import errors. */
     async () => {
       const selected = file.files[0];
       if (!selected) return;
@@ -190,7 +196,7 @@ export function initThemeBuilderTransfer(
       file.value = '';
       try {
         const text = await selected.text();
-        if (read === sequence && !signal.aborted) importTheme(text);
+        if (read === sequence && !signal.aborted) importDraft(text);
       } catch (error) {
         if (read === sequence && !signal.aborted)
           status.textContent = error.message;
@@ -201,5 +207,9 @@ export function initThemeBuilderTransfer(
 
   panel.hidden = false;
   announcePreview();
+  if (notices.length) {
+    canvas.querySelector('[data-colorway-builder-input-status]').textContent =
+      notices.join(' ');
+  }
   return builder;
 }

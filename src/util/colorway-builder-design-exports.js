@@ -1,8 +1,12 @@
 /**
- * @file Exports resolved Theme Builder tokens for Figma Variables and Tokens Studio.
+ * @file Exports resolved Colorway Builder tokens for Figma Variables and Tokens Studio.
  */
 
 import { parseColor, toHex } from './color.js';
+import {
+  colorwayLabel,
+  colorwayVariations,
+} from './colorway-builder-mappings.js';
 import { writeStoredZip } from './zip-store.js';
 
 const figmaReadme = `# Import these variables into Figma
@@ -10,7 +14,7 @@ const figmaReadme = `# Import these variables into Figma
 1. Extract this archive. Open Variables in an editable Figma Design file.
 2. Create a collection named Palette and drag Palette/Default.json into it.
 3. Create a collection named Roles, then drag the Roles JSON files into it
-   together. Each file creates a mode. The file names identify the modes.
+   together. Each file creates a mode for one Container Colorway Variation.
    Import Palette before Roles so Figma can link color aliases by name.
 
 The number of modes available depends on your Figma plan. If needed, use
@@ -28,20 +32,6 @@ https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables/
  */
 function designName(name) {
   return name.slice(2);
-}
-
-/**
- * Label a mode using its portable theme slug or variation.
- *
- * @param {string} name - Hyphen-delimited name.
- * @returns {string} Display title.
- */
-function title(name) {
-  const words = [];
-  for (const word of name.split('-')) {
-    words.push(word.charAt(0).toUpperCase() + word.slice(1));
-  }
-  return words.join(' ');
 }
 
 /**
@@ -117,23 +107,23 @@ function designToken(type, value, description) {
 }
 
 /**
- * Collect the palette and each independently resolved colour role mode.
+ * Collect the shared palette and each independently resolved color role mode.
  *
- * @param {object} tokens - Kit reference metadata and default theme.
+ * @param {object} tokens - Kit reference metadata and default colorway.
  * @param {object} resolved - Effective root values, modes and palette aliases.
  * @param {object} resolved.root - Effective values keyed by custom property.
- * @param {object} resolved.themes - Effective values keyed by theme and variation.
- * @param {object} resolved.paletteAliases - Role-to-palette references keyed by theme and variation.
- * @param {string} [resolved.defaultTheme] - Active default theme in an edited roster.
+ * @param {object} resolved.colorways - Effective values keyed by colorway and variation.
+ * @param {object} resolved.paletteAliases - Role-to-palette references keyed by colorway and variation.
+ * @param {string} [resolved.defaultColorway] - Active default colorway in an edited roster.
  * @param {boolean} figma - Whether to use Figma's value and alias dialect.
  * @returns {object} Palette tokens and named role modes.
  */
 function collectTokens(tokens, resolved, figma) {
   const {
     root,
-    themes,
+    colorways,
     paletteAliases,
-    defaultTheme = tokens.defaultColorway,
+    defaultColorway = tokens.defaultColorway,
   } = resolved;
   const palette = {};
   const roles = [];
@@ -153,19 +143,20 @@ function collectTokens(tokens, resolved, figma) {
     }
   }
 
-  const themeNames = Object.keys(themes);
-  if (themeNames.includes(defaultTheme)) {
-    themeNames.splice(themeNames.indexOf(defaultTheme), 1);
-    themeNames.unshift(defaultTheme);
+  const names = Object.keys(colorways);
+  if (names.includes(defaultColorway)) {
+    names.splice(names.indexOf(defaultColorway), 1);
+    names.unshift(defaultColorway);
   }
   const modes = [];
-  for (const theme of themeNames) {
-    for (const variation of ['light', 'dark']) {
-      const values = themes[theme][variation];
+  for (const colorway of names) {
+    const label = colorwayLabel(colorway, tokens);
+    for (const variation of colorwayVariations) {
+      const values = colorways[colorway][variation];
       const definitions = {};
       for (const { name, description } of roles) {
         const value = values[name];
-        const alias = paletteAliases?.[theme]?.[variation]?.[name];
+        const alias = paletteAliases?.[colorway]?.[variation]?.[name];
         const target = alias ? designName(alias) : undefined;
         const variable = designToken(
           'color',
@@ -183,8 +174,8 @@ function collectTokens(tokens, resolved, figma) {
         definitions[designName(name)] = variable;
       }
       modes.push({
-        id: `${theme}-${variation}`,
-        name: `${title(theme)} ${title(variation)}`,
+        id: `${colorway}-${variation}`,
+        name: `${label} ${colorwayLabel(variation)}`,
         tokens: definitions,
       });
     }
@@ -235,11 +226,11 @@ export function exportFigmaVariables(tokens, resolved) {
 export function exportTokensStudio(tokens, resolved) {
   const { palette, modes } = collectTokens(tokens, resolved, false);
   const sets = { palette };
-  const themes = [];
+  const selections = [];
   for (const mode of modes) {
     const set = `roles/${mode.id}`;
     sets[set] = mode.tokens;
-    themes.push({
+    selections.push({
       id: mode.id,
       name: mode.name,
       group: 'Roles',
@@ -248,7 +239,7 @@ export function exportTokensStudio(tokens, resolved) {
   }
   return json({
     ...sets,
-    $themes: themes,
+    $themes: selections,
     $metadata: { tokenSetOrder: Object.keys(sets) },
   });
 }

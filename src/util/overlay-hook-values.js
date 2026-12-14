@@ -1,18 +1,18 @@
 /**
- * @file Validates documented component hooks for preview and export.
+ * @file Validates documented component hooks in project token overlays.
  */
 
 /**
  * Validate colorway-scoped hooks and adapt them to the current theme file renderer.
  * @param {object} hooks - Hook values by scope.
- * @param {object} tokens - Generated token reference and themes.
- * @param {string[]} [themeNames] - Theme names permitted in the settings.
+ * @param {object} tokens - Generated token reference and colorways.
+ * @param {string[]} [colorwayNames] - Colorway names permitted in the overlay.
  * @returns {object|undefined} Normalized nonempty scopes.
  */
-export function normalizeThemeHooks(
+export function normalizeOverlayHooks(
   hooks,
   tokens,
-  themeNames = Object.keys(tokens.colorways),
+  colorwayNames = Object.keys(tokens.colorways),
 ) {
   if (hooks === undefined) return undefined;
   const names = new Set();
@@ -60,17 +60,18 @@ export function normalizeThemeHooks(
   entries(hooks);
   const root = hooks.root === undefined ? {} : declarations(hooks.root);
   if (Object.keys(root).length) result.root = root;
-  const themes = Object.create(null);
-  for (const [theme, variations] of entries(hooks.colorways ?? {})) {
-    if (!themeNames.includes(theme))
-      throw new Error(`Unknown hook theme ${theme}.`);
+  const colorways = Object.create(null);
+  for (const [colorway, variations] of entries(hooks.colorways ?? {})) {
+    if (!colorwayNames.includes(colorway))
+      throw new Error(`Unknown hook colorway ${colorway}.`);
     for (const [variation, values] of entries(variations)) {
       if (!['light', 'dark'].includes(variation))
-        throw new Error(`Unknown theme variation ${variation}.`);
+        throw new Error(`Unknown colorway variation ${variation}.`);
       const scope = declarations(values);
-      if (Object.keys(scope).length) (themes[theme] ??= {})[variation] = scope;
+      if (Object.keys(scope).length)
+        (colorways[colorway] ??= {})[variation] = scope;
     }
   }
-  if (Object.keys(themes).length) result.themes = themes;
+  if (Object.keys(colorways).length) result.themes = colorways;
   return Object.keys(result).length ? result : undefined;
 }

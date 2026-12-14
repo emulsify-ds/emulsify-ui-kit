@@ -26,8 +26,6 @@ export function extendConfig() {
            */
           handler({ dir }) {
             for (const path of [
-              'examples/brands/basil.css',
-              'examples/brands/plum.css',
               'examples/settings/serif.css',
               'examples/settings/rounded.css',
             ]) {

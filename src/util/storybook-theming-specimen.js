@@ -3,19 +3,27 @@
  */
 
 import container from '../layout/container/container.twig';
-import tokens from '../base/tokens/tokens.json' with { type: 'json' };
+import { installedColorways } from './storybook-colorways.js';
 import { loadStorybookIcons } from './storybookIcons.js';
 
 /**
- * Provide the installed theme options for a Twig specimen.
- * @returns {object} Installed colorway options and initial selection.
+ * Provide the installed Container Colorways for both editor specimens.
+ * @param {string} [selection] - Resolved Container Colorway from the toolbar.
+ * @returns {object} Installed options in toolbar order, empty for System.
  */
-export function themingSpecimenContext() {
-  const themes = [];
-  for (const [name, { label }] of Object.entries(tokens.colorways)) {
-    themes.push({ name, label, selected: name === tokens.defaultColorway });
+export function themingSpecimenContext(
+  selection = installedColorways.selected.value,
+) {
+  const colorways = [];
+  for (const { value, title } of installedColorways.items) {
+    if (value !== 'system')
+      colorways.push({
+        name: value,
+        label: title,
+        selected: value === selection,
+      });
   }
-  return { themes };
+  return { colorways };
 }
 
 /**

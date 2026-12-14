@@ -35,13 +35,10 @@ const kitLayers = new Set([
 ]);
 const stylesheetSources = globSync('src/**/*.{scss,css}', { cwd: root })
   .map((path) => path.replaceAll('\\', '/'))
-  // Opt-in project examples are intentionally unlayered. The brand and skin
-  // settings tests check their allowed selectors and declarations separately.
+  // Opt-in settings are intentionally unlayered. The settings tests check
+  // their allowed selectors and declarations separately.
   .filter(
-    (path) =>
-      !/^src\/storybook\/(?:brands\/(?:basil|plum)|settings\/(?:serif|rounded))\.css$/u.test(
-        path,
-      ),
+    (path) => !/^src\/storybook\/settings\/(?:serif|rounded)\.css$/u.test(path),
   )
   .sort();
 const isStorybookStyle = (path) => basename(path).startsWith('sb-');

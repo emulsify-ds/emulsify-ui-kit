@@ -47,7 +47,7 @@ export function initSkinSettingsFonts(canvas, builder) {
   const panel = canvas.querySelector('[data-skin-settings-local-fonts]');
   if (!panel || panel.hasAttribute('data-fonts-ready')) return;
   panel.setAttribute('data-fonts-ready', '');
-  const specimen = canvas.querySelector('[data-theme-builder-specimen]');
+  const specimen = canvas.querySelector('[data-colorway-builder-specimen]');
   const { ownerDocument } = panel;
   const view = ownerDocument.defaultView;
   const inputs = [...panel.querySelectorAll('input[type="file"]')];

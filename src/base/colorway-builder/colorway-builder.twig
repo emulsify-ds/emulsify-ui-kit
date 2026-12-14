@@ -1,0 +1,233 @@
+{#
+ # Colorway Builder for Storybook. Settings groups, colorway options, and contrast pairs
+ # come from the installed kit's token reference.
+ #}
+{% macro token_field(field, initial) %}
+  {% set colorway_builder__field_attributes = { class: bem('field', [], 'sb-colorway-builder'), for: field.id } %}
+  <label {{ add_attributes(colorway_builder__field_attributes) }}>
+    <span>{{ field.label }}</span>
+    {% set colorway_builder__input_attributes = {
+      id: field.id,
+      'data-token': field.name,
+      autocomplete: 'off',
+      spellcheck: 'false',
+      value: initial,
+      placeholder: field.value,
+      'aria-describedby': 'colorway-builder-input-status',
+    } %}
+    <input {{ add_attributes(colorway_builder__input_attributes) }}>
+  </label>
+{% endmacro %}
+{% import './_actions.twig' as actions %}
+{% import _self as fields %}
+{% set colorway_builder__base_class = 'sb-colorway-builder' %}
+
+{% set colorway_builder__attributes = { class: bem(colorway_builder__base_class, [], '', ['js-colorway-builder']) } %}
+<section {{ add_attributes(colorway_builder__attributes) }} aria-labelledby="colorway-builder-heading"{% if colorways is empty %} data-ready{% endif %}>
+  {% set colorway_builder__header_attributes = { class: bem('header', [], colorway_builder__base_class) } %}
+  <header {{ add_attributes(colorway_builder__header_attributes) }}>
+    <h1 id="colorway-builder-heading">Colorway Builder</h1>
+    <p>Edit one Container Colorway or change the shared palette. Preview your draft on components and check contrast in light and dark.</p>
+  </header>
+
+  {% if colorways is empty %}
+    <p>System is active. Add a Container Colorway with <code>npm run colorway:new -- studio</code>, then rebuild Storybook to start editing its colours.</p>
+  {% else %}
+  {% set colorway_builder__workspace_attributes = { class: bem('workspace', [], colorway_builder__base_class) } %}
+  <div {{ add_attributes(colorway_builder__workspace_attributes) }}>
+    {% set colorway_builder__controls_attributes = { class: bem('controls', [], colorway_builder__base_class) } %}
+    <form {{ add_attributes(colorway_builder__controls_attributes) }} data-colorway-builder-controls>
+      <h2>Draft</h2>
+      {% set colorway_builder__fields_attributes = { class: bem('fields', [], colorway_builder__base_class) } %}
+      <div {{ add_attributes(colorway_builder__fields_attributes) }}>
+        {% set colorway_builder__field_attributes = { class: bem('field', [], colorway_builder__base_class) } %}
+        <label {{ add_attributes(colorway_builder__field_attributes) }} for="colorway-builder-name">
+          <span>Draft Name</span>
+          <input id="colorway-builder-name" value="Custom Colorway" maxlength="100" autocomplete="off" aria-describedby="colorway-builder-input-status">
+        </label>
+        {{ actions.action('reset', 'Reset Draft') }}
+      </div>
+      {% set colorway_builder__input_status_attributes = { class: bem('input-status', [], colorway_builder__base_class) } %}
+      <p id="colorway-builder-input-status" {{ add_attributes(colorway_builder__input_status_attributes) }} data-colorway-builder-input-status role="status"></p>
+
+      {{ include('@base/colorway-builder/_mappings.twig', { colorways: colorways }, with_context: false) }}
+      {% set colorway_builder__group_attributes = { class: bem('group', [], colorway_builder__base_class) } %}
+      <details {{ add_attributes(colorway_builder__group_attributes) }} open>
+        <summary>Shared Palette</summary>
+        {% set colorway_builder__help_attributes = { class: bem('help', [], colorway_builder__base_class) } %}
+        <p {{ add_attributes(colorway_builder__help_attributes) }} id="colorway-builder-color-help">Palette edits affect every colorway using those steps. Enter hex, RGB, HSL, or OKLCH. Editing a seed replaces that ramp. Leave a step blank to use its generated value.</p>
+        {% set colorway_builder__check_attributes = { class: bem('check', [], colorway_builder__base_class) } %}
+        <label {{ add_attributes(colorway_builder__check_attributes) }} for="colorway-builder-exact-seed">
+          <input id="colorway-builder-exact-seed" type="checkbox" checked>
+          Keep each seed at its nearest step
+        </label>
+        {% for ramp in palettes %}
+          {% set colorway_builder__ramp_attributes = { class: bem('ramp', [], colorway_builder__base_class) } %}
+          <div {{ add_attributes(colorway_builder__ramp_attributes) }}>
+            {% set colorway_builder__field_attributes = { class: bem('field', [], colorway_builder__base_class) } %}
+            <label {{ add_attributes(colorway_builder__field_attributes) }} for="colorway-builder-{{ ramp.family }}-seed">
+              <span>{{ ramp.label }} Seed</span>
+              <input id="colorway-builder-{{ ramp.family }}-seed" data-seed="{{ ramp.family }}" placeholder="{{ ramp.suggestedSeed }}"
+                autocomplete="off" spellcheck="false" aria-describedby="colorway-builder-color-help colorway-builder-input-status">
+            </label>
+            <details>
+              <summary>{{ ramp.label }} Steps</summary>
+              {% set colorway_builder__fields_attributes = { class: bem('fields', [], colorway_builder__base_class) } %}
+              <div {{ add_attributes(colorway_builder__fields_attributes) }}>
+                {% for field in ramp.fields %}{{ fields.token_field(field, '') }}{% endfor %}
+              </div>
+            </details>
+          </div>
+        {% endfor %}
+        <details>
+          <summary>Status Colors</summary>
+          {% set colorway_builder__fields_attributes = { class: bem('fields', [], colorway_builder__base_class) } %}
+          <div {{ add_attributes(colorway_builder__fields_attributes) }}>
+            {% for field in status %}{{ fields.token_field(field, field.value) }}{% endfor %}
+          </div>
+        </details>
+      </details>
+    </form>
+
+    {% set colorway_builder__preview_attributes = { class: bem('preview', [], colorway_builder__base_class) } %}
+    <section {{ add_attributes(colorway_builder__preview_attributes) }} aria-labelledby="colorway-builder-specimen-heading">
+      <h2 id="colorway-builder-specimen-heading">Component Preview</h2>
+      {% set colorway_builder__preview_controls_attributes = { class: bem('preview-controls', [], colorway_builder__base_class) } %}
+      <div {{ add_attributes(colorway_builder__preview_controls_attributes) }}>
+        {% set colorway_builder__field_attributes = { class: bem('field', [], colorway_builder__base_class) } %}
+        <label {{ add_attributes(colorway_builder__field_attributes) }} for="colorway-builder-colorway">
+          <span>Container Colorway</span>
+          <select id="colorway-builder-colorway">
+            {% for colorway in colorways %}
+              {% set colorway_builder__colorway_option_attributes = { value: colorway.name, selected: colorway.selected } %}
+              <option {{ add_attributes(colorway_builder__colorway_option_attributes) }}>{{ colorway.label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        {% set colorway_builder__field_attributes = { class: bem('field', [], colorway_builder__base_class) } %}
+        <label {{ add_attributes(colorway_builder__field_attributes) }} for="colorway-builder-variation">
+          <span>Container Colorway Variation</span>
+          <select id="colorway-builder-variation"><option value="light">Light</option><option value="dark"{% if colorwayVariation == 'dark' %} selected{% endif %}>Dark</option></select>
+        </label>
+        {% set colorway_builder__field_attributes = { class: bem('field', [], colorway_builder__base_class) } %}
+        <label {{ add_attributes(colorway_builder__field_attributes) }} for="colorway-builder-preview-width">
+          <span>Preview Width</span>
+          <select id="colorway-builder-preview-width">
+            <option value="content">Content</option>
+            <option value="narrow">Narrow</option>
+            <option value="wide">Wide</option>
+            <option value="full">Full</option>
+          </select>
+        </label>
+      </div>
+      <div data-colorway-builder-stage>
+        {% set colorway_builder__ramps_attributes = { class: bem('ramps', [], colorway_builder__base_class) } %}
+        <div {{ add_attributes(colorway_builder__ramps_attributes) }}>
+          {% for ramp in palettes %}
+            <div>
+              <span>{{ ramp.label }}</span>
+              {% set colorway_builder__swatches_attributes = { class: bem('swatches', [], colorway_builder__base_class) } %}
+              <div {{ add_attributes(colorway_builder__swatches_attributes) }} aria-hidden="true">
+                {% for field in ramp.fields %}
+                  {% set colorway_builder__swatch_attributes = { style: 'background-color: var(' ~ field.name ~ ')' } %}
+                  <span {{ add_attributes(colorway_builder__swatch_attributes) }}></span>
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        {{ include('@base/colorway-builder/_specimen.twig', {
+          specimen_prefix: 'colorway-builder',
+          specimen_colorway: colorway,
+          specimen_variation: colorwayVariation,
+        }, {with_context: false}) }}
+
+        <div data-colorway-builder-probes data-colorway-names="{{ colorway_names }}" hidden>
+          {% for colorway in colorways %}
+            {% for variation in ['light', 'dark'] %}
+              <div data-colorway-builder-probe-scheme="{{ colorway.name }} {{ variation }}">
+                {% for role in roles %}
+                  {% set colorway_builder__probe_attributes = {
+                    'data-colorway-builder-probe': role,
+                    style: 'color: var(--clr-' ~ role ~ ')',
+                  } %}
+                  <span {{ add_attributes(colorway_builder__probe_attributes) }}></span>
+                {% endfor %}
+              </div>
+            {% endfor %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  {% set colorway_builder__audit_attributes = { class: bem('audit', [], colorway_builder__base_class) } %}
+  <section {{ add_attributes(colorway_builder__audit_attributes) }} aria-labelledby="colorway-builder-contrast-heading">
+    <h2 id="colorway-builder-contrast-heading">Contrast</h2>
+    <p role="status" data-colorway-builder-contrast-status>Checking contrast…</p>
+    <details>
+      <summary>Contrast Matrix</summary>
+      {% set colorway_builder__table_scroll_attributes = { class: bem('table-scroll', [], colorway_builder__base_class) } %}
+      <div {{ add_attributes(colorway_builder__table_scroll_attributes) }} role="region" aria-label="Contrast ratios by Container Colorway and Container Colorway Variation" tabindex="0">
+        {% set colorway_builder__table_attributes = { class: bem('table', [], colorway_builder__base_class) } %}
+        <table {{ add_attributes(colorway_builder__table_attributes) }}>
+          <caption>WCAG contrast ratios by Container Colorway and Container Colorway Variation</caption>
+          <thead>
+            <tr data-colorway-builder-matrix-header><th scope="col">Pair</th>
+              {% for colorway in colorways %}
+                <th scope="col">{{ colorway.label }} Light</th><th scope="col">{{ colorway.label }} Dark</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for pair in pairs %}
+              <tr data-colorway-builder-matrix-row><th scope="row">{{ pair }}</th>
+                {% for colorway in colorways %}<td data-colorway-builder-result>—</td><td data-colorway-builder-result>—</td>{% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+  {% set colorway_builder__transfer_attributes = { class: bem('transfer', [], colorway_builder__base_class) } %}
+  <section {{ add_attributes(colorway_builder__transfer_attributes) }} aria-labelledby="colorway-builder-transfer-heading" data-colorway-builder-transfer hidden>
+    <h2 id="colorway-builder-transfer-heading">Save and Share</h2>
+    <p>Try your draft on stories in this tab. Apply again after editing, or clear the preview to restore the installed palette.</p>
+    {% set colorway_builder__actions_attributes = { class: bem('actions', [], colorway_builder__base_class) } %}
+    <div {{ add_attributes(colorway_builder__actions_attributes) }}>
+      <button type="button" data-colorway-builder-action="apply">Apply to Storybook</button>
+      <button type="button" data-colorway-builder-action="clear">Clear Preview</button>
+    </div>
+    <p role="status" data-colorway-builder-preview-status></p>
+    <p data-colorway-builder-overlay-only hidden>Only installed colorways can change in Storybook. To add, rename or remove names, save the token overlay to <code>src/tokens/brand.tokens.json</code>, run <code>npm run tokens:build</code> and rebuild Storybook.</p>
+    {% set colorway_builder__actions_attributes = { class: bem('actions', [], colorway_builder__base_class) } %}
+    <div {{ add_attributes(colorway_builder__actions_attributes) }}>
+      {% set colorway_builder__copy_attributes = { class: bem('js-copy-trigger') } %}
+      <button type="button" {{ add_attributes(colorway_builder__copy_attributes) }} data-colorway-builder-action="copy-css">Copy CSS</button>
+      <button type="button" data-colorway-builder-action="download-css">Download CSS</button>
+      {% set colorway_builder__copy_attributes = { class: bem('js-copy-trigger') } %}
+      <button type="button" {{ add_attributes(colorway_builder__copy_attributes) }} data-colorway-builder-action="copy-tokens">Copy Token Overlay</button>
+      <button type="button" data-colorway-builder-action="download-tokens">Download Token Overlay</button>
+    </div>
+    {{ include('@base/colorway-builder/_design-exports.twig', {}, with_context: false) }}
+    <details>
+      <summary>Import a Draft</summary>
+      {% set colorway_builder__field_attributes = { class: bem('field', [], colorway_builder__base_class) } %}
+      <label {{ add_attributes(colorway_builder__field_attributes) }}>
+        Choose a CSS or DTCG File
+        <input type="file" accept=".css,.json,text/css,application/json" data-colorway-builder-file>
+      </label>
+      {% set colorway_builder__field_attributes = { class: bem('field', [], colorway_builder__base_class) } %}
+      <label {{ add_attributes(colorway_builder__field_attributes) }}>
+        Paste Colorway CSS or Token Overlay
+        <textarea rows="4" data-colorway-builder-paste></textarea>
+      </label>
+      <button type="button" data-colorway-builder-action="import">Import Draft</button>
+    </details>
+    {% set colorway_builder__input_status_attributes = { class: bem('input-status', [], colorway_builder__base_class) } %}
+    <p role="status" {{ add_attributes(colorway_builder__input_status_attributes) }} data-colorway-builder-transfer-status></p>
+  </section>
+  {% endif %}
+</section>

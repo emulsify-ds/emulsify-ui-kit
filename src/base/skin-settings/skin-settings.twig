@@ -1,4 +1,4 @@
-{% set skin_settings__base_class = 'sb-theme-builder' %}
+{% set skin_settings__base_class = 'sb-colorway-builder' %}
 {% set skin_settings__attributes = { class: bem(skin_settings__base_class, [], '', ['sb-skin-settings', 'js-skin-settings']) } %}
 {% set skin_settings__header_attributes = { class: bem('header', [], skin_settings__base_class) } %}
 {% set skin_settings__workspace_attributes = { class: bem('workspace', [], skin_settings__base_class) } %}
@@ -61,24 +61,24 @@
     <section {{ add_attributes(skin_settings__preview_attributes) }} aria-labelledby="skin-settings-preview-heading">
       <h2 id="skin-settings-preview-heading">Component Preview</h2>
       <div {{ add_attributes(skin_settings__preview_controls_attributes) }}>
-        <label {{ add_attributes(skin_settings__field_attributes) }}>Theme
+        <label {{ add_attributes(skin_settings__field_attributes) }}>Container Colorway
           <select data-skin-settings-theme>
-            {% for theme in themes %}
-              {% set skin_settings__option_attributes = { value: theme.name, selected: theme.selected } %}
-              <option {{ add_attributes(skin_settings__option_attributes) }}>{{ theme.label }}</option>
+            {% for colorway in colorways %}
+              {% set skin_settings__option_attributes = { value: colorway.name, selected: colorway.selected } %}
+              <option {{ add_attributes(skin_settings__option_attributes) }}>{{ colorway.label }}</option>
             {% else %}
               <option value="">System</option>
             {% endfor %}
           </select>
         </label>
-        <label {{ add_attributes(skin_settings__field_attributes) }}>Variation
+        <label {{ add_attributes(skin_settings__field_attributes) }}>Container Colorway Variation
           <select data-skin-settings-variation>
             <option value="light">Light</option>
             <option value="dark">Dark</option>
           </select>
         </label>
       </div>
-      {{ include('@base/theme-builder/_specimen.twig', { specimen_prefix: 'skin-settings' }, with_context: false) }}
+      {{ include('@base/colorway-builder/_specimen.twig', { specimen_prefix: 'skin-settings' }, with_context: false) }}
     </section>
   </div>
 
