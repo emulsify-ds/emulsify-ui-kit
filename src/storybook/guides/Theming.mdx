@@ -28,7 +28,7 @@ A theme file sets palette colours and colour role remaps. Add `-- --theme <file>
 
 ## Air and Classic
 
-Air is the default skin. Mona Sans sets its body and headings. Violet highlights and gold signals sit alongside the active brand colours, and glass separates controls and panels from the content behind them. Choose **Classic** in the **Skin** toolbar for the original Inter design, or choose **Structure only** for shared layout and behaviour. In an installed theme, run `npm run skin:use classic` or `npm run skin:use none`, then restart the development build and Storybook.
+Air is the default skin. Mona Sans sets its body and headings. Violet highlights and gold signals sit alongside the active brand colours, and glass separates controls and panels from the content behind them. Choose **Classic** in the **Skin** toolbar for the original Inter design, or choose **Structure only** for shared layout and behaviour. After a default install, run `emulsify skin add classic` and `emulsify skin use classic`, or use `emulsify skin use none` to disable the skin. Without the CLI, run `npm run skin:use classic` with Classic installed, or `npm run skin:use none`. Restart the development build and Storybook.
 
 Air always blurs floating surfaces such as menus, pickers, dialogs, sticky bars, and controls over media. Cards, buttons, and contained panels blur over photographs, gradients, or textures. On plain backgrounds they keep their tint, rims, and shadow. Reading surfaces, form fields, status messages, and logos stay solid or flat.
 

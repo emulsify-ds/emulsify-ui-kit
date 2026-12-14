@@ -158,11 +158,25 @@ Capture parity against the untouched build before splitting. Compare again after
 
 ## Skins
 
-Air is the default. It uses Mona Sans for body and headings, Source Serif 4 for secondary type, and its own radius scale and glass surfaces. Air's local Arial and Liberation Sans fallback uses matched metrics while Mona Sans loads. Classic supplies the original Inter design with Source Serif 4 and Container textures. Run `npm run skin:use classic` to choose it. Each skin's `skin.json` lists the assets it owns. Each kit skin has a module for every slot. Project skins can supply only the modules they change and inherit the rest.
+Air is the default. It uses Mona Sans for body and headings, Source Serif 4 for secondary type, and its own radius scale and glass surfaces. Air's local Arial and Liberation Sans fallback uses matched metrics while Mona Sans loads. Classic supplies the original Inter design with Source Serif 4 and Container textures. Each skin's `skin.json` lists the assets it owns. Each kit skin has a module for every slot. Project skins can supply only the modules they change and inherit the rest.
+
+Emulsify CLI 2.6.0 installs Air by default. Pass `--skin classic` to `emulsify system install` for the 1.x design or `--skin none` to omit skin packages and assets. Combine it with `--themes none` for structure only. [Install choices and token setup](../README.md#use-the-emulsify-cli)
+
+To switch a default install to Classic, first install its package and assets.
+
+```sh
+emulsify skin list
+emulsify skin add classic
+emulsify skin use classic
+```
+
+Restart the development build and Storybook after changing `system.skin`. Use `emulsify skin use none` to disable the skin while keeping its files. To remove Classic, switch back with `emulsify skin use air`, then run `emulsify skin remove classic`. The CLI keeps shared assets and refuses to delete edited files, an active skin or a skin another installed skin extends.
 
 Source slots stay beside their structure partials. For example, `src/components/cta/_cta-skin.scss` forwards `emulsify-skin:components/cta/cta-skin`. Core fills it with `src/skins/<skin>/components/cta/_cta-skin.scss`. Put `emulsify-skin:` URLs only in slots. Load shared Base and other Sass from modules using relative paths. With a partial skin, Core checks the active package first and follows its `extends` chain. An empty module ends that lookup without emitting CSS.
 
 Core checks `EMULSIFY_SKIN`, the project's `system.skin`, and the default from `src/skins/skins.json` in that order. With no setting, Core uses the only installed skin or `none` when several or none are installed.
+
+For authors and projects without the CLI, the kit includes local scripts for installed packages.
 
 | Command | Use |
 | --- | --- |
@@ -300,13 +314,15 @@ Use **Base → Token Reference** to filter by name, tier, or component and copy 
 
 ## Installed themes and the System fallback
 
+The CLI installs all four themes by default. Use `--themes cast-iron` or a comma-separated list at install time, or `--themes none` for System. After installation, use `emulsify theme list` to inspect your selection, `emulsify theme add sea-salt blue-plate` to add themes and `emulsify theme remove sea-salt` to remove one. `emulsify theme remove --all` removes the system's themes and their shared files. The CLI prints the rebuild command. Run `npm run tokens:build` yourself after each change to update styles, theme enums and Twig defaults.
+
 Put a shared palette in `src/themes/palette.tokens.json` and one `<name>.tokens.json` file per named theme. Each bundled theme defines the full set of light and dark roles. Use `src/themes/themes.json` to set their order with `themes` and name the `defaultTheme`. The build skips missing names, appends unlisted installed themes alphabetically, and uses the first installed theme if the configured default is missing.
 
 Base supplies System colors and their inverse roles in `emulsify.tokens`, before `emulsify.themes`. System follows the user's color scheme at the root and uses light or dark within an explicitly marked section. Named themes override System. With `$layers: false`, the fallback still precedes the named theme rules.
 
 Use **Brand → No theme** in Storybook to see System with the current skin, or combine it with **Skin → Structure only** to see System without the bundled skin. The direct URL uses `?globals=brand:none`. Use `npm run a11y -- --brand none` and `npm run test:layout -- --brand none` to check this mode.
 
-Run `npm run theme:new -- <name> [--from <theme>]` to copy the role mapping from an installed theme. Omitting `--from` uses the default. If needed, the command generates a starter palette from the Theme Builder's default seeds. Run `npm run theme:remove -- <names…>` to remove selected themes. Omitting the names removes all installed themes and the palette, leaving System. Both commands rebuild the tokens and component theme metadata. Add `--dry-run` to see the planned changes. [Scripts for an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+To author themes locally or work without the CLI, run `npm run theme:new -- <name> [--from <theme>]` to copy the role mapping from an installed theme. Omitting `--from` uses the default. If needed, the command generates a starter palette from the Theme Builder's default seeds. Run `npm run theme:remove -- <names…>` to remove selected themes. Omitting the names removes all installed themes and the palette, leaving System. Both commands rebuild the tokens and component theme metadata. Add `--dry-run` to see the planned changes. [Scripts for an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
 
 ### Air color roles
 
