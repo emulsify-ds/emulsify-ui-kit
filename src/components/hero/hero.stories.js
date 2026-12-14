@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import '../video/video.js';
 import schema from './hero.component.yml';
 import docs from './hero.docs.js';
@@ -17,7 +15,6 @@ const widthControls = createContainerWidthControls({
   componentName: 'Hero',
   defaultWidth: schema.props.properties.hero__width.default,
 });
-const themeControls = createContainerThemeControls({ componentName: 'Hero' });
 const {
   hero__height,
   hero__media_type,
@@ -87,8 +84,8 @@ export default {
             hero__media_alignment: 'left',
             videoBackground: true,
             showSecondaryCta: false,
-            themeVariation: 'dark',
           },
+          globals: { colorwayVariation: 'dark' },
         },
         {
           name: 'Components/Hero: Copy Only',
@@ -100,8 +97,8 @@ export default {
   render: renderTwig(
     ({
       width,
-      theme,
-      themeVariation,
+      colorway,
+      colorwayVariation,
       showPrimaryCta,
       showSecondaryCta,
       videoBackground,
@@ -112,8 +109,8 @@ export default {
         ...mediaFixtures[args.hero__media_type],
         ...args,
         hero__width: width,
-        hero__colorway: theme,
-        hero__colorway__variation: themeVariation,
+        hero__colorway: colorway,
+        hero__colorway__variation: colorwayVariation,
         hero__video: {
           ...video,
           ...videoFixture.hero__video,
@@ -127,10 +124,10 @@ export default {
             )
           : [],
       }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     hero__height,
     hero__media_alignment,
     hero__media_type,
@@ -140,7 +137,6 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     hero__height: {
       name: 'Hero Height',
       control: { type: 'select', labels: { auto: 'Auto', tall: 'Tall' } },

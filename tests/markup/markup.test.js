@@ -11,6 +11,7 @@ import { load } from 'js-yaml';
 
 import { argsFromSchema } from '../../src/util/argsFromSchema.js';
 import {
+  expectNoColorwayControls,
   mockStoryModules,
   renderToStaticMarkup,
 } from '../helpers/storybook.js';
@@ -547,8 +548,62 @@ for (const storyFile of storyFiles) {
   const { default: meta, ...stories } = await import(resolve(root, storyFile));
   describe(meta.title, () => {
     for (const [name, story] of Object.entries(stories)) {
+      const render = story.render ?? meta.render;
+      if (
+        meta.title.startsWith('Examples/') ||
+        meta.title.startsWith('Base/') ||
+        meta.title === 'Guides/Icon Browser'
+      ) {
+        test(name + ' renders the toolbar selection in Docs', () => {
+          const args = fresh({ ...meta.args, ...story.args });
+          expectNoColorwayControls(args, {
+            ...meta.argTypes,
+            ...story.argTypes,
+          });
+          const gradient = ['Examples/Container', 'Examples/Banner'].includes(
+            meta.title,
+          );
+          const globals = {
+            colorway: 'sea-salt',
+            colorwayVariation: gradient ? 'light' : 'dark',
+          };
+          const markup = normalize(
+            renderToStaticMarkup(render(args, { viewMode: 'docs', globals })),
+          );
+          const sections = [
+            ...markup.querySelectorAll('[data-component-colorway]'),
+          ];
+          expect(sections.length).toBeGreaterThan(0);
+          expect(sections[0].dataset.componentColorway).toBe('sea-salt dark');
+          if (meta.title === 'Base/Colors') {
+            const [light, dark] = args.sections;
+            expect(
+              sections.map((section) => section.dataset.componentColorway),
+            ).toEqual([
+              'sea-salt dark',
+              light.colorway + ' light',
+              dark.colorway + ' dark',
+            ]);
+          } else if (meta.title === 'Examples/Sections') {
+            const roots = markup.firstElementChild.children;
+            // Only the logo artwork has a separate light surface.
+            expect(sections).toHaveLength(
+              roots.length + (name === 'LogoGrid' ? 1 : 0),
+            );
+            for (const section of roots) {
+              expect(section.dataset.componentColorway).toBe('sea-salt dark');
+            }
+            if (name === 'LogoGrid')
+              expect(sections[1].dataset.componentColorway).toBe(
+                'cast-iron light',
+              );
+          } else if (gradient) {
+            expect(sections).toHaveLength(1);
+            expect(sections[0].dataset.componentGradient).toBe('true');
+          }
+        });
+      }
       test(name, () => {
-        const render = story.render ?? meta.render;
         const args = fresh({ ...meta.args, ...story.args });
         const markup = renderToStaticMarkup(
           render(args, { viewMode: 'story' }),

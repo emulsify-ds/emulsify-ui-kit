@@ -4,11 +4,12 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import {
+  startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
 } from './storybook-globals.mjs';
@@ -22,7 +23,9 @@ const { values } = parseArgs({
     'storybook-dir': { type: 'string', default: '.out' },
     report: { type: 'string' },
     skin: { type: 'string' },
-    brand: { type: 'string' },
+    colorway: { type: 'string' },
+    variation: { type: 'string' },
+    palette: { type: 'string' },
     settings: { type: 'string' },
   },
 });
@@ -299,19 +302,26 @@ function report(results) {
   if (failed) process.exitCode = 1;
 }
 
-const server = await preview({
-  configFile: false,
-  appType: 'mpa',
-  build: { outDir: resolve(buildDir) },
-  preview: {
-    host: '127.0.0.1',
-    port: 0,
-    strictPort: true,
-    headers: { 'Cache-Control': 'no-store' },
+const server = await startPaletteServer(
+  buildDir,
+  [values.palette],
+  async (outDir) => {
+    const vite = await preview({
+      configFile: false,
+      appType: 'mpa',
+      build: { outDir },
+      preview: {
+        host: '127.0.0.1',
+        port: 0,
+        strictPort: true,
+        headers: { 'Cache-Control': 'no-store' },
+      },
+    });
+    const { port } = vite.httpServer.address();
+    return { baseUrl: `http://127.0.0.1:${port}`, close: () => vite.close() };
   },
-});
-const { port } = server.httpServer.address();
-const baseUrl = `http://127.0.0.1:${port}`;
+);
+const { baseUrl } = server;
 let browser;
 try {
   browser = await launch({

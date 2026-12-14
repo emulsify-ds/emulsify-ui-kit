@@ -4,15 +4,12 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 
+import { storybookContainerContext } from '../../util/storybookContainer.js';
 import schema from '../../components/banner/banner.component.yml';
 import template from '../../components/banner/banner.twig';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 
-const theme = createContainerThemeControls({ componentName: 'Banner' });
 const fixture = argsFromSchema(schema.props);
 const width = createContainerWidthControls({
   componentName: 'Banner',
@@ -22,8 +19,8 @@ const width = createContainerWidthControls({
 export default {
   title: 'Examples/Banner',
   tags: ['!autodocs'],
-  args: { ...width.args, ...theme.args },
-  argTypes: { ...width.argTypes, ...theme.argTypes },
+  args: width.args,
+  argTypes: width.argTypes,
 };
 
 /**
@@ -35,16 +32,18 @@ export default {
  */
 function gradientExample(style, texture = 'none') {
   return {
-    render: renderTwig(({ width, theme, themeVariation }) =>
-      template({
-        ...fixture,
-        banner__style: style,
-        banner__gradient: true,
-        banner__texture: texture,
-        banner__width: width,
-        banner__colorway: theme,
-        banner__colorway__variation: themeVariation,
-      }),
+    render: renderTwig(
+      ({ width, colorway, colorwayVariation }) =>
+        template({
+          ...fixture,
+          banner__style: style,
+          banner__gradient: true,
+          banner__texture: texture,
+          banner__width: width,
+          banner__colorway: colorway,
+          banner__colorway__variation: colorwayVariation,
+        }),
+      { context: storybookContainerContext },
     ),
   };
 }

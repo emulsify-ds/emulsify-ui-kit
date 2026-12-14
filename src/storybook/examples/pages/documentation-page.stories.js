@@ -3,16 +3,12 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
+import { storybookContainerContext } from '../../../util/storybookContainer.js';
 import '../../../components/back-to-top/back-to-top.js';
 import '../../../components/navigation/jump-menu/jump-menu.js';
 import template from './documentation-page.twig';
 import { pageDocs } from './pages.docs.js';
-import {
-  loadPageIcons,
-  pageArgs,
-  pageArgTypes,
-  pageParameters,
-} from './pages.preview.component.js';
+import { loadPageIcons, pageParameters } from './pages.preview.component.js';
 
 export default {
   title: 'Examples/Documentation Page',
@@ -39,8 +35,6 @@ export default {
       waitForSelector: '.js-jump-menu[data-jump-menu-ready="true"]',
     },
   },
-  args: pageArgs,
-  argTypes: pageArgTypes,
   loaders: [
     () =>
       loadPageIcons([
@@ -50,7 +44,7 @@ export default {
         'chevron-right',
       ]),
   ],
-  render: renderTwig(template),
+  render: renderTwig(template, { context: storybookContainerContext }),
 };
 
 export const DocumentationPage = { name: 'Documentation Page' };

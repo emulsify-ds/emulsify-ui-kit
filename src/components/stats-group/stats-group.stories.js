@@ -4,11 +4,9 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
 import { loadStorybookIcons } from '../../util/storybookIcons.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './stats-group.component.yml';
 import docs from './stats-group.docs.js';
 import template from './stats-group.twig';
@@ -16,9 +14,6 @@ import template from './stats-group.twig';
 const widthControls = createContainerWidthControls({
   componentName: 'Stats Group',
   defaultWidth: schema.props.properties.stats_group__width.default,
-});
-const themeControls = createContainerThemeControls({
-  componentName: 'Stats Group',
 });
 const {
   stats_group__grid_columns,
@@ -42,7 +37,8 @@ export default {
       additionalSnapshots: [
         {
           name: 'Components/Stats Group: Dark',
-          args: { themeVariation: 'dark', width: 'wide' },
+          args: { width: 'wide' },
+          globals: { colorwayVariation: 'dark' },
         },
         {
           name: 'Components/Stats Group: Trends',
@@ -52,7 +48,7 @@ export default {
     },
   },
   render: renderTwig(
-    ({ width, theme, themeVariation, statsGroupTrends, ...args }) =>
+    ({ width, colorway, colorwayVariation, statsGroupTrends, ...args }) =>
       template({
         ...fixture,
         ...args,
@@ -63,14 +59,14 @@ export default {
             }))
           : fixture.stats_group__items,
         stats_group__width: width,
-        stats_group__colorway: theme,
-        stats_group__colorway__variation: themeVariation,
+        stats_group__colorway: colorway,
+        stats_group__colorway__variation: colorwayVariation,
         stats_group__show_background: true,
       }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     stats_group__grid_columns,
     stats_group__alignment,
     statsGroupTrends: false,
@@ -78,7 +74,6 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     stats_group__grid_columns: {
       name: 'Stats Group Columns',
       control: {

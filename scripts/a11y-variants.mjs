@@ -16,6 +16,7 @@ import { reviewFormControlContrast } from './a11y-form-control-contrast.mjs';
 import { measureRenderedContrast } from './a11y-rendered-contrast.mjs';
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
 import {
+  startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
 } from './storybook-globals.mjs';
@@ -30,16 +31,19 @@ const {
   lintReportAndExit,
   resolvePa11yStoryIds,
   resolveStorybookBuildDir,
-  startStorybookServer,
 } = await import(new URL('./scripts/a11y.js', corePackage));
 
 const { values } = parseArgs({
   options: {
+    'storybook-dir': { type: 'string' },
     skin: { type: 'string' },
-    brand: { type: 'string' },
+    colorway: { type: 'string' },
+    variation: { type: 'string' },
+    palette: { type: 'string' },
     settings: { type: 'string' },
   },
 });
+const buildDir = resolveStorybookBuildDir(values['storybook-dir']);
 const skin = values.skin ?? resolveActiveSkin().name;
 const globals = storybookGlobals(values);
 
@@ -58,7 +62,6 @@ const landmarkRules = [
 const timeout = 60_000;
 const preview = '#storybook-root > *';
 const storyError = '.sb-show-errordisplay .sb-errordisplay';
-const darkTheme = '#storybook-root [data-component-colorway~="dark"]';
 const textureSurface = [
   '#storybook-root .container[data-component-texture]:not([data-component-style="contained"])',
   '#storybook-root .container[data-component-texture][data-component-style="contained"] > .container__inner',
@@ -138,16 +141,18 @@ const dialog = {
   visible: true,
 };
 const expanded = '[aria-expanded="true"]';
-const themeNames = Object.keys(tokens.colorways);
+const installed = Object.keys(tokens.colorways);
+const colorways =
+  values.colorway === 'system' || !installed.length ? ['system'] : installed;
+const opposite = values.variation === 'dark' ? 'light' : 'dark';
 // Top-layer glass can cross the boundary of a short, light Container.
 // Exercise that case even when the machine running the audit prefers light.
 function overDarkSystem(action) {
   if (skin !== 'air') return [];
-  return themeNames.map((name) => ({
+  return colorways.map((name) => ({
     ...action,
     label: `${name} opened over dark System`,
-    args: `theme:${name}`,
-    expected: `[data-component-colorway~="${name}"]`,
+    colorway: name,
     variations: ['light'],
     deviceScheme: 'dark',
   }));
@@ -215,27 +220,27 @@ const teaserStory = 'components-teaser--teaser';
 const teaserResourcesStory = 'examples-teaser-grid--resources';
 const teaserStyles = ['minimal', 'framed', 'card', 'postcard', 'spotlight'];
 const storyStates = {
-  [kitchenSinkBackgroundsStory]: themeNames.map((themeName) => ({
-    label: `${themeName} forms on a texture and a gradient`,
-    args: `theme:${themeName}`,
-    expected: `#section-kitchen-sink-texture[data-component-colorway~="${themeName}"][data-component-colorway~="light"]`,
+  [kitchenSinkBackgroundsStory]: colorways.map((colorway) => ({
+    label: `${colorway} forms on a texture and a gradient`,
+    colorway,
+    expected: '#section-kitchen-sink-texture[data-component-colorway~="light"]',
     variations: [null],
   })),
   ...Object.fromEntries(
     gradientStories.map((id) => [
       id,
-      themeNames.map((themeName) => ({
-        label: `${themeName} gradient on a light preview`,
-        args: `theme:${themeName}`,
-        expected: `${gradientSurface}[data-component-colorway~="${themeName}"][data-component-colorway~="dark"]`,
-        variations: [null],
+      colorways.map((colorway) => ({
+        label: `${colorway} gradient on a light preview`,
+        colorway,
+        expected: `${gradientSurface}[data-component-colorway~="dark"]`,
+        variations: ['light'],
       })),
     ]),
   ),
-  'examples-tags--highlight': themeNames.map((themeName) => ({
-    label: `${themeName} highlight tag`,
-    args: `theme:${themeName}`,
-    expected: `[data-component-colorway~="${themeName}"]:has([data-tag-color="highlight"])`,
+  'examples-tags--highlight': colorways.map((colorway) => ({
+    label: `${colorway} highlight tag`,
+    colorway,
+    expected: '.js-container:has([data-tag-color="highlight"])',
   })),
   'components-code--code': [
     {
@@ -348,15 +353,17 @@ const storyStates = {
     })),
   ],
   'layout-container--container': [
-    ...themeNames.map((themeName) => ({
-      label: `${themeName} blueprint`,
-      args: `theme:${themeName};container__show_texture:!true;container__texture:blueprint`,
-      expected: `[data-component-colorway~="${themeName}"][data-component-bg="true"][data-component-texture="blueprint"]`,
+    ...colorways.map((colorway) => ({
+      label: `${colorway} blueprint`,
+      colorway,
+      args: 'container__show_texture:!true;container__texture:blueprint',
+      expected:
+        '[data-component-bg="true"][data-component-texture="blueprint"]',
       texture: true,
     })),
     {
       label: 'contained layout with blueprint',
-      args: `theme:${tokens.defaultColorway};container__style:contained;container__layout:inline;width:wide;container__show_texture:!true;container__texture:blueprint`,
+      args: 'container__style:contained;container__layout:inline;width:wide;container__show_texture:!true;container__texture:blueprint',
       expected:
         '[data-component-style="contained"][data-component-layout="inline"][data-component-width="wide"][data-component-texture="blueprint"]',
       texture: true,
@@ -364,19 +371,21 @@ const storyStates = {
     },
   ],
   [bannerStory]: [
-    ...themeNames.flatMap((themeName) =>
+    ...colorways.flatMap((colorway) =>
       ['color-block', 'overlay'].map((style) => ({
         ...bannerPreview,
-        label: `${themeName} ${style}`,
-        args: `theme:${themeName};banner__texture:dot-grid;banner__style:${style}`,
-        expected: `${bannerTexture}[data-component-colorway~="${themeName}"]:has(.banner[data-banner-style="${style}"])`,
+        label: `${colorway} ${style}`,
+        colorway,
+        args: `banner__texture:dot-grid;banner__style:${style}`,
+        expected: `${bannerTexture}:has(.banner[data-banner-style="${style}"])`,
       })),
     ),
-    ...themeNames.map((themeName) => ({
+    ...colorways.map((colorway) => ({
       ...bannerPreview,
-      label: `${themeName} overlay video`,
-      args: `theme:${themeName};banner__style:overlay;banner__media_type:video`,
-      expected: `${bannerTexture}[data-component-colorway~="${themeName}"]:has(> .banner__background .js-video__toggle:not([hidden]))`,
+      label: `${colorway} overlay video`,
+      colorway,
+      args: 'banner__style:overlay;banner__media_type:video',
+      expected: `${bannerTexture}:has(> .banner__background .js-video__toggle:not([hidden]))`,
     })),
     {
       ...bannerPreview,
@@ -389,12 +398,13 @@ const storyStates = {
   ...Object.fromEntries(
     bannerGradientStories.map((id) => [
       id,
-      themeNames.map((name) => ({
+      colorways.map((name) => ({
         label: `${name} gradient banner`,
-        args: `theme:${name}`,
-        expected: `.container--banner[data-component-gradient="true"][data-component-colorway~="${name}"][data-component-colorway~="dark"]`,
-        // Gradient mode already chooses dark colors, even from a light preview.
-        variations: [null],
+        colorway: name,
+        expected:
+          '.container--banner[data-component-gradient="true"][data-component-colorway~="dark"]',
+        // Force dark even when the toolbar explicitly asks for light.
+        variations: ['light'],
       })),
     ]),
   ),
@@ -461,10 +471,12 @@ const storyStates = {
     }),
   ),
 
-  [footerStory]: themeNames.map((theme) => ({
-    label: `${theme} columns with identifier`,
-    args: `theme:${theme};footer__layout:columns;showIdentifier:!true`,
-    expected: `.js-container[data-component-colorway~="${theme}"] .footer[data-footer-layout="columns"]:has(.footer__identifier)`,
+  [footerStory]: colorways.map((colorway) => ({
+    label: `${colorway} columns with identifier`,
+    colorway,
+    args: 'footer__layout:columns;showIdentifier:!true',
+    expected:
+      '.js-container .footer[data-footer-layout="columns"]:has(.footer__identifier)',
   })),
 
   'components-navigation-main--main': [
@@ -571,11 +583,12 @@ const storyStates = {
   },
 
   'components-announcement--announcement': [
-    ...themeNames.flatMap((themeName) =>
+    ...colorways.flatMap((colorway) =>
       ['normal', 'important', 'emergency'].map((type) => ({
-        label: `${themeName} ${type}`,
-        args: `theme:${themeName};announcement__type:${type}`,
-        expected: `.js-announcement[data-announcement-type="${type}"][data-component-colorway~="${themeName}"]${type === 'emergency' ? ':not(:has(.js-announcement__dismiss))' : ''}`,
+        label: `${colorway} ${type}`,
+        colorway,
+        args: `announcement__type:${type}`,
+        expected: `.js-announcement[data-announcement-type="${type}"]${type === 'emergency' ? ':not(:has(.js-announcement__dismiss))' : ''}`,
       })),
     ),
     {
@@ -796,10 +809,10 @@ const storyStates = {
       focus: '.teaser__heading-link',
     },
   ],
-  [teaserBackgroundsStory]: themeNames.map((name) => ({
+  [teaserBackgroundsStory]: colorways.map((name) => ({
     label: `${name} teasers on four backgrounds`,
-    args: `theme:${name}`,
-    expected: `#section-teasers-texture[data-component-colorway~="${name}"]`,
+    colorway: name,
+    expected: '#section-teasers-texture',
     texture: true,
   })),
   'components-text-with-media--text-with-media':
@@ -1015,7 +1028,7 @@ const storyStates = {
 };
 
 const { entries } = JSON.parse(
-  await readFile(join(resolveStorybookBuildDir(), 'index.json'), 'utf8'),
+  await readFile(join(buildDir, 'index.json'), 'utf8'),
 );
 const storyIds = Object.values(entries)
   .filter(
@@ -1036,21 +1049,18 @@ const scans = [
   ...footerTextureStories.map((id) => ({ id })),
   {
     id: bannerStory,
-    state: {
-      ...bannerPreview,
-      expected: `${bannerTexture}[data-component-colorway~="sea-salt"][data-component-colorway~="dark"]`,
-    },
+    state: bannerPreview,
   },
   ...storyIds.map((id) => ({
     id,
-    theme: 'dark',
+    variation: opposite,
     state: id === bannerStory ? bannerPreview : undefined,
   })),
   ...Object.entries(storyStates).flatMap(([id, states]) =>
     [states].flat().flatMap((state) =>
-      (state.variations ?? ['light', 'dark']).map((theme) => ({
+      (state.variations ?? ['light', 'dark']).map((variation) => ({
         id,
-        theme,
+        variation,
         state,
       })),
     ),
@@ -1183,7 +1193,8 @@ async function reviewTextureContrast(
         context.fillStyle = tint;
         context.fillRect(0, 0, 1, 1);
         const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
-        if (alpha !== 255) throw new Error('Expected an opaque theme surface.');
+        if (alpha !== 255)
+          throw new Error('Expected an opaque colorway surface.');
         return [red, green, blue];
       };
       const colors = [paint(backgroundColor)];
@@ -1535,7 +1546,7 @@ async function reviewFlatSurfaceTextContrast(page, issues, surfaceRule) {
 
         const foreground = getComputedStyle(element).color;
         const background = getComputedStyle(paper).backgroundColor;
-        // The System theme's color-mix() values serialize as color(srgb …).
+        // The System colorway's color-mix() values serialize as color(srgb …).
         const srgb = /^(?:rgba?\(|color\(srgb )/u;
         if (![foreground, background].every((value) => srgb.test(value)))
           continue;
@@ -1841,15 +1852,19 @@ async function waitForPreview(page, signal, visible = false) {
   if (message) throw new Error(`Storybook preview error: ${message}`);
 }
 
-async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
+async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
+  const selection = {
+    ...values,
+    colorway: state?.colorway ?? values.colorway,
+    variation: variation ?? values.variation,
+  };
+  const requestedGlobals = storybookGlobals(selection);
   const url = new URL('/iframe.html', baseUrl);
   url.search = new URLSearchParams({
     id,
     viewMode: 'story',
-    args: [theme && `themeVariation:${theme}`, state?.args]
-      .filter(Boolean)
-      .join(';'),
-    ...(globals ? { globals } : {}),
+    ...(state?.args ? { args: state.args } : {}),
+    ...(requestedGlobals ? { globals: requestedGlobals } : {}),
   });
   const viewport =
     state?.viewport ?? options.viewport ?? pa11y.defaults.viewport;
@@ -1862,7 +1877,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   ]);
   await page.goto(url.href, { waitUntil: 'networkidle2', timeout, signal });
   await waitForPreview(page, signal, true);
-  await waitForPreviewGlobals(page, values);
+  await waitForPreviewGlobals(page, selection);
   if (state?.scrollTop) {
     await page.evaluate(
       (top) => window.scrollTo({ top, behavior: 'instant' }),
@@ -1881,19 +1896,8 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     });
   }
 
-  if (theme === 'dark' && !(await page.$(darkTheme))) {
-    return [
-      {
-        code: 'theme-variation',
-        selector: darkTheme,
-        message: 'The preview did not render a dark theme.',
-      },
-    ];
-  }
-
   if (state?.expected) {
-    const variation = theme ? `[data-component-colorway~="${theme}"]` : '';
-    const expected = `#storybook-root ${variation}${state.expected}`;
+    const expected = `#storybook-root [data-component-colorway]${state.expected}`;
     const rendered = await page.evaluate(
       (selector, texture, surfaceSelector, expectMask) => {
         const container = document.querySelector(selector);
@@ -1919,7 +1923,8 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
         {
           code: 'preview-variant',
           selector: expected,
-          message: 'The preview did not render the requested theme or texture.',
+          message:
+            'The preview did not render the requested colorway, variant or texture.',
         },
       ];
     }
@@ -2137,14 +2142,14 @@ async function auditAttempt(browser, baseUrl, scan) {
   }
 }
 
-const server = await startStorybookServer();
+const server = await startPaletteServer(buildDir, [values.palette]);
 let browser;
 try {
   // Audit painted defaults, teaser glows, and native listboxes alongside
   // their variants so the contrast checks run against the rendered surfaces.
   // The catalogue and motion demos have their own default and interactive scans.
   await lintReportAndExit(
-    resolvePa11yStoryIds()
+    resolvePa11yStoryIds({ buildDir })
       .filter(
         (id) =>
           ![
@@ -2183,7 +2188,7 @@ try {
       const scan = scans[index];
       const stateLabel =
         scan.state?.label ?? (scan.state?.trigger ? 'opened state' : null);
-      const label = `${scan.id} (${scan.theme ?? 'default'}${stateLabel ? `, ${stateLabel}` : ''})`;
+      const label = `${scan.id} (${scan.variation ?? values.variation ?? 'default'}${stateLabel ? `, ${stateLabel}` : ''})`;
       let retried = false;
       try {
         const issues = await auditAttempt(browser, server.baseUrl, scan).catch(
@@ -2210,14 +2215,14 @@ try {
   await Promise.all(Array.from({ length: 4 }, worker));
   for (const failure of results.flat()) console.error(failure);
   const failed = results.filter((issues) => issues.length > 0).length;
-  const themed = scans.filter(
+  const textured = scans.filter(
     ({ state }) => state?.label && state.texture && !state.trigger,
   ).length;
   const opened = scans.filter(({ state }) => state?.trigger).length;
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
   const passed = scans.length - failed - passedOnRetry;
   console.log(
-    `Accessibility variants: ${storyIds.length} dark stories, ${themed} textured previews, ${opened} opened states, and the default textured Banner. ${passed} passed, ${passedOnRetry} passed on retry, ${failed} failed in ${seconds}s.`,
+    `Accessibility variants: ${storyIds.length} ${opposite} stories, ${textured} textured previews, ${opened} opened states, and the default textured Banner. ${passed} passed, ${passedOnRetry} passed on retry, ${failed} failed in ${seconds}s.`,
   );
   if (failed) process.exitCode = 1;
 } finally {

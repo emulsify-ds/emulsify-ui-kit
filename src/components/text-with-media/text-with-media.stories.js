@@ -5,18 +5,13 @@
 import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import '../video/video.js';
 import schema from './text-with-media.component.yml';
 import docs from './text-with-media.docs.js';
 import textWithMediaTwig from './text-with-media.twig';
 
-const themeControls = createContainerThemeControls({
-  componentName: 'Text with Media',
-});
 const widthControls = createContainerWidthControls({
   componentName: 'Text with Media',
   defaultWidth: schema.props.properties.text_with_media__width.default,
@@ -55,19 +50,20 @@ export default {
   title: 'Components/Text with Media',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(({ width, theme, themeVariation, ...args }) =>
-    textWithMediaTwig({
-      ...fixture,
-      ...args,
-      text_with_media__width: width,
-      text_with_media__colorway: theme,
-      text_with_media__colorway__variation: themeVariation,
-      text_with_media__show_background: true,
-    }),
+  render: renderTwig(
+    ({ width, colorway, colorwayVariation, ...args }) =>
+      textWithMediaTwig({
+        ...fixture,
+        ...args,
+        text_with_media__width: width,
+        text_with_media__colorway: colorway,
+        text_with_media__colorway__variation: colorwayVariation,
+        text_with_media__show_background: true,
+      }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     text_with_media__display,
     text_with_media__media_alignment,
     text_with_media__focus,
@@ -77,7 +73,6 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     text_with_media__display: {
       name: 'Text with Media Display',
       description:

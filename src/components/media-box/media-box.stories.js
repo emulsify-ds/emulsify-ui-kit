@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import '../video/video.js';
 import schema from './media-box.component.yml';
 import docs from './media-box.docs.js';
@@ -16,9 +14,6 @@ import template from './media-box.twig';
 const widthControls = createContainerWidthControls({
   componentName: 'Media Box',
   defaultWidth: schema.props.properties.media_box__width.default,
-});
-const themeControls = createContainerThemeControls({
-  componentName: 'Media Box',
 });
 const { media_box__type, ...fixture } = argsFromSchema(schema.props);
 const imageFixture = {
@@ -65,27 +60,28 @@ export default {
           args: {
             media_box__type: 'video',
             width: 'narrow',
-            themeVariation: 'dark',
           },
+          globals: { colorwayVariation: 'dark' },
         },
       ],
     },
   },
-  render: renderTwig(({ width, theme, themeVariation, ...args }) =>
-    template({
-      ...fixture,
-      ...(args.media_box__type === 'video' ? videoFixture : imageFixture),
-      ...args,
-      media_box__width: width,
-      media_box__colorway: theme,
-      media_box__colorway__variation: themeVariation,
-      media_box__show_background: true,
-    }),
+  render: renderTwig(
+    ({ width, colorway, colorwayVariation, ...args }) =>
+      template({
+        ...fixture,
+        ...(args.media_box__type === 'video' ? videoFixture : imageFixture),
+        ...args,
+        media_box__width: width,
+        media_box__colorway: colorway,
+        media_box__colorway__variation: colorwayVariation,
+        media_box__show_background: true,
+      }),
+    { context: storybookContainerContext },
   ),
-  args: { ...widthControls.args, ...themeControls.args, media_box__type },
+  args: { ...widthControls.args, media_box__type },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     media_box__type: {
       name: 'Media Type',
       control: { type: 'select', labels: { image: 'Image', video: 'Video' } },

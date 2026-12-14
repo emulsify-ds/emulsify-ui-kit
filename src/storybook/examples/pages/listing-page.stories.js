@@ -3,14 +3,10 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
+import { storybookContainerContext } from '../../../util/storybookContainer.js';
 import template from './listing-page.twig';
 import { pageDocs } from './pages.docs.js';
-import {
-  loadPageIcons,
-  pageArgs,
-  pageArgTypes,
-  pageParameters,
-} from './pages.preview.component.js';
+import { loadPageIcons, pageParameters } from './pages.preview.component.js';
 
 export default {
   title: 'Examples/Listing Page',
@@ -36,10 +32,8 @@ export default {
       ],
     ),
   },
-  args: pageArgs,
-  argTypes: pageArgTypes,
   loaders: [() => loadPageIcons(['chevron-down'])],
-  render: renderTwig(template),
+  render: renderTwig(template, { context: storybookContainerContext }),
 };
 
 export const ListingPage = { name: 'Listing Page' };

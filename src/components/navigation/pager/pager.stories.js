@@ -4,15 +4,14 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../../util/storybookContainerControls.js';
+import {
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../../util/storybookContainer.js';
 import schema from './pager.component.yml';
 import docs from './pager.docs.js';
 import template from './pager.twig';
 
-const themeControls = createContainerThemeControls({
-  componentName: schema.name,
-});
 const {
   pager__items: firstPageExample,
   pager__current: firstCurrentPage,
@@ -53,13 +52,11 @@ export default {
     },
   },
   args: {
-    ...themeControls.args,
     showPrevious: false,
     showNext: false,
     showFirstAndLast: false,
   },
   argTypes: {
-    ...themeControls.argTypes,
     showPrevious: {
       name: 'Show Previous',
       control: 'boolean',
@@ -101,6 +98,7 @@ export default {
         },
       });
     }),
+    { context: storybookContainerContext },
   ),
 };
 

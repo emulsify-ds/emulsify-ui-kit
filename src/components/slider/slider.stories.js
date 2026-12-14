@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './slider.component.yml';
 import docs from './slider.docs.js';
 import './slider.js';
@@ -18,7 +16,6 @@ const widthControls = createContainerWidthControls({
   componentName: 'Slider',
   defaultWidth: properties.slider__width.default,
 });
-const themeControls = createContainerThemeControls({ componentName: 'Slider' });
 const {
   slider__slides_per_view,
   slider__controls,
@@ -234,7 +231,14 @@ export default {
     },
   },
   render: renderTwig(
-    ({ width, theme, themeVariation, slideCount, slideContent, ...args }) => {
+    ({
+      width,
+      colorway,
+      colorwayVariation,
+      slideCount,
+      slideContent,
+      ...args
+    }) => {
       const {
         heading,
         introduction,
@@ -250,20 +254,20 @@ export default {
         slider__heading: heading,
         slider__text: introduction,
         slider__width: width,
-        slider__colorway: theme,
-        slider__colorway__variation: themeVariation,
+        slider__colorway: colorway,
+        slider__colorway__variation: colorwayVariation,
         slider__show_background: true,
         slider__items: items.slice(0, slideCount).map((props) => ({
           content: slideTemplate(props),
         })),
       });
     },
+    { context: storybookContainerContext },
   ),
   args: {
     slider__slides_per_view,
     slider__controls,
     slider__pager,
-    ...themeControls.args,
     ...widthControls.args,
     slideCount: 6,
     slideContent: 'media',
@@ -300,7 +304,6 @@ export default {
       options: properties.slider__pager.enum.filter(Boolean),
       table: appearance,
     },
-    ...themeControls.argTypes,
     ...widthControls.argTypes,
     slideCount: {
       name: 'Slider Slides',

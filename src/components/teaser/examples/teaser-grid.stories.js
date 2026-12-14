@@ -4,15 +4,10 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../../util/storybookContainerControls.js';
 import teaserGridTwig from './_teaser-grid.twig';
 
-const themeControls = createContainerThemeControls({
-  componentName: 'Teaser Grid',
-});
 const widthControls = createContainerWidthControls({
   componentName: 'Teaser Grid',
 });
@@ -21,23 +16,23 @@ export default {
   title: 'Examples/Teaser Grid',
   parameters: {
     layout: 'fullscreen',
-    controls: { include: ['width', 'theme', 'themeVariation', 'columns'] },
+    controls: { include: ['width', 'columns'] },
   },
-  render: renderTwig(({ theme, themeVariation, ...args }) =>
-    teaserGridTwig({
-      ...args,
-      teaser_grid__colorway: theme,
-      teaser_grid__colorway__variation: themeVariation,
-    }),
+  render: renderTwig(
+    ({ colorway, colorwayVariation, ...args }) =>
+      teaserGridTwig({
+        ...args,
+        teaser_grid__colorway: colorway,
+        teaser_grid__colorway__variation: colorwayVariation,
+      }),
+    { context: storybookContainerContext },
   ),
   args: {
-    ...themeControls.args,
     ...widthControls.args,
     width: 'wide',
     columns: 3,
   },
   argTypes: {
-    ...themeControls.argTypes,
     ...widthControls.argTypes,
     columns: {
       name: 'Teaser Grid Columns',
@@ -96,10 +91,16 @@ export const Workshops = {
 };
 
 export const Resources = {
-  parameters: { percy: { name: 'Examples/Teaser grid: Resources' } },
+  parameters: {
+    percy: {
+      name: 'Examples/Teaser grid: Resources',
+      additionalSnapshots: [
+        { suffix: ' (Dark)', globals: { colorwayVariation: 'dark' } },
+      ],
+    },
+  },
   args: {
     heading: 'Resources for new volunteers',
-    themeVariation: 'dark',
     columns: 2,
     teasers: [
       {

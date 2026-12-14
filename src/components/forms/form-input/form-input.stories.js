@@ -4,11 +4,11 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../../util/storybookContainerControls.js';
 import { loadFormInputIcons } from '../../../util/storybookFormInputIcons.js';
 import schema from './form-input.component.yml';
 import docs from './form-input.docs.js';
@@ -19,7 +19,6 @@ import './form-input.js';
 
 const componentName = 'Form Inputs';
 const width = createContainerWidthControls({ componentName });
-const theme = createContainerThemeControls({ componentName });
 const fixture = argsFromSchema(schema.props);
 
 const textfieldTypes = {
@@ -228,7 +227,6 @@ function preview(
     parameters: percy ? { percy } : {},
     args: {
       ...(labels && { inputType: defaultType }),
-      ...theme.args,
       ...width.args,
       ...Object.fromEntries(
         Object.keys(argTypes).map((prop) => [
@@ -247,7 +245,6 @@ function preview(
           table: appearance,
         },
       }),
-      ...theme.argTypes,
       ...width.argTypes,
       ...argTypes,
     },
@@ -290,6 +287,7 @@ function preview(
           form_input__name: 'input-preview',
         });
       }),
+      { context: storybookContainerContext },
     ),
   };
 }

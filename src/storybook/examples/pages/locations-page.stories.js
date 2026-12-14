@@ -3,15 +3,11 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
+import { storybookContainerContext } from '../../../util/storybookContainer.js';
 import '../../../components/navigation/jump-menu/jump-menu.js';
 import template from './locations-page.twig';
 import { pageDocs } from './pages.docs.js';
-import {
-  loadPageIcons,
-  pageArgs,
-  pageArgTypes,
-  pageParameters,
-} from './pages.preview.component.js';
+import { loadPageIcons, pageParameters } from './pages.preview.component.js';
 
 export default {
   title: 'Examples/Locations Page',
@@ -35,10 +31,8 @@ export default {
       waitForSelector: '.js-jump-menu[data-jump-menu-ready="true"]',
     },
   },
-  args: pageArgs,
-  argTypes: pageArgTypes,
   loaders: [() => loadPageIcons(['chevron-left', 'chevron-right'])],
-  render: renderTwig(template),
+  render: renderTwig(template, { context: storybookContainerContext }),
 };
 
 export const LocationsPage = { name: 'Locations Page' };

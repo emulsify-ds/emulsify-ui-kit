@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './pull-quote.component.yml';
 import docs from './pull-quote.docs.js';
 import template from './pull-quote.twig';
@@ -16,9 +14,6 @@ const { properties } = schema.props;
 const widthControls = createContainerWidthControls({
   componentName: 'Pull Quote',
   defaultWidth: properties.pull_quote__width.default,
-});
-const themeControls = createContainerThemeControls({
-  componentName: 'Pull Quote',
 });
 const {
   pull_quote__quote,
@@ -36,20 +31,21 @@ export default {
   title: 'Components/Pull Quote',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(({ width, theme, themeVariation, showImage, ...args }) =>
-    template({
-      ...fixture,
-      ...args,
-      pull_quote__width: width,
-      pull_quote__colorway: theme,
-      pull_quote__colorway__variation: themeVariation,
-      pull_quote__show_background: true,
-      pull_quote__image: showImage ? image : null,
-    }),
+  render: renderTwig(
+    ({ width, colorway, colorwayVariation, showImage, ...args }) =>
+      template({
+        ...fixture,
+        ...args,
+        pull_quote__width: width,
+        pull_quote__colorway: colorway,
+        pull_quote__colorway__variation: colorwayVariation,
+        pull_quote__show_background: true,
+        pull_quote__image: showImage ? image : null,
+      }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     pull_quote__style,
     pull_quote__image_layout,
     pull_quote__quote,
@@ -59,7 +55,6 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     pull_quote__style: {
       name: 'Pull Quote Style',
       control: {

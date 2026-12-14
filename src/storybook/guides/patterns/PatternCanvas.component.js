@@ -1,8 +1,10 @@
 /**
- * @file Embeds an existing Storybook story with a light and dark preview.
+ * @file Embeds a story with the appearance selected in the Docs toolbar.
  */
 
-import { createElement, useState } from 'react';
+import { createElement, useContext, useEffect, useState } from 'react';
+import { DocsContext } from '@storybook/addon-docs/blocks';
+import { GLOBALS_UPDATED } from 'storybook/internal/core-events';
 import './sb-pattern-canvas.scss';
 
 /**
@@ -13,30 +15,33 @@ import './sb-pattern-canvas.scss';
  * @param {string} props.title - Accessible name of the example.
  * @param {number} props.height - Height of the preview in CSS pixels.
  * @param {string} [props.args] - Optional Storybook URL args.
- * @returns {React.Element} The variation control and live story.
+ * @returns {React.Element} The live story.
  */
 export default function PatternCanvas({ storyId, title, height, args }) {
-  const [variation, setVariation] = useState('light');
+  const { channel } = useContext(DocsContext);
+  // Unattached MDX has no primary story. Storybook publishes the active
+  // globals before rendering the page and again on toolbar changes.
+  const [globals, setGlobals] = useState(
+    () => channel.last(GLOBALS_UPDATED)?.[0]?.globals ?? {},
+  );
+  useEffect(() => {
+    const update = (event) => setGlobals(event.globals);
+    channel.on(GLOBALS_UPDATED, update);
+    return () => channel.off(GLOBALS_UPDATED, update);
+  }, [channel]);
   const query = new URLSearchParams({
     id: storyId,
     viewMode: 'story',
-    args: [args, `themeVariation:${variation}`].filter(Boolean).join(';'),
+    ...(args && { args }),
+    globals: ['skin', 'colorway', 'colorwayVariation', 'settings', 'lens']
+      .filter((key) => globals[key])
+      .map((key) => `${key}:${globals[key]}`)
+      .join(';'),
   });
-  const variationSelect = createElement(
-    'select',
-    {
-      'aria-label': `Preview variation for ${title}`,
-      value: variation,
-      onChange: (event) => setVariation(event.target.value),
-    },
-    createElement('option', { value: 'light' }, 'Light'),
-    createElement('option', { value: 'dark' }, 'Dark'),
-  );
 
   return createElement(
     'div',
     { className: 'sb-pattern-canvas' },
-    createElement('label', null, 'Preview variation ', variationSelect),
     createElement('iframe', {
       src: `./iframe.html?${query}`,
       title,

@@ -6,13 +6,14 @@ import { renderTwig } from '@emulsify/core/storybook';
 import '../../cta/cta.js';
 import '../base/base.js';
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../../util/storybookContainerControls.js';
+import {
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../../util/storybookContainer.js';
 import schema from './language.component.yml';
 import docs from './language.docs.js';
 import template from './language.twig';
 
-const theme = createContainerThemeControls({ componentName: schema.name });
 const { language__display, language__items, ...fixture } = argsFromSchema(
   schema.props,
 );
@@ -43,8 +44,8 @@ export default {
       ({
         language__display: display,
         currentLanguage,
-        theme,
-        themeVariation,
+        colorway,
+        colorwayVariation,
       }) => {
         const currentIndex = Math.max(
           0,
@@ -64,7 +65,13 @@ export default {
             // Navigate to the translation's preview in the Storybook manager.
             const query = new URLSearchParams({
               path: `/story/${storyId}`,
-              args: `theme:${theme};themeVariation:${themeVariation};language__display:${display};currentLanguage:${item.langcode}`,
+              globals: [
+                colorway && `colorway:${colorway}`,
+                `colorwayVariation:${colorwayVariation}`,
+              ]
+                .filter(Boolean)
+                .join(';'),
+              args: `language__display:${display};currentLanguage:${item.langcode}`,
             });
             return {
               ...item,
@@ -75,14 +82,13 @@ export default {
         });
       },
     ),
+    { context: storybookContainerContext },
   ),
   args: {
-    ...theme.args,
     language__display,
     currentLanguage: language__items.find((item) => item.current).langcode,
   },
   argTypes: {
-    ...theme.argTypes,
     language__display: {
       name: 'Language Navigation Display',
       options: ['list', 'toggle', 'dropdown'],

@@ -16,6 +16,16 @@ const requireCore = createRequire(
 
 export const { renderToStaticMarkup } = requireCore('react-dom/server');
 
+/** Colorway inputs are Twig props, never Storybook controls. */
+export function expectNoColorwayControls(args, argTypes) {
+  const keys = Object.keys({ ...args, ...argTypes });
+  expect(keys).not.toContainEqual(
+    expect.stringMatching(
+      /(?:^|__)(?:theme|colorway)(?:__variation|Variation)?$/u,
+    ),
+  );
+}
+
 export function mockStoryModules(templates) {
   globalThis.Drupal = { behaviors: {} };
   for (const [path, render] of templates) {

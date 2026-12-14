@@ -5,18 +5,19 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import containerTwig from '../../../layout/container/container.twig';
 import gridTwig from '../../../layout/grid/grid.twig';
-import { withStorybookContainer } from '../../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../../util/storybookContainerControls.js';
+import {
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../../util/storybookContainer.js';
 import teaserTwig from '../teaser.twig';
 
 export default {
   title: 'Components/Teaser/Examples',
   tags: ['!autodocs'],
-  ...createContainerThemeControls({ componentName: 'Teaser' }),
 };
 
 /**
- * Creates a themed preview with no content or style controls.
+ * Creates a preview with no content or style controls.
  *
  * @param {string} snapshotName - Name used for the Percy snapshot.
  * @param {object} props - Fixed example content.
@@ -29,6 +30,7 @@ function example(snapshotName, props) {
       withStorybookContainer(() => teaserTwig(props), {
         componentWidth: 'narrow',
       }),
+      { context: storybookContainerContext },
     ),
   };
 }
@@ -166,7 +168,7 @@ function galleryImage(name, alt) {
   };
 }
 
-function renderOnBackgrounds({ theme, themeVariation }) {
+function renderOnBackgrounds({ colorway, colorwayVariation }) {
   const namib = galleryImage('namib-dunes', 'Dunes in the Namib Desert');
   const workshop = galleryImage(
     'mount-st-helens',
@@ -357,8 +359,8 @@ function renderOnBackgrounds({ theme, themeVariation }) {
           container__element: 'section',
           container__id: `teasers-${id}`,
           container__heading: title,
-          container__colorway: theme,
-          container__colorway__variation: variation ?? themeVariation,
+          container__colorway: colorway,
+          container__colorway__variation: variation ?? colorwayVariation,
           container__width: 'wide',
           container__show_background: true,
           container__texture: texture,
@@ -380,5 +382,7 @@ function renderOnBackgrounds({ theme, themeVariation }) {
 
 export const OnBackgrounds = {
   name: 'On backgrounds',
-  render: renderTwig(renderOnBackgrounds),
+  render: renderTwig(renderOnBackgrounds, {
+    context: storybookContainerContext,
+  }),
 };

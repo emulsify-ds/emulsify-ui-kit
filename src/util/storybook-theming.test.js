@@ -105,9 +105,9 @@ test('hides, observes, and restores theme and skin layers in their original orde
   /** Reads the nested layer blocks. @param {HTMLStyleElement} sheet - Test stylesheet. @returns {string[]} Ordered names. */
   const layers = (sheet) =>
     [...sheet.sheet.cssRules[0].cssRules].map((rule) => rule.name);
-  /** Sets the two toolbar globals. @param {string} brand - Brand setting. @param {string} skinMode - Skin setting. */
-  const select = (brand, skinMode) =>
-    decorate(story, { globals: { brand, skin: skinMode } });
+  /** Sets the two toolbar globals. @param {string} colorway - Container choice. @param {string} skinMode - Skin setting. */
+  const select = (colorway, skinMode) =>
+    decorate(story, { globals: { colorway, skin: skinMode } });
 
   try {
     expect(initialGlobals.skin).toBe('classic');
@@ -116,28 +116,35 @@ test('hides, observes, and restores theme and skin layers in their original orde
       { value: 'demo', title: 'Demo' },
       { value: 'none', title: 'Structure only' },
     ]);
-    expect(globalTypes.brand.toolbar.items).toContainEqual({
-      value: 'none',
-      title: 'No theme',
+    expect(globalTypes).not.toHaveProperty('brand');
+    expect(initialGlobals).toMatchObject({
+      colorway: tokens.defaultColorway,
+      colorwayVariation: 'light',
     });
-    select('none', 'classic');
-    expect(document.head.hasAttribute('data-emulsify-theme-none')).toBe(true);
+    expect(
+      globalTypes.colorway.toolbar.items.map(({ value }) => value),
+    ).toEqual(Object.keys(tokens.colorways));
+    expect(
+      globalTypes.colorwayVariation.toolbar.items.map(({ value }) => value),
+    ).toEqual(['light', 'dark']);
+    select('system', 'classic');
+    expect(document.head.hasAttribute('data-emulsify-system')).toBe(true);
     expect(layers(initial)).toEqual([foundation, skin]);
 
     document.head.append(late);
     await Promise.resolve();
     expect(layers(late)).toEqual([foundation, skin]);
 
-    select('none', 'none');
+    select('system', 'none');
     expect(layers(initial)).toEqual([foundation]);
-    select('emulsify', 'none');
-    expect(document.head.hasAttribute('data-emulsify-theme-none')).toBe(false);
+    select('cast-iron', 'none');
+    expect(document.head.hasAttribute('data-emulsify-system')).toBe(false);
     expect(layers(initial)).toEqual([foundation, themes]);
-    select('emulsify', 'demo');
+    select('cast-iron', 'demo');
     expect(document.head.hasAttribute('data-emulsify-skin')).toBe(false);
     expect(layers(initial)).toEqual([foundation, themes]);
-    select('emulsify', 'none');
-    select('emulsify', 'demo');
+    select('cast-iron', 'none');
+    select('cast-iron', 'demo');
     pending[0]('@layer emulsify.base.skin { body { color: blue; } }');
     await Promise.resolve();
     expect(document.head.hasAttribute('data-emulsify-skin')).toBe(false);
@@ -153,11 +160,11 @@ test('hides, observes, and restores theme and skin layers in their original orde
     );
     expect(document.head.dataset.emulsifySkin).toBe('demo');
     expect(alternate.sheet.cssRules[0].name).toBe(skin);
-    select('none', 'demo');
+    select('system', 'demo');
     expect(layers(initial)).toEqual([foundation]);
     expect(alternate.sheet.cssRules[0].name).toBe(skin);
 
-    select('emulsify', 'classic');
+    select('cast-iron', 'classic');
     expect(alternate.isConnected).toBe(false);
     expect(layers(initial)).toEqual([foundation, themes, skin]);
     expect(layers(late)).toEqual([foundation, themes, skin]);
@@ -194,7 +201,7 @@ test('hides, observes, and restores theme and skin layers in their original orde
     );
     expect(pending).toHaveLength(3);
   } finally {
-    select('emulsify', 'classic');
+    select('cast-iron', 'classic');
     initial.remove();
     late.remove();
     delete globalThis.CSSLayerBlockRule;
@@ -202,7 +209,7 @@ test('hides, observes, and restores theme and skin layers in their original orde
   }
 });
 
-test('applies settings after the brand, updates Custom, and removes None', () => {
+test('applies settings after the colorway, updates Custom, and removes None', () => {
   const serif = ':root { --ff-heading: Georgia, serif; }';
   const rounded = ':root { --r-md: 1rem; }';
   const {
@@ -210,19 +217,15 @@ test('applies settings after the brand, updates Custom, and removes None', () =>
     initialGlobals,
     decorators: [decorate],
   } = createStorybookTheming({
-    brands: {
-      Basil: ':root { --pal-brand-800: #265d2d; }',
-      Plum: ':root { --pal-brand-800: #4d268f; }',
-    },
     settings: { Serif: serif, Rounded: rounded },
     skins: {
       activeSkin: 'classic',
       skins: [{ name: 'classic', label: 'Classic' }],
     },
   });
-  const select = (brand, settings) =>
+  const select = (colorway, settings) =>
     decorate(() => 'preview', {
-      globals: { brand, settings, skin: 'classic' },
+      globals: { colorway, settings, skin: 'classic' },
     });
   const stylesheet = () =>
     document.head.querySelector('style[data-emulsify-settings]');
@@ -234,15 +237,13 @@ test('applies settings after the brand, updates Custom, and removes None', () =>
     { value: 'rounded', title: 'Rounded' },
     { value: 'custom', title: 'Custom' },
   ]);
-  select('basil', 'serif');
+  select('sea-salt', 'serif');
   expect(stylesheet().textContent).toBe(serif);
-  select('plum', 'rounded');
+  select('blue-plate', 'rounded');
   expect(stylesheet().textContent).toBe(rounded);
-  expect(stylesheet().previousElementSibling.dataset.emulsifyBrand).toBe(
-    'plum',
-  );
+  expect(document.head.lastElementChild).toBe(stylesheet());
 
-  select('emulsify', 'custom');
+  select('cast-iron', 'custom');
   const draft = writeSkinSettingsFile(
     { skin: 'classic', version: '2.0.0', root: { '--r-md': '2rem' } },
     { tokens },
@@ -251,7 +252,7 @@ test('applies settings after the brand, updates Custom, and removes None', () =>
   expect(stylesheet().textContent).toBe(draft);
   expect(stylesheet().dataset.emulsifySettings).toBe('custom');
 
-  select('emulsify', 'none');
+  select('cast-iron', 'none');
   expect(stylesheet()).toBeNull();
   expect(document.head.dataset.emulsifySettings).toBe('none');
 });

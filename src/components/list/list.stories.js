@@ -4,14 +4,15 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
+import {
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
 import { loadStorybookIcons } from '../../util/storybookIcons.js';
 import schema from './list.component.yml';
 import docs from './list.docs.js';
 import list from './list.twig';
 
-const themeControls = createContainerThemeControls({ componentName: 'List' });
 const {
   list__type,
   list__modifiers,
@@ -85,16 +86,15 @@ export default {
         });
       },
     ),
+    { context: storybookContainerContext },
   ),
   args: {
-    ...themeControls.args,
     listStyle: list__modifiers[0] ?? 'default',
     list__icon: list__icon ?? 'none',
     list__icon_status,
     list__type,
   },
   argTypes: {
-    ...themeControls.argTypes,
     listStyle: {
       name: 'List Style',
       control: { type: 'select', labels: styleLabels },

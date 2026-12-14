@@ -62,6 +62,10 @@ test.each(Object.entries(recipes))(
       loadTemplate(`@examples/examples/sections/${id}.twig`)({}),
       'text/html',
     );
+    // Pasted recipes without Storybook's globals inherit their page colors.
+    for (const section of document.body.children) {
+      expect(section.hasAttribute('data-component-colorway')).toBe(false);
+    }
     const contentHeadings = [...document.querySelectorAll('h1, h2, h3')].map(
       (heading) => heading.textContent.trim(),
     );

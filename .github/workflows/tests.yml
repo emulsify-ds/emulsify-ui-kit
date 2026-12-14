@@ -53,7 +53,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        skin: [emulsify, none]
+        skin: [default, none]
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
       PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
@@ -75,7 +75,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        skin: [emulsify, none]
+        skin: [default, none]
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
       PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
@@ -91,6 +91,9 @@ jobs:
         run: npm ci
       - name: Build Storybook
         run: npm run storybook-build
+      - name: Check Canvas and Docs colorways before first paint
+        if: matrix.skin == 'default'
+        run: npm run test:storybook-colorways
       - name: Check Storybook layout stability
         run: npm run test:layout -- ${{ matrix.skin == 'none' && '--skin none' || '' }} --report "$RUNNER_TEMP/layout-stability.json"
       - name: Upload layout stability measurements
@@ -100,15 +103,23 @@ jobs:
           name: ${{ matrix.skin == 'none' && 'storybook-layout-stability-structure' || 'storybook-layout-stability' }}
           path: ${{ runner.temp }}/layout-stability.json
           if-no-files-found: ignore
-  brands:
-    name: brands (${{ matrix.brand }})
+  palettes:
+    name: palette (${{ matrix.palette }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        brand: [basil, plum]
+        include:
+          - palette: custom
+            colorway: blue-plate
+            variation: dark
+          - palette: alternate
+            colorway: pilot-light
+            variation: light
     env:
-      BRAND: ${{ matrix.brand }}
+      PALETTE: ${{ matrix.palette }}
+      COLORWAY: ${{ matrix.colorway }}
+      VARIATION: ${{ matrix.variation }}
       PUPPETEER_SKIP_DOWNLOAD: 'true'
       PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
     steps:
@@ -121,35 +132,33 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Check theme file and token overlay
-        run: |
-          npm run tokens:check -- --theme "src/storybook/brands/$BRAND.css"
-          npm run tokens:check -- --overlay "tests/fixtures/brands/$BRAND.tokens.json"
-      - name: Check accessibility with the brand
-        run: npm run a11y -- --brand "$BRAND"
-      - name: Check layout stability with the brand
-        run: npm run test:layout -- --brand "$BRAND"
-      - name: Check brand reach
-        run: npm run test:brand-reach -- --brand "$BRAND"
+      - name: Verify the test palette against all colorways
+        run: npm run tokens:check -- --theme "tests/fixtures/palettes/$PALETTE.css"
+      - name: Check accessibility with the test palette
+        run: npm run a11y -- --palette "$PALETTE" --colorway "$COLORWAY"
+      - name: Check layout stability with the test palette
+        run: npm run test:layout -- --palette "$PALETTE" --colorway "$COLORWAY" --variation "$VARIATION"
+      - name: Check palette reach across installed colorways in light and dark
+        run: npm run test:palette-reach -- --palette "$PALETTE"
   rendered-contrast:
-    name: rendered contrast (${{ matrix.skin }}, ${{ matrix.brand }}, ${{ matrix.settings }})
+    name: rendered contrast (${{ matrix.skin }}, ${{ matrix.palette }}, ${{ matrix.settings }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         skin: [air, classic]
-        brand: [emulsify, basil, plum, none]
+        palette: [default, custom, alternate]
         settings: [none]
         include:
           - skin: air
-            brand: emulsify
+            palette: default
             settings: serif
           - skin: air
-            brand: emulsify
+            palette: default
             settings: rounded
     env:
       SKIN: ${{ matrix.skin }}
-      BRAND: ${{ matrix.brand }}
+      PALETTE: ${{ matrix.palette }}
       SETTINGS: ${{ matrix.settings }}
       PUPPETEER_SKIP_DOWNLOAD: 'true'
       PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
@@ -168,13 +177,13 @@ jobs:
       - name: Check rendered contrast in Examples
         run: >
           npm run test:rendered-contrast --
-          --skin "$SKIN" --brand "$BRAND" --settings "$SETTINGS"
+          --skin "$SKIN" --palette "$PALETTE" --settings "$SETTINGS"
           --stories '^examples-' --report "$RUNNER_TEMP/rendered-contrast.json"
       - name: Upload rendered contrast report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: rendered-contrast-${{ matrix.skin }}-${{ matrix.brand }}-${{ matrix.settings }}
+          name: rendered-contrast-${{ matrix.skin }}-${{ matrix.palette }}-${{ matrix.settings }}
           path: ${{ runner.temp }}/rendered-contrast.json
           if-no-files-found: ignore
   cascade-compatibility:

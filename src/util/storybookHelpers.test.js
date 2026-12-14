@@ -5,10 +5,6 @@
 import { argsFromSchema } from './argsFromSchema.js';
 import { createTwigTestRenderer } from '../../tests/helpers/twig.js';
 import { mockStoryModules } from '../../tests/helpers/storybook.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from './storybookContainerControls.js';
 
 const { jest } = import.meta;
 mockStoryModules(createTwigTestRenderer().templates);
@@ -48,8 +44,8 @@ describe('Storybook containers', () => {
     );
     const args = {
       title: 'Story',
-      theme: 'cast-iron',
-      themeVariation: 'dark',
+      colorway: 'cast-iron',
+      colorwayVariation: 'dark',
       width: 'narrow',
       alignment: 'left',
       spacing: 'half',
@@ -90,37 +86,4 @@ describe('Storybook containers', () => {
     });
     expect(dataset.componentBg).toBeUndefined();
   });
-});
-
-test('groups the supported width and colorway controls under Appearance', () => {
-  const width = createContainerWidthControls();
-  const theme = createContainerThemeControls();
-
-  expect(width.args).toEqual({ width: 'content' });
-  expect(theme.args).toEqual({ theme: 'cast-iron', themeVariation: 'light' });
-  expect(width.argTypes.width.options).toEqual([
-    'narrow',
-    'content',
-    'wide',
-    'full',
-  ]);
-  expect(theme.argTypes.theme.options).toEqual([
-    'cast-iron',
-    'sea-salt',
-    'blue-plate',
-    'pilot-light',
-  ]);
-  expect(theme.argTypes.theme.control.labels).toEqual({
-    'cast-iron': 'Cast Iron',
-    'sea-salt': 'Sea Salt',
-    'blue-plate': 'Blue Plate',
-    'pilot-light': 'Pilot Light',
-  });
-  expect(theme.argTypes.themeVariation.options).toEqual(['light', 'dark']);
-  for (const control of Object.values({
-    ...width.argTypes,
-    ...theme.argTypes,
-  })) {
-    expect(control.table.category).toBe('Appearance');
-  }
 });

@@ -29,13 +29,15 @@ For a separate Header, Footer or Offcanvas colorway, put the component inside a 
 }, with_context: false) }}
 ```
 
-Use the Colorway and Colorway Variation controls under Appearance to preview a component. Inside it, read the local roles for text, links, outlines and backgrounds.
+Use **Container Colorway** and **Container Colorway Variation** in the Storybook toolbar. Your choices follow you between stories and Docs. A page can still select a different colorway for an individual section. Gradients always use dark. With no colorways installed, the toolbar shows System.
 
-## Preview a brand
+<a href="./?path=/story/examples-home--home&globals=colorway:blue-plate;colorwayVariation:dark" target="_top">Preview Blue Plate in dark</a> · <a href="./?path=/story/examples-home--home&globals=colorway:sea-salt;colorwayVariation:light" target="_top">Preview Sea Salt in light</a>
 
-Use the **Brand** toolbar to apply Basil or Plum across the preview while you switch colorways and variations. Basil uses a green and gold palette. Plum uses a purple and teal palette. Select **Emulsify** to restore the default palette, or **No theme** to see the System colours. [Preview Basil](?path=/story/examples-home--home&globals=brand:basil) · [Preview Plum](?path=/story/examples-home--home&globals=brand:plum) · [Preview the System theme](?path=/story/examples-home--home&globals=brand:none)
+## Preview a palette
 
-A theme file sets palette colours and colour role remaps. Add `-- --theme <file>` to `npm run tokens:check` to validate its contrast, then register it with Storybook to preview the brand. Use **Theme Builder** for colour and **Skin Settings** for type, shape, spacing, motion, fonts, and hooks. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
+Open **Guides → Theme Builder** and choose **Apply to Storybook** to try a palette in this tab. **Clear Preview** restores the installed palette. Use **Skin Settings** for type, shape, spacing, motion, fonts and hooks.
+
+Run `npm run tokens:check -- --theme <file>` before loading a palette and its role remaps in a project. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
 
 ## Air and Classic
 

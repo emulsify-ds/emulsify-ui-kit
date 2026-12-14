@@ -3,14 +3,10 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
+import { storybookContainerContext } from '../../../util/storybookContainer.js';
 import template from './event-page.twig';
 import { pageDocs } from './pages.docs.js';
-import {
-  loadPageIcons,
-  pageArgs,
-  pageArgTypes,
-  pageParameters,
-} from './pages.preview.component.js';
+import { loadPageIcons, pageParameters } from './pages.preview.component.js';
 
 export default {
   title: 'Examples/Event Page',
@@ -31,10 +27,8 @@ export default {
       ],
     ),
   },
-  args: pageArgs,
-  argTypes: pageArgTypes,
   loaders: [() => loadPageIcons(['calendar', 'clock', 'location'])],
-  render: renderTwig(template),
+  render: renderTwig(template, { context: storybookContainerContext }),
 };
 
 export const EventPage = { name: 'Event Page' };

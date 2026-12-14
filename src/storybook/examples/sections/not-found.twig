@@ -1,5 +1,8 @@
 {# Give visitors a search and useful destinations when an address no longer works. #}
 {{ include('emulsify-ui-kit:page-title', {
+  page_title__colorway: colorway|default(null),
+  page_title__colorway__variation: colorwayVariation|default(null),
+  page_title__show_background: colorway is defined or colorwayVariation is defined,
   page_title__overline: 'Error 404',
   page_title__heading: 'Page not found',
   page_title__width: 'narrow',
@@ -38,6 +41,9 @@
   }, with_context: false) }}
 {% endset %}
 {{ include('@layout/container/container.twig', {
+  container__colorway: colorway|default(null),
+  container__colorway__variation: colorwayVariation|default(null),
+  container__show_background: colorway is defined or colorwayVariation is defined,
   container__width: 'narrow',
   container__content: layout,
 }, with_context: false) }}

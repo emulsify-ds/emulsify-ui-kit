@@ -5,17 +5,16 @@
 import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './image.component.yml';
 import docs from './image.docs.js';
 import imageTwig from './image.twig';
 
 const widthControls = createContainerWidthControls({ componentName: 'Image' });
-const themeControls = createContainerThemeControls({ componentName: 'Image' });
 const {
   image__show_caption,
   image__caption,
@@ -48,10 +47,10 @@ export default {
           image__credit,
         }),
     ),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     image__show_caption,
     image__caption,
     image__show_credit,
@@ -59,7 +58,6 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     image__show_caption: {
       name: 'Show Caption',
       control: 'boolean',

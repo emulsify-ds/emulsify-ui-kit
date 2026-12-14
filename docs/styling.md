@@ -226,7 +226,7 @@ For authors and projects without the CLI, the kit includes local scripts for ins
 
 Without `--skin`, override and clear edit the active package. Use the name found in the component index. For example, `base` selects Navigation Base and `--base` selects the shared Base stylesheet. Use `--dry-run` with commands that write or remove files. [Installed-theme scripts](../README.md#start-with-structure-only)
 
-The Storybook **Skin** toolbar shows installed packages by label and offers **Structure only**. It defaults to the configured skin, and `?globals=skin:studio` opens a story with Studio. Browser checks accept the same skin names through `--skin`. Add the installed theme's toolbar using Core's `virtual:emulsify-skins` module. [Preview setup](../README.md#preview-a-brand-in-storybook)
+The Storybook **Skin** toolbar shows installed packages by label and offers **Structure only**. It defaults to the configured skin, and `?globals=skin:studio` opens a story with Studio. Browser checks accept the same skin names through `--skin`. Add the installed theme's toolbar using Core's `virtual:emulsify-skins` module. [Preview setup](../README.md#preview-colorways-in-storybook)
 
 ### Skin tokens
 
@@ -356,7 +356,7 @@ Put a shared palette in `src/colorways/palette.tokens.json` and one `<name>.toke
 
 Base supplies System colors and their inverse roles in `emulsify.tokens`, before `emulsify.colorways`. System follows the user's color scheme at the root and uses light or dark within an explicitly marked section. Named colorways override System. With `$layers: false`, the fallback still precedes the named colorway rules.
 
-Use **Brand → No theme** in Storybook to see System with the current skin, or combine it with **Skin → Structure only** to see System without the bundled skin. The direct URL uses `?globals=brand:none`. Use `npm run a11y -- --brand none` and `npm run test:layout -- --brand none` to check this mode.
+The **Container Colorway** toolbar lists installed names in order, or System when there are none. **Container Colorway Variation** selects light or dark independently of **Skin**, including Structure only. Browser checks can also exercise System in a full installation with `--colorway system`. This hides the named colorway layer in the preview. Run `npm run test:layout -- --colorway system --variation dark` to check its dark appearance.
 
 To author colorways locally or work without the CLI, run `npm run colorway:new -- <name> [--from <colorway>]` to copy the role mapping from an installed colorway. Omitting `--from` uses the default. If needed, the command generates a starter palette from the Theme Builder's default seeds. Run `npm run colorway:remove -- <names…>` to remove selected colorways. Omitting the names removes all installed colorways and the palette, leaving System. Both commands rebuild the tokens and component colorway metadata. Add `--dry-run` to see the planned changes. [Scripts for an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
 
@@ -394,24 +394,15 @@ Run `npm run tokens:check -- --theme src/tokens/studio.css` to validate the file
 
 Basil and Plum provide matching color-only CSS files and DTCG overlays. The repository tests check contrast in each format and compare their resolved values. [Basil CSS](../src/storybook/brands/basil.css) · [Basil overlay](../tests/fixtures/brands/basil.tokens.json) · [Plum CSS](../src/storybook/brands/plum.css) · [Plum overlay](../tests/fixtures/brands/plum.tokens.json)
 
-In an installed theme's `config/emulsify-core/storybook/preview.js`, import the CSS as text and pass a map from brand names to theme CSS as `brands`. If the preview already exports globals or decorators, merge in the returned values and include its decorators alongside yours.
+In an installed project's `config/emulsify-core/storybook/preview.js`, load a permanent palette stylesheet with a side-effect import such as `import '../../../src/tokens/studio.css'`. Pass the virtual skin module to `createStorybookTheming({ skins })` and merge its exports with your existing globals, loaders and decorators. [Preview setup](../README.md#preview-colorways-in-storybook)
 
-```js
-import Studio from '../../../src/tokens/studio.css?raw';
-import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
-import * as skins from 'virtual:emulsify-skins';
-
-const theming = createStorybookTheming({ brands: { Studio }, skins });
-export const { globalTypes, initialGlobals, loaders, decorators } = theming;
-```
-
-Use **Brand → Studio** to apply the file or **Brand → Emulsify** to restore the kit defaults. The example brand's direct URL uses `?globals=brand:studio`. The **Skin** toolbar remains available in either brand. In this repository, use `--brand basil` or `--brand plum` with `npm run a11y --` and `npm run test:layout --` to exercise the corresponding preview. Run `npm run test:brand-reach -- --brand basil` to check for old palette colors still visible in built stories after the brand changes the palette.
+Use `?path=/story/examples-home--home&globals=colorway:sea-salt;colorwayVariation:dark` to share a selection. A stale name falls back to your installed default. A section's own selection still wins and gradients stay dark. The Builder presets above remain available inside the editor.
 
 ## Theme Builder
 
 Open **Guides → Theme Builder** to edit brand, accent, neutral, and support ramps, status colors, and section theme roles. Start from Emulsify, Basil, or Plum. Each ramp follows the lightness and relative chroma of the Emulsify ramp, uses the seed's hue, and reduces chroma where a color would fall outside sRGB. The nearest lightness step can retain the seed exactly. Override individual steps to tune the result.
 
-Choose a theme and variation in the specimen and check the live contrast matrix. Select **Apply to Storybook**, then browse the stories in the same tab. The applied settings survive a reload in that tab. Apply again to preview later edits. **Clear Preview** restores the selected Brand and keeps your draft, and closing the tab ends the preview. Copy or download the CSS theme file for a site, or export `brand.tokens.json` and run the token build. Color exports carry only color settings. Paste either export or load it from a file to continue editing. [Add the Storybook Brand control to an installed theme](../README.md#preview-a-brand-in-storybook)
+Choose a theme and variation in the specimen and check the live contrast matrix. Select **Apply to Storybook**, then browse the stories in the same tab. The applied settings survive a reload in that tab. Apply again to preview later edits. **Clear Preview** restores the installed palette and keeps your draft, and closing the tab ends the preview. Copy or download the CSS theme file for a site, or export `brand.tokens.json` and run the token build. Color exports carry only color settings. Paste either export or load it from a file to continue editing. [Configure the Storybook toolbar](../README.md#preview-colorways-in-storybook)
 
 ### Section themes
 
@@ -441,7 +432,7 @@ A skin settings file is plain, unlayered CSS. Set skin tokens, space and section
 
 Color hooks accept a role such as `var(--clr-link)` or a `color-mix()` that combines a role with another role, `transparent`, or `currentColor`. An alias set on `:root` resolves there against System at the root, then descendants inherit the resolved value. To resolve a hook against the roles of a particular section, declare the alias on that Container in project CSS.
 
-Run `npm run tokens:check -- --settings ./studio-settings.css` to validate the file. For a site, load the settings stylesheet alongside your compiled kit CSS. In Storybook, register it through the Settings control. The preview applies the selected settings after the brand stylesheet. **Settings → None** clears settings overrides. **Serif** uses serif headings, square corners, and roomy spacing. **Rounded** uses rounder corners and compact spacing. These samples work with the available skins and brands. [Serif settings](../src/storybook/settings/serif.css) · [Rounded settings](../src/storybook/settings/rounded.css) · [Preview setup](../README.md#preview-a-brand-in-storybook)
+Run `npm run tokens:check -- --settings ./studio-settings.css` to validate the file. For a site, load the settings stylesheet alongside your compiled kit CSS. In Storybook, register it through the Settings control. The preview applies the selected settings after the palette stylesheet. **Settings → None** clears settings overrides. **Serif** uses serif headings, square corners, and roomy spacing. **Rounded** uses rounder corners and compact spacing. These samples work with the available skins and colorways. [Serif settings](../src/storybook/settings/serif.css) · [Rounded settings](../src/storybook/settings/rounded.css) · [Preview setup](../README.md#preview-colorways-in-storybook)
 
 Run `npm run a11y -- --settings serif` and `npm run test:layout -- --settings serif` to check a preset, or use `rounded` for the other sample.
 
@@ -467,16 +458,18 @@ Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` st
 
 ## Check rendered contrast
 
-Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers across Components, Layout, and Examples at 1280 × 800 with reduced motion. The default matrix covers Air, Classic, each named light and dark colorway, Emulsify, Basil, Plum, and the System theme. It also checks Air Examples with Serif and Rounded.
+Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers across Components, Layout, and Examples at 1280 × 800 with reduced motion. The default matrix covers Air, Classic, both variations of every installed colorway on the default palette and two test palettes, and both System variations. It also checks Air Examples with Serif and Rounded on the default palette and System.
 
 The audit waits for fonts, images including CSS textures and video posters, and finite transitions. It records text colour and opacity, hides the ink, and samples the actual background pixels under each text run. When a text rectangle includes pixels below the threshold, the audit confirms where the glyphs paint before calculating the fifth percentile. This keeps borders and line spacing out of the measurement. Ordinary text requires 4.5:1 and large text requires 3:1. Disabled controls are exempt. An approved exemption needs an exact story ID, a selector, and a reason in `tests/fixtures/rendered-contrast-allow.json`. The report keeps failures and exemptions visible.
 
 ```sh
 npm run storybook-build
-npm run test:rendered-contrast -- --skin air --brand basil --settings none --stories '^examples-' --report /tmp/air-basil-contrast.json
+npm run test:rendered-contrast -- --skin air --colorway sea-salt --palette custom --settings none --stories '^examples-' --report /tmp/air-custom-contrast.json
 ```
 
-Use `--skin`, `--brand`, `--settings`, or a `--stories` regular expression to narrow the check. Use `--storybook-dir` to check an existing build outside `.out`. Pair the rendered audit with `npm run a11y` for semantics, interactive variants, and targeted checks for overlapping text.
+Use `--skin`, `--colorway`, `--variation`, `--palette`, `--settings`, or a `--stories` regular expression to narrow the check. Use `--storybook-dir` to check an existing build outside `.out`. Pair the rendered audit with `npm run a11y` for semantics, interactive variants, and targeted checks for overlapping text.
+
+Run `npm run test:palette-reach` to check that both test palettes replace the original ramp colors in each light and dark mapping. The browser tests serve a private copy of the iframe with the fixture CSS already in the head. The public toolbar and static build stay unchanged. Use `--palette custom` or `--palette alternate` with the audit, layout, parity and reach scripts to isolate one fixture. Percy applies the custom CSS in its own snapshots.
 
 ## Check computed style parity
 
@@ -492,7 +485,7 @@ npm run storybook-build
 npm run test:parity -- --compare "$parity_dir/before.json.gz" --report "$parity_dir/report.json"
 ```
 
-The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. Use `--skin <name|none>`, `--brand <name>`, or `--settings <name>` to select a preview combination. Use the same settings for both captures.
+The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. Use `--skin <name|none>`, `--colorway <name|system>`, `--variation <light|dark>`, `--palette <default|custom|alternate>` or `--settings <name>` to select a preview combination. Use the same settings for both captures.
 
 Treat any reported difference as a regression unless the step calls for it. Pass `--allow <file>` to accept specified changes. The file is a JSON array of entries with regular expressions for `story`, `element`, and `property`, and a short `reason`. All three patterns must match a difference. The report still includes allowed changes and their reasons. Add the comparison result and explain each expected change in the PR.
 

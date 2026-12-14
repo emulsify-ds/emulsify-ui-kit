@@ -13,53 +13,64 @@ import {
  *
  * @param {import('puppeteer').Browser} browser - Audit browser.
  * @param {string} baseUrl - Static preview server.
- * @param {object} options - Requested skin, brand and settings.
+ * @param {object} options - Requested skin, colorway, variation, palette and settings.
  */
 export async function checkColorwayScope(browser, baseUrl, options) {
   const page = await browser.newPage();
   try {
     const preview = new URL('/iframe.html', baseUrl);
+    const names = Object.keys(tokens.colorways);
+    const system = options.colorway === 'system' || !names.length;
+    const available = system ? ['system'] : names;
+    const childName = available.includes('blue-plate')
+      ? 'blue-plate'
+      : available[0];
+    const siblingName = available.includes('pilot-light')
+      ? 'pilot-light'
+      : (available.find((name) => name !== childName) ?? childName);
+    const outerName = available.includes('sea-salt')
+      ? 'sea-salt'
+      : available[0];
     const sections = {};
-    for (const [theme, variation] of [
-      ['pilot-light', 'dark'],
-      ['blue-plate', 'dark'],
-      ['sea-salt', 'light'],
+    for (const [key, colorway, variation] of [
+      ['sibling', siblingName, siblingName === childName ? 'light' : 'dark'],
+      ['child', childName, 'dark'],
+      ['outer', outerName, 'light'],
     ]) {
+      const selection = { ...options, colorway, variation };
       preview.search = new URLSearchParams({
         viewMode: 'story',
         id: 'examples-tags--highlight',
-        globals: storybookGlobals(options),
-        args: 'theme:' + theme + ';themeVariation:' + variation,
+        globals: storybookGlobals(selection),
       });
       await page.goto(preview.href, { waitUntil: 'domcontentloaded' });
-      await waitForPreviewGlobals(page, options);
       const selector =
         '#storybook-root .js-container:has([data-tag-color="highlight"])';
       await page.waitForSelector(selector);
-      const section = await page.$eval(selector, (element) => ({
-        html: element.outerHTML,
-        value: element.dataset.componentColorway,
-      }));
-      assert.equal(section.value, theme + ' ' + variation);
-      sections[theme] = section.html;
+      await waitForPreviewGlobals(page, selection);
+      if (key !== 'outer')
+        sections[key] = await page.$eval(
+          selector,
+          (element) => element.outerHTML,
+        );
     }
 
     const roleNames = tokens.reference
       .map(({ name }) => name)
       .filter((name) => name.startsWith('--clr-'));
     const results = await page.evaluate(
-      ({ 'pilot-light': pilot, 'blue-plate': blue }, roles) => {
+      ({ sibling: siblingHtml, child: childHtml }, roles) => {
         const outer = document.querySelector('#storybook-root .js-container');
         const inner = outer.querySelector('.container__inner');
         outer.setAttribute('data-component-style', 'contained');
-        outer.insertAdjacentHTML('afterend', pilot + blue);
+        outer.insertAdjacentHTML('afterend', siblingHtml + childHtml);
         const sibling = outer.nextElementSibling;
         const reference = sibling.nextElementSibling;
         const outside = document.body.appendChild(
           document.createElement('input'),
         );
         const native = document.createElement('input');
-        inner.insertAdjacentHTML('beforeend', blue);
+        inner.insertAdjacentHTML('beforeend', childHtml);
         const child = inner.lastElementChild;
         child.append(native);
         const tag = '[data-tag-color="highlight"]';
@@ -86,7 +97,7 @@ export async function checkColorwayScope(browser, baseUrl, options) {
           getComputedStyle(scope.querySelector(tag))
             .getPropertyValue('--local-tags-highlight-tint-dark')
             .trim();
-        const blueTint = tint(child);
+        const childTint = tint(child);
         const darkScheme = getComputedStyle(native).colorScheme;
         const direct = read(reference);
         child.removeAttribute('data-component-bg');
@@ -100,8 +111,8 @@ export async function checkColorwayScope(browser, baseUrl, options) {
           after: neighbors(),
           original,
           direct,
-          blueTint,
-          pilotTint: tint(inner.lastElementChild),
+          childTint,
+          siblingTint: tint(inner.lastElementChild),
           darkScheme,
           unpainted,
           inherited,
@@ -133,18 +144,24 @@ export async function checkColorwayScope(browser, baseUrl, options) {
     assert.equal(inherited['--clr-focus'], before.outer['--clr-focus']);
     if (options.skin !== 'none') {
       assert.equal(
-        results.blueTint,
-        '9%',
-        'Blue Plate dark uses the accessible highlight tint',
+        results.childTint,
+        (system ? tokens.defaultColorway : childName) === 'blue-plate'
+          ? '9%'
+          : '28%',
+        'Only Blue Plate dark uses the reduced highlight tint',
       );
       assert.equal(
-        results.pilotTint,
+        results.siblingTint,
         '28%',
-        'Pilot Light keeps its regular tint',
+        'Switching the Container restores the regular tint',
       );
       assert.equal(inherited['--clr-field'], before.outer['--clr-field-2']);
     }
-    if (options.brand !== 'none') {
+    if (
+      !system &&
+      tokens.colorways[siblingName].dark.background !==
+        tokens.colorways[childName].dark.background
+    ) {
       assert.notEqual(
         switched['--clr-background'],
         original['--clr-background'],

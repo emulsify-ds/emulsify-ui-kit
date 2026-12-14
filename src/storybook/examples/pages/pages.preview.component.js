@@ -1,5 +1,5 @@
 /**
- * @file Shares full-page Storybook controls and the preview header's behaviors.
+ * @file Shares full-page Storybook parameters and the preview header's behaviors.
  */
 
 import '../../../components/cta/cta.js';
@@ -7,19 +7,14 @@ import '../../../components/navigation/base/base.js';
 import '../../../components/navigation/main/main.js';
 import '../../../components/offcanvas/offcanvas.js';
 import '../../../components/header/header.js';
-import { createContainerThemeControls } from '../../../util/storybookContainerControls.js';
 import { loadStorybookIcons } from '../../../util/storybookIcons.js';
 import { exampleSnapshots } from '../example-snapshots.component.js';
 
-const themeControls = createContainerThemeControls({ componentName: 'Page' });
-
-export const pageArgs = themeControls.args;
-export const pageArgTypes = themeControls.argTypes;
 export const pageParameters = {
   percy: exampleSnapshots,
   layout: 'fullscreen',
   hasPageMain: true,
-  controls: { include: ['themeVariation'] },
+  controls: { disable: true },
 };
 
 /**

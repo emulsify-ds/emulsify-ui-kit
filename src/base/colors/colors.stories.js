@@ -3,6 +3,7 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
 import { contrastRatio, tokenRows } from '../../util/token-story.js';
 import template from '../../util/_token-story.twig';
 import tokens from '../tokens/tokens.json' with { type: 'json' };
@@ -10,7 +11,7 @@ import tokens from '../tokens/tokens.json' with { type: 'json' };
 export default {
   title: 'Base/Colors',
   parameters: { controls: { disable: true } },
-  render: renderTwig(template),
+  render: renderTwig(template, { context: storybookContainerContext }),
 };
 
 const supportPrefix = '--pal-support-';
@@ -20,8 +21,8 @@ const supportPalette = Object.fromEntries(
     .map(({ name, value }) => [name.slice(supportPrefix.length), value]),
 );
 
-function colorStory(theme) {
-  const { label, light, dark } = tokens.colorways[theme];
+function colorStory(colorway) {
+  const { label, light, dark } = tokens.colorways[colorway];
   return {
     args: {
       heading: label,
@@ -33,7 +34,7 @@ function colorStory(theme) {
           ['Dark', dark],
         ].map(([title, colors]) => ({
           title: `${title} · ${colors.background}`,
-          colorway: theme,
+          colorway,
           variation: title.toLowerCase(),
           rows: tokenRows(colors, 'clr', 'color').map((row) => ({
             ...row,
@@ -43,7 +44,7 @@ function colorStory(theme) {
                 : contrastRatio(row.value, colors.background).toFixed(2),
           })),
         })),
-        ...(theme === tokens.defaultColorway
+        ...(colorway === tokens.defaultColorway
           ? [
               {
                 title: 'Support palette',

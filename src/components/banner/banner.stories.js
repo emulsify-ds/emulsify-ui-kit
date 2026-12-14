@@ -5,10 +5,8 @@
 import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import '../video/video.js';
 import schema from './banner.component.yml';
 import docs from './banner.docs.js';
@@ -19,7 +17,6 @@ const widthControls = createContainerWidthControls({
   componentName: 'Banner',
   defaultWidth: properties.banner__width.default,
 });
-const themeControls = createContainerThemeControls({ componentName: 'Banner' });
 const {
   banner__overline,
   banner__heading,
@@ -39,12 +36,22 @@ const content = { category: 'Content' };
 export default {
   title: 'Components/Banner',
   tags: ['autodocs'],
-  parameters: { docs },
+  parameters: {
+    docs,
+    percy: {
+      additionalSnapshots: [
+        {
+          suffix: ' (Sea Salt Dark)',
+          globals: { colorway: 'sea-salt', colorwayVariation: 'dark' },
+        },
+      ],
+    },
+  },
   render: renderTwig(
     ({
       width,
-      theme,
-      themeVariation,
+      colorway,
+      colorwayVariation,
       showPrimaryCta,
       showSecondaryCta,
       showVideoPlaceholder,
@@ -54,21 +61,17 @@ export default {
         ...fixture,
         ...args,
         banner__width: width,
-        banner__colorway: theme,
-        banner__colorway__variation: themeVariation,
+        banner__colorway: colorway,
+        banner__colorway__variation: colorwayVariation,
         banner__video: { ...video, show_placeholder: showVideoPlaceholder },
         banner__ctas: showPrimaryCta
           ? actions.slice(0, showSecondaryCta ? 2 : 1)
           : [],
       }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
-    theme: themeControls.argTypes.theme.options.includes('sea-salt')
-      ? 'sea-salt'
-      : themeControls.args.theme,
-    themeVariation: 'dark',
     banner__style,
     banner__gradient,
     banner__texture,
@@ -83,7 +86,6 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     banner__style: {
       name: 'Banner Style',
       control: {

@@ -3,7 +3,7 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
 import template from './home.twig';
 import data from './home.yml';
 import { exampleSnapshots } from './example-snapshots.component.js';
@@ -13,8 +13,6 @@ import '../../components/navigation/main/main.js';
 import '../../components/offcanvas/offcanvas.js';
 import '../../components/forms/search/search.js';
 import '../../components/header/header.js';
-
-const pageControls = createContainerThemeControls({ componentName: 'Page' });
 
 export default {
   title: 'Examples/Home',
@@ -29,11 +27,9 @@ export default {
     },
     layout: 'fullscreen',
     hasPageMain: true,
-    controls: { include: ['themeVariation'] },
+    controls: { disable: true },
   },
-  args: pageControls.args,
-  argTypes: pageControls.argTypes,
-  render: renderTwig(template),
+  render: renderTwig(template, { context: storybookContainerContext }),
 };
 
 export const home = {

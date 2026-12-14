@@ -4,18 +4,14 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import docs from './container.docs.js';
 import schema from './container.yml';
 import containerTwig from './container.twig';
 
 const { argTypes: widthControls, args: widthDefaults } =
   createContainerWidthControls({ componentName: 'Container' });
-const { argTypes: themeControls, args: themeDefaults } =
-  createContainerThemeControls({ componentName: 'Container' });
 const fixture = argsFromSchema(schema.props);
 const appearance = { category: 'Appearance' };
 const content = { category: 'Content' };
@@ -38,21 +34,27 @@ export default {
   tags: ['autodocs'],
   parameters: { docs },
   render: renderTwig(
-    ({ width, theme, themeVariation, container__show_texture, ...args }) =>
+    ({
+      width,
+      colorway,
+      colorwayVariation,
+      container__show_texture,
+      ...args
+    }) =>
       containerTwig({
         ...fixture,
         ...args,
         container__width: width,
-        container__colorway: theme,
-        container__colorway__variation: themeVariation,
+        container__colorway: colorway,
+        container__colorway__variation: colorwayVariation,
         container__show_background: true,
         container__texture: container__show_texture
           ? args.container__texture
           : 'none',
       }),
+    { context: storybookContainerContext },
   ),
   argTypes: {
-    ...themeControls,
     container__style: {
       name: 'Container Style',
       control: {
@@ -131,7 +133,6 @@ export default {
     },
   },
   args: {
-    ...themeDefaults,
     container__style: fixture.container__style,
     container__layout: fixture.container__layout,
     ...widthDefaults,

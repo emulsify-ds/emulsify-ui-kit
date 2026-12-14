@@ -4,13 +4,14 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
+import {
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
 import schema from './cta.component.yml';
 import docs from './cta.docs.js';
 import ctaTwig from './cta.twig';
 
-const themeControls = createContainerThemeControls({ componentName: 'CTA' });
 const {
   cta__text,
   cta__element,
@@ -114,9 +115,9 @@ export default {
         return cta__element === 'button' ? `<form>${action}</form>` : action;
       },
     ),
+    { context: storybookContainerContext },
   ),
   args: {
-    ...themeControls.args,
     ctaStyle: defaultModifiers[0],
     ctaIcon: 'none',
     cta__icon_position,
@@ -126,7 +127,6 @@ export default {
     cta__button_type,
   },
   argTypes: {
-    ...themeControls.argTypes,
     ctaStyle: {
       name: 'CTA Style',
       control: { type: 'select', labels: styleLabels },

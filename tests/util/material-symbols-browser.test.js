@@ -3,6 +3,7 @@
  */
 
 import { initMaterialSymbolsBrowser } from '../../src/util/material-symbols-browser.js';
+import { installedColorways } from '../../src/util/storybook-colorways.js';
 import { createTwigTestRenderer } from '../helpers/twig.js';
 
 const { jest } = import.meta;
@@ -21,7 +22,7 @@ beforeEach(() => {
     configurable: true,
     value: { load: loadFont },
   });
-  document.body.innerHTML = template({});
+  document.body.innerHTML = template(installedColorways.context({}));
   root = document.querySelector('.js-material-symbols-browser');
   previous = root.querySelector('.js-material-symbols-previous');
   next = root.querySelector('.js-material-symbols-next');

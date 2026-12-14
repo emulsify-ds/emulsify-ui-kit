@@ -7,12 +7,16 @@ import { dirname, resolve } from 'node:path';
 import { load as parseYaml } from 'js-yaml';
 import { storyNameFromExport, toId } from 'storybook/internal/csf';
 import {
+  expectNoColorwayControls,
   mockStoryModules,
   renderToStaticMarkup,
 } from '../helpers/storybook.js';
 import { createTwigTestRenderer } from '../helpers/twig.js';
 
 const root = resolve(import.meta.dirname, '../..');
+const { colorways, defaultColorway } = JSON.parse(
+  readFileSync(resolve(root, 'src/base/tokens/tokens.json'), 'utf8'),
+);
 const categories = ['Appearance', 'Content', 'Behavior'];
 const lowercaseWords = new Set([
   'a',
@@ -76,7 +80,7 @@ const teaserExampleTreatments = {
   },
 };
 
-function expectTeaserBackgrounds(markup, { theme, themeVariation }) {
+function expectTeaserBackgrounds(markup, { colorway, colorwayVariation }) {
   const preview = document.createElement('template');
   preview.innerHTML = markup;
   const bands = [...preview.content.querySelectorAll('section')];
@@ -90,18 +94,18 @@ function expectTeaserBackgrounds(markup, { theme, themeVariation }) {
   ).toEqual([
     [
       'section-teasers-plain',
-      `${theme} ${themeVariation}`,
+      `${colorway} ${colorwayVariation}`,
       undefined,
       undefined,
     ],
     [
       'section-teasers-texture',
-      `${theme} ${themeVariation}`,
+      `${colorway} ${colorwayVariation}`,
       'waves',
       undefined,
     ],
-    ['section-teasers-gradient', `${theme} dark`, 'waves', 'true'],
-    ['section-teasers-dark', `${theme} dark`, undefined, undefined],
+    ['section-teasers-gradient', `${colorway} dark`, 'waves', 'true'],
+    ['section-teasers-dark', `${colorway} dark`, undefined, undefined],
   ]);
   for (const style of ['minimal', 'framed', 'card', 'postcard', 'spotlight']) {
     expect(markup).toContain(`data-teaser-style="${style}"`);
@@ -147,17 +151,23 @@ mockStoryModules(templates);
 const { selectSpecimenColorway } =
   await import('../../src/util/storybook-theming-specimen.js');
 
-test('Home selects a colorway and keeps only its Hero and Footer dark', () => {
-  const render = loadTemplate('@examples/examples/home.twig');
+test('Home selects a colorway and keeps only its Hero and Footer dark', async () => {
+  const { default: meta, home } =
+    await import('../../src/storybook/examples/home.stories.js');
   const preview = document.createElement('div');
-  preview.innerHTML = render({ theme: 'sea-salt', themeVariation: 'light' });
+  preview.innerHTML = renderToStaticMarkup(
+    meta.render(home.args, {
+      viewMode: 'story',
+      globals: { colorway: 'sea-salt', colorwayVariation: 'light' },
+    }),
+  );
   const selections = [...preview.querySelectorAll('[data-component-colorway]')];
   expect(selections.map((node) => node.dataset.componentColorway)).toEqual([
     'sea-salt light',
     'sea-salt dark',
     'sea-salt dark',
   ]);
-  expect(selections[0]).toBe(preview.firstElementChild);
+  expect(selections[0]).toBe(preview.firstElementChild.firstElementChild);
   expect(selections[1].id).toBe('section-home-introduction');
   expect(selections[2].querySelector('footer')).not.toBeNull();
   const grid = preview.querySelector('#student-stories .js-container');
@@ -279,15 +289,9 @@ for (const file of storyFiles) {
           ).toBe(true);
         }
 
-        expect(argTypes.theme.name).toBe(name + ' Colorway');
-        expect(argTypes.themeVariation.name).toBe(name + ' Colorway Variation');
+        expectNoColorwayControls(args, argTypes);
         if (argTypes.width) expect(argTypes.width.name).toBe(name + ' Width');
-        if (teaserExamples) {
-          expect(Object.keys(argTypes).sort()).toEqual([
-            'theme',
-            'themeVariation',
-          ]);
-        }
+        if (teaserExamples) expect(Object.keys(argTypes)).toEqual([]);
 
         if (formInputs) {
           if (['Checkbox', 'Radio', 'Textfield'].includes(storyName)) {
@@ -299,6 +303,15 @@ for (const file of storyFiles) {
       });
 
       const variants = [['defaults', args]];
+      for (const colorway of Object.keys(colorways)) {
+        for (const colorwayVariation of ['light', 'dark']) {
+          variants.push([
+            colorway + ' ' + colorwayVariation,
+            args,
+            { colorway, colorwayVariation },
+          ]);
+        }
+      }
       for (const [key, definition] of Object.entries(argTypes)) {
         const values =
           controlType(definition) === 'boolean'
@@ -311,10 +324,12 @@ for (const file of storyFiles) {
           ]);
         }
       }
-      test.each(variants)('renders %s', (_variant, values) => {
+      test.each(variants)('renders %s', (_variant, values, globals = {}) => {
+        const { colorway = defaultColorway, colorwayVariation = 'light' } =
+          globals;
         const render = story?.render ?? meta.render;
         const markup = renderToStaticMarkup(
-          render({ ...values }, { viewMode: 'story' }),
+          render({ ...values }, { viewMode: 'story', globals }),
         );
         expect(markup).not.toContain(
           'An error occurred whilst rendering Twig story',
@@ -327,18 +342,42 @@ for (const file of storyFiles) {
         expect(selected.length).toBeGreaterThan(0);
         for (const scope of selected)
           expect(scope.classList.contains('js-container')).toBe(true);
+        if (meta.title === 'Components/Navigation/Language') {
+          const link = preview.content.querySelector('a[hreflang]');
+          const { searchParams } = new URL(
+            link.getAttribute('href'),
+            'https://example.test/',
+          );
+          expect(searchParams.get('globals')).toBe(
+            `colorway:${colorway};colorwayVariation:${colorwayVariation}`,
+          );
+          expect(searchParams.get('args')).toBe(
+            `language__display:${values.language__display};currentLanguage:${link.hreflang}`,
+          );
+        }
         if (teaserExamples && story.name === teaserBackgroundsName) {
-          expectTeaserBackgrounds(markup, values);
-        } else if (teaserExamples) {
+          expectTeaserBackgrounds(markup, { colorway, colorwayVariation });
+        } else if (
+          file === kitchenSinkFile &&
+          story.name === 'Kitchen sink on backgrounds'
+        ) {
+          expect(
+            [...selected].map((scope) => scope.dataset.componentColorway),
+          ).toEqual([colorway + ' light', colorway + ' dark']);
+        } else {
+          expect(selected).toHaveLength(1);
+          const { componentColorway, componentGradient } = selected[0].dataset;
+          expect(componentColorway).toBe(
+            colorway + ' ' + (componentGradient ? 'dark' : colorwayVariation),
+          );
+        }
+        if (teaserExamples && story.name !== teaserBackgroundsName) {
           const treatment = teaserExampleTreatments[storyName];
           for (const [attribute, value] of Object.entries(treatment)) {
             expect(markup).toContain(`data-teaser-${attribute}="${value}"`);
           }
           expect(markup).toContain('<img ');
           expect(markup).toContain('data-component-width="narrow"');
-          expect(markup).toContain(
-            `data-component-colorway="${values.theme} ${values.themeVariation}"`,
-          );
         }
       });
     },

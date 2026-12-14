@@ -4,11 +4,11 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../../util/storybookContainerControls.js';
 import schema from './main.component.yml';
 import docs from './main.docs.js';
 import template from './main.twig';
@@ -19,9 +19,6 @@ import './main.js';
 const widthControls = createContainerWidthControls({
   componentName: schema.name,
   defaultWidth: 'wide',
-});
-const themeControls = createContainerThemeControls({
-  componentName: schema.name,
 });
 const fixture = argsFromSchema(schema.props);
 const longItems = [
@@ -47,12 +44,10 @@ export default {
   },
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     longItemTitles: false,
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     longItemTitles: {
       name: 'Long Item Titles',
       description:
@@ -69,6 +64,7 @@ export default {
           : { ...fixture },
       ),
     ),
+    { context: storybookContainerContext },
   ),
 };
 

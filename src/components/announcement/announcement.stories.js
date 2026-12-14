@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './announcement.component.yml';
 import docs from './announcement.docs.js';
 import template from './announcement.twig';
@@ -17,9 +15,6 @@ const { properties } = schema.props;
 const widthControls = createContainerWidthControls({
   componentName: 'Announcement',
   defaultWidth: properties.announcement__width.default,
-});
-const themeControls = createContainerThemeControls({
-  componentName: 'Announcement',
 });
 const {
   announcement__heading,
@@ -42,6 +37,7 @@ export default {
     docs,
     percy: {
       additionalSnapshots: [
+        { suffix: ' (Pilot Light)', globals: { colorway: 'pilot-light' } },
         {
           name: 'Components/Announcement: Important',
           args: { announcement__type: 'important' },
@@ -62,8 +58,8 @@ export default {
   render: renderTwig(
     ({
       width,
-      theme,
-      themeVariation,
+      colorway,
+      colorwayVariation,
       showPrimaryCta,
       showSecondaryCta,
       ...args
@@ -72,8 +68,8 @@ export default {
         ...fixture,
         ...args,
         announcement__width: width,
-        announcement__colorway: theme,
-        announcement__colorway__variation: themeVariation,
+        announcement__colorway: colorway,
+        announcement__colorway__variation: colorwayVariation,
         announcement__id:
           args.announcement__remember_dismissal === 'none'
             ? fixture.announcement__id
@@ -82,13 +78,10 @@ export default {
           ? actions.slice(0, showSecondaryCta ? 2 : 1)
           : [],
       }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
-    theme: themeControls.argTypes.theme.options.includes('pilot-light')
-      ? 'pilot-light'
-      : themeControls.args.theme,
     announcement__type,
     announcement__heading,
     announcement__content,
@@ -100,7 +93,6 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     announcement__type: {
       name: 'Announcement Type',
       control: {

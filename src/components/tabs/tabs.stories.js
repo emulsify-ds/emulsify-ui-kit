@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import './tabs.js';
 import schema from './tabs.component.yml';
 import docs from './tabs.docs.js';
@@ -17,7 +15,6 @@ const widthControls = createContainerWidthControls({
   componentName: 'Tabs',
   defaultWidth: schema.props.properties.tabs__width.default,
 });
-const themeControls = createContainerThemeControls({ componentName: 'Tabs' });
 const {
   tabs__alignment,
   tabs__heading: heading,
@@ -43,27 +40,27 @@ export default {
       ],
     },
   },
-  render: renderTwig(({ width, theme, themeVariation, showHeading, ...args }) =>
-    template({
-      ...fixture,
-      ...args,
-      tabs__width: width,
-      tabs__colorway: theme,
-      tabs__colorway__variation: themeVariation,
-      tabs__show_background: true,
-      tabs__heading: showHeading ? heading : null,
-    }),
+  render: renderTwig(
+    ({ width, colorway, colorwayVariation, showHeading, ...args }) =>
+      template({
+        ...fixture,
+        ...args,
+        tabs__width: width,
+        tabs__colorway: colorway,
+        tabs__colorway__variation: colorwayVariation,
+        tabs__show_background: true,
+        tabs__heading: showHeading ? heading : null,
+      }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     tabs__alignment,
     showHeading: true,
     tabs__active: fixture.tabs__items[0].id,
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     tabs__alignment: {
       name: 'Tabs Alignment',
       control: {
