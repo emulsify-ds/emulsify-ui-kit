@@ -1,4 +1,8 @@
-# Emulsify 2.0 theming refactor
+# Emulsify 2.0 · Structure, skins and colorways
+
+**14 December 2026 · Next up is [97d](refinement-prompts.md#97d-container-scope).** [Step 97](https://github.com/emulsify-ds/emulsify-ui-kit/pull/301) is complete. Work through [97a–97l](#active-refinement) before resuming the [postponed release work](#postponed-release-work). Step 98 shipped in 96b.
+
+This roadmap describes the target. The [styling guide](../styling.md) describes the current build. Until each migration lands, use the existing names and commands in the guide. [Copy one implementation prompt](refinement-prompts.md) at a time.
 
 ## Purpose
 
@@ -8,10 +12,10 @@ The kit is a pre-styled, accessible component library that teams can use with li
 
 | Level | Guarantee |
 | --- | --- |
-| Rebrand | One theme file of tokens reaches every component and theme variation. |
+| Rebrand | A shared palette can rebrand the kit. A colorway can change one Container without changing its neighbors. |
 | Adjust | Set a documented hook on any ancestor and it wins without `!important`. |
 | Reskin | One command removes the Emulsify design and leaves working components. |
-| Fork | Structure and skin live in separate files. |
+| Fork | Structure and skin stay separately editable and compile through the same component entry. |
 
 ## Cascade layers
 
@@ -30,12 +34,14 @@ Unlayered project CSS takes precedence over all kit layers for normal declaratio
 
 Ask whether a wholly different brand would keep the rule. Rules a different brand would keep belong in structure. Rules it would change belong in skin.
 
-- **Structure** covers layout and the box model, states, behavior hooks, accessibility floors, and spacing that serves a function, such as target size, scroll padding, or keeping targets apart.
-- **Skin** covers typography, decorative spacing, shape, motion, visual variants, and how it paints with theme roles.
+- **Structure** covers layout, alignment, show/hide states, behavior hooks, accessibility floors and basic spacing that keeps content usable, such as gaps, target size and scroll padding.
+- **Skin** covers typography, decorative spacing, shape, motion, visual variants and how it paints with inherited color roles.
 
 Structure reads custom properties with neutral fallbacks where layout math depends on a design value. It never sets a design value. Accessibility floors are literal values. Skins mirror the structure selectors and never use `!important`.
 
 ## Stylesheet files
+
+Keep the separate Sass partials. The split lets the boundary lint check ownership and lets Core resolve a different skin without changing component source. Ship Structure in the component's ordinary CSS, even with no skin or colorway installed. Load shared role mappings once in Base. There is no extra Structure request, skin prerequisite or per-component colorway stylesheet.
 
 - Name the partials `_<name>-structure.scss` and `_<name>-skin.scss`. Use hyphens to avoid the Sass namespace collisions caused by dotted names.
 - Keep `<name>.scss` as the stable entry point. It contains only `@use` statements, with structure partials first and skin partials second. Treat the entry as fixed after the split.
@@ -51,30 +57,59 @@ Structure reads custom properties with neutral fallbacks where layout math depen
 | Tier | Contract |
 | --- | --- |
 | Palette | `--pal-brand-*`, `--pal-accent-*`, `--pal-neutral-*`, and `--pal-support-*` supply palette steps, alongside `--pal-white`, `--pal-black`, and status colors. |
-| Roles | Keep short-named role tokens and set them per theme. |
+| Roles | Keep short-named role tokens and set them per Container colorway and variation. |
 | Hooks | Use `--<block>-<property>[-<state>]`. Skin hooks carry design values, and the skin reads them with a role fallback. Structure hooks carry layout values, such as widths, sizes, offsets, z-index and display, and structure reads them with a fallback that works without the skin. A component never declares its own hooks, so a hook set on any ancestor wins. The Styling API marks each hook's layer. |
 
 Keep the existing short token names. Add `--space-section`, `--bw-focus`, and `--focus-offset`. A component can set `--focus-style` to opt out of the global outline when it supplies its own focus indicator.
 
 The repository owns the tokens in Design Tokens Community Group (DTCG) files. After 2.0, update Figma and Tokens Studio from those files.
 
-## Themes and skins
+## Colorways and skins
 
 ### Model
 
 | Part | Responsibility |
 | --- | --- |
 | Structure | Layout, states, behavior, and accessibility floors. Structure remains unchanged and is always installed. |
-| Theme | Color. The brand palette supplies ramps. Named themes map those ramps to light and dark roles. Cast Iron, Sea Salt, Blue Plate, and Pilot Light ship with the kit. Projects can add, rename, remove, or replace themes. |
-| Skin | The design, including fonts and type treatment, corners, shadows and effects, gradients drawn from theme colors, hover treatments, and how each component is drawn. Skin packages live in `src/skins/<skin>` from step 96b. |
-| Foundation | Space, section rhythm, breakpoints, content widths, and the focus ring, shared by every skin and theme. |
+| Colorway | A Container's mapping from palette steps to semantic colors in light and dark. It changes no geometry or type. |
+| Skin | The design, including fonts, corners, shadows, effects, gradients drawn from roles, hover treatments and how each component is drawn. |
+| Foundation | Space, section rhythm, breakpoints, content widths and the focus ring, shared by every skin and colorway. |
 
-Skins get colors from theme roles. Themes have no dependency on skins, so every theme works with every skin.
+Skins read roles. Switching skins preserves the selected colorway and variation. Switching a Container's colors preserves the skin and its settings. Structure only continues to work with named colors or System.
+
+### Container scope
+
+Only [Container](../../src/layout/container/container.twig) establishes a named colorway. Children inherit CSS properties. Sections that own a Container can forward the two inputs to it. Header, Footer and Offcanvas inherit from their enclosing Container. Put a real Container around them when they need an independent selection. Avoid adding wrappers inside components simply to set colors.
+
+| Input | Result |
+| --- | --- |
+| Neither prop | Inherit the nearest scope. Outside a selection, use Base's System roles and the device scheme. |
+| `container__colorway` only | Use that installed name in light. |
+| `container__colorway__variation` only | Use the installed default in the requested variation, or System if none is installed. |
+| Both | Resolve that pair on this Container. A nested selection resets the complete role set, including inverse, layer and field roles. |
+| Gradient | Keep the selected name and force dark for the gradient surface. Preserve the toolbar choice for other sections. |
+| Missing or retired name | Validate against installed names. Fall back to the configured default, then the first installed name, then System. Reject invalid names in authoring and schema checks. |
+
+For example, a Sea Salt light section can contain a Blue Plate dark promotion. Its following paragraph stays Sea Salt light. An adjacent Pilot Light section and the page outside both are unchanged. Background paint, texture and width stay separate choices. The root fallback and missing-name behavior are proposed defaults to test against existing integrations.
+
+### Public migration
+
+| Through step 97 | Target |
+| --- | --- |
+| Container Theme · Container Theme Variation | **Container Colorway** · **Container Colorway Variation** |
+| `container__theme` · `container__theme__variation` | `container__colorway` · `container__colorway__variation` and matching forwarded section props |
+| `data-component-theme="sea-salt dark"` | `data-component-colorway="sea-salt dark"` on Container only |
+| `emulsify.themes` · `src/themes/themes.json` | `emulsify.colorways` · `src/colorways/colorways.json` |
+| `themes` · `defaultTheme` | `colorways` · `defaultColorway` in kit-owned metadata |
+| `theme:new` · `theme:remove` · `--themes` · `emulsify theme` | `colorway:new` · `colorway:remove` · `--colorways` · `emulsify colorway` |
+| Theme Builder · Section Themes | **Colorway Builder** · **Container Colorways** |
+
+Migrate the kit's color vocabulary throughout code, exports, UI, tests and guides. Keep Drupal and WordPress theme terminology, Storybook's interface theme, third-party format keys such as Tokens Studio's `$themes`, and historical names. Document old-to-new inputs and conversion of stored settings and project files in the [migration guide](../migration-2.0.md). Make the CLI read existing projects before switching the kit manifest.
 
 ### Terms and files
 
-- A **theme** is a named set of light and dark role mappings. Components keep their theme props and use them to choose an installed theme.
-- A **brand** swaps the palette, as Basil and Plum do.
+- The installed **colorways** supply one ordered list for Container, Storybook, Colorway Builder and the generated schemas. Ship **Cast Iron** (default), **Sea Salt**, **Blue Plate** and **Pilot Light**. Respect subsets and custom names. System is the fallback when the list is empty.
+- A **palette** supplies reusable color ramps. Keep project palette imports and exports. Retire the Basil and Plum samples from the shipped experience.
 - A **skin** is a package of styles. **Skin settings** customize its type, shape, space, motion, effects, and component hooks.
 - A **slot** is a component's `_<name>-skin.scss` partial. A **module** is a skin's stylesheet for that slot. Slots stay in the component folders so the entry files remain stable.
 
@@ -108,15 +143,31 @@ Core takes the first available setting in this order.
 
 Keep `emulsify-skin:` URLs in slots. Skin modules load Base and each other with relative paths. Each component loads its own module. In a test with 60 entries, a shared skin index took 30 times as long to build. Storybook builds a stylesheet for each installed skin and switches between them live.
 
-**Classic** moves today's design unchanged in step 96b. **Air** adds the approved glass design in steps 96d–96i. Step 96j makes Air the default and keeps Classic installable.
+**Air** has been the default since step 96j. **Classic** remains installable and supplies a comparison for visual regressions.
 
 ### Contracts and token ownership
 
-- A theme sets every role in both variations and passes `npm run tokens:check`. Palette and role sources live in `src/colorways`. With no installed theme, Base's System theme supplies every color role.
-- A skin reads colors from roles and may remap one role to another. It honors documented component hooks, uses the shared token names, meets WCAG AA contrast with every bundled theme and brand, and passes the boundary lint.
+- A colorway sets every role in both variations and passes `npm run tokens:check`. Source palette and role files move to `src/colorways`. System supplies a complete fallback in Base.
+- A skin reads colors from roles and may remap one role to another. It honors documented component hooks, uses the shared token names, meets WCAG AA contrast with every bundled colorway and passes the boundary lint.
 - Foundation tokens live in `src/tokens`. The contract in `src/tokens/skin.tokens.json` defines skin token names, neutral values, and typography styles. Values resolve from the contract through the skin's inheritance chain to its own token files. Component hooks keep their existing ownership. [Skin token contract](../styling.md#skin-tokens)
 
-A project's **theme file** is plain, unlayered CSS that overrides palette steps and role mappings. A **skin settings file** is plain, unlayered CSS that sets skin tokens, density, and documented hooks on the root. Both formats work with every skin and theme. Use Theme Builder for color and Skin Settings to adjust the look. [Theme Builder](../styling.md#theme-builder) · [Skin Settings](../styling.md#skin-settings)
+Colorway CSS can override the project's shared palette and target individual Container mappings. Keep a single-colorway edit local to its selected mapping. A skin settings file sets skin tokens, density and documented hooks. Resolve color-dependent hooks at the local scope so an ancestor cannot accidentally freeze the wrong variation.
+
+### Storybook and the editors
+
+| Surface | What the person using it can do |
+| --- | --- |
+| Preview toolbar | Choose **Skin**, **Container Colorway** and **Container Colorway Variation**. Preserve Storybook's own tools. Remove Brand, Settings and Lens. |
+| Canvas and Docs | Change preview defaults from the toolbar. Pass values to the Container the story already renders, or use one real preview Container. Keep deliberate mixed examples, comparison pairs and gradients intact. Remove duplicate color and variation controls from stories, including Container's. |
+| Colorway Builder | Start with the installed Container choices, edit light and dark roles, inspect contrast, preview a draft and import or export it. Keep palette-wide changes explicit. Project-created colorways become available after the token rebuild. |
+| Skin Settings | Edit and test a draft, then **Apply to Storybook** or **Clear preview** here. Apply the validated settings across Canvas and Docs for that skin and every colorway. Preserve the draft on clear. |
+
+Use the kit's Twig components for both editors, including controls added after initial render. Reuse Container, Grid, Forms, Form Input, CTA, Disclosure, Heading, Text, Table and Status. Keep editor-specific orchestration in JavaScript. Check two possible gaps before adding API.
+
+- **Color Swatch** could pair a visible name and value with a sample, reused in Base Colors and Colorway Builder. Keep text input for colors the native picker cannot represent.
+- A **compact Status variation** could provide a persistent, polite region for import, validation and apply feedback in both tools. Field errors still belong beside the corresponding input.
+
+Prefer composition when the current components cover the need. For each remaining gap, propose the smallest reusable variation or component with its consumers, inputs, accessibility behavior and tests before adding it.
 
 ### The Air skin
 
@@ -129,9 +180,14 @@ Air starts from an independent copy of Classic. It uses the local Mona Sans vari
 | H3 | 1.25 | −0.02em |
 | H4 and H5 | 1.25 | −0.01em |
 
-The radius scale is 6, 10, 20, and 24px at a 16px root. Use sm for marks, knobs, and tags, md for controls, lg for cards and media, and xl for panels, banners, and dialogs.
+The radius scale is 6, 10, 20 and 24px at a 16px root. Use sm for marks, knobs and tags, md for controls, lg for standalone cards and media, and xl for freestanding panels and centered dialogs. Apply these exceptions even with a rounded preset or a custom radius.
 
-The violet support ramp has ten steps, from `--pal-support-100` through `--pal-support-1000`. Use the `highlight` role for glows and accents, and `highlight-text` for highlight text. Use `signal` for decorative gold marks and `signal-text` for text. The `deep` and `deep-highlight` roles supply dark surfaces with dark-variation text roles. [Theme role mappings and derived defaults](../styling.md#air-color-roles)
+- Keep every Container square, including contained inner surfaces, backgrounds, glass and textures. Check component styles that reach back into Container.
+- Keep Offcanvas edge panes square in every direction. Limit the radius hook to centered dialogs. Keep Banner Color Block's joined content and media square in either order and when stacked. Remove inapplicable controls and hooks. Standalone media and floating overlay panels keep their own treatment.
+- A partial border must stay straight. Use square corners on that surface or draw a separate straight inset marker inside a rounded surface. Reserve rounded borders for continuous outlines. Preserve a non-color indication of state and an independent focus ring.
+- Review every component and layout in Air, including composed and internal components. Fix unintended Classic styling at its source. Document intentional matches in the review.
+
+The violet support ramp has ten steps, from `--pal-support-100` through `--pal-support-1000`. Use the `highlight` role for glows and accents, and `highlight-text` for highlight text. Use `signal` for decorative gold marks and `signal-text` for text. The `deep` and `deep-highlight` roles supply dark surfaces with dark-variation text roles. [Color role mappings and derived defaults](../styling.md#air-color-roles)
 
 Use glass where a surface can reveal what's behind it.
 
@@ -154,19 +210,23 @@ Draw the rims as inset shadows. Use a white top highlight at `0 1px 0` and 62% i
 
 Use an outer black shadow at `0 1px 2px` and 8% plus `0 10px 24px -12px` and 34% in light. In dark, use those same sizes with 30% and 60%. On hover, raise the regular tint by eight percentage points and take clear glass to white 24% in light or black 40% in dark. Primary tint reaches 100% on hover and focus. Draw hairlines in the body color at 16% in light and 18% in dark. Keep buttons and controls free of gloss gradients.
 
-With Reduce Transparency or without backdrop-filter support, use the tint at full strength without blur. Keep a visible boundary on every glass surface in forced colors. Print omits glass.
+Enable Air's edge refraction automatically wherever Air uses glass, in Storybook and installed sites. There is no switch. Browsers that cannot paint the SVG effect keep ordinary glass. With Reduce Transparency or without backdrop-filter support, use the tint at full strength without blur. Keep a visible boundary on every glass surface in forced colors. Print omits glass.
 
 Keep the logo flat in `currentColor` and center it vertically. Container adds `container__gradient` in step 96e and Banner adds `banner__gradient` in step 96h. Every kit skin draws the gradient, and sections that use it render in the dark variation.
 
-Measure text contrast against the backdrop that actually paints. Meet 4.5:1 for text and 3:1 for large text and boundaries in every theme, variation, and brand. Respect reduced motion on hover. Air buttons and navigation links are at least 44px tall. The 24px and 48px accessibility floors stay in structure.
-
-Classic remains the default until step 96j. Each step's default-skin comparison stays clean apart from its new stories and any explicitly approved token metadata. Structure only keeps matching the same baseline for rendered styles.
+Measure text contrast against the backdrop that actually paints. Meet 4.5:1 for text and 3:1 for large text and boundaries in every colorway and variation. Respect reduced motion on hover. Air buttons and navigation links are at least 44px tall. The 24px and 48px accessibility floors stay in structure.
 
 ### Scripts and installation
 
-- Step 97c renames the local commands from step 96a to `colorway:new` and `colorway:remove`.
-- Step 96b adds `skin:list`, `skin:new`, `skin:use`, `skin:override`, `skin:clear`, `skin:remove`, and `skin:check`.
-- Step 97 brings Emulsify CLI 2.6.0. At install time, use `--skin <name|none>` and `--colorways <all|none|names>`. After installation, use `emulsify skin list|use|add|remove` and `emulsify colorway list|add|remove`. Reinstalls use a lock file of hashes to keep every file a project changed. Use `--skin none --colorways none` for structure only.
+- Keep `skin:list`, `skin:new`, `skin:use`, `skin:override`, `skin:clear`, `skin:remove` and `skin:check`. Add and remove local colorways with `colorway:new` and `colorway:remove` after 97c.
+- The target CLI installs Air and every colorway by default. Use `--skin <name|none>` and `--colorways <all|none|names>`. After install, use `emulsify skin list|use|add|remove` and `emulsify colorway list|add|remove`. Preserve edits tracked by `emulsify.lock.json` through upgrades and reinstalls. Rebuild tokens after changing the selection.
+- Keep the tested CLI commit from `feat/skins-and-themes` pinned in CI until 99b. Advance that pin deliberately for the new contract. Leave `minimumCliVersion` unset until publication.
+
+### Core 5.0 dependency
+
+For any Core functionality the kit needs, use [Emulsify Core PR #352](https://github.com/emulsify-ds/emulsify-core/pull/352), branch [`codex/release-5.0.0`](https://github.com/emulsify-ds/emulsify-core/tree/codex/release-5.0.0). Base Core fixes on that branch and target it for review. The PR itself targets `develop`. The kit still consumes a locked `feat/skins` snapshot at step 97.
+
+First reproduce the need with the kit and test the PR's current SHA. Prefer existing Core APIs for kit-specific behavior. The [5.x migration guide](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md) calls for Node ≥26.13.0 and Storybook 11, while step 97 uses Node 24 and Storybook 10. If the kit needs the draft, coordinate the toolchain, CI and starter changes and lock the tested HTTPS revision together. Keep the published package switch in 99a.
 
 ## Accessibility invariants
 
@@ -180,7 +240,33 @@ For each step, build Storybook and capture a computed-style baseline before chan
 
 ## Checklist
 
-The branch names for future steps are planned. Tick the matching item when its step is complete.
+Mark a step complete only after verifying it. The step links open the corresponding copy-ready prompts.
+
+### Active refinement
+
+- [x] [97a · Structure](refinement-prompts.md#97a-structure) — Verify the CSS each component ships and close any layout or accessibility gaps.
+- [x] [97b · CLI compatibility](refinement-prompts.md#97b-cli-compatibility) — Verified [CLI #391](https://github.com/emulsify-ds/emulsify-cli/pull/391) at [`b33bc55`](https://github.com/emulsify-ds/emulsify-cli/commit/b33bc5563cc3cccc7b5dc44170862821aa5708fc) with both manifest formats and an edited step-97 install.
+- [x] [97c · Colorway sources](refinement-prompts.md#97c-colorway-sources) — Switch the kit's manifest, token build, scripts and install checks.
+- [ ] [97d · Container scope](refinement-prompts.md#97d-container-scope) — Move color selection to Container and migrate public props, markup and consumers.
+- [ ] [97e · Storybook controls](refinement-prompts.md#97e-storybook-controls) — Set preview defaults in the toolbar and migrate the browser checks.
+- [ ] [97f · Colorway Builder](refinement-prompts.md#97f-colorway-builder) — Share Container's installed choices, retire sample presets and preserve exports.
+- [ ] [97g · Skin Settings](refinement-prompts.md#97g-skin-settings) — Apply and clear settings across Storybook from the page.
+- [ ] [97h · Editor components](refinement-prompts.md#97h-editor-components) — Compose both editors from kit components and address verified gaps.
+- [ ] [97i · Air refraction](refinement-prompts.md#97i-air-refraction) — Deliver automatic edge refraction and remove the preview switch.
+- [ ] [97j · Air edges](refinement-prompts.md#97j-air-edges) — Fix curled accents, square the specified surfaces and remove irrelevant radius controls.
+- [ ] [97k · Air coverage](refinement-prompts.md#97k-air-coverage) — Refine every remaining component and layout and check compositions.
+- [ ] [97l · Integration](refinement-prompts.md#97l-integration) — Verify the complete kit and upgraded starter installs. Report readiness and leave release work paused.
+
+### Postponed release work
+
+Keep all four steps required for 2.0. Resume only when refinement is complete and the release push is explicitly resumed. Keep migration notes and usage docs current in each active step.
+
+- [ ] [99 · Docs](refinement-prompts.md#99-docs) · `2.0/99-docs` — Reconcile final guides, starter instructions and migration coverage.
+- [ ] [99a · Published Core](refinement-prompts.md#99a-published-core) — Pin Emulsify Core 5.0 from npm once published.
+- [ ] [99b · Published CLI](refinement-prompts.md#99b-published-cli) · `2.0/99b-cli-release` — Adopt published Emulsify CLI 2.6.0 with colorway support and declare the minimum.
+- [ ] [100 · Release](refinement-prompts.md#100-release) · `2.0/100-release` — Complete the release review for [PR #190](https://github.com/emulsify-ds/emulsify-ui-kit/pull/190) after both published dependencies are verified.
+
+### Completed work
 
 - [x] 84 · Parity · `2.0/84-parity`
 - [x] 85 · Layers · `2.0/85-layers`
@@ -206,17 +292,4 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 96i · Air navigation · `2.0/96i-air-navigation`
 - [x] 96j · Air default · `2.0/96j-air-default`
 - [x] 97 · Skins and themes through the CLI · `2.0/97-cli-skins-themes`
-- [x] 97a · Structure · `2.0/97a-structure`
-- [x] 97b · CLI compatibility · [CLI #391](https://github.com/emulsify-ds/emulsify-cli/pull/391)
-- [x] 97c · Colorway sources · `2.0/97c-colorway-sources`
 - [x] 98 · Core lint preset, folded into 96b
-- [ ] 99 · Docs · `2.0/99-docs`
-- [ ] 99a · Pin the published Emulsify Core 5.0 release
-- [ ] 99b · Emulsify CLI 2.6.0 · `2.0/99b-cli-release`
-- [ ] 100 · Release · `2.0/100-release`
-
-### Companion work
-
-- Emulsify Core 5.0 supplies the skin importer, Storybook stylesheets, and the lint preset.
-- Emulsify CLI 2.6.0 installs and manages skins and colorways and tracks files in a lock file.
-- Document the new theming options in the Drupal and WordPress starters.
