@@ -87,7 +87,7 @@ test('theme CSS directs noncolour tokens and hooks to skin settings', () => {
       css(
         '[data-component-colorway~="blue-plate"][data-component-colorway~="light"] { --clr-scheme: dark; }',
       ),
-    /selected theme variation/iu,
+    /selected Container Colorway Variation/iu,
   );
 });
 

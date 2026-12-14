@@ -1,5 +1,5 @@
 /**
- * @file Checks Theme Builder color conversion, mapping, and ramps.
+ * @file Checks Colorway Builder color conversion, mapping, and ramps.
  */
 
 import {

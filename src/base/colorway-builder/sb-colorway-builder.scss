@@ -1,6 +1,6 @@
 @use '../spacing/space' as *;
 
-.sb-theme-builder {
+.sb-colorway-builder {
   display: grid;
   gap: space(24);
   max-inline-size: 88rem;
@@ -56,7 +56,7 @@
 
   &__font-helper button,
   &__transfer button,
-  [data-theme-builder-section-themes] button {
+  [data-colorway-action]:not(.cta) {
     cursor: pointer;
     min-inline-size: target-size(24);
     min-block-size: target-size(24);
@@ -89,6 +89,22 @@
 
   &__preview-controls {
     margin-block-end: space(16);
+  }
+
+  [data-colorway-builder-mappings] &__actions {
+    --cta-padding: #{space(12)};
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+    margin-block: space(12) space(16);
+  }
+
+  &__field:has([data-colorway-builder-edit-palette]) {
+    grid-column: 1 / -1;
+  }
+
+  &__fields > button {
+    align-self: end;
   }
 
   &__field {
@@ -147,6 +163,11 @@
   &__input-status {
     margin-block: space(4);
     font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  [data-colorway-builder-mappings] &__help {
+    margin-block-end: space(12);
   }
 
   &__input-status {
@@ -186,6 +207,12 @@
     color: var(--clr-body);
     color-scheme: var(--clr-scheme);
     background-color: var(--clr-background);
+  }
+
+  // The specimen still paints its colorway without a skin. Native link
+  // colors can disappear against that surface, especially in dark mode.
+  :where(head[data-emulsify-skin='none'] ~ body) &__specimen :where(:any-link) {
+    color: var(--clr-link);
   }
 
   &__specimen-inner {

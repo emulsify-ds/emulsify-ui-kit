@@ -7,6 +7,10 @@ const header =
 const property = /^--[a-z][a-z0-9-]*$/u;
 const scoped =
   /^\[data-component-colorway~=(["'])([a-z][a-z0-9-]*)\1\]\[data-component-colorway~=(["'])(light|dark)\3\]$/u;
+const legacyScope = new RegExp(
+  scoped.source.replaceAll('data-component-colorway', 'data-component-theme'),
+  'u',
+);
 const quoted = /"(?:\\[\s\S]|[^"\\\r\n])*"|'(?:\\[\s\S]|[^'\\\r\n])*'/u.source;
 const strings = new RegExp(quoted, 'gu');
 const aliases = {
@@ -126,14 +130,16 @@ function blocks(source, rejectDuplicates = false) {
  *
  * @param {string} css - Theme CSS with a brand and UI Kit version header.
  * @param {object} tokens - Generated tokens.json.
+ * @param {object} [options] - Import options.
+ * @param {boolean} [options.builder] - Convert legacy Builder selectors and reject ambiguous overrides.
  * @returns {object} Brand name, version and declarations by scope.
  */
-export function parseThemeFile(css, tokens) {
+export function parseThemeFile(css, tokens, { builder = false } = {}) {
   const source = css.trimStart();
   const match = source.match(header);
   if (!match || !match[1].trim() || match[1].includes('*/')) {
     throw new Error(
-      'Expected a theme header such as /* Emulsify theme: Basil (UI Kit 2.0.0) */.',
+      'Expected a theme header such as /* Emulsify theme: Studio (UI Kit 2.0.0) */.',
     );
   }
 
@@ -146,23 +152,30 @@ export function parseThemeFile(css, tokens) {
   }
   for (const [selector, declarations] of blocks(
     source.slice(match[0].length),
+    builder,
   )) {
-    if (selector.startsWith('[data-component-theme'))
+    // The CLI checks deployable CSS. Only the Builder rewrites a saved
+    // mapping, and only for the paired selectors the old exporter wrote.
+    if (!builder && selector.startsWith('[data-component-theme'))
       throw new Error(
         'Unsupported theme selector. Replace data-component-theme with data-component-colorway on the Container.',
       );
-    const scope = selector.match(scoped);
+    const scope =
+      selector.match(scoped) ?? (builder && selector.match(legacyScope));
     if (selector !== ':root' && !scope)
       throw new Error('Unsupported theme selector: ' + selector + '.');
     if (scope && !Object.hasOwn(tokens.colorways, scope[2])) {
       throw new Error(
-        'Unknown theme ' +
+        'Unknown Container Colorway ' +
           scope[2] +
-          '.' +
+          '. Choose an installed colorway or rebuild the tokens.' +
           suggestion(scope[2], Object.keys(tokens.colorways)),
       );
     }
+    const existing = scope ? themes[scope[2]]?.[scope[4]] : root;
     for (const key of Object.keys(declarations)) {
+      if (builder && existing && Object.hasOwn(existing, key))
+        throw new Error(`Duplicate declaration for ${key} on ${selector}.`);
       if (!tiers.has(key)) {
         throw new Error(
           'Unknown token or hook ' + key + '.' + suggestion(key, tiers.keys()),
@@ -176,7 +189,9 @@ export function parseThemeFile(css, tokens) {
         );
       }
       if (isRole && key.endsWith('-scheme')) {
-        throw new Error(`The selected theme variation sets ${key}.`);
+        throw new Error(
+          `The selected Container Colorway Variation sets ${key}.`,
+        );
       }
       if (scope && !isRole) {
         throw new Error(
@@ -185,7 +200,7 @@ export function parseThemeFile(css, tokens) {
       }
       if (!scope && tier !== 'palette') {
         throw new Error(
-          `Only palette tokens may be set on :root. Move ${key} to a theme variation.`,
+          `Only palette tokens may be set on :root. Move ${key} to a Container Colorway Variation.`,
         );
       }
     }

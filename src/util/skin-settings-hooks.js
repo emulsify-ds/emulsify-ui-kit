@@ -125,12 +125,12 @@ export function initSkinSettingsHooks(panel, builder, previewComponent) {
       const input = document.createElement('input');
       const details = document.createElement('span');
       const id = `skin-settings-hook-${name.slice(2)}`;
-      label.className = 'sb-theme-builder__field';
+      label.className = 'sb-colorway-builder__field';
       input.value = saved[name] ?? '';
       input.autocomplete = 'off';
       input.dataset.hookName = name;
       input.setAttribute('aria-describedby', id);
-      details.className = 'sb-theme-builder__hook-info';
+      details.className = 'sb-colorway-builder__hook-info';
       details.id = id;
       details.textContent = [
         layer,

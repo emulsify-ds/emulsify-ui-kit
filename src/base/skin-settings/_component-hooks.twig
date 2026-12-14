@@ -1,9 +1,9 @@
-{% set skin_settings_hooks__group_attributes = { class: bem('group', [], 'sb-theme-builder') } %}
+{% set skin_settings_hooks__group_attributes = { class: bem('group', [], 'sb-colorway-builder') } %}
 <details {{ add_attributes(skin_settings_hooks__group_attributes) }} data-skin-settings-hooks>
   <summary>Skin and Component Hooks</summary>
   <p>Set a documented hook on the preview root. For colors, use a theme role such as <code>var(--clr-link)</code>.</p>
-  {% set skin_settings_hooks__fields_attributes = { class: bem('fields', [], 'sb-theme-builder') } %}
-  {% set skin_settings_hooks__field_attributes = { class: bem('field', [], 'sb-theme-builder') } %}
+  {% set skin_settings_hooks__fields_attributes = { class: bem('fields', [], 'sb-colorway-builder') } %}
+  {% set skin_settings_hooks__field_attributes = { class: bem('field', [], 'sb-colorway-builder') } %}
   <div {{ add_attributes(skin_settings_hooks__fields_attributes) }}>
     <label {{ add_attributes(skin_settings_hooks__field_attributes) }}>Filter Components and Hooks
       <input type="search" data-hook-search autocomplete="off">
@@ -13,7 +13,7 @@
     </label>
   </div>
   <p><a data-hook-story target="_top" hidden>View Component With Custom Settings</a></p>
-  {% set skin_settings_hooks__fields_attributes = { class: bem('fields', [], 'sb-theme-builder') } %}
+  {% set skin_settings_hooks__fields_attributes = { class: bem('fields', [], 'sb-colorway-builder') } %}
   <div {{ add_attributes(skin_settings_hooks__fields_attributes) }} data-hook-fields></div>
   <p role="status" data-hook-status></p>
 </details>

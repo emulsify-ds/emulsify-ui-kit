@@ -1,5 +1,5 @@
 /**
- * @file Checks Figma and Tokens Studio exports from an edited theme.
+ * @file Checks Figma and Tokens Studio exports from an edited colorway.
  * @jest-environment node
  */
 
@@ -7,23 +7,23 @@ import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import {
   exportFigmaVariables,
   exportTokensStudio,
-} from './theme-builder-design-exports.js';
-import { resolveBuilderDesignTheme } from './theme-builder-design-model.js';
+} from './colorway-builder-design-exports.js';
+import { resolveBuilderDesignColorway } from './colorway-builder-design-model.js';
 
 /**
- * Exercise exports with theme aliases, real alpha tints, and changed tokens.
+ * Exercise exports with colorway aliases, real alpha tints, and changed tokens.
  *
  * @returns {object} Resolved properties and explicit palette provenance.
  */
-function sampleTheme() {
-  return resolveBuilderDesignTheme(
+function editedColorway() {
+  return resolveBuilderDesignColorway(
     {
       overrides: {
         '--pal-brand-800': '#265d2d',
         '--pal-brand-850': '#265d2d',
         '--pal-support-400': '#ce859c',
       },
-      sectionThemes: [
+      colorways: [
         {
           name: 'cast-iron',
           source: 'cast-iron',
@@ -62,8 +62,8 @@ function storedFiles(bytes) {
   return files;
 }
 
-test('Figma exports only the palette and each colour role mode', () => {
-  const files = storedFiles(exportFigmaVariables(tokens, sampleTheme()));
+test('Figma exports only the palette and each color role mode', () => {
+  const files = storedFiles(exportFigmaVariables(tokens, editedColorway()));
   expect(files['README.md']).toContain('Import Palette before Roles');
   expect(Object.keys(files)).toHaveLength(10);
   const palette = JSON.parse(files['Palette/Default.json']);
@@ -128,15 +128,15 @@ test('Figma exports only the palette and each colour role mode', () => {
   }
 });
 
-test('Tokens Studio exports only palette and colour role sets in lookup order', () => {
+test('Tokens Studio exports only palette and color role sets in lookup order', () => {
   const { $themes, $metadata, ...sets } = JSON.parse(
-    exportTokensStudio(tokens, sampleTheme()),
+    exportTokensStudio(tokens, editedColorway()),
   );
   expect($metadata.tokenSetOrder).toEqual(Object.keys(sets));
   expect($themes).toHaveLength(8);
-  for (const theme of $themes) {
-    const set = `roles/${theme.id}`;
-    expect(theme.selectedTokenSets).toEqual({
+  for (const mode of $themes) {
+    const set = `roles/${mode.id}`;
+    expect(mode.selectedTokenSets).toEqual({
       palette: 'source',
       [set]: 'enabled',
     });
@@ -172,4 +172,79 @@ test('Tokens Studio exports only palette and colour role sets in lookup order', 
   expect(sets['roles/cast-iron-dark']).not.toHaveProperty(
     'cta-background-color',
   );
+});
+
+test('exports both variations of a custom subset with the installed default first', () => {
+  const subset = {
+    ...tokens,
+    defaultColorway: 'pilot-light',
+    colorways: {
+      'sea-salt': tokens.colorways['sea-salt'],
+      'pilot-light': { ...tokens.colorways['pilot-light'], label: 'Pilot LED' },
+    },
+  };
+  const edited = resolveBuilderDesignColorway(
+    {
+      colorways: [
+        { name: 'sea-salt', source: 'sea-salt' },
+        { name: 'pilot-light', source: 'pilot-light' },
+        {
+          name: 'night-sky',
+          source: 'sea-salt',
+          light: { link: '--pal-brand-900' },
+        },
+      ],
+    },
+    subset,
+  );
+  const files = storedFiles(exportFigmaVariables(subset, edited));
+  const studio = JSON.parse(exportTokensStudio(subset, edited));
+  expect(files['README.md']).toContain('Pilot LED Light');
+  expect(studio.$themes.map(({ name }) => name)).toEqual([
+    'Pilot LED Light',
+    'Pilot LED Dark',
+    'Sea Salt Light',
+    'Sea Salt Dark',
+    'Night Sky Light',
+    'Night Sky Dark',
+  ]);
+  expect(Object.keys(files)).toEqual([
+    'README.md',
+    'Palette/Default.json',
+    ...studio.$themes.map(({ id }) => `Roles/${id}.json`),
+  ]);
+  expect(studio['roles/sea-salt-light']['clr-link'].$value).toBe(
+    '{pal-brand-800}',
+  );
+  expect(studio['roles/night-sky-light']['clr-link'].$value).toBe(
+    '{pal-brand-900}',
+  );
+  expect(studio['roles/night-sky-dark']['clr-inverse-link'].$value).toBe(
+    '{pal-brand-900}',
+  );
+  expect(
+    JSON.parse(files['Roles/night-sky-light.json'])['clr-link'].$extensions[
+      'com.figma.aliasData'
+    ].targetVariableName,
+  ).toBe('pal-brand-900');
+  expect(
+    JSON.parse(files['Roles/sea-salt-light.json'])['clr-link'].$extensions[
+      'com.figma.aliasData'
+    ].targetVariableName,
+  ).toBe('pal-brand-800');
+});
+
+test('an empty install does not export System as an editable colorway', () => {
+  const empty = {
+    colorways: {},
+    colorwayRoleValues: {},
+    defaultColorway: '',
+    reference: [],
+  };
+  const resolved = resolveBuilderDesignColorway({}, empty);
+  const files = storedFiles(exportFigmaVariables(empty, resolved));
+  expect(
+    Object.keys(files).filter((path) => path.startsWith('Roles/')),
+  ).toEqual([]);
+  expect(JSON.parse(exportTokensStudio(empty, resolved)).$themes).toEqual([]);
 });

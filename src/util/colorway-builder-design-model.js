@@ -1,46 +1,46 @@
 /**
- * @file Resolves a Theme Builder draft for native design-tool exports.
+ * @file Resolves a Colorway Builder draft for native design-tool exports.
  */
 
 import {
-  resolvedSectionThemes,
-  themeVariations,
-} from './theme-builder-section-themes.js';
+  resolvedColorways,
+  colorwayVariations,
+} from './colorway-builder-mappings.js';
 import {
-  buildThemeDeclarations,
-  normalizeThemeSettings,
-} from './theme-builder-state.js';
+  buildColorwayDeclarations,
+  normalizeColorwaySettings,
+} from './colorway-builder-state.js';
 
 /**
  * Collect effective token values and retain the original palette alias names.
  * @param {object} settings - Builder settings to export.
  * @param {object} tokens - Generated Base tokens and metadata.
- * @returns {object} Root tokens, mode values and aliases, and the default theme.
+ * @returns {object} Root tokens, mode values and aliases, and the default colorway.
  */
-export function resolveBuilderDesignTheme(settings, tokens) {
-  const draft = normalizeThemeSettings(settings, tokens);
+export function resolveBuilderDesignColorway(settings, tokens) {
+  const draft = normalizeColorwaySettings(settings, tokens);
   const root = {};
   for (const { name, value, tier } of tokens.reference) {
     if (tier === 'palette') root[name] = value;
   }
   for (const [name, value] of Object.entries(
-    buildThemeDeclarations(draft, tokens),
+    buildColorwayDeclarations(draft, tokens),
   )) {
     if (Object.hasOwn(root, name)) root[name] = value;
   }
 
   const {
-    defaultTheme,
-    themes: names,
+    defaultColorway,
+    colorways: names,
     roleValues,
-  } = resolvedSectionThemes(draft, tokens);
-  const themes = Object.create(null);
+  } = resolvedColorways(draft, tokens);
+  const colorways = Object.create(null);
   const paletteAliases = Object.create(null);
   for (const name of names) {
-    themes[name] = {};
+    colorways[name] = {};
     paletteAliases[name] = {};
-    for (const [index, variation] of themeVariations.entries()) {
-      const inverse = themeVariations[1 - index];
+    for (const [index, variation] of colorwayVariations.entries()) {
+      const inverse = colorwayVariations[1 - index];
       const roles = roleValues[name];
       const declarations = {
         '--clr-layer': roles[variation]['layer-1'],
@@ -57,9 +57,9 @@ export function resolveBuilderDesignTheme(settings, tokens) {
         if (alias) aliases[role] = alias;
         resolved[role] = root[alias] ?? value;
       }
-      themes[name][variation] = resolved;
+      colorways[name][variation] = resolved;
       paletteAliases[name][variation] = aliases;
     }
   }
-  return { root, themes, paletteAliases, defaultTheme };
+  return { root, colorways, paletteAliases, defaultColorway };
 }

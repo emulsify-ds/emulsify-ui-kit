@@ -42,6 +42,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, failed local requests, cross-origin requests, and overflow at 320 CSS pixels. |
 | `npm run test:rendered-contrast` | Sample real text and form contrast across skins, colorways and palettes in the built Storybook. [Rendered contrast](docs/styling.md#check-rendered-contrast) |
 | `npm run test:palette-reach` | Verify both test palettes in each colorway and variation. |
+| `npm run test:colorway-builder` | Verify installed choices, isolated role edits, preview, imports and downloads in the static build. [Colorway Builder](docs/styling.md#colorway-builder) |
 | `npm run test:storybook-colorways` | Check Canvas and Docs first paint, URLs and switches. |
 | `npm run skin:list` | List installed skins and how the active skin was selected. |
 | `npm run skin:check` | Check package metadata, inheritance, modules, and assets. |
@@ -59,7 +60,7 @@ The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 
 | Path | Purpose |
 | --- | --- |
 | `src/components/` | Component source, metadata, templates, styles, scripts, docs, stories, and the full and compact component indexes. |
-| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Storybook editors live in `theme-builder/` and `skin-settings/`. The Twig namespace is `@base`. |
+| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Storybook editors live in `colorway-builder/` and `skin-settings/`. The Twig namespace is `@base`. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | DTCG foundation sources, the neutral skin contract in `skin.tokens.json`, overlay loading, and the token build and checks. |
 | `src/colorways/` | The DTCG palette, named color role mappings, and their order and default. |

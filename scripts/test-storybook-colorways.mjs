@@ -129,7 +129,7 @@ try {
   await expectPreview(page, first, 'light', 'classic');
   await open(
     'story/components-banner--banner',
-    'colorway:retired;colorwayVariation:removed;skin:retired;brand:basil',
+    'colorway:retired;colorwayVariation:removed;skin:retired;brand:retired',
   );
   await expectPreview(page, selected, 'light', 'air', true);
   assert.deepEqual(errors, []);

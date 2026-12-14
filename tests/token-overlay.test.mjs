@@ -27,8 +27,8 @@ import {
 } from '../src/tokens/read-colorway-sources.mjs';
 import { readTokenSource } from '../src/tokens/read-token-source.mjs';
 import { writeColorwayMetadata } from '../src/tokens/colorway-metadata.mjs';
-import { exportBuilderOverlay } from '../src/util/storybook-theme-file.js';
-import { normalizeThemeHooks } from '../src/util/theme-builder-hook-values.js';
+import { exportBuilderOverlay } from '../src/util/storybook-colorway-file.js';
+import { normalizeOverlayHooks } from '../src/util/overlay-hook-values.js';
 
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFileSync(path, 'utf8');
@@ -159,7 +159,7 @@ test('legacy overlay aliases translate only in kit data and conflicting rosters 
   assert.ok(warnings.some((warning) => warning.includes('org.emulsify.hooks')));
   const base = readJson(join(root, 'src/base/tokens/tokens.json'));
   assert.deepEqual(
-    normalizeThemeHooks(built.hookOverrides, base).themes['sea-salt'].light,
+    normalizeOverlayHooks(built.hookOverrides, base).themes['sea-salt'].light,
     { '--cta-color': 'var(--clr-heading)' },
   );
   const { link } = built.tokens.colorways['sea-salt'].light;
@@ -324,12 +324,12 @@ test('the brand overlay reports unknown tokens, missing roles and an invalid def
   );
 });
 
-test('a Theme Builder overlay compiles renamed and added section colorways into the Twig and schema names', async (t) => {
+test('a Colorway Builder overlay compiles renamed and added section colorways into the Twig and schema names', async (t) => {
   const project = await mkdtemp(join(tmpdir(), 'emulsify-builder-overlay-'));
   t.after(() => rm(project, { recursive: true, force: true }));
   const base = readJson(join(root, 'src/base/tokens/tokens.json'));
   const settings = {
-    sectionThemes: [
+    colorways: [
       { name: 'forge', source: 'cast-iron' },
       {
         name: 'grove',

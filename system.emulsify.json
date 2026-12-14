@@ -46,7 +46,7 @@
           "name": "base",
           "path": "./src/base",
           "destinationPath": "./src/base",
-          "description": "Shared Sass functions, mixins, base styles, and the Storybook Theme Builder and Skin Settings guides."
+          "description": "Shared Sass functions, mixins, base styles, and the Storybook Colorway Builder and Skin Settings guides."
         },
         {
           "name": "layout",

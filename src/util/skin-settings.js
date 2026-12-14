@@ -150,7 +150,7 @@ function tokenDefault(token, skin) {
  */
 function tokenField(document, token, labelText) {
   const label = document.createElement('label');
-  label.className = 'sb-theme-builder__field';
+  label.className = 'sb-colorway-builder__field';
   const input = document.createElement('input');
   input.dataset.skinToken = token.name;
   input.autocomplete = 'off';
@@ -178,7 +178,7 @@ function renderFields(editor) {
       const fieldset = document.createElement('fieldset');
       const legend = document.createElement('legend');
       const fields = document.createElement('div');
-      fields.className = 'sb-theme-builder__fields';
+      fields.className = 'sb-colorway-builder__fields';
       legend.textContent = title(group);
       fieldset.append(legend, fields);
       tokenFields.append(fieldset);
@@ -220,7 +220,7 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
   const factor = get('[data-skin-settings-factor]');
   const theme = get('[data-skin-settings-theme]');
   const variation = get('[data-skin-settings-variation]');
-  const specimen = get('[data-theme-builder-specimen]');
+  const specimen = get('[data-colorway-builder-specimen]');
   const hooks = get('[data-skin-settings-hooks]');
   const status = get('[data-skin-settings-status]');
   const transfer = get('[data-skin-settings-transfer]');

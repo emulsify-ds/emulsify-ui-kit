@@ -175,10 +175,10 @@ test('Home selects a colorway and keeps only its Hero and Footer dark', async ()
 });
 
 test('editor colorway changes reuse the live specimen in a real Container', () => {
-  const render = loadTemplate('@base/theme-builder/_specimen.twig');
+  const render = loadTemplate('@base/colorway-builder/_specimen.twig');
   const preview = document.createElement('div');
   preview.innerHTML = render({ specimen_prefix: 'preview' });
-  const specimen = preview.querySelector('[data-theme-builder-specimen]');
+  const specimen = preview.querySelector('[data-colorway-builder-specimen]');
   const field = specimen.querySelector('input');
   field.value = 'local edit';
 

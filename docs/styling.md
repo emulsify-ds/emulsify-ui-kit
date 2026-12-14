@@ -358,7 +358,7 @@ Base supplies System colors and their inverse roles in `emulsify.tokens`, before
 
 The **Container Colorway** toolbar lists installed names in order, or System when there are none. **Container Colorway Variation** selects light or dark independently of **Skin**, including Structure only. Browser checks can also exercise System in a full installation with `--colorway system`. This hides the named colorway layer in the preview. Run `npm run test:layout -- --colorway system --variation dark` to check its dark appearance.
 
-To author colorways locally or work without the CLI, run `npm run colorway:new -- <name> [--from <colorway>]` to copy the role mapping from an installed colorway. Omitting `--from` uses the default. If needed, the command generates a starter palette from the Theme Builder's default seeds. Run `npm run colorway:remove -- <names…>` to remove selected colorways. Omitting the names removes all installed colorways and the palette, leaving System. Both commands rebuild the tokens and component colorway metadata. Add `--dry-run` to see the planned changes. [Scripts for an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+To author colorways locally or work without the CLI, run `npm run colorway:new -- <name> [--from <colorway>]` to copy the role mapping from an installed colorway. Omitting `--from` uses the default. If needed, the command generates a starter palette from the Colorway Builder's default seeds. Run `npm run colorway:remove -- <names…>` to remove selected colorways. Omitting the names removes all installed colorways and the palette, leaving System. Both commands rebuild the tokens and component colorway metadata. Add `--dry-run` to see the planned changes. [Scripts for an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
 
 ### Air color roles
 
@@ -390,31 +390,33 @@ A theme file is plain, unlayered CSS you can load alongside the kit in a site or
 }
 ```
 
-Run `npm run tokens:check -- --theme src/tokens/studio.css` to validate the file and check contrast with its overrides applied to the built tokens. Run `npm run tokens:check -- --overlay src/tokens/studio.tokens.json` to build and check the matching DTCG overlay in a temporary directory. To inspect the overlay's generated files, use `npm run tokens:build -- --overlay src/tokens/studio.tokens.json --out <directory>`. This writes the token output to that directory. Omit `--out` to update your theme's generated files, including its theme names.
-
-Basil and Plum provide matching color-only CSS files and DTCG overlays. The repository tests check contrast in each format and compare their resolved values. [Basil CSS](../src/storybook/brands/basil.css) · [Basil overlay](../tests/fixtures/brands/basil.tokens.json) · [Plum CSS](../src/storybook/brands/plum.css) · [Plum overlay](../tests/fixtures/brands/plum.tokens.json)
+Run `npm run tokens:check -- --theme src/tokens/studio.css` to validate the file and check contrast with its overrides applied to the built tokens. Run `npm run tokens:check -- --overlay src/tokens/studio.tokens.json` to build and check the matching DTCG overlay in a temporary directory. To inspect the overlay's generated files, use `npm run tokens:build -- --overlay src/tokens/studio.tokens.json --out <directory>`. This writes the token output to that directory. Omit `--out` to update your theme's generated files, including its Container Colorway names.
 
 In an installed project's `config/emulsify-core/storybook/preview.js`, load a permanent palette stylesheet with a side-effect import such as `import '../../../src/tokens/studio.css'`. Pass the virtual skin module to `createStorybookTheming({ skins })` and merge its exports with your existing globals, loaders and decorators. [Preview setup](../README.md#preview-colorways-in-storybook)
 
-Use `?path=/story/examples-home--home&globals=colorway:sea-salt;colorwayVariation:dark` to share a selection. A stale name falls back to your installed default. A section's own selection still wins and gradients stay dark. The Builder presets above remain available inside the editor.
+Use `?path=/story/examples-home--home&globals=colorway:sea-salt;colorwayVariation:dark` to share a selection. A stale name falls back to your installed default. A section's own selection still wins and gradients stay dark.
 
-## Theme Builder
+## Colorway Builder
 
-Open **Guides → Theme Builder** to edit brand, accent, neutral, and support ramps, status colors, and section theme roles. Start from Emulsify, Basil, or Plum. Each ramp follows the lightness and relative chroma of the Emulsify ramp, uses the seed's hue, and reduces chroma where a color would fall outside sRGB. The nearest lightness step can retain the seed exactly. Override individual steps to tune the result.
+**Guides → Colorway Builder** opens with the installed choices and toolbar selection. **Container Colorway** and **Container Colorway Variation** stay in sync between the editor and the component preview. With only System installed, run `npm run colorway:new -- studio` and rebuild Storybook to begin.
 
-Choose a theme and variation in the specimen and check the live contrast matrix. Select **Apply to Storybook**, then browse the stories in the same tab. The applied settings survive a reload in that tab. Apply again to preview later edits. **Clear Preview** restores the installed palette and keeps your draft, and closing the tab ends the preview. Copy or download the CSS theme file for a site, or export `brand.tokens.json` and run the token build. Color exports carry only color settings. Paste either export or load it from a file to continue editing. [Configure the Storybook toolbar](../README.md#preview-colorways-in-storybook)
+- For a change to one colorway, open **Container Colorways**. Choose a variation, a color role and a palette step. For example, changing Sea Salt's light heading also updates its dark inverse heading. Other colorways keep their headings. Choose **Source Mapping** to undo a remap.
+- For a change across colorways, open **Shared Palette**. Edit brand, accent, neutral or support ramps, individual steps and status colors. Each ramp uses the installed lightness and relative chroma curve with your seed's hue and reduces chroma to fit sRGB. You can keep the nearest step at the exact seed color.
+- Enter a new lowercase name to **Create** from the installed default or **Copy** the selection with both variations and their edits. **Rename** and **Remove** affect the draft. Keep at least one colorway. **Reset Draft** returns to installed values.
 
-### Section themes
+Check the contrast matrix in both variations. **Apply to Storybook** saves a snapshot of the shared palette and remaps for installed names in this tab. Browse the stories or reload the page. Apply again to pick up later edits. **Clear Preview** restores installed values and keeps the draft. Closing the tab ends the preview. The editor stores your draft locally when storage is available. [Configure the Storybook toolbar](../README.md#preview-colorways-in-storybook)
 
-Use **Section Themes** to copy, rename, or remove themes. Starting from a copy preserves the original light and dark mappings. Choose a variation and role, then map it to a palette step. The specimen and contrast matrix update with the draft, including newly named themes.
+Copy or download CSS for installed colorways. For new names, renames or removals, save or merge the DTCG overlay into `src/tokens/brand.tokens.json`, run `npm run tokens:build` and rebuild Storybook. This updates Container, the toolbar and the schemas. Until then, new names appear only in the editor and its exports. [Build tokens with a project overlay](#build-tokens-with-a-project-overlay)
 
-Both exports include role remaps to existing themes. CSS remaps target wrappers that name the theme. Use the token overlay for additions, renames, and removals. Save or merge it into your project’s `src/tokens/brand.tokens.json` and run `npm run tokens:build` to update the generated theme styles, Twig macros, and schema enums. Bare light and dark wrappers follow the configured default after the rebuild. [Build tokens with a project overlay](#build-tokens-with-a-project-overlay)
+Under **Import a Draft**, choose an exported CSS or JSON file or paste its contents. Keep the Builder metadata with the declarations. The importer converts older selectors and saved mappings and reports any unavailable names. [Migrate existing drafts](migration-2.0.md#move-color-selection-to-container)
+
+Run `npm run test:colorway-builder` against a static build to check scope isolation in the specimen, a separate story and downloaded CSS, as well as imports and design downloads.
 
 ### Design tool exports
 
-**Download Figma ZIP** contains native Variables import files and a README. Import Palette before Roles so Figma can link the aliases by name. Each Roles file is one theme variation. The export contains the palette and color roles. [Figma Variables mode import](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables)
+**Download Figma ZIP** contains native Variables import files and a README. Import Palette before Roles so Figma can link the aliases by name. Each Roles file represents one variation of one colorway. The export contains the palette and color roles. [Figma Variables mode import](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables)
 
-**Download Tokens Studio JSON** contains the palette set and one color role set and theme entry for each variation. Select W3C DTCG as the plugin’s token format and import the JSON as a single file. [Tokens Studio token format](https://docs.tokens.studio/manage-settings/token-format)
+**Download Tokens Studio JSON** contains the palette set and one role set and a corresponding `$themes` entry for each colorway variation. Select W3C DTCG as the plugin’s token format and import the JSON as a single file. [Tokens Studio token format](https://docs.tokens.studio/manage-settings/token-format)
 
 ## Skin settings files
 

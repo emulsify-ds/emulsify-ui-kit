@@ -42,7 +42,7 @@ let builder;
 beforeEach(() => {
   document.body.innerHTML = `
     <main>
-      <div data-theme-builder-specimen></div>
+      <div data-colorway-builder-specimen></div>
       <div data-skin-settings-local-fonts>
         <input type="file" data-font-token="--ff-body">
         <input type="file" data-font-token="--ff-heading">
@@ -101,7 +101,7 @@ test('reads font bytes locally, generates install snippets, and saves only the s
   );
   expect(addFont).toHaveBeenCalledTimes(2);
 
-  const specimen = canvas.querySelector('[data-theme-builder-specimen]');
+  const specimen = canvas.querySelector('[data-colorway-builder-specimen]');
   expect(specimen.style.getPropertyValue('--ff-body')).toContain(
     'Emulsify body Font Preview',
   );

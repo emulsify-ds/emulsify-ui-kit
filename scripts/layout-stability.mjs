@@ -40,7 +40,7 @@ const stories = Object.values(entries).filter(
   ({ id, title, type }) =>
     type === 'story' &&
     (groups.has(title.split('/')[0]) ||
-      id === 'guides-theme-builder--theme-builder' ||
+      id === 'guides-colorway-builder--colorway-builder' ||
       id === 'guides-skin-settings--skin-settings'),
 );
 if (!stories.length)

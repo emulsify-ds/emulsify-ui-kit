@@ -203,10 +203,10 @@ const iconBrowserReady = {
   variations: [null],
   ready: '.js-material-symbols-browser[data-ready]',
 };
-const themeBuilderStory = 'guides-theme-builder--theme-builder';
-const themeBuilderReady = {
+const colorwayBuilderStory = 'guides-colorway-builder--colorway-builder';
+const colorwayBuilderReady = {
   variations: [null],
-  ready: '.js-theme-builder[data-ready]',
+  ready: '.js-colorway-builder[data-ready]',
 };
 const skinSettingsStory = 'guides-skin-settings--skin-settings';
 const skinSettingsReady = {
@@ -314,23 +314,25 @@ const storyStates = {
       target: '.js-material-symbols-browser[data-material-symbols-page="2"]',
     },
   ],
-  [themeBuilderStory]: [
-    { ...themeBuilderReady, label: 'theme builder loaded' },
+  [colorwayBuilderStory]: [
+    { ...colorwayBuilderReady, label: 'colorway builder loaded' },
     {
-      ...themeBuilderReady,
-      label: 'theme builder at 320 CSS pixels',
+      ...colorwayBuilderReady,
+      label: 'colorway builder at 320 CSS pixels',
       viewport: { width: 320, height: 800 },
     },
-    ...['Basil', 'Plum'].map((preset) => ({
-      ...themeBuilderReady,
-      args: `preset:${preset}`,
-      label: `theme builder with the ${preset} preset`,
+    ...installed.map((colorway) => ({
+      ...colorwayBuilderReady,
+      colorway,
+      variations: ['light', 'dark'],
+      args: 'panel:mappings;draft:installed',
+      label: `colorway builder with ${colorway}`,
     })),
-    ...['sections', 'exports'].map((panel) => ({
-      ...themeBuilderReady,
-      args: `panel:${panel}`,
+    ...['mappings', 'exports'].map((panel) => ({
+      ...colorwayBuilderReady,
+      args: `panel:${panel};draft:custom`,
       viewport: { width: 320, height: 800 },
-      label: `theme builder with the ${panel} panel open`,
+      label: `colorway builder with the ${panel} panel open`,
     })),
   ],
   [skinSettingsStory]: [
@@ -2159,7 +2161,7 @@ try {
             ...measuredDefaults,
             ...footerTextureStories,
             iconBrowserStory,
-            themeBuilderStory,
+            colorwayBuilderStory,
             skinSettingsStory,
             motionStory,
           ].includes(id),

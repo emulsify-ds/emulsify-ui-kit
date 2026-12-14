@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 import StyleDictionary from 'style-dictionary';
-import { normalizeThemeHooks } from '../util/theme-builder-hook-values.js';
+import { normalizeOverlayHooks } from '../util/overlay-hook-values.js';
 import { writeThemeRules } from '../util/theme-file.js';
 import { readSkinTokens } from './read-skin-tokens.mjs';
 import { readTokenSource } from './read-token-source.mjs';
@@ -506,7 +506,7 @@ const reference = await addTokenReaders(
   [...tokenReference, ...hooks],
   { typography: liveTypography, paletteRoles },
 );
-const scopedHooks = normalizeThemeHooks(hookOverrides, {
+const scopedHooks = normalizeOverlayHooks(hookOverrides, {
   reference,
   colorways,
 });

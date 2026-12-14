@@ -10,10 +10,10 @@ import {
   skinSettingsChange,
 } from './skin-settings-file.js';
 import {
-  customThemeChange,
+  customColorwayChange,
   exportBuilderCss,
-  readThemePreview,
-} from './storybook-theme-file.js';
+  readColorwayPreview,
+} from './storybook-colorway-file.js';
 
 import { installedColorways } from './storybook-colorways.js';
 
@@ -222,11 +222,11 @@ export function createStorybookTheming({
   }
 
   /** Keep the editor’s explicit tab preview independent of toolbar choices. */
-  function applyThemePreview() {
+  function applyColorwayPreview() {
     const current = document.head.querySelector(
-      'style[data-emulsify-theme-preview]',
+      'style[data-emulsify-colorway-preview]',
     );
-    const preview = !useSystem && readThemePreview(window, tokens);
+    const preview = !useSystem && readColorwayPreview(window, tokens);
     if (!preview) {
       current?.remove();
       return;
@@ -236,7 +236,7 @@ export function createStorybookTheming({
     });
     if (current?.textContent === css) return;
     const style = current ?? document.createElement('style');
-    style.dataset.emulsifyThemePreview = '';
+    style.dataset.emulsifyColorwayPreview = '';
     style.textContent = css;
     if (!current)
       document.head.insertBefore(
@@ -410,7 +410,7 @@ export function createStorybookTheming({
         },
       ) => {
         if (useSystem === undefined) {
-          window.addEventListener(customThemeChange, applyThemePreview);
+          window.addEventListener(customColorwayChange, applyColorwayPreview);
           window.addEventListener(skinSettingsChange, applySettings);
           window.addEventListener(
             'emulsify:skin-settings-skin-change',
@@ -430,7 +430,7 @@ export function createStorybookTheming({
         toolbarSkin = nextToolbarSkin;
         storyId = id;
         applyPreviewSkin(loaded?.emulsifySkin);
-        applyThemePreview();
+        applyColorwayPreview();
         applySettings();
         if (lens) applyLens(lensMode);
         return Story();
