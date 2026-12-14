@@ -243,7 +243,7 @@ describe('Air glass()', () => {
         assert.ok(css.includes('saturate(var(--glass-saturation,'));
         assert.match(
           css,
-          /@supports not \(\(-webkit-touch-callout: none\) or \(-moz-orient: inline\)\)/u,
+          /@supports not \(\(font: -apple-system-body\) or \(-webkit-touch-callout: none\) or \(-moz-orient: inline\)\)/u,
         );
         const solidValue = solid === 'black' ? solid : `var(${solid})`;
         assert.ok(css.includes(`--local-glass-solid-paint: ${solidValue};`));

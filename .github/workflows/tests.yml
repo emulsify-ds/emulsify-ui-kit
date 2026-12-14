@@ -131,6 +131,52 @@ jobs:
         run: npm run test:layout -- --brand "$BRAND"
       - name: Check brand reach
         run: npm run test:brand-reach -- --brand "$BRAND"
+  rendered-contrast:
+    name: rendered contrast (${{ matrix.skin }}, ${{ matrix.brand }}, ${{ matrix.settings }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        skin: [air, classic]
+        brand: [emulsify, basil, plum, none]
+        settings: [none]
+        include:
+          - skin: air
+            brand: emulsify
+            settings: serif
+          - skin: air
+            brand: emulsify
+            settings: rounded
+    env:
+      SKIN: ${{ matrix.skin }}
+      BRAND: ${{ matrix.brand }}
+      SETTINGS: ${{ matrix.settings }}
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Storybook
+        run: npm run storybook-build
+      - name: Check rendered contrast in Examples
+        run: >
+          npm run test:rendered-contrast --
+          --skin "$SKIN" --brand "$BRAND" --settings "$SETTINGS"
+          --stories '^examples-' --report "$RUNNER_TEMP/rendered-contrast.json"
+      - name: Upload rendered contrast report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-contrast-${{ matrix.skin }}-${{ matrix.brand }}-${{ matrix.settings }}
+          path: ${{ runner.temp }}/rendered-contrast.json
+          if-no-files-found: ignore
   cascade-compatibility:
     runs-on: ubuntu-latest
     defaults:

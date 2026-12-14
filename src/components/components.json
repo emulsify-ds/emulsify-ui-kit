@@ -2446,8 +2446,8 @@
         "dataAttributes": {},
         "customProperties": {
           "--breadcrumbs-color": [
+            "color-mix(in srgb, var(--clr-border), var(--clr-body))",
             "var(--clr-body)",
-            "var(--clr-border)",
             "var(--clr-heading)"
           ],
           "--breadcrumbs-font-weight-current": "#{font-weight('primary-bold')}",

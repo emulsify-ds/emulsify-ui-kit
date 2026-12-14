@@ -23921,12 +23921,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
           <ul>
             <li>
               <code>
-                var(--clr-body)
+                color-mix(in srgb, var(--clr-border), var(--clr-body))
               </code>
             </li>
             <li>
               <code>
-                var(--clr-border)
+                var(--clr-body)
               </code>
             </li>
             <li>
@@ -30164,7 +30164,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="primary-uber-default"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('primary-uber-default');"
@@ -30188,7 +30188,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="primary-uber-bold"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('primary-uber-bold');"
@@ -30212,7 +30212,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="primary-hero-default"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('primary-hero-default');"
@@ -30236,7 +30236,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="primary-hero-bold"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('primary-hero-bold');"
@@ -30260,7 +30260,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="primary-display-default"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('primary-display-default');"
@@ -30284,7 +30284,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="primary-display-bold"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('primary-display-bold');"
@@ -30860,7 +30860,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="secondary-colossus-default"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('secondary-colossus-default');"
@@ -30884,7 +30884,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="secondary-colossus-bold"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('secondary-colossus-bold');"
@@ -30908,7 +30908,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="secondary-uber-default"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('secondary-uber-default');"
@@ -30932,7 +30932,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="secondary-uber-bold"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('secondary-uber-bold');"
@@ -30956,7 +30956,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="secondary-hero-default"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('secondary-hero-default');"
@@ -30980,7 +30980,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="secondary-hero-bold"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('secondary-hero-bold');"
@@ -31004,7 +31004,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="secondary-display-default"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('secondary-display-default');"
@@ -31028,7 +31028,7 @@ exports[`Base/Typography Typography 1`] = `
           <p
             data-type-style="secondary-display-bold"
           >
-            Emulsify UI Kit
+            Aa
           </p>
           <button
             aria-label="Copy @include typography('secondary-display-bold');"
@@ -41422,7 +41422,7 @@ exports[`Examples/Basic basic 1`] = `
                   class="image logo__image"
                   height="60"
                   loading="eager"
-                  src="assets/images/logo-text-monochrome.svg"
+                  src="assets/images/example/logo-text-black.svg"
                   width="175"
                 />
               </a>
@@ -42394,7 +42394,7 @@ exports[`Examples/Basic basic 1`] = `
                       class="image logo__image"
                       height="48"
                       loading="eager"
-                      src="assets/images/logo-text-monochrome.svg"
+                      src="assets/images/logo-text-white.svg"
                       width="140"
                     />
                   </a>
@@ -44475,7 +44475,7 @@ exports[`Examples/Home home 1`] = `
                   class="image logo__image"
                   height="60"
                   loading="eager"
-                  src="assets/images/logo-text-monochrome.svg"
+                  src="assets/images/example/logo-text-black.svg"
                   width="175"
                 />
               </a>
@@ -45709,7 +45709,7 @@ exports[`Examples/Home home 1`] = `
                       class="image logo__image"
                       height="48"
                       loading="eager"
-                      src="assets/images/logo-text-monochrome.svg"
+                      src="assets/images/logo-text-white.svg"
                       width="140"
                     />
                   </a>

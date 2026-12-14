@@ -5,7 +5,10 @@
   'data-component-theme': themeVariation ? themes.default() ~ ' ' ~ themeVariation : null,
 } %}
 <div {{ add_attributes(example__attributes) }}>
-  {{ include('@examples/examples/assets/_header.twig', {menu_items: menu_items}, with_context: false) }}
+  {{ include('@examples/examples/assets/_header.twig', {
+    menu_items: menu_items,
+    themeVariation: themeVariation,
+  }, with_context: false) }}
   {% set example__main_attributes = {
     class: bem('', [], example__base_class),
     id: 'main-content',

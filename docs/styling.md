@@ -158,7 +158,7 @@ Capture parity against the untouched build before splitting. Compare again after
 
 ## Skins
 
-Classic supplies the kit's original design, including Inter, Source Serif 4, and Container textures. Air ships separately with Mona Sans for body and headings and its own type and radius scales. Air's local Arial and Liberation Sans fallback uses matched metrics while Mona Sans loads. Each skin's `skin.json` lists the assets it owns. Each kit skin has a module for every slot. Project skins can supply only the modules they change and inherit the rest.
+Air is the default. It uses Mona Sans for body and headings, Source Serif 4 for secondary type, and its own radius scale and glass surfaces. Air's local Arial and Liberation Sans fallback uses matched metrics while Mona Sans loads. Classic supplies the original Inter design with Source Serif 4 and Container textures. Run `npm run skin:use classic` to choose it. Each skin's `skin.json` lists the assets it owns. Each kit skin has a module for every slot. Project skins can supply only the modules they change and inherit the rest.
 
 Source slots stay beside their structure partials. For example, `src/components/cta/_cta-skin.scss` forwards `emulsify-skin:components/cta/cta-skin`. Core fills it with `src/skins/<skin>/components/cta/_cta-skin.scss`. Put `emulsify-skin:` URLs only in slots. Load shared Base and other Sass from modules using relative paths. With a partial skin, Core checks the active package first and follows its `extends` chain. An empty module ends that lookup without emitting CSS.
 
@@ -216,11 +216,13 @@ Use `glass.glass-hover()` for the regular, control, clear, media, or primary hov
 
 Contextual glass blurs when its nearest paint context enables blur. Textured and gradient Containers, and wrappers with media behind the controls, enable it with `glass.glass-context()`. A skin that paints a solid surface resets the context with `glass.glass-context(false)`. Over plain surfaces, contextual glass retains its tint, rims, and shadow. Choose `$backdrop: always` for controls or panels over changing content, such as floating menus. Check fixed or absolute descendants before applying the filter to their ancestor. A positioned host's decorative pseudo-element can paint the glass while keeping the descendants in their original containing block. [Where to use glass](design-decisions.md#use-glass-where-it-shows-something)
 
+Use the Air mixins in Air's modules. Keep body text, tables, code, form fields, status messages, and logos free of glass. Container's `container__gradient` and Banner's `banner__gradient` use dark-variation roles and can be paired with a texture in both Air and Classic. In Air, clear glass uses white ink on the gradient.
+
 Contained sections keep overlays and stretched links in their original containing blocks. The texture uses `::before`, so a textured panel paints its glass on `::after`. A gradient panel without a texture uses an anchor-positioned pseudo-element on the outer Container. Browsers without CSS Anchor Positioning give that panel an opaque tint.
 
 Header paints its bar on `::before` so the existing Search panel and navigation keep their positioning. If your project makes Header sticky, include `sticky` in `header__modifiers` to enable blur as content passes behind it. The sticky Jump Menu bar also paints on `::before` so it can retain its scroll controls and add an ambient shadow when stuck. The scroller clips link paint at the edges occupied by its glass buttons. Its existing focus behavior reveals each focused link in the clear area. Main and Language paint their own floating panels. Offcanvas paints glass on the native dialog or pane, with a separate scrim behind it.
 
-Header and Footer center the supplied Logo in the branding row. The bundled monochrome wordmark in `assets/images/logo-text-monochrome.svg` uses a dark or white fill according to the surrounding color scheme.
+Header and Footer center the supplied Logo in the branding row. The bundled `assets/images/logo-text-monochrome.svg` uses a dark or white fill in browsers that pass the surrounding color scheme to SVG images. Home and Basic select fixed monochrome artwork for each variation so the logos stay visible in WebKit.
 
 Set Air's hooks on an ancestor or in Skin Settings.
 
@@ -410,6 +412,19 @@ Use **Import Settings** to open or paste a CSS settings file or DTCG token file.
 Under **Local Font Preview**, select a WOFF2, WOFF, TTF, or OTF file for body or headings. The font renders in the specimen in the current page. **Use These Font Stacks** saves the family names and fallbacks in the draft. Reloading clears the selected files.
 
 Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` stacks, and the preload markup. Serve the fonts from your theme’s `assets/fonts/` directory and use the same public URL in CSS and the preload. In Drupal, attach the CSS library after Base through `*.libraries.yml` and add preloads with an `html_head` attachment. In WordPress, enqueue the child theme CSS after Base and use the `wp_preload_resources` filter for preloads.
+
+## Check rendered contrast
+
+Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers across Components, Layout, and Examples at 1280 × 800 with reduced motion. The default matrix covers Air, Classic, each named light and dark theme, Emulsify, Basil, Plum, and the System theme. It also checks Air Examples with Serif and Rounded.
+
+The audit waits for fonts, images including CSS textures and video posters, and finite transitions. It records text colour and opacity, hides the ink, and samples the actual background pixels under each text run. When a text rectangle includes pixels below the threshold, the audit confirms where the glyphs paint before calculating the fifth percentile. This keeps borders and line spacing out of the measurement. Ordinary text requires 4.5:1 and large text requires 3:1. Disabled controls are exempt. An approved exemption needs an exact story ID, a selector, and a reason in `tests/fixtures/rendered-contrast-allow.json`. The report keeps failures and exemptions visible.
+
+```sh
+npm run storybook-build
+npm run test:rendered-contrast -- --skin air --brand basil --settings none --stories '^examples-' --report /tmp/air-basil-contrast.json
+```
+
+Use `--skin`, `--brand`, `--settings`, or a `--stories` regular expression to narrow the check. Use `--storybook-dir` to check an existing build outside `.out`. Pair the rendered audit with `npm run a11y` for semantics, interactive variants, and targeted checks for overlapping text.
 
 ## Check computed style parity
 

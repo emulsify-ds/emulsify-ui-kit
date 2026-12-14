@@ -6,6 +6,7 @@ import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { resolveActiveSkin } from '@emulsify/core/skins';
 import pa11y from 'pa11y';
 import { launch } from 'puppeteer';
 import projectConfig from '../config/emulsify-core/a11y.config.js';
@@ -38,7 +39,7 @@ const { values } = parseArgs({
     settings: { type: 'string' },
   },
 });
-const { skin } = values;
+const skin = values.skin ?? resolveActiveSkin().name;
 const globals = storybookGlobals(values);
 
 applyProjectA11yConfig(projectConfig);
@@ -2021,7 +2022,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
     );
   if (footerTextureStories.includes(id)) {
     findings = await reviewTextureContrast(page, findings, footerTexture);
-  } else if (backgroundsStory && (skin ?? 'classic') === 'classic') {
+  } else if (backgroundsStory && skin === 'classic') {
     findings = await reviewTextureContrast(page, findings, kitchenSinkTexture);
   } else if (state?.texture && skin !== 'none' && skin !== 'air') {
     findings = await reviewTextureContrast(page, findings);

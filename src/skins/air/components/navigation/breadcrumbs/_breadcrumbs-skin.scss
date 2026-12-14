@@ -14,7 +14,10 @@
   }
 
   .breadcrumbs__separator {
-    color: var(--breadcrumbs-color, var(--clr-border));
+    color: var(
+      --breadcrumbs-color,
+      color-mix(in srgb, var(--clr-border), var(--clr-body))
+    );
   }
 
   .breadcrumbs__item [aria-current='page'] {

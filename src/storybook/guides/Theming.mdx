@@ -12,7 +12,7 @@ Base supplies shared spacing, type, and color tokens. Load its compiled styleshe
 
 ## Choose a built-in theme
 
-Base uses Cast Iron light on the page root, with a white surface. Set `data-component-theme="cast-iron dark"` on a containing element for the dark variation. Use Sea Salt (`sea-salt`) for a quieter blue section and Blue Plate (`blue-plate`) for a feature with a soft blue surface in light mode or deep blue in dark mode. Pilot Light (`pilot-light`) pairs a warm cream surface with orange accents in light and a navy surface with orange text in dark. Each theme supplies light and dark variations.
+Base uses Cast Iron light on the page root, with a white surface. Set the `data-component-theme` attribute to `cast-iron dark` on a containing element for the dark variation. Use Sea Salt (`sea-salt`) for a quieter blue section and Blue Plate (`blue-plate`) for a feature with a soft blue surface in light mode or deep blue in dark mode. Pilot Light (`pilot-light`) pairs a warm cream surface with orange accents in light and a navy surface with orange text in dark. Each theme supplies light and dark variations.
 
 Section components can set a theme and variation through props. Omit both props to inherit the theme. Enable the section's background prop to paint the active background role. Set `container__texture` to add a decorative mask tinted with `--clr-texture`.
 
@@ -24,7 +24,19 @@ Base generates `--clr-scheme` from each theme's variation. Surfaces that paint t
 
 Use the **Brand** toolbar to apply Basil or Plum across the preview while you switch themes and variations. Basil uses a green and gold palette. Plum uses a purple and teal palette. Select **Emulsify** to restore the default palette, or **No theme** to see the System colours. [Preview Basil](?path=/story/examples-home--home&globals=brand:basil) · [Preview Plum](?path=/story/examples-home--home&globals=brand:plum) · [Preview the System theme](?path=/story/examples-home--home&globals=brand:none)
 
-A theme file sets palette colours and colour role remaps. Validate its contrast with `npm run tokens:check -- --theme <file>` and register it with Storybook to preview the brand. The Theme Builder's type, shape, spacing, motion, fonts, and hook controls apply to its Storybook preview. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
+A theme file sets palette colours and colour role remaps. Add `-- --theme <file>` to `npm run tokens:check` to validate its contrast, then register it with Storybook to preview the brand. Use **Theme Builder** for colour and **Skin Settings** for type, shape, spacing, motion, fonts, and hooks. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
+
+## Air and Classic
+
+Air is the default skin. Mona Sans sets its body and headings. Violet highlights and gold signals sit alongside the active brand colours, and glass separates controls and panels from the content behind them. Choose **Classic** in the **Skin** toolbar for the original Inter design, or choose **Structure only** for shared layout and behaviour. In an installed theme, run `npm run skin:use classic` or `npm run skin:use none`, then restart the development build and Storybook.
+
+Air always blurs floating surfaces such as menus, pickers, dialogs, sticky bars, and controls over media. Cards, buttons, and contained panels blur over photographs, gradients, or textures. On plain backgrounds they keep their tint, rims, and shadow. Reading surfaces, form fields, status messages, and logos stay solid or flat.
+
+Set `--glass-opacity`, `--glass-blur`, `--glass-saturation`, or `--glass-shadow` on an ancestor to adjust the glass. Set `--glass-blur: 0` and `--glass-opacity: 100%` for solid Air where style queries are supported. Set `--glass-shadow: none` to remove the rims and shadow. Reduced Transparency uses opaque surfaces, forced colours keep their boundaries, and print removes the tint, blur, and shadow.
+
+Set `container__gradient: true` or `banner__gradient: true` for the brand gradient. Both skins draw these options, which use the section's dark variation for legible text. You can pair the gradient with a texture.
+
+Air's optional lens adds edge refraction in supported Chromium browsers. Print `emulsify-lens.svg` from `src/skins/air/lens/` once in the page body. Include it from `html.html.twig` in Drupal or print it from `wp_body_open` in WordPress. Set `--glass-lens` to `url(#emulsify-lens)` for controls and `--glass-lens-large` to `url(#emulsify-lens-large)` for panels. Try **Lens → On** in Storybook. [Glass hooks and Drupal and WordPress examples](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#glass-in-air)
 
 ## Use layers and fields
 
@@ -74,7 +86,7 @@ Use a name-qualified selector to adjust roles locally in a consuming theme.
 }
 ```
 
-Define the `--studio-*` values in your theme's tokens. Set `data-component-theme="studio dark"` on the containing element and let the component inherit. Run `npm run tokens:check` to verify contrast in the generated theme variations. Review local overrides and textured surfaces in Storybook.
+Define the `--studio-*` values in your theme's tokens. Set the `data-component-theme` attribute to `studio dark` on the containing element and let the component inherit. Run `npm run tokens:check` to verify contrast in the generated theme variations. Review local overrides and textured surfaces in Storybook.
 
 ## Override one component
 

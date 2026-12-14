@@ -78,13 +78,13 @@ Use `space()` with a documented spacing value, `typography()` for a complete typ
 
 ## Use glass where it shows something
 
-Blur samples what is already behind a surface and costs GPU time as that content moves. Choose the smallest surface where the backdrop helps separate a control or panel from what it covers.
+Blur samples what is already behind a surface and costs GPU time as that content moves. In Air, use the glass mixins and choose the smallest surface where the backdrop helps separate a control or panel from what it covers. Classic keeps its original surfaces.
 
 - **Always** blur menus, dropdowns, the select picker and combobox list, dialogs, sticky bars, floating controls, and controls over media.
 - **Contextually** blur cards, panels, Banner and Hero panels, contained Containers, Accordion groups, Audio Player, the Header bar, and buttons. Enable it over a texture, gradient, or media. Keep the tint, rims, and shadow on plain surfaces.
 - **Keep solid** body text, tables, code, form fields, status messages, and logos.
 
-Review text against the background the browser paints in each theme and variation. Check that a backdrop filter does not reposition a stretched link, tooltip, dropdown, or fixed child. Put the glass on a positioned decorative surface when the containing block needs to stay the same. [Air glass API and fallbacks](styling.md#glass-in-air)
+Review text against the background the browser paints in each theme, variation, and brand. Check that a backdrop filter preserves the positions of stretched links, tooltips, dropdowns, and fixed children. Put the glass on a positioned decorative surface when the containing block needs to stay the same. Reduced Transparency uses opaque paint. Forced colours keeps a visible boundary, and print clears glass effects. Keep the optional lens off by default. [Air glass API and fallbacks](styling.md#glass-in-air) · [Rendered contrast check](styling.md#check-rendered-contrast)
 
 ## Respond to available width
 

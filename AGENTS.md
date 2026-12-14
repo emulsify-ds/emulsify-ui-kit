@@ -27,6 +27,7 @@ The kit requires Emulsify Core 5.0 or later at release. Until then, it installs 
 | `npm run components:index` | Regenerate the full and compact component indexes. |
 | `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
 | `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, failed local requests, cross-origin requests, and overflow at 320 CSS pixels. |
+| `npm run test:rendered-contrast` | Sample real text and form contrast across skins, themes, and brands in the built Storybook. [Rendered contrast](docs/styling.md#check-rendered-contrast) |
 | `npm run test:brand-reach -- --brand <name>` | Check that a registered brand's palette reaches the built Storybook stories. |
 | `npm run skin:list` | List installed skins and how the active skin was selected. |
 | `npm run skin:check` | Check package metadata, inheritance, modules, and assets. |
@@ -94,6 +95,8 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 Use `npm run test:layout -- --report <file>` to save per-story measurements and the elements that moved. The layout job attaches the same report to its workflow run.
 
 When changing Air navigation or page chrome, check opened menus and sheets with the keyboard and measure any contrast reviews against the browser-painted surface. Verify that sticky glass leaves the scroll controls, anchor positions, and destination focus visible.
+
+Air is the default skin. Apply glass only through Air's mixins. Use always-on blur for floating UI and contextual blur over texture, the gradient, or media. Use solid surfaces for reading and fields, and keep Reduced Transparency, forced colours, and print working. [Glass rules](docs/design-decisions.md#use-glass-where-it-shows-something)
 
 ## Browser support
 

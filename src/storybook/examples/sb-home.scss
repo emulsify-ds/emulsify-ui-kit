@@ -3,3 +3,25 @@
   color-scheme: var(--clr-scheme);
   background-color: var(--clr-background);
 }
+
+@media screen and (prefers-color-scheme: dark) {
+  :where(:root:has(> head[data-emulsify-theme-none]))
+    .example:not([data-component-theme])
+    #example-header
+    .logo
+    img {
+    content: url('../../../assets/images/logo-text-white.svg');
+  }
+}
+
+@media (forced-colors: active) {
+  #example-header .logo img,
+  #example-footer .logo img {
+    content: url('../../../assets/images/example/logo-text-black.svg');
+
+    // With forced colors, the browser derives this preference from Canvas.
+    @media (prefers-color-scheme: dark) {
+      content: url('../../../assets/images/logo-text-white.svg');
+    }
+  }
+}
