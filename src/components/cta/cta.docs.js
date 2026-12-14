@@ -39,7 +39,7 @@ Set \`cta__element: 'button'\` and pass the controlled region’s ID in \`cta__c
 
 ## Accessibility
 
-Give each CTA a descriptive label. A button uses \`type="button"\` by default. Pass \`cta__button_type\` as \`submit\` or \`reset\` when you intend to submit or reset a form. When \`cta__open_in_new_tab\` opens a link in a new tab, the accessible name includes “(opens in a new tab)” and the link protects the opener. Focus indicators and target sizes apply in both theme variations.
+Give each CTA a descriptive label. A button uses \`type="button"\` by default. Pass \`cta__button_type\` as \`submit\` or \`reset\` when you intend to submit or reset a form. When \`cta__open_in_new_tab\` opens a link in a new tab, the accessible name includes “(opens in a new tab)” and the link protects the opener. Focus indicators and target sizes apply in both colorway variations.
 
 Use a native anchor with an actual destination for navigation. Enter follows a link, and Enter and Space activate a button. HTML navigation and form submission work without JavaScript. If a button depends on a behavior, provide an equivalent path for the essential action. A presentational \`span\` stays outside the tab order.
 
@@ -50,7 +50,7 @@ Disclosure buttons use \`aria-controls\` and \`aria-expanded\`. With \`cta__clos
 - Use the keyboard to tab through buttons and links, activate them with the applicable keys, and check the destination or form outcome.
 - With a screen reader, confirm the control role, its visible label in the accessible name, and the new-tab announcement when enabled.
 - At 400% zoom, confirm labels wrap and the full action stays visible and operable.
-- Check label and focus contrast for each CTA variant in light and dark themes.
+- Check label and focus contrast for each CTA variant in light and dark variations.
 - Measure the interactive target at a minimum of 24 × 24 CSS pixels.
 
 ## Content guidelines
@@ -103,7 +103,7 @@ Load the behavior shim before the built \`dist/components/cta/cta.js\` script. [
 
 ## Theming
 
-CTA inherits colors from its surrounding \`data-component-theme\`. To customize a particular instance, scope \`--cta-color\`, \`--cta-background-color\`, \`--cta-color-hover\`, and \`--cta-background-color-hover\` on that instance or on its wrapper. Use \`--cta-gap\` to space an icon and its label. Use \`--cta-padding\`, \`--cta-border-color\`, and \`--cta-border-radius\` for the primary and secondary styles. Check text, border, and focus contrast after changing these properties.
+CTA inherits colors from its surrounding \`data-component-colorway\`. To customize a particular instance, scope \`--cta-color\`, \`--cta-background-color\`, \`--cta-color-hover\`, and \`--cta-background-color-hover\` on that instance or on its wrapper. Use \`--cta-gap\` to space an icon and its label. Use \`--cta-padding\`, \`--cta-border-color\`, and \`--cta-border-radius\` for the primary and secondary styles. Check text, border, and focus contrast after changing these properties.
 
 Structure keeps alignment, the minimum target size, the visible keyboard focus ring, and disclosure visibility.
 

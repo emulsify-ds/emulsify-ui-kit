@@ -61,7 +61,7 @@ The scrolling row preserves the links' keyboard order. It moves a focused link c
 - With a screen reader, check the named navigation landmark, nested lists, disclosure states, and current page.
 - With scrolling enabled, use each button, Tab and Shift+Tab through the links, and verify that the focused control stays visible at the boundary. Repeat in right-to-left and forced colors.
 - At 400% zoom, verify that every link remains reachable.
-- Check contrast for links, disclosure icons, and focus indicators in light and dark themes.
+- Check contrast for links, disclosure icons, and focus indicators in light and dark variations.
 - Disable JavaScript and check that the destinations and child lists remain visible.
 
 ## Content guidelines
@@ -162,7 +162,7 @@ $context['footer_items'] = $menu ? $mapMenu($menu->items) : [];
 
 ## Theming
 
-Base styles reset the list and hide collapsed disclosure panels and icon-only button labels. The shared \`base-menu\` and \`base-menu__*\` classes and \`js-menu\` hooks remain alongside the extender’s BEM classes. Put visual styles in the extender’s stylesheet. The opt-in scroll controls have shared styling and inherit \`--base-scroll-control-background\`, which defaults to the theme background role. Set the hook to the row's surface color when the row sits on a different background.
+Base styles reset the list and hide collapsed disclosure panels and icon-only button labels. The shared \`base-menu\` and \`base-menu__*\` classes and \`js-menu\` hooks remain alongside the extender’s BEM classes. Put visual styles in the extender’s stylesheet. The opt-in scroll controls have shared styling and inherit \`--base-scroll-control-background\`, which defaults to the colorway background role. Set the hook to the row's surface color when the row sits on a different background.
 
 Structure keeps the disclosure and scroll states, the scroll control targets and focus rings, and readable system surfaces for the controls and clipped links.
 

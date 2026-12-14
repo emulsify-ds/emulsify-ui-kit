@@ -81,6 +81,40 @@
           "default": "Collapse all"
         },
         {
+          "name": "accordion__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "accordion__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "accordion__container__modifiers",
           "type": [
             "array",
@@ -196,7 +230,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -233,38 +267,6 @@
           "title": "Introduction",
           "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
-        },
-        {
-          "name": "accordion__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ]
-        },
-        {
-          "name": "accordion__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Light or dark variation of the theme.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ]
         },
         {
           "name": "accordion__width",
@@ -419,6 +421,40 @@
           "required": false
         },
         {
+          "name": "announcement__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "announcement__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "announcement__container__modifiers",
           "type": [
             "array",
@@ -563,7 +599,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on a normal announcement.",
+          "description": "Paint the active colorway's background on a normal announcement.",
           "required": false,
           "default": true
         },
@@ -577,40 +613,6 @@
           "description": "Section spacing preset from Container.",
           "required": false,
           "default": "half"
-        },
-        {
-          "name": "announcement__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ],
-          "default": null
-        },
-        {
-          "name": "announcement__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
         },
         {
           "name": "announcement__type",
@@ -1621,6 +1623,40 @@
           "required": false
         },
         {
+          "name": "banner__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "banner__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "banner__container__modifiers",
           "type": [
             "array",
@@ -1749,7 +1785,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": true
         },
@@ -1810,38 +1846,6 @@
             null
           ],
           "default": "dot-grid"
-        },
-        {
-          "name": "banner__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Cast Iron, Sea Salt, Blue Plate, or Pilot Light. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ]
-        },
-        {
-          "name": "banner__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Light or dark color roles for the section.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ]
         },
         {
           "name": "banner__video",
@@ -2543,6 +2547,40 @@
           "required": false
         },
         {
+          "name": "callout__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "callout__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "callout__container__modifiers",
           "type": [
             "array",
@@ -2631,7 +2669,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -2679,38 +2717,6 @@
           "title": "Text",
           "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
-        },
-        {
-          "name": "callout__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ]
-        },
-        {
-          "name": "callout__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Container variation. Omit to inherit.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ]
         },
         {
           "name": "callout__width",
@@ -3444,6 +3450,40 @@
           "required": false
         },
         {
+          "name": "detail_list__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "detail_list__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "detail_list__container__modifiers",
           "type": [
             "array",
@@ -3493,7 +3533,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -3531,33 +3571,6 @@
             null
           ],
           "default": "one"
-        },
-        {
-          "name": "detail_list__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "detail_list__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Color variation for the chosen theme. Defaults to light when a theme is set.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
         },
         {
           "name": "detail_list__width",
@@ -3937,6 +3950,40 @@
           "required": false
         },
         {
+          "name": "embed__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "embed__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "embed__container__modifiers",
           "type": [
             "array",
@@ -4055,7 +4102,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -4091,38 +4138,6 @@
           "title": "Introduction",
           "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
-        },
-        {
-          "name": "embed__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ]
-        },
-        {
-          "name": "embed__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Section theme variation. Omit to inherit.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ]
         },
         {
           "name": "embed__title",
@@ -4637,40 +4652,6 @@
           "required": false
         },
         {
-          "name": "footer__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme for the footer. Omit both theme props to inherit.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ],
-          "default": null
-        },
-        {
-          "name": "footer__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Color variation for the chosen theme. A variation alone uses Cast Iron.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
-        },
-        {
           "name": "footer__width",
           "type": [
             "string",
@@ -4734,7 +4715,6 @@
           "data-component-texture": [
             "waves"
           ],
-          "data-component-theme": [],
           "data-component-width": [
             "full"
           ],
@@ -5801,6 +5781,40 @@
           "default": "Close"
         },
         {
+          "name": "gallery__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "gallery__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "gallery__columns",
           "type": [
             "integer",
@@ -5938,7 +5952,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -5987,38 +6001,6 @@
           "description": "Optional text above the images.",
           "required": false,
           "default": null
-        },
-        {
-          "name": "gallery__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ]
-        },
-        {
-          "name": "gallery__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Section theme variation. Omit to inherit.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ]
         },
         {
           "name": "gallery__width",
@@ -6346,40 +6328,6 @@
           "description": "Text following an item title in its submenu disclosure label.",
           "required": false,
           "default": "submenu"
-        },
-        {
-          "name": "header__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ],
-          "default": null
-        },
-        {
-          "name": "header__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Inherit the surrounding theme or set a light or dark appearance.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
         }
       ],
       "slots": [
@@ -6427,7 +6375,6 @@
           "header--sticky"
         ],
         "dataAttributes": {
-          "data-component-theme": [],
           "data-header-ready": [
             "true"
           ]
@@ -6711,6 +6658,40 @@
           "required": false
         },
         {
+          "name": "hero__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "hero__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "hero__container__modifiers",
           "type": [
             "array",
@@ -6845,7 +6826,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": true
         },
@@ -6870,33 +6851,6 @@
           "title": "Supporting text",
           "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
-        },
-        {
-          "name": "hero__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Container theme",
-          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "hero__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Light or dark variation for the section.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
         },
         {
           "name": "hero__video",
@@ -7428,8 +7382,8 @@
         "dataAttributes": {},
         "customProperties": {
           "--image-color-caption": [
-            "color-mix(in srgb, var(--clr-body) 80%, var(--clr-background))",
-            "var(--clr-body)"
+            "var(--clr-body)",
+            "var(--local-image-color-caption, color-mix(in srgb, var(--clr-body) 80%, var(--clr-background)))"
           ]
         },
         "customPropertyLayers": {
@@ -8144,6 +8098,40 @@
           "required": false
         },
         {
+          "name": "link_group__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "link_group__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "link_group__container__modifiers",
           "type": [
             "array",
@@ -8251,7 +8239,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -8276,40 +8264,6 @@
           "title": "Intro text",
           "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
-        },
-        {
-          "name": "link_group__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ],
-          "default": null
-        },
-        {
-          "name": "link_group__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Theme variation controlling the foreground and background roles.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
         },
         {
           "name": "link_group__width",
@@ -9058,6 +9012,40 @@
           "default": null
         },
         {
+          "name": "media_box__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "media_box__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "media_box__container__modifiers",
           "type": [
             "array",
@@ -9159,7 +9147,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -9242,33 +9230,6 @@
           "title": "Intro text",
           "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
-        },
-        {
-          "name": "media_box__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "media_box__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Color variation for the chosen theme. Defaults to light when a theme is set.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
         },
         {
           "name": "media_box__type",
@@ -9516,42 +9477,6 @@
           "default": null
         },
         {
-          "name": "offcanvas__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Optional named theme. The light and dark values select the corresponding variation of the default theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
-        },
-        {
-          "name": "offcanvas__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Color variation for the dialog and trigger.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
-        },
-        {
           "name": "offcanvas__trigger__style",
           "type": [
             "string",
@@ -9650,7 +9575,6 @@
         ],
         "modifiers": [],
         "dataAttributes": {
-          "data-component-theme": [],
           "data-offcanvas-direction": [
             "bottom",
             "left",
@@ -9797,6 +9721,40 @@
           "required": false
         },
         {
+          "name": "page_title__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "page_title__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "page_title__container__modifiers",
           "type": [
             "array",
@@ -9907,7 +9865,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -9931,33 +9889,6 @@
           "title": "Subheading",
           "description": "Short supporting text beneath the page heading.",
           "required": false,
-          "default": null
-        },
-        {
-          "name": "page_title__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "page_title__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Light or dark color roles.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
           "default": null
         },
         {
@@ -10355,6 +10286,40 @@
           "required": false
         },
         {
+          "name": "process_list__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "process_list__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "process_list__container__modifiers",
           "type": [
             "array",
@@ -10451,7 +10416,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -10527,33 +10492,6 @@
           "title": "Introduction",
           "description": "Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
-        },
-        {
-          "name": "process_list__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "process_list__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
         },
         {
           "name": "process_list__width",
@@ -10679,6 +10617,40 @@
           "required": false
         },
         {
+          "name": "pull_quote__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "pull_quote__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "pull_quote__container__modifiers",
           "type": [
             "array",
@@ -10766,7 +10738,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -10817,40 +10789,6 @@
           "title": "Subtitle",
           "description": "Optional role, source, or context shown after the name.",
           "required": false
-        },
-        {
-          "name": "pull_quote__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ],
-          "default": null
-        },
-        {
-          "name": "pull_quote__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
         },
         {
           "name": "pull_quote__width",
@@ -11002,6 +10940,40 @@
           "required": false
         },
         {
+          "name": "resource_list__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "resource_list__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "resource_list__container__modifiers",
           "type": [
             "array",
@@ -11080,7 +11052,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -11118,33 +11090,6 @@
             null
           ],
           "default": "one"
-        },
-        {
-          "name": "resource_list__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "resource_list__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Color variation for the chosen theme.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
         },
         {
           "name": "resource_list__width",
@@ -11790,6 +11735,40 @@
           "required": false
         },
         {
+          "name": "slider__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "slider__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "slider__container__modifiers",
           "type": [
             "array",
@@ -12000,7 +11979,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -12102,38 +12081,6 @@
           "description": "Optional text above the slides.",
           "required": false,
           "default": null
-        },
-        {
-          "name": "slider__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ]
-        },
-        {
-          "name": "slider__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Section theme variation. Omit to inherit.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ]
         },
         {
           "name": "slider__width",
@@ -12520,6 +12467,40 @@
           "required": false
         },
         {
+          "name": "stats_group__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "stats_group__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "stats_group__container__modifiers",
           "type": [
             "array",
@@ -12630,7 +12611,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -12644,38 +12625,6 @@
           "description": "Vertical space around the section, using the container spacing scale.",
           "required": false,
           "default": "two"
-        },
-        {
-          "name": "stats_group__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ]
-        },
-        {
-          "name": "stats_group__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Section theme variation. Omit to inherit.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ]
         },
         {
           "name": "stats_group__width",
@@ -13469,6 +13418,40 @@
           "required": false
         },
         {
+          "name": "tabs__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "tabs__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "tabs__container__modifiers",
           "type": [
             "array",
@@ -13569,7 +13552,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -13594,40 +13577,6 @@
           "title": "Introduction",
           "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false,
-          "default": null
-        },
-        {
-          "name": "tabs__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "enum": [
-            "cast-iron",
-            "sea-salt",
-            "blue-plate",
-            "pilot-light",
-            null
-          ],
-          "default": null
-        },
-        {
-          "name": "tabs__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Choose a light or dark variation for the container.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
           "default": null
         },
         {
@@ -13858,7 +13807,7 @@
         ],
         "modifiers": [],
         "dataAttributes": {
-          "data-component-theme": [],
+          "data-component-colorway": [],
           "data-tag-color": [
             "dark",
             "green",
@@ -14489,7 +14438,7 @@
     {
       "name": "text",
       "title": "Text",
-      "description": "Renders a complete formatted text field inside a themed section.",
+      "description": "Renders a complete formatted text field inside a section.",
       "group": "Components",
       "status": "stable",
       "path": "src/components/text",
@@ -14551,6 +14500,40 @@
           "title": "Parent block",
           "description": "Optional parent BEM block for the formatted text wrapper.",
           "required": false
+        },
+        {
+          "name": "text__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "text__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
         },
         {
           "name": "text__container__modifiers",
@@ -14631,7 +14614,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -14669,31 +14652,6 @@
             null
           ],
           "default": "one"
-        },
-        {
-          "name": "text__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
-          "required": false
-        },
-        {
-          "name": "text__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Optional light or dark container theme variation.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ]
         },
         {
           "name": "text__width",
@@ -14794,6 +14752,40 @@
           "title": "Parent block",
           "description": "Parent BEM block name for the component wrapper.",
           "required": false
+        },
+        {
+          "name": "text_with_media__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "text_with_media__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
         },
         {
           "name": "text_with_media__container__modifiers",
@@ -14961,7 +14953,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the section.",
+          "description": "Paint the active colorway's background on the section.",
           "required": false,
           "default": false
         },
@@ -15009,33 +15001,6 @@
           "title": "Text",
           "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": true
-        },
-        {
-          "name": "text_with_media__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "text_with_media__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Color variation for the section theme.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
         },
         {
           "name": "text_with_media__video",
@@ -15595,7 +15560,7 @@
     {
       "name": "container",
       "title": "Container",
-      "description": "Constrains section content and applies a theme and vertical spacing.",
+      "description": "Sets section width, vertical spacing and an optional colorway.",
       "group": "Layout",
       "status": "stable",
       "path": "src/layout/container",
@@ -15676,6 +15641,40 @@
           "required": false
         },
         {
+          "name": "container__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "container__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "container__element",
           "type": [
             "string",
@@ -15704,7 +15703,7 @@
             "null"
           ],
           "title": "Brand gradient",
-          "description": "Paint a brand gradient behind the section. The section renders in its theme's dark variation, so text stays readable, and a texture draws over it.",
+          "description": "Paint a brand gradient behind the section. The section renders in its colorway's dark variation, so text stays readable, and a texture draws over it.",
           "required": false,
           "default": false
         },
@@ -15897,7 +15896,7 @@
             "null"
           ],
           "title": "Show background",
-          "description": "Paint the active theme's background on the outer wrapper.",
+          "description": "Paint the active colorway's background on the outer wrapper.",
           "required": false,
           "default": false
         },
@@ -15943,7 +15942,7 @@
             "null"
           ],
           "title": "Style",
-          "description": "The contained style gives the inner wrapper a themed background and inset padding.",
+          "description": "The contained style gives the inner wrapper a background in the local colorway and inset padding.",
           "required": false,
           "enum": [
             "none",
@@ -15992,33 +15991,6 @@
             null
           ],
           "default": "none"
-        },
-        {
-          "name": "container__theme",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme",
-          "description": "Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.",
-          "required": false,
-          "default": null
-        },
-        {
-          "name": "container__theme__variation",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Theme variation",
-          "description": "Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses the default theme.",
-          "required": false,
-          "enum": [
-            "light",
-            "dark",
-            null
-          ],
-          "default": null
         },
         {
           "name": "container__width",
@@ -16092,6 +16064,7 @@
           "data-component-bg": [
             "true"
           ],
+          "data-component-colorway": [],
           "data-component-gradient": [
             "true"
           ],
@@ -16132,7 +16105,6 @@
             "dot-grid",
             "waves"
           ],
-          "data-component-theme": [],
           "data-component-width": [
             "content",
             "full",

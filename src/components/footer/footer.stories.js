@@ -43,21 +43,12 @@ export default {
   },
   render: renderTwig(
     withStorybookContainer(
-      ({
-        width,
-        theme,
-        themeVariation,
-        footer__layout,
-        showSocial,
-        showIdentifier,
-      }) => `
+      ({ width, footer__layout, showSocial, showIdentifier }) => `
         <main><h1 class="visually-hidden">Footer preview</h1></main>
         ${template({
           ...fixture,
           footer__layout,
           footer__width: width,
-          footer__theme: theme,
-          footer__theme__variation: themeVariation,
           footer__social_items: showSocial ? fixture.footer__social_items : [],
           footer__identifier_text: showIdentifier
             ? fixture.footer__identifier_text

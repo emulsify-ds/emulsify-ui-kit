@@ -26,7 +26,7 @@ const script = 'scripts/emulsify-colorway.mjs';
 const base = 'src/base';
 const palette = 'src/colorways/palette.tokens.json';
 const order = 'src/colorways/colorways.json';
-const schema = 'src/components/header/header.component.yml';
+const schema = 'src/components/banner/banner.component.yml';
 const tokenFile = (name) => `src/colorways/${name}.tokens.json`;
 const twig = `${base}/_colorways.twig`;
 const read = (root, path) => readFileSync(join(root, path), 'utf8');
@@ -76,11 +76,18 @@ function names(root, expected, defaultColorway) {
     read(root, twig),
     new RegExp(`{% macro default\\(\\) %}${defaultColorway}{% endmacro %}`),
   );
-  const header = parseYaml(read(root, schema));
-  assert.deepEqual(header.props.properties.header__theme.enum, [
-    ...expected,
-    null,
-  ]);
+  for (const [path, prop] of [
+    [schema, 'banner__colorway'],
+    ['src/layout/container/container.yml', 'container__colorway'],
+  ]) {
+    const { properties } = parseYaml(read(root, path)).props;
+    assert.deepEqual(properties[prop].enum, [...expected, null]);
+    assert.deepEqual(properties[prop + '__variation'].enum, [
+      'light',
+      'dark',
+      null,
+    ]);
+  }
 }
 
 function checkCss(root, expected) {
@@ -102,7 +109,7 @@ function checkCss(root, expected) {
       assert.doesNotMatch(css, /--pal-|@layer emulsify\.colorways \{/u);
     const scopes = [
       ...css.matchAll(
-        /\[data-component-theme~=["']?([a-z0-9-]+)["']?\]\[data-component-theme~=["']?(light|dark)["']?\]/gu,
+        /\[data-component-colorway~=["']?([a-z0-9-]+)["']?\]\[data-component-colorway~=["']?(light|dark)["']?\]/gu,
       ),
     ];
     assert.equal(scopes.length, expected.length * 2);

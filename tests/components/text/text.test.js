@@ -17,8 +17,8 @@ test('renders the complete formatted value with shared container props', () => {
   const section = renderText(wholeTemplate, {
     text__content: '<h2>Opening hours</h2><p>Saturday and Sunday.</p>',
     text__width: 'wide',
-    text__theme: 'cast-iron',
-    text__theme__variation: 'dark',
+    text__colorway: 'cast-iron',
+    text__colorway__variation: 'dark',
     text__spacing: 'two',
     text__id: 'hours',
     text__show_background: true,
@@ -31,7 +31,7 @@ test('renders the complete formatted value with shared container props', () => {
   expect(section.classList.contains('container--quiet')).toBe(true);
   expect(section.dataset).toMatchObject({
     componentWidth: 'wide',
-    componentTheme: 'cast-iron dark',
+    componentColorway: 'cast-iron dark',
     componentSpacing: 'two',
     componentBg: 'true',
   });

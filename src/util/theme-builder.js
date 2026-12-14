@@ -5,7 +5,10 @@
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import { contrastRatio } from './color.js';
 import { contrastPairs, contrastRoles } from './contrast-rules.js';
-import { themingSpecimenContext } from './storybook-theming-specimen.js';
+import {
+  selectSpecimenColorway,
+  themingSpecimenContext,
+} from './storybook-theming-specimen.js';
 import {
   initSectionThemeEditor,
   paintSectionTheme,
@@ -135,7 +138,7 @@ function updateContrast(root) {
       colors[sample.dataset.themeBuilderProbe] =
         defaultView.getComputedStyle(sample).color;
     }
-    palettes.set(probe.dataset.componentTheme, colors);
+    palettes.set(probe.dataset.themeBuilderProbeScheme, colors);
   }
 
   let failures = 0;
@@ -256,9 +259,13 @@ export function initThemeBuilder(
       stage.style.setProperty(token, value);
       changed.add(token);
     }
-    specimen.dataset.componentTheme = `${theme.value} ${variation.value}`;
+    // Draft names only become selectable after a rebuild. Preview their
+    // local role edits on the installed colorway they were copied from.
+    const source =
+      settings.sectionThemes?.[theme.selectedIndex]?.source ?? theme.value;
+    const scope = selectSpecimenColorway(specimen, source, variation.value);
     specimen.dataset.previewWidth = previewWidth.value;
-    paintSectionTheme(specimen, roleValues[theme.value], variation.value);
+    paintSectionTheme(scope, roleValues[theme.value], variation.value);
     syncSectionThemeContrast(root, resolved, tokens);
     // Commit and announce the audit only after browser style resolution.
     cancelAnimationFrame(frame);

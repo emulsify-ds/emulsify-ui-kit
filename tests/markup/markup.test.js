@@ -84,7 +84,7 @@ const casesFile = process.env.EMULSIFY_RENDER_CASES_FILE;
 const resultsFile = process.env.EMULSIFY_RENDER_RESULTS_FILE;
 const renderCases = casesFile && !resultsFile ? [] : null;
 // Keep the kit's snapshots intact. Export the same cases for a structure-only
-// starter using its generated default and variation-only theme props.
+// starter using its generated default and variation-only colorway props.
 const colorwayMacros = process.env.EMULSIFY_SYSTEM_COLORWAYS;
 const systemRenderer =
   renderCases && colorwayMacros
@@ -94,8 +94,7 @@ const systemRenderer =
 function systemProps(props, schema) {
   const result = { ...props };
   for (const [key, value] of Object.entries(props)) {
-    if (!key.endsWith('__theme') || !value || ['light', 'dark'].includes(value))
-      continue;
+    if (!key.endsWith('__colorway') || !value) continue;
     result[key] = null;
     const variation = key + '__variation';
     if (schema.properties[variation]) result[variation] ??= 'light';
@@ -211,9 +210,9 @@ for (const [schemaFile, schema] of schemas) {
         : markup;
       if (systemRenderer) {
         for (const section of output.querySelectorAll(
-          '[data-component-theme]',
+          '[data-component-colorway]',
         )) {
-          expect(section.dataset.componentTheme.trim()).toMatch(
+          expect(section.dataset.componentColorway.trim()).toMatch(
             /^(light|dark)$/u,
           );
         }
@@ -242,24 +241,61 @@ for (const [schemaFile, schema] of schemas) {
       expect(renderCase('schema args', args, true)).toMatchSnapshot();
     });
 
+    const colorwayProp = block + '__colorway';
+    if (propsMap[colorwayProp]) {
+      test('selects the requested pair on one Container', () => {
+        const selection = {
+          ...args,
+          [colorwayProp]: 'blue-plate',
+          [colorwayProp + '__variation']: 'dark',
+        };
+        const markup = renderCase(
+          'explicit colorway',
+          selection,
+          true,
+          isLayout ? { includeLayout: true } : undefined,
+        );
+        const scopes = markup.querySelectorAll('[data-component-colorway]');
+        expect(scopes).toHaveLength(1);
+        expect(scopes[0].classList.contains('js-container')).toBe(true);
+        expect(scopes[0].dataset.componentColorway).toBe('blue-plate dark');
+      });
+    }
+
     if (isLayout && name === 'container') {
+      test.each([
+        ['no selection', {}, undefined],
+        ['name alone', { container__colorway: 'sea-salt' }, 'sea-salt light'],
+        [
+          'variation alone',
+          { container__colorway__variation: 'dark' },
+          'cast-iron dark',
+        ],
+        ['retired name', { container__colorway: 'retired' }, 'cast-iron light'],
+      ])('resolves the Container with %s', (label, overrides, scope) => {
+        const markup = renderCase(label, { ...args, ...overrides }, true, {
+          includeLayout: true,
+        });
+        expect(markup.firstElementChild.dataset.componentColorway).toBe(scope);
+      });
+
       test.each([
         ['gradient', {}, 'cast-iron dark'],
         [
           'textured gradient',
           {
-            container__theme: 'sea-salt',
-            container__theme__variation: 'light',
+            container__colorway: 'sea-salt',
+            container__colorway__variation: 'light',
             container__texture: 'waves',
           },
           'sea-salt dark',
         ],
         [
           'contained gradient',
-          { container__theme: 'pilot-light', container__style: 'contained' },
+          { container__colorway: 'pilot-light', container__style: 'contained' },
           'pilot-light dark',
         ],
-      ])('renders the Container %s', (label, overrides, theme) => {
+      ])('renders the Container %s', (label, overrides, colorway) => {
         const markup = renderCase(
           label,
           { ...args, ...overrides, container__gradient: true },
@@ -269,7 +305,7 @@ for (const [schemaFile, schema] of schemas) {
         expect(markup.firstElementChild.dataset).toMatchObject({
           componentBg: 'true',
           componentGradient: 'true',
-          componentTheme: theme,
+          componentColorway: colorway,
         });
         expect(markup).toMatchSnapshot();
       });
@@ -289,8 +325,8 @@ for (const [schemaFile, schema] of schemas) {
             banner__style: style,
             banner__gradient: true,
             banner__texture: texture,
-            banner__theme: 'sea-salt',
-            banner__theme__variation: 'light',
+            banner__colorway: 'sea-salt',
+            banner__colorway__variation: 'light',
           },
           true,
         );
@@ -298,7 +334,7 @@ for (const [schemaFile, schema] of schemas) {
         expect(section.dataset).toMatchObject({
           componentBg: 'true',
           componentGradient: 'true',
-          componentTheme: 'sea-salt dark',
+          componentColorway: 'sea-salt dark',
         });
         expect(section.dataset.componentTexture).toBe(
           texture === 'none' ? undefined : texture,
@@ -429,6 +465,18 @@ test('prop defaults and examples match their schemas', () => {
   const { count, issues } = checkProps.samples();
   expect(issues).toEqual([]);
   console.info(`Validated ${count} schema prop defaults and examples.`);
+});
+
+test('rejects an uninstalled colorway on an included section', () => {
+  const issue = checkProps.include({
+    parent: 'test',
+    component: 'text',
+    context: { text__content: 'Example', text__colorway: 'retired' },
+  });
+
+  expect(issue).toContain(
+    'data/text__colorway must be equal to one of the allowed values',
+  );
 });
 
 test('reports unknown image keys on included components', () => {

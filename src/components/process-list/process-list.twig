@@ -16,9 +16,9 @@
  # - process_list__additional_classes: Extra class names for the component.
  # - process_list__attributes: Plain map of caller attributes for the outermost element.
  # - process_list__width: Maximum inline size of the inner wrapper.
- # - process_list__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.
- # - process_list__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
- # - process_list__show_background: Paint the active theme's background on the section.
+ # - process_list__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - process_list__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - process_list__show_background: Paint the active colorway's background on the section.
  # - process_list__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
  # - process_list__id: Stable page-unique suffix for the section anchor.
  # - process_list__container__modifiers: BEM modifier names for the container.
@@ -121,8 +121,8 @@
     container__element: 'section',
     container__attributes: process_list__attributes,
     container__width: process_list__width,
-    container__theme: process_list__theme,
-    container__theme__variation: process_list__theme__variation,
+    container__colorway: process_list__colorway,
+    container__colorway__variation: process_list__colorway__variation,
     container__show_background: process_list__show_background,
     container__spacing: process_list__spacing,
     container__id: process_list__id,

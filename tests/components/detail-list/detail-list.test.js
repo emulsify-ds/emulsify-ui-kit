@@ -49,8 +49,8 @@ test('forwards the section options and keeps caller attributes on the container'
   const section = renderDetailList({
     detail_list__id: 'workshop-details',
     detail_list__width: 'wide',
-    detail_list__theme: 'cast-iron',
-    detail_list__theme__variation: 'dark',
+    detail_list__colorway: 'cast-iron',
+    detail_list__colorway__variation: 'dark',
     detail_list__show_background: true,
     detail_list__spacing: 'three',
     detail_list__container__modifiers: ['quiet'],
@@ -70,7 +70,7 @@ test('forwards the section options and keeps caller attributes on the container'
   expect(section.matches('.container--quiet.contextual-region')).toBe(true);
   expect(section.dataset).toMatchObject({
     componentWidth: 'wide',
-    componentTheme: 'cast-iron dark',
+    componentColorway: 'cast-iron dark',
     componentBg: 'true',
     componentSpacing: 'three',
     example: 'workshop',

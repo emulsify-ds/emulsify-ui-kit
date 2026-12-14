@@ -33,8 +33,8 @@ test('forwards section attributes and keeps Announcement classes on the inner bl
     announcement__content: 'Hours < 12/day',
     announcement__id: 'hours',
     announcement__type: 'normal',
-    announcement__theme: 'sea-salt',
-    announcement__theme__variation: 'dark',
+    announcement__colorway: 'sea-salt',
+    announcement__colorway__variation: 'dark',
     announcement__container__modifiers: ['site-notice'],
     announcement__blockname: 'library',
     announcement__additional_classes: ['notice'],
@@ -67,7 +67,7 @@ test('forwards section attributes and keeps Announcement classes on the inner bl
     componentWidth: 'wide',
     componentSpacing: 'half',
     componentBg: 'true',
-    componentTheme: 'sea-salt dark',
+    componentColorway: 'sea-salt dark',
     example: 'hours',
   });
   expect(

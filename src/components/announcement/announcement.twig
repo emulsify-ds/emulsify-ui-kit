@@ -13,9 +13,9 @@
  # - announcement__dismiss_label: Accessible close button label, followed by the announcement heading.
  # - announcement__remember_dismissal: Store dismissal of a normal or important announcement for the session or across visits. Requires an announcement ID.
  # - announcement__width: Maximum inline size of the inner wrapper.
- # - announcement__theme: Named theme. Omit both theme props to inherit the surrounding theme.
- # - announcement__theme__variation: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses Cast Iron.
- # - announcement__show_background: Paint the active theme's background on a normal announcement.
+ # - announcement__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - announcement__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - announcement__show_background: Paint the active colorway's background on a normal announcement.
  # - announcement__spacing: Section spacing preset from Container.
  # - announcement__id: Unique stable suffix for the section and heading IDs.
  # - announcement__container__modifiers: Additional BEM modifiers applied to the section alongside the announcement modifier.
@@ -130,8 +130,8 @@
   container__element: 'section',
   container__attributes: announcement__attributes,
   container__width: announcement__width|default('wide'),
-  container__theme: announcement__theme,
-  container__theme__variation: announcement__theme__variation,
+  container__colorway: announcement__colorway,
+  container__colorway__variation: announcement__colorway__variation,
   container__show_background: announcement__show_background is defined and announcement__show_background is not same as(null) ? announcement__show_background : true,
   container__spacing: announcement__spacing|default('half'),
   container__id: announcement__id,

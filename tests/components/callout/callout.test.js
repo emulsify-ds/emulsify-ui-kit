@@ -19,8 +19,8 @@ test('forwards section props and keeps the heading and formatted copy', () => {
     callout__text: '<p>All materials are provided.</p>',
     callout__width: 'wide',
     callout__alignment: 'right',
-    callout__theme: 'cast-iron',
-    callout__theme__variation: 'dark',
+    callout__colorway: 'cast-iron',
+    callout__colorway__variation: 'dark',
     callout__spacing: 'two-bottom',
     callout__show_background: true,
     callout__id: 'workshops',
@@ -38,7 +38,7 @@ test('forwards section props and keeps the heading and formatted copy', () => {
   expect(section.dataset).toMatchObject({
     componentWidth: 'wide',
     componentAlignment: 'right',
-    componentTheme: 'cast-iron dark',
+    componentColorway: 'cast-iron dark',
     componentSpacing: 'two-bottom',
     componentBg: 'true',
   });

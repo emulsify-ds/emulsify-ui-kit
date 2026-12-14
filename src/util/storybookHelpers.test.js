@@ -3,13 +3,16 @@
  */
 
 import { argsFromSchema } from './argsFromSchema.js';
-import { withStorybookContainer } from './storybookContainer.js';
+import { createTwigTestRenderer } from '../../tests/helpers/twig.js';
+import { mockStoryModules } from '../../tests/helpers/storybook.js';
 import {
   createContainerThemeControls,
   createContainerWidthControls,
 } from './storybookContainerControls.js';
 
 const { jest } = import.meta;
+mockStoryModules(createTwigTestRenderer().templates);
+const { withStorybookContainer } = await import('./storybookContainer.js');
 
 describe('argsFromSchema', () => {
   test('uses the first example before the default and keeps falsy values', () => {
@@ -57,7 +60,7 @@ describe('Storybook containers', () => {
 
     expect(render).toHaveBeenCalledWith({ ...args, mappedTitle: 'STORY' });
     expect(container.dataset).toMatchObject({
-      componentTheme: 'cast-iron dark',
+      componentColorway: 'cast-iron dark',
       componentWidth: 'narrow',
       componentAlignment: 'left',
       componentSpacing: 'half',
@@ -80,7 +83,7 @@ describe('Storybook containers', () => {
     const { dataset } = preview.firstElementChild;
 
     expect(dataset).toMatchObject({
-      componentTheme: 'cast-iron light',
+      componentColorway: 'cast-iron light',
       componentWidth: 'wide',
       componentAlignment: 'center',
       componentSpacing: 'compact" & tight',
@@ -89,7 +92,7 @@ describe('Storybook containers', () => {
   });
 });
 
-test('groups the supported width and theme controls under Appearance', () => {
+test('groups the supported width and colorway controls under Appearance', () => {
   const width = createContainerWidthControls();
   const theme = createContainerThemeControls();
 

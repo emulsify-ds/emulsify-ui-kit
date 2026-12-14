@@ -11,9 +11,9 @@
  # - resource_list__additional_classes: Extra class names for the component.
  # - resource_list__attributes: Caller attributes for the outermost element.
  # - resource_list__width: Maximum inline size of the inner wrapper.
- # - resource_list__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
- # - resource_list__theme__variation: Color variation for the chosen theme.
- # - resource_list__show_background: Paint the active theme's background on the section.
+ # - resource_list__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - resource_list__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - resource_list__show_background: Paint the active colorway's background on the section.
  # - resource_list__spacing: Section padding multiplier. Edge variants apply that multiplier to the named edge.
  # - resource_list__id: Stable page-unique suffix for the section anchor and heading ID.
  # - resource_list__container__modifiers: BEM modifier names for the container.
@@ -104,8 +104,8 @@
     container__element: 'section',
     container__attributes: resource_list__attributes,
     container__width: resource_list__width,
-    container__theme: resource_list__theme,
-    container__theme__variation: resource_list__theme__variation,
+    container__colorway: resource_list__colorway,
+    container__colorway__variation: resource_list__colorway__variation,
     container__show_background: resource_list__show_background,
     container__spacing: resource_list__spacing,
     container__id: resource_list__id,

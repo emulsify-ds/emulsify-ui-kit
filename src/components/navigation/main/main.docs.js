@@ -56,7 +56,7 @@ Assign a distinct navigation landmark name and unique IDs. \`aria-expanded\` rep
 - Use the keyboard to test Tab, Enter, Space, and Escape with the navigation inline and compact. Check focus when a focused link moves into the compact menu.
 - With a screen reader, check landmark and control names, expanded states, and the current-page link.
 - At 400% zoom, confirm all links remain reachable through the compact menu.
-- Check link, disclosure icon, and focus contrast in both light and dark themes.
+- Check link, disclosure icon, and focus contrast in both light and dark variations.
 - Disable JavaScript and confirm links and child lists remain available.
 
 ## Content guidelines
@@ -97,7 +97,7 @@ Prepare a nested menu tree using the same plain item shape as Base Navigation. U
 
 ## Theming
 
-The menu inherits the active theme. Inline submenu panels use the current raised surface role. Use \`--main-nav-panel-background\` to override that fill. Changing \`main__base_class\` replaces the \`main-nav\` block and its element classes. The shared \`base-menu\` and \`base-menu__*\` classes still provide the common navigation styles.
+The menu inherits the active colorway. Inline submenu panels use the current raised surface role. Use \`--main-nav-panel-background\` to override that fill. Changing \`main__base_class\` replaces the \`main-nav\` block and its element classes. The shared \`base-menu\` and \`base-menu__*\` classes still provide the common navigation styles.
 
 Structure keeps the inline and compact layouts, disclosure states, and a readable system surface behind each open inline panel.
 

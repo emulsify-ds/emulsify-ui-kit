@@ -11,9 +11,9 @@
  # - page_title__media_alignment: Place the media to the left or right of the copy in the inline layout.
  # - page_title__width: Width of the page title container.
  # - page_title__alignment: Alignment of the container's inner wrapper.
- # - page_title__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
- # - page_title__theme__variation: Light or dark color roles.
- # - page_title__show_background: Paint the active theme's background on the section.
+ # - page_title__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - page_title__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - page_title__show_background: Paint the active colorway's background on the section.
  # - page_title__spacing: Container spacing preset for the page title.
  # - page_title__id: Stable anchor suffix for the surrounding container.
  # - page_title__container__modifiers: BEM modifiers applied to the container.
@@ -117,8 +117,8 @@
   container__attributes: page_title__attributes,
   container__width: page_title__width|default('wide'),
   container__alignment: page_title__alignment,
-  container__theme: page_title__theme,
-  container__theme__variation: page_title__theme__variation,
+  container__colorway: page_title__colorway,
+  container__colorway__variation: page_title__colorway__variation,
   container__show_background: page_title__show_background,
   container__spacing: page_title__spacing|default('two'),
   container__id: page_title__id,

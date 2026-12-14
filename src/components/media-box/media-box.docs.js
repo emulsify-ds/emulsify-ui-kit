@@ -63,7 +63,7 @@ The description and actions are available before any media behavior attaches. In
 - Use the keyboard to tab through any media controls and links, operate them, and confirm focus can leave the media.
 - With a screen reader, check the heading level, media names, and available alternatives.
 - At 400% zoom, verify the media, caption, and actions fit the enclosing layout.
-- Check contrast for text and focus indicators in light and dark themes, including any controls in the supplied slot.
+- Check contrast for text and focus indicators in light and dark variations, including any controls in the supplied slot.
 
 ## Content guidelines
 
@@ -109,7 +109,7 @@ Use the featured image and its metadata or put markup from a provider in the med
 
 ## Theming
 
-Set container width, spacing, background, theme, and theme variation with the shared section props. Supply a page-unique \`media_box__id\` for a stable section anchor.
+Set container width, spacing, background, colorway and variation with the shared section props. Supply a page-unique \`media_box__id\` for a stable section anchor.
 
 ${componentStyling('media-box')}
 

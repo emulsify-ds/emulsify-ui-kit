@@ -55,10 +55,17 @@ it('defines every System color role before the named colorways', () => {
       `@use 'base/config' with ($layers: ${layers}); @use 'base/base';`,
       sassOptions,
     );
-    const system = /:root\s*\{([^}]*--clr-scheme: light dark;[^}]+)\}/u.exec(
-      css,
-    );
+    const system =
+      /:root,\s*\[data-component-colorway\]\s*\{([^}]*--clr-scheme: light dark;[^}]+)\}/u.exec(
+        css,
+      );
     assert.ok(system);
+    assert.match(system[1], /color-scheme: var\(--clr-scheme\);/u);
+    assert.match(
+      css,
+      /:root,\s*\[data-component-colorway\]\s*\{\s*--clr-layer: var\(--clr-layer-1\);\s*--clr-field: var\(--clr-field-1\);/u,
+    );
+    assert.doesNotMatch(css, /:root[^{}]*\{[^}]*--clr-[\w-]+: var\(--pal-/u);
     const names = new Set(
       [...system[1].matchAll(/(--clr-[a-z0-9-]+):/gu)].map((match) => match[1]),
     );
@@ -195,14 +202,18 @@ describe('Air glass()', () => {
       importers: [createSkinImporter({ projectDir, skin: 'air' })],
     });
     const light = css.match(
-      /:where\(:root, \[data-component-theme~=light\]\) \{([^}]+)\}/u,
+      /:where\(:root, \[data-component-colorway~=light\]\) \{([^}]+)\}/u,
     );
     const dark = css.match(
-      /:where\(\[data-component-theme~=dark\]\) \{([^}]+)\}/u,
+      /:where\(\[data-component-colorway~=dark\]\) \{([^}]+)\}/u,
+    );
+    const systemDark = css.match(
+      /@media \(prefers-color-scheme: dark\)\s*\{\s*:root \{([^}]*--local-glass-opacity:[^}]+)\}/u,
     );
     for (const [match, tint, clear, brightness, hairline] of [
       [light, 66, 16, 1.7, 16],
       [dark, 88, 32, 0.5, 18],
+      [systemDark, 88, 32, 0.5, 18],
     ]) {
       assert.ok(match);
       assert.ok(match[1].includes(`--local-glass-opacity: ${tint}%;`));

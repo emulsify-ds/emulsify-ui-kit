@@ -42,7 +42,7 @@ Emulsify Core 4.6.0 applies the project preview's named annotations automaticall
 
 Repository Jest suites that use Twig or other test tools now live under `tests/components/` and `tests/layout/`. Run them from the kit repository with `npm test`.
 
-Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map width and theme controls to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](storybook-conventions.md)
+Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map width and colorway controls to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](storybook-conventions.md)
 
 Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
 
@@ -134,7 +134,24 @@ Keep `emulsify.lock.json` when upgrading a step-97 install. The CLI moves the pa
 
 Rename `themes` to `colorways` and `defaultTheme` to `defaultColorway` in the roster and the overlay's `$extensions["org.emulsify"]`. In the overlay, rename the top-level `themes` group to `colorways` and any `hooks.themes` under `org.emulsify` to `hooks.colorways`. Change references such as `{themes.sea-salt.light.body}` to `{colorways.sea-salt.light.body}`. Keep third-party keys such as Tokens Studio's `$themes`. The build reads old names with warnings and stops on conflicting inputs. It leaves project sources untouched.
 
-Replace `theme:new` and `theme:remove` with the [installed colorway scripts](../README.md#rebuild-tokens-in-an-installed-theme). The CLI accepts `--themes` and `emulsify theme` during migration. Run `npm run tokens:build` and update consumers of `tokens.json` to use `colorways`, `defaultColorway` and `colorwayRoleValues`. Point custom Twig imports at `@base/_colorways.twig`. Keep existing `__theme` props and `data-component-theme` selectors for this step.
+Replace `theme:new` and `theme:remove` with the [installed colorway scripts](../README.md#rebuild-tokens-in-an-installed-theme). The CLI accepts `--themes` and `emulsify theme` during migration. Run `npm run tokens:build` and update consumers of `tokens.json` to use `colorways`, `defaultColorway` and `colorwayRoleValues`. Point custom Twig imports at `@base/_colorways.twig`. Update section inputs and CSS selectors together.
+
+### Move color selection to Container
+
+Unwrapped content now uses System and follows the device scheme. To preserve the previous bundled page colors, choose Cast Iron light on a page-level Container and enable its background. A nested selection resets all roles, including inverse colors, focus, layer and field, and sets the native control scheme. Background paint remains a separate option.
+
+| Previous input | Replacement |
+| --- | --- |
+| `container__theme`, `container__theme__variation` | `container__colorway`, `container__colorway__variation` |
+| `banner__theme`, `banner__theme__variation` and other section pairs | Keep the block prefix, for example `banner__colorway` and `banner__colorway__variation`. |
+| `standard`, `inverse` | Omit the name and pass variation `light`, `dark` respectively. |
+| `default`, `light` or `dark` | Pass only the variation, using `light` for `default`. |
+| Combined `sea-salt dark` | Split into `container__colorway: 'sea-salt'` and `container__colorway__variation: 'dark'`. An explicit variation takes priority when converting stored values. |
+| Header, Footer or Offcanvas color props | Remove both and [wrap the component in Container](styling.md#container-colorways) if it needs a separate selection. |
+
+Use a name alone for light, a variation alone for the installed default, or neither for inheritance. Validate names against the generated enum before strict rendering. If a name disappears, Container falls back to the installed default, the first installed name or System. Gradients always use dark.
+
+Replace `data-component-theme` in CSS, exported role remaps and observers with `data-component-colorway`. Match the two tokens on the same Container, for example `[data-component-colorway~='sea-salt'][data-component-colorway~='dark']`. Remove attributes from hand-written page and component wrappers. Pass the inputs to Container instead. The Storybook args `theme` and `themeVariation` remain temporary preview adapters.
 
 The color sources build into `emulsify.colorways`, after `emulsify.tokens` and before `emulsify.base.structure`. Replace `emulsify.themes` in any layer order statement copied into project stylesheets. With no named colorway installed, the System theme supplies light and dark roles from CSS system colors.
 
@@ -183,7 +200,7 @@ The former `--size-*` scale uses the same values and can follow the same mapping
 
 ### Color roles
 
-Use `var(--clr-<role>)` inside a wrapper such as `data-component-theme="cast-iron light"` or `data-component-theme="cast-iron dark"`. Cast Iron light is the root palette and paints an unthemed page white (`#ffffff`). The table shows the new Cast Iron light values.
+Use `var(--clr-<role>)` within a selected Container. Cast Iron light paints a white background (`#ffffff`) when requested. The table shows the new Cast Iron light values.
 
 | 1.x property or use | 2.0 property | Light value |
 | --- | --- | --- |
@@ -206,7 +223,7 @@ Choose roles by purpose when replacing palette shades or variant colors. Use `co
 
 ### Named themes and DTCG sources
 
-Replace the 1.x `default` theme value in props and wrappers with `cast-iron`. Bare `light` and `dark` wrappers use the generated default theme, which is Cast Iron in the kit. Use an exact `[data-component-theme='dark']` selector for a bare wrapper, or qualify it with the theme name in a token-list selector such as `[data-component-theme~='cast-iron'][data-component-theme~='dark']`.
+See [Move color selection to Container](#move-color-selection-to-container) for converting stored 1.x and prerelease values.
 
 | Theme label | Theme value | Light background | Dark background |
 | --- | --- | --- | --- |
@@ -319,8 +336,8 @@ The container's `-top` and `-bottom` variants set the named edge and keep one un
 | --- | --- |
 | `.container--*-spacing` | `[data-component-spacing]` on the container, set with `container__spacing` |
 | `.container--with-bg` | `container__show_background: true` to paint the theme background |
-| `data-component-theme="inverse"` or `"standard"` | `container__theme: 'cast-iron'` with `container__theme__variation: 'dark'` or `'light'` |
-| `container__theme: 'default'` | `container__theme: 'cast-iron'`. Container still maps the old prop value to Cast Iron. |
+| `data-component-theme="inverse"` or `"standard"` | `container__colorway__variation: 'dark'` or `'light'` |
+| `container__theme: 'default'` | `container__colorway__variation: 'light'` to select the installed default. |
 | `container__inner_additional_classes` | `container__inner__additional_classes` |
 | `container__prefix__intro` | Use `container__prefix` above the wrapper or `container__content` inside it |
 | `container__show_link` | Supply the link label and URL or fill `container__intro__link` |
@@ -971,7 +988,7 @@ Use `text_with_media__display` to choose `side-by-side` (the default), `text-wra
 | `call-to-action` SDC, `@components/call-to-action/call-to-action.twig` | `'emulsify-ui-kit:callout'` |
 | `call_to_action__heading`, `call_to_action__overline`, `call_to_action__text` | Match the suffix under the `callout__` prefix. Set `callout__heading_level` to match the page outline. |
 | `call_to_action__button__text`, `call_to_action__button__url` | `callout__ctas[0].content` and `callout__ctas[0].url` |
-| `call_to_action__theme: 'white-bg'` or `'light-blue-bg'` | Use `callout__theme: 'cast-iron'` and `callout__theme__variation`, with `--callout-background` scoped to the panel for a custom fill. |
+| `call_to_action__theme: 'white-bg'` or `'light-blue-bg'` | Use `callout__colorway: 'cast-iron'` and `callout__colorway__variation`, with `--callout-background` scoped to the panel for a custom fill. |
 | `call_to_action__blockname`, `call_to_action__modifiers` | `callout__blockname`, `callout__modifiers` |
 
 Callout forwards the shared container props and supports two CTAs. Its styles use the `.callout` BEM block.
@@ -986,7 +1003,7 @@ Callout forwards the shared container props and supports two CTAs. Its styles us
 | `banner__video` | Use `banner__media_type: 'video'` and a `banner__video` object with `sources` as a list of `{ src, type? }` objects. Supply `title` and caption tracks in the object for meaningful audio. |
 | `banner__media` and `banner__media_caption` blocks | `banner__media_content` and `banner__media_caption_content` slots. The media slot takes priority over the selected media type. |
 | `banner__container_modifiers` | `banner__container__modifiers` |
-| Default narrow width and dark theme | Set `banner__width: 'narrow'` and `banner__theme__variation: 'dark'` to preserve those defaults. The new default is wide and inherits the theme. |
+| Default narrow width and dark theme | Set `banner__width: 'narrow'` and `banner__colorway__variation: 'dark'` to preserve those defaults. The new default is wide and inherits the theme. |
 
 Select `image`, `video`, or `none` with `banner__media_type`. Integrations that previously relied on Banner choosing a video from the presence of sources must select `video` explicitly. In Color Block, video starts paused with native controls. Set `show_placeholder: true` in `banner__video` for a play overlay that uses the poster when available.
 
@@ -1001,7 +1018,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 - Replace `announcement__title` with `announcement__heading` and `announcement__heading__level` with the integer `announcement__heading_level`.
 - Replace `announcement__button_text` and `announcement__button_url` with the `content` and `url` fields in `announcement__ctas`. Replace `additional_attributes` with `announcement__attributes`.
 - Supply plain text in `announcement__content`. Set `announcement__type` to `normal`, `important`, or `emergency`. Remove `announcement__icon` and `announcement__show_icon`. The types use `circle-info`, `triangle-exclamation`, and `circle-exclamation` respectively.
-- Announcement is now a Container section with wide content (`announcement__width: 'wide'`), half spacing (`announcement__spacing: 'half'`), and a painted background (`announcement__show_background: true`). For an existing light or dark notice, use `announcement__theme__variation` with the corresponding theme. Omit both theme props to inherit the surrounding theme.
+- Announcement is now a Container section with wide content (`announcement__width: 'wide'`), half spacing (`announcement__spacing: 'half'`), and a painted background (`announcement__show_background: true`). For an existing light or dark notice, use `announcement__colorway__variation` with the corresponding colorway. Omit both colorway props to inherit.
 - Replace `announcement__variant` and `announcement__status` with the editorial type. Use Normal for former default and tinted notices and for informational notices that do not require extra emphasis. Choose Important by editorial priority, such as a deadline or service interruption. Move an existing emergency variant to `announcement__type: 'emergency'`.
 - Translate the visible `announcement__important_label` and `announcement__emergency_label`. Remove the old info, success, warning, and error label props. Use Status for platform messages, including Drupal's messages block.
 - Pass an optional, unique `announcement__id` for the `#section-{id}` anchor and a heading-labelled section. Use `announcement__container__modifiers` to add Container modifiers alongside `announcement`.
@@ -1089,12 +1106,12 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - Replace the `tabs` prop with `tabs__items` and map each `tab__label`, `tab__content`, and `tab__icon` item key to `label`, `content`, and `icon`. Add a unique `id` to each item and a page-unique `tabs__id` to the component.
 - Replace the `tab__content` slot with `tabs__panels_content`. Custom panels need the `js-tabs__panel` class, an ID of `tabs-{tabs__id}:panel:{id}`, and `aria-labelledby="tabs-{tabs__id}:tab:{id}"` to match their controls. Update existing tab fragments to the new panel IDs.
 - The tablist and selected panel render visible. In custom markup, give only the selected panel `tabindex="0"`. Set `hidden="until-found"` on each inactive panel and omit its `tabindex`. Update overrides that assume a hidden tablist or initially visible inactive panels. Keep each panel’s heading and load Tabs’ stylesheet to show all headings and panels when scripting is disabled.
-- Replace `container__component_width` and `tab__component_theme` inputs with `tabs__width` and the shared Tabs theme props. Use the corrected `horizontal-plain` display name. Tabs wrap at narrow widths in place of the old overflow scroll controls. Use `.tabs__tab` and `.tabs__panel` for component styling.
+- Replace `container__component_width` and `tab__component_theme` inputs with `tabs__width` and the shared Tabs colorway props. Use the corrected `horizontal-plain` display name. Tabs wrap at narrow widths in place of the old overflow scroll controls. Use `.tabs__tab` and `.tabs__panel` for component styling.
 
 ### Offcanvas
 
 - Keep `offcanvas__content` and `offcanvas__suffix` as props. Rename the old `offcanvas__content` and `offcanvas__suffix` slot overrides to `offcanvas__body_content` and `offcanvas__footer_content`. Rename the `offcanvas__trigger` slot to `offcanvas__trigger_content`.
-- Use `offcanvas__heading_level` in place of `offcanvas__heading__level`. Pass a distinct ID for each dialog. Use `offcanvas__theme__variation` to select light or dark.
+- Use `offcanvas__heading_level` in place of `offcanvas__heading__level`. Pass a distinct ID for each dialog. Select light or dark on the enclosing Container.
 - Attach the Offcanvas Drupal behavior with Drupal once. The pane is non-modal and the modal type uses the browser's modal dialog. The trigger and close action use CTA styles.
 - Use `offcanvas__trigger__style` to choose a CTA style for the trigger. Existing triggers keep the `primary` default.
 - Pane triggers expose the disclosure state through `aria-expanded` and reference the pane with `aria-controls` when open. Use `.js-offcanvas__trigger` for behavior hooks. Only modal triggers carry `aria-haspopup="dialog"`.

@@ -52,7 +52,7 @@ Every style works with both layouts. Stacked puts media above the copy. Inline p
 
 Use \`teaser__preset\` to set content and layout defaults. Choose any treatment with \`teaser__style\`.
 
-In Storybook, find Event, News Post, Profile, Resource, Search Result, and On backgrounds under **Components → Teaser → Examples**. Use the theme and variation controls to see each example in its own palette. [On backgrounds](./?path=/story/components-teaser-examples--on-backgrounds)
+In Storybook, find Event, News Post, Profile, Resource, Search Result, and On backgrounds under **Components → Teaser → Examples**. Use the colorway and variation controls to see each example in its own palette. [On backgrounds](./?path=/story/components-teaser-examples--on-backgrounds)
 
 | Preset | When to use it |
 | --- | --- |
@@ -78,7 +78,7 @@ The Event date is visible text in a \`<time>\` element and is read as shown. Met
 - Tab to a Navigation card and verify the focus ring surrounds it. Click its padding or summary and confirm the heading destination opens.
 - With a screen reader, check the full event date, the download name and file details, and contact links that include the person’s name.
 - At 400% zoom, verify that the copy reflows and stays readable.
-- Check text contrast across the glow and on Postcard's inverse surface in light and dark themes.
+- Check text contrast across the glow and on Postcard's inverse surface in light and dark variations.
 - With forced colors, check the outline around each raised surface. With reduced motion, hover over a Navigation teaser and verify that it stays in place.
 
 ## Content guidelines
@@ -141,7 +141,7 @@ Format an event timestamp in PHP with \`wp_date()\` in the event's time zone. Us
 
 ## Theming
 
-Minimal inherits the containing surface. Framed paints the theme's background inside the frame. Card raises the whole teaser one layer, and Spotlight raises the copy panel. Postcard uses the theme's inverse roles while its outer focus ring uses the surrounding theme's focus color.
+Minimal inherits the containing surface. Framed paints the colorway's background inside the frame. Card raises the whole teaser one layer, and Spotlight raises the copy panel. Postcard uses the colorway's inverse roles while its outer focus ring uses the surrounding colorway's focus color.
 
 Without the skin, Teaser keeps its responsive media and copy layout, stretched links, minimum targets, and visible focus treatment.
 

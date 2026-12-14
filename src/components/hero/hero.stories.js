@@ -112,8 +112,8 @@ export default {
         ...mediaFixtures[args.hero__media_type],
         ...args,
         hero__width: width,
-        hero__theme: theme,
-        hero__theme__variation: themeVariation,
+        hero__colorway: theme,
+        hero__colorway__variation: themeVariation,
         hero__video: {
           ...video,
           ...videoFixture.hero__video,

@@ -123,20 +123,19 @@ async function loadPreview(page, baseUrl, scenario, themes, phase) {
   );
   await page.evaluate(
     (name, scheme, themeNames) => {
-      document.documentElement.dataset.componentTheme = `${name} ${scheme}`;
-      // Full-page examples can have fixed section themes. Switch their
+      // Full-page examples can select fixed colorways. Switch their
       // palette while keeping local variations, including always-dark gradients.
       for (const section of document.querySelectorAll(
-        '#storybook-root [data-component-theme]',
+        '#storybook-root .js-container[data-component-colorway]',
       )) {
-        const tokens = section.dataset.componentTheme
+        const tokens = section.dataset.componentColorway
           .split(/\s+/u)
           .filter(Boolean);
         const local = tokens.filter((token) => !themeNames.includes(token));
         if (!local.includes('light') && !local.includes('dark')) {
           local.push(scheme);
         }
-        section.dataset.componentTheme = [name, ...local].join(' ');
+        section.dataset.componentColorway = [name, ...local].join(' ');
       }
       for (const media of document.querySelectorAll(
         '#storybook-root video, #storybook-root audio',

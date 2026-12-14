@@ -28,8 +28,8 @@ test('places section attributes outside the namespaced figure', () => {
       'data-cms-region': 'quotation',
       'aria-hidden': 'true',
     },
-    pull_quote__theme: 'sea-salt',
-    pull_quote__theme__variation: 'dark',
+    pull_quote__colorway: 'sea-salt',
+    pull_quote__colorway__variation: 'dark',
     pull_quote__show_background: true,
   });
 
@@ -44,7 +44,7 @@ test('places section attributes outside the namespaced figure', () => {
     cmsRegion: 'quotation',
     componentWidth: 'content',
     componentSpacing: 'one',
-    componentTheme: 'sea-salt dark',
+    componentColorway: 'sea-salt dark',
     componentBg: 'true',
   });
   expect(section.matches('.pull-quote, .callout-quote')).toBe(false);
@@ -58,9 +58,9 @@ test('places section attributes outside the namespaced figure', () => {
   expect(figure.hasAttribute('aria-hidden')).toBe(false);
 });
 
-test('omits the background and theme attributes by default', () => {
+test('omits the background and colorway attributes by default', () => {
   const section = renderPullQuote();
-  expect(section.dataset.componentTheme).toBeUndefined();
+  expect(section.dataset.componentColorway).toBeUndefined();
   expect(section.dataset.componentBg).toBeUndefined();
 });
 

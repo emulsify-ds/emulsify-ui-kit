@@ -3,11 +3,13 @@
 @use '../../../../base' as *;
 
 @include skin {
-  :where([data-component-theme]):has(.tags__link[data-tag-color='highlight']) {
+  :where([data-component-colorway]):has(
+    .tags__link[data-tag-color='highlight']
+  ) {
     --local-tags-highlight-tint-dark: 28%;
 
     &:where(
-      [data-component-theme~='blue-plate'][data-component-theme~='dark']
+      [data-component-colorway~='blue-plate'][data-component-colorway~='dark']
     ) {
       --local-tags-highlight-tint-dark: 9%;
     }

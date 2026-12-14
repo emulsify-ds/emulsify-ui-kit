@@ -8,8 +8,8 @@
 {% import '@base/_colorways.twig' as colorways %}
 
 {% set cover__base_class = 'sb-cover' %}
-{% set available_themes = colorways.names()|split(' ') %}
-{% set guide_theme = 'pilot-light' in available_themes ? 'pilot-light' : colorways.default() %}
+{% set available_colorways = colorways.names()|split(' ') %}
+{% set guide_colorway = 'pilot-light' in available_colorways ? 'pilot-light' : colorways.default() %}
 {% set cover__wordmark_url = './assets/images/logo-text-white.svg' %}
 {% set cover__guides = [
   { label: 'Theming', url: './?path=/docs/guides-theming--docs' },
@@ -42,11 +42,7 @@
     {% set cover__tagline_attributes = { class: bem('tagline', [], cover__base_class) } %}
     <p {{ add_attributes(cover__tagline_attributes) }}>Explore Twig components, design tokens, and layout primitives.</p>
 
-    {% set cover__links_attributes = {
-      class: bem('links', [], cover__base_class),
-      'data-component-theme': guide_theme ~ ' dark',
-    } %}
-    <div {{ add_attributes(cover__links_attributes) }}>
+    {% set links %}
       {{ include('emulsify-ui-kit:cta', {
         cta__text: 'Get started',
         cta__url: './?path=/docs/guides-getting-started--docs',
@@ -65,15 +61,18 @@
         cta__modifiers: ['secondary'],
         cta__open_in_new_tab: true,
       }, with_context: false) }}
-    </div>
+    {% endset %}
+    {{ include('@layout/container/container.twig', {
+      container__width: 'full',
+      container__spacing: 'none',
+      container__colorway: guide_colorway,
+      container__colorway__variation: 'dark',
+      container__inner__additional_classes: [cover__base_class ~ '__links'],
+      container__content: links,
+    }, with_context: false) }}
   </div>
 
-  {% set cover__guides_attributes = {
-    class: bem('guides', [], cover__base_class),
-    'aria-labelledby': 'start-here',
-    'data-component-theme': guide_theme ~ ' light',
-  } %}
-  <nav {{ add_attributes(cover__guides_attributes) }}>
+  {% set guides %}
     {% set cover__guides_heading_attributes = {
       class: bem('guides-heading', [], cover__base_class),
       id: 'start-here',
@@ -101,13 +100,23 @@
         </li>
       {% endfor %}
     </ul>
-  </nav>
+  {% endset %}
+  {{ include('@layout/container/container.twig', {
+    container__element: 'nav',
+    container__attributes: { 'aria-labelledby': 'start-here' },
+    container__width: 'full',
+    container__spacing: 'none',
+    container__colorway: guide_colorway,
+    container__colorway__variation: 'light',
+    container__inner__additional_classes: [cover__base_class ~ '__guides'],
+    container__content: guides,
+  }, with_context: false) }}
 {% endset %}
 
 {{ include('@layout/container/container.twig', {
   container__element: 'main',
-  container__theme: 'sea-salt' in available_themes ? 'sea-salt' : null,
-  container__theme__variation: 'dark',
+  container__colorway: 'sea-salt' in available_colorways ? 'sea-salt' : null,
+  container__colorway__variation: 'dark',
   container__show_background: true,
   container__texture: 'waves',
   container__attributes: { 'aria-labelledby': 'welcome-title' },

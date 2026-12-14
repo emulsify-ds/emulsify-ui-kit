@@ -54,7 +54,7 @@ All destinations remain available without JavaScript. Use each link for navigati
 - Use the keyboard to tab through both displays in source order and follow each link with Enter.
 - With a screen reader, check the list structure, optional landmark name, and link labels.
 - At 400% zoom, verify long link labels wrap and targets remain reachable.
-- Check contrast for link text, button styling, and focus indicators in light and dark themes.
+- Check contrast for link text, button styling, and focus indicators in light and dark variations.
 
 ## Content guidelines
 
@@ -92,7 +92,7 @@ Map a link field or menu selection to label and URL pairs. The slot accepts comp
 
 ## Theming
 
-The container forwards width, alignment, spacing, anchor, and theme. A button group with its background enabled uses the shared contained style. Boxes use the current raised surface role. Set \`--link-group-box-background\` on the list wrapper to override that fill and check the resulting contrast.
+The container forwards width, alignment, spacing, anchor, and colorway. A button group with its background enabled uses the shared contained style. Boxes use the current raised surface role. Set \`--link-group-box-background\` on the list wrapper to override that fill and check the resulting contrast.
 
 Structure keeps the wrapping button layout, responsive box grid, and CTA targets and focus indicators.
 

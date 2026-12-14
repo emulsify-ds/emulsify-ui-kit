@@ -1360,7 +1360,25 @@ test('boolean prop checks include nested properties and mixed types', () => {
   ]);
 });
 
-test('schema theme enums and Twig macros match the token source', async () => {
+test('only Container writes a colorway scope', () => {
+  const templates = globSync('src/**/*.twig', { cwd: root });
+  const owners = templates.filter((file) =>
+    /data-component-colorway/u.test(read(join(root, file))),
+  );
+  assert.deepEqual(owners.map(posixPath), [
+    'src/layout/container/container.twig',
+  ]);
+  for (const file of globSync('src/**/*.js', { cwd: root })) {
+    if (file.endsWith('.test.js')) continue;
+    assert.doesNotMatch(
+      read(join(root, file)),
+      /(?<!\[)data-component-colorway\s*=|['"]data-component-colorway['"]\s*:|\.dataset\.componentColorway\s*=(?!=)|setAttribute\(\s*['"]data-component-colorway['"]/u,
+      file,
+    );
+  }
+});
+
+test('schema colorway enums and Twig macros match the token source', async () => {
   const { colorwayNames, defaultColorway } = await readTokenSource();
   const files = [
     ...schemas.map((file) => join(componentRoot, file)),
@@ -1369,9 +1387,18 @@ test('schema theme enums and Twig macros match the token source', async () => {
   for (const file of files) {
     const properties = parseYaml(read(file)).props?.properties ?? {};
     for (const [prop, schema] of Object.entries(properties)) {
-      if (!prop.endsWith('__theme') || !schema.enum) continue;
-      const aliases = prop === 'offcanvas__theme' ? ['light', 'dark'] : [];
-      assert.deepEqual(schema.enum, [...colorwayNames, ...aliases, null], prop);
+      assert.doesNotMatch(prop, /__theme(?:__variation)?$/u);
+      if (!prop.endsWith('__colorway')) continue;
+      assert.ok(
+        !['header', 'footer', 'offcanvas'].includes(basename(dirname(file))),
+        prop,
+      );
+      assert.deepEqual(schema.enum, [...colorwayNames, null], prop);
+      assert.deepEqual(
+        properties[prop + '__variation']?.enum,
+        ['light', 'dark', null],
+        prop,
+      );
     }
   }
 

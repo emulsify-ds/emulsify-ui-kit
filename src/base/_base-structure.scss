@@ -8,7 +8,7 @@
   @include meta.load-css('./tokens/custom-properties');
 
   :root,
-  [data-component-theme] {
+  [data-component-colorway] {
     --clr-layer: var(--clr-layer-1);
     --clr-field: var(--clr-field-1);
   }
@@ -16,17 +16,6 @@
 
 @if maps.$has-named-colorways or maps.$has-palette {
   @include layer(colorways) {
-    @if maps.$has-named-colorways {
-      // Preserve scheme inheritance on unpainted scopes.
-      :root,
-      :where([data-component-theme]) {
-        --clr-scheme: inherit;
-        --clr-inverse-scheme: inherit;
-
-        color-scheme: inherit;
-      }
-    }
-
     @include meta.load-css('./tokens/colorway-properties');
   }
 }

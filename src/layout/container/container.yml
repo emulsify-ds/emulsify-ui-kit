@@ -1,6 +1,6 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Container
-description: Constrains section content and applies a theme and vertical spacing.
+description: Sets section width, vertical spacing and an optional colorway.
 group: Layout
 status: stable
 props:
@@ -29,26 +29,27 @@ props:
       description: Horizontal placement of the inner wrapper.
       enum: [left, center, right, null]
       default: center
-    container__theme:
+    container__colorway:
       type: [string, 'null']
-      title: Theme
-      description: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Leaving both theme props unset inherits the surrounding theme.
+      title: Colorway
+      description: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+      enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
       default: null
-    container__theme__variation:
+    container__colorway__variation:
       type: [string, 'null']
-      title: Theme variation
-      description: Color variation for the chosen theme. A named theme defaults to light, and a variation alone uses the default theme.
+      title: Colorway variation
+      description: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
       enum: [light, dark, null]
       default: null
     container__show_background:
       type: [boolean, 'null']
       title: Show background
-      description: Paint the active theme's background on the outer wrapper.
+      description: Paint the active colorway's background on the outer wrapper.
       default: false
     container__gradient:
       type: [boolean, 'null']
       title: Brand gradient
-      description: Paint a brand gradient behind the section. The section renders in its theme's dark variation, so text stays readable, and a texture draws over it.
+      description: Paint a brand gradient behind the section. The section renders in its colorway's dark variation, so text stays readable, and a texture draws over it.
       default: false
     container__texture:
       type: [string, 'null']
@@ -93,7 +94,7 @@ props:
     container__style:
       type: [string, 'null']
       title: Style
-      description: The contained style gives the inner wrapper a themed background and inset padding.
+      description: The contained style gives the inner wrapper a background in the local colorway and inset padding.
       enum: [none, contained, null]
       default: none
     container__align_intro:

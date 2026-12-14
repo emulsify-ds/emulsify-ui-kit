@@ -38,8 +38,8 @@ export default {
       template({
         ...fixture,
         process_list__width: width,
-        process_list__theme: theme,
-        process_list__theme__variation: themeVariation,
+        process_list__colorway: theme,
+        process_list__colorway__variation: themeVariation,
         process_list__show_background: true,
         process_list__id: 'community-garden-application',
         process_list__style: processListStyle,

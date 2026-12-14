@@ -14,7 +14,7 @@ Text presents a complete formatted field inside a section container.
 ### When to use
 
 - Render a complete editorial field that includes paragraphs, headings, or lists.
-- Give formatted copy its own section width and theme.
+- Give formatted copy its own section width and colorway.
 - Place a quotation in the flow of an article when readers need the surrounding context.
 
 ### When not to use
@@ -35,7 +35,7 @@ The wrapper formats headings, paragraphs, lists, and quotations from either inpu
 
 ## Variants
 
-The whole-field component accepts shared container width, theme, alignment, and spacing. Formatted tables use the same cell and caption styles as Table. Editorial figures use the caption type style. Left- and right-aligned figures sit in the flow on narrow containers. Use \`@components/text/_text.twig\` to render one paragraph, division, or span inside a composed component.
+The whole-field component accepts shared container width, colorway, alignment, and spacing. Formatted tables use the same cell and caption styles as Table. Editorial figures use the caption type style. Left- and right-aligned figures sit in the flow on narrow containers. Use \`@components/text/_text.twig\` to render one paragraph, division, or span inside a composed component.
 
 ## Accessibility
 
@@ -51,7 +51,7 @@ Give a wide editorial table a local scroll wrapper with \`tabindex="0"\`, \`role
 - With a screen reader, check headings, lists, and whether link names make sense out of context.
 - At 400% zoom, verify that long words, links, and authored content wrap or scroll within their own regions.
 - Tab to a named wide-table wrapper. Scroll the columns with arrow keys, then Tab out. Check that image and caption stay within the text width at 320 CSS px.
-- Check contrast for authored text, links, and focus indicators in light and dark themes.
+- Check contrast for authored text, links, and focus indicators in light and dark variations.
 
 ## Content guidelines
 
@@ -108,7 +108,7 @@ An authored table wrapper can use the native table caption for its region name.
 
 ## Theming
 
-The wrapper uses theme roles for body text and headings. The Base stylesheet supplies plain link styles. Set \`--formatted-text-color\` to customize the wrapper's body text color.
+The wrapper uses color roles for body text and headings. The Base stylesheet supplies plain link styles. Set \`--formatted-text-color\` to customize the wrapper's body text color.
 
 Structure preserves word wrapping, editor media alignment, and scrolling for wide tables and code blocks.
 

@@ -10,19 +10,30 @@ import layersPreview from './layers-preview.twig';
 
 Base supplies shared spacing, type, and color tokens. Load its compiled stylesheet in the theme and use semantic roles such as `--clr-body`, `--clr-background`, and `--clr-focus`. A component inherits the roles at its location.
 
-## Choose a built-in theme
+## Choose a Container colorway
 
-Base uses Cast Iron light on the page root, with a white surface. Set the `data-component-theme` attribute to `cast-iron dark` on a containing element for the dark variation. Use Sea Salt (`sea-salt`) for a quieter blue section and Blue Plate (`blue-plate`) for a feature with a soft blue surface in light mode or deep blue in dark mode. Pilot Light (`pilot-light`) pairs a warm cream surface with orange accents in light and a navy surface with orange text in dark. Each theme supplies light and dark variations.
+Base supplies System colors at the page root, following the device’s light or dark preference. Only Container selects a named colorway. Sections such as Banner and Callout forward the same two inputs to their Container. Omit both to inherit the closest selection. The built-in choices are Cast Iron (the default), Sea Salt, Blue Plate and Pilot Light.
 
-Section components can set a theme and variation through props. Omit both props to inherit the theme. Enable the section's background prop to paint the active background role. Set `container__texture` to add a decorative mask tinted with `--clr-texture`.
+A name alone selects light. A variation alone uses the installed default, or System when no colorways are installed. Each selection resets all color roles and the native control scheme. Set `container__show_background` to paint the surface, independently of the selection. A gradient always uses dark.
 
-The dark variation changes the same role properties that the light variation uses. A component should use the role for its text, links, outlines, and background in both variations. Use the theme and theme variation controls in Appearance to preview a component in a different color scheme.
+For a separate Header, Footer or Offcanvas colorway, put the component inside a full-width Container without section spacing. Keep a dialog and its trigger together.
 
-Base generates `--clr-scheme` from each theme's variation. Surfaces that paint the theme background apply `color-scheme: var(--clr-scheme)` so native controls and scrollbars match. A transparent theme wrapper inherits its ancestor's scheme.
+```twig
+{{ include('@layout/container/container.twig', {
+  container__colorway: 'blue-plate',
+  container__colorway__variation: 'dark',
+  container__width: 'full',
+  container__spacing: 'none',
+  container__show_background: true,
+  container__content: include('emulsify-ui-kit:footer', footer, with_context: false),
+}, with_context: false) }}
+```
+
+Use the Colorway and Colorway Variation controls under Appearance to preview a component. Inside it, read the local roles for text, links, outlines and backgrounds.
 
 ## Preview a brand
 
-Use the **Brand** toolbar to apply Basil or Plum across the preview while you switch themes and variations. Basil uses a green and gold palette. Plum uses a purple and teal palette. Select **Emulsify** to restore the default palette, or **No theme** to see the System colours. [Preview Basil](?path=/story/examples-home--home&globals=brand:basil) · [Preview Plum](?path=/story/examples-home--home&globals=brand:plum) · [Preview the System theme](?path=/story/examples-home--home&globals=brand:none)
+Use the **Brand** toolbar to apply Basil or Plum across the preview while you switch colorways and variations. Basil uses a green and gold palette. Plum uses a purple and teal palette. Select **Emulsify** to restore the default palette, or **No theme** to see the System colours. [Preview Basil](?path=/story/examples-home--home&globals=brand:basil) · [Preview Plum](?path=/story/examples-home--home&globals=brand:plum) · [Preview the System theme](?path=/story/examples-home--home&globals=brand:none)
 
 A theme file sets palette colours and colour role remaps. Add `-- --theme <file>` to `npm run tokens:check` to validate its contrast, then register it with Storybook to preview the brand. Use **Theme Builder** for colour and **Skin Settings** for type, shape, spacing, motion, fonts, and hooks. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
 
@@ -40,7 +51,7 @@ Air's optional lens adds edge refraction in supported Chromium browsers. Print `
 
 ## Use layers and fields
 
-Use `--clr-background` for the page or section. Use `layer-surface` for a raised surface such as a card or dialog and `--clr-field` for an input's fill. At the theme boundary, `--clr-layer` and `--clr-field` start at `--clr-layer-1` and `--clr-field-1`. The mixin paints the current layer and gives its contents the second layer and field roles. Further nesting stays at step 2. A new theme starts at step 1.
+Use `--clr-background` for the page or section. Use `layer-surface` for a raised surface such as a card or dialog and `--clr-field` for an input's fill. At a selected Container boundary, `--clr-layer` and `--clr-field` start at `--clr-layer-1` and `--clr-field-1`. The mixin paints the current layer and gives its contents the second layer and field roles. Further nesting stays at step 2. A new selection starts at step 1.
 
 Use `--clr-body` and `--clr-heading` for text. Keep an edge such as a `--clr-border` border on a control or surface that needs a visible boundary.
 
@@ -51,12 +62,12 @@ Use `--clr-body` and `--clr-heading` for text. Keep an edge such as a `--clr-bor
 }
 ```
 
-Open a theme variation to compare a Teaser card, a text field, and an Offcanvas dialog on its background and inside a contained Container.
+Open a colorway variation to compare a Teaser card, a text field, and an Offcanvas dialog on its background and inside a contained Container.
 
 <Unstyled>
   <TwigStory
     template={layersPreview}
-    args={{ themes: Object.entries(tokens.colorways).map(([name, { label }]) => ({ name, label })) }}
+    args={{ colorways: Object.entries(tokens.colorways).map(([name, { label }]) => ({ name, label })) }}
   />
 </Unstyled>
 
@@ -67,7 +78,7 @@ Run `npm run colorway:new -- studio` to start a colorway with the default role m
 Use a name-qualified selector to adjust roles locally in a consuming theme.
 
 ```css
-[data-component-theme~='studio'][data-component-theme~='light'] {
+[data-component-colorway~='studio'][data-component-colorway~='light'] {
   --clr-link: var(--studio-link-light);
   --clr-link-hover: var(--studio-link-hover-light);
   --clr-layer-1: var(--studio-layer-1-light);
@@ -76,7 +87,7 @@ Use a name-qualified selector to adjust roles locally in a consuming theme.
   --clr-field-2: var(--studio-field-2-light);
 }
 
-[data-component-theme~='studio'][data-component-theme~='dark'] {
+[data-component-colorway~='studio'][data-component-colorway~='dark'] {
   --clr-link: var(--studio-link-dark);
   --clr-link-hover: var(--studio-link-hover-dark);
   --clr-layer-1: var(--studio-layer-1-dark);
@@ -86,7 +97,7 @@ Use a name-qualified selector to adjust roles locally in a consuming theme.
 }
 ```
 
-Define the `--studio-*` values in your theme's tokens. Set the `data-component-theme` attribute to `studio dark` on the containing element and let the component inherit. Run `npm run tokens:check` to verify contrast in the generated theme variations. Review local overrides and textured surfaces in Storybook.
+Define the `--studio-*` values in your theme's tokens. Pass `container__colorway: 'studio'` and `container__colorway__variation: 'dark'` to Container and let its children inherit. Run `npm run tokens:check` to verify contrast in the generated colorway variations. Review local overrides and textured surfaces in Storybook.
 
 ## Override one component
 

@@ -1,5 +1,5 @@
 {#
- # Renders a complete formatted text field inside a themed section.
+ # Renders a complete formatted text field inside a section.
  #
  # Props:
  # - text__content: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
@@ -7,9 +7,9 @@
  # - text__heading_level: Semantic rank for the optional introduction heading.
  # - text__width: Maximum width of the section.
  # - text__alignment: Alignment of the container within the available space.
- # - text__theme: Named theme such as cast-iron, sea-salt, blue-plate, or pilot-light. Omit both theme props to inherit the surrounding theme.
- # - text__theme__variation: Optional light or dark container theme variation.
- # - text__show_background: Paint the active theme's background on the section.
+ # - text__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - text__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - text__show_background: Paint the active colorway's background on the section.
  # - text__spacing: Container spacing around the formatted text.
  # - text__id: Optional stable suffix for the container's section ID.
  # - text__container__modifiers: BEM modifiers for the containing section.
@@ -41,8 +41,8 @@
   container__attributes: text__attributes,
   container__width: text__width|default('narrow'),
   container__alignment: text__alignment,
-  container__theme: text__theme,
-  container__theme__variation: text__theme__variation,
+  container__colorway: text__colorway,
+  container__colorway__variation: text__colorway__variation,
   container__show_background: text__show_background,
   container__spacing: text__spacing,
   container__id: text__id,

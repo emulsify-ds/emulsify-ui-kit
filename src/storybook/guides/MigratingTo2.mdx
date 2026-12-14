@@ -16,4 +16,5 @@ Use Node.js 24.13.0 or later and Emulsify CLI 2.6.0 or later. Review the migrati
 - Include component main templates by ID, such as `'emulsify-ui-kit:cta'` in the kit source. The installer rewrites the prefix to the project's machine name. Keep layout primitives and partials on their Twig paths.
 - Pass `attributes.toArray()` through `<block>__attributes` from the Drupal template. A section places these attributes on its outer container.
 - Resolve links to URL strings and translate label props in the integration. Look under Integration in each component's Docs tab for Drupal and WordPress examples.
+- Move color selection to Container. Replace the two `__theme` inputs with `__colorway` and `__colorway__variation` on Container or a section that forwards them. Wrap Header, Footer or Offcanvas in a Container for an independent selection. [Container colorways](?path=/docs/guides-theming--docs)
 - Update behavior selectors to stable `js-` classes. Data attributes continue to carry values and state. Verify custom integrations and accessibility in the consuming Drupal theme.

@@ -82,7 +82,7 @@ test('uses row and wide defaults and omits empty optional regions', () => {
   });
 
   expect(root.dataset.footerLayout).toBe('row');
-  expect(root.hasAttribute('data-component-theme')).toBe(false);
+  expect(root.hasAttribute('data-component-colorway')).toBe(false);
   expect(root.querySelector('[data-component-width="wide"]')).not.toBeNull();
   expect(root.querySelector('nav, section, img, p, a')).toBeNull();
 });
@@ -97,8 +97,6 @@ test('forwards branding props and preserves caller attributes on the footer', ()
       height: 40,
     },
     footer__width: 'narrow',
-    footer__theme: 'blue-plate',
-    footer__theme__variation: 'dark',
     footer__id: 'site-footer',
     footer__attributes: {
       class: 'contextual-region',
@@ -108,7 +106,7 @@ test('forwards branding props and preserves caller attributes on the footer', ()
   const logo = root.querySelector('a[href="/"] img');
 
   expect(root.id).toBe('site-footer');
-  expect(root.dataset.componentTheme).toBe('blue-plate dark');
+  expect(root.dataset.componentColorway).toBeUndefined();
   expect(root.dataset.example).toBe('value');
   expect(root.classList.contains('contextual-region')).toBe(true);
   expect(root.querySelector('[data-component-width="narrow"]')).not.toBeNull();
@@ -135,10 +133,9 @@ test('renders plain copy and refuses unsupported link schemes', () => {
     footer__identifier_links: [
       { title: 'Blocked identifier link', url: 'data:text/plain,blocked' },
     ],
-    footer__theme__variation: 'dark',
   });
 
-  expect(root.dataset.componentTheme).toBe('cast-iron dark');
+  expect(root.dataset.componentColorway).toBeUndefined();
   expect(root.querySelector('strong')).toBeNull();
   expect(root.textContent).toContain('<strong>Visit the library</strong>');
   expect(root.querySelector('[href]')).toBeNull();

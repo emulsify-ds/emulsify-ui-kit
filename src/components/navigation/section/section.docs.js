@@ -83,7 +83,7 @@ Set a stable \`section__id\` for each instance and distinguish its name from the
 - Confirm the active branch starts open and the other branches open from their buttons.
 - Close a branch, then close and reopen one of its parents. Check that the branch stays closed.
 - Resize a narrow container with the list open and closed. Check where focus lands if the focused control becomes hidden.
-- Check 320 CSS pixels, 400% zoom, both theme variations, and forced colors. Confirm the current-page marker and focus indicators remain visible.
+- Check 320 CSS pixels, 400% zoom, both colorway variations, and forced colors. Confirm the current-page marker and focus indicators remain visible.
 - Disable JavaScript and verify the links in every branch remain reachable.
 
 ## Content guidelines
@@ -125,7 +125,7 @@ Use the current section’s Timber menu subtree. Follow Base Navigation’s Timb
 
 ## Theming
 
-Section Navigation inherits the surrounding theme. Place it within a themed Container to change the palette. Indentation and guide lines of different widths form an open rail, and a soft highlight and contrasting start bar mark the current page.
+Section Navigation inherits the surrounding colorway. Place it within a Container with its own colorway to change the palette. Indentation and guide lines of different widths form an open rail, and a soft highlight and contrasting start bar mark the current page.
 
 Structure keeps the tree layout, rail widths, current-page marker, and disclosure targets.
 

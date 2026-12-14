@@ -60,7 +60,7 @@ Use concise messages that describe what happened and give any next step. Dismiss
 - Use the keyboard to tab to each dismiss button, activate it with Enter or Space, and confirm focus moves to the expected control or wrapper.
 - With a screen reader, check announced message text and dismissal names for both live-role types.
 - At 400% zoom, verify lengthy messages wrap and dismiss buttons remain reachable.
-- Check contrast for text, icons, and focus indicators for each status in light and dark themes.
+- Check contrast for text, icons, and focus indicators for each status in light and dark variations.
 - Disable JavaScript and verify the message text remains visible.
 
 ## Content guidelines
@@ -99,7 +99,7 @@ Organize outcome messages by type in PHP and pass localized labels from your the
 
 ## Theming
 
-Status inherits the surrounding light or dark theme. The accent colors the stripe and tint. The message and icon use the body color. Override \`--status-background\` on the wrapper to customize its fill.
+Status inherits the surrounding light or dark variation. The accent colors the stripe and tint. The message and icon use the body color. Override \`--status-background\` on the wrapper to customize its fill.
 
 Without the skin, messages keep their labels, icons, and wrapping layout, and dismiss controls retain keyboard access and focus recovery.
 

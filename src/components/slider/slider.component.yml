@@ -136,20 +136,22 @@ props:
       description: Maximum width of the layout container.
       enum: [narrow, content, wide, full, null]
       default: wide
-    slider__theme:
+    slider__colorway:
       type: [string, 'null']
-      title: Theme
-      description: Named theme. Omit both theme props to inherit the surrounding theme.
+      title: Colorway
+      description: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
       enum: [cast-iron, sea-salt, blue-plate, pilot-light, null]
-    slider__theme__variation:
+      default: null
+    slider__colorway__variation:
       type: [string, 'null']
-      title: Theme variation
-      description: Section theme variation. Omit to inherit.
+      title: Colorway variation
+      description: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
       enum: [light, dark, null]
+      default: null
     slider__show_background:
       type: [boolean, 'null']
       title: Show background
-      description: Paint the active theme's background on the section.
+      description: Paint the active colorway's background on the section.
       default: false
     slider__spacing:
       type: [string, 'null']

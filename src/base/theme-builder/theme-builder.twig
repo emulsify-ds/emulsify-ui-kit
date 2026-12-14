@@ -142,13 +142,12 @@
 
         {{ include('@base/theme-builder/_specimen.twig', {
           specimen_prefix: 'theme-builder',
-          specimen_scope: default_scope,
         }, {with_context: false}) }}
 
         <div data-theme-builder-probes data-theme-names="{{ theme_names }}" hidden>
           {% for theme in themes %}
             {% for variation in ['light', 'dark'] %}
-              <div data-theme-builder-probe-scheme data-component-theme="{{ theme.name }} {{ variation }}">
+              <div data-theme-builder-probe-scheme="{{ theme.name }} {{ variation }}">
                 {% for role in roles %}
                   {% set theme_builder__probe_attributes = {
                     'data-theme-builder-probe': role,

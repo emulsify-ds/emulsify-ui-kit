@@ -66,7 +66,7 @@ In the date picker, arrow keys move by day or week, Home and End move within the
 - With VoiceOver or NVDA, check the label, open state, active suggestion, selection, chip removal and move announcements. Check the contact option's name and role.
 - Compare values with and without JavaScript, reset the form, and check Escape in a modal and a pane.
 - Open Date, Time, and Date and Time with the keyboard. Choose a value, then try Cancel, Escape, a backdrop click, a constrained value, and reset. On Safari, click the picker button to open it and confirm that focus returns to the button after dismissal. Verify that the original input submits the same format in the native and enhanced views.
-- Check visible focus, dark themes, forced colors, and reflow at 400% zoom.
+- Check visible focus, dark variations, forced colors, and reflow at 400% zoom.
 
 ## Content guidelines
 

@@ -65,13 +65,13 @@ test('offers named palette options and labels to existing stories', () => {
   expect(createContainerThemeControls()).toStrictEqual({
     argTypes: {
       theme: {
-        name: 'Container theme',
+        name: 'Container colorway',
         control: { type: 'select', labels: themeLabels },
         options: themeOptions,
         table: { category: 'Appearance' },
       },
       themeVariation: {
-        name: 'Theme variation',
+        name: 'Colorway variation',
         control: { type: 'select', labels: { light: 'Light', dark: 'Dark' } },
         options: ['light', 'dark'],
         table: { category: 'Appearance' },
@@ -81,7 +81,7 @@ test('offers named palette options and labels to existing stories', () => {
   });
 });
 
-test('accepts labelled theme controls with their own args and a shared condition', () => {
+test('accepts labelled colorway controls with their own args and a shared condition', () => {
   const condition = { arg: 'showTheme', eq: true };
 
   expect(
@@ -94,14 +94,14 @@ test('accepts labelled theme controls with their own args and a shared condition
   ).toStrictEqual({
     argTypes: {
       cardTheme: {
-        name: 'Card Theme',
+        name: 'Card Colorway',
         control: { type: 'select', labels: themeLabels },
         options: themeOptions,
         if: condition,
         table: { category: 'Appearance' },
       },
       cardThemeVariation: {
-        name: 'Card Theme Variation',
+        name: 'Card Colorway Variation',
         control: { type: 'select', labels: { light: 'Light', dark: 'Dark' } },
         options: ['light', 'dark'],
         if: condition,

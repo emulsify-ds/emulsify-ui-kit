@@ -65,7 +65,7 @@ export function createContainerWidthControls({
 }
 
 /**
- * Expose the named palettes and their light and dark variations.
+ * Expose the named colorways and their light and dark variations.
  *
  * @param {object} [options] - Control configuration.
  * @param {string} [options.themeArg='theme'] - Storybook arg holding the theme.
@@ -83,13 +83,15 @@ export function createContainerThemeControls({
   return {
     argTypes: {
       [themeArg]: appearanceSelect(
-        componentName ? `${componentName} Theme` : 'Container theme',
+        componentName ? `${componentName} Colorway` : 'Container colorway',
         Object.keys(themeLabels),
         themeLabels,
         condition,
       ),
       [themeVariationArg]: appearanceSelect(
-        componentName ? `${componentName} Theme Variation` : 'Theme variation',
+        componentName
+          ? `${componentName} Colorway Variation`
+          : 'Colorway variation',
         ['light', 'dark'],
         { light: 'Light', dark: 'Dark' },
         condition,

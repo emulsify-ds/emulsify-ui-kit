@@ -36,7 +36,7 @@ Composed suffix content keeps its own formatting.
 
 ## Variants
 
-Rows stack in a narrow container and align labels and values in columns at the medium container breakpoint. Set the width, spacing, and theme through the shared container props.
+Rows stack in a narrow container and align labels and values in columns at the medium container breakpoint. Set the width, spacing, and colorway through the shared container props.
 
 ## Accessibility
 
@@ -49,7 +49,7 @@ Linked values are native anchors and follow the description order. Plain labels 
 - Tab through linked values and follow them with Enter. Verify static terms and values stay outside the tab order.
 - With a screen reader, check that each term is associated with all its values and decorative icons are skipped.
 - At 400% zoom, verify that long terms and entries wrap in reading order.
-- Check contrast for text, links, and keyboard focus against the enclosing background in light and dark themes.
+- Check contrast for text, links, and keyboard focus against the enclosing background in light and dark variations.
 
 ## Content guidelines
 
@@ -86,7 +86,7 @@ Map the event fields to list terms and values. Use the suffix slot for a rendere
 
 ## Theming
 
-Rows inherit the enclosing theme when the theme props are empty. Set \`--detail-list-rule\` on the containing element to override the rule color.
+Rows inherit the enclosing colorway when the colorway props are empty. Set \`--detail-list-rule\` on the containing element to override the rule color.
 
 Structure keeps the responsive label and value layout, the compact spacing, and the linked value targets.
 

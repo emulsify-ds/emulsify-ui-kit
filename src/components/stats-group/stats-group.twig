@@ -10,9 +10,9 @@
  # - stats_group__animate: Apply a short entrance motion when reduced motion is off.
  # - stats_group__width: Maximum width of the layout container.
  # - stats_group__alignment: Placement of the layout container.
- # - stats_group__theme: Named theme. Omit both theme props to inherit the surrounding theme.
- # - stats_group__theme__variation: Section theme variation. Omit to inherit.
- # - stats_group__show_background: Paint the active theme's background on the section.
+ # - stats_group__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - stats_group__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - stats_group__show_background: Paint the active colorway's background on the section.
  # - stats_group__spacing: Vertical space around the section, using the container spacing scale.
  # - stats_group__id: Stable suffix for the section anchor.
  # - stats_group__container__modifiers: BEM modifiers for the layout container.
@@ -89,8 +89,8 @@
   container__text: stats_group__content,
   container__width: stats_group__width|default('narrow'),
   container__alignment: stats_group__alignment|default('left'),
-  container__theme: stats_group__theme,
-  container__theme__variation: stats_group__theme__variation,
+  container__colorway: stats_group__colorway,
+  container__colorway__variation: stats_group__colorway__variation,
   container__show_background: stats_group__show_background,
   container__spacing: stats_group__spacing|default('two'),
   container__id: stats_group__id,

@@ -5,6 +5,21 @@
 @use '../../../base/typography/typography' as *;
 @use '../../../base/utility/layers' as *;
 
+@mixin -dark-glass {
+  --local-glass-opacity: 88%;
+  --local-glass-clear-opacity: 32%;
+  --local-glass-inverse-opacity: 90%;
+  --local-glass-photo-opacity: 80%;
+  --local-glass-photo-brightness: 0.5;
+  --local-glass-top-rim-opacity: 28%;
+  --local-glass-rim-opacity: 14%;
+  --local-glass-glow-opacity: 5%;
+  --local-glass-hairline-opacity: 18%;
+  --local-glass-ambient-shadow:
+    0 1px 2px color-mix(in srgb, black 30%, transparent),
+    0 10px 24px -12px color-mix(in srgb, black 60%, transparent);
+}
+
 @include skin(base) {
   @include meta.load-css('./fonts');
   @include meta.load-css('../../../base/motion/motion-keyframes');
@@ -19,7 +34,7 @@
     color-scheme: var(--clr-scheme);
   }
 
-  :where(:root, [data-component-theme~='light']) {
+  :where(:root, [data-component-colorway~='light']) {
     --local-glass-opacity: 66%;
     --local-glass-clear-opacity: 16%;
     --local-glass-inverse-opacity: 86%;
@@ -34,19 +49,8 @@
       0 10px 24px -12px color-mix(in srgb, black 34%, transparent);
   }
 
-  :where([data-component-theme~='dark']) {
-    --local-glass-opacity: 88%;
-    --local-glass-clear-opacity: 32%;
-    --local-glass-inverse-opacity: 90%;
-    --local-glass-photo-opacity: 80%;
-    --local-glass-photo-brightness: 0.5;
-    --local-glass-top-rim-opacity: 28%;
-    --local-glass-rim-opacity: 14%;
-    --local-glass-glow-opacity: 5%;
-    --local-glass-hairline-opacity: 18%;
-    --local-glass-ambient-shadow:
-      0 1px 2px color-mix(in srgb, black 30%, transparent),
-      0 10px 24px -12px color-mix(in srgb, black 60%, transparent);
+  :where([data-component-colorway~='dark']) {
+    @include -dark-glass;
   }
 
   body {
@@ -60,5 +64,11 @@
     @include plain-link;
 
     text-underline-offset: 0.2em;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      @include -dark-glass;
+    }
   }
 }

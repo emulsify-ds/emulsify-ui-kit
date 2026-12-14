@@ -1,13 +1,16 @@
-{% import '@base/_colorways.twig' as colorways %}
 {% set token_story__base_class = token_story__base_class|default('sb-token-story') %}
-{% set token_story__attributes = {
-  class: bem(token_story__base_class),
-  'data-component-theme': colorways.default() ~ ' ' ~ theme|default('light'),
-} %}
-<section {{ add_attributes(token_story__attributes) }}>
+{% set content %}
   <h1>{{ heading }}</h1>
   {% if description is defined %}
     <p>{{ description }}</p>
   {% endif %}
   {% include './_token-groups.twig' with { sections: sections } only %}
-</section>
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__width: 'full',
+  container__spacing: 'none',
+  container__colorway__variation: theme|default('light'),
+  container__inner__additional_classes: [token_story__base_class],
+  container__content: content,
+}, with_context: false) }}

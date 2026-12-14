@@ -47,7 +47,7 @@ The selected HTML level conveys the heading hierarchy with or without JavaScript
 - Use the keyboard to tab to any linked heading and activate it with Enter. Verify plain headings stay outside the tab order.
 - With a screen reader, use heading navigation to verify the level and the linked title’s name.
 - At 400% zoom, check long titles wrap and remain readable.
-- Check contrast for heading text and any link focus indicators in light and dark themes.
+- Check contrast for heading text and any link focus indicators in light and dark variations.
 
 ## Content guidelines
 
@@ -84,7 +84,7 @@ Use the content title and the heading level appropriate for the template. To lin
 
 ## Theming
 
-Heading and link colors follow the local theme. Set \`--heading-color\` on a heading or its wrapper to customize its text color.
+Heading and link colors follow the local colorway. Set \`--heading-color\` on a heading or its wrapper to customize its text color.
 
 Structure keeps the heading and optional link readable when long words wrap.
 

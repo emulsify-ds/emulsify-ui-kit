@@ -1,8 +1,3 @@
-{% import '@base/_colorways.twig' as colorways %}
-{% set motion__attributes = {
-  class: bem('sb-motion', [], null, ['sb-token-story', 'js-motion-demo']),
-  'data-component-theme': colorways.default() ~ ' light',
-} %}
 {% set motion__feedback = [
   {
     heading: 'Transition',
@@ -29,7 +24,7 @@
 {% set motion__card_attributes = { class: bem('card', [], 'sb-motion') } %}
 {% set motion__stage_attributes = { class: bem('stage', [], 'sb-motion') } %}
 {% set motion__box_attributes = { class: bem('box', [], 'sb-motion'), 'aria-hidden': 'true' } %}
-<section {{ add_attributes(motion__attributes) }}>
+{% set content %}
   <h1>Motion</h1>
   <p>The mixins use the motion tokens by default. With reduced motion enabled, colors and fades still change, and elements stay in place at their final size.</p>
 
@@ -99,4 +94,12 @@
       </div>
     {% endfor %}
   </div>
-</section>
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__width: 'full',
+  container__spacing: 'none',
+  container__colorway__variation: 'light',
+  container__inner__additional_classes: ['sb-token-story', 'sb-motion', 'js-motion-demo'],
+  container__content: content,
+}, with_context: false) }}

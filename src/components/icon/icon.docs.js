@@ -9,7 +9,7 @@ export default {
     component: `
 ## Overview
 
-Icon renders an SVG glyph from the UI Kit's icon assets. The Icon story lists every SVG in \`assets/icons/\` with a preview in the selected theme's link color and a button that copies its Twig include.
+Icon renders an SVG glyph from the UI Kit's icon assets. The Icon story lists every SVG in \`assets/icons/\` with a preview in the selected colorway's link color and a button that copies its Twig include.
 
 ### When to use
 
@@ -40,7 +40,7 @@ SVG accessibility names are rendered in HTML and require no behavior attachment.
 - Use the keyboard to tab through controls that contain icons and verify focus reaches the control only.
 - With a screen reader, confirm decorative icons are skipped and meaningful icons have a concise name.
 - At 400% zoom, check that the icon and adjacent text fit without clipping.
-- Check meaningful icon contrast and any enclosing control focus indicator in light and dark themes.
+- Check meaningful icon contrast and any enclosing control focus indicator in light and dark variations.
 
 ## Content guidelines
 

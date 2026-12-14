@@ -79,8 +79,8 @@ test('forwards all shared section props and leaves motion off by default', () =>
     stats_group__id: 'activity',
     stats_group__width: 'wide',
     stats_group__alignment: 'right',
-    stats_group__theme: 'cast-iron',
-    stats_group__theme__variation: 'dark',
+    stats_group__colorway: 'cast-iron',
+    stats_group__colorway__variation: 'dark',
     stats_group__show_background: true,
     stats_group__spacing: 'four',
     stats_group__container__modifiers: ['quiet'],
@@ -91,7 +91,7 @@ test('forwards all shared section props and leaves motion off by default', () =>
   expect(section.dataset).toMatchObject({
     componentWidth: 'wide',
     componentAlignment: 'right',
-    componentTheme: 'cast-iron dark',
+    componentColorway: 'cast-iron dark',
     componentBg: 'true',
     componentSpacing: 'four',
   });

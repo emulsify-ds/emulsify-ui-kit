@@ -137,7 +137,7 @@
           color-scheme: var(--clr-scheme);
           background-color: var(--clr-layer);
 
-          > :where(:not([data-component-theme])) {
+          > :where(:not([data-component-colorway])) {
             --clr-layer: var(--clr-layer-2);
             --clr-field: var(--clr-field-2);
           }
@@ -161,7 +161,7 @@
           color-scheme: var(--clr-scheme);
           background-color: var(--surface-fill, var(--clr-layer));
 
-          > :where(:not([data-component-theme])) {
+          > :where(:not([data-component-colorway])) {
             --clr-layer: var(--clr-layer-2);
             --clr-field: var(--clr-field-2);
           }

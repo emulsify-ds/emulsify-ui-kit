@@ -10,9 +10,9 @@
  # - link_group__nav_label: A distinct label that turns the list wrapper into a navigation landmark.
  # - link_group__width: Maximum width of the layout container.
  # - link_group__alignment: Horizontal placement of the inner container.
- # - link_group__theme: Named theme. Omit both theme props to inherit the surrounding theme.
- # - link_group__theme__variation: Theme variation controlling the foreground and background roles.
- # - link_group__show_background: Paint the active theme's background on the section.
+ # - link_group__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - link_group__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - link_group__show_background: Paint the active colorway's background on the section.
  # - link_group__spacing: Vertical spacing from the shared container scale.
  # - link_group__id: Stable unique suffix for the section ID.
  # - link_group__container__modifiers: BEM modifier names for the shared container.
@@ -98,8 +98,8 @@
     container__text: link_group__text,
     container__width: link_group__width,
     container__alignment: link_group__alignment|default('left'),
-    container__theme: link_group__theme,
-    container__theme__variation: link_group__theme__variation,
+    container__colorway: link_group__colorway,
+    container__colorway__variation: link_group__colorway__variation,
     container__show_background: link_group__show_background,
     container__style: link_group__show_background is same as(true) and display == 'button' ? 'contained' : 'none',
     container__spacing: link_group__spacing,

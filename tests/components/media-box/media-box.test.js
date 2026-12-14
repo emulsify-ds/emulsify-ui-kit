@@ -17,8 +17,8 @@ test('forwards section, image, and credit props', () => {
     media_box__heading: 'Behind the lens',
     media_box__heading_level: 3,
     media_box__id: 'behind-the-lens',
-    media_box__theme: 'cast-iron',
-    media_box__theme__variation: 'dark',
+    media_box__colorway: 'cast-iron',
+    media_box__colorway__variation: 'dark',
     media_box__spacing: 'two-bottom',
     media_box__width: 'wide',
     media_box__show_background: true,
@@ -37,7 +37,7 @@ test('forwards section, image, and credit props', () => {
 
   expect(container.id).toBe('section-behind-the-lens');
   expect(container.dataset).toMatchObject({
-    componentTheme: 'cast-iron dark',
+    componentColorway: 'cast-iron dark',
     componentSpacing: 'two-bottom',
     componentWidth: 'wide',
     componentBg: 'true',

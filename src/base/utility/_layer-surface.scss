@@ -3,7 +3,7 @@
   color-scheme: var(--clr-scheme);
   background-color: $background-color;
 
-  > :where(:not([data-component-theme])) {
+  > :where(:not([data-component-colorway])) {
     --clr-layer: var(--clr-layer-2);
     --clr-field: var(--clr-field-2);
   }

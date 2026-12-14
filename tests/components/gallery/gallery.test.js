@@ -48,8 +48,8 @@ test('renders the grid as a named list of larger-view triggers', () => {
     gallery__open_label: 'Enlarge photo',
     gallery__close_label: 'Dismiss photo',
     gallery__attributes: { class: ['equipment-gallery'] },
-    gallery__theme: 'pilot-light',
-    gallery__theme__variation: 'dark',
+    gallery__colorway: 'pilot-light',
+    gallery__colorway__variation: 'dark',
     gallery__show_background: true,
     gallery__columns: 5,
   });
@@ -62,9 +62,9 @@ test('renders the grid as a named list of larger-view triggers', () => {
   expect(
     page.querySelector('#section-equipment.equipment-gallery').tagName,
   ).toBe('SECTION');
-  expect(page.querySelector('#section-equipment').dataset.componentTheme).toBe(
-    'pilot-light dark',
-  );
+  expect(
+    page.querySelector('#section-equipment').dataset.componentColorway,
+  ).toBe('pilot-light dark');
   expect(page.querySelector('#section-equipment').dataset.componentBg).toBe(
     'true',
   );

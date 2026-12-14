@@ -84,6 +84,11 @@ test('exports role edits in CSS and reserves theme roster changes for the overla
     sectionThemes,
   };
   const css = exportBuilderCss(edited, tokens, '2.0.0');
+  for (const mode of ['light', 'dark']) {
+    expect(css).toContain(
+      `[data-component-colorway~="${tokens.defaultColorway}"][data-component-colorway~="${mode}"]`,
+    );
+  }
   expect(css).toContain('--clr-focus: var(--pal-brand-950);');
   expect(css).toContain('--clr-inverse-focus: var(--pal-brand-950);');
   expect(css).toContain('--pal-support-700: #773049;');
@@ -117,7 +122,7 @@ test('exports role edits in CSS and reserves theme roster changes for the overla
   );
   expect(
     exportBuilderCss(edited, tokens, '2.0.0', { preview: true }),
-  ).not.toContain('[data-component-theme~="woodland"]');
+  ).not.toContain('[data-component-colorway~="woodland"]');
 });
 
 test('rejects unsafe settings and edited declarations before import', () => {

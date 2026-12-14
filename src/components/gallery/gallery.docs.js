@@ -46,7 +46,7 @@ Gallery uses Offcanvas for the larger views. With scripting enabled, cropped thu
 ### Testing checklist
 
 - Open a thumbnail with Enter or Space. Close the modal with Escape and confirm focus returns to the thumbnail.
-- Check names, focus indicators, and controls in both theme variations.
+- Check names, focus indicators, and controls in both colorway variations.
 - At 400% zoom, verify the larger image, caption, and credit remain reachable.
 - Disable JavaScript and check the inline images and captions.
 
@@ -85,7 +85,7 @@ Prepare the same item maps in PHP from the media attachments and pass them to Ti
 
 ## Theming
 
-Use the section width, spacing, background, theme, and variation props to place the gallery.
+Use the section width, spacing, background, colorway, and variation props to place the gallery.
 
 Without the skin, structure keeps the thumbnail crop, grid, and larger views, including the expansion icon on focus, hover, and touch.
 

@@ -117,6 +117,18 @@ test('new components meet the contract after replacing scaffold placeholders', a
       ]);
       const componentDirectory = join(cwd, 'src/components', componentPath);
       const tests = `tests/components/${componentPath}/${component}.test.js`;
+      if (flag === '--section') {
+        const block = component.replaceAll('-', '_');
+        const read = (suffix) =>
+          readFileSync(join(componentDirectory, component + suffix), 'utf8');
+        for (const key of ['colorway', 'colorway__variation']) {
+          assert.ok(read('.component.yml').includes(`${block}__${key}:`));
+          assert.ok(
+            read('.twig').includes(`container__${key}: ${block}__${key}`),
+          );
+          assert.ok(read('.stories.js').includes(`${block}__${key}:`));
+        }
+      }
       const files = new Set();
       for (const filename of readdirSync(componentDirectory)) {
         const path = join(componentDirectory, filename);

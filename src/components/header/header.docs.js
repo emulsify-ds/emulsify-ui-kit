@@ -45,7 +45,7 @@ Place a clear label on each navigation landmark. Native links remain in the tab 
 - Activate the skip link, use the compact menu and search with the keyboard, and check where focus returns after Escape.
 - With a screen reader, check landmark names, disclosure states, the active page, and the modal title.
 - At 400% zoom, verify the compact layout keeps navigation, search, and the skip link reachable.
-- Check contrast for link text, icons, and keyboard focus against the header and dialog surfaces in light and dark themes.
+- Check contrast for link text, icons, and keyboard focus against the header and dialog surfaces in light and dark variations.
 - Disable JavaScript and verify the inline navigation and search form can still be used.
 
 ## Content guidelines
@@ -100,7 +100,7 @@ Map the site logo URL and alt text and a plain nested menu tree in the Timber co
 
 ## Theming
 
-The header and dialog inherit the current theme. Use \`header__theme__variation\` to set light or dark. The header applies \`color-scheme: var(--clr-scheme)\` to match native controls to its background. Choose a \`--header-background\` that suits the current scheme. Use \`--header-border\` for the separator.
+Header and its dialog inherit the enclosing Container’s colors. To select a separate colorway, wrap the whole header in a Container with \`container__colorway\`, \`container__colorway__variation\`, \`container__width: 'full'\` and \`container__spacing: 'none'\`. Keep the skip link’s target on the main content. The header applies \`color-scheme: var(--clr-scheme)\` to match native controls to its background. Choose a \`--header-background\` that suits the current scheme. Use \`--header-border\` for the separator.
 
 Structure keeps the responsive navigation and drawer, the Search panel placement, and the skip link available at first paint.
 

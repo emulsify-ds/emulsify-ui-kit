@@ -50,7 +50,7 @@ Choose the heading level from the page outline and preserve the source order of 
 - Use the keyboard to tab through the CTA and video controls. Operate the playback button using Enter and Space.
 - With a screen reader, confirm the heading level, action names, and alternatives for informative media.
 - At 400% zoom, verify the heading, copy, actions, and media all fit their containers.
-- Check contrast for copy and focus indicators against the hero background in light and dark themes.
+- Check contrast for copy and focus indicators against the hero background in light and dark variations.
 - Enable reduced motion and verify background media remains paused until requested.
 
 ## Content guidelines
@@ -106,7 +106,7 @@ Map the post title and featured image to props. Use the media slot when another 
 
 ## Theming
 
-Pass the shared Container width, spacing, and theme props. The copy and controls use inherited theme roles.
+Pass the shared Container width, spacing, and colorway props. The copy and controls use inherited color roles.
 
 Structure keeps the responsive media placement and the background video’s reachable pause control.
 

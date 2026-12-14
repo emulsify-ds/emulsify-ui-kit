@@ -33,7 +33,8 @@ function colorStory(theme) {
           ['Dark', dark],
         ].map(([title, colors]) => ({
           title: `${title} · ${colors.background}`,
-          themeScope: `${theme} ${title.toLowerCase()}`,
+          colorway: theme,
+          variation: title.toLowerCase(),
           rows: tokenRows(colors, 'clr', 'color').map((row) => ({
             ...row,
             contrast:

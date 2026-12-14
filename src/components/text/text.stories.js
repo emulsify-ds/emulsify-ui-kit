@@ -101,8 +101,8 @@ export default {
         ...fixture,
         text__alignment,
         text__width: width,
-        text__theme: theme,
-        text__theme__variation: themeVariation,
+        text__colorway: theme,
+        text__colorway__variation: themeVariation,
         text__show_background: true,
         text__content: formattedExamples[textExample],
       });

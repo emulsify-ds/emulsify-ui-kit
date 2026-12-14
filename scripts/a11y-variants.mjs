@@ -11,6 +11,7 @@ import pa11y from 'pa11y';
 import { launch } from 'puppeteer';
 import projectConfig from '../config/emulsify-core/a11y.config.js';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
+import { checkColorwayScope } from './a11y-colorway-scope.mjs';
 import { reviewFormControlContrast } from './a11y-form-control-contrast.mjs';
 import { measureRenderedContrast } from './a11y-rendered-contrast.mjs';
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
@@ -57,7 +58,7 @@ const landmarkRules = [
 const timeout = 60_000;
 const preview = '#storybook-root > *';
 const storyError = '.sb-show-errordisplay .sb-errordisplay';
-const darkTheme = '#storybook-root [data-component-theme~="dark"]';
+const darkTheme = '#storybook-root [data-component-colorway~="dark"]';
 const textureSurface = [
   '#storybook-root .container[data-component-texture]:not([data-component-style="contained"])',
   '#storybook-root .container[data-component-texture][data-component-style="contained"] > .container__inner',
@@ -138,6 +139,25 @@ const dialog = {
 };
 const expanded = '[aria-expanded="true"]';
 const themeNames = Object.keys(tokens.colorways);
+// Top-layer glass can cross the boundary of a short, light Container.
+// Exercise that case even when the machine running the audit prefers light.
+function overDarkSystem(action) {
+  if (skin !== 'air') return [];
+  return themeNames.map((name) => ({
+    ...action,
+    label: `${name} opened over dark System`,
+    args: `theme:${name}`,
+    expected: `[data-component-colorway~="${name}"]`,
+    variations: ['light'],
+    deviceScheme: 'dark',
+  }));
+}
+const galleryDialog = {
+  label: 'larger image opened',
+  trigger: '.js-gallery .js-offcanvas__trigger',
+  target: '.js-gallery dialog[open]',
+  visible: true,
+};
 const footerStory = 'components-footer--footer';
 const footerTextureStories = [
   footerStory,
@@ -198,7 +218,7 @@ const storyStates = {
   [kitchenSinkBackgroundsStory]: themeNames.map((themeName) => ({
     label: `${themeName} forms on a texture and a gradient`,
     args: `theme:${themeName}`,
-    expected: `#section-kitchen-sink-texture[data-component-theme~="${themeName}"][data-component-theme~="light"]`,
+    expected: `#section-kitchen-sink-texture[data-component-colorway~="${themeName}"][data-component-colorway~="light"]`,
     variations: [null],
   })),
   ...Object.fromEntries(
@@ -207,7 +227,7 @@ const storyStates = {
       themeNames.map((themeName) => ({
         label: `${themeName} gradient on a light preview`,
         args: `theme:${themeName}`,
-        expected: `${gradientSurface}[data-component-theme~="${themeName}"][data-component-theme~="dark"]`,
+        expected: `${gradientSurface}[data-component-colorway~="${themeName}"][data-component-colorway~="dark"]`,
         variations: [null],
       })),
     ]),
@@ -215,7 +235,7 @@ const storyStates = {
   'examples-tags--highlight': themeNames.map((themeName) => ({
     label: `${themeName} highlight tag`,
     args: `theme:${themeName}`,
-    expected: `[data-component-theme~="${themeName}"]:has([data-tag-color="highlight"])`,
+    expected: `[data-component-colorway~="${themeName}"]:has([data-tag-color="highlight"])`,
   })),
   'components-code--code': [
     {
@@ -331,7 +351,7 @@ const storyStates = {
     ...themeNames.map((themeName) => ({
       label: `${themeName} blueprint`,
       args: `theme:${themeName};container__show_texture:!true;container__texture:blueprint`,
-      expected: `[data-component-theme~="${themeName}"][data-component-bg="true"][data-component-texture="blueprint"]`,
+      expected: `[data-component-colorway~="${themeName}"][data-component-bg="true"][data-component-texture="blueprint"]`,
       texture: true,
     })),
     {
@@ -349,14 +369,14 @@ const storyStates = {
         ...bannerPreview,
         label: `${themeName} ${style}`,
         args: `theme:${themeName};banner__texture:dot-grid;banner__style:${style}`,
-        expected: `${bannerTexture}[data-component-theme~="${themeName}"]:has(.banner[data-banner-style="${style}"])`,
+        expected: `${bannerTexture}[data-component-colorway~="${themeName}"]:has(.banner[data-banner-style="${style}"])`,
       })),
     ),
     ...themeNames.map((themeName) => ({
       ...bannerPreview,
       label: `${themeName} overlay video`,
       args: `theme:${themeName};banner__style:overlay;banner__media_type:video`,
-      expected: `${bannerTexture}[data-component-theme~="${themeName}"]:has(> .banner__background .js-video__toggle:not([hidden]))`,
+      expected: `${bannerTexture}[data-component-colorway~="${themeName}"]:has(> .banner__background .js-video__toggle:not([hidden]))`,
     })),
     {
       ...bannerPreview,
@@ -372,7 +392,7 @@ const storyStates = {
       themeNames.map((name) => ({
         label: `${name} gradient banner`,
         args: `theme:${name}`,
-        expected: `.container--banner[data-component-gradient="true"][data-component-theme~="${name}"][data-component-theme~="dark"]`,
+        expected: `.container--banner[data-component-gradient="true"][data-component-colorway~="${name}"][data-component-colorway~="dark"]`,
         // Gradient mode already chooses dark colors, even from a light preview.
         variations: [null],
       })),
@@ -380,6 +400,7 @@ const storyStates = {
   ),
   'components-offcanvas--offcanvas': [
     dialog,
+    ...overDarkSystem(dialog),
     ...['left', 'top'].map((direction) => ({
       ...dialog,
       label: `${direction} pane opened`,
@@ -443,7 +464,7 @@ const storyStates = {
   [footerStory]: themeNames.map((theme) => ({
     label: `${theme} columns with identifier`,
     args: `theme:${theme};footer__layout:columns;showIdentifier:!true`,
-    expected: '.footer[data-footer-layout="columns"]:has(.footer__identifier)',
+    expected: `.js-container[data-component-colorway~="${theme}"] .footer[data-footer-layout="columns"]:has(.footer__identifier)`,
   })),
 
   'components-navigation-main--main': [
@@ -554,7 +575,7 @@ const storyStates = {
       ['normal', 'important', 'emergency'].map((type) => ({
         label: `${themeName} ${type}`,
         args: `theme:${themeName};announcement__type:${type}`,
-        expected: `.js-announcement[data-announcement-type="${type}"][data-component-theme~="${themeName}"]${type === 'emergency' ? ':not(:has(.js-announcement__dismiss))' : ''}`,
+        expected: `.js-announcement[data-announcement-type="${type}"][data-component-colorway~="${themeName}"]${type === 'emergency' ? ':not(:has(.js-announcement__dismiss))' : ''}`,
       })),
     ),
     {
@@ -590,12 +611,8 @@ const storyStates = {
     { label: 'video', args: 'media_box__type:video;width:narrow' },
   ],
   'components-gallery--gallery': [
-    {
-      label: 'larger image opened',
-      trigger: '.js-gallery .js-offcanvas__trigger',
-      target: '.js-gallery dialog[open]',
-      visible: true,
-    },
+    galleryDialog,
+    ...overDarkSystem(galleryDialog),
   ],
   'components-slider--slider': [
     {
@@ -782,7 +799,7 @@ const storyStates = {
   [teaserBackgroundsStory]: themeNames.map((name) => ({
     label: `${name} teasers on four backgrounds`,
     args: `theme:${name}`,
-    expected: `#section-teasers-texture[data-component-theme~="${name}"]`,
+    expected: `#section-teasers-texture[data-component-colorway~="${name}"]`,
     texture: true,
   })),
   'components-text-with-media--text-with-media':
@@ -1021,7 +1038,7 @@ const scans = [
     id: bannerStory,
     state: {
       ...bannerPreview,
-      expected: `${bannerTexture}[data-component-theme~="sea-salt"][data-component-theme~="dark"]`,
+      expected: `${bannerTexture}[data-component-colorway~="sea-salt"][data-component-colorway~="dark"]`,
     },
   },
   ...storyIds.map((id) => ({
@@ -1839,6 +1856,9 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   await page.setViewport(viewport);
   await page.emulateMediaFeatures([
     { name: 'prefers-reduced-motion', value: state?.reducedMotion ?? 'reduce' },
+    ...(state?.deviceScheme
+      ? [{ name: 'prefers-color-scheme', value: state.deviceScheme }]
+      : []),
   ]);
   await page.goto(url.href, { waitUntil: 'networkidle2', timeout, signal });
   await waitForPreview(page, signal, true);
@@ -1872,7 +1892,7 @@ async function audit(browser, page, baseUrl, { id, theme, state }, signal) {
   }
 
   if (state?.expected) {
-    const variation = theme ? `[data-component-theme~="${theme}"]` : '';
+    const variation = theme ? `[data-component-colorway~="${theme}"]` : '';
     const expected = `#storybook-root ${variation}${state.expected}`;
     const rendered = await page.evaluate(
       (selector, texture, surfaceSelector, expectMask) => {
@@ -2149,6 +2169,7 @@ try {
   browser = await launch({
     ...(options.chromeLaunchConfig ?? pa11y.defaults.chromeLaunchConfig),
   });
+  await checkColorwayScope(browser, server.baseUrl, { ...values, skin });
   if (!(await auditStorybookInterface(browser, server.baseUrl, { globals }))) {
     process.exitCode = 1;
   }

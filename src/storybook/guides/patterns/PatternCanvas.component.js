@@ -13,21 +13,21 @@ import './sb-pattern-canvas.scss';
  * @param {string} props.title - Accessible name of the example.
  * @param {number} props.height - Height of the preview in CSS pixels.
  * @param {string} [props.args] - Optional Storybook URL args.
- * @returns {React.Element} The theme control and live story.
+ * @returns {React.Element} The variation control and live story.
  */
 export default function PatternCanvas({ storyId, title, height, args }) {
-  const [theme, setTheme] = useState('light');
+  const [variation, setVariation] = useState('light');
   const query = new URLSearchParams({
     id: storyId,
     viewMode: 'story',
-    args: [args, `themeVariation:${theme}`].filter(Boolean).join(';'),
+    args: [args, `themeVariation:${variation}`].filter(Boolean).join(';'),
   });
-  const themeSelect = createElement(
+  const variationSelect = createElement(
     'select',
     {
-      'aria-label': `Preview theme for ${title}`,
-      value: theme,
-      onChange: (event) => setTheme(event.target.value),
+      'aria-label': `Preview variation for ${title}`,
+      value: variation,
+      onChange: (event) => setVariation(event.target.value),
     },
     createElement('option', { value: 'light' }, 'Light'),
     createElement('option', { value: 'dark' }, 'Dark'),
@@ -36,7 +36,7 @@ export default function PatternCanvas({ storyId, title, height, args }) {
   return createElement(
     'div',
     { className: 'sb-pattern-canvas' },
-    createElement('label', null, 'Preview theme ', themeSelect),
+    createElement('label', null, 'Preview variation ', variationSelect),
     createElement('iframe', {
       src: `./iframe.html?${query}`,
       title,

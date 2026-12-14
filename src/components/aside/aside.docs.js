@@ -56,7 +56,7 @@ Read the facts as an HTML description list. Links and CTAs follow document order
 - Use the keyboard to tab through links and actions in each placement variant. Check that focus follows the displayed order.
 - With a screen reader, check the landmark name and that each term is associated with its values.
 - At 400% zoom, confirm long labels and values wrap within a narrow sidebar.
-- Check contrast for text, links, and focus indicators against the panel background in light and dark themes.
+- Check contrast for text, links, and focus indicators against the panel background in light and dark variations.
 
 ## Content guidelines
 
@@ -92,7 +92,7 @@ Map a custom fields group to plain items with a label and a list of values. Use 
 
 ## Theming
 
-The panel paints the current raised surface role from the enclosing theme. Set \`--aside-background\`, \`--aside-border-color\`, \`--aside-border-radius\`, \`--aside-gap\`, or \`--aside-padding\` to adjust the panel.
+The panel paints the current raised surface role from the enclosing colorway. Set \`--aside-background\`, \`--aside-border-color\`, \`--aside-border-radius\`, \`--aside-gap\`, or \`--aside-padding\` to adjust the panel.
 
 Structure keeps the compact detail list aligned and wraps the actions while retaining their keyboard focus indicators.
 

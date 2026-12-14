@@ -75,9 +75,9 @@ afterAll(() => {
 });
 
 test('renders a skip link, logo, and one inline navigation without JavaScript', () => {
-  const header = render({ header__theme__variation: 'dark' });
+  const header = render();
   expect(header.id).toBe('library-header');
-  expect(header.dataset.componentTheme).toBe('cast-iron dark');
+  expect(header.dataset.componentColorway).toBeUndefined();
   expect(header.firstElementChild.getAttribute('href')).toBe('#main-content');
   expect(header.querySelector('.logo a img').alt).toBe('Library home');
   expect(header.querySelectorAll('nav')).toHaveLength(1);

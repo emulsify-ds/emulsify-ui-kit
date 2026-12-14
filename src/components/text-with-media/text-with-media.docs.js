@@ -67,7 +67,7 @@ Give every native or embedded player a descriptive title. Supply WebVTT caption 
 - Tab through native and embedded players and the action links. Check the video name, keyboard playback, caption track, and visible focus.
 - Check that Spotlight leaves captions, credits, and controls clear at every size.
 - At 400% zoom, verify that the displays stack in a readable order without horizontal scrolling. Check that Text Wrap gives the media the full width.
-- Check text, link, and focus contrast in both themes, including text against the Spotlight panel.
+- Check text, link, and focus contrast in both variations, including text against the Spotlight panel.
 
 ## Content guidelines
 
@@ -75,7 +75,7 @@ Use a concise heading and media that supports the topic. Give Text Wrap enough c
 
 ## Integration
 
-Include \`'emulsify-ui-kit:text-with-media'\` with an isolated context. The Emulsify CLI rewrites the component ID prefix to the receiving project's machine name. Pass \`text_with_media__media_content\` by name to supply complete media markup. Use the shared Container props for width, theme, spacing, and a section anchor. Pass action items as objects with \`content\`, \`url\`, and optional \`icon\` and \`icon_position\` keys.
+Include \`'emulsify-ui-kit:text-with-media'\` with an isolated context. The Emulsify CLI rewrites the component ID prefix to the receiving project's machine name. Pass \`text_with_media__media_content\` by name to supply complete media markup. Use the shared Container props for width, colorway, spacing, and a section anchor. Pass action items as objects with \`content\`, \`url\`, and optional \`icon\` and \`icon_position\` keys.
 
 ### Drupal
 
@@ -118,7 +118,7 @@ The shared Container applies inherited color roles. Set \`--grid-spacing\` to cu
 
 - \`--text-with-media-spotlight-overlap\` sets the shared width of the media and panel. It defaults to spacing steps 32, 48, and 64 at the medium, large, and extra-large container breakpoints and is capped at 12% of the content width.
 - \`--text-with-media-spotlight-background\` defaults to the current raised surface role, \`--clr-layer\`.
-- \`--text-with-media-spotlight-shadow\` defaults to a shadow mixed from the theme's \`--clr-body\`.
+- \`--text-with-media-spotlight-shadow\` defaults to a shadow mixed from the colorway's \`--clr-body\`.
 - \`--text-with-media-padding-spotlight\` adjusts the Spotlight panel padding and its default overlap. It follows the panel's responsive spacing when unset.
 
 Set \`--text-with-media-gap-actions\` to adjust the space between actions. Check the contrast of panel content after overriding the background.

@@ -1,8 +1,8 @@
 {# Component specimen shared with Skin Settings. #}
 {% set specimen__base_class = 'sb-theme-builder' %}
 {% set specimen__specimen_attributes = { class: bem('specimen', [], specimen__base_class) } %}
-<div {{ add_attributes(specimen__specimen_attributes) }} data-theme-builder-specimen data-preview-width="content"
-  data-component-theme="{{ specimen_scope }}">
+{% set specimen %}
+<div {{ add_attributes(specimen__specimen_attributes) }} data-theme-builder-specimen data-preview-width="content">
   {% set specimen__specimen_inner_attributes = { class: bem('specimen-inner', [], specimen__base_class) } %}
   <div {{ add_attributes(specimen__specimen_inner_attributes) }} id="{{ specimen_prefix }}-specimen">
     {{ include('emulsify-ui-kit:breadcrumbs', {
@@ -92,3 +92,10 @@
     }, {with_context: false, ignore_missing: true}) }}
   </div>
 </div>
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__width: 'full',
+  container__spacing: 'none',
+  container__colorway__variation: 'light',
+  container__content: specimen,
+}, with_context: false) }}

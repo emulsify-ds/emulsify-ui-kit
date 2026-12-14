@@ -189,6 +189,14 @@ function collectRuns() {
   function addRun(element, css, text, boxes, kind = '') {
     const { bounds, opacity } = paintBounds(element);
     if (!bounds || !opacity || css.visibility !== 'visible') return;
+    // Closed native disclosures can return Range boxes for their collapsed
+    // content. The summary still paints and needs the same contrast checks.
+    if (
+      css.display !== 'contents' &&
+      element.closest('details:not([open])') &&
+      !element.checkVisibility()
+    )
+      return;
     const clipped = boxes.map((box) => intersect(box, bounds)).filter(Boolean);
     if (!clipped.length) return;
     const svgText = element.namespaceURI === 'http://www.w3.org/2000/svg';
@@ -439,22 +447,38 @@ const probeInk = `
 `;
 
 async function capturePixels(page, clip) {
-  const screenshot = await page.screenshot({
-    clip,
-    captureBeyondViewport: true,
-    encoding: 'base64',
-  });
-  return page.evaluateHandle(async (png) => {
-    const image = new Image();
-    image.src = `data:image/png;base64,${png}`;
-    await image.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-    const context = canvas.getContext('2d');
-    context.drawImage(image, 0, 0);
-    return context.getImageData(0, 0, canvas.width, canvas.height);
-  }, screenshot);
+  // Chromium can return the canvas color beyond 8192px in a tall clip.
+  // Paint bounded tiles into one buffer, retaining document coordinates.
+  const tileHeight = 4096;
+  const tiles = [];
+  for (let offset = 0; offset < clip.height; offset += tileHeight) {
+    const png = await page.screenshot({
+      clip: {
+        ...clip,
+        y: clip.y + offset,
+        height: Math.min(tileHeight, clip.height - offset),
+      },
+      captureBeyondViewport: true,
+      encoding: 'base64',
+    });
+    tiles.push({ png, offset });
+  }
+  return page.evaluateHandle(
+    async ({ tiles, width, height }) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext('2d');
+      for (const { png, offset } of tiles) {
+        const image = new Image();
+        image.src = `data:image/png;base64,${png}`;
+        await image.decode();
+        context.drawImage(image, 0, offset);
+      }
+      return context.getImageData(0, 0, width, height);
+    },
+    { tiles, width: clip.width, height: clip.height },
+  );
 }
 
 async function confirmCandidates(page, candidates, background, meter) {

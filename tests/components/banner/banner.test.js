@@ -19,8 +19,8 @@ test('derives stable section and heading IDs from the section anchor suffix', ()
   const props = {
     banner__id: 'library-workshops',
     banner__heading_level: 3,
-    banner__theme: 'cast-iron',
-    banner__theme__variation: 'dark',
+    banner__colorway: 'cast-iron',
+    banner__colorway__variation: 'dark',
     banner__show_background: false,
     banner__width: 'full',
     banner__spacing: 'two',
@@ -37,7 +37,7 @@ test('derives stable section and heading IDs from the section anchor suffix', ()
   expect(section.classList.contains('container--programs')).toBe(true);
   expect(section.dataset).toMatchObject({
     componentWidth: 'full',
-    componentTheme: 'cast-iron dark',
+    componentColorway: 'cast-iron dark',
     componentSpacing: 'two',
     componentTexture: 'waves',
   });
@@ -45,7 +45,7 @@ test('derives stable section and heading IDs from the section anchor suffix', ()
   expect(renderBanner(props).querySelector('h3').id).toBe(heading.id);
 });
 
-test('uses the default section layout and inherits the theme when no theme is supplied', () => {
+test('uses the default section layout and inherits the colorway when no colorway is supplied', () => {
   const section = renderBanner({});
 
   expect(section.dataset).toMatchObject({
@@ -54,7 +54,7 @@ test('uses the default section layout and inherits the theme when no theme is su
     componentSpacing: 'two',
     componentTexture: 'dot-grid',
   });
-  expect(section.dataset.componentTheme).toBeUndefined();
+  expect(section.dataset.componentColorway).toBeUndefined();
   expect(section.dataset.componentGradient).toBeUndefined();
   expect(section.querySelector('.banner').dataset.bannerStyle).toBe(
     'color-block',
@@ -260,12 +260,12 @@ test.each([
 });
 
 test.each(['color-block', 'overlay'])(
-  'uses its theme’s dark variation for a gradient %s banner',
+  'uses its colorway’s dark variation for a gradient %s banner',
   (style) => {
     const section = renderBanner({
       banner__style: style,
-      banner__theme: 'sea-salt',
-      banner__theme__variation: 'light',
+      banner__colorway: 'sea-salt',
+      banner__colorway__variation: 'light',
       banner__gradient: true,
       banner__show_background: false,
       banner__texture: 'waves',
@@ -276,7 +276,7 @@ test.each(['color-block', 'overlay'])(
     });
 
     expect(section.dataset).toMatchObject({
-      componentTheme: 'sea-salt dark',
+      componentColorway: 'sea-salt dark',
       componentBg: 'true',
       componentGradient: 'true',
       componentTexture: 'waves',
@@ -289,7 +289,7 @@ test.each(['color-block', 'overlay'])(
   },
 );
 
-test('uses the default dark theme for a media-free gradient Overlay', () => {
+test('uses the default dark colorway for a media-free gradient Overlay', () => {
   const section = renderBanner({
     banner__style: 'overlay',
     banner__gradient: true,
@@ -297,7 +297,7 @@ test('uses the default dark theme for a media-free gradient Overlay', () => {
     banner__texture: 'none',
   });
 
-  expect(section.dataset.componentTheme).toBe('cast-iron dark');
+  expect(section.dataset.componentColorway).toBe('cast-iron dark');
   expect(section.dataset.componentGradient).toBe('true');
   expect(section.dataset.componentTexture).toBeUndefined();
   expect(section.querySelector('.banner').dataset.bannerStyle).toBe('overlay');

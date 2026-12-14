@@ -53,7 +53,7 @@ The parent page can name the frame and position it in the normal tab sequence. T
 - Tab into and out of the frame, and verify every required task inside it works with the keyboard.
 - With a screen reader, confirm the frame title and check the names and roles of its controls.
 - At 400% zoom, verify both the outer layout and framed content remain usable.
-- Check the frame and any fallback link in light and dark themes. Verify contrast inside the provider content separately.
+- Check the frame and any fallback link in light and dark variations. Verify contrast inside the provider content separately.
 
 ## Content guidelines
 
@@ -63,7 +63,7 @@ Use the introduction to explain why the embed is useful. Use captions for contex
 
 Pass slot variables by name when including this component (\`embed__content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
 
-Pass \`embed__src\` and a descriptive \`embed__title\` to generate a lazy-loaded iframe. Container supplies the section width, spacing, and theme. The media box sets the responsive aspect ratio.
+Pass \`embed__src\` and a descriptive \`embed__title\` to generate a lazy-loaded iframe. Container supplies the section width, spacing, and colorway. The media box sets the responsive aspect ratio.
 
 Compose trusted provider markup in the \`embed__content\` slot. For CMS-managed widgets, sanitize the fragment before passing it as \`embed__iframe\`. The caller controls iframe permissions and supplies a descriptive, nonempty title on every iframe. Embed uses the slot first, then the iframe prop, then the generated iframe.
 
@@ -119,7 +119,7 @@ $context['iframe_html'] = wp_kses($approved_provider_html, [
 
 ## Theming
 
-Set the shared container width, spacing, background, and theme props. Captions use the active body color and the caption type scale.
+Set the shared container width, spacing, background, and colorway props. Captions use the active body color and the caption type scale.
 
 Without the skin, structure keeps the responsive aspect ratio, full-size media, and keyboard focus indicator.
 

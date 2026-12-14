@@ -38,7 +38,7 @@ Set the landmark label to distinguish separate groups. The item title stays visi
 
 ## Accessibility
 
-Each icon is decorative. Visually hidden link text provides the accessible name when an icon is present. Focus indicators follow the active theme.
+Each icon is decorative. Visually hidden link text provides the accessible name when an icon is present. Focus indicators follow the active colorway.
 
 Each destination is a native link that works without JavaScript. Use clear service or profile names and give the landmark a distinct label if the page presents more than one group.
 
@@ -47,7 +47,7 @@ Each destination is a native link that works without JavaScript. Use clear servi
 - Use the keyboard to tab through the links in source order and use Enter to follow them.
 - With a screen reader, verify each link name and that the decorative icon is skipped.
 - At 400% zoom, confirm the links wrap and keep usable targets.
-- Check contrast for social icons and visible link focus in light and dark themes.
+- Check contrast for social icons and visible link focus in light and dark variations.
 
 ## Content guidelines
 
@@ -84,7 +84,7 @@ Create a plain list of profile titles and URL strings from theme options. Pass a
 
 ## Theming
 
-Social Navigation inherits the active theme's link, background, and focus roles.
+Social Navigation inherits the active colorway's link, background, and focus roles.
 
 Structure keeps a wrapping row of keyboard-reachable link targets and icons that follow the surrounding text color.
 

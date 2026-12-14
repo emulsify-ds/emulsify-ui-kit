@@ -59,21 +59,30 @@ test.each(['light', 'dark'])(
   },
 );
 
-test('emits the scheme of every generated theme variation', () => {
+test('emits a complete role set only at named Container selections', () => {
   const css = readFileSync(
     new URL('../../src/base/tokens/_colorway-properties.scss', import.meta.url),
     'utf8',
   );
+  expect(css).not.toMatch(
+    /:root[^{}]*\{[^}]*--clr-|\[data-component-colorway=/u,
+  );
   const blocks = [
     ...css.matchAll(
-      /\[data-component-theme~?='(light|dark)'\]\s*\{([^}]+)\}/gu,
+      /\[data-component-colorway~='([a-z0-9-]+)'\]\[data-component-colorway~='(light|dark)'\]\s*\{([^}]+)\}/gu,
     ),
   ];
   expect(blocks).toHaveLength(Object.keys(tokens.colorways).length * 2);
-  for (const [, variation, declarations] of blocks) {
-    expect(declarations).toContain(`--clr-scheme: ${variation};`);
+  for (const [, name, variation, declarations] of blocks) {
     const inverse = variation === 'light' ? 'dark' : 'light';
+    expect(declarations).toContain(`--clr-scheme: ${variation};`);
     expect(declarations).toContain(`--clr-inverse-scheme: ${inverse};`);
+    for (const role of Object.keys(
+      tokens.colorwayRoleValues[name][variation],
+    )) {
+      expect(declarations).toContain(`--clr-${role}:`);
+      expect(declarations).toContain(`--clr-inverse-${role}:`);
+    }
   }
 });
 

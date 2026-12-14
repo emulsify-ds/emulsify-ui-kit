@@ -48,7 +48,7 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 
 ## Anatomy & composition
 
-The Container supplies the section heading, introduction, width, and theme. In the Accordion, an optional group of bulk actions sits above the ruled item list. Each item contains a static heading, a heading with its CTA toggle, and a panel. Interactive items render with their toggle headings visible and their panels collapsed. CTA controls each disclosure, and Accordion opens items linked by a URL fragment and keeps the bulk actions in sync.
+The Container supplies the section heading, introduction, width, and colorway. In the Accordion, an optional group of bulk actions sits above the ruled item list. Each item contains a static heading, a heading with its CTA toggle, and a panel. Interactive items render with their toggle headings visible and their panels collapsed. CTA controls each disclosure, and Accordion opens items linked by a URL fragment and keeps the bulk actions in sync.
 
 Use \`accordion__text\` for the introduction, \`accordion__items[].content\` for each panel, or \`accordion__items_content\` for complete composed items. Their markup keeps its own formatting.
 
@@ -73,7 +73,7 @@ When every disclosure already matches a bulk action, its button uses \`aria-disa
 - Use Tab and Shift+Tab to move through the toggles and any links in open panels. Use Enter and Space to open and close panels. Check that each bulk button keeps focus after activation and that repeating an unavailable action leaves the panels unchanged.
 - With a screen reader, verify the heading levels, each button's label and expanded state, and the bulk group's accessible name. Check that an unavailable action is announced and that each item has only one exposed heading.
 - At 400% zoom, verify long headings wrap and expanded content stays readable.
-- Check contrast for text, toggle icons, and visible focus against their backgrounds in light and dark themes.
+- Check contrast for text, toggle icons, and visible focus against their backgrounds in light and dark variations.
 - Disable JavaScript and verify that the static headings and all panels are readable. Re-enable it and open a deep link to a nested panel.
 - In a browser with findable panel support, search for text in a collapsed panel and verify that the panel and its disclosure state update together.
 
@@ -134,7 +134,7 @@ Map editor fields to a list of stable IDs, headings, and rendered panel content.
 
 ## Theming
 
-Use the shared Container props to set width, spacing, and theme. Accordion defaults to \`content\` width and \`two\` spacing. Override \`--accordion-rule-color\` on the Accordion or an ancestor to customize the rules above and between items. It defaults to the primary theme color mixed with transparency. Set \`--accordion-padding-block\` to change heading padding or \`--accordion-gap\` to adjust the space between the toggle label and icon.
+Use the shared Container props to set width, spacing, and colorway. Accordion defaults to \`content\` width and \`two\` spacing. Override \`--accordion-rule-color\` on the Accordion or an ancestor to customize the rules above and between items. It defaults to the primary color mixed with transparency. Set \`--accordion-padding-block\` to change heading padding or \`--accordion-gap\` to adjust the space between the toggle label and icon.
 
 Structure keeps the expandable panels, toggle layout and keyboard access, and the readable fallback without JavaScript.
 

@@ -72,8 +72,8 @@ export default {
         ...fixture,
         ...args,
         announcement__width: width,
-        announcement__theme: theme,
-        announcement__theme__variation: themeVariation,
+        announcement__colorway: theme,
+        announcement__colorway__variation: themeVariation,
         announcement__id:
           args.announcement__remember_dismissal === 'none'
             ? fixture.announcement__id
