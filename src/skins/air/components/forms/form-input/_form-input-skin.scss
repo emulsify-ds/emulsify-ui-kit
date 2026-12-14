@@ -104,6 +104,11 @@
       > :is(.form-item__label, .icon) {
         @include transition(translate);
       }
+
+      // The field skin resets native placeholder opacity for legibility.
+      :is(input, textarea)::placeholder {
+        opacity: 0;
+      }
     }
   }
 

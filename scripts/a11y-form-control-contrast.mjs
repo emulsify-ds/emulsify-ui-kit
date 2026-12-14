@@ -180,8 +180,11 @@ async function measureFieldContrast(selectors, scope) {
       const ratios = [measure(style, fill, 'field text')];
       if (element.placeholder) {
         const placeholder = getComputedStyle(element, '::placeholder');
-        if (placeholder.webkitTextStrokeWidth !== '0px') continue;
-        ratios.push(measure(placeholder, fill, 'placeholder'));
+        // An empty floating field can show its label in the placeholder area.
+        if (placeholder.opacity !== '0') {
+          if (placeholder.webkitTextStrokeWidth !== '0px') continue;
+          ratios.push(measure(placeholder, fill, 'placeholder'));
+        }
       }
       if (element.multiple) {
         for (const option of element.options) {
