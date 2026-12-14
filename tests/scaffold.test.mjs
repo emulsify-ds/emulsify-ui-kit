@@ -39,6 +39,8 @@ test('new components meet the contract after replacing scaffold placeholders', a
   const cwd = mkdtempSync(join(tmpdir(), 'emulsify-scaffold-contract-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   for (const path of [
+    'assets/fonts',
+    'assets/textures',
     'src',
     'tests',
     'config',
@@ -51,9 +53,33 @@ test('new components meet the contract after replacing scaffold placeholders', a
     cpSync(join(root, path), join(cwd, path), { recursive: true });
   }
   symlinkSync(join(root, 'node_modules'), join(cwd, 'node_modules'), 'dir');
-  const secondSkin = join(cwd, 'src/skins/second');
-  mkdirSync(secondSkin);
-  writeFileSync(join(secondSkin, 'skin.json'), '{"name":"second"}');
+  const path = 'src/skins/second';
+  const extraSkin = {
+    name: 'second',
+    label: 'Second',
+    description: 'Additional skin for scaffold tests.',
+    extends: 'classic',
+  };
+  mkdirSync(join(cwd, path));
+  writeFileSync(
+    join(cwd, path, 'skin.json'),
+    JSON.stringify({
+      ...extraSkin,
+      assets: [],
+      hooks: [],
+    }),
+  );
+  const manifestPath = join(cwd, 'system.emulsify.json');
+  const system = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  for (const variant of system.variants) {
+    variant.skins.items.push({
+      ...extraSkin,
+      path,
+      destinationPath: path,
+      assets: { directories: [] },
+    });
+  }
+  writeFileSync(manifestPath, JSON.stringify(system));
 
   const contract = [
     '--test',

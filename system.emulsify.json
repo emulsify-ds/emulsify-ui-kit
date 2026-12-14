@@ -61,36 +61,122 @@
           "description": "DTCG foundation sources, the skin token contract, and the token build and checks."
         },
         {
-          "name": "themes",
-          "path": "./src/themes",
-          "destinationPath": "./src/themes",
-          "description": "The DTCG palette and light and dark themes."
-        },
-        {
-          "name": "skins",
-          "path": "./src/skins",
-          "destinationPath": "./src/skins",
-          "description": "The Classic and Air skin packages with their DTCG token values and the default skin setting."
-        },
-        {
           "name": "util",
           "path": "./src/util",
           "destinationPath": "./src/util",
           "description": "Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself; a component's script bundles what it imports from here."
-        },
-        {
-          "name": "fonts",
-          "path": "./assets/fonts",
-          "destinationPath": "./assets/fonts",
-          "description": "Inter, Mona Sans, and Source Serif 4 font files and their license notices."
-        },
-        {
-          "name": "textures",
-          "path": "./assets/textures",
-          "destinationPath": "./assets/textures",
-          "description": "Decorative masks for Container background textures."
         }
       ],
+      "skins": {
+        "default": "air",
+        "items": [
+          {
+            "name": "air",
+            "label": "Air",
+            "description": "Mona Sans, a violet support palette and glass surfaces.",
+            "path": "src/skins/air",
+            "destinationPath": "src/skins/air",
+            "assets": {
+              "directories": [
+                {
+                  "path": "assets/fonts/mona-sans",
+                  "destinationPath": "assets/fonts/mona-sans"
+                },
+                {
+                  "path": "assets/fonts/source-serif-4",
+                  "destinationPath": "assets/fonts/source-serif-4"
+                },
+                {
+                  "path": "assets/textures",
+                  "destinationPath": "assets/textures"
+                }
+              ]
+            }
+          },
+          {
+            "name": "classic",
+            "label": "Classic",
+            "description": "The Emulsify UI Kit 1.x design: Inter, Source Serif 4 and the original component styles.",
+            "path": "src/skins/classic",
+            "destinationPath": "src/skins/classic",
+            "assets": {
+              "directories": [
+                {
+                  "path": "assets/fonts/inter",
+                  "destinationPath": "assets/fonts/inter"
+                },
+                {
+                  "path": "assets/fonts/source-serif-4",
+                  "destinationPath": "assets/fonts/source-serif-4"
+                },
+                {
+                  "path": "assets/textures",
+                  "destinationPath": "assets/textures"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "themes": {
+        "files": [
+          {
+            "path": "src/themes/palette.tokens.json",
+            "destinationPath": "src/themes/palette.tokens.json"
+          },
+          {
+            "path": "src/themes/themes.json",
+            "destinationPath": "src/themes/themes.json"
+          }
+        ],
+        "items": [
+          {
+            "name": "cast-iron",
+            "label": "Cast Iron",
+            "description": "The default theme with a white light surface and a charcoal dark surface.",
+            "files": [
+              {
+                "path": "src/themes/cast-iron.tokens.json",
+                "destinationPath": "src/themes/cast-iron.tokens.json"
+              }
+            ]
+          },
+          {
+            "name": "sea-salt",
+            "label": "Sea Salt",
+            "description": "A quieter blue theme with cool surfaces.",
+            "files": [
+              {
+                "path": "src/themes/sea-salt.tokens.json",
+                "destinationPath": "src/themes/sea-salt.tokens.json"
+              }
+            ]
+          },
+          {
+            "name": "blue-plate",
+            "label": "Blue Plate",
+            "description": "Soft blue and deep blue surfaces for feature sections.",
+            "files": [
+              {
+                "path": "src/themes/blue-plate.tokens.json",
+                "destinationPath": "src/themes/blue-plate.tokens.json"
+              }
+            ]
+          },
+          {
+            "name": "pilot-light",
+            "label": "Pilot Light",
+            "description": "Warm cream and navy surfaces with orange accents.",
+            "files": [
+              {
+                "path": "src/themes/pilot-light.tokens.json",
+                "destinationPath": "src/themes/pilot-light.tokens.json"
+              }
+            ]
+          }
+        ],
+        "rebuild": "npm run tokens:build"
+      },
       "files": [
         {
           "name": "emulsify-skin",

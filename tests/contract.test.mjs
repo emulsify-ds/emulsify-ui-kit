@@ -3,7 +3,7 @@
  */
 
 import assert from 'node:assert/strict';
-import { globSync, readdirSync, readFileSync } from 'node:fs';
+import { globSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import {
   basename,
   dirname,
@@ -1151,6 +1151,62 @@ for (const directory of layoutDirectories) {
 
 test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
+});
+
+test('the CLI offers every kit skin, its assets and every named theme', () => {
+  const { variants } = readJson(join(root, 'system.emulsify.json'));
+  const { default: defaultSkin } = readJson(join(root, 'src/skins/skins.json'));
+  const { themes } = readJson(join(root, 'src/themes/themes.json'));
+  const item = (path) => ({ path, destinationPath: path });
+  const packages = globSync('src/skins/*/skin.json', { cwd: root }).sort();
+  const skins = packages.map((file) => {
+    const {
+      name,
+      label,
+      description,
+      extends: parent,
+      assets,
+    } = readJson(join(root, file));
+    assert.equal(name, basename(dirname(file)));
+    for (const path of assets) {
+      assert.ok(statSync(join(root, path)).isDirectory(), path);
+    }
+    return {
+      name,
+      label,
+      description,
+      ...(parent && { extends: parent }),
+      ...item(posixPath(dirname(file))),
+      assets: { directories: assets.map(item) },
+    };
+  });
+  assert.ok(skins.some(({ name }) => name === defaultSkin));
+  const shared = ['src/themes/palette.tokens.json', 'src/themes/themes.json'];
+  const themePath = (name) => `src/themes/${name}.tokens.json`;
+  assert.deepEqual(
+    globSync('src/themes/*.json', { cwd: root }).map(posixPath).sort(),
+    [...shared, ...themes.map(themePath)].sort(),
+  );
+  for (const variant of variants) {
+    assert.deepEqual(variant.skins, { default: defaultSkin, items: skins });
+    assert.deepEqual(variant.themes.files, shared.map(item));
+    assert.equal(variant.themes.rebuild, 'npm run tokens:build');
+    assert.deepEqual(
+      variant.themes.items.map(({ name }) => name),
+      themes,
+    );
+    for (const { name, label, description, files } of variant.themes.items) {
+      assert.ok(isText(label) && isText(description), name);
+      assert.deepEqual(files, [item(themePath(name))]);
+    }
+    for (const { path } of [...variant.directories, ...variant.files]) {
+      assert.doesNotMatch(
+        posix.normalize(path),
+        /^(?:src\/(?:skins|themes)|assets\/(?:fonts|textures))(?:\/|$)/u,
+        'Optional designs must not be installed as general assets',
+      );
+    }
+  }
 });
 
 test('component and layout skin modules use current tokens', () => {
