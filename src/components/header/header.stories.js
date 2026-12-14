@@ -4,11 +4,11 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './header.component.yml';
 import docs from './header.docs.js';
 import template from './header.twig';
@@ -23,7 +23,6 @@ const widthControls = createContainerWidthControls({
   componentName: 'Header',
   defaultWidth: 'wide',
 });
-const themeControls = createContainerThemeControls({ componentName: 'Header' });
 const { header__show_search, ...fixture } = argsFromSchema(schema.props);
 const compact = {
   header__id: 'compact-header',
@@ -45,12 +44,10 @@ export default {
   },
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     header__show_search,
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     header__show_search: {
       name: 'Show Search',
       control: 'boolean',
@@ -74,6 +71,7 @@ export default {
       <p>Explore the collection or plan a visit.</p>
     </main>`;
     }),
+    { context: storybookContainerContext },
   ),
 };
 

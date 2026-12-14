@@ -5,10 +5,8 @@
 import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './accordion.component.yml';
 import docs from './accordion.docs.js';
 import template from './accordion.twig';
@@ -16,9 +14,6 @@ import '../cta/cta.js';
 import './accordion.js';
 
 const widthControls = createContainerWidthControls({
-  componentName: 'Accordion',
-});
-const themeControls = createContainerThemeControls({
   componentName: 'Accordion',
 });
 const {
@@ -40,7 +35,6 @@ export default {
   parameters: { docs },
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     accordion__heading,
     accordion__heading_level,
     accordion__text,
@@ -53,7 +47,6 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     accordion__heading: {
       name: 'Section Heading',
       control: 'text',
@@ -111,16 +104,18 @@ export default {
       table: { category: 'Behavior' },
     },
   },
-  render: renderTwig(({ width, theme, themeVariation, itemCount, ...args }) =>
-    template({
-      ...accordionFixture,
-      ...args,
-      accordion__items: accordion__items.slice(0, itemCount),
-      accordion__width: width,
-      accordion__colorway: theme,
-      accordion__colorway__variation: themeVariation,
-      accordion__show_background: true,
-    }),
+  render: renderTwig(
+    ({ width, colorway, colorwayVariation, itemCount, ...args }) =>
+      template({
+        ...accordionFixture,
+        ...args,
+        accordion__items: accordion__items.slice(0, itemCount),
+        accordion__width: width,
+        accordion__colorway: colorway,
+        accordion__colorway__variation: colorwayVariation,
+        accordion__show_background: true,
+      }),
+    { context: storybookContainerContext },
   ),
 };
 

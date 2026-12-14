@@ -1,5 +1,8 @@
 {# Introduce the newsletter, then give the reader a single field for signing up. #}
 {{ include('emulsify-ui-kit:callout', {
+  callout__colorway: colorway|default(null),
+  callout__colorway__variation: colorwayVariation|default(null),
+  callout__show_background: colorway is defined or colorwayVariation is defined,
   callout__heading: 'Get the museum newsletter',
   callout__heading_level: 2,
   callout__text: '<p>Get one email a month with new exhibitions, workshop dates, and stories from the collections.</p>',
@@ -36,6 +39,9 @@
   }, with_context: false) }}
 {% endset %}
 {{ include('@layout/container/container.twig', {
+  container__colorway: colorway|default(null),
+  container__colorway__variation: colorwayVariation|default(null),
+  container__show_background: colorway is defined or colorwayVariation is defined,
   container__width: 'narrow',
   container__content: newsletter_form,
 }, with_context: false) }}

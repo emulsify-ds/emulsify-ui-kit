@@ -4,14 +4,15 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
+import {
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
 import schema from './tags.component.yml';
 import docs from './tags.docs.js';
 import './tags.js';
 import tagsTwig from './tags.twig';
 
-const themeControls = createContainerThemeControls({ componentName: 'Tags' });
 const fixture = argsFromSchema(schema.props);
 const accentedItems = [
   { title: 'Photography', color: 'primary', url: '/topics/photography' },
@@ -77,15 +78,14 @@ export default {
               : topicItems,
       });
     }),
+    { context: storybookContainerContext },
   ),
   args: {
-    ...themeControls.args,
     tagsStyle: fixture.tags__style,
     showColorAccents: false,
     showStatuses: false,
   },
   argTypes: {
-    ...themeControls.argTypes,
     tagsStyle: {
       name: 'Tags Style',
       control: {

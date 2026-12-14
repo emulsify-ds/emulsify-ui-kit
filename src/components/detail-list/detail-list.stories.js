@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './detail-list.component.yml';
 import docs from './detail-list.docs.js';
 import template from './detail-list.twig';
@@ -15,9 +13,6 @@ import template from './detail-list.twig';
 const widthControls = createContainerWidthControls({
   componentName: 'Detail List',
   defaultWidth: schema.props.properties.detail_list__width.default,
-});
-const themeControls = createContainerThemeControls({
-  componentName: 'Detail List',
 });
 const fixture = argsFromSchema(schema.props);
 
@@ -31,22 +26,24 @@ export default {
       additionalSnapshots: [
         {
           name: 'Components/Detail List: Dark',
-          args: { themeVariation: 'dark' },
+          globals: { colorwayVariation: 'dark' },
         },
       ],
     },
   },
-  render: renderTwig(({ width, theme, themeVariation }) =>
-    template({
-      ...fixture,
-      detail_list__width: width,
-      detail_list__colorway: theme,
-      detail_list__colorway__variation: themeVariation,
-      detail_list__show_background: true,
-    }),
+  render: renderTwig(
+    ({ width, colorway, colorwayVariation }) =>
+      template({
+        ...fixture,
+        detail_list__width: width,
+        detail_list__colorway: colorway,
+        detail_list__colorway__variation: colorwayVariation,
+        detail_list__show_background: true,
+      }),
+    { context: storybookContainerContext },
   ),
-  args: { ...widthControls.args, ...themeControls.args },
-  argTypes: { ...widthControls.argTypes, ...themeControls.argTypes },
+  args: widthControls.args,
+  argTypes: widthControls.argTypes,
 };
 
 export const DetailList = {};

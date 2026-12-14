@@ -4,11 +4,11 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './grid.yml';
 import docs from './grid.docs.js';
 import template from './grid.twig';
@@ -17,7 +17,6 @@ const widthControls = createContainerWidthControls({
   componentName: 'Grid',
   defaultWidth: 'wide',
 });
-const themeControls = createContainerThemeControls({ componentName: 'Grid' });
 const {
   grid__type,
   grid__columns,
@@ -69,10 +68,10 @@ export default {
           grid__spacing: spacing,
         }),
     ),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     grid__type,
     grid__columns,
     grid__column_focus: grid__column_focus ?? 2,
@@ -82,7 +81,6 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     grid__type: {
       name: 'Grid Type',
       control: { type: 'select', labels: { equal: 'Equal', focus: 'Focus' } },

@@ -4,15 +4,14 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
+import {
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
 import schema from './heading.component.yml';
 import docs from './heading.docs.js';
 import headingTwig from './heading.twig';
 
-const themeControls = createContainerThemeControls({
-  componentName: 'Heading',
-});
 const { heading__content, heading__level, ...fixture } = argsFromSchema(
   schema.props,
 );
@@ -66,16 +65,15 @@ export default {
           heading__url: linkHeading ? '#components' : null,
         }),
     ),
+    { context: storybookContainerContext },
   ),
   args: {
-    ...themeControls.args,
     headingSize: 'match',
     heading__content,
     heading__level,
     linkHeading: false,
   },
   argTypes: {
-    ...themeControls.argTypes,
     headingSize: {
       name: 'Heading Size',
       description:

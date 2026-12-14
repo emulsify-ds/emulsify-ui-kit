@@ -3,8 +3,7 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
 import { loadStorybookIcons } from '../../util/storybookIcons.js';
 import { recipes } from './sections-recipes.component.js';
 import articleList from './sections/article-list.twig';
@@ -25,17 +24,13 @@ import '../../components/forms/search/search.js';
 import '../../components/navigation/base/base.js';
 import '../../components/slider/slider.js';
 
-const theme = createContainerThemeControls({ componentName: 'Section' });
-
 export default {
   title: 'Examples/Sections',
   tags: ['!autodocs'],
-  args: theme.args,
-  argTypes: theme.argTypes,
 };
 
 /**
- * Preview one recipe with the Storybook canvas theme around its Twig.
+ * Pass preview colors to the recipe’s own sections.
  *
  * @param {string} id - Recipe filename without the extension.
  * @param {function(object): string} template - The compiled recipe template.
@@ -46,12 +41,7 @@ function recipeStory(id, template, icons = []) {
   return {
     name: recipes[id].name,
     loaders: icons.length ? [() => loadStorybookIcons(icons)] : [],
-    render: renderTwig(
-      withStorybookContainer(template, {
-        componentWidth: 'full',
-        spacing: 'none',
-      }),
-    ),
+    render: renderTwig(template, { context: storybookContainerContext }),
   };
 }
 

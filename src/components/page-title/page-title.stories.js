@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import imageSchema from '../image/image.component.yml';
 import image from '../image/image.twig';
 import breadcrumbs from '../navigation/breadcrumbs/breadcrumbs.twig';
@@ -18,9 +16,6 @@ import template from './page-title.twig';
 const widthControls = createContainerWidthControls({
   componentName: 'Page Title',
   defaultWidth: schema.props.properties.page_title__width.default,
-});
-const themeControls = createContainerThemeControls({
-  componentName: 'Page Title',
 });
 const {
   page_title__layout,
@@ -65,8 +60,8 @@ export default {
             showMedia: true,
             showOverline: false,
             showPrimaryCta: false,
-            themeVariation: 'dark',
           },
+          globals: { colorwayVariation: 'dark' },
         },
       ],
     },
@@ -74,8 +69,8 @@ export default {
   render: renderTwig(
     ({
       width,
-      theme,
-      themeVariation,
+      colorway,
+      colorwayVariation,
       showOverline,
       showBreadcrumbs,
       showSubheading,
@@ -88,8 +83,8 @@ export default {
         ...fixture,
         ...args,
         page_title__width: width,
-        page_title__colorway: theme,
-        page_title__colorway__variation: themeVariation,
+        page_title__colorway: colorway,
+        page_title__colorway__variation: colorwayVariation,
         page_title__show_background: true,
         page_title__overline: showOverline ? 'Collections' : null,
         page_title__overline__url: showOverline ? '/collections' : null,
@@ -109,10 +104,10 @@ export default {
           : null,
         page_title__media_content: showMedia ? image(mediaImage) : null,
       }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     page_title__layout,
     page_title__alignment,
     page_title__media_alignment,
@@ -125,7 +120,6 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     page_title__layout: {
       name: 'Page Title Layout',
       control: {

@@ -160,41 +160,10 @@ test('keeps the draft in memory when storage is unavailable', () => {
   );
 });
 
-test('updates the Custom toolbar brand and retains a configured project brand', () => {
-  const project = ':root { --pal-brand-400: #252525; }';
-  const { globalTypes, decorators } = createStorybookTheming({
-    brands: { Custom: project },
-    skins,
-  });
-  const [decorate] = decorators;
-  /** Returns the fixture story content. @returns {string} Fixture text. */
-  const story = () => 'preview';
-  const globals = { brand: 'custom', skin: 'classic' };
-  expect(globalTypes.brand.toolbar.items).toContainEqual({
-    value: 'custom-project',
-    title: 'Custom (Project)',
-  });
-  expect(decorate(story, { globals })).toBe('preview');
-  expect(
-    document.head.querySelector('[data-emulsify-brand="custom"]').textContent,
-  ).toBe(project);
-
-  saveBuilderSettings(window, settings, tokens);
-  expect(
-    document.head.querySelector('[data-emulsify-brand="custom"]').textContent,
-  ).toContain('--pal-brand-800: #224488');
-  decorate(story, { globals: { ...globals, brand: 'custom-project' } });
-  expect(
-    document.head.querySelector('[data-emulsify-brand="custom-project"]')
-      .textContent,
-  ).toBe(project);
-});
-
 test('applies a tab snapshot across stories and clears it without resetting the draft', () => {
-  const basil = ':root { --pal-brand-400: #252525; }';
   const {
     decorators: [decorate],
-  } = createStorybookTheming({ brands: { Basil: basil }, skins });
+  } = createStorybookTheming({ skins });
   const context = { globals: { brand: 'basil', skin: 'classic' } };
   /** Returns a fixture without additional preview markup. @returns {null} Empty story. */
   const story = () => null;
@@ -212,8 +181,7 @@ test('applies a tab snapshot across stories and clears it without resetting the 
   saveBuilderSettings(window, edited, tokens);
   decorate(story, context);
   expect(
-    document.head.querySelector('[data-emulsify-brand="theme-builder-preview"]')
-      .textContent,
+    document.head.querySelector('[data-emulsify-theme-preview]').textContent,
   ).toContain('--pal-brand-800: #224488');
 
   setThemePreview(window, undefined, tokens);
@@ -222,6 +190,7 @@ test('applies a tab snapshot across stories and clears it without resetting the 
     normalizeThemeSettings(edited, tokens),
   );
   expect(
-    document.head.querySelector('[data-emulsify-brand="basil"]').textContent,
-  ).toBe(basil);
+    document.head.querySelector('[data-emulsify-theme-preview]'),
+  ).toBeNull();
+  expect(document.head.querySelector('[data-emulsify-brand]')).toBeNull();
 });

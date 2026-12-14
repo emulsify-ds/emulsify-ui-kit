@@ -5,18 +5,17 @@
 import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './video.component.yml';
 import docs from './video.docs.js';
 import './video.js';
 import videoTwig from './video.twig';
 
 const widthControls = createContainerWidthControls({ componentName: 'Video' });
-const themeControls = createContainerThemeControls({ componentName: 'Video' });
 const {
   video__aspect_ratio,
   video__type,
@@ -56,11 +55,11 @@ export default {
           video__title: 'Bee on a flower',
         }),
     ),
+    { context: storybookContainerContext },
   ),
   args: {
     video__aspect_ratio,
     ...widthControls.args,
-    ...themeControls.args,
     video__type,
     video__show_placeholder,
     video__show_caption,
@@ -76,7 +75,6 @@ export default {
       table: { category: 'Appearance' },
     },
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     video__type: {
       name: 'Video Type',
       control: { type: 'select', labels: { html5: 'HTML5', embed: 'Embed' } },

@@ -3,20 +3,23 @@
  */
 
 import container from '../layout/container/container.twig';
-import tokens from '../base/tokens/tokens.json' with { type: 'json' };
+import { installedColorways } from './storybook-colorways.js';
+
+export const storybookContainerContext = installedColorways.context;
+const defaultColorway = storybookContainerContext({}).colorway;
 
 /**
  * Build a Container renderer that forwards the active args to a Twig callback.
  *
  * @param {function(object): string} render - Callback that renders the component markup.
  * @param {object} [options] - Wrapper settings that take precedence over story args.
- * @param {string} [options.theme] - Colorway name for the preview wrapper.
- * @param {string} [options.themeVariation] - Light or dark colorway variation.
+ * @param {string} [options.colorway] - Colorway name for the preview wrapper.
+ * @param {string} [options.colorwayVariation] - Light or dark colorway variation.
  * @param {string} [options.componentWidth] - Container width token.
  * @param {string} [options.componentAlignment] - Horizontal alignment token.
  * @param {string} [options.spacing] - Container spacing token.
  * @param {string} [options.innerClass] - Additional classes for the inner wrapper.
- * @param {boolean} [options.showBackground] - Whether to render the themed background.
+ * @param {boolean} [options.showBackground] - Whether to render the colorway background.
  * @returns {function(object=): string} A story renderer that adds Container markup.
  */
 export function withStorybookContainer(render, options = {}) {
@@ -29,8 +32,8 @@ export function withStorybookContainer(render, options = {}) {
   return (args = {}) => {
     // Read args for each render so changing a Storybook control updates the wrapper.
     const {
-      theme = args.theme ?? tokens.defaultColorway,
-      themeVariation = args.themeVariation ?? 'light',
+      colorway = args.colorway ?? defaultColorway,
+      colorwayVariation = args.colorwayVariation ?? 'light',
       componentWidth = args.width ?? 'content',
       componentAlignment = args.alignment ?? 'center',
       spacing = args.spacing ?? 'one',
@@ -38,8 +41,8 @@ export function withStorybookContainer(render, options = {}) {
       showBackground = args.showBackground ?? true,
     } = options;
     return container({
-      container__colorway: theme,
-      container__colorway__variation: themeVariation,
+      container__colorway: colorway,
+      container__colorway__variation: colorwayVariation,
       container__width: componentWidth,
       container__alignment: componentAlignment,
       container__spacing: spacing,

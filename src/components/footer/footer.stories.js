@@ -5,11 +5,11 @@
 import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './footer.component.yml';
 import docs from './footer.docs.js';
 import template from './footer.twig';
@@ -19,7 +19,6 @@ const widthControls = createContainerWidthControls({
   componentName: 'Footer',
   defaultWidth: properties.footer__width.default,
 });
-const themeControls = createContainerThemeControls({ componentName: 'Footer' });
 const fixture = argsFromSchema(schema.props);
 
 export default {
@@ -57,10 +56,10 @@ export default {
       `,
       { componentWidth: 'full', spacing: 'none', showBackground: false },
     ),
+    { context: storybookContainerContext },
   ),
   args: {
     footer__layout: fixture.footer__layout,
-    ...themeControls.args,
     ...widthControls.args,
     showSocial: true,
     showIdentifier: false,
@@ -75,7 +74,6 @@ export default {
       },
       table: { category: 'Appearance' },
     },
-    ...themeControls.argTypes,
     ...widthControls.argTypes,
     showSocial: {
       name: 'Show Social Links',

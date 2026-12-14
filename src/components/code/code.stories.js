@@ -5,11 +5,11 @@
 import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import { loadStorybookIcons } from '../../util/storybookIcons.js';
 import schema from './code.component.yml';
 import docs from './code.docs.js';
@@ -17,7 +17,6 @@ import template from './code.twig';
 import './code.js';
 
 const width = createContainerWidthControls({ componentName: 'Code' });
-const theme = createContainerThemeControls({ componentName: 'Code' });
 const { code__content, code__show_copy_button, code__max_lines, ...fixture } =
   argsFromSchema(schema.props);
 
@@ -39,6 +38,7 @@ export default {
           code__max_lines,
         }),
     ),
+    { context: storybookContainerContext },
   ),
   parameters: {
     docs,
@@ -54,7 +54,6 @@ export default {
   },
   argTypes: {
     ...width.argTypes,
-    ...theme.argTypes,
     code__content: {
       name: 'Source Text',
       control: 'text',
@@ -74,7 +73,6 @@ export default {
   },
   args: {
     ...width.args,
-    ...theme.args,
     code__content,
     code__show_copy_button,
     code__max_lines,

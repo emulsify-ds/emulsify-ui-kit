@@ -1,0 +1,142 @@
+/**
+ * @file Exercise the real Storybook manager and the first frame of each preview.
+ */
+import assert from 'node:assert/strict';
+import { launch } from 'puppeteer';
+import { startPaletteServer } from './storybook-globals.mjs';
+import { installedColorways } from '../src/util/storybook-colorways.js';
+
+const { selected, items } = installedColorways;
+const first = items.at(-1);
+const second = items[1] ?? selected;
+
+/** Observe paints in the preview iframe, without relying on the manager's state. */
+function watchPreview() {
+  if (window !== window.top) return;
+  window.__kitPaints = [];
+  function sample() {
+    const doc = document.querySelector(
+      '#storybook-preview-iframe',
+    )?.contentDocument;
+    const node = doc?.querySelector('.js-container');
+    if (node?.getClientRects().length) {
+      const css = doc.defaultView.getComputedStyle(node);
+      const value = [
+        node.dataset.componentColorway,
+        css.colorScheme,
+        doc.head.dataset.emulsifySkin,
+        css.getPropertyValue('--clr-body').trim(),
+      ].join('|');
+      if (window.__kitPaints.at(-1) !== value) window.__kitPaints.push(value);
+    }
+    requestAnimationFrame(sample);
+  }
+  requestAnimationFrame(sample);
+}
+
+/** Select from Storybook's own menu and verify the requested choice is installed. */
+async function select(page, label, value) {
+  const menu = await page.waitForSelector(`button[aria-label^="${label} "]`);
+  await menu.click();
+  const item = await page.waitForSelector(
+    `[role="option"][id$="-opt-${value}"]`,
+    { visible: true },
+  );
+  await item.click();
+}
+
+/** Wait for the expected Twig output, then check first paint and the settled scope. */
+async function expectPreview(page, item, mode, skin, firstPaint = false) {
+  const frame = await page.waitForFrame((candidate) =>
+    candidate.url().includes('/iframe.html?'),
+  );
+  const expected = item.value === 'system' ? mode : item.value + ' ' + mode;
+  await page.waitForFunction(
+    (prefix) => window.__kitPaints?.at(-1)?.startsWith(prefix),
+    {},
+    [expected, mode, skin, ''].join('|'),
+  );
+  const frames = await page.evaluate(() => window.__kitPaints);
+  const { scopes, scheme, color } = await frame.evaluate(() => {
+    const nodes = document.querySelectorAll('.js-container');
+    const css = getComputedStyle(nodes[0]);
+    return {
+      scopes: nodes.length,
+      scheme: css.colorScheme,
+      color: css.getPropertyValue('--clr-body').trim(),
+    };
+  });
+  assert.equal(scopes, 1, 'Use just one Container for the preview');
+  assert.equal(scheme, mode);
+  assert.ok(color);
+  const settled = [expected, mode, skin, color].join('|');
+  if (firstPaint)
+    assert.deepEqual(
+      frames,
+      [settled],
+      'The first visible frame must match the final selection',
+    );
+  assert.equal(frames.at(-1), settled);
+  return frame;
+}
+
+const server = await startPaletteServer('.out');
+let browser;
+try {
+  browser = await launch({
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+  });
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.evaluateOnNewDocument(watchPreview);
+  const open = (path, globals) =>
+    page.goto(`${server.baseUrl}/?path=/${path}&globals=${globals}`, {
+      waitUntil: 'domcontentloaded',
+    });
+  const direct = `colorway:${first.value};colorwayVariation:dark;skin:classic`;
+  await open('story/components-cta--cta', direct);
+  await expectPreview(page, first, 'dark', 'classic', true);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expectPreview(page, first, 'dark', 'classic', true);
+  await select(page, 'Container Colorway', second.value);
+  await expectPreview(page, second, 'dark', 'classic');
+  await select(page, 'Container Colorway Variation', 'light');
+  await expectPreview(page, second, 'light', 'classic');
+  await select(page, 'Preview an installed skin', 'none');
+  await expectPreview(page, second, 'light', 'none');
+  await page.click('#components-heading');
+  await page.waitForSelector('#components-heading--heading', { visible: true });
+  await page.click('#components-heading--heading');
+  await page.waitForFunction(() =>
+    location.search.includes('components-heading--heading'),
+  );
+  const heading = await expectPreview(page, second, 'light', 'none');
+  await heading.waitForSelector('#storybook-root .heading');
+  await select(page, 'Preview an installed skin', 'air');
+  await expectPreview(page, second, 'light', 'air');
+  await open('docs/components-cta--docs', direct);
+  const docs = await expectPreview(page, first, 'dark', 'classic', true);
+  await docs.waitForSelector('#storybook-docs .docblock-argstable');
+  const controls = await docs.$$eval(
+    '#storybook-docs .docblock-argstable tr',
+    (rows) => rows.map((r) => r.cells[0].innerText),
+  );
+  assert.ok(controls.length > 1, 'Check the rendered Docs controls');
+  assert.doesNotMatch(controls.join(' '), /theme|colorway/iu);
+  await select(page, 'Container Colorway Variation', 'light');
+  await expectPreview(page, first, 'light', 'classic');
+  await open(
+    'story/components-banner--banner',
+    'colorway:retired;colorwayVariation:removed;skin:retired;brand:basil',
+  );
+  await expectPreview(page, selected, 'light', 'air', true);
+  assert.deepEqual(errors, []);
+  console.log(
+    'Canvas, Docs, first frames, reload, stale URLs, story and skin switches passed.',
+  );
+} finally {
+  await browser?.close();
+  await server.close();
+}

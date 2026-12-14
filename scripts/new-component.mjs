@@ -303,15 +303,8 @@ ${docsText.replaceAll('`', '\\`')}
 import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '${sourcePath}/util/argsFromSchema.js';
-${
-  section
-    ? ''
-    : `import { withStorybookContainer } from '${sourcePath}/util/storybookContainer.js';
-`
-}import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '${sourcePath}/util/storybookContainerControls.js';
+import { storybookContainerContext${section ? '' : ', withStorybookContainer'} } from '${sourcePath}/util/storybookContainer.js';
+import { createContainerWidthControls } from '${sourcePath}/util/storybookContainerControls.js';
 import schema from './${name}.component.yml';
 import docs from './${name}.docs.js';
 import template from './${name}.twig';
@@ -319,7 +312,6 @@ import template from './${name}.twig';
 const width = createContainerWidthControls({
   componentName: '${title}',
 ${section ? `  defaultWidth: schema.props.properties.${prop('width')}.default,\n` : ''}});
-const theme = createContainerThemeControls({ componentName: '${title}' });
 const { ${content}, ...fixture } = argsFromSchema(schema.props);
 
 export default {
@@ -328,25 +320,23 @@ export default {
   parameters: { docs },
   render: renderTwig(${
     section
-      ? `({ width: sectionWidth, theme: sectionColorway, themeVariation, ...args }) =>
+      ? `({ width: sectionWidth, colorway, colorwayVariation, ...args }) =>
     template({
       ...fixture,
       ...args,
       ${prop('width')}: sectionWidth,
-      ${prop('colorway')}: sectionColorway,
-      ${prop('colorway__variation')}: themeVariation,
+      ${prop('colorway')}: colorway,
+      ${prop('colorway__variation')}: colorwayVariation,
       ${prop('show_background')}: true,
     })`
       : 'withStorybookContainer((args) => template({ ...fixture, ...args }))'
-  }),
+  }, { context: storybookContainerContext }),
   args: {
     ...width.args,
-    ...theme.args,
     ${content},
   },
   argTypes: {
     ...width.argTypes,
-    ...theme.argTypes,
     ${content}: {
       name: '${navigation ? 'Landmark Label' : 'Text'}',
       control: 'text',

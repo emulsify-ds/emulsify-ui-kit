@@ -42,7 +42,7 @@ Emulsify Core 4.6.0 applies the project preview's named annotations automaticall
 
 Repository Jest suites that use Twig or other test tools now live under `tests/components/` and `tests/layout/`. Run them from the kit repository with `npm test`.
 
-Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map width and colorway controls to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](storybook-conventions.md)
+Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map the width control and colorway globals to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](storybook-conventions.md)
 
 Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
 
@@ -73,7 +73,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `components-cards--card-horizontal`, `components-card--card-horizontal`, `components-teaser--inline` | `components-teaser--teaser` with Teaser Layout set to Inline. The former 2.0 preview also used the Spotlight style. |
 | `components-teaser--without-media` | `components-teaser--teaser` with Show Media off |
 | `components-button--*`, `components-typography-links--*`, `components-cta--*` story IDs | `components-cta--cta`. Use CTA Style, CTA Icon, Icon Position, CTA Element, or Open in New Tab to preview an action. Base styles plain text anchors. See `components-cta--docs` for caller attributes. |
-| `components-detail-list--default`, `components-detail-list--dark` | `components-detail-list--detail-list` with Detail List Theme Variation set to Light or Dark |
+| `components-detail-list--default`, `components-detail-list--dark` | `components-detail-list--detail-list` with Container Colorway Variation set to Light or Dark |
 | `components-embed--map` | `components-embed--embed` with Embed Source set to Map and Aspect Ratio set to 4:3 |
 | `components-forms--forms`, `components-forms--textfields-examples` | `components-forms-kitchen-sink-form--kitchen-sink-form` shows a named form with all supported controls. Use `components-forms-form-inputs--textfield` for an isolated field. |
 | `components-forms--checkboxes` | `components-forms-form-inputs--checkbox` with Input Type set to Checkboxes |
@@ -96,9 +96,9 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `components-offcanvas--modal` | `components-offcanvas--offcanvas` with Offcanvas Type set to Modal |
 | `components-headers-page-title--*`, `components-page-title--with-breadcrumbs`, `components-page-title--with-media` | `components-page-title--page-title`. Use Show Breadcrumbs or Show Media, and tune the other content controls for the composition. |
 | `components-typography--blockquote`, `components-blockquote--bar-left`, `components-blockquote--bar-right`, `components-blockquote--quote-left` | `components-pull-quote--pull-quote` with Pull Quote Style set to Bar or Quote Mark |
-| `components-resource-list--links-only`, `components-resource-list--dark` | `components-resource-list--resource-list`. Turn off Show Item Details and Show Heading for links only, or choose Dark for Resource List Theme Variation. |
+| `components-resource-list--links-only`, `components-resource-list--dark` | `components-resource-list--resource-list`. Turn off Show Item Details and Show Heading for links only, or choose Dark for Container Colorway Variation. |
 | `component-search--search`, `components-search--search`, `components-search--disclosure` | `components-forms-search--search`. For the disclosure, turn on Show Toggle and turn off Show Label. |
-| `components-stats-group--dark` | `components-stats-group--stats-group` with Stats Group Theme Variation set to Dark |
+| `components-stats-group--dark` | `components-stats-group--stats-group` with Container Colorway Variation set to Dark |
 | `components-status--status-examples`, `components-status--dismissible` | `components-status--status` with Dismissible off or on |
 | `components-typography--tables`, `components-table--wide` | `components-table--table`. Turn on Wide Table to preview seven columns. |
 | `components-tabs--narrow` | `components-tabs--tabs` with Tabs Width set to Narrow, Show Heading off, and Active Tab set to Access |
@@ -120,7 +120,7 @@ Install with `--colorways cast-iron,sea-salt` to limit named colorways. Omitting
 
 Component designs live in skin packages under `src/skins`, and each component's `_<name>-skin.scss` is a slot that Emulsify Core 5.0 or later fills from the active skin. Move local design changes into the corresponding modules in your own skin, and make it extend Classic when you want to keep its other styles.
 
-For projects using the kit scripts without the CLI, the former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. In Storybook, pass `{ brands, skins, settings }` to `createStorybookTheming()` using the `virtual:emulsify-skins` export. [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-a-brand-in-storybook)
+For projects using the kit scripts without the CLI, the former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. In Storybook, pass `{ skins, settings }` to `createStorybookTheming()` using the `virtual:emulsify-skins` export. [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-colorways-in-storybook)
 
 ### Reinstall the kit
 
@@ -151,7 +151,11 @@ Unwrapped content now uses System and follows the device scheme. To preserve the
 
 Use a name alone for light, a variation alone for the installed default, or neither for inheritance. Validate names against the generated enum before strict rendering. If a name disappears, Container falls back to the installed default, the first installed name or System. Gradients always use dark.
 
-Replace `data-component-theme` in CSS, exported role remaps and observers with `data-component-colorway`. Match the two tokens on the same Container, for example `[data-component-colorway~='sea-salt'][data-component-colorway~='dark']`. Remove attributes from hand-written page and component wrappers. Pass the inputs to Container instead. The Storybook args `theme` and `themeVariation` remain temporary preview adapters.
+Replace `data-component-theme` in CSS, exported role remaps and observers with `data-component-colorway`. Match the two tokens on the same Container, for example `[data-component-colorway~='sea-salt'][data-component-colorway~='dark']`. Remove attributes from hand-written page and component wrappers. Pass the inputs to Container instead.
+
+In Storybook, remove the Brand registration and `createContainerThemeControls()`. Replace `args=theme:sea-salt;themeVariation:dark` with `globals=colorway:sea-salt;colorwayVariation:dark` in links. Remove equivalent color defaults and argTypes from Docs and stories. Pass `{ context: storybookContainerContext }` to `renderTwig` so the preview uses the selection on its first frame. Actual section props still belong to the Twig template. [Preview setup](../README.md#preview-colorways-in-storybook)
+
+Replace `--brand none` with `--colorway system` in browser checks. For custom palette coverage use `--palette custom` or `--palette alternate` and run `npm run test:palette-reach`. The previous sample brands remain Theme Builder presets during the transition.
 
 The color sources build into `emulsify.colorways`, after `emulsify.tokens` and before `emulsify.base.structure`. Replace `emulsify.themes` in any layer order statement copied into project stylesheets. With no named colorway installed, the System theme supplies light and dark roles from CSS system colors.
 

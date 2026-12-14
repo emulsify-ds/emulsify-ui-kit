@@ -4,18 +4,17 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './back-to-top.component.yml';
 import docs from './back-to-top.docs.js';
 import template from './back-to-top.twig';
 import './back-to-top.js';
 
 const width = createContainerWidthControls({ componentName: schema.name });
-const theme = createContainerThemeControls({ componentName: schema.name });
 const { back_to_top__label } = argsFromSchema(schema.props);
 
 const renderArticle = withStorybookContainer(
@@ -75,15 +74,13 @@ export default {
   title: 'Components/Back to Top',
   tags: ['autodocs', 'experimental'],
   parameters: { docs, hasPageMain: true, layout: 'fullscreen' },
-  render: renderTwig(renderArticle),
+  render: renderTwig(renderArticle, { context: storybookContainerContext }),
   args: {
     ...width.args,
-    ...theme.args,
     back_to_top__label,
   },
   argTypes: {
     ...width.argTypes,
-    ...theme.argTypes,
     back_to_top__label: {
       name: 'Back to Top Label',
       control: 'text',

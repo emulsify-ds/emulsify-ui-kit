@@ -11,18 +11,16 @@ import {
   trackPreviewImages,
 } from './rendered-contrast-browser.mjs';
 import {
+  startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
 } from './storybook-globals.mjs';
+import { contrastCases } from './palette-matrix.mjs';
 
 const usage =
-  'Usage: npm run test:rendered-contrast -- [--skin air|classic|none] [--brand emulsify|basil|plum|none] [--settings none|serif|rounded] [--stories <regex>] [--report <file>] [--storybook-dir <dir>]';
+  'Usage: npm run test:rendered-contrast -- [--skin air|classic|none] [--colorway <name|system>] [--variation light|dark] [--palette default|custom|alternate] [--settings none|serif|rounded] [--stories <regex>] [--report <file>] [--storybook-dir <dir>]';
 const groups = new Set(['Components', 'Layout', 'Examples']);
 const viewport = { width: 1280, height: 800 };
-const variations = ['light', 'dark'];
-const skins = ['air', 'classic'];
-const brands = ['emulsify', 'basil', 'plum', 'none'];
-const presets = ['serif', 'rounded'];
 const timeout = 30_000;
 const workers = 4;
 
@@ -45,65 +43,12 @@ async function reviewPhase(label, run, limit = timeout) {
   }
 }
 
-function validateOptions(values) {
-  for (const [name, options] of [
-    ['skin', [...skins, 'none']],
-    ['brand', brands],
-    ['settings', ['none', ...presets]],
-  ]) {
-    if (values[name] !== undefined && !options.includes(values[name])) {
-      throw new Error(`--${name} must be one of ${options.join(', ')}.`);
-    }
-  }
-}
-
-function matrix(stories, themes, values) {
-  const fullSkins =
-    values.settings && values.settings !== 'none' ? ['air'] : skins;
-  const selectedSkins = values.skin ? [values.skin] : fullSkins;
-  const selectedBrands = values.brand
-    ? [values.brand]
-    : values.settings && values.settings !== 'none'
-      ? ['emulsify']
-      : brands;
-  const modes = selectedSkins.flatMap((skin) =>
-    selectedBrands.map((brand) => ({ skin, brand })),
-  );
-  const appearances = themes.flatMap((theme) =>
-    variations.map((variation) => ({ theme, variation })),
-  );
-  const cases = [];
-  for (const mode of modes) {
-    for (const { id, title } of stories) {
-      const settings = values.settings
-        ? [values.settings]
-        : mode.skin === 'air' &&
-            mode.brand === 'emulsify' &&
-            title.startsWith('Examples/')
-          ? ['none', ...presets]
-          : ['none'];
-      cases.push(
-        ...settings.flatMap((preset) =>
-          appearances.map((appearance) => ({
-            story: id,
-            ...mode,
-            ...appearance,
-            settings: preset,
-          })),
-        ),
-      );
-    }
-  }
-  return cases;
-}
-
-async function loadPreview(page, baseUrl, scenario, themes, phase) {
-  const { story, theme, variation } = scenario;
+async function loadPreview(page, baseUrl, scenario, phase) {
+  const { story } = scenario;
   const url = new URL('/iframe.html', baseUrl);
   url.search = new URLSearchParams({
     id: story,
     viewMode: 'story',
-    args: `theme:${theme};themeVariation:${variation}`,
     globals: storybookGlobals(scenario),
   });
   await phase('Loading preview', () =>
@@ -121,32 +66,13 @@ async function loadPreview(page, baseUrl, scenario, themes, phase) {
   await phase('Applying preview globals', () =>
     waitForPreviewGlobals(page, scenario),
   );
-  await page.evaluate(
-    (name, scheme, themeNames) => {
-      // Full-page examples can select fixed colorways. Switch their
-      // palette while keeping local variations, including always-dark gradients.
-      for (const section of document.querySelectorAll(
-        '#storybook-root .js-container[data-component-colorway]',
-      )) {
-        const tokens = section.dataset.componentColorway
-          .split(/\s+/u)
-          .filter(Boolean);
-        const local = tokens.filter((token) => !themeNames.includes(token));
-        if (!local.includes('light') && !local.includes('dark')) {
-          local.push(scheme);
-        }
-        section.dataset.componentColorway = [name, ...local].join(' ');
-      }
-      for (const media of document.querySelectorAll(
-        '#storybook-root video, #storybook-root audio',
-      )) {
-        media.pause();
-      }
-    },
-    theme,
-    variation,
-    themes,
-  );
+  await page.evaluate(() => {
+    for (const media of document.querySelectorAll(
+      '#storybook-root video, #storybook-root audio',
+    )) {
+      media.pause();
+    }
+  });
 }
 
 async function createPreview(browser) {
@@ -167,7 +93,7 @@ async function createPreview(browser) {
   }
 }
 
-async function audit(browser, baseUrl, cases, themes, allow) {
+async function audit(browser, server, cases, allow) {
   const results = new Array(cases.length);
   const active = new Map();
   let next = 0;
@@ -192,7 +118,12 @@ async function audit(browser, baseUrl, cases, themes, allow) {
           const measured = await reviewPhase(
             'Checking preview',
             async () => {
-              await loadPreview(page, baseUrl, scenario, themes, phase);
+              await loadPreview(
+                page,
+                server.urlFor(scenario.palette),
+                scenario,
+                phase,
+              );
               return measurePageContrast(page, phase, waitForImages);
             },
             timeout * 3,
@@ -241,8 +172,8 @@ async function audit(browser, baseUrl, cases, themes, allow) {
   return results;
 }
 
-function previewLabel({ story, skin, brand, settings, theme, variation }) {
-  return `${story} (${skin}, ${brand}, ${theme}/${variation}, settings ${settings})`;
+function previewLabel({ story, skin, palette, settings, colorway, variation }) {
+  return `${story} (${skin}, ${palette}, ${colorway}/${variation}, settings ${settings})`;
 }
 
 function printFindings(result, allow) {
@@ -279,12 +210,14 @@ function printFindings(result, allow) {
 function summarize(results) {
   const suites = new Map();
   for (const result of results) {
-    const { skin, brand, runs, findings, exemptions, error } = result;
-    const key = `${skin}:${brand}`;
+    const { skin, palette, colorway, runs, findings, exemptions, error } =
+      result;
+    const key = `${skin}:${palette}:${colorway}`;
     if (!suites.has(key)) {
       suites.set(key, {
         skin,
-        brand,
+        palette,
+        colorway,
         scenarios: 0,
         failed: 0,
         findings: 0,
@@ -301,14 +234,15 @@ function summarize(results) {
   }
   for (const {
     skin,
-    brand,
+    palette,
+    colorway,
     scenarios,
     failed,
     runs,
     exemptions,
   } of suites.values()) {
     console.log(
-      `Rendered contrast (${skin}, ${brand}): ${scenarios} previews, ${runs} text runs, ${failed} failed previews, ${exemptions} allowed findings.`,
+      `Rendered contrast (${skin}, ${palette}, ${colorway}): ${scenarios} previews, ${runs} text runs, ${failed} failed previews, ${exemptions} allowed findings.`,
     );
   }
   return [...suites.values()];
@@ -348,7 +282,9 @@ async function run() {
   const { values } = parseArgs({
     options: {
       skin: { type: 'string' },
-      brand: { type: 'string' },
+      palette: { type: 'string' },
+      colorway: { type: 'string' },
+      variation: { type: 'string' },
       settings: { type: 'string' },
       stories: { type: 'string' },
       report: { type: 'string' },
@@ -360,7 +296,7 @@ async function run() {
     console.log(usage);
     return;
   }
-  validateOptions(values);
+  storybookGlobals(values);
 
   const examplesOnly = values.settings && values.settings !== 'none';
   const pattern = values.stories
@@ -381,21 +317,15 @@ async function run() {
   const stories = allStories
     .filter(({ id }) => !pattern || pattern.test(id))
     .sort((a, b) => a.id.localeCompare(b.id));
-  const themes = Object.keys(tokens.colorways);
   if (!stories.length)
     throw new Error('No built Storybook stories match this check.');
-  if (!themes.length)
-    throw new Error('No named colorways found in the built tokens.');
-  const cases = matrix(stories, themes, values);
+  const cases = contrastCases(stories, Object.keys(tokens.colorways), values);
   const allow = await readAllowlist(new Set(allStories.map(({ id }) => id)));
 
-  const { startStorybookServer } = await import(
-    new URL(
-      './scripts/a11y.js',
-      import.meta.resolve('@emulsify/core/package.json'),
-    )
+  const server = await startPaletteServer(
+    directory,
+    cases.map(({ palette }) => palette),
   );
-  const server = await startStorybookServer(directory);
   let browser;
   try {
     browser = await launch({
@@ -403,7 +333,7 @@ async function run() {
       protocolTimeout: timeout,
     });
     const start = performance.now();
-    const results = await audit(browser, server.baseUrl, cases, themes, allow);
+    const results = await audit(browser, server, cases, allow);
     const summary = summarize(results);
     const elapsedSeconds = Math.round((performance.now() - start) / 100) / 10;
     if (values.report) {

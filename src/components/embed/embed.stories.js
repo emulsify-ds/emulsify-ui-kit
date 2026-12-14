@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './embed.component.yml';
 import docs from './embed.docs.js';
 import template from './embed.twig';
@@ -16,7 +14,6 @@ const widthControls = createContainerWidthControls({
   componentName: 'Embed',
   defaultWidth: schema.props.properties.embed__width.default,
 });
-const themeControls = createContainerThemeControls({ componentName: 'Embed' });
 const { embed__alignment, embed__ratio, ...fixture } = argsFromSchema(
   schema.props,
 );
@@ -49,27 +46,27 @@ export default {
       ],
     },
   },
-  render: renderTwig(({ width, theme, themeVariation, embedSource, ...args }) =>
-    template({
-      ...fixture,
-      ...args,
-      ...(embedSource === 'map' ? mapFixture : videoFixture),
-      embed__width: width,
-      embed__colorway: theme,
-      embed__colorway__variation: themeVariation,
-      embed__show_background: true,
-    }),
+  render: renderTwig(
+    ({ width, colorway, colorwayVariation, embedSource, ...args }) =>
+      template({
+        ...fixture,
+        ...args,
+        ...(embedSource === 'map' ? mapFixture : videoFixture),
+        embed__width: width,
+        embed__colorway: colorway,
+        embed__colorway__variation: colorwayVariation,
+        embed__show_background: true,
+      }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     embed__alignment,
     embed__ratio,
     embedSource: 'video',
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     embed__alignment: {
       name: 'Embed Alignment',
       control: {

@@ -31,6 +31,9 @@
   {% set slides = slides|merge([{ content: quote }]) %}
 {% endfor %}
 {{ include('emulsify-ui-kit:slider', {
+  slider__colorway: colorway|default(null),
+  slider__colorway__variation: colorwayVariation|default(null),
+  slider__show_background: colorway is defined or colorwayVariation is defined,
   slider__id: 'museum-testimonials',
   slider__heading: 'What visitors say',
   slider__heading_level: 2,

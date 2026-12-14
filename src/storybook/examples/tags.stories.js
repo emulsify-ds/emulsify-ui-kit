@@ -4,16 +4,14 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import tagsTwig from '../../components/tags/tags.twig';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
-
-const theme = createContainerThemeControls({ componentName: 'Tags' });
+import {
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
 
 export default {
   title: 'Examples/Tags',
   tags: ['!autodocs'],
-  args: theme.args,
-  argTypes: theme.argTypes,
   render: renderTwig(
     withStorybookContainer(() =>
       tagsTwig({
@@ -25,6 +23,7 @@ export default {
         ],
       }),
     ),
+    { context: storybookContainerContext },
   ),
 };
 

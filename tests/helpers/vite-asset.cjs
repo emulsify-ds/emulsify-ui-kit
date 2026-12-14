@@ -6,9 +6,10 @@ const { basename } = require('node:path');
 
 module.exports = {
   process(source, filename) {
-    const value = filename.endsWith('.codepoints')
-      ? source
-      : `/test-assets/${basename(filename)}`;
+    const value =
+      filename.endsWith('.codepoints') || filename.endsWith('.css')
+        ? source
+        : `/test-assets/${basename(filename)}`;
     return { code: `module.exports = ${JSON.stringify(value)};` };
   },
 };

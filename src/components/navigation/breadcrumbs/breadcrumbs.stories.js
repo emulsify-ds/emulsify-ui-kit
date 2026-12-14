@@ -5,15 +5,14 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import '../base/base.js';
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../../util/storybookContainerControls.js';
+import {
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../../util/storybookContainer.js';
 import schema from './breadcrumbs.component.yml';
 import docs from './breadcrumbs.docs.js';
 import template from './breadcrumbs.twig';
 
-const themeControls = createContainerThemeControls({
-  componentName: 'Breadcrumbs',
-});
 const { breadcrumbs__items, breadcrumbs__label, ...fixture } = argsFromSchema(
   schema.props,
 );
@@ -60,15 +59,14 @@ export default {
           ).slice(-breadcrumbCount),
         }),
     ),
+    { context: storybookContainerContext },
   ),
   args: {
-    ...themeControls.args,
     narrowPreview: false,
     breadcrumbCount: breadcrumbs__items.length,
     breadcrumbs__label,
   },
   argTypes: {
-    ...themeControls.argTypes,
     narrowPreview: {
       name: 'Preview Narrow Trail',
       control: 'boolean',

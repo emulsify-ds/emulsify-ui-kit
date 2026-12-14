@@ -6,18 +6,15 @@ import { renderTwig } from '@emulsify/core/storybook';
 import '../../cta/cta.js';
 import '../base/base.js';
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../../util/storybookContainerControls.js';
 import schema from './section.component.yml';
 import docs from './section.docs.js';
 import template from './section.twig';
 
-const themeControls = createContainerThemeControls({
-  componentName: schema.name,
-});
 const widthControls = createContainerWidthControls({
   componentName: schema.name,
 });
@@ -40,15 +37,12 @@ export default {
       ],
     },
   },
-  args: {
-    ...themeControls.args,
-    ...widthControls.args,
-  },
-  argTypes: {
-    ...themeControls.argTypes,
-    ...widthControls.argTypes,
-  },
-  render: renderTwig(withStorybookContainer(() => template(fixture))),
+  args: widthControls.args,
+  argTypes: widthControls.argTypes,
+  render: renderTwig(
+    withStorybookContainer(() => template(fixture)),
+    { context: storybookContainerContext },
+  ),
 };
 
 export const Section = {};

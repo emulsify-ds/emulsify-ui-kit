@@ -5,11 +5,11 @@
 import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../../util/storybookContainerControls.js';
 import { loadFormInputIcons } from '../../../util/storybookFormInputIcons.js';
 import ctaTwig from '../../cta/cta.twig';
 import inputTwig from '../form-input/form-input.twig';
@@ -25,7 +25,6 @@ const width = createContainerWidthControls({
   componentName,
   defaultWidth: 'narrow',
 });
-const theme = createContainerThemeControls({ componentName });
 const fixture = argsFromSchema(schema.props);
 const fields = [
   {
@@ -95,17 +94,17 @@ export default {
   title: 'Components/Forms/Error Summary',
   tags: ['autodocs', 'experimental'],
   parameters: { docs },
-  render: renderTwig(withStorybookContainer(renderPreview)),
+  render: renderTwig(withStorybookContainer(renderPreview), {
+    context: storybookContainerContext,
+  }),
   args: {
     ...width.args,
-    ...theme.args,
     error_summary__heading: fixture.error_summary__heading,
     error_summary__text: 'Review these fields to complete your registration.',
     error_summary__autofocus: fixture.error_summary__autofocus,
   },
   argTypes: {
     ...width.argTypes,
-    ...theme.argTypes,
     error_summary__heading: {
       name: 'Error Summary Heading',
       control: 'text',

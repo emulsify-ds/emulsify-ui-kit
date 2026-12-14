@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './process-list.component.yml';
 import docs from './process-list.docs.js';
 import template from './process-list.twig';
@@ -16,7 +14,6 @@ const width = createContainerWidthControls({
   componentName: 'Process List',
   defaultWidth: schema.props.properties.process_list__width.default,
 });
-const theme = createContainerThemeControls({ componentName: 'Process List' });
 const fixture = argsFromSchema(schema.props);
 
 export default {
@@ -34,12 +31,18 @@ export default {
     },
   },
   render: renderTwig(
-    ({ width, theme, themeVariation, processListStyle, processListStart }) =>
+    ({
+      width,
+      colorway,
+      colorwayVariation,
+      processListStyle,
+      processListStart,
+    }) =>
       template({
         ...fixture,
         process_list__width: width,
-        process_list__colorway: theme,
-        process_list__colorway__variation: themeVariation,
+        process_list__colorway: colorway,
+        process_list__colorway__variation: colorwayVariation,
         process_list__show_background: true,
         process_list__id: 'community-garden-application',
         process_list__style: processListStyle,
@@ -52,16 +55,15 @@ export default {
             '<p>Keep track of key dates for this year’s community garden application.</p>',
         }),
       }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...width.args,
-    ...theme.args,
     processListStyle: fixture.process_list__style,
     processListStart: fixture.process_list__start,
   },
   argTypes: {
     ...width.argTypes,
-    ...theme.argTypes,
     processListStyle: {
       name: 'Process List Style',
       control: {

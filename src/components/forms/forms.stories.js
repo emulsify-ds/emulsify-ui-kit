@@ -5,11 +5,11 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import containerTwig from '../../layout/container/container.twig';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import { loadFormInputIcons } from '../../util/storybookFormInputIcons.js';
 import ctaTwig from '../cta/cta.twig';
 import errorSummaryTwig from './error-summary/error-summary.twig';
@@ -29,7 +29,6 @@ import './form-input/form-input.js';
 
 const componentName = 'Kitchen Sink Form';
 const width = createContainerWidthControls({ componentName });
-const theme = createContainerThemeControls({ componentName });
 const fixture = argsFromSchema(schema.props);
 const headingId = 'kitchen-sink-form-heading';
 
@@ -444,17 +443,13 @@ function renderKitchenSink({ showErrorSummary, idPrefix = '' }) {
   });
 }
 
-function renderKitchenSinkOnBackgrounds({
-  theme: themeName,
-  width,
-  showErrorSummary,
-}) {
+function renderKitchenSinkOnBackgrounds({ colorway, width, showErrorSummary }) {
   return ['texture', 'gradient']
     .map((background) => {
       const gradient = background === 'gradient';
       return containerTwig({
         container__id: `kitchen-sink-${background}`,
-        container__colorway: themeName,
+        container__colorway: colorway,
         container__colorway__variation: gradient ? 'dark' : 'light',
         container__gradient: gradient,
         container__texture: gradient ? null : 'waves',
@@ -486,11 +481,12 @@ export default {
       ],
     },
   },
-  render: renderTwig(withStorybookContainer(renderKitchenSink)),
-  args: { ...width.args, ...theme.args, showErrorSummary: false },
+  render: renderTwig(withStorybookContainer(renderKitchenSink), {
+    context: storybookContainerContext,
+  }),
+  args: { ...width.args, showErrorSummary: false },
   argTypes: {
     ...width.argTypes,
-    ...theme.argTypes,
     showErrorSummary: {
       name: 'Kitchen Sink Form Error Summary',
       control: 'boolean',
@@ -506,10 +502,11 @@ export const KitchenSinkForm = {
 export const KitchenSinkOnBackgrounds = {
   name: 'Kitchen sink on backgrounds',
   loaders: [loadFormInputIcons],
-  render: renderTwig(renderKitchenSinkOnBackgrounds),
+  render: renderTwig(renderKitchenSinkOnBackgrounds, {
+    context: storybookContainerContext,
+  }),
   args: { showErrorSummary: true },
   parameters: {
-    controls: { exclude: ['themeVariation'] },
     percy: { additionalSnapshots: [] },
   },
 };

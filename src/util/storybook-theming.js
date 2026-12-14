@@ -1,5 +1,5 @@
 /**
- * @file Shares Skin, Brand, and Settings controls across Storybook previews.
+ * @file Shares skin, colorway and settings controls across Storybook previews.
  */
 
 import components from '../components/components.json' with { type: 'json' };
@@ -12,9 +12,10 @@ import {
 import {
   customThemeChange,
   exportBuilderCss,
-  readBuilderSettings,
   readThemePreview,
 } from './storybook-theme-file.js';
+
+import { installedColorways } from './storybook-colorways.js';
 
 const removedRules = [];
 const settingsStyle = 'style[data-emulsify-settings]';
@@ -91,10 +92,9 @@ function removeHiddenLayers() {
  * Applies the selected layers and watches for styles that Vite adds or reloads.
  *
  * @param {boolean} nextHideSkin - Whether to hide the built skin layers.
- * @param {string} brand - The current Storybook Brand global.
+ * @param {boolean} nextHideThemes - Exercise System colors without the named layer.
  */
-function setPreviewLayers(nextHideSkin, brand) {
-  const nextHideThemes = brand === 'none';
+function setPreviewLayers(nextHideSkin, nextHideThemes) {
   if (hideSkin === nextHideSkin && hideThemes === nextHideThemes) return;
 
   if (observer) {
@@ -120,36 +120,13 @@ function setPreviewLayers(nextHideSkin, brand) {
     });
     document.head.addEventListener('load', removeHiddenLayers, true);
   }
-  document.head.toggleAttribute('data-emulsify-theme-none', hideThemes);
+  document.head.toggleAttribute('data-emulsify-system', hideThemes);
 }
 
 /**
- * Applies a brand after the other preview styles.
- *
- * @param {string} brand - The selected Storybook Brand global.
- * @param {string|undefined} css - The brand's unlayered theme file.
- */
-function setPreviewBrand(brand, css) {
-  const current = document.head.querySelector('style[data-emulsify-brand]');
-  if (!css) {
-    current?.remove();
-    return;
-  }
-  if (current?.dataset.emulsifyBrand === brand && current.textContent === css) {
-    return;
-  }
-  const style = document.createElement('style');
-  style.dataset.emulsifyBrand = brand;
-  style.textContent = css;
-  current?.remove();
-  document.head.insertBefore(style, document.head.querySelector(settingsStyle));
-}
-
-/**
- * Creates preview annotations for installed skins, brands, and their settings.
+ * Creates preview annotations for installed skins, colorways and settings.
  *
  * @param {object} [options] - Storybook theme and skin settings.
- * @param {{[name: string]: string}} [options.brands] - Display names mapped to theme CSS.
  * @param {{[name: string]: string}} [options.settings] - Display names mapped to skin settings CSS.
  * @param {string} [options.lens] - Inline Air lens filters for the optional toolbar control.
  * @param {object} [options.skins] - Core's virtual skin module.
@@ -159,7 +136,6 @@ function setPreviewBrand(brand, css) {
  * @returns {object} Storybook global types, initial globals, and decorators.
  */
 export function createStorybookTheming({
-  brands = {},
   settings = {},
   lens,
   skins: { activeSkin = 'none', skins = [], loadSkinStyles } = {},
@@ -171,41 +147,6 @@ export function createStorybookTheming({
     skinNames.add(name);
   }
   skinItems.push({ value: 'none', title: 'Structure only' });
-  const themes = new Map();
-  const brandItems = [{ value: 'emulsify', title: 'Emulsify' }];
-  for (const [title, css] of Object.entries(brands)) {
-    const value = title.toLowerCase().trim().replace(/\s+/gu, '-');
-    if (
-      !/^[a-z0-9-]+$/u.test(value) ||
-      value === 'emulsify' ||
-      value === 'none' ||
-      themes.has(value)
-    ) {
-      throw new Error(`Invalid or duplicate Storybook brand name: ${title}`);
-    }
-    themes.set(value, css);
-    brandItems.push({ value, title });
-  }
-
-  const customItem = brandItems.find(
-    /**
-     * Finds a configured brand that uses the builder slug.
-     * @param {object} item - Brand toolbar item.
-     * @returns {boolean} Whether it conflicts with the builder slug.
-     */
-    (item) => item.value === 'custom',
-  );
-  if (customItem) {
-    // Keep a project's existing Custom brand selectable beside the draft.
-    let slug = 'custom-project';
-    while (themes.has(slug)) slug += '-project';
-    themes.set(slug, themes.get('custom'));
-    customItem.value = slug;
-    customItem.title += ' (Project)';
-  }
-  brandItems.push({ value: 'custom', title: 'Custom' });
-  brandItems.push({ value: 'none', title: 'No theme' });
-
   const presets = new Map();
   const settingsItems = [{ value: 'none', title: 'None' }];
   for (const [title, css] of Object.entries(settings)) {
@@ -222,7 +163,7 @@ export function createStorybookTheming({
   }
   settingsItems.push({ value: 'custom', title: 'Custom' });
 
-  let selectedBrand;
+  let useSystem;
   let selectedSkin;
   let selectedSettings;
   let toolbarSkin;
@@ -275,41 +216,36 @@ export function createStorybookTheming({
       if (!style.isConnected) return;
       style.remove();
       selectedSkin = undefined;
-      setPreviewLayers(activeSkin === 'none', selectedBrand);
+      setPreviewLayers(activeSkin === 'none', useSystem);
       console.error(`Could not load the Storybook skin "${skin}".`, error);
     }
   }
 
-  /** Uses the tab's temporary preview or the Brand toolbar selection. */
-  function applyBrand() {
-    if (selectedBrand === 'none') {
-      setPreviewBrand(selectedBrand);
-      return;
-    }
-    const preview = readThemePreview(window, tokens);
-    if (preview) {
-      setPreviewBrand(
-        'theme-builder-preview',
-        exportBuilderCss(preview, tokens, summary.version, { preview: true }),
-      );
-      return;
-    }
-    if (selectedBrand !== 'custom') {
-      setPreviewBrand(selectedBrand, themes.get(selectedBrand));
-      return;
-    }
-    const draft = readBuilderSettings(window, tokens);
-    const fallback = draft ? undefined : themes.get('custom');
-    setPreviewBrand(
-      'custom',
-      fallback ??
-        exportBuilderCss(draft ?? {}, tokens, summary.version, {
-          preview: true,
-        }),
+  /** Keep the editor’s explicit tab preview independent of toolbar choices. */
+  function applyThemePreview() {
+    const current = document.head.querySelector(
+      'style[data-emulsify-theme-preview]',
     );
+    const preview = !useSystem && readThemePreview(window, tokens);
+    if (!preview) {
+      current?.remove();
+      return;
+    }
+    const css = exportBuilderCss(preview, tokens, summary.version, {
+      preview: true,
+    });
+    if (current?.textContent === css) return;
+    const style = current ?? document.createElement('style');
+    style.dataset.emulsifyThemePreview = '';
+    style.textContent = css;
+    if (!current)
+      document.head.insertBefore(
+        style,
+        document.head.querySelector(settingsStyle),
+      );
   }
 
-  /** Applies the selected unlayered settings after the brand. */
+  /** Applies the selected unlayered settings after the editor preview. */
   function applySettings() {
     const { head } = document;
     const css =
@@ -367,7 +303,7 @@ export function createStorybookTheming({
    */
   function applyPreviewSkin(loadedSkin) {
     const skin = guideSkin ?? toolbarSkin;
-    setPreviewLayers(skin === 'none' || skin !== activeSkin, selectedBrand);
+    setPreviewLayers(skin === 'none' || skin !== activeSkin, useSystem);
     void applySkin(
       skin,
       loadedSkin?.name === skin ? loadedSkin.css : undefined,
@@ -395,19 +331,32 @@ export function createStorybookTheming({
           items: skinItems,
         },
       },
-      brand: {
-        name: 'Brand',
-        description:
-          'Choose a brand for the preview or use the System theme without a brand.',
+      colorway: {
+        name: 'Container Colorway',
+        description: 'Container Colorway',
         toolbar: {
           icon: 'circlehollow',
+          title: installedColorways.selected.title,
           dynamicTitle: true,
-          items: brandItems,
+          items: installedColorways.items,
+        },
+      },
+      colorwayVariation: {
+        name: 'Container Colorway Variation',
+        description: 'Container Colorway Variation',
+        toolbar: {
+          icon: 'contrast',
+          title: 'Light',
+          dynamicTitle: true,
+          items: [
+            { value: 'light', title: 'Light' },
+            { value: 'dark', title: 'Dark' },
+          ],
         },
       },
       settings: {
         name: 'Settings',
-        description: 'Apply settings to the current skin and theme.',
+        description: 'Apply settings to the current skin and colorway.',
         toolbar: {
           icon: 'cog',
           dynamicTitle: true,
@@ -431,7 +380,8 @@ export function createStorybookTheming({
     },
     initialGlobals: {
       skin: activeSkin,
-      brand: 'emulsify',
+      colorway: installedColorways.selected.value,
+      colorwayVariation: 'light',
       settings: 'none',
       ...(lens && { lens: 'off' }),
     },
@@ -444,7 +394,7 @@ export function createStorybookTheming({
        * @param {object} context - The Storybook context.
        * @param {string} context.id - The Storybook story ID.
        * @param {object} context.globals - Storybook preview globals.
-       * @param {string} context.globals.brand - The selected brand.
+       * @param {string} context.globals.colorway - The requested colorway.
        * @param {string} context.globals.skin - The selected skin.
        * @param {string} context.globals.settings - The selected settings.
        * @param {string} [context.globals.lens] - The selected lens mode.
@@ -455,19 +405,21 @@ export function createStorybookTheming({
         Story,
         {
           id,
-          globals: { brand, skin, settings: activeSettings, lens: lensMode },
+          globals: { colorway, skin, settings: activeSettings, lens: lensMode },
           loaded,
         },
       ) => {
-        if (selectedBrand === undefined) {
-          window.addEventListener(customThemeChange, applyBrand);
+        if (useSystem === undefined) {
+          window.addEventListener(customThemeChange, applyThemePreview);
           window.addEventListener(skinSettingsChange, applySettings);
           window.addEventListener(
             'emulsify:skin-settings-skin-change',
             applyGuideSkin,
           );
         }
-        selectedBrand = brand ?? 'emulsify';
+        useSystem =
+          colorway === 'system' ||
+          installedColorways.selected.value === 'system';
         selectedSettings =
           activeSettings === 'custom' || presets.has(activeSettings)
             ? activeSettings
@@ -478,7 +430,7 @@ export function createStorybookTheming({
         toolbarSkin = nextToolbarSkin;
         storyId = id;
         applyPreviewSkin(loaded?.emulsifySkin);
-        applyBrand();
+        applyThemePreview();
         applySettings();
         if (lens) applyLens(lensMode);
         return Story();

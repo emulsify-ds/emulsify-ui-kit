@@ -4,11 +4,11 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../../util/storybookContainerControls.js';
 import schema from './search.component.yml';
 import docs from './search.docs.js';
 import template from './search.twig';
@@ -16,7 +16,6 @@ import '../../cta/cta.js';
 import './search.js';
 
 const widthControls = createContainerWidthControls({ componentName: 'Search' });
-const themeControls = createContainerThemeControls({ componentName: 'Search' });
 const { search__show_label, search__show_toggle, ...fixture } = argsFromSchema(
   schema.props,
 );
@@ -38,13 +37,11 @@ export default {
   },
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     search__show_label,
     search__show_toggle,
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     search__show_label: {
       name: 'Show Label',
       control: 'boolean',
@@ -68,6 +65,7 @@ export default {
           search__show_toggle: showToggle,
         }),
     ),
+    { context: storybookContainerContext },
   ),
 };
 

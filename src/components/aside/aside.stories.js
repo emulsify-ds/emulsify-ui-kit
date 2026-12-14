@@ -4,11 +4,11 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './aside.component.yml';
 import docs from './aside.docs.js';
 import template from './aside.twig';
@@ -17,7 +17,6 @@ const widthControls = createContainerWidthControls({
   componentName: 'Aside',
   defaultWidth: 'narrow',
 });
-const themeControls = createContainerThemeControls({ componentName: 'Aside' });
 const {
   aside__element,
   aside__ctas_placement,
@@ -43,7 +42,8 @@ export default {
       additionalSnapshots: [
         {
           name: 'Components/Aside: Split Actions',
-          args: { aside__ctas_placement: 'split', themeVariation: 'dark' },
+          args: { aside__ctas_placement: 'split' },
+          globals: { colorwayVariation: 'dark' },
         },
         {
           name: 'Components/Aside: Embedded',
@@ -65,10 +65,10 @@ export default {
             aside__element === 'div' ? embeddedItems : fixture.aside__items,
         }),
     ),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     aside__ctas_placement,
     showLabel: true,
     showActions: true,
@@ -76,7 +76,6 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     aside__ctas_placement: {
       name: 'Actions Placement',
       control: {

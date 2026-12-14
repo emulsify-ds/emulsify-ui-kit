@@ -1,19 +1,13 @@
 /**
- * @file Tests legacy and component-specific Container controls.
+ * @file Tests Container width controls and render-time colorway globals.
  */
 
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../src/util/storybookContainerControls.js';
+import { createContainerWidthControls } from '../../src/util/storybookContainerControls.js';
 
-const themeOptions = ['cast-iron', 'sea-salt', 'blue-plate', 'pilot-light'];
-const themeLabels = {
-  'cast-iron': 'Cast Iron',
-  'sea-salt': 'Sea Salt',
-  'blue-plate': 'Blue Plate',
-  'pilot-light': 'Pilot Light',
-};
+import {
+  colorwayChoices,
+  installedColorways,
+} from '../../src/util/storybook-colorways.js';
 
 test('preserves the width control and args for existing stories', () => {
   expect(createContainerWidthControls()).toStrictEqual({
@@ -61,53 +55,60 @@ test('accepts a labelled width control with its own arg, default, and condition'
   });
 });
 
-test('offers named palette options and labels to existing stories', () => {
-  expect(createContainerThemeControls()).toStrictEqual({
-    argTypes: {
-      theme: {
-        name: 'Container colorway',
-        control: { type: 'select', labels: themeLabels },
-        options: themeOptions,
-        table: { category: 'Appearance' },
-      },
-      themeVariation: {
-        name: 'Colorway variation',
-        control: { type: 'select', labels: { light: 'Light', dark: 'Dark' } },
-        options: ['light', 'dark'],
-        table: { category: 'Appearance' },
-      },
-    },
-    args: { theme: 'cast-iron', themeVariation: 'light' },
+test('uses the installed order and labels without making colors story args', () => {
+  expect(installedColorways.items).toEqual([
+    { value: 'cast-iron', title: 'Cast Iron' },
+    { value: 'sea-salt', title: 'Sea Salt' },
+    { value: 'blue-plate', title: 'Blue Plate' },
+    { value: 'pilot-light', title: 'Pilot Light' },
+  ]);
+  const args = { width: 'wide', colorway: 'other', colorwayVariation: 'light' };
+  expect(
+    installedColorways.context(args, {
+      globals: { colorway: 'pilot-light', colorwayVariation: 'dark' },
+    }),
+  ).toEqual({
+    width: 'wide',
+    colorway: 'pilot-light',
+    colorwayVariation: 'dark',
   });
+  expect(args.colorway).toBe('other');
 });
 
-test('accepts labelled colorway controls with their own args and a shared condition', () => {
-  const condition = { arg: 'showTheme', eq: true };
-
-  expect(
-    createContainerThemeControls({
-      componentName: 'Card',
-      themeArg: 'cardTheme',
-      themeVariationArg: 'cardThemeVariation',
-      condition,
-    }),
-  ).toStrictEqual({
-    argTypes: {
-      cardTheme: {
-        name: 'Card Colorway',
-        control: { type: 'select', labels: themeLabels },
-        options: themeOptions,
-        if: condition,
-        table: { category: 'Appearance' },
-      },
-      cardThemeVariation: {
-        name: 'Card Colorway Variation',
-        control: { type: 'select', labels: { light: 'Light', dark: 'Dark' } },
-        options: ['light', 'dark'],
-        if: condition,
-        table: { category: 'Appearance' },
-      },
+test('resolves stale links against the installed default, including a custom roster', () => {
+  const partial = colorwayChoices({
+    colorways: {
+      'sea-salt': { label: 'Sea Salt' },
+      studio: { label: 'Project colors' },
     },
-    args: { cardTheme: 'cast-iron', cardThemeVariation: 'light' },
+    defaultColorway: 'studio',
   });
+  expect(partial.selected).toEqual({
+    value: 'studio',
+    title: 'Project colors',
+  });
+  expect(
+    partial.context(
+      {},
+      { globals: { colorway: 'cast-iron', colorwayVariation: 'retired' } },
+    ),
+  ).toEqual({ colorway: 'studio', colorwayVariation: 'light' });
+  expect(
+    partial.context({}, { globals: { colorway: 'sea-salt' } }).colorway,
+  ).toBe('sea-salt');
+  expect(
+    colorwayChoices({ colorways: { studio: { label: 'Studio' } } }).selected
+      .value,
+  ).toBe('studio');
+});
+
+test('System is the only choice without a roster and receives variation alone', () => {
+  const empty = colorwayChoices({ colorways: {} });
+  expect(empty.items).toEqual([{ value: 'system', title: 'System' }]);
+  expect(
+    empty.context(
+      {},
+      { globals: { colorway: 'sea-salt', colorwayVariation: 'dark' } },
+    ),
+  ).toEqual({ colorway: null, colorwayVariation: 'dark' });
 });

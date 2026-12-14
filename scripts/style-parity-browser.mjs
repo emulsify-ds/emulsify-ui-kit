@@ -7,21 +7,17 @@ import { join } from 'node:path';
 import { launch } from 'puppeteer';
 import { elementKey } from './style-parity-model.mjs';
 import {
+  startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
 } from './storybook-globals.mjs';
-
-const corePackage = import.meta.resolve('@emulsify/core/package.json');
-const { startStorybookServer } = await import(
-  new URL('./scripts/a11y.js', corePackage)
-);
 
 const selector = '#storybook-root *';
 const viewports = [
   { width: 1280, height: 800 },
   { width: 320, height: 640 },
 ];
-const variations = ['light', 'dark'];
+
 const groups = new Set(['Components', 'Layout', 'Examples']);
 const timeout = 30_000;
 
@@ -282,7 +278,7 @@ async function captureStory(
   browser,
   baseUrl,
   { story, viewport, variation },
-  { globals, skin, brand, settings },
+  values,
 ) {
   const page = await browser.newPage({ type: 'window' });
   const size = `${viewport.width}x${viewport.height}`;
@@ -291,8 +287,7 @@ async function captureStory(
     url.search = new URLSearchParams({
       id: story,
       viewMode: 'story',
-      args: `themeVariation:${variation}`,
-      ...(globals ? { globals } : {}),
+      globals: storybookGlobals({ ...values, variation }),
     });
     await page.setViewport(viewport);
     await page.emulateMediaFeatures([
@@ -312,7 +307,7 @@ async function captureStory(
           ?.textContent,
     );
     if (storyError) throw new Error(`Storybook preview error: ${storyError}`);
-    await waitForPreviewGlobals(page, { skin, brand, settings });
+    await waitForPreviewGlobals(page, { ...values, variation });
     await page.waitForFunction(prepareMedia, { timeout });
     await page.waitForNetworkIdle({ idleTime: 250, timeout });
     await page.evaluate(settlePreview);
@@ -332,9 +327,9 @@ async function captureStory(
 
 export async function captureStyles(
   storybookDir,
-  { skin, brand, settings, mapCase = (entry) => entry } = {},
+  { mapCase = (entry) => entry, ...values } = {},
 ) {
-  const globals = storybookGlobals({ skin, brand, settings });
+  const variations = values.variation ? [values.variation] : ['light', 'dark'];
   const { entries } = JSON.parse(
     await readFile(join(storybookDir, 'index.json'), 'utf8'),
   );
@@ -352,7 +347,7 @@ export async function captureStyles(
       variations.map((variation) => ({ story, viewport, variation })),
     ),
   );
-  const server = await startStorybookServer(storybookDir);
+  const server = await startPaletteServer(storybookDir, [values.palette]);
   let browser;
   try {
     browser = await launch({
@@ -368,7 +363,7 @@ export async function captureStyles(
           browser,
           server.baseUrl,
           checks[index],
-          { globals, skin, brand, settings },
+          values,
         );
         cases[index] = await mapCase(captured, index);
       }

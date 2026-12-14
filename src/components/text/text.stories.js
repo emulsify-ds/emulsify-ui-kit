@@ -4,17 +4,16 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './text.component.yml';
 import docs from './text.docs.js';
 import textTwig from './text.twig';
 import elementTwig from './_text.twig';
 
-const themeControls = createContainerThemeControls({ componentName: 'Text' });
 const widthControls = createContainerWidthControls({
   componentName: 'Text',
   defaultWidth: schema.props.properties.text__width.default,
@@ -86,12 +85,12 @@ export default {
     },
   },
   render: renderTwig(
-    ({ width, theme, themeVariation, text__alignment, textExample }) => {
+    ({ width, colorway, colorwayVariation, text__alignment, textExample }) => {
       if (textExample === 'single') {
         return renderElement({
           width,
-          theme,
-          themeVariation,
+          colorway,
+          colorwayVariation,
           alignment: text__alignment,
           text__content: singleElement,
         });
@@ -101,22 +100,21 @@ export default {
         ...fixture,
         text__alignment,
         text__width: width,
-        text__colorway: theme,
-        text__colorway__variation: themeVariation,
+        text__colorway: colorway,
+        text__colorway__variation: colorwayVariation,
         text__show_background: true,
         text__content: formattedExamples[textExample],
       });
     },
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     text__alignment,
     textExample: 'formatted',
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     text__alignment: {
       name: 'Text Alignment',
       description: 'Positions the text column within the section.',

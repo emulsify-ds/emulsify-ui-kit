@@ -4,13 +4,14 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
+import {
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
 import schema from './logo.component.yml';
 import docs from './logo.docs.js';
 import template from './logo.twig';
 
-const themeControls = createContainerThemeControls({ componentName: 'Logo' });
 const fixture = argsFromSchema(schema.props);
 const styleLabels = { default: 'Default', header: 'Header' };
 
@@ -39,14 +40,13 @@ export default {
         logo__modifiers: logoStyle === 'header' ? ['header'] : [],
       }),
     ),
+    { context: storybookContainerContext },
   ),
   args: {
-    ...themeControls.args,
     logoStyle: 'default',
     linkToHome: false,
   },
   argTypes: {
-    ...themeControls.argTypes,
     logoStyle: {
       name: 'Logo Style',
       control: { type: 'select', labels: styleLabels },

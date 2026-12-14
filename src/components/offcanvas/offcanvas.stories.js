@@ -4,11 +4,11 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import cta from '../cta/cta.twig';
 import schema from './offcanvas.component.yml';
 import docs from './offcanvas.docs.js';
@@ -20,9 +20,6 @@ const widthControls = createContainerWidthControls({
   widthArg: 'offcanvas__width',
   defaultWidth: 'narrow',
   condition: { arg: 'offcanvas__type', eq: 'modal' },
-});
-const themeControls = createContainerThemeControls({
-  componentName: 'Offcanvas',
 });
 const { properties } = schema.props;
 const {
@@ -63,14 +60,12 @@ export default {
   },
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     offcanvas__type,
     offcanvas__direction,
     offcanvas__show_heading,
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     offcanvas__type: {
       name: 'Offcanvas Type',
       control: { type: 'select', labels: { pane: 'Pane', modal: 'Modal' } },
@@ -117,6 +112,7 @@ export default {
           offcanvas__show_heading: showHeading,
         }),
     ),
+    { context: storybookContainerContext },
   ),
 };
 

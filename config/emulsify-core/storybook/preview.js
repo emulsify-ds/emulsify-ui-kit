@@ -9,8 +9,6 @@ import * as skins from 'virtual:emulsify-skins';
 import componentIndex from '../../../src/components/components.json';
 import { componentStatusNotice } from '../../../src/util/component-docs.js';
 import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
-import Basil from '../../../src/storybook/brands/basil.css?raw';
-import Plum from '../../../src/storybook/brands/plum.css?raw';
 import Rounded from '../../../src/storybook/settings/rounded.css?raw';
 import Serif from '../../../src/storybook/settings/serif.css?raw';
 import { docsPalette } from './theme-colors.js';
@@ -19,6 +17,10 @@ import { docsPalette } from './theme-colors.js';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 import '../../../src/util/copy-usage.js';
 
+// A direct story URL can import a component before Core's async Drupal shim.
+// Reserve the registry for those imports. Core still owns behavior attachment.
+window.Drupal ??= {};
+window.Drupal.behaviors ??= {};
 window.once = once;
 
 const airLensPath = '../../../src/skins/air/lens/emulsify-lens.svg';
@@ -60,7 +62,6 @@ function ComponentDocsPage() {
 }
 
 const theming = createStorybookTheming({
-  brands: { Basil, Plum },
   settings: { Serif, Rounded },
   lens: lensFiles[airLensPath],
   skins,

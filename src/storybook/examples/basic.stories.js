@@ -3,7 +3,7 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
 import docs from './basic.docs.js';
 import template from './basic.twig';
 import data from './basic.yml';
@@ -16,8 +16,6 @@ import '../../components/offcanvas/offcanvas.js';
 import '../../components/forms/search/search.js';
 import '../../components/header/header.js';
 
-const pageControls = createContainerThemeControls({ componentName: 'Page' });
-
 export default {
   title: 'Examples/Basic',
   tags: ['autodocs'],
@@ -26,11 +24,9 @@ export default {
     percy: exampleSnapshots,
     layout: 'fullscreen',
     hasPageMain: true,
-    controls: { include: ['themeVariation'] },
+    controls: { disable: true },
   },
-  args: pageControls.args,
-  argTypes: pageControls.argTypes,
-  render: renderTwig(template),
+  render: renderTwig(template, { context: storybookContainerContext }),
 };
 
 export const basic = {

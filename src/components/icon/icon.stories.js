@@ -1,14 +1,15 @@
 /**
- * @file Previews every SVG available to Icon in the selected theme.
+ * @file Previews every SVG available to Icon in the selected colorway.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
 import gallery from '../../base/icons/icons.twig';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
+import {
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
 import docs from './icon.docs.js';
 
-const theme = createContainerThemeControls({ componentName: 'Icon' });
 const assets = import.meta.glob('/assets/icons/*.svg');
 const icons = Object.keys(assets)
   .map((path) => path.split('/').at(-1).slice(0, -4))
@@ -18,9 +19,10 @@ export default {
   title: 'Components/Icon',
   tags: ['autodocs'],
   parameters: { docs },
-  render: renderTwig(withStorybookContainer(() => gallery({ icons }))),
-  args: theme.args,
-  argTypes: theme.argTypes,
+  render: renderTwig(
+    withStorybookContainer(() => gallery({ icons })),
+    { context: storybookContainerContext },
+  ),
 };
 
 export const Icon = {};

@@ -7,14 +7,15 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import {
+  startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
 } from './storybook-globals.mjs';
+import { paletteCases } from './palette-matrix.mjs';
 
 const usage =
-  'Usage: npm run test:brand-reach -- --brand <name> [--skin <name|none>] [--storybook-dir <dir>]';
+  'Usage: npm run test:palette-reach -- [--palette custom|alternate] [--colorway <name>] [--variation light|dark] [--skin <name|none>] [--storybook-dir <dir>]';
 const groups = new Set(['Components', 'Layout', 'Examples']);
-const variations = ['light', 'dark'];
 const viewport = { width: 1280, height: 800 };
 const timeout = 30_000;
 
@@ -98,7 +99,7 @@ function scanStory(palette, allowances) {
         : [{ name, value, replacement, original }];
     });
     if (!replaced.length)
-      throw new Error('The preview brand did not replace any palette colors.');
+      throw new Error('No palette colors were replaced in the preview.');
 
     const changed = replaced.map(({ name, value, replacement }) => ({
       name,
@@ -263,27 +264,15 @@ function scanStory(palette, allowances) {
   }
 }
 
-async function checkStory(
-  browser,
-  baseUrl,
-  { story, variation },
-  settings,
-  palette,
-  allow,
-) {
-  const page = await browser.newPage({ type: 'window' });
+async function checkStory(page, server, scenario, palette, allow) {
+  const { story, colorway, variation } = scenario;
   try {
-    const url = new URL('/iframe.html', baseUrl);
+    const url = new URL('/iframe.html', server.urlFor(scenario.palette));
     url.search = new URLSearchParams({
       id: story,
       viewMode: 'story',
-      args: `themeVariation:${variation}`,
-      globals: storybookGlobals(settings),
+      globals: storybookGlobals(scenario),
     });
-    await page.setViewport(viewport);
-    await page.emulateMediaFeatures([
-      { name: 'prefers-reduced-motion', value: 'reduce' },
-    ]);
     await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout });
     await page.waitForFunction(
       () =>
@@ -298,7 +287,7 @@ async function checkStory(
           ?.textContent,
     );
     if (storyError) throw new Error(`Storybook preview error: ${storyError}`);
-    await waitForPreviewGlobals(page, settings);
+    await waitForPreviewGlobals(page, scenario);
     await page.waitForNetworkIdle({ idleTime: 250, timeout });
     await page.evaluate(() => document.fonts.ready);
     const matches = await page.evaluate(
@@ -306,25 +295,26 @@ async function checkStory(
       palette,
       allow.filter((entry) => entry.story === story),
     );
-    return { story, variation, ...matches };
+    return { story, colorway, variation, ...matches };
   } catch (error) {
-    throw new Error(`${story} (${variation}): ${error.message}`, {
-      cause: error,
-    });
-  } finally {
-    await page.close();
+    throw new Error(
+      `${story} (${scenario.palette}, ${colorway}/${variation}): ${error.message}`,
+      {
+        cause: error,
+      },
+    );
   }
 }
 
-function report(brand, results) {
+function report(overlay, results) {
   const palette = JSON.stringify(results[0].changed);
   let passed = 0;
   let failed = 0;
   let allowed = 0;
-  for (const { story, variation, changed, findings } of results) {
+  for (const { story, colorway, variation, changed, findings } of results) {
     if (JSON.stringify(changed) !== palette)
       throw new Error(
-        `Inconsistent palette overrides in ${story} (${variation}).`,
+        `Inconsistent palette overrides in ${story} (${colorway}/${variation}).`,
       );
     let unexpected = 0;
     for (const {
@@ -337,7 +327,7 @@ function report(brand, results) {
       reason,
       count,
     } of findings) {
-      const line = `${story} (${variation}) | ${element}${pseudo} | ${property}: ${value} matches ${token} ${original}${count === 1 ? '' : ` (${count} elements)`}`;
+      const line = `${story} (${colorway}/${variation}) | ${element}${pseudo} | ${property}: ${value} matches ${token} ${original}${count === 1 ? '' : ` (${count} elements)`}`;
       if (reason) {
         allowed += count;
         console.log(`${line} (allowed: ${reason})`);
@@ -350,7 +340,7 @@ function report(brand, results) {
     else passed += 1;
   }
   console.log(
-    `Brand reach (${brand}): ${results[0].changed.length} replaced palette colors, ${passed} story variations passed, ${failed} failed, ${allowed} allowed matches.`,
+    `Palette reach (${overlay}): ${results[0].changed.length} replaced palette colors, ${passed} story variations passed, ${failed} failed, ${allowed} allowed matches.`,
   );
   if (failed) process.exitCode = 1;
 }
@@ -358,7 +348,9 @@ function report(brand, results) {
 async function run() {
   const { values } = parseArgs({
     options: {
-      brand: { type: 'string' },
+      palette: { type: 'string' },
+      colorway: { type: 'string' },
+      variation: { type: 'string' },
       skin: { type: 'string' },
       'storybook-dir': { type: 'string', default: '.out' },
       help: { type: 'boolean', short: 'h' },
@@ -368,15 +360,14 @@ async function run() {
     console.log(usage);
     return;
   }
-  const { brand, 'storybook-dir': directory } = values;
-  if (!brand || brand === 'emulsify') throw new Error(usage);
+  const { 'storybook-dir': directory } = values;
   storybookGlobals(values);
 
   const [index, tokens, allow] = await Promise.all(
     [
       join(directory, 'index.json'),
       new URL('../src/base/tokens/tokens.json', import.meta.url),
-      new URL('../tests/fixtures/brand-reach-allow.json', import.meta.url),
+      new URL('../tests/fixtures/palette-reach-allow.json', import.meta.url),
     ].map(async (file) => JSON.parse(await readFile(file, 'utf8'))),
   );
   const palette = tokens.reference.filter(({ tier }) => tier === 'palette');
@@ -398,50 +389,69 @@ async function run() {
         (value) => typeof value === 'string' && value.trim(),
       )
     ) {
-      throw new Error(`Invalid brand reach allowance: ${JSON.stringify(rule)}`);
+      throw new Error(
+        `Invalid palette reach allowance: ${JSON.stringify(rule)}`,
+      );
     }
   }
 
-  const checks = stories.flatMap((story) =>
-    variations.map((variation) => ({ story, variation })),
-  );
-  const corePackage = import.meta.resolve('@emulsify/core/package.json');
-  const { startStorybookServer } = await import(
-    new URL('./scripts/a11y.js', corePackage)
-  );
-  const server = await startStorybookServer(directory);
+  const choices = paletteCases(Object.keys(tokens.colorways), values, {
+    reach: true,
+  });
+  const palettes = [...new Set(choices.map(({ palette }) => palette))];
+  const server = await startPaletteServer(directory, palettes);
   let browser;
   try {
     browser = await launch({
       args: ['--no-sandbox', '--disable-setuid-sandbox'],
     });
-    const results = [
-      await checkStory(
-        browser,
-        server.baseUrl,
-        checks[0],
-        values,
-        palette,
-        allow,
-      ),
-    ];
-    let next = 1;
-    async function worker() {
-      while (next < checks.length) {
-        const index = next;
-        next += 1;
-        results[index] = await checkStory(
-          browser,
-          server.baseUrl,
-          checks[index],
-          values,
-          palette,
-          allow,
+    for (const overlay of palettes) {
+      const checks = choices
+        .filter(({ palette }) => palette === overlay)
+        .flatMap((choice) =>
+          stories.map((story) => ({
+            story,
+            skin: values.skin,
+            ...choice,
+          })),
         );
+      const results = new Array(checks.length);
+      let next = 0;
+      let completed = 0;
+      async function worker() {
+        while (next < checks.length) {
+          const index = next;
+          next += 1;
+          // Keep network-idle tracking local to this story. Requests left by
+          // a previous preview must not count against the next page's budget.
+          const page = await browser.newPage({ type: 'window' });
+          try {
+            await page.setViewport(viewport);
+            await page.emulateMediaFeatures([
+              { name: 'prefers-reduced-motion', value: 'reduce' },
+            ]);
+            results[index] = await checkStory(
+              page,
+              server,
+              checks[index],
+              palette,
+              allow,
+            );
+            completed += 1;
+            if (completed % 100 === 0)
+              console.log(
+                `Scanned ${completed}/${checks.length} previews with ${overlay}.`,
+              );
+          } finally {
+            await page.close();
+          }
+        }
       }
+      await Promise.all(
+        Array.from({ length: Math.min(checks.length, 4) }, worker),
+      );
+      report(overlay, results);
     }
-    await Promise.all(Array.from({ length: 4 }, worker));
-    report(brand, results);
   } finally {
     try {
       await browser?.close();
@@ -454,6 +464,6 @@ async function run() {
 try {
   await run();
 } catch (error) {
-  console.error(error.message);
+  console.error(error);
   process.exitCode = 1;
 }

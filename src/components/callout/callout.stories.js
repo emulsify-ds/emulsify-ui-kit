@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './callout.component.yml';
 import docs from './callout.docs.js';
 import template from './callout.twig';
@@ -15,9 +13,6 @@ import template from './callout.twig';
 const widthControls = createContainerWidthControls({
   componentName: 'Callout',
   defaultWidth: schema.props.properties.callout__width.default,
-});
-const themeControls = createContainerThemeControls({
-  componentName: 'Callout',
 });
 const {
   callout__alignment,
@@ -42,8 +37,8 @@ export default {
   render: renderTwig(
     ({
       width,
-      theme,
-      themeVariation,
+      colorway,
+      colorwayVariation,
       showPrimaryCta,
       showSecondaryCta,
       ...args
@@ -55,23 +50,22 @@ export default {
         ...fixture,
         ...args,
         callout__width: width,
-        callout__colorway: theme,
-        callout__colorway__variation: themeVariation,
+        callout__colorway: colorway,
+        callout__colorway__variation: colorwayVariation,
         callout__show_background: true,
         callout__ctas: showPrimaryCta ? shownActions : [],
       });
     },
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     callout__alignment,
     showPrimaryCta: true,
     showSecondaryCta: true,
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     callout__alignment: {
       name: 'Callout Alignment',
       control: {

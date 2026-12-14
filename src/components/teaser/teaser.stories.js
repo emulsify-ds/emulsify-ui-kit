@@ -4,16 +4,15 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './teaser.component.yml';
 import docs from './teaser.docs.js';
 import teaserTwig from './teaser.twig';
 
-const themeControls = createContainerThemeControls({ componentName: 'Teaser' });
 const widthControls = createContainerWidthControls({
   componentName: 'Teaser',
   defaultWidth: 'narrow',
@@ -54,7 +53,6 @@ const content = { category: 'Content' };
 const withMedia = { arg: 'teaserShowMedia', truthy: true };
 const previewArgs = {
   ...widthControls.args,
-  ...themeControls.args,
   teaserStyle,
   teaserLayout,
   teaserMediaAlignment,
@@ -142,11 +140,11 @@ export default {
         });
       },
     ),
+    { context: storybookContainerContext },
   ),
   args: previewArgs,
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     teaserStyle: {
       name: 'Teaser Style',
       control: { type: 'select', labels: styleLabels },

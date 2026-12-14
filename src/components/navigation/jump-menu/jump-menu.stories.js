@@ -5,11 +5,11 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import '../base/base.js';
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../../util/storybookContainerControls.js';
 import { loadStorybookIcons } from '../../../util/storybookIcons.js';
 import callout from '../../callout/callout.twig';
 import hero from '../../hero/hero.twig';
@@ -23,9 +23,6 @@ import './jump-menu.js';
 const widthControls = createContainerWidthControls({
   componentName: schema.name,
   defaultWidth: 'wide',
-});
-const themeControls = createContainerThemeControls({
-  componentName: schema.name,
 });
 const fixture = argsFromSchema(schema.props);
 const { jump_menu__layout, jump_menu__levels, jump_menu__targets } = fixture;
@@ -249,7 +246,6 @@ export default {
   },
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     jump_menu__layout,
     jump_menu__targets,
     jump_menu__levels,
@@ -258,7 +254,6 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     jump_menu__layout: {
       name: 'Jump Menu Layout',
       options: ['list', 'bar'],
@@ -299,10 +294,12 @@ export default {
       table: { category: 'Behavior' },
     },
   },
-  render: renderTwig((args) =>
-    args.jump_menu__targets === 'sections'
-      ? renderSections(args)
-      : renderHeadings(args),
+  render: renderTwig(
+    (args) =>
+      args.jump_menu__targets === 'sections'
+        ? renderSections(args)
+        : renderHeadings(args),
+    { context: storybookContainerContext },
   ),
 };
 

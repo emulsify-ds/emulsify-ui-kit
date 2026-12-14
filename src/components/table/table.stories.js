@@ -4,17 +4,16 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './table.component.yml';
 import docs from './table.docs.js';
 import './table.js';
 import tableTwig from './table.twig';
 
-const themeControls = createContainerThemeControls({ componentName: 'Table' });
 const widthControls = createContainerWidthControls({ componentName: 'Table' });
 const fixture = argsFromSchema(schema.props);
 const wideTableFixture = {
@@ -49,11 +48,11 @@ export default {
     withStorybookContainer(({ wideTable }) =>
       tableTwig({ ...fixture, ...(wideTable ? wideTableFixture : {}) }),
     ),
+    { context: storybookContainerContext },
   ),
-  args: { ...widthControls.args, ...themeControls.args, wideTable: false },
+  args: { ...widthControls.args, wideTable: false },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     wideTable: {
       name: 'Wide Table',
       description:

@@ -1,5 +1,8 @@
 {# Put ways to reach the museum beside a labelled enquiry form. #}
 {{ include('emulsify-ui-kit:text-with-media', {
+  text_with_media__colorway: colorway|default(null),
+  text_with_media__colorway__variation: colorwayVariation|default(null),
+  text_with_media__show_background: colorway is defined or colorwayVariation is defined,
   text_with_media__heading: 'Contact the museum',
   text_with_media__heading_level: 2,
   text_with_media__text: '<p>Ask the visitor team about group bookings, access needs, or the Earth from Orbit exhibition.</p>',
@@ -91,6 +94,9 @@
   }, with_context: false) }}
 {% endset %}
 {{ include('@layout/container/container.twig', {
+  container__colorway: colorway|default(null),
+  container__colorway__variation: colorwayVariation|default(null),
+  container__show_background: colorway is defined or colorwayVariation is defined,
   container__width: 'wide',
   container__content: enquiry_grid,
 }, with_context: false) }}

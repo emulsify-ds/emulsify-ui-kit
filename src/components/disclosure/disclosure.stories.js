@@ -5,11 +5,11 @@
 import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './disclosure.component.yml';
 import docs from './disclosure.docs.js';
 import template from './disclosure.twig';
@@ -17,7 +17,6 @@ import template from './disclosure.twig';
 const width = createContainerWidthControls({
   componentName: 'Disclosure',
 });
-const theme = createContainerThemeControls({ componentName: 'Disclosure' });
 const fixture = argsFromSchema(schema.props);
 const appearance = { category: 'Appearance' };
 const content = { category: 'Content' };
@@ -100,10 +99,10 @@ export default {
         ),
       ].join('');
     }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...width.args,
-    ...theme.args,
     disclosure__style: fixture.disclosure__style,
     disclosure__summary: fixture.disclosure__summary,
     disclosure__content: fixture.disclosure__content,
@@ -113,7 +112,6 @@ export default {
   },
   argTypes: {
     ...width.argTypes,
-    ...theme.argTypes,
     disclosure__style: {
       name: 'Disclosure Style',
       control: {

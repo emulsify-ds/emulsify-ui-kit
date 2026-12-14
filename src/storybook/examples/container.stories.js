@@ -3,23 +3,14 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
-import { createContainerThemeControls } from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
 import template from './container-gradient.twig';
-
-const theme = createContainerThemeControls({ componentName: 'Container' });
 
 export default {
   title: 'Examples/Container',
   tags: ['!autodocs'],
-  args: { ...theme.args, texture: 'none', style: 'none' },
-  argTypes: theme.argTypes,
-  render: renderTwig(
-    withStorybookContainer(template, {
-      componentWidth: 'full',
-      spacing: 'none',
-    }),
-  ),
+  args: { texture: 'none', style: 'none' },
+  render: renderTwig(template, { context: storybookContainerContext }),
 };
 
 export const Gradient = {};

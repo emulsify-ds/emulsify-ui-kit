@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './link-group.component.yml';
 import docs from './link-group.docs.js';
 import template from './link-group.twig';
@@ -15,9 +13,6 @@ import template from './link-group.twig';
 const widthControls = createContainerWidthControls({
   componentName: 'Link Group',
   defaultWidth: schema.props.properties.link_group__width.default,
-});
-const themeControls = createContainerThemeControls({
-  componentName: 'Link Group',
 });
 const { link_group__display, link_group__alignment, ...fixture } =
   argsFromSchema(schema.props);
@@ -36,29 +31,29 @@ export default {
       ],
     },
   },
-  render: renderTwig(({ width, theme, themeVariation, ...args }) =>
-    template({
-      ...fixture,
-      ...args,
-      link_group__width: width,
-      link_group__colorway: theme,
-      link_group__colorway__variation: themeVariation,
-      link_group__show_background: true,
-      link_group__nav_label:
-        args.link_group__display === 'boxes'
-          ? 'Library resources'
-          : fixture.link_group__nav_label,
-    }),
+  render: renderTwig(
+    ({ width, colorway, colorwayVariation, ...args }) =>
+      template({
+        ...fixture,
+        ...args,
+        link_group__width: width,
+        link_group__colorway: colorway,
+        link_group__colorway__variation: colorwayVariation,
+        link_group__show_background: true,
+        link_group__nav_label:
+          args.link_group__display === 'boxes'
+            ? 'Library resources'
+            : fixture.link_group__nav_label,
+      }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     link_group__display,
     link_group__alignment,
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     link_group__display: {
       name: 'Link Group Display',
       control: {

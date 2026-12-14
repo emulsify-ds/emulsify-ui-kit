@@ -3,14 +3,10 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
+import { storybookContainerContext } from '../../../util/storybookContainer.js';
 import template from './search-results.twig';
 import { pageDocs } from './pages.docs.js';
-import {
-  loadPageIcons,
-  pageArgs,
-  pageArgTypes,
-  pageParameters,
-} from './pages.preview.component.js';
+import { loadPageIcons, pageParameters } from './pages.preview.component.js';
 
 export default {
   title: 'Examples/Search Results',
@@ -32,10 +28,8 @@ export default {
       ],
     ),
   },
-  args: pageArgs,
-  argTypes: pageArgTypes,
   loaders: [() => loadPageIcons(['search'])],
-  render: renderTwig(template),
+  render: renderTwig(template, { context: storybookContainerContext }),
 };
 
 export const SearchResults = { name: 'Search Results' };

@@ -4,10 +4,8 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './resource-list.component.yml';
 import docs from './resource-list.docs.js';
 import template from './resource-list.twig';
@@ -15,9 +13,6 @@ import template from './resource-list.twig';
 const widthControls = createContainerWidthControls({
   componentName: 'Resource List',
   defaultWidth: schema.props.properties.resource_list__width.default,
-});
-const themeControls = createContainerThemeControls({
-  componentName: 'Resource List',
 });
 const { resource_list__heading: heading, ...fixture } = argsFromSchema(
   schema.props,
@@ -40,18 +35,18 @@ export default {
         },
         {
           name: 'Components/Resource List: Dark',
-          args: { themeVariation: 'dark' },
+          globals: { colorwayVariation: 'dark' },
         },
       ],
     },
   },
   render: renderTwig(
-    ({ width, theme, themeVariation, showHeading, showItemDetails }) =>
+    ({ width, colorway, colorwayVariation, showHeading, showItemDetails }) =>
       template({
         ...fixture,
         resource_list__width: width,
-        resource_list__colorway: theme,
-        resource_list__colorway__variation: themeVariation,
+        resource_list__colorway: colorway,
+        resource_list__colorway__variation: colorwayVariation,
         resource_list__show_background: true,
         resource_list__heading: showHeading ? heading : null,
         resource_list__items: showItemDetails
@@ -61,16 +56,15 @@ export default {
           ? 'community-reports'
           : 'visitor-links',
       }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     showHeading: true,
     showItemDetails: true,
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     showHeading: {
       name: 'Show Heading',
       control: 'boolean',

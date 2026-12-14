@@ -117,6 +117,12 @@ test('new components meet the contract after replacing scaffold placeholders', a
       ]);
       const componentDirectory = join(cwd, 'src/components', componentPath);
       const tests = `tests/components/${componentPath}/${component}.test.js`;
+      const story = readFileSync(
+        join(componentDirectory, component + '.stories.js'),
+        'utf8',
+      );
+      assert.match(story, /context: storybookContainerContext/u);
+      assert.doesNotMatch(story, /ThemeControls|\btheme(?:Variation)?\b/u);
       if (flag === '--section') {
         const block = component.replaceAll('-', '_');
         const read = (suffix) =>

@@ -84,15 +84,12 @@ export function initThemeBuilderTransfer(
   /** Announces the applied snapshot when the reader returns to the builder. */
   function announcePreview() {
     const preview = readThemePreview(view, tokens);
-    if (preview && document.head.hasAttribute('data-emulsify-theme-none')) {
-      previewStatus.textContent = `${preview.name} will appear in this tab when you leave No theme.`;
+    if (preview && document.head.hasAttribute('data-emulsify-system')) {
+      previewStatus.textContent = `System colors are active. ${preview.name} needs an installed colorway.`;
       return;
     }
     previewStatus.textContent =
-      preview &&
-      document.head.querySelector(
-        '[data-emulsify-brand="theme-builder-preview"]',
-      )
+      preview && document.head.querySelector('[data-emulsify-theme-preview]')
         ? `${preview.name} is applied in this tab.`
         : '';
   }

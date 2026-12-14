@@ -26,6 +26,9 @@
   }, with_context: false) }}
 {% endset %}
 {{ include('@layout/container/container.twig', {
+  container__colorway: colorway|default(null),
+  container__colorway__variation: colorwayVariation|default(null),
+  container__show_background: colorway is defined or colorwayVariation is defined,
   container__element: 'section',
   container__width: 'narrow',
   container__content: empty_results,

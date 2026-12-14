@@ -2,13 +2,6 @@
  * @file Supplies shared Storybook appearance controls for Container previews.
  */
 
-import tokens from '../base/tokens/tokens.json' with { type: 'json' };
-
-const themeLabels = {};
-for (const [name, { label }] of Object.entries(tokens.colorways)) {
-  themeLabels[name] = label;
-}
-
 /**
  * Build a select control under the shared Appearance category.
  *
@@ -61,42 +54,5 @@ export function createContainerWidthControls({
       ),
     },
     args: { [widthArg]: defaultWidth },
-  };
-}
-
-/**
- * Expose the named colorways and their light and dark variations.
- *
- * @param {object} [options] - Control configuration.
- * @param {string} [options.themeArg='theme'] - Storybook arg holding the theme.
- * @param {string} [options.themeVariationArg='themeVariation'] - Storybook arg holding the variation.
- * @param {string} [options.componentName] - Component name for the control labels.
- * @param {object} [options.condition] - Storybook condition controlling visibility of both controls.
- * @returns {object} The theme controls and their default light args.
- */
-export function createContainerThemeControls({
-  themeArg = 'theme',
-  themeVariationArg = 'themeVariation',
-  componentName,
-  condition,
-} = {}) {
-  return {
-    argTypes: {
-      [themeArg]: appearanceSelect(
-        componentName ? `${componentName} Colorway` : 'Container colorway',
-        Object.keys(themeLabels),
-        themeLabels,
-        condition,
-      ),
-      [themeVariationArg]: appearanceSelect(
-        componentName
-          ? `${componentName} Colorway Variation`
-          : 'Colorway variation',
-        ['light', 'dark'],
-        { light: 'Light', dark: 'Dark' },
-        condition,
-      ),
-    },
-    args: { [themeArg]: tokens.defaultColorway, [themeVariationArg]: 'light' },
   };
 }

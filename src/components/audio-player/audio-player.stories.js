@@ -4,18 +4,17 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './audio-player.component.yml';
 import docs from './audio-player.docs.js';
 import './audio-player.js';
 import template from './audio-player.twig';
 
 const width = createContainerWidthControls({ componentName: 'Audio Player' });
-const theme = createContainerThemeControls({ componentName: 'Audio Player' });
 const {
   audio_player__waveform_style,
   audio_player__show_play_button,
@@ -80,10 +79,10 @@ export default {
         return audio + transcript;
       },
     ),
+    { context: storybookContainerContext },
   ),
   args: {
     ...width.args,
-    ...theme.args,
     audio_player__waveform_style,
     audio_player__show_play_button,
     audio_player__show_info,
@@ -94,7 +93,6 @@ export default {
   },
   argTypes: {
     ...width.argTypes,
-    ...theme.argTypes,
     audio_player__waveform_style: {
       name: 'Waveform Style',
       control: {

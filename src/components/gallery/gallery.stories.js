@@ -1,13 +1,11 @@
 /**
- * @file Previews an image collection in the themed Gallery section.
+ * @file Previews an image collection in the selected Gallery colorway.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+import { storybookContainerContext } from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import '../offcanvas/offcanvas.js';
 import schema from './gallery.component.yml';
 import docs from './gallery.docs.js';
@@ -17,9 +15,6 @@ const { properties } = schema.props;
 const widthControls = createContainerWidthControls({
   componentName: 'Gallery',
   defaultWidth: properties.gallery__width.default,
-});
-const themeControls = createContainerThemeControls({
-  componentName: 'Gallery',
 });
 const { gallery__image_ratio, gallery__columns, ...fixture } = argsFromSchema(
   schema.props,
@@ -109,7 +104,14 @@ export default {
     },
   },
   render: renderTwig(
-    ({ width, theme, themeVariation, imageCount, showCaptions, ...args }) =>
+    ({
+      width,
+      colorway,
+      colorwayVariation,
+      imageCount,
+      showCaptions,
+      ...args
+    }) =>
       template({
         ...fixture,
         ...args,
@@ -118,8 +120,8 @@ export default {
         gallery__text:
           'Explore dunes, waterways, and mountains photographed from the International Space Station.',
         gallery__width: width,
-        gallery__colorway: theme,
-        gallery__colorway__variation: themeVariation,
+        gallery__colorway: colorway,
+        gallery__colorway__variation: colorwayVariation,
         gallery__show_background: true,
         gallery__items: galleryItems
           .slice(0, imageCount)
@@ -129,11 +131,11 @@ export default {
               : { ...image, image__caption: null, image__credit: null },
           ),
       }),
+    { context: storybookContainerContext },
   ),
   args: {
     gallery__image_ratio,
     gallery__columns,
-    ...themeControls.args,
     ...widthControls.args,
     imageCount: 6,
     showCaptions: true,
@@ -151,7 +153,6 @@ export default {
       options: properties.gallery__columns.enum.filter(Boolean),
       table: appearance,
     },
-    ...themeControls.argTypes,
     ...widthControls.argTypes,
     imageCount: {
       name: 'Gallery Images',

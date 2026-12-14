@@ -4,18 +4,17 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './status.component.yml';
 import docs from './status.docs.js';
 import template from './status.twig';
 import './status.js';
 
 const widthControls = createContainerWidthControls({ componentName: 'Status' });
-const themeControls = createContainerThemeControls({ componentName: 'Status' });
 const { status__dismissible, ...fixture } = argsFromSchema(schema.props);
 const dismissibleMessages = {
   success: ['Your workshop reservation is confirmed.'],
@@ -39,12 +38,10 @@ export default {
   },
   args: {
     ...widthControls.args,
-    ...themeControls.args,
     status__dismissible,
   },
   argTypes: {
     ...widthControls.argTypes,
-    ...themeControls.argTypes,
     status__dismissible: {
       name: 'Dismissible',
       description: 'Preview dismiss buttons on two example messages.',
@@ -62,6 +59,7 @@ export default {
           : fixture.status__messages,
       }),
     ),
+    { context: storybookContainerContext },
   ),
 };
 

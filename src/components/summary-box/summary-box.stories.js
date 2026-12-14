@@ -4,11 +4,11 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { withStorybookContainer } from '../../util/storybookContainer.js';
 import {
-  createContainerThemeControls,
-  createContainerWidthControls,
-} from '../../util/storybookContainerControls.js';
+  storybookContainerContext,
+  withStorybookContainer,
+} from '../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import schema from './summary-box.component.yml';
 import docs from './summary-box.docs.js';
 import template from './examples/_summary-box-preview.twig';
@@ -17,7 +17,6 @@ const width = createContainerWidthControls({
   componentName: 'Summary Box',
   defaultWidth: 'narrow',
 });
-const theme = createContainerThemeControls({ componentName: 'Summary Box' });
 const fixture = argsFromSchema(schema.props);
 const nextSteps = {
   summary_box__heading: 'After you reserve',
@@ -55,15 +54,14 @@ export default {
         tags: showNextSteps ? relatedTags : [],
       });
     }),
+    { context: storybookContainerContext },
   ),
   args: {
     ...width.args,
-    ...theme.args,
     summaryBoxExample: 'key-points',
   },
   argTypes: {
     ...width.argTypes,
-    ...theme.argTypes,
     summaryBoxExample: {
       name: 'Summary Box Example',
       control: {
