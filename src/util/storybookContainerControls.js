@@ -5,7 +5,7 @@
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 
 const themeLabels = {};
-for (const [name, { label }] of Object.entries(tokens.themes)) {
+for (const [name, { label }] of Object.entries(tokens.colorways)) {
   themeLabels[name] = label;
 }
 
@@ -95,6 +95,6 @@ export function createContainerThemeControls({
         condition,
       ),
     },
-    args: { [themeArg]: tokens.defaultTheme, [themeVariationArg]: 'light' },
+    args: { [themeArg]: tokens.defaultColorway, [themeVariationArg]: 'light' },
   };
 }

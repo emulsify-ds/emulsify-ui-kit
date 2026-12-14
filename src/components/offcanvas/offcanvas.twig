@@ -28,7 +28,7 @@
  # - offcanvas__body_content: Rendered content, such as other components; not formatted.
  # - offcanvas__footer_content: Rendered content that replaces the default dialog footer; not formatted.
  #}
-{% import '@base/_themes.twig' as themes %}
+{% import '@base/_colorways.twig' as colorways %}
 
 {% set offcanvas__base_class = offcanvas__base_class|default('offcanvas') %}
 {% set heading = offcanvas__heading|default('')|trim|default(offcanvas__heading_fallback_text|default('Details')) %}
@@ -40,7 +40,7 @@
 {% set width = offcanvas__width in ['narrow', 'content', 'wide', 'full'] ? offcanvas__width : null %}
 
 {% set theme = offcanvas__theme|default('') %}
-{% set theme_name = theme and theme not in ['light', 'dark'] ? theme : themes.default() %}
+{% set theme_name = theme and theme not in ['light', 'dark'] ? theme : colorways.default() %}
 {% set variation = offcanvas__theme__variation|default(theme in ['light', 'dark'] ? theme : 'light') %}
 {% set offcanvas__attributes = offcanvas__attributes|default([]) %}
 {% set offcanvas__classes = offcanvas__attributes.class|default([]) %}

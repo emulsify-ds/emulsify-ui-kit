@@ -21,7 +21,7 @@ const supportPalette = Object.fromEntries(
 );
 
 function colorStory(theme) {
-  const { label, light, dark } = tokens.themes[theme];
+  const { label, light, dark } = tokens.colorways[theme];
   return {
     args: {
       heading: label,
@@ -42,7 +42,7 @@ function colorStory(theme) {
                 : contrastRatio(row.value, colors.background).toFixed(2),
           })),
         })),
-        ...(theme === tokens.defaultTheme
+        ...(theme === tokens.defaultColorway
           ? [
               {
                 title: 'Support palette',

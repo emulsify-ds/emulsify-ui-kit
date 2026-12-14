@@ -32,7 +32,7 @@
  # - footer__suffix_content: Rendered content after the footer rows. Not formatted.
  #}
 {% import '@base/_url.twig' as urls %}
-{% import '@base/_themes.twig' as themes %}
+{% import '@base/_colorways.twig' as colorways %}
 
 {% set footer__base_class = footer__base_class|default('footer') %}
 {% set footer__attributes = footer__attributes|default([]) %}
@@ -49,7 +49,7 @@
 }) %}
 {% if footer__theme or footer__theme__variation %}
   {% set footer__attributes = footer__attributes|merge({
-    'data-component-theme': footer__theme|default(themes.default()) ~ ' ' ~ (footer__theme__variation == 'dark' ? 'dark' : 'light'),
+    'data-component-theme': footer__theme|default(colorways.default()) ~ ' ' ~ (footer__theme__variation == 'dark' ? 'dark' : 'light'),
   }) %}
 {% endif %}
 

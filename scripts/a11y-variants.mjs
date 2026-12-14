@@ -137,7 +137,7 @@ const dialog = {
   visible: true,
 };
 const expanded = '[aria-expanded="true"]';
-const themeNames = Object.keys(tokens.themes);
+const themeNames = Object.keys(tokens.colorways);
 const footerStory = 'components-footer--footer';
 const footerTextureStories = [
   footerStory,
@@ -336,7 +336,7 @@ const storyStates = {
     })),
     {
       label: 'contained layout with blueprint',
-      args: `theme:${tokens.defaultTheme};container__style:contained;container__layout:inline;width:wide;container__show_texture:!true;container__texture:blueprint`,
+      args: `theme:${tokens.defaultColorway};container__style:contained;container__layout:inline;width:wide;container__show_texture:!true;container__texture:blueprint`,
       expected:
         '[data-component-style="contained"][data-component-layout="inline"][data-component-width="wide"][data-component-texture="blueprint"]',
       texture: true,

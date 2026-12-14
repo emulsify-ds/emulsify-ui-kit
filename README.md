@@ -24,16 +24,18 @@ Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for t
 
 ### Use the Emulsify CLI
 
-Choose the design when running `emulsify system install`. The `--all` flag selects components. Skin and theme choices are independent.
+The examples below target the 2.0 release. To test this branch before the CLI release, [build the pinned CLI locally](AGENTS.md#setup-and-commands) and use the kit branch as the checkout.
+
+Choose the design when running `emulsify system install`. The `--all` flag selects components. Skin and colorway choices are independent.
 
 | Install flags | Result |
 | --- | --- |
-| No design flags | Air and all four themes |
-| `--skin classic` | Classic with Inter and all four themes |
-| `--skin none --themes none` | Structure only, using System colors with no bundled fonts or textures |
-| `--themes cast-iron` | Air with only Cast Iron |
+| No design flags | Air and all four colorways |
+| `--skin classic` | Classic with Inter and all four colorways |
+| `--skin none --colorways none` | Structure only, using System colors with no bundled fonts or textures |
+| `--colorways cast-iron` | Air with only Cast Iron |
 
-Use `--themes cast-iron,sea-salt` for a subset, `--themes all` for every theme, or `--themes none` for System colors. Run the token build after installation and after changing themes. It regenerates the CSS tokens, schema choices and Twig defaults from the installed files.
+Use `--colorways cast-iron,sea-salt` for a subset, `--colorways all` for every colorway, or `--colorways none` for System colors. Run the token build after installation and after changing colorways. It regenerates the CSS tokens, schema choices and Twig defaults from the installed files.
 
 For Drupal, start in the directory where you want to create the project.
 
@@ -183,7 +185,7 @@ This will make your own copy of the repo and push the code to Netlify, where you
 
 First, get your own copy of the [Emulsify UI kit](https://www.figma.com/community/file/1141071510618977331) from the Figma community.
 
-The kit's Design Tokens Community Group (DTCG) files are the source of truth. Color lives in `src/themes/`. Foundation tokens and the skin token contract live in `src/tokens/`. Each skin supplies its own values under `src/skins/<skin>/tokens/`. After 2.0, Figma and Tokens Studio will be updated from those files.
+The kit's Design Tokens Community Group (DTCG) files are the source of truth. Color lives in `src/colorways/`. Foundation tokens and the skin token contract live in `src/tokens/`. Each skin supplies its own values under `src/skins/<skin>/tokens/`. After 2.0, Figma and Tokens Studio will be updated from those files.
 
 ### Rebuild tokens in an installed theme
 
@@ -198,8 +200,8 @@ Add these scripts to the theme's `package.json`.
 ```json
 {
   "scripts": {
-    "theme:new": "node ./scripts/emulsify-theme.mjs new",
-    "theme:remove": "node ./scripts/emulsify-theme.mjs remove",
+    "colorway:new": "node ./scripts/emulsify-colorway.mjs new",
+    "colorway:remove": "node ./scripts/emulsify-colorway.mjs remove",
     "tokens:build": "node ./src/tokens/build-tokens.mjs",
     "tokens:check": "node ./src/tokens/check-tokens.mjs"
   }
@@ -230,7 +232,7 @@ Merge these annotations with any globals and decorators you already export. In T
 
 ### Start with structure only
 
-For a fresh project, pass `--skin none --themes none` at install. For an existing install, `emulsify skin use none` turns off the skin while retaining installed packages. To switch from Air to Classic, run `emulsify skin add classic` and `emulsify skin use classic`. Restart the dev build and Storybook. Preview **Structure only** in Storybook's Skin toolbar.
+For a fresh project, pass `--skin none --colorways none` at install. For an existing install, `emulsify skin use none` turns off the skin while retaining installed packages. To switch from Air to Classic, run `emulsify skin add classic` and `emulsify skin use classic`. Restart the dev build and Storybook. Preview **Structure only** in Storybook's Skin toolbar.
 
 For local skin development or projects without the CLI, add the kit's skin commands to `package.json`.
 

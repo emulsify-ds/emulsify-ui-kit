@@ -2,7 +2,7 @@
  * @file Validates edited section themes and maps roles to CSS and DTCG.
  */
 
-import { isThemeName } from '../tokens/brand-overlay.mjs';
+import { isColorwayName } from '../tokens/brand-overlay.mjs';
 
 export const themeVariations = ['light', 'dark'];
 
@@ -28,7 +28,7 @@ export function sectionThemePalette(tokens) {
 export function editableSectionThemes(settings, tokens) {
   if (settings.sectionThemes !== undefined) return settings.sectionThemes;
   const themes = [];
-  for (const name of Object.keys(tokens.themes))
+  for (const name of Object.keys(tokens.colorways))
     themes.push({ name, source: name });
   return themes;
 }
@@ -41,7 +41,7 @@ export function editableSectionThemes(settings, tokens) {
  */
 export function hasSectionThemeTopologyChange(settings, tokens) {
   if (settings.sectionThemes === undefined) return false;
-  const installed = Object.keys(tokens.themes);
+  const installed = Object.keys(tokens.colorways);
   if (settings.sectionThemes.length !== installed.length) return true;
   for (const [index, { name, source }] of settings.sectionThemes.entries()) {
     if (name !== installed[index] || source !== name) return true;
@@ -77,12 +77,15 @@ export function normalizeSectionThemes(sectionThemes, tokens) {
   for (const entry of sectionThemes) {
     if (!isMap(entry)) throw new Error('Section themes must be objects.');
     const { name, source } = entry;
-    if (!isThemeName(name)) {
+    if (!isColorwayName(name)) {
       throw new Error('Use a unique lowercase slug such as woodland-green.');
     }
     if (names.has(name))
       throw new Error(`Section theme ${name} already exists.`);
-    if (typeof source !== 'string' || !Object.hasOwn(tokens.themes, source)) {
+    if (
+      typeof source !== 'string' ||
+      !Object.hasOwn(tokens.colorways, source)
+    ) {
       throw new Error(`Unknown installed source theme for ${name}.`);
     }
     names.add(name);
@@ -94,7 +97,7 @@ export function normalizeSectionThemes(sectionThemes, tokens) {
       if (!isMap(mapping)) {
         throw new Error(`Set ${name} ${variation} roles with a palette map.`);
       }
-      const original = tokens.themeRoleValues[source][variation];
+      const original = tokens.colorwayRoleValues[source][variation];
       const roles = [];
       for (const [role, step] of Object.entries(mapping)) {
         if (!Object.hasOwn(original, role) || !palette.has(step)) {
@@ -131,10 +134,10 @@ export function resolvedSectionThemes(settings, tokens) {
   for (const theme of roster) {
     const { name, source } = theme;
     themes.push(name);
-    if (source === tokens.defaultTheme) inheritedDefault ??= name;
+    if (source === tokens.defaultColorway) inheritedDefault ??= name;
     const variations = {};
     for (const variation of themeVariations) {
-      const roles = { ...tokens.themeRoleValues[source][variation] };
+      const roles = { ...tokens.colorwayRoleValues[source][variation] };
       for (const [role, step] of Object.entries(theme[variation] ?? {})) {
         roles[role] = `var(${step})`;
       }
@@ -142,8 +145,8 @@ export function resolvedSectionThemes(settings, tokens) {
     }
     values.push([name, variations]);
   }
-  const defaultTheme = themes.includes(tokens.defaultTheme)
-    ? tokens.defaultTheme
+  const defaultTheme = themes.includes(tokens.defaultColorway)
+    ? tokens.defaultColorway
     : (inheritedDefault ?? themes[0]);
   const roleValues = Object.fromEntries(values);
   return { defaultTheme, themes, roleValues };
@@ -159,7 +162,7 @@ export function sectionThemeCss(settings, tokens) {
   const themes = [];
   for (const entry of settings.sectionThemes ?? []) {
     const { name, source } = entry;
-    if (name !== source || !Object.hasOwn(tokens.themes, name)) continue;
+    if (name !== source || !Object.hasOwn(tokens.colorways, name)) continue;
     const declarations = { light: {}, dark: {} };
     for (const [index, variation] of themeVariations.entries()) {
       const opposite = themeVariations[1 - index];
@@ -221,5 +224,9 @@ export function sectionThemeOverlay(settings, tokens) {
     }
     if (variations.length) themes.push([name, Object.fromEntries(variations)]);
   }
-  return { themes: Object.fromEntries(themes), themeNames, defaultTheme };
+  return {
+    colorways: Object.fromEntries(themes),
+    colorwayNames: themeNames,
+    defaultColorway: defaultTheme,
+  };
 }

@@ -1,5 +1,5 @@
 /**
- * @file Adds or removes color themes in the kit or an installed project.
+ * @file Adds or removes colorways in the kit or an installed project.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -14,20 +14,25 @@ import {
   unlinkSync,
   writeFileSync,
 } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { isThemeName } from '../src/tokens/brand-overlay.mjs';
-import { readThemeSources } from '../src/tokens/read-theme-sources.mjs';
+import { isColorwayName } from '../src/tokens/brand-overlay.mjs';
+import {
+  colorwayDirectory,
+  readColorwaySources,
+} from '../src/tokens/read-colorway-sources.mjs';
 import { buildRamp } from '../src/util/color.js';
 
 const root = realpathSync(new URL('../', import.meta.url));
 const src = join(root, 'src');
-const directory = join(src, 'themes');
+const sourceURL = await colorwayDirectory(new URL('../src/', import.meta.url));
+const directory = resolve(fileURLToPath(sourceURL));
 const paletteFile = join(directory, 'palette.tokens.json');
 const buildScript = join(src, 'tokens/build-tokens.mjs');
 const usage =
-  'Usage: node scripts/emulsify-theme.mjs new <name> [--from <theme>] [--dry-run]\n' +
-  '       node scripts/emulsify-theme.mjs remove [names…] [--dry-run]';
+  'Usage: node scripts/emulsify-colorway.mjs new <name> [--from <colorway>] [--dry-run]\n' +
+  '       node scripts/emulsify-colorway.mjs remove [names…] [--dry-run]';
 
 const ramps = {
   // Achromatic references encode the step lightnesses for the builder ramp.
@@ -85,7 +90,7 @@ function starterPalette() {
   return { palette };
 }
 
-// Palette paths for the light and dark variations of the first theme.
+// Palette paths for the light and dark variations of the first colorway.
 const starterRoles = {
   body: ['neutral.900', 'white'],
   heading: ['neutral.700', 'neutral.100'],
@@ -111,23 +116,26 @@ function roleDescription(role) {
   return `Sets the ${role.replaceAll('-', ' ')} role color.`;
 }
 
-function starterTheme() {
-  const theme = {};
+function starterColorway() {
+  const colorway = {};
   for (const [index, variation] of ['light', 'dark'].entries()) {
-    theme[variation] = Object.fromEntries(
+    colorway[variation] = Object.fromEntries(
       Object.entries(starterRoles).map(([role, paths]) => [
         role,
         color(`{palette.${paths[index]}}`, roleDescription(role)),
       ]),
     );
-    theme[variation].texture = color('transparent', roleDescription('texture'));
+    colorway[variation].texture = color(
+      'transparent',
+      roleDescription('texture'),
+    );
   }
-  return theme;
+  return colorway;
 }
 
-function themePath(name) {
-  if (!isThemeName(name) || name === 'palette') {
-    throw new Error(`Invalid theme slug: ${JSON.stringify(name)}.`);
+function colorwayPath(name) {
+  if (!isColorwayName(name)) {
+    throw new Error(`Invalid colorway slug: ${JSON.stringify(name)}.`);
   }
   return join(directory, `${name}.tokens.json`);
 }
@@ -143,24 +151,24 @@ function existingPath(path, type) {
   return stat;
 }
 
-function addTheme(name, from, { themes, defaultTheme }) {
-  const path = themePath(name);
+function addColorway(name, from, { colorways, defaultColorway }) {
+  const path = colorwayPath(name);
   if (existingPath(path, 'isFile')) {
-    throw new Error(`Theme "${name}" already exists.`);
+    throw new Error(`Colorway "${name}" already exists.`);
   }
-  const sourceName = from ?? defaultTheme;
+  const sourceName = from ?? defaultColorway;
   if (
     (from !== undefined || sourceName) &&
-    !Object.hasOwn(themes, sourceName)
+    !Object.hasOwn(colorways, sourceName)
   ) {
-    throw new Error(`Unknown theme: ${sourceName}.`);
+    throw new Error(`Unknown colorway: ${sourceName}.`);
   }
 
   const writes = [];
   if (!existingPath(paletteFile, 'isFile')) {
     writes.push({ path: paletteFile, data: starterPalette() });
   }
-  const source = sourceName ? themes[sourceName] : starterTheme();
+  const source = sourceName ? colorways[sourceName] : starterColorway();
   const data = structuredClone(source);
   for (const variant of ['light', 'dark']) {
     for (const [role, token] of Object.entries(data[variant]))
@@ -170,9 +178,9 @@ function addTheme(name, from, { themes, defaultTheme }) {
   return writes;
 }
 
-function removeThemes(names, { themeNames }) {
-  const paths = (names.length ? [...new Set(names)] : themeNames).map(
-    themePath,
+function removeColorways(names, { colorwayNames }) {
+  const paths = (names.length ? [...new Set(names)] : colorwayNames).map(
+    colorwayPath,
   );
   if (!names.length && existingPath(paletteFile, 'isFile')) {
     paths.push(paletteFile);
@@ -181,7 +189,7 @@ function removeThemes(names, { themeNames }) {
     const stat = existingPath(path, 'isFile');
     if (!stat)
       throw new Error(
-        `Unknown theme: ${relative(directory, path).replace(/\.tokens\.json$/u, '')}.`,
+        `Unknown colorway: ${relative(directory, path).replace(/\.tokens\.json$/u, '')}.`,
       );
     return { path, original: readFileSync(path), mode: stat.mode };
   });
@@ -194,9 +202,9 @@ function rebuild() {
   });
 }
 
-function writeTheme(path, data) {
-  const scratch = mkdtempSync(join(directory, '.emulsify-theme-'));
-  const staged = join(scratch, 'theme.json');
+function writeColorway(path, data) {
+  const scratch = mkdtempSync(join(directory, '.emulsify-colorway-'));
+  const staged = join(scratch, 'colorway.json');
   try {
     writeFileSync(staged, `${JSON.stringify(data, null, 2)}\n`);
     // Publish the complete file atomically and refuse to replace an existing file.
@@ -212,7 +220,7 @@ function apply(changes) {
   try {
     for (const change of changes) {
       const { path, data } = change;
-      if (data) writeTheme(path, data);
+      if (data) writeColorway(path, data);
       else unlinkSync(path);
       completed.push(change);
     }
@@ -253,13 +261,13 @@ async function run() {
 
   existingPath(src, 'isDirectory');
   existingPath(directory, 'isDirectory');
-  const sources = await readThemeSources();
+  const sources = await readColorwaySources(sourceURL);
   const changes =
     command === 'new'
-      ? addTheme(names[0], from, sources)
-      : removeThemes(names, sources);
+      ? addColorway(names[0], from, sources)
+      : removeColorways(names, sources);
   if (!changes.length) {
-    console.log('No themes or palette to remove.');
+    console.log('No colorways or palette to remove.');
     return;
   }
   if (!dryRun) apply(changes);
@@ -269,7 +277,7 @@ async function run() {
       `${dryRun ? `Would ${action}` : data ? 'Created' : 'Removed'} ${relative(root, path)}.`,
     );
   }
-  if (dryRun) console.log('Would rebuild the tokens and theme metadata.');
+  if (dryRun) console.log('Would rebuild the tokens and colorway metadata.');
 }
 
 try {

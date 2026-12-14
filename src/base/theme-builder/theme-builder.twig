@@ -30,7 +30,7 @@
   </header>
 
   {% if themes is empty %}
-    <p>Add a section theme with <code>npm run theme:new -- studio</code>, then rebuild Storybook to start editing its colours.</p>
+    <p>Add a section theme with <code>npm run colorway:new -- studio</code>, then rebuild Storybook to start editing its colours.</p>
   {% else %}
   {% set theme_builder__workspace_attributes = { class: bem('workspace', [], theme_builder__base_class) } %}
   <div {{ add_attributes(theme_builder__workspace_attributes) }}>

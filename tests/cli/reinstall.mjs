@@ -17,19 +17,42 @@ assert.equal(
 );
 const twig = 'src/components/cta/cta.twig';
 const original = readFileSync(twig);
+const missing = 'src/colorways/sea-salt.tokens.json';
+const mapping = readFileSync(missing);
 const edits = new Map([
+  ...['cast-iron', 'palette'].map((name) => {
+    const path = `src/colorways/${name}.tokens.json`;
+    const data = JSON.parse(readFileSync(path, 'utf8'));
+    const token =
+      name === 'palette' ? data.palette.brand['100'] : data.light.body;
+    token.$description = 'Edited by the project.';
+    return [path, JSON.stringify(data, null, 2) + '\n'];
+  }),
   ['src/skins/air/components/cta/_cta-skin.scss', '// Project CTA\n'],
   ['src/base/_config.scss', '$layers: false !default;\n'],
 ]);
 
 // The lock must retain the installed hashes, including for files we edit.
-for (const path of [twig, ...edits.keys()]) {
+for (const path of [twig, missing, ...edits.keys()]) {
   const hash = createHash('sha256').update(readFileSync(path)).digest('hex');
   assert.equal(baseline.files[path].sha256, hash, path);
 }
 for (const [path, contents] of edits) writeFileSync(path, contents);
 
+const custom = 'src/colorways/project-sky.tokens.json';
+writeFileSync(custom, mapping, { flag: 'wx' });
+
 function verifyReinstall() {
+  assert.deepEqual(
+    readFileSync(missing),
+    mapping,
+    'Restore the missing colorway',
+  );
+  assert.deepEqual(
+    readFileSync(custom),
+    mapping,
+    'Keep the project’s custom colorway',
+  );
   assert.deepEqual(
     readFileSync(twig),
     original,
@@ -50,6 +73,7 @@ cli('component', 'install', 'cta', '--force');
 verifyReinstall();
 
 unlinkSync(twig);
+unlinkSync(missing);
 cli('system', 'detach', '--yes');
 cli(
   'system',
@@ -63,5 +87,5 @@ cli(
 );
 verifyReinstall();
 console.log(
-  'Both reinstalls kept the Air CTA and Base config edits, restored CTA Twig and preserved the lock.',
+  'Reinstalls preserved edits, the custom colorway and lock, and restored CTA Twig and Sea Salt.',
 );

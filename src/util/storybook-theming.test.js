@@ -56,7 +56,7 @@ test('hides, observes, and restores theme and skin layers in their original orde
   const source = `
     @media all {
       @layer emulsify.tokens { :root { --clr-body: CanvasText; } }
-      @layer emulsify.themes { :root { --clr-body: black; } }
+      @layer emulsify.colorways { :root { --clr-body: black; } }
       @layer emulsify.base.skin { body { color: var(--clr-body); } }
     }
   `;
@@ -98,7 +98,7 @@ test('hides, observes, and restores theme and skin layers in their original orde
     },
   });
   const foundation = 'emulsify.tokens';
-  const themes = 'emulsify.themes';
+  const themes = 'emulsify.colorways';
   const skin = 'emulsify.base.skin';
   /** Returns the fixture story. @returns {string} Story markup. */
   const story = () => 'preview';

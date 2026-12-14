@@ -382,11 +382,11 @@ async function run() {
   const stories = allStories
     .filter(({ id }) => !pattern || pattern.test(id))
     .sort((a, b) => a.id.localeCompare(b.id));
-  const themes = Object.keys(tokens.themes);
+  const themes = Object.keys(tokens.colorways);
   if (!stories.length)
     throw new Error('No built Storybook stories match this check.');
   if (!themes.length)
-    throw new Error('No named themes found in the built tokens.');
+    throw new Error('No named colorways found in the built tokens.');
   const cases = matrix(stories, themes, values);
   const allow = await readAllowlist(new Set(allStories.map(({ id }) => id)));
 

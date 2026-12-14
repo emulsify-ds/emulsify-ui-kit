@@ -115,7 +115,7 @@ Keep overflow, fixed sizes, and `position: fixed` off `html`, `:root`, and `body
 Every kit stylesheet declares the same layer order. The order runs from lowest to highest priority for normal declarations.
 
 ```css
-@layer emulsify.platform, emulsify.tokens, emulsify.themes, emulsify.base.structure,
+@layer emulsify.platform, emulsify.tokens, emulsify.colorways, emulsify.base.structure,
   emulsify.base.skin, emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
 ```
 
@@ -124,7 +124,7 @@ Unlayered project CSS wins over normal kit declarations regardless of selector s
 The kit leaves `emulsify.platform` empty. Put parent theme or third-party defaults there when the kit should take precedence. To layer an external stylesheet with CSS, declare the order first and import the stylesheet into `emulsify.platform`.
 
 ```css
-@layer emulsify.platform, emulsify.tokens, emulsify.themes, emulsify.base.structure,
+@layer emulsify.platform, emulsify.tokens, emulsify.colorways, emulsify.base.structure,
   emulsify.base.skin, emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
 @import url('platform-defaults.css') layer(emulsify.platform);
 ```
@@ -148,7 +148,7 @@ Check text that overlaps an image or comes up to a scrollport's edge. Where stru
 
 The Sass entry loads `_<name>-structure.scss` before the `_<name>-skin.scss` slot with `@use`. The structure partial imports Base and wraps CSS in `@include structure { … }`. The active skin supplies a corresponding module that imports Base and wraps its CSS in `@include skin { … }`. Use hyphens in partial names. Container pairs its main, introduction, and texture partials. Its layout entry loads all three structure partials before their slots. Keep the selectors and their order wherever they affect the cascade. [Slot paths and skin packages](#skins)
 
-Structure ships in each styled component's ordinary stylesheet. For example, `dist/css/navigation/main/main.css` contains Main's layout and first-paint rules even with `--skin none --themes none`. Base and layout keep their shared entries in `dist/css/src/base/base.css` and `dist/css/src/layout/layout.css`. Base supplies the System colors and keyboard focus ring. Each component keeps its own alignment, show/hide rules and usable gaps, such as the space between a checkbox and its label. The skin controls decorative spacing, typography and effects.
+Structure ships in each styled component's ordinary stylesheet. For example, `dist/css/navigation/main/main.css` contains Main's layout and first-paint rules even with `--skin none --colorways none`. Base and layout keep their shared entries in `dist/css/src/base/base.css` and `dist/css/src/layout/layout.css`. Base supplies the System colors and keyboard focus ring. Each component keeps its own alignment, show/hide rules and usable gaps, such as the space between a checkbox and its label. The skin controls decorative spacing, typography and effects.
 
 After `npm run build`, run `node tests/cli/verify-structure.mjs` from the kit root. To check a Drupal starter, run the same script by its absolute path from the starter root. Add `--partial` for a subset of components and `--unlayered` for a build with `$layers: false`. The check reads the built CSS for each entry separately, including the shared Base and layout files.
 
@@ -164,7 +164,7 @@ Capture parity against the untouched build before splitting. Compare again after
 
 Air is the default. It uses Mona Sans for body and headings, Source Serif 4 for secondary type, and its own radius scale and glass surfaces. Air's local Arial and Liberation Sans fallback uses matched metrics while Mona Sans loads. Classic supplies the original Inter design with Source Serif 4 and Container textures. Each skin's `skin.json` lists the assets it owns. Each kit skin has a module for every slot. Project skins can supply only the modules they change and inherit the rest.
 
-Emulsify CLI 2.6.0 installs Air by default. Pass `--skin classic` to `emulsify system install` for the 1.x design or `--skin none` to omit skin packages and assets. Combine it with `--themes none` for structure only. [Install choices and token setup](../README.md#use-the-emulsify-cli)
+Emulsify CLI 2.6.0 installs Air by default. Pass `--skin classic` to `emulsify system install` for the 1.x design or `--skin none` to omit skin packages and assets. Combine it with `--colorways none` for structure only. [Install choices and token setup](../README.md#use-the-emulsify-cli)
 
 To switch a default install to Classic, first install its package and assets.
 
@@ -294,9 +294,9 @@ Set `--pal-brand-800` on `:root` to replace that step wherever a normal or inver
 
 ### Build tokens with a project overlay
 
-The DTCG sources in `src/themes/` hold the palette and light and dark theme variations. Base's foundation sources and the neutral skin contract live in `src/tokens/`. Style Dictionary resolves their references. Run `npm run tokens:build` to regenerate the Base Sass maps and CSS, each skin's token module, `tokens.json`, the schema theme enums, and `src/base/_themes.twig`.
+The DTCG sources in `src/colorways/` hold the palette and light and dark colorway variations. Base's foundation sources and the neutral skin contract live in `src/tokens/`. Style Dictionary resolves their references. Run `npm run tokens:build` to regenerate the Base Sass maps and CSS, each skin's token module, `tokens.json`, the schema colorway enums, and `src/base/_colorways.twig`.
 
-Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply the original light and dark roles when adding a theme. You can define the six [Air color roles](#air-color-roles) or use the derived defaults. Use `$extensions["org.emulsify"].themes` to select the ordered theme names and `defaultTheme` to choose one of them. Theme names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, and `default` are reserved. Remove a name from the list to omit the theme from the build. Bare `light` and `dark` wrappers use the configured default when one is installed.
+Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply the original light and dark roles when adding a colorway. You can define the six [Air color roles](#air-color-roles) or use the derived defaults. Use `$extensions["org.emulsify"].colorways` to select the ordered colorway names and `defaultColorway` to choose one of them. Colorway names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, `default`, `all`, `none`, `system`, and `palette` are reserved. Remove a name from the list to omit the colorway from the build. Bare `light` and `dark` wrappers use the configured default when one is installed.
 
 ```json
 {
@@ -316,17 +316,17 @@ Run `npm run tokens:check` after building. It checks the standard text and link 
 
 Use **Base → Token Reference** to filter by name, tier, or component and copy token references. Skin entries show each installed skin's resolved value and the neutral fallback. The reference is also available in `tokens.json`. The usage list follows static Sass and CSS references in component styles and skin modules, including Base functions and mixins. A style can also inherit values from its ancestors. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
 
-## Installed themes and the System fallback
+## Installed colorways and the System fallback
 
-The CLI installs all four themes by default. Use `--themes cast-iron` or a comma-separated list at install time, or `--themes none` for System. After installation, use `emulsify theme list` to inspect your selection, `emulsify theme add sea-salt blue-plate` to add themes and `emulsify theme remove sea-salt` to remove one. `emulsify theme remove --all` removes the system's themes and their shared files. The CLI prints the rebuild command. Run `npm run tokens:build` yourself after each change to update styles, theme enums and Twig defaults.
+The CLI installs all four colorways by default. Use `--colorways cast-iron` or a comma-separated list at install time, or `--colorways none` for System. After installation, use `emulsify colorway list` to inspect your selection, `emulsify colorway add sea-salt blue-plate` to add colorways and `emulsify colorway remove sea-salt` to remove one. `emulsify colorway remove --all` removes the system's colorways and their shared files. The CLI prints the rebuild command. Run `npm run tokens:build` yourself after each change to update styles, colorway enums and Twig defaults.
 
-Put a shared palette in `src/themes/palette.tokens.json` and one `<name>.tokens.json` file per named theme. Each bundled theme defines the full set of light and dark roles. Use `src/themes/themes.json` to set their order with `themes` and name the `defaultTheme`. The build skips missing names, appends unlisted installed themes alphabetically, and uses the first installed theme if the configured default is missing.
+Put a shared palette in `src/colorways/palette.tokens.json` and one `<name>.tokens.json` file per named colorway. Each bundled colorway defines the full set of light and dark roles. Use `src/colorways/colorways.json` to set their order with `colorways` and name the `defaultColorway`. The build skips missing names, appends unlisted installed colorways alphabetically, and uses the first installed colorway if the configured default is missing. The label comes from the filename, so `night-sky.tokens.json` appears as Night Sky. Each colorway supplies both variations. With no mappings installed, the list is empty and System supplies the roles. [Migrate existing files](migration-2.0.md#migrate-color-sources-and-skin-settings)
 
-Base supplies System colors and their inverse roles in `emulsify.tokens`, before `emulsify.themes`. System follows the user's color scheme at the root and uses light or dark within an explicitly marked section. Named themes override System. With `$layers: false`, the fallback still precedes the named theme rules.
+Base supplies System colors and their inverse roles in `emulsify.tokens`, before `emulsify.colorways`. System follows the user's color scheme at the root and uses light or dark within an explicitly marked section. Named colorways override System. With `$layers: false`, the fallback still precedes the named colorway rules.
 
 Use **Brand → No theme** in Storybook to see System with the current skin, or combine it with **Skin → Structure only** to see System without the bundled skin. The direct URL uses `?globals=brand:none`. Use `npm run a11y -- --brand none` and `npm run test:layout -- --brand none` to check this mode.
 
-To author themes locally or work without the CLI, run `npm run theme:new -- <name> [--from <theme>]` to copy the role mapping from an installed theme. Omitting `--from` uses the default. If needed, the command generates a starter palette from the Theme Builder's default seeds. Run `npm run theme:remove -- <names…>` to remove selected themes. Omitting the names removes all installed themes and the palette, leaving System. Both commands rebuild the tokens and component theme metadata. Add `--dry-run` to see the planned changes. [Scripts for an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+To author colorways locally or work without the CLI, run `npm run colorway:new -- <name> [--from <colorway>]` to copy the role mapping from an installed colorway. Omitting `--from` uses the default. If needed, the command generates a starter palette from the Theme Builder's default seeds. Run `npm run colorway:remove -- <names…>` to remove selected colorways. Omitting the names removes all installed colorways and the palette, leaving System. Both commands rebuild the tokens and component colorway metadata. Add `--dry-run` to see the planned changes. [Scripts for an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
 
 ### Air color roles
 

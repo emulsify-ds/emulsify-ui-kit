@@ -18,7 +18,7 @@ const {
   GITHUB_WORKSPACE: kit,
   STARTER_PLATFORM: platform,
   STARTER_SKIN: skin,
-  STARTER_THEMES: selection,
+  STARTER_COLORWAYS: selection,
 } = process.env;
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const manifest = json(join(kit, 'system.emulsify.json'));
@@ -81,23 +81,37 @@ if (skin === 'none') {
   }
 }
 
+verifySource('scripts/emulsify-colorway.mjs');
+assert.ok(
+  !existsSync('src/themes'),
+  'A new install must not write legacy sources',
+);
 if (selection === 'none') {
-  assert.ok(!existsSync('src/themes'));
+  assert.ok(!existsSync('src/colorways'));
 } else {
   const names =
     selection === 'all'
-      ? variant.themes.items.map(({ name }) => name)
+      ? variant.colorways.items.map(({ name }) => name)
       : selection.split(',');
-  const expected = [
-    'palette.tokens.json',
-    'themes.json',
-    ...names.map((name) => name + '.tokens.json'),
-  ];
-  assert.deepEqual(readdirSync('src/themes').sort(), expected.sort());
-  for (const name of expected) verifySource(join('src/themes', name));
+  const expected = new Map([
+    ['palette.tokens.json', 'colorway-shared'],
+    ['colorways.json', 'colorway-shared'],
+    ...names.map((name) => [name + '.tokens.json', 'colorway:' + name]),
+  ]);
+  assert.deepEqual(
+    readdirSync('src/colorways').sort(),
+    [...expected.keys()].sort(),
+  );
+  for (const [name, owner] of expected) {
+    const path = join('src/colorways', name);
+    verifySource(path);
+    assert.ok(lock.installedOwners.includes(owner), owner);
+    assert.deepEqual(lock.files[path].owners, [owner]);
+    assert.equal(lock.files[path].source, path);
+  }
 }
 console.log(
-  `Verified ${Object.keys(lock.files).length} hashes, ${skin} skin assets and ${selection} themes`,
+  `Verified ${Object.keys(lock.files).length} hashes, ${skin} skin assets and ${selection} colorways`,
 );
 
 const { machineName } = project;

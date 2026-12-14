@@ -10,7 +10,7 @@ import { contrastRatio } from '../../src/util/token-story.js';
 const textRoles = ['body', 'heading', 'link', 'link-hover', 'secondary'];
 const layers = ['layer-1', 'layer-2'];
 const raisedSurfaces = [...layers, 'field-1', 'field-2'];
-const palettes = Object.values(tokens.themes).flatMap(
+const palettes = Object.values(tokens.colorways).flatMap(
   ({ label, light, dark }) => [
     [label, 'light', light],
     [label, 'dark', dark],
@@ -44,15 +44,15 @@ function blendTexture(background, texture) {
 
 test('keeps the existing colors keys as aliases for Cast Iron', () => {
   expect(tokens.colors).toEqual({
-    light: tokens.themes['cast-iron'].light,
-    dark: tokens.themes['cast-iron'].dark,
+    light: tokens.colorways['cast-iron'].light,
+    dark: tokens.colorways['cast-iron'].dark,
   });
 });
 
 test.each(['light', 'dark'])(
   'gives every theme a distinct %s background',
   (variation) => {
-    const backgrounds = Object.values(tokens.themes).map((theme) =>
+    const backgrounds = Object.values(tokens.colorways).map((theme) =>
       theme[variation].background.toLowerCase(),
     );
     expect(backgrounds).toEqual([...new Set(backgrounds)]);
@@ -61,7 +61,7 @@ test.each(['light', 'dark'])(
 
 test('emits the scheme of every generated theme variation', () => {
   const css = readFileSync(
-    new URL('../../src/base/tokens/_theme-properties.scss', import.meta.url),
+    new URL('../../src/base/tokens/_colorway-properties.scss', import.meta.url),
     'utf8',
   );
   const blocks = [
@@ -69,7 +69,7 @@ test('emits the scheme of every generated theme variation', () => {
       /\[data-component-theme~?='(light|dark)'\]\s*\{([^}]+)\}/gu,
     ),
   ];
-  expect(blocks).toHaveLength(Object.keys(tokens.themes).length * 2);
+  expect(blocks).toHaveLength(Object.keys(tokens.colorways).length * 2);
   for (const [, variation, declarations] of blocks) {
     expect(declarations).toContain(`--clr-scheme: ${variation};`);
     const inverse = variation === 'light' ? 'dark' : 'light';

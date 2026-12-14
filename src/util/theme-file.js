@@ -151,12 +151,12 @@ export function parseThemeFile(css, tokens) {
     const scope = selector.match(scoped);
     if (selector !== ':root' && !scope)
       throw new Error('Unsupported theme selector: ' + selector + '.');
-    if (scope && !Object.hasOwn(tokens.themes, scope[2])) {
+    if (scope && !Object.hasOwn(tokens.colorways, scope[2])) {
       throw new Error(
         'Unknown theme ' +
           scope[2] +
           '.' +
-          suggestion(scope[2], Object.keys(tokens.themes)),
+          suggestion(scope[2], Object.keys(tokens.colorways)),
       );
     }
     for (const key of Object.keys(declarations)) {
@@ -409,7 +409,7 @@ export function resolveThemeFile(baseCss, tokens, theme = {}) {
   const resolve = (scope, remaps) =>
     resolveScope({ ...root, ...aliases, ...scopes.get(scope), ...remaps });
   const named = {};
-  for (const name of Object.keys(tokens.themes)) {
+  for (const name of Object.keys(tokens.colorways)) {
     named[name] = {
       light: resolve(name + ':light', theme.themes?.[name]?.light),
       dark: resolve(name + ':dark', theme.themes?.[name]?.dark),

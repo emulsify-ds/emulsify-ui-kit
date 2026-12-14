@@ -18,7 +18,7 @@ The kit is a pre-styled, accessible component library that teams can use with li
 Every stylesheet repeats the same order statement so loading order cannot change layer precedence. The list runs from lowest to highest priority for normal declarations.
 
 ```css
-@layer emulsify.platform, emulsify.tokens, emulsify.themes, emulsify.base.structure,
+@layer emulsify.platform, emulsify.tokens, emulsify.colorways, emulsify.base.structure,
   emulsify.base.skin, emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
 ```
 
@@ -79,10 +79,10 @@ Skins get colors from theme roles. Themes have no dependency on skins, so every 
 - A **slot** is a component's `_<name>-skin.scss` partial. A **module** is a skin's stylesheet for that slot. Slots stay in the component folders so the entry files remain stable.
 
 ```text
-src/themes/
+src/colorways/
   palette.tokens.json
-  <theme>.tokens.json
-  themes.json                 optional order and default
+  <colorway>.tokens.json
+  colorways.json              optional order and default
 src/skins/
   skins.json                  optional default skin
   <skin>/
@@ -112,7 +112,7 @@ Keep `emulsify-skin:` URLs in slots. Skin modules load Base and each other with 
 
 ### Contracts and token ownership
 
-- A theme sets every role in both variations and passes `npm run tokens:check`. Palette and role sources live in `src/themes`. With no installed theme, Base's System theme supplies every color role.
+- A theme sets every role in both variations and passes `npm run tokens:check`. Palette and role sources live in `src/colorways`. With no installed theme, Base's System theme supplies every color role.
 - A skin reads colors from roles and may remap one role to another. It honors documented component hooks, uses the shared token names, meets WCAG AA contrast with every bundled theme and brand, and passes the boundary lint.
 - Foundation tokens live in `src/tokens`. The contract in `src/tokens/skin.tokens.json` defines skin token names, neutral values, and typography styles. Values resolve from the contract through the skin's inheritance chain to its own token files. Component hooks keep their existing ownership. [Skin token contract](../styling.md#skin-tokens)
 
@@ -164,9 +164,9 @@ Classic remains the default until step 96j. Each step's default-skin comparison 
 
 ### Scripts and installation
 
-- Step 96a adds `theme:new` and `theme:remove`.
+- Step 97c renames the local commands from step 96a to `colorway:new` and `colorway:remove`.
 - Step 96b adds `skin:list`, `skin:new`, `skin:use`, `skin:override`, `skin:clear`, `skin:remove`, and `skin:check`.
-- Step 97 brings Emulsify CLI 2.6.0. At install time, use `--skin <name|none>` and `--themes <all|none|names>`. After installation, use `emulsify skin list|use|add|remove` and `emulsify theme list|add|remove`. Reinstalls use a lock file of hashes to keep every file a project changed. Use `--skin none --themes none` for structure only.
+- Step 97 brings Emulsify CLI 2.6.0. At install time, use `--skin <name|none>` and `--colorways <all|none|names>`. After installation, use `emulsify skin list|use|add|remove` and `emulsify colorway list|add|remove`. Reinstalls use a lock file of hashes to keep every file a project changed. Use `--skin none --colorways none` for structure only.
 
 ## Accessibility invariants
 
@@ -207,6 +207,8 @@ The branch names for future steps are planned. Tick the matching item when its s
 - [x] 96j · Air default · `2.0/96j-air-default`
 - [x] 97 · Skins and themes through the CLI · `2.0/97-cli-skins-themes`
 - [x] 97a · Structure · `2.0/97a-structure`
+- [x] 97b · CLI compatibility · [CLI #391](https://github.com/emulsify-ds/emulsify-cli/pull/391)
+- [x] 97c · Colorway sources · `2.0/97c-colorway-sources`
 - [x] 98 · Core lint preset, folded into 96b
 - [ ] 99 · Docs · `2.0/99-docs`
 - [ ] 99a · Pin the published Emulsify Core 5.0 release
@@ -216,5 +218,5 @@ The branch names for future steps are planned. Tick the matching item when its s
 ### Companion work
 
 - Emulsify Core 5.0 supplies the skin importer, Storybook stylesheets, and the lint preset.
-- Emulsify CLI 2.6.0 installs and manages skins and themes and tracks files in a lock file.
+- Emulsify CLI 2.6.0 installs and manages skins and colorways and tracks files in a lock file.
 - Document the new theming options in the Drupal and WordPress starters.

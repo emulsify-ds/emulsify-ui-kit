@@ -11,13 +11,13 @@ import { loadStorybookIcons } from './storybookIcons.js';
  */
 export function themingSpecimenContext() {
   const themes = [];
-  for (const [name, { label }] of Object.entries(tokens.themes)) {
-    themes.push({ name, label, selected: name === tokens.defaultTheme });
+  for (const [name, { label }] of Object.entries(tokens.colorways)) {
+    themes.push({ name, label, selected: name === tokens.defaultColorway });
   }
   return {
     themes,
-    default_scope: tokens.defaultTheme
-      ? `${tokens.defaultTheme} light`
+    default_scope: tokens.defaultColorway
+      ? `${tokens.defaultColorway} light`
       : 'light',
   };
 }

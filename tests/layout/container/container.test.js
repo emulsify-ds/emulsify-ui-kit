@@ -106,8 +106,8 @@ test.each([
 
 test('keeps an explicitly requested variation without an installed theme', () => {
   const source = readFileSync(template.path, 'utf8').replace(
-    /\{% import '@base\/_themes\.twig' as themes %\}/u,
-    '{% macro default() %}{% endmacro %}{% import _self as themes %}',
+    /\{% import '@base\/_colorways\.twig' as colorways %\}/u,
+    '{% macro default() %}{% endmacro %}{% import _self as colorways %}',
   );
   const unthemed = compileTemplate(source);
   for (const [props, variation] of [

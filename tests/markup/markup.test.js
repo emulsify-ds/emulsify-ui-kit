@@ -85,9 +85,11 @@ const resultsFile = process.env.EMULSIFY_RENDER_RESULTS_FILE;
 const renderCases = casesFile && !resultsFile ? [] : null;
 // Keep the kit's snapshots intact. Export the same cases for a structure-only
 // starter using its generated default and variation-only theme props.
-const themeMacros = process.env.EMULSIFY_SYSTEM_THEMES;
+const colorwayMacros = process.env.EMULSIFY_SYSTEM_COLORWAYS;
 const systemRenderer =
-  renderCases && themeMacros ? createTwigTestRenderer({ themeMacros }) : null;
+  renderCases && colorwayMacros
+    ? createTwigTestRenderer({ colorwayMacros })
+    : null;
 
 function systemProps(props, schema) {
   const result = { ...props };
