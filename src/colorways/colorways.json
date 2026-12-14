@@ -1,9 +1,9 @@
 {
-  "themes": [
+  "colorways": [
     "cast-iron",
     "sea-salt",
     "blue-plate",
     "pilot-light"
   ],
-  "defaultTheme": "cast-iron"
+  "defaultColorway": "cast-iron"
 }

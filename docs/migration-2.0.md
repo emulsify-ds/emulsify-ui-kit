@@ -116,7 +116,7 @@ Air is the default skin for builds and Storybook. It uses Mona Sans, glass surfa
 
 The CLI records `system.skin` in `project.emulsify.json`. Use `emulsify skin list` to see available and installed skins, `emulsify skin use none` to disable the design, and `emulsify skin remove classic` to remove an inactive, unmodified Classic and its unshared assets.
 
-Install with `--themes cast-iron,sea-salt` to limit named themes. Omitting the flag installs all four. Use `--skin none --themes none` for structure alone on System colors. Manage named themes with `emulsify theme list`, `emulsify theme add blue-plate`, and `emulsify theme remove blue-plate`. [Set up the token build](../README.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build` after installation and each theme change.
+Install with `--colorways cast-iron,sea-salt` to limit named colorways. Omitting the flag installs all four. Use `--skin none --colorways none` for structure alone on System colors. Manage named colorways with `emulsify colorway list`, `emulsify colorway add blue-plate`, and `emulsify colorway remove blue-plate`. [Set up the token build](../README.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build` after installation and each colorway change.
 
 Component designs live in skin packages under `src/skins`, and each component's `_<name>-skin.scss` is a slot that Emulsify Core 5.0 or later fills from the active skin. Move local design changes into the corresponding modules in your own skin, and make it extend Classic when you want to keep its other styles.
 
@@ -128,11 +128,15 @@ Commit `emulsify.lock.json` alongside `project.emulsify.json`. The lock records 
 
 A reinstall updates unchanged files, restores missing ones and reports edited files with the cached copies to compare. It keeps the last installed hash for edits. A pre-existing file without a lock entry is protected unless it matches the incoming file. Preview a component reinstall with `emulsify component install cta --force --dry-run`. Even with `--force`, the CLI keeps local edits. Use `--discard-changes` only when you intend to replace those files.
 
-### Move theme colors and skin settings
+### Migrate color sources and skin settings
 
-Move the DTCG palette and named color sources from `src/tokens/` to `src/themes/`. Name each theme `<name>.tokens.json` and put its palette in `palette.tokens.json`. Move the source theme order and default from the palette extension into `src/themes/themes.json` if you configure them at source. Project DTCG overlays in `src/tokens/brand.tokens.json` continue to use their existing extension settings.
+Keep `emulsify.lock.json` when upgrading a step-97 install. The CLI moves the palette, named files and project mappings from `src/themes/` to `src/colorways/`, and moves `themes.json` to `colorways.json`. Resolve reported collisions before rebuilding. Without the CLI, move those files yourself. For older projects, take the sources from `src/tokens/`. Keep `palette.tokens.json` and one `<name>.tokens.json` per colorway.
 
-The color sources build into `emulsify.themes`, after `emulsify.tokens` and before `emulsify.base.structure`. Update any layer order statement copied into project stylesheets. With no named theme installed, the System theme supplies light and dark roles from CSS system colors.
+Rename `themes` to `colorways` and `defaultTheme` to `defaultColorway` in the roster and the overlay's `$extensions["org.emulsify"]`. In the overlay, rename the top-level `themes` group to `colorways` and any `hooks.themes` under `org.emulsify` to `hooks.colorways`. Change references such as `{themes.sea-salt.light.body}` to `{colorways.sea-salt.light.body}`. Keep third-party keys such as Tokens Studio's `$themes`. The build reads old names with warnings and stops on conflicting inputs. It leaves project sources untouched.
+
+Replace `theme:new` and `theme:remove` with the [installed colorway scripts](../README.md#rebuild-tokens-in-an-installed-theme). The CLI accepts `--themes` and `emulsify theme` during migration. Run `npm run tokens:build` and update consumers of `tokens.json` to use `colorways`, `defaultColorway` and `colorwayRoleValues`. Point custom Twig imports at `@base/_colorways.twig`. Keep existing `__theme` props and `data-component-theme` selectors for this step.
+
+The color sources build into `emulsify.colorways`, after `emulsify.tokens` and before `emulsify.base.structure`. Replace `emulsify.themes` in any layer order statement copied into project stylesheets. With no named colorway installed, the System theme supplies light and dark roles from CSS system colors.
 
 The support ramp and six roles are available to every skin. Existing custom themes can keep their original 19 roles. The token build derives highlight and highlight-text from link, signal from primary, signal-text from heading, deep from dark background, and deep-highlight from dark layer-2. Override those six roles when a theme needs different colors. [Air color roles](styling.md#air-color-roles)
 
@@ -211,7 +215,7 @@ Replace the 1.x `default` theme value in props and wrappers with `cast-iron`. Ba
 | Blue Plate | `blue-plate` | `#99d9f4` | `#005f89` |
 | Pilot Light | `pilot-light` | `#fff6e6` | `#00202e` |
 
-Each DTCG theme source contains light and dark role groups. Manage installed names and the default with the theme scripts and `themes.json`, or use the project overlay to select, add, or rename themes. The build checks the role sets and regenerates the theme enums and Twig defaults. After 2.0, update Figma and Tokens Studio from the repository's DTCG files. [Token tiers and overlay format](styling.md#token-tiers)
+Each DTCG colorway source contains light and dark role groups. Manage installed names and the default with the colorway scripts and `colorways.json`, or use the project overlay to select, add, or rename colorways. The build checks the role sets and regenerates the colorway enums and Twig defaults. After 2.0, update Figma and Tokens Studio from the repository's DTCG files. [Token tiers and overlay format](styling.md#token-tiers)
 
 ### Raised surfaces and fields
 

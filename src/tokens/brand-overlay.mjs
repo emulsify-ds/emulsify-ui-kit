@@ -2,17 +2,28 @@
  * @file Applies an installed project's DTCG overrides to the kit token source.
  */
 
-import { additionalThemeRoles } from './theme-role-defaults.mjs';
+import { additionalColorwayRoles } from './colorway-role-defaults.mjs';
+import { colorwayKeys, normalizeColorwayOverlay } from './colorway-input.mjs';
 
-const themeNamePattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
-const reservedThemeNames = ['light', 'dark', 'standard', 'inverse', 'default'];
+const colorwayNamePattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+const reservedColorwayNames = [
+  'light',
+  'dark',
+  'standard',
+  'inverse',
+  'default',
+  'palette',
+  'none',
+  'all',
+  'system',
+];
 
-/** Checks the shared syntax and reserved names for a section theme slug. */
-export function isThemeName(name) {
+/** Checks the shared syntax and reserved names for a section colorway slug. */
+export function isColorwayName(name) {
   return (
     typeof name === 'string' &&
-    themeNamePattern.test(name) &&
-    !reservedThemeNames.includes(name)
+    colorwayNamePattern.test(name) &&
+    !reservedColorwayNames.includes(name)
   );
 }
 
@@ -48,15 +59,17 @@ function mergeTokens(source, patch, path, complete = false) {
   if (complete) {
     for (const key of Object.keys(source)) {
       if (!Object.hasOwn(patch, key)) {
-        throw new Error(`Missing required theme definition "${path}.${key}".`);
+        throw new Error(
+          `Missing required colorway definition "${path}.${key}".`,
+        );
       }
     }
   }
   return result;
 }
 
-/** Accept new roles on old sources, and let new themes derive omitted roles. */
-function mergeThemeTokens(source, patch, path, complete) {
+/** Accept new roles on old sources, and let new colorways derive omitted roles. */
+function mergeColorwayTokens(source, patch, path, complete) {
   const base = { ...source };
   for (const variation of ['light', 'dark']) {
     if (!isGroup(base[variation])) continue;
@@ -64,7 +77,7 @@ function mergeThemeTokens(source, patch, path, complete) {
     const roles = { ...base[variation] };
     const overrides = patch?.[variation];
     for (const [role, { description }] of Object.entries(
-      additionalThemeRoles,
+      additionalColorwayRoles,
     )) {
       if (isGroup(overrides) && Object.hasOwn(overrides, role)) {
         roles[role] ??= {
@@ -84,73 +97,84 @@ function mergeThemeTokens(source, patch, path, complete) {
 /**
  * Merge a brand overlay while retaining the kit's token types and role schema.
  */
-export function mergeBrandOverlay(source, overlay) {
+export function mergeBrandOverlay(source, overlay, warn = console.warn) {
   if (!isGroup(overlay))
     throw new Error('The brand overlay must be an object.');
 
-  const { $extensions, themes = {}, ...patch } = overlay;
-  const settings = $extensions?.['org.emulsify'];
   const {
-    themes: themeNames = source.themeNames,
-    defaultTheme = source.defaultTheme,
-  } = settings ?? {};
+    $extensions,
+    colorways = {},
+    ...patch
+  } = normalizeColorwayOverlay(structuredClone(overlay), warn);
+  const settings = $extensions?.['org.emulsify'] ?? {};
+  const {
+    colorways: colorwayNames = source.colorwayNames,
+    defaultColorway = source.defaultColorway,
+  } = settings;
 
   if (
-    !Array.isArray(themeNames) ||
-    (settings?.themes !== undefined && themeNames.length === 0)
+    !Array.isArray(colorwayNames) ||
+    (settings.colorways !== undefined && colorwayNames.length === 0)
   ) {
     throw new Error(
-      'org.emulsify.themes must be a nonempty list of theme names.',
+      'org.emulsify.colorways must be a nonempty list of colorway names.',
     );
   }
-  if (new Set(themeNames).size !== themeNames.length) {
-    throw new Error('org.emulsify.themes must list each theme name once.');
+  if (new Set(colorwayNames).size !== colorwayNames.length) {
+    throw new Error(
+      'org.emulsify.colorways must list each colorway name once.',
+    );
   }
-  if (!isGroup(themes))
-    throw new Error('The themes override must be an object.');
-  for (const name of new Set([...themeNames, ...Object.keys(themes)])) {
-    if (!isThemeName(name)) {
+  if (!isGroup(colorways))
+    throw new Error('The colorways override must be an object.');
+  for (const name of new Set([...colorwayNames, ...Object.keys(colorways)])) {
+    if (!isColorwayName(name)) {
       throw new Error(
-        `Invalid theme name "${name}". Use a lowercase slug distinct from theme variations and aliases.`,
+        `Invalid colorway name "${name}". Use a lowercase slug distinct from colorway variations and aliases.`,
       );
     }
   }
   if (
-    (themeNames.length || defaultTheme) &&
-    !themeNames.includes(defaultTheme)
+    (colorwayNames.length || defaultColorway) &&
+    !colorwayNames.includes(defaultColorway)
   ) {
     throw new Error(
-      `Default theme "${defaultTheme}" is not in org.emulsify.themes.`,
+      `Default colorway "${defaultColorway}" is not in org.emulsify.colorways.`,
     );
   }
-  const configured = { ...source.tokens.themes };
-  for (const [name, overrides] of Object.entries(themes)) {
+  const configured = { ...source.tokens.colorways };
+  for (const [name, overrides] of Object.entries(colorways)) {
     const exists = Object.hasOwn(configured, name);
     const base = exists
       ? configured[name]
-      : source.tokens.themes[source.defaultTheme];
+      : source.tokens.colorways[source.defaultColorway];
     if (!base) {
       throw new Error(
-        `Create a starter theme with npm run theme:new before adding "${name}" in an overlay.`,
+        `Create a starter colorway with npm run colorway:new before adding "${name}" in an overlay.`,
       );
     }
-    configured[name] = mergeThemeTokens(
+    configured[name] = mergeColorwayTokens(
       base,
       overrides,
-      `themes.${name}`,
+      `colorways.${name}`,
       !exists,
     );
   }
-  const selected = themeNames.map((name) => {
+  const selected = colorwayNames.map((name) => {
     if (!Object.hasOwn(configured, name)) {
-      throw new Error(`Theme "${name}" has no token definitions.`);
+      throw new Error(`Colorway "${name}" has no token definitions.`);
     }
     return [name, configured[name]];
   });
   const tokens = mergeTokens(source.tokens, patch, '');
   return {
-    tokens: { ...tokens, themes: Object.fromEntries(selected) },
-    themeNames,
-    defaultTheme,
+    tokens: { ...tokens, colorways: Object.fromEntries(selected) },
+    colorwayNames,
+    defaultColorway,
+    ...(settings.hooks !== undefined && {
+      hookOverrides: isGroup(settings.hooks)
+        ? colorwayKeys(settings.hooks, 'org.emulsify.hooks', warn)
+        : settings.hooks,
+    }),
   };
 }

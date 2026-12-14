@@ -25,7 +25,7 @@ const tokens = JSON.parse(
 );
 const base = (
   await Promise.all(
-    ['_custom-properties.scss', '_theme-properties.scss'].map((file) =>
+    ['_custom-properties.scss', '_colorway-properties.scss'].map((file) =>
       readFile(new URL(file, generated), 'utf8'),
     ),
   )

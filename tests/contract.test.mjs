@@ -1153,11 +1153,22 @@ test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
 });
 
-test('the CLI offers every kit skin, its assets and every named theme', () => {
+test('the CLI offers every kit skin, its assets and every named colorway', () => {
   const { variants } = readJson(join(root, 'system.emulsify.json'));
   const { default: defaultSkin } = readJson(join(root, 'src/skins/skins.json'));
-  const { themes } = readJson(join(root, 'src/themes/themes.json'));
+  const { colorways, defaultColorway } = readJson(
+    join(root, 'src/colorways/colorways.json'),
+  );
   const item = (path) => ({ path, destinationPath: path });
+  const tokens = readJson(join(root, 'src/base/tokens/tokens.json'));
+  assert.deepEqual(Object.keys(tokens.colorways), colorways);
+  assert.equal(tokens.defaultColorway, defaultColorway);
+  const colorwayFile = (path) => ({
+    ...item(path),
+    legacyDestinationPath: path
+      .replace('src/colorways/', 'src/themes/')
+      .replace('/colorways.json', '/themes.json'),
+  });
   const packages = globSync('src/skins/*/skin.json', { cwd: root }).sort();
   const skins = packages.map((file) => {
     const {
@@ -1181,28 +1192,33 @@ test('the CLI offers every kit skin, its assets and every named theme', () => {
     };
   });
   assert.ok(skins.some(({ name }) => name === defaultSkin));
-  const shared = ['src/themes/palette.tokens.json', 'src/themes/themes.json'];
-  const themePath = (name) => `src/themes/${name}.tokens.json`;
+  const shared = [
+    'src/colorways/palette.tokens.json',
+    'src/colorways/colorways.json',
+  ];
+  const colorwayPath = (name) => `src/colorways/${name}.tokens.json`;
   assert.deepEqual(
-    globSync('src/themes/*.json', { cwd: root }).map(posixPath).sort(),
-    [...shared, ...themes.map(themePath)].sort(),
+    globSync('src/colorways/*.json', { cwd: root }).map(posixPath).sort(),
+    [...shared, ...colorways.map(colorwayPath)].sort(),
   );
   for (const variant of variants) {
     assert.deepEqual(variant.skins, { default: defaultSkin, items: skins });
-    assert.deepEqual(variant.themes.files, shared.map(item));
-    assert.equal(variant.themes.rebuild, 'npm run tokens:build');
+    assert.ok(!Object.hasOwn(variant, 'themes'));
+    assert.deepEqual(variant.colorways.files, shared.map(colorwayFile));
+    assert.equal(variant.colorways.rebuild, 'npm run tokens:build');
     assert.deepEqual(
-      variant.themes.items.map(({ name }) => name),
-      themes,
+      variant.colorways.items.map(({ name }) => name),
+      colorways,
     );
-    for (const { name, label, description, files } of variant.themes.items) {
+    for (const { name, label, description, files } of variant.colorways.items) {
       assert.ok(isText(label) && isText(description), name);
-      assert.deepEqual(files, [item(themePath(name))]);
+      assert.equal(label, tokens.colorways[name].label);
+      assert.deepEqual(files, [colorwayFile(colorwayPath(name))]);
     }
     for (const { path } of [...variant.directories, ...variant.files]) {
       assert.doesNotMatch(
         posix.normalize(path),
-        /^(?:src\/(?:skins|themes)|assets\/(?:fonts|textures))(?:\/|$)/u,
+        /^(?:src\/(?:skins|themes|colorways)|assets\/(?:fonts|textures))(?:\/|$)/u,
         'Optional designs must not be installed as general assets',
       );
     }
@@ -1345,7 +1361,7 @@ test('boolean prop checks include nested properties and mixed types', () => {
 });
 
 test('schema theme enums and Twig macros match the token source', async () => {
-  const { themeNames, defaultTheme } = await readTokenSource();
+  const { colorwayNames, defaultColorway } = await readTokenSource();
   const files = [
     ...schemas.map((file) => join(componentRoot, file)),
     ...layoutDirectories.map((name) => join(layoutRoot, name, `${name}.yml`)),
@@ -1355,16 +1371,18 @@ test('schema theme enums and Twig macros match the token source', async () => {
     for (const [prop, schema] of Object.entries(properties)) {
       if (!prop.endsWith('__theme') || !schema.enum) continue;
       const aliases = prop === 'offcanvas__theme' ? ['light', 'dark'] : [];
-      assert.deepEqual(schema.enum, [...themeNames, ...aliases, null], prop);
+      assert.deepEqual(schema.enum, [...colorwayNames, ...aliases, null], prop);
     }
   }
 
-  const twig = read(join(root, 'src/base/_themes.twig'));
+  const twig = read(join(root, 'src/base/_colorways.twig'));
   assert.ok(
-    twig.includes(`{% macro default() %}${defaultTheme}{% endmacro %}`),
+    twig.includes(`{% macro default() %}${defaultColorway}{% endmacro %}`),
   );
   assert.ok(
-    twig.includes(`{% macro names() %}${themeNames.join(' ')}{% endmacro %}`),
+    twig.includes(
+      `{% macro names() %}${colorwayNames.join(' ')}{% endmacro %}`,
+    ),
   );
 });
 

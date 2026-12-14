@@ -55,7 +55,7 @@ export function syncSectionThemeOptions(
   if (current.join(' ') !== names.join(' ')) {
     select.replaceChildren();
     for (const name of names)
-      addOption(select, name, tokens.themes[name]?.label ?? title(name));
+      addOption(select, name, tokens.colorways[name]?.label ?? title(name));
   }
   select.value = names.includes(selected) ? selected : fallback;
 }
@@ -113,7 +113,7 @@ export function syncSectionThemeContrast(root, { themes, roleValues }, tokens) {
 
         const heading = ownerDocument.createElement('th');
         heading.scope = 'col';
-        const label = tokens.themes[theme]?.label ?? title(theme);
+        const label = tokens.colorways[theme]?.label ?? title(theme);
         heading.textContent = `${label} ${title(variation)}`;
         header.append(heading);
         for (const row of rows) {
@@ -151,7 +151,7 @@ export function initSectionThemeEditor(root, tokens, getSettings, setSettings) {
   let selected = theme.value;
 
   for (const colorRole of Object.keys(
-    tokens.themeRoleValues[tokens.defaultTheme].light,
+    tokens.colorwayRoleValues[tokens.defaultColorway].light,
   )) {
     addOption(role, colorRole, title(colorRole));
   }
@@ -165,14 +165,14 @@ export function initSectionThemeEditor(root, tokens, getSettings, setSettings) {
     const entries = editableSectionThemes(getSettings(), tokens);
     const names = [];
     for (const entry of entries) names.push(entry.name);
-    const fallback = names.includes(tokens.defaultTheme)
-      ? tokens.defaultTheme
+    const fallback = names.includes(tokens.defaultColorway)
+      ? tokens.defaultColorway
       : names[0];
     syncSectionThemeOptions(theme, names, selected, fallback, tokens);
     selected = theme.value;
     const entry = entries[theme.selectedIndex];
     const source =
-      tokens.themeRoleValues[entry.source][variation.value][role.value];
+      tokens.colorwayRoleValues[entry.source][variation.value][role.value];
     const sourceColor = /^var\(--pal-([a-z0-9-]+)\)$/u.exec(source)?.[1];
     palette.options[0].textContent = `Source Mapping (${sourceColor ? title(sourceColor) : source})`;
     palette.value = entry[variation.value]?.[role.value] ?? '';

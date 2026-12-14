@@ -22,7 +22,7 @@ const rows = tokens.reference.map((token) => {
   const values =
     value && typeof value === 'object' && !fallbacks && !skinValues
       ? Object.entries(value).map(([theme, variations]) => ({
-          label: tokens.themes[theme].label,
+          label: tokens.colorways[theme].label,
           ...variations,
         }))
       : null;

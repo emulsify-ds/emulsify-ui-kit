@@ -49,7 +49,7 @@ export function withStorybookContainer(render, options = {}) {
   return (args = {}) => {
     // Read args for each render so changing a Storybook control updates the wrapper.
     const {
-      theme = args.theme ?? tokens.defaultTheme,
+      theme = args.theme ?? tokens.defaultColorway,
       themeVariation = args.themeVariation ?? 'light',
       componentWidth = args.width ?? 'content',
       componentAlignment = args.alignment ?? 'center',

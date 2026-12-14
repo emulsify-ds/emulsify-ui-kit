@@ -20,7 +20,7 @@ const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFileSync(path, 'utf8');
 const readJson = (path) => JSON.parse(read(path));
 const builtCss = (directory) =>
-  ['_custom-properties.scss', '_theme-properties.scss']
+  ['_custom-properties.scss', '_colorway-properties.scss']
     .map((file) => read(join(directory, file)))
     .join('');
 const baseCss = builtCss(join(root, 'src/base/tokens'));

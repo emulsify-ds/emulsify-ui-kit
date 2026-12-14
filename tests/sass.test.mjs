@@ -37,7 +37,7 @@ it('emits the full layer order once before the stylesheet rules', () => {
   const order = [
     'platform',
     'tokens',
-    'themes',
+    'colorways',
     'base.structure',
     'base.skin',
     'components.structure',
@@ -49,7 +49,7 @@ it('emits the full layer order once before the stylesheet rules', () => {
   assert.equal(css.split(declaration).length, 2);
 });
 
-it('defines every System color role before the named themes', () => {
+it('defines every System color role before the named colorways', () => {
   for (const layers of [true, false]) {
     const { css } = sass.compileString(
       `@use 'base/config' with ($layers: ${layers}); @use 'base/base';`,
@@ -63,7 +63,7 @@ it('defines every System color role before the named themes', () => {
       [...system[1].matchAll(/(--clr-[a-z0-9-]+):/gu)].map((match) => match[1]),
     );
     for (const role of Object.keys(
-      tokens.themeRoleValues[tokens.defaultTheme].light,
+      tokens.colorwayRoleValues[tokens.defaultColorway].light,
     )) {
       assert.ok(names.has(`--clr-${role}`), `System ${role}`);
       assert.ok(names.has(`--clr-inverse-${role}`), `System inverse ${role}`);
@@ -71,7 +71,7 @@ it('defines every System color role before the named themes', () => {
     const named = css.indexOf('--clr-body: var(--pal-neutral-900);');
     assert.ok(named > system.index);
     if (layers)
-      assert.ok(css.indexOf('@layer emulsify.themes {') > system.index);
+      assert.ok(css.indexOf('@layer emulsify.colorways {') > system.index);
     else assert.doesNotMatch(css, /@layer /u);
   }
 });

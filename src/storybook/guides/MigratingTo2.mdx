@@ -7,7 +7,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 Use Node.js 24.13.0 or later and Emulsify CLI 2.6.0 or later. Review the migration guide before upgrading a theme. It maps tokens, layout values, component names, and inputs from 1.x. [2.0 migration guide](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/migration-2.0.md)
 
 - Install with `--skin classic` to keep the 1.x look. To switch after a default install, run `emulsify skin add classic` and `emulsify skin use classic`. Restart the build and Storybook.
-- Use `emulsify theme list`, `emulsify theme add` and `emulsify theme remove` to manage the palette and themes. Run `npm run tokens:build` after changes.
+- Use `emulsify colorway list`, `emulsify colorway add` and `emulsify colorway remove` to manage the palette and colorways. Run `npm run tokens:build` after changes.
 - Keep `emulsify.lock.json` with `project.emulsify.json`, even when detaching the system. Reinstalls preserve edited files and restore missing ones.
 - Move shared source imports from `src/foundation` to `src/base` and Twig paths from `@foundation` to `@base`. Load the Base stylesheet and replace the former token names with the new roles and spacing API.
 - Update breakpoint names and choose container queries or explicit viewport queries. Map container and grid width, spacing, and layout settings to the 2.0 vocabulary.

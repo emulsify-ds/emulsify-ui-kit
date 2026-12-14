@@ -14,19 +14,21 @@
   }
 }
 
-@include layer(themes) {
-  @if maps.$has-named-themes {
-    // Preserve the theme's existing scheme inheritance on unpainted scopes.
-    :root,
-    :where([data-component-theme]) {
-      --clr-scheme: inherit;
-      --clr-inverse-scheme: inherit;
+@if maps.$has-named-colorways or maps.$has-palette {
+  @include layer(colorways) {
+    @if maps.$has-named-colorways {
+      // Preserve scheme inheritance on unpainted scopes.
+      :root,
+      :where([data-component-theme]) {
+        --clr-scheme: inherit;
+        --clr-inverse-scheme: inherit;
 
-      color-scheme: inherit;
+        color-scheme: inherit;
+      }
     }
-  }
 
-  @include meta.load-css('./tokens/theme-properties');
+    @include meta.load-css('./tokens/colorway-properties');
+  }
 }
 
 // Keep Normalize at the same priority as component rules so existing

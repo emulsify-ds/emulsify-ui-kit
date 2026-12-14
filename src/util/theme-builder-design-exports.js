@@ -133,7 +133,7 @@ function collectTokens(tokens, resolved, figma) {
     root,
     themes,
     paletteAliases,
-    defaultTheme = tokens.defaultTheme,
+    defaultTheme = tokens.defaultColorway,
   } = resolved;
   const palette = {};
   const roles = [];

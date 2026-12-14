@@ -71,7 +71,7 @@ test('restores only color from a draft saved before Skin Settings', () => {
 
 test('exports role edits in CSS and reserves theme roster changes for the overlay', () => {
   const sectionThemes = [];
-  for (const name of Object.keys(tokens.themes))
+  for (const name of Object.keys(tokens.colorways))
     sectionThemes.push({ name, source: name });
   sectionThemes[0].light = {
     focus: '--pal-brand-950',
@@ -98,12 +98,18 @@ test('exports role edits in CSS and reserves theme roster changes for the overla
     'Export the token overlay',
   );
   const overlay = exportBuilderOverlay(edited, tokens);
-  expect(JSON.parse(overlay).themes.woodland.light.focus.$value).toBe(
+  expect(JSON.parse(overlay).colorways.woodland.light.focus.$value).toBe(
     '{palette.brand.950}',
+  );
+  const legacy = overlay
+    .replaceAll('"colorways":', '"themes":')
+    .replaceAll('"defaultColorway":', '"defaultTheme":');
+  expect(importBuilderTheme(legacy, tokens).sectionThemes).toEqual(
+    sectionThemes,
   );
   const definitions = JSON.parse(overlay);
   expect(definitions.palette.support['700'].$value).toBe('#773049');
-  expect(definitions.themes.woodland.light['highlight-text'].$value).toBe(
+  expect(definitions.colorways.woodland.light['highlight-text'].$value).toBe(
     '{palette.support.700}',
   );
   expect(importBuilderTheme(overlay, tokens).sectionThemes).toEqual(

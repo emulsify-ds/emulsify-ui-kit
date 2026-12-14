@@ -49,7 +49,7 @@ function removeHiddenRules(container, visited) {
     if (
       rule instanceof CSSLayerBlockRule &&
       ((hideSkin && rule.name.endsWith('.skin')) ||
-        (hideThemes && rule.name === 'emulsify.themes'))
+        (hideThemes && rule.name === 'emulsify.colorways'))
     ) {
       removedRules.push({ container, index, css: rule.cssText });
       container.deleteRule(index);

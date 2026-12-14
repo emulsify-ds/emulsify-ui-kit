@@ -1,7 +1,7 @@
-{% import '@base/_themes.twig' as themes %}
+{% import '@base/_colorways.twig' as colorways %}
 {% set motion__attributes = {
   class: bem('sb-motion', [], null, ['sb-token-story', 'js-motion-demo']),
-  'data-component-theme': themes.default() ~ ' light',
+  'data-component-theme': colorways.default() ~ ' light',
 } %}
 {% set motion__feedback = [
   {

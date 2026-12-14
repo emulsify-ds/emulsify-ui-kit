@@ -38,7 +38,7 @@ jobs:
             src/tokens/
             src/base/tokens/
             src/skins/*/base/_tokens-skin.scss
-            src/base/_themes.twig
+            src/base/_colorways.twig
             src/base/colors/colors.stories.js
             src/components/**/*.component.yml
             src/layout/*/*.yml

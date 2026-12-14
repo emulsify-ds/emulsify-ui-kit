@@ -4,7 +4,10 @@
 
 import { readFile } from 'node:fs/promises';
 import { mergeBrandOverlay } from './brand-overlay.mjs';
-import { readThemeSources } from './read-theme-sources.mjs';
+import {
+  colorwayDirectory,
+  readColorwaySources,
+} from './read-colorway-sources.mjs';
 
 const sourceFiles = ['space', 'focus', 'breakpoints'];
 
@@ -16,16 +19,16 @@ export async function readTokenSource(
     JSON.parse(
       await readFile(new URL(`${name}.tokens.json`, sourceDir), 'utf8'),
     );
-  const [{ palette, themes, themeNames, defaultTheme }, groups] =
+  const [{ palette, colorways, colorwayNames, defaultColorway }, groups] =
     await Promise.all([
-      readThemeSources(new URL('../themes/', sourceDir)),
+      readColorwaySources(await colorwayDirectory(new URL('../', sourceDir))),
       Promise.all(sourceFiles.map(read)),
     ]);
 
   const source = {
-    tokens: Object.assign({ palette, themes }, ...groups),
-    themeNames,
-    defaultTheme,
+    tokens: Object.assign({ palette, colorways }, ...groups),
+    colorwayNames,
+    defaultColorway,
   };
   const overlay = overlayPath
     ? JSON.parse(await readFile(overlayPath, 'utf8'))
@@ -33,7 +36,5 @@ export async function readTokenSource(
         if (error.code !== 'ENOENT') throw error;
       });
   if (overlay === undefined) return source;
-  const merged = mergeBrandOverlay(source, overlay);
-  const hookOverrides = overlay.$extensions?.['org.emulsify']?.hooks;
-  return hookOverrides === undefined ? merged : { ...merged, hookOverrides };
+  return mergeBrandOverlay(source, overlay);
 }

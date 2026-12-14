@@ -3,7 +3,7 @@
  */
 
 /**
- * Validate root and theme-scoped hook declarations.
+ * Validate colorway-scoped hooks and adapt them to the current theme file renderer.
  * @param {object} hooks - Hook values by scope.
  * @param {object} tokens - Generated token reference and themes.
  * @param {string[]} [themeNames] - Theme names permitted in the settings.
@@ -12,7 +12,7 @@
 export function normalizeThemeHooks(
   hooks,
   tokens,
-  themeNames = Object.keys(tokens.themes),
+  themeNames = Object.keys(tokens.colorways),
 ) {
   if (hooks === undefined) return undefined;
   const names = new Set();
@@ -61,7 +61,7 @@ export function normalizeThemeHooks(
   const root = hooks.root === undefined ? {} : declarations(hooks.root);
   if (Object.keys(root).length) result.root = root;
   const themes = Object.create(null);
-  for (const [theme, variations] of entries(hooks.themes ?? {})) {
+  for (const [theme, variations] of entries(hooks.colorways ?? {})) {
     if (!themeNames.includes(theme))
       throw new Error(`Unknown hook theme ${theme}.`);
     for (const [variation, values] of entries(variations)) {

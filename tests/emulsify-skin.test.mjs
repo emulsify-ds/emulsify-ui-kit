@@ -59,7 +59,7 @@ function fixture(t) {
   for (const path of [
     'src/tokens',
     'src/util',
-    'src/themes',
+    'src/colorways',
     join(classic, 'tokens'),
   ]) {
     cpSync(join(source, path), join(root, path), { recursive: true });

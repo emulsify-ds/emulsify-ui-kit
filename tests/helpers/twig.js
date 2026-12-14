@@ -55,7 +55,7 @@ export function readTwigAsset(path) {
 export function createTwigTestRenderer({
   source = readTwigAsset,
   onComponentInclude,
-  themeMacros,
+  colorwayMacros,
 } = {}) {
   const twig = registerTwigExtensions(requireCore('twig').factory());
   let loadCached;
@@ -63,8 +63,8 @@ export function createTwigTestRenderer({
   const modules = {};
   for (const file of files) {
     const path =
-      file === 'src/base/_themes.twig' && themeMacros
-        ? resolve(themeMacros)
+      file === 'src/base/_colorways.twig' && colorwayMacros
+        ? resolve(colorwayMacros)
         : resolve(root, file);
     const render = (props) => {
       const template =

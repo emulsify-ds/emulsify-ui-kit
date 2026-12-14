@@ -2,6 +2,7 @@
  * @file Exports Theme Builder settings and restores them across previews.
  */
 
+import { normalizeColorwayOverlay } from '../tokens/colorway-input.mjs';
 import {
   buildThemeDeclarations,
   normalizeThemeSettings,
@@ -77,14 +78,14 @@ export function exportBuilderOverlay(settings, tokens) {
   }
   const sectionThemes =
     canonical.sectionThemes && sectionThemeOverlay(canonical, tokens);
-  if (sectionThemes && Object.keys(sectionThemes.themes).length) {
-    overlay.themes = sectionThemes.themes;
+  if (sectionThemes && Object.keys(sectionThemes.colorways).length) {
+    overlay.colorways = sectionThemes.colorways;
   }
   overlay.$extensions = {
     'org.emulsify': {
       ...(sectionThemes && {
-        themes: sectionThemes.themeNames,
-        defaultTheme: sectionThemes.defaultTheme,
+        colorways: sectionThemes.colorwayNames,
+        defaultColorway: sectionThemes.defaultColorway,
       }),
       builder: { version: builderVersion, ...canonical },
     },
@@ -140,7 +141,7 @@ export function importBuilderTheme(text, tokens) {
   const source = text.trim();
   let settings;
   if (source.startsWith('{')) {
-    const sourceOverlay = JSON.parse(source);
+    const sourceOverlay = normalizeColorwayOverlay(JSON.parse(source));
     settings = readMetadata(
       sourceOverlay.$extensions?.['org.emulsify']?.builder,
       tokens,

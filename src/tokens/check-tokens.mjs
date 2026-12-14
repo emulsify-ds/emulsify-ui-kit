@@ -1,5 +1,5 @@
 /**
- * @file Checks theme contrast and portable skin settings declarations.
+ * @file Checks colorway contrast and portable skin settings declarations.
  */
 
 import { execFile } from 'node:child_process';
@@ -40,21 +40,22 @@ if (args.settings !== undefined) {
   process.exit(0);
 }
 
-async function readAuditThemes() {
+async function readAuditColorways() {
   if (args.overlay) {
     const directory = await mkdtemp(join(tmpdir(), 'emulsify-token-check-'));
     try {
-      await promisify(execFile)(process.execPath, [
+      const { stderr } = await promisify(execFile)(process.execPath, [
         fileURLToPath(new URL('./build-tokens.mjs', import.meta.url)),
         '--overlay',
         args.overlay,
         '--out',
         directory,
       ]);
-      const { themes } = JSON.parse(
+      if (stderr) process.stderr.write(stderr);
+      const { colorways } = JSON.parse(
         await readFile(join(directory, 'tokens.json'), 'utf8'),
       );
-      return { themes };
+      return { colorways };
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
@@ -63,21 +64,21 @@ async function readAuditThemes() {
   const tokens = JSON.parse(
     await readFile(new URL('tokens.json', tokensDir), 'utf8'),
   );
-  if (!args.theme) return { themes: tokens.themes };
+  if (!args.theme) return { colorways: tokens.colorways };
 
-  const [foundation, theme, source] = await Promise.all([
+  const [foundation, mappings, source] = await Promise.all([
     readFile(new URL('_custom-properties.scss', tokensDir), 'utf8'),
-    readFile(new URL('_theme-properties.scss', tokensDir), 'utf8'),
+    readFile(new URL('_colorway-properties.scss', tokensDir), 'utf8'),
     readFile(args.theme, 'utf8'),
   ]);
   const overrides = parseThemeFile(source, tokens);
-  if (!Object.keys(tokens.themes).length) return { themes: {} };
-  const resolved = resolveThemeFile(foundation + theme, tokens, overrides);
+  if (!Object.keys(tokens.colorways).length) return { colorways: {} };
+  const resolved = resolveThemeFile(foundation + mappings, tokens, overrides);
   const palette = (values) =>
     Object.fromEntries(
       Array.from(contrastRoles, (role) => [role, values['--clr-' + role]]),
     );
-  const themes = Object.fromEntries(
+  const colorways = Object.fromEntries(
     Object.entries(resolved.themes).map(([name, { light, dark }]) => [
       name,
       { light: palette(light), dark: palette(dark) },
@@ -94,43 +95,43 @@ async function readAuditThemes() {
       if (
         Object.entries(colors).some(
           ([role, value]) =>
-            value !== themes[tokens.defaultTheme][variation][role],
+            value !== colorways[tokens.defaultColorway][variation][role],
         )
       ) {
-        (themes[scope] ??= {})[variation] = colors;
+        (colorways[scope] ??= {})[variation] = colors;
       }
     }
   }
-  return { themes, bareDark: palette(resolved.bare.dark) };
+  return { colorways, bareDark: palette(resolved.bare.dark) };
 }
 
-function color(palette, role, theme, variation) {
+function color(palette, role, colorway, variation) {
   const value = palette?.[role];
   if (
     typeof value !== 'string' ||
     !/^#(?:[\da-f]{3}|[\da-f]{6})$/iu.test(value)
   ) {
     throw new Error(
-      `${theme} ${variation} ${role} needs an opaque hex color. Received ${JSON.stringify(value)}.`,
+      `${colorway} ${variation} ${role} needs an opaque hex color. Received ${JSON.stringify(value)}.`,
     );
   }
   return value;
 }
 
-const { themes, bareDark } = await readAuditThemes();
-const themeEntries = Object.entries(themes);
-if (themeEntries.length === 0) {
+const { colorways, bareDark } = await readAuditColorways();
+const colorwayEntries = Object.entries(colorways);
+if (colorwayEntries.length === 0) {
   console.log(
-    'No named themes are installed. Use the browser audit for the System theme.',
+    'No named colorways are installed. Use the browser audit for System.',
   );
   process.exit(0);
 }
 
 const failures = [];
 let total = 0;
-for (const [theme, values] of themeEntries) {
+for (const [colorway, values] of colorwayEntries) {
   const dark =
-    theme === ':root' || theme === '[data-component-theme]'
+    colorway === ':root' || colorway === '[data-component-theme]'
       ? bareDark
       : values.dark;
   for (const variation of ['light', 'dark']) {
@@ -146,14 +147,14 @@ for (const [theme, values] of themeEntries) {
       const ink = color(
         foregroundVariation ? dark : palette,
         foreground,
-        theme,
+        colorway,
         foregroundVariation ?? variation,
       );
-      const backdrop = color(palette, surface, theme, variation);
+      const backdrop = color(palette, surface, colorway, variation);
       const ratio = contrastRatio(ink, backdrop);
       if (ratio < minimum) {
         failures.push({
-          theme,
+          colorway,
           variation,
           foreground: `${foregroundVariation ? `${foregroundVariation} ` : ''}${foreground} ${ink}`,
           background: `${surface} ${backdrop}`,

@@ -94,7 +94,7 @@ export function themeBuilderContext() {
     ...themingSpecimenContext(),
     palettes,
     status,
-    theme_names: Object.keys(tokens.themes).join(' '),
+    theme_names: Object.keys(tokens.colorways).join(' '),
     pairs,
     roles: contrastRoles,
   };

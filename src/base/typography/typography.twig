@@ -1,8 +1,8 @@
-{% import '@base/_themes.twig' as themes %}
+{% import '@base/_colorways.twig' as colorways %}
 {% set typography__base_class = typography__base_class|default('sb-token-story') %}
 {% set typography__attributes = {
   class: bem(typography__base_class),
-  'data-component-theme': themes.default() ~ ' light',
+  'data-component-theme': colorways.default() ~ ' light',
 } %}
 <section {{ add_attributes(typography__attributes) }}>
   <h1>Typography</h1>

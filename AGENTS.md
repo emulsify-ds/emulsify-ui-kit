@@ -12,7 +12,7 @@ At release, install the kit with Emulsify CLI 2.6.0 or later. [Installation comm
 
 The kit requires Emulsify Core 5.0 or later at release. Until then, it installs `@emulsify/core` from `feat/skins` over HTTPS at the commit pinned in `package-lock.json`. Move the pin intentionally with `npm update @emulsify/core` and verify that the lockfile retains the HTTPS URL.
 
-Until step 99b, CI packs `feat/skins-and-themes` over HTTPS once per workflow. Only move `EMULSIFY_CLI_COMMIT` in `.github/workflows/tests.yml` intentionally. The branch still reports the previous release version, so leave `minimumCliVersion` unset until the npm release. To use the CI build in the current shell without changing the global CLI, run these commands from the kit root after `nvm use`.
+Until step 99b, CI packs the tested colorway-compatible CLI revision over HTTPS once per workflow. Only move `EMULSIFY_CLI_COMMIT` in `.github/workflows/tests.yml` intentionally. The branch still reports the previous release version, so leave `minimumCliVersion` unset until the npm release. To use the CI build in the current shell without changing the global CLI, run these commands from the kit root after `nvm use`.
 
 ```sh
 pin=$(awk '/^ +EMULSIFY_CLI_COMMIT:/{print $2}' .github/workflows/tests.yml)
@@ -23,7 +23,7 @@ npm install --prefix "$scratch/prefix" "$scratch"/emulsify-cli-*.tgz
 export PATH="$scratch/prefix/node_modules/.bin:$PATH"
 ```
 
-The CLI installs Air and all themes by default. Use `--skin classic`, `--themes cast-iron`, or `--skin none --themes none` at install. Run `npm run tokens:build` in the starter after configuring the [installed-theme scripts](README.md#rebuild-tokens-in-an-installed-theme). Keep `emulsify.lock.json` across reinstalls.
+The CLI installs Air and all colorways by default. Use `--skin classic`, `--colorways cast-iron`, or `--skin none --colorways none` at install. Run `npm run tokens:build` in the starter after configuring the [installed project scripts](README.md#rebuild-tokens-in-an-installed-theme). Keep `emulsify.lock.json` across reinstalls.
 
 | Command | Use |
 | --- | --- |
@@ -45,13 +45,13 @@ The CLI installs Air and all themes by default. Use `--skin classic`, `--themes 
 | `npm run skin:list` | List installed skins and how the active skin was selected. |
 | `npm run skin:check` | Check package metadata, inheritance, modules, and assets. |
 | `npm run skin:use none` | Set the configured skin to Structure only. [Skin commands](docs/styling.md#skins) |
-| `npm run theme:new -- <name>` | Add a DTCG theme and rebuild the tokens. Use `--from <theme>` for a specific source theme. |
-| `npm run theme:remove -- --dry-run` | Preview removal of the named themes or of all themes and the palette. [Theme scripts](docs/styling.md#installed-themes-and-the-system-fallback) |
-| `npm run tokens:build` | Build Base tokens, skin token modules, and theme metadata from the DTCG source. |
-| `npm run tokens:check` | Check theme contrast and validate CSS skin settings with `--settings <file>`. [Theme files](docs/styling.md#theme-files) · [Skin settings files](docs/styling.md#skin-settings-files) |
+| `npm run colorway:new -- <name>` | Add a DTCG colorway and rebuild the tokens. Use `--from <colorway>` for a specific source colorway. |
+| `npm run colorway:remove -- --dry-run` | Preview removal of the named colorways or of all colorways and the palette. [Colorway scripts](docs/styling.md#installed-colorways-and-the-system-fallback) |
+| `npm run tokens:build` | Build Base tokens, skin token modules, and colorway metadata from the DTCG source. |
+| `npm run tokens:check` | Check colorway contrast and validate CSS skin settings with `--settings <file>`. [Theme files](docs/styling.md#theme-files) · [Skin settings files](docs/styling.md#skin-settings-files) |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
-The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It audits Storybook with Air and Structure only, and builds Drupal with the default, Classic, structure-only and single-theme selections. After a build, `node tests/cli/verify-structure.mjs` checks Structure in each component stylesheet and the shared Base and layout entries. CI also runs this check with `--unlayered` for Air, Classic and no skin. It checks skin switching, asset removal and reinstalls, then renders the default and structure-only starters with strict schemas. It renders the same component cases with Drupal's strict schema validation and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
+The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 accessibility audit, the Storybook layout check, and CLI install checks for Drupal, WordPress, and standalone projects on pull requests. It audits Storybook with Air and Structure only. Drupal builds cover Air and Classic with all colorways, Air with Cast Iron alone, Air with Sea Salt and Pilot Light, and Structure only with System colors. After a build, `node tests/cli/verify-structure.mjs` checks Structure in each component stylesheet and the shared Base and layout entries. CI also runs this check with `--unlayered` for Air, Classic and no skin. It checks skin switching, asset removal and reinstalls. It renders the same component cases in Drupal with strict schemas (default and structure-only starters) and with the Emulsify WordPress Twig runtime. It builds Storybook for Percy when the workflow detects relevant changes. GitHub Pages runs `npm run storybook-build`. Create tokens runs `npm run tokens:build`, and Release runs `npm run test:release`.
 
 ## Directory map
 
@@ -61,7 +61,7 @@ The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 
 | `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Storybook editors live in `theme-builder/` and `skin-settings/`. The Twig namespace is `@base`. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | DTCG foundation sources, the neutral skin contract in `skin.tokens.json`, overlay loading, and the token build and checks. |
-| `src/themes/` | The DTCG palette, named color role mappings, and their order and default. |
+| `src/colorways/` | The DTCG palette, named color role mappings, and their order and default. |
 | `src/skins/` | The Classic and Air skin packages, with component modules and skin-specific values under `<skin>/tokens/`. Air's glass recipes live in `air/lib/` and its optional filters in `air/lens/`. |
 | `src/util/` | Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself. A component's script bundles what it imports from here. |
 | `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |

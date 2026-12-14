@@ -18023,7 +18023,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-body role sets the body color in the active theme variation. accordion announcement aside audio-player back-to-top banner breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms header hero image jump-menu language list main offcanvas page-title pager placeholder process-list pull-quote resource-list search section stats-group status summary-box table tabs tags teaser text text-with-media video"
+          data-token-keywords="--clr-body role sets the body color in the active colorway variation. accordion announcement aside audio-player back-to-top banner breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms header hero image jump-menu language list main offcanvas page-title pager placeholder process-list pull-quote resource-list search section stats-group status summary-box table tabs tags teaser text text-with-media video"
         >
           <button
             aria-label="Copy --clr-body"
@@ -18041,7 +18041,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the body color in the active theme variation.
+            Sets the body color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -18111,7 +18111,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-body role sets the body color in the opposite theme variation. banner footer teaser"
+          data-token-keywords="--clr-inverse-body role sets the body color in the opposite colorway variation. banner footer teaser"
         >
           <button
             aria-label="Copy --clr-inverse-body"
@@ -18129,7 +18129,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the body color in the opposite theme variation.
+            Sets the body color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -18199,7 +18199,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-heading role sets the heading color in the active theme variation. accordion announcement audio-player back-to-top banner base breadcrumbs code container cta disclosure footer form-input forms header heading jump-menu language link-group main offcanvas process-list pull-quote search section slider social stats-group summary-box tabs tags teaser text"
+          data-token-keywords="--clr-heading role sets the heading color in the active colorway variation. accordion announcement audio-player back-to-top banner base breadcrumbs code container cta disclosure footer form-input forms header heading jump-menu language link-group main offcanvas process-list pull-quote search section slider social stats-group summary-box tabs tags teaser text"
         >
           <button
             aria-label="Copy --clr-heading"
@@ -18217,7 +18217,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the heading color in the active theme variation.
+            Sets the heading color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -18287,7 +18287,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-heading role sets the heading color in the opposite theme variation. banner teaser"
+          data-token-keywords="--clr-inverse-heading role sets the heading color in the opposite colorway variation. banner teaser"
         >
           <button
             aria-label="Copy --clr-inverse-heading"
@@ -18305,7 +18305,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the heading color in the opposite theme variation.
+            Sets the heading color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -18375,7 +18375,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-background role sets the background color in the active theme variation. announcement aside audio-player back-to-top banner base callout container cta disclosure embed error-summary footer form-input forms gallery header image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status summary-box table tabs tags teaser text text-with-media video"
+          data-token-keywords="--clr-background role sets the background color in the active colorway variation. announcement aside audio-player back-to-top banner base callout container cta disclosure embed error-summary footer form-input forms gallery header image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status summary-box table tabs tags teaser text text-with-media video"
         >
           <button
             aria-label="Copy --clr-background"
@@ -18393,7 +18393,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the background color in the active theme variation.
+            Sets the background color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -18463,7 +18463,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-background role sets the background color in the opposite theme variation. banner teaser"
+          data-token-keywords="--clr-inverse-background role sets the background color in the opposite colorway variation. banner teaser"
         >
           <button
             aria-label="Copy --clr-inverse-background"
@@ -18481,7 +18481,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the background color in the opposite theme variation.
+            Sets the background color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -18551,7 +18551,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-layer-1 role sets the layer 1 color in the active theme variation. banner form-input forms table"
+          data-token-keywords="--clr-layer-1 role sets the layer 1 color in the active colorway variation. banner form-input forms table"
         >
           <button
             aria-label="Copy --clr-layer-1"
@@ -18569,7 +18569,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the layer 1 color in the active theme variation.
+            Sets the layer 1 color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -18639,7 +18639,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-layer-1 role sets the layer 1 color in the opposite theme variation. banner"
+          data-token-keywords="--clr-inverse-layer-1 role sets the layer 1 color in the opposite colorway variation. banner"
         >
           <button
             aria-label="Copy --clr-inverse-layer-1"
@@ -18657,7 +18657,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the layer 1 color in the opposite theme variation.
+            Sets the layer 1 color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -18727,7 +18727,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-layer-2 role sets the layer 2 color in the active theme variation. aside back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list search stats-group summary-box teaser text text-with-media"
+          data-token-keywords="--clr-layer-2 role sets the layer 2 color in the active colorway variation. aside back-to-top banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list search stats-group summary-box teaser text text-with-media"
         >
           <button
             aria-label="Copy --clr-layer-2"
@@ -18745,7 +18745,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the layer 2 color in the active theme variation.
+            Sets the layer 2 color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -18815,7 +18815,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-layer-2 role sets the layer 2 color in the opposite theme variation. banner teaser"
+          data-token-keywords="--clr-inverse-layer-2 role sets the layer 2 color in the opposite colorway variation. banner teaser"
         >
           <button
             aria-label="Copy --clr-inverse-layer-2"
@@ -18833,7 +18833,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the layer 2 color in the opposite theme variation.
+            Sets the layer 2 color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -18903,7 +18903,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-field-1 role sets the field 1 color in the active theme variation. banner"
+          data-token-keywords="--clr-field-1 role sets the field 1 color in the active colorway variation. banner"
         >
           <button
             aria-label="Copy --clr-field-1"
@@ -18921,7 +18921,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the field 1 color in the active theme variation.
+            Sets the field 1 color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -18991,7 +18991,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-field-1 role sets the field 1 color in the opposite theme variation. banner"
+          data-token-keywords="--clr-inverse-field-1 role sets the field 1 color in the opposite colorway variation. banner"
         >
           <button
             aria-label="Copy --clr-inverse-field-1"
@@ -19009,7 +19009,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the field 1 color in the opposite theme variation.
+            Sets the field 1 color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -19079,7 +19079,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-field-2 role sets the field 2 color in the active theme variation. aside banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list search stats-group summary-box teaser text text-with-media"
+          data-token-keywords="--clr-field-2 role sets the field 2 color in the active colorway variation. aside banner callout code container disclosure error-summary footer form-input forms language link-group main offcanvas process-list search stats-group summary-box teaser text text-with-media"
         >
           <button
             aria-label="Copy --clr-field-2"
@@ -19097,7 +19097,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the field 2 color in the active theme variation.
+            Sets the field 2 color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -19167,7 +19167,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-field-2 role sets the field 2 color in the opposite theme variation. banner teaser"
+          data-token-keywords="--clr-inverse-field-2 role sets the field 2 color in the opposite colorway variation. banner teaser"
         >
           <button
             aria-label="Copy --clr-inverse-field-2"
@@ -19185,7 +19185,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the field 2 color in the opposite theme variation.
+            Sets the field 2 color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -19255,7 +19255,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-border role sets the border color in the active theme variation. announcement aside back-to-top breadcrumbs code container detail-list disclosure footer form-input forms header jump-menu language link-group main offcanvas process-list search section slider summary-box table tabs teaser text"
+          data-token-keywords="--clr-border role sets the border color in the active colorway variation. announcement aside back-to-top breadcrumbs code container detail-list disclosure footer form-input forms header jump-menu language link-group main offcanvas process-list search section slider summary-box table tabs teaser text"
         >
           <button
             aria-label="Copy --clr-border"
@@ -19273,7 +19273,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the border color in the active theme variation.
+            Sets the border color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -19343,7 +19343,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-border role sets the border color in the opposite theme variation. banner teaser"
+          data-token-keywords="--clr-inverse-border role sets the border color in the opposite colorway variation. banner teaser"
         >
           <button
             aria-label="Copy --clr-inverse-border"
@@ -19361,7 +19361,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the border color in the opposite theme variation.
+            Sets the border color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -19431,7 +19431,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-primary role sets the primary color in the active theme variation. accordion disclosure form-input forms offcanvas process-list pull-quote summary-box table tags teaser text"
+          data-token-keywords="--clr-primary role sets the primary color in the active colorway variation. accordion disclosure form-input forms offcanvas process-list pull-quote summary-box table tags teaser text"
         >
           <button
             aria-label="Copy --clr-primary"
@@ -19449,7 +19449,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the primary color in the active theme variation.
+            Sets the primary color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -19519,7 +19519,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-primary role sets the primary color in the opposite theme variation. banner teaser"
+          data-token-keywords="--clr-inverse-primary role sets the primary color in the opposite colorway variation. banner teaser"
         >
           <button
             aria-label="Copy --clr-inverse-primary"
@@ -19537,7 +19537,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the primary color in the opposite theme variation.
+            Sets the primary color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -19607,7 +19607,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-secondary role sets the secondary color in the active theme variation. accordion audio-player form-input forms pull-quote search tags video"
+          data-token-keywords="--clr-secondary role sets the secondary color in the active colorway variation. accordion audio-player form-input forms pull-quote search tags video"
         >
           <button
             aria-label="Copy --clr-secondary"
@@ -19625,7 +19625,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the secondary color in the active theme variation.
+            Sets the secondary color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -19695,7 +19695,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-secondary role sets the secondary color in the opposite theme variation. banner"
+          data-token-keywords="--clr-inverse-secondary role sets the secondary color in the opposite colorway variation. banner"
         >
           <button
             aria-label="Copy --clr-inverse-secondary"
@@ -19713,7 +19713,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the secondary color in the opposite theme variation.
+            Sets the secondary color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -19783,7 +19783,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-link role sets the link color in the active theme variation. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group summary-box tabs tags teaser video"
+          data-token-keywords="--clr-link role sets the link color in the active colorway variation. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group summary-box tabs tags teaser video"
         >
           <button
             aria-label="Copy --clr-link"
@@ -19801,7 +19801,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the link color in the active theme variation.
+            Sets the link color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -19871,7 +19871,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-link role sets the link color in the opposite theme variation. banner footer teaser"
+          data-token-keywords="--clr-inverse-link role sets the link color in the opposite colorway variation. banner footer teaser"
         >
           <button
             aria-label="Copy --clr-inverse-link"
@@ -19889,7 +19889,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the link color in the opposite theme variation.
+            Sets the link color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -19959,7 +19959,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-link-hover role sets the link hover color in the active theme variation. accordion back-to-top container cta disclosure footer form-input forms jump-menu language main offcanvas section social"
+          data-token-keywords="--clr-link-hover role sets the link hover color in the active colorway variation. accordion back-to-top container cta disclosure footer form-input forms jump-menu language main offcanvas section social"
         >
           <button
             aria-label="Copy --clr-link-hover"
@@ -19977,7 +19977,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the link hover color in the active theme variation.
+            Sets the link hover color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -20047,7 +20047,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-link-hover role sets the link hover color in the opposite theme variation. banner teaser"
+          data-token-keywords="--clr-inverse-link-hover role sets the link hover color in the opposite colorway variation. banner teaser"
         >
           <button
             aria-label="Copy --clr-inverse-link-hover"
@@ -20065,7 +20065,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the link hover color in the opposite theme variation.
+            Sets the link hover color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -20135,7 +20135,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-focus role sets the focus color in the active theme variation. announcement audio-player back-to-top breadcrumbs code cta disclosure embed error-summary form-input forms jump-menu language logo offcanvas pager process-list search slider social status summary-box table tabs teaser text video"
+          data-token-keywords="--clr-focus role sets the focus color in the active colorway variation. announcement audio-player back-to-top breadcrumbs code cta disclosure embed error-summary form-input forms jump-menu language logo offcanvas pager process-list search slider social status summary-box table tabs teaser text video"
         >
           <button
             aria-label="Copy --clr-focus"
@@ -20153,7 +20153,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the focus color in the active theme variation.
+            Sets the focus color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -20223,7 +20223,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-focus role sets the focus color in the opposite theme variation. banner teaser"
+          data-token-keywords="--clr-inverse-focus role sets the focus color in the opposite colorway variation. banner teaser"
         >
           <button
             aria-label="Copy --clr-inverse-focus"
@@ -20241,7 +20241,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the focus color in the opposite theme variation.
+            Sets the focus color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -20311,7 +20311,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-success role sets the success color in the active theme variation. tags"
+          data-token-keywords="--clr-success role sets the success color in the active colorway variation. tags"
         >
           <button
             aria-label="Copy --clr-success"
@@ -20329,7 +20329,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the success color in the active theme variation.
+            Sets the success color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -20399,7 +20399,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-success role sets the success color in the opposite theme variation. banner"
+          data-token-keywords="--clr-inverse-success role sets the success color in the opposite colorway variation. banner"
         >
           <button
             aria-label="Copy --clr-inverse-success"
@@ -20417,7 +20417,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the success color in the opposite theme variation.
+            Sets the success color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -20487,7 +20487,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-info role sets the info color in the active theme variation. form-input forms search"
+          data-token-keywords="--clr-info role sets the info color in the active colorway variation. form-input forms search"
         >
           <button
             aria-label="Copy --clr-info"
@@ -20505,7 +20505,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the info color in the active theme variation.
+            Sets the info color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -20575,7 +20575,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-info role sets the info color in the opposite theme variation. banner"
+          data-token-keywords="--clr-inverse-info role sets the info color in the opposite colorway variation. banner"
         >
           <button
             aria-label="Copy --clr-inverse-info"
@@ -20593,7 +20593,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the info color in the opposite theme variation.
+            Sets the info color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -20663,7 +20663,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-warning role sets the warning color in the active theme variation. announcement forms tags"
+          data-token-keywords="--clr-warning role sets the warning color in the active colorway variation. announcement forms tags"
         >
           <button
             aria-label="Copy --clr-warning"
@@ -20681,7 +20681,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the warning color in the active theme variation.
+            Sets the warning color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -20751,7 +20751,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-warning role sets the warning color in the opposite theme variation. banner"
+          data-token-keywords="--clr-inverse-warning role sets the warning color in the opposite colorway variation. banner"
         >
           <button
             aria-label="Copy --clr-inverse-warning"
@@ -20769,7 +20769,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the warning color in the opposite theme variation.
+            Sets the warning color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -20839,7 +20839,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-error role sets the error color in the active theme variation. announcement form-input forms search"
+          data-token-keywords="--clr-error role sets the error color in the active colorway variation. announcement form-input forms search"
         >
           <button
             aria-label="Copy --clr-error"
@@ -20857,7 +20857,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the error color in the active theme variation.
+            Sets the error color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -20927,7 +20927,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-error role sets the error color in the opposite theme variation. banner"
+          data-token-keywords="--clr-inverse-error role sets the error color in the opposite colorway variation. banner"
         >
           <button
             aria-label="Copy --clr-inverse-error"
@@ -20945,7 +20945,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the error color in the opposite theme variation.
+            Sets the error color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -21015,7 +21015,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-on-error role sets the on error color in the active theme variation. announcement"
+          data-token-keywords="--clr-on-error role sets the on error color in the active colorway variation. announcement"
         >
           <button
             aria-label="Copy --clr-on-error"
@@ -21033,7 +21033,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the on error color in the active theme variation.
+            Sets the on error color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -21103,7 +21103,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-on-error role sets the on error color in the opposite theme variation."
+          data-token-keywords="--clr-inverse-on-error role sets the on error color in the opposite colorway variation."
         >
           <button
             aria-label="Copy --clr-inverse-on-error"
@@ -21121,7 +21121,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the on error color in the opposite theme variation.
+            Sets the on error color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -21188,7 +21188,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-texture role sets the texture color in the active theme variation. container footer"
+          data-token-keywords="--clr-texture role sets the texture color in the active colorway variation. container footer"
         >
           <button
             aria-label="Copy --clr-texture"
@@ -21206,7 +21206,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the texture color in the active theme variation.
+            Sets the texture color in the active colorway variation.
           </p>
           <dl>
             <dt>
@@ -21276,7 +21276,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-texture role sets the texture color in the opposite theme variation. banner"
+          data-token-keywords="--clr-inverse-texture role sets the texture color in the opposite colorway variation. banner"
         >
           <button
             aria-label="Copy --clr-inverse-texture"
@@ -21294,7 +21294,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the texture color in the opposite theme variation.
+            Sets the texture color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -21452,7 +21452,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-highlight role sets the highlight color in the opposite theme variation. teaser"
+          data-token-keywords="--clr-inverse-highlight role sets the highlight color in the opposite colorway variation. teaser"
         >
           <button
             aria-label="Copy --clr-inverse-highlight"
@@ -21470,7 +21470,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the highlight color in the opposite theme variation.
+            Sets the highlight color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -21628,7 +21628,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-highlight-text role sets the highlight text color in the opposite theme variation. teaser"
+          data-token-keywords="--clr-inverse-highlight-text role sets the highlight text color in the opposite colorway variation. teaser"
         >
           <button
             aria-label="Copy --clr-inverse-highlight-text"
@@ -21646,7 +21646,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the highlight text color in the opposite theme variation.
+            Sets the highlight text color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -21804,7 +21804,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-signal role sets the signal color in the opposite theme variation."
+          data-token-keywords="--clr-inverse-signal role sets the signal color in the opposite colorway variation."
         >
           <button
             aria-label="Copy --clr-inverse-signal"
@@ -21822,7 +21822,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the signal color in the opposite theme variation.
+            Sets the signal color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -21977,7 +21977,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-signal-text role sets the signal text color in the opposite theme variation."
+          data-token-keywords="--clr-inverse-signal-text role sets the signal text color in the opposite colorway variation."
         >
           <button
             aria-label="Copy --clr-inverse-signal-text"
@@ -21995,7 +21995,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the signal text color in the opposite theme variation.
+            Sets the signal text color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -22150,7 +22150,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-deep role sets the deep color in the opposite theme variation."
+          data-token-keywords="--clr-inverse-deep role sets the deep color in the opposite colorway variation."
         >
           <button
             aria-label="Copy --clr-inverse-deep"
@@ -22168,7 +22168,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the deep color in the opposite theme variation.
+            Sets the deep color in the opposite colorway variation.
           </p>
           <dl>
             <dt>
@@ -22323,7 +22323,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
         </li>
         <li
           class="sb-token-card"
-          data-token-keywords="--clr-inverse-deep-highlight role sets the deep highlight color in the opposite theme variation."
+          data-token-keywords="--clr-inverse-deep-highlight role sets the deep highlight color in the opposite colorway variation."
         >
           <button
             aria-label="Copy --clr-inverse-deep-highlight"
@@ -22341,7 +22341,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             Role
           </strong>
           <p>
-            Sets the deep highlight color in the opposite theme variation.
+            Sets the deep highlight color in the opposite colorway variation.
           </p>
           <dl>
             <dt>

@@ -42,7 +42,7 @@
  # - container__intro__link: Custom link markup inside the introduction. Not formatted.
  #}
 {% import '@base/_url.twig' as urls %}
-{% import '@base/_themes.twig' as themes %}
+{% import '@base/_colorways.twig' as colorways %}
 
 {% set container__base_class = container__base_class|default('container') %}
 {% set wrapper_elements = ['div', 'section', 'article', 'aside', 'header', 'footer', 'main', 'nav'] %}
@@ -67,9 +67,9 @@
 {% set theme_variation = theme_tokens|last %}
 {% if theme_name in ['standard', 'inverse'] %}
   {% set theme_variation = theme_name == 'inverse' ? 'dark' : 'light' %}
-  {% set theme_name = themes.default() %}
+  {% set theme_name = colorways.default() %}
 {% elseif theme_name in ['default', 'light', 'dark'] %}
-  {% set theme_name = themes.default() %}
+  {% set theme_name = colorways.default() %}
 {% endif %}
 {% set theme_variation = container__theme__variation|default(theme_variation) %}
 {% set gradient = container__gradient is same as(true) %}
@@ -83,7 +83,7 @@
 {% if gradient or theme_tokens|first or container__theme__variation %}
   {% set theme_variation = gradient or theme_variation == 'dark' ? 'dark' : 'light' %}
   {% set container__attributes = container__attributes|merge({
-    'data-component-theme': (theme_name|default(themes.default()) ~ ' ' ~ theme_variation)|trim,
+    'data-component-theme': (theme_name|default(colorways.default()) ~ ' ' ~ theme_variation)|trim,
   }) %}
 {% endif %}
 {% if container__id is not empty and container__attributes.id is empty %}

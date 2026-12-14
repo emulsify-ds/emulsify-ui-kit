@@ -19,7 +19,7 @@ test('keeps an unchanged roster out of a saved draft', () => {
     hasSectionThemeTopologyChange({ sectionThemes: entries }, tokens),
   ).toBe(false);
   expect(resolvedSectionThemes({}, tokens).roleValues).toEqual(
-    tokens.themeRoleValues,
+    tokens.colorwayRoleValues,
   );
 });
 
@@ -48,7 +48,7 @@ test('mirrors a remap in the opposite CSS variation and writes only the changed 
       dark: { '--clr-inverse-body': 'var(--pal-brand-1000)' },
     },
   });
-  expect(sectionThemeOverlay(settings, tokens).themes).toEqual({
+  expect(sectionThemeOverlay(settings, tokens).colorways).toEqual({
     'cast-iron': {
       light: { body: { $value: '{palette.brand.1000}', $type: 'color' } },
     },
@@ -68,19 +68,19 @@ test('exports complete inherited roles for renamed and added themes', () => {
   expect(hasSectionThemeTopologyChange(settings, tokens)).toBe(true);
   expect(sectionThemeCss(settings, tokens)).toEqual({});
   const overlay = sectionThemeOverlay(settings, tokens);
-  expect(overlay.defaultTheme).toBe('forge');
-  expect(overlay.themeNames).toEqual(['forge', 'blue-plate', 'grove']);
-  expect(Object.keys(overlay.themes.forge.light)).toEqual(
-    Object.keys(tokens.themes['cast-iron'].light),
+  expect(overlay.defaultColorway).toBe('forge');
+  expect(overlay.colorwayNames).toEqual(['forge', 'blue-plate', 'grove']);
+  expect(Object.keys(overlay.colorways.forge.light)).toEqual(
+    Object.keys(tokens.colorways['cast-iron'].light),
   );
-  expect(overlay.themes.forge.light.texture.$value).toBe(
-    tokens.themes['cast-iron'].light.texture,
+  expect(overlay.colorways.forge.light.texture.$value).toBe(
+    tokens.colorways['cast-iron'].light.texture,
   );
-  expect(overlay.themes.grove.dark.focus.$value).toBe('{palette.white}');
+  expect(overlay.colorways.grove.dark.focus.$value).toBe('{palette.white}');
   expect(
     sectionThemeOverlay(
       { sectionThemes: [{ name: 'pilot-light', source: 'pilot-light' }] },
       tokens,
-    ).defaultTheme,
+    ).defaultColorway,
   ).toBe('pilot-light');
 });

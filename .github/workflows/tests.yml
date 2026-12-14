@@ -240,7 +240,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Step 99b replaces this feat/skins-and-themes pin with the CLI release.
-      EMULSIFY_CLI_COMMIT: 5fb8dca138763d58bf2dc362d11edc6af5f5245c
+      EMULSIFY_CLI_COMMIT: b33bc5563cc3cccc7b5dc44170862821aa5708fc
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.1.0
@@ -263,7 +263,7 @@ jobs:
           retention-days: 1
   cli-verification:
     needs: cli-build
-    name: cli-verification (${{ matrix.platform }}, ${{ matrix.skin }}, ${{ matrix.themes }})
+    name: cli-verification (${{ matrix.platform }}, ${{ matrix.skin }}, ${{ matrix.colorways }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -273,36 +273,41 @@ jobs:
             name: Emulsify Drupal Starter
             directory: emulsify_drupal_starter
             skin: air
-            themes: all
+            colorways: all
           - platform: drupal
             name: Emulsify Drupal Starter
             directory: emulsify_drupal_starter
             skin: classic
-            themes: all
+            colorways: all
           - platform: drupal
             name: Emulsify Drupal Starter
             directory: emulsify_drupal_starter
             skin: none
-            themes: none
+            colorways: none
           - platform: drupal
             name: Emulsify Drupal Starter
             directory: emulsify_drupal_starter
             skin: air
-            themes: cast-iron
+            colorways: cast-iron
+          - platform: drupal
+            name: Emulsify Drupal Starter
+            directory: emulsify_drupal_starter
+            skin: air
+            colorways: sea-salt,pilot-light
           - platform: wordpress
             name: Emulsify WordPress Starter
             directory: emulsify-wordpress-starter
             skin: air
-            themes: all
+            colorways: all
           - platform: none
             name: Emulsify Standalone Starter
             directory: emulsify-standalone-starter
             skin: air
-            themes: all
+            colorways: all
     env:
       STARTER_PLATFORM: ${{ matrix.platform }}
       STARTER_SKIN: ${{ matrix.skin }}
-      STARTER_THEMES: ${{ matrix.themes }}
+      STARTER_COLORWAYS: ${{ matrix.colorways }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -326,7 +331,7 @@ jobs:
           cd "$STARTER_DIRECTORY"
           flags=()
           if [[ "$STARTER_SKIN" != air ]]; then flags+=(--skin "$STARTER_SKIN"); fi
-          if [[ "$STARTER_THEMES" != all ]]; then flags+=(--themes "$STARTER_THEMES"); fi
+          if [[ "$STARTER_COLORWAYS" != all ]]; then flags+=(--colorways "$STARTER_COLORWAYS"); fi
           emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --all --yes "${flags[@]}"
         env:
           STARTER_DIRECTORY: ${{ matrix.directory }}
@@ -358,20 +363,22 @@ jobs:
       - name: Rebuild installed tokens and verify the selected sources
         working-directory: ${{ matrix.directory }}
         run: |
-          npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
+          npm pkg set \
+            'scripts.tokens:build=node ./src/tokens/build-tokens.mjs' \
+            'scripts.colorway:new=node ./scripts/emulsify-colorway.mjs new' \
+            'scripts.colorway:remove=node ./scripts/emulsify-colorway.mjs remove'
           npm run tokens:build
-          node --input-type=module <<'NODE'
-          import assert from 'node:assert/strict';
-          import { readFileSync } from 'node:fs';
-          const { STARTER_SKIN: skin, STARTER_THEMES: selection } = process.env;
-          const tokens = JSON.parse(readFileSync('src/base/tokens/tokens.json'));
-          const names = selection === 'all' ? ['cast-iron', 'sea-salt', 'blue-plate', 'pilot-light']
-            : selection === 'none' ? [] : selection.split(',');
-          assert.deepEqual(Object.keys(tokens.themes), names);
-          assert.deepEqual(Object.keys(tokens.skins), skin === 'none' ? [] : [skin]);
-          assert.equal(tokens.defaultSkin, skin);
-          assert.equal(tokens.defaultTheme, names[0] ?? '');
-          NODE
+          node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+          node src/tokens/check-tokens.mjs
+      - name: Exercise local colorway commands without Cast Iron
+        if: matrix.colorways == 'sea-salt,pilot-light'
+        working-directory: ${{ matrix.directory }}
+        run: |
+          npm run colorway:new -- tide-pool --from pilot-light
+          node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+          node src/tokens/check-tokens.mjs
+          npm run colorway:remove -- tide-pool
+          node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
       - name: Build installed starter
         working-directory: ${{ matrix.directory }}
         run: |
@@ -402,23 +409,23 @@ jobs:
             if (!files.length) throw new Error('No compiled CSS found in ' + directory);
             for (const file of files) {
               parse(readFileSync(file, 'utf8'), { from: file }).walkAtRules(/^layer$/i, (rule) => {
-                if (rule.nodes && /(?:^|\.)(?:skin|themes)(?:\.|$)/u.test(rule.params.trim())) {
+                if (rule.nodes && /(?:^|\.)(?:skin|themes|colorways)(?:\.|$)/u.test(rule.params.trim())) {
                   designBlocks.push(`${file}:${rule.source.start.line}`);
                 }
               });
             }
             console.log(`Scanned ${files.length} CSS files in ${directory}`);
           }
-          if (designBlocks.length) throw new Error('Unexpected skin or theme layer blocks in ' + designBlocks.join(', '));
+          if (designBlocks.length) throw new Error('Unexpected skin or colorway layer blocks in ' + designBlocks.join(', '));
           NODE
       - name: Package built Drupal starter
-        if: matrix.platform == 'drupal' && (matrix.skin == 'none' || (matrix.skin == 'air' && matrix.themes == 'all'))
+        if: matrix.platform == 'drupal' && (matrix.skin == 'none' || (matrix.skin == 'air' && matrix.colorways == 'all'))
         run: |
           tar -czf "$RUNNER_TEMP/drupal-starter.tgz" \
             --exclude=node_modules --exclude=.out --exclude=.git \
             -C emulsify_drupal_starter .
       - name: Share built Drupal starter
-        if: matrix.platform == 'drupal' && (matrix.skin == 'none' || (matrix.skin == 'air' && matrix.themes == 'all'))
+        if: matrix.platform == 'drupal' && (matrix.skin == 'none' || (matrix.skin == 'air' && matrix.colorways == 'all'))
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.skin == 'none' && 'drupal-render-starter-structure' || 'drupal-render-starter' }}
@@ -426,7 +433,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
       - name: Switch to Classic, build and remove Classic
-        if: matrix.platform == 'drupal' && matrix.skin == 'air' && matrix.themes == 'all'
+        if: matrix.platform == 'drupal' && matrix.skin == 'air' && matrix.colorways == 'all'
         working-directory: ${{ matrix.directory }}
         run: |
           emulsify skin add classic
@@ -443,9 +450,13 @@ jobs:
           test -f assets/textures/waves.png
           node -e "require('node:assert/strict').equal(require('./project.emulsify.json').system.skin, 'air')"
       - name: Verify component and system reinstalls
-        if: matrix.platform == 'drupal' && matrix.skin == 'air' && matrix.themes == 'all'
+        if: matrix.platform == 'drupal' && matrix.skin == 'air' && matrix.colorways == 'all'
         working-directory: ${{ matrix.directory }}
-        run: node "$GITHUB_WORKSPACE/tests/cli/reinstall.mjs"
+        run: |
+          node "$GITHUB_WORKSPACE/tests/cli/reinstall.mjs"
+          npm run tokens:build
+          node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+          node src/tokens/check-tokens.mjs
   drupal-render:
     name: ${{ matrix.skin == 'none' && 'drupal-render (Structure only)' || 'drupal-render' }}
     needs: cli-verification
@@ -493,7 +504,7 @@ jobs:
         run: |
           npm ci
           if [ "${{ matrix.skin }}" = none ]; then
-            export EMULSIFY_SYSTEM_THEMES="$RUNNER_TEMP/drupal-starter/src/base/_themes.twig"
+            export EMULSIFY_SYSTEM_COLORWAYS="$RUNNER_TEMP/drupal-starter/src/base/_colorways.twig"
           fi
           npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
       - name: Render components with schema validation

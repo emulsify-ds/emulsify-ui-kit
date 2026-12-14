@@ -118,37 +118,41 @@
           }
         ]
       },
-      "themes": {
+      "colorways": {
         "files": [
           {
-            "path": "src/themes/palette.tokens.json",
-            "destinationPath": "src/themes/palette.tokens.json"
+            "path": "src/colorways/palette.tokens.json",
+            "destinationPath": "src/colorways/palette.tokens.json",
+            "legacyDestinationPath": "src/themes/palette.tokens.json"
           },
           {
-            "path": "src/themes/themes.json",
-            "destinationPath": "src/themes/themes.json"
+            "path": "src/colorways/colorways.json",
+            "destinationPath": "src/colorways/colorways.json",
+            "legacyDestinationPath": "src/themes/themes.json"
           }
         ],
         "items": [
           {
             "name": "cast-iron",
             "label": "Cast Iron",
-            "description": "The default theme with a white light surface and a charcoal dark surface.",
+            "description": "The default colorway with a white light surface and a charcoal dark surface.",
             "files": [
               {
-                "path": "src/themes/cast-iron.tokens.json",
-                "destinationPath": "src/themes/cast-iron.tokens.json"
+                "path": "src/colorways/cast-iron.tokens.json",
+                "destinationPath": "src/colorways/cast-iron.tokens.json",
+                "legacyDestinationPath": "src/themes/cast-iron.tokens.json"
               }
             ]
           },
           {
             "name": "sea-salt",
             "label": "Sea Salt",
-            "description": "A quieter blue theme with cool surfaces.",
+            "description": "A quieter blue colorway with cool surfaces.",
             "files": [
               {
-                "path": "src/themes/sea-salt.tokens.json",
-                "destinationPath": "src/themes/sea-salt.tokens.json"
+                "path": "src/colorways/sea-salt.tokens.json",
+                "destinationPath": "src/colorways/sea-salt.tokens.json",
+                "legacyDestinationPath": "src/themes/sea-salt.tokens.json"
               }
             ]
           },
@@ -158,8 +162,9 @@
             "description": "Soft blue and deep blue surfaces for feature sections.",
             "files": [
               {
-                "path": "src/themes/blue-plate.tokens.json",
-                "destinationPath": "src/themes/blue-plate.tokens.json"
+                "path": "src/colorways/blue-plate.tokens.json",
+                "destinationPath": "src/colorways/blue-plate.tokens.json",
+                "legacyDestinationPath": "src/themes/blue-plate.tokens.json"
               }
             ]
           },
@@ -169,8 +174,9 @@
             "description": "Warm cream and navy surfaces with orange accents.",
             "files": [
               {
-                "path": "src/themes/pilot-light.tokens.json",
-                "destinationPath": "src/themes/pilot-light.tokens.json"
+                "path": "src/colorways/pilot-light.tokens.json",
+                "destinationPath": "src/colorways/pilot-light.tokens.json",
+                "legacyDestinationPath": "src/themes/pilot-light.tokens.json"
               }
             ]
           }
@@ -185,10 +191,10 @@
           "description": "Lists, creates, selects, edits, removes, and checks skin packages."
         },
         {
-          "name": "emulsify-theme",
-          "path": "./scripts/emulsify-theme.mjs",
-          "destinationPath": "./scripts/emulsify-theme.mjs",
-          "description": "Adds and removes color themes and rebuilds the tokens."
+          "name": "emulsify-colorway",
+          "path": "./scripts/emulsify-colorway.mjs",
+          "destinationPath": "./scripts/emulsify-colorway.mjs",
+          "description": "Adds and removes colorways and rebuilds the tokens."
         },
         {
           "name": "components-index",

@@ -56,13 +56,13 @@ Open a theme variation to compare a Teaser card, a text field, and an Offcanvas 
 <Unstyled>
   <TwigStory
     template={layersPreview}
-    args={{ themes: Object.entries(tokens.themes).map(([name, { label }]) => ({ name, label })) }}
+    args={{ themes: Object.entries(tokens.colorways).map(([name, { label }]) => ({ name, label })) }}
   />
 </Unstyled>
 
-## Add a named theme
+## Add a named colorway
 
-Run `npm run theme:new -- studio` to start a theme with the default role mappings. Edit its light and dark roles in `src/themes/studio.tokens.json`. Set the order and default in `src/themes/themes.json`, then run `npm run tokens:build` to regenerate the selectors, Storybook choices, and schema enums. A project overlay can also add themes and choose the default through `$extensions["org.emulsify"]`.
+Run `npm run colorway:new -- studio` to start a colorway with the default role mappings. Edit its light and dark roles in `src/colorways/studio.tokens.json`. Set `colorways` and `defaultColorway` in `src/colorways/colorways.json`, then run `npm run tokens:build` to regenerate the selectors, Storybook choices, and schema enums. A project overlay can also add colorways and choose the default through `$extensions["org.emulsify"]`.
 
 Use a name-qualified selector to adjust roles locally in a consuming theme.
 
