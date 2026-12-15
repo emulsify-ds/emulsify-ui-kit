@@ -55,6 +55,119 @@ test('names a field and connects its state, help, and error to the control', () 
   ]);
 });
 
+test.each([
+  ['text', 'text'],
+  ['color', 'color'],
+  ['file', 'file'],
+  ['checkbox', 'checkbox'],
+  ['textarea', null],
+  ['select', null],
+])(
+  'passes extra native attributes to %s and protects its identity',
+  (type, nativeType) => {
+    const field = render({
+      form_input__type: type,
+      form_input__id: 'brand-color',
+      form_input__name: 'brand',
+      form_input__help: 'Choose a color.',
+      form_input__error: 'A color is required.',
+      form_input__attributes: { id: 'wrapper' },
+      form_input__control_attributes: {
+        id: 'wrong',
+        name: 'wrong',
+        type: 'hidden',
+        'data-token': 'brand "&" accent',
+        'aria-describedby': 'hint result',
+        class: 'js-brand',
+      },
+    });
+    const control = field.querySelector('input, select, textarea');
+    expect(field.id).toBe('wrapper');
+    expect(field.hasAttribute('data-token')).toBe(false);
+    expect(control.id).toBe('brand-color');
+    expect(control.labels[0].htmlFor).toBe(control.id);
+    expect(control.name).toBe('brand');
+    expect(control.getAttribute('type')).toBe(nativeType);
+    expect(control.dataset.token).toBe('brand "&" accent');
+    expect(control.classList.contains('js-brand')).toBe(true);
+    expect(control.getAttribute('aria-describedby')).toBe(
+      'brand-color--description brand-color--error hint result',
+    );
+  },
+);
+
+test('protects field identity and help from mixed-case HTML attributes', () => {
+  const field = render({
+    form_input__id: 'user-email',
+    form_input__name: 'address',
+    form_input__type: 'email',
+    form_input__help: 'Enter your email address.',
+    form_input__control_attributes: {
+      ID: 'wrong',
+      Name: 'wrong',
+      TYPE: 'hidden',
+      'ARIA-DESCRIBEDBY': 'more',
+    },
+  });
+  const input = field.querySelector('input');
+  expect([input.id, input.name, input.type]).toEqual([
+    'user-email',
+    'address',
+    'email',
+  ]);
+  expect(input.getAttribute('aria-describedby')).toBe(
+    'user-email--description more',
+  );
+});
+
+test.each([
+  ['date', 'js-form-input__picker-source'],
+  ['tags', 'js-form-input__combobox'],
+  ['password', 'js-form-input__password-source'],
+])(
+  'keeps the native %s behavior hook alongside caller classes',
+  (type, hook) => {
+    const field = render({
+      form_input__type: type,
+      form_input__show_password_toggle: true,
+      form_input__control_attributes: { class: ['custom'] },
+    });
+    expect(field.querySelector(`input.custom.${hook}`)).not.toBeNull();
+  },
+);
+
+test.each(['checkboxes', 'radios'])(
+  'applies extra attributes to the %s after their own descriptions',
+  (type) => {
+    const field = render({
+      form_input__type: type,
+      form_input__name: 'plan',
+      form_input__style: 'tiles',
+      form_input__help: 'Choose a plan.',
+      form_input__options: [
+        { label: 'Basic', value: 'basic', description: 'For one person.' },
+        { label: 'Team', value: 'team' },
+      ],
+      form_input__control_attributes: {
+        id: 'wrong',
+        'data-plan': 'pricing',
+        'aria-describedby': ['terms', 'notice'],
+      },
+    });
+    const choices = field.querySelectorAll('input[data-plan="pricing"]');
+    expect([...choices].map((choice) => choice.id)).toEqual([
+      'plan-1',
+      'plan-2',
+    ]);
+    expect(choices[0].getAttribute('aria-describedby')).toBe(
+      'plan--description plan-1--description terms notice',
+    );
+    expect(choices[1].getAttribute('aria-describedby')).toBe(
+      'plan--description terms notice',
+    );
+  },
+);
+
 test.each(['text', 'radios'])(
   'renders the shared, decorative error symbol for a %s field',
   (type) => {

@@ -347,6 +347,27 @@ for (const [schemaFile, schema] of schemas) {
       });
     }
 
+    if (name === 'form-input') {
+      test('renders extra attributes on the native field', () => {
+        const markup = renderCase(
+          'native control attributes',
+          {
+            form_input__label: 'Reference code',
+            form_input__name: 'reference',
+            form_input__help: 'Find the code on your receipt.',
+            form_input__control_attributes: {
+              'data-reference': 'receipt',
+              maxlength: 12,
+              spellcheck: 'false',
+              'aria-describedby': 'receipt-status',
+            },
+          },
+          true,
+        );
+        expect(markup).toMatchSnapshot();
+      });
+    }
+
     const probe = markupProbes[name];
     if (probe) {
       test('trusted markup and plain strings have explicit PHP expectations', () => {

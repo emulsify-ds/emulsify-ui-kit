@@ -4840,6 +4840,17 @@
           "default": false
         },
         {
+          "name": "form_input__control_attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Control attributes",
+          "description": "Extra HTML attributes applied to each native control.",
+          "required": false,
+          "default": null
+        },
+        {
           "name": "form_input__disabled",
           "type": [
             "boolean",

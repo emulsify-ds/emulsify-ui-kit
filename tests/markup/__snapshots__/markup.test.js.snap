@@ -95570,6 +95570,41 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__ty
 </DocumentFragment>
 `;
 
+exports[`src/components/forms/form-input/form-input.component.yml renders extra attributes on the native field 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="reference"
+      >
+        Reference code
+      </label>
+      <input
+        aria-describedby="reference--description receipt-status"
+        class="form-item__textfield"
+        data-reference="receipt"
+        id="reference"
+        maxlength="12"
+        name="reference"
+        spellcheck="false"
+        type="text"
+      />
+      <div
+        class="description form-item__description"
+        id="reference--description"
+      >
+         Find the code on your receipt. 
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/components/forms/form-input/form-input.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
