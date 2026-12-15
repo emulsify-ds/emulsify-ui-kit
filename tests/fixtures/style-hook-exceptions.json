@@ -23,6 +23,7 @@
     "--announcement-accent": "Public status accent used for the message stripe and related accents.",
     "--announcement-icon-color": "Public foreground override for the status icon.",
     "--stats-group-accent": "Public accent for the statistic cards.",
+    "--stats-group-duration": "Existing entrance animation duration override shared by both skins.",
     "--stats-group-metric": "Public foreground override for metric text.",
     "--tags-accent": "Existing accent used for tag tint, including individual custom colors.",
     "--tags-foreground": "Public foreground override shared by tag text and its status icon.",

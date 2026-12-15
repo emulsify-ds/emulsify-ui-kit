@@ -239,6 +239,19 @@ test('the index records control hooks read through the Air forms library', () =>
   }
 });
 
+test('the index includes hooks passed as Sass mixin arguments', () => {
+  const { styling } = components.find(({ name }) => name === 'stats-group');
+  const hook = '--stats-group-duration';
+  assert.equal(styling.customProperties[hook], 'var(--mo-duration)');
+  assert.equal(styling.customPropertyLayers[hook], 'skin');
+  assert.deepEqual(styling.customPropertySkins[hook], ['air', 'classic']);
+  const { styling: video } = components.find(({ name }) => name === 'video');
+  assert.deepEqual(video.customPropertySkins['--video-background-color-play'], [
+    'air',
+    'classic',
+  ]);
+});
+
 test('the index describes Offcanvas and Teaser styling', () => {
   const { styling: offcanvas } = components.find(
     ({ name }) => name === 'offcanvas',
@@ -258,10 +271,11 @@ test('the index describes Offcanvas and Teaser styling', () => {
     offcanvas.customPropertyLayers['--offcanvas-modal-width'],
     'structure',
   );
-  assert.equal(
-    offcanvas.customProperties['--offcanvas-background'],
+  assert.deepEqual(offcanvas.customProperties['--offcanvas-background'], [
+    '#{glass.paint(regular)}',
+    'var(--clr-background)',
     'var(--clr-layer)',
-  );
+  ]);
   assert.deepEqual(offcanvas.customPropertySkins['--offcanvas-background'], [
     'air',
     'classic',
@@ -283,6 +297,7 @@ test('the index describes Offcanvas and Teaser styling', () => {
     'spotlight',
   ]);
   assert.deepEqual(teaser.customProperties['--teaser-background'], [
+    '#{$paint}',
     '#{glass.paint($surface)}',
     'transparent',
     'var(--clr-background)',
