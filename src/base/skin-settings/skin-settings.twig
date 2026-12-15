@@ -32,7 +32,7 @@
       {{ ui.live({'data-skin-settings-applied': true}) }}
       <div {{ add_attributes(skin_settings__actions_attributes) }} data-skin-settings-actions>
         {% for action, label in {apply: 'Apply to Storybook', clear: 'Clear preview', reset: 'Reset draft'} %}
-          {{ ui.action(label, {'data-skin-settings-action': action}, action == 'apply') }}
+          {{ ui.action(label, {'data-skin-settings-action': action}) }}
         {% endfor %}
       </div>
       <p data-skin-settings-help>Clear preview keeps your draft. Reset draft restores the skin defaults here and leaves the applied preview in place.</p>

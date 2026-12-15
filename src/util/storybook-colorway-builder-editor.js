@@ -2,12 +2,12 @@
  * @file Renders colorway controls, role previews, and contrast columns.
  */
 
+import { editorFragment } from './storybook-editor-controls.js';
 import { contrastRoles } from './contrast-rules.js';
 import {
   colorwayLabel,
   editableColorways,
   colorwayPalette,
-  colorwayVariations,
 } from './colorway-builder-mappings.js';
 
 /**
@@ -17,10 +17,7 @@ import {
  * @param {string} label - Option label.
  */
 function addOption(select, value, label) {
-  const option = select.ownerDocument.createElement('option');
-  option.value = value;
-  option.textContent = label;
-  select.add(option);
+  select.add(new select.ownerDocument.defaultView.Option(label, value));
 }
 
 /**
@@ -70,40 +67,29 @@ export function paintColorway(scope, roleValues, variation) {
  */
 export function syncColorwayContrast(root, { colorways, roleValues }, tokens) {
   const container = root.querySelector('[data-colorway-builder-probes]');
-  const header = root.querySelector('[data-colorway-builder-matrix-header]');
-  const { ownerDocument } = root;
   const order = colorways.join(' ');
   if (container.dataset.colorwayNames !== order) {
     const rows = root.querySelectorAll('[data-colorway-builder-matrix-row]');
-    container.replaceChildren();
-    for (const cell of header.querySelectorAll('th:not(:first-child)'))
-      cell.remove();
-    for (const cell of root.querySelectorAll('[data-colorway-builder-result]'))
-      cell.remove();
-    for (const colorway of colorways) {
-      for (const variation of colorwayVariations) {
-        const probe = ownerDocument.createElement('div');
-        probe.dataset.colorwayBuilderProbeScheme = `${colorway} ${variation}`;
-        for (const role of contrastRoles) {
-          const sample = ownerDocument.createElement('span');
-          sample.dataset.colorwayBuilderProbe = role;
-          sample.style.color = `var(--clr-${role})`;
-          probe.append(sample);
-        }
-        container.append(probe);
-
-        const heading = ownerDocument.createElement('th');
-        heading.scope = 'col';
-        const label = colorwayLabel(colorway, tokens);
-        heading.textContent = `${label} ${colorwayLabel(variation)}`;
-        header.append(heading);
-        for (const row of rows) {
-          const cell = row.insertCell();
-          cell.dataset.colorwayBuilderResult = '';
-          cell.textContent = '—';
-        }
-      }
-    }
+    const pairs = [];
+    for (const row of rows) pairs.push(row.cells[0].textContent);
+    const choices = [];
+    for (const name of colorways)
+      choices.push({ name, label: colorwayLabel(name, tokens) });
+    const next = editorFragment(root.ownerDocument, 'matrix', {
+      colorways: choices,
+      roles: contrastRoles,
+      pairs,
+    });
+    // Keep the scroll region, table observer and any keyboard focus in place.
+    const table = root
+      .querySelector('[data-colorway-builder-matrix-header]')
+      .closest('table');
+    const replacement = next.querySelector('table');
+    table.tHead.replaceChildren(...replacement.tHead.children);
+    table.tBodies[0].replaceChildren(...replacement.tBodies[0].children);
+    container.replaceChildren(
+      ...next.querySelector('[data-colorway-builder-probes]').children,
+    );
     container.dataset.colorwayNames = order;
   }
 

@@ -1,7 +1,6 @@
 /**
  * @file Check Colorway Builder edits against the browser's rendered Containers.
  */
-import { openGroup } from './editor-checks.mjs';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -9,6 +8,11 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import { startPaletteServer, storybookGlobals } from './storybook-globals.mjs';
+import {
+  checkEditorAction,
+  checkEditorFields,
+  openGroup,
+} from './editor-checks.mjs';
 import { installedColorways } from '../src/util/storybook-colorways.js';
 
 const { values } = parseArgs({
@@ -105,6 +109,23 @@ async function exercise(page, baseUrl) {
     );
     return;
   }
+  await checkEditorFields(page);
+  // Forced colors must not replace the draft colors used to compute ratios.
+  const ratios = () =>
+    page.$$eval('[data-colorway-builder-result]', (cells) =>
+      cells.map((cell) => cell.textContent),
+    );
+  const installedRatios = await ratios();
+  assert.ok(installedRatios.length);
+  const media = await page.createCDPSession();
+  await media.send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'forced-colors', value: 'active' }],
+  });
+  await open(builder);
+  assert.deepEqual(await ratios(), installedRatios);
+  await media.send('Emulation.setEmulatedMedia', { features: [] });
+  await media.detach();
+  await open(builder);
   const colorway = '#colorway-builder-colorway';
   const variation = '#colorway-builder-variation';
   const palette = edit('palette');
@@ -241,14 +262,40 @@ async function exercise(page, baseUrl) {
     },
     css,
   );
-  await page.click(action('import'));
+  await checkEditorAction(
+    page,
+    action('import'),
+    '[data-colorway-builder-transfer-status]',
+    /Imported Autumn Library/u,
+  );
   assert.deepEqual(await capture(true), changed, 'Pasted CSS import');
 
   // A new name stays in the editor until the project rebuilds its token files.
   await openGroup(page, '[data-colorway-builder-mappings]');
   const roster = async (operation, name) => {
     if (name) await page.type('[data-colorway-builder-section-name]', name);
-    await page.click(`[data-colorway-action="${operation}"]`);
+    const button = `[data-colorway-action="${operation}"]`;
+    if (operation === 'create') {
+      await checkEditorAction(
+        page,
+        button,
+        '[data-colorway-builder-section-status]',
+        /Created Builder New/u,
+      );
+      const totals = await page.evaluate(() => {
+        const columns = document.querySelector(
+          '[data-colorway-builder-matrix-header]',
+        ).cells.length;
+        const rows = document.querySelectorAll(
+          '[data-colorway-builder-matrix-row]',
+        );
+        return [
+          columns,
+          [...rows].every((row) => row.cells.length === columns),
+        ];
+      });
+      assert.deepEqual(totals, [(names.length + 1) * 2 + 1, true]);
+    } else await page.click(button);
     if (name)
       assert.equal(await page.$eval(colorway, (node) => node.value), name);
   };

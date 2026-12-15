@@ -3,11 +3,11 @@
  # expression so Core discovers the dependency when compiling the preview.
  # Use Forms elements and native details if optional components are absent.
  #}
-{% macro action(label, attrs, primary) %}
+{% macro action(label, attrs) %}
   {% set control -%}
     {{ include('emulsify-ui-kit:cta', {
       cta__element: 'button',
-      cta__modifiers: [primary ? 'primary' : 'secondary'],
+      cta__modifiers: ['secondary'],
       cta__text: label,
       cta__attributes: attrs,
     }, {with_context: false, ignore_missing: true}) }}
@@ -132,7 +132,7 @@
     }, {with_context: false, ignore_missing: true}) }}
   {%- endset %}
   {% if region is empty %}
-    {% set editor__status_attributes = attrs|merge({role: 'status', 'aria-atomic': 'true'}) %}
+    {% set editor__status_attributes = attrs|merge({role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true'}) %}
     <p {{ add_attributes(editor__status_attributes) }}></p>
   {% else %}{{ region }}{% endif %}
 {% endmacro %}
@@ -218,3 +218,30 @@
     {% endfor %}
   {% endfor %}
 {% endmacro %}
+
+{# JavaScript renders these fragments through the same macros as the pages. #}
+{% if editor_part %}
+  {% import _self as ui %}
+  {% if editor_part == 'live' %}
+    {{ ui.live(attrs) }}
+  {% elseif editor_part == 'matrix' %}
+    {{ ui.table(colorways, pairs) }}
+    <div data-colorway-builder-probes>{{ ui.probes(colorways, roles) }}</div>
+  {% elseif editor_part == 'tokens' %}
+    {% for group in groups %}
+      {% set fields %}
+        {% for field in group.fields %}
+          {{ ui.field(field.id, field.label, {'data-skin-token': field.name, spellcheck: 'false'}, field) }}
+        {% endfor %}
+      {% endset %}
+      {% set row = ui.grid(fields) %}
+      {% if group.title %}
+        {{ include('@components/forms/_fieldset.twig', {
+          legend: {title: group.title|e}, children: row,
+        }, with_context: false) }}
+      {% else %}{{ row }}{% endif %}
+    {% endfor %}
+  {% elseif editor_part == 'hook' %}
+    {{ ui.field(field.id, field.name, {'data-hook-name': field.name, spellcheck: 'false'}, field) }}
+  {% endif %}
+{% endif %}

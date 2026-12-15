@@ -13,7 +13,7 @@ import {
   initColorwayEditor,
   paintColorway,
   syncColorwayContrast,
-} from './colorway-builder-editor.js';
+} from './storybook-colorway-builder-editor.js';
 import {
   colorwayLabel,
   resolvedColorways,

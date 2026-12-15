@@ -58008,9 +58008,9 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
           class="sb-colorway-builder__actions"
         >
           <button
-            class="cta cta--primary"
+            class="cta cta--secondary"
             data-colorway-builder-action="apply"
-            data-cta-variant="primary"
+            data-cta-variant="secondary"
             type="button"
           >
             <span
@@ -58584,8 +58584,8 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
             data-skin-settings-actions=""
           >
             <button
-              class="cta cta--primary"
-              data-cta-variant="primary"
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
               data-skin-settings-action="apply"
               type="button"
             >
@@ -58797,75 +58797,62 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                    to follow each Container’s colorway. Apply your draft before following a component link to see the changes there.
                 </p>
                 <div
-                  class="grid"
-                  data-grid-alignment="left"
-                  data-grid-columns="2"
-                  data-grid-last-item-alignment="none"
-                  data-grid-spacing="half"
-                  data-grid-type="equal"
+                  class="form-input"
                 >
                   <div
-                    class="grid__inner"
+                    class="form-item form-type-search js-form-item js-form-type-search"
                   >
-                    <div
-                      class="form-input"
+                    <label
+                      class="form-item__label"
+                      for="skin-settings-hook-search"
                     >
-                      <div
-                        class="form-item form-type-search js-form-item js-form-type-search"
+                      Filter Components and Hooks
+                    </label>
+                    <div
+                      class="form-input__control"
+                    >
+                      <input
+                        autocomplete="off"
+                        class="form-item__textfield"
+                        data-hook-search=""
+                        id="skin-settings-hook-search"
+                        name="skin-settings-hook-search"
+                        type="search"
+                      />
+                      <svg
+                        aria-hidden="true"
+                        class="icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
                       >
-                        <label
-                          class="form-item__label"
-                          for="skin-settings-hook-search"
-                        >
-                          Filter Components and Hooks
-                        </label>
-                        <div
-                          class="form-input__control"
-                        >
-                          <input
-                            autocomplete="off"
-                            class="form-item__textfield"
-                            data-hook-search=""
-                            id="skin-settings-hook-search"
-                            name="skin-settings-hook-search"
-                            type="search"
-                          />
-                          <svg
-                            aria-hidden="true"
-                            class="icon"
-                            focusable="false"
-                            viewBox="0 -960 960 960"
-                          >
-                            <path
-                              d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
-                            />
-                          </svg>
-                        </div>
-                      </div>
+                        <path
+                          d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+                        />
+                      </svg>
                     </div>
-                    <div
-                      class="form-input"
+                  </div>
+                </div>
+                <div
+                  class="form-input"
+                >
+                  <div
+                    class="form-item form-type-select js-form-item js-form-type-select"
+                  >
+                    <label
+                      class="form-item__label"
+                      for="skin-settings-hook-component"
                     >
-                      <div
-                        class="form-item form-type-select js-form-item js-form-type-select"
-                      >
-                        <label
-                          class="form-item__label"
-                          for="skin-settings-hook-component"
-                        >
-                          Hook Group
-                        </label>
-                        <div
-                          class="form-item__dropdown"
-                        >
-                          <select
-                            class="form-item__select"
-                            data-hook-component=""
-                            id="skin-settings-hook-component"
-                            name="skin-settings-hook-component"
-                          />
-                        </div>
-                      </div>
+                      Hook Group
+                    </label>
+                    <div
+                      class="form-item__dropdown"
+                    >
+                      <select
+                        class="form-item__select"
+                        data-hook-component=""
+                        id="skin-settings-hook-component"
+                        name="skin-settings-hook-component"
+                      />
                     </div>
                   </div>
                 </div>
@@ -58879,8 +58866,18 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                   </a>
                 </p>
                 <div
-                  data-hook-fields=""
-                />
+                  class="grid"
+                  data-grid-alignment="left"
+                  data-grid-columns="2"
+                  data-grid-last-item-alignment="none"
+                  data-grid-spacing="half"
+                  data-grid-type="equal"
+                >
+                  <div
+                    class="grid__inner"
+                    data-hook-fields=""
+                  />
+                </div>
                 <div
                   aria-atomic="true"
                   aria-live="polite"

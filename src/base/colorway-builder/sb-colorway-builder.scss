@@ -1,4 +1,10 @@
+@use 'sass:map';
 @use '../spacing/space' as *;
+@use '../tokens/maps';
+
+// Keep room for labels beside icons and scroll controls in narrow columns,
+// even with a 4× spacing draft. Leave page and exported settings intact.
+$editor-insets: 12, 20, 24, 40, 48;
 
 .sb-colorway-builder {
   display: grid;
@@ -8,6 +14,10 @@
   margin-inline: auto;
   padding: clamp(0.75rem, 3vw, 2.5rem);
   overflow-wrap: anywhere;
+
+  @each $step in $editor-insets {
+    --local-editor-space-#{$step}: #{space($step)};
+  }
 
   &__workspace {
     display: grid;
@@ -25,6 +35,13 @@
   &__audit,
   &__transfer {
     min-inline-size: 0;
+
+    @each $step in $editor-insets {
+      --space-#{$step}: min(
+        var(--local-editor-space-#{$step}),
+        #{1.5 * map.get(maps.$spacings, $step)}
+      );
+    }
 
     > * + :not([hidden], :empty) {
       margin-block-start: min(space(16), 1.5rem);
@@ -53,6 +70,15 @@
   &__fallback-group > summary {
     cursor: pointer;
     min-block-size: target-size(24);
+  }
+
+  // Measure the draft, not the user's system colors. These probes never paint.
+  [data-colorway-builder-probes][hidden] {
+    forced-color-adjust: none;
+  }
+
+  &__audit table {
+    overflow-wrap: normal;
   }
 
   &__fallback-scroll {

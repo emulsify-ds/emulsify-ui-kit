@@ -118,7 +118,7 @@
     {{ ui.heading('Save and Share', 2, 'colorway-builder-transfer-heading') }}
     <p>Try your draft on stories in this tab. Apply again after editing, or clear the preview to restore the installed palette.</p>
     <div {{ add_attributes(colorway_builder__actions_attributes) }}>
-      {{ ui.action('Apply to Storybook', {'data-colorway-builder-action': 'apply'}, true) }}
+      {{ ui.action('Apply to Storybook', {'data-colorway-builder-action': 'apply'}) }}
       {{ ui.action('Clear Preview', {'data-colorway-builder-action': 'clear'}) }}
     </div>
     {{ ui.live({'data-colorway-builder-preview-status': true}) }}

@@ -2,7 +2,11 @@
  * @file Verifies Copy Usage rendering and supported inputs.
  */
 
-import './copy-usage.js';
+import { createTwigTestRenderer } from '../../tests/helpers/twig.js';
+import { mockStoryModules } from '../../tests/helpers/storybook.js';
+
+mockStoryModules(createTwigTestRenderer().templates);
+await import('./copy-usage.js');
 
 const { jest } = import.meta;
 
@@ -53,6 +57,8 @@ test('copies a dynamically rendered token and announces the result', async () =>
   await jest.advanceTimersByTimeAsync(0);
 
   expect(writeText).toHaveBeenCalledWith('var(--clr-text)');
+  expect(status.id).toBe('storybook-copy-status');
+  expect(status.hasAttribute('data-status-live')).toBe(true);
   expect(status.getAttribute('aria-live')).toBe('polite');
   expect(status.textContent).toBe('Copied to clipboard');
   await jest.advanceTimersByTimeAsync(2000);
