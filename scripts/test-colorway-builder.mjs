@@ -1,6 +1,7 @@
 /**
  * @file Check Colorway Builder edits against the browser's rendered Containers.
  */
+import { openGroup } from './editor-checks.mjs';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -173,7 +174,7 @@ async function exercise(page, baseUrl) {
   changed[subject + ' dark']['--clr-inverse-heading'] = light[step];
   await page.$eval('#colorway-builder-name', (node) => node.select());
   await page.keyboard.type('Autumn Library');
-  await page.click('[data-colorway-builder-mappings] > summary');
+  await openGroup(page, '[data-colorway-builder-mappings]');
   await mapHeading(step);
   assert.deepEqual(await capture(true), changed, 'Specimen isolates the edit');
   assert.equal(
@@ -182,7 +183,7 @@ async function exercise(page, baseUrl) {
     'Editing alone does not apply a draft',
   );
 
-  await page.click('[data-colorway-builder-design-exports] > summary');
+  await openGroup(page, '[data-colorway-builder-design-exports]');
   const download = await downloadLinks(page);
   const css = (await download('download-css', 'autumn-library.css')).toString();
   const overlay = await download('download-tokens', 'brand.tokens.json');
@@ -232,10 +233,10 @@ async function exercise(page, baseUrl) {
   // Reset the edited role before testing a paste of the downloaded CSS.
   await mapHeading('');
   assert.deepEqual(await capture(true), original);
+  await openGroup(page, '[data-colorway-builder-import]');
   await page.$eval(
     '[data-colorway-builder-paste]',
     (field, text) => {
-      field.closest('details').open = true;
       field.value = text;
     },
     css,
@@ -244,7 +245,7 @@ async function exercise(page, baseUrl) {
   assert.deepEqual(await capture(true), changed, 'Pasted CSS import');
 
   // A new name stays in the editor until the project rebuilds its token files.
-  await page.click('[data-colorway-builder-mappings] > summary');
+  await openGroup(page, '[data-colorway-builder-mappings]');
   const roster = async (operation, name) => {
     if (name) await page.type('[data-colorway-builder-section-name]', name);
     await page.click(`[data-colorway-action="${operation}"]`);

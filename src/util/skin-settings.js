@@ -316,7 +316,7 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
     for (const button of actions.querySelectorAll('button'))
       button.disabled = structure;
     for (const panel of editor.querySelectorAll(
-      '[data-skin-settings-actions] ~ details',
+      '[data-skin-settings-tokens], [data-skin-settings-density], [data-skin-settings-hooks], [data-skin-settings-fonts]',
     ))
       panel.hidden = structure;
     transfer.hidden = structure;

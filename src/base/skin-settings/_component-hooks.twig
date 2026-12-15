@@ -1,19 +1,13 @@
-{% set skin_settings_hooks__group_attributes = { class: bem('group', [], 'sb-colorway-builder') } %}
-<details {{ add_attributes(skin_settings_hooks__group_attributes) }} data-skin-settings-hooks>
-  <summary>Skin and Component Hooks</summary>
+{% import '@base/_editor-controls.twig' as ui %}
+{% set hooks %}
   <p>Use a color role such as <code>var(--clr-link)</code> to follow each Container’s colorway. Apply your draft before following a component link to see the changes there.</p>
-  {% set skin_settings_hooks__fields_attributes = { class: bem('fields', [], 'sb-colorway-builder') } %}
-  {% set skin_settings_hooks__field_attributes = { class: bem('field', [], 'sb-colorway-builder') } %}
-  <div {{ add_attributes(skin_settings_hooks__fields_attributes) }}>
-    <label {{ add_attributes(skin_settings_hooks__field_attributes) }}>Filter Components and Hooks
-      <input type="search" data-hook-search autocomplete="off">
-    </label>
-    <label {{ add_attributes(skin_settings_hooks__field_attributes) }}>Hook Group
-      <select data-hook-component></select>
-    </label>
-  </div>
+  {% set filters %}
+    {{ ui.field('skin-settings-hook-search', 'Filter Components and Hooks', {'data-hook-search': true}, {type: 'search'}) }}
+    {{ ui.field('skin-settings-hook-component', 'Hook Group', {'data-hook-component': true}, {type: 'select'}) }}
+  {% endset %}
+  {{ ui.grid(filters) }}
   <p><a data-hook-story target="_top" hidden>View component in Storybook</a></p>
-  {% set skin_settings_hooks__fields_attributes = { class: bem('fields', [], 'sb-colorway-builder') } %}
-  <div {{ add_attributes(skin_settings_hooks__fields_attributes) }} data-hook-fields></div>
-  <p role="status" data-hook-status></p>
-</details>
+  <div data-hook-fields></div>
+  {{ ui.live({'data-hook-status': true}) }}
+{% endset %}
+{{ ui.group('Skin and Component Hooks', hooks, {'data-skin-settings-hooks': true}) }}

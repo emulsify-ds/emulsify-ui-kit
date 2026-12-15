@@ -56,12 +56,14 @@ export function createTwigTestRenderer({
   source = readTwigAsset,
   onComponentInclude,
   colorwayMacros,
+  exclude = [],
 } = {}) {
   const twig = registerTwigExtensions(requireCore('twig').factory());
   let loadCached;
   const templates = new Map();
   const modules = {};
   for (const file of files) {
+    if (exclude.includes(file)) continue;
     const path =
       file === 'src/base/_colorways.twig' && colorwayMacros
         ? resolve(colorwayMacros)

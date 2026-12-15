@@ -1,0 +1,220 @@
+{#
+ # Shared controls for Storybook editors. Keep include() inside an output
+ # expression so Core discovers the dependency when compiling the preview.
+ # Use Forms elements and native details if optional components are absent.
+ #}
+{% macro action(label, attrs, primary) %}
+  {% set control -%}
+    {{ include('emulsify-ui-kit:cta', {
+      cta__element: 'button',
+      cta__modifiers: [primary ? 'primary' : 'secondary'],
+      cta__text: label,
+      cta__attributes: attrs,
+    }, {with_context: false, ignore_missing: true}) }}
+  {%- endset %}
+  {% if control is empty %}
+    {% set editor__button_attributes = attrs|merge({type: 'button'}) %}
+    <button {{ add_attributes(editor__button_attributes) }}>{{ label|e }}</button>
+  {% else %}{{ control }}{% endif %}
+{% endmacro %}
+
+{% macro field(id, label, attrs, field) %}
+  {% set type = field.type|default('text') %}
+  {% set name = field.name|default(id) %}
+  {% set attrs = attrs|default({}) %}
+  {% set autocomplete = type in ['text', 'search', 'number'] ? 'off' : null %}
+  {% set options = [] %}
+  {% for item in field.options %}
+    {% set options = options|merge([{
+      type: 'option',
+      value: item.value ?? item.name,
+      label: item.label,
+      selected: item.selected,
+      disabled: item.disabled,
+    }]) %}
+  {% endfor %}
+  {% set control -%}
+    {{ include('emulsify-ui-kit:form-input', {
+      form_input__id: id,
+      form_input__name: name,
+      form_input__label: label,
+      form_input__type: type,
+      form_input__control_attributes: attrs,
+      form_input__value: field.value,
+      form_input__options: options,
+      form_input__help: field.help,
+      form_input__placeholder: field.placeholder,
+      form_input__autocomplete: autocomplete,
+      form_input__checked: field.checked,
+      form_input__readonly: field.readonly,
+      form_input__accept: field.accept,
+      form_input__rows: field.rows,
+      form_input__min: field.min,
+      form_input__max: field.max,
+      form_input__step: field.step,
+    }, {with_context: false, ignore_missing: true}) }}
+  {%- endset %}
+  {% if control is not empty %}
+    {{ control }}
+  {% else %}
+    {# Use the same Forms elements as Form Input in essentials-only installs. #}
+    {% set help_id = field.help ? id ~ '--description' : null %}
+    {% set native = attrs|merge({
+      id: id, name: name, autocomplete: autocomplete,
+      'aria-describedby': (help_id ~ ' ' ~ attrs['aria-describedby'])|trim|default(null),
+    }) %}
+    {% if type == 'select' %}
+      {% set fallback_options = [] %}
+      {% for option in options %}
+        {% set fallback_options = fallback_options|merge([option|merge({label: option.label|e})]) %}
+      {% endfor %}
+      {% set element -%}
+        {{ include('@components/forms/_select-element.twig', {
+          select__attributes: native, options: fallback_options,
+        }, with_context: false) }}
+      {%- endset %}
+    {% elseif type == 'textarea' %}
+      {% set element -%}
+        {{ include('@components/forms/_textarea.twig', {
+          textarea__attributes: native|merge({rows: field.rows, readonly: field.readonly ? true : null}),
+        }, with_context: false) }}
+      {%- endset %}
+    {% else %}
+      {% set element -%}
+        {{ include('@components/forms/_input.twig', {
+          input__attributes: native|merge({
+            type: type, value: field.value, placeholder: field.placeholder,
+            min: field.min, max: field.max, step: field.step, accept: field.accept,
+            checked: field.checked ? true : null,
+          }),
+        }, with_context: false) }}
+      {%- endset %}
+    {% endif %}
+    {% set position = type == 'checkbox' ? 'after' : 'before' %}
+    {% set caption -%}
+      {{ include('@components/forms/_form-label.twig', {
+        form_label__attributes: {for: id}, title: label|e, title_display: position,
+      }, with_context: false) }}
+    {%- endset %}
+    {% set wrapper = {
+      form_element__attributes: {class: ['form-type-' ~ type, 'js-form-type-' ~ type]},
+      label: caption, label_display: position, children: element,
+      description: {content: field.help|default('')|e, 'attributes': {id: help_id}},
+      description_display: 'after',
+    } %}
+    {{ include('@components/forms/_form-element.twig', wrapper, {with_context: false}) }}
+  {% endif %}
+{% endmacro %}
+
+{% macro group(title, body, attrs, expanded) %}
+  {% set panel -%}
+    {{ include('emulsify-ui-kit:disclosure', {
+      disclosure__summary: title, disclosure__body_content: body,
+      disclosure__attributes: attrs|default({}), disclosure__open: expanded,
+    }, {with_context: false, ignore_missing: true}) }}
+  {%- endset %}
+  {% if panel is empty %}
+    {% set editor__details_attributes = attrs|default({})|merge({
+      class: bem('fallback-group', [], 'sb-colorway-builder'),
+      open: expanded ? true : null,
+    }) %}
+    <details {{ add_attributes(editor__details_attributes) }}>
+      <summary>{{ title|e }}</summary>
+      {{ body }}
+    </details>
+  {% else %}{{ panel }}{% endif %}
+{% endmacro %}
+
+{% macro live(attrs) %}
+  {% set region -%}
+    {{ include('emulsify-ui-kit:status', {
+      status__live: true, status__attributes: attrs,
+    }, {with_context: false, ignore_missing: true}) }}
+  {%- endset %}
+  {% if region is empty %}
+    {% set editor__status_attributes = attrs|merge({role: 'status', 'aria-atomic': 'true'}) %}
+    <p {{ add_attributes(editor__status_attributes) }}></p>
+  {% else %}{{ region }}{% endif %}
+{% endmacro %}
+
+{% macro heading(label, level, id) %}
+  {% set heading -%}
+    {{ include('emulsify-ui-kit:heading', {
+      heading__content: label, heading__level: level, heading__attributes: {id: id},
+    }, {with_context: false, ignore_missing: true}) }}
+  {%- endset %}
+  {% if heading is empty %}
+    {% set editor__heading_attributes = {id: id} %}
+    <h{{ level }} {{ add_attributes(editor__heading_attributes) }}>{{ label|e }}</h{{ level }}>
+  {% else %}{{ heading }}{% endif %}
+{% endmacro %}
+
+{% macro grid(items, columns, attrs) %}
+  {{ include('@layout/grid/grid.twig', {
+    grid__columns: columns|default(2), grid__spacing: 'half',
+    grid__inner__attributes: attrs|default({}), grid__content: items,
+  }, with_context: false) }}
+{% endmacro %}
+
+{% macro table(colorways, pairs) %}
+  {% set caption = 'WCAG contrast ratios by Container Colorway and Container Colorway Variation' %}
+  {% set headings = ['Pair'] %}
+  {% set cells = [] %}
+  {% for colorway in colorways %}
+    {% for variation in ['Light', 'Dark'] %}
+      {% set headings = headings|merge([colorway.label|e ~ ' ' ~ variation]) %}
+      {% set cells = cells|merge([{content: '—', 'attributes': {'data-colorway-builder-result': true}}]) %}
+    {% endfor %}
+  {% endfor %}
+  {% set rows = [] %}
+  {% for pair in pairs %}
+    {% set rows = rows|merge([{
+      'attributes': {'data-colorway-builder-matrix-row': true},
+      cells: [{content: pair|e, header: true, scope: 'row'}]|merge(cells),
+    }]) %}
+  {% endfor %}
+  {% set table_props = {
+    table__caption: caption,
+    table__header: [{cells: headings, 'attributes': {'data-colorway-builder-matrix-header': true}}],
+    table__rows: rows,
+  } %}
+  {% set matrix -%}
+    {{ include('emulsify-ui-kit:table', table_props, {with_context: false, ignore_missing: true}) }}
+  {%- endset %}
+  {% if matrix is empty %}
+    {% set editor__scroll_attributes = {
+      class: bem('fallback-scroll', [], 'sb-colorway-builder'),
+      role: 'region', 'aria-label': caption, tabindex: 0,
+    } %}
+    <div {{ add_attributes(editor__scroll_attributes) }}>
+      <table>
+        <caption>{{ caption }}</caption>
+        <thead><tr data-colorway-builder-matrix-header>
+          {% for title in headings %}<th scope="col">{{ title }}</th>{% endfor %}
+        </tr></thead>
+        <tbody>
+          {% for pair in pairs %}
+            <tr data-colorway-builder-matrix-row><th scope="row">{{ pair|e }}</th>
+              {% for cell in cells %}<td data-colorway-builder-result>—</td>{% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}{{ matrix }}{% endif %}
+{% endmacro %}
+
+{% macro probes(colorways, roles) %}
+  {% for colorway in colorways %}
+    {% for variation in ['light', 'dark'] %}
+      <div data-colorway-builder-probe-scheme="{{ colorway.name|e }} {{ variation }}">
+        {% for role in roles %}
+          {% set editor__probe_attributes = {
+            'data-colorway-builder-probe': role, style: 'color: var(--clr-' ~ role ~ ')',
+          } %}
+          <span {{ add_attributes(editor__probe_attributes) }}></span>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  {% endfor %}
+{% endmacro %}

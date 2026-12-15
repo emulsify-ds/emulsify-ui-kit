@@ -1,6 +1,7 @@
 /**
  * @file Exercise Skin Settings through the editor and the real Storybook preview.
  */
+import { openGroup } from './editor-checks.mjs';
 import assert from 'node:assert/strict';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
@@ -123,7 +124,7 @@ async function applyRounded(page) {
   await open(page, settings);
   await expectState(page, false);
   await page.select(preset, 'Rounded');
-  await page.click('[data-skin-settings-hooks] > summary');
+  await openGroup(page, '[data-skin-settings-hooks]');
   await page.select('[data-hook-component]', 'banner');
   assert.ok(await page.$('[data-hook-name="--banner-media-position"]'));
   assert.equal(await page.$('[data-hook-name="--banner-media-radius"]'), null);
@@ -160,7 +161,7 @@ async function applyRounded(page) {
   await page.keyboard.press('Tab');
   await page.waitForSelector(hook + '[aria-invalid="true"]');
   await page.click(action('apply'));
-  await page.click('[data-skin-settings-transfer] details > summary');
+  await openGroup(page, '[data-skin-settings-transfer]');
   await page.type('[data-skin-settings-paste]', '{bad JSON');
   await page.click(action('import'));
   assert.match(
@@ -309,7 +310,7 @@ async function checkEditors(page) {
   await page.click(action('apply'));
   await expectState(page, true);
   await open(page, builder);
-  await page.click('[data-colorway-builder-mappings] > summary');
+  await openGroup(page, '[data-colorway-builder-mappings]');
   await page.select('[data-colorway-builder-edit-role]', 'heading');
   await page.select(
     '[data-colorway-builder-edit-palette]',

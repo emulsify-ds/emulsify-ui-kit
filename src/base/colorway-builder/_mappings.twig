@@ -1,52 +1,32 @@
-{# Manage the draft roster separately from shared palette changes. #}
-{% import './_actions.twig' as actions %}
-{% set colorway_builder__group_attributes = { class: bem('group', [], 'sb-colorway-builder'), 'data-colorway-builder-mappings': true } %}
-{% set colorway_builder__fields_attributes = { class: bem('fields', [], 'sb-colorway-builder') } %}
-{% set colorway_builder__field_attributes = { class: bem('field', [], 'sb-colorway-builder') } %}
-{% set colorway_builder__actions_attributes = { class: bem('actions', [], 'sb-colorway-builder') } %}
-{% set colorway_builder__help_attributes = { class: bem('help', [], 'sb-colorway-builder') } %}
-{% set colorway_builder__status_attributes = { class: bem('input-status', [], 'sb-colorway-builder') } %}
-<details {{ add_attributes(colorway_builder__group_attributes) }}>
-  <summary>Container Colorways</summary>
-  <p id="colorway-builder-mapping-help" {{ add_attributes(colorway_builder__help_attributes) }}>Use a lowercase name such as woodland-green. Create starts with the installed default. Copy keeps both variations of the selected colorway, including your edits.</p>
-  <div {{ add_attributes(colorway_builder__fields_attributes) }}>
-    <label {{ add_attributes(colorway_builder__field_attributes) }}>
-      <span>Container Colorway</span>
-      <select data-colorway-builder-edit-colorway>
-        {% for colorway in colorways %}
-          {% set colorway_builder__option_attributes = { value: colorway.name, selected: colorway.selected } %}
-          <option {{ add_attributes(colorway_builder__option_attributes) }}>{{ colorway.label }}</option>
-        {% endfor %}
-      </select>
-    </label>
-    <label {{ add_attributes(colorway_builder__field_attributes) }}>
-      <span>New Colorway Name</span>
-      <input data-colorway-builder-section-name autocomplete="off" spellcheck="false" aria-describedby="colorway-builder-mapping-help colorway-builder-mapping-status">
-    </label>
-  </div>
+{# Manage draft colorways separately from the shared palette. #}
+{% import '@base/_editor-controls.twig' as ui %}
+{% set mappings %}
+  <p id="colorway-builder-mapping-help">Use a lowercase name such as woodland-green. Create starts with the installed default. Copy keeps both variations of the selected colorway, including your edits.</p>
+  {% set names %}
+    {{ ui.field('colorway-builder-edit-colorway', 'Container Colorway', {'data-colorway-builder-edit-colorway': true}, {
+      type: 'select', options: colorways,
+    }) }}
+    {{ ui.field('colorway-builder-section-name', 'New Colorway Name', {
+      'data-colorway-builder-section-name': true, spellcheck: 'false',
+      'aria-describedby': 'colorway-builder-mapping-help colorway-builder-mapping-status',
+    }) }}
+  {% endset %}
+  {{ ui.grid(names) }}
+  {% set colorway_builder__actions_attributes = { class: bem('actions', [], 'sb-colorway-builder') } %}
   <div {{ add_attributes(colorway_builder__actions_attributes) }}>
-    {{ actions.action('create', 'Create') }}
-    {{ actions.action('copy', 'Copy') }}
-    {{ actions.action('rename', 'Rename') }}
-    {{ actions.action('remove', 'Remove') }}
+    {% for action in ['create', 'copy', 'rename', 'remove'] %}
+      {{ ui.action(action|capitalize, {'data-colorway-action': action}) }}
+    {% endfor %}
   </div>
-  <p {{ add_attributes(colorway_builder__help_attributes) }}>Remap one role for this colorway and variation. Other colorways keep their mappings.</p>
-  <div {{ add_attributes(colorway_builder__fields_attributes) }}>
-    <label {{ add_attributes(colorway_builder__field_attributes) }}>
-      <span>Container Colorway Variation</span>
-      <select data-colorway-builder-edit-variation>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
-    </label>
-    <label {{ add_attributes(colorway_builder__field_attributes) }}>
-      <span>Color Role</span>
-      <select data-colorway-builder-edit-role></select>
-    </label>
-    <label {{ add_attributes(colorway_builder__field_attributes) }}>
-      <span>Palette Mapping</span>
-      <select data-colorway-builder-edit-palette></select>
-    </label>
-  </div>
-  <p id="colorway-builder-mapping-status" {{ add_attributes(colorway_builder__status_attributes) }} data-colorway-builder-section-status role="status"></p>
-</details>
+  <p>Remap one role for this colorway and variation. Other colorways keep their mappings.</p>
+  {% set roles %}
+    {{ ui.field('colorway-builder-edit-variation', 'Container Colorway Variation', {'data-colorway-builder-edit-variation': true}, {
+      type: 'select', options: [{value: 'light', label: 'Light'}, {value: 'dark', label: 'Dark'}],
+    }) }}
+    {{ ui.field('colorway-builder-edit-role', 'Color Role', {'data-colorway-builder-edit-role': true}, {type: 'select'}) }}
+  {% endset %}
+  {{ ui.grid(roles) }}
+  {{ ui.field('colorway-builder-edit-palette', 'Palette Mapping', {'data-colorway-builder-edit-palette': true}, {type: 'select'}) }}
+  {{ ui.live({id: 'colorway-builder-mapping-status', 'data-colorway-builder-section-status': true}) }}
+{% endset %}
+{{ ui.group('Container Colorways', mappings, {'data-colorway-builder-mappings': true}) }}
