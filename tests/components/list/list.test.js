@@ -35,6 +35,24 @@ test('uses a native ordered list for meaningful sequences and nests children in 
   );
 });
 
+test('isolates a nested list from the parent block and caller classes', () => {
+  const list = renderList({
+    list__blockname: 'preview',
+    list__additional_classes: ['example'],
+    list__attributes: { id: 'outer' },
+    list__items: [{ content: 'Parent', children: { items: ['Child'] } }],
+  });
+
+  expect(list.dataset.listStyle).toBe('plain');
+  expect(list.classList.contains('preview__list')).toBe(true);
+  expect(list.classList.contains('example')).toBe(true);
+  const child = list.querySelector('li > ul');
+  expect(child.dataset.listStyle).toBe('default');
+  expect(child.hasAttribute('role')).toBe(false);
+  expect(child.hasAttribute('id')).toBe(false);
+  expect(child.className).toBe('list');
+});
+
 test.each(['inline', 'plain'])(
   'keeps list semantics in the marker-free %s variant',
   (variant) => {

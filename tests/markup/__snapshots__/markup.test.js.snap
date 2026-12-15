@@ -118073,9 +118073,8 @@ exports[`src/components/list/list.component.yml blockname = parent 1`] = `
     >
        Prepare the presentation 
       <ul
-        class="list parent__list"
-        data-list-style="plain"
-        role="list"
+        class="list"
+        data-list-style="default"
       >
         <li
           class="list__item"
