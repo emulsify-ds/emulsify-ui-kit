@@ -234,3 +234,73 @@ test('only explicit page snapshots style stories, never stale globals or the edi
     window.sessionStorage.clear();
   }
 });
+
+test('waits for Serif only on stories using the applied heading face', async () => {
+  const {
+    loaders: [preload],
+  } = createStorybookTheming({
+    skins: { activeSkin: 'air', skins: [{ name: 'air', label: 'Air' }] },
+  });
+  const css = writeSkinSettingsFile(
+    {
+      skin: 'air',
+      version: '2.0.0',
+      root: { '--ff-heading': '"Source Serif 4", Georgia, serif' },
+    },
+    { tokens },
+  );
+  const story = {
+    id: 'components-teaser-examples--on-backgrounds',
+    globals: { skin: 'air' },
+  };
+  let requests = 0;
+  const original = Object.getOwnPropertyDescriptor(document, 'fonts');
+  const { promise, resolve } = Promise.withResolvers();
+  const family = 'Source Serif 4';
+  Object.defineProperty(document, 'fonts', {
+    configurable: true,
+    value: [
+      {
+        family,
+        load: () => {
+          throw new Error('Obsolete face');
+        },
+      },
+      {
+        family,
+        load: () => {
+          requests += 1;
+          if (requests > 1) return Promise.reject(new Error('Missing font'));
+          return promise;
+        },
+      },
+    ],
+  });
+  try {
+    writeSkinSettingsDraft(window, css, { tokens });
+    await preload(story);
+    applySkinSettings(window, css, { tokens });
+    await preload({ ...story, id: 'guides-skin-settings--skin-settings' });
+    await preload({ ...story, globals: { skin: 'none' } });
+    expect(requests).toBe(0);
+    let ready = false;
+    const loading = preload(story).then((result) => {
+      ready = true;
+      return result;
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(requests).toBe(1);
+    expect(ready).toBe(false);
+    resolve();
+    expect(await loading).toEqual({});
+    expect(await preload(story)).toEqual({});
+    expect(requests).toBe(2);
+  } finally {
+    document.head.removeAttribute('data-emulsify-skin');
+    if (original) Object.defineProperty(document, 'fonts', original);
+    else delete document.fonts;
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  }
+});

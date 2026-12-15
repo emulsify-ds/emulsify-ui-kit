@@ -148,17 +148,44 @@ export function createStorybookTheming({
   let storyId;
 
   /**
-   * Loads an alternate skin before the preview paints the story.
+   * Loads the selected skin or its applied Serif heading face before paint.
    *
    * @param {object} context - The Storybook loader context.
+   * @param {string} context.id - The story ID.
    * @param {object} context.globals - Storybook preview globals.
    * @param {string} context.globals.skin - The selected skin.
    * @returns {Promise<object>} Stylesheet to apply during the first render.
    */
-  async function preloadSkin({ globals: { skin } }) {
-    if (!skinNames.has(skin) || skin === activeSkin || skin === 'none')
-      return {};
-    return { emulsifySkin: { name: skin, css: await loadSkinStyles(skin) } };
+  async function preloadSkin({ id, globals: { skin = activeSkin } }) {
+    if (!skinNames.has(skin) || skin === 'none') return {};
+    const loaded =
+      skin === activeSkin
+        ? {}
+        : {
+            emulsifySkin: { name: skin, css: await loadSkinStyles(skin) },
+          };
+    if (id === settingsGuide) return loaded;
+
+    const applied = readAppliedSettings(window, { tokens, components }, skin);
+    if (applied?.root['--ff-heading']?.includes('Source Serif 4')) {
+      // A fallback heading can wrap to an extra line at narrow widths.
+      // Alternate skins register their own face after the built one.
+      await applySkin(skin, loaded.emulsifySkin?.css);
+      const serif = Array.from(document.fonts ?? []).findLast(
+        /**
+         * Identify the bundled heading face.
+         * @param {FontFace} face - Registered font.
+         * @returns {boolean} Whether this face matches the Serif preset.
+         */
+        (face) => face.family === 'Source Serif 4',
+      );
+      try {
+        await serif?.load();
+      } catch {
+        // Keep the browser's serif fallback when the font is unavailable.
+      }
+    }
+    return loaded;
   }
 
   /**
