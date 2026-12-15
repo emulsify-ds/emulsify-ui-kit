@@ -25,6 +25,29 @@ let hideSkin = false;
 let hideColorways = false;
 
 /**
+ * Save a rule in place for the next toolbar switch.
+ * @param {CSSStyleSheet|CSSGroupingRule} container - Sheet or layer.
+ * @param {number} index - Rule position.
+ */
+function hideRule(container, index) {
+  removedRules.push({
+    container,
+    index,
+    css: container.cssRules[index].cssText,
+  });
+  container.deleteRule(index);
+}
+
+/**
+ * Identify font declarations that can stay registered between previews.
+ * @param {CSSRule} rule - Direct child of a skin layer.
+ * @returns {boolean} Whether the rule declares a font face.
+ */
+function isFontFace(rule) {
+  return rule.type === CSSRule.FONT_FACE_RULE;
+}
+
+/**
  * Removes hidden layer blocks while keeping their original rule positions.
  *
  * @param {CSSStyleSheet|CSSGroupingRule} container - Stylesheet or rule group.
@@ -50,8 +73,18 @@ function removeHiddenRules(container, visited) {
       ((hideSkin && rule.name.endsWith('.skin')) ||
         (hideColorways && rule.name === 'emulsify.colorways'))
     ) {
-      removedRules.push({ container, index, css: rule.cssText });
-      container.deleteRule(index);
+      // Keep font registrations so an applied face can load before the
+      // built skin is visible again. They apply no styles on their own.
+      if (
+        rule.name === 'emulsify.base.skin' &&
+        Array.from(rule.cssRules).some(isFontFace)
+      ) {
+        for (let i = rule.cssRules.length - 1; i >= 0; i -= 1) {
+          if (!isFontFace(rule.cssRules[i])) hideRule(rule, i);
+        }
+      } else {
+        hideRule(container, index);
+      }
     } else if (rule instanceof CSSImportRule) {
       removeHiddenLayersFromSheet(rule.styleSheet, visited);
     } else if (rule.cssRules) {
@@ -174,11 +207,9 @@ export function createStorybookTheming({
     const applied = readAppliedSettings(window, { tokens, components }, skin);
     if (applied?.root['--ff-heading']?.includes('Source Serif 4')) {
       // A fallback heading can wrap to an extra line at narrow widths.
-      // Restore @font-face when returning from Structure only. Alternate
-      // skins register their own face when their stylesheet is attached.
-      setPreviewLayers(skin !== activeSkin, hideColorways);
-      await applySkin(skin, loaded.emulsifySkin?.css);
-      const serif = Array.from(document.fonts ?? []).findLast(
+      // Alternate stylesheets register their faces after the built ones.
+      if (loaded.emulsifySkin) await applySkin(skin, loaded.emulsifySkin.css);
+      const faces = Array.from(document.fonts ?? []).filter(
         /**
          * Identify the bundled heading face.
          * @param {FontFace} face - Registered font.
@@ -186,6 +217,7 @@ export function createStorybookTheming({
          */
         (face) => face.family === 'Source Serif 4',
       );
+      const serif = loaded.emulsifySkin ? faces.at(-1) : faces[0];
       try {
         await serif?.load();
       } catch {

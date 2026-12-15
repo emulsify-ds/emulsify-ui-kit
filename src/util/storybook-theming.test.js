@@ -34,6 +34,17 @@ test('hides, observes, and restores colorway and skin layers in their original o
       @layer emulsify.base.skin { body { color: var(--clr-body); } }
     }
   `;
+  const fonts = document.createElement('style');
+  fonts.textContent = `
+    @layer emulsify.base.skin {
+      body { color: red; }
+      @font-face { font-family: "Source Serif 4"; src: local(Serif); }
+      p { color: blue; }
+    }
+  `;
+  document.head.append(fonts);
+  const fontLayer = fonts.sheet.cssRules[0];
+  const fontRules = fontLayer.cssText;
   const initial = document.createElement('style');
   const late = document.createElement('style');
   const pending = [];
@@ -157,7 +168,7 @@ test('hides, observes, and restores colorway and skin layers in their original o
     });
     expect(layers(initial)).toEqual([foundation, colorways, skin]);
 
-    // The built skin's font declarations must be back before paint.
+    // Preload the registered face without painting the default skin.
     const serif = writeSkinSettingsFile(
       {
         skin: 'classic',
@@ -170,7 +181,12 @@ test('hides, observes, and restores colorway and skin layers in their original o
     applySkinSettings(window, serif, { tokens });
     expect(layers(initial)).toEqual([foundation, colorways]);
     expect(await preload({ globals: { skin: 'classic' } })).toEqual({});
-    expect(layers(initial)).toEqual([foundation, colorways, skin]);
+    expect(layers(initial)).toEqual([foundation, colorways]);
+    expect(fonts.sheet.cssRules[0]).toBe(fontLayer);
+    expect(fontLayer.cssRules).toHaveLength(1);
+    expect(fontLayer.cssRules[0].type).toBe(CSSRule.FONT_FACE_RULE);
+    select('cast-iron', 'classic');
+    expect(fontLayer.cssText).toBe(fontRules);
     const globals = { skin: 'demo' };
     const loading = preload({ globals });
     pending[2](alternateSkin);
@@ -190,6 +206,7 @@ test('hides, observes, and restores colorway and skin layers in their original o
   } finally {
     clearSkinSettings(window, 'classic');
     select('cast-iron', 'classic');
+    fonts.remove();
     initial.remove();
     late.remove();
     delete globalThis.CSSLayerBlockRule;
@@ -277,15 +294,15 @@ test('waits for Serif only on stories using the applied heading face', async () 
       {
         family,
         load: () => {
-          throw new Error('Obsolete face');
+          requests += 1;
+          if (requests > 1) return Promise.reject(new Error('Missing font'));
+          return promise;
         },
       },
       {
         family,
         load: () => {
-          requests += 1;
-          if (requests > 1) return Promise.reject(new Error('Missing font'));
-          return promise;
+          throw new Error('Obsolete face');
         },
       },
     ],
