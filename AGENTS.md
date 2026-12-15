@@ -12,7 +12,7 @@ At release, install the kit with Emulsify CLI 2.6.0 or later. [Installation comm
 
 The kit requires Emulsify Core 5.0 or later at release. Until then, it installs `@emulsify/core` from `feat/skins` over HTTPS at the commit pinned in `package-lock.json`. Move the pin intentionally with `npm update @emulsify/core` and verify that the lockfile retains the HTTPS URL.
 
-Until step 99b, CI packs the tested colorway-compatible CLI revision over HTTPS once per workflow. Only move `EMULSIFY_CLI_COMMIT` in `.github/workflows/tests.yml` intentionally. The branch still reports the previous release version, so leave `minimumCliVersion` unset until the npm release. To use the CI build in the current shell without changing the global CLI, run these commands from the kit root after `nvm use`.
+Until step R3, CI packs the tested colorway-compatible CLI revision over HTTPS once per workflow. Only move `EMULSIFY_CLI_COMMIT` in `.github/workflows/tests.yml` intentionally. The branch still reports the previous release version, so leave `minimumCliVersion` unset until the npm release. To use the CI build in the current shell without changing the global CLI, run these commands from the kit root after `nvm use`.
 
 ```sh
 pin=$(awk '/^ +EMULSIFY_CLI_COMMIT:/{print $2}' .github/workflows/tests.yml)

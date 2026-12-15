@@ -1,6 +1,6 @@
 # Emulsify UI Kit 2.0 implementation prompts
 
-Use the [roadmap checklist](theming-refactor.md#checklist) to pick the next step. Start with **97a**. Copy one fenced block into a new coding session with the kit checkout available. Use the CLI checkout for 97b. Keep this file and the roadmap available to the implementing agent. Steps 99–100 are [postponed](#postponed-prompts).
+Use the [roadmap checklist](theming-refactor.md#checklist) to pick the next step. Copy one fenced block into a new coding session with the kit checkout available. Use the CLI checkout for 97b. Use the starter checkouts for R4 and R5. Keep this file and the roadmap available to the implementing agent. Release steps R1–R6 are [postponed](#postponed-prompts).
 
 The sequence keeps each change testable. The CLI must understand the new manifest before 97c switches it. If that work is pending, [97j](#97j-air-edges) can proceed independently after 97a. Recheck any edited settings controls when 97g and 97h land.
 
@@ -8,7 +8,7 @@ The sequence keeps each change testable. The CLI must understand the new manifes
 
 - Read `AGENTS.md`, [the roadmap](theming-refactor.md) and the guides for the affected files. Check the checkout and preceding work. Use the current `release-2.x` as the kit base. Preserve local work, including these planning files. Keep the step reviewable on its own, with the suggested branch name below.
 - Implement and verify just that step. Leave unrelated changes, publication, merges and [release PR #190](https://github.com/emulsify-ds/emulsify-ui-kit/pull/190) alone. For a local handoff, include a proposed Conventional Commit and review notes. If asked to commit or open a PR, keep hooks enabled and target the correct base.
-- For Core needs, follow [the Core prompt](#core-50-companion) against **`emulsify-ds/emulsify-core` → `codex/release-5.0.0`** ([#352](https://github.com/emulsify-ds/emulsify-core/pull/352)). Keep kit behavior in the kit whenever the existing API supports it. Record the dependency revision tested. A new Core requirement does not resume 99a.
+- For Core needs, follow [the Core prompt](#core-50-companion) against **`emulsify-ds/emulsify-core` → `codex/release-5.0.0`** ([#352](https://github.com/emulsify-ds/emulsify-core/pull/352)). Keep kit behavior in the kit whenever the existing API supports it. Record the dependency revision tested. A new Core requirement does not resume R2.
 - Keep touched code, schemas, stories, usage and migration docs, tests, agent instructions, scaffolding and the install manifest in sync. Regenerate affected files with `npm run tokens:build` and `npm run components:index` as applicable. Check that a second run is clean. Use the project's Node version and locked installation.
 - For kit work, run `npm run validate`. For rendered changes, [capture parity](../styling.md#check-computed-style-parity) before editing, run `npm run a11y` (includes the static build), then `npm run test:layout`, compare parity and explain intended differences. Keep comparable cases across renamed URLs. Run `npm run test:rendered-contrast` for paint changes. Test affected behavior in Air, Classic and Structure only. Check keyboard, visible focus, names, states, screen reader feedback, 320px reflow, reduced preferences, forced colors and no-script views where relevant.
 - Report what changed, exact checks and results, before/after evidence for visible changes, migration impact and unresolved work. Mark only a verified step complete in the kit checklist. Hand off companion results to the kit. Stop at the step boundary.
@@ -36,10 +36,10 @@ Node floor (currently 26.13.0), match the exact Storybook 11 patch used by
 Emulsify Core 5 and check overrides, scripts, CI and starter runtimes.
 Only adopt a tested integration-branch revision over HTTPS with a matching
 lockfile. Report the reproduction, fix or existing API, tested SHA, checks and
-any pending integration. Leave the published npm switch for postponed 99a.
+any pending integration. Leave the published npm switch for postponed R2.
 ```
 
-## Active prompts
+## Refinement prompts
 
 ### 97a Structure
 
@@ -361,8 +361,9 @@ These are the 51 components and three layouts indexed at step 97. Use the [curre
 
 ```text
 Implement only 97l on 2.0/97l-refinement-checks. Follow the working agreement
-in docs/2.0/refinement-prompts.md. Verify steps 97a–97k as one release-2.x
-candidate. If a Core defect appears, target codex/release-5.0.0 (#352).
+in docs/2.0/refinement-prompts.md. Verify steps 97a–97k and any refinement
+steps added after them as one release-2.x candidate. If a Core defect
+appears, target codex/release-5.0.0 (#352).
 
 Check fresh and upgraded Drupal, WordPress and standalone installs with the
 pinned CLI. Cover defaults, single and no colorways, a custom name, skin
@@ -377,31 +378,32 @@ Search source, docs, scaffold output, generated assets, URLs, snapshots and
 workflows for old kit terminology, stale toolbar controls, stray color scopes
 and orphaned hooks. Explain the platform, format, migration and historical
 exceptions. Fix regressions and missing coverage. Report checks, gaps, manual
-reviews and the exact dependency revisions. Stop here. Keep 99, 99a, 99b
-and 100 postponed even if all checks pass.
+reviews and the exact dependency revisions. Stop here. Keep R1–R6
+postponed even if all checks pass.
 ```
 
 ## Postponed prompts
 
-Keep these for the release phase. Resume in order only after 97l and an explicit decision to resume. Each block prepares one kit change. Publication and merging require separate authorization.
+Keep these for the release phase. Resume in order only after 97l and an explicit decision to resume. R4 and R5 change the starters; every other block prepares one kit change. Publication and merging require separate authorization.
 
-### 99 Docs
+### R1 Docs
 
 ```text
-After release work resumes, implement only 99 on 2.0/99-docs. Follow the
+After release work resumes, implement only R1 on 2.0/r1-docs. Follow the
 working agreement in docs/2.0/refinement-prompts.md. Reconcile README,
 AGENTS, installation and migration guides, design decisions, Storybook,
 component docs, CLI examples and Drupal and WordPress starter instructions
 with the verified result of 97l. Cover Structure, colorway scope, custom
 palettes, Air defaults, settings, keyboard checks and fallbacks. Test each
-documented workflow from a clean install. Record pending starter changes
-and release review items. Keep dependency switches in 99a and 99b.
+documented workflow from a clean install. Record release review items and
+the changes R4 and R5 must make in the starters. Keep dependency switches
+in R2 and R3.
 ```
 
-### 99a Published Core
+### R2 Published Core
 
 ```text
-After 99, implement only 99a on 2.0/99a-core-release. Follow the working
+After R1, implement only R2 on 2.0/r2-core-release. Follow the working
 agreement in docs/2.0/refinement-prompts.md. Verify that the published
 @emulsify/core 5.0 release includes every required change from
 codex/release-5.0.0 (emulsify-ds/emulsify-core#352). If unavailable, report
@@ -411,10 +413,10 @@ CI and the lockfile, and verify clean installs, builds, lint, live skin
 switching, strict renders and the full 97l checks. Do not publish Core.
 ```
 
-### 99b Published CLI
+### R3 Published CLI
 
 ```text
-After 99a, implement only 99b on 2.0/99b-cli-release. Follow the working
+After R2, implement only R3 on 2.0/r3-cli-release. Follow the working
 agreement in docs/2.0/refinement-prompts.md. Verify published Emulsify CLI
 2.6.0 supports 97b's colorway commands and upgrade behavior. If it does not,
 report the gap and keep the existing pin and minimum unchanged. Once verified,
@@ -424,17 +426,69 @@ Repeat the install matrix, edited-file migrations and reinstall checks
 against published Core and CLI. Do not publish the CLI.
 ```
 
-### 100 Release
+### R4 Drupal starter
 
 ```text
-After 99, 99a and 99b are verified, prepare only step 100 on 2.0/100-release.
-Follow the working agreement in docs/2.0/refinement-prompts.md. Review the
-current state of https://github.com/emulsify-ds/emulsify-ui-kit/pull/190.
-Reconcile the step history, outstanding reviews, visual evidence, migration
-notes, dependency versions, token handoff and proposed release merge message.
-Identify which earlier Percy cases have replacements, and preserve unresolved
-manual checks. Run the release suite and final 97l matrix on the exact
-candidate. Return the proposed PR update, release notes and a go/no-go
+After R3, implement only R4 in emulsify-ds/emulsify-drupal, on a topic
+branch from the branch its contributor guide names for new work. Follow its
+guidance and, where it applies, the working agreement in the kit's
+docs/2.0/refinement-prompts.md. First read the Cascade layers and Platform
+defaults notes in the kit's docs/styling.md.
+
+Move the parent theme's global CSS into @layer emulsify.platform, so layered
+component libraries and unlayered theme CSS both beat it. On a site with
+core and contrib CSS and no component library, check that its 24px targets
+still apply, or report what overrides them. Document core and contrib
+conflicts, such as Normalize, with the kit's libraries-override or layered
+import recipe. Document how a generated theme loads a component library's
+global CSS and the kit's theme and skin settings files, with commented-out
+Whisk examples that keep the starter library-neutral.
+
+Then, in separate commits, allow published @emulsify/core 5.0 and the Node
+and Storybook versions it requires. Generate a theme, install the kit with
+the published CLI, and run the starter's lint, docs and generated-theme
+checks. Report what the starter release must include before R6 and whether
+it is a major release. Leave merges, releases and publication to the
+starter's maintainers.
+```
+
+### R5 WordPress starter
+
+```text
+After R3, implement only R5 in emulsify-ds/emulsify-wordpress, on a topic
+branch from the branch its contributor guide names for new work. Follow its
+guidance and, where it applies, the working agreement in the kit's
+docs/2.0/refinement-prompts.md. First read the Cascade layers and Platform
+defaults notes in the kit's docs/styling.md.
+
+Let a child theme stop the parent's theme.json element and layout styles
+from overriding a layered component library. Use the smallest supported way
+in the WordPress versions the theme targets, such as printing those rules
+in @layer emulsify.platform or removing them through the child's
+theme.json. Make it an opt-in, keep today's output for sites that don't opt
+in, and add a smoke test of the global styles with and without it. Document
+the opt-in, and how a child theme loads a component library's global CSS
+and the kit's theme and skin settings files.
+
+Then, in separate commits, allow published @emulsify/core 5.0 and the Node
+and Storybook versions it requires. Generate a child theme, install the kit
+with the published CLI, and run the starter's lint, PR, docs and
+generated-theme checks. Report what the starter release must include before
+R6 and whether it is a major release. Leave merges, releases and
+publication to the starter's maintainers.
+```
+
+### R6 Release
+
+```text
+After R1–R5 are verified, prepare only R6 on 2.0/r6-release. Follow the
+working agreement in docs/2.0/refinement-prompts.md. Review the current
+state of https://github.com/emulsify-ds/emulsify-ui-kit/pull/190. Reconcile
+the step history, outstanding reviews, visual evidence, migration notes,
+dependency and starter versions, token handoff and proposed release merge
+message. Identify which earlier Percy cases have replacements, and preserve
+unresolved manual checks. Run the release suite and final 97l matrix on the
+exact candidate. Return the proposed PR update, release notes and a go/no-go
 recommendation with evidence. Leave merge, tags and publication to the
 release owner.
 ```
