@@ -141,6 +141,55 @@ A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differi
 5. Review any files the CLI kept. Port each customization into the new source, checking the updated component props and namespaces. For example, pass custom wrapper attributes through `accordion__attributes`. If a local edit must target the interactive element itself, port only that edit to the `accordion__inner_attributes` map inside `accordion.twig`. Leave the installed hashes in `emulsify.lock.json` intact.
 6. Run `npm run tokens:build`, `npm run tokens:check`, `npm run build` and `npm run storybook-build`. Check the edited components in Storybook and commit the project changes, including both lockfiles and `project.emulsify.json`.
 
+### Deploy the Drupal build
+
+Enable the Components and Emulsify Tools modules in the Drupal site. After building, check how your theme loads the [split output](component-npm-packages.md#build-limits-in-emulsify-core-452). With the kit’s four structure roots and the prerelease Core pin, `dist/components/` contains SDC metadata and Twig. The compiled CSS and JavaScript are separate. If your build already colocates those files, skip the copy. Otherwise, run this from the theme root after each build, before deploying the generated components.
+
+```sh
+for component in dist/components/*; do
+  test -d "$component" || continue
+  for type in css js; do
+    source_dir="dist/$type/${component##*/}"
+    if test -d "$source_dir"; then
+      cp -R "$source_dir/." "$component/"
+    fi
+  done
+done
+```
+
+Expose the assembled directory as the theme’s `components/` directory. For a new starter without that path, use `ln -s dist/components components` or deploy the assembled files there. Preserve existing project components. Keep `dist/css`, `dist/js` and asset paths available. In `<theme>.info.yml`, merge the Twig namespaces for the Components module, use an installed logo and keep your own theme machine name in the library attachment.
+
+```yaml
+logo: assets/images/logo-text.svg
+components:
+  namespaces:
+    components: [src/components]
+    layout: [src/layout]
+    base: [src/base]
+    assets: [assets]
+```
+
+If the theme attaches `<theme>/global`, define its assets in `<theme>.libraries.yml`. A version alone raises a Drupal library error. Merge the shared entries into the existing library.
+
+```yaml
+global:
+  version: VERSION
+  css:
+    base:
+      dist/css/src/base/base.css: {}
+    layout:
+      dist/css/src/layout/layout.css: {}
+  js:
+    dist/js/src/layout/container/container.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+```
+
+For layered builds, load Drupal Normalize and the parent defaults in [the platform layer](styling.md#platform-defaults). For example, replace the original stylesheets in `core/normalize` and `emulsify/global` with layered copies through the child theme’s `libraries-override`. Preserve the [kit layer order](styling.md#cascade-layers) and resolve relative URLs from the deployed files. Loading Normalize again outside that layer can hide Accordion panels when scripting is off.
+
+Rebuild Drupal caches. Check a real page with aggregation off. Verify that the global files, logo and component assets load, that Enter opens an Accordion panel and that all answers remain visible without JavaScript.
+
 ### Reinstall the kit
 
 Commit `emulsify.lock.json` alongside `project.emulsify.json`. The lock records the repository, checkout, installed selections and each file's owner and SHA-256 after the CLI rewrites component IDs. Keep the lock across `emulsify system detach`, then repeat the install with your chosen flags and checkout.

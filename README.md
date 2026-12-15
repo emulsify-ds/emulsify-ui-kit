@@ -51,6 +51,8 @@ npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
 npm run tokens:build
 ```
 
+Before enabling the Drupal theme, [assemble the SDCs and configure the shared libraries](docs/migration-2.0.md#deploy-the-drupal-build). Check the installed page with and without JavaScript.
+
 Pin a release tag to install the same version across environments. Commit `emulsify.lock.json` with `project.emulsify.json` so reinstalls can preserve edits and restore missing files. [Reinstalling the kit](docs/migration-2.0.md#reinstall-the-kit)
 
 For WordPress, install the Emulsify parent theme and initialize a child theme under `wp-content/themes/`. [Emulsify WordPress](https://github.com/emulsify-ds/emulsify-wordpress)
