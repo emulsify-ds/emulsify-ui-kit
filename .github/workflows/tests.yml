@@ -48,12 +48,12 @@ jobs:
         env:
           PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
   a11y:
-    name: ${{ matrix.skin == 'none' && 'a11y (Structure only)' || 'a11y' }}
+    name: ${{ matrix.skin == 'none' && 'a11y (Structure only)' || matrix.skin == 'classic' && 'a11y (Classic)' || 'a11y' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        skin: [default, none]
+        skin: [default, classic, none]
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
       PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
@@ -68,14 +68,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Check Storybook accessibility
-        run: npm run a11y ${{ matrix.skin == 'none' && '-- --skin none' || '' }}
+        run: npm run a11y ${{ matrix.skin != 'default' && format('-- --skin {0}', matrix.skin) || '' }}
   layout:
-    name: ${{ matrix.skin == 'none' && 'layout (Structure only)' || 'layout' }}
+    name: ${{ matrix.skin == 'none' && 'layout (Structure only)' || matrix.skin == 'classic' && 'layout (Classic)' || 'layout' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        skin: [default, none]
+        skin: [default, classic, none]
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
       PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
@@ -101,12 +101,12 @@ jobs:
         if: matrix.skin == 'default'
         run: npm run test:skin-settings
       - name: Check Storybook layout stability
-        run: npm run test:layout -- ${{ matrix.skin == 'none' && '--skin none' || '' }} --report "$RUNNER_TEMP/layout-stability.json"
+        run: npm run test:layout -- ${{ matrix.skin != 'default' && format('--skin {0}', matrix.skin) || '' }} --report "$RUNNER_TEMP/layout-stability.json"
       - name: Upload layout stability measurements
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.skin == 'none' && 'storybook-layout-stability-structure' || 'storybook-layout-stability' }}
+          name: ${{ matrix.skin == 'none' && 'storybook-layout-stability-structure' || matrix.skin == 'classic' && 'storybook-layout-stability-classic' || 'storybook-layout-stability' }}
           path: ${{ runner.temp }}/layout-stability.json
           if-no-files-found: ignore
   palettes:
@@ -253,6 +253,9 @@ jobs:
           check_unlayered_css dist .out
   cli-build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cli: [current, step97]
     env:
       # Step 99b replaces this feat/skins-and-themes pin with the CLI release.
       EMULSIFY_CLI_COMMIT: b33bc5563cc3cccc7b5dc44170862821aa5708fc
@@ -265,17 +268,61 @@ jobs:
         run: |
           git clone https://github.com/emulsify-ds/emulsify-cli.git "$RUNNER_TEMP/cli"
           cd "$RUNNER_TEMP/cli"
-          git checkout --detach "$EMULSIFY_CLI_COMMIT"
-          test "$(git rev-parse HEAD)" = "$EMULSIFY_CLI_COMMIT"
+          revision="$EMULSIFY_CLI_COMMIT"
+          if [[ "${{ matrix.cli }}" == step97 ]]; then
+            revision=5fb8dca138763d58bf2dc362d11edc6af5f5245c
+          fi
+          git checkout --detach "$revision"
+          test "$(git rev-parse HEAD)" = "$revision"
           npm ci
           npm run build
           npm pack --pack-destination "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v4
         with:
-          name: emulsify-cli
+          name: ${{ matrix.cli == 'step97' && 'emulsify-cli-step97' || 'emulsify-cli' }}
           path: ${{ runner.temp }}/emulsify-cli-*.tgz
           if-no-files-found: error
           retention-days: 1
+  upgrade:
+    name: upgrade (Drupal, step 97)
+    needs: cli-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: emulsify-cli*
+          path: ${{ runner.temp }}/packages
+      - name: Install both CLIs separately
+        run: |
+          npm install --prefix "$RUNNER_TEMP/step97" "$RUNNER_TEMP"/packages/emulsify-cli-step97/*.tgz
+          npm install --prefix "$RUNNER_TEMP/current" "$RUNNER_TEMP"/packages/emulsify-cli/*.tgz
+          echo "$RUNNER_TEMP/current/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Install step 97 with its CLI
+        run: |
+          git branch emulsify-ci-step97 04ed77140ca61a81c2f2fceebd581624ce1aed21
+          git branch emulsify-ci-system "$GITHUB_SHA"
+          old_cli="$RUNNER_TEMP/step97/node_modules/.bin/emulsify"
+          cd "$RUNNER_TEMP"
+          "$old_cli" init "Emulsify Drupal Starter" . --platform drupal --yes
+          cd emulsify_drupal_starter
+          "$old_cli" system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-step97 --all --yes
+      - name: Upgrade edited files, rebuild tokens and reinstall
+        working-directory: ${{ runner.temp }}/emulsify_drupal_starter
+        env:
+          STARTER_SKIN: air
+          STARTER_COLORWAYS: all
+        run: |
+          npm install --save-dev 'style-dictionary@^5.8.0'
+          npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
+          node "$GITHUB_WORKSPACE/tests/cli/upgrade.mjs"
+          node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+          node src/tokens/check-tokens.mjs
   cli-verification:
     needs: cli-build
     name: cli-verification (${{ matrix.essentials && 'standalone essentials' || matrix.platform }}, ${{ matrix.skin }}, ${{ matrix.colorways }})
