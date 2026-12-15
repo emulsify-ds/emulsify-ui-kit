@@ -1,0 +1,284 @@
+/**
+ * @file Exercise Skin Settings through the editor and the real Storybook preview.
+ */
+import assert from 'node:assert/strict';
+import { parseArgs } from 'node:util';
+import { launch } from 'puppeteer';
+import { startPaletteServer } from './storybook-globals.mjs';
+import { installedColorways } from '../src/util/storybook-colorways.js';
+
+const { values } = parseArgs({
+  options: { 'storybook-dir': { type: 'string', default: '.out' } },
+});
+const { items, selected } = installedColorways;
+const settings = 'guides-skin-settings--skin-settings';
+const builder = 'guides-colorway-builder--colorway-builder';
+const cta = '.cta[data-cta-variant="primary"]';
+const specimen = '[data-colorway-builder-specimen] ' + cta;
+const preset = '[data-skin-settings-preset]';
+const action = (name) => `[data-skin-settings-action="${name}"]`;
+const colorAction = (name) => `[data-colorway-builder-action="${name}"]`;
+const server = await startPaletteServer(values['storybook-dir']);
+
+/** Read the actual control, including inherited spacing and the local ink. */
+async function measure(button) {
+  // Color transitions run even with reduced motion enabled.
+  await Promise.allSettled(
+    button
+      .getAnimations()
+      .filter((animation) => animation instanceof CSSTransition)
+      .map((animation) => animation.finished),
+  );
+  const css = getComputedStyle(button);
+  const value = (name) =>
+    css.getPropertyValue(name).trim().replace(/^\./u, '0.');
+  const ctx = new OffscreenCanvas(1, 1).getContext('2d');
+  const color = (ink) => {
+    ctx.fillStyle = ink;
+    return ctx.fillStyle;
+  };
+  return {
+    radius: value('--r-md'),
+    space: value('--space-8'),
+    hook: value('--cta-color'),
+    ink: color(css.color),
+    heading: color(value('--clr-heading')),
+    support: color(value('--pal-support-900')),
+  };
+}
+
+/** Confirm that each named preset reaches the CTA with the expected density. */
+async function expectPaint(frame, selector, kind) {
+  const result = await frame.$eval(selector, measure);
+  if (kind === 'rounded') {
+    assert.equal(result.radius, '1rem');
+    assert.equal(result.space, '0.4375rem');
+    assert.equal(
+      result.ink,
+      result.heading,
+      'Use the local Container heading color',
+    );
+  } else if (kind === 'serif') {
+    assert.equal(result.radius, '0');
+    assert.equal(result.space, '0.625rem');
+  } else {
+    assert.equal(result.hook, '');
+    assert.equal(result.space, '0.5rem');
+    assert.equal(result.radius, kind === 'structure' ? '' : '0.625rem');
+  }
+  return result;
+}
+
+/** Only public skin and colorway choices drive the manager. */
+async function choose(page, label, value) {
+  const menu = await page.waitForSelector(`button[aria-label^="${label} "]`);
+  await menu.click();
+  const item = await page.waitForSelector(
+    `[role="option"][id$="-opt-${value}"]`,
+    { visible: true },
+  );
+  await item.click();
+  await page.mouse.move(0, 0);
+}
+
+/** Wait for actual content after a toolbar switch, navigation or reload. */
+async function expectManager(page, skin, selection, kind, docs = false) {
+  const frame = await page.waitForFrame((candidate) =>
+    candidate.url().includes('/iframe.html?'),
+  );
+  await frame.waitForSelector(`head[data-emulsify-skin="${skin}"]`);
+  const root = docs ? '#storybook-docs' : '#storybook-root';
+  const selector = `${root} [data-component-colorway="${selection}"] ${cta}`;
+  await frame.waitForSelector(selector, { visible: true });
+  return expectPaint(frame, selector, kind);
+}
+
+async function open(page, id, skin = 'air', extra = '') {
+  await page.goto(
+    `${server.baseUrl}/iframe.html?viewMode=story&id=${id}&globals=skin:${skin}${extra}`,
+  );
+  await page.waitForSelector(`head[data-emulsify-skin="${skin}"]`);
+  if (id === settings)
+    await page.waitForSelector('.js-skin-settings[data-ready]');
+  else if (id === builder)
+    await page.waitForSelector('.js-colorway-builder[data-ready]');
+  else await page.waitForSelector('#storybook-root ' + cta);
+}
+
+async function expectState(page, applied) {
+  const state = await page.waitForSelector('[data-skin-settings-applied]', {
+    visible: true,
+  });
+  const { active, live, message } = await state.evaluate((node) => ({
+    active: node.dataset.applied,
+    live: node.role === 'status' || node.ariaLive === 'polite',
+    message: node.textContent.trim(),
+  }));
+  assert.equal(active, String(applied), message);
+  assert.ok(live && message, 'Announce the applied state');
+  return message;
+}
+
+async function applyRounded(page) {
+  await open(page, settings);
+  await expectState(page, false);
+  await page.select(preset, 'Rounded');
+  await page.click('[data-skin-settings-hooks] > summary');
+  await page.type('[data-hook-search]', '--cta-color');
+  const hook = '[data-hook-name="--cta-color"]';
+  await page.type(hook, 'var(--clr-heading)');
+  await page.keyboard.press('Tab');
+  await expectPaint(page, specimen, 'rounded');
+  await page.focus(action('apply'));
+  await page.keyboard.press('Enter');
+  const applied = await expectState(page, true);
+
+  // A valid draft edit followed by invalid input must leave Rounded applied.
+  await page.select(preset, 'Serif');
+  assert.notEqual(
+    await expectState(page, true),
+    applied,
+    'Identify unapplied edits',
+  );
+  await expectPaint(page, specimen, 'serif');
+  await page.type(hook, '#fff');
+  await page.keyboard.press('Tab');
+  await page.waitForSelector(hook + '[aria-invalid="true"]');
+  await page.click(action('apply'));
+  await page.click('[data-skin-settings-transfer] details > summary');
+  await page.type('[data-skin-settings-paste]', '{bad JSON');
+  await page.click(action('import'));
+  assert.match(
+    await page.$eval(
+      '[data-skin-settings-transfer-status]',
+      (node) => node.textContent,
+    ),
+    /JSON/iu,
+  );
+  await expectState(page, true);
+  await expectPaint(page, specimen, 'serif');
+}
+
+async function checkNavigation(page) {
+  const link = await page.waitForSelector(
+    '[data-hook-story][href*="components-cta--cta"]',
+    { visible: true },
+  );
+  const href = new URL(await link.evaluate((node) => node.href));
+  assert.match(href.searchParams.get('globals'), /skin:air/u);
+  assert.doesNotMatch(href.searchParams.get('globals'), /settings:/u);
+  await Promise.all([page.waitForNavigation(), link.click()]);
+  const light = selected.value + ' light';
+  await expectManager(page, 'air', light, 'rounded');
+  assert.equal(await page.$('button[aria-label^="Apply settings to"]'), null);
+  await choose(page, 'Container Colorway Variation', 'dark');
+  let current = selected.value;
+  for (const { value } of items) {
+    if (value !== current) await choose(page, 'Container Colorway', value);
+    current = value;
+    await expectManager(page, 'air', value + ' dark', 'rounded');
+  }
+  for (const [skin, kind] of [
+    ['classic', 'default'],
+    ['none', 'structure'],
+    ['air', 'rounded'],
+  ]) {
+    await choose(page, 'Preview an installed skin', skin);
+    await expectManager(page, skin, current + ' dark', kind);
+  }
+  await page.goto(
+    `${server.baseUrl}/?path=/docs/components-cta--docs&globals=skin:air;colorway:${selected.value};colorwayVariation:light;settings:serif`,
+  );
+  await expectManager(page, 'air', light, 'rounded', true);
+  await page.reload();
+  await expectManager(page, 'air', light, 'rounded', true);
+
+  // The Hero has its own dark Container inside Home’s light page.
+  await open(page, 'examples-home--home');
+  const hero = await expectPaint(
+    page,
+    '#section-home-introduction ' + cta,
+    'rounded',
+  );
+  const callout = await expectPaint(
+    page,
+    '#section-plan-a-visit ' + cta,
+    'rounded',
+  );
+  assert.notEqual(
+    hero.ink,
+    callout.ink,
+    'A hook must not freeze the outer color',
+  );
+}
+
+/** Clearing either editor must keep the other editor’s applied changes. */
+async function checkEditors(page) {
+  await open(page, settings, 'classic');
+  await page.select(preset, 'Serif');
+  await page.click(action('apply'));
+  await expectState(page, true);
+  await open(page, builder);
+  await page.click('[data-colorway-builder-mappings] > summary');
+  await page.select('[data-colorway-builder-edit-role]', 'heading');
+  await page.select(
+    '[data-colorway-builder-edit-palette]',
+    '--pal-support-900',
+  );
+  await page.click(colorAction('apply'));
+  const canvas = '#storybook-root ' + cta;
+  await open(page, 'components-cta--cta');
+  const both = await expectPaint(page, canvas, 'rounded');
+  assert.equal(both.heading, both.support);
+  await open(page, builder);
+  await page.click(colorAction('clear'));
+  await open(page, 'components-cta--cta');
+  const skinOnly = await expectPaint(page, canvas, 'rounded');
+  assert.notEqual(skinOnly.heading, both.heading);
+
+  await open(page, builder);
+  await page.click(colorAction('apply'));
+  await open(page, settings);
+  await expectState(page, true);
+  await page.click(action('clear'));
+  await expectState(page, false);
+  await expectPaint(page, specimen, 'serif');
+  await open(page, 'components-cta--cta', 'air', ';settings:custom');
+  const colorOnly = await expectPaint(page, canvas, 'default');
+  assert.equal(colorOnly.heading, both.heading);
+
+  await open(page, settings, 'classic');
+  await expectState(page, true);
+  await page.click(action('reset'));
+  await expectPaint(page, specimen, 'default');
+  await open(page, 'components-cta--cta', 'classic');
+  await expectPaint(page, canvas, 'serif');
+}
+
+let browser;
+try {
+  browser = await launch({
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+  });
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.emulateMediaFeatures([
+    { name: 'prefers-reduced-motion', value: 'reduce' },
+  ]);
+  await applyRounded(page);
+  const otherTab = await browser.newPage();
+  await open(otherTab, 'components-cta--cta', 'air', ';settings:rounded');
+  await expectPaint(otherTab, '#storybook-root ' + cta, 'default');
+  await otherTab.close();
+  await checkNavigation(page);
+  await checkEditors(page);
+  assert.deepEqual(errors, []);
+  console.log(
+    'Skin Settings passed in Canvas and Docs, across skins, colorways, reloads and both editors.',
+  );
+} finally {
+  await browser?.close();
+  await server.close();
+}

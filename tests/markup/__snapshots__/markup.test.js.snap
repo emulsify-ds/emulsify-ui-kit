@@ -57089,7 +57089,7 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
           Skin Settings
         </h1>
         <p>
-          Adjust an installed skin, preview the changes, and export them for your project.
+          Edit a draft in the component preview. Apply it to every colorway in this Storybook tab for the selected skin.
         </p>
       </header>
       <div
@@ -57156,6 +57156,63 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
             </label>
           </div>
           <p
+            aria-atomic="true"
+            data-skin-settings-applied=""
+            role="status"
+          />
+          <div
+            class="sb-colorway-builder__actions"
+            data-skin-settings-actions=""
+          >
+            <button
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              data-skin-settings-action="apply"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Apply to Storybook
+              </span>
+            </button>
+            <button
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              data-skin-settings-action="clear"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Clear preview
+              </span>
+            </button>
+            <button
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              data-skin-settings-action="reset"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Reset draft
+              </span>
+            </button>
+          </div>
+          <p
+            class="sb-colorway-builder__input-status"
+            data-skin-settings-help=""
+          >
+            Clear preview keeps your draft. Reset draft restores the skin defaults here and leaves the applied preview in place.
+          </p>
+          <p
+            class="sb-colorway-builder__input-status"
+            data-skin-settings-storage=""
+            role="status"
+          />
+          <p
             class="sb-colorway-builder__input-status"
             data-skin-settings-status=""
             role="status"
@@ -57217,11 +57274,11 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
               Skin and Component Hooks
             </summary>
             <p>
-              Set a documented hook on the preview root. For colors, use a theme role such as 
+              Use a color role such as 
               <code>
                 var(--clr-link)
               </code>
-              .
+               to follow each Container’s colorway. Apply your draft before following a component link to see the changes there.
             </p>
             <div
               class="sb-colorway-builder__fields"
@@ -57251,7 +57308,7 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                 hidden=""
                 target="_top"
               >
-                View Component With Custom Settings
+                View component in Storybook
               </a>
             </p>
             <div
@@ -57273,7 +57330,7 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
             <p
               id="skin-settings-font-help"
             >
-              Select WOFF2, WOFF, TTF, or OTF fonts on this device. The specimen uses your selected files until you clear the preview or leave the story. Add the font stacks to your draft to keep their family names for export.
+              Select WOFF2, WOFF, TTF, or OTF fonts on this device. Files stay in this specimen until you clear local fonts, reset the draft, switch skins or leave the story. Only font family names and fallbacks can be applied or exported.
             </p>
             <div
               class="sb-colorway-builder__font-helper"
@@ -57449,6 +57506,7 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                 data-skin-settings-variation=""
               >
                 <option
+                  selected=""
                   value="light"
                 >
                   Light
@@ -58213,7 +58271,7 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
           Import and Export
         </h2>
         <p>
-          Choose Custom in the Storybook Settings toolbar to try your draft across the library.
+          Imports and downloads use the draft. Apply it separately to update Storybook.
         </p>
         <p>
           Use CSS for your full draft. The skin token file includes token edits for your skin’s 

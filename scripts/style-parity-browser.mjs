@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { launch } from 'puppeteer';
 import { elementKey } from './style-parity-model.mjs';
 import {
+  applySettingsPreset,
   startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
@@ -293,6 +294,7 @@ async function captureStory(
     await page.emulateMediaFeatures([
       { name: 'prefers-reduced-motion', value: 'reduce' },
     ]);
+    await applySettingsPreset(page, baseUrl, values);
     await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout });
     await page.waitForFunction(
       () =>
@@ -329,6 +331,7 @@ export async function captureStyles(
   storybookDir,
   { mapCase = (entry) => entry, ...values } = {},
 ) {
+  storybookGlobals(values);
   const variations = values.variation ? [values.variation] : ['light', 'dark'];
   const { entries } = JSON.parse(
     await readFile(join(storybookDir, 'index.json'), 'utf8'),

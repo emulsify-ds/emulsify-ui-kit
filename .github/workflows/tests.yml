@@ -97,6 +97,9 @@ jobs:
       - name: Check Colorway Builder scopes and downloads
         if: matrix.skin == 'default'
         run: npm run test:colorway-builder
+      - name: Check Skin Settings across Canvas and Docs
+        if: matrix.skin == 'default'
+        run: npm run test:skin-settings
       - name: Check Storybook layout stability
         run: npm run test:layout -- ${{ matrix.skin == 'none' && '--skin none' || '' }} --report "$RUNNER_TEMP/layout-stability.json"
       - name: Upload layout stability measurements

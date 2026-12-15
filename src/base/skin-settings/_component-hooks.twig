@@ -1,7 +1,7 @@
 {% set skin_settings_hooks__group_attributes = { class: bem('group', [], 'sb-colorway-builder') } %}
 <details {{ add_attributes(skin_settings_hooks__group_attributes) }} data-skin-settings-hooks>
   <summary>Skin and Component Hooks</summary>
-  <p>Set a documented hook on the preview root. For colors, use a theme role such as <code>var(--clr-link)</code>.</p>
+  <p>Use a color role such as <code>var(--clr-link)</code> to follow each Container’s colorway. Apply your draft before following a component link to see the changes there.</p>
   {% set skin_settings_hooks__fields_attributes = { class: bem('fields', [], 'sb-colorway-builder') } %}
   {% set skin_settings_hooks__field_attributes = { class: bem('field', [], 'sb-colorway-builder') } %}
   <div {{ add_attributes(skin_settings_hooks__fields_attributes) }}>
@@ -12,7 +12,7 @@
       <select data-hook-component></select>
     </label>
   </div>
-  <p><a data-hook-story target="_top" hidden>View Component With Custom Settings</a></p>
+  <p><a data-hook-story target="_top" hidden>View component in Storybook</a></p>
   {% set skin_settings_hooks__fields_attributes = { class: bem('fields', [], 'sb-colorway-builder') } %}
   <div {{ add_attributes(skin_settings_hooks__fields_attributes) }} data-hook-fields></div>
   <p role="status" data-hook-status></p>

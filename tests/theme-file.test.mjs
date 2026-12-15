@@ -307,6 +307,34 @@ test('skin settings round trip skin metadata, foundation tokens, and documented 
   assert.equal(settingsCss(':root {}').skin, 'none');
 });
 
+test('skin settings rebind role hooks at every Container without permitting new overrides', () => {
+  const root = {
+    '--cta-background-color': 'var(--clr-link)',
+    '--studio-ink': 'color-mix(in srgb, var(--clr-heading) 70%, transparent)',
+    '--r-md': '1rem',
+  };
+  const css = writeSkinSettingsFile(
+    { skin: 'studio', version: '2.0.0', root },
+    settingsContext,
+  );
+  const [legacy, local] = css.split(':where([data-component-colorway])');
+  assert.match(local, /--cta-background-color: var\(--clr-link\)/u);
+  assert.match(local, /--studio-ink: color-mix/u);
+  assert.doesNotMatch(local, /--r-md/u);
+  assert.deepEqual(parseSkinSettingsFile(css, settingsContext).root, root);
+  assert.deepEqual(parseSkinSettingsFile(legacy, settingsContext).root, root);
+  for (const altered of [
+    local.replace('--clr-link', '--clr-body'),
+    local.replace('}', '--r-md: 2rem; }'),
+    '{}',
+  ]) {
+    assert.throws(
+      () => parseSkinSettingsFile(css.replace(local, altered), settingsContext),
+      /repeat exactly/u,
+    );
+  }
+});
+
 test('skin settings reject unknown names, lighting overrides, and nonportable declarations', () => {
   for (const [css, error] of [
     [':root { --r-mdd: 4px; }', /did you mean --r-md/iu],

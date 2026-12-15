@@ -5,7 +5,7 @@
 {% set skin_settings_fonts__group_attributes = { class: bem('group', [], skin_settings_fonts__base_class) } %}
 <details {{ add_attributes(skin_settings_fonts__group_attributes) }} data-skin-settings-fonts>
   <summary>Local Font Preview</summary>
-  <p id="skin-settings-font-help">Select WOFF2, WOFF, TTF, or OTF fonts on this device. The specimen uses your selected files until you clear the preview or leave the story. Add the font stacks to your draft to keep their family names for export.</p>
+  <p id="skin-settings-font-help">Select WOFF2, WOFF, TTF, or OTF fonts on this device. Files stay in this specimen until you clear local fonts, reset the draft, switch skins or leave the story. Only font family names and fallbacks can be applied or exported.</p>
   {% set skin_settings_fonts__helper_attributes = { class: bem('font-helper', [], skin_settings_fonts__base_class) } %}
   <div {{ add_attributes(skin_settings_fonts__helper_attributes) }} data-skin-settings-local-fonts>
     {% set skin_settings_fonts__fields_attributes = { class: bem('fields', [], skin_settings_fonts__base_class) } %}

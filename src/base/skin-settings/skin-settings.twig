@@ -14,7 +14,7 @@
 <section {{ add_attributes(skin_settings__attributes) }} aria-labelledby="skin-settings-heading">
   <header {{ add_attributes(skin_settings__header_attributes) }}>
     <h1 id="skin-settings-heading">Skin Settings</h1>
-    <p>Adjust an installed skin, preview the changes, and export them for your project.</p>
+    <p>Edit a draft in the component preview. Apply it to every colorway in this Storybook tab for the selected skin.</p>
   </header>
 
   <div {{ add_attributes(skin_settings__workspace_attributes) }}>
@@ -38,6 +38,25 @@
           </select>
         </label>
       </div>
+      <p data-skin-settings-applied role="status" aria-atomic="true"></p>
+      {% set skin_settings__preview_actions_attributes = { class: bem('actions', [], skin_settings__base_class), 'data-skin-settings-actions': true } %}
+      <div {{ add_attributes(skin_settings__preview_actions_attributes) }}>
+        {% for action, label in { apply: 'Apply to Storybook', clear: 'Clear preview', reset: 'Reset draft' } %}
+          {% set control = include('emulsify-ui-kit:cta', {
+            cta__element: 'button',
+            cta__modifiers: [action == 'apply' ? 'primary' : 'secondary'],
+            cta__text: label,
+            cta__attributes: { 'data-skin-settings-action': action },
+          }, {with_context: false, ignore_missing: true}) %}
+          {% if control is empty %}
+            <button type="button" data-skin-settings-action="{{ action }}">{{ label }}</button>
+          {% else %}
+            {{ control }}
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p {{ add_attributes(skin_settings__input_status_attributes) }} data-skin-settings-help>Clear preview keeps your draft. Reset draft restores the skin defaults here and leaves the applied preview in place.</p>
+      <p {{ add_attributes(skin_settings__input_status_attributes) }} data-skin-settings-storage role="status"></p>
       <p {{ add_attributes(skin_settings__input_status_attributes) }} data-skin-settings-status role="status"></p>
       <details {{ add_attributes(skin_settings__group_attributes) }} data-skin-settings-tokens>
         <summary>Skin Tokens</summary>
@@ -73,18 +92,24 @@
         </label>
         <label {{ add_attributes(skin_settings__field_attributes) }}>Container Colorway Variation
           <select data-skin-settings-variation>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
+            {% for variation in ['light', 'dark'] %}
+              {% set skin_settings__option_attributes = { value: variation, selected: variation == colorwayVariation } %}
+              <option {{ add_attributes(skin_settings__option_attributes) }}>{{ variation|capitalize }}</option>
+            {% endfor %}
           </select>
         </label>
       </div>
-      {{ include('@base/colorway-builder/_specimen.twig', { specimen_prefix: 'skin-settings' }, with_context: false) }}
+      {{ include('@base/colorway-builder/_specimen.twig', {
+        specimen_prefix: 'skin-settings',
+        specimen_colorway: colorway,
+        specimen_variation: colorwayVariation,
+      }, with_context: false) }}
     </section>
   </div>
 
   <section {{ add_attributes(skin_settings__transfer_attributes) }} aria-labelledby="skin-settings-transfer-heading" data-skin-settings-transfer>
     <h2 id="skin-settings-transfer-heading">Import and Export</h2>
-    <p>Choose Custom in the Storybook Settings toolbar to try your draft across the library.</p>
+    <p>Imports and downloads use the draft. Apply it separately to update Storybook.</p>
     <p>Use CSS for your full draft. The skin token file includes token edits for your skin’s <code>tokens/</code> directory.</p>
     <div {{ add_attributes(skin_settings__actions_attributes) }}>
       <button type="button" {{ add_attributes(skin_settings__copy_attributes) }} data-skin-settings-action="copy-css">Copy Settings CSS</button>

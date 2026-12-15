@@ -151,6 +151,25 @@ mockStoryModules(templates);
 const { selectSpecimenColorway } =
   await import('../../src/util/storybook-theming-specimen.js');
 
+test.each(['Serif', 'Rounded'])(
+  'Home uses the %s preset only for its individual Percy snapshot',
+  async (preset) => {
+    const { default: meta } =
+      await import('../../src/storybook/examples/home.stories.js');
+    const { additionalSnapshots } = meta.parameters.percy;
+    const suffix = ` (${preset})`;
+    const css = readFileSync(
+      resolve(root, 'src/storybook/settings', preset.toLowerCase() + '.css'),
+      'utf8',
+    );
+    expect(additionalSnapshots.find((item) => item.suffix === suffix)).toEqual({
+      suffix,
+      percyCSS: css,
+    });
+    expect(meta.parameters.percy.percyCSS).toBeUndefined();
+  },
+);
+
 test('Home selects a colorway and keeps only its Hero and Footer dark', async () => {
   const { default: meta, home } =
     await import('../../src/storybook/examples/home.stories.js');

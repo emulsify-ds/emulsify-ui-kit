@@ -27,8 +27,9 @@ const lensFragments = new Map([
 const roleCall = /^var\(\s*(--clr-[a-z0-9-]+)\s*\)$/u;
 const mixSpace =
   /^(?:srgb(?:-linear)?|display-p3(?:-linear)?|a98-rgb|prophoto-rgb|rec2020|lab|oklab|xyz(?:-d(?:50|65))?|(?:hsl|hwb|lch|oklch)(?:\s+(?:shorter|longer|increasing|decreasing)\s+hue)?)$/iu;
-const draftKey = 'emulsify-skin-settings-draft';
-const drafts = new WeakMap();
+const localScope = ':where([data-component-colorway])';
+const legacyDraft = 'emulsify-skin-settings-draft';
+const memoryKey = Symbol.for('emulsify.skin-settings');
 
 export const skinSettingsChange = 'emulsify:skin-settings-change';
 
@@ -135,6 +136,20 @@ function usesRoles(value, roles) {
 }
 
 /**
+ * Role references resolve where the hook is declared. Rebind only those hooks
+ * when a Container switches to a different set of roles.
+ * @param {object} root - Portable overrides.
+ * @returns {object} Overrides that depend on the local colorway.
+ */
+function localHooks(root) {
+  const local = {};
+  for (const [name, value] of Object.entries(root)) {
+    if (/var\(\s*--clr-/u.test(value)) local[name] = value;
+  }
+  return local;
+}
+
+/**
  * Reads a portable skin settings file and validates its declarations.
  * @param {string} css - Skin settings CSS with its metadata comment.
  * @param {object} context - Generated indexes for allowed declarations.
@@ -178,6 +193,9 @@ export function parseSkinSettingsFile(css, { tokens, components }) {
   if (rules.length === 0)
     throw new Error('The skin settings file requires a :root rule.');
   const root = {};
+  // Earlier files contain only :root. The optional final rule is a repeat
+  // of the role-dependent declarations, never an independent override.
+  const local = rules.at(-1)[0] === localScope && rules.pop()[1];
   for (const [selector, declarations] of rules) {
     if (selector !== ':root')
       throw new Error(
@@ -204,6 +222,17 @@ export function parseSkinSettingsFile(css, { tokens, components }) {
       }
       root[name] = value;
     }
+  }
+  if (local) {
+    const expected = localHooks(root);
+    if (
+      !Object.keys(local).length ||
+      writeCustomPropertyRule(localScope, local) !==
+        writeCustomPropertyRule(localScope, expected)
+    )
+      throw new Error(
+        'Container hooks must repeat exactly the role-based declarations from :root.',
+      );
   }
   return {
     skin: metadata.skin,
@@ -232,40 +261,153 @@ export function writeSkinSettingsFile(
     version: kitVersion,
     settings,
   }).replaceAll('*/', '*\\u002f');
-  const css = `/* emulsify-skin-settings: ${json} */\n\n${writeCustomPropertyRule(':root', root)}\n`;
+  const rules = [writeCustomPropertyRule(':root', root)];
+  const local = localHooks(root);
+  if (Object.keys(local).length)
+    rules.push(writeCustomPropertyRule(localScope, local));
+  const css = `/* emulsify-skin-settings: ${json} */\n\n${rules.join('\n\n')}\n`;
   parseSkinSettingsFile(css, context);
   return css;
 }
 
 /**
- * Reads a validated Storybook draft even when local storage is unavailable.
- * @param {Window} view - The Storybook preview window.
- * @param {object} context - Token and component indexes for validation.
- * @returns {object|undefined} Parsed metadata and stylesheet, if available.
+ * Scope both stores by Storybook directory and skin. Drafts outlive a tab,
+ * whereas only a deliberate Apply writes a tab's snapshot.
+ * @param {Window} view - Storybook preview.
+ * @param {string} skin - Installed skin.
+ * @param {boolean} applied - Whether to address the applied snapshot.
+ * @returns {string} Storage key.
  */
-export function readSkinSettingsDraft(view, context) {
+function settingsKey(view, skin, applied) {
+  const directory = view.location.pathname.replace(/[^/]*$/u, '');
+  return `emulsify:skin-settings:${directory}:${skin}:${applied ? 'preview' : 'draft'}`;
+}
+
+/**
+ * If storage is blocked, a same-origin manager can still retain overrides
+ * while it replaces the Canvas or Docs iframe. A standalone preview owns its own.
+ * @param {Window} view - Storybook preview.
+ * @returns {Map} In-memory writes, including explicit clears.
+ */
+function fallback(view) {
   try {
-    const css = drafts.get(view) ?? view.localStorage.getItem(draftKey);
-    if (css) return { ...parseSkinSettingsFile(css, context), css };
+    const owner = view.parent ?? view;
+    return (owner[memoryKey] ??= new Map());
   } catch {
-    // A blocked store or a draft saved against older tokens must not stop previews.
+    return (view[memoryKey] ??= new Map());
+  }
+}
+
+/**
+ * Read only validated files for this skin. Never activate a legacy draft.
+ * @param {Window} view - Storybook preview.
+ * @param {object} context - Installed token and component indexes.
+ * @param {string} skin - Requested skin.
+ * @param {boolean} applied - Read from the tab instead of the local draft.
+ * @returns {object|undefined} Validated settings and original CSS.
+ */
+function readSettings(view, context, skin, applied) {
+  if (skin === 'none' || !Object.hasOwn(context.tokens.skins, skin))
+    return undefined;
+  const key = settingsKey(view, skin, applied);
+  const memory = fallback(view);
+  try {
+    let css;
+    if (memory.has(key)) css = memory.get(key);
+    else if (applied) css = view.sessionStorage.getItem(key);
+    else
+      css =
+        view.localStorage.getItem(key) ??
+        view.localStorage.getItem(legacyDraft);
+    if (css) {
+      const file = parseSkinSettingsFile(css, context);
+      if (file.skin === skin) return { ...file, css };
+    }
+  } catch {
+    // Storage may be unavailable or the installed tokens may have changed.
   }
   return undefined;
 }
 
 /**
- * Saves a validated draft and updates any active Custom settings style.
- * @param {Window} view - The Storybook preview window.
- * @param {string} css - An exported settings stylesheet.
- * @param {object} context - Token and component indexes for validation.
+ * Failed writes take precedence over stale stored files until the tab reloads.
+ * @param {Window} view - Storybook preview.
+ * @param {string} skin - Installed skin.
+ * @param {string|null} css - Validated file, or null to clear a snapshot.
+ * @param {boolean} applied - Write to the tab instead of the local draft.
+ * @returns {boolean} Whether the browser persisted this change.
+ */
+function storeSettings(view, skin, css, applied) {
+  const key = settingsKey(view, skin, applied);
+  const memory = fallback(view);
+  let persisted = true;
+  try {
+    const storage = applied ? view.sessionStorage : view.localStorage;
+    if (css === null) storage.removeItem(key);
+    else storage.setItem(key, css);
+    memory.delete(key);
+  } catch {
+    memory.set(key, css);
+    persisted = false;
+  }
+  if (applied) view.dispatchEvent(new view.Event(skinSettingsChange));
+  return persisted;
+}
+
+/**
+ * Read the last valid draft for this skin.
+ * @param {Window} view - Storybook preview.
+ * @param {object} context - Installed token and component indexes.
+ * @param {string} skin - Skin slug.
+ * @returns {object|undefined} Validated settings for this skin.
+ */
+export function readSkinSettingsDraft(view, context, skin) {
+  return readSettings(view, context, skin, false);
+}
+
+/**
+ * Save edits without notifying or changing any applied preview.
+ * @param {Window} view - Storybook preview.
+ * @param {string} css - Portable settings file.
+ * @param {object} context - Installed token and component indexes.
+ * @returns {boolean} Whether the change survives reload.
  */
 export function writeSkinSettingsDraft(view, css, context) {
-  parseSkinSettingsFile(css, context);
-  drafts.set(view, css);
-  try {
-    view.localStorage.setItem(draftKey, css);
-  } catch {
-    // The current preview still works with in-memory settings.
-  }
-  view.dispatchEvent(new view.Event(skinSettingsChange));
+  const { skin } = parseSkinSettingsFile(css, context);
+  return storeSettings(view, skin, css, false);
+}
+
+/**
+ * Read the last explicit Apply for this skin in this tab.
+ * @param {Window} view - Storybook preview.
+ * @param {object} context - Installed token and component indexes.
+ * @param {string} skin - Skin slug.
+ * @returns {object|undefined} Validated settings for this skin.
+ */
+export function readAppliedSettings(view, context, skin) {
+  return readSettings(view, context, skin, true);
+}
+
+/**
+ * Freeze the validated CSS independently of subsequent edits.
+ * @param {Window} view - Storybook preview.
+ * @param {string} css - Portable settings file.
+ * @param {object} context - Installed token and component indexes.
+ * @returns {boolean} Whether the change survives reload.
+ */
+export function applySkinSettings(view, css, context) {
+  const { skin } = parseSkinSettingsFile(css, context);
+  if (skin === 'none' || !Object.hasOwn(context.tokens.skins, skin))
+    throw new Error('Choose an installed skin before applying settings.');
+  return storeSettings(view, skin, css, true);
+}
+
+/**
+ * Remove just this skin's snapshot, retaining the saved draft.
+ * @param {Window} view - Storybook preview.
+ * @param {string} skin - Skin slug.
+ * @returns {boolean} Whether the change survives reload.
+ */
+export function clearSkinSettings(view, skin) {
+  return storeSettings(view, skin, null, true);
 }

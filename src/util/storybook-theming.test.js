@@ -4,6 +4,8 @@
 
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import {
+  applySkinSettings,
+  clearSkinSettings,
   writeSkinSettingsFile,
   writeSkinSettingsDraft,
 } from './skin-settings-file.js';
@@ -209,50 +211,54 @@ test('hides, observes, and restores theme and skin layers in their original orde
   }
 });
 
-test('applies settings after the colorway, updates Custom, and removes None', () => {
-  const serif = ':root { --ff-heading: Georgia, serif; }';
-  const rounded = ':root { --r-md: 1rem; }';
+test('only explicit page snapshots style stories, never stale globals or the editor', () => {
   const {
     globalTypes,
     initialGlobals,
     decorators: [decorate],
   } = createStorybookTheming({
-    settings: { Serif: serif, Rounded: rounded },
     skins: {
       activeSkin: 'classic',
       skins: [{ name: 'classic', label: 'Classic' }],
     },
   });
-  const select = (colorway, settings) =>
+  const select = (colorway, settings, id = 'components-cta--cta') =>
     decorate(() => 'preview', {
+      id,
       globals: { colorway, settings, skin: 'classic' },
     });
   const stylesheet = () =>
     document.head.querySelector('style[data-emulsify-settings]');
-
-  expect(initialGlobals.settings).toBe('none');
-  expect(globalTypes.settings.toolbar.items).toEqual([
-    { value: 'none', title: 'None' },
-    { value: 'serif', title: 'Serif' },
-    { value: 'rounded', title: 'Rounded' },
-    { value: 'custom', title: 'Custom' },
-  ]);
-  select('sea-salt', 'serif');
-  expect(stylesheet().textContent).toBe(serif);
-  select('blue-plate', 'rounded');
-  expect(stylesheet().textContent).toBe(rounded);
-  expect(document.head.lastElementChild).toBe(stylesheet());
-
-  select('cast-iron', 'custom');
-  const draft = writeSkinSettingsFile(
-    { skin: 'classic', version: '2.0.0', root: { '--r-md': '2rem' } },
-    { tokens },
-  );
-  writeSkinSettingsDraft(window, draft, { tokens });
-  expect(stylesheet().textContent).toBe(draft);
-  expect(stylesheet().dataset.emulsifySettings).toBe('custom');
-
-  select('cast-iron', 'none');
-  expect(stylesheet()).toBeNull();
-  expect(document.head.dataset.emulsifySettings).toBe('none');
+  const css = (skin, radius) =>
+    writeSkinSettingsFile(
+      { skin, version: '2.0.0', root: { '--r-md': radius } },
+      { tokens },
+    );
+  expect(globalTypes).not.toHaveProperty('settings');
+  expect(initialGlobals).not.toHaveProperty('settings');
+  const applied = css('classic', '1rem');
+  const edited = css('classic', '2rem');
+  try {
+    select('sea-salt', 'serif');
+    expect(stylesheet()).toBeNull();
+    writeSkinSettingsDraft(window, applied, { tokens });
+    select('blue-plate', 'custom');
+    expect(stylesheet()).toBeNull();
+    applySkinSettings(window, applied, { tokens });
+    expect(stylesheet().textContent).toBe(applied);
+    expect(document.head.lastElementChild).toBe(stylesheet());
+    writeSkinSettingsDraft(window, edited, { tokens });
+    select('cast-iron', 'rounded');
+    expect(stylesheet().textContent).toBe(applied);
+    select('sea-salt', 'none', 'guides-skin-settings--skin-settings');
+    expect(stylesheet()).toBeNull();
+    select('pilot-light');
+    expect(stylesheet().textContent).toBe(applied);
+    clearSkinSettings(window, 'classic');
+    expect(stylesheet()).toBeNull();
+    expect(document.head.hasAttribute('data-emulsify-settings')).toBe(false);
+  } finally {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  }
 });

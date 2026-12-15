@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import {
+  applySettingsPreset,
   startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
@@ -210,6 +211,7 @@ async function measure(browser, baseUrl, { id, viewport }) {
     await page.setViewport(viewport);
     await page.evaluateOnNewDocument(startLayoutObserver);
     await page.setRequestInterception(true);
+    await applySettingsPreset(page, baseUrl, values);
     const url = new URL('/iframe.html', baseUrl);
     url.search = new URLSearchParams({
       id,

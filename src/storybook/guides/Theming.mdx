@@ -41,6 +41,14 @@ Choose **Apply to Storybook** to try your edits on installed colorways in this t
 
 Run `npm run tokens:check -- --theme <file>` before loading a palette and its role remaps in a project. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
 
+## Skin Settings
+
+Open <a target="_top" href="./?path=/story/guides-skin-settings--skin-settings">Guides → Skin Settings</a> and choose a skin. Try **Serif** or **Rounded** or edit the tokens, density and hooks. Your edits appear in the specimen first.
+
+Choose **Apply to Storybook** to use that snapshot on every colorway in Canvas and Docs. Switch skins and return to see your snapshot again in this tab. **Structure only** stays free of settings. The page tells you when you have unapplied edits.
+
+**Clear preview** keeps your draft. **Reset draft** restores the skin defaults in the editor and leaves the applied snapshot in place. Neither changes your Colorway Builder preview.
+
 ## Air and Classic
 
 Air is the default skin. Mona Sans sets its body and headings. Violet highlights and gold signals sit alongside the active brand colours, and glass separates controls and panels from the content behind them. Choose **Classic** in the **Skin** toolbar for the original Inter design, or choose **Structure only** for shared layout and behaviour. After a default install, run `emulsify skin add classic` and `emulsify skin use classic`, or use `emulsify skin use none` to disable the skin. Without the CLI, run `npm run skin:use classic` with Classic installed, or `npm run skin:use none`. Restart the development build and Storybook.

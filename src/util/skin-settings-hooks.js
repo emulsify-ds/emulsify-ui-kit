@@ -32,10 +32,9 @@ function componentStory(component, stories) {
  * Initializes and returns a refresh callback for the hook panel.
  * @param {HTMLElement} panel - Hook controls in Storybook.
  * @param {object} builder - The draft settings controller.
- * @param {Function} previewComponent - Refreshes an active preview on navigation.
  * @returns {Function} Refresh the visible input values from the draft.
  */
-export function initSkinSettingsHooks(panel, builder, previewComponent) {
+export function initSkinSettingsHooks(panel, builder) {
   if (panels.has(panel)) return panels.get(panel);
   const document = panel.ownerDocument;
   const component = panel.querySelector('[data-hook-component]');
@@ -67,7 +66,10 @@ export function initSkinSettingsHooks(panel, builder, previewComponent) {
     link.hidden = !id;
     if (id) {
       const { skin } = builder.getSettings();
-      link.href = `./?path=/story/${id}&globals=skin:${skin};settings:custom`;
+      link.href = `./?path=/story/${id}&globals=skin:${skin}`;
+      link.textContent = `View ${entry.title} in Storybook`;
+    } else {
+      link.removeAttribute('href');
     }
   }
 
@@ -203,7 +205,6 @@ export function initSkinSettingsHooks(panel, builder, previewComponent) {
   component.addEventListener('change', renderFields);
   fields.addEventListener('change', save);
 
-  link.addEventListener('click', previewComponent);
   /** Load current story URLs from the Storybook index. */
   async function loadStories() {
     try {

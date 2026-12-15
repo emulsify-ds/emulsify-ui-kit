@@ -9,8 +9,6 @@ import * as skins from 'virtual:emulsify-skins';
 import componentIndex from '../../../src/components/components.json';
 import { componentStatusNotice } from '../../../src/util/component-docs.js';
 import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
-import Rounded from '../../../src/storybook/settings/rounded.css?raw';
-import Serif from '../../../src/storybook/settings/serif.css?raw';
 import { docsPalette } from './theme-colors.js';
 
 // The package export omits the leading `./` required by Vite.
@@ -62,7 +60,6 @@ function ComponentDocsPage() {
 }
 
 const theming = createStorybookTheming({
-  settings: { Serif, Rounded },
   lens: lensFiles[airLensPath],
   skins,
 });

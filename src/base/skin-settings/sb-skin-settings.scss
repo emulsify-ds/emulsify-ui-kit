@@ -1,6 +1,35 @@
 @use '../spacing/space' as *;
 
 .sb-skin-settings {
+  [data-skin-settings-storage]:empty {
+    display: none;
+  }
+
+  [data-skin-settings-applied] {
+    min-block-size: 1.5em;
+    margin-block: space(8);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  [data-skin-settings-actions] {
+    --cta-padding: #{space(12)};
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block-end: space(12);
+  }
+
+  [data-skin-settings-actions] button {
+    min-inline-size: 0;
+    min-block-size: target-size(24);
+    white-space: normal;
+  }
+
+  [data-skin-settings-action='apply'] {
+    grid-column: 1 / -1;
+  }
+
   [data-skin-settings-token-fields] fieldset {
     min-inline-size: 0;
     margin-block: space(8);

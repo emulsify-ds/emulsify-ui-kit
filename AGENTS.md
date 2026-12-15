@@ -42,6 +42,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, failed local requests, cross-origin requests, and overflow at 320 CSS pixels. |
 | `npm run test:rendered-contrast` | Sample real text and form contrast across skins, colorways and palettes in the built Storybook. [Rendered contrast](docs/styling.md#check-rendered-contrast) |
 | `npm run test:palette-reach` | Verify both test palettes in each colorway and variation. |
+| `npm run test:skin-settings` | Check page-applied snapshots, drafts, skin isolation and component links in Canvas and Docs. [Skin Settings](docs/styling.md#skin-settings) |
 | `npm run test:colorway-builder` | Verify installed choices, isolated role edits, preview, imports and downloads in the static build. [Colorway Builder](docs/styling.md#colorway-builder) |
 | `npm run test:storybook-colorways` | Check Canvas and Docs first paint, URLs and switches. |
 | `npm run skin:list` | List installed skins and how the active skin was selected. |
