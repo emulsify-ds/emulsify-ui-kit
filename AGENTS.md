@@ -44,7 +44,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run test:palette-reach` | Verify both test palettes in each colorway and variation. |
 | `npm run test:skin-settings` | Check page-applied snapshots, drafts, skin isolation and component links in Canvas and Docs. [Skin Settings](docs/styling.md#skin-settings) |
 | `npm run test:colorway-builder` | Verify installed choices, isolated role edits, preview, imports and downloads in the static build. [Colorway Builder](docs/styling.md#colorway-builder) |
-| `npm run test:storybook-colorways` | Check Canvas and Docs first paint, URLs and switches. |
+| `npm run test:storybook-colorways` | Check Canvas and Docs first paint, URLs, skin switches and Air refraction. |
 | `npm run skin:list` | List installed skins and how the active skin was selected. |
 | `npm run skin:check` | Check package metadata, inheritance, modules, and assets. |
 | `npm run skin:use none` | Set the configured skin to Structure only. [Skin commands](docs/styling.md#skins) |
@@ -65,7 +65,7 @@ The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | DTCG foundation sources, the neutral skin contract in `skin.tokens.json`, overlay loading, and the token build and checks. |
 | `src/colorways/` | The DTCG palette, named color role mappings, and their order and default. |
-| `src/skins/` | The Classic and Air skin packages, with component modules and skin-specific values under `<skin>/tokens/`. Air's glass recipes live in `air/lib/` and its optional filters in `air/lens/`. |
+| `src/skins/` | The Classic and Air skin packages, with component modules and skin-specific values under `<skin>/tokens/`. Air's glass recipes live in `air/lib/` and its automatic filters in `assets/air/refraction.svg`. |
 | `src/util/` | Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself. A component's script bundles what it imports from here. |
 | `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
 | `assets/` | Fonts (Inter for Classic, Mona Sans for Air, and Source Serif 4), icons, images, audio, and video. |

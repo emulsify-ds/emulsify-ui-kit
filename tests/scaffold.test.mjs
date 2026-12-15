@@ -39,6 +39,7 @@ test('new components meet the contract after replacing scaffold placeholders', a
   const cwd = mkdtempSync(join(tmpdir(), 'emulsify-scaffold-contract-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   for (const path of [
+    'assets/air',
     'assets/fonts',
     'assets/textures',
     'src',

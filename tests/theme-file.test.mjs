@@ -355,40 +355,53 @@ test('skin settings reject unknown names, lighting overrides, and nonportable de
     assert.throws(() => settingsCss(css), error);
 });
 
-test('skin settings allow the two Air lens fragments and reject other URLs', () => {
-  const context = {
-    ...settingsContext,
-    tokens: {
-      ...settingsContext.tokens,
-      skins: {
-        air: { hooks: ['--glass-lens', '--glass-lens-large'] },
-      },
-    },
-  };
-  const read = (declarations) =>
-    parseSkinSettingsFile(
-      `${settingsHeader}:root { ${declarations} }`,
-      context,
+test('the settings checker retires both lens hooks and rejects every asset URL', () => {
+  for (const size of ['', '-large']) {
+    const hook = `--glass-lens${size}`;
+    assert.throws(
+      () => settingsCss(`:root { ${hook}: url(#emulsify-lens${size}); }`),
+      /Remove --glass-lens.*automatically/u,
     );
-  assert.deepEqual(
-    read(
-      '--glass-lens: url(#emulsify-lens); --glass-lens-large: url(#emulsify-lens-large);',
-    ).root,
-    {
-      '--glass-lens': 'url(#emulsify-lens)',
-      '--glass-lens-large': 'url(#emulsify-lens-large)',
-    },
-  );
+    assert.throws(
+      () => settingsCss(`:root { ${hook}: none; }`),
+      /Remove --glass-lens/u,
+    );
+  }
   for (const value of [
+    'url(#emulsify-lens)',
     'url(#emulsify-lens-large)',
     'url(./lens.svg#emulsify-lens)',
-    'url(https://example.com/lens.svg#emulsify-lens)',
+    'URL(https://example.com/lens.svg#emulsify-lens)',
+    'src("#emulsify-lens")',
+    'image-set("example.png" 1x)',
   ]) {
     assert.throws(
-      () => read(`--glass-lens: ${value};`),
+      () => settingsCss(`:root { --studio-blur: ${value}; }`),
       /without asset URLs/iu,
     );
   }
+});
+
+test('legacy settings migration rejects changed fragments and invalid neighboring declarations', () => {
+  const read = (source) =>
+    parseSkinSettingsFile(settingsHeader + source, settingsContext, {
+      migrate: true,
+    });
+  const old = '--glass-lens: url(#emulsify-lens);';
+  for (const value of [
+    'url(#emulsify-lens-large)',
+    'url(https://example.com/lens.svg#emulsify-lens)',
+    'url(#emulsify-lens) url(./other.svg)',
+  ])
+    assert.throws(() => read(`:root { --glass-lens: ${value}; }`), /Remove/u);
+  assert.throws(
+    () => read(`:root { ${old} } :root { ${old} }`),
+    /Duplicate declaration/u,
+  );
+  assert.throws(
+    () => read(`:root { ${old} --studio-blur: url(#emulsify-lens); }`),
+    /without asset URLs/u,
+  );
 });
 
 test('skin settings colour hooks accept roles and reject literal or unknown colours', () => {

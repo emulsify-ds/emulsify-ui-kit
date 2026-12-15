@@ -80,6 +80,32 @@ async function expectPreview(page, item, mode, skin, firstPaint = false) {
   return frame;
 }
 
+/** An Air panel and its control share an external SVG, even across skin switches. */
+async function expectGlass(frame, skin) {
+  const panel = '.banner__content';
+  const control = panel + ' .cta[data-cta-variant="primary"]';
+  await frame.waitForSelector(control, { visible: true });
+  const [large, small] = await frame.evaluate(
+    (selectors) =>
+      selectors.map(
+        (selector) =>
+          getComputedStyle(document.querySelector(selector)).backdropFilter,
+      ),
+    [panel, control],
+  );
+  assert.equal(await frame.$('#emulsify-lens, #emulsify-lens-large'), null);
+  if (skin !== 'air') {
+    assert.doesNotMatch(large + small, /refraction\.svg/u);
+    return;
+  }
+  const url = new URL('./dist/assets/air/refraction.svg', frame.url());
+  assert.ok(
+    large.startsWith(`url("${url}#emulsify-lens-large") blur(14px)`),
+    large,
+  );
+  assert.ok(small.startsWith(`url("${url}#emulsify-lens") blur(10px)`), small);
+}
+
 const server = await startPaletteServer('.out');
 let browser;
 try {
@@ -89,6 +115,13 @@ try {
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  const filters = new Set();
+  page.on('response', (response) => {
+    const url = new URL(response.url());
+    if (!url.pathname.endsWith('/refraction.svg')) return;
+    if (!response.ok()) errors.push(response.url());
+    filters.add(url.pathname);
+  });
   await page.setViewport({ width: 1440, height: 900 });
   await page.evaluateOnNewDocument(watchPreview);
   const open = (path, globals) =>
@@ -129,9 +162,19 @@ try {
   await expectPreview(page, first, 'light', 'classic');
   await open(
     'story/components-banner--banner',
-    'colorway:retired;colorwayVariation:removed;skin:retired;brand:retired',
+    'colorway:retired;colorwayVariation:removed;skin:retired;brand:retired;lens:off',
   );
-  await expectPreview(page, selected, 'light', 'air', true);
+  const banner = await expectPreview(page, selected, 'light', 'air', true);
+  await expectGlass(banner, 'air');
+  assert.equal(await page.$('button[aria-label*="edge refraction"]'), null);
+  for (const skin of ['classic', 'none', 'air']) {
+    await select(page, 'Preview an installed skin', skin);
+    await expectGlass(await expectPreview(page, selected, 'light', skin), skin);
+  }
+  await open('docs/components-banner--docs', 'skin:air');
+  const bannerDocs = await expectPreview(page, selected, 'light', 'air');
+  await expectGlass(bannerDocs, 'air');
+  assert.deepEqual([...filters], ['/dist/assets/air/refraction.svg']);
   assert.deepEqual(errors, []);
   console.log(
     'Canvas, Docs, first frames, reload, stale URLs, story and skin switches passed.',

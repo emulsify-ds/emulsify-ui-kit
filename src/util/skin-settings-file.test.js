@@ -81,6 +81,45 @@ test('older drafts only restore for the skin they were saved for', () => {
   expect(draft(frame())).toBe(air);
 });
 
+test('old Air drafts and snapshots keep valid edits without replaying lens URLs', () => {
+  const overrides = {
+    '--r-md': '1rem',
+    '--glass-lens': 'url(#emulsify-lens)',
+    '--glass-lens-large': 'url(#emulsify-lens-large)',
+  };
+  const metadata = {
+    skin: 'air',
+    version: '2.0.0',
+    settings: { density: 1, overrides },
+  };
+  const legacy = `/* emulsify-skin-settings: ${JSON.stringify(metadata)} */
+    :root {
+      --r-md: 1rem;
+      --glass-lens: url(#emulsify-lens);
+      --glass-lens-large: url(#emulsify-lens-large);
+    }`;
+  const view = frame();
+  applySkinSettings(view, air, context);
+  expect(() => applySkinSettings(view, legacy, context)).toThrow(
+    /automatically/u,
+  );
+  expect(applied(view)).toBe(air);
+  // A project may have removed the CSS declarations but kept the header.
+  localStorage.setItem(
+    'emulsify-skin-settings-draft',
+    legacy.replace(/\s+--glass-lens[^;]+;/gu, ''),
+  );
+  sessionStorage.setItem(sessionStorage.key(0), legacy);
+  for (const read of [readSkinSettingsDraft, readAppliedSettings]) {
+    const file = read(view, context, 'air');
+    expect(file.notice).toMatch(/automatically/u);
+    expect(file.root).toEqual({ '--r-md': '1rem' });
+    expect(file.settings).toEqual({ density: 1, overrides: file.root });
+    expect(file.css).toBe(writeSkinSettingsFile(file, context));
+    expect(file.css).not.toMatch(/lens|url\(/u);
+  }
+});
+
 test('changed installations and damaged storage cannot cross skin boundaries', () => {
   const view = frame();
   applySkinSettings(view, air, context);

@@ -183,7 +183,9 @@ Air uses contextual glass on Teaser and related card surfaces. Existing componen
 
 In Air, navigation dropdowns, Offcanvas panels, and the sticky Jump Menu bar use glass. Header’s bar uses contextual glass. If your project sets sticky positioning on Header, include `sticky` in `header__modifiers` to enable blur over the page. Footer keeps its themed surface and uses the dark variation's text roles on its identifier strip. [Glass in Air](styling.md#glass-in-air)
 
-Air’s optional lens uses the inline SVG filters and is off by default. Use the glass hooks to adjust blur, tint, saturation, or shadow. Check the actual rendered text in your themes and brands before publishing a custom skin. [Lens setup](styling.md#enable-the-lens) · [Rendered contrast](styling.md#check-rendered-contrast)
+Air now applies [edge refraction](styling.md#automatic-edge-refraction) automatically. Update the Air assets and rebuild the CSS. Remove any old inline filter SVG, Drupal template include or WordPress `wp_body_open` snippet. Remove the `lens` option from `createStorybookTheming` and the global from saved links. The toolbar no longer has a Lens switch.
+
+Remove `--glass-lens` and `--glass-lens-large` from project CSS. Skin Settings drops the former built-in fragment references when reading an old draft or import and reports the conversion. Re-export the settings before running `tokens:check -- --settings`. The checker rejects retired hooks and asset URLs. Blur, tint, saturation and shadow remain adjustable.
 
 ## Tokens
 

@@ -1218,7 +1218,7 @@ test('the CLI offers every kit skin, its assets and every named colorway', () =>
     for (const { path } of [...variant.directories, ...variant.files]) {
       assert.doesNotMatch(
         posix.normalize(path),
-        /^(?:src\/(?:skins|themes|colorways)|assets\/(?:fonts|textures))(?:\/|$)/u,
+        /^(?:src\/(?:skins|themes|colorways)|assets\/(?:air|fonts|textures))(?:\/|$)/u,
         'Optional designs must not be installed as general assets',
       );
     }

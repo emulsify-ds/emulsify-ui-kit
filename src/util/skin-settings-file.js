@@ -20,7 +20,8 @@ const paintName =
 const geometricName = /-(?:image|position|size|repeat)(?:-|$)/u;
 const paintFallback = /^(?:var|color-mix)\(.*\bvar\(\s*--clr-|^var\(\s*--clr-/u;
 const assetValue = /\b(?:url|src|image|(?:-webkit-)?image-set)\s*\(/iu;
-const lensFragments = new Map([
+// Recognize old exports only to discard these pairs during migration.
+const retiredHooks = new Map([
   ['--glass-lens', 'url(#emulsify-lens)'],
   ['--glass-lens-large', 'url(#emulsify-lens-large)'],
 ]);
@@ -150,14 +151,44 @@ function localHooks(root) {
 }
 
 /**
+ * Drop only the former fragment pairs from imported CSS and its saved controls.
+ * @param {object} root - Parsed root declarations.
+ * @param {object} overrides - Optional controls from the metadata comment.
+ * @param {boolean} migrate - Whether this read can convert old settings.
+ * @returns {string|undefined} Notice to show when any setting was removed.
+ */
+function retireGlassHooks(root, overrides, migrate) {
+  let notice;
+  for (const [name, fragment] of retiredHooks) {
+    for (const values of [root, overrides]) {
+      if (!isRecord(values) || !Object.hasOwn(values, name)) continue;
+      if (!migrate || values[name] !== fragment)
+        throw new Error(
+          `Remove ${name}. Air applies edge refraction automatically.`,
+        );
+      delete values[name];
+      notice =
+        'Removed obsolete glass hooks. Air applies edge refraction automatically.';
+    }
+  }
+  return notice;
+}
+
+/**
  * Reads a portable skin settings file and validates its declarations.
  * @param {string} css - Skin settings CSS with its metadata comment.
  * @param {object} context - Generated indexes for allowed declarations.
  * @param {object} context.tokens - Token reference and installed skins.
  * @param {object} [context.components] - Component and layout index.
- * @returns {object} Skin, kit version, tool state, and root declarations.
+ * @param {object} [options] - Import options.
+ * @param {boolean} [options.migrate] - Drop retired hooks when restoring older edits.
+ * @returns {object} Skin, kit version, tool state, root declarations and any conversion notice.
  */
-export function parseSkinSettingsFile(css, { tokens, components }) {
+export function parseSkinSettingsFile(
+  css,
+  { tokens, components },
+  { migrate = false } = {},
+) {
   const source = css.trimStart();
   const match = source.match(header);
   if (!match) throw new Error('Expected an emulsify-skin-settings header.');
@@ -202,25 +233,28 @@ export function parseSkinSettingsFile(css, { tokens, components }) {
         `Unsupported skin settings selector: ${selector}. Use :root.`,
       );
     for (const [name, value] of Object.entries(declarations)) {
-      if (!names.has(name)) {
-        throw new Error(
-          `Unknown skin token or hook ${name}.${suggestName(name, names.keys())}`,
-        );
-      }
       if (Object.hasOwn(root, name))
         throw new Error(`Duplicate declaration for ${name}.`);
-      if (assetValue.test(value) && lensFragments.get(name) !== value)
-        throw new Error(`${name} requires a CSS value without asset URLs.`);
-      const type = names.get(name);
-      if (type === 'color' && !usesRoles(value, roles)) {
-        throw new Error(
-          `${name} requires a colour role, or a color-mix() with roles, transparent, or currentColor.`,
-        );
-      }
-      if (type && type !== 'color' && !tokenTypeMatches(type, value)) {
-        throw new Error(`${name} requires a valid ${type} value.`);
-      }
       root[name] = value;
+    }
+  }
+  const notice = retireGlassHooks(root, metadata.settings.overrides, migrate);
+  for (const [name, value] of Object.entries(root)) {
+    if (!names.has(name)) {
+      throw new Error(
+        `Unknown skin token or hook ${name}.${suggestName(name, names.keys())}`,
+      );
+    }
+    if (assetValue.test(value))
+      throw new Error(`${name} requires a CSS value without asset URLs.`);
+    const type = names.get(name);
+    if (type === 'color' && !usesRoles(value, roles)) {
+      throw new Error(
+        `${name} requires a colour role, or a color-mix() with roles, transparent, or currentColor.`,
+      );
+    }
+    if (type && type !== 'color' && !tokenTypeMatches(type, value)) {
+      throw new Error(`${name} requires a valid ${type} value.`);
     }
   }
   if (local) {
@@ -239,6 +273,7 @@ export function parseSkinSettingsFile(css, { tokens, components }) {
     version: metadata.version,
     settings: metadata.settings,
     root,
+    ...(notice && { notice }),
   };
 }
 
@@ -304,7 +339,7 @@ function fallback(view) {
  * @param {object} context - Installed token and component indexes.
  * @param {string} skin - Requested skin.
  * @param {boolean} applied - Read from the tab instead of the local draft.
- * @returns {object|undefined} Validated settings and original CSS.
+ * @returns {object|undefined} Validated settings and CSS safe to apply.
  */
 function readSettings(view, context, skin, applied) {
   if (skin === 'none' || !Object.hasOwn(context.tokens.skins, skin))
@@ -320,8 +355,12 @@ function readSettings(view, context, skin, applied) {
         view.localStorage.getItem(key) ??
         view.localStorage.getItem(legacyDraft);
     if (css) {
-      const file = parseSkinSettingsFile(css, context);
-      if (file.skin === skin) return { ...file, css };
+      const file = parseSkinSettingsFile(css, context, { migrate: true });
+      if (file.skin === skin) {
+        // Storybook applies this text directly. Never replay a retired URL.
+        if (file.notice) css = writeSkinSettingsFile(file, context);
+        return { ...file, css };
+      }
     }
   } catch {
     // Storage may be unavailable or the installed tokens may have changed.

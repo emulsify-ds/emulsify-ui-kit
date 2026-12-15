@@ -3,6 +3,7 @@
   "label": "Air",
   "description": "Mona Sans, a violet support palette and glass surfaces.",
   "assets": [
+    "assets/air",
     "assets/fonts/mona-sans",
     "assets/fonts/source-serif-4",
     "assets/textures"
@@ -29,14 +30,6 @@
     {
       "name": "--glass-shadow",
       "description": "Replace the combined inset rims, glow and outer shadow."
-    },
-    {
-      "name": "--glass-lens",
-      "description": "Set url(#emulsify-lens) to refract control edges in Chromium when the Air lens SVG is present."
-    },
-    {
-      "name": "--glass-lens-large",
-      "description": "Set url(#emulsify-lens-large) to refract panel edges in Chromium when the Air lens SVG is present."
     }
   ]
 }

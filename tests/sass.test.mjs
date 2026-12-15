@@ -243,14 +243,20 @@ describe('Air glass()', () => {
           sassOptions,
         );
         const filterPrefix = `backdrop-filter: ${backdrop === 'contextual' ? 'var(--local-glass-context) ' : ''}`;
-        const lens = size === 'control' ? '--glass-lens' : '--glass-lens-large';
+        const lens =
+          size === 'control' ? 'emulsify-lens' : 'emulsify-lens-large';
         assert.ok(
           css.includes(
             `--local-glass-blur: var(--local-glass-${size}-blur, ${pixels}px);`,
           ),
         );
         assert.ok(css.includes(`${filterPrefix}blur(var(--glass-blur,`));
-        assert.ok(css.includes(`${filterPrefix}var(${lens},`));
+        const refraction = `${filterPrefix}url("/assets/air/refraction.svg#${lens}") blur(var(--glass-blur,`;
+        assert.ok(css.includes(refraction));
+        assert.ok(
+          css.includes('@supports (backdrop-filter: url("#filter") blur(1px))'),
+        );
+        assert.doesNotMatch(css, /var\(--glass-lens/u);
         assert.ok(css.includes('saturate(var(--glass-saturation,'));
         assert.match(
           css,
