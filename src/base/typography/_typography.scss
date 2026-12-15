@@ -36,7 +36,7 @@
   );
 }
 
-// Composite styles carry typography only. Resolve color in the caller's theme.
+// Composite styles carry typography only. Resolve color in the caller's colorway.
 @mixin typography($style) {
   $properties: safe-map-get($typography, $style, 'type style', 'typography');
 

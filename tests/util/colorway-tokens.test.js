@@ -1,5 +1,5 @@
 /**
- * @file Tests the contrast of the generated theme palettes and texture colors.
+ * @file Tests the contrast of the generated colorways and texture colors.
  */
 
 import assert from 'node:assert/strict';
@@ -50,10 +50,10 @@ test('keeps the existing colors keys as aliases for Cast Iron', () => {
 });
 
 test.each(['light', 'dark'])(
-  'gives every theme a distinct %s background',
+  'gives every colorway a distinct %s background',
   (variation) => {
-    const backgrounds = Object.values(tokens.colorways).map((theme) =>
-      theme[variation].background.toLowerCase(),
+    const backgrounds = Object.values(tokens.colorways).map((colorway) =>
+      colorway[variation].background.toLowerCase(),
     );
     expect(backgrounds).toEqual([...new Set(backgrounds)]);
   },
@@ -88,7 +88,7 @@ test('emits a complete role set only at named Container selections', () => {
 
 test.each(palettes)(
   '%s %s provides readable text on the emergency surface',
-  (_theme, _variation, palette) => {
+  (_colorway, _variation, palette) => {
     const ratio = contrastRatio(palette['on-error'], palette.error);
     assert.ok(
       ratio >= 4.5,
@@ -99,7 +99,7 @@ test.each(palettes)(
 
 test.each(palettes)(
   '%s %s preserves contrast on the plain and textured background',
-  (_theme, _variation, palette) => {
+  (_colorway, _variation, palette) => {
     const { background, texture, link, focus } = palette;
     const textured = blendTexture(background, texture);
     const checks = [
@@ -123,7 +123,7 @@ test.each(palettes)(
 
 test.each(palettes)(
   '%s %s preserves text, focus, and boundary contrast on layers and fields',
-  (_theme, _variation, palette) => {
+  (_colorway, _variation, palette) => {
     const checks = [
       ...raisedSurfaces.flatMap((surface) => [
         ...textRoles.map((role) => [role, surface, 4.5]),
@@ -145,7 +145,7 @@ test.each(palettes)(
 
 test.each(palettes)(
   '%s %s preserves contrast on textured layers',
-  (_theme, _variation, palette) => {
+  (_colorway, _variation, palette) => {
     for (const layer of layers) {
       const surface = blendTexture(palette[layer], palette.texture);
       const checks = [

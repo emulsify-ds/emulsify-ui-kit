@@ -22,7 +22,7 @@ const settingsStyle = 'style[data-emulsify-settings]';
 const settingsGuide = 'guides-skin-settings--skin-settings';
 let observer;
 let hideSkin = false;
-let hideThemes = false;
+let hideColorways = false;
 
 /**
  * Removes hidden layer blocks while keeping their original rule positions.
@@ -48,7 +48,7 @@ function removeHiddenRules(container, visited) {
     if (
       rule instanceof CSSLayerBlockRule &&
       ((hideSkin && rule.name.endsWith('.skin')) ||
-        (hideThemes && rule.name === 'emulsify.colorways'))
+        (hideColorways && rule.name === 'emulsify.colorways'))
     ) {
       removedRules.push({ container, index, css: rule.cssText });
       container.deleteRule(index);
@@ -90,10 +90,10 @@ function removeHiddenLayers() {
  * Applies the selected layers and watches for styles that Vite adds or reloads.
  *
  * @param {boolean} nextHideSkin - Whether to hide the built skin layers.
- * @param {boolean} nextHideThemes - Exercise System colors without the named layer.
+ * @param {boolean} nextHideColorways - Exercise System colors without the named layer.
  */
-function setPreviewLayers(nextHideSkin, nextHideThemes) {
-  if (hideSkin === nextHideSkin && hideThemes === nextHideThemes) return;
+function setPreviewLayers(nextHideSkin, nextHideColorways) {
+  if (hideSkin === nextHideSkin && hideColorways === nextHideColorways) return;
 
   if (observer) {
     observer.disconnect();
@@ -107,8 +107,8 @@ function setPreviewLayers(nextHideSkin, nextHideThemes) {
   }
 
   hideSkin = nextHideSkin;
-  hideThemes = nextHideThemes;
-  if (hideSkin || hideThemes) {
+  hideColorways = nextHideColorways;
+  if (hideSkin || hideColorways) {
     removeHiddenLayers();
     observer = new MutationObserver(removeHiddenLayers);
     observer.observe(document.head, {
@@ -118,13 +118,13 @@ function setPreviewLayers(nextHideSkin, nextHideThemes) {
     });
     document.head.addEventListener('load', removeHiddenLayers, true);
   }
-  document.head.toggleAttribute('data-emulsify-system', hideThemes);
+  document.head.toggleAttribute('data-emulsify-system', hideColorways);
 }
 
 /**
  * Creates preview annotations for installed skins and colorways.
  *
- * @param {object} [options] - Storybook theme and skin settings.
+ * @param {object} [options] - Installed skin configuration.
  * @param {object} [options.skins] - Core's virtual skin module.
  * @param {string} [options.skins.activeSkin] - Skin baked into the preview's stylesheets.
  * @param {{name: string, label: string}[]} [options.skins.skins] - Installed skin names and labels.
@@ -309,7 +309,7 @@ export function createStorybookTheming({
     loaders: [preloadSkin],
     decorators: [
       /**
-       * Applies the selected theme before the story renders.
+       * Applies the selected skin and colorway before the story renders.
        *
        * @param {Function} Story - The rendered Storybook story.
        * @param {object} context - The Storybook context.

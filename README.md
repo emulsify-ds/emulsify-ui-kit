@@ -292,7 +292,7 @@ Use the [component contract and checklist](docs/component-contract.md#refining-a
 
 ## Example component
 
-CTA inherits the active theme. Set its local properties on an ancestor to customize the actions within that section. [CTA documentation](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/components-cta--docs)
+CTA inherits the surrounding Container colorway. Set its local properties on an ancestor to customize the actions within that section. [CTA documentation](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/components-cta--docs)
 
 ```css
 .newsletter-actions {

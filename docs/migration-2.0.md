@@ -56,7 +56,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `pages-basic--basic` | `examples-basic--basic` |
 | `pages-home--home` | `examples-home--home` |
 | `tokens-*` | `base-*`. Use the rows below for merged token topics. |
-| `tokens-colors--colors`, `base-colors--colors`, `base-colors--light`, `base-colors--dark` | `base-colors--cast-iron` shows both variations. Each named theme has its own Base/Colors story. |
+| `tokens-colors--colors`, `base-colors--colors`, `base-colors--light`, `base-colors--dark` | `base-colors--cast-iron` shows both variations. Each named colorway has its own Base/Colors story. |
 | `tokens-type-faces--type-faces`, `tokens-type-scale--type-scale`, `tokens-line-height--line-height`, `base-type-faces--type-faces`, `base-type-scale--type-scale`, `base-line-height--line-height` | `base-typography--typography` |
 | `tokens-border-radius--border-radius`, `tokens-borders--borders`, `base-border-radius--border-radius`, `base-borders--borders` | `base-radius--radius` |
 | `tokens-sizes--sizes`, `base-sizes--sizes` | `base-spacing--spacing` |
@@ -64,7 +64,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `layout-grid--focus` | `layout-grid--grid` with Grid Type set to Focus |
 | `layout-place-holder--place-holder` | `layout-placeholder--placeholder` |
 | `components-accordion--bulk-controls` | `components-accordion--accordion` with Show Expand/Collapse Controls on |
-| `components-announcement--basic`, `components-announcement--light`, `components-announcement--dark`, `components-announcement--no-icon`, `components-announcement--dismissible` | `components-announcement--announcement`. Choose Announcement Type, theme, and dismissal for eligible notices. Each type supplies a fixed icon. |
+| `components-announcement--basic`, `components-announcement--light`, `components-announcement--dark`, `components-announcement--no-icon`, `components-announcement--dismissible` | `components-announcement--announcement`. Choose Announcement Type and dismissal for eligible notices. Select Container Colorway and Container Colorway Variation in the toolbar. Each type supplies a fixed icon. |
 | `components-aside--default`, `components-aside--split-actions`, `components-aside--embedded` | `components-aside--aside`. Choose Split for Actions Placement or Div for Aside Element. For the embedded example, also turn off Show Label and Show Actions. |
 | `components-media-audio-player--audio-player`, `components-audio-player--with-transcript`, `components-audio-player--no-java-script` | `components-audio-player--audio-player`. Turn on Show Transcript Link or turn off Enhance With JavaScript. |
 | `components-banner--video`, `components-banner--copy-only` | `components-banner--banner` with Media Type set to Video or None |
@@ -108,11 +108,11 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `components-typography--code`, `components-typography--preformatted` | `components-code--code` |
 | `components-media-video--video-embed`, `components-media-video--video-html-5`, `components-video--video-embed`, `components-video--video-html-5` | `components-video--video` with Video Type set to Embed or HTML5 |
 
-## Themes and skins
+## Colorways and skins
 
 ### Choose a skin
 
-Air is the default skin for builds and Storybook. It uses Mona Sans, glass surfaces, and violet and gold accents from the theme roles. To keep the 1.x design with Inter, install with `--skin classic`. After a default install, run `emulsify skin add classic` followed by `emulsify skin use classic`. Restart the development build and Storybook. Pick **Classic** in the **Skin** toolbar to compare installed skins.
+Air is the default skin for builds and Storybook. It uses Mona Sans, glass surfaces, and violet and gold accents from the colorway roles. To keep the 1.x design with Inter, install with `--skin classic`. After a default install, run `emulsify skin add classic` followed by `emulsify skin use classic`. Restart the development build and Storybook. Pick **Classic** in the **Skin** toolbar to compare installed skins.
 
 The CLI records `system.skin` in `project.emulsify.json`. Use `emulsify skin list` to see available and installed skins, `emulsify skin use none` to disable the design, and `emulsify skin remove classic` to remove an inactive, unmodified Classic and its unshared assets.
 
@@ -176,9 +176,9 @@ In Storybook, remove the Brand registration and `createContainerThemeControls()`
 
 Replace `--brand none` with `--colorway system` in browser checks. For custom palette coverage use `--palette custom` or `--palette alternate` and run `npm run test:palette-reach`.
 
-The color sources build into `emulsify.colorways`, after `emulsify.tokens` and before `emulsify.base.structure`. Replace `emulsify.themes` in any layer order statement copied into project stylesheets. With no named colorway installed, the System theme supplies light and dark roles from CSS system colors.
+The color sources build into `emulsify.colorways`, after `emulsify.tokens` and before `emulsify.base.structure`. Replace `emulsify.themes` in any layer order statement copied into project stylesheets. With no named colorway installed, System supplies light and dark roles from CSS system colors.
 
-The support ramp and six roles are available to every skin. Existing custom themes can keep their original 19 roles. The token build derives highlight and highlight-text from link, signal from primary, signal-text from heading, deep from dark background, and deep-highlight from dark layer-2. Override those six roles when a theme needs different colors. [Air color roles](styling.md#air-color-roles)
+The support ramp and six roles are available to every skin. Existing custom colorways can keep their original 19 roles. The token build derives highlight and highlight-text from link, signal from primary, signal-text from heading, deep from dark background, and deep-highlight from dark layer-2. Override those six roles when a colorway needs different colors. [Air color roles](styling.md#air-color-roles)
 
 Update bookmarks from `guides-theme-builder--theme-builder` to `guides-colorway-builder--colorway-builder`. [Colorway Builder](styling.md#colorway-builder) now starts from installed Container Colorways. The sample brand presets and their files have been retired. Open a saved draft or import an earlier Builder export to recover its colors. The editor converts `sectionThemes` and legacy `data-component-theme` selectors, then checks the result against installed names and palette steps. If a source has been removed, reinstall it before importing. Download a fresh export before loading it in a project.
 
@@ -192,9 +192,9 @@ If a typography override relied on `--lh-normal`, `--lh-tight`, or `--ls-0` to c
 
 ### Review Air surfaces and shared options
 
-Both kit skins now draw Container sections with `container__gradient: true` and Tags with `color: highlight`. The gradient selects the dark variation of the section's theme and can sit behind a texture. Highlight Tags use the theme's highlight and highlight-text roles.
+Both kit skins now draw Container sections with `container__gradient: true` and Tags with `color: highlight`. The gradient selects the dark variation of the section's colorway and can sit behind a texture. Highlight Tags use the colorway's highlight and highlight-text roles.
 
-Both skins support `banner__gradient: true`. The gradient uses the Banner theme's dark variation and can be paired with a texture. Overlay uses it in place of decorative cover media. Color Block keeps its inline media.
+Both skins support `banner__gradient: true`. The gradient uses the dark variation of the Banner colorway and can be paired with a texture. Overlay uses it in place of decorative cover media. Color Block keeps its inline media.
 
 Air uses solid fields with visible boundaries and glass for floating option lists and the date picker. Preview form controls on both backgrounds in **Kitchen sink on backgrounds**. Form Input supports `form_input__show_password_toggle: true` on password fields in either skin. The reveal button has a 44px target in Air and appears when JavaScript attaches.
 
@@ -216,7 +216,7 @@ Skin Settings drops the retired Banner hook when reading old drafts, applied pre
 
 ## Tokens
 
-Move project color and foundation token changes into a project-owned `brand.tokens.json` overlay. Put design values in your own skin as described in [Themes and skins](#themes-and-skins). Run `npm run tokens:build` to regenerate the Sass maps, theme properties, skin token modules, preview data, and theme metadata with Style Dictionary. Remove `figma.tokens.json`, `config/sd.config.json`, and `@tokens-studio/sd-transforms` from integrations that used the former build. The old `tokens:transform` and `style-dictionary:build` commands are replaced by `tokens:build`.
+Move project color and foundation token changes into a project-owned `brand.tokens.json` overlay. Put design values in your own skin as described in [Colorways and skins](#colorways-and-skins). Run `npm run tokens:build` to regenerate the Sass maps, colorway properties, skin token modules, preview data, and colorway metadata with Style Dictionary. Remove `figma.tokens.json`, `config/sd.config.json`, and `@tokens-studio/sd-transforms` from integrations that used the former build. The old `tokens:transform` and `style-dictionary:build` commands are replaced by `tokens:build`.
 
 Remove loads of the former `src/tokens/tokens.scss` or transitional `src/base/tokens/legacy-1x.scss` stylesheet. Load `src/base/base.scss` for the generated properties and update style references with the tables below.
 
@@ -256,13 +256,13 @@ Use `var(--clr-<role>)` within a selected Container. Cast Iron light paints a wh
 | `--status-color-danger-bg` used as an error accent, or `--color-warning-default` used for a field error | `--clr-error` | `#bd1919` |
 | Decorative texture tint | `--clr-texture` | Primary at 20% opacity |
 
-Choose roles by purpose when replacing palette shades or variant colors. Use `color-mix()` for alpha and check the result in both theme modes.
+Choose roles by purpose when replacing palette shades or variant colors. Use `color-mix()` for alpha and check the result in both light and dark variations.
 
-### Named themes and DTCG sources
+### Named colorways and DTCG sources
 
 See [Move color selection to Container](#move-color-selection-to-container) for converting stored 1.x and prerelease values.
 
-| Theme label | Theme value | Light background | Dark background |
+| Colorway label | Colorway value | Light background | Dark background |
 | --- | --- | --- | --- |
 | Cast Iron | `cast-iron` | `#ffffff` | `#212c31` |
 | Sea Salt | `sea-salt` | `#e6f5fc` | `#00405b` |
@@ -273,11 +273,11 @@ Each DTCG colorway source contains light and dark role groups. Manage installed 
 
 ### Raised surfaces and fields
 
-Each theme and variation defines `--clr-layer-1` and `--clr-layer-2` for raised surfaces, and `--clr-field-1` and `--clr-field-2` for form fields. Add all four roles to each variation of a custom theme. Use `layer-surface` to paint a surface with `--clr-layer` and pass the second layer and field roles to its contents. Use `--clr-field` for field fills. Declaring a theme starts both contextual roles at step 1.
+Each colorway variation defines `--clr-layer-1` and `--clr-layer-2` for raised surfaces, and `--clr-field-1` and `--clr-field-2` for form fields. Add all four roles to each variation of a custom colorway. Use `layer-surface` to paint a surface with `--clr-layer` and pass the second layer and field roles to its contents. Use `--clr-field` for field fills. Selecting a colorway starts both contextual roles at step 1.
 
 Teaser's raised styles, Aside, contained Container, Offcanvas, Callout, Stats Group, Link Group boxes, Main Navigation flyouts, Text with Media Spotlight, and code blocks now use the layer colors. Forms and Search use contextual field fills. Choice tiles and pickers, the Search disclosure, and enhanced field popups use raised surfaces. Banner's Color Block panel uses the layer and field roles from its inverse variation.
 
-Component color overrides such as `--forms-control-border` and `--aside-background` still work. Review overrides against the new fills and stronger theme borders in light and dark. [Theming guide](../src/storybook/guides/Theming.mdx#use-layers-and-fields)
+Component color overrides such as `--forms-control-border` and `--aside-background` still work. Review overrides against the new fills and stronger borders in both variations. [Theming guide](../src/storybook/guides/Theming.mdx#use-layers-and-fields)
 
 ### Typography and other properties
 
@@ -372,7 +372,7 @@ The container's `-top` and `-bottom` variants set the named edge and keep one un
 | 1.x class or markup hook | 2.0 class, prop, or block |
 | --- | --- |
 | `.container--*-spacing` | `[data-component-spacing]` on the container, set with `container__spacing` |
-| `.container--with-bg` | `container__show_background: true` to paint the theme background |
+| `.container--with-bg` | `container__show_background: true` to paint the colorway background |
 | `data-component-theme="inverse"` or `"standard"` | `container__colorway__variation: 'dark'` or `'light'` |
 | `container__theme: 'default'` | `container__colorway__variation: 'light'` to select the installed default. |
 | `container__inner_additional_classes` | `container__inner__additional_classes` |
@@ -387,13 +387,13 @@ The container's `-top` and `-bottom` variants set the named edge and keep one un
 
 Keep grid items as direct children of `grid__content`. The heading, prefix, and suffix blocks render outside the tracks. Pass `grid__inner__attributes` for the inner element and `grid__attributes` for the outer element. The Grid Docs tab covers final-row alignment and the focus-column fallback.
 
-Set `container__texture` to `waves`, `blueprint`, `dot-grid`, or `contour` for a decorative background over the theme surface. The default is `none`. The CLI installs the texture files under `assets/textures/`. Copy the directory when migrating an installation by hand. The wave tile and blueprint grid are adapted from the Emulsify website. [Emulsify website texture source](https://github.com/emulsify-ds/emulsify-website/blob/main/src/styles/tailwind.css)
+Set `container__texture` to `waves`, `blueprint`, `dot-grid`, or `contour` for a decorative background over the colorway background. The default is `none`. The CLI installs the texture files under `assets/textures/`. Copy the directory when migrating an installation by hand. The wave tile and blueprint grid are adapted from the Emulsify website. [Emulsify website texture source](https://github.com/emulsify-ds/emulsify-website/blob/main/src/styles/tailwind.css)
 
 Update Placeholder story links from `layout-place-holder--place-holder` to `layout-placeholder--placeholder`. Use the Base/Placement guide for `grid-tracks()` and `grid-column()` examples.
 
 The updated Emulsify system installs and registers `./src/base/` and `./src/layout/` as build roots. If you upgrade without running the CLI, update `structureImplementations` in your `project.emulsify.json` to keep the Base assets and layout templates discoverable.
 
-`withStorybookContainer()` now paints the active theme background. Pass `{ showBackground: false }` as its options to keep the story canvas background.
+`withStorybookContainer()` now paints the active colorway background. Pass `{ showBackground: false }` as its options to keep the story canvas background.
 
 ## Components
 
@@ -423,7 +423,7 @@ Every declared slot also accepts a variable with the slot's name. Pass custom ma
 
 ### Boolean props
 
-Update template inputs and integrations that used the 2.0 preview names. The background flags paint the active theme's background. Keep `cta__new_tab_label` for the accessible new-tab announcement.
+Update template inputs and integrations that used the 2.0 preview names. The background flags paint the active colorway's background. Keep `cta__new_tab_label` for the accessible new-tab announcement.
 
 | Earlier 2.0 name | Use in 2.0.0 |
 | --- | --- |
@@ -921,7 +921,7 @@ The Code block class and `code__attributes` now belong to an outer wrapper. Upda
 
 Text applies the shared Table styles to editor-authored tables and formats figure captions. Drupal CKEditor saves tables with native captions. For a table that needs horizontal scrolling in every browser, render it inside a focusable wrapper named by its caption. The Text Docs show the wrapper markup.
 
-The CLI installs Pull Quote as `pull-quote`. It owns a section with content width, one spacing unit, and an inherited theme by default. The caller's `pull_quote__attributes` go on the outer section, and the `.pull-quote` BEM block styles the figure. Pass a name and subtitle as `pull_quote__name` and `pull_quote__subtitle`. The optional image can be an avatar in the caption or a portrait beside the quotation.
+The CLI installs Pull Quote as `pull-quote`. It owns a section with content width, one spacing unit, and an inherited colorway by default. The caller's `pull_quote__attributes` go on the outer section, and the `.pull-quote` BEM block styles the figure. Pass a name and subtitle as `pull_quote__name` and `pull_quote__subtitle`. The optional image can be an avatar in the caption or a portrait beside the quotation.
 
 ### Icon and List
 
@@ -982,11 +982,11 @@ Replace the `card` SDC or `@components/card/card.twig` include with the Teaser c
 | `horizontal` modifier | `teaser__layout: 'inline'`, with `teaser__media__alignment` to place the media. |
 | `card__blockname`, `card__modifiers`, `card__extra_classes` | `teaser__blockname`, `teaser__modifiers`, `teaser__additional_classes`. |
 
-The heading carries the primary destination. Move secondary destinations from the old Card subheading to `teaser__links`, or use `teaser__file` for a download. Each adds a separate tab stop. Keep `teaser__ctas` for visual link cues. Omit the media source or set `teaser__show_media: false` to hide the media. Replace custom Card element classes with Teaser selectors and its local theme properties.
+The heading carries the primary destination. Move secondary destinations from the old Card subheading to `teaser__links`, or use `teaser__file` for a download. Each adds a separate tab stop. Keep `teaser__ctas` for visual link cues. Omit the media source or set `teaser__show_media: false` to hide the media. Replace custom Card element classes with Teaser selectors and its local custom properties.
 
 Set `teaser__preset` to `event`, `publication`, `navigation`, `profile`, or `result` for content and layout defaults. An omitted preset keeps the standard Teaser. Use Navigation for a card whose whole surface opens one destination. It omits independent actions, uses the image props for media, and treats the summary as plain text. [Teaser presets](../src/components/teaser/teaser.docs.js)
 
-All five styles support both layouts. Inline can place media beside the copy at 40 rem of teaser width. Postcard now takes the inverse surface and gives plain photos a diagonal edge. Spotlight uses a raised panel in the surrounding theme and overlaps plain photos. Check any theme overrides written for the earlier Postcard and Spotlight surfaces.
+All five styles support both layouts. Inline can place media beside the copy at 40 rem of teaser width. Postcard now takes the inverse surface and gives plain photos a diagonal edge. Spotlight uses a raised panel in the surrounding colorway and overlaps plain photos. Check any theme overrides written for the earlier Postcard and Spotlight surfaces.
 
 For Event, pass `teaser__date: { datetime, label }`. Remove `month` and `day` from prerelease integrations and supply one full localized date in `label`. The visible date now follows the heading and falls back to `datetime` when the label is missing. Replace any styling for the removed `.teaser__date-month`, `.teaser__date-day`, or `.teaser__date-label` selectors with `.teaser__date`.
 
@@ -1012,7 +1012,7 @@ Pass `media_box__heading_level` as an integer from 2 through 6 or null.
 | `text_with_image__width` | Choose `narrow`, `content`, `wide`, or `full` with `text_with_media__width`. |
 | `text_with_image__link__content` and `text_with_image__link__url` | An item in `text_with_media__ctas` with `content` and `url`. |
 
-The component's default class is `text-with-media`. Update your block and element selectors. The `__header` and `__body` elements replace the former `__content` wrapper. Use the shared container props for width, theme, spacing, and the section anchor.
+The component's default class is `text-with-media`. Update your block and element selectors. The `__header` and `__body` elements replace the former `__content` wrapper. Use the shared Container props for width, colorway, spacing, and the section anchor.
 
 The heading and overline come first, followed by the media, then body copy and actions. Review integrations that assumed body copy and action links would precede media in reading order and narrow layouts.
 
@@ -1040,11 +1040,11 @@ Callout forwards the shared container props and supports two CTAs. Its styles us
 | `banner__video` | Use `banner__media_type: 'video'` and a `banner__video` object with `sources` as a list of `{ src, type? }` objects. Supply `title` and caption tracks in the object for meaningful audio. |
 | `banner__media` and `banner__media_caption` blocks | `banner__media_content` and `banner__media_caption_content` slots. The media slot takes priority over the selected media type. |
 | `banner__container_modifiers` | `banner__container__modifiers` |
-| Default narrow width and dark theme | Set `banner__width: 'narrow'` and `banner__colorway__variation: 'dark'` to preserve those defaults. The new default is wide and inherits the theme. |
+| Default narrow width and dark variation | Set `banner__width: 'narrow'` and `banner__colorway__variation: 'dark'` to preserve those defaults. The new default is wide and inherits the surrounding colorway. |
 
 Select `image`, `video`, or `none` with `banner__media_type`. Integrations that previously relied on Banner choosing a video from the presence of sources must select `video` explicitly. In Color Block, video starts paused with native controls. Set `show_placeholder: true` in `banner__video` for a play overlay that uses the poster when available.
 
-`banner__style` defaults to `color-block`. From the medium container breakpoint, media fills about two-thirds of the row to the left of a copy panel in the opposite variation of the same named theme. At narrower widths, the media sits above the copy. Remove `banner__media_alignment` from integrations drafted against earlier 2.0 prereleases. Use `banner__alignment` to align copy and actions and position the Overlay panel at wider widths. Spacing now defaults to `two`. Pass `banner__spacing: 'one'` for the former 2.0 spacing. Set `banner__texture: 'none'` to turn off the default Dot Grid texture.
+`banner__style` defaults to `color-block`. From the medium container breakpoint, media fills about two-thirds of the row to the left of a copy panel in the opposite variation of the same named colorway. At narrower widths, the media sits above the copy. Remove `banner__media_alignment` from integrations drafted against earlier 2.0 prereleases. Use `banner__alignment` to align copy and actions and position the Overlay panel at wider widths. Spacing now defaults to `two`. Pass `banner__spacing: 'one'` for the former 2.0 spacing. Set `banner__texture: 'none'` to turn off the default Dot Grid texture.
 
 Set `banner__style: 'overlay'` with a valid image URL or native video source to fill the outer Container with decorative media. Overlay video loops muted, uses its poster as a fallback, and provides a play and pause control that respects reduced motion. The selected texture appears over the media. The copy panel and any caption stay within the configured inner width on solid backgrounds in the Container's palette. Custom media, no media, and missing or invalid sources use Color Block.
 
@@ -1075,7 +1075,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 ### Tags
 
 - Rename `items` to `tags__items`, the `tags__items` block to `tags__items_content`, and `tags__addition_classes` to `tags__additional_classes`. Use `tags__base_class` to override the BEM block or `tags__additional_classes` to append classes.
-- Items keep `title`, `url`, and `color`. The color tints the background while text uses the active theme foreground. Use `.tags__link` for styling linked and static labels.
+- Items keep `title`, `url`, and `color`. The color tints the background while text uses the active colorway foreground. Use `.tags__link` for styling linked and static labels.
 - An item’s `status` takes precedence over `color`. Neutral has no icon or tint. Info, success, warning, and error use the shared icon and accent.
 - Set `tags__style: 'removable'` for applied filters. Pass each item’s removal URL and translate `tags__remove_label` for the accessible name. Existing tags use the default style.
 
@@ -1177,7 +1177,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 
 - Pass items as `breadcrumbs__items`. Set `breadcrumbs__label` to customize the navigation landmark name.
 - Breadcrumbs is in the `Components/Navigation` schema group. Item URLs with unsupported schemes are dropped. Pass relative links or use `http`, `https`, `mailto`, or `tel`.
-- The breadcrumb trail stays on one row and scrolls when it overflows. It starts at the current page, and the previous scroll button reveals earlier links. Update any styles that depend on wrapping or on the list being a direct child of its landmark. Use the shared Base scroller and control hooks in place of older scroll overrides. Wrap the trail in Container at the call site when it needs a section width or theme.
+- The breadcrumb trail stays on one row and scrolls when it overflows. It starts at the current page, and the previous scroll button reveals earlier links. Update any styles that depend on wrapping or on the list being a direct child of its landmark. Use the shared Base scroller and control hooks in place of older scroll overrides. Wrap the trail in Container at the call site when it needs a section width or colorway.
 
 ### Jump Menu
 
@@ -1192,7 +1192,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 ### Social Navigation
 
 - Pass `social__items` with a title and a URL string per link. Resolve any URL object to a string in the integration. An empty URL displays the item's title without a link. Pass modifiers with `social__modifiers`. Override `social__items_content` with complete list items in place of extending `_social-list.twig` or overriding `menu_list__content`.
-- Icons are decorative. The item title names the link and remains visible when no icon is available. Set `social__label` to distinguish separate landmarks and scope the surrounding theme for contrast.
+- Icons are decorative. The item title names the link and remains visible when no icon is available. Set `social__label` to distinguish separate landmarks and choose a contrasting colorway on the surrounding Container.
 
 ### Search
 
@@ -1208,8 +1208,8 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - `forms.component.yml` defines the Forms SDC. Use Kitchen Sink Form to preview all controls together and the Form Inputs stories to browse individual fields. Pass fields and actions through `forms__fields_content` when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.
 - The installed Forms templates no longer include `forms/textfields/textfields.twig`. Kitchen Sink Form composes the same partials as the Drupal field overrides. Forward each template’s attributes as a plain array in its prefixed prop, such as `input__attributes: attributes.toArray()` for `_input.twig`. The Forms Integration section lists the partials and their props.
 - Remove imports of the old demo templates and data under `forms/checkbox`, `forms/radio`, and `forms/select`. Their Sass partials and the Drupal field partials stay at the same paths. Render individual fields through `emulsify-ui-kit:form-input` with the kit's source ID, or use the installed theme's namespace.
-- Forms and Search share compact outlines, subtly tinted fields, smaller labels, and a thicker validation edge. The visible required tag uses a theme-aware red accent. Compact checkbox, radio, and switch marks keep 44px targets and support forced colors. Date and time fields pass the active color scheme to the browser's native pickers. Single-select pickers and auto-growing textareas use progressive CSS enhancements. The shared solid keyboard focus ring appears immediately and eases outward on form controls when motion is allowed.
-- Compile `forms.scss` to include the five field style groups. Form API and the field partials use native labels, descriptions, required states, and errors. Keep each field's existing `aria-describedby` IDs and append the error ID when adding an inline error. Style theme variations through the inherited color roles.
+- Forms and Search share compact outlines, subtly tinted fields, smaller labels, and a thicker validation edge. Air uses the body role for the required label. Classic tints it with the error role. Compact checkbox, radio, and switch marks keep 44px targets and support forced colors. Date and time fields pass the active color scheme to the browser's native pickers. Single-select pickers and auto-growing textareas use progressive CSS enhancements. The shared solid keyboard focus ring appears immediately and eases outward on form controls when motion is allowed.
+- Compile `forms.scss` to include the five field style groups. Form API and the field partials use native labels, descriptions, required states, and errors. Keep each field's existing `aria-describedby` IDs and append the error ID when adding an inline error. Style colorway variations through the inherited color roles.
 - Form Input adds CSV tags, opt-in searchable selects, and contact choices with a thumbnail, name, and description. Tags and searchable multiple selects have sortable chips. The native text input and datalist or select remain available without JavaScript. The CLI installs `@github/combobox-nav` with Forms and Form Input. On Drupal forms built from partials, attach the installed Form Input component library wherever you add `js-form-input__combobox`.
 - Attach the Forms component library where Form API templates use the range and file hooks from `_input.twig`. The Forms behavior updates range feedback and highlights file drags.
 - Form Input enhances Date, Time, and Date and Time with a themed picker in Chromium and WebKit. The same named native field handles typing, constraints, and submission. Firefox and pages without JavaScript use the native fields. The enhanced dialog uses native backdrop dismissal where `closedby` is available and the backdrop click handler elsewhere. It returns focus to the picker button when the browser leaves focus on the body or inside the closed dialog. Translate any supplied `form_input__picker_*_label` props.
@@ -1217,7 +1217,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 ### Hero
 
 - Use the Hero component ID for a page introduction. Set `hero__heading_level: 1` when Hero owns the page title. Use levels 2–6 within a page that already has a title. Pass up to two `{ content, url, icon?, icon_position? }` items as `hero__ctas`.
-- Choose `hero__media_type: 'image'`, `'video'`, or `'none'`. Supply a text alternative for a meaningful image, or leave its alt text empty for decoration. Use `hero__media_content` for composed markup and the shared section props for width, spacing, and theme.
+- Choose `hero__media_type: 'image'`, `'video'`, or `'none'`. Supply a text alternative for a meaningful image, or leave its alt text empty for decoration. Use `hero__media_content` for composed markup and the shared section props for width, spacing, and colorway.
 - Set `background: true` in `hero__video` for decorative, muted looping video. Include the Video behavior to enable motion-aware playback and a visible pause button. Use a regular video with captions and a title for meaningful media.
 
 ### Header

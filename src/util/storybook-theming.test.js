@@ -26,7 +26,7 @@ test('only the three kit appearance controls are registered, even with stale opt
   ]);
 });
 
-test('hides, observes, and restores theme and skin layers in their original order', async () => {
+test('hides, observes, and restores colorway and skin layers in their original order', async () => {
   const source = `
     @media all {
       @layer emulsify.tokens { :root { --clr-body: CanvasText; } }
@@ -72,7 +72,7 @@ test('hides, observes, and restores theme and skin layers in their original orde
     },
   });
   const foundation = 'emulsify.tokens';
-  const themes = 'emulsify.colorways';
+  const colorways = 'emulsify.colorways';
   const skin = 'emulsify.base.skin';
   /** Returns the fixture story. @returns {string} Story markup. */
   const story = () => 'preview';
@@ -113,10 +113,10 @@ test('hides, observes, and restores theme and skin layers in their original orde
     expect(layers(initial)).toEqual([foundation]);
     select('cast-iron', 'none');
     expect(document.head.hasAttribute('data-emulsify-system')).toBe(false);
-    expect(layers(initial)).toEqual([foundation, themes]);
+    expect(layers(initial)).toEqual([foundation, colorways]);
     select('cast-iron', 'demo');
     expect(document.head.hasAttribute('data-emulsify-skin')).toBe(false);
-    expect(layers(initial)).toEqual([foundation, themes]);
+    expect(layers(initial)).toEqual([foundation, colorways]);
     select('cast-iron', 'none');
     select('cast-iron', 'demo');
     pending[0]('@layer emulsify.base.skin { body { color: blue; } }');
@@ -140,8 +140,8 @@ test('hides, observes, and restores theme and skin layers in their original orde
 
     select('cast-iron', 'classic');
     expect(alternate.isConnected).toBe(false);
-    expect(layers(initial)).toEqual([foundation, themes, skin]);
-    expect(layers(late)).toEqual([foundation, themes, skin]);
+    expect(layers(initial)).toEqual([foundation, colorways, skin]);
+    expect(layers(late)).toEqual([foundation, colorways, skin]);
 
     decorate(story, {
       id: 'guides-skin-settings--skin-settings',
@@ -150,12 +150,12 @@ test('hides, observes, and restores theme and skin layers in their original orde
     window.dispatchEvent(
       new CustomEvent('emulsify:skin-settings-skin-change', { detail: 'none' }),
     );
-    expect(layers(initial)).toEqual([foundation, themes]);
+    expect(layers(initial)).toEqual([foundation, colorways]);
     decorate(story, {
       id: 'components-cta--cta',
       globals: { skin: 'classic' },
     });
-    expect(layers(initial)).toEqual([foundation, themes, skin]);
+    expect(layers(initial)).toEqual([foundation, colorways, skin]);
 
     expect(await preload({ globals: { skin: 'classic' } })).toEqual({});
     const globals = { skin: 'demo' };

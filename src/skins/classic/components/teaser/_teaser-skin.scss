@@ -246,7 +246,7 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
     border-radius: var(--teaser-radius, var(--r-lg));
 
     > .teaser__inner {
-      // The stretched link's outer focus ring still uses the surrounding theme.
+      // The stretched link's outer focus ring still uses the surrounding colorway.
       --clr-background: var(--clr-inverse-background);
       --clr-body: var(--clr-inverse-body);
       --clr-border: var(--clr-inverse-border);

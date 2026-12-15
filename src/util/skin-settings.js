@@ -223,7 +223,7 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
   const skin = get('[data-skin-settings-skin]');
   const presets = get('[data-skin-settings-preset]');
   const factor = get('[data-skin-settings-factor]');
-  const theme = get('[data-skin-settings-theme]');
+  const colorway = get('[data-skin-settings-theme]');
   const variation = get('[data-skin-settings-variation]');
   const specimen = get('[data-colorway-builder-specimen]');
   const hooks = get('[data-skin-settings-hooks]');
@@ -272,7 +272,7 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
   function paintSpecimen() {
     const paint = selectSpecimenColorway(
       specimen,
-      theme.value,
+      colorway.value,
       variation.value,
     );
     const values = settingsDeclarations(draft, tokens);
@@ -447,7 +447,7 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
       target !== skin &&
       target !== presets &&
       target !== factor &&
-      target !== theme &&
+      target !== colorway &&
       target !== variation &&
       !target.dataset.skinToken
     )
@@ -466,9 +466,9 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
         next.density = factor.valueAsNumber;
         for (const { name } of spacing) delete next.overrides[name];
         announcement = `Spacing factor set to ${factor.value}.`;
-      } else if (target === theme || target === variation) {
+      } else if (target === colorway || target === variation) {
         paintSpecimen();
-        status.textContent = `Previewing ${theme.selectedOptions[0].text}, ${variation.value}.`;
+        status.textContent = `Previewing ${colorway.selectedOptions[0].text}, ${variation.value}.`;
         return;
       } else if (target.dataset.skinToken) {
         const name = target.dataset.skinToken;

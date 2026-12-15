@@ -43,7 +43,7 @@ The placeholder renders static text without JavaScript and adds no tab stop. Giv
 - Use the keyboard to tab through the surrounding layout and confirm that focus passes over the placeholder.
 - With a screen reader, verify that the label is readable where the placeholder appears.
 - At 400% zoom, check that the label wraps and the surrounding layout reflows.
-- Check the label’s contrast against the area fill in light and dark themes.
+- Check the label’s contrast against the area fill in light and dark variations.
 
 ## Content guidelines
 
@@ -74,7 +74,7 @@ Include the layout primitive by path and translate the placeholder copy in the t
 
 ## Theming
 
-Placeholder uses the active theme's body color for its label and dashed border.
+Placeholder uses the active colorway's body color for its label and dashed border.
 Structure keeps the label readable and wraps it within the available space.
 
 ${componentStyling('placeholder', 'layouts')}

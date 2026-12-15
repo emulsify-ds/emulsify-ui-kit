@@ -62,7 +62,7 @@ The grid uses CSS layout. Child semantics and the order of links and controls co
 - Use the keyboard to tab through child links or buttons on both wide and narrow containers and compare focus order with the content order.
 - With a screen reader, check the section heading and the relationships between the supplied items.
 - At 400% zoom, verify the grid collapses to readable columns and its children fit.
-- Check child content and focus contrast in light and dark themes.
+- Check child content and focus contrast in light and dark variations.
 
 ## Content guidelines
 
