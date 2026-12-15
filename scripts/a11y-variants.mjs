@@ -1114,22 +1114,52 @@ async function reviewRenderedSurfaceContrast(
       scope,
     ),
   );
-  const selections = [...selectionByIssue.values()];
-  if (requiredSurface) selections.push(requiredSurface);
-  if (!selections.length) return issues;
-  const measurements = new Map(
-    (await measureRenderedContrast(page, [...new Set(selections)])).map(
-      (item) => [item.selector, item],
-    ),
-  );
-  const result = issues.filter((issue) => {
-    if (!candidates.includes(issue)) return true;
-    const measured = measurements.get(selectionByIssue.get(issue.selector));
-    return !(
-      measured?.complete &&
-      measured.ratios.length &&
-      measured.ratios.every(({ ratio, minimum }) => ratio >= minimum)
+  const selections = new Set(selectionByIssue.values());
+  if (requiredSurface) selections.add(requiredSurface);
+  if (!selections.size) return issues;
+
+  // The two Kitchen Sink forms span nearly 10,000px. A single off-screen
+  // capture can mispaint the glass behind the buttons. Center each action
+  // row before measuring it, using the same glyph and contrast checks.
+  const measurements = new Map();
+  if (extraScope === kitchenSinkBackgrounds) {
+    const rows = await page.evaluate(
+      (targets) => {
+        const forms = new Map();
+        for (const target of targets) {
+          const form = document
+            .querySelector(target)
+            ?.closest('form > button.cta')?.form;
+          if (!form) continue;
+          if (!forms.has(form)) forms.set(form, []);
+          forms.get(form).push(target);
+        }
+        return [...forms.values()];
+      },
+      [...selections],
     );
+    for (const row of rows) {
+      for (const target of row) selections.delete(target);
+      const painted = await measureRenderedContrast(page, row, null, 'center');
+      for (const item of painted) measurements.set(item.selector, item);
+    }
+  }
+  if (selections.size) {
+    for (const item of await measureRenderedContrast(page, [...selections]))
+      measurements.set(item.selector, item);
+  }
+  const result = issues.flatMap((issue) => {
+    if (!candidates.includes(issue)) return [issue];
+    const measured = measurements.get(selectionByIssue.get(issue.selector));
+    if (!measured) return [issue];
+    const failed = measured.ratios.find(
+      ({ ratio, minimum }) => !Number.isFinite(ratio) || ratio < minimum,
+    );
+    if (measured.complete && measured.ratios.length && !failed) return [];
+    const detail = failed
+      ? `Painted contrast for “${failed.text}” was ${failed.ratio.toFixed(2)}:1, below ${failed.minimum}:1.`
+      : 'Could not measure all painted text.';
+    return [{ ...issue, message: `${issue.message} ${detail}` }];
   });
 
   if (requiredSurface) {
@@ -1467,7 +1497,7 @@ async function reviewJumpMenuScrollContrast(page, issues) {
         page,
         [selector],
         null,
-        true,
+        'current',
       );
       if (!passes(painted)) continue;
       if (bounds.fullyRevealed) {
@@ -1493,7 +1523,7 @@ async function reviewJumpMenuScrollContrast(page, issues) {
         page,
         [selector],
         null,
-        true,
+        'current',
       );
       if (passes(painted)) verified.add(issue);
     } finally {
@@ -2188,12 +2218,18 @@ try {
     process.exitCode = 1;
   }
   const results = new Array(scans.length);
-  let nextScan = 0;
+  // Each Kitchen Sink background scan captures both full-length forms.
+  // Run them on one worker to avoid concurrent large captures timing out.
+  const forms = [];
+  const other = [];
+  scans.forEach(({ id }, index) => {
+    if (id === kitchenSinkBackgroundsStory) forms.push(index);
+    else other.push(index);
+  });
   let passedOnRetry = 0;
-  async function worker() {
-    while (nextScan < scans.length) {
-      const index = nextScan;
-      nextScan += 1;
+  async function worker(priority = []) {
+    while (priority.length || other.length) {
+      const index = priority.shift() ?? other.shift();
       const scan = scans[index];
       const stateLabel =
         scan.state?.label ?? (scan.state?.trigger ? 'opened state' : null);
@@ -2221,7 +2257,7 @@ try {
       }
     }
   }
-  await Promise.all(Array.from({ length: 4 }, worker));
+  await Promise.all([worker(forms), worker(), worker(), worker()]);
   for (const failure of results.flat()) console.error(failure);
   const failed = results.filter((issues) => issues.length > 0).length;
   const textured = scans.filter(
