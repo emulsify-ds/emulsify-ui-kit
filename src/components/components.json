@@ -12827,6 +12827,17 @@
           "default": "Status messages"
         },
         {
+          "name": "status__live",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Live",
+          "description": "Render an empty polite region for one client-side message.",
+          "required": false,
+          "default": false
+        },
+        {
           "name": "status__messages",
           "type": [
             "object",
@@ -12889,6 +12900,9 @@
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-status-live": [
+            "true"
+          ],
           "data-status-type": [
             "error",
             "info",

@@ -58,6 +58,28 @@ test('renders visible labels and the correct live-region roles', () => {
   expect(status.querySelector('button')).toBeNull();
 });
 
+test('keeps an empty polite region for a client-side update', () => {
+  const status = renderStatus({
+    status__live: true,
+    status__messages: { error: ['Stale warning.'] },
+    status__dismissible: true,
+    status__attributes: { id: 'copy-result', 'data-feedback': 'copy' },
+  });
+  expect(status.matches('#copy-result.status[data-feedback="copy"]')).toBe(
+    true,
+  );
+  expect(status.childNodes).toHaveLength(0);
+  expect(status.getAttribute('role')).toBe('status');
+  expect(status.getAttribute('aria-live')).toBe('polite');
+  expect(status.getAttribute('aria-atomic')).toBe('true');
+  expect(status.hasAttribute('tabindex')).toBe(false);
+  expect(status.hasAttribute('aria-label')).toBe(false);
+  status.textContent = 'Link copied.';
+  expect(document.querySelector('[role="status"]').textContent).toBe(
+    'Link copied.',
+  );
+});
+
 test('omits the wrapper for empty groups and scopes wrapper attributes to the root', () => {
   expect(renderStatus({ status__messages: { info: [] } })).toBeNull();
   const status = renderStatus({

@@ -368,6 +368,20 @@ for (const [schemaFile, schema] of schemas) {
       });
     }
 
+    if (name === 'status') {
+      test('renders a live region before the first update', () => {
+        const markup = renderCase(
+          'live region',
+          {
+            status__live: true,
+            status__attributes: { id: 'copy-result' },
+          },
+          true,
+        );
+        expect(markup).toMatchSnapshot();
+      });
+    }
+
     const probe = markupProbes[name];
     if (probe) {
       test('trusted markup and plain strings have explicit PHP expectations', () => {

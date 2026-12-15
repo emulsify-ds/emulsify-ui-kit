@@ -32,6 +32,11 @@ props:
       default: {}
       additionalProperties:
         type: string
+    status__live:
+      type: [boolean, 'null']
+      title: Live
+      description: Render an empty polite region for one client-side message.
+      default: false
     status__dismissible:
       type: [boolean, 'null']
       title: Dismissible

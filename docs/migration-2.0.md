@@ -1065,6 +1065,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 - Pass Drupal's `message_list` as `status__messages` and any translated `status_headings` as `status__labels`. Use an array of messages for each type. The `status` key maps to success and `danger` maps to error.
 - Pass wrapper attributes as `status__attributes`. The `presentational` prop is removed. Update variant selectors from `.status--{type}` to `[data-status-type='{type}']`.
 - To offer a dismiss button per group, set `status__dismissible: true` and attach the component behavior with Drupal once.
+- For a short client-side update, pass `status__live: true` and set the empty region’s `textContent` after the action. Existing message groups need no changes.
 - Success uses `circle-check` in place of `circle-info`. Error uses `circle-exclamation` in place of `triangle-exclamation`. Use the new filenames if you override these icons by name.
 
 ### Table
