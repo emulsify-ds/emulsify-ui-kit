@@ -208,6 +208,7 @@ export function initColorwayBuilder(
   const variation = root.querySelector('#colorway-builder-variation');
   const previewWidth = root.querySelector('#colorway-builder-preview-width');
   const stage = root.querySelector('[data-colorway-builder-stage]');
+  const swatches = stage.querySelectorAll('[data-swatch-value]');
   const specimen = root.querySelector('[data-colorway-builder-specimen]');
   const notice = root.querySelector('[data-colorway-builder-input-status]');
   const status = root.querySelector('[data-colorway-builder-contrast-status]');
@@ -242,6 +243,11 @@ export function initColorwayBuilder(
       if (!value) continue;
       stage.style.setProperty(token, value);
       changed.add(token);
+    }
+    for (const swatch of swatches) {
+      const name = swatch.dataset.swatchValue;
+      const value = declarations[name] ?? base[name];
+      if (swatch.textContent !== value) swatch.textContent = value;
     }
     // Draft names only become selectable after a rebuild. Preview their
     // local role edits on the installed colorway they were copied from.

@@ -323,11 +323,15 @@ async function exercise(page, baseUrl) {
   await page.$eval(field, (node) => {
     node.closest('details').open = true;
   });
+  const swatch = `[data-swatch-value="${step}"]`;
+  const initial = await page.$eval(swatch, (node) => node.textContent);
   await page.type(field, '#223344');
+  assert.equal(await page.$eval(swatch, (node) => node.textContent), '#223344');
   for (const tokens of Object.values(await capture(true))) {
     assert.equal(tokens[step], '#223344');
   }
   await roster('reset');
+  assert.equal(await page.$eval(swatch, (node) => node.textContent), initial);
   assert.deepEqual(await capture(true), original);
   assert.equal(await page.$eval(applied, (node) => node.textContent), snapshot);
   assert.deepEqual(

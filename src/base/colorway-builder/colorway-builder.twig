@@ -80,16 +80,18 @@
         {% set colorway_builder__ramps_attributes = { class: bem('ramps', [], colorway_builder__base_class) } %}
         <div {{ add_attributes(colorway_builder__ramps_attributes) }}>
           {% for ramp in palettes %}
-            <div>
-              <span>{{ ramp.label }}</span>
-              {% set colorway_builder__swatches_attributes = { class: bem('swatches', [], colorway_builder__base_class) } %}
-              <div {{ add_attributes(colorway_builder__swatches_attributes) }} aria-hidden="true">
-                {% for field in ramp.fields %}
-                  {% set colorway_builder__swatch_attributes = { style: 'background-color: var(' ~ field.name ~ ')' } %}
-                  <span {{ add_attributes(colorway_builder__swatch_attributes) }}></span>
-                {% endfor %}
-              </div>
-            </div>
+            {% set colorway_builder__swatches_attributes = {
+              class: bem('swatches', [], colorway_builder__base_class), role: 'list', 'aria-label': ramp.label,
+            } %}
+            <ul {{ add_attributes(colorway_builder__swatches_attributes) }}>
+              {% for step in ramp.fields %}
+                <li>
+                  {% include '../../util/_color-swatch.twig' with {row: {
+                    name: step.label, value: step.value, usage: 'var(' ~ step.name ~ ')', token: step.name,
+                  }} only %}
+                </li>
+              {% endfor %}
+            </ul>
           {% endfor %}
         </div>
 

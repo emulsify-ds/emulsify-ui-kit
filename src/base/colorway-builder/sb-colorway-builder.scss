@@ -87,25 +87,30 @@ $editor-insets: 12, 20, 24, 40, 48;
 
   &__ramps {
     display: grid;
-    gap: space(8);
-    margin-block-end: space(16);
-    font-size: 0.875rem;
-    font-weight: 650;
+    gap: min(space(16), 1rem);
+    margin-block-end: min(space(24), 1.5rem);
   }
 
   &__swatches {
-    overflow: hidden;
-    display: flex;
-    gap: 1px;
-    margin-block-start: space(4);
-    border: 1px solid color-mix(in srgb, CanvasText 35%, Canvas);
-    border-radius: space(4);
-    background-color: Canvas;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+    gap: min(space(8), 0.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  &__swatches span {
-    flex: 1 1 0;
-    block-size: space(24);
+  &__swatches li {
+    display: grid;
+    align-content: start;
+    min-inline-size: 0;
+  }
+
+  &__swatches .sb-token-preview {
+    grid-row: 1;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 1.5rem;
   }
 
   &__specimen {

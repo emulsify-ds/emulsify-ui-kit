@@ -53798,196 +53798,780 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
             <div
               class="sb-colorway-builder__ramps"
             >
-              <div>
-                <span>
-                  Brand
-                </span>
-                <div
-                  aria-hidden="true"
-                  class="sb-colorway-builder__swatches"
-                >
+              <ul
+                aria-label="Brand"
+                class="sb-colorway-builder__swatches"
+                role="list"
+              >
+                <li>
+                  <strong>
+                    Brand 100
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-100"
+                  >
+                    #e6f5fc
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-100)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-100)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 175
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-175"
+                  >
+                    #d3effb
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-175)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-175)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 200
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-200"
+                  >
+                    #ccecfa
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-200)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-200)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 225
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-225"
+                  >
+                    #c4e8f9
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-225)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-225)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 300
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-300"
+                  >
+                    #99d9f4
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-300)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-300)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 400
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-400"
+                  >
+                    #66c5ef
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-400)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-400)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 500
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-500"
+                  >
+                    #33b2e9
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-500)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-500)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 600
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-600"
+                  >
+                    #009fe4
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-600)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-600)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 700
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-700"
+                  >
+                    #007fb6
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-700)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-700)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 800
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-800"
+                  >
+                    #005f89
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-800)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-800)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 850
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-850"
+                  >
+                    #005885
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-850)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-850)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 875
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-875"
+                  >
+                    #005073
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-875)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-875)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 885
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-885"
+                  >
+                    #004969
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-885)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-885)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 900
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-900"
+                  >
+                    #00405b
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-900)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-900)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 950
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-950"
+                  >
+                    #003046
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-950)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-950)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Brand 1000
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-brand-1000"
+                  >
+                    #00202e
+                  </code>
                   <span
-                    style="background-color: var(--pal-brand-1000)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-brand-1000)"
                   />
-                </div>
-              </div>
-              <div>
-                <span>
-                  Accent
-                </span>
-                <div
-                  aria-hidden="true"
-                  class="sb-colorway-builder__swatches"
-                >
+                </li>
+              </ul>
+              <ul
+                aria-label="Accent"
+                class="sb-colorway-builder__swatches"
+                role="list"
+              >
+                <li>
+                  <strong>
+                    Accent 100
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-accent-100"
+                  >
+                    #fff6e6
+                  </code>
                   <span
-                    style="background-color: var(--pal-accent-100)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-accent-100)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Accent 200
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-accent-200"
+                  >
+                    #ffedcd
+                  </code>
                   <span
-                    style="background-color: var(--pal-accent-200)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-accent-200)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Accent 300
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-accent-300"
+                  >
+                    #ffdc9b
+                  </code>
                   <span
-                    style="background-color: var(--pal-accent-300)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-accent-300)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Accent 400
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-accent-400"
+                  >
+                    #ffca69
+                  </code>
                   <span
-                    style="background-color: var(--pal-accent-400)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-accent-400)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Accent 500
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-accent-500"
+                  >
+                    #ffb937
+                  </code>
                   <span
-                    style="background-color: var(--pal-accent-500)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-accent-500)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Accent 600
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-accent-600"
+                  >
+                    #ffa705
+                  </code>
                   <span
-                    style="background-color: var(--pal-accent-600)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-accent-600)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Accent 700
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-accent-700"
+                  >
+                    #cc8604
+                  </code>
                   <span
-                    style="background-color: var(--pal-accent-700)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-accent-700)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Accent 800
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-accent-800"
+                  >
+                    #996403
+                  </code>
                   <span
-                    style="background-color: var(--pal-accent-800)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-accent-800)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Accent 900
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-accent-900"
+                  >
+                    #664302
+                  </code>
                   <span
-                    style="background-color: var(--pal-accent-900)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-accent-900)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Accent 1000
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-accent-1000"
+                  >
+                    #332101
+                  </code>
                   <span
-                    style="background-color: var(--pal-accent-1000)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-accent-1000)"
                   />
-                </div>
-              </div>
-              <div>
-                <span>
-                  Neutral
-                </span>
-                <div
-                  aria-hidden="true"
-                  class="sb-colorway-builder__swatches"
-                >
+                </li>
+              </ul>
+              <ul
+                aria-label="Neutral"
+                class="sb-colorway-builder__swatches"
+                role="list"
+              >
+                <li>
+                  <strong>
+                    Neutral 75
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-75"
+                  >
+                    #f0f1f2
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-75)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-75)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 100
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-100"
+                  >
+                    #eaebec
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-100)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-100)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 125
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-125"
+                  >
+                    #e4e5e6
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-125)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-125)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 200
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-200"
+                  >
+                    #d4d7d8
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-200)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-200)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 300
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-300"
+                  >
+                    #a9afb1
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-300)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-300)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 400
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-400"
+                  >
+                    #7f878b
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-400)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-400)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 500
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-500"
+                  >
+                    #545f64
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-500)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-500)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 550
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-550"
+                  >
+                    #3e525b
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-550)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-550)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 575
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-575"
+                  >
+                    #33444c
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-575)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-575)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 600
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-600"
+                  >
+                    #29373d
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-600)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-600)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 700
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-700"
+                  >
+                    #212c31
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-700)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-700)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 800
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-800"
+                  >
+                    #192125
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-800)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-800)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 900
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-900"
+                  >
+                    #101618
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-900)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-900)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Neutral 1000
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-neutral-1000"
+                  >
+                    #080b0c
+                  </code>
                   <span
-                    style="background-color: var(--pal-neutral-1000)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-neutral-1000)"
                   />
-                </div>
-              </div>
-              <div>
-                <span>
-                  Support
-                </span>
-                <div
-                  aria-hidden="true"
-                  class="sb-colorway-builder__swatches"
-                >
+                </li>
+              </ul>
+              <ul
+                aria-label="Support"
+                class="sb-colorway-builder__swatches"
+                role="list"
+              >
+                <li>
+                  <strong>
+                    Support 100
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-support-100"
+                  >
+                    #f7e9f5
+                  </code>
                   <span
-                    style="background-color: var(--pal-support-100)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-support-100)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Support 200
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-support-200"
+                  >
+                    #efd3ec
+                  </code>
                   <span
-                    style="background-color: var(--pal-support-200)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-support-200)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Support 300
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-support-300"
+                  >
+                    #dfa8d8
+                  </code>
                   <span
-                    style="background-color: var(--pal-support-300)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-support-300)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Support 400
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-support-400"
+                  >
+                    #ce7cc5
+                  </code>
                   <span
-                    style="background-color: var(--pal-support-400)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-support-400)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Support 500
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-support-500"
+                  >
+                    #be51b1
+                  </code>
                   <span
-                    style="background-color: var(--pal-support-500)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-support-500)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Support 600
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-support-600"
+                  >
+                    #ae259e
+                  </code>
                   <span
-                    style="background-color: var(--pal-support-600)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-support-600)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Support 700
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-support-700"
+                  >
+                    #8b1e7e
+                  </code>
                   <span
-                    style="background-color: var(--pal-support-700)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-support-700)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Support 800
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-support-800"
+                  >
+                    #68165f
+                  </code>
                   <span
-                    style="background-color: var(--pal-support-800)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-support-800)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Support 900
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-support-900"
+                  >
+                    #460f3f
+                  </code>
                   <span
-                    style="background-color: var(--pal-support-900)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-support-900)"
                   />
+                </li>
+                <li>
+                  <strong>
+                    Support 1000
+                  </strong>
+                  <code
+                    data-swatch-value="--pal-support-1000"
+                  >
+                    #230720
+                  </code>
                   <span
-                    style="background-color: var(--pal-support-1000)"
+                    aria-hidden="true"
+                    class="sb-token-preview sb-token-preview--color"
+                    style="--sb-token-value: var(--pal-support-1000)"
                   />
-                </div>
-              </div>
+                </li>
+              </ul>
             </div>
             <div
               class="container js-container"
