@@ -122,6 +122,25 @@ Component designs live in skin packages under `src/skins`, and each component's 
 
 For projects using the kit scripts without the CLI, the former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. In Storybook, pass `{ skins, settings }` to `createStorybookTheming()` using the `virtual:emulsify-skins` export. [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-colorways-in-storybook)
 
+### Upgrade an existing 1.x Drupal project
+
+A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differing file, including untouched 1.x sources. A direct reinstall can leave old templates and styles alongside 2.0. For projects that already have a lock, [keep it across reinstalls](#reinstall-the-kit).
+
+1. Save the project, including any untracked customizations. Compare your installed files with the original 1.x release to identify local edits. Keep `project.emulsify.json` and run `emulsify system detach --yes` in the project root with the new CLI.
+2. Move the old kit files outside the project. For 1.11.0 these are the installed components under `src/components/`, `src/foundation/`, `src/layout/`, `src/tokens/`, `src/util/`, the kit icons under `assets/icons/`, `config/configma.json` and `config/sd.config.json`. Keep project-owned files separate. Check the old tag’s `system.emulsify.json` for the exact paths.
+3. Install into the existing project. These release commands select Air and all colorways. For prerelease testing, use the [pinned CLI and kit checkout](../README.md#use-the-emulsify-cli) and replace the Core release specifier below with `@emulsify/core@` followed by the resolved HTTPS Git URL and commit from the kit’s `package-lock.json`.
+
+   ```sh
+   emulsify system install \
+     --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
+     --checkout 2.0.0 --all --yes
+   npm install '@emulsify/core@^5.0.0'
+   ```
+
+4. Replace the starter’s old token scripts with the [installed token scripts and Style Dictionary](../README.md#rebuild-tokens-in-an-installed-theme). Remove `tokens:transform` and `style-dictionary:build` if they still reference the old files. Merge the [Storybook preview annotations](../README.md#preview-colorways-in-storybook), including the `once()` setup for interactive stories.
+5. Review any files the CLI kept. Port each customization into the new source, checking the updated component props and namespaces. For example, pass custom wrapper attributes through `accordion__attributes`. If a local edit must target the interactive element itself, port only that edit to the `accordion__inner_attributes` map inside `accordion.twig`. Leave the installed hashes in `emulsify.lock.json` intact.
+6. Run `npm run tokens:build`, `npm run tokens:check`, `npm run build` and `npm run storybook-build`. Check the edited components in Storybook and commit the project changes, including both lockfiles and `project.emulsify.json`.
+
 ### Reinstall the kit
 
 Commit `emulsify.lock.json` alongside `project.emulsify.json`. The lock records the repository, checkout, installed selections and each file's owner and SHA-256 after the CLI rewrites component IDs. Keep the lock across `emulsify system detach`, then repeat the install with your chosen flags and checkout.

@@ -226,6 +226,21 @@ export const { globalTypes, initialGlobals, loaders, decorators } =
   createStorybookTheming({ skins });
 ```
 
+For interactive stories, run `npm install -D -E @drupal/once@1.0.1` in the project. A Storybook iframe runs outside Drupal. Reserve its behavior registry before a direct story import and let Core attach the behaviors. Add these lines to the same preview file if your project does not already provide them.
+
+```js
+import once from '../../../node_modules/@drupal/once/src/once.js';
+import '../../../src/util/copy-usage.js';
+
+window.Drupal ??= {};
+window.Drupal.behaviors ??= {};
+window.once = once;
+```
+
+To enable component Docs in the tested Storybook 10.6 starter, run `npm install -D -E @storybook/addon-docs@10.6.5`. Add `'@storybook/addon-docs'` to `configOverrides.addons` in `config/emulsify-core/storybook/main.js`. Keep the starter’s default export and any other addons. For a different Storybook version, use its matching Docs addon.
+
+For direct iframe previews in the Drupal starter, add `<link rel="icon" href="./favicon.svg">` to `config/emulsify-core/storybook/preview-head.html` to use the bundled icon.
+
 Merge these annotations with any globals and decorators you already export. In Colorway Builder, remap a role for one Container Colorway or edit the shared palette. Use **Apply to Storybook** to try a draft in the current tab and **Clear Preview** to restore the installed palette.
 
 Open **Guides → Skin Settings** and choose a skin. Try **Serif**, **Rounded** or your own edits in the specimen. Choose **Apply to Storybook** to preview that snapshot in Canvas and Docs across every colorway in this tab. Switch skins in the toolbar to compare them. **Clear preview** removes only the selected skin's override and keeps the draft. [Colorway Builder](docs/styling.md#colorway-builder) · [Skin Settings](docs/styling.md#skin-settings)
