@@ -2876,7 +2876,7 @@
     "xl": {
       "$value": "0",
       "$type": "dimension",
-      "$description": "Sets the extra-large corner radius for panels, banners, and dialogs."
+      "$description": "Sets the extra-large corner radius for standalone media and centered dialogs."
     }
   },
   "border": {

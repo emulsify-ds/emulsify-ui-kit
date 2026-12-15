@@ -9,8 +9,11 @@
     @include layer-surface(var(--offcanvas-background, var(--clr-layer)));
 
     border-color: var(--offcanvas-border-color, var(--clr-border));
-    border-radius: var(--offcanvas-border-radius, var(--r-md));
     color: var(--clr-body);
+
+    &[data-offcanvas-type='modal']:modal {
+      border-radius: var(--offcanvas-border-radius, var(--r-md));
+    }
 
     &:is(:modal, :popover-open)::backdrop {
       background-color: var(
@@ -41,7 +44,6 @@
 
       border-color: currentColor;
       border-left-color: var(--offcanvas-border-color, var(--clr-border));
-      border-radius: 0;
 
       &[data-offcanvas-direction='left'] {
         --offcanvas-enter-transform: translateX(-100%);

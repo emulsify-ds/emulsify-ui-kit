@@ -202,7 +202,9 @@ Use \`parse_blocks()\` to walk the selected section blocks in post order. Use ea
 
 Set \`--jump-menu-sticky-top\` on the document root for a bar so it sets both the sticky offset and the root’s scroll padding. For a list, you can scope the offset to an ancestor shared by the menu and its destinations. Allow for the full height of a sticky header. In Drupal, account for the toolbar on the document root with \`--jump-menu-sticky-top: calc(var(--site-header-height) + var(--drupal-displace-offset-top, 0px))\`.
 
-The bar uses an opaque themed surface so links stay legible while the page scrolls underneath. Use \`--jump-menu-bar-block-size\` as the bar’s estimated height before enhancement, and \`--jump-menu-bar-z-index\` to coordinate its stacking with a sticky header. The behavior measures the rendered height to keep fragment destinations clear.
+Air uses glass for the bar and Classic uses an opaque surface. In both skins, the current link has square corners so its marker stays straight along the start of a list item or the bottom of a bar link. The keyboard focus ring remains independent of that marker.
+
+Use \`--jump-menu-bar-block-size\` as the bar’s estimated height before enhancement, and \`--jump-menu-bar-z-index\` to coordinate its stacking with a sticky header. The behavior measures the rendered height to keep fragment destinations clear.
 
 The bar uses its surface for Base's \`--base-scroll-control-background\` so the edge of each button fades into the row.
 

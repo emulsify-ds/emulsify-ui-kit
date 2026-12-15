@@ -108,7 +108,7 @@ Register the layout directory as a Twig namespace. In PHP, set \`$context['intro
 
 Without its skin, Container keeps the width limits, alignment, section spacing, and responsive arrangement.
 
-A selected Container sets the color scheme for native controls and scrollbars even when it paints no background.
+A selected Container sets the color scheme for native controls and scrollbars even when it paints no background. The outer wrapper, contained inner panel, glass and textures keep square corners in every skin, including with the Rounded preset.
 
 Set \`container__colorway\` to an installed name. A name alone selects light. Set \`container__colorway__variation\` to \`light\` or \`dark\`. A variation alone uses the installed default. When both props are omitted, content inherits the nearest selection or the device’s System colors. A nested selection resets the color roles for its own descendants. Each selection emits \`data-component-colorway\` on the outer wrapper. If a stored name is missing, Twig uses the configured default, then the first installed name, then System. With System alone the attribute contains only the variation.
 

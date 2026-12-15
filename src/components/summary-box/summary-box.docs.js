@@ -92,7 +92,7 @@ $context['summary_html'] = wp_kses_post((string) get_field('summary_body'));
 
 ## Theming
 
-Summary Box inherits the surrounding colorway and uses its raised layer role. A border on the inline start uses the colorway's link role as a visual accent.
+Summary Box inherits the surrounding colorway and uses its raised layer role. Set \`--summary-box-border-color\` to change the straight inline-start accent. Classic uses the link role by default. Air uses a fine border and rounds the two opposite corners.
 
 Use \`--summary-box-gap\` to adjust the space between the heading, prose, and optional body.
 

@@ -11,7 +11,6 @@
     // Keep the positioned search and navigation panels outside the filter.
     isolation: isolate;
     border-block-end-color: var(--header-border, var(--local-header-border));
-    border-radius: var(--r-lg);
     color: var(--header-color, var(--clr-body));
     background-color: transparent;
 
@@ -27,7 +26,6 @@
       position: absolute;
       z-index: -1;
       inset: 0;
-      border-radius: inherit;
     }
 
     @media (forced-colors: active) {

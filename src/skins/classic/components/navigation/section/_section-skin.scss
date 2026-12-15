@@ -42,6 +42,7 @@
     border-radius: var(--r-sm);
 
     &:has(> [aria-current='page']) {
+      border-radius: 0;
       background-color: var(
         --section-background-color-current,
         color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))
@@ -58,6 +59,7 @@
         --section-border-inline-start-color-current,
         var(--clr-link)
       );
+      border-radius: 0;
       font-weight: font-weight('primary-bold');
       color: var(--clr-heading);
     }
@@ -89,6 +91,7 @@
 
     &[data-menu-toggle='root'] {
       border-block-end: var(--bw-sm) solid var(--clr-border);
+      border-radius: 0;
       font-weight: font-weight('primary-bold');
     }
 

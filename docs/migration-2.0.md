@@ -187,6 +187,14 @@ Air now applies [edge refraction](styling.md#automatic-edge-refraction) automati
 
 Remove `--glass-lens` and `--glass-lens-large` from project CSS. Skin Settings drops the former built-in fragment references when reading an old draft or import and reports the conversion. Re-export the settings before running `tokens:check -- --settings`. The checker rejects retired hooks and asset URLs. Blur, tint, saturation and shadow remain adjustable.
 
+### Update corner overrides
+
+- Remove `--banner-media-radius` from project CSS and token overlay hooks. Both skins keep the copy and media in Banner’s Color Block square, including when stacked. The floating Overlay panel keeps its own styling.
+- Keep `--offcanvas-border-radius` only for centered modals. Panes stay square on every edge.
+- Remove project rules that round a Container, including its contained panel and decorative layers. Review Status, Error Summary and boxed Link Group overrides. Their radius hooks now round only the corners opposite the accent. [Corners and accents](styling.md#corners-and-accents)
+
+Skin Settings drops the retired Banner hook when reading old drafts, applied previews and CSS imports. It preserves the modal radius and other valid settings. Import and re-export older CSS before running `npm run tokens:check -- --settings ./studio-settings.css`.
+
 ## Tokens
 
 Move project color and foundation token changes into a project-owned `brand.tokens.json` overlay. Put design values in your own skin as described in [Themes and skins](#themes-and-skins). Run `npm run tokens:build` to regenerate the Sass maps, theme properties, skin token modules, preview data, and theme metadata with Style Dictionary. Remove `figma.tokens.json`, `config/sd.config.json`, and `@tokens-studio/sd-transforms` from integrations that used the former build. The old `tokens:transform` and `style-dictionary:build` commands are replaced by `tokens:build`.

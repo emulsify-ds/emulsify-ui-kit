@@ -108,7 +108,8 @@
     border: var(--bw-sm) solid
       color-mix(in srgb, var(--clr-border) 30%, transparent);
     border-inline-start: var(--bw-md) solid var(--clr-link);
-    border-radius: var(--r-md);
+    border-start-end-radius: var(--r-md);
+    border-end-end-radius: var(--r-md);
   }
 
   .footer[data-footer-layout='columns'] .footer__menu-heading {

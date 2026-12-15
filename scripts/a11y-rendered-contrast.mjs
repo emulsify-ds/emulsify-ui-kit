@@ -251,16 +251,16 @@ async function comparePixels({ black, white, muted, clip, runs }) {
  * @param {import('puppeteer').Page} page - A ready Storybook preview.
  * @param {string[]} selectors - Reported text targets.
  * @param {string|null} [filePart=null] - A native filename or button to measure.
- * @param {boolean} [viewportOnly=false] - Preserve a scroller's paint and position.
+ * @param {'clip'|'current'|'center'} [view] - Capture a document clip, keep the current viewport, or center the first target.
  * @returns {Promise<object[]>} Coverage and ratios for each target.
  */
 export async function measureRenderedContrast(
   page,
   selectors,
   filePart = null,
-  viewportOnly = false,
+  view = filePart ? 'center' : 'clip',
 ) {
-  const captureViewport = Boolean(filePart) || viewportOnly;
+  const captureViewport = view !== 'clip';
   async function capture(paint, clip) {
     await page.evaluate(
       async (color, settle) => {
@@ -288,12 +288,11 @@ export async function measureRenderedContrast(
     );
   }
 
-  let viewport;
-  if (filePart) {
-    // Native input paint can shift when Chromium screenshots an off-screen clip
-    // deep in a scrolling story. Use a stable visible viewport for all three inks.
-    viewport = await page.$eval(selectors[0], async (element) => {
-      const scroll = { left: scrollX, top: scrollY, behavior: 'instant' };
+  let scroll;
+  if (view === 'center') {
+    // Keep native inputs and glass controls in view for all three ink captures.
+    scroll = await page.$eval(selectors[0], async (element) => {
+      const original = { left: scrollX, top: scrollY, behavior: 'instant' };
       await document.fonts.ready;
       element.scrollIntoView({
         block: 'center',
@@ -303,15 +302,7 @@ export async function measureRenderedContrast(
       await new Promise((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(resolve)),
       );
-      return {
-        scroll,
-        clip: {
-          x: scrollX,
-          y: scrollY,
-          width: innerWidth,
-          height: innerHeight,
-        },
-      };
+      return original;
     });
   }
   try {
@@ -321,14 +312,23 @@ export async function measureRenderedContrast(
       filePart,
     );
     if (!clip) return [];
-    const bounds = viewportOnly
+    const bounds = captureViewport
       ? await page.evaluate(() => ({
           x: scrollX,
           y: scrollY,
           width: innerWidth,
           height: innerHeight,
         }))
-      : (viewport?.clip ?? clip);
+      : clip;
+    // A centered row must be fully visible. Never pass on partial glyphs.
+    if (
+      view === 'center' &&
+      (clip.x < bounds.x ||
+        clip.y < bounds.y ||
+        clip.x + clip.width > bounds.x + bounds.width ||
+        clip.y + clip.height > bounds.y + bounds.height)
+    )
+      return [];
     const black = await capture('black', clip);
     const white = await capture('white', clip);
     const muted = await capture('muted', clip);
@@ -340,14 +340,14 @@ export async function measureRenderedContrast(
       runs,
     });
   } finally {
-    await page.evaluate((scroll) => {
+    await page.evaluate((original) => {
       document.documentElement.removeAttribute('data-emulsify-contrast-paint');
       document.getElementById('emulsify-contrast-mute')?.remove();
       for (const element of document.querySelectorAll(
         '[data-emulsify-contrast-ink]',
       ))
         element.removeAttribute('data-emulsify-contrast-ink');
-      if (scroll) window.scrollTo(scroll);
-    }, viewport?.scroll);
+      if (original) window.scrollTo(original);
+    }, scroll);
   }
 }

@@ -118,6 +118,8 @@ For \`offcanvas__suffix\`, pass a rendered field in Drupal or a captured, saniti
 
 The trigger and dialog inherit the enclosing Container’s colors. To select a separate colorway, wrap the entire Offcanvas in a Container with \`container__colorway\`, \`container__colorway__variation\`, \`container__width: 'full'\` and \`container__spacing: 'none'\`. Keep the trigger and dialog together. Use \`offcanvas__width\` with \`narrow\`, \`content\`, \`wide\`, or \`full\` for a modal. The width is capped at the viewport minus its gutters. Set \`--offcanvas-modal-width\` on an ancestor to override the preset. When the prop and hook are unset, the modal defaults to 48rem. Change \`--offcanvas-pane-width\` to size a left or right pane, and use \`--offcanvas-background\` to override the dialog surface.
 
+Set \`--offcanvas-border-radius\` to change the corners of a centered modal. It defaults to the xl radius in Air and md in Classic. Panes on all four edges and the inline fallback without JavaScript stay square.
+
 In Air, the open dialog uses glass and its backdrop uses the deep role at 40% with a 4px blur. Light panels mix the link color with the body color to keep links readable over a dark System page. In Classic, the backdrop uses the background role at 45% with a 3px blur. Use \`--offcanvas-backdrop\` to override the backdrop color.
 
 Without the skin, structure keeps the pane and modal sizes, scroll containment, keyboard-operable controls, and inline content when JavaScript is unavailable.

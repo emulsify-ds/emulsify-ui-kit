@@ -187,7 +187,7 @@ Timber::render( 'registration.twig', $context );
 
 ## Theming
 
-The summary uses the layer surface and its text and link roles. The error accent and icon identify the status. Check the links and the focus indicator when changing the surrounding colorway.
+The summary uses the layer surface and its text and link roles. The error accent and icon identify the status. Set \`--error-summary-border-radius\` to round the two corners opposite the inline-start accent. Check the links and the focus indicator when changing the surrounding colorway.
 
 Structure keeps the heading and error icon together, the links spaced, and the focus indicator visible when the summary receives focus.
 

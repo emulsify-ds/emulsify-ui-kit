@@ -63,7 +63,6 @@
         @include transition((background-color, border-color));
 
         border-inline-start-width: var(--bw-md);
-        border-radius: var(--r-sm);
         color: var(--clr-body);
 
         &:enabled:is(:hover, :focus-visible, :checked) {

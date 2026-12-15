@@ -1,6 +1,6 @@
 # Emulsify 2.0 · Structure, skins and colorways
 
-**14 December 2026 · Next up is [97h](refinement-prompts.md#97h-editor-components).** [Step 97](https://github.com/emulsify-ds/emulsify-ui-kit/pull/301) is complete. Work through [97a–97l](#active-refinement) before resuming the [postponed release work](#postponed-release-work). Step 98 shipped in 96b.
+**15 December 2026 · Next up is [97h](refinement-prompts.md#97h-editor-components).** [Step 97](https://github.com/emulsify-ds/emulsify-ui-kit/pull/301) is complete. Work through [97a–97l](#active-refinement) before resuming the [postponed release work](#postponed-release-work). Step 98 shipped in 96b.
 
 This roadmap describes the target. The [styling guide](../styling.md) describes the current build. Until each migration lands, use the existing names and commands in the guide. [Copy one implementation prompt](refinement-prompts.md) at a time.
 
@@ -253,7 +253,7 @@ Mark a step complete only after verifying it. The step links open the correspond
 - [x] [97g · Skin Settings](refinement-prompts.md#97g-skin-settings) — Apply and clear settings across Storybook from the page.
 - [ ] [97h · Editor components](refinement-prompts.md#97h-editor-components) — Compose both editors from kit components and address verified gaps.
 - [x] [97i · Air refraction](refinement-prompts.md#97i-air-refraction) — Deliver automatic edge refraction and remove the preview switch.
-- [ ] [97j · Air edges](refinement-prompts.md#97j-air-edges) — Fix curled accents, square the specified surfaces and remove irrelevant radius controls.
+- [x] [97j · Air edges](refinement-prompts.md#97j-air-edges) — Keep accents straight and [joined surfaces square](../styling.md#corners-and-accents). Limit the Offcanvas radius to centered modals and retire the Banner media radius.
 - [ ] [97k · Air coverage](refinement-prompts.md#97k-air-coverage) — Refine every remaining component and layout and check compositions.
 - [ ] [97l · Integration](refinement-prompts.md#97l-integration) — Verify the complete kit and upgraded starter installs. Report readiness and leave release work paused.
 
