@@ -1,6 +1,6 @@
 # Emulsify 2.0 · Structure, skins and colorways
 
-**15 December 2026 · Next up is [97h](refinement-prompts.md#97h-editor-components).** [Step 97](https://github.com/emulsify-ds/emulsify-ui-kit/pull/301) is complete. Work through [97a–97l](#active-refinement) before resuming the [postponed release work](#postponed-release-work). Step 98 shipped in 96b.
+**15 December 2026 · Next up is [97l](refinement-prompts.md#97l-integration).** [Step 97](https://github.com/emulsify-ds/emulsify-ui-kit/pull/301) is complete. Finish [integration](#active-refinement) before resuming the [postponed release work](#postponed-release-work). Step 98 shipped in 96b.
 
 This roadmap describes the target. The [styling guide](../styling.md) describes the current build. Until each migration lands, use the existing names and commands in the guide. [Copy one implementation prompt](refinement-prompts.md) at a time.
 
@@ -162,10 +162,10 @@ Colorway CSS can override the project's shared palette and target individual Con
 | Colorway Builder | Start with the installed Container choices, edit light and dark roles, inspect contrast, preview a draft and import or export it. Keep palette-wide changes explicit. Project-created colorways become available after the token rebuild. |
 | Skin Settings | Edit and test a draft, then **Apply to Storybook** or **Clear preview** here. Apply the validated settings across Canvas and Docs for that skin and every colorway. Preserve the draft on clear. |
 
-Use the kit's Twig components for both editors, including controls added after initial render. Reuse Container, Grid, Forms, Form Input, CTA, Disclosure, Heading, Text, Table and Status. Keep editor-specific orchestration in JavaScript. Check two possible gaps before adding API.
+Use the kit's Twig components for both editors, including controls added after initial render. Reuse Container, Grid, Forms, Form Input, CTA, Disclosure, Heading, Text, Table and Status. Keep editor-specific orchestration in JavaScript.
 
-- **Color Swatch** could pair a visible name and value with a sample, reused in Base Colors and Colorway Builder. Keep text input for colors the native picker cannot represent.
-- A **compact Status variation** could provide a persistent, polite region for import, validation and apply feedback in both tools. Field errors still belong beside the corresponding input.
+- Base Colors and Colorway Builder share a Storybook swatch with a visible name and value. Keep text input for colors the native picker cannot represent.
+- Use `form_input__control_attributes` for native field hooks and extra description IDs. Use `status__live` for copy, filter, import and apply feedback. Field errors still belong beside the corresponding input.
 
 Prefer composition when the current components cover the need. For each remaining gap, propose the smallest reusable variation or component with its consumers, inputs, accessibility behavior and tests before adding it.
 
@@ -244,17 +244,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 ### Active refinement
 
-- [x] [97a · Structure](refinement-prompts.md#97a-structure) — Verify the CSS each component ships and close any layout or accessibility gaps.
-- [x] [97b · CLI compatibility](refinement-prompts.md#97b-cli-compatibility) — Verified [CLI #391](https://github.com/emulsify-ds/emulsify-cli/pull/391) at [`b33bc55`](https://github.com/emulsify-ds/emulsify-cli/commit/b33bc5563cc3cccc7b5dc44170862821aa5708fc) with both manifest formats and an edited step-97 install.
-- [x] [97c · Colorway sources](refinement-prompts.md#97c-colorway-sources) — Switch the kit's manifest, token build, scripts and install checks.
-- [x] [97d · Container scope](refinement-prompts.md#97d-container-scope) — Move color selection to Container and migrate public props, markup and consumers.
-- [x] [97e · Storybook controls](refinement-prompts.md#97e-storybook-controls) — Set preview defaults in the toolbar and migrate the browser checks.
-- [x] [97f · Colorway Builder](refinement-prompts.md#97f-colorway-builder) — Share Container's installed choices, retire sample presets and preserve exports.
-- [x] [97g · Skin Settings](refinement-prompts.md#97g-skin-settings) — Apply and clear settings across Storybook from the page.
-- [ ] [97h · Editor components](refinement-prompts.md#97h-editor-components) — Compose both editors from kit components and address verified gaps.
-- [x] [97i · Air refraction](refinement-prompts.md#97i-air-refraction) — Deliver automatic edge refraction and remove the preview switch.
-- [x] [97j · Air edges](refinement-prompts.md#97j-air-edges) — Keep accents straight and [joined surfaces square](../styling.md#corners-and-accents). Limit the Offcanvas radius to centered modals and retire the Banner media radius.
-- [x] [97k · Air coverage](refinement-prompts.md#97k-air-coverage) — [Reviewed all 51 components, three layouts and Base](air-coverage.md) in both variations at 320px and 1280px.
 - [ ] [97l · Integration](refinement-prompts.md#97l-integration) — Verify the complete kit and upgraded starter installs. Report readiness and leave release work paused.
 
 ### Postponed release work
@@ -292,4 +281,15 @@ Keep all four steps required for 2.0. Resume only when refinement is complete an
 - [x] 96i · Air navigation · `2.0/96i-air-navigation`
 - [x] 96j · Air default · `2.0/96j-air-default`
 - [x] 97 · Skins and themes through the CLI · `2.0/97-cli-skins-themes`
+- [x] [97a · Structure](refinement-prompts.md#97a-structure) — Verify the CSS each component ships and close any layout or accessibility gaps.
+- [x] [97b · CLI compatibility](refinement-prompts.md#97b-cli-compatibility) — Verified [CLI #391](https://github.com/emulsify-ds/emulsify-cli/pull/391) at [`b33bc55`](https://github.com/emulsify-ds/emulsify-cli/commit/b33bc5563cc3cccc7b5dc44170862821aa5708fc) with both manifest formats and an edited step-97 install.
+- [x] [97c · Colorway sources](refinement-prompts.md#97c-colorway-sources) — Switch the kit's manifest, token build, scripts and install checks.
+- [x] [97d · Container scope](refinement-prompts.md#97d-container-scope) — Move color selection to Container and migrate public props, markup and consumers.
+- [x] [97e · Storybook controls](refinement-prompts.md#97e-storybook-controls) — Set preview defaults in the toolbar and migrate the browser checks.
+- [x] [97f · Colorway Builder](refinement-prompts.md#97f-colorway-builder) — Share Container's installed choices, retire sample presets and preserve exports.
+- [x] [97g · Skin Settings](refinement-prompts.md#97g-skin-settings) — Apply and clear settings across Storybook from the page.
+- [x] [97h · Editor components](refinement-prompts.md#97h-editor-components) — [Composed both editors from kit components](https://github.com/emulsify-ds/emulsify-ui-kit/pull/312) with native Form Input attributes and live Status feedback.
+- [x] [97i · Air refraction](refinement-prompts.md#97i-air-refraction) — Deliver automatic edge refraction and remove the preview switch.
+- [x] [97j · Air edges](refinement-prompts.md#97j-air-edges) — Keep accents straight and [joined surfaces square](../styling.md#corners-and-accents). Limit the Offcanvas radius to centered modals and retire the Banner media radius.
+- [x] [97k · Air coverage](refinement-prompts.md#97k-air-coverage) — [Reviewed all 51 components, three layouts and Base](air-coverage.md) in both variations at 320px and 1280px.
 - [x] 98 · Core lint preset, folded into 96b
