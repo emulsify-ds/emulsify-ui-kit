@@ -67,6 +67,7 @@
         --jump-menu-border-inline-start-color-current,
         var(--clr-link)
       );
+      border-radius: 0;
       font-weight: font-weight('primary-bold');
       color: var(--clr-heading);
       background-color: color-mix(

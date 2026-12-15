@@ -355,6 +355,29 @@ test('skin settings reject unknown names, lighting overrides, and nonportable de
     assert.throws(() => settingsCss(css), error);
 });
 
+test('old Banner settings migrate without changing the Offcanvas modal radius', () => {
+  const legacy = `:root {
+    --banner-media-radius: var(--r-lg);
+    --offcanvas-border-radius: 2rem;
+  }`;
+  const read = (source) =>
+    parseSkinSettingsFile(settingsHeader + source, settingsContext, {
+      migrate: true,
+    });
+  assert.throws(() => settingsCss(legacy), /Remove --banner-media-radius/u);
+  const migrated = read(legacy);
+  assert.match(migrated.notice, /--banner-media-radius/u);
+  assert.deepEqual(migrated.root, { '--offcanvas-border-radius': '2rem' });
+  assert.doesNotMatch(
+    writeSkinSettingsFile(migrated, settingsContext),
+    /--banner-media-radius/u,
+  );
+  assert.throws(
+    () => read(legacy.replace('var(--r-lg)', 'url(./asset.svg)')),
+    /Remove --banner-media-radius/u,
+  );
+});
+
 test('the settings checker retires both lens hooks and rejects every asset URL', () => {
   for (const size of ['', '-large']) {
     const hook = `--glass-lens${size}`;

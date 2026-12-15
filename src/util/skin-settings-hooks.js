@@ -9,6 +9,11 @@ const components = [...index.components, ...index.layouts];
 const componentsByName = new Map();
 for (const entry of components) componentsByName.set(entry.name, entry);
 const panels = new WeakMap();
+const radiusHints = new Map();
+for (const { name, tier, description } of tokens.reference) {
+  if (tier === 'hook' && name.endsWith('-radius'))
+    radiusHints.set(name, description);
+}
 
 /**
  * Locate a component story by its source path, or a story that includes it.
@@ -104,6 +109,7 @@ export function initSkinSettingsHooks(panel, builder) {
         name,
         default: fallback,
         layer: entry.styling.customPropertyLayers[name],
+        description: radiusHints.get(name),
       });
     }
     return { title: entry?.title ?? '', hooks };

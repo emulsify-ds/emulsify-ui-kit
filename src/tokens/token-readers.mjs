@@ -29,6 +29,16 @@ const focusTokens = [
   '--focus-style',
 ];
 const sectionTokens = ['--space-section', '--space-32', 'breakpoint.md'];
+const hookDescriptions = {
+  '--offcanvas-border-radius':
+    'Applies only to centered modals. Edge panes stay square.',
+  '--status-border-radius':
+    'Rounds only the two corners opposite the message accent.',
+  '--error-summary-border-radius':
+    'Rounds only the two corners opposite the error accent.',
+  '--link-group-border-radius':
+    'Rounds only the two corners opposite the box accent.',
+};
 const sharedMixins = new Map([
   ...['focus', 'focus-styles', 'form-control'].map((name) => [
     name,
@@ -130,7 +140,9 @@ export async function readPublicTokenHooks(project, entries) {
     return {
       name,
       tier: 'hook',
-      description: `Adjusts the ${name.slice(2).replaceAll('-', ' ')}.`,
+      description:
+        hookDescriptions[name] ??
+        `Adjusts the ${name.slice(2).replaceAll('-', ' ')}.`,
       value: fallbacks.length > 1 ? fallbacks : fallbacks[0],
       components: [...hook.components].sort(),
     };

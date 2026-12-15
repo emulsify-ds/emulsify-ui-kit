@@ -71,10 +71,6 @@
       color-mix(in srgb, var(--clr-body) 12%, transparent)
     );
 
-    &:not([data-component-width='full']) {
-      border-radius: var(--r-xl);
-    }
-
     &:has(> .banner__background) {
       @include glass.glass-context;
     }
@@ -100,8 +96,11 @@
     @include layer-surface($background-color: null);
 
     padding: var(--banner-padding, #{space(32)} #{space(12)});
-    border-radius: var(--r-lg);
     color: var(--clr-body);
+
+    [data-banner-style='overlay'] > & {
+      border-radius: var(--r-lg);
+    }
 
     @include breakpoint('md') {
       padding: var(--banner-padding, #{space(32)} #{space(40)});
@@ -204,10 +203,9 @@
   .banner__media {
     @include glass.glass-context;
 
-    > img.image,
-    > .image__picture > img.image,
-    > .video > .video__player {
-      border-radius: var(--banner-media-radius, var(--r-lg));
+    // Keep the Color Block seam straight, including the video poster.
+    :is(img, picture, .video__player, video) {
+      border-radius: 0;
     }
   }
 

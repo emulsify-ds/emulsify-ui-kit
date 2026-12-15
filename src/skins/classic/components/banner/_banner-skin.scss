@@ -94,13 +94,6 @@
     background-color: transparent;
   }
 
-  .banner__media {
-    > img.image,
-    > .image__picture > img.image {
-      border-radius: var(--banner-media-radius, var(--r-md));
-    }
-  }
-
   .banner__caption {
     @include body-s;
 

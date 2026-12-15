@@ -248,6 +248,19 @@ For example, after creating Studio with `npm run skin:new -- studio --extends cl
 
 Run `npm run tokens:build` after editing the sources. It writes each installed skin's resolved values to `src/skins/<skin>/base/_tokens-skin.scss`. Base loads this generated module through its token slot, and Storybook switches the values with the skin. The Base Sass functions use the contract's fallbacks when no skin supplies values. The `skin:new` command runs the token build and starts an extending skin with an empty token directory. Use `--copy` to duplicate another skin's token files. [Token build setup for installed themes](../README.md#rebuild-tokens-in-an-installed-theme)
 
+### Corners and accents
+
+Keep the corners at both ends of a one-sided border square. In the Jump Menu list and bar, the current link has a straight marker and a separate keyboard focus ring. Stats Group keeps the top accent straight and Air rounds the bottom corners. Use logical corners for a leading accent so the square edge follows the text direction.
+
+These rules also apply with the **Rounded** preset and custom radius values in [Skin Settings](#skin-settings).
+
+| Surface | Corner treatment |
+| --- | --- |
+| Container | Keep the outer wrapper, contained panel, glass and textures square, including in Banner and Announcement. |
+| Banner | Keep Color Block copy and media square side by side and when stacked. Air rounds the floating Overlay panel. Standalone media and CTA buttons keep their own styles. |
+| Offcanvas | Keep every pane square. Use `--offcanvas-border-radius` only for the centered modal. |
+| Status, Error Summary and boxed Link Group | The radius hooks round only the two corners opposite the inline-start accent. Air uses the same treatment for Summary Box. |
+
 ## Glass in Air
 
 Load `src/skins/air/lib/_glass.scss` by a relative Sass path from an Air module. Use `glass.glass($surface, $backdrop: contextual)` inside the module's skin layer. The material paints a tint, blurred backdrop, inset rims, and shadow. Choose the component's ink, radius, and layout separately.

@@ -78,6 +78,8 @@
         }
 
         @media (forced-colors: active) {
+          border-inline-start-color: Canvas;
+
           &:enabled:is(:hover, :focus-visible, :checked) {
             border-inline-start-color: Highlight;
           }

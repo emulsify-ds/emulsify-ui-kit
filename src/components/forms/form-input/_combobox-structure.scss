@@ -239,6 +239,10 @@
     &[aria-disabled='true'] {
       color: GrayText;
     }
+
+    @media (forced-colors: active) {
+      border-inline-start-color: Canvas;
+    }
   }
 
   .form-input__combobox-contact {

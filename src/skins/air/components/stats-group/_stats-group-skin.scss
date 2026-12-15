@@ -27,7 +27,8 @@
     padding: var(--stats-group-padding, #{space(24)});
     border-block-start: var(--bw-lg) solid
       var(--stats-group-accent, var(--local-stats-group-accent));
-    border-radius: var(--r-lg);
+    border-end-start-radius: var(--r-lg);
+    border-end-end-radius: var(--r-lg);
     color: var(--clr-body);
     text-align: center;
 

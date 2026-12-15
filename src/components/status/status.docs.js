@@ -99,7 +99,7 @@ Organize outcome messages by type in PHP and pass localized labels from your the
 
 ## Theming
 
-Status inherits the surrounding light or dark variation. The accent colors the stripe and tint. The message and icon use the body color. Override \`--status-background\` on the wrapper to customize its fill.
+Status inherits the surrounding light or dark variation. Air uses the status accent for the icon and Classic uses the body color. Set \`--status-background\` on the wrapper to customize the fill. Each message keeps a straight inline-start edge. The \`--status-border-radius\` hook rounds only the two opposite corners.
 
 Without the skin, messages keep their labels, icons, and wrapping layout, and dismiss controls retain keyboard access and focus recovery.
 

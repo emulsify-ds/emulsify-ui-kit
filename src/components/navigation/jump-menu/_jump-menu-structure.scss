@@ -211,6 +211,11 @@ $available-height: calc(
           border-block-end-color: Highlight;
         }
       }
+
+      // Forced colors can paint the transparent space reserved for the marker.
+      @media (forced-colors: active) {
+        border-block-end-color: Canvas;
+      }
     }
 
     @media (scripting: enabled) {

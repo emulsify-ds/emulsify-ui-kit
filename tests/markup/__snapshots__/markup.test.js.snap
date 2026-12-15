@@ -8229,7 +8229,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            498 tokens
+            497 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -13749,7 +13749,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--r-lg skin sets the lg corner radius. accordion announcement aside audio-player banner callout disclosure embed footer form-input forms header image jump-menu language main stats-group summary-box teaser text-with-media video"
+              data-token-keywords="--r-lg skin sets the lg corner radius. accordion aside audio-player banner callout disclosure embed footer form-input forms image language main stats-group summary-box teaser text-with-media video"
             >
               <button
                 aria-label="Copy --r-lg"
@@ -13796,12 +13796,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, aside, audio-player, banner, callout, disclosure, embed, footer, form-input, forms, header, image, jump-menu, language, main, stats-group, summary-box, teaser, text-with-media, video.
+                Used by accordion, aside, audio-player, banner, callout, disclosure, embed, footer, form-input, forms, image, language, main, stats-group, summary-box, teaser, text-with-media, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--r-xl skin sets the extra-large corner radius for panels, banners, and dialogs. banner container form-input hero offcanvas page-title"
+              data-token-keywords="--r-xl skin sets the extra-large corner radius for standalone media and centered dialogs. form-input hero offcanvas page-title"
             >
               <button
                 aria-label="Copy --r-xl"
@@ -13819,7 +13819,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Skin
               </strong>
               <p>
-                Sets the extra-large corner radius for panels, banners, and dialogs.
+                Sets the extra-large corner radius for standalone media and centered dialogs.
               </p>
               <dl>
                 <dt>
@@ -13848,7 +13848,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by banner, container, form-input, hero, offcanvas, page-title.
+                Used by form-input, hero, offcanvas, page-title.
               </p>
             </li>
             <li
@@ -23876,44 +23876,6 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--banner-media-radius hook adjusts the banner media radius. banner"
-            >
-              <button
-                aria-label="Copy --banner-media-radius"
-                class="js-copy-trigger sb-copy-trigger"
-                data-usage="var(--banner-media-radius)"
-                type="button"
-              >
-                <code
-                  class="sb-custom-property-name"
-                >
-                  --banner-media-radius
-                </code>
-              </button>
-              <strong>
-                Hook
-              </strong>
-              <p>
-                Adjusts the banner media radius.
-              </p>
-              <ul>
-                <li>
-                  <code>
-                    var(--r-lg)
-                  </code>
-                </li>
-                <li>
-                  <code>
-                    var(--r-md)
-                  </code>
-                </li>
-              </ul>
-              <p>
-                Used by banner.
-              </p>
-            </li>
-            <li
-              class="sb-token-card"
               data-token-keywords="--banner-padding hook adjusts the banner padding. banner"
             >
               <button
@@ -25362,7 +25324,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--error-summary-border-radius hook adjusts the error summary border radius. error-summary"
+              data-token-keywords="--error-summary-border-radius hook rounds only the two corners opposite the error accent. error-summary"
             >
               <button
                 aria-label="Copy --error-summary-border-radius"
@@ -25380,7 +25342,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Hook
               </strong>
               <p>
-                Adjusts the error summary border radius.
+                Rounds only the two corners opposite the error accent.
               </p>
               <ul>
                 <li>
@@ -26840,7 +26802,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--link-group-border-radius hook adjusts the link group border radius. link-group"
+              data-token-keywords="--link-group-border-radius hook rounds only the two corners opposite the box accent. link-group"
             >
               <button
                 aria-label="Copy --link-group-border-radius"
@@ -26858,7 +26820,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Hook
               </strong>
               <p>
-                Adjusts the link group border radius.
+                Rounds only the two corners opposite the box accent.
               </p>
               <ul>
                 <li>
@@ -27367,7 +27329,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--offcanvas-border-radius hook adjusts the offcanvas border radius. offcanvas"
+              data-token-keywords="--offcanvas-border-radius hook applies only to centered modals. edge panes stay square. offcanvas"
             >
               <button
                 aria-label="Copy --offcanvas-border-radius"
@@ -27385,7 +27347,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Hook
               </strong>
               <p>
-                Adjusts the offcanvas border radius.
+                Applies only to centered modals. Edge panes stay square.
               </p>
               <ul>
                 <li>
@@ -28647,7 +28609,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--status-border-radius hook adjusts the status border radius. status"
+              data-token-keywords="--status-border-radius hook rounds only the two corners opposite the message accent. status"
             >
               <button
                 aria-label="Copy --status-border-radius"
@@ -28665,7 +28627,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Hook
               </strong>
               <p>
-                Adjusts the status border radius.
+                Rounds only the two corners opposite the message accent.
               </p>
               <ul>
                 <li>

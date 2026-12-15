@@ -1927,9 +1927,6 @@
             "true"
           ],
           "data-component-texture": [],
-          "data-component-width": [
-            "full"
-          ],
           "data-cta-variant": [
             "link",
             "secondary"
@@ -1938,10 +1935,6 @@
         "customProperties": {
           "--banner-gap": "0",
           "--banner-media-position": "center top",
-          "--banner-media-radius": [
-            "var(--r-lg)",
-            "var(--r-md)"
-          ],
           "--banner-padding": [
             "#{space(32)} #{space(12)}",
             "#{space(32)} #{space(40)}"
@@ -1956,16 +1949,11 @@
         "customPropertyLayers": {
           "--banner-gap": "structure",
           "--banner-media-position": "structure",
-          "--banner-media-radius": "skin",
           "--banner-padding": "skin",
           "--banner-panel-background": "skin",
           "--container-texture-color": "skin"
         },
         "customPropertySkins": {
-          "--banner-media-radius": [
-            "air",
-            "classic"
-          ],
           "--banner-padding": [
             "air",
             "classic"

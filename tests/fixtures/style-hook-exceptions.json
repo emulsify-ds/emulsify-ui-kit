@@ -19,7 +19,6 @@
     "--text-with-media-spotlight-shadow": "Public shadow override for the Spotlight panel.",
     "--callout-radius": "Public radius override for the Callout surface.",
     "--banner-media-position": "Public crop position for Banner media.",
-    "--banner-media-radius": "Public corner radius for Color Block media.",
     "--banner-panel-background": "Public background override for the copy panel.",
     "--announcement-accent": "Public status accent used for the message stripe and related accents.",
     "--announcement-icon-color": "Public foreground override for the status icon.",

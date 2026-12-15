@@ -78,6 +78,7 @@
         var(--local-jump-menu-border-inline-start-color-current)
       );
       border-inline-start-width: 3px;
+      border-radius: 0;
       font-weight: font-weight('primary-bold');
       color: var(--clr-heading);
       background-color: var(--clr-layer);
@@ -98,10 +99,6 @@
     @include -bar-glass;
 
     border-block-end: var(--bw-sm) solid glass.hairline();
-
-    &:not([data-jump-menu-width='full']) {
-      border-radius: var(--r-lg);
-    }
 
     > .jump-menu__heading {
       @include body-s;
@@ -192,7 +189,6 @@
             position: absolute;
             z-index: -1;
             inset: 0;
-            border-radius: inherit;
 
             @container jump-menu-bar scroll-state(stuck: block-start) {
               --local-glass-ambient-shadow: inherit;

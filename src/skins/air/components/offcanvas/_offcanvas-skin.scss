@@ -6,16 +6,15 @@
 @include skin {
   .offcanvas__dialog {
     --offcanvas-enter-transform: scale(0.98);
-    --local-offcanvas-border-radius: var(
-      --offcanvas-border-radius,
-      var(--r-xl)
-    );
 
     @include layer-surface(var(--offcanvas-background, var(--clr-layer)));
 
     border-color: var(--offcanvas-border-color, var(--clr-border));
-    border-radius: var(--local-offcanvas-border-radius);
     color: var(--clr-body);
+
+    &[data-offcanvas-type='modal']:modal {
+      border-radius: var(--offcanvas-border-radius, var(--r-xl));
+    }
 
     &:is(:modal, :popover-open) {
       @include glass.glass(
@@ -87,31 +86,16 @@
     &[data-offcanvas-type='pane'] {
       --offcanvas-enter-transform: translateX(100%);
 
-      // Clear the corners on the physical edge where structure docks the pane.
-      &[data-offcanvas-direction='right'] {
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 0;
-      }
-
       &[data-offcanvas-direction='left'] {
         --offcanvas-enter-transform: translateX(-100%);
-
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
       }
 
       &[data-offcanvas-direction='top'] {
         --offcanvas-enter-transform: translateY(-100%);
-
-        border-top-left-radius: 0;
-        border-top-right-radius: 0;
       }
 
       &[data-offcanvas-direction='bottom'] {
         --offcanvas-enter-transform: translateY(100%);
-
-        border-bottom-right-radius: 0;
-        border-bottom-left-radius: 0;
       }
     }
   }

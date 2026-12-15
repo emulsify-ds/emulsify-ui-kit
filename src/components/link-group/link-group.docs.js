@@ -92,7 +92,7 @@ Map a link field or menu selection to label and URL pairs. The slot accepts comp
 
 ## Theming
 
-The container forwards width, alignment, spacing, anchor, and colorway. A button group with its background enabled uses the shared contained style. Boxes use the current raised surface role. Set \`--link-group-box-background\` on the list wrapper to override that fill and check the resulting contrast.
+The container forwards width, alignment, spacing, anchor, and colorway. A button group with its background enabled uses the shared contained style. Boxes use the current raised surface role. Set \`--link-group-box-background\` on the list wrapper to override that fill and check the resulting contrast. The \`--link-group-border-radius\` hook rounds only the two corners opposite the inline-start accent on each box.
 
 Structure keeps the wrapping button layout, responsive box grid, and CTA targets and focus indicators.
 

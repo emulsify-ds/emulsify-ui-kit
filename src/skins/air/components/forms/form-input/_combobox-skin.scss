@@ -168,8 +168,6 @@
   .form-input__combobox-option {
     @include transition((background-color, border-color));
 
-    border-radius: var(--r-md);
-
     &:not([aria-disabled='true']):is(:hover, [aria-selected='true']) {
       border-inline-start-color: var(--clr-link);
       background-color: var(--clr-layer-1);

@@ -21,7 +21,7 @@ const geometricName = /-(?:image|position|size|repeat)(?:-|$)/u;
 const paintFallback = /^(?:var|color-mix)\(.*\bvar\(\s*--clr-|^var\(\s*--clr-/u;
 const assetValue = /\b(?:url|src|image|(?:-webkit-)?image-set)\s*\(/iu;
 // Recognize old exports only to discard these pairs during migration.
-const retiredHooks = new Map([
+const retiredLensHooks = new Map([
   ['--glass-lens', 'url(#emulsify-lens)'],
   ['--glass-lens-large', 'url(#emulsify-lens-large)'],
 ]);
@@ -151,27 +151,38 @@ function localHooks(root) {
 }
 
 /**
- * Drop only the former fragment pairs from imported CSS and its saved controls.
+ * Remove retired hooks from old CSS and saved controls without accepting new URLs.
  * @param {object} root - Parsed root declarations.
  * @param {object} overrides - Optional controls from the metadata comment.
  * @param {boolean} migrate - Whether this read can convert old settings.
- * @returns {string|undefined} Notice to show when any setting was removed.
+ * @returns {string} Conversion notices, or an empty string when nothing changed.
  */
-function retireGlassHooks(root, overrides, migrate) {
-  let notice;
-  for (const [name, fragment] of retiredHooks) {
-    for (const values of [root, overrides]) {
-      if (!isRecord(values) || !Object.hasOwn(values, name)) continue;
-      if (!migrate || values[name] !== fragment)
-        throw new Error(
-          `Remove ${name}. Air applies edge refraction automatically.`,
+function retireHooks(root, overrides, migrate) {
+  const notices = new Set();
+  for (const values of [root, overrides]) {
+    if (!isRecord(values)) continue;
+    for (const [name, value] of Object.entries(values)) {
+      if (name === '--banner-media-radius') {
+        if (!migrate || typeof value !== 'string' || assetValue.test(value))
+          throw new Error(
+            `Remove ${name}. Banner Color Block has square corners.`,
+          );
+        notices.add(
+          'Removed --banner-media-radius. Banner Color Block has square corners.',
         );
+      } else if (retiredLensHooks.has(name)) {
+        if (!migrate || value !== retiredLensHooks.get(name))
+          throw new Error(
+            `Remove ${name}. Air applies edge refraction automatically.`,
+          );
+        notices.add(
+          'Removed obsolete glass hooks. Air applies edge refraction automatically.',
+        );
+      } else continue;
       delete values[name];
-      notice =
-        'Removed obsolete glass hooks. Air applies edge refraction automatically.';
     }
   }
-  return notice;
+  return [...notices].join(' ');
 }
 
 /**
@@ -238,7 +249,7 @@ export function parseSkinSettingsFile(
       root[name] = value;
     }
   }
-  const notice = retireGlassHooks(root, metadata.settings.overrides, migrate);
+  const notice = retireHooks(root, metadata.settings.overrides, migrate);
   for (const [name, value] of Object.entries(root)) {
     if (!names.has(name)) {
       throw new Error(
@@ -357,7 +368,7 @@ function readSettings(view, context, skin, applied) {
     if (css) {
       const file = parseSkinSettingsFile(css, context, { migrate: true });
       if (file.skin === skin) {
-        // Storybook applies this text directly. Never replay a retired URL.
+        // Storybook applies this text directly. Never replay retired hooks.
         if (file.notice) css = writeSkinSettingsFile(file, context);
         return { ...file, css };
       }

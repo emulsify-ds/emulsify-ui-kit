@@ -22,7 +22,8 @@
       --summary-box-border-color,
       var(--local-summary-box-border-color)
     );
-    border-radius: var(--r-lg);
+    border-start-end-radius: var(--r-lg);
+    border-end-end-radius: var(--r-lg);
     color: var(--clr-body);
 
     & {

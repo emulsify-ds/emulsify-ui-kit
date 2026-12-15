@@ -118,9 +118,11 @@ Map a post title, image, and destination to props. Set the media type to video f
 
 Set the shared section width, spacing, and colorway props. The banner inherits surrounding color roles when both colorway props are omitted. In Overlay, the width setting still sizes the inner content area. Set \`banner__texture\` to \`waves\`, \`blueprint\`, \`dot-grid\`, \`contour\`, or \`none\`. The neutral colorway tint gives Overlay media a subtle texture. Use \`--container-texture-color\` on the section wrapper to change the tint, or choose \`none\` to remove the texture.
 
-In Classic, Color Block uses the opposite variation of the named colorway and Overlay uses the surrounding variation. Classic paints both panels with opaque fills. In Air, Color Block uses the section's color roles and regular glass. Air Overlay uses photo glass over media. Over the brand gradient, both Air styles use clear glass and white text. Air rounds the panel and Color Block media at the lg radius and non-full-width sections at the xl radius.
+In Classic, Color Block uses the opposite variation of the named colorway and Overlay uses the surrounding variation. Classic paints both panels with opaque fills. In Air, Color Block uses the section's color roles and regular glass. Air Overlay uses photo glass over media. Over the brand gradient, both Air styles use clear glass and white text.
 
-Scope \`--banner-panel-background\` to customize the copy panel fill, and check text contrast again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap, \`--banner-media-radius\` for Color Block media corners, and \`--banner-media-position\` for the crop position. The default crop position is center top.
+In both skins, the outer Container and the Color Block copy and media have square corners, including when they stack. Air rounds the floating Overlay panel with the lg radius. Buttons keep their own corner treatment.
+
+Scope \`--banner-panel-background\` to customize the copy panel fill, and check text contrast again whenever the panel fill or texture tint changes. Use \`--banner-gap\` for the layout gap and \`--banner-media-position\` for the crop position. The default crop position is center top.
 
 Set \`--banner-padding\` for the copy panel inset. The texture tint hook can be set on the section or an ancestor.
 

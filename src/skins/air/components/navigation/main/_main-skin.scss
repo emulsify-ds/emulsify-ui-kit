@@ -48,6 +48,7 @@
       &[aria-current='page'] {
         --local-main-color-link: var(--clr-heading);
 
+        border-radius: 0;
         box-shadow: inset 0 -2px 0 var(--clr-highlight);
 
         @media (forced-colors: active) {

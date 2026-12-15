@@ -19,6 +19,8 @@
       var(--local-status-border-color)
     );
     border-radius: var(--status-border-radius, var(--r-md));
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
     color: var(--status-color, var(--clr-body));
     background: var(
       --status-background,

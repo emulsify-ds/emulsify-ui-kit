@@ -124,6 +124,21 @@ async function applyRounded(page) {
   await expectState(page, false);
   await page.select(preset, 'Rounded');
   await page.click('[data-skin-settings-hooks] > summary');
+  await page.select('[data-hook-component]', 'banner');
+  assert.ok(await page.$('[data-hook-name="--banner-media-position"]'));
+  assert.equal(await page.$('[data-hook-name="--banner-media-radius"]'), null);
+  await page.select('[data-hook-component]', 'offcanvas');
+  assert.match(
+    await page.$eval(
+      '[data-hook-name="--offcanvas-border-radius"]',
+      (input) =>
+        document.getElementById(input.getAttribute('aria-describedby'))
+          .textContent,
+    ),
+    /only to centered modals/u,
+  );
+  await page.type('[data-hook-name="--offcanvas-border-radius"]', '37px');
+  await page.keyboard.press('Tab');
   await page.type('[data-hook-search]', '--cta-color');
   const hook = '[data-hook-name="--cta-color"]';
   await page.type(hook, 'var(--clr-heading)');
@@ -212,6 +227,81 @@ async function checkNavigation(page) {
   );
 }
 
+/** Applied radii must leave joined surfaces and one-sided markers straight. */
+async function checkRoundedEdges(page) {
+  const show = async (id, args = '') => {
+    await page.goto(
+      `${server.baseUrl}/iframe.html?viewMode=story&id=${id}&globals=skin:air&args=${args}`,
+    );
+    await page.waitForSelector('head[data-emulsify-settings="air"]');
+  };
+  const radius = async (selector, expected = '0px', pseudo = null) => {
+    const element = await page.waitForSelector(selector);
+    const value = await element.evaluate(
+      (node, part) => getComputedStyle(node, part).borderRadius,
+      pseudo,
+    );
+    assert.equal(value, expected, selector + (pseudo ?? ''));
+  };
+  const straightAccent = async (selector, edge) => {
+    await page.waitForSelector(selector);
+    const corners = await page.$$eval(
+      selector,
+      (items, side) =>
+        items.map((item) => {
+          const css = getComputedStyle(item);
+          return [
+            css.borderStartStartRadius,
+            side === 'top'
+              ? css.borderStartEndRadius
+              : css.borderEndStartRadius,
+          ];
+        }),
+      edge,
+    );
+    assert.ok(corners.length > 1, selector);
+    for (const pair of corners)
+      assert.deepEqual(pair, ['0px', '0px'], selector);
+  };
+
+  await show('layout-container--container', 'container__style:contained');
+  await radius('.container');
+  await radius('.container__inner');
+  await radius('.container', '0px', '::after');
+  await show('components-banner--banner', 'banner__style:color-block');
+  await radius('.container--banner');
+  await radius('.banner__content');
+  await radius('.banner__media img');
+  await expectPaint(page, '.banner__content ' + cta, 'rounded');
+  await show('components-banner--banner', 'banner__media_type:video');
+  await radius('.banner__media .video__player');
+
+  await show('components-stats-group--stats-group');
+  await straightAccent('.stats-group__item', 'top');
+  await show('components-status--status', 'status__dismissible:!true');
+  await straightAccent('.status__message', 'inline-start');
+  await show('components-navigation-section--section');
+  await radius('.section__link[aria-current="page"]');
+  for (const layout of ['list', 'bar']) {
+    await show(
+      'components-navigation-jump-menu--jump-menu',
+      'jump_menu__layout:' + layout,
+    );
+    await radius('.jump-menu__link[aria-current="true"]');
+  }
+  for (const type of ['pane', 'modal']) {
+    await show('components-offcanvas--offcanvas', 'offcanvas__type:' + type);
+    await page.waitForSelector('[data-offcanvas-ready]');
+    await radius('.offcanvas__dialog');
+    await page.click('.offcanvas__trigger');
+    await radius(
+      '.offcanvas__dialog:is(:modal, :popover-open)',
+      type === 'modal' ? '37px' : '0px',
+    );
+    await page.keyboard.press('Escape');
+  }
+}
+
 /** Clearing either editor must keep the other editor’s applied changes. */
 async function checkEditors(page) {
   await open(page, settings, 'classic');
@@ -273,6 +363,7 @@ try {
   await expectPaint(otherTab, '#storybook-root ' + cta, 'default');
   await otherTab.close();
   await checkNavigation(page);
+  await checkRoundedEdges(page);
   await checkEditors(page);
   assert.deepEqual(errors, []);
   console.log(
