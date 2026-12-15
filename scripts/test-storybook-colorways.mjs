@@ -57,16 +57,18 @@ async function expectPreview(page, item, mode, skin, firstPaint = false) {
     [expected, mode, skin, ''].join('|'),
   );
   const frames = await page.evaluate(() => window.__kitPaints);
-  const { scopes, scheme, color } = await frame.evaluate(() => {
+  const { scopes, selection, scheme, color } = await frame.evaluate(() => {
     const nodes = document.querySelectorAll('.js-container');
     const css = getComputedStyle(nodes[0]);
     return {
       scopes: nodes.length,
+      selection: nodes[0].dataset.componentColorway,
       scheme: css.colorScheme,
       color: css.getPropertyValue('--clr-body').trim(),
     };
   });
   assert.equal(scopes, 1, 'Use just one Container for the preview');
+  assert.equal(selection, expected);
   assert.equal(scheme, mode);
   assert.ok(color);
   const settled = [expected, mode, skin, color].join('|');
@@ -138,15 +140,19 @@ try {
   await select(page, 'Container Colorway Variation', 'light');
   await expectPreview(page, second, 'light', 'classic');
   await select(page, 'Preview an installed skin', 'none');
-  await expectPreview(page, second, 'light', 'none');
+  const canvas = await expectPreview(page, second, 'light', 'none');
   await page.click('#components-heading');
   await page.waitForSelector('#components-heading--heading', { visible: true });
   await page.click('#components-heading--heading');
   await page.waitForFunction(() =>
     location.search.includes('components-heading--heading'),
   );
-  const heading = await expectPreview(page, second, 'light', 'none');
-  await heading.waitForSelector('#storybook-root .heading');
+  // CTA and Heading share a paint signature. Wait for the new story to mount
+  // before reading its Container, even when the manager URL has changed.
+  await canvas.waitForSelector('#storybook-root .js-container .heading', {
+    visible: true,
+  });
+  await expectPreview(page, second, 'light', 'none');
   await select(page, 'Preview an installed skin', 'air');
   await expectPreview(page, second, 'light', 'air');
   await open('docs/components-cta--docs', direct);
