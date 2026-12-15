@@ -430,19 +430,31 @@ A skin settings file is plain, unlayered CSS. Set skin tokens, space and section
   --space-section: var(--space-48);
   --cta-background-color: var(--clr-link);
 }
+
+:where([data-component-colorway]) {
+  --cta-background-color: var(--clr-link);
+}
 ```
 
-Color hooks accept a role such as `var(--clr-link)` or a `color-mix()` that combines a role with another role, `transparent`, or `currentColor`. An alias set on `:root` resolves there against System at the root, then descendants inherit the resolved value. To resolve a hook against the roles of a particular section, declare the alias on that Container in project CSS.
+Color hooks accept a role such as `var(--clr-link)` or a `color-mix()` that combines a role with another role, `transparent`, or `currentColor`. An alias declared only on `:root` resolves against System. Skin Settings repeats role-dependent hooks on `:where([data-component-colorway])` so each Container resolves them against its own roles, including nested light and dark sections. The checker accepts this final rule only when it repeats exactly those hooks. Import and re-export older root-only files to add it.
 
-Run `npm run tokens:check -- --settings ./studio-settings.css` to validate the file. For a site, load the settings stylesheet alongside your compiled kit CSS. In Storybook, register it through the Settings control. The preview applies the selected settings after the palette stylesheet. **Settings → None** clears settings overrides. **Serif** uses serif headings, square corners, and roomy spacing. **Rounded** uses rounder corners and compact spacing. These samples work with the available skins and colorways. [Serif settings](../src/storybook/settings/serif.css) · [Rounded settings](../src/storybook/settings/rounded.css) · [Preview setup](../README.md#preview-colorways-in-storybook)
+Run `npm run tokens:check -- --settings ./studio-settings.css` to validate the file. For a site, load the settings stylesheet alongside your compiled kit CSS. In Storybook, import the file into **Guides → Skin Settings**, then select **Apply to Storybook**. **Serif** uses serif headings, square corners, and roomy spacing. **Rounded** uses rounder corners and compact spacing. These samples work with the available skins and colorways. [Serif settings](../src/storybook/settings/serif.css) · [Rounded settings](../src/storybook/settings/rounded.css) · [Preview setup](../README.md#preview-colorways-in-storybook)
 
-Run `npm run a11y -- --settings serif` and `npm run test:layout -- --settings serif` to check a preset, or use `rounded` for the other sample.
+Run `npm run a11y -- --settings serif` and `npm run test:layout -- --settings serif` to check a preset, or use `rounded` for the other sample. Browser checks select the preset on the page and apply it in the same tab before inspecting the story. Choose an installed skin for these checks.
 
 ## Skin Settings
 
-Open **Guides → Skin Settings** and choose an installed skin. Choose a theme and variation for the specimen, then edit type, shape, motion, and opacity under **Skin Tokens**. **Density** scales the spacing steps and adjusts section rhythm and widths. In **Skin and Component Hooks**, filter by component or hook to find documented overrides for the selected skin. Clear a token or hook value to restore its default.
+Open **Guides → Skin Settings** and choose an installed skin. Set **Container Colorway** and **Container Colorway Variation** for the specimen, then edit type, shape, motion, and opacity under **Skin Tokens**. **Density** scales the spacing steps and adjusts section rhythm and widths. In **Skin and Component Hooks**, filter by component or hook to find documented overrides for the selected skin. Clear a token or hook value to restore its default.
 
-The tool keeps the draft in browser storage when available. Choose **Settings → Custom** to use it across Storybook or follow **View Component With Custom Settings** from the hooks panel. Choose **None** again to clear the preview while keeping the draft.
+Choose **Serif** or **Rounded** to start from a preset. Edits update the specimen and save a draft for that skin. **Apply to Storybook** takes a snapshot of the valid draft. Its status tells you when the draft and snapshot differ. Use the component link in the hooks panel to inspect the selected skin in the same tab.
+
+The snapshot follows the skin across Canvas, Docs, colorway switches and reloads in this tab. Switch to another skin to see its own settings. Switch back to restore the previous preview. **Structure only** stays free of settings. Colorway Builder has its own preview, which can run alongside skin settings.
+
+- **Clear preview** removes this skin’s applied snapshot and keeps its draft.
+- **Reset draft** restores the editor’s defaults for this skin. The last applied settings stay in effect until you clear or apply again.
+- Invalid edits and failed imports leave the last valid preview in place.
+
+The editor uses local storage for drafts and session storage for snapshots, keyed by Storybook directory and skin. If storage is blocked, it keeps changes in memory and warns you. Download your CSS before reloading. Local font files stay on the page.
 
 | Export | Use |
 | --- | --- |

@@ -42,6 +42,7 @@ function fontSnippets(name) {
  * Enables file preview and optional draft stack edits through native controls.
  * @param {HTMLElement} canvas - Storybook preview canvas.
  * @param {object} builder - Skin Settings controller for draft settings.
+ * @returns {Function|undefined} Clear local files and snippets on reset or a skin switch.
  */
 export function initSkinSettingsFonts(canvas, builder) {
   const panel = canvas.querySelector('[data-skin-settings-local-fonts]');
@@ -159,4 +160,11 @@ export function initSkinSettingsFonts(canvas, builder) {
 
   for (const input of inputs) input.addEventListener('change', previewFont);
   actions.addEventListener('click', handleAction);
+  /** Also clear public snippet text when switching the draft. */
+  function resetFonts() {
+    clearPreview();
+    updateSnippets();
+    status.textContent = '';
+  }
+  return resetFonts;
 }

@@ -216,21 +216,19 @@ Add `src/tokens/brand.tokens.json` for project color and foundation overrides. P
 
 ### Preview colorways in Storybook
 
-Base installs **Guides → Colorway Builder** and **Guides → Skin Settings**. The kit requires Emulsify Core 5.0 or later. Add Skin, Container Colorway, Container Colorway Variation and Settings in `config/emulsify-core/storybook/preview.js`. Storybook reads the colorway labels, order and default from the generated tokens. With no installed names, the toolbar offers System.
+Base installs **Guides → Colorway Builder** and **Guides → Skin Settings**. The kit requires Emulsify Core 5.0 or later. Add Skin, Container Colorway and Container Colorway Variation in `config/emulsify-core/storybook/preview.js`. Storybook reads the colorway labels, order and default from the generated tokens. With no installed names, the toolbar offers System.
 
 ```js
-import StudioSettings from '../../../src/tokens/studio-settings.css?raw';
 import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
 import * as skins from 'virtual:emulsify-skins';
 
 export const { globalTypes, initialGlobals, loaders, decorators } =
-  createStorybookTheming({
-    skins,
-    settings: { Studio: StudioSettings },
-  });
+  createStorybookTheming({ skins });
 ```
 
-Merge these annotations with any globals and decorators you already export. In Colorway Builder, remap a role for one Container Colorway or edit the shared palette. Use **Apply to Storybook** to try a draft in the current tab and **Clear Preview** to restore the installed palette. In Skin Settings, choose **Settings → Custom** to try your current draft alongside the selected colorway and skin, or **Settings → None** to clear its overrides. [Colorway Builder](docs/styling.md#colorway-builder) · [Skin Settings](docs/styling.md#skin-settings)
+Merge these annotations with any globals and decorators you already export. In Colorway Builder, remap a role for one Container Colorway or edit the shared palette. Use **Apply to Storybook** to try a draft in the current tab and **Clear Preview** to restore the installed palette.
+
+Open **Guides → Skin Settings** and choose a skin. Try **Serif**, **Rounded** or your own edits in the specimen. Choose **Apply to Storybook** to preview that snapshot in Canvas and Docs across every colorway in this tab. Switch skins in the toolbar to compare them. **Clear preview** removes only the selected skin's override and keeps the draft. [Colorway Builder](docs/styling.md#colorway-builder) · [Skin Settings](docs/styling.md#skin-settings)
 
 ### Start with structure only
 

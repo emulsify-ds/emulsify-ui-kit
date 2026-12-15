@@ -5,6 +5,7 @@
 import { createRequire } from 'node:module';
 import pa11y from 'pa11y';
 import { launch } from 'puppeteer';
+import { applySettingsPreset, storybookGlobals } from './storybook-globals.mjs';
 
 const requireFromPa11y = createRequire(import.meta.resolve('pa11y'));
 const axePath = requireFromPa11y.resolve('axe-core/axe.min.js');
@@ -44,18 +45,16 @@ const views = [
  * @param {import('puppeteer').Browser} browser - Browser shared with the story audit.
  * @param {string} baseUrl - URL of the running Storybook.
  * @param {object} [options] - Options for Storybook stories embedded in Docs.
- * @param {string} [options.globals] - Encoded Storybook preview globals.
+ * @param {string} [options.settings] - Optional preset to apply from Skin Settings.
  * @returns {Promise<boolean>} Whether every view passes.
  */
-export async function auditStorybookInterface(
-  browser,
-  baseUrl,
-  { globals } = {},
-) {
+export async function auditStorybookInterface(browser, baseUrl, options = {}) {
+  const globals = storybookGlobals(options);
   const page = await browser.newPage({ type: 'window' });
   let failed = 0;
   try {
     await page.setViewport({ width: 1440, height: 1000 });
+    await applySettingsPreset(page, baseUrl, options);
     for (const { label, path, ready, search } of views) {
       try {
         // Search opens inside the Welcome manager already on screen.

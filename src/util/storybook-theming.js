@@ -1,12 +1,12 @@
 /**
- * @file Shares skin, colorway and settings controls across Storybook previews.
+ * @file Applies the selected skin, colorway and tab previews across Storybook.
  */
 
 import components from '../components/components.json' with { type: 'json' };
 import summary from '../components/components.summary.json' with { type: 'json' };
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import {
-  readSkinSettingsDraft,
+  readAppliedSettings,
   skinSettingsChange,
 } from './skin-settings-file.js';
 import {
@@ -124,10 +124,9 @@ function setPreviewLayers(nextHideSkin, nextHideThemes) {
 }
 
 /**
- * Creates preview annotations for installed skins, colorways and settings.
+ * Creates preview annotations for installed skins and colorways.
  *
  * @param {object} [options] - Storybook theme and skin settings.
- * @param {{[name: string]: string}} [options.settings] - Display names mapped to skin settings CSS.
  * @param {string} [options.lens] - Inline Air lens filters for the optional toolbar control.
  * @param {object} [options.skins] - Core's virtual skin module.
  * @param {string} [options.skins.activeSkin] - Skin baked into the preview's stylesheets.
@@ -136,7 +135,6 @@ function setPreviewLayers(nextHideSkin, nextHideThemes) {
  * @returns {object} Storybook global types, initial globals, and decorators.
  */
 export function createStorybookTheming({
-  settings = {},
   lens,
   skins: { activeSkin = 'none', skins = [], loadSkinStyles } = {},
 } = {}) {
@@ -147,25 +145,8 @@ export function createStorybookTheming({
     skinNames.add(name);
   }
   skinItems.push({ value: 'none', title: 'Structure only' });
-  const presets = new Map();
-  const settingsItems = [{ value: 'none', title: 'None' }];
-  for (const [title, css] of Object.entries(settings)) {
-    const value = title.toLowerCase().trim().replace(/\s+/gu, '-');
-    if (
-      !/^[a-z0-9-]+$/u.test(value) ||
-      value === 'none' ||
-      value === 'custom' ||
-      presets.has(value)
-    )
-      throw new Error(`Invalid or duplicate Storybook settings name: ${title}`);
-    presets.set(value, css);
-    settingsItems.push({ value, title });
-  }
-  settingsItems.push({ value: 'custom', title: 'Custom' });
-
   let useSystem;
   let selectedSkin;
-  let selectedSettings;
   let toolbarSkin;
   let guideSkin;
   let storyId;
@@ -245,26 +226,25 @@ export function createStorybookTheming({
       );
   }
 
-  /** Applies the selected unlayered settings after the editor preview. */
+  /** Keep the editor's specimen isolated from the snapshot used by other stories. */
   function applySettings() {
     const { head } = document;
-    const css =
-      selectedSettings === 'custom'
-        ? readSkinSettingsDraft(window, { tokens, components })?.css
-        : presets.get(selectedSettings);
     const current = head.querySelector(settingsStyle);
-    if (!css) current?.remove();
-    else if (
-      current?.textContent !== css ||
-      current.dataset.emulsifySettings !== selectedSettings
-    ) {
-      const style = document.createElement('style');
-      style.dataset.emulsifySettings = selectedSettings;
-      style.textContent = css;
+    const file =
+      storyId === settingsGuide
+        ? undefined
+        : readAppliedSettings(window, { tokens, components }, toolbarSkin);
+    if (!file) {
       current?.remove();
-      head.append(style);
+      head.removeAttribute('data-emulsify-settings');
+      return;
     }
-    head.dataset.emulsifySettings = selectedSettings;
+    if (current?.textContent === file.css) return;
+    const style = current ?? document.createElement('style');
+    style.dataset.emulsifySettings = file.skin;
+    style.textContent = file.css;
+    if (!current) head.append(style);
+    head.dataset.emulsifySettings = file.skin;
   }
 
   /**
@@ -354,15 +334,6 @@ export function createStorybookTheming({
           ],
         },
       },
-      settings: {
-        name: 'Settings',
-        description: 'Apply settings to the current skin and colorway.',
-        toolbar: {
-          icon: 'cog',
-          dynamicTitle: true,
-          items: settingsItems,
-        },
-      },
       ...(lens && {
         lens: {
           name: 'Lens',
@@ -382,7 +353,6 @@ export function createStorybookTheming({
       skin: activeSkin,
       colorway: installedColorways.selected.value,
       colorwayVariation: 'light',
-      settings: 'none',
       ...(lens && { lens: 'off' }),
     },
     loaders: [preloadSkin],
@@ -396,19 +366,11 @@ export function createStorybookTheming({
        * @param {object} context.globals - Storybook preview globals.
        * @param {string} context.globals.colorway - The requested colorway.
        * @param {string} context.globals.skin - The selected skin.
-       * @param {string} context.globals.settings - The selected settings.
        * @param {string} [context.globals.lens] - The selected lens mode.
        * @param {object} [context.loaded] - Values from Storybook loaders.
        * @returns {React.ReactElement} The wrapped story.
        */
-      (
-        Story,
-        {
-          id,
-          globals: { colorway, skin, settings: activeSettings, lens: lensMode },
-          loaded,
-        },
-      ) => {
+      (Story, { id, globals: { colorway, skin, lens: lensMode }, loaded }) => {
         if (useSystem === undefined) {
           window.addEventListener(customColorwayChange, applyColorwayPreview);
           window.addEventListener(skinSettingsChange, applySettings);
@@ -420,10 +382,6 @@ export function createStorybookTheming({
         useSystem =
           colorway === 'system' ||
           installedColorways.selected.value === 'system';
-        selectedSettings =
-          activeSettings === 'custom' || presets.has(activeSettings)
-            ? activeSettings
-            : 'none';
         const nextToolbarSkin = skinNames.has(skin) ? skin : activeSkin;
         if (storyId !== id || toolbarSkin !== nextToolbarSkin)
           guideSkin = undefined;

@@ -167,6 +167,8 @@ Theme files and Colorway Builder exports carry color only. Keep palette override
 
 Type, shape, motion, and opacity tokens belong to the skin. Their names, neutral fallbacks, and shared type style definitions are in `src/tokens/skin.tokens.json`. Move existing skin token values from `src/tokens/brand.tokens.json` to `src/skins/<skin>/tokens/*.tokens.json`, keeping their DTCG paths and types. Spacing, breakpoints, content widths, and focus ring measurements remain foundation tokens. Run `npm run tokens:build` to regenerate every skin's token module. Use **Guides → Skin Settings** to carry adjustments between a skin and a settings file. [Skin token overrides](styling.md#skin-tokens) · [Skin Settings](styling.md#skin-settings)
 
+Remove the `settings` option from `createStorybookTheming` and the raw preset imports from `preview.js`. Remove `settings:custom`, `settings:serif` and similar entries from Storybook globals and bookmarks. Old links still open but no longer select a preset. Open **Guides → Skin Settings**, choose the skin, load a preset or import your CSS and choose **Apply to Storybook**. Previously saved edits reopen as a draft for their original skin. Re-export older CSS to resolve color hooks at each Container. **Clear preview** keeps the draft and other skins’ snapshots. [Preview setup](../README.md#preview-colorways-in-storybook)
+
 If a typography override relied on `--lh-normal`, `--lh-tight`, or `--ls-0` to change a primary heading or display style, set that style's own `--lh-*` or `--ls-*` token. Semantic h1–h5 styles take their leading from `--lh-heading-h1` through `--lh-heading-h5`. Classic keeps its existing leading and tracking values.
 
 ### Review Air surfaces and shared options

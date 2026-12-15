@@ -37,7 +37,7 @@ const usage = `Usage: npm run test:parity -- [--capture <file>] [--compare <file
   --colorway <name>      Request an installed colorway or system.
   --variation <mode>     Capture only light or dark (default both).
   --palette <name>       Use a test palette (custom or alternate).
-  --settings <name>      Request sample or project skin settings.
+  --settings <preset>    Apply serif or rounded from Skin Settings (default none).
 `;
 
 async function outputPath(file) {

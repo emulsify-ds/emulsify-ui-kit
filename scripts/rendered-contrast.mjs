@@ -11,6 +11,7 @@ import {
   trackPreviewImages,
 } from './rendered-contrast-browser.mjs';
 import {
+  applySettingsPreset,
   startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
@@ -75,7 +76,7 @@ async function loadPreview(page, baseUrl, scenario, phase) {
   });
 }
 
-async function createPreview(browser) {
+async function createPreview(browser, baseUrl, scenario) {
   // An independent context lets a worker close a stalled screenshot without
   // waiting for other workers' captures or blocking their next stories.
   const context = await browser.createBrowserContext();
@@ -86,6 +87,7 @@ async function createPreview(browser) {
     await page.emulateMediaFeatures([
       { name: 'prefers-reduced-motion', value: 'reduce' },
     ]);
+    await applySettingsPreset(page, baseUrl, scenario);
     return { context, page, waitForImages: trackPreviewImages(page) };
   } catch (error) {
     await context.close();
@@ -93,7 +95,15 @@ async function createPreview(browser) {
   }
 }
 
+/** An applied snapshot belongs to one skin on a single preview origin. */
+function settingsTab({ settings, skin, palette }) {
+  return settings === 'none' ? 'none' : [settings, skin, palette].join('/');
+}
+
 async function audit(browser, server, cases, allow) {
+  // Keep one tab per worker while each preset is active. Starting a fresh
+  // context at a boundary also keeps the default scans free of saved edits.
+  cases.sort((a, b) => settingsTab(a).localeCompare(settingsTab(b)));
   const results = new Array(cases.length);
   const active = new Map();
   let next = 0;
@@ -101,6 +111,7 @@ async function audit(browser, server, cases, allow) {
   let lastCompleted = 0;
   async function worker() {
     let preview;
+    let tab;
     try {
       while (next < cases.length) {
         const index = next;
@@ -111,19 +122,19 @@ async function audit(browser, server, cases, allow) {
           return reviewPhase(label, run);
         };
         try {
-          preview ??= await phase('Opening browser context', () =>
-            createPreview(browser),
-          );
+          const baseUrl = server.urlFor(scenario.palette);
+          if (!preview || tab !== settingsTab(scenario)) {
+            await preview?.context.close();
+            tab = settingsTab(scenario);
+            preview = await phase('Opening browser context', () =>
+              createPreview(browser, baseUrl, scenario),
+            );
+          }
           const { page, waitForImages } = preview;
           const measured = await reviewPhase(
             'Checking preview',
             async () => {
-              await loadPreview(
-                page,
-                server.urlFor(scenario.palette),
-                scenario,
-                phase,
-              );
+              await loadPreview(page, baseUrl, scenario, phase);
               return measurePageContrast(page, phase, waitForImages);
             },
             timeout * 3,

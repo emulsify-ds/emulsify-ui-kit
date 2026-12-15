@@ -12,7 +12,10 @@ import {
   importSkinTokens,
 } from './skin-settings-design-exports.js';
 import {
+  applySkinSettings,
+  clearSkinSettings,
   parseSkinSettingsFile,
+  readAppliedSettings,
   readSkinSettingsDraft,
   writeSkinSettingsDraft,
   writeSkinSettingsFile,
@@ -43,11 +46,6 @@ for (const token of tokens.reference) {
     densityTokens.push(token);
   if (/^--space-\d+$/u.test(token.name)) spacing.push(token);
 }
-const componentHookNames = new Set();
-for (const { styling } of [...components.components, ...components.layouts]) {
-  for (const name of Object.keys(styling?.customProperties ?? {}))
-    componentHookNames.add(name);
-}
 const initialized = new WeakSet();
 
 /**
@@ -64,11 +62,16 @@ function title(name) {
 
 /**
  * Supplies the installed skin roster and specimen defaults to Twig.
+ * @param {object} selection - Installed colorway and variation from Storybook.
+ * @param {string} [selection.colorway] - Installed Container Colorway.
+ * @param {string} [selection.colorwayVariation] - Light or dark.
  * @returns {object} Initial Skin Settings story context.
  */
-export function skinSettingsContext() {
+export function skinSettingsContext({ colorway, colorwayVariation } = {}) {
   return {
-    ...themingSpecimenContext(),
+    ...themingSpecimenContext(colorway),
+    colorway,
+    colorwayVariation,
     skins: { ...tokens.skins, none: { label: 'Structure only' } },
     presets: Object.keys(skinSettingsPresets),
   };
@@ -101,14 +104,14 @@ function settingsCss(draft) {
  * @param {string} file.skin - Skin name recorded in the file.
  * @param {object} file.root - Validated CSS declarations.
  * @param {object} file.settings - Optional density and override controls.
- * @param {string} fallbackSkin - Editor skin if the original is absent here.
  * @returns {object} Draft understood by the editor.
  */
-function draftFromCss({ skin: fileSkin, root, settings }, fallbackSkin) {
-  const skin =
-    fileSkin === 'none' || Object.hasOwn(tokens.skins, fileSkin)
-      ? fileSkin
-      : fallbackSkin;
+function draftFromCss({ skin, root, settings }) {
+  if (!Object.hasOwn(tokens.skins, skin)) {
+    throw new Error(
+      `Choose settings for an installed skin. Cannot edit "${skin}".`,
+    );
+  }
   const { density, overrides } = settings ?? {};
   if (
     Number.isFinite(density) &&
@@ -119,14 +122,22 @@ function draftFromCss({ skin: fileSkin, root, settings }, fallbackSkin) {
     !Array.isArray(overrides)
   ) {
     const resolved = settingsDeclarations({ density, overrides }, tokens);
-    const entries = Object.entries(root);
-    let matches = Object.keys(resolved).length === entries.length;
-    for (const [key, value] of entries) {
-      if (resolved[key] !== value) matches = false;
-    }
-    if (matches) return { skin, density, overrides };
+    if (sameValues(resolved, root)) return { skin, density, overrides };
   }
   return { skin, density: 1, overrides: root };
+}
+
+/**
+ * Compare actual values so reordering a saved draft does not mark it changed.
+ * @param {object} a - First set of declarations.
+ * @param {object} b - Second set of declarations.
+ * @returns {boolean} Whether both sets have the same names and values.
+ */
+function sameValues(a, b) {
+  if (Object.keys(a).length !== Object.keys(b).length) return false;
+  for (const [name, value] of Object.entries(a))
+    if (b[name] !== value) return false;
+  return true;
 }
 
 /**
@@ -223,6 +234,9 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
   const specimen = get('[data-colorway-builder-specimen]');
   const hooks = get('[data-skin-settings-hooks]');
   const status = get('[data-skin-settings-status]');
+  const actions = get('[data-skin-settings-actions]');
+  const applied = get('[data-skin-settings-applied]');
+  const storage = get('[data-skin-settings-storage]');
   const transfer = get('[data-skin-settings-transfer]');
   const transferStatus = get('[data-skin-settings-transfer-status]');
   const file = get('[data-skin-settings-file]');
@@ -231,16 +245,24 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
     activeSkin === 'none' || Object.hasOwn(tokens.skins, activeSkin)
       ? activeSkin
       : skin.value;
-  const saved = !preset && readSkinSettingsDraft(view, context);
-  let draft = saved
-    ? draftFromCss(saved, installedSkin)
-    : {
-        skin: installedSkin,
-        ...(Object.hasOwn(skinSettingsPresets, preset)
-          ? skinSettingsPresets[preset]
-          : skinSettingsPresets.None),
-      };
+  let draft = loadDraft(installedSkin, preset);
   let readNumber = 0;
+
+  /**
+   * Read the selected skin's own draft. Snapshot presets leave saved drafts alone.
+   * @param {string} name - Requested skin or none.
+   * @param {string} [snapshot] - Optional preset for a snapshot.
+   * @returns {object} Saved edits or the requested starting values.
+   */
+  function loadDraft(name, snapshot) {
+    if (name !== 'none') {
+      if (Object.hasOwn(skinSettingsPresets, snapshot))
+        return { skin: name, ...skinSettingsPresets[snapshot] };
+      const saved = readSkinSettingsDraft(view, context, name);
+      if (saved) return draftFromCss(saved);
+    }
+    return { skin: name, ...skinSettingsPresets.None };
+  }
 
   /** Lets the Storybook preview apply the editor's selected skin just to this story. */
   function previewSkin() {
@@ -264,13 +286,56 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
       paint.style.setProperty(name, value);
   }
 
-  /** Paints the specimen and keeps current control values and defaults visible. */
-  function refresh() {
+  /** Keep the tab's applied snapshot visible even as the local draft changes. */
+  function showApplied() {
+    const preview = readAppliedSettings(view, context, draft.skin);
+    const label = skin.selectedOptions[0].text;
+    let message = `No settings applied to ${label} in this tab.`;
+    if (draft.skin === 'none') {
+      message =
+        'Structure only has no settings. Choose an installed skin to edit a draft.';
+    } else if (preview) {
+      message = sameValues(preview.root, settingsDeclarations(draft, tokens))
+        ? `This draft is applied to ${label} in this tab.`
+        : `A different draft is applied to ${label} in this tab. Apply again to update it.`;
+    }
+    applied.dataset.applied = String(Boolean(preview));
+    if (applied.textContent !== message) applied.textContent = message;
+  }
+
+  /**
+   * Paint valid values while leaving any other invalid fields available to correct.
+   * @param {boolean} [replace] - Whether a new draft replaces the entire form.
+   */
+  function refresh(replace = false) {
+    const structure = draft.skin === 'none';
     skin.value = draft.skin;
-    factor.value = String(draft.density);
+    presets.disabled = structure;
+    for (const button of actions.querySelectorAll('button'))
+      button.disabled = structure;
+    for (const panel of editor.querySelectorAll(
+      '[data-skin-settings-actions] ~ details',
+    ))
+      panel.hidden = structure;
+    transfer.hidden = structure;
+    get('[data-skin-settings-help]').hidden = structure;
+    presets.value = 'Custom';
+    for (const [name, values] of Object.entries(skinSettingsPresets)) {
+      if (
+        draft.density === values.density &&
+        sameValues(draft.overrides, values.overrides)
+      )
+        presets.value = name;
+    }
+    if (replace || !factor.hasAttribute('aria-invalid')) {
+      factor.value = String(draft.density);
+      factor.removeAttribute('aria-invalid');
+    }
+    showApplied();
     paintSpecimen();
     for (const token of [...skinTokens, ...densityTokens]) {
       const input = get(`[data-skin-token="${token.name}"]`);
+      if (!replace && input.hasAttribute('aria-invalid')) continue;
       const value = tokenDefault(token, draft.skin);
       input.value = draft.overrides[token.name] ?? '';
       input.placeholder = value;
@@ -290,41 +355,82 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
   }
 
   /**
-   * Validates an edit before saving and repainting the specimen.
-   * @param {object} next - Proposed draft.
+   * Replace all controls on a skin switch, reset or import.
+   * @param {object} next - The draft to preview.
    */
-  function setSettings(next) {
-    const css = settingsCss(next);
+  function replaceDraft(next) {
+    readNumber += 1;
+    clearFonts?.();
     const skinChanged = draft.skin !== next.skin;
     draft = next;
-    presets.value = 'Custom';
-    refresh();
-    if (!hooks.contains(document.activeElement) || skinChanged) refreshHooks();
+    status.textContent = '';
+    storage.textContent = '';
+    transferStatus.textContent = '';
+    refresh(true);
+    refreshHooks();
     if (skinChanged) previewSkin();
-    writeSkinSettingsDraft(view, css, context);
   }
 
   /**
-   * Collects the names of the chosen skin's package hooks.
-   * @param {string} name - Skin slug from the editor.
-   * @returns {string[]} Documented package hooks.
+   * Validate before changing either the saved draft or the specimen.
+   * @param {object} next - Proposed draft.
+   * @param {boolean} [replace] - Whether to refresh all controls.
    */
-  function hookNames(name) {
-    const names = [];
-    for (const hook of tokens.skins[name]?.hooks ?? [])
-      names.push(hook.name ?? hook);
-    return names;
+  function setSettings(next, replace = false) {
+    const saved = writeSkinSettingsDraft(view, settingsCss(next), context);
+    if (replace) {
+      replaceDraft(next);
+    } else {
+      draft = next;
+      refresh();
+    }
+    storage.textContent = saved
+      ? ''
+      : 'Draft storage is unavailable. Download the CSS before leaving this page.';
   }
 
-  /** Makes the current settings available when the linked component opens. */
-  function previewComponent() {
-    writeSkinSettingsDraft(view, settingsCss(draft), context);
+  /**
+   * Only an explicit Apply or Clear changes the tab's preview.
+   * @param {MouseEvent} event - Editor action.
+   */
+  function previewAction({ target }) {
+    const action = target.closest('button')?.dataset.skinSettingsAction;
+    if (!action || draft.skin === 'none') return;
+    try {
+      if (action === 'reset') {
+        setSettings(loadDraft(draft.skin, 'None'), true);
+        status.textContent = 'Draft reset to skin defaults.';
+        return;
+      }
+      if (
+        action === 'apply' &&
+        get(
+          ':is([data-skin-token], [data-hook-name], [data-skin-settings-factor])[aria-invalid="true"]',
+        )
+      ) {
+        status.textContent =
+          'Correct invalid settings before applying this draft.';
+        return;
+      }
+      const saved =
+        action === 'clear'
+          ? clearSkinSettings(view, draft.skin)
+          : applySkinSettings(view, settingsCss(draft), context);
+      showApplied();
+      status.textContent = saved
+        ? action === 'clear'
+          ? 'Preview cleared. Draft kept.'
+          : 'Preview updated.'
+        : 'Tab storage is unavailable. Preview changes may be lost on reload.';
+    } catch (error) {
+      status.textContent = error.message;
+    }
   }
 
   renderFields(editor);
   const builder = { getSettings, setSettings };
-  const refreshHooks = initSkinSettingsHooks(hooks, builder, previewComponent);
-  initSkinSettingsFonts(editor, builder);
+  const refreshHooks = initSkinSettingsHooks(hooks, builder);
+  const clearFonts = initSkinSettingsFonts(editor, builder);
 
   /**
    * Commits a labelled field on change after passing the same checks as CSS import.
@@ -344,20 +450,13 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
       return;
     try {
       if (target === skin) {
-        next.skin = skin.value;
-        const currentSkinHooks = hookNames(draft.skin);
-        const nextSkinHooks = hookNames(next.skin);
-        for (const name of currentSkinHooks) {
-          if (!nextSkinHooks.includes(name) && !componentHookNames.has(name))
-            delete next.overrides[name];
-        }
-        announcement = `Previewing ${skin.selectedOptions[0].text}.`;
+        replaceDraft(loadDraft(skin.value));
+        return;
       } else if (target === presets) {
         const chosen = presets.value;
-        Object.assign(next, skinSettingsPresets[chosen]);
-        setSettings(next);
-        presets.value = chosen;
-        status.textContent = `${chosen} preset applied.`;
+        if (!Object.hasOwn(skinSettingsPresets, chosen)) return;
+        setSettings(loadDraft(draft.skin, chosen), true);
+        status.textContent = `${chosen} preset loaded into the draft.`;
         return;
       } else if (target === factor) {
         next.density = factor.valueAsNumber;
@@ -376,8 +475,8 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
           ? `${name} set to ${value}.`
           : `${name} restored to its default.`;
       } else return;
-      setSettings(next);
       target.removeAttribute('aria-invalid');
+      setSettings(next);
       status.textContent = announcement;
     } catch (error) {
       target.setAttribute('aria-invalid', 'true');
@@ -398,9 +497,9 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
             ...importSkinTokens(source, skinTokens),
           },
         }
-      : draftFromCss(parseSkinSettingsFile(source, context), draft.skin);
-    setSettings(next);
-    transferStatus.textContent = 'Settings imported.';
+      : draftFromCss(parseSkinSettingsFile(source, context));
+    setSettings(next, true);
+    transferStatus.textContent = `Settings imported into the ${skin.selectedOptions[0].text} draft.`;
   }
 
   /**
@@ -472,9 +571,9 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
     }
   }
 
-  presets.value = saved ? 'Custom' : (preset ?? 'None');
   refresh();
-  if (draft.skin !== installedSkin) previewSkin();
+  previewSkin();
+  actions.addEventListener('click', previewAction);
   editor.addEventListener('change', edit);
   transfer.addEventListener('click', transferAction);
   file.addEventListener('change', readFile);

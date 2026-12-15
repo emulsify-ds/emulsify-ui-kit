@@ -8,16 +8,18 @@ import {
   skinSettingsContext,
 } from '../../util/skin-settings.js';
 import { loadThemingSpecimen } from '../../util/storybook-theming-specimen.js';
+import { installedColorways } from '../../util/storybook-colorways.js';
 import template from './skin-settings.twig';
 
-const context = skinSettingsContext();
 const panels = new Set(['tokens', 'density', 'hooks', 'fonts']);
 
 export default {
   title: 'Guides/Skin Settings',
   parameters: { controls: { disable: true } },
   loaders: [loadThemingSpecimen],
-  render: renderTwig(() => template(context)),
+  render: renderTwig((selection) => template(skinSettingsContext(selection)), {
+    context: installedColorways.context,
+  }),
 };
 
 export const SkinSettings = {

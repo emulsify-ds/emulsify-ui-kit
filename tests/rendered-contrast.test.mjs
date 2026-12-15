@@ -5,12 +5,27 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
 import { contrastCases, paletteCases } from '../scripts/palette-matrix.mjs';
+import { storybookGlobals } from '../scripts/storybook-globals.mjs';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import { parseThemeFile } from '../src/util/theme-file.js';
 import { trackPreviewImages } from '../scripts/rendered-contrast-browser.mjs';
 import { createContrastMeter } from '../scripts/rendered-contrast-metrics.mjs';
 
 const { clip, percentile, ratio, sample } = createContrastMeter();
+
+test('settings fixtures use the editor, never a preview URL global', () => {
+  for (const settings of ['none', 'serif', 'rounded']) {
+    assert.equal(
+      storybookGlobals({ skin: 'classic', variation: 'dark', settings }),
+      'skin:classic;colorwayVariation:dark',
+    );
+  }
+  assert.throws(() => storybookGlobals({ settings: 'custom' }), /--settings/u);
+  assert.throws(
+    () => storybookGlobals({ skin: 'none', settings: 'serif' }),
+    /installed skin/u,
+  );
+});
 
 test(
   'waits for CSS image requests while media stays open',

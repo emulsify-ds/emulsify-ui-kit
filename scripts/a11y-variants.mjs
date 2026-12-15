@@ -16,6 +16,7 @@ import { reviewFormControlContrast } from './a11y-form-control-contrast.mjs';
 import { measureRenderedContrast } from './a11y-rendered-contrast.mjs';
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
 import {
+  applySettingsPreset,
   startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
@@ -1877,6 +1878,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
       ? [{ name: 'prefers-color-scheme', value: state.deviceScheme }]
       : []),
   ]);
+  await applySettingsPreset(page, baseUrl, selection);
   await page.goto(url.href, { waitUntil: 'networkidle2', timeout, signal });
   await waitForPreview(page, signal, true);
   await waitForPreviewGlobals(page, selection);
@@ -2150,34 +2152,39 @@ try {
   // Audit painted defaults, teaser glows, and native listboxes alongside
   // their variants so the contrast checks run against the rendered surfaces.
   // The catalogue and motion demos have their own default and interactive scans.
-  await lintReportAndExit(
-    resolvePa11yStoryIds({ buildDir })
-      .filter(
-        (id) =>
-          ![
-            bannerStory,
-            kitchenSinkStory,
-            teaserResourcesStory,
-            ...measuredDefaults,
-            ...footerTextureStories,
-            iconBrowserStory,
-            colorwayBuilderStory,
-            skinSettingsStory,
-            motionStory,
-          ].includes(id),
-      )
+  const defaults = resolvePa11yStoryIds({ buildDir }).filter(
+    (id) =>
+      ![
+        bannerStory,
+        kitchenSinkStory,
+        teaserResourcesStory,
+        ...measuredDefaults,
+        ...footerTextureStories,
+        iconBrowserStory,
+        colorwayBuilderStory,
+        skinSettingsStory,
+        motionStory,
+      ].includes(id),
+  );
+  if (values.settings && values.settings !== 'none') {
+    // Core opens its own pages. Run the same defaults through the tab that
+    // applied the preset, with the same Pa11y options as the variant checks.
+    scans.unshift(...defaults.map((id) => ({ id })));
+  } else {
+    await lintReportAndExit(
       // Core appends the story ID to its iframe URL as a query string.
-      .map((id) =>
+      defaults.map((id) =>
         globals ? `${id}&globals=${encodeURIComponent(globals)}` : id,
       ),
-    { baseUrl: `${server.baseUrl}/iframe.html` },
-  );
+      { baseUrl: `${server.baseUrl}/iframe.html` },
+    );
+  }
   const started = performance.now();
   browser = await launch({
     ...(options.chromeLaunchConfig ?? pa11y.defaults.chromeLaunchConfig),
   });
   await checkColorwayScope(browser, server.baseUrl, { ...values, skin });
-  if (!(await auditStorybookInterface(browser, server.baseUrl, { globals }))) {
+  if (!(await auditStorybookInterface(browser, server.baseUrl, values))) {
     process.exitCode = 1;
   }
   const results = new Array(scans.length);

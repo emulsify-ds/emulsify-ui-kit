@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import {
+  applySettingsPreset,
   storybookGlobals,
   waitForPreviewGlobals,
 } from './storybook-globals.mjs';
@@ -18,6 +19,7 @@ import {
 export async function checkColorwayScope(browser, baseUrl, options) {
   const page = await browser.newPage();
   try {
+    await applySettingsPreset(page, baseUrl, options);
     const preview = new URL('/iframe.html', baseUrl);
     const names = Object.keys(tokens.colorways);
     const system = options.colorway === 'system' || !names.length;
