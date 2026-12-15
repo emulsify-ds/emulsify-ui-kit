@@ -103,7 +103,7 @@ $surfaces: (
 ) {
   $settings: -surface($surface);
   $blur: var(--local-glass-panel-blur, 14px);
-  $lens: var(--glass-lens-large, var(--local-glass-lens-large,));
+  $lens: url('/assets/air/refraction.svg#emulsify-lens-large');
   $context: null;
   $brightness: null;
   $top-rim: var(--local-glass-top-rim-opacity, 62%);
@@ -112,7 +112,7 @@ $surfaces: (
 
   @if map.get($settings, small) {
     $blur: var(--local-glass-control-blur, 10px);
-    $lens: var(--glass-lens, var(--local-glass-lens,));
+    $lens: url('/assets/air/refraction.svg#emulsify-lens');
   }
   @if $backdrop == contextual {
     $context: var(--local-glass-context);
@@ -164,13 +164,15 @@ $surfaces: (
     -webkit-backdrop-filter: $context $filter;
     backdrop-filter: $context $filter;
 
-    // Desktop WebKit can parse the lens URL without supporting the effect.
-    // Its system font shorthand complements the mobile and Gecko checks.
-    @supports not (
-      (font: -apple-system-body) or (-webkit-touch-callout: none) or
-        (-moz-orient: inline)
-    ) {
-      backdrop-filter: $context $lens $filter;
+    // WebKit and Gecko can parse a URL without painting the SVG backdrop.
+    // Keep the URL in this stylesheet so Core rebases it for each installed entry.
+    @supports (backdrop-filter: url('#filter') blur(1px)) {
+      @supports not (
+        (font: -apple-system-body) or (-webkit-touch-callout: none) or
+          (-moz-orient: inline)
+      ) {
+        backdrop-filter: $context $lens $filter;
+      }
     }
   }
 

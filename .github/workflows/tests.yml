@@ -409,6 +409,9 @@ jobs:
             fi
             npm run storybook-build --if-present
           fi
+      - name: Verify Air's filter URLs in the installed CSS
+        working-directory: ${{ matrix.directory }}
+        run: node "$GITHUB_WORKSPACE/tests/cli/verify-refraction.mjs"
       - name: Verify Structure-only CSS
         if: matrix.skin == 'none'
         working-directory: ${{ matrix.directory }}

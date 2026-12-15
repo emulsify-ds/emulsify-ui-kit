@@ -84,7 +84,7 @@ Blur samples what is already behind a surface and costs GPU time as that content
 - **Contextually** blur cards, panels, Banner and Hero panels, contained Containers, Accordion groups, Audio Player, the Header bar, and buttons. Enable it over a texture, gradient, or media. Keep the tint, rims, and shadow on plain surfaces.
 - **Keep solid** body text, tables, code, form fields, status messages, and logos.
 
-Review text against the background the browser paints in each theme, variation, and brand. Check that a backdrop filter preserves the positions of stretched links, tooltips, dropdowns, and fixed children. Put the glass on a positioned decorative surface when the containing block needs to stay the same. Reduced Transparency uses opaque paint. Forced colours keeps a visible boundary, and print clears glass effects. Keep the optional lens off by default. [Air glass API and fallbacks](styling.md#glass-in-air) · [Rendered contrast check](styling.md#check-rendered-contrast)
+Review text against the background the browser paints in each theme, variation, and brand. Check that a backdrop filter preserves the positions of stretched links, tooltips, dropdowns, and fixed children. Put the glass on a positioned decorative surface when the containing block needs to stay the same. Reduced Transparency uses opaque paint. Forced colours keeps a visible boundary, and print clears glass effects. Apply edge refraction automatically to blurred Air surfaces where the browser can paint the SVG. Preserve ordinary blur and tint elsewhere. [Air glass API and fallbacks](styling.md#glass-in-air) · [Rendered contrast check](styling.md#check-rendered-contrast)
 
 ## Respond to available width
 

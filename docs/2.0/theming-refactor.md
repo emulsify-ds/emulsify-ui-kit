@@ -252,7 +252,7 @@ Mark a step complete only after verifying it. The step links open the correspond
 - [x] [97f · Colorway Builder](refinement-prompts.md#97f-colorway-builder) — Share Container's installed choices, retire sample presets and preserve exports.
 - [x] [97g · Skin Settings](refinement-prompts.md#97g-skin-settings) — Apply and clear settings across Storybook from the page.
 - [ ] [97h · Editor components](refinement-prompts.md#97h-editor-components) — Compose both editors from kit components and address verified gaps.
-- [ ] [97i · Air refraction](refinement-prompts.md#97i-air-refraction) — Deliver automatic edge refraction and remove the preview switch.
+- [x] [97i · Air refraction](refinement-prompts.md#97i-air-refraction) — Deliver automatic edge refraction and remove the preview switch.
 - [ ] [97j · Air edges](refinement-prompts.md#97j-air-edges) — Fix curled accents, square the specified surfaces and remove irrelevant radius controls.
 - [ ] [97k · Air coverage](refinement-prompts.md#97k-air-coverage) — Refine every remaining component and layout and check compositions.
 - [ ] [97l · Integration](refinement-prompts.md#97l-integration) — Verify the complete kit and upgraded starter installs. Report readiness and leave release work paused.

@@ -21,12 +21,6 @@ window.Drupal ??= {};
 window.Drupal.behaviors ??= {};
 window.once = once;
 
-const airLensPath = '../../../src/skins/air/lens/emulsify-lens.svg';
-const lensFiles = import.meta.glob(
-  '../../../src/skins/*/lens/emulsify-lens.svg',
-  { eager: true, query: '?raw', import: 'default' },
-);
-
 /**
  * Adds the maturity notice before Storybook's default Autodocs page.
  *
@@ -59,10 +53,7 @@ function ComponentDocsPage() {
   );
 }
 
-const theming = createStorybookTheming({
-  lens: lensFiles[airLensPath],
-  skins,
-});
+const theming = createStorybookTheming({ skins });
 export const { globalTypes, initialGlobals, loaders } = theming;
 
 export const decorators = [

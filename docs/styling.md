@@ -282,35 +282,16 @@ Set Air's hooks on an ancestor or in Skin Settings.
 | `--glass-saturation` | Override backdrop saturation, normally 160%. |
 | `--glass-opacity` | Override the regular tint as a percentage, normally 66% in light and 88% in dark. |
 | `--glass-shadow` | Override the combined rims, inner glow, and ambient shadow. |
-| `--glass-lens`, `--glass-lens-large` | Opt into the inline SVG filters for controls and panels, respectively. |
 
 For solid Air, set `--glass-blur: 0` and `--glass-opacity: 100%` on `:root`. Where style queries are supported, every material uses its opaque paint and clears its backdrop filter. The fallback uses zero blur radius and an opaque regular tint. Set `--glass-shadow: none` to remove the rims and shadow too. Reduced Transparency and browsers without backdrop filters use an opaque tint. Clear glass uses the deep role to keep its light ink readable. Forced colors use a 1px CanvasText boundary. Print clears the tint, blur, and shadow.
 
-### Enable the lens
+### Automatic edge refraction
 
-Storybook's **Lens** toolbar is off by default. Select **On** or open a story with `?globals=skin:air;lens:on` to add the inline filters. The supported Chromium backdrop syntax adds edge refraction to the blur and saturation.
+Air bends the edges of blurred glass in supporting browsers. Controls use the small filter and panels use the large one. Both live in a single [SVG](../assets/air/refraction.svg) owned by Air. Multiple components reference the same file. Its IDs stay inside the SVG, so a menu and an open dialog can share the filters without adding markup to the page.
 
-Print the bundled `src/skins/air/lens/emulsify-lens.svg` once inside the page body. Then set the hooks in the project's stylesheet.
+The glass mixin keeps the URL in each component stylesheet so Core can resolve it relative to that stylesheet. Deploy the built assets alongside the CSS on the same origin and serve the SVG as `image/svg+xml` with normal static asset caching. Canvas, Docs, Drupal, WordPress and standalone Twig use the same CSS. There is no extra script or template include. Classic and Structure only have no dependency on the SVG.
 
-```css
-:root {
-  --glass-lens: url(#emulsify-lens);
-  --glass-lens-large: url(#emulsify-lens-large);
-}
-```
-
-In Drupal, copy the SVG to the theme's templates directory and include it from `html.html.twig` using that theme's Twig namespace, for example `{% include '@your_theme/emulsify-lens.svg' %}`. Place the include next to `{{ page_top }}` so the filters are available across the page.
-
-In WordPress, print the package's SVG from the child theme's `wp_body_open` hook.
-
-```php
-add_action('wp_body_open', static function () {
-  $lens = get_stylesheet_directory() . '/src/skins/air/lens/emulsify-lens.svg';
-  if (is_readable($lens)) {
-    readfile($lens);
-  }
-});
-```
+The ordinary blur, saturation, brightness and tint apply first. The mixin adds the SVG only on the supported path. Accepting a URL in a feature query alone does not establish that a browser can paint it. WebKit and Gecko keep ordinary glass. The contextual rule and the transparency, forced colors and print fallbacks still apply.
 
 ## Token tiers
 

@@ -59,7 +59,7 @@ Set `--glass-opacity`, `--glass-blur`, `--glass-saturation`, or `--glass-shadow`
 
 Set `container__gradient: true` or `banner__gradient: true` for the brand gradient. Both skins draw these options, which use the section's dark variation for legible text. You can pair the gradient with a texture.
 
-Air's optional lens adds edge refraction in supported Chromium browsers. Print `emulsify-lens.svg` from `src/skins/air/lens/` once in the page body. Include it from `html.html.twig` in Drupal or print it from `wp_body_open` in WordPress. Set `--glass-lens` to `url(#emulsify-lens)` for controls and `--glass-lens-large` to `url(#emulsify-lens-large)` for panels. Try **Lens → On** in Storybook. [Glass hooks and Drupal and WordPress examples](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#glass-in-air)
+Air bends the edges of blurred glass automatically in supported browsers. The skin supplies both SVG filters. Other browsers keep the blur and tint. The same stylesheet works in Storybook, Drupal, WordPress and standalone projects. [Glass hooks and fallbacks](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#glass-in-air)
 
 ## Use layers and fields
 

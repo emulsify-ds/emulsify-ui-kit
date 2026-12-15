@@ -79,6 +79,10 @@
             "assets": {
               "directories": [
                 {
+                  "path": "assets/air",
+                  "destinationPath": "assets/air"
+                },
+                {
                   "path": "assets/fonts/mona-sans",
                   "destinationPath": "assets/fonts/mona-sans"
                 },

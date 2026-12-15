@@ -104,9 +104,10 @@ function settingsCss(draft) {
  * @param {string} file.skin - Skin name recorded in the file.
  * @param {object} file.root - Validated CSS declarations.
  * @param {object} file.settings - Optional density and override controls.
+ * @param {string} [file.notice] - Message about converted legacy settings.
  * @returns {object} Draft understood by the editor.
  */
-function draftFromCss({ skin, root, settings }) {
+function draftFromCss({ skin, root, settings, notice }) {
   if (!Object.hasOwn(tokens.skins, skin)) {
     throw new Error(
       `Choose settings for an installed skin. Cannot edit "${skin}".`,
@@ -122,9 +123,9 @@ function draftFromCss({ skin, root, settings }) {
     !Array.isArray(overrides)
   ) {
     const resolved = settingsDeclarations({ density, overrides }, tokens);
-    if (sameValues(resolved, root)) return { skin, density, overrides };
+    if (sameValues(resolved, root)) return { skin, density, overrides, notice };
   }
-  return { skin, density: 1, overrides: root };
+  return { skin, density: 1, overrides: root, notice };
 }
 
 /**
@@ -246,6 +247,7 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
       ? activeSkin
       : skin.value;
   let draft = loadDraft(installedSkin, preset);
+  status.textContent = draft.notice ?? '';
   let readNumber = 0;
 
   /**
@@ -351,7 +353,11 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
    * @returns {object} Copy of the settings draft.
    */
   function getSettings() {
-    return { ...draft, overrides: { ...draft.overrides } };
+    return {
+      skin: draft.skin,
+      density: draft.density,
+      overrides: { ...draft.overrides },
+    };
   }
 
   /**
@@ -363,7 +369,7 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
     clearFonts?.();
     const skinChanged = draft.skin !== next.skin;
     draft = next;
-    status.textContent = '';
+    status.textContent = draft.notice ?? '';
     storage.textContent = '';
     transferStatus.textContent = '';
     refresh(true);
@@ -497,7 +503,7 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
             ...importSkinTokens(source, skinTokens),
           },
         }
-      : draftFromCss(parseSkinSettingsFile(source, context));
+      : draftFromCss(parseSkinSettingsFile(source, context, { migrate: true }));
     setSettings(next, true);
     transferStatus.textContent = `Settings imported into the ${skin.selectedOptions[0].text} draft.`;
   }

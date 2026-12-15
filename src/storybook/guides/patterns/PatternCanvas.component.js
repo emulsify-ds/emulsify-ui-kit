@@ -33,7 +33,7 @@ export default function PatternCanvas({ storyId, title, height, args }) {
     id: storyId,
     viewMode: 'story',
     ...(args && { args }),
-    globals: ['skin', 'colorway', 'colorwayVariation', 'settings', 'lens']
+    globals: ['skin', 'colorway', 'colorwayVariation']
       .filter((key) => globals[key])
       .map((key) => `${key}:${globals[key]}`)
       .join(';'),
