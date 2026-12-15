@@ -120,7 +120,7 @@ Install with `--colorways cast-iron,sea-salt` to limit named colorways. Omitting
 
 Component designs live in skin packages under `src/skins`, and each component's `_<name>-skin.scss` is a slot that Emulsify Core 5.0 or later fills from the active skin. Move local design changes into the corresponding modules in your own skin, and make it extend Classic when you want to keep its other styles.
 
-For projects using the kit scripts without the CLI, the former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. In Storybook, pass `{ skins, settings }` to `createStorybookTheming()` using the `virtual:emulsify-skins` export. [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-colorways-in-storybook)
+For projects using the kit scripts without the CLI, the former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. In Storybook, pass `{ skins }` to `createStorybookTheming()` using the `virtual:emulsify-skins` export. [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-colorways-in-storybook)
 
 ### Upgrade an existing 1.x Drupal project
 
@@ -128,7 +128,7 @@ A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differi
 
 1. Save the project, including any untracked customizations. Compare your installed files with the original 1.x release to identify local edits. Keep `project.emulsify.json` and run `emulsify system detach --yes` in the project root with the new CLI.
 2. Move the old kit files outside the project. For 1.11.0 these are the installed components under `src/components/`, `src/foundation/`, `src/layout/`, `src/tokens/`, `src/util/`, the kit icons under `assets/icons/`, `config/configma.json` and `config/sd.config.json`. Keep project-owned files separate. Check the old tag’s `system.emulsify.json` for the exact paths.
-3. Install into the existing project. These release commands select Air and all colorways. For prerelease testing, use the [pinned CLI and kit checkout](../README.md#use-the-emulsify-cli) and replace the Core release specifier below with `@emulsify/core@` followed by the resolved HTTPS Git URL and commit from the kit’s `package-lock.json`.
+3. Install into the existing project. These release commands select Air and all colorways. For prerelease testing, use the [pinned CLI, kit branch and Core revision](../README.md#use-the-emulsify-cli).
 
    ```sh
    emulsify system install \

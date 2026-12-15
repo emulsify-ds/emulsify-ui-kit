@@ -24,7 +24,12 @@ Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for t
 
 ### Use the Emulsify CLI
 
-The examples below target the 2.0 release. To test this branch before the CLI release, [build the pinned CLI locally](AGENTS.md#setup-and-commands) and use the kit branch as the checkout.
+The examples below target the 2.0 release. For a prerelease install, [build the pinned CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout. Replace the Core release specifier in either example with the exact revision from the kit’s lockfile. Export `KIT` to the absolute path of that checkout, then run this in the starter after installing the system.
+
+```sh
+core=$(node -p "require(process.env.KIT + '/package-lock.json').packages['node_modules/@emulsify/core'].resolved")
+npm install "@emulsify/core@$core"
+```
 
 Choose the design when running `emulsify system install`. The `--all` flag selects components. Skin and colorway choices are independent.
 
@@ -46,9 +51,11 @@ cd emulsify_drupal_starter
 emulsify system install \
   --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
   --checkout 2.0.0 --all --yes
+npm install '@emulsify/core@^5.0.0'
 npm install -D 'style-dictionary@^5.8.0'
 npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
 npm run tokens:build
+npm run build
 ```
 
 Before enabling the Drupal theme, [assemble the SDCs and configure the shared libraries](docs/migration-2.0.md#deploy-the-drupal-build). Check the installed page with and without JavaScript.
@@ -64,6 +71,7 @@ cd emulsify-wordpress-starter
 emulsify system install \
   --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
   --checkout 2.0.0 --all --yes
+npm install '@emulsify/core@^5.0.0'
 npm install -D 'style-dictionary@^5.8.0'
 npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
 npm run tokens:build
