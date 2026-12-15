@@ -115,7 +115,7 @@ Pass the attachment URL, MIME type, and caption track records as plain data to T
 
 ## Theming
 
-Use the parent block and additional classes for placement. Scope \`--video-backdrop\` to change the player backdrop from its default black. The playback control and focus indicator use inherited color roles.
+Use the parent block and additional classes for placement. Scope \`--video-backdrop\` to change the player backdrop from its default black. In Air, the play and pause controls use dark media glass with a white icon and a contrasting focus ring. In forced colors, the background video button shows its Play or Pause label.
 
 Structure keeps the player aspect ratio, playback states, and visible keyboard-operable controls.
 

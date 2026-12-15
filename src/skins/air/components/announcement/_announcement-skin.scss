@@ -85,6 +85,8 @@
 
       .cta[data-cta-variant='secondary'] {
         --cta-color: var(--clr-on-error);
+        --cta-background-color: var(--clr-error);
+        --cta-border-color: var(--clr-on-error);
         --cta-color-hover: var(--clr-error);
         --cta-background-color-hover: var(--clr-on-error);
       }

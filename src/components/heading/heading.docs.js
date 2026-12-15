@@ -84,7 +84,7 @@ Use the content title and the heading level appropriate for the template. To lin
 
 ## Theming
 
-Heading and link colors follow the local colorway. Set \`--heading-color\` on a heading or its wrapper to customize its text color.
+Heading and link colors follow the local colorway. Set \`--heading-color\` on a heading or its wrapper to customize its text color. In Air, Display scales down to the H1 size in narrow containers. The heading level still determines the document outline.
 
 Structure keeps the heading and optional link readable when long words wrap.
 

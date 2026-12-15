@@ -42,4 +42,8 @@
     margin-block-end: space(4);
     font-weight: font-weight('primary-bold');
   }
+
+  .status__dismiss {
+    min-block-size: max(44px, 2.75rem);
+  }
 }

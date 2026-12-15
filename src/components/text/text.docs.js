@@ -63,7 +63,7 @@ Use a concise caption and meaningful column and row headers for tabular data. De
 
 Pass slot variables by name when including this component (\`text__formatted_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots. When placing Text inside another component, use \`text__spacing: 'none'\` and \`text__width: 'full'\` to use the surrounding content area’s spacing and width.
 
-Text lays out the supplied content on first paint and has no behavior to attach. The Storybook preview preloads its regular and bold Inter fonts so line wrapping settles early. On a production page, preload critical fonts if they would otherwise arrive after the text paints. Include intrinsic dimensions on editorial images to reserve space while they load. [Layout shift guidance](https://web.dev/articles/optimize-cls/)
+Text lays out the supplied content on first paint and has no behavior to attach. Air uses Mona Sans. The Classic preview preloads regular and bold Inter so line wrapping settles early. On a production page, preload critical fonts if they would otherwise arrive after the text paints. Include intrinsic dimensions on editorial images to reserve space while they load. [Layout shift guidance](https://web.dev/articles/optimize-cls/)
 
 ### Drupal
 
@@ -108,7 +108,7 @@ An authored table wrapper can use the native table caption for its region name.
 
 ## Theming
 
-The wrapper uses color roles for body text and headings. The Base stylesheet supplies plain link styles. Set \`--formatted-text-color\` to customize the wrapper's body text color.
+The wrapper uses color roles for body text and headings. The Base stylesheet supplies plain link styles. In Air, editorial lists use highlight markers and editorial tables use the same hairlines and header surface as Table. Set \`--formatted-text-color\` to customize the wrapper's body text color.
 
 Structure preserves word wrapping, editor media alignment, and scrolling for wide tables and code blocks.
 

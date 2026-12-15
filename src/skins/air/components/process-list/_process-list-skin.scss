@@ -1,6 +1,7 @@
 // Air skin for Process List.
 
 @use '../../../../base' as *;
+@use '../../lib/editorial';
 @use '../../lib/glass';
 
 @include skin {
@@ -76,5 +77,6 @@
 
   :where(.process-list__text) {
     @include formatted-text($include-structure: false);
+    @include editorial.accents(var(--clr-highlight), var(--clr-layer-1));
   }
 }

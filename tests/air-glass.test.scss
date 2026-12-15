@@ -28,6 +28,21 @@
     }
   }
 
+  @include test.it(
+    'retains a custom scroll surface when raising control opacity'
+  ) {
+    @include test.assert-equal(
+      glass.paint(
+        control,
+        $hover: true,
+        $tint: var(--base-scroll-control-background)
+      ),
+      string.unquote(
+        'color-mix(in srgb, var(--base-scroll-control-background) min(100%, var(--glass-opacity, var(--local-glass-opacity, 66%)) + 8%), transparent)'
+      )
+    );
+  }
+
   @include test.it('uses the full primary tint on hover') {
     @include test.assert-equal(
       glass.paint(primary, $hover: true),

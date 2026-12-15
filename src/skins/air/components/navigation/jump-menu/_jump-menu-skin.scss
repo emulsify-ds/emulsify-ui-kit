@@ -107,41 +107,6 @@
       font-weight: font-weight('primary-bold');
     }
 
-    > .base-menu__scroll-area {
-      --local-jump-menu-scroll-clip-start: 0px;
-      --local-jump-menu-scroll-clip-end: 0px;
-
-      &:has(
-        > [data-menu-scroll='previous']:is([aria-disabled='false'], :focus)
-      ) {
-        --local-jump-menu-scroll-clip-start: #{space(40)};
-      }
-
-      &:has(> [data-menu-scroll='next']:is([aria-disabled='false'], :focus)) {
-        --local-jump-menu-scroll-clip-end: #{space(40)};
-      }
-
-      // Reserve the same clear area Base uses to reveal keyboard focus.
-      // Glass buttons blur the bar beneath them, without dimming link text.
-      &:has(> .base-menu__scroll-control:is([aria-disabled='false'], :focus))
-        > .base-menu__scroller {
-        clip-path: inset(
-          0 var(--local-jump-menu-scroll-clip-end) 0
-            var(--local-jump-menu-scroll-clip-start)
-        );
-      }
-
-      &[data-menu-scroll-direction='rtl']:has(
-          > .base-menu__scroll-control:is([aria-disabled='false'], :focus)
-        )
-        > .base-menu__scroller {
-        clip-path: inset(
-          0 var(--local-jump-menu-scroll-clip-start) 0
-            var(--local-jump-menu-scroll-clip-end)
-        );
-      }
-    }
-
     .jump-menu__link {
       border-block-end-width: 2px;
       color: var(--clr-heading);
