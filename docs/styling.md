@@ -165,7 +165,9 @@ The Base Sass API supplies `structure($scope: components)`, `skin($scope: compon
 
 Base loads the vendored Normalize reset in `emulsify.components.structure` so its type selectors keep their existing precedence alongside component rules. The root query container and global focus treatment live in `emulsify.base.structure`.
 
-Choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Classic** to restore the original design. The direct URL uses `?globals=skin:none`. Run `npm run a11y -- --skin none` and `npm run test:layout -- --skin none` to check the same preview.
+With layers enabled, choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Classic** to restore the original design. The direct URL uses `?globals=skin:none`. Run `npm run a11y -- --skin none` and `npm run test:layout -- --skin none` to check the same preview.
+
+With `$layers: false`, the toolbar cannot remove a skin compiled into the stylesheet. Rebuild for each skin. For example, run `EMULSIFY_SKIN=none npm run storybook-build` to check Structure only. After an unlayered Air build, run `node tests/cli/verify-heading.mjs` to verify that H1 sizes and margins survive loading Base last.
 
 ### Platform defaults
 

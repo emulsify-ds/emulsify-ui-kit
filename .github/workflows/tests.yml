@@ -251,6 +251,10 @@ jobs:
           done
           npm run storybook-build
           check_unlayered_css dist .out
+      - name: Verify Air Heading sizes with Base loaded last
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node tests/cli/verify-heading.mjs
   cli-build:
     runs-on: ubuntu-latest
     strategy:
