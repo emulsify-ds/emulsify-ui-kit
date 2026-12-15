@@ -3,5 +3,8 @@
 @use '../../../../base' as *;
 
 @include skin {
-  // The supplied artwork carries the design.
+  // Keep the home link usable when the artwork shrinks in a compact header.
+  .logo__link {
+    min-block-size: max(44px, 2.75rem);
+  }
 }

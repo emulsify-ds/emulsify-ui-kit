@@ -254,7 +254,7 @@ Mark a step complete only after verifying it. The step links open the correspond
 - [ ] [97h · Editor components](refinement-prompts.md#97h-editor-components) — Compose both editors from kit components and address verified gaps.
 - [x] [97i · Air refraction](refinement-prompts.md#97i-air-refraction) — Deliver automatic edge refraction and remove the preview switch.
 - [x] [97j · Air edges](refinement-prompts.md#97j-air-edges) — Keep accents straight and [joined surfaces square](../styling.md#corners-and-accents). Limit the Offcanvas radius to centered modals and retire the Banner media radius.
-- [ ] [97k · Air coverage](refinement-prompts.md#97k-air-coverage) — Refine every remaining component and layout and check compositions.
+- [x] [97k · Air coverage](refinement-prompts.md#97k-air-coverage) — [Reviewed all 51 components, three layouts and Base](air-coverage.md) in both variations at 320px and 1280px.
 - [ ] [97l · Integration](refinement-prompts.md#97l-integration) — Verify the complete kit and upgraded starter installs. Report readiness and leave release work paused.
 
 ### Postponed release work

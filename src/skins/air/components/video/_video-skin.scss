@@ -52,17 +52,64 @@
   }
 
   .video__toggle {
-    padding: space(8) space(12);
-    border-radius: var(--r-sm);
-    color: var(--clr-body);
-    background: var(--clr-background);
+    @include glass.glass(media, always);
+
+    min-inline-size: max(44px, 2.75rem);
+    min-block-size: max(44px, 2.75rem);
+    padding: space(8);
+    border-color: transparent;
+    border-radius: var(--r-md);
+    color: white;
 
     &:hover {
-      color: var(--clr-link);
+      @include glass.glass-hover(media);
     }
 
     &:focus-visible {
-      box-shadow: 0 0 0 space(4) var(--clr-background);
+      @include glass.media-focus;
+    }
+
+    @media screen {
+      // The native button's text continues to name the current action.
+      font-size: 0;
+
+      &::before {
+        content: '';
+        display: block;
+        inline-size: space(16);
+        block-size: space(16);
+        margin-inline: auto;
+        background-color: currentcolor;
+        clip-path: polygon(18% 0, 100% 50%, 18% 100%);
+      }
+
+      [data-video-playing] &::before {
+        clip-path: polygon(
+          12% 0,
+          37% 0,
+          37% 100%,
+          63% 100%,
+          63% 0,
+          88% 0,
+          88% 100%,
+          12% 100%
+        );
+      }
+    }
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+      font-size: inherit;
+      color: CanvasText;
+
+      &::before {
+        content: none;
+      }
+    }
+
+    @media print {
+      color: CanvasText;
+      color-scheme: light;
     }
   }
 

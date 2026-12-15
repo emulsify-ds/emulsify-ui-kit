@@ -2,6 +2,7 @@
 
 @use '../../../../../base' as *;
 @use '../../../lib/form-field' as field;
+@use '../../../lib/glass';
 
 @include skin {
   .search__panel {
@@ -22,6 +23,18 @@
 
     border-color: var(--search-border-color-panel, var(--clr-border));
     border-radius: var(--r-md);
+
+    // Only Header floats the disclosed panel over the page.
+    .header__search & {
+      @include glass.glass(
+        regular,
+        always,
+        $paint: var(--search-background-color-panel, #{glass.paint(regular)}),
+        $solid-paint: var(--search-background-color-panel, var(--clr-layer))
+      );
+
+      border-radius: var(--r-lg);
+    }
   }
 
   .search__label {

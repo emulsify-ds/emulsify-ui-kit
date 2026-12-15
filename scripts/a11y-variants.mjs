@@ -594,6 +594,13 @@ const storyStates = {
         expected: `.js-announcement[data-announcement-type="${type}"]${type === 'emergency' ? ':not(:has(.js-announcement__dismiss))' : ''}`,
       })),
     ),
+    ...colorways.map((colorway) => ({
+      label: `${colorway} emergency with a secondary action`,
+      colorway,
+      args: 'announcement__type:emergency;showSecondaryCta:!true',
+      expected:
+        '.js-announcement[data-announcement-type="emergency"] .cta[data-cta-variant="secondary"]',
+    })),
     {
       label: 'dismissed',
       trigger: '.js-announcement__dismiss',

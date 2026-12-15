@@ -88,7 +88,7 @@
   }
 
   .accordion__controls .accordion__controls__cta {
-    @include body-s;
+    @include typography('primary-small-default');
 
     min-block-size: max(44px, 2.75rem);
     padding-inline: space(16);

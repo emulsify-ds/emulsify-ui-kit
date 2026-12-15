@@ -25,29 +25,17 @@
   }
 
   .code__button:not([hidden]) {
-    gap: space(4);
-    padding: space(4) space(8);
-    border: var(--bw-sm) solid
-      var(--local-code-button-border-color, var(--clr-border));
-    border-radius: var(--r-sm);
-    font-family: inherit;
-    font-size: font-size('small');
-    line-height: line-height('tight');
-    color: var(--clr-link);
-    background: var(--clr-layer);
-
-    &.code__button--toggle:hover {
-      border-color: currentcolor;
-      text-decoration: underline;
-    }
-  }
-
-  .code__button--copy:not([hidden]) {
-    --local-code-button-border-color: #{glass.hairline()};
     @include glass.glass(control);
 
+    gap: space(4);
+    min-block-size: max(44px, 2.75rem);
+    padding: space(4) space(8);
+    border: var(--bw-sm) solid #{glass.hairline()};
     border-radius: var(--r-md);
+    font-family: inherit;
+    font-size: font-size('small');
     font-weight: font-weight('primary-bold');
+    line-height: line-height('tight');
     color: var(--clr-heading);
 
     &:is(:hover, :focus-visible) {

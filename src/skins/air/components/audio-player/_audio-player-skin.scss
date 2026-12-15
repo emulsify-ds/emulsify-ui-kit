@@ -48,6 +48,16 @@
         @include glass.glass-hover(primary);
       }
 
+      &:disabled {
+        opacity: var(--op-60);
+        box-shadow: none;
+      }
+
+      // The library shortens the transition but still scales on hover.
+      @media (prefers-reduced-motion: reduce) {
+        transform: none;
+      }
+
       @media (forced-colors: active) {
         border-color: CanvasText;
       }

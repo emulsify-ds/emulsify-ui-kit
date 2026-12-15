@@ -1,15 +1,13 @@
 // Air skin for Text.
 
 @use '../../../../base' as *;
+@use '../../lib/editorial';
 
 @include skin {
   .text,
   .text-long,
   .ck-content {
     @include formatted-text($include-structure: false);
-
-    :where(ul, ol):not([data-list-style]) > li::marker {
-      color: var(--clr-highlight);
-    }
+    @include editorial.accents(var(--clr-highlight), var(--clr-layer-1));
   }
 }

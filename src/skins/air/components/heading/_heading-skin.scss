@@ -1,7 +1,6 @@
 // Air skin for Heading.
 
 @use '../../../../base' as *;
-@use '../../../../base/config';
 
 @include skin {
   :where(.heading) {
@@ -9,28 +8,33 @@
     text-wrap: balance;
   }
 
-  @each $size in (h1, h2, h3, h4, h5) {
-    :where(.heading[data-heading-style='#{$size}']) {
-      @include typography($size);
+  // Only Normalize's H1 adds margins. Keep the gap on navigation headings.
+  h1:where(.heading) {
+    margin: 0;
+  }
+
+  // Match Normalize's type specificity even in unlayered builds. A component
+  // class can still specialize the size independently of the semantic level.
+  :is(h1, h2, h3, h4, h5, h6):where(.heading) {
+    @each $size in (h1, h2, h3, h4, h5) {
+      &:where([data-heading-style='#{$size}']) {
+        @include typography($size);
+      }
     }
-  }
 
-  :where(.heading[data-heading-style='h6']) {
-    @include h5;
-  }
-
-  :where(.heading[data-heading-style='display']) {
-    @include h1;
-
-    & {
-      font-size: font-size('display');
+    &:where([data-heading-style='h6']) {
+      @include h5;
     }
-  }
 
-  @if config.$layers {
-    // Normalize's type selector previously won over the Heading size.
-    h1:where(.heading) {
-      font-size: revert-layer;
+    &:where([data-heading-style='display']) {
+      @include typography('primary-display-bold');
+
+      & {
+        font-family: font-family('heading');
+
+        // Keep whole words together on narrow cards and mobile Hero panels.
+        font-size: min(#{font-size('display')}, max(#{font-size('h1')}, 15cqi));
+      }
     }
   }
 }

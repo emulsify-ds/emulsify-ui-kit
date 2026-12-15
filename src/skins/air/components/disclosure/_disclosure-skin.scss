@@ -1,6 +1,7 @@
 // Air skin for Disclosure.
 
 @use '../../../../base' as *;
+@use '../../lib/editorial';
 @use '../../lib/glass';
 
 @include skin {
@@ -23,6 +24,7 @@
 
   :where(.disclosure__text, .disclosure__excerpt) {
     @include formatted-text($include-structure: false);
+    @include editorial.accents(var(--clr-highlight), var(--clr-layer-1));
   }
 
   .disclosure__body {

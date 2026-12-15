@@ -29,12 +29,42 @@ $scroll-surface: var(
     }
   }
 
+  // Clip the row to the same clear area Base reserves for keyboard focus.
+  // A button at its scroll limit stays visible until focus leaves it.
+  .base-menu__scroll-area:has(
+    > .base-menu__scroll-control:is([aria-disabled='false'], :focus)
+  ) {
+    --local-base-scroll-clip-start: 0px;
+    --local-base-scroll-clip-end: 0px;
+
+    &:has(> [data-menu-scroll='previous']:is([aria-disabled='false'], :focus)) {
+      --local-base-scroll-clip-start: #{space(40)};
+    }
+
+    &:has(> [data-menu-scroll='next']:is([aria-disabled='false'], :focus)) {
+      --local-base-scroll-clip-end: #{space(40)};
+    }
+
+    > .base-menu__scroller {
+      clip-path: inset(
+        0 var(--local-base-scroll-clip-end) 0
+          var(--local-base-scroll-clip-start)
+      );
+    }
+
+    &[data-menu-scroll-direction='rtl'] > .base-menu__scroller {
+      clip-path: inset(
+        0 var(--local-base-scroll-clip-start) 0
+          var(--local-base-scroll-clip-end)
+      );
+    }
+  }
+
   .base-menu__scroll-control.cta {
-    --local-base-scroll-control-paint: color-mix(
-      in srgb,
-      #{$scroll-surface} var(--glass-opacity, var(--local-glass-opacity, 66%)),
-      transparent
-    );
+    --local-base-scroll-control-paint: #{glass.paint(
+        control,
+        $tint: $scroll-surface
+      )};
 
     @include glass.glass(
       control,
@@ -54,6 +84,14 @@ $scroll-surface: var(
 
     .cta__icon {
       fill: currentColor;
+    }
+
+    &[aria-disabled='false']:is(:hover, :focus-visible) {
+      --local-base-scroll-control-paint: #{glass.paint(
+          control,
+          $hover: true,
+          $tint: $scroll-surface
+        )};
     }
 
     &:focus {

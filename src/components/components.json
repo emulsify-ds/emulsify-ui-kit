@@ -2266,7 +2266,8 @@
             "true"
           ],
           "data-menu-scroll": [
-            "next"
+            "next",
+            "previous"
           ],
           "data-menu-scroll-direction": [
             "ltr",
@@ -6921,8 +6922,7 @@
             "image",
             "none",
             "video"
-          ],
-          "data-video-playing": []
+          ]
         },
         "customProperties": {
           "--hero-color": "var(--clr-body)",
@@ -7687,13 +7687,7 @@
           "data-menu-icon-only": [
             "true"
           ],
-          "data-menu-scroll": [
-            "next",
-            "previous"
-          ],
-          "data-menu-scroll-direction": [
-            "rtl"
-          ],
+          "data-menu-scroll": [],
           "data-menu-scroll-start": [
             "end",
             "start"
@@ -14673,9 +14667,7 @@
         "block": "text",
         "elements": [],
         "modifiers": [],
-        "dataAttributes": {
-          "data-list-style": []
-        },
+        "dataAttributes": {},
         "customProperties": {
           "--formatted-text-color": "var(--clr-body)"
         },
