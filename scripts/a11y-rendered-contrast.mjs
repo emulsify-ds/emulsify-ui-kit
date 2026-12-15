@@ -137,6 +137,12 @@ function prepareMeasurements(selectors, filePart) {
       -webkit-text-fill-color: var(--emulsify-contrast-paint) !important;
       text-shadow: none !important;
     }
+    /* Keep glass behind the glyph mask stable across the two diagnostic
+       paints. The muted capture still measures the actual backdrop. */
+    :root:is([data-emulsify-contrast-paint='black'], [data-emulsify-contrast-paint='white'])
+      .form-input__combobox-options[role='listbox']:has([data-emulsify-contrast-ink]) {
+      background-color: white !important;
+    }
     :root[data-emulsify-contrast-paint='black'] { --emulsify-contrast-paint: black; }
     :root[data-emulsify-contrast-paint='white'] { --emulsify-contrast-paint: white; }
     :root[data-emulsify-contrast-paint='muted'] { --emulsify-contrast-paint: transparent; }
