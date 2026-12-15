@@ -220,13 +220,13 @@ Measure text contrast against the backdrop that actually paints. Meet 4.5:1 for 
 
 - Keep `skin:list`, `skin:new`, `skin:use`, `skin:override`, `skin:clear`, `skin:remove` and `skin:check`. Add and remove local colorways with `colorway:new` and `colorway:remove` after 97c.
 - The target CLI installs Air and every colorway by default. Use `--skin <name|none>` and `--colorways <all|none|names>`. After install, use `emulsify skin list|use|add|remove` and `emulsify colorway list|add|remove`. Preserve edits tracked by `emulsify.lock.json` through upgrades and reinstalls. Rebuild tokens after changing the selection.
-- Keep the tested CLI commit from `feat/skins-and-themes` pinned in CI until 99b. Advance that pin deliberately for the new contract. Leave `minimumCliVersion` unset until publication.
+- Keep the tested CLI commit from `feat/skins-and-themes` pinned in CI until R3. Advance that pin deliberately for the new contract. Leave `minimumCliVersion` unset until publication.
 
 ### Core 5.0 dependency
 
 For any Core functionality the kit needs, use [Emulsify Core PR #352](https://github.com/emulsify-ds/emulsify-core/pull/352), branch [`codex/release-5.0.0`](https://github.com/emulsify-ds/emulsify-core/tree/codex/release-5.0.0). Base Core fixes on that branch and target it for review. The PR itself targets `develop`. The kit still consumes a locked `feat/skins` snapshot at step 97.
 
-First reproduce the need with the kit and test the PR's current SHA. Prefer existing Core APIs for kit-specific behavior. The [5.x migration guide](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md) calls for Node ≥26.13.0 and Storybook 11, while step 97 uses Node 24 and Storybook 10. If the kit needs the draft, coordinate the toolchain, CI and starter changes and lock the tested HTTPS revision together. Keep the published package switch in 99a.
+First reproduce the need with the kit and test the PR's current SHA. Prefer existing Core APIs for kit-specific behavior. The [5.x migration guide](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md) calls for Node ≥26.13.0 and Storybook 11, while step 97 uses Node 24 and Storybook 10. If the kit needs the draft, coordinate the toolchain, CI and starter changes and lock the tested HTTPS revision together. Keep the published package switch in R2.
 
 ## Accessibility invariants
 
@@ -246,14 +246,20 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 No active steps. The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
 
+Add new refinement steps above 97l, which stays the last check before release work.
+
 ### Postponed release work
 
-Keep all four steps required for 2.0. Resume only when refinement is complete and the release push is explicitly resumed. Keep migration notes and usage docs current in each active step.
+Keep all six steps required for 2.0. Resume only when refinement is complete and the release push is explicitly resumed. Keep migration notes and usage docs current in each active step.
 
-- [ ] [99 · Docs](refinement-prompts.md#99-docs) · `2.0/99-docs` — Reconcile final guides, starter instructions and migration coverage.
-- [ ] [99a · Published Core](refinement-prompts.md#99a-published-core) — Pin Emulsify Core 5.0 from npm once published.
-- [ ] [99b · Published CLI](refinement-prompts.md#99b-published-cli) · `2.0/99b-cli-release` — Adopt published Emulsify CLI 2.6.0 with colorway support and declare the minimum.
-- [ ] [100 · Release](refinement-prompts.md#100-release) · `2.0/100-release` — Complete the release review for [PR #190](https://github.com/emulsify-ds/emulsify-ui-kit/pull/190) after both published dependencies are verified.
+Release steps use the R prefix, so new refinement steps can take any free number. Earlier PRs call R1, R2 and R3 steps 99, 99a and 99b, and R6 step 100.
+
+- [ ] [R1 · Docs](refinement-prompts.md#r1-docs) · `2.0/r1-docs` — Reconcile final guides, starter instructions and migration coverage.
+- [ ] [R2 · Published Core](refinement-prompts.md#r2-published-core) · `2.0/r2-core-release` — Pin Emulsify Core 5.0 from npm once published.
+- [ ] [R3 · Published CLI](refinement-prompts.md#r3-published-cli) · `2.0/r3-cli-release` — Adopt published Emulsify CLI 2.6.0 with colorway support and declare the minimum.
+- [ ] [R4 · Drupal starter](refinement-prompts.md#r4-drupal-starter) · emulsify-drupal — Layer the parent theme's global CSS and allow Emulsify Core 5.0.
+- [ ] [R5 · WordPress starter](refinement-prompts.md#r5-wordpress-starter) · emulsify-wordpress — Let child themes layer global styles and allow Emulsify Core 5.0.
+- [ ] [R6 · Release](refinement-prompts.md#r6-release) · `2.0/r6-release` — Complete the release review for [PR #190](https://github.com/emulsify-ds/emulsify-ui-kit/pull/190) after the published dependencies and both starters are verified.
 
 ### Completed work
 
@@ -281,16 +287,16 @@ Keep all four steps required for 2.0. Resume only when refinement is complete an
 - [x] 96i · Air navigation · `2.0/96i-air-navigation`
 - [x] 96j · Air default · `2.0/96j-air-default`
 - [x] 97 · Skins and themes through the CLI · `2.0/97-cli-skins-themes`
-- [x] [97a · Structure](refinement-prompts.md#97a-structure) — Verify the CSS each component ships and close any layout or accessibility gaps.
-- [x] [97b · CLI compatibility](refinement-prompts.md#97b-cli-compatibility) — Verified [CLI #391](https://github.com/emulsify-ds/emulsify-cli/pull/391) at [`b33bc55`](https://github.com/emulsify-ds/emulsify-cli/commit/b33bc5563cc3cccc7b5dc44170862821aa5708fc) with both manifest formats and an edited step-97 install.
-- [x] [97c · Colorway sources](refinement-prompts.md#97c-colorway-sources) — Switch the kit's manifest, token build, scripts and install checks.
-- [x] [97d · Container scope](refinement-prompts.md#97d-container-scope) — Move color selection to Container and migrate public props, markup and consumers.
-- [x] [97e · Storybook controls](refinement-prompts.md#97e-storybook-controls) — Set preview defaults in the toolbar and migrate the browser checks.
-- [x] [97f · Colorway Builder](refinement-prompts.md#97f-colorway-builder) — Share Container's installed choices, retire sample presets and preserve exports.
-- [x] [97g · Skin Settings](refinement-prompts.md#97g-skin-settings) — Apply and clear settings across Storybook from the page.
+- [x] [97a · Structure](refinement-prompts.md#97a-structure) · `2.0/97a-structure` · [#302](https://github.com/emulsify-ds/emulsify-ui-kit/pull/302)
+- [x] [97b · CLI compatibility](refinement-prompts.md#97b-cli-compatibility) · [CLI #391](https://github.com/emulsify-ds/emulsify-cli/pull/391) at [`b33bc55`](https://github.com/emulsify-ds/emulsify-cli/commit/b33bc5563cc3cccc7b5dc44170862821aa5708fc)
+- [x] [97c · Colorway sources](refinement-prompts.md#97c-colorway-sources) · `2.0/97c-colorway-sources` · [#303](https://github.com/emulsify-ds/emulsify-ui-kit/pull/303), [#304](https://github.com/emulsify-ds/emulsify-ui-kit/pull/304)
+- [x] [97d · Container scope](refinement-prompts.md#97d-container-scope) · `2.0/97d-container-colorway` · [#305](https://github.com/emulsify-ds/emulsify-ui-kit/pull/305)
+- [x] [97e · Storybook controls](refinement-prompts.md#97e-storybook-controls) · `2.0/97e-storybook-colorways` · [#306](https://github.com/emulsify-ds/emulsify-ui-kit/pull/306)
+- [x] [97f · Colorway Builder](refinement-prompts.md#97f-colorway-builder) · `2.0/97f-colorway-builder` · [#307](https://github.com/emulsify-ds/emulsify-ui-kit/pull/307)
+- [x] [97g · Skin Settings](refinement-prompts.md#97g-skin-settings) · `2.0/97g-skin-settings` · [#308](https://github.com/emulsify-ds/emulsify-ui-kit/pull/308)
 - [x] [97h · Editor components](refinement-prompts.md#97h-editor-components) — [Composed both editors from kit components](https://github.com/emulsify-ds/emulsify-ui-kit/pull/312) with native Form Input attributes and live Status feedback.
-- [x] [97i · Air refraction](refinement-prompts.md#97i-air-refraction) — Deliver automatic edge refraction and remove the preview switch.
-- [x] [97j · Air edges](refinement-prompts.md#97j-air-edges) — Keep accents straight and [joined surfaces square](../styling.md#corners-and-accents). Limit the Offcanvas radius to centered modals and retire the Banner media radius.
-- [x] [97k · Air coverage](refinement-prompts.md#97k-air-coverage) — [Reviewed all 51 components, three layouts and Base](air-coverage.md) in both variations at 320px and 1280px.
+- [x] [97i · Air refraction](refinement-prompts.md#97i-air-refraction) · `2.0/97i-air-refraction` · [#309](https://github.com/emulsify-ds/emulsify-ui-kit/pull/309)
+- [x] [97j · Air edges](refinement-prompts.md#97j-air-edges) · `2.0/97j-air-edges` · [#310](https://github.com/emulsify-ds/emulsify-ui-kit/pull/310)
+- [x] [97k · Air coverage](refinement-prompts.md#97k-air-coverage) · `2.0/97k-air-coverage` · [#311](https://github.com/emulsify-ds/emulsify-ui-kit/pull/311) · [review](air-coverage.md)
 - [x] [97l · Integration](refinement-prompts.md#97l-integration) — [Verified the kit and upgraded starters](integration-checks.md) and recorded follow-ups in [#313](https://github.com/emulsify-ds/emulsify-ui-kit/pull/313).
 - [x] 98 · Core lint preset, folded into 96b

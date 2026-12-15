@@ -261,7 +261,7 @@ jobs:
       matrix:
         cli: [current, step97]
     env:
-      # Step 99b replaces this feat/skins-and-themes pin with the CLI release.
+      # Step R3 replaces this feat/skins-and-themes pin with the CLI release.
       EMULSIFY_CLI_COMMIT: b33bc5563cc3cccc7b5dc44170862821aa5708fc
     steps:
       - uses: actions/checkout@v7.0.1
