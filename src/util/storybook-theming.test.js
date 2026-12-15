@@ -157,7 +157,20 @@ test('hides, observes, and restores colorway and skin layers in their original o
     });
     expect(layers(initial)).toEqual([foundation, colorways, skin]);
 
+    // The built skin's font declarations must be back before paint.
+    const serif = writeSkinSettingsFile(
+      {
+        skin: 'classic',
+        version: '2.0.0',
+        root: { '--ff-heading': '"Source Serif 4", Georgia, serif' },
+      },
+      { tokens },
+    );
+    select('cast-iron', 'none');
+    applySkinSettings(window, serif, { tokens });
+    expect(layers(initial)).toEqual([foundation, colorways]);
     expect(await preload({ globals: { skin: 'classic' } })).toEqual({});
+    expect(layers(initial)).toEqual([foundation, colorways, skin]);
     const globals = { skin: 'demo' };
     const loading = preload({ globals });
     pending[2](alternateSkin);
@@ -175,6 +188,7 @@ test('hides, observes, and restores colorway and skin layers in their original o
     );
     expect(pending).toHaveLength(3);
   } finally {
+    clearSkinSettings(window, 'classic');
     select('cast-iron', 'classic');
     initial.remove();
     late.remove();
@@ -300,6 +314,51 @@ test('waits for Serif only on stories using the applied heading face', async () 
     document.head.removeAttribute('data-emulsify-skin');
     if (original) Object.defineProperty(document, 'fonts', original);
     else delete document.fonts;
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  }
+});
+
+test('a canceled Serif preview cannot apply its late stylesheet', async () => {
+  const { promise, resolve } = Promise.withResolvers();
+  const {
+    loaders: [preload],
+  } = createStorybookTheming({
+    skins: {
+      activeSkin: 'air',
+      skins: [
+        { name: 'air', label: 'Air' },
+        { name: 'classic', label: 'Classic' },
+      ],
+      loadSkinStyles: () => promise,
+    },
+  });
+  const css = writeSkinSettingsFile(
+    {
+      skin: 'classic',
+      version: '2.0.0',
+      root: { '--ff-heading': '"Source Serif 4", Georgia, serif' },
+    },
+    { tokens },
+  );
+  const controller = new AbortController();
+  try {
+    applySkinSettings(window, css, { tokens });
+    const loading = preload({
+      id: 'components-heading--heading',
+      globals: { skin: 'classic' },
+      abortSignal: controller.signal,
+    });
+    controller.abort();
+    document.head.dataset.emulsifySkin = 'air';
+    resolve('body { color: blue; }');
+    await loading;
+    expect(document.head.dataset.emulsifySkin).toBe('air');
+    expect(document.head.querySelector('style[data-emulsify-skin]')).toBeNull();
+  } finally {
+    clearSkinSettings(window, 'classic');
+    document.head.removeAttribute('data-emulsify-skin');
+    document.head.querySelector('style[data-emulsify-skin]')?.remove();
     window.localStorage.clear();
     window.sessionStorage.clear();
   }

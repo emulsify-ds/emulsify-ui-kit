@@ -152,11 +152,16 @@ export function createStorybookTheming({
    *
    * @param {object} context - The Storybook loader context.
    * @param {string} context.id - The story ID.
+   * @param {AbortSignal} [context.abortSignal] - Aborted when the preview is discarded.
    * @param {object} context.globals - Storybook preview globals.
    * @param {string} context.globals.skin - The selected skin.
    * @returns {Promise<object>} Stylesheet to apply during the first render.
    */
-  async function preloadSkin({ id, globals: { skin = activeSkin } }) {
+  async function preloadSkin({
+    id,
+    abortSignal,
+    globals: { skin = activeSkin },
+  }) {
     if (!skinNames.has(skin) || skin === 'none') return {};
     const loaded =
       skin === activeSkin
@@ -164,12 +169,14 @@ export function createStorybookTheming({
         : {
             emulsifySkin: { name: skin, css: await loadSkinStyles(skin) },
           };
-    if (id === settingsGuide) return loaded;
+    if (abortSignal?.aborted || id === settingsGuide) return loaded;
 
     const applied = readAppliedSettings(window, { tokens, components }, skin);
     if (applied?.root['--ff-heading']?.includes('Source Serif 4')) {
       // A fallback heading can wrap to an extra line at narrow widths.
-      // Alternate skins register their own face after the built one.
+      // Restore @font-face when returning from Structure only. Alternate
+      // skins register their own face when their stylesheet is attached.
+      setPreviewLayers(skin !== activeSkin, hideColorways);
       await applySkin(skin, loaded.emulsifySkin?.css);
       const serif = Array.from(document.fonts ?? []).findLast(
         /**
