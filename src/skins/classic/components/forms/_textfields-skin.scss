@@ -92,7 +92,7 @@
       var(--clr-background)
     );
 
-    // Keep the browser's color-scheme resolution when the theme varies by wrapper.
+    // Keep the browser's color-scheme resolution when the colorway varies by wrapper.
     @supports (color: light-dark(black, white)) {
       color: light-dark(
         color-mix(in srgb, var(--clr-error) 78%, var(--clr-body)),

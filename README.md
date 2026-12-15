@@ -24,7 +24,12 @@ Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for t
 
 ### Use the Emulsify CLI
 
-The examples below target the 2.0 release. To test this branch before the CLI release, [build the pinned CLI locally](AGENTS.md#setup-and-commands) and use the kit branch as the checkout.
+The examples below target the 2.0 release. For a prerelease install, [build the pinned CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout. Replace the Core release specifier in either example with the exact revision from the kit’s lockfile. Export `KIT` to the absolute path of that checkout, then run this in the starter after installing the system.
+
+```sh
+core=$(node -p "require(process.env.KIT + '/package-lock.json').packages['node_modules/@emulsify/core'].resolved")
+npm install "@emulsify/core@$core"
+```
 
 Choose the design when running `emulsify system install`. The `--all` flag selects components. Skin and colorway choices are independent.
 
@@ -46,10 +51,14 @@ cd emulsify_drupal_starter
 emulsify system install \
   --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
   --checkout 2.0.0 --all --yes
+npm install '@emulsify/core@^5.0.0'
 npm install -D 'style-dictionary@^5.8.0'
 npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
 npm run tokens:build
+npm run build
 ```
+
+Before enabling the Drupal theme, [assemble the SDCs and configure the shared libraries](docs/migration-2.0.md#deploy-the-drupal-build). Check the installed page with and without JavaScript.
 
 Pin a release tag to install the same version across environments. Commit `emulsify.lock.json` with `project.emulsify.json` so reinstalls can preserve edits and restore missing files. [Reinstalling the kit](docs/migration-2.0.md#reinstall-the-kit)
 
@@ -62,6 +71,7 @@ cd emulsify-wordpress-starter
 emulsify system install \
   --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
   --checkout 2.0.0 --all --yes
+npm install '@emulsify/core@^5.0.0'
 npm install -D 'style-dictionary@^5.8.0'
 npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
 npm run tokens:build
@@ -226,6 +236,21 @@ export const { globalTypes, initialGlobals, loaders, decorators } =
   createStorybookTheming({ skins });
 ```
 
+For interactive stories, run `npm install -D -E @drupal/once@1.0.1` in the project. A Storybook iframe runs outside Drupal. Reserve its behavior registry before a direct story import and let Core attach the behaviors. Add these lines to the same preview file if your project does not already provide them.
+
+```js
+import once from '../../../node_modules/@drupal/once/src/once.js';
+import '../../../src/util/copy-usage.js';
+
+window.Drupal ??= {};
+window.Drupal.behaviors ??= {};
+window.once = once;
+```
+
+To enable component Docs in the tested Storybook 10.6 starter, run `npm install -D -E @storybook/addon-docs@10.6.5`. Add `'@storybook/addon-docs'` to `configOverrides.addons` in `config/emulsify-core/storybook/main.js`. Keep the starter’s default export and any other addons. For a different Storybook version, use its matching Docs addon.
+
+For direct iframe previews in the Drupal starter, add `<link rel="icon" href="./favicon.svg">` to `config/emulsify-core/storybook/preview-head.html` to use the bundled icon.
+
 Merge these annotations with any globals and decorators you already export. In Colorway Builder, remap a role for one Container Colorway or edit the shared palette. Use **Apply to Storybook** to try a draft in the current tab and **Clear Preview** to restore the installed palette.
 
 Open **Guides → Skin Settings** and choose a skin. Try **Serif**, **Rounded** or your own edits in the specimen. Choose **Apply to Storybook** to preview that snapshot in Canvas and Docs across every colorway in this tab. Switch skins in the toolbar to compare them. **Clear preview** removes only the selected skin's override and keeps the draft. [Colorway Builder](docs/styling.md#colorway-builder) · [Skin Settings](docs/styling.md#skin-settings)
@@ -277,7 +302,7 @@ Use the [component contract and checklist](docs/component-contract.md#refining-a
 
 ## Example component
 
-CTA inherits the active theme. Set its local properties on an ancestor to customize the actions within that section. [CTA documentation](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/components-cta--docs)
+CTA inherits the surrounding Container colorway. Set its local properties on an ancestor to customize the actions within that section. [CTA documentation](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/components-cta--docs)
 
 ```css
 .newsletter-actions {

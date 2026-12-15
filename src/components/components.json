@@ -701,6 +701,7 @@
             "var(--local-announcement-accent, var(--clr-warning))"
           ],
           "--announcement-background": [
+            "#{glass.paint(regular)}",
             "color-mix(in srgb, var(--announcement-accent, var(--local-announcement-accent, var(--clr-warning))) 8%, var(--clr-background))",
             "var(--clr-background)"
           ],
@@ -1494,8 +1495,17 @@
           ]
         },
         "customProperties": {
-          "--back-to-top-background-color": "var(--clr-layer)",
-          "--back-to-top-background-color-hover": "var(--clr-layer-2)",
+          "--back-to-top-background-color": [
+            "#{glass.paint(control)}",
+            "#{glass.paint(control, $hover: true)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
+          "--back-to-top-background-color-hover": [
+            "var(--back-to-top-background-color, #{glass.paint(control, $hover: true)})",
+            "var(--back-to-top-background-color, var(--clr-background))",
+            "var(--clr-layer-2)"
+          ],
           "--back-to-top-border-color": "var(--clr-border)",
           "--back-to-top-border-color-hover": "var(--clr-link)",
           "--back-to-top-border-radius": [
@@ -1524,9 +1534,11 @@
         },
         "customPropertySkins": {
           "--back-to-top-background-color": [
+            "air",
             "classic"
           ],
           "--back-to-top-background-color-hover": [
+            "air",
             "classic"
           ],
           "--back-to-top-border-color": [
@@ -6049,7 +6061,12 @@
           ]
         },
         "customProperties": {
-          "--gallery-background-color-expand": "var(--clr-background)",
+          "--gallery-background-color-expand": [
+            "#{glass.paint(media)}",
+            "#{glass.paint(media, $hover: true)}",
+            "black",
+            "var(--clr-background)"
+          ],
           "--gallery-border-radius-expand": [
             "var(--r-md)",
             "var(--r-sm)"
@@ -6066,6 +6083,7 @@
         },
         "customPropertySkins": {
           "--gallery-background-color-expand": [
+            "air",
             "classic"
           ],
           "--gallery-border-radius-expand": [
@@ -6380,7 +6398,10 @@
           ]
         },
         "customProperties": {
-          "--header-background": "var(--clr-background)",
+          "--header-background": [
+            "var(--clr-background)",
+            "var(--local-header-background)"
+          ],
           "--header-border": [
             "var(--clr-border)",
             "var(--local-header-border)"
@@ -6394,6 +6415,7 @@
         },
         "customPropertySkins": {
           "--header-background": [
+            "air",
             "classic"
           ],
           "--header-border": [
@@ -7714,7 +7736,10 @@
         },
         "customProperties": {
           "--base-scroll-control-background": "var(--clr-background)",
-          "--jump-menu-background-color": "var(--clr-background)",
+          "--jump-menu-background-color": [
+            "var(--clr-background)",
+            "var(--local-jump-menu-background-color)"
+          ],
           "--jump-menu-bar-block-size": "#{space(96)}",
           "--jump-menu-bar-z-index": "1",
           "--jump-menu-border-block-end-color-current": "var(--clr-link)",
@@ -7936,14 +7961,22 @@
         "customProperties": {
           "--language-background-color": [
             "transparent",
-            "var(--clr-background)"
+            "var(--clr-background)",
+            "var(--local-language-background-color)"
           ],
           "--language-background-color-current": [
             "var(--clr-layer)",
             "var(--clr-link)"
           ],
-          "--language-background-color-hover": "var(--clr-layer)",
-          "--language-background-color-panel": "var(--clr-layer)",
+          "--language-background-color-hover": [
+            "#{glass.paint(control, $hover: true)}",
+            "var(--clr-layer)"
+          ],
+          "--language-background-color-panel": [
+            "var(--clr-background)",
+            "var(--clr-layer)",
+            "var(--local-language-background-color-panel)"
+          ],
           "--language-border-color": [
             "#{glass.hairline()}",
             "var(--clr-border)"
@@ -7993,6 +8026,7 @@
             "classic"
           ],
           "--language-background-color-panel": [
+            "air",
             "classic"
           ],
           "--language-border-color": [
@@ -8863,8 +8897,11 @@
         },
         "customProperties": {
           "--base-menu-toggle-background": [
+            "#{glass.paint(control, $hover: true)}",
             "transparent",
-            "var(--clr-layer)"
+            "var(--clr-background)",
+            "var(--clr-layer)",
+            "var(--local-base-menu-toggle-background)"
           ],
           "--main-border-color-panel": [
             "#{glass.hairline()}",
@@ -8883,7 +8920,11 @@
             "var(--clr-heading)",
             "var(--clr-link-hover)"
           ],
-          "--main-nav-panel-background": "var(--clr-layer)"
+          "--main-nav-panel-background": [
+            "var(--clr-background)",
+            "var(--clr-layer)",
+            "var(--local-main-nav-panel-background)"
+          ]
         },
         "customPropertyLayers": {
           "--base-menu-toggle-background": "skin",
@@ -8915,6 +8956,7 @@
             "classic"
           ],
           "--main-nav-panel-background": [
+            "air",
             "classic"
           ]
         },
@@ -9593,7 +9635,11 @@
             "color-mix(in srgb, var(--clr-background) 45%, transparent)",
             "color-mix(in srgb, var(--clr-deep) 40%, transparent)"
           ],
-          "--offcanvas-background": "var(--clr-layer)",
+          "--offcanvas-background": [
+            "#{glass.paint(regular)}",
+            "var(--clr-background)",
+            "var(--clr-layer)"
+          ],
           "--offcanvas-border-color": "var(--clr-border)",
           "--offcanvas-border-radius": [
             "var(--r-md)",
@@ -11368,7 +11414,10 @@
             "#{space(4)} #{space(12)}",
             "0 0.875rem"
           ],
-          "--search-background-color-panel": "var(--clr-layer)",
+          "--search-background-color-panel": [
+            "#{glass.paint(regular)}",
+            "var(--clr-layer)"
+          ],
           "--search-border-color-panel": "var(--clr-border)",
           "--search-padding-panel": "#{space(12)}"
         },
@@ -12342,7 +12391,11 @@
         "modifiers": [],
         "dataAttributes": {},
         "customProperties": {
-          "--social-background-hover": "color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))",
+          "--social-background-hover": [
+            "color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))",
+            "var(--clr-layer)",
+            "var(--local-social-background-hover)"
+          ],
           "--social-border-radius": [
             "var(--r-md)",
             "var(--r-sm)"
@@ -12361,6 +12414,7 @@
         },
         "customPropertySkins": {
           "--social-background-hover": [
+            "air",
             "classic"
           ],
           "--social-border-radius": [
@@ -12680,12 +12734,14 @@
             "var(--clr-background)",
             "var(--clr-layer)"
           ],
+          "--stats-group-duration": "var(--mo-duration)",
           "--stats-group-metric": "var(--clr-heading)",
           "--stats-group-padding": "#{space(24)}"
         },
         "customPropertyLayers": {
           "--stats-group-accent": "skin",
           "--stats-group-background": "skin",
+          "--stats-group-duration": "skin",
           "--stats-group-metric": "skin",
           "--stats-group-padding": "skin"
         },
@@ -12695,6 +12751,10 @@
             "classic"
           ],
           "--stats-group-background": [
+            "air",
+            "classic"
+          ],
+          "--stats-group-duration": [
             "air",
             "classic"
           ],
@@ -13310,6 +13370,7 @@
             "var(--clr-border)"
           ],
           "--table-header-background": [
+            "#{$header}",
             "color-mix(in srgb, var(--clr-primary) 12%, var(--clr-background))",
             "var(--clr-layer-1)"
           ],
@@ -14342,6 +14403,7 @@
             "var(--clr-link)"
           ],
           "--teaser-background": [
+            "#{$paint}",
             "#{glass.paint($surface)}",
             "transparent",
             "var(--clr-background)",
@@ -15497,8 +15559,16 @@
         },
         "customProperties": {
           "--video-backdrop": "black",
-          "--video-background-color-play": "var(--clr-secondary)",
-          "--video-background-color-play-hover": "color-mix(in srgb, var(--clr-secondary) 85%, var(--clr-body))",
+          "--video-background-color-play": [
+            "#{glass.paint(media)}",
+            "black",
+            "var(--clr-secondary)"
+          ],
+          "--video-background-color-play-hover": [
+            "#{glass.paint(media, $hover: true)}",
+            "color-mix(in srgb, var(--clr-secondary) 85%, var(--clr-body))",
+            "var(--video-background-color-play, black)"
+          ],
           "--video-border-radius-play": [
             "50%",
             "var(--r-md)"
@@ -15525,9 +15595,11 @@
             "classic"
           ],
           "--video-background-color-play": [
+            "air",
             "classic"
           ],
           "--video-background-color-play-hover": [
+            "air",
             "classic"
           ],
           "--video-border-radius-play": [
@@ -16122,6 +16194,7 @@
         },
         "customProperties": {
           "--container-background-color": [
+            "#{glass.paint(regular)}",
             "var(--clr-background)",
             "var(--clr-layer)"
           ],

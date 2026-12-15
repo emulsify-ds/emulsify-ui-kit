@@ -32,7 +32,7 @@ List items supplied through \`tags__items_content\` keep their own formatting.
 
 ## Variants
 
-Tags have an outline by default. Set an item's \`color\` to \`primary\`, \`dark\`, \`yellow\`, \`green\`, or \`highlight\` for a theme tint. Highlight pairs a tint of the theme's highlight role with its highlight text role. A CSS color also works as a custom tint when the Drupal behavior is attached.
+Tags have an outline by default. Set an item's \`color\` to \`primary\`, \`dark\`, \`yellow\`, \`green\`, or \`highlight\` for a tint from the active colorway. Highlight pairs a tint of the theme's highlight role with its highlight text role. A CSS color also works as a custom tint when the Drupal behavior is attached.
 
 Set \`tags__style: 'removable'\` to turn linked items into removal links with an × icon. For each item, supply the URL for the collection after removing that filter. Only items with valid destinations render in this style. Pass them as \`tags__items\`.
 

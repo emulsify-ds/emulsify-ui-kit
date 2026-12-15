@@ -53,7 +53,7 @@ $surfaces: (
   @return $settings;
 }
 
-// Use the theme at the consumer, including after any role remaps.
+// Use the local colorway, including any role remaps.
 @function hairline() {
   @return color-mix(
     in srgb,

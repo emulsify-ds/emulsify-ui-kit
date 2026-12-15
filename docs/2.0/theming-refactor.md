@@ -1,6 +1,6 @@
 # Emulsify 2.0 · Structure, skins and colorways
 
-**15 December 2026 · Next up is [97l](refinement-prompts.md#97l-integration).** [Step 97](https://github.com/emulsify-ds/emulsify-ui-kit/pull/301) is complete. Finish [integration](#active-refinement) before resuming the [postponed release work](#postponed-release-work). Step 98 shipped in 96b.
+**15 December 2026 · [97l integration checks](integration-checks.md) complete.** Review the [proposed follow-ups](integration-checks.md#proposed-follow-ups) before resuming [release work](#postponed-release-work). Step 98 shipped in 96b.
 
 This roadmap describes the target. The [styling guide](../styling.md) describes the current build. Until each migration lands, use the existing names and commands in the guide. [Copy one implementation prompt](refinement-prompts.md) at a time.
 
@@ -244,7 +244,7 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 ### Active refinement
 
-- [ ] [97l · Integration](refinement-prompts.md#97l-integration) — Verify the complete kit and upgraded starter installs. Report readiness and leave release work paused.
+No active steps. The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
 
 ### Postponed release work
 
@@ -292,4 +292,5 @@ Keep all four steps required for 2.0. Resume only when refinement is complete an
 - [x] [97i · Air refraction](refinement-prompts.md#97i-air-refraction) — Deliver automatic edge refraction and remove the preview switch.
 - [x] [97j · Air edges](refinement-prompts.md#97j-air-edges) — Keep accents straight and [joined surfaces square](../styling.md#corners-and-accents). Limit the Offcanvas radius to centered modals and retire the Banner media radius.
 - [x] [97k · Air coverage](refinement-prompts.md#97k-air-coverage) — [Reviewed all 51 components, three layouts and Base](air-coverage.md) in both variations at 320px and 1280px.
+- [x] [97l · Integration](refinement-prompts.md#97l-integration) — [Verified the kit and upgraded starters](integration-checks.md) and recorded follow-ups in [#313](https://github.com/emulsify-ds/emulsify-ui-kit/pull/313).
 - [x] 98 · Core lint preset, folded into 96b

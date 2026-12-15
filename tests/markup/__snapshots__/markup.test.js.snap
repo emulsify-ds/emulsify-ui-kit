@@ -8229,7 +8229,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            497 tokens
+            498 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -23196,6 +23196,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <ul>
                 <li>
                   <code>
+                    #{glass.paint(regular)}
+                  </code>
+                </li>
+                <li>
+                  <code>
                     color-mix(in srgb, var(--announcement-accent, var(--local-announcement-accent, var(--clr-warning))) 8%, var(--clr-background))
                   </code>
                 </li>
@@ -23585,9 +23590,28 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the back to top background color.
               </p>
-              <code>
-                var(--clr-layer)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    #{glass.paint(control)}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    #{glass.paint(control, $hover: true)}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-background)
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-layer)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by back-to-top.
               </p>
@@ -23614,9 +23638,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the back to top background color hover.
               </p>
-              <code>
-                var(--clr-layer-2)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    var(--back-to-top-background-color, #{glass.paint(control, $hover: true)})
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--back-to-top-background-color, var(--clr-background))
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-layer-2)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by back-to-top.
               </p>
@@ -24024,12 +24062,27 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <ul>
                 <li>
                   <code>
+                    #{glass.paint(control, $hover: true)}
+                  </code>
+                </li>
+                <li>
+                  <code>
                     transparent
                   </code>
                 </li>
                 <li>
                   <code>
+                    var(--clr-background)
+                  </code>
+                </li>
+                <li>
+                  <code>
                     var(--clr-layer)
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--local-base-menu-toggle-background)
                   </code>
                 </li>
               </ul>
@@ -24477,6 +24530,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Adjusts the container background color.
               </p>
               <ul>
+                <li>
+                  <code>
+                    #{glass.paint(regular)}
+                  </code>
+                </li>
                 <li>
                   <code>
                     var(--clr-background)
@@ -25766,9 +25824,28 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the gallery background color expand.
               </p>
-              <code>
-                var(--clr-background)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    #{glass.paint(media)}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    #{glass.paint(media, $hover: true)}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    black
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-background)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by gallery.
               </p>
@@ -25909,9 +25986,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the header background.
               </p>
-              <code>
-                var(--clr-background)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    var(--clr-background)
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--local-header-background)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by header.
               </p>
@@ -26168,9 +26254,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the jump menu background color.
               </p>
-              <code>
-                var(--clr-background)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    var(--clr-background)
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--local-jump-menu-background-color)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by jump-menu.
               </p>
@@ -26405,6 +26500,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
                     var(--clr-background)
                   </code>
                 </li>
+                <li>
+                  <code>
+                    var(--local-language-background-color)
+                  </code>
+                </li>
               </ul>
               <p>
                 Used by language.
@@ -26470,9 +26570,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the language background color hover.
               </p>
-              <code>
-                var(--clr-layer)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    #{glass.paint(control, $hover: true)}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-layer)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by language.
               </p>
@@ -26499,9 +26608,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the language background color panel.
               </p>
-              <code>
-                var(--clr-layer)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    var(--clr-background)
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-layer)
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--local-language-background-color-panel)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by language.
               </p>
@@ -27230,9 +27353,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the main nav panel background.
               </p>
-              <code>
-                var(--clr-layer)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    var(--clr-background)
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-layer)
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--local-main-nav-panel-background)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by main.
               </p>
@@ -27297,9 +27434,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the offcanvas background.
               </p>
-              <code>
-                var(--clr-layer)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    #{glass.paint(regular)}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-background)
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-layer)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by offcanvas.
               </p>
@@ -27998,9 +28149,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the search background color panel.
               </p>
-              <code>
-                var(--clr-layer)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    #{glass.paint(regular)}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-layer)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by search.
               </p>
@@ -28295,9 +28455,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the social background hover.
               </p>
-              <code>
-                color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-layer)
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--local-social-background-hover)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by social.
               </p>
@@ -28484,6 +28658,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </li>
               </ul>
+              <p>
+                Used by stats-group.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--stats-group-duration hook adjusts the stats group duration. stats-group"
+            >
+              <button
+                aria-label="Copy --stats-group-duration"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--stats-group-duration)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --stats-group-duration
+                </code>
+              </button>
+              <strong>
+                Hook
+              </strong>
+              <p>
+                Adjusts the stats group duration.
+              </p>
+              <code>
+                var(--mo-duration)
+              </code>
               <p>
                 Used by stats-group.
               </p>
@@ -28909,6 +29112,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Adjusts the table header background.
               </p>
               <ul>
+                <li>
+                  <code>
+                    #{$header}
+                  </code>
+                </li>
                 <li>
                   <code>
                     color-mix(in srgb, var(--clr-primary) 12%, var(--clr-background))
@@ -29493,6 +29701,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Adjusts the teaser background.
               </p>
               <ul>
+                <li>
+                  <code>
+                    #{$paint}
+                  </code>
+                </li>
                 <li>
                   <code>
                     #{glass.paint($surface)}
@@ -30096,9 +30309,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the video background color play.
               </p>
-              <code>
-                var(--clr-secondary)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    #{glass.paint(media)}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    black
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-secondary)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by video.
               </p>
@@ -30125,9 +30352,23 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the video background color play hover.
               </p>
-              <code>
-                color-mix(in srgb, var(--clr-secondary) 85%, var(--clr-body))
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    #{glass.paint(media, $hover: true)}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    color-mix(in srgb, var(--clr-secondary) 85%, var(--clr-body))
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--video-background-color-play, black)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by video.
               </p>
@@ -117832,9 +118073,8 @@ exports[`src/components/list/list.component.yml blockname = parent 1`] = `
     >
        Prepare the presentation 
       <ul
-        class="list parent__list"
-        data-list-style="plain"
-        role="list"
+        class="list"
+        data-list-style="default"
       >
         <li
           class="list__item"

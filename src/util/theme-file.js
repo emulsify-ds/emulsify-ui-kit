@@ -250,7 +250,7 @@ function writeRule(selector, declarations) {
  *
  * @param {object} theme - Declarations by scope.
  * @param {object} [theme.root] - Custom properties to set on :root.
- * @param {object} [theme.themes] - Custom properties by theme and variation.
+ * @param {object} [theme.themes] - Custom properties by colorway and variation.
  * @returns {string} CSS declarations ending in a newline.
  */
 export function writeThemeRules({ root = {}, themes = {} }) {
@@ -278,7 +278,7 @@ export function writeThemeRules({ root = {}, themes = {} }) {
  * @param {string} theme.name - Brand name for the theme header.
  * @param {string} theme.version - UI Kit version for the theme header.
  * @param {object} [theme.root] - Palette properties to set on :root.
- * @param {object} [theme.themes] - Optional colour role overrides by theme and variation.
+ * @param {object} [theme.themes] - Optional colour role overrides by colorway and variation.
  * @param {object} tokens - Generated tokens.json.
  * @returns {string} CSS with the standard header.
  */
@@ -388,10 +388,10 @@ function resolveScope(values) {
 }
 
 /**
- * Compute the overrides in each of the kit's theme scopes using the generated Sass
+ * Compute the overrides in each Container colorway scope using the generated Sass
  * declarations. Preserve their palette aliases and the inheritance of computed values.
  *
- * @param {string} baseCss - Generated foundation and theme declarations.
+ * @param {string} baseCss - Generated foundation and colorway declarations.
  * @param {object} tokens - Generated tokens.json.
  * @param {object} [theme] - Parsed project theme file.
  * @returns {object} Effective root palette and name-qualified colorway values.
@@ -423,7 +423,7 @@ export function resolveThemeFile(baseCss, tokens, theme = {}) {
   /**
    * Resolve local declarations after inheriting the computed root properties.
    *
-   * @param {string} scope - Built theme scope.
+   * @param {string} scope - Built colorway scope.
    * @param {object} [remaps] - Theme file declarations for that scope.
    * @returns {object} Effective scope values.
    */

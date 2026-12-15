@@ -26,7 +26,7 @@ test('only the three kit appearance controls are registered, even with stale opt
   ]);
 });
 
-test('hides, observes, and restores theme and skin layers in their original order', async () => {
+test('hides, observes, and restores colorway and skin layers in their original order', async () => {
   const source = `
     @media all {
       @layer emulsify.tokens { :root { --clr-body: CanvasText; } }
@@ -34,6 +34,17 @@ test('hides, observes, and restores theme and skin layers in their original orde
       @layer emulsify.base.skin { body { color: var(--clr-body); } }
     }
   `;
+  const fonts = document.createElement('style');
+  fonts.textContent = `
+    @layer emulsify.base.skin {
+      body { color: red; }
+      @font-face { font-family: "Source Serif 4"; src: local(Serif); }
+      p { color: blue; }
+    }
+  `;
+  document.head.append(fonts);
+  const fontLayer = fonts.sheet.cssRules[0];
+  const fontRules = fontLayer.cssText;
   const initial = document.createElement('style');
   const late = document.createElement('style');
   const pending = [];
@@ -72,7 +83,7 @@ test('hides, observes, and restores theme and skin layers in their original orde
     },
   });
   const foundation = 'emulsify.tokens';
-  const themes = 'emulsify.colorways';
+  const colorways = 'emulsify.colorways';
   const skin = 'emulsify.base.skin';
   /** Returns the fixture story. @returns {string} Story markup. */
   const story = () => 'preview';
@@ -113,10 +124,10 @@ test('hides, observes, and restores theme and skin layers in their original orde
     expect(layers(initial)).toEqual([foundation]);
     select('cast-iron', 'none');
     expect(document.head.hasAttribute('data-emulsify-system')).toBe(false);
-    expect(layers(initial)).toEqual([foundation, themes]);
+    expect(layers(initial)).toEqual([foundation, colorways]);
     select('cast-iron', 'demo');
     expect(document.head.hasAttribute('data-emulsify-skin')).toBe(false);
-    expect(layers(initial)).toEqual([foundation, themes]);
+    expect(layers(initial)).toEqual([foundation, colorways]);
     select('cast-iron', 'none');
     select('cast-iron', 'demo');
     pending[0]('@layer emulsify.base.skin { body { color: blue; } }');
@@ -140,8 +151,8 @@ test('hides, observes, and restores theme and skin layers in their original orde
 
     select('cast-iron', 'classic');
     expect(alternate.isConnected).toBe(false);
-    expect(layers(initial)).toEqual([foundation, themes, skin]);
-    expect(layers(late)).toEqual([foundation, themes, skin]);
+    expect(layers(initial)).toEqual([foundation, colorways, skin]);
+    expect(layers(late)).toEqual([foundation, colorways, skin]);
 
     decorate(story, {
       id: 'guides-skin-settings--skin-settings',
@@ -150,14 +161,32 @@ test('hides, observes, and restores theme and skin layers in their original orde
     window.dispatchEvent(
       new CustomEvent('emulsify:skin-settings-skin-change', { detail: 'none' }),
     );
-    expect(layers(initial)).toEqual([foundation, themes]);
+    expect(layers(initial)).toEqual([foundation, colorways]);
     decorate(story, {
       id: 'components-cta--cta',
       globals: { skin: 'classic' },
     });
-    expect(layers(initial)).toEqual([foundation, themes, skin]);
+    expect(layers(initial)).toEqual([foundation, colorways, skin]);
 
+    // Preload the registered face without painting the default skin.
+    const serif = writeSkinSettingsFile(
+      {
+        skin: 'classic',
+        version: '2.0.0',
+        root: { '--ff-heading': '"Source Serif 4", Georgia, serif' },
+      },
+      { tokens },
+    );
+    select('cast-iron', 'none');
+    applySkinSettings(window, serif, { tokens });
+    expect(layers(initial)).toEqual([foundation, colorways]);
     expect(await preload({ globals: { skin: 'classic' } })).toEqual({});
+    expect(layers(initial)).toEqual([foundation, colorways]);
+    expect(fonts.sheet.cssRules[0]).toBe(fontLayer);
+    expect(fontLayer.cssRules).toHaveLength(1);
+    expect(fontLayer.cssRules[0].type).toBe(CSSRule.FONT_FACE_RULE);
+    select('cast-iron', 'classic');
+    expect(fontLayer.cssText).toBe(fontRules);
     const globals = { skin: 'demo' };
     const loading = preload({ globals });
     pending[2](alternateSkin);
@@ -175,7 +204,9 @@ test('hides, observes, and restores theme and skin layers in their original orde
     );
     expect(pending).toHaveLength(3);
   } finally {
+    clearSkinSettings(window, 'classic');
     select('cast-iron', 'classic');
+    fonts.remove();
     initial.remove();
     late.remove();
     delete globalThis.CSSLayerBlockRule;
@@ -230,6 +261,121 @@ test('only explicit page snapshots style stories, never stale globals or the edi
     expect(stylesheet()).toBeNull();
     expect(document.head.hasAttribute('data-emulsify-settings')).toBe(false);
   } finally {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  }
+});
+
+test('waits for Serif only on stories using the applied heading face', async () => {
+  const {
+    loaders: [preload],
+  } = createStorybookTheming({
+    skins: { activeSkin: 'air', skins: [{ name: 'air', label: 'Air' }] },
+  });
+  const css = writeSkinSettingsFile(
+    {
+      skin: 'air',
+      version: '2.0.0',
+      root: { '--ff-heading': '"Source Serif 4", Georgia, serif' },
+    },
+    { tokens },
+  );
+  const story = {
+    id: 'components-teaser-examples--on-backgrounds',
+    globals: { skin: 'air' },
+  };
+  let requests = 0;
+  const original = Object.getOwnPropertyDescriptor(document, 'fonts');
+  const { promise, resolve } = Promise.withResolvers();
+  const family = 'Source Serif 4';
+  Object.defineProperty(document, 'fonts', {
+    configurable: true,
+    value: [
+      {
+        family,
+        load: () => {
+          requests += 1;
+          if (requests > 1) return Promise.reject(new Error('Missing font'));
+          return promise;
+        },
+      },
+      {
+        family,
+        load: () => {
+          throw new Error('Obsolete face');
+        },
+      },
+    ],
+  });
+  try {
+    writeSkinSettingsDraft(window, css, { tokens });
+    await preload(story);
+    applySkinSettings(window, css, { tokens });
+    await preload({ ...story, id: 'guides-skin-settings--skin-settings' });
+    await preload({ ...story, globals: { skin: 'none' } });
+    expect(requests).toBe(0);
+    let ready = false;
+    const loading = preload(story).then((result) => {
+      ready = true;
+      return result;
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(requests).toBe(1);
+    expect(ready).toBe(false);
+    resolve();
+    expect(await loading).toEqual({});
+    expect(await preload(story)).toEqual({});
+    expect(requests).toBe(2);
+  } finally {
+    document.head.removeAttribute('data-emulsify-skin');
+    if (original) Object.defineProperty(document, 'fonts', original);
+    else delete document.fonts;
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  }
+});
+
+test('a canceled Serif preview cannot apply its late stylesheet', async () => {
+  const { promise, resolve } = Promise.withResolvers();
+  const {
+    loaders: [preload],
+  } = createStorybookTheming({
+    skins: {
+      activeSkin: 'air',
+      skins: [
+        { name: 'air', label: 'Air' },
+        { name: 'classic', label: 'Classic' },
+      ],
+      loadSkinStyles: () => promise,
+    },
+  });
+  const css = writeSkinSettingsFile(
+    {
+      skin: 'classic',
+      version: '2.0.0',
+      root: { '--ff-heading': '"Source Serif 4", Georgia, serif' },
+    },
+    { tokens },
+  );
+  const controller = new AbortController();
+  try {
+    applySkinSettings(window, css, { tokens });
+    const loading = preload({
+      id: 'components-heading--heading',
+      globals: { skin: 'classic' },
+      abortSignal: controller.signal,
+    });
+    controller.abort();
+    document.head.dataset.emulsifySkin = 'air';
+    resolve('body { color: blue; }');
+    await loading;
+    expect(document.head.dataset.emulsifySkin).toBe('air');
+    expect(document.head.querySelector('style[data-emulsify-skin]')).toBeNull();
+  } finally {
+    clearSkinSettings(window, 'classic');
+    document.head.removeAttribute('data-emulsify-skin');
+    document.head.querySelector('style[data-emulsify-skin]')?.remove();
     window.localStorage.clear();
     window.sessionStorage.clear();
   }

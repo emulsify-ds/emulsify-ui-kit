@@ -49,8 +49,8 @@ test('both variations of every colorway reference the same root brand step', () 
     ['pilot-light light', 'link'],
     ['pilot-light dark', 'inverse-link'],
   ];
-  for (const [theme, role] of cases) {
-    const wrapper = selection(...theme.split(' '));
+  for (const [colorway, role] of cases) {
+    const wrapper = selection(...colorway.split(' '));
     const values = rules
       .filter((rule) => wrapper.matches(rule.selectorText))
       .map((rule) => rule.style.getPropertyValue(`--clr-${role}`));

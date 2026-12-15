@@ -49,7 +49,7 @@ async function waitForStoryAssets() {
 }
 
 async function waitForStoryTransitions() {
-  // A theme or current-item change can start separate ink and surface
+  // A colorway or current-item change can start separate ink and surface
   // transitions. Pair both colors after the rendered state settles.
   let active;
   do {

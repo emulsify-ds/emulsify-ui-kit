@@ -1,5 +1,5 @@
 /**
- * @file Captures computed Storybook styles across viewports, themes and states.
+ * @file Captures computed Storybook styles across viewports, colorways and states.
  */
 
 import { readFile } from 'node:fs/promises';

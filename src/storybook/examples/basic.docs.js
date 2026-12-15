@@ -17,7 +17,7 @@ The skip link moves focus to the main landmark. The header provides inline navig
 - Use the keyboard to activate the skip link and navigate the header, article links, and form fields. Check focus when leaving compact navigation.
 - With a screen reader, verify landmarks, heading order, breadcrumbs, and form labels.
 - At 400% zoom, confirm the navigation, article, and form fit the viewport and remain usable.
-- Check text, control, and focus contrast in light and dark themes.
+- Check text, control, and focus contrast in light and dark variations.
 ## Integration
 
 ### Drupal

@@ -613,6 +613,36 @@
           "path": "./assets/icons/tag.svg",
           "destinationPath": "./assets/icons/tag.svg",
           "description": "Icon - Tag"
+        },
+        {
+          "name": "icon-check",
+          "path": "./assets/icons/check.svg",
+          "destinationPath": "./assets/icons/check.svg",
+          "description": "Icon - Check"
+        },
+        {
+          "name": "icon-copy",
+          "path": "./assets/icons/copy.svg",
+          "destinationPath": "./assets/icons/copy.svg",
+          "description": "Icon - Copy"
+        },
+        {
+          "name": "icon-trending-down",
+          "path": "./assets/icons/trending-down.svg",
+          "destinationPath": "./assets/icons/trending-down.svg",
+          "description": "Icon - Trending Down"
+        },
+        {
+          "name": "icon-trending-flat",
+          "path": "./assets/icons/trending-flat.svg",
+          "destinationPath": "./assets/icons/trending-flat.svg",
+          "description": "Icon - Trending Flat"
+        },
+        {
+          "name": "icon-trending-up",
+          "path": "./assets/icons/trending-up.svg",
+          "destinationPath": "./assets/icons/trending-up.svg",
+          "description": "Icon - Trending Up"
         }
       ],
       "components": [

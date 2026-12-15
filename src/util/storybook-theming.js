@@ -22,7 +22,30 @@ const settingsStyle = 'style[data-emulsify-settings]';
 const settingsGuide = 'guides-skin-settings--skin-settings';
 let observer;
 let hideSkin = false;
-let hideThemes = false;
+let hideColorways = false;
+
+/**
+ * Save a rule in place for the next toolbar switch.
+ * @param {CSSStyleSheet|CSSGroupingRule} container - Sheet or layer.
+ * @param {number} index - Rule position.
+ */
+function hideRule(container, index) {
+  removedRules.push({
+    container,
+    index,
+    css: container.cssRules[index].cssText,
+  });
+  container.deleteRule(index);
+}
+
+/**
+ * Identify font declarations that can stay registered between previews.
+ * @param {CSSRule} rule - Direct child of a skin layer.
+ * @returns {boolean} Whether the rule declares a font face.
+ */
+function isFontFace(rule) {
+  return rule.type === CSSRule.FONT_FACE_RULE;
+}
 
 /**
  * Removes hidden layer blocks while keeping their original rule positions.
@@ -48,10 +71,20 @@ function removeHiddenRules(container, visited) {
     if (
       rule instanceof CSSLayerBlockRule &&
       ((hideSkin && rule.name.endsWith('.skin')) ||
-        (hideThemes && rule.name === 'emulsify.colorways'))
+        (hideColorways && rule.name === 'emulsify.colorways'))
     ) {
-      removedRules.push({ container, index, css: rule.cssText });
-      container.deleteRule(index);
+      // Keep font registrations so an applied face can load before the
+      // built skin is visible again. They apply no styles on their own.
+      if (
+        rule.name === 'emulsify.base.skin' &&
+        Array.from(rule.cssRules).some(isFontFace)
+      ) {
+        for (let i = rule.cssRules.length - 1; i >= 0; i -= 1) {
+          if (!isFontFace(rule.cssRules[i])) hideRule(rule, i);
+        }
+      } else {
+        hideRule(container, index);
+      }
     } else if (rule instanceof CSSImportRule) {
       removeHiddenLayersFromSheet(rule.styleSheet, visited);
     } else if (rule.cssRules) {
@@ -90,10 +123,10 @@ function removeHiddenLayers() {
  * Applies the selected layers and watches for styles that Vite adds or reloads.
  *
  * @param {boolean} nextHideSkin - Whether to hide the built skin layers.
- * @param {boolean} nextHideThemes - Exercise System colors without the named layer.
+ * @param {boolean} nextHideColorways - Exercise System colors without the named layer.
  */
-function setPreviewLayers(nextHideSkin, nextHideThemes) {
-  if (hideSkin === nextHideSkin && hideThemes === nextHideThemes) return;
+function setPreviewLayers(nextHideSkin, nextHideColorways) {
+  if (hideSkin === nextHideSkin && hideColorways === nextHideColorways) return;
 
   if (observer) {
     observer.disconnect();
@@ -107,8 +140,8 @@ function setPreviewLayers(nextHideSkin, nextHideThemes) {
   }
 
   hideSkin = nextHideSkin;
-  hideThemes = nextHideThemes;
-  if (hideSkin || hideThemes) {
+  hideColorways = nextHideColorways;
+  if (hideSkin || hideColorways) {
     removeHiddenLayers();
     observer = new MutationObserver(removeHiddenLayers);
     observer.observe(document.head, {
@@ -118,13 +151,13 @@ function setPreviewLayers(nextHideSkin, nextHideThemes) {
     });
     document.head.addEventListener('load', removeHiddenLayers, true);
   }
-  document.head.toggleAttribute('data-emulsify-system', hideThemes);
+  document.head.toggleAttribute('data-emulsify-system', hideColorways);
 }
 
 /**
  * Creates preview annotations for installed skins and colorways.
  *
- * @param {object} [options] - Storybook theme and skin settings.
+ * @param {object} [options] - Installed skin configuration.
  * @param {object} [options.skins] - Core's virtual skin module.
  * @param {string} [options.skins.activeSkin] - Skin baked into the preview's stylesheets.
  * @param {{name: string, label: string}[]} [options.skins.skins] - Installed skin names and labels.
@@ -148,17 +181,50 @@ export function createStorybookTheming({
   let storyId;
 
   /**
-   * Loads an alternate skin before the preview paints the story.
+   * Loads the selected skin or its applied Serif heading face before paint.
    *
    * @param {object} context - The Storybook loader context.
+   * @param {string} context.id - The story ID.
+   * @param {AbortSignal} [context.abortSignal] - Aborted when the preview is discarded.
    * @param {object} context.globals - Storybook preview globals.
    * @param {string} context.globals.skin - The selected skin.
    * @returns {Promise<object>} Stylesheet to apply during the first render.
    */
-  async function preloadSkin({ globals: { skin } }) {
-    if (!skinNames.has(skin) || skin === activeSkin || skin === 'none')
-      return {};
-    return { emulsifySkin: { name: skin, css: await loadSkinStyles(skin) } };
+  async function preloadSkin({
+    id,
+    abortSignal,
+    globals: { skin = activeSkin },
+  }) {
+    if (!skinNames.has(skin) || skin === 'none') return {};
+    const loaded =
+      skin === activeSkin
+        ? {}
+        : {
+            emulsifySkin: { name: skin, css: await loadSkinStyles(skin) },
+          };
+    if (abortSignal?.aborted || id === settingsGuide) return loaded;
+
+    const applied = readAppliedSettings(window, { tokens, components }, skin);
+    if (applied?.root['--ff-heading']?.includes('Source Serif 4')) {
+      // A fallback heading can wrap to an extra line at narrow widths.
+      // Alternate stylesheets register their faces after the built ones.
+      if (loaded.emulsifySkin) await applySkin(skin, loaded.emulsifySkin.css);
+      const faces = Array.from(document.fonts ?? []).filter(
+        /**
+         * Identify the bundled heading face.
+         * @param {FontFace} face - Registered font.
+         * @returns {boolean} Whether this face matches the Serif preset.
+         */
+        (face) => face.family === 'Source Serif 4',
+      );
+      const serif = loaded.emulsifySkin ? faces.at(-1) : faces[0];
+      try {
+        await serif?.load();
+      } catch {
+        // Keep the browser's serif fallback when the font is unavailable.
+      }
+    }
+    return loaded;
   }
 
   /**
@@ -309,7 +375,7 @@ export function createStorybookTheming({
     loaders: [preloadSkin],
     decorators: [
       /**
-       * Applies the selected theme before the story renders.
+       * Applies the selected skin and colorway before the story renders.
        *
        * @param {Function} Story - The rendered Storybook story.
        * @param {object} context - The Storybook context.

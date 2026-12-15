@@ -165,7 +165,9 @@ The Base Sass API supplies `structure($scope: components)`, `skin($scope: compon
 
 Base loads the vendored Normalize reset in `emulsify.components.structure` so its type selectors keep their existing precedence alongside component rules. The root query container and global focus treatment live in `emulsify.base.structure`.
 
-Choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Classic** to restore the original design. The direct URL uses `?globals=skin:none`. Run `npm run a11y -- --skin none` and `npm run test:layout -- --skin none` to check the same preview.
+With layers enabled, choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Classic** to restore the original design. The direct URL uses `?globals=skin:none`. Run `npm run a11y -- --skin none` and `npm run test:layout -- --skin none` to check the same preview.
+
+With `$layers: false`, the toolbar cannot remove a skin compiled into the stylesheet. Rebuild for each skin. For example, run `EMULSIFY_SKIN=none npm run storybook-build` to check Structure only. After an unlayered Air build, run `node tests/cli/verify-heading.mjs` to verify that H1 sizes and margins survive loading Base last.
 
 ### Platform defaults
 
@@ -311,8 +313,8 @@ The ordinary blur, saturation, brightness and tint apply first. The mixin adds t
 | Tier | Use |
 | --- | --- |
 | Palette | Set the brand, accent, neutral, or support steps, white and black, and the status colors. Palette properties begin with `--pal-` and are declared on `:root`. |
-| Roles | Choose the color a theme uses for each purpose with `--clr-*`. Light and dark theme blocks reference the palette for their normal and inverse roles. Texture tints stay literal because their translucent colors have no palette step. |
-| Foundation | Share spacing and section rhythm, breakpoints, content widths, and focus ring measurements across skins and themes. |
+| Roles | Map each purpose to a color in the current colorway with `--clr-*`. Light and dark role mappings reference the palette for their normal and inverse roles. Texture tints stay literal because their translucent colors have no palette step. |
+| Foundation | Share spacing and section rhythm, breakpoints, content widths, and focus ring measurements across skins and colorways. |
 | Skin | Set typography, radii, border widths, opacity, and motion for each skin. [Skin token contract](#skin-tokens) |
 | Hooks | Override a documented component property such as `--heading-color` on the component or an ancestor. The kit reads the hook with a fallback. |
 
@@ -501,4 +503,4 @@ The check reads `.out` by default. Use `--storybook-dir` for a different build a
 
 Treat any reported difference as a regression unless the step calls for it. Pass `--allow <file>` to accept specified changes. The file is a JSON array of entries with regular expressions for `story`, `element`, and `property`, and a short `reason`. All three patterns must match a difference. The report still includes allowed changes and their reasons. Add the comparison result and explain each expected change in the PR.
 
-This check compares resolved CSS in the sampled views. Use visual review and the layout and accessibility checks to evaluate pixels, linked resources, wider interaction sequences, and other browser or theme combinations.
+This check compares resolved CSS in the sampled views. Use visual review and the layout and accessibility checks to evaluate pixels, linked resources, wider interaction sequences, and other browser, skin, or colorway combinations.

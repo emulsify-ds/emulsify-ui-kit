@@ -26,10 +26,10 @@
           </dl>
         {% elseif row.values %}
           <dl>
-            {% for theme in row.values %}
-              <dt>{{ theme.label|e }}</dt>
-              <dd>Light <code>{{ theme.light|e }}</code></dd>
-              <dd>Dark <code>{{ theme.dark|e }}</code></dd>
+            {% for colorway in row.values %}
+              <dt>{{ colorway.label|e }}</dt>
+              <dd>Light <code>{{ colorway.light|e }}</code></dd>
+              <dd>Dark <code>{{ colorway.dark|e }}</code></dd>
             {% endfor %}
           </dl>
         {% elseif row.fallbacks %}

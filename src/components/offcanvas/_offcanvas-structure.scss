@@ -25,7 +25,7 @@
     padding: 0;
     border: var(--bw-sm, 1px) solid currentColor;
 
-    // Pair the system colors with the dialog theme so its focus ring stays legible.
+    // Match the system colors to the dialog’s color scheme for a legible focus ring.
     color: CanvasText;
     overflow-wrap: anywhere;
     color-scheme: var(--clr-scheme);

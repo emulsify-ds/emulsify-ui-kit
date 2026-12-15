@@ -341,14 +341,11 @@ function cssValue(source) {
 
 function stylesheetProperties(root, declarations, fallbacks, reads) {
   root.walk(({ type, name, params, prop, value }) => {
-    const surface =
-      type === 'atrule' &&
-      name === 'include' &&
-      /^layer-surface\s*\(/.test(params);
-    if (type !== 'decl' && !surface) return;
+    const include = type === 'atrule' && name === 'include';
+    if (type !== 'decl' && !include) return;
     if (type === 'decl' && customPropertyName.test(prop))
       add(declarations, prop, [cssValue(value)]);
-    parseValue(surface ? params : value).walk((node) => {
+    parseValue(include ? params : value).walk((node) => {
       if (node.type !== 'function' || node.value !== 'var') return;
       const comma = node.nodes.findIndex(
         ({ type, value }) => type === 'div' && value === ',',

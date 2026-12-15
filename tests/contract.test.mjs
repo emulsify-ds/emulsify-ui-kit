@@ -1154,6 +1154,26 @@ test('global component contract', () => {
   assertNoIssues(checkGlobals(schemas, componentDirectories));
 });
 
+test('the CLI installs every bundled icon at its Twig path', () => {
+  const { variants } = readJson(join(root, 'system.emulsify.json'));
+  const icons = globSync('assets/icons/**/*.svg', { cwd: root }).map(posixPath);
+  for (const { files, platform } of variants) {
+    const destinations = new Map(
+      files.map(({ path, destinationPath }) => [
+        posix.normalize(path),
+        posix.normalize(destinationPath),
+      ]),
+    );
+    for (const icon of icons) {
+      assert.equal(
+        destinations.get(icon),
+        icon,
+        `${platform} must install ${icon}`,
+      );
+    }
+  }
+});
+
 test('the CLI offers every kit skin, its assets and every named colorway', () => {
   const { variants } = readJson(join(root, 'system.emulsify.json'));
   const { default: defaultSkin } = readJson(join(root, 'src/skins/skins.json'));
