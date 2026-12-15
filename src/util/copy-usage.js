@@ -4,6 +4,8 @@
  * the result through one polite status region per preview document.
  */
 
+import { editorFragment } from './storybook-editor-controls.js';
+
 const triggerSelector =
   'button.js-copy-trigger[data-usage]:not(:disabled, [aria-disabled="true"])';
 const toastId = 'storybook-copy-status';
@@ -62,11 +64,9 @@ async function copyText(text) {
  */
 function installCopyUsage() {
   // Mount the live region before the first result so announcements are picked up.
-  const status = document.createElement('div');
-  status.id = toastId;
-  status.className = 'sb-toast';
-  status.setAttribute('role', 'status');
-  status.setAttribute('aria-live', 'polite');
+  const status = editorFragment(document, 'live', {
+    attrs: { id: toastId, class: ['sb-toast'] },
+  }).firstElementChild;
   Object.assign(status.style, {
     position: 'fixed',
     insetBlockEnd: '1rem',
@@ -74,18 +74,11 @@ function installCopyUsage() {
     maxInlineSize: 'calc(100% - 2rem)',
     pointerEvents: 'none',
     zIndex: '1000',
-  });
-  document.body.append(status);
-
-  const message = document.createElement('span');
-  Object.assign(message.style, {
-    display: 'block',
     overflowWrap: 'anywhere',
-    padding: '0.75rem 1rem',
-    border: '1px solid CanvasText',
     backgroundColor: 'Canvas',
     color: 'CanvasText',
   });
+  document.body.append(status);
   let dismiss;
 
   /**
@@ -99,10 +92,11 @@ function installCopyUsage() {
     if (!text) return;
 
     const copied = await copyText(text);
-    message.textContent = copied
+    status.style.padding = '0.75rem 1rem';
+    status.style.border = '1px solid CanvasText';
+    status.textContent = copied
       ? 'Copied to clipboard'
       : 'Unable to copy to clipboard';
-    status.replaceChildren(message);
     // Give each result a full display interval when copy requests arrive close together.
     clearTimeout(dismiss);
     dismiss = setTimeout(
@@ -111,7 +105,11 @@ function installCopyUsage() {
        *
        * @returns {void}
        */
-      () => status.replaceChildren(),
+      () => {
+        status.textContent = '';
+        status.style.removeProperty('padding');
+        status.style.removeProperty('border');
+      },
       2000,
     );
   }

@@ -2,6 +2,7 @@
  * @file Edits documented skin and component hooks in the Skin Settings tool.
  */
 
+import { editorFragment, editorHelp } from './storybook-editor-controls.js';
 import index from '../components/components.json' with { type: 'json' };
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 
@@ -115,44 +116,56 @@ export function initSkinSettingsHooks(panel, builder) {
     return { title: entry?.title ?? '', hooks };
   }
 
-  /** Render the matching fields and their documented fallback and layer. */
+  /** Reuse matching controls so filtering never discards a focused edit. */
   function renderFields() {
     const group = selectedGroup();
     const query = search.value.trim().toLowerCase();
     const saved = builder.getSettings().overrides;
-    const edits = [];
+    const matches = new Map();
+    const wholeGroup = group.title.toLowerCase().includes(query);
+    for (const hook of group.hooks) {
+      if (wholeGroup || hook.name.includes(query)) matches.set(hook.name, hook);
+    }
+    const previous = new Map();
+    // Remove stale fields before indexing the controls shared by both groups.
+    for (const field of [...fields.children]) {
+      const name = field.querySelector('[data-hook-name]').dataset.hookName;
+      if (matches.has(name)) previous.set(name, field);
+      else field.remove();
+    }
+    let count = 0;
     for (const {
       name,
       default: fallback,
       layer = 'skin',
       description,
-    } of group.hooks) {
-      if (!group.title.toLowerCase().includes(query) && !name.includes(query))
-        continue;
-      const label = document.createElement('label');
-      const input = document.createElement('input');
-      const details = document.createElement('span');
-      const id = `skin-settings-hook-${name.slice(2)}`;
-      label.className = 'sb-colorway-builder__field';
-      input.value = saved[name] ?? '';
-      input.autocomplete = 'off';
-      input.dataset.hookName = name;
-      input.setAttribute('aria-describedby', id);
-      details.className = 'sb-colorway-builder__hook-info';
-      details.id = id;
-      details.textContent = [
+    } of matches.values()) {
+      const help = [
         layer,
         fallback && `Default: ${[fallback].flat().join(' or ')}`,
         description,
       ]
         .filter(Boolean)
         .join(' · ');
-      label.append(name, input);
-      const field = document.createElement('div');
-      field.append(label, details);
-      edits.push(field);
+      let field = previous.get(name);
+      if (!field) {
+        field = editorFragment(document, 'hook', {
+          field: { id: `skin-settings-edit-${name.slice(2)}`, name, help },
+        }).firstElementChild;
+        fields.insertBefore(field, fields.children[count] ?? null);
+      }
+      const input = field.querySelector('[data-hook-name]');
+      if (input !== document.activeElement) {
+        input.value = saved[name] ?? '';
+        input.removeAttribute('aria-invalid');
+      }
+      const hint = editorHelp(input, `skin-settings-hook-${name.slice(2)}`);
+      if (hint.textContent.trim() !== help) hint.textContent = help;
+      count += 1;
     }
-    fields.replaceChildren(...edits);
+    status.textContent = count
+      ? `${count} ${count === 1 ? 'hook' : 'hooks'} for ${group.title}.`
+      : 'No matching hooks.';
     updateLink();
   }
 
@@ -178,7 +191,6 @@ export function initSkinSettingsHooks(panel, builder) {
       }
     }
     setOptions(component, options);
-    status.textContent = options.length ? '' : 'No matching hooks.';
     renderFields();
   }
 

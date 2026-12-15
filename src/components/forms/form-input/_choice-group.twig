@@ -5,10 +5,10 @@
     {% set option_id = field_id ~ '-' ~ loop.index %}
     {% set option_help = tiles ? option.description|default('')|e('html', null, true) : null %}
     {% set option_help_id = option_help ? option_id ~ '--description' : null %}
-    {% set option_described_by = (described_by ~ ' ' ~ option_help_id)|trim|default(null) %}
+    {% set option_described_by = (described_by ~ ' ' ~ option_help_id)|trim %}
     {% set input -%}
       {% include '@components/forms/_input.twig' with {
-        input__attributes: {
+        input__attributes: input__attributes|merge({
           type: native_type,
           id: option_id,
           name: name,
@@ -17,8 +17,8 @@
           disabled: disabled or option.disabled ? true : null,
           required: required and type == 'radios' ? true : null,
           'aria-invalid': error ? 'true' : null,
-          'aria-describedby': option_described_by,
-        },
+          'aria-describedby': (option_described_by ~ ' ' ~ extra_ids)|trim|default(null),
+        }),
       } only %}
     {%- endset %}
     {% set option_label -%}

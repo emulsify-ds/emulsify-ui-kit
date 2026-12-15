@@ -332,3 +332,8 @@ props:
       type: [object, 'null']
       title: Wrapper attributes
       description: HTML attributes applied to the field wrapper.
+    form_input__control_attributes:
+      type: [object, 'null']
+      title: Control attributes
+      description: Extra HTML attributes applied to each native control.
+      default: null

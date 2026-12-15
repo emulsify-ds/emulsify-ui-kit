@@ -20,6 +20,7 @@
     }
   }
 
+  .status[data-status-live],
   .status__content {
     min-inline-size: 0;
     overflow-wrap: anywhere;

@@ -8,6 +8,11 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import { startPaletteServer, storybookGlobals } from './storybook-globals.mjs';
+import {
+  checkEditorAction,
+  checkEditorFields,
+  openGroup,
+} from './editor-checks.mjs';
 import { installedColorways } from '../src/util/storybook-colorways.js';
 
 const { values } = parseArgs({
@@ -104,6 +109,23 @@ async function exercise(page, baseUrl) {
     );
     return;
   }
+  await checkEditorFields(page);
+  // Forced colors must not replace the draft colors used to compute ratios.
+  const ratios = () =>
+    page.$$eval('[data-colorway-builder-result]', (cells) =>
+      cells.map((cell) => cell.textContent),
+    );
+  const installedRatios = await ratios();
+  assert.ok(installedRatios.length);
+  const media = await page.createCDPSession();
+  await media.send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'forced-colors', value: 'active' }],
+  });
+  await open(builder);
+  assert.deepEqual(await ratios(), installedRatios);
+  await media.send('Emulation.setEmulatedMedia', { features: [] });
+  await media.detach();
+  await open(builder);
   const colorway = '#colorway-builder-colorway';
   const variation = '#colorway-builder-variation';
   const palette = edit('palette');
@@ -173,7 +195,7 @@ async function exercise(page, baseUrl) {
   changed[subject + ' dark']['--clr-inverse-heading'] = light[step];
   await page.$eval('#colorway-builder-name', (node) => node.select());
   await page.keyboard.type('Autumn Library');
-  await page.click('[data-colorway-builder-mappings] > summary');
+  await openGroup(page, '[data-colorway-builder-mappings]');
   await mapHeading(step);
   assert.deepEqual(await capture(true), changed, 'Specimen isolates the edit');
   assert.equal(
@@ -182,7 +204,7 @@ async function exercise(page, baseUrl) {
     'Editing alone does not apply a draft',
   );
 
-  await page.click('[data-colorway-builder-design-exports] > summary');
+  await openGroup(page, '[data-colorway-builder-design-exports]');
   const download = await downloadLinks(page);
   const css = (await download('download-css', 'autumn-library.css')).toString();
   const overlay = await download('download-tokens', 'brand.tokens.json');
@@ -232,22 +254,48 @@ async function exercise(page, baseUrl) {
   // Reset the edited role before testing a paste of the downloaded CSS.
   await mapHeading('');
   assert.deepEqual(await capture(true), original);
+  await openGroup(page, '[data-colorway-builder-import]');
   await page.$eval(
     '[data-colorway-builder-paste]',
     (field, text) => {
-      field.closest('details').open = true;
       field.value = text;
     },
     css,
   );
-  await page.click(action('import'));
+  await checkEditorAction(
+    page,
+    action('import'),
+    '[data-colorway-builder-transfer-status]',
+    /Imported Autumn Library/u,
+  );
   assert.deepEqual(await capture(true), changed, 'Pasted CSS import');
 
   // A new name stays in the editor until the project rebuilds its token files.
-  await page.click('[data-colorway-builder-mappings] > summary');
+  await openGroup(page, '[data-colorway-builder-mappings]');
   const roster = async (operation, name) => {
     if (name) await page.type('[data-colorway-builder-section-name]', name);
-    await page.click(`[data-colorway-action="${operation}"]`);
+    const button = `[data-colorway-action="${operation}"]`;
+    if (operation === 'create') {
+      await checkEditorAction(
+        page,
+        button,
+        '[data-colorway-builder-section-status]',
+        /Created Builder New/u,
+      );
+      const totals = await page.evaluate(() => {
+        const columns = document.querySelector(
+          '[data-colorway-builder-matrix-header]',
+        ).cells.length;
+        const rows = document.querySelectorAll(
+          '[data-colorway-builder-matrix-row]',
+        );
+        return [
+          columns,
+          [...rows].every((row) => row.cells.length === columns),
+        ];
+      });
+      assert.deepEqual(totals, [(names.length + 1) * 2 + 1, true]);
+    } else await page.click(button);
     if (name)
       assert.equal(await page.$eval(colorway, (node) => node.value), name);
   };
@@ -275,11 +323,15 @@ async function exercise(page, baseUrl) {
   await page.$eval(field, (node) => {
     node.closest('details').open = true;
   });
+  const swatch = `[data-swatch-value="${step}"]`;
+  const initial = await page.$eval(swatch, (node) => node.textContent);
   await page.type(field, '#223344');
+  assert.equal(await page.$eval(swatch, (node) => node.textContent), '#223344');
   for (const tokens of Object.values(await capture(true))) {
     assert.equal(tokens[step], '#223344');
   }
   await roster('reset');
+  assert.equal(await page.$eval(swatch, (node) => node.textContent), initial);
   assert.deepEqual(await capture(true), original);
   assert.equal(await page.$eval(applied, (node) => node.textContent), snapshot);
   assert.deepEqual(

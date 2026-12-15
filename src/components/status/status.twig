@@ -5,6 +5,7 @@
  # - status__messages: Messages grouped by type.
  # - status__messages.*[]: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - status__labels: Optional translated labels keyed by message type.
+ # - status__live: Render an empty polite region for one client-side message.
  # - status__dismissible: Show a separate dismiss button for each message group when JavaScript is active.
  # - status__info_label: Label for informational messages.
  # - status__success_label: Label for success messages.
@@ -20,6 +21,7 @@
  #}
 {% import '@base/_status.twig' as status_vocabulary %}
 {% set status__base_class = status__base_class|default('status') %}
+{% set live = status__live is same as(true) %}
 {% set type_labels = {
   info: status__info_label|default('Information'),
   success: status__success_label|default('Success'),
@@ -28,7 +30,7 @@
 } %}
 {% set type_aliases = { status: 'success', danger: 'error' } %}
 {% set groups %}
-  {% for type, messages in status__messages|default({}) %}
+  {% for type, messages in live ? [] : status__messages|default({}) %}
     {% if messages is iterable and messages is not empty %}
       {% set variant = type_aliases[type]|default(type) %}
       {% set variant = type_labels[variant] is defined ? variant : 'info' %}
@@ -78,7 +80,7 @@
   {% endfor %}
 {% endset %}
 
-{% if groups|trim %}
+{% if live or groups|trim %}
   {% set status__attributes = status__attributes|default([]) %}
   {% set status__classes = status__attributes.class|default([]) %}
   {% if status__classes is not iterable %}
@@ -87,9 +89,20 @@
   {% set status__classes = status__additional_classes|default([])|merge(status__classes)|merge(status__blockname ? [status__base_class] : [])|merge(['js-status']) %}
   {% set status__attributes = status__attributes|merge({
     class: bem(status__base_class, status__modifiers, status__blockname, status__classes),
-    role: 'group',
-    'aria-label': status__attributes['aria-label']|default(status__landmark_label|default('Status messages')),
-    tabindex: status__dismissible is same as(true) ? '-1' : status__attributes.tabindex|default(null),
   }) %}
-  <div {{ add_attributes(status__attributes) }}>{{ groups }}</div>
+  {% if live %}
+    {% set status__attributes = status__attributes|merge({
+      role: 'status',
+      'aria-live': 'polite',
+      'aria-atomic': 'true',
+      'data-status-live': 'true',
+    }) %}
+  {% else %}
+    {% set status__attributes = status__attributes|merge({
+      role: 'group',
+      'aria-label': status__attributes['aria-label']|default(status__landmark_label|default('Status messages')),
+      tabindex: status__dismissible is same as(true) ? '-1' : status__attributes.tabindex|default(null),
+    }) %}
+  {% endif %}
+  <div {{ add_attributes(status__attributes) }}>{% if not live %}{{ groups }}{% endif %}</div>
 {% endif %}

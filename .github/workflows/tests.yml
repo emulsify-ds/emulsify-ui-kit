@@ -278,7 +278,7 @@ jobs:
           retention-days: 1
   cli-verification:
     needs: cli-build
-    name: cli-verification (${{ matrix.platform }}, ${{ matrix.skin }}, ${{ matrix.colorways }})
+    name: cli-verification (${{ matrix.essentials && 'standalone essentials' || matrix.platform }}, ${{ matrix.skin }}, ${{ matrix.colorways }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -319,10 +319,17 @@ jobs:
             directory: emulsify-standalone-starter
             skin: air
             colorways: all
+          - platform: none
+            name: Emulsify Standalone Starter
+            directory: emulsify-standalone-starter
+            skin: air
+            colorways: all
+            essentials: true
     env:
       STARTER_PLATFORM: ${{ matrix.platform }}
       STARTER_SKIN: ${{ matrix.skin }}
       STARTER_COLORWAYS: ${{ matrix.colorways }}
+      STARTER_ESSENTIALS: ${{ matrix.essentials }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -340,14 +347,15 @@ jobs:
         run: emulsify init "$STARTER_NAME" . --platform "$STARTER_PLATFORM" --yes
         env:
           STARTER_NAME: ${{ matrix.name }}
-      - name: Install system and all components
+      - name: Install system and selected components
         run: |
           git branch emulsify-ci-system "$GITHUB_SHA"
           cd "$STARTER_DIRECTORY"
           flags=()
+          if [[ "$STARTER_ESSENTIALS" != true ]]; then flags+=(--all); fi
           if [[ "$STARTER_SKIN" != air ]]; then flags+=(--skin "$STARTER_SKIN"); fi
           if [[ "$STARTER_COLORWAYS" != all ]]; then flags+=(--colorways "$STARTER_COLORWAYS"); fi
-          emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --all --yes "${flags[@]}"
+          emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --yes "${flags[@]}"
         env:
           STARTER_DIRECTORY: ${{ matrix.directory }}
       - name: Verify installed designs, lock, indexes, IDs and packages
@@ -394,6 +402,22 @@ jobs:
           node src/tokens/check-tokens.mjs
           npm run colorway:remove -- tide-pool
           node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+      - name: Add Classic and enable the documented Storybook previews
+        if: matrix.essentials
+        working-directory: ${{ matrix.directory }}
+        run: |
+          emulsify skin add classic
+          npm run tokens:build
+          cat >> config/emulsify-core/storybook/preview.js <<'PREVIEW'
+
+          import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
+          import * as skins from 'virtual:emulsify-skins';
+
+          export const { globalTypes, initialGlobals, loaders, decorators } =
+            createStorybookTheming({ skins });
+          PREVIEW
+          # Use the starter's SVG instead of Chromium's default /favicon.ico request.
+          echo '<link rel="icon" href="./favicon.svg">' >> config/emulsify-core/storybook/preview-head.html
       - name: Build installed starter
         working-directory: ${{ matrix.directory }}
         run: |
@@ -409,6 +433,12 @@ jobs:
             fi
             npm run storybook-build --if-present
           fi
+      - name: Edit, apply and copy CSS in both essentials-only editors
+        if: matrix.essentials
+        working-directory: ${{ matrix.directory }}
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node --input-type=module < "$GITHUB_WORKSPACE/tests/cli/verify-editors.mjs"
       - name: Verify Air's filter URLs in the installed CSS
         working-directory: ${{ matrix.directory }}
         run: node "$GITHUB_WORKSPACE/tests/cli/verify-refraction.mjs"

@@ -47,6 +47,8 @@ Rendered messages keep their own formatting.
 
 ## Variants
 
+Set \`status__live: true\` for a short update such as confirming a copy or reporting how many results match a filter. Status renders one empty region in the initial page. Live ignores message groups and dismiss buttons.
+
 Choose \`info\`, \`success\`, \`warning\`, or \`error\`. Each has a distinct icon and a visible label. Success uses a check in a circle, and error uses an exclamation mark in a circle. The Drupal \`status\` key uses the success variant and \`danger\` uses error.
 
 ## Accessibility
@@ -57,6 +59,7 @@ Use concise messages that describe what happened and give any next step. Dismiss
 
 ### Testing checklist
 
+- In Live mode, check that each new message is announced in full without moving focus.
 - Use the keyboard to tab to each dismiss button, activate it with Enter or Space, and confirm focus moves to the expected control or wrapper.
 - With a screen reader, check announced message text and dismissal names for both live-role types.
 - At 400% zoom, verify lengthy messages wrap and dismiss buttons remain reachable.
@@ -68,6 +71,15 @@ Use concise messages that describe what happened and give any next step. Dismiss
 Explain what happened and include a specific next step when a problem needs to be resolved. Keep messages brief and avoid relying on the color of the box.
 
 ## Integration
+
+For a client-side update, give the live region a unique ID. After a copy succeeds, set \`document.getElementById('copy-result').textContent = 'Link copied.'\` using a localized message. Keep the same element in the page for later updates.
+
+\`\`\`twig
+{{ include('emulsify-ui-kit:status', {
+  status__live: true,
+  status__attributes: { id: 'copy-result' },
+}, with_context: false) }}
+\`\`\`
 
 ### Drupal
 

@@ -6,6 +6,7 @@ import components from '../components/components.json' with { type: 'json' };
 import summary from '../components/components.summary.json' with { type: 'json' };
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import './copy-usage.js';
+import { editorFragment, editorHelp } from './storybook-editor-controls.js';
 import {
   exportSkinFigma,
   exportSkinTokens,
@@ -21,7 +22,7 @@ import {
   writeSkinSettingsFile,
 } from './skin-settings-file.js';
 import { initSkinSettingsFonts } from './skin-settings-fonts.js';
-import { initSkinSettingsHooks } from './skin-settings-hooks.js';
+import { initSkinSettingsHooks } from './storybook-skin-settings-hooks.js';
 import {
   settingsDeclarations,
   skinSettingsPresets,
@@ -154,57 +155,49 @@ function tokenDefault(token, skin) {
 }
 
 /**
- * Writes an input's description and connects it to the visible CSS token name.
- * @param {Document} document - Preview document.
- * @param {object} token - Token reference entry.
- * @param {string} labelText - Field description for density or the CSS name.
- * @returns {HTMLLabelElement} Token label with its editable input and help.
+ * Describe a field and its help without baking mutable draft values into it.
+ * @param {object} token - Skin or density token.
+ * @param {string} label - Visible control name.
+ * @returns {object} Stable field identity and initial help for Form Input.
  */
-function tokenField(document, token, labelText) {
-  const label = document.createElement('label');
-  label.className = 'sb-colorway-builder__field';
-  const input = document.createElement('input');
-  input.dataset.skinToken = token.name;
-  input.autocomplete = 'off';
-  const help = document.createElement('span');
-  help.id = `skin-settings-token-${token.name.slice(2)}`;
-  input.setAttribute('aria-describedby', help.id);
-  label.append(labelText, input, help);
-  return label;
+function tokenField(token, label) {
+  return {
+    id: `skin-settings-value-${token.name.slice(2)}`,
+    name: token.name,
+    help: token.description || token.name,
+    label,
+  };
 }
 
 /**
- * Draws the contract groups and density fields once so edits retain focus.
+ * Render token groups once. Subsequent edits only update values and help.
  * @param {HTMLElement} editor - Root Skin Settings section.
  */
 function renderFields(editor) {
-  const { ownerDocument: document } = editor;
-  const tokenFields = editor.querySelector('[data-skin-settings-token-fields]');
-  const densityFields = editor.querySelector(
-    '[data-skin-settings-density-fields]',
-  );
   const groups = new Map();
   for (const token of skinTokens) {
-    const [group] = token.path;
-    if (!groups.has(group)) {
-      const fieldset = document.createElement('fieldset');
-      const legend = document.createElement('legend');
-      const fields = document.createElement('div');
-      fields.className = 'sb-colorway-builder__fields';
-      legend.textContent = title(group);
-      fieldset.append(legend, fields);
-      tokenFields.append(fieldset);
-      groups.set(group, fields);
-    }
-    groups.get(group).append(tokenField(document, token, token.name));
+    const [key] = token.path;
+    if (!groups.has(key)) groups.set(key, { title: title(key), fields: [] });
+    groups.get(key).fields.push(tokenField(token, token.name));
   }
+  const fields = [];
   for (const token of densityTokens) {
     const label =
       token.name === '--space-section'
         ? 'Section Rhythm'
         : title(token.name.slice(2));
-    densityFields.append(tokenField(document, token, label));
+    fields.push(tokenField(token, label));
   }
+  editor.querySelector('[data-skin-settings-token-fields]').append(
+    editorFragment(editor.ownerDocument, 'tokens', {
+      groups: [...groups.values()],
+    }),
+  );
+  editor
+    .querySelector('[data-skin-settings-density-fields]')
+    .append(
+      editorFragment(editor.ownerDocument, 'tokens', { groups: [{ fields }] }),
+    );
 }
 
 /**
@@ -316,7 +309,7 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
     for (const button of actions.querySelectorAll('button'))
       button.disabled = structure;
     for (const panel of editor.querySelectorAll(
-      '[data-skin-settings-actions] ~ details',
+      '[data-skin-settings-tokens], [data-skin-settings-density], [data-skin-settings-hooks], [data-skin-settings-fonts]',
     ))
       panel.hidden = structure;
     transfer.hidden = structure;
@@ -339,12 +332,16 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
       const input = get(`[data-skin-token="${token.name}"]`);
       if (!replace && input.hasAttribute('aria-invalid')) continue;
       const value = tokenDefault(token, draft.skin);
-      input.value = draft.overrides[token.name] ?? '';
+      const current = draft.overrides[token.name] ?? '';
+      if (input.value !== current) input.value = current;
       input.placeholder = value;
       input.removeAttribute('aria-invalid');
-      document.getElementById(
-        input.getAttribute('aria-describedby'),
-      ).textContent = `${token.description} Default: ${value}.`;
+      const help = editorHelp(
+        input,
+        `skin-settings-token-${token.name.slice(2)}`,
+      );
+      const hint = `${token.description} Default: ${value}.`;
+      if (help.textContent !== hint) help.textContent = hint;
     }
   }
 
@@ -434,6 +431,7 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
   }
 
   renderFields(editor);
+  editorHelp(factor, 'skin-settings-factor-help');
   const builder = { getSettings, setSettings };
   const refreshHooks = initSkinSettingsHooks(hooks, builder);
   const clearFonts = initSkinSettingsFonts(editor, builder);

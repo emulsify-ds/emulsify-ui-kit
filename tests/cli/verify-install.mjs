@@ -159,7 +159,25 @@ console.log(
   'Verified ' + rewritten + ' Twig component ID includes for ' + machineName,
 );
 
-const { components } = variant;
+let { components } = variant;
+if (process.env.STARTER_ESSENTIALS === 'true') {
+  const selected = new Set(
+    components.filter(({ required }) => required).map(({ name }) => name),
+  );
+  // Visit transitive dependencies too. Forms also ships its nested directories
+  // under its own owner, so check the selected scope against the CLI lock.
+  for (const name of selected) {
+    const component = components.find((item) => item.name === name);
+    for (const child of component.dependency) selected.add(child);
+  }
+  assert.deepEqual(
+    new Set(
+      lock.installedOwners.filter((owner) => owner.startsWith('component:')),
+    ),
+    new Set([...selected].map((name) => 'component:' + name)),
+  );
+  components = components.filter(({ name }) => selected.has(name));
+}
 const declared = new Set(
   components.flatMap(({ npmDependencies }) =>
     Object.keys(npmDependencies ?? {}),

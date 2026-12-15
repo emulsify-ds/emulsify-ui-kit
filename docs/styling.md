@@ -394,11 +394,15 @@ Use `?path=/story/examples-home--home&globals=colorway:sea-salt;colorwayVariatio
 
 **Guides → Colorway Builder** opens with the installed choices and toolbar selection. **Container Colorway** and **Container Colorway Variation** stay in sync between the editor and the component preview. With only System installed, run `npm run colorway:new -- studio` and rebuild Storybook to begin.
 
+Both editors use the active skin’s fields, buttons and feedback. Groups use native details when Disclosure is absent. If Form Input is unavailable, the editors use the installed Forms elements. Skin Settings previews its draft locally. Colorway Builder also picks up applied skin settings. At very large spacing factors, its columns limit the space around controls and icons to keep labels readable. This leaves the saved settings and site CSS unchanged.
+
 - For a change to one colorway, open **Container Colorways**. Choose a variation, a color role and a palette step. For example, changing Sea Salt's light heading also updates its dark inverse heading. Other colorways keep their headings. Choose **Source Mapping** to undo a remap.
 - For a change across colorways, open **Shared Palette**. Edit brand, accent, neutral or support ramps, individual steps and status colors. Each ramp uses the installed lightness and relative chroma curve with your seed's hue and reduces chroma to fit sRGB. You can keep the nearest step at the exact seed color.
 - Enter a new lowercase name to **Create** from the installed default or **Copy** the selection with both variations and their edits. **Rename** and **Remove** affect the draft. Keep at least one colorway. **Reset Draft** returns to installed values.
 
-Check the contrast matrix in both variations. **Apply to Storybook** saves a snapshot of the shared palette and remaps for installed names in this tab. Browse the stories or reload the page. Apply again to pick up later edits. **Clear Preview** restores installed values and keeps the draft. Closing the tab ends the preview. The editor stores your draft locally when storage is available. [Configure the Storybook toolbar](../README.md#preview-colorways-in-storybook)
+Under **Component Preview**, each swatch shows the step name and current value. Open **Contrast Matrix** to compare light and dark ratios. When the table is wider than the editor, focus its scroll region and use the arrow keys. The ratios measure your draft even when forced colors are active.
+
+**Apply to Storybook** saves a snapshot of the shared palette and remaps for installed names in this tab. Browse the stories or reload the page. Apply again to pick up later edits. **Clear Preview** restores installed values and keeps the draft. Closing the tab ends the preview. The editor stores your draft locally when storage is available. [Configure the Storybook toolbar](../README.md#preview-colorways-in-storybook)
 
 Copy or download CSS for installed colorways. For new names, renames or removals, save or merge the DTCG overlay into `src/tokens/brand.tokens.json`, run `npm run tokens:build` and rebuild Storybook. This updates Container, the toolbar and the schemas. Until then, new names appear only in the editor and its exports. [Build tokens with a project overlay](#build-tokens-with-a-project-overlay)
 
@@ -438,7 +442,7 @@ Run `npm run a11y -- --settings serif` and `npm run test:layout -- --settings se
 
 ## Skin Settings
 
-Open **Guides → Skin Settings** and choose an installed skin. Set **Container Colorway** and **Container Colorway Variation** for the specimen, then edit type, shape, motion, and opacity under **Skin Tokens**. **Density** scales the spacing steps and adjusts section rhythm and widths. In **Skin and Component Hooks**, filter by component or hook to find documented overrides for the selected skin. Clear a token or hook value to restore its default.
+Open **Guides → Skin Settings** and choose an installed skin. Set **Container Colorway** and **Container Colorway Variation** for the specimen, then edit type, shape, motion, and opacity under **Skin Tokens**. **Density** scales the spacing steps and adjusts section rhythm and widths. In **Skin and Component Hooks**, use **Filter Components and Hooks** and choose a **Hook Group**. The result count is announced as you filter. Tab to the component link or the matching fields to inspect the defaults and enter overrides. Clear a token or hook value to restore its default.
 
 Choose **Serif** or **Rounded** to start from a preset. Edits update the specimen and save a draft for that skin. **Apply to Storybook** takes a snapshot of the valid draft. Its status tells you when the draft and snapshot differ. Use the component link in the hooks panel to inspect the selected skin in the same tab.
 

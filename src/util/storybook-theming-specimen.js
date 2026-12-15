@@ -61,6 +61,7 @@ export async function loadThemingSpecimen() {
   const behaviors = import.meta.glob([
     '../components/accordion/accordion.js',
     '../components/cta/cta.js',
+    '../components/forms/forms.js',
     '../components/navigation/base/base.js',
     '../components/table/table.js',
     '../components/tabs/tabs.js',
@@ -76,6 +77,8 @@ export async function loadThemingSpecimen() {
       'circle-exclamation',
       'circle-info',
       'mail',
+      'search',
+      'tag',
     ]),
   ];
   for (const load of Object.values(behaviors)) loads.push(load());

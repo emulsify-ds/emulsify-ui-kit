@@ -61,7 +61,7 @@ The [Tests workflow](.github/workflows/tests.yml) runs validation, the WCAG 2.2 
 | Path | Purpose |
 | --- | --- |
 | `src/components/` | Component source, metadata, templates, styles, scripts, docs, stories, and the full and compact component indexes. |
-| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Storybook editors live in `colorway-builder/` and `skin-settings/`. The Twig namespace is `@base`. |
+| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Storybook editors live in `colorway-builder/` and `skin-settings/`. The Twig namespace is `@base`. Reuse `@base/_editor-controls.twig` for initial and dynamic editor controls. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | DTCG foundation sources, the neutral skin contract in `skin.tokens.json`, overlay loading, and the token build and checks. |
 | `src/colorways/` | The DTCG palette, named color role mappings, and their order and default. |

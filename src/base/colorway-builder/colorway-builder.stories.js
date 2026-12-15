@@ -76,9 +76,10 @@ export const ColorwayBuilder = {
     }
     initColorwayBuilderTransfer(canvasElement, { initialSettings });
     if (!Object.hasOwn(panelSelectors, args.panel)) return;
-    let panel = canvasElement
-      .querySelector(panelSelectors[args.panel])
-      ?.closest('details');
+    const group = canvasElement.querySelector(panelSelectors[args.panel]);
+    let panel = group?.matches('details')
+      ? group
+      : group?.querySelector('details');
     while (panel) {
       panel.open = true;
       panel = panel.parentElement.closest('details');

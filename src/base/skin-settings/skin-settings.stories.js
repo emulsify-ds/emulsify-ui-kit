@@ -41,9 +41,12 @@ export const SkinSettings = {
       preset: args.preset,
     });
     if (panels.has(args.panel)) {
-      const panel = canvasElement.querySelector(
+      const group = canvasElement.querySelector(
         `[data-skin-settings-${args.panel}]`,
       );
+      const panel = group?.matches('details')
+        ? group
+        : group?.querySelector('details');
       if (panel) panel.open = true;
     }
   },

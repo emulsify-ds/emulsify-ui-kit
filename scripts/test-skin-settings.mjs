@@ -5,6 +5,11 @@ import assert from 'node:assert/strict';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import { startPaletteServer } from './storybook-globals.mjs';
+import {
+  checkEditorAction,
+  checkEditorFields,
+  openGroup,
+} from './editor-checks.mjs';
 import { installedColorways } from '../src/util/storybook-colorways.js';
 
 const { values } = parseArgs({
@@ -122,8 +127,20 @@ async function expectState(page, applied) {
 async function applyRounded(page) {
   await open(page, settings);
   await expectState(page, false);
+  await checkEditorFields(page);
   await page.select(preset, 'Rounded');
-  await page.click('[data-skin-settings-hooks] > summary');
+  await openGroup(page, '[data-skin-settings-hooks]');
+  await page.select('[data-hook-component]', 'base');
+  const shared = await page.$(
+    '[data-hook-name="--base-scroll-control-background"]',
+  );
+  await page.select('[data-hook-component]', 'jump-menu');
+  assert.ok(
+    await shared.evaluate(
+      (input) => input === document.querySelector('[data-hook-name]'),
+    ),
+    'Shared hooks keep their node and follow the new group order',
+  );
   await page.select('[data-hook-component]', 'banner');
   assert.ok(await page.$('[data-hook-name="--banner-media-position"]'));
   assert.equal(await page.$('[data-hook-name="--banner-media-radius"]'), null);
@@ -139,7 +156,25 @@ async function applyRounded(page) {
   );
   await page.type('[data-hook-name="--offcanvas-border-radius"]', '37px');
   await page.keyboard.press('Tab');
-  await page.type('[data-hook-search]', '--cta-color');
+  const search = await page.$('[data-hook-search]');
+  await search.type('--cta-color');
+  assert.ok(await search.evaluate((input) => input === document.activeElement));
+  await checkEditorFields(page);
+  assert.match(
+    await page.$eval(
+      '[data-hook-status][role="status"]',
+      (node) => node.textContent,
+    ),
+    /hooks? for Call to Action/u,
+  );
+  await page.keyboard.press('Tab');
+  assert.ok(
+    await page.$eval(
+      '[data-hook-component]',
+      (select) => select === document.activeElement && select.offsetWidth > 0,
+    ),
+    'Tab to the visible Hook Group after filtering',
+  );
   const hook = '[data-hook-name="--cta-color"]';
   await page.type(hook, 'var(--clr-heading)');
   await page.keyboard.press('Tab');
@@ -160,14 +195,12 @@ async function applyRounded(page) {
   await page.keyboard.press('Tab');
   await page.waitForSelector(hook + '[aria-invalid="true"]');
   await page.click(action('apply'));
-  await page.click('[data-skin-settings-transfer] details > summary');
+  await openGroup(page, '[data-skin-settings-transfer]');
   await page.type('[data-skin-settings-paste]', '{bad JSON');
-  await page.click(action('import'));
-  assert.match(
-    await page.$eval(
-      '[data-skin-settings-transfer-status]',
-      (node) => node.textContent,
-    ),
+  await checkEditorAction(
+    page,
+    action('import'),
+    '[data-skin-settings-transfer-status]',
     /JSON/iu,
   );
   await expectState(page, true);
@@ -309,7 +342,7 @@ async function checkEditors(page) {
   await page.click(action('apply'));
   await expectState(page, true);
   await open(page, builder);
-  await page.click('[data-colorway-builder-mappings] > summary');
+  await openGroup(page, '[data-colorway-builder-mappings]');
   await page.select('[data-colorway-builder-edit-role]', 'heading');
   await page.select(
     '[data-colorway-builder-edit-palette]',
@@ -345,6 +378,33 @@ async function checkEditors(page) {
   await expectPaint(page, canvas, 'serif');
 }
 
+/** Keep the Builder usable at the largest supported spacing factor. */
+async function checkNarrowBuilder(page) {
+  await open(page, settings);
+  await page.click(action('reset'));
+  await openGroup(page, '[data-skin-settings-density]');
+  const factor = '[data-skin-settings-factor]';
+  await page.$eval(factor, (input) => input.select());
+  await page.type(factor, '4');
+  await page.keyboard.press('Tab');
+  await page.click(action('apply'));
+  await expectState(page, true);
+  await page.setViewport({ width: 320, height: 800 });
+  await open(page, builder);
+  const mappings = '[data-colorway-builder-mappings]';
+  await openGroup(page, mappings);
+  const size = await page.$eval(mappings + ' summary', (summary) => {
+    const root = document.documentElement;
+    return {
+      spacing: getComputedStyle(root).getPropertyValue('--space-8').trim(),
+      fits: root.scrollWidth <= root.clientWidth,
+      label: summary.querySelector('span').offsetWidth,
+    };
+  });
+  assert.equal(size.spacing, '2rem');
+  assert.ok(size.fits && size.label >= 100, 'Room to read the summary');
+}
+
 let browser;
 try {
   browser = await launch({
@@ -365,6 +425,7 @@ try {
   await checkNavigation(page);
   await checkRoundedEdges(page);
   await checkEditors(page);
+  await checkNarrowBuilder(page);
   assert.deepEqual(errors, []);
   console.log(
     'Skin Settings passed in Canvas and Docs, across skins, colorways, reloads and both editors.',

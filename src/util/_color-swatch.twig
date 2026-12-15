@@ -1,0 +1,12 @@
+{# A Storybook color sample always has a visible name and value. #}
+<strong>{{ row.name|e }}</strong>
+<code{% if row.token %} data-swatch-value="{{ row.token|e }}"{% endif %}>{{ row.value|e }}</code>
+{% set swatch__preview_attributes = {
+  class: bem('sb-token-preview', ['color']),
+  style: '--sb-token-value: ' ~ row.usage,
+  'aria-hidden': 'true',
+} %}
+<span {{ add_attributes(swatch__preview_attributes) }}></span>
+{% if row.contrast is defined %}
+  <span>{{ row.contrast }}:1 contrast</span>
+{% endif %}

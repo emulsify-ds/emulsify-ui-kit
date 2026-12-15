@@ -11,24 +11,25 @@
     {% for row in section.rows %}
       {% set token__card_attributes = { class: bem('sb-token-card') } %}
       <li {{ add_attributes(token__card_attributes) }}>
-        <strong>{{ row.name }}</strong>
-        {% if row.skinValues %}
-          {% for skin in row.skinValues %}
-            <span>{{ skin.label }} <code>{{ skin.value }}</code></span>
-          {% endfor %}
+        {% if row.sample == 'color' %}
+          {% include './_color-swatch.twig' with {row: row} only %}
         {% else %}
-          <code>{{ row.value }}</code>
-        {% endif %}
-        {% if row.sample %}
-          {% set token__preview_attributes = {
-            class: bem('sb-token-preview', [row.sample]),
-            style: '--sb-token-value: ' ~ row.usage,
-            'aria-hidden': 'true',
-          } %}
-          <span {{ add_attributes(token__preview_attributes) }}></span>
-        {% endif %}
-        {% if row.contrast is defined %}
-          <span>{{ row.contrast }}:1 contrast</span>
+          <strong>{{ row.name }}</strong>
+          {% if row.skinValues %}
+            {% for skin in row.skinValues %}
+              <span>{{ skin.label }} <code>{{ skin.value }}</code></span>
+            {% endfor %}
+          {% else %}
+            <code>{{ row.value }}</code>
+          {% endif %}
+          {% if row.sample %}
+            {% set token__preview_attributes = {
+              class: bem('sb-token-preview', [row.sample]),
+              style: '--sb-token-value: ' ~ row.usage,
+              'aria-hidden': 'true',
+            } %}
+            <span {{ add_attributes(token__preview_attributes) }}></span>
+          {% endif %}
         {% endif %}
         {% include './_copy-usage.twig' with { usage: row.usage } only %}
       </li>

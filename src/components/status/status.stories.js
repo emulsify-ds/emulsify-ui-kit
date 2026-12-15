@@ -15,7 +15,9 @@ import template from './status.twig';
 import './status.js';
 
 const widthControls = createContainerWidthControls({ componentName: 'Status' });
-const { status__dismissible, ...fixture } = argsFromSchema(schema.props);
+const { status__live, status__dismissible, ...fixture } = argsFromSchema(
+  schema.props,
+);
 const dismissibleMessages = {
   success: ['Your workshop reservation is confirmed.'],
   info: ['Bring your library card to check in.'],
@@ -38,11 +40,19 @@ export default {
   },
   args: {
     ...widthControls.args,
+    status__live,
     status__dismissible,
   },
   argTypes: {
     ...widthControls.argTypes,
+    status__live: {
+      name: 'Live',
+      description: 'Preview a short message added after the page loads.',
+      control: 'boolean',
+      table: { category: 'Behavior' },
+    },
     status__dismissible: {
+      if: { arg: 'status__live', truthy: false },
       name: 'Dismissible',
       description: 'Preview dismiss buttons on two example messages.',
       control: 'boolean',
@@ -50,17 +60,25 @@ export default {
     },
   },
   render: renderTwig(
-    withStorybookContainer(({ status__dismissible: dismissible }) =>
-      template({
-        ...fixture,
-        status__dismissible: dismissible,
-        status__messages: dismissible
-          ? dismissibleMessages
-          : fixture.status__messages,
-      }),
+    withStorybookContainer(
+      ({ status__live: live, status__dismissible: dismissible }) =>
+        template({
+          ...fixture,
+          status__live: live,
+          status__dismissible: dismissible,
+          status__messages: dismissible
+            ? dismissibleMessages
+            : fixture.status__messages,
+        }),
     ),
     { context: storybookContainerContext },
   ),
 };
 
-export const Status = {};
+export const Status = {
+  // Run after both the first render and changes in the Controls panel.
+  afterEach({ canvasElement }) {
+    const region = canvasElement.querySelector('[data-status-live]');
+    if (region) region.textContent = '8 workshops match your filters.';
+  },
+};

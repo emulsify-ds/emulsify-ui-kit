@@ -74,6 +74,10 @@ Use a short label and explain requirements in help text. Tell people how to corr
 
 ## Integration
 
+Pass wrapper attributes through \`form_input__attributes\`. Use \`form_input__control_attributes\` for extra native attributes such as \`maxlength\`, \`spellcheck: 'false'\` or a data attribute. For a choice group, each checkbox or radio gets the same extra attributes. Control classes keep the component’s behavior hooks.
+
+Use the dedicated props for the control’s ID, name, type and state. Supply any additional \`aria-describedby\` IDs as a space-separated string or list. They follow the field’s own help, error and choice description IDs.
+
 Install Forms for the shared partials and styles. Supply options as plain maps with \`value\` and \`label\`. Use \`selected\` for a select, \`checked\` for a choice group, and \`disabled\` for an unavailable option. In a select, give options the same \`group\` to create an optgroup. Set \`form_input__checked: true\` to check a single checkbox or switch. Use \`form_input__value\` to supply its submission value, which defaults to \`1\`.
 
 The Emulsify CLI installs \`@github/combobox-nav\` at \`^3.0.2\` with Forms or Form Input. The MIT-licensed package handles combobox navigation and has no runtime dependencies, framework peers, or stylesheet. Form Input supplies filtering, rendering, validation feedback, and synchronization with the native input. The built Form Input module is about 26 kB minified and 9 kB gzipped, including the license notice and date and time pickers. Its stylesheet is about 32 kB and 4 kB gzipped.
@@ -88,6 +92,7 @@ Keep Form API markup and behavior when overriding Drupal templates. Use the shar
   form_input__id: 'contact-name',
   form_input__name: 'contact_name',
   form_input__label: 'Name'|t,
+  form_input__control_attributes: { maxlength: 100 },
   form_input__attributes: attributes.toArray(),
 }, with_context: false) }}
 \`\`\`
