@@ -2,13 +2,12 @@
  * @file Checks the rendered Storybook manager and documentation with axe.
  */
 
-import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import pa11y from 'pa11y';
 import { launch } from 'puppeteer';
 import { applySettingsPreset, storybookGlobals } from './storybook-globals.mjs';
 
-const requireFromPa11y = createRequire(import.meta.resolve('pa11y'));
-const axePath = requireFromPa11y.resolve('axe-core/axe.min.js');
+const axePath = fileURLToPath(import.meta.resolve('axe-core/axe.min.js'));
 const welcomePath = './?path=/docs/welcome--docs';
 const searchField = '#storybook-explorer-searchfield';
 const views = [

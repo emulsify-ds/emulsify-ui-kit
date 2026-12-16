@@ -80,6 +80,9 @@ export function* moduleSources(program) {
     } else if (
       node.type === 'CallExpression' &&
       (loaders.has(node.callee.name) ||
+        (node.callee.property?.name === 'resolve' &&
+          (node.callee.object?.name === 'require' ||
+            node.callee.object?.type === 'MetaProperty')) ||
         (node.callee.object?.name === 'module' &&
           node.callee.property?.name === 'require'))
     ) {
