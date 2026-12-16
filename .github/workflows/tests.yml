@@ -266,7 +266,7 @@ jobs:
         cli: [current, step97]
     env:
       # Step R3 replaces this feat/skins-and-themes pin with the CLI release.
-      EMULSIFY_CLI_COMMIT: b33bc5563cc3cccc7b5dc44170862821aa5708fc
+      EMULSIFY_CLI_COMMIT: ec9540fa210fafda5bd4bf745a37dcf5537883d9
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.1.0
