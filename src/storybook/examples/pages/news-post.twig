@@ -1,0 +1,176 @@
+{# Keep the links and heading targets in sync even before behaviors attach. #}
+{% set jump_items = [] %}
+{% for section in post.sections %}
+  {% set jump_items = jump_items|merge([{ title: section.heading, url: '#' ~ section.id }]) %}
+{% endfor %}
+
+{% set columns %}
+  <div>
+    {{ include('emulsify-ui-kit:jump-menu', {
+      jump_menu__id: 'news-contents',
+      jump_menu__heading: 'On this page',
+      jump_menu__source: '#news-article',
+      jump_menu__levels: 'h2',
+      jump_menu__items: jump_items,
+    }, with_context: false) }}
+  </div>
+  {% set news_post__article_attributes = { id: 'news-article' } %}
+  <article {{ add_attributes(news_post__article_attributes) }}>
+    {{ include('emulsify-ui-kit:text', {
+      text__content: post.intro,
+      text__width: 'full',
+      text__spacing: 'none-top',
+    }, with_context: false) }}
+    {% for section in post.sections %}
+      {% for block in section.blocks %}
+        {% if block.text is defined %}
+          {% set prose %}
+            {% if loop.first %}
+              {% set news_post__heading_attributes = { id: section.id, tabindex: '-1' } %}
+              <h2 {{ add_attributes(news_post__heading_attributes) }}>{{ section.heading|e }}</h2>
+            {% endif %}
+            {{ block.text }}
+          {% endset %}
+          {{ include('emulsify-ui-kit:text', {
+            text__formatted_content: prose,
+            text__width: 'full',
+            text__spacing: 'half',
+          }, with_context: false) }}
+        {% elseif block.code is defined %}
+          {{ include('emulsify-ui-kit:code', {
+            code__attributes: { id: 'code-' ~ section.id ~ '-' ~ loop.index },
+            code__label: block.label,
+            code__content: block.code,
+            code__max_lines: 8,
+            code__show_copy_button: true,
+          }, with_context: false) }}
+        {% elseif block.comparison is defined %}
+          {{ include('emulsify-ui-kit:table', {
+            table__caption: 'Emulsify WordPress 1.x and 2.0',
+            table__header: ['Area', '1.x', '2.0'],
+            table__rows: block.comparison,
+          }, with_context: false) }}
+        {% elseif block.integrations is defined %}
+          {{ include('emulsify-ui-kit:list', {
+            list__items: block.integrations,
+          }, with_context: false) }}
+        {% elseif block.figure is defined %}
+          {# The figure caption gives the visible placeholder its name. #}
+          {{ include('emulsify-ui-kit:image', {
+            image__media_content: include('@layout/placeholder/placeholder.twig', {
+              placeholder__text: block.figure,
+              placeholder__attributes: { 'aria-hidden': 'true' },
+            }, with_context: false),
+            image__caption: block.figure,
+          }, with_context: false) }}
+        {% elseif block.quote is defined %}
+          {{ include('emulsify-ui-kit:pull-quote', {
+            pull_quote__quote: block.quote,
+            pull_quote__name: post.author,
+            pull_quote__source_url: post.source,
+            pull_quote__width: 'content',
+            pull_quote__colorway: 'blue-plate',
+            pull_quote__show_background: true,
+          }, with_context: false) }}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+
+    {{ include('emulsify-ui-kit:summary-box', {
+      summary_box__id: 'news-key-points',
+      summary_box__heading: 'Key points',
+      summary_box__heading_level: 3,
+      summary_box__body_content: include('emulsify-ui-kit:list', {
+        list__items: post.points,
+      }, with_context: false),
+    }, with_context: false) }}
+    {{ include('@layout/container/container.twig', {
+      container__width: 'full',
+      container__spacing: 'half',
+      container__content: include('emulsify-ui-kit:tags', {
+        tags__attributes: { 'aria-label': 'Topics' },
+        tags__items: [
+          { title: 'WordPress' },
+          { title: 'Emulsify Core' },
+          { title: 'Storybook' },
+          { title: 'Twig' },
+        ],
+      }, with_context: false),
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:resource-list', {
+      resource_list__id: 'wordpress-guides',
+      resource_list__heading: 'WordPress guides',
+      resource_list__heading_level: 3,
+      resource_list__items: post.guides,
+      resource_list__width: 'full',
+      resource_list__spacing: 'half',
+    }, with_context: false) }}
+  </article>
+{% endset %}
+
+{% set byline %}
+  <p>{{ post.author|e }} · <time datetime="2026-10-13">13 October 2026</time></p>
+{% endset %}
+{% set page %}
+  {{ include('@examples/examples/pages/_page-header.twig', {}, with_context: false) }}
+  {% set news_post__main_attributes = { id: 'main-content', tabindex: '-1' } %}
+  <main {{ add_attributes(news_post__main_attributes) }}>
+    {{ include('emulsify-ui-kit:page-title', {
+      page_title__overline: 'Blog',
+      page_title__overline__url: 'https://www.emulsify.info/blog',
+      page_title__heading: post.title,
+      page_title__description_content: byline,
+      page_title__width: 'content',
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:media-box', {
+      media_box__width: 'content',
+      media_box__colorway: 'sea-salt',
+      media_box__show_background: true,
+      media_box__image: {
+        src: 'assets/images/example/gallery/aurora.webp',
+        srcset: 'assets/images/example/gallery/aurora-thumb.webp 600w, assets/images/example/gallery/aurora.webp 1600w',
+        sizes: '(max-width: 72rem) 92vw, 72rem',
+        width: 1600,
+        height: 1067,
+        loading: 'eager',
+        fetchpriority: 'high',
+        alt: 'Green and purple aurora above the curved horizon and scattered city lights',
+      },
+      media_box__caption: 'An aurora seen from the International Space Station above Central Asia.',
+      media_box__copyright: 'Earth Science and Remote Sensing Unit, NASA Johnson Space Center',
+    }, with_context: false) }}
+    {{ include('@layout/container/container.twig', {
+      container__width: 'content',
+      container__content: include('@layout/grid/grid.twig', {
+        grid__columns: 2,
+        grid__type: 'focus',
+        grid__column_focus: 2,
+        grid__content: columns,
+      }, with_context: false),
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:link-group', {
+      link_group__nav_label: 'Get involved',
+      link_group__display: 'boxes',
+      link_group__items: post.invitations,
+      link_group__colorway: 'sea-salt',
+      link_group__colorway__variation: 'dark',
+      link_group__show_background: true,
+      link_group__width: 'content',
+    }, with_context: false) }}
+    {{ include('@components/teaser/examples/_teaser-grid.twig', {
+      heading: 'Earlier posts',
+      teasers: post.earlierPosts,
+      columns: 2,
+      width: 'content',
+    }, with_context: false) }}
+  </main>
+  {{ include('@examples/examples/pages/_page-footer.twig', { colorway: colorway }, with_context: false) }}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__width: 'full',
+  container__spacing: 'none',
+  container__colorway: colorway,
+  container__colorway__variation: colorwayVariation,
+  container__show_background: true,
+  container__content: page,
+}, with_context: false) }}
