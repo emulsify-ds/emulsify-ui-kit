@@ -307,4 +307,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [97k · Air coverage](refinement-prompts.md#97k-air-coverage) · `2.0/97k-air-coverage` · [#311](https://github.com/emulsify-ds/emulsify-ui-kit/pull/311) · [review](air-coverage.md)
 - [x] [97l · Integration](refinement-prompts.md#97l-integration) — [Verified the kit and upgraded starters](integration-checks.md) and recorded follow-ups in [#313](https://github.com/emulsify-ds/emulsify-ui-kit/pull/313).
 - [x] 98 · Core lint preset, folded into 96b
-- [x] [99 · Core 5 and Storybook 11](refinement-prompts.md#99-core-5-and-storybook-11) · `2.0/99-core-5-storybook-11` — Run on Core 5 with Node 26 and Storybook 11, with the same Storybook features and controls.
+- [x] [99 · Core 5 and Storybook 11](refinement-prompts.md#99-core-5-and-storybook-11) · `2.0/99-core-5-storybook-11` · [#315](https://github.com/emulsify-ds/emulsify-ui-kit/pull/315) — Run on Core 5 with Node 26 and Storybook 11, with the same Storybook features and controls.
