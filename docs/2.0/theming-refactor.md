@@ -307,4 +307,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [97l · Integration](refinement-prompts.md#97l-integration) — [Verified the kit and upgraded starters](integration-checks.md) and recorded follow-ups in [#313](https://github.com/emulsify-ds/emulsify-ui-kit/pull/313).
 - [x] 98 · Core lint preset, folded into 96b
 - [x] [99 · Core 5 and Storybook 11](refinement-prompts.md#99-core-5-and-storybook-11) · `2.0/99-core-5-storybook-11` · [#315](https://github.com/emulsify-ds/emulsify-ui-kit/pull/315) — Run on Core 5 with Node 26 and Storybook 11, with the same Storybook features and controls.
-- [x] [100 · Example colorways](refinement-prompts.md#100-example-colorways) · `2.0/100-example-colorways` — Lock the colorway toolbar on full-page examples and let each section set its colorway.
+- [x] [100 · Example colorways](refinement-prompts.md#100-example-colorways) · `2.0/100-example-colorways` · [#316](https://github.com/emulsify-ds/emulsify-ui-kit/pull/316) — Lock the colorway toolbar on full-page examples and let each section set its colorway.
