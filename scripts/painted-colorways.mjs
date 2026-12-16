@@ -139,16 +139,20 @@ export async function assertPaintedColorways(page, values) {
         id + ' must select another colorway',
       );
   }
-  if (id === 'examples-home--home')
-    assert.equal(
-      scopes.find((scope) => scope.id === 'section-home-introduction')
-        ?.selection,
-      pair(
-        colorwayRoleValues['sea-salt'] ? 'sea-salt' : defaultColorway,
-        'dark',
-      ),
-      'Home keeps its Sea Salt dark Hero',
-    );
+  if (id === 'examples-home--home') {
+    for (const [section, colorway] of [
+      ['home-introduction', 'sea-salt'],
+      ['collaboration', 'blue-plate'],
+    ]) {
+      const surface = scopes.find((scope) => scope.id === 'section-' + section);
+      assert.ok(surface?.gradient, section + ' must paint its gradient');
+      assert.equal(
+        surface.selection,
+        pair(colorwayRoleValues[colorway] ? colorway : defaultColorway, 'dark'),
+        section + ' must use its dark colorway',
+      );
+    }
+  }
   if (id === 'examples-locations-page--locations-page')
     assert.equal(
       scopes.find((scope) => scope.id === 'section-landscapes-introduction')
@@ -169,8 +173,13 @@ export async function assertPaintedColorways(page, values) {
     const { selection, scheme, colors, palette } = scope;
     const label = id + ' ' + selection;
     assert.ok(scope.owner, label + ' must belong to a Container');
-    if (scope.footer && id.startsWith('examples-'))
-      assert.equal(selection, pair(name, 'dark'), label + ' page Footer');
+    if (scope.footer && id.startsWith('examples-')) {
+      const footer =
+        id === 'examples-home--home' && colorwayRoleValues['sea-salt']
+          ? 'sea-salt'
+          : name;
+      assert.equal(selection, pair(footer, 'dark'), label + ' page Footer');
+    }
     const [local, mode] = defaultColorway
       ? selection.split(' ')
       : ['', selection];

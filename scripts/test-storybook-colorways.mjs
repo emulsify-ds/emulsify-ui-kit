@@ -108,7 +108,7 @@ async function checkNeighbors(frame) {
       );
     };
     const neighbors = () =>
-      ['header', '#student-stories .js-container', 'footer'].map((selector) =>
+      ['header', '#section-collaboration .grid', 'footer'].map((selector) =>
         colors(document.querySelector(selector)),
       );
     const before = neighbors();

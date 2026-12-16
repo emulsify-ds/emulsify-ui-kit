@@ -241,7 +241,7 @@ async function checkNavigation(page) {
   await page.reload();
   await expectManager(page, 'air', light, 'rounded', true);
 
-  // The Hero has its own dark Container inside Home’s light page.
+  // The Hero and Callout use distinct dark colorways inside Home’s light frame.
   await open(page, 'examples-home--home');
   const hero = await expectPaint(
     page,
@@ -250,7 +250,7 @@ async function checkNavigation(page) {
   );
   const callout = await expectPaint(
     page,
-    '#section-plan-a-visit ' + cta,
+    '#section-try-emulsify ' + cta,
     'rounded',
   );
   assert.notEqual(
