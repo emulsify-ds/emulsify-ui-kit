@@ -141,9 +141,9 @@ try {
   await expectPreview(page, second, 'light', 'classic');
   await select(page, 'Preview an installed skin', 'none');
   const canvas = await expectPreview(page, second, 'light', 'none');
-  await page.click('#components-heading');
-  await page.waitForSelector('#components-heading--heading', { visible: true });
-  await page.click('#components-heading--heading');
+  // Storybook 11 generates DOM IDs for its treegrid. Item IDs stay stable.
+  await page.locator('[data-item-id="components-heading"]').click();
+  await page.locator('[data-item-id="components-heading--heading"]').click();
   await page.waitForFunction(() =>
     location.search.includes('components-heading--heading'),
   );

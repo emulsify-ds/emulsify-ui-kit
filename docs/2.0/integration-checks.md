@@ -2,7 +2,7 @@
 
 [PR #313](https://github.com/emulsify-ds/emulsify-ui-kit/pull/313) checks the [97a–97k candidate](https://github.com/emulsify-ds/emulsify-ui-kit/commit/c0243e9e9d5f338fea382ebb176108e79dceb06d) from `release-2.x` on 15 December 2026. The base is `c0243e9e9d5f338fea382ebb176108e79dceb06d`, newer than the planning reference `2f2c8a4`. It includes [97h](https://github.com/emulsify-ds/emulsify-ui-kit/pull/312). The [integration prompt](refinement-prompts.md#97l-integration) is expanded here with Classic CI, a pinned Drupal upgrade in CI and a manual 1.x rehearsal.
 
-**Hold release work.** Integration testing is complete. Decide how to handle [the unlayered preview and the Drupal starter](#proposed-follow-ups) before resuming release work. R1–R6 remain postponed. Visual approval is outstanding.
+**Hold release work.** The 97l results below predate [the step 99 upgrade](#99-core-5-and-storybook-11). [Step 105](refinement-prompts.md#105-integration-recheck) reruns these checks on the new candidate. Review [the unlayered preview and the Drupal starter](#proposed-follow-ups) before resuming release work. R1–R6 remain postponed. Visual approval is outstanding.
 
 ## Reproduce the candidate
 
@@ -266,3 +266,11 @@ These proposals are outside 97l. They do not start release work.
 3. **Extend painted contrast beyond Examples.** The eight CI configurations leave component-only, layout and guide surfaces outside this meter. Start with forms, interactive overlays, Status and both editors. Split browser batches by story group and record which states remain covered by the accessibility variants.
 
 The temporary Drupal fixture also reported three Composer advisories in `composer/installers` and `guzzlehttp/guzzle`. Recheck the fixture with `composer audit --no-dev` before reusing it. These packages are resolved in the disposable Drupal site, outside the kit’s npm lock.
+
+## 99 Core 5 and Storybook 11
+
+On 15 December 2026, [kit revision `2b6a5ae`](https://github.com/emulsify-ds/emulsify-ui-kit/commit/2b6a5ae51793ca522cc91ab7c1f05db54c2bb248) supplied the [Storybook 10 baseline](../storybook-conventions.md#compare-storybook-builds). Step 99 used Node 26.15.0 and npm 11.21.3 to build Storybook 11.0.5 with the matching Docs addon. The [lockfile](../../package-lock.json) pins the Core 5 draft on `codex/release-5.0.0` at [`2ae42bfad03342a155762ac03c3f0e4b96b9ea8e`](https://github.com/emulsify-ds/emulsify-core/commit/2ae42bfad03342a155762ac03c3f0e4b96b9ea8e) over HTTPS. Core still reports 4.6.0. The CLI pin remains `b33bc55`.
+
+All 376 computed-style cases matched per skin for Air, Classic and Structure only. Percy discovered the same 276 snapshot names. The rendered inventories matched on all 108 stories and 81 Docs pages for Controls, tabs, enabled tools, kit choices and Docs blocks. Two changes in Storybook itself trigger an exact comparison failure. The built-in Vision filter offers different simulations, and Teaser has a component icon because it contains direct stories alongside Examples. All 263 sidebar rows kept their names, IDs, parents and order. The raw index also drops the internal `play-fn` tag from Jump Menu Docs. Keep these differences visible when comparing across the major version boundary.
+
+The Drupal and WordPress starters still select Node 24 and Core 4. Neither declares a conflicting Storybook version. Their `glob` overrides worked with the draft. npm 12.2.3 rejected the kit and WordPress starter Git installs with `EALLOWGIT`. The kit sets `allow-git=root` in its own `.npmrc`, and CI passes [the same setting](../../README.md#use-the-emulsify-cli) to the starter install. Remove both in R2 and switch the two audit links in `package.json` from the [draft guide](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md) to the release guide. R4 and R5 still need to update the starter defaults, CI and generated projects for Node ≥26.13.0 and the published Core 5 release.

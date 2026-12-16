@@ -433,7 +433,8 @@ jobs:
           console.log(specifier);
           NODE
           )"
-          npm install --no-save "@emulsify/core@$core_source" 'style-dictionary@^5.8.0'
+          # Starters don't inherit the kit's npm 12 permission for the Core Git pin.
+          npm install --allow-git=root --no-save "@emulsify/core@$core_source" 'style-dictionary@^5.8.0'
       - name: Rebuild installed tokens and verify the selected sources
         working-directory: ${{ matrix.directory }}
         run: |

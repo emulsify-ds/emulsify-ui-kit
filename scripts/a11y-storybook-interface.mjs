@@ -15,7 +15,8 @@ const views = [
   {
     label: 'Welcome manager',
     path: welcomePath,
-    ready: '#welcome--docs',
+    ready:
+      '#storybook-explorer-tree [data-item-id="welcome--docs"][data-selected="true"]',
   },
   {
     label: 'Sidebar search',

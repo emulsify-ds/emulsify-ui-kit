@@ -1,6 +1,6 @@
 # Emulsify 2.0 · Structure, skins and colorways
 
-**15 December 2026 · [97l integration checks](integration-checks.md) complete.** Review the [proposed follow-ups](integration-checks.md#proposed-follow-ups) before resuming [release work](#postponed-release-work). Step 98 shipped in 96b.
+**15 December 2026 · [Step 99](integration-checks.md#99-core-5-and-storybook-11) moves the kit to Core 5 and Storybook 11.** Step 98 shipped in 96b. [Refinement continues](#active-refinement) through the integration recheck in 105.
 
 This roadmap describes the target. The [styling guide](../styling.md) describes the current build. Until each migration lands, use the existing names and commands in the guide. [Copy one implementation prompt](refinement-prompts.md) at a time.
 
@@ -224,9 +224,9 @@ Measure text contrast against the backdrop that actually paints. Meet 4.5:1 for 
 
 ### Core 5.0 dependency
 
-For any Core functionality the kit needs, use [Emulsify Core PR #352](https://github.com/emulsify-ds/emulsify-core/pull/352), branch [`codex/release-5.0.0`](https://github.com/emulsify-ds/emulsify-core/tree/codex/release-5.0.0). Base Core fixes on that branch and target it for review. The PR itself targets `develop`. The kit still consumes a locked `feat/skins` snapshot at step 97.
+For any Core functionality the kit needs, use [Emulsify Core PR #352](https://github.com/emulsify-ds/emulsify-core/pull/352), branch [`codex/release-5.0.0`](https://github.com/emulsify-ds/emulsify-core/tree/codex/release-5.0.0). Base Core fixes on that branch and target it for review. The PR itself targets `develop`.
 
-First reproduce the need with the kit and test the PR's current SHA. Prefer existing Core APIs for kit-specific behavior. The [5.x migration guide](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md) calls for Node ≥26.13.0 and Storybook 11, while step 97 uses Node 24 and Storybook 10. If the kit needs the draft, coordinate the toolchain, CI and starter changes and lock the tested HTTPS revision together. Keep the published package switch in R2.
+Step 99 replaces the step-97 `feat/skins` snapshot with [Core `2ae42bf`](https://github.com/emulsify-ds/emulsify-core/commit/2ae42bfad03342a155762ac03c3f0e4b96b9ea8e). Use Node ≥26.13.0 and match Core’s exact Storybook patch, currently 11.0.5. For each [companion change](refinement-prompts.md#core-50-companion), reproduce the need with the locked revision and test the PR’s current SHA. Prefer existing Core APIs for kit-specific behavior. Follow the [5.x migration guide](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md) and lock only tested revisions over HTTPS. Keep the published package switch in R2.
 
 ## Accessibility invariants
 
@@ -244,9 +244,16 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 ### Active refinement
 
-No active steps. The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
+The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
 
-Add new refinement steps above 97l, which stays the last check before release work.
+- [ ] [100 · Example colorways](refinement-prompts.md#100-example-colorways) · `2.0/100-example-colorways` — Lock the colorway toolbar on full-page examples and let each section set its colorway.
+- [ ] [101 · News Post example](refinement-prompts.md#101-news-post-example) · `2.0/101-news-post-example` — Add a long article page, with a Media Box, from the Emulsify blog.
+- [ ] [102 · Home example](refinement-prompts.md#102-home-example) · `2.0/102-home-example` — Rebuild Home from emulsify.info's sections with kit components only.
+- [ ] [103 · Single-directory components](refinement-prompts.md#103-single-directory-components) · `2.0/103-single-directory-components` — Build complete components in `components/`. Needs Core 5.0.0 change C1.
+- [ ] [104 · Skins beside components](refinement-prompts.md#104-skins-beside-components) · `2.0/104-skins-beside-components` — Keep each component's skin modules in its own folder. Needs Core 5.0.0 change C2 and CLI change L1.
+- [ ] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` — Rerun the 97l checks on the new candidate.
+
+Step 105 reruns the [97l checks](integration-checks.md) and stays last before release work.
 
 ### Postponed release work
 
@@ -300,3 +307,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [97k · Air coverage](refinement-prompts.md#97k-air-coverage) · `2.0/97k-air-coverage` · [#311](https://github.com/emulsify-ds/emulsify-ui-kit/pull/311) · [review](air-coverage.md)
 - [x] [97l · Integration](refinement-prompts.md#97l-integration) — [Verified the kit and upgraded starters](integration-checks.md) and recorded follow-ups in [#313](https://github.com/emulsify-ds/emulsify-ui-kit/pull/313).
 - [x] 98 · Core lint preset, folded into 96b
+- [x] [99 · Core 5 and Storybook 11](refinement-prompts.md#99-core-5-and-storybook-11) · `2.0/99-core-5-storybook-11` · [#315](https://github.com/emulsify-ds/emulsify-ui-kit/pull/315) — Run on Core 5 with Node 26 and Storybook 11, with the same Storybook features and controls.

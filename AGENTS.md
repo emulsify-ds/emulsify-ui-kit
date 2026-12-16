@@ -6,13 +6,13 @@ Emulsify UI Kit is a public Twig component library with Storybook and Drupal Sin
 
 ## Setup and commands
 
-Run commands from the repository root. `nvm use` selects Node 24 LTS from `.nvmrc`. The minimum version is 24.13.0. Run `npm ci` to install the locked dependencies.
+From the kit root, run `nvm use` to select Node 26 LTS from `.nvmrc` (minimum 26.13.0), then `npm ci`. For browser tests set `PUPPETEER_EXECUTABLE_PATH` to the Chrome executable. [npm 12 setup](README.md#requirements)
 
 At release, install the kit with Emulsify CLI 2.6.0 or later. [Installation commands](README.md#use-the-emulsify-cli)
 
-The kit requires Emulsify Core 5.0 or later at release. Until then, it installs `@emulsify/core` from `feat/skins` over HTTPS at the commit pinned in `package-lock.json`. Move the pin intentionally with `npm update @emulsify/core` and verify that the lockfile retains the HTTPS URL.
+Until R2, use the Emulsify Core 5.0 draft on `codex/release-5.0.0` (reports 4.6.0). Update deliberately with `npm update @emulsify/core`. Verify the `git+https` URL and SHA in `package-lock.json` and match Core’s exact Storybook patch (11.0.5).
 
-Until step R3, CI packs the tested colorway-compatible CLI revision over HTTPS once per workflow. Only move `EMULSIFY_CLI_COMMIT` in `.github/workflows/tests.yml` intentionally. The branch still reports the previous release version, so leave `minimumCliVersion` unset until the npm release. To use the CI build in the current shell without changing the global CLI, run these commands from the kit root after `nvm use`.
+Until R3, CI packs the CLI pinned by `EMULSIFY_CLI_COMMIT` in `.github/workflows/tests.yml`. Update the pin deliberately. The CLI reports the previous version, so leave `minimumCliVersion` unset until the npm release. To use the CI build in this shell, run these commands after `nvm use`.
 
 ```sh
 pin=$(awk '/^ +EMULSIFY_CLI_COMMIT:/{print $2}' .github/workflows/tests.yml)
@@ -31,6 +31,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run build` | Build Drupal components and assets with Vite. |
 | `npm run storybook` | Start the Storybook development server on port 6006. |
 | `npm run storybook-build` | Build Drupal assets and export static Storybook to `.out/`. |
+| `npm run test:storybook-inventory` | [Compare stories and Docs across builds](docs/storybook-conventions.md#compare-storybook-builds). |
 | `npm run lint` | Run ESLint and Stylelint. |
 | `npm test` | Run the Jest suite with coverage. |
 | `npm run test:contract` | Check component contracts, guide links, and the two file size budgets. |

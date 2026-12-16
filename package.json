@@ -4,12 +4,12 @@
   "description": "Emulsify UI Kit is the default Emulsify system that include design token integration with Figma.",
   "type": "module",
   "engines": {
-    "node": ">=24.13.0"
+    "node": ">=26.13.0"
   },
   "scripts": {
     "a11y": "npm run storybook-build && node scripts/storybook-order.mjs && node scripts/a11y-variants.mjs",
-    "audit": "sh -c 'node_modules/@emulsify/core/scripts/audit.js \"$@\"; status=$?; printf \"\\nAudit docs: https://github.com/emulsify-ds/emulsify-core/blob/4.x/docs/migration-4x.md#storybook-migration\\n\"; exit $status' --",
-    "audit:twig-stories": "sh -c 'node_modules/@emulsify/core/scripts/audit-twig-stories.js \"$@\"; status=$?; printf \"\\nMigration docs: https://github.com/emulsify-ds/emulsify-core/blob/4.x/docs/storybook.md#legacy-twig-story-compatibility\\n\"; exit $status' --",
+    "audit": "sh -c 'node_modules/@emulsify/core/scripts/audit.js \"$@\"; status=$?; printf \"\\nAudit docs: https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md\\n\"; exit $status' --",
+    "audit:twig-stories": "sh -c 'node_modules/@emulsify/core/scripts/audit-twig-stories.js \"$@\"; status=$?; printf \"\\nMigration docs: https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md\\n\"; exit $status' --",
     "build": "npm run ensure-dist && vite build --config node_modules/@emulsify/core/config/vite/vite.config.js",
     "components:index": "node scripts/components-index.mjs",
     "coverage": "npm run test && open-cli .coverage/lcov-report/index.html",
@@ -44,7 +44,8 @@
     "test:skin-settings": "node scripts/test-skin-settings.mjs",
     "test:colorway-builder": "node scripts/test-colorway-builder.mjs",
     "test:storybook-colorways": "node scripts/test-storybook-colorways.mjs",
-    "test:contract": "node --test tests/components-index.test.mjs tests/contract.test.mjs tests/docs.test.mjs tests/emulsify-skin.test.mjs tests/emulsify-colorway.test.mjs tests/npm-package-imports.test.mjs tests/npm-package-policy.test.mjs tests/page-styles.test.mjs tests/rendered-contrast.test.mjs tests/colorway-builder.test.mjs tests/scaffold.test.mjs tests/split-styles.test.mjs tests/stylelint-structure-skin.test.mjs tests/style-parity.test.mjs tests/theme-file.test.mjs tests/token-overlay.test.mjs tests/twig-reference-patterns.test.mjs tests/twig-urls.test.mjs",
+    "test:storybook-inventory": "node scripts/storybook-inventory.mjs",
+    "test:contract": "node --test tests/components-index.test.mjs tests/contract.test.mjs tests/docs.test.mjs tests/emulsify-skin.test.mjs tests/emulsify-colorway.test.mjs tests/npm-package-imports.test.mjs tests/npm-package-policy.test.mjs tests/page-styles.test.mjs tests/rendered-contrast.test.mjs tests/colorway-builder.test.mjs tests/scaffold.test.mjs tests/split-styles.test.mjs tests/storybook-inventory.test.mjs tests/stylelint-structure-skin.test.mjs tests/style-parity.test.mjs tests/theme-file.test.mjs tests/token-overlay.test.mjs tests/twig-reference-patterns.test.mjs tests/twig-urls.test.mjs",
     "test:layout": "node scripts/layout-stability.mjs",
     "test:parity": "node scripts/style-parity.mjs",
     "test:rendered-contrast": "node scripts/rendered-contrast.mjs",
@@ -84,7 +85,7 @@
   },
   "dependencies": {
     "@arraypress/waveform-player": "2.1.0",
-    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#feat/skins",
+    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#codex/release-5.0.0",
     "@github/combobox-nav": "^3.0.2"
   },
   "devDependencies": {
@@ -92,6 +93,7 @@
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@drupal/once": "1.0.1",
+    "@jest/globals": "30.5.2",
     "@percy/cli": "^1.33.1",
     "@percy/storybook": "^10.0.4",
     "@semantic-release/commit-analyzer": "^13.0.1",
@@ -99,11 +101,12 @@
     "@semantic-release/github": "^12.0.11",
     "@semantic-release/npm": "^13.2.0",
     "@semantic-release/release-notes-generator": "^14.1.1",
-    "@storybook/addon-docs": "10.6.5",
+    "@storybook/addon-docs": "11.0.5",
     "@storybook/storybook-deployer": "2.8.16",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "conventional-changelog-conventionalcommits": "^10.4.1",
+    "eslint": "10.17.0",
     "eslint-plugin-jsdoc": "63.3.3",
     "husky": "^9.1.7",
     "js-yaml": "^5.5.0",
@@ -119,7 +122,9 @@
     "sass-true": "^10.1.0",
     "semantic-release": "^25.0.9",
     "semver": "^7",
+    "storybook": "11.0.5",
     "style-dictionary": "^5.8.0",
+    "stylelint": "18.2.0",
     "stylelint-config-clean-order": "10.0.0",
     "stylelint-order": "9.0.0"
   },

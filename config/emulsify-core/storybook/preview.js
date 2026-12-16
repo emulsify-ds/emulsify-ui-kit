@@ -67,5 +67,9 @@ export const decorators = [
 export const parameters = {
   actions: { argTypesRegex: '^on[A-Z].*' },
   layout: 'fullscreen',
-  docs: { page: ComponentDocsPage, theme: create(docsPalette) },
+  docs: {
+    page: ComponentDocsPage,
+    theme: create(docsPalette),
+    codePanel: false,
+  },
 };

@@ -16,19 +16,24 @@ Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for t
 
 ## Requirements
 
-- Node.js 24.13.0 or later. The repository selects Node 24 LTS in `.nvmrc`.
+- Node.js 26.13.0 or later. The repository selects Node 26 LTS in `.nvmrc`.
+- Emulsify Core 5.0 or later at release. For prerelease builds, use the [pinned Core draft](#use-the-emulsify-cli) and Storybook 11.0.5.
 - Browsers that support Baseline Widely available features. [Browser support policy](AGENTS.md#browser-support)
-- Emulsify CLI 2.6.0 or later to install this system and rewrite component IDs.
+- Emulsify CLI 2.6.0 or later at release to install this system and rewrite component IDs. For prerelease builds, [build the pinned CLI](AGENTS.md#setup-and-commands).
+
+Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git dependencies so npm 12 can install the locked Core revision. For browser checks, install Chrome and set `PUPPETEER_EXECUTABLE_PATH` to its executable. With npm 12, each project controls which dependency install scripts can run. If you rely on Puppeteer to download Chrome, approve its installer in the project running the tests. [Core runtime setup](https://github.com/emulsify-ds/emulsify-core/blob/2ae42bfad03342a155762ac03c3f0e4b96b9ea8e/docs/migration-5x.md#upgrade-the-runtime)
 
 ## Get started
 
 ### Use the Emulsify CLI
 
-The examples below target the 2.0 release. For a prerelease install, [build the pinned CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout. Replace the Core release specifier in either example with the exact revision from the kit’s lockfile. Export `KIT` to the absolute path of that checkout, then run this in the starter after installing the system.
+The examples below target the 2.0 release. For a prerelease install, [build the pinned CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout.
+
+The kit locks [Core commit `2ae42bf`](https://github.com/emulsify-ds/emulsify-core/commit/2ae42bfad03342a155762ac03c3f0e4b96b9ea8e) on `codex/release-5.0.0` over HTTPS. The draft still reports 4.6.0. To install that exact revision, export `KIT` to the absolute path of the kit checkout. In the starter, replace the Core install command in either example with these commands. The `--allow-git=root` flag lets npm 12 fetch this direct Git dependency for this install.
 
 ```sh
 core=$(node -p "require(process.env.KIT + '/package-lock.json').packages['node_modules/@emulsify/core'].resolved")
-npm install "@emulsify/core@$core"
+npm install --allow-git=root "@emulsify/core@$core"
 ```
 
 Choose the design when running `emulsify system install`. The `--all` flag selects components. Skin and colorway choices are independent.
@@ -247,7 +252,7 @@ window.Drupal.behaviors ??= {};
 window.once = once;
 ```
 
-To enable component Docs in the tested Storybook 10.6 starter, run `npm install -D -E @storybook/addon-docs@10.6.5`. Add `'@storybook/addon-docs'` to `configOverrides.addons` in `config/emulsify-core/storybook/main.js`. Keep the starter’s default export and any other addons. For a different Storybook version, use its matching Docs addon.
+To enable component Docs with the pinned Core draft, run `npm install -D -E storybook@11.0.5 @storybook/addon-docs@11.0.5`. Add `'@storybook/addon-docs'` to `configOverrides.addons` in `config/emulsify-core/storybook/main.js`. Keep the starter’s default export and any other addons. Match any Storybook packages your project declares to Core’s exact patch. [Upgrade an existing Storybook](docs/migration-2.0.md#storybook)
 
 For direct iframe previews in the Drupal starter, add `<link rel="icon" href="./favicon.svg">` to `config/emulsify-core/storybook/preview-head.html` to use the bundled icon.
 

@@ -3,7 +3,7 @@
  */
 
 import { defineConfig } from 'eslint/config';
-import jsdoc from 'eslint-plugin-jsdoc';
+import jsdocPlugin from 'eslint-plugin-jsdoc';
 import emulsifyCoreConfig from '../../node_modules/@emulsify/core/config/eslint.config.js';
 
 export default defineConfig(
@@ -11,7 +11,7 @@ export default defineConfig(
   {
     files: ['**/*.{js,mjs,cjs}'],
     ignores: ['**/*.min.js'],
-    plugins: { jsdoc },
+    plugins: { jsdoc: jsdocPlugin },
     rules: {
       'jsdoc/require-file-overview': 'error',
     },
