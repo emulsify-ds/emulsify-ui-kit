@@ -8,11 +8,16 @@ import '../../../components/back-to-top/back-to-top.js';
 import '../../../components/navigation/jump-menu/jump-menu.js';
 import template from './documentation-page.twig';
 import { pageDocs } from './pages.docs.js';
-import { loadPageIcons, pageParameters } from './pages.preview.component.js';
+import {
+  loadPageIcons,
+  pageGlobals,
+  pageParameters,
+} from './pages.preview.component.js';
 
 export default {
   title: 'Examples/Documentation Page',
   tags: ['autodocs'],
+  globals: pageGlobals,
   parameters: {
     ...pageParameters,
     docs: pageDocs(

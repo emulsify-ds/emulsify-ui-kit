@@ -6,11 +6,16 @@ import { renderTwig } from '@emulsify/core/storybook';
 import { storybookContainerContext } from '../../../util/storybookContainer.js';
 import template from './event-page.twig';
 import { pageDocs } from './pages.docs.js';
-import { loadPageIcons, pageParameters } from './pages.preview.component.js';
+import {
+  loadPageIcons,
+  pageGlobals,
+  pageParameters,
+} from './pages.preview.component.js';
 
 export default {
   title: 'Examples/Event Page',
   tags: ['autodocs'],
+  globals: pageGlobals,
   parameters: {
     ...pageParameters,
     docs: pageDocs(

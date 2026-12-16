@@ -7,11 +7,16 @@ import { storybookContainerContext } from '../../../util/storybookContainer.js';
 import '../../../components/navigation/jump-menu/jump-menu.js';
 import template from './locations-page.twig';
 import { pageDocs } from './pages.docs.js';
-import { loadPageIcons, pageParameters } from './pages.preview.component.js';
+import {
+  loadPageIcons,
+  pageGlobals,
+  pageParameters,
+} from './pages.preview.component.js';
 
 export default {
   title: 'Examples/Locations Page',
   tags: ['autodocs'],
+  globals: pageGlobals,
   parameters: {
     ...pageParameters,
     docs: pageDocs(

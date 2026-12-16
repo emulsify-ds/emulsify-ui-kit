@@ -6,6 +6,7 @@ import { globSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { load as parseYaml } from 'js-yaml';
 import { storyNameFromExport, toId } from 'storybook/internal/csf';
+import { fullPageStories } from '../../scripts/full-page-examples.mjs';
 import {
   expectNoColorwayControls,
   mockStoryModules,
@@ -150,6 +151,41 @@ const { templates, loadTemplate } = createTwigTestRenderer();
 mockStoryModules(templates);
 const { selectSpecimenColorway } =
   await import('../../src/util/storybook-theming-specimen.js');
+
+test('only full-page examples lock colorway globals and keep Skin available', async () => {
+  const pages = [];
+  for (const file of globSync('src/**/examples/**/*.stories.js', {
+    cwd: root,
+  })) {
+    const { default: meta, ...stories } = await import(resolve(root, file));
+    if (!meta.title.startsWith('Examples/')) continue;
+    for (const [name, story] of Object.entries(stories)) {
+      const id = toId(meta.title, storyNameFromExport(name));
+      const globals = { ...meta.globals, ...story.globals };
+      expect(globals).not.toHaveProperty('skin');
+      if (meta.parameters?.hasPageMain) {
+        pages.push(id);
+        expect(meta.globals).toEqual({
+          colorway: defaultColorway,
+          colorwayVariation: 'light',
+        });
+        expect(globals).toEqual(meta.globals);
+        const shots = meta.parameters.percy.additionalSnapshots;
+        expect(shots.map(({ suffix }) => suffix)).toEqual([
+          ' (Custom palette)',
+          ' (Classic)',
+          ...(id === 'examples-home--home' ? [' (Serif)', ' (Rounded)'] : []),
+        ]);
+        expect(shots[0].percyCSS).toContain('--pal-');
+        expect(shots[1].globals).toEqual({ skin: 'classic' });
+      } else {
+        expect(globals).not.toHaveProperty('colorway');
+        expect(globals).not.toHaveProperty('colorwayVariation');
+      }
+    }
+  }
+  expect(pages.sort()).toEqual([...fullPageStories].sort());
+});
 
 test.each(['Serif', 'Rounded'])(
   'Home uses the %s preset only for its individual Percy snapshot',
