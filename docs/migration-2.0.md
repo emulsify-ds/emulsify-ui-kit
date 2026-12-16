@@ -54,7 +54,7 @@ Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map
 
 Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
 
-Use Guides → Patterns for Notifications, Disclosures, Empty States, and Listing Pages. Examples contains section recipes with copyable Twig and five full-page templates. Use the Listing Page and Search Results examples to see how to compose listings from the installed components. [Listing Pages guide](../src/storybook/guides/patterns/ListingPages.mdx)
+Use Guides → Patterns for Notifications, Disclosures, Empty States, and Listing Pages. Examples contains section recipes with copyable Twig and full-page templates. Use Listing Page and Search Results for [listings](../src/storybook/guides/patterns/ListingPages.mdx). See [News Post](../src/storybook/examples/pages/news-post.twig) for a long article with a lead Media Box, a Jump Menu and copyable code samples.
 
 Update bookmarks, embeds, and other links to renamed Storybook entries. Use labelled controls to reproduce previous views. Form Inputs has separate stories for each field family. The table includes IDs from 1.x and earlier 2.0 previews.
 
