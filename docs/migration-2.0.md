@@ -28,7 +28,7 @@ The Base stylesheet retains the scoped box sizing from Core's previous build. If
 
 ### Structure and skin partials
 
-Component stylesheets load `_<name>-structure.scss` and a `_<name>-skin.scss` slot. Keep loading their Sass entries as before. Import `src/layout/layout.scss` if your theme previously targeted Container's, Grid's, or Placeholder's old partials directly. Move layout and interaction rules into structure and project design into your skin package. Find the public hooks and their layers in each component's Styling API. [Splitting a component](styling.md#splitting-a-component)
+Component stylesheets load `_<name>-structure.scss` and a `_<name>-skin.scss` slot. Keep loading their Sass entries as before. Import `src/layout/layout.scss` if your theme previously targeted Container's, Grid's, or Placeholder's old partials directly. Move layout and interaction rules into structure and project design into [skin modules beside the slots](#move-skin-modules-beside-their-slots). Find the public hooks and their layers in each component's Styling API. [Splitting a component](styling.md#splitting-a-component)
 
 Logo's header and footer variants now honor `--logo-max-width` inherited from an ancestor. If you set it on a broad wrapper, check the Logo width in both variants and scope the value to the intended area.
 
@@ -130,7 +130,7 @@ The CLI records `system.skin` in `project.emulsify.json`. Use `emulsify skin lis
 
 Install with `--colorways cast-iron,sea-salt` to limit named colorways. Omitting the flag installs all four. Use `--skin none --colorways none` for structure alone on System colors. Manage named colorways with `emulsify colorway list`, `emulsify colorway add blue-plate`, and `emulsify colorway remove blue-plate`. [Set up the token build](../README.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build` after installation and each colorway change.
 
-Component designs live in skin packages under `src/skins`, and each component's `_<name>-skin.scss` is a slot that Emulsify Core 5.0 or later fills from the active skin. Move local design changes into the corresponding modules in your own skin, and make it extend Classic when you want to keep its other styles.
+Each component’s `_<name>-skin.scss` is a slot that Emulsify Core 5.0 or later fills from `skins/<skin>/` beside it. Keep skin metadata, shared Sass and token sources in `src/skins/<skin>/`. Move local design changes into the corresponding modules in your own skin, and make it extend Classic when you want to keep its other styles.
 
 For projects using the kit scripts without the CLI, the former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. In Storybook, pass `{ skins }` to `createStorybookTheming()` using the `virtual:emulsify-skins` export. [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-colorways-in-storybook)
 
@@ -199,6 +199,14 @@ Rebuild Drupal caches. Check a real page with aggregation off. Verify that the g
 Commit `emulsify.lock.json` alongside `project.emulsify.json`. The lock records the repository, checkout, installed selections and each file's owner and SHA-256 after the CLI rewrites component IDs. Keep the lock across `emulsify system detach`, then repeat the install with your chosen flags and checkout.
 
 A reinstall updates unchanged files, restores missing ones and reports edited files with the cached copies to compare. It keeps the last installed hash for edits. A pre-existing file without a lock entry is protected unless it matches the incoming file. Preview a component reinstall with `emulsify component install cta --force --dry-run`. Even with `--force`, the CLI keeps local edits. Use `--discard-changes` only when you intend to replace those files.
+
+### Move skin modules beside their slots
+
+For a step 97 or 97l install, keep `emulsify.lock.json` and [reinstall the same system](#reinstall-the-kit) with the updated CLI and Core. The CLI moves tracked modules for the selected skins to the installed components, layouts and Base. It updates unchanged modules and restores missing ones. It moves an edited module with its contents and last installed hash intact. Untracked files and edited modules without an incoming match stay in place. If the destination already exists, the CLI preserves both files. Compare them, resolve the collision and retry. Core rejects two modules for the same slot and skin.
+
+Review relative Sass loads in preserved edits. For example, Air’s Accordion moves from `src/skins/air/components/accordion/_accordion-skin.scss` to `src/components/accordion/skins/air/_accordion-skin.scss`. Change `@use '../../lib/glass';` to `@use '../../../../skins/air/lib/glass';` there. Its `@use '../../../../base' as *;` still works. Check the depth separately for each nested component.
+
+Project skins can keep modules in their packages. To move one using the [kit scripts](../README.md#start-with-structure-only), run `npm run skin:new -- studio-next --copy studio`. This creates a new skin with modules beside the installed slots and leaves Studio intact. Run `npm run skin:check`, select the copy with `npm run skin:use studio-next`, rebuild tokens and styles, and verify the result before retiring the original. The token build keeps an existing package’s `base/_tokens-skin.scss` in place. For new skins it writes `src/base/skins/<skin>/_tokens-skin.scss`. [Lookup and inheritance](styling.md#find-a-skin-module)
 
 ### Migrate color sources and skin settings
 
