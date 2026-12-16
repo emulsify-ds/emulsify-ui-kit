@@ -54,6 +54,8 @@ test('JavaScript package scans handle subpaths, built-ins, aliases and dynamic i
     export * from '@vendor/tool/runtime';
     const load = createLoader(import.meta.url);
     load('swiper/bundle');
+    import.meta.resolve('axe-core/axe.min.js');
+    require.resolve('other-package/config');
     import(variable);
     require('../../../node_modules/twig/twig.js');
   `,
@@ -72,6 +74,8 @@ test('JavaScript package scans handle subpaths, built-ins, aliases and dynamic i
       ['local', null],
       ['package', '@vendor/tool'],
       ['package', 'swiper'],
+      ['package', 'axe-core'],
+      ['package', 'other-package'],
       ['nonliteral', null],
       ['forbidden-path', null],
     ],

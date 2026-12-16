@@ -2,9 +2,9 @@
  * @file Verifies smooth activation, the visibility observer, and focus return.
  */
 
-import { jest } from '@jest/globals';
 import once from '../../../node_modules/@drupal/once/src/once.js';
 
+const { jest } = import.meta;
 const observations = [];
 let behavior;
 
