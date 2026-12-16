@@ -7,5 +7,6 @@ export const fullPageStories = [
   'examples-event-page--event-page',
   'examples-listing-page--listing-page',
   'examples-locations-page--locations-page',
+  'examples-news-post--news-post',
   'examples-search-results--search-results',
 ];

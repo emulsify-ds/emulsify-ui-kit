@@ -48311,6 +48311,3124 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Examples/News Post NewsPost 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="none"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <header
+          class="header js-header"
+          id="museum-header"
+        >
+          <a
+            class="cta cta--primary header__skip-link"
+            data-cta-variant="primary"
+            href="#main-content"
+          >
+            <span
+              class="cta__label"
+            >
+              Skip to main content
+            </span>
+          </a>
+          <div
+            class="header__bar js-header__bar"
+          >
+            <div
+              class="header__branding"
+            >
+              <a
+                class="cta cta--clean"
+                data-cta-variant="clean"
+                href="./iframe.html?viewMode=story&id=examples-locations-page--locations-page"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Earth From Orbit Museum
+                </span>
+              </a>
+            </div>
+            <div
+              class="header__navigation js-header__nav-home"
+            >
+              <div
+                class="js-header__menu"
+              >
+                <nav
+                  aria-label="Main navigation"
+                  class="base-menu js-main-nav js-menu main-nav"
+                  data-menu-collapse-on-overflow="true"
+                  id="museum-header-navigation"
+                >
+                  <button
+                    aria-controls="museum-header-navigation--panel"
+                    aria-expanded="true"
+                    class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+                    data-cta-close-on-escape="false"
+                    data-cta-collapse="hidden"
+                    data-cta-expanded="false"
+                    data-cta-variant="clean"
+                    data-menu-toggle="root"
+                    hidden=""
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="cta__icon icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+                      />
+                    </svg>
+                    <span
+                      class="cta__label"
+                    >
+                      Menu
+                    </span>
+                  </button>
+                  <div
+                    class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+                    id="museum-header-navigation--panel"
+                  >
+                     
+                    <ul
+                      class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                      role="list"
+                    >
+                      <li
+                        class="base-menu__item main-nav__item main-nav__item--level-0"
+                      >
+                        <div
+                          class="base-menu__item-label main-nav__item-label"
+                        >
+                          <a
+                            class="base-menu__link js-menu__link main-nav__link"
+                            href="./iframe.html?viewMode=story&id=examples-locations-page--locations-page"
+                          >
+                            Locations
+                          </a>
+                        </div>
+                      </li>
+                      <li
+                        class="base-menu__item main-nav__item main-nav__item--level-0"
+                      >
+                        <div
+                          class="base-menu__item-label main-nav__item-label"
+                        >
+                          <a
+                            class="base-menu__link js-menu__link main-nav__link"
+                            href="./iframe.html?viewMode=story&id=examples-listing-page--listing-page"
+                          >
+                            Museum events
+                          </a>
+                        </div>
+                      </li>
+                      <li
+                        class="base-menu__item main-nav__item main-nav__item--level-0"
+                      >
+                        <div
+                          class="base-menu__item-label main-nav__item-label"
+                        >
+                          <a
+                            class="base-menu__link js-menu__link main-nav__link"
+                            href="./iframe.html?viewMode=story&id=examples-event-page--event-page"
+                          >
+                            Featured workshop
+                          </a>
+                        </div>
+                      </li>
+                      <li
+                        class="base-menu__item main-nav__item main-nav__item--level-0"
+                      >
+                        <div
+                          class="base-menu__item-label main-nav__item-label"
+                        >
+                          <a
+                            class="base-menu__link js-menu__link main-nav__link"
+                            href="./iframe.html?viewMode=story&id=examples-documentation-page--documentation-page"
+                          >
+                            Archive guide
+                          </a>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </nav>
+              </div>
+            </div>
+            <div
+              class="header__drawer js-header__drawer js-offcanvas offcanvas"
+              hidden=""
+              inert=""
+            >
+              <button
+                aria-controls="museum-header-dialog"
+                aria-expanded="false"
+                aria-haspopup="dialog"
+                class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
+                data-cta-variant="primary"
+                hidden=""
+                type="button"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Menu
+                </span>
+              </button>
+              <dialog
+                aria-labelledby="museum-header-dialog-heading"
+                class="js-offcanvas__dialog offcanvas__dialog"
+                closedby="any"
+                data-offcanvas-type="modal"
+                id="museum-header-dialog"
+                open=""
+              >
+                <div
+                  class="offcanvas__header"
+                >
+                  <h2
+                    class="offcanvas__heading"
+                    id="museum-header-dialog-heading"
+                  >
+                    Menu
+                  </h2>
+                  <button
+                    class="cta cta--clean js-offcanvas__close offcanvas__close"
+                    data-cta-variant="clean"
+                    hidden=""
+                    type="button"
+                  >
+                    <span
+                      class="cta__label"
+                    >
+                      Close
+                    </span>
+                    <svg
+                      aria-hidden="true"
+                      class="cta__icon icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div
+                  class="offcanvas__content"
+                >
+                  <div
+                    class="js-header__nav-drawer"
+                  />
+                </div>
+              </dialog>
+            </div>
+          </div>
+        </header>
+        <main
+          id="main-content"
+          tabindex="-1"
+        >
+          <div
+            class="container js-container"
+            data-align-container-intro="left"
+            data-component-alignment="center"
+            data-component-layout="stacked"
+            data-component-spacing="two"
+            data-component-style="none"
+            data-component-width="content"
+          >
+            <div
+              class="container__inner"
+            >
+              <div
+                class="page-title"
+                data-media-alignment="right"
+                data-page-title-layout="inline"
+              >
+                <div
+                  class="page-title__body"
+                >
+                  <div
+                    class="page-title__copy"
+                  >
+                    <p
+                      class="page-title__overline"
+                    >
+                      <a
+                        class="cta cta--link"
+                        data-cta-variant="link"
+                        href="https://www.emulsify.info/blog"
+                      >
+                        <span
+                          class="cta__label"
+                        >
+                          Blog
+                        </span>
+                      </a>
+                    </p>
+                    <h1
+                      class="heading page-title__heading"
+                      data-heading-style="h1"
+                    >
+                      Bringing the New Emulsify Foundation to WordPress
+                    </h1>
+                    <div
+                      class="page-title__description"
+                    >
+                       
+                      <p>
+                        Callin Mullaney · 
+                        <time
+                          datetime="2026-10-13"
+                        >
+                          13 October 2026
+                        </time>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="container container--with-bg js-container"
+            data-align-container-intro="left"
+            data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="sea-salt light"
+            data-component-layout="stacked"
+            data-component-spacing="one"
+            data-component-style="none"
+            data-component-width="content"
+          >
+            <div
+              class="container__inner"
+            >
+              <div
+                class="media-box"
+                data-media-type="image"
+              >
+                <figure
+                  class="image__figure"
+                >
+                  <img
+                    alt="Green and purple aurora above the curved horizon and scattered city lights"
+                    class="image"
+                    fetchpriority="high"
+                    height="1067"
+                    loading="eager"
+                    sizes="(max-width: 72rem) 92vw, 72rem"
+                    src="assets/images/example/gallery/aurora.webp"
+                    srcset="assets/images/example/gallery/aurora-thumb.webp 600w, assets/images/example/gallery/aurora.webp 1600w"
+                    width="1600"
+                  />
+                  <figcaption
+                    class="image__caption"
+                  >
+                    <span
+                      class="image__caption-text"
+                    >
+                      An aurora seen from the International Space Station above Central Asia.
+                    </span>
+                    <span
+                      class="image__credit"
+                    >
+                      Earth Science and Remote Sensing Unit, NASA Johnson Space Center
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <div
+            class="container js-container"
+            data-align-container-intro="left"
+            data-component-alignment="center"
+            data-component-layout="stacked"
+            data-component-spacing="one"
+            data-component-style="none"
+            data-component-width="content"
+          >
+            <div
+              class="container__inner"
+            >
+              <div
+                class="grid"
+                data-grid-alignment="left"
+                data-grid-column-focus="2"
+                data-grid-columns="2"
+                data-grid-last-item-alignment="none"
+                data-grid-spacing="one"
+                data-grid-type="focus"
+              >
+                <div
+                  class="grid__inner"
+                >
+                  <div>
+                    <nav
+                      aria-labelledby="news-contents--heading"
+                      class="base-menu js-jump-menu js-menu jump-menu"
+                      data-jump-menu-base-class="jump-menu"
+                      data-jump-menu-layout="list"
+                      data-jump-menu-levels="h2"
+                      data-jump-menu-min-items="2"
+                      data-jump-menu-source="#news-article"
+                      data-jump-menu-targets="headings"
+                      id="news-contents"
+                    >
+                      <h2
+                        class="heading jump-menu__heading jump-menu__heading--h5"
+                        data-heading-style="h5"
+                        id="news-contents--heading"
+                      >
+                        On this page
+                      </h2>
+                      <ul
+                        class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
+                        role="list"
+                      >
+                        <li
+                          class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                        >
+                          <div
+                            class="base-menu__item-label jump-menu__item-label"
+                          >
+                            <a
+                              class="base-menu__link js-menu__link jump-menu__link"
+                              href="#why-a-rewrite"
+                            >
+                              Why a rewrite
+                            </a>
+                          </div>
+                        </li>
+                        <li
+                          class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                        >
+                          <div
+                            class="base-menu__item-label jump-menu__item-label"
+                          >
+                            <a
+                              class="base-menu__link js-menu__link jump-menu__link"
+                              href="#emulsify-core"
+                            >
+                              Emulsify Core, in WordPress, for the first time
+                            </a>
+                          </div>
+                        </li>
+                        <li
+                          class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                        >
+                          <div
+                            class="base-menu__item-label jump-menu__item-label"
+                          >
+                            <a
+                              class="base-menu__link js-menu__link jump-menu__link"
+                              href="#shared-component-library"
+                            >
+                              One component library for Drupal and WordPress
+                            </a>
+                          </div>
+                        </li>
+                        <li
+                          class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                        >
+                          <div
+                            class="base-menu__item-label jump-menu__item-label"
+                          >
+                            <a
+                              class="base-menu__link js-menu__link jump-menu__link"
+                              href="#parent-and-child"
+                            >
+                              A parent theme and a generated child theme
+                            </a>
+                          </div>
+                        </li>
+                        <li
+                          class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                        >
+                          <div
+                            class="base-menu__item-label jump-menu__item-label"
+                          >
+                            <a
+                              class="base-menu__link js-menu__link jump-menu__link"
+                              href="#timber"
+                            >
+                              Timber-first rendering
+                            </a>
+                          </div>
+                        </li>
+                        <li
+                          class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                        >
+                          <div
+                            class="base-menu__item-label jump-menu__item-label"
+                          >
+                            <a
+                              class="base-menu__link js-menu__link jump-menu__link"
+                              href="#components"
+                            >
+                              Building components
+                            </a>
+                          </div>
+                        </li>
+                        <li
+                          class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                        >
+                          <div
+                            class="base-menu__item-label jump-menu__item-label"
+                          >
+                            <a
+                              class="base-menu__link js-menu__link jump-menu__link"
+                              href="#integrations"
+                            >
+                              WordPress-native integrations
+                            </a>
+                          </div>
+                        </li>
+                        <li
+                          class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                        >
+                          <div
+                            class="base-menu__item-label jump-menu__item-label"
+                          >
+                            <a
+                              class="base-menu__link js-menu__link jump-menu__link"
+                              href="#getting-started"
+                            >
+                              Getting started
+                            </a>
+                          </div>
+                        </li>
+                        <li
+                          class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                        >
+                          <div
+                            class="base-menu__item-label jump-menu__item-label"
+                          >
+                            <a
+                              class="base-menu__link js-menu__link jump-menu__link"
+                              href="#upgrading"
+                            >
+                              Upgrading from 1.x
+                            </a>
+                          </div>
+                        </li>
+                        <li
+                          class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                        >
+                          <div
+                            class="base-menu__item-label jump-menu__item-label"
+                          >
+                            <a
+                              class="base-menu__link js-menu__link jump-menu__link"
+                              href="#get-involved"
+                            >
+                              What's next, and how to get involved
+                            </a>
+                          </div>
+                        </li>
+                      </ul>
+                    </nav>
+                  </div>
+                  <article
+                    id="news-article"
+                  >
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="none-top"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                          <p>
+                            In 
+                            <a
+                              href="https://www.emulsify.info/blog/a-new-foundation-for-emulsify"
+                            >
+                              A New Foundation for Emulsify
+                            </a>
+                            , we introduced 
+                            <a
+                              href="https://www.npmjs.com/package/@emulsify/core"
+                            >
+                              Emulsify Core 4.x
+                            </a>
+                            , or 
+                            <strong>
+                              EC4.x
+                            </strong>
+                             for short, as a shared frontend foundation for the project. Then, in 
+                            <a
+                              href="https://www.emulsify.info/blog/bringing-the-new-emulsify-foundation-to-drupal"
+                            >
+                              Bringing the New Emulsify Foundation to Drupal
+                            </a>
+                            , we put it to work in Drupal with Emulsify (base theme) 7.x and Emulsify Tools 2.x. Now it is WordPress's turn.
+                          </p>
+                          <p>
+                            Emulsify WordPress 2.0 is not an upgrade. It is a complete rewrite and the first version of Emulsify WordPress to run on Emulsify Core. 
+                            <strong>
+                              WordPress teams now get the same component workflow, Storybook, and Vite build as Drupal teams, in a theme built for WordPress.
+                            </strong>
+                             For agencies that support both platforms, that opens the door to one component library for Drupal and WordPress projects.
+                          </p>
+                          <p>
+                            Sharing one foundation drove the biggest decision behind this release: rebuilding instead of updating.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <h2
+                            id="why-a-rewrite"
+                            tabindex="-1"
+                          >
+                            Why a rewrite
+                          </h2>
+                          <p>
+                            Emulsify WordPress 1.x was a starter theme. You installed it, made it your own, and maintained it from there. That model got projects started quickly, but each one began drifting from upstream on day one, and improvements to the shared theme code had no clear path into existing sites.
+                          </p>
+                          <p>
+                            The 1.x line was built on Webpack 4 and Storybook 6, and it never reached a stable release. Its latest tag, 
+                            <code>
+                              1.0.0-alpha.5
+                            </code>
+                            , dates to December 2020. Meanwhile, Emulsify Drupal moved to a parent theme model built on EC4.x and Vite. The two sister projects had diverged.
+                          </p>
+                          <p>
+                            Rather than patch 1.x, we rebuilt Emulsify WordPress on the new foundation. The rewrite brings the two sister projects back together, with WordPress and Drupal now sharing one project model.
+                          </p>
+                          <p>
+                            Here is how the two versions compare:
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="js-table__scroll table__scroll"
+                      data-table-scroll-label="Emulsify WordPress 1.x and 2.0"
+                    >
+                      <table
+                        class="js-table__table table"
+                      >
+                        <caption>
+                          Emulsify WordPress 1.x and 2.0
+                        </caption>
+                        <thead>
+                          <tr>
+                            <th
+                              class="table__cell"
+                              scope="col"
+                            >
+                              Area
+                            </th>
+                            <th
+                              class="table__cell"
+                              scope="col"
+                            >
+                              1.x
+                            </th>
+                            <th
+                              class="table__cell"
+                              scope="col"
+                            >
+                              2.0
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th
+                              class="table__cell"
+                              scope="row"
+                            >
+                              Project model
+                            </th>
+                            <td
+                              class="table__cell"
+                            >
+                              Starter theme you copy and own
+                            </td>
+                            <td
+                              class="table__cell"
+                            >
+                              Parent theme plus a generated child theme
+                            </td>
+                          </tr>
+                          <tr>
+                            <th
+                              class="table__cell"
+                              scope="row"
+                            >
+                              Build
+                            </th>
+                            <td
+                              class="table__cell"
+                            >
+                              Webpack 4
+                            </td>
+                            <td
+                              class="table__cell"
+                            >
+                              Vite, through Emulsify Core 4
+                            </td>
+                          </tr>
+                          <tr>
+                            <th
+                              class="table__cell"
+                              scope="row"
+                            >
+                              Storybook
+                            </th>
+                            <td
+                              class="table__cell"
+                            >
+                              Storybook 6
+                            </td>
+                            <td
+                              class="table__cell"
+                            >
+                              Storybook 10, through Emulsify Core 4
+                            </td>
+                          </tr>
+                          <tr>
+                            <th
+                              class="table__cell"
+                              scope="row"
+                            >
+                              Rendering
+                            </th>
+                            <td
+                              class="table__cell"
+                            >
+                              Timber 1 and Twig
+                            </td>
+                            <td
+                              class="table__cell"
+                            >
+                              Timber 2 and Twig, Timber-first
+                            </td>
+                          </tr>
+                          <tr>
+                            <th
+                              class="table__cell"
+                              scope="row"
+                            >
+                              WordPress and PHP baseline
+                            </th>
+                            <td
+                              class="table__cell"
+                            >
+                              None declared
+                            </td>
+                            <td
+                              class="table__cell"
+                            >
+                              WordPress 6.7+ and PHP 8.3+
+                            </td>
+                          </tr>
+                          <tr>
+                            <th
+                              class="table__cell"
+                              scope="row"
+                            >
+                              Node.js
+                            </th>
+                            <td
+                              class="table__cell"
+                            >
+                              14
+                            </td>
+                            <td
+                              class="table__cell"
+                            >
+                              24
+                            </td>
+                          </tr>
+                          <tr>
+                            <th
+                              class="table__cell"
+                              scope="row"
+                            >
+                              Release state
+                            </th>
+                            <td
+                              class="table__cell"
+                            >
+                              Alpha (
+                              <code>
+                                1.0.0-alpha.5
+                              </code>
+                              )
+                            </td>
+                            <td
+                              class="table__cell"
+                            >
+                              Stable (
+                              <code>
+                                2.0.0
+                              </code>
+                              )
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <p>
+                            <strong>
+                              Emulsify Core 4 is what made a shared model possible.
+                            </strong>
+                             With the build, Storybook, and authoring workflow living in one package, WordPress can stand on the same foundation as Drupal instead of maintaining its own.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <h2
+                            id="emulsify-core"
+                            tabindex="-1"
+                          >
+                            Emulsify Core, in WordPress, for the first time
+                          </h2>
+                          <p>
+                            A frontend developer who moves between an Emulsify Drupal project and an Emulsify WordPress project should not have to relearn the workflow. Until now, they did. 
+                            <strong>
+                              With 2.0, one Emulsify workflow covers both CMSes.
+                            </strong>
+                          </p>
+                          <p>
+                            EC4.x owns the component workflow: the Vite build, Storybook, Twig stories, linting, accessibility checks, and the migration audit. Emulsify WordPress no longer maintains a build pipeline of its own. It runs on the same Core-provided Vite and Storybook configuration as Emulsify Drupal, with the same 
+                            <code>
+                              config/emulsify-core
+                            </code>
+                             extension points, so everyday commands like 
+                            <code>
+                              npm run develop
+                            </code>
+                             and 
+                            <code>
+                              npm run audit
+                            </code>
+                             work the same way on both platforms.
+                          </p>
+                          <p>
+                            Once a component system is installed, run these commands from the generated child theme, never from the parent:
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="code js-code"
+                      id="code-emulsify-core-2"
+                    >
+                       
+                      <div
+                        class="code__toolbar js-code__toolbar"
+                        hidden=""
+                      >
+                        <button
+                          class="code__button code__button--copy js-code__copy"
+                          command="--copy"
+                          commandfor="code-emulsify-core-2--source"
+                          data-code-copied-label="Copied"
+                          data-code-copy-failed-label="Copy failed"
+                          type="button"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="code__copy-icon copy-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+                            />
+                          </svg>
+                          <svg
+                            aria-hidden="true"
+                            class="code__copied-icon copied-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+                            />
+                          </svg>
+                           Copy 
+                          <span
+                            class="code__copy-context visually-hidden"
+                          >
+                             Terminal — build commands
+                          </span>
+                        </button>
+                        <span
+                          class="code__status js-code__status"
+                          role="status"
+                        />
+                      </div>
+                      <pre
+                        aria-label="Terminal — build commands"
+                        class="code__pre js-code__pre"
+                        id="code-emulsify-core-2--pre"
+                        role="region"
+                        tabindex="0"
+                      >
+                        <code
+                          class="code__source js-code__source"
+                          id="code-emulsify-core-2--source"
+                        >
+                          cd wp-content/themes/acme-site
+npm install
+npm run develop   # Run the Vite watcher and Storybook together
+npm run build     # Build Core 4 assets with Vite
+npm run a11y      # Build Storybook and run the Core accessibility check
+                        </code>
+                      </pre>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <p>
+                            Each generated child theme also includes a 
+                            <code>
+                              project.emulsify.json
+                            </code>
+                             file that tells Emulsify tooling what kind of project it is. Trimmed to the fields that matter here, it looks like this:
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="code js-code"
+                      id="code-emulsify-core-4"
+                    >
+                       
+                      <div
+                        class="code__toolbar js-code__toolbar"
+                        hidden=""
+                      >
+                        <button
+                          aria-controls="code-emulsify-core-4--pre"
+                          aria-expanded="false"
+                          class="code__button code__button--toggle js-code__toggle"
+                          data-code-collapse-label="Show fewer lines"
+                          data-code-expand-label="Show all lines"
+                          hidden=""
+                          type="button"
+                        >
+                          Show all lines
+                        </button>
+                        <button
+                          class="code__button code__button--copy js-code__copy"
+                          command="--copy"
+                          commandfor="code-emulsify-core-4--source"
+                          data-code-copied-label="Copied"
+                          data-code-copy-failed-label="Copy failed"
+                          type="button"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="code__copy-icon copy-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+                            />
+                          </svg>
+                          <svg
+                            aria-hidden="true"
+                            class="code__copied-icon copied-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+                            />
+                          </svg>
+                           Copy 
+                          <span
+                            class="code__copy-context visually-hidden"
+                          >
+                             project.emulsify.json
+                          </span>
+                        </button>
+                        <span
+                          class="code__status js-code__status"
+                          role="status"
+                        />
+                      </div>
+                      <pre
+                        aria-label="project.emulsify.json"
+                        class="code__pre js-code__pre"
+                        id="code-emulsify-core-4--pre"
+                        role="region"
+                        style="--code-max-lines: 8"
+                        tabindex="0"
+                      >
+                        <code
+                          class="code__source js-code__source"
+                          id="code-emulsify-core-4--source"
+                        >
+                          {
+  "project": {
+    "platform": "wordpress",
+    "name": "Acme Site",
+    "machineName": "acme-site",
+    "generatedFrom": "emulsify-wordpress",
+    "generatedFromVersion": "2.0.0"
+  }
+}
+                        </code>
+                      </pre>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <p>
+                            The 
+                            <code>
+                              platform
+                            </code>
+                             value is how Emulsify Core and Emulsify CLI know to load the WordPress adapter. The 
+                            <code>
+                              generatedFrom
+                            </code>
+                             and 
+                            <code>
+                              generatedFromVersion
+                            </code>
+                             fields record which starter release created the theme, which helps with future upgrades and support.
+                          </p>
+                          <p>
+                            One detail tends to surprise people, so it is worth saying plainly: Whisk ships no component library. Its 
+                            <code>
+                              src/components
+                            </code>
+                             directory is an empty placeholder, and each project picks its own component system. 
+                            <a
+                              href="https://www.emulsify.info/docs/supporting-projects/emulsify-cli/emulsify-cli-usage"
+                            >
+                              Emulsify CLI
+                            </a>
+                             can install the system you choose.
+                          </p>
+                          <p>
+                            For more on what Vite and Storybook bring to the workflow, see 
+                            <a
+                              href="https://www.emulsify.info/blog/a-new-foundation-for-emulsify"
+                            >
+                              A New Foundation for Emulsify
+                            </a>
+                            .
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <figure
+                      class="image__figure"
+                    >
+                      <div
+                        class="image__media"
+                      >
+                        <div
+                          aria-hidden="true"
+                          class="placeholder"
+                        >
+                          <span
+                            class="placeholder__content"
+                          >
+                             Emulsify + Storybook 
+                          </span>
+                        </div>
+                      </div>
+                      <figcaption
+                        class="image__caption"
+                      >
+                        <span
+                          class="image__caption-text"
+                        >
+                          Emulsify + Storybook
+                        </span>
+                      </figcaption>
+                    </figure>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <h2
+                            id="shared-component-library"
+                            tabindex="-1"
+                          >
+                            One component library for Drupal and WordPress
+                          </h2>
+                          <p>
+                            An agency that supports both Drupal and WordPress sites has typically maintained a separate set of components for each CMS, even when the design system behind them is the same. 
+                            <strong>
+                              With both platforms on EC4.x, one component library can now serve Drupal and WordPress projects alike.
+                            </strong>
+                          </p>
+                          <p>
+                            The authoring layer is shared. Components use the same Twig syntax, the same 
+                            <code>
+                              bem()
+                            </code>
+                             and 
+                            <code>
+                              add_attributes()
+                            </code>
+                             helpers, and the same 
+                            <code>
+                              switch
+                            </code>
+                             tags in Drupal, where Emulsify Tools 2.x provides them, and in WordPress, where the parent theme does. Both platforms also share EC4.x's Vite build, Storybook, and Sass conventions, and packaging the library as an 
+                            <a
+                              href="https://www.emulsify.info/docs/supporting-projects/emulsify-cli/defining-a-custom-system"
+                            >
+                              Emulsify system
+                            </a>
+                             with a Drupal variant and a WordPress variant lets Emulsify CLI install it into each project.
+                          </p>
+                          <p>
+                            What stays platform-specific is the data. Each CMS maps its own content into a component's variables: Drupal fields on one side, and Timber posts, ACF fields, or block attributes on the other. Namespaces are configured per platform as well, in the theme's 
+                            <code>
+                              .info.yml
+                            </code>
+                             with Emulsify Tools 2.x and in 
+                            <code>
+                              project.emulsify.json
+                            </code>
+                             on WordPress, so the same 
+                            <code>
+                              @molecules/card/card.twig
+                            </code>
+                             include resolves in both.
+                          </p>
+                          <p>
+                            Portability takes some discipline. Keep Drupal-only Twig filters and 
+                            <code>
+                              Drupal.behaviors
+                            </code>
+                             out of shared components, and pass them plain values rather than CMS objects.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <figure
+                      class="image__figure"
+                    >
+                      <div
+                        class="image__media"
+                      >
+                        <div
+                          aria-hidden="true"
+                          class="placeholder"
+                        >
+                          <span
+                            class="placeholder__content"
+                          >
+                             Shared Component Library Diagram 
+                          </span>
+                        </div>
+                      </div>
+                      <figcaption
+                        class="image__caption"
+                      >
+                        <span
+                          class="image__caption-text"
+                        >
+                          Shared Component Library Diagram
+                        </span>
+                      </figcaption>
+                    </figure>
+                    <section
+                      class="container container--pull-quote container--with-bg js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-bg="true"
+                      data-component-colorway="blue-plate light"
+                      data-component-layout="stacked"
+                      data-component-spacing="one"
+                      data-component-style="none"
+                      data-component-width="content"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <figure
+                          class="pull-quote"
+                          data-pull-quote-style="quote-mark"
+                        >
+                          <blockquote
+                            cite="https://www.emulsify.info/blog/bringing-the-new-emulsify-foundation-to-wordpress"
+                            class="pull-quote__quote"
+                          >
+                            With both platforms on EC4.x, one component library can now serve Drupal and WordPress projects alike.
+                          </blockquote>
+                          <figcaption
+                            class="pull-quote__caption"
+                          >
+                            <span
+                              class="pull-quote__name"
+                            >
+                              Callin Mullaney
+                            </span>
+                          </figcaption>
+                        </figure>
+                      </div>
+                    </section>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <h2
+                            id="parent-and-child"
+                            tabindex="-1"
+                          >
+                            A parent theme and a generated child theme
+                          </h2>
+                          <p>
+                            A theme that holds both reusable runtime code and project code is hard to update without breaking something. Emulsify WordPress 2.0 separates the two. 
+                            <strong>
+                              The parent theme stays reusable and upgradable because your project code never goes into it.
+                            </strong>
+                          </p>
+                          <p>
+                            The 
+                            <code>
+                              emulsify
+                            </code>
+                             parent theme is the WordPress runtime. It handles theme setup, bootstraps Timber, registers Twig namespaces and helpers, loads built assets, offers optional block registration, and provides minimal template fallbacks for normal WordPress routes. You install it once and update it like any other dependency.
+                          </p>
+                          <p>
+                            The generated child theme is your project. It holds your components, intentional template overrides, Sass and JavaScript, built 
+                            <code>
+                              dist/
+                            </code>
+                             output, and project-specific hooks. Whisk, the starter bundled inside the parent, is generation-only: you generate a child theme from it, but you never activate Whisk itself.
+                          </p>
+                          <p>
+                            One line in the child theme's 
+                            <code>
+                              style.css
+                            </code>
+                             header connects the two. Trimmed to the essentials, the header looks like this:
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="code js-code"
+                      id="code-parent-and-child-2"
+                    >
+                       
+                      <div
+                        class="code__toolbar js-code__toolbar"
+                        hidden=""
+                      >
+                        <button
+                          class="code__button code__button--copy js-code__copy"
+                          command="--copy"
+                          commandfor="code-parent-and-child-2--source"
+                          data-code-copied-label="Copied"
+                          data-code-copy-failed-label="Copy failed"
+                          type="button"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="code__copy-icon copy-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+                            />
+                          </svg>
+                          <svg
+                            aria-hidden="true"
+                            class="code__copied-icon copied-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+                            />
+                          </svg>
+                           Copy 
+                          <span
+                            class="code__copy-context visually-hidden"
+                          >
+                             style.css
+                          </span>
+                        </button>
+                        <span
+                          class="code__status js-code__status"
+                          role="status"
+                        />
+                      </div>
+                      <pre
+                        aria-label="style.css"
+                        class="code__pre js-code__pre"
+                        id="code-parent-and-child-2--pre"
+                        role="region"
+                        tabindex="0"
+                      >
+                        <code
+                          class="code__source js-code__source"
+                          id="code-parent-and-child-2--source"
+                        >
+                          /*
+ * Theme Name: Acme Site
+ * Template: emulsify
+ * Text Domain: acme-site
+ * Version: 2.0.0
+*/
+                        </code>
+                      </pre>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <p>
+                            <code>
+                              Template: emulsify
+                            </code>
+                             tells WordPress to load Emulsify as the parent runtime. Your site should run on the generated child theme. The parent only needs to be active long enough to run the generator the first time.
+                          </p>
+                          <p>
+                            Resolution is child-first for templates, components, and built assets. Each one checks the child theme before the parent, so you can override a parent template or component by adding the matching file to your child theme. Runtime behavior is adjustable through WordPress filters the parent provides, which keeps project changes out of parent code.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <figure
+                      class="image__figure"
+                    >
+                      <div
+                        class="image__media"
+                      >
+                        <div
+                          aria-hidden="true"
+                          class="placeholder"
+                        >
+                          <span
+                            class="placeholder__content"
+                          >
+                             emulsify parent theme architecture 
+                          </span>
+                        </div>
+                      </div>
+                      <figcaption
+                        class="image__caption"
+                      >
+                        <span
+                          class="image__caption-text"
+                        >
+                          emulsify parent theme architecture
+                        </span>
+                      </figcaption>
+                    </figure>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <p>
+                            This is the same split Emulsify Drupal uses in 7.x, and that is deliberate: generate from Whisk, run on Emulsify, and build with EC4.x.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <h2
+                            id="timber"
+                            tabindex="-1"
+                          >
+                            Timber-first rendering
+                          </h2>
+                          <p>
+                            Twig habits should carry over from one Emulsify project to the next, whatever the CMS. In 2.0, they do. Timber 2 bridges WordPress data to Twig, and the parent theme owns the setup: Timber bootstrapping, the global context, Twig namespaces, and helpers.
+                          </p>
+                          <p>
+                            The parent registers Core-style versions of 
+                            <code>
+                              bem()
+                            </code>
+                             and 
+                            <code>
+                              add_attributes()
+                            </code>
+                            , so the helpers you already use in Storybook and in Drupal work the same way in WordPress:
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="code js-code"
+                      id="code-timber-2"
+                    >
+                       
+                      <div
+                        class="code__toolbar js-code__toolbar"
+                        hidden=""
+                      >
+                        <button
+                          class="code__button code__button--copy js-code__copy"
+                          command="--copy"
+                          commandfor="code-timber-2--source"
+                          data-code-copied-label="Copied"
+                          data-code-copy-failed-label="Copy failed"
+                          type="button"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="code__copy-icon copy-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+                            />
+                          </svg>
+                          <svg
+                            aria-hidden="true"
+                            class="code__copied-icon copied-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+                            />
+                          </svg>
+                           Copy 
+                          <span
+                            class="code__copy-context visually-hidden"
+                          >
+                             Twig — component markup
+                          </span>
+                        </button>
+                        <span
+                          class="code__status js-code__status"
+                          role="status"
+                        />
+                      </div>
+                      <pre
+                        aria-label="Twig — component markup"
+                        class="code__pre js-code__pre"
+                        id="code-timber-2--pre"
+                        role="region"
+                        tabindex="0"
+                      >
+                        <code
+                          class="code__source js-code__source"
+                          id="code-timber-2--source"
+                        >
+                          &lt;div {{ bem('card', ['featured']) }}&gt;
+  &lt;h2 class="card__title"&gt;{{ title }}&lt;/h2&gt;
+&lt;/div&gt;
+                        </code>
+                      </pre>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <p>
+                            That first line renders 
+                            <code>
+                              &lt;div class="card card--featured"&gt;
+                            </code>
+                            . Both helpers escape their own values, so you print them without 
+                            <code>
+                              |raw
+                            </code>
+                            .
+                          </p>
+                          <p>
+                            The 
+                            <code>
+                              switch
+                            </code>
+                            , 
+                            <code>
+                              case
+                            </code>
+                            , 
+                            <code>
+                              default
+                            </code>
+                            , and 
+                            <code>
+                              endswitch
+                            </code>
+                             tags work the same way they do in EC4.x's Storybook and in Emulsify Drupal, including 
+                            <code>
+                              or
+                            </code>
+                             to match more than one value:
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="code js-code"
+                      id="code-timber-4"
+                    >
+                       
+                      <div
+                        class="code__toolbar js-code__toolbar"
+                        hidden=""
+                      >
+                        <button
+                          class="code__button code__button--copy js-code__copy"
+                          command="--copy"
+                          commandfor="code-timber-4--source"
+                          data-code-copied-label="Copied"
+                          data-code-copy-failed-label="Copy failed"
+                          type="button"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="code__copy-icon copy-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+                            />
+                          </svg>
+                          <svg
+                            aria-hidden="true"
+                            class="code__copied-icon copied-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+                            />
+                          </svg>
+                           Copy 
+                          <span
+                            class="code__copy-context visually-hidden"
+                          >
+                             Twig — switch
+                          </span>
+                        </button>
+                        <span
+                          class="code__status js-code__status"
+                          role="status"
+                        />
+                      </div>
+                      <pre
+                        aria-label="Twig — switch"
+                        class="code__pre js-code__pre"
+                        id="code-timber-4--pre"
+                        role="region"
+                        tabindex="0"
+                      >
+                        <code
+                          class="code__source js-code__source"
+                          id="code-timber-4--source"
+                        >
+                          {% switch variant %}
+  {% case 'primary' or 'secondary' %}
+    &lt;span class="badge badge--strong"&gt;{{ label }}&lt;/span&gt;
+  {% default %}
+    &lt;span class="badge"&gt;{{ label }}&lt;/span&gt;
+{% endswitch %}
+                        </code>
+                      </pre>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <p>
+                            HTML autoescaping is on for every Timber render path, so reserve 
+                            <code>
+                              |raw
+                            </code>
+                             for trusted WordPress HTML that is already rendered, such as 
+                            <code>
+                              post.content
+                            </code>
+                            .
+                          </p>
+                          <p>
+                            Two namespaces cover most template work. 
+                            <code>
+                              @templates
+                            </code>
+                             checks child templates first, then parent fallbacks. 
+                            <code>
+                              @emulsify-tpl
+                            </code>
+                             points only at the parent, for a child override that extends the template it replaces. The 
+                            <a
+                              href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/timber-and-twig-authoring.md"
+                            >
+                              Timber and Twig authoring guide
+                            </a>
+                             covers the rest.
+                          </p>
+                          <p>
+                            The parent theme renders WordPress routes through Timber, so Timber 2 must load before the theme renders, even if your own blocks never use Twig. In Bedrock and other Composer-based projects, you can require 
+                            <code>
+                              timber/timber
+                            </code>
+                             from the application-level Composer project or run 
+                            <code>
+                              composer install
+                            </code>
+                             inside the parent theme. If Timber is missing, the theme shows an admin notice and stops frontend rendering with a clear error instead of failing silently.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <h2
+                            id="components"
+                            tabindex="-1"
+                          >
+                            Building components
+                          </h2>
+                          <p>
+                            Include paths that spell out a full directory structure break when that structure changes. Emulsify WordPress 2.0 adds a shorter form for new project components: the child theme's machine name plus the component name, as in 
+                            <code>
+                              project_machine_name:component_name
+                            </code>
+                            .
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="code js-code"
+                      id="code-components-2"
+                    >
+                       
+                      <div
+                        class="code__toolbar js-code__toolbar"
+                        hidden=""
+                      >
+                        <button
+                          class="code__button code__button--copy js-code__copy"
+                          command="--copy"
+                          commandfor="code-components-2--source"
+                          data-code-copied-label="Copied"
+                          data-code-copy-failed-label="Copy failed"
+                          type="button"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="code__copy-icon copy-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+                            />
+                          </svg>
+                          <svg
+                            aria-hidden="true"
+                            class="code__copied-icon copied-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+                            />
+                          </svg>
+                           Copy 
+                          <span
+                            class="code__copy-context visually-hidden"
+                          >
+                             Twig — component includes
+                          </span>
+                        </button>
+                        <span
+                          class="code__status js-code__status"
+                          role="status"
+                        />
+                      </div>
+                      <pre
+                        aria-label="Twig — component includes"
+                        class="code__pre js-code__pre"
+                        id="code-components-2--pre"
+                        role="region"
+                        tabindex="0"
+                      >
+                        <code
+                          class="code__source js-code__source"
+                          id="code-components-2--source"
+                        >
+                          {# Preferred for new project components #}
+{% include "acme-site:card" with {
+  title: post.title,
+  url: post.link
+} only %}
+
+{# Still supported #}
+{% include "@components/card/card.twig" with { title: post.title } only %}
+                        </code>
+                      </pre>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <p>
+                            Legacy 
+                            <code>
+                              @components/...
+                            </code>
+                             includes still resolve, so existing projects and shared libraries keep working, and migrating does not require rewriting them. The machine name comes from 
+                            <code>
+                              project.emulsify.json
+                            </code>
+                            , and the reference resolves child-first. The 
+                            <a
+                              href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/timber-and-twig-authoring.md#component-includes"
+                            >
+                              authoring guide
+                            </a>
+                             lists every path it checks.
+                          </p>
+                          <p>
+                            A component is a Twig file plus whatever your component system adds:
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="code js-code"
+                      id="code-components-4"
+                    >
+                       
+                      <div
+                        class="code__toolbar js-code__toolbar"
+                        hidden=""
+                      >
+                        <button
+                          class="code__button code__button--copy js-code__copy"
+                          command="--copy"
+                          commandfor="code-components-4--source"
+                          data-code-copied-label="Copied"
+                          data-code-copy-failed-label="Copy failed"
+                          type="button"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="code__copy-icon copy-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+                            />
+                          </svg>
+                          <svg
+                            aria-hidden="true"
+                            class="code__copied-icon copied-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+                            />
+                          </svg>
+                           Copy 
+                          <span
+                            class="code__copy-context visually-hidden"
+                          >
+                             Component tree
+                          </span>
+                        </button>
+                        <span
+                          class="code__status js-code__status"
+                          role="status"
+                        />
+                      </div>
+                      <pre
+                        aria-label="Component tree"
+                        class="code__pre js-code__pre"
+                        id="code-components-4--pre"
+                        role="region"
+                        tabindex="0"
+                      >
+                        <code
+                          class="code__source js-code__source"
+                          id="code-components-4--source"
+                        >
+                          src/components/card/
+  card.twig             # Template rendered by Timber
+  card.scss             # Optional
+  card.stories.js       # Optional
+  card.data.json        # Optional
+  card.component.json   # Optional: registers an ACF/Twig block
+                        </code>
+                      </pre>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <p>
+                            Whisk ships none of these files. For a component rendered through Timber, the Twig template is the one essential file, and your component system decides the rest.
+                          </p>
+                          <p>
+                            Twig is the default authoring path, not the only one. A generated child theme can also hold native Gutenberg blocks and React components, or mix all three.
+                          </p>
+                          <p>
+                            If your component system relies on custom legacy namespaces such as 
+                            <code>
+                              @atoms
+                            </code>
+                            , define them once in 
+                            <code>
+                              project.emulsify.json
+                            </code>
+                             with Core's existing 
+                            <code>
+                              variant.structureImplementations
+                            </code>
+                             array. The WordPress runtime reads the same configuration, so Storybook and PHP-rendered templates stay aligned. 
+                            <strong>
+                              <code>
+                                theme.json
+                              </code>
+                               is WordPress editor configuration, not a Twig loader config,
+                            </strong>
+                             so namespaces never go there.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <h2
+                            id="integrations"
+                            tabindex="-1"
+                          >
+                            WordPress-native integrations
+                          </h2>
+                          <p>
+                            A design system workflow only works in WordPress if it respects how WordPress works. The parent theme offers a set of WordPress-native integrations, and each one is optional by default. A generated child theme opts into the ones it needs, and Whisk registers nothing on its own.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <ul
+                      class="list"
+                      data-list-style="default"
+                    >
+                      <li
+                        class="list__item"
+                      >
+                        <strong>
+                          <a
+                            href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/acf-twig-blocks.md"
+                          >
+                            ACF/Twig blocks
+                          </a>
+                          :
+                        </strong>
+                         When ACF is active, a built component with a 
+                        <code>
+                          *.component.json
+                        </code>
+                         file registers through 
+                        <code>
+                          acf_register_block_type()
+                        </code>
+                         and renders through Timber. Choose these when editors need a custom block backed by ACF fields. 
+                      </li>
+                      <li
+                        class="list__item"
+                      >
+                        <strong>
+                          <a
+                            href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/native-gutenberg-blocks.md"
+                          >
+                            Native Gutenberg blocks
+                          </a>
+                          :
+                        </strong>
+                         A built 
+                        <code>
+                          block.json
+                        </code>
+                         registers with 
+                        <code>
+                          register_block_type()
+                        </code>
+                        , and these blocks do not depend on Twig or Timber. Choose them when the project needs Block API features such as attributes, supports, transforms, or view scripts, or when your team would rather build blocks without Twig. 
+                      </li>
+                      <li
+                        class="list__item"
+                      >
+                        <strong>
+                          <a
+                            href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/block-patterns.md"
+                          >
+                            Block patterns
+                          </a>
+                          :
+                        </strong>
+                         JSON files in the child theme's 
+                        <code>
+                          patterns
+                        </code>
+                         directory register as block patterns, for reusable editor layouts built from existing blocks. 
+                      </li>
+                      <li
+                        class="list__item"
+                      >
+                        <strong>
+                          <a
+                            href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/editor-policy.md"
+                          >
+                            Editor policy
+                          </a>
+                           and 
+                          <a
+                            href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/editor-enhancements.md"
+                          >
+                            editor enhancements
+                          </a>
+                          :
+                        </strong>
+                         Child themes can govern allowed blocks, visible patterns, and block supports, and pass configuration to project-owned editor scripts. Both do nothing until a project configures them. 
+                      </li>
+                      <li
+                        class="list__item"
+                      >
+                        <strong>
+                          <a
+                            href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/core-block-twig-rendering.md"
+                          >
+                            Core block Twig rendering
+                          </a>
+                          :
+                        </strong>
+                         An experimental opt-in for intentionally replacing a core block's frontend output with a Twig template. 
+                      </li>
+                    </ul>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <p>
+                            For reusable markup that templates, blocks, and patterns share, a plain Twig component is still the right starting point.
+                          </p>
+                          <p>
+                            An ACF/Twig block needs only a small metadata file beside its component:
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="code js-code"
+                      id="code-integrations-4"
+                    >
+                       
+                      <div
+                        class="code__toolbar js-code__toolbar"
+                        hidden=""
+                      >
+                        <button
+                          class="code__button code__button--copy js-code__copy"
+                          command="--copy"
+                          commandfor="code-integrations-4--source"
+                          data-code-copied-label="Copied"
+                          data-code-copy-failed-label="Copy failed"
+                          type="button"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="code__copy-icon copy-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+                            />
+                          </svg>
+                          <svg
+                            aria-hidden="true"
+                            class="code__copied-icon copied-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+                            />
+                          </svg>
+                           Copy 
+                          <span
+                            class="code__copy-context visually-hidden"
+                          >
+                             Block JSON
+                          </span>
+                        </button>
+                        <span
+                          class="code__status js-code__status"
+                          role="status"
+                        />
+                      </div>
+                      <pre
+                        aria-label="Block JSON"
+                        class="code__pre js-code__pre"
+                        id="code-integrations-4--pre"
+                        role="region"
+                        tabindex="0"
+                      >
+                        <code
+                          class="code__source js-code__source"
+                          id="code-integrations-4--source"
+                        >
+                          {
+  "name": "emulsify-card",
+  "title": "Card",
+  "description": "A short card block rendered with Twig."
+}
+                        </code>
+                      </pre>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <p>
+                            <strong>
+                              Block metadata is discovered from built 
+                              <code>
+                                dist/components
+                              </code>
+                               output, so build the child theme before you expect blocks to appear in the editor.
+                            </strong>
+                          </p>
+                          <p>
+                            The parent also supports ACF Local JSON. Generated child themes include a 
+                            <code>
+                              config/acf-json
+                            </code>
+                             directory, and when ACF is active, field group changes save there so they can be reviewed in Git with the code that depends on them. We make the broader case for this kind of project setup in 
+                            <a
+                              href="https://www.fourkitchens.com/blog/development/modern-wordpress-project-structure/"
+                            >
+                              Stop treating WordPress like a one-off CMS
+                            </a>
+                             on the Four Kitchens blog.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <h2
+                            id="getting-started"
+                            tabindex="-1"
+                          >
+                            Getting started
+                          </h2>
+                          <p>
+                            The parent/child split means you work in more than one directory, so it helps to know where each command runs:
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="code js-code"
+                      id="code-getting-started-2"
+                    >
+                       
+                      <div
+                        class="code__toolbar js-code__toolbar"
+                        hidden=""
+                      >
+                        <button
+                          class="code__button code__button--copy js-code__copy"
+                          command="--copy"
+                          commandfor="code-getting-started-2--source"
+                          data-code-copied-label="Copied"
+                          data-code-copy-failed-label="Copy failed"
+                          type="button"
+                        >
+                          <svg
+                            aria-hidden="true"
+                            class="code__copy-icon copy-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+                            />
+                          </svg>
+                          <svg
+                            aria-hidden="true"
+                            class="code__copied-icon copied-icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+                            />
+                          </svg>
+                           Copy 
+                          <span
+                            class="code__copy-context visually-hidden"
+                          >
+                             Terminal — getting started
+                          </span>
+                        </button>
+                        <span
+                          class="code__status js-code__status"
+                          role="status"
+                        />
+                      </div>
+                      <pre
+                        aria-label="Terminal — getting started"
+                        class="code__pre js-code__pre"
+                        id="code-getting-started-2--pre"
+                        role="region"
+                        tabindex="0"
+                      >
+                        <code
+                          class="code__source js-code__source"
+                          id="code-getting-started-2--source"
+                        >
+                          # 1. From your site's Composer project root: install Timber and the parent theme
+#    (Composer Installers places the parent in your themes directory as \`emulsify\`)
+composer config allow-plugins.composer/installers true
+composer require timber/timber:^2.3 emulsify-ds/emulsify-wordpress-theme:^2.0
+
+# 2. From your WordPress root: activate the parent once so WP-CLI can load the
+#    generator, then generate and activate your child theme from Whisk
+wp theme activate emulsify
+wp emulsify "Acme Site" --machine-name=acme-site --activate
+
+# 3. From the generated child theme (web/app/themes/acme-site in Bedrock)
+cd wp-content/themes/acme-site
+npm install
+# Add your component system here, then start Vite and Storybook
+npm run develop
+                        </code>
+                      </pre>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <p>
+                            If your site does not use Composer, download the 
+                            <code>
+                              emulsify.zip
+                            </code>
+                             asset (not GitHub's Source code archive) from the 
+                            <a
+                              href="https://github.com/emulsify-ds/emulsify-wordpress/releases"
+                            >
+                              latest GitHub release
+                            </a>
+                             and upload it through Appearance &gt; Themes &gt; Add New &gt; Upload Theme; the ZIP bundles its production dependencies, including Timber, so it needs no Composer run.
+                          </p>
+                          <p>
+                            The generator also accepts 
+                            <code>
+                              --dry-run
+                            </code>
+                             to preview changes, 
+                            <code>
+                              --force
+                            </code>
+                             to replace an existing generated child theme after safety checks, and 
+                            <code>
+                              --parent=&lt;slug&gt;
+                            </code>
+                             for a parent installed under a different directory name. In Bedrock, WP-CLI needs to point at 
+                            <code>
+                              web/wp
+                            </code>
+                            , and the 
+                            <a
+                              href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/wp-cli-child-theme-generation.md#bedrock-and-ddev"
+                            >
+                              WP-CLI guide
+                            </a>
+                             covers that setup, including DDEV.
+                          </p>
+                          <p>
+                            If you use Emulsify CLI, it can generate the same child theme from the standalone 
+                            <a
+                              href="https://github.com/emulsify-ds/emulsify-wordpress-starter"
+                            >
+                              emulsify-wordpress-starter
+                            </a>
+                             repository. Our release checks require both paths to produce matching file trees.
+                          </p>
+                          <p>
+                            You will need WordPress 6.7+, PHP 8.3+, Node.js 24, and Timber 2; the 
+                            <a
+                              href="https://github.com/emulsify-ds/emulsify-wordpress#requirements"
+                            >
+                              README
+                            </a>
+                             has the full list. From here on, your frontend work happens in the child theme.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <h2
+                            id="upgrading"
+                            tabindex="-1"
+                          >
+                            Upgrading from 1.x
+                          </h2>
+                          <p>
+                            2.0 replaces the 1.x starter theme model with a parent theme and a generated child theme. There is no in-place upgrade from a 1.x theme.
+                          </p>
+                          <p>
+                            Moving a 1.x project means installing the 2.x parent, generating a child theme, and setting up the component system you want to use. From there, you move your components into that system's structure, bring over only the template overrides you need, rebuild with Vite, and confirm WordPress is running the child theme. One principle makes the rest easier: project code belongs in the child theme or a project plugin, never in the parent. The 
+                            <a
+                              href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/upgrading-1x-to-2x.md"
+                            >
+                              1.x to 2.x upgrade guide
+                            </a>
+                             walks through each step.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="text"
+                        >
+                           
+                          <h2
+                            id="get-involved"
+                            tabindex="-1"
+                          >
+                            What's next, and how to get involved
+                          </h2>
+                          <p>
+                            Emulsify now has one foundation and one project model across Drupal and WordPress, and a component library built on that foundation can serve both. The foundation came first, then Drupal, and now WordPress. To keep the two sister projects from drifting apart again, we wrote the shared model down: the 
+                            <a
+                              href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/sister-project-parity.md"
+                            >
+                              sister-project parity contract
+                            </a>
+                             defines what Emulsify Drupal and Emulsify WordPress share and where WordPress intentionally differs.
+                          </p>
+                          <p>
+                            There is still work ahead. A WordPress.org theme directory listing and SVN deployment are planned, but they are not part of this release. The 
+                            <a
+                              href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/post-2x-optimization-roadmap.md"
+                            >
+                              post-2.x optimization roadmap
+                            </a>
+                             tracks the smaller improvements we want to tackle next.
+                          </p>
+                          <p>
+                            The foundation is in place on both platforms now, and we would love your help building on it. Try 
+                            <a
+                              href="https://github.com/emulsify-ds/emulsify-wordpress"
+                            >
+                              Emulsify WordPress
+                            </a>
+                            , share what you find in the 
+                            <a
+                              href="https://github.com/emulsify-ds/emulsify-wordpress/issues"
+                            >
+                              issue queue
+                            </a>
+                            , and come say hello in the 
+                            <a
+                              href="https://join.slack.com/t/emulsify/shared_invite/zt-1ujfwwcvr-ynvUPkEgWYuaby~wPaHt8g"
+                            >
+                              Emulsify Slack
+                            </a>
+                            .
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <section
+                      aria-labelledby="news-key-points-heading"
+                      class="summary-box"
+                      id="news-key-points"
+                    >
+                      <h3
+                        class="heading summary-box__heading summary-box__heading--h3"
+                        data-heading-style="h3"
+                        id="news-key-points-heading"
+                      >
+                        Key points
+                      </h3>
+                      <div
+                        class="summary-box__body"
+                      >
+                        <ul
+                          class="list"
+                          data-list-style="default"
+                        >
+                          <li
+                            class="list__item"
+                          >
+                             WordPress teams now get the same component workflow, Storybook, and Vite build as Drupal teams, in a theme built for WordPress. 
+                          </li>
+                          <li
+                            class="list__item"
+                          >
+                             Emulsify Core 4 is what made a shared model possible. 
+                          </li>
+                          <li
+                            class="list__item"
+                          >
+                             With 2.0, one Emulsify workflow covers both CMSes. 
+                          </li>
+                          <li
+                            class="list__item"
+                          >
+                             With both platforms on EC4.x, one component library can now serve Drupal and WordPress projects alike. 
+                          </li>
+                          <li
+                            class="list__item"
+                          >
+                             The parent theme stays reusable and upgradable because your project code never goes into it. 
+                          </li>
+                        </ul>
+                      </div>
+                    </section>
+                    <div
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <ul
+                          aria-label="Topics"
+                          class="tags"
+                          role="list"
+                        >
+                           
+                          <li
+                            class="tags__item"
+                          >
+                            <span
+                              class="js-tags__link tags__link"
+                            >
+                              WordPress
+                            </span>
+                          </li>
+                          <li
+                            class="tags__item"
+                          >
+                            <span
+                              class="js-tags__link tags__link"
+                            >
+                              Emulsify Core
+                            </span>
+                          </li>
+                          <li
+                            class="tags__item"
+                          >
+                            <span
+                              class="js-tags__link tags__link"
+                            >
+                              Storybook
+                            </span>
+                          </li>
+                          <li
+                            class="tags__item"
+                          >
+                            <span
+                              class="js-tags__link tags__link"
+                            >
+                              Twig
+                            </span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <section
+                      aria-labelledby="resource-list-heading-wordpress-guides"
+                      class="container js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-layout="stacked"
+                      data-component-spacing="half"
+                      data-component-style="none"
+                      data-component-width="full"
+                      id="section-wordpress-guides"
+                    >
+                      <div
+                        class="container__inner"
+                      >
+                        <div
+                          class="resource-list"
+                        >
+                          <h3
+                            class="heading resource-list__heading resource-list__heading--h2"
+                            data-heading-style="h2"
+                            id="resource-list-heading-wordpress-guides"
+                          >
+                            WordPress guides
+                          </h3>
+                          <ul
+                            class="resource-list__list"
+                            role="list"
+                          >
+                             
+                            <li
+                              class="resource-list__item"
+                            >
+                              <a
+                                class="resource-list__link"
+                                href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/timber-and-twig-authoring.md"
+                              >
+                                Timber and Twig authoring guide
+                              </a>
+                            </li>
+                            <li
+                              class="resource-list__item"
+                            >
+                              <a
+                                class="resource-list__link"
+                                href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/acf-twig-blocks.md"
+                              >
+                                ACF/Twig blocks
+                              </a>
+                            </li>
+                            <li
+                              class="resource-list__item"
+                            >
+                              <a
+                                class="resource-list__link"
+                                href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/native-gutenberg-blocks.md"
+                              >
+                                Native Gutenberg blocks
+                              </a>
+                            </li>
+                            <li
+                              class="resource-list__item"
+                            >
+                              <a
+                                class="resource-list__link"
+                                href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/block-patterns.md"
+                              >
+                                Block patterns
+                              </a>
+                            </li>
+                            <li
+                              class="resource-list__item"
+                            >
+                              <a
+                                class="resource-list__link"
+                                href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/editor-policy.md"
+                              >
+                                Editor policy
+                              </a>
+                            </li>
+                            <li
+                              class="resource-list__item"
+                            >
+                              <a
+                                class="resource-list__link"
+                                href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/editor-enhancements.md"
+                              >
+                                Editor enhancements
+                              </a>
+                            </li>
+                            <li
+                              class="resource-list__item"
+                            >
+                              <a
+                                class="resource-list__link"
+                                href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/core-block-twig-rendering.md"
+                              >
+                                Core block Twig rendering
+                              </a>
+                            </li>
+                            <li
+                              class="resource-list__item"
+                            >
+                              <a
+                                class="resource-list__link"
+                                href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/wp-cli-child-theme-generation.md#bedrock-and-ddev"
+                              >
+                                WP-CLI guide
+                              </a>
+                            </li>
+                            <li
+                              class="resource-list__item"
+                            >
+                              <a
+                                class="resource-list__link"
+                                href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/upgrading-1x-to-2x.md"
+                              >
+                                1.x to 2.x upgrade guide
+                              </a>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </section>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="container container--link-group container--with-bg js-container"
+            data-align-container-intro="left"
+            data-component-alignment="left"
+            data-component-bg="true"
+            data-component-colorway="sea-salt dark"
+            data-component-layout="stacked"
+            data-component-spacing="one"
+            data-component-style="none"
+            data-component-width="content"
+            data-link-group-display="boxes"
+          >
+            <div
+              class="container__inner"
+            >
+              <nav
+                aria-label="Get involved"
+                class="base-menu js-menu link-group"
+              >
+                <ul
+                  class="base-menu__list js-menu__list link-group__list link-group__menu-list link-group__menu-list--level-0"
+                  role="list"
+                >
+                  <li
+                    class="link-group__item"
+                  >
+                    <a
+                      class="cta cta--clean link-group__link"
+                      data-cta-variant="clean"
+                      href="https://github.com/emulsify-ds/emulsify-wordpress"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Emulsify WordPress on GitHub
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                        />
+                      </svg>
+                    </a>
+                  </li>
+                  <li
+                    class="link-group__item"
+                  >
+                    <a
+                      class="cta cta--clean link-group__link"
+                      data-cta-variant="clean"
+                      href="https://github.com/emulsify-ds/emulsify-wordpress/issues"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Issue queue
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                        />
+                      </svg>
+                    </a>
+                  </li>
+                  <li
+                    class="link-group__item"
+                  >
+                    <a
+                      class="cta cta--clean link-group__link"
+                      data-cta-variant="clean"
+                      href="https://join.slack.com/t/emulsify/shared_invite/zt-1ujfwwcvr-ynvUPkEgWYuaby~wPaHt8g"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Emulsify Slack
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                        />
+                      </svg>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+          <section
+            class="container container--with-bg js-container"
+            data-align-container-intro="left"
+            data-component-alignment="center"
+            data-component-bg="true"
+            data-component-layout="stacked"
+            data-component-spacing="one"
+            data-component-style="none"
+            data-component-width="content"
+          >
+            <div
+              class="container__inner"
+            >
+              <div
+                class="container__intro"
+              >
+                <h2
+                  class="container__heading"
+                >
+                  Earlier posts
+                </h2>
+              </div>
+              <div
+                class="grid"
+                data-grid-alignment="left"
+                data-grid-columns="2"
+                data-grid-last-item-alignment="none"
+                data-grid-spacing="one"
+                data-grid-type="equal"
+              >
+                <div
+                  class="grid__inner"
+                >
+                  <article
+                    class="teaser"
+                    data-teaser-layout="stacked"
+                    data-teaser-media-alignment="right"
+                    data-teaser-media-shape="landscape"
+                    data-teaser-style="card"
+                  >
+                    <div
+                      class="teaser__inner"
+                    >
+                      <div
+                        class="teaser__content"
+                      >
+                        <h3
+                          class="heading teaser__heading teaser__heading--h4"
+                          data-heading-style="h4"
+                        >
+                           
+                          <a
+                            class="teaser__heading-link"
+                            href="https://www.emulsify.info/blog/a-new-foundation-for-emulsify"
+                          >
+                            A New Foundation for Emulsify
+                          </a>
+                        </h3>
+                      </div>
+                    </div>
+                  </article>
+                  <article
+                    class="teaser"
+                    data-teaser-layout="stacked"
+                    data-teaser-media-alignment="right"
+                    data-teaser-media-shape="landscape"
+                    data-teaser-style="card"
+                  >
+                    <div
+                      class="teaser__inner"
+                    >
+                      <div
+                        class="teaser__content"
+                      >
+                        <h3
+                          class="heading teaser__heading teaser__heading--h4"
+                          data-heading-style="h4"
+                        >
+                           
+                          <a
+                            class="teaser__heading-link"
+                            href="https://www.emulsify.info/blog/bringing-the-new-emulsify-foundation-to-drupal"
+                          >
+                            Bringing the New Emulsify Foundation to Drupal
+                          </a>
+                        </h3>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+        <div
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-colorway="cast-iron dark"
+          data-component-layout="stacked"
+          data-component-spacing="none"
+          data-component-style="none"
+          data-component-width="full"
+        >
+          <div
+            class="container__inner"
+          >
+            <footer
+              class="footer"
+              data-footer-layout="columns"
+              id="museum-footer"
+            >
+              <div
+                class="container js-container"
+                data-align-container-intro="left"
+                data-component-alignment="center"
+                data-component-layout="stacked"
+                data-component-spacing="one"
+                data-component-style="none"
+                data-component-texture="waves"
+                data-component-width="wide"
+              >
+                <div
+                  class="container__inner footer__inner"
+                >
+                  <div
+                    class="footer__primary"
+                  >
+                    <div
+                      class="footer__branding"
+                    >
+                      <p
+                        class="footer__description"
+                      >
+                        Earth From Orbit Museum
+                      </p>
+                    </div>
+                    <div
+                      class="footer__navigation-group"
+                    >
+                      <nav
+                        aria-label="Footer"
+                        class="base-menu footer__navigation js-menu"
+                      >
+                        <ul
+                          class="base-menu__list footer__menus footer__navigation__menu-list footer__navigation__menu-list--level-0 js-menu__list"
+                          role="list"
+                        >
+                          <li
+                            class="footer__menu"
+                          >
+                            <h2
+                              class="footer__menu-heading"
+                            >
+                              Plan a visit
+                            </h2>
+                            <ul
+                              class="footer__link-list"
+                              role="list"
+                            >
+                               
+                              <li>
+                                <a
+                                  class="footer__link"
+                                  href="./iframe.html?viewMode=story&id=examples-locations-page--locations-page"
+                                >
+                                  Locations
+                                </a>
+                              </li>
+                              <li>
+                                <a
+                                  class="footer__link"
+                                  href="./iframe.html?viewMode=story&id=examples-listing-page--listing-page"
+                                >
+                                  Museum events
+                                </a>
+                              </li>
+                            </ul>
+                          </li>
+                          <li
+                            class="footer__menu"
+                          >
+                            <h2
+                              class="footer__menu-heading"
+                            >
+                              Explore the archive
+                            </h2>
+                            <ul
+                              class="footer__link-list"
+                              role="list"
+                            >
+                               
+                              <li>
+                                <a
+                                  class="footer__link"
+                                  href="./iframe.html?viewMode=story&id=examples-documentation-page--documentation-page"
+                                >
+                                  Archive guide
+                                </a>
+                              </li>
+                              <li>
+                                <a
+                                  class="footer__link"
+                                  href="./iframe.html?viewMode=story&id=examples-search-results--search-results"
+                                >
+                                  Search photographs
+                                </a>
+                              </li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </nav>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Examples/Search Results SearchResults 1`] = `
 <DocumentFragment>
   <div

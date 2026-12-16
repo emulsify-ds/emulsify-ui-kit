@@ -65,6 +65,7 @@ sections:
       - text: |-
           <p>Each generated child theme also includes a <code>project.emulsify.json</code> file that tells Emulsify tooling what kind of project it is. Trimmed to the fields that matter here, it looks like this:</p>
       - label: project.emulsify.json
+        maxLines: 8
         code: |-
           {
             "project": {

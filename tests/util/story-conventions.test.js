@@ -233,6 +233,60 @@ test('Home sets its Hero and second grid independently of the light page frame',
   expect(grid.closest('[data-component-colorway]')).toBe(selections[0]);
 });
 
+test('News Post links to every article heading and preserves the article excerpts', async () => {
+  const { default: meta } =
+    await import('../../src/storybook/examples/pages/news-post.stories.js');
+  const preview = document.createElement('div');
+  preview.innerHTML = renderToStaticMarkup(
+    meta.render({}, { viewMode: 'story', globals: meta.globals }),
+  );
+  expect(preview.querySelectorAll('h1')).toHaveLength(1);
+  expect(preview.querySelector('time').dateTime).toBe('2026-10-13');
+  const article = preview.querySelector('#news-article');
+  const sections = [...article.querySelectorAll('h2')];
+  const links = [...preview.querySelectorAll('#news-contents a')];
+  expect(sections).toHaveLength(10);
+  expect(new Set(sections.map((heading) => heading.id)).size).toBe(10);
+  expect(links.map((link) => [link.hash, link.textContent.trim()])).toEqual(
+    sections.map((heading) => ['#' + heading.id, heading.textContent.trim()]),
+  );
+
+  const text = (selector) =>
+    [...article.querySelectorAll(selector)].map((node) =>
+      node.textContent.trim(),
+    );
+  const points = text('#news-key-points li');
+  expect(points).toHaveLength(5);
+  expect(text('.text strong')).toEqual(expect.arrayContaining(points));
+  expect(points).toContain(
+    article.querySelector('blockquote').textContent.trim(),
+  );
+  expect(text('.placeholder')).toHaveLength(3);
+  expect(text('figure:has(.placeholder) figcaption')).toEqual(
+    text('.placeholder'),
+  );
+  expect(article.querySelectorAll('thead th[scope="col"]')).toHaveLength(3);
+  expect(article.querySelectorAll('tbody th[scope="row"]')).toHaveLength(7);
+  const { sections: source } = parseYaml(
+    readFileSync(
+      resolve(root, 'src/storybook/examples/pages/news-post.yml'),
+      'utf8',
+    ),
+  );
+  const snippets = source.flatMap(({ blocks }) =>
+    blocks.filter((block) => block.code).map((block) => block.code),
+  );
+  const copies = [...article.querySelectorAll('.js-code__copy')];
+  expect(copies).toHaveLength(9);
+  expect(
+    copies.map(
+      (button) =>
+        article.querySelector('#' + button.getAttribute('commandfor'))
+          .textContent,
+    ),
+  ).toEqual(snippets);
+});
+
 test('editor colorway changes reuse the live specimen in a real Container', () => {
   const render = loadTemplate('@base/colorway-builder/_specimen.twig');
   const preview = document.createElement('div');

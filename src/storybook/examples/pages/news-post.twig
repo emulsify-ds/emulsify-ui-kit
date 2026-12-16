@@ -41,7 +41,7 @@
             code__attributes: { id: 'code-' ~ section.id ~ '-' ~ loop.index },
             code__label: block.label,
             code__content: block.code,
-            code__max_lines: 8,
+            code__max_lines: block.maxLines|default(null),
             code__show_copy_button: true,
           }, with_context: false) }}
         {% elseif block.comparison is defined %}
