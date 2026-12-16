@@ -15,7 +15,9 @@ The sequence keeps each change testable. The CLI must understand the new manifes
 
 ## Core 5.0 companion
 
-Use this only if a step exposes a Core dependency. The kit's step-97 pin is on `feat/skins`. The [draft migration guide](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md) describes a different runtime.
+Use this prompt for a Core dependency. [Step 99](integration-checks.md#99-core-5-and-storybook-11) moved the kit from `feat/skins` to the [Core 5 draft](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md).
+
+**C1** (complete component output for 103) and **C2** (skin resolution beside components for 104) are Core 5.0.0 changes on `codex/release-5.0.0`. **L1** (installation of those skin modules for 104) is a CLI change on `feat/skins-and-themes`.
 
 ```text
 Reproduce the UI Kit dependency against the kit's locked Core and the current
@@ -30,7 +32,7 @@ the smallest general fix, and run the relevant Core tests. Pack the candidate
 and exercise the actual kit use case, dev and static Storybook, and a starter.
 Keep colorway names, editor state and Air design decisions in the kit.
 
-If consuming the draft is necessary, prepare a separate kit compatibility
+If the kit needs a newer draft, prepare a separate kit compatibility
 change against release-2.x. Follow Core's docs/migration-5x.md. Verify its
 Node floor (currently 26.13.0), match the exact Storybook 11 patch used by
 Emulsify Core 5 and check overrides, scripts, CI and starter runtimes.
@@ -382,9 +384,101 @@ reviews and the exact dependency revisions. Stop here. Keep R1–R6
 postponed even if all checks pass.
 ```
 
+### 99 Core 5 and Storybook 11
+
+```text
+Implement only 99 on 2.0/99-core-5-storybook-11. Follow the working agreement
+in docs/2.0/refinement-prompts.md. Capture the Storybook 10 inventory and
+style parity first. Follow Core's docs/migration-5x.md. Move the kit to Node
+26, lock the tested codex/release-5.0.0 revision over HTTPS and match Core's
+exact Storybook 11 patch, including Docs. Keep the CLI pin.
+
+Compare the sidebar, story IDs, Docs, controls, addons and toolbar before
+and after. Exercise both editors, skin switches and links in dev and static
+Storybook. Check CI and starter compatibility. Record the SHA, differences
+and any work left for R4 and R5. Keep R1–R6 postponed.
+```
+
+### 100 Example colorways
+
+```text
+Implement only 100 on 2.0/100-example-colorways. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Lock Container Colorway and
+Container Colorway Variation on full-page examples. Let each section set
+its own colorway through its existing Container. Keep Skin available.
+
+Check Canvas, Docs, direct links and reloads. Change one section and verify
+its neighbors keep their colors. Return to an ordinary story and check
+that both toolbar controls work with the previous selection.
+```
+
+### 101 News Post example
+
+```text
+Implement only 101 on 2.0/101-news-post-example. Follow the working agreement
+in docs/2.0/refinement-prompts.md. Choose a long article from the Emulsify
+blog, link to the source and build a News Post page under Examples. Include
+a Media Box and follow the full-page colorway pattern from 100.
+
+Check heading order, reading flow, media alternatives and narrow layouts.
+Verify the page and its Docs in each skin.
+```
+
+### 102 Home example
+
+```text
+Implement only 102 on 2.0/102-home-example. Follow the working agreement in
+docs/2.0/refinement-prompts.md. Review emulsify.info and rebuild the Home
+example from its sections using kit components only. Follow 100 for section
+colorways and keep the existing Home story link working.
+
+Check the section order, landmarks, keyboard navigation and responsive
+layout. Compare the rebuilt page in each skin and explain visible changes.
+```
+
+### 103 Single-directory components
+
+```text
+Implement only 103 on 2.0/103-single-directory-components. Follow the
+working agreement in docs/2.0/refinement-prompts.md. Verify Core 5.0.0
+change C1 on codex/release-5.0.0 and lock the tested revision. Build
+complete components in components/ with their Twig, metadata and compiled
+styles and scripts where present.
+
+Inspect the build and installed output. Verify discovery, asset loading and
+interactive behavior on a Drupal page. Check WordPress, standalone Twig and
+Storybook. Update deployment instructions and output checks together.
+```
+
+### 104 Skins beside components
+
+```text
+Implement only 104 on 2.0/104-skins-beside-components. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Verify Core 5.0.0 change C2 on
+codex/release-5.0.0 and CLI change L1 on feat/skins-and-themes. Pin the
+tested revisions. Keep each component's skin modules in its own folder.
+
+Update the scaffold, manifest, checks and migration guide. Verify skin
+inheritance, Structure only and live switches. Test full and sparse
+installs, upgrades and reinstalls with edited component and skin files.
+```
+
+### 105 Integration recheck
+
+```text
+Implement only 105 on 2.0/105-integration-recheck. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Rerun the 97l integration
+prompt and the matrix in docs/2.0/integration-checks.md on the new
+release-2.x candidate, including steps 99–104.
+
+Verify the Storybook inventory, full-page examples, installed component
+output and skin modules. Record the revisions, results, visual differences
+and unresolved reviews separately from 97l. Keep R1–R6 postponed.
+```
+
 ## Postponed prompts
 
-Keep these for the release phase. Resume in order only after 97l and an explicit decision to resume. R4 and R5 change the starters; every other block prepares one kit change. Publication and merging require separate authorization.
+Keep these for the release phase. Resume in order only after 105 and an explicit decision to resume. R4 and R5 change the starters. Every other block prepares one kit change. Publication and merging require separate authorization.
 
 ### R1 Docs
 
@@ -393,7 +487,7 @@ After release work resumes, implement only R1 on 2.0/r1-docs. Follow the
 working agreement in docs/2.0/refinement-prompts.md. Reconcile README,
 AGENTS, installation and migration guides, design decisions, Storybook,
 component docs, CLI examples and Drupal and WordPress starter instructions
-with the verified result of 97l. Cover Structure, colorway scope, custom
+with the verified result of 105. Cover Structure, colorway scope, custom
 palettes, Air defaults, settings, keyboard checks and fallbacks. Test each
 documented workflow from a clean install. Record release review items and
 the changes R4 and R5 must make in the starters. Keep dependency switches
@@ -408,9 +502,12 @@ agreement in docs/2.0/refinement-prompts.md. Verify that the published
 @emulsify/core 5.0 release includes every required change from
 codex/release-5.0.0 (emulsify-ds/emulsify-core#352). If unavailable, report
 the exact outstanding dependency and retain the tested pin. Once available,
-switch the kit and starter checks from Git to npm, reconcile Node, Storybook,
-CI and the lockfile, and verify clean installs, builds, lint, live skin
-switching, strict renders and the full 97l checks. Do not publish Core.
+switch the kit and starter checks from Git to npm. Remove the temporary
+allow-git setting and starter install flag. Point the audit and
+audit:twig-stories links in package.json back to the released Core docs.
+Reconcile Node, Storybook, CI and the lockfile. Verify clean installs, builds,
+lint, live skin switching, strict renders and the full integration checks
+from 105. Do not publish Core.
 ```
 
 ### R3 Published CLI

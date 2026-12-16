@@ -25,6 +25,22 @@
 - Restart Storybook after adding a component because it discovers CSS at startup.
 - Guides → Patterns documents how to combine components for notifications, disclosures, empty states, and listing pages. Keep the pattern pages in `src/storybook/guides/patterns/` and use existing story IDs for their light and dark previews.
 
+## Compare Storybook builds
+
+Before upgrading Storybook or Core, save the inventory alongside the [computed style parity captures](styling.md#check-computed-style-parity). Keep the files outside the checkout. The inventory checks story and Docs IDs, sidebar order, toolbar choices, addon tabs, controls and Docs content in Chrome.
+
+```sh
+baseline=$(mktemp -d)
+npm run storybook-build
+npm run test:storybook-inventory -- --capture "$baseline/inventory.json"
+
+# Upgrade, then rebuild and compare.
+npm run storybook-build
+npm run test:storybook-inventory -- --compare "$baseline/inventory.json"
+```
+
+Both inventory commands read `.out/` by default. Add `--storybook <dir>` to either command to inspect a separate static build. For example, if the older checkout lacks the inventory script, run the capture command from the newer checkout and point it at the older build. Review any differences and test affected links and controls in Canvas and Docs.
+
 ## Interface theme
 
 Edit the manager and Docs palettes in [theme-colors.js](../config/emulsify-core/storybook/theme-colors.js). The [theme test](../tests/util/storybook-theme.test.js) checks 4.5:1 for text and 3:1 for control borders, focus indicators, selection states, and icons. Run `npm run a11y` to check rendered contrast in the sidebar, toolbar, Controls panel, search results, and Docs. Check keyboard focus in the sidebar, toolbar, and Controls panel.
