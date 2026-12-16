@@ -41,7 +41,7 @@
   }
 
   /* Storybook assigns fixed hues to items according to their type. */
-  .sidebar-item:not([data-selected='true']) > :is(a, button) svg[viewBox='0 0 14 14'],
+  .sidebar-item:not([data-selected='true']) svg[viewBox='0 0 14 14'],
   .search-result-item svg[viewBox='0 0 14 14'] {
     color: var(--colors-emulsify-blue-200);
   }
@@ -77,7 +77,7 @@
 
   /* Keep the focus ring inside clipped rows and distinguish focused text fields. */
   #storybook-explorer-menu:focus-visible,
-  .sidebar-item :is(a, button):focus-visible,
+  #storybook-explorer-tree [data-item-id]:focus-visible,
   .docblock-argstable :is(button, input, select, textarea):not([role='switch']):focus-visible {
     outline: 2px solid var(--colors-emulsify-blue-400);
     outline-offset: -2px;
