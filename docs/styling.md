@@ -390,7 +390,7 @@ Run `npm run tokens:check -- --theme src/tokens/studio.css` to validate the file
 
 In an installed project's `config/emulsify-core/storybook/preview.js`, load a permanent palette stylesheet with a side-effect import such as `import '../../../src/tokens/studio.css'`. Pass the virtual skin module to `createStorybookTheming({ skins })` and merge its exports with your existing globals, loaders and decorators. [Preview setup](../README.md#preview-colorways-in-storybook)
 
-Use `?path=/story/examples-home--home&globals=colorway:sea-salt;colorwayVariation:dark` to share a selection. A stale name falls back to your installed default. A section's own selection still wins and gradients stay dark.
+Use `?path=/story/examples-tags--highlight&globals=colorway:sea-salt;colorwayVariation:dark` to share a selection. A stale name falls back to your installed default. A section's own selection still wins and gradients stay dark. [Full-page examples](storybook-conventions.md#example-colorways) lock both colorway controls and let each section choose its colors.
 
 ## Colorway Builder
 
@@ -473,6 +473,8 @@ Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` st
 ## Check rendered contrast
 
 Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers across Components, Layout, and Examples at 1280 × 800 with reduced motion. The default matrix covers Air, Classic, both variations of every installed colorway on the default palette and two test palettes, and both System variations. It also checks Air Examples with Serif and Rounded on the default palette and System.
+
+Full-page examples already contain multiple selections. The contrast and palette checks run them once per skin, palette and setting, even when filtering by colorway. Parity captures each full page once per viewport and also compares that rendering to any older dark baseline.
 
 The audit waits for fonts, images including CSS textures and video posters, and finite transitions. It records text colour and opacity, hides the ink, and samples the actual background pixels under each text run. When a text rectangle includes pixels below the threshold, the audit confirms where the glyphs paint before calculating the fifth percentile. This keeps borders and line spacing out of the measurement. Ordinary text requires 4.5:1 and large text requires 3:1. Disabled controls are exempt. An approved exemption needs an exact story ID, a selector, and a reason in `tests/fixtures/rendered-contrast-allow.json`. The report keeps failures and exemptions visible.
 
