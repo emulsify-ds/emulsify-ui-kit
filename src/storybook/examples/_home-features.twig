@@ -1,0 +1,47 @@
+{# Reuse the Features recipe for both rows of informational cards. #}
+{% set cards %}
+  {% for card in group.cards %}
+    {% set icon %}
+      {{ include('emulsify-ui-kit:icon', {
+        icon__name: card.icon,
+        icon__decorative: true,
+      }, with_context: false) }}
+    {% endset %}
+    {% set feature %}
+      {{ include('emulsify-ui-kit:media-box', {
+        media_box__heading: card.heading,
+        media_box__heading_level: 3,
+        media_box__text: card.text,
+        media_box__media_content: icon,
+        media_box__width: 'full',
+        media_box__spacing: 'none',
+      }, with_context: false) }}
+    {% endset %}
+    {{ include('@layout/container/container.twig', {
+      container__style: 'contained',
+      container__width: 'full',
+      container__spacing: 'none',
+      container__content: feature,
+    }, with_context: false) }}
+  {% endfor %}
+{% endset %}
+{% set grid %}
+  {{ include('@layout/grid/grid.twig', {
+    grid__columns: 3,
+    grid__content: cards,
+  }, with_context: false) }}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__id: group.id,
+  container__width: 'wide',
+  container__heading: group.heading,
+  container__heading_level: 2,
+  container__align_intro: 'center',
+  container__colorway: group.colorway,
+  container__colorway__variation: 'dark',
+  container__show_background: true,
+  container__gradient: group.gradient|default(false),
+  container__texture: group.texture|default(null),
+  container__content: grid,
+}, with_context: false) }}
