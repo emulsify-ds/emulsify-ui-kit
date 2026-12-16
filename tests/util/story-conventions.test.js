@@ -206,25 +206,29 @@ test.each(['Serif', 'Rounded'])(
   },
 );
 
-test('Home selects a colorway and keeps only its Hero and Footer dark', async () => {
+test('Home sets its Hero and second grid independently of the light page frame', async () => {
   const { default: meta, home } =
     await import('../../src/storybook/examples/home.stories.js');
   const preview = document.createElement('div');
   preview.innerHTML = renderToStaticMarkup(
     meta.render(home.args, {
       viewMode: 'story',
-      globals: { colorway: 'sea-salt', colorwayVariation: 'light' },
+      globals: meta.globals,
     }),
   );
   const selections = [...preview.querySelectorAll('[data-component-colorway]')];
   expect(selections.map((node) => node.dataset.componentColorway)).toEqual([
-    'sea-salt light',
+    defaultColorway + ' light',
     'sea-salt dark',
-    'sea-salt dark',
+    'blue-plate light',
+    defaultColorway + ' dark',
   ]);
   expect(selections[0]).toBe(preview.firstElementChild.firstElementChild);
   expect(selections[1].id).toBe('section-home-introduction');
-  expect(selections[2].querySelector('footer')).not.toBeNull();
+  expect(selections[2].textContent).toContain(
+    'Celebrating Academic Excellence',
+  );
+  expect(selections[3].querySelector('footer')).not.toBeNull();
   const grid = preview.querySelector('#student-stories .js-container');
   expect(grid.closest('[data-component-colorway]')).toBe(selections[0]);
 });

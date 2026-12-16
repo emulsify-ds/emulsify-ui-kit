@@ -1,5 +1,4 @@
 {# Four photographs connected by a sticky bar of section links. #}
-{% import '@base/_colorways.twig' as colorways %}
 {% set image_credit = 'Earth Science and Remote Sensing Unit, NASA Johnson Space Center' %}
 {% set locations = [
   {
@@ -12,6 +11,8 @@
   {
     id: 'coatepeque',
     title: 'Lake Coatepeque',
+    colorway: 'sea-salt',
+    variation: 'dark',
     text: '<p>The lake occupies a caldera in western El Salvador. Its steep rim separates the dark water from a patchwork of farms and settlements.</p>',
     alt: 'A dark blue crater lake surrounded by towns and small fields',
     height: 1116,
@@ -26,6 +27,7 @@
   {
     id: 'namib-dunes',
     title: 'Namib Sand Sea',
+    colorway: 'pilot-light',
     text: '<p>Long dunes run in nearly parallel lines across Namibia’s coastal desert. Low-angle sunlight catches one side of each ridge and casts the other into shadow.</p>',
     alt: 'Long parallel ridges of orange sand crossed by dark dune shadows',
     height: 1065,
@@ -46,8 +48,7 @@
       hero__heading_level: 1,
       hero__text: 'Explore four places photographed from the International Space Station. Look for the marks left by ice, wind, and volcanic eruptions.',
       hero__width: 'wide',
-      hero__colorway: 'blue-plate' in colorways.names()|split(' ') ? 'blue-plate' : null,
-      hero__colorway__variation: colorwayVariation|default('light'),
+      hero__colorway: 'blue-plate',
       hero__image: {
         src: 'assets/images/example/gallery/caribbean.webp',
         alt: 'Turquoise Caribbean waters and islands seen through the space station’s cupola',
@@ -74,6 +75,9 @@
         text_with_media__text: location.text,
         text_with_media__width: 'wide',
         text_with_media__spacing: 'two',
+        text_with_media__colorway: location.colorway|default(null),
+        text_with_media__colorway__variation: location.variation|default(null),
+        text_with_media__show_background: location.colorway is defined,
         text_with_media__media_alignment: loop.index is odd ? 'left' : 'right',
         text_with_media__attributes: { 'data-jump-menu-label': location.title, tabindex: '-1' },
         text_with_media__image: {

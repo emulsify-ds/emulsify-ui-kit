@@ -23,7 +23,7 @@
       hero__image: {
         src: 'assets/images/example/hero.jpg',
       },
-      hero__colorway: colorway,
+      hero__colorway: 'sea-salt',
       hero__colorway__variation: 'dark',
       hero__show_background: true,
       hero__width: 'wide',
@@ -43,6 +43,7 @@
     {{ include('@components/teaser/examples/_teaser-grid.twig', {
       heading: 'Celebrating Academic Excellence',
       teasers: celebratingTeasers,
+      teaser_grid__colorway: 'blue-plate',
       columns: 2,
       width: 'wide',
     }, with_context: false) }}
