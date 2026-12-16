@@ -2,7 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../components/detail-list/detail-list-list' as *;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/glass';
 
 @include skin {
   @include detail-list-list-skin;

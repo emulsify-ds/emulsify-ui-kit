@@ -1,7 +1,7 @@
 // Air skin for Announcement.
 
 @use '../../../../base' as *;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/glass';
 
 @include skin {
   .container.container--announcement[data-announcement-type] {

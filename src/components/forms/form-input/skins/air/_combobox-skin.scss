@@ -1,8 +1,8 @@
 // Air skin for Form Input Combobox.
 
 @use '../../../../../base' as *;
-@use '../../../lib/form-field' as field;
-@use '../../../lib/glass';
+@use '../../../../../skins/air/lib/form-field' as field;
+@use '../../../../../skins/air/lib/glass';
 
 @include skin {
   .form-input__combobox {

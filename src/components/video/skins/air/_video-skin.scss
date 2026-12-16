@@ -1,7 +1,7 @@
 // Air skin for Video.
 
 @use '../../../../base' as *;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/glass';
 
 @include skin {
   .video__player,

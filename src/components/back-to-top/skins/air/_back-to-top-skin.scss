@@ -1,7 +1,7 @@
 // Air skin for Back to Top.
 
 @use '../../../../base' as *;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/glass';
 
 @include skin {
   .back-to-top {

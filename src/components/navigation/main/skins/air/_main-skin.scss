@@ -1,7 +1,7 @@
 // Air skin for Main Navigation.
 
 @use '../../../../../base' as *;
-@use '../../../lib/glass';
+@use '../../../../../skins/air/lib/glass';
 
 @mixin -menu-sheet {
   --local-main-nav-panel-background: #{glass.paint(regular)};

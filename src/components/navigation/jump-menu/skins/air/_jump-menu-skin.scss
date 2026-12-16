@@ -1,7 +1,7 @@
 // Air skin for Jump Menu.
 
 @use '../../../../../base' as *;
-@use '../../../lib/glass';
+@use '../../../../../skins/air/lib/glass';
 
 @mixin -bar-glass {
   --local-jump-menu-background-color: #{glass.paint(regular)};

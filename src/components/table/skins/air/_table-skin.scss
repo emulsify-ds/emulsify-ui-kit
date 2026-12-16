@@ -1,7 +1,7 @@
 // Air skin for Table.
 
 @use '../../../../base' as *;
-@use '../../lib/editorial';
+@use '../../../../skins/air/lib/editorial';
 
 @include skin {
   .table__scroll {

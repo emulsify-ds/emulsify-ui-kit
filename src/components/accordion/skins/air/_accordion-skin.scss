@@ -1,7 +1,7 @@
 // Air skin for Accordion.
 
 @use '../../../../base' as *;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/glass';
 
 @include skin {
   .accordion {

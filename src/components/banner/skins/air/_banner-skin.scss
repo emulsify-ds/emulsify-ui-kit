@@ -1,7 +1,7 @@
 // Air skin for Banner.
 
 @use '../../../../base' as *;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/glass';
 
 @function -banner-paint($surface, $hover: false) {
   @if $surface != clear {

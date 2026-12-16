@@ -1,6 +1,6 @@
 // Air skin for Callout.
 @use '../../../../base' as *;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/glass';
 
 @include skin {
   .callout {

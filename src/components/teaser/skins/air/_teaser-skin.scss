@@ -1,7 +1,7 @@
 // Air skin for Teaser.
 
 @use '../../../../base' as *;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/glass';
 
 $plain-media: ".teaser__media[data-teaser-media='plain-image']";
 $stretched: ':has(.teaser__heading-link--stretched)';

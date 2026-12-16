@@ -1,8 +1,8 @@
 // Air skin for Forms.
 
 @use '../../../../base' as *;
-@use '../../lib/form-field' as field;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/form-field' as field;
+@use '../../../../skins/air/lib/glass';
 
 @include skin {
   :where(.form-item__select, .form-select, .form-item select) {

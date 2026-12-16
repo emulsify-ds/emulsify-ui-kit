@@ -1,7 +1,7 @@
 // Air skin for Container.
 
 @use '../../../../base' as *;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/glass';
 
 @mixin -panel-glass {
   @include glass.glass(

@@ -1,7 +1,7 @@
 // Air skin for Text with Media.
 
 @use '../../../../base' as *;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/glass';
 
 @mixin -spotlight-glass {
   --local-text-with-media-panel-paint: var(

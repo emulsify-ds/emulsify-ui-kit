@@ -1,7 +1,7 @@
 // Air skin for Tabs.
 
 @use '../../../../base' as *;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/glass';
 
 @include skin {
   .tabs__nav {

@@ -1,7 +1,7 @@
 // Air skin for Stats Group.
 
 @use '../../../../base' as *;
-@use '../../lib/glass';
+@use '../../../../skins/air/lib/glass';
 
 @include skin {
   .stats-group__item {
