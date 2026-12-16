@@ -463,13 +463,26 @@ inheritance, Structure only and live switches. Test full and sparse
 installs, upgrades and reinstalls with edited component and skin files.
 ```
 
+### 106 Lean package.json
+
+```text
+Implement only 106 on 2.0/106-lean-package-json. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Leave shared build and
+test tools to Core. Keep the component runtime packages, kit-specific
+tools and the exact Storybook and Docs pair.
+
+Check package resolution from the kit and Core, review overrides with
+npm audit and compare the dependency tree, lint warnings, three skin
+baselines and Storybook inventory. Keep installed projects unchanged.
+```
+
 ### 105 Integration recheck
 
 ```text
 Implement only 105 on 2.0/105-integration-recheck. Follow the working
 agreement in docs/2.0/refinement-prompts.md. Rerun the 97l integration
 prompt and the matrix in docs/2.0/integration-checks.md on the new
-release-2.x candidate, including steps 99–104.
+release-2.x candidate, including steps 99–104 and 106.
 
 Verify the Storybook inventory, full-page examples, installed component
 output and skin modules. Record the revisions, results, visual differences

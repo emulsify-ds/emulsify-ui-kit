@@ -8,6 +8,16 @@ The Emulsify CLI copies component source into the consumer's theme. The theme's 
 
 If install directories nest, every entry whose directory contains the importing file declares the package. The CLI follows `dependency` to install other components and their packages. A component that only depends on another component has no declaration to repeat. Variant directories and files have no `npmDependencies` field.
 
+## What the kit lists
+
+The kit's root `package.json` lists `@emulsify/core` and the runtime packages declared by components in `system.emulsify.json`. Installed projects keep their starter's own `package.json`. The CLI adds the packages required by the components they choose.
+
+Use Core's versions of shared tools such as Vite, Sass, Jest, ESLint and Stylelint. Core's ESLint configuration checks both package manifests. In `devDependencies`, keep tools the kit needs beyond Core's dependencies, including its browser checks, token build, release tools and Git hooks. Keep React for the preview because Core takes it as a peer. The package scanner uses Babel parser 7 while Core uses 8.
+
+Storybook Docs is a project addon. Pin both `@storybook/addon-docs` and `storybook` to Core's exact Storybook version. Otherwise npm can satisfy the addon's peer range with a newer patch and install a second copy of Storybook.
+
+After a dependency change, run `npm ci`, `npm ls --all` and `npm run test:contract`. The [kit package checks](../tests/core-package-policy.test.mjs) verify that imports and commands borrowed from Core resolve to the same installed copy and reject redundant compatible declarations. When revisiting an override, compare `npm audit` with and without it and keep Core within its declared range.
+
 ## Add a package
 
 1. Run `npm install '<package>@<range>'`. Use a caret range on the version you tested for packages with multiple maintainers. For a package with a single maintainer, use `--save-exact` to pin the tested version. Upgrade that pin in its own PR and review the package diff there.
