@@ -4,7 +4,7 @@
   "description": "Emulsify UI Kit is the default Emulsify system that include design token integration with Figma.",
   "type": "module",
   "engines": {
-    "node": ">=24.13.0"
+    "node": ">=26.13.0"
   },
   "scripts": {
     "a11y": "npm run storybook-build && node scripts/storybook-order.mjs && node scripts/a11y-variants.mjs",
@@ -84,7 +84,7 @@
   },
   "dependencies": {
     "@arraypress/waveform-player": "2.1.0",
-    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#feat/skins",
+    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#codex/release-5.0.0",
     "@github/combobox-nav": "^3.0.2"
   },
   "devDependencies": {
@@ -99,7 +99,7 @@
     "@semantic-release/github": "^12.0.11",
     "@semantic-release/npm": "^13.2.0",
     "@semantic-release/release-notes-generator": "^14.1.1",
-    "@storybook/addon-docs": "10.6.5",
+    "@storybook/addon-docs": "11.0.5",
     "@storybook/storybook-deployer": "2.8.16",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
@@ -120,6 +120,7 @@
     "semantic-release": "^25.0.9",
     "semver": "^7",
     "style-dictionary": "^5.8.0",
+    "storybook": "11.0.5",
     "stylelint-config-clean-order": "10.0.0",
     "stylelint-order": "9.0.0"
   },
