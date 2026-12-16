@@ -31,6 +31,8 @@ Full-page examples lock **Container Colorway** and **Container Colorway Variatio
 
 For a new full page, use `globals: pageGlobals` and spread `pageParameters` from [the shared page helper](../src/storybook/examples/pages/pages.preview.component.js) in its meta. Keep the outer Container on the installed default in light. Let matching sections inherit by omitting both inputs. Set a different section's colorway and variation on its existing Container or forwarded component props. Request background paint independently. Include a dark section and a second colorway. See [Home](../src/storybook/examples/home.twig).
 
+[Examples → News Post](../src/storybook/examples/pages/news-post.twig) keeps the article on the page colorway. Its lead Media Box uses Sea Salt light, the Pull Quote uses Blue Plate light, and the closing Link Group uses Sea Salt dark. The Jump Menu links and the article’s H2 targets come from the same [section list](../src/storybook/examples/pages/news-post.yml), so they stay in reading order even before JavaScript runs.
+
 Add the story ID to [the full-page list](../scripts/full-page-examples.mjs). The test suite checks this list against the metas. Browser checks measure each page once per skin, palette, setting and viewport. Percy keeps the default, Classic and custom palette, plus Serif and Rounded on Home. Avoid extra snapshots that vary only locked globals.
 
 ## Compare Storybook builds
