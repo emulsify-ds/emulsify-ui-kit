@@ -20,8 +20,7 @@ const partial = process.argv.includes('--partial');
 const layoutProperty =
   /^(?:display|position|align-items|overflow(?:-x|-y|-wrap)?)$/u;
 
-function structure(entry, layer = 'components') {
-  const file = join('dist/css', entry + '.css');
+function structure(file, layer = 'components') {
   const sheet = parse(readFileSync(file, 'utf8'), { from: file });
   const declarations = [];
   sheet.walkDecls((decl) => {
@@ -74,17 +73,19 @@ for (const { path, name, styling } of index.components) {
   const entry = new URL(`../../${path}/${name}.scss`, import.meta.url);
   if (!existsSync(entry)) continue;
   if (partial && !existsSync(path)) continue;
-  const check = structure(join(relative('src/components', path), name));
+  const check = structure(
+    join('components', relative('src/components', path), name + '.css'),
+  );
   check(...(checks[name] ?? [blockSelector(styling.block)]));
   count += 1;
 }
 assert.ok(count, 'No installed component entries found');
 
-const layout = structure('src/layout/layout');
+const layout = structure('dist/css/src/layout/layout.css');
 for (const { styling } of index.layouts) {
   layout(blockSelector(styling.block));
 }
-structure('src/base/base', 'base')(
+structure('dist/css/src/base/base.css', 'base')(
   /^:focus-visible$/u,
   'outline',
   /max\(2px,\s*var\(--bw-focus/u,

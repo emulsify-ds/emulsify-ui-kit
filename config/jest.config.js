@@ -4,9 +4,9 @@
 
 export default {
   rootDir: '..',
-  testEnvironment: 'jsdom',
+  testEnvironment: '@emulsify/core/jest-environment-jsdom',
   testMatch: [
-    '<rootDir>/{components,src}/**/*.{test,spec}.{js,mjs,cjs}',
+    '<rootDir>/src/**/*.{test,spec}.{js,mjs,cjs}',
     '<rootDir>/tests/{components,layout,markup,util}/**/*.test.js',
   ],
   moduleNameMapper: {
@@ -19,7 +19,6 @@ export default {
     '\\.(codepoints|woff2|css)$': '<rootDir>/tests/helpers/vite-asset.cjs',
   },
   collectCoverageFrom: [
-    'components/**/*.{js,mjs,cjs}',
     'src/**/*.{js,mjs,cjs}',
     '!src/tokens/build-tokens.mjs',
   ],

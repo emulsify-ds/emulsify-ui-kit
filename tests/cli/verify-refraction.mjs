@@ -8,11 +8,19 @@ import { dirname, resolve } from 'node:path';
 const { STARTER_SKIN: skin } = process.env;
 assert.ok(skin, 'Set STARTER_SKIN to the installed skin or none');
 const air = skin === 'air';
+const { project } = JSON.parse(readFileSync('project.emulsify.json', 'utf8'));
+const mirrored =
+  project.platform === 'drupal' && project.singleDirectoryComponents;
+const root = mirrored ? 'components' : 'dist/css';
 const asset = 'dist/assets/air/refraction.svg';
-assert.deepEqual(globSync('dist/**/refraction.svg'), air ? [asset] : []);
+assert.deepEqual(
+  globSync('{dist,components}/**/refraction.svg'),
+  air ? [asset] : [],
+);
 
-const files = globSync('dist/css/**/*.css');
+const files = globSync(`${root}/**/*.css`);
 assert.ok(files.length, 'Build the starter before checking Air refraction');
+if (mirrored) files.push(...globSync('dist/css/**/*.css'));
 const filters = new Set(['emulsify-lens', 'emulsify-lens-large']);
 const references = new Set();
 for (const file of files) {
@@ -33,9 +41,9 @@ for (const file of files) {
 
 if (air) {
   // Relative URLs resolve from the consuming sheet. These are one level apart.
-  assert.ok(references.has('dist/css/video/video.css#emulsify-lens'));
+  assert.ok(references.has(`${root}/video/video.css#emulsify-lens`));
   assert.ok(
-    references.has('dist/css/navigation/main/main.css#emulsify-lens-large'),
+    references.has(`${root}/navigation/main/main.css#emulsify-lens-large`),
   );
   const svg = readFileSync(asset, 'utf8');
   const ids = Array.from(

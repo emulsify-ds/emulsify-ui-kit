@@ -131,7 +131,11 @@ describe.each(['CTA first', 'Accordion first'])('%s', (order) => {
   });
 
   test('opens and closes with Enter and Space and follows the native Tab sequence', async () => {
-    document.body.innerHTML = render();
+    // userEvent.tab() understands visibility but not the content-visibility
+    // jsdom applies to hidden-until-found panels. Skip their children until open.
+    document.body.innerHTML =
+      '<style>[hidden="until-found"] > * { visibility: hidden; }</style>' +
+      render();
     attach(document);
     const user = userEvent.setup();
     const first = getToggle();
@@ -160,6 +164,8 @@ describe.each(['CTA first', 'Accordion first'])('%s', (order) => {
     expect(first.getAttribute('aria-expanded')).toBe('false');
     expect(panel.getAttribute('hidden')).toBe('until-found');
     expect(document.activeElement).toBe(first);
+    await user.tab();
+    expect(document.activeElement).toBe(next);
   });
 
   test('activates optional bulk controls by keyboard and keeps their disabled state current', async () => {

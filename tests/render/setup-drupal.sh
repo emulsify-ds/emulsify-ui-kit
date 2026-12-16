@@ -5,7 +5,8 @@ set -euo pipefail
 site=$1
 starter=$(cd "$2" && pwd)
 test ! -e "$site"
-test -d "$starter/dist/components"
+test -d "$starter/components"
+test ! -L "$starter/components"
 
 composer create-project --no-interaction --no-progress --no-install \
   drupal/recommended-project "$site" '11.4.*'
@@ -25,16 +26,12 @@ mkdir -p web/themes/custom
 cp -R "$starter" "web/themes/custom/$theme"
 theme_path="web/themes/custom/$theme"
 
-# The starter leaves build output under dist. Drupal discovers SDCs under components.
-if [ ! -e "$theme_path/components" ]; then
-  ln -s dist/components "$theme_path/components"
-fi
 # shellcheck disable=SC2016 # PHP expands the variables.
 php -r '
   require "vendor/autoload.php";
   $info = Symfony\Component\Yaml\Yaml::parseFile($argv[1]);
   $info["enforce_prop_schemas"] = true;
-  foreach (["components" => "src/components", "layout" => "src/layout", "base" => "src/base", "assets" => "assets"] as $name => $path) {
+  foreach (["components" => "components", "layout" => "src/layout", "base" => "src/base", "assets" => "assets"] as $name => $path) {
     $info["components"]["namespaces"][$name] = [$path];
   }
   file_put_contents($argv[1], Symfony\Component\Yaml\Yaml::dump($info, 8));

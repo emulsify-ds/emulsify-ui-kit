@@ -98,15 +98,21 @@ test('uses independent native buttons and returns focus from the nearest submenu
   Drupal.behaviors.emulsifyMenu.attach(menu);
   Drupal.behaviors.emulsifyCta.attach(menu);
 
+  // Open the compact menu before trying to focus its submenu buttons.
+  const root = menu.querySelector(':scope > .js-menu__toggle');
+  root.click();
+  expect(panelFor(root).hidden).toBe(false);
   expect(toggle.hidden).toBe(false);
   expect(toggle.getAttribute('aria-expanded')).toBe('false');
   expect(panelFor(toggle).hidden).toBe(true);
   toggle.focus();
+  expect(document.activeElement).toBe(toggle);
   // Native Enter and Space dispatch the same click activation in a browser.
   toggle.click();
   nested.click();
   const leaf = panelFor(nested).querySelector('a');
   leaf.focus();
+  expect(document.activeElement).toBe(leaf);
   expect(key(leaf, 'Escape').defaultPrevented).toBe(true);
   expect(document.activeElement).toBe(nested);
   expect(panelFor(nested).hidden).toBe(true);

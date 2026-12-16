@@ -155,6 +155,8 @@ test('moves the same menu into the modal and restores focus across sizes', () =>
     if (!drawer.hidden) dialog.dispatchEvent(new Event('close'));
   };
 
+  // Give Main a measurable width so the inline panel opens before focus moves.
+  Object.defineProperty(navigation, 'clientWidth', { value: 1200 });
   bar.style.setProperty('--header-menu-mode', 'wide');
   for (const behavior of Object.values(Drupal.behaviors)) {
     behavior.attach(document);
@@ -165,6 +167,7 @@ test('moves the same menu into the modal and restores focus across sizes', () =>
 
   const firstLink = navigation.querySelector('a');
   firstLink.focus();
+  expect(document.activeElement).toBe(firstLink);
   bar.style.setProperty('--header-menu-mode', 'compact');
   getModeObserver(header).resize();
   expect(target.querySelector('nav')).toBe(navigation);
