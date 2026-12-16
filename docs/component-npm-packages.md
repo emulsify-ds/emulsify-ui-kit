@@ -67,15 +67,15 @@ Form Input imports `@github/combobox-nav` at `^3.0.2` to handle keyboard navigat
 
 The kit build emits the Form Input module, including the date and time pickers, at about 26 kB minified and 9 kB gzipped. Its stylesheet is about 32 kB and 4 kB. The Forms script measures 1.7 kB and 0.8 kB, and its stylesheet 63.4 kB and 5.1 kB. The Form Input asset also ships with `combobox-nav.LICENSE.txt` so consuming builds carry the notice beside the component.
 
-## Build limits in Emulsify Core 4.5.2
+## Build limits in Emulsify Core 5
 
-The build probe with Swiper 11.2.0 produced a self-contained bundle when one component imported Swiper. With two components, both entries imported a shared ES module. Drupal's automatic SDC JavaScript attachment uses classic script attributes. An explicit `libraryOverrides` module attachment also needs a deployed chunk at the expected relative path. Core's mirroring mode moved the entries without moving the shared chunk to that relative location. The contract limits each runtime package to one importing component directory. The same one-importer rule applies to runtime modules in `src/util/`. [Drupal SDC library construction](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Theme%21ComponentPluginManager.php/function/ComponentPluginManager%3A%3AlibraryFromDefinition/11.x)
+Drupal SDC builds put the compiled entry beside its Twig and YAML in `components/`. Core rewrites module imports from those entries to shared chunks in `dist/`. [Deploy both directories together](migration-2.0.md#deploy-the-drupal-build) and preserve their relative paths.
 
-When a bundle hoists package code to the top level, load it as a module to isolate scope. Drupal uses classic script attributes by default. Follow Form Input's `libraryOverrides.js` example and keep `core/drupal` and `core/once` as dependencies. In WordPress, enqueue the module after the behavior shim is available.
+Two entries importing the same package can produce a shared ES module. [Drupal’s automatic SDC attachment](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Theme%21ComponentPluginManager.php/function/ComponentPluginManager%3A%3AlibraryFromDefinition/11.x) uses classic script attributes, so it cannot execute static imports by default. The kit still limits each runtime package and each runtime module in `src/util/` to one importing component directory.
+
+When a bundle hoists package code to the top level, load it as a module to isolate scope. Follow Form Input's `libraryOverrides.js` example and keep `core/drupal` and `core/once` as dependencies. In WordPress, enqueue the module after the behavior shim is available.
 
 Use a bare Sass package import, as in the waveform example, to put the package CSS in the component's emitted stylesheet. Importing CSS from JavaScript can produce a separate stylesheet at the `dist/` root. Attach that stylesheet explicitly in Drupal. Storybook loads the extracted stylesheet in its own build.
-
-Inspect the consuming theme's asset paths. This kit's explicit structure configuration emits Twig and YAML under `dist/components/` and component assets under `dist/js/` and `dist/css/`. For a split build, assemble the deployed SDC with its built JavaScript and CSS beside its metadata so Drupal can discover them.
 
 ## Change or remove a package
 

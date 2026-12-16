@@ -30,6 +30,34 @@ Code uses its local behavior for clipboard feedback and the optional height togg
 
 For WordPress and standalone Twig setup, see [Loading component behaviors](../README.md#load-component-behaviors-outside-drupal).
 
+### WordPress asset directories
+
+Emulsify Core's WordPress build can write assets to `dist/css` and `dist/js`. If your starter uses those directories, add this filter to the child theme’s `functions.php` so the parent theme loads the built styles and scripts. [Emulsify WordPress asset loading](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/docs/asset-loading.md)
+
+```php
+add_filter(
+  'emulsify_theme_asset_directories',
+  static function ( array $directories, string $directory ): array {
+    if ( 'dist/components' !== $directory ) {
+      return $directories;
+    }
+
+    foreach ( array( '/dist/css', '/dist/js' ) as $path ) {
+      $directories[] = array(
+        'path' => get_stylesheet_directory() . $path,
+        'uri' => get_stylesheet_directory_uri() . $path,
+        'source' => 'child',
+        'priority' => 0,
+      );
+    }
+
+    return $directories;
+  },
+  10,
+  2
+);
+```
+
 ## Document functions
 
 Document every function in behavior and helper files, including inner callbacks and lifecycle methods. Describe its purpose, add a typed and described `@param` for each input, and add `@returns` for functions that produce a value. Use inline comments for reasons such as sharing a delegated listener or keeping a disclosure's focus target available. Stories, docs, and tests use a short file overview.

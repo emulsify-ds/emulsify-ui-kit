@@ -226,7 +226,7 @@ Measure text contrast against the backdrop that actually paints. Meet 4.5:1 for 
 
 For any Core functionality the kit needs, use [Emulsify Core PR #352](https://github.com/emulsify-ds/emulsify-core/pull/352), branch [`codex/release-5.0.0`](https://github.com/emulsify-ds/emulsify-core/tree/codex/release-5.0.0). Base Core fixes on that branch and target it for review. The PR itself targets `develop`.
 
-Step 99 replaces the step-97 `feat/skins` snapshot with [Core `2ae42bf`](https://github.com/emulsify-ds/emulsify-core/commit/2ae42bfad03342a155762ac03c3f0e4b96b9ea8e). Use Node ≥26.13.0 and match Core’s exact Storybook patch, currently 11.0.5. For each [companion change](refinement-prompts.md#core-50-companion), reproduce the need with the locked revision and test the PR’s current SHA. Prefer existing Core APIs for kit-specific behavior. Follow the [5.x migration guide](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md) and lock only tested revisions over HTTPS. Keep the published package switch in R2.
+Step 99 replaces the step-97 `feat/skins` snapshot with [Core `2ae42bf`](https://github.com/emulsify-ds/emulsify-core/commit/2ae42bfad03342a155762ac03c3f0e4b96b9ea8e). Step 103 advances the pin to [Core `a327974`](https://github.com/emulsify-ds/emulsify-core/commit/a327974793c05a572918c9e42d94d63119091e04) for Drupal SDC output. Use Node ≥26.13.0 and match Core’s exact Storybook patch, currently 11.0.5. For each [companion change](refinement-prompts.md#core-50-companion), reproduce the need with the locked revision and test the PR’s current SHA. Prefer existing Core APIs for kit-specific behavior. Follow the [5.x migration guide](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md) and lock only tested revisions over HTTPS. Keep the published package switch in R2.
 
 ## Accessibility invariants
 
@@ -246,7 +246,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
 
-- [ ] [103 · Single-directory components](refinement-prompts.md#103-single-directory-components) · `2.0/103-single-directory-components` — Build complete components in `components/`. Needs Core 5.0.0 change C1.
 - [ ] [104 · Skins beside components](refinement-prompts.md#104-skins-beside-components) · `2.0/104-skins-beside-components` — Keep each component's skin modules in its own folder. Needs Core 5.0.0 change C2 and CLI change L1.
 - [ ] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` — Rerun the 97l checks on the new candidate.
 
@@ -306,5 +305,6 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] 98 · Core lint preset, folded into 96b
 - [x] [99 · Core 5 and Storybook 11](refinement-prompts.md#99-core-5-and-storybook-11) · `2.0/99-core-5-storybook-11` · [#315](https://github.com/emulsify-ds/emulsify-ui-kit/pull/315) — Run on Core 5 with Node 26 and Storybook 11, with the same Storybook features and controls.
 - [x] [100 · Example colorways](refinement-prompts.md#100-example-colorways) · `2.0/100-example-colorways` · [#316](https://github.com/emulsify-ds/emulsify-ui-kit/pull/316) — Lock the colorway toolbar on full-page examples and let each section set its colorway.
+- [x] [103 · Single-directory components](refinement-prompts.md#103-single-directory-components) · `2.0/103-single-directory-components` — Build complete components in `components/`. Uses [Core 5.0.0 change C1](https://github.com/emulsify-ds/emulsify-core/pull/353).
 - [x] [101 · News Post example](refinement-prompts.md#101-news-post-example) · `2.0/101-news-post-example` · [#317](https://github.com/emulsify-ds/emulsify-ui-kit/pull/317) — Add a long article page, with a Media Box, from the Emulsify blog.
 - [x] [102 · Home example](refinement-prompts.md#102-home-example) · `2.0/102-home-example` · [#318](https://github.com/emulsify-ds/emulsify-ui-kit/pull/318) — Rebuild Home from emulsify.info's sections with kit components only.

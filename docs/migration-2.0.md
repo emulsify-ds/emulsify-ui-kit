@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Use Node.js 26.13.0 or later for local builds, containers, CI and Storybook hosting. The 2.0 release requires Emulsify Core 5.0 or later and Emulsify CLI 2.6.0 or later. For prerelease builds, [install the pinned CLI and Core revision](../README.md#use-the-emulsify-cli). The Core draft still reports 4.6.0. Check the HTTPS commit in `package-lock.json` to identify it.
+Use Node.js 26.13.0 or later for local builds, containers, CI and Storybook hosting. The 2.0 release requires Emulsify Core 5.0 or later and Emulsify CLI 2.6.0 or later. For prerelease builds, [install the pinned CLI and Core revision](../README.md#use-the-emulsify-cli). Check the HTTPS commit in `package-lock.json` to identify it.
 
 The CLI rewrites component IDs to the project's machine name and installs `@arraypress/waveform-player` at `2.1.0` with Audio Player. If you copy source by hand, install `@arraypress/waveform-player@2.1.0` in your theme before building. [Component npm package guide](component-npm-packages.md)
 
@@ -40,11 +40,13 @@ An inherited `--offcanvas-modal-width` now overrides the width preset selected w
 
 ### Storybook
 
-Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/2ae42bfad03342a155762ac03c3f0e4b96b9ea8e/docs/migration-5x.md)
+Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/a327974793c05a572918c9e42d94d63119091e04/docs/migration-5x.md)
 
 1. If you declare a Storybook addon, also declare `storybook` at Core’s exact patch to avoid a second copy from peer resolution. Match directly declared Storybook packages, including [the Docs addon](../README.md#preview-colorways-in-storybook), to Core’s exact patch (11.0.5 for the pinned draft). Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
 2. Remove `--no-open` from `storybook dev`. Set toolbar defaults in `initialGlobals` and the starting viewport in `initialGlobals.viewport.value`. Move `parameters.options.storySort` to `storySorts` in the main configuration and `parameters.componentSubtitle` to `parameters.docs.subtitle`.
 3. Check existing story links, controls and Docs in both the dev server and the static build. For browser checks with npm 12, review [Chrome setup and install script approvals](../README.md#requirements).
+
+If you use Core’s Jest environment, set `testEnvironment` to `@emulsify/core/jest-environment-jsdom`. Core now supplies jsdom 31. Point test discovery and coverage at source files and exclude generated `components/`.
 
 Emulsify Core has applied the project preview's named annotations automatically since 4.6.0. If you added your project's `preview.js` to `previewAnnotations` in `extendConfig`, remove that registration so its decorators run once. Keep the exports in `preview.js`. [Core 4.6.0 release notes](https://github.com/emulsify-ds/emulsify-core/blob/v4.6.0/docs/releases/4.6.0.md)
 
@@ -153,27 +155,19 @@ A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differi
 
 ### Deploy the Drupal build
 
-Enable the Components and Emulsify Tools modules in the Drupal site. After building, check how your theme loads the [split output](component-npm-packages.md#build-limits-in-emulsify-core-452). With the kit’s four structure roots and the prerelease Core pin, `dist/components/` contains SDC metadata and Twig. The compiled CSS and JavaScript are separate. If your build already colocates those files, skip the copy. Otherwise, run this from the theme root after each build, before deploying the generated components.
+Enable the Components and Emulsify Tools modules. Set `platform` to `drupal` and `singleDirectoryComponents` to `true` in the `project` object of `project.emulsify.json`. Keep the structure roots. The CLI uses them to place components in `src/components/`.
 
-```sh
-for component in dist/components/*; do
-  test -d "$component" || continue
-  for type in css js; do
-    source_dir="dist/$type/${component##*/}"
-    if test -d "$source_dir"; then
-      cp -R "$source_dir/." "$component/"
-    fi
-  done
-done
-```
+Treat the theme’s top-level `components/` as generated output. Before the first build, preserve any hand-written components in source control and move their sources into the configured source tree. Retire any post-build assembly step. If `components` is an old symbolic link, verify its target and remove only the link.
 
-Expose the assembled directory as the theme’s `components/` directory. For a new starter without that path, use `ln -s dist/components components` or deploy the assembled files there. Preserve existing project components. Keep `dist/css`, `dist/js` and asset paths available. In `<theme>.info.yml`, merge the Twig namespaces for the Components module, use an installed logo and keep your own theme machine name in the library attachment.
+Run `npm run build` and deploy `components/` as built. Each directory includes the component YAML, Twig, partials, compiled styles and scripts where present, and local assets. Ship `dist/` alongside it for shared assets, libraries and [shared chunks](component-npm-packages.md#build-limits-in-emulsify-core-5). Include the theme files, `src/layout/`, `src/base/` and `assets/` for the other namespaces.
+
+In `<theme>.info.yml`, point `@components` at the built directory, use an installed logo and keep your theme machine name in the library attachment.
 
 ```yaml
 logo: assets/images/logo-text.svg
 components:
   namespaces:
-    components: [src/components]
+    components: [components]
     layout: [src/layout]
     base: [src/base]
     assets: [assets]

@@ -10,7 +10,7 @@ From the kit root, run `nvm use` to select Node 26 LTS from `.nvmrc` (minimum 26
 
 At release, install the kit with Emulsify CLI 2.6.0 or later. [Installation commands](README.md#use-the-emulsify-cli)
 
-Until R2, use the Emulsify Core 5.0 draft on `codex/release-5.0.0` (reports 4.6.0). Update deliberately with `npm update @emulsify/core`. Verify the `git+https` URL and SHA in `package-lock.json` and match Core’s exact Storybook patch (11.0.5).
+Until R2, use the Emulsify Core 5.0 draft on `codex/release-5.0.0`. Update deliberately with `npm update @emulsify/core`. Verify the `git+https` URL and SHA in `package-lock.json` and match Core’s exact Storybook patch (11.0.5).
 
 Until R3, CI packs the CLI pinned by `EMULSIFY_CLI_COMMIT` in `.github/workflows/tests.yml`. Update the pin deliberately. The CLI reports the previous version, so leave `minimumCliVersion` unset until the npm release. To use the CI build in this shell, run these commands after `nvm use`.
 
@@ -28,7 +28,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | Command | Use |
 | --- | --- |
 | `npm run develop` | Start the asset watcher and Storybook together. |
-| `npm run build` | Build Drupal components and assets with Vite. |
+| `npm run build` | Build deployable Drupal SDCs in `components/` and shared assets in `dist/`. |
 | `npm run storybook` | Start the Storybook development server on port 6006. |
 | `npm run storybook-build` | Build Drupal assets and export static Storybook to `.out/`. |
 | `npm run test:storybook-inventory` | [Compare stories and Docs across builds](docs/storybook-conventions.md#compare-storybook-builds). |
@@ -55,7 +55,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run tokens:check` | Check colorway contrast and validate CSS skin settings with `--settings <file>`. [Theme files](docs/styling.md#theme-files) · [Skin settings files](docs/styling.md#skin-settings-files) |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
-The [Tests workflow](.github/workflows/tests.yml) runs validation, WCAG 2.2 audits and layout checks on pull requests. It checks Air, Classic and Structure only. Drupal builds cover Air and Classic with all colorways, Air with Cast Iron alone or Sea Salt and Pilot Light, and Structure only with System colors. CI builds WordPress and standalone starters and exercises both editors in a standalone essentials install. It upgrades an edited step-97 Drupal install with both pinned CLIs, rebuilds tokens and checks a second install byte for byte. After a build, `node tests/cli/verify-structure.mjs` checks component, Base and layout CSS. CI repeats this with `--unlayered` for all three skins. It checks skin switches, asset removal and reinstalls. It compares Twig.js renders with strict Drupal schemas (default and Structure only) and the Emulsify WordPress runtime. Percy runs for relevant changes when configured. GitHub Pages runs `npm run storybook-build`, Create tokens runs `npm run tokens:build` and Release runs `npm run test:release`.
+The [Tests workflow](.github/workflows/tests.yml) runs validation, WCAG 2.2 audits and layout checks for Air, Classic and Structure only. Drupal builds cover Air and Classic with all colorways, Air with Cast Iron alone or Sea Salt and Pilot Light, and Structure only with System colors. CI builds WordPress and standalone starters and exercises both editors in a standalone essentials install. It upgrades an edited step-97 Drupal install with both pinned CLIs, rebuilds tokens and checks a second install byte for byte. After a Drupal build, `node scripts/verify-sdc.mjs` checks each SDC. `node tests/cli/verify-structure.mjs` checks component, Base and layout CSS. CI also checks unlayered CSS in all three skins, skin switches, asset removal and reinstalls. It compares Twig.js renders with strict Drupal schemas (default and Structure only) and the Emulsify WordPress runtime. Percy runs for relevant changes when configured. GitHub Pages runs `npm run storybook-build`, Create tokens runs `npm run tokens:build` and Release runs `npm run test:release`.
 
 ## Directory map
 
