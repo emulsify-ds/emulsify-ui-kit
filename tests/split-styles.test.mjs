@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, posix, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { createSkinImporter, listSkins } from '@emulsify/core/skins';
 import scss from 'postcss-scss';
@@ -42,26 +43,19 @@ const stylesheetSources = globSync('src/**/*.{scss,css}', { cwd: root })
   )
   .sort();
 const isStorybookStyle = (path) => basename(path).startsWith('sb-');
-const skinDirectory = 'src/skins/';
+const isSkinStyle = (path) => path.includes('/skins/');
+const sourceStyles = stylesheetSources.filter((path) => !isSkinStyle(path));
+const skinStyles = stylesheetSources.filter(isSkinStyle);
 const kitSkins = listSkins(root).map(({ name }) => name);
-const skinStyles = stylesheetSources.filter((path) =>
-  path.startsWith(skinDirectory),
-);
-const skinModules = skinStyles
-  .filter((path) => /-skin\.(?:scss|css)$/u.test(path))
-  .map((path) => {
-    const [, , skin, ...parts] = path.split('/');
-    return { path, skin, slot: 'src/' + parts.join('/') };
-  });
+const modulePath = (slot, skin) =>
+  posix.join(posix.dirname(slot), 'skins', skin, basename(slot));
 const partials = new Map(
-  stylesheetSources
-    .filter((path) => !path.startsWith(skinDirectory))
-    .flatMap((path) => {
-      const match = /^_(.+)-(structure|skin)\.scss$/u.exec(basename(path));
-      if (!match) return [];
-      const [, name, layer] = match;
-      return [[path, { stem: `${posix.dirname(path)}/${name}`, layer }]];
-    }),
+  sourceStyles.flatMap((path) => {
+    const match = /^_(.+)-(structure|skin)\.scss$/u.exec(basename(path));
+    if (!match) return [];
+    const [, name, layer] = match;
+    return [[path, { stem: `${posix.dirname(path)}/${name}`, layer }]];
+  }),
 );
 const slots = new Set(
   [...partials]
@@ -158,7 +152,7 @@ function hookExceptions({ name, styling }) {
 
 const sourceOwners = new Map(entries.map(({ path }) => [path, []]));
 const unknownStyles = [];
-for (const path of stylesheetSources) {
+for (const path of sourceStyles) {
   if (
     isStorybookStyle(path) ||
     !/^src\/(?:components|layout)\//u.test(path) ||
@@ -222,10 +216,14 @@ for (const entry of entries) {
         if (layer === 'structure') {
           checkPartial(file, layer, styling, childHooks, errors);
         } else {
-          for (const module of skinModules.filter(
-            ({ slot }) => slot === file,
-          )) {
-            checkPartial(module.path, layer, styling, childHooks, errors);
+          for (const skin of kitSkins) {
+            checkPartial(
+              modulePath(file, skin),
+              layer,
+              styling,
+              childHooks,
+              errors,
+            );
           }
         }
       } else if (
@@ -289,21 +287,22 @@ test('each source skin slot forwards only its own path', () => {
   assert.deepEqual(errors, []);
 });
 
-test('each kit skin supplies a module for every slot', () => {
+test('each kit skin supplies exactly one module beside every slot', () => {
   assert.ok(kitSkins.length, 'The kit must ship a skin package');
-  const errors = [];
-  const modules = new Set(skinModules.map(({ path }) => path));
-  for (const skin of kitSkins) {
-    for (const slot of slots) {
-      const path = `${skinDirectory}${skin}/${slot.slice('src/'.length)}`;
-      if (!modules.has(path)) errors.push(`${skin} is missing ${path}`);
-    }
-  }
-  for (const { path, skin, slot } of skinModules) {
-    if (!kitSkins.includes(skin)) errors.push(`${path} needs a skin package`);
-    if (!slots.has(slot)) errors.push(`${path} has no slot at ${slot}`);
-  }
-  assert.deepEqual(errors, []);
+  const expected = [...slots].flatMap((slot) =>
+    kitSkins.map((skin) => modulePath(slot, skin)),
+  );
+  assert.deepEqual(
+    skinStyles.filter((path) => /-skin\.(?:scss|css)$/u.test(path)),
+    expected.sort(),
+  );
+  assert.deepEqual(
+    skinStyles.filter((path) =>
+      /^src\/skins\/[^/]+\/(?:base|components|layout)\//u.test(path),
+    ),
+    [],
+    'Kit packages must leave no styles in the legacy module directories',
+  );
 });
 
 test('skin styles do not load slots', () => {
@@ -419,20 +418,30 @@ for (const skin of [...kitSkins, 'none']) {
         },
       ],
     };
-    const errors = stylesheetSources
+    const loaded = new Set();
+    const errors = sourceStyles
       .filter(
-        (path) =>
-          !path.startsWith(skinDirectory) &&
-          (!path.endsWith('.scss') || !basename(path).startsWith('_')),
+        (path) => !path.endsWith('.scss') || !basename(path).startsWith('_'),
       )
       .flatMap((path) => {
-        const css = path.endsWith('.scss')
-          ? compile(resolve(root, path), options).css
-          : read(path);
+        const { css, loadedUrls } = path.endsWith('.scss')
+          ? compile(resolve(root, path), options)
+          : { css: read(path), loadedUrls: [] };
+        for (const url of loadedUrls) loaded.add(url.href);
         return cssLayerViolations(css, isStorybookStyle(path)).map(
           (violation) => `${path} ${violation}`,
         );
       });
     assert.deepEqual(errors, []);
+    for (const slot of slots) {
+      for (const name of kitSkins) {
+        const path = modulePath(slot, name);
+        assert.equal(
+          loaded.has(pathToFileURL(resolve(root, path)).href),
+          skin === name,
+          `${path} with ${skin} selected`,
+        );
+      }
+    }
   });
 }

@@ -49,6 +49,22 @@ it('emits the full layer order once before the stylesheet rules', () => {
   assert.equal(css.split(declaration).length, 2);
 });
 
+it('loads the Base font files for the selected skin only', () => {
+  for (const skin of ['air', 'classic', 'none']) {
+    const { css } = sass.compileString("@use 'base/base';", {
+      loadPaths,
+      importers: [createSkinImporter({ projectDir, skin })],
+    });
+    assert.equal(css.includes('/assets/fonts/mona-sans/'), skin === 'air');
+    assert.equal(css.includes('/assets/fonts/inter/'), skin === 'classic');
+    assert.equal(
+      css.includes('/assets/fonts/source-serif-4/'),
+      skin !== 'none',
+    );
+    if (skin === 'none') assert.doesNotMatch(css, /@font-face/u);
+  }
+});
+
 it('defines every System color role before the named colorways', () => {
   for (const layers of [true, false]) {
     const { css } = sass.compileString(

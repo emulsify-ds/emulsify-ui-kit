@@ -33,7 +33,6 @@ const stylesheet = /\.(?:scss|sass|css)$/u;
 const slotPartial = /^_.+-skin\.scss$/u;
 const slotForward = /^@forward\s+['"]emulsify-skin:([\w/-]+)['"];\s*$/mu;
 const tokenSlot = 'base/tokens-skin';
-const tokenModule = join('base', '_tokens-skin.scss');
 const usage = `Usage: node scripts/emulsify-skin.mjs <command>
   list
   new <name> [--extends <skin> | --copy <skin>] [--label <text>]
@@ -97,15 +96,15 @@ function assertName(name) {
     throw new Error(`Invalid skin name: ${JSON.stringify(name)}.`);
 }
 
-function files(directory, excluded = new Set()) {
+function files(directory, skip) {
   if (!checked(directory, 'isDirectory')) return [];
   return readdirSync(directory)
     .sort()
     .flatMap((name) => {
       const path = join(directory, name);
-      if (excluded.has(path)) return [];
+      if (skip?.(path)) return [];
       const stat = checked(path);
-      if (stat.isDirectory()) return files(path, excluded);
+      if (stat.isDirectory()) return files(path, skip);
       if (!stat.isFile())
         throw new Error(`Unexpected path: ${relative(root, path)}.`);
       return [path];
@@ -143,7 +142,12 @@ function readSkins(directory) {
         `Invalid skin metadata in ${relative(root, join(path, 'skin.json'))}.`,
       );
     }
-    skins.set(name, { directory: path, data, label: data.label ?? name });
+    skins.set(name, {
+      directory: path,
+      sources: [path],
+      data,
+      label: data.label ?? name,
+    });
   }
   return skins;
 }
@@ -239,14 +243,44 @@ function namedSlots(structure, names, includeBase) {
   });
 }
 
-function readSlots(directory, excluded) {
-  return files(directory, excluded)
+function readSlots(directory, excluded, folders) {
+  return files(directory, (path) => {
+    if (excluded?.has(path)) return true;
+    if (basename(path) !== 'skins') return false;
+    folders?.add(path);
+    return true;
+  })
     .filter((path) => slotPartial.test(basename(path)))
     .map((path) => {
       const name = slotForward.exec(readFileSync(path, 'utf8'))?.[1];
       if (!name) throw new Error(`Invalid skin slot: ${relative(root, path)}.`);
-      return { name };
+      return { name, directory: dirname(path) };
     });
+}
+
+// Discover actual skin directories even if the last slot was removed.
+function installedSlots(structure, skins) {
+  const folders = new Set();
+  const slots = Object.values(structure).flatMap((directory) =>
+    readSlots(directory, undefined, folders),
+  );
+  const slotDirectories = new Set(slots.map(({ directory }) => directory));
+  for (const folder of folders) {
+    checked(folder, 'isDirectory');
+    for (const name of readdirSync(folder)) {
+      const path = join(folder, name);
+      if (!checked(path).isDirectory()) continue;
+      const skin = skins.get(name);
+      if (!skin)
+        throw new Error(`No installed skin for ${relative(root, path)}.`);
+      if (!slotDirectories.has(dirname(folder)))
+        throw new Error(
+          `Skin folder has no matching slot: ${relative(root, path)}.`,
+        );
+      skin.sources.push(path);
+    }
+  }
+  return slots;
 }
 
 function moduleFiles(path) {
@@ -270,18 +304,25 @@ function moduleFiles(path) {
   return direct.length ? direct : styles(join(path, 'index'));
 }
 
-function findModule(directory, name) {
-  const matches = moduleFiles(resolveInside(directory, name));
-  if (matches.length > 1)
-    throw new Error(
-      `Ambiguous skin module for "${name}" in ${relative(root, directory)}.`,
-    );
-  return matches[0];
+function beside(slot, name) {
+  return join(slot.directory, 'skins', name);
 }
 
-function canonicalModule(directory, name) {
-  const path = resolveInside(directory, name);
-  return join(dirname(path), `_${basename(path)}.scss`);
+function packageFolder(slot, skin) {
+  return dirname(resolveInside(skin.directory, slot.name));
+}
+
+function findModule(skin, slot) {
+  const file = basename(slot.name);
+  const matches = [
+    ...moduleFiles(join(beside(slot, skin.data.name), file)),
+    ...moduleFiles(resolveInside(skin.directory, slot.name)),
+  ];
+  if (matches.length > 1)
+    throw new Error(
+      `Ambiguous skin module for "${slot.name}": ${matches.map((path) => relative(root, path)).join(' and ')}.`,
+    );
+  return matches[0];
 }
 
 function assetPaths(skin) {
@@ -295,21 +336,23 @@ function assetPaths(skin) {
 const styleLoad =
   /(@(?:use|forward|import)\s+|(?:\bmeta\.)?load-css\(\s*)(['"])([^'"]+)\2/gu;
 
-function rebaseSkinLoads(contents, from, to, sourceSkin) {
+function rebaseSkinLoads(contents, from, to, relocate = (path) => path) {
   return contents.replace(styleLoad, (original, statement, quote, target) => {
     if (/[:\\]/u.test(target) || isAbsolute(target)) return original;
     const source = resolve(dirname(from), target);
+    // Leave Sass load-path imports alone. A copy targets its own helpers,
+    // while an override can still reach a helper provided by a parent.
+    if (!isInside(root, source) || !moduleFiles(source).length) return original;
+    const moved = relocate(source);
     const destination = resolve(dirname(to), target);
-    // Shared Sass stays at the same relative depth. Preserve a missing
-    // package-local helper by loading it from the inherited module's skin.
     if (
-      !isInside(sourceSkin, source) ||
-      !moduleFiles(source).length ||
-      moduleFiles(destination).length
-    ) {
+      moved === destination ||
+      (source === moved &&
+        isInside(root, destination) &&
+        moduleFiles(destination).length)
+    )
       return original;
-    }
-    const rebased = relative(dirname(to), source).split(sep).join('/');
+    const rebased = relative(dirname(to), moved).split(sep).join('/');
     return `${statement}${quote}${rebased}${quote}`;
   });
 }
@@ -374,7 +417,53 @@ function showChanges(plan, dryRun) {
   }
 }
 
-function addSkin(directory, skins, name, options, buildTokens) {
+// Move package modules and their local helpers beside the installed slots.
+// Keep package-level Sass libraries and token sources in the new package.
+function copySkin(source, target, label, slots) {
+  const moves = new Map([[source.directory, target]]);
+  const modules = new Set();
+  let tokens;
+  for (const slot of slots) {
+    const folder = beside(slot, basename(target));
+    moves.set(packageFolder(slot, source), folder);
+    moves.set(beside(slot, source.data.name), folder);
+    const module = findModule(source, slot);
+    if (slot.name === tokenSlot) tokens = module;
+    else if (module) modules.add(module);
+  }
+  function relocate(path) {
+    let parent = path;
+    while (parent !== root && !moves.has(parent)) parent = dirname(parent);
+    return moves.has(parent)
+      ? join(moves.get(parent), relative(parent, path))
+      : path;
+  }
+
+  const copies = new Map();
+  for (const path of source.sources.flatMap((folder) => files(folder))) {
+    if (path === join(source.directory, 'skin.json') || path === tokens)
+      continue;
+    const destination = relocate(path);
+    if (destination === path || copies.has(destination))
+      throw new Error(
+        `Cannot copy ${relative(root, path)} to ${relative(root, destination)}.`,
+      );
+    let contents = readFileSync(path);
+    if (stylesheet.test(path)) {
+      contents = rebaseSkinLoads(
+        contents.toString('utf8'),
+        path,
+        destination,
+        relocate,
+      );
+      if (modules.has(path)) contents = withSkinComment(path, contents, label);
+    }
+    copies.set(destination, contents);
+  }
+  return [...copies].map(([path, contents]) => write(path, contents));
+}
+
+function addSkin(directory, skins, name, options, buildTokens, slots, dryRun) {
   assertName(name);
   const target = resolveInside(directory, name);
   if (checked(target)) throw new Error(`Skin "${name}" already exists.`);
@@ -400,53 +489,35 @@ function addSkin(directory, skins, name, options, buildTokens) {
     assets: assets ?? [],
     hooks: hooks ?? [],
   };
-  const copies =
-    copy === undefined
-      ? []
-      : files(inherited.directory)
-          .filter(
-            (path) =>
-              !['skin.json', tokenModule].includes(
-                relative(inherited.directory, path),
-              ),
-          )
-          .map((path) => {
-            const destination = relative(inherited.directory, path);
-            const contents = readFileSync(path);
-            return [
-              destination,
-              /(?:^|[\\/])_?.+-skin\.(?:scss|sass|css)$/u.test(destination)
-                ? withSkinComment(path, contents.toString('utf8'), label)
-                : contents,
-            ];
-          });
-  return [
-    action('Create', target, () => {
-      mkdirSync(directory, { recursive: true });
-      const scratch = mkdtempSync(join(directory, '.emulsify-skin-'));
-      try {
-        writeFileSync(join(scratch, 'skin.json'), json(data));
-        mkdirSync(join(scratch, 'tokens'));
-        for (const [name, contents] of copies) {
-          const destination = resolveInside(scratch, name);
-          mkdirSync(dirname(destination), { recursive: true });
-          writeFileSync(destination, contents);
-        }
-        renameSync(scratch, target);
-        try {
-          execFileSync(process.execPath, [buildTokens], {
-            cwd: root,
-            stdio: 'inherit',
-          });
-        } catch (error) {
-          rmSync(target, { recursive: true, force: true });
-          throw error;
-        }
-      } finally {
-        rmSync(scratch, { recursive: true, force: true });
-      }
-    }),
+  const folders = new Set(slots.map((slot) => beside(slot, name)));
+  // The token build refreshes every installed skin, including the parent.
+  const tokens = slots.find((slot) => slot.name === tokenSlot);
+  if (tokens) {
+    for (const skin of skins.values()) findModule(skin, tokens);
+  }
+  for (const folder of folders) {
+    if (checked(folder))
+      throw new Error(`Skin folder already exists: ${relative(root, folder)}.`);
+  }
+  const plan = [
+    action('Create', target, () =>
+      mkdirSync(join(target, 'tokens'), { recursive: true }),
+    ),
+    write(join(target, 'skin.json'), json(data)),
+    ...(copy ? copySkin(inherited, target, label, slots) : []),
   ];
+  if (dryRun) return showChanges(plan, true);
+  try {
+    showChanges(plan, false);
+    execFileSync(process.execPath, [buildTokens], {
+      cwd: root,
+      stdio: 'inherit',
+    });
+  } catch (error) {
+    for (const path of [target, ...folders])
+      rmSync(path, { recursive: true, force: true });
+    throw error;
+  }
 }
 
 function changeModules(command, names, options, structure, skins, active) {
@@ -454,44 +525,46 @@ function changeModules(command, names, options, structure, skins, active) {
   if (selected === 'none')
     throw new Error('Choose an installed skin with --skin or skin:use.');
   const [skin, ...parents] = skinChain(skins, selected);
-  return namedSlots(structure, names, options.base).flatMap(
-    ({ name, title }) => {
-      if (name === tokenSlot) return [];
-      const own = findModule(skin.directory, name);
-      if (command === 'clear') {
-        const path = own ?? canonicalModule(skin.directory, name);
-        const contents = emptyModule(path, skin.label, title);
-        return own && readFileSync(own, 'utf8') === contents
-          ? []
-          : [write(path, contents)];
-      }
-      if (own) return [];
-      for (const parent of parents) {
-        const original = findModule(parent.directory, name);
-        if (!original) continue;
-        const destination = resolveInside(
-          skin.directory,
-          relative(parent.directory, original),
-        );
-        const contents = rebaseSkinLoads(
-          readFileSync(original, 'utf8'),
-          original,
+  return namedSlots(structure, names, options.base).flatMap((slot) => {
+    const { name, title } = slot;
+    if (name === tokenSlot) return [];
+    const own = findModule(skin, slot);
+    const folder = beside(slot, selected);
+    if (command === 'clear') {
+      const legacy = own && isInside(skin.directory, own);
+      const path =
+        own && !legacy ? own : join(folder, `_${basename(name)}.scss`);
+      const contents = emptyModule(path, skin.label, title);
+      if (!legacy && own && readFileSync(own, 'utf8') === contents) return [];
+      const plan = [write(path, contents)];
+      if (legacy) plan.push(action('Remove', own, () => rmSync(own)));
+      return plan;
+    }
+    if (own) return [];
+    for (const parent of parents) {
+      const original = findModule(parent, slot);
+      if (!original) continue;
+      const from = isInside(parent.directory, original)
+        ? packageFolder(slot, parent)
+        : beside(slot, parent.data.name);
+      const destination = resolveInside(folder, relative(from, original));
+      const contents = rebaseSkinLoads(
+        readFileSync(original, 'utf8'),
+        original,
+        destination,
+      );
+      return [
+        write(
           destination,
-          parent.directory,
-        );
-        return [
-          write(
-            destination,
-            withSkinComment(destination, contents, skin.label, title),
-          ),
-        ];
-      }
-      return [];
-    },
-  );
+          withSkinComment(destination, contents, skin.label, title),
+        ),
+      ];
+    }
+    return [];
+  });
 }
 
-function removeSkin(name, skins, active, configured) {
+function removeSkin(name, skins, active, configured, structure) {
   const skin = skins.get(name);
   if (!skin) throw new Error(`Unknown skin "${name}". ${removalHelp}`);
   if (name === active || name === configured)
@@ -506,14 +579,19 @@ function removeSkin(name, skins, active, configured) {
       `Skin "${name}" is extended by ${dependents.map(({ data }) => data.name).join(', ')}.`,
     );
 
+  installedSlots(structure, skins);
   const otherAssets = [...skins.values()]
     .filter((other) => other !== skin)
     .flatMap(assetPaths);
-  if (otherAssets.some((path) => isInside(skin.directory, path))) {
+  if (
+    otherAssets.some((path) =>
+      skin.sources.some((folder) => isInside(folder, path)),
+    )
+  ) {
     throw new Error(`Another skin lists an asset inside ${name}'s package.`);
   }
   const assets = assetPaths(skin)
-    .filter((path) => !isInside(skin.directory, path))
+    .filter((path) => !skin.sources.some((folder) => isInside(folder, path)))
     .filter(
       (path) =>
         !otherAssets.some(
@@ -523,15 +601,17 @@ function removeSkin(name, skins, active, configured) {
     .filter((path) => checked(path, 'isDirectory'));
 
   // Validate the full plan before starting a destructive operation.
+  const protectedPaths = [
+    join(root, '.git'),
+    dirname(skin.directory),
+    join(root, 'scripts'),
+    ...Object.values(structure),
+  ];
   for (const path of assets) {
     if (
-      [
-        join(root, '.git'),
-        dirname(projectFile),
-        dirname(skin.directory),
-        join(root, 'scripts'),
-      ].some((protectedPath) => isInside(path, protectedPath)) ||
-      isInside(join(root, '.git'), path)
+      protectedPaths.some(
+        (source) => isInside(path, source) || isInside(source, path),
+      )
     ) {
       throw new Error(
         `Refusing to remove an unexpected asset path: ${relative(root, path)}.`,
@@ -542,13 +622,11 @@ function removeSkin(name, skins, active, configured) {
     action('Remove', path, () =>
       rmSync(path, { recursive: true, force: true }),
     );
-  return [...assets.map(remove), remove(skin.directory)];
+  return [...assets, ...skin.sources].map(remove);
 }
 
 function checkSkins(skins, structure) {
-  const slots = Object.values(structure).flatMap((directory) =>
-    readSlots(directory),
-  );
+  const slots = installedSlots(structure, skins);
   for (const skin of skins.values()) {
     skinChain(skins, skin.data.name);
     for (const path of assetPaths(skin)) {
@@ -558,11 +636,11 @@ function checkSkins(skins, structure) {
         );
     }
     const modules = new Set(
-      slots.map(({ name }) => findModule(skin.directory, name)).filter(Boolean),
+      slots.map((slot) => findModule(skin, slot)).filter(Boolean),
     );
-    for (const path of files(skin.directory).filter((file) =>
-      stylesheet.test(file),
-    )) {
+    for (const path of skin.sources
+      .flatMap((folder) => files(folder))
+      .filter((file) => stylesheet.test(file))) {
       const source = readFileSync(path, 'utf8');
       if (/['"]emulsify-skin:/u.test(source)) {
         throw new Error(
@@ -650,14 +728,13 @@ function run() {
       return;
     }
     case 'new':
-      showChanges(
-        addSkin(
-          directory,
-          skins,
-          names[0],
-          options,
-          join(sourceRoot, 'tokens', 'build-tokens.mjs'),
-        ),
+      addSkin(
+        directory,
+        skins,
+        names[0],
+        options,
+        join(sourceRoot, 'tokens', 'build-tokens.mjs'),
+        installedSlots(structurePaths(config, sourceRoot), skins),
         dryRun,
       );
       return;
@@ -703,7 +780,16 @@ function run() {
     case 'remove': {
       skinChain(skins, active.name);
       const configured = selection(config, settings, skins, '').name;
-      showChanges(removeSkin(names[0], skins, active.name, configured), dryRun);
+      showChanges(
+        removeSkin(
+          names[0],
+          skins,
+          active.name,
+          configured,
+          structurePaths(config, sourceRoot),
+        ),
+        dryRun,
+      );
       return;
     }
     case 'check':

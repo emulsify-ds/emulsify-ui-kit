@@ -138,6 +138,7 @@ test('new components meet the contract after replacing scaffold placeholders', a
       }
       const files = new Set();
       for (const filename of readdirSync(componentDirectory)) {
+        if (filename === 'skins') continue;
         const path = join(componentDirectory, filename);
         const text = readFileSync(path, 'utf8');
         if (text.includes(marker)) files.add(filename);
@@ -199,14 +200,7 @@ test('new components meet the contract after replacing scaffold placeholders', a
       for (const skin of ['air', 'classic', 'second']) {
         assert.equal(
           readFileSync(
-            join(
-              cwd,
-              'src/skins',
-              skin,
-              'components',
-              componentPath,
-              `_${component}-skin.scss`,
-            ),
+            join(componentDirectory, 'skins', skin, `_${component}-skin.scss`),
             'utf8',
           ),
           `// Add the skin styles for ${entry.title} here.\n`,

@@ -494,13 +494,10 @@ function writeScaffold(componentPath, section, behavior) {
     }
     writeFileSync(join(testDirectory, `${name}.test.js`), test);
     for (const manifest of globSync('*/skin.json', { cwd: 'src/skins' })) {
-      const skinDirectory = join('src/skins', dirname(manifest));
-      const directory = join(skinDirectory, 'components', componentPath);
-      const firstCreated = mkdirSync(directory, { recursive: true });
-      if (firstCreated) created.push(firstCreated);
+      const directory = join(componentDirectory, 'skins', dirname(manifest));
+      mkdirSync(directory, { recursive: true });
       const module = join(directory, `_${name}-skin.scss`);
       writeFileSync(module, skinModule, { flag: 'wx' });
-      created.push(module);
     }
 
     components.push({

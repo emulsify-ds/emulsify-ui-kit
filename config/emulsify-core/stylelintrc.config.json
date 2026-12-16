@@ -53,7 +53,7 @@
       }
     },
     {
-      "files": ["../../src/**/*-skin.scss", "../../src/skins/**/*.scss"],
+      "files": ["../../src/**/*-skin.scss", "../../src/**/skins/**/*.scss"],
       "reportDescriptionlessDisables": true,
       "rules": {
         "emulsify/structure-skin": [

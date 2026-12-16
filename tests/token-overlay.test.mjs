@@ -4,7 +4,7 @@
 
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import {
   copyFile,
   cp,
@@ -264,6 +264,14 @@ test('building the 19-role fixture derives each new role from the merged theme',
   const { colorways, colorwayRoleValues } = readJson(
     join(output, 'tokens.json'),
   );
+  for (const skin of ['air', 'classic']) {
+    assert.ok(
+      existsSync(join(output, 'base/skins', skin, '_tokens-skin.scss')),
+    );
+    assert.ok(
+      !existsSync(join(output, 'skins', skin, 'base/_tokens-skin.scss')),
+    );
+  }
   for (const [name, theme] of Object.entries(original)) {
     for (const variation of ['light', 'dark']) {
       assert.equal(Object.keys(theme[variation]).length, 19);
