@@ -39,6 +39,21 @@ Text with Media pairs the Emulsify Drupal placeholder with a YouTube link on Sea
 
 Add the story ID to [the full-page list](../scripts/full-page-examples.mjs). The test suite checks this list against the metas. Browser checks measure each page once per skin, palette, setting and viewport. Percy keeps the default, Classic and custom palette, plus Serif and Rounded on Home. Avoid extra snapshots that vary only locked globals.
 
+## GitHub Pages and manual builds
+
+The [Pages workflow](../.github/workflows/deploy-to-gh-pages.yml) runs `npm run storybook-build` and deploys `.out/` through GitHub Actions. Percy reads the same directory with `npm run visreg-ci`.
+
+For a manual deployment to a `gh-pages` branch, `npm run storybook-deploy` builds the project and Storybook, then pushes the contents of `.out/` to that branch. This repository serves the Actions artifact. To check the manual command without pushing or contacting a remote repository, use a temporary local target.
+
+```sh
+scratch=$(mktemp -d)
+git init --bare "$scratch/target.git"
+CACHE_DIR="$scratch/cache" GIT_ALLOW_PROTOCOL=file npm run storybook-deploy -- --no-push --repo "$scratch/target.git"
+git --git-dir="$scratch/target.git" for-each-ref
+```
+
+The final command should print nothing. The local cache contains the preview commit and `.out/` stays available for Percy.
+
 ## Compare Storybook builds
 
 Before upgrading Storybook or Core, save the inventory alongside the [computed style parity captures](styling.md#check-computed-style-parity). Keep the files outside the checkout. The inventory checks story and Docs IDs, sidebar order, toolbar choices, addon tabs, controls and Docs content in Chrome.
