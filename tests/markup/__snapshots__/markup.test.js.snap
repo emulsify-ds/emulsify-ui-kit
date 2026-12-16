@@ -42476,9 +42476,11 @@ exports[`Examples/Basic basic 1`] = `
           tabindex="-1"
         >
           <div
-            class="container js-container"
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="sea-salt light"
             data-component-layout="stacked"
             data-component-spacing="two"
             data-component-style="none"
@@ -42701,9 +42703,11 @@ exports[`Examples/Basic basic 1`] = `
             </div>
           </article>
           <section
-            class="container js-container"
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="pilot-light light"
             data-component-layout="stacked"
             data-component-spacing="one"
             data-component-style="none"
@@ -43596,9 +43600,11 @@ exports[`Examples/Documentation Page DocumentationPage 1`] = `
           tabindex="-1"
         >
           <div
-            class="container js-container"
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="blue-plate dark"
             data-component-layout="stacked"
             data-component-spacing="two"
             data-component-style="none"
@@ -44497,9 +44503,11 @@ exports[`Examples/Event Page EventPage 1`] = `
           tabindex="-1"
         >
           <div
-            class="container js-container"
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="sea-salt dark"
             data-component-layout="stacked"
             data-component-spacing="one"
             data-component-style="none"
@@ -44541,9 +44549,11 @@ exports[`Examples/Event Page EventPage 1`] = `
             </div>
           </div>
           <div
-            class="container js-container"
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="sea-salt dark"
             data-component-layout="stacked"
             data-component-spacing="none-top"
             data-component-style="none"
@@ -45549,7 +45559,7 @@ exports[`Examples/Home home 1`] = `
             data-align-container-intro="left"
             data-component-alignment="center"
             data-component-bg="true"
-            data-component-colorway="cast-iron dark"
+            data-component-colorway="sea-salt dark"
             data-component-layout="stacked"
             data-component-spacing="two"
             data-component-style="none"
@@ -45883,6 +45893,7 @@ exports[`Examples/Home home 1`] = `
             data-align-container-intro="left"
             data-component-alignment="center"
             data-component-bg="true"
+            data-component-colorway="blue-plate light"
             data-component-layout="stacked"
             data-component-spacing="one"
             data-component-style="none"
@@ -46656,9 +46667,11 @@ exports[`Examples/Listing Page ListingPage 1`] = `
           tabindex="-1"
         >
           <div
-            class="container js-container"
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="sea-salt light"
             data-component-layout="stacked"
             data-component-spacing="one"
             data-component-style="none"
@@ -46695,9 +46708,11 @@ exports[`Examples/Listing Page ListingPage 1`] = `
             </div>
           </div>
           <div
-            class="container js-container"
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="sea-salt light"
             data-component-layout="stacked"
             data-component-spacing="none-top"
             data-component-style="none"
@@ -47900,9 +47915,11 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
             </div>
           </div>
           <div
-            class="container js-container"
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="sea-salt dark"
             data-component-layout="stacked"
             data-component-spacing="two"
             data-component-style="none"
@@ -48042,9 +48059,11 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
             </div>
           </div>
           <div
-            class="container js-container"
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="pilot-light light"
             data-component-layout="stacked"
             data-component-spacing="two"
             data-component-style="none"
@@ -48530,9 +48549,11 @@ exports[`Examples/Search Results SearchResults 1`] = `
           tabindex="-1"
         >
           <div
-            class="container js-container"
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="pilot-light light"
             data-component-layout="stacked"
             data-component-spacing="one"
             data-component-style="none"
@@ -48564,9 +48585,11 @@ exports[`Examples/Search Results SearchResults 1`] = `
             </div>
           </div>
           <div
-            class="container js-container"
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="pilot-light light"
             data-component-layout="stacked"
             data-component-spacing="none-top"
             data-component-style="none"

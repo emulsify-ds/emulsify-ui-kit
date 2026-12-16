@@ -231,6 +231,8 @@ Replace `data-component-theme` in CSS, exported role remaps and observers with `
 
 In Storybook, remove the Brand registration and `createContainerThemeControls()`. Replace `args=theme:sea-salt;themeVariation:dark` with `globals=colorway:sea-salt;colorwayVariation:dark` in links. Remove equivalent color defaults and argTypes from Docs and stories. Pass `{ context: storybookContainerContext }` to `renderTwig` so the preview uses the selection on its first frame. Actual section props still belong to the Twig template. [Preview setup](../README.md#preview-colorways-in-storybook)
 
+To share a toolbar selection, link to a component or a section example such as `examples-tags--highlight`. [Full-page examples](storybook-conventions.md#example-colorways) now keep their authored section colors even when old links specify a different colorway. The Skin control still applies to the whole page. Installed component APIs are unchanged.
+
 Replace `--brand none` with `--colorway system` in browser checks. For custom palette coverage use `--palette custom` or `--palette alternate` and run `npm run test:palette-reach`.
 
 The color sources build into `emulsify.colorways`, after `emulsify.tokens` and before `emulsify.base.structure`. Replace `emulsify.themes` in any layer order statement copied into project stylesheets. With no named colorway installed, System supplies light and dark roles from CSS system colors.

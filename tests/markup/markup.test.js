@@ -589,7 +589,7 @@ for (const storyFile of storyFiles) {
         meta.title.startsWith('Base/') ||
         meta.title === 'Guides/Icon Browser'
       ) {
-        test(name + ' renders the toolbar selection in Docs', () => {
+        test(name + ' renders the effective colorway in Docs', () => {
           const args = fresh({ ...meta.args, ...story.args });
           expectNoColorwayControls(args, {
             ...meta.argTypes,
@@ -601,6 +601,8 @@ for (const storyFile of storyFiles) {
           const globals = {
             colorway: 'sea-salt',
             colorwayVariation: gradient ? 'light' : 'dark',
+            ...meta.globals,
+            ...story.globals,
           };
           const markup = normalize(
             renderToStaticMarkup(render(args, { viewMode: 'docs', globals })),
@@ -609,7 +611,9 @@ for (const storyFile of storyFiles) {
             ...markup.querySelectorAll('[data-component-colorway]'),
           ];
           expect(sections.length).toBeGreaterThan(0);
-          expect(sections[0].dataset.componentColorway).toBe('sea-salt dark');
+          expect(sections[0].dataset.componentColorway).toBe(
+            meta.parameters?.hasPageMain ? 'cast-iron light' : 'sea-salt dark',
+          );
           if (meta.title === 'Base/Colors') {
             const [light, dark] = args.sections;
             expect(

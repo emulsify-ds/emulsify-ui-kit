@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { gunzipSync } from 'node:zlib';
+import { compareCapture } from '../scripts/style-parity.mjs';
 import {
   decodeCase,
   encodeCase,
@@ -15,6 +16,7 @@ import {
   saveCapture,
 } from '../scripts/style-parity-archive.mjs';
 import {
+  caseKey,
   compileAllowlist,
   diffCase,
   elementKey,
@@ -195,6 +197,37 @@ test('invalid allow files and invalid or duplicate captures fail validation', ()
     () => validateCapture(capture(sample({ opacity: 1 }))),
     /Invalid style parity state/,
   );
+});
+
+test('older dark page captures still compare, and missing section cases still fail', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'emulsify-style-parity-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const file = join(directory, 'styles.json.gz');
+  const page = sample({ color: 'black' }, { story: 'examples-home--home' });
+  page.states.hover = { [card]: { color: 'blue' } };
+  const oldDark = sample(
+    { color: 'white' },
+    { story: page.story, variation: 'dark' },
+  );
+  const section = sample(
+    { color: 'white' },
+    { story: 'examples-tags--highlight', variation: 'dark' },
+  );
+  const archive = async (entry) => ({
+    key: caseKey(entry),
+    archive: await encodeCase(entry),
+  });
+  await saveCapture(
+    file,
+    await Promise.all([page, oldDark, section].map(archive)),
+  );
+  const current = [await archive(page)];
+  const [same, changed, missing] = await Array.fromAsync(
+    compareCapture(file, current, []),
+  );
+  assert.deepEqual(same, []);
+  assert.deepEqual(changed, diffCase(oldDark, sample({ color: 'black' })));
+  assert.deepEqual(missing, diffCase(section, undefined));
 });
 
 test('the streamed capture is a lossless gzipped JSON document', async (t) => {

@@ -15,6 +15,7 @@ import { checkColorwayScope } from './a11y-colorway-scope.mjs';
 import { reviewFormControlContrast } from './a11y-form-control-contrast.mjs';
 import { measureRenderedContrast } from './a11y-rendered-contrast.mjs';
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
+import { fullPageStories } from './full-page-examples.mjs';
 import {
   applySettingsPreset,
   startPaletteServer,
@@ -165,16 +166,7 @@ const galleryDialog = {
   visible: true,
 };
 const footerStory = 'components-footer--footer';
-const footerTextureStories = [
-  footerStory,
-  'examples-basic--basic',
-  'examples-home--home',
-  'examples-documentation-page--documentation-page',
-  'examples-listing-page--listing-page',
-  'examples-search-results--search-results',
-  'examples-event-page--event-page',
-  'examples-locations-page--locations-page',
-];
+const footerTextureStories = [footerStory, ...fullPageStories];
 const footerTexture = {
   selector:
     '#storybook-root .footer > .container[data-component-texture="waves"]',
@@ -1040,10 +1032,14 @@ const storyStates = {
 const { entries } = JSON.parse(
   await readFile(join(buildDir, 'index.json'), 'utf8'),
 );
-const storyIds = Object.values(entries)
+// Full pages already get a measured scan including the textured footer.
+// Requesting the opposite variation would render exactly the same sections.
+const oppositeStories = Object.values(entries)
   .filter(
-    ({ type, title }) =>
-      type === 'story' && /^(Components|Layout|Examples)\//u.test(title),
+    ({ id, type, title }) =>
+      type === 'story' &&
+      /^(Components|Layout|Examples)\//u.test(title) &&
+      !fullPageStories.includes(id),
   )
   .map(({ id }) => id);
 for (const id of Object.keys(storyStates)) {
@@ -1061,7 +1057,7 @@ const scans = [
     id: bannerStory,
     state: bannerPreview,
   },
-  ...storyIds.map((id) => ({
+  ...oppositeStories.map((id) => ({
     id,
     variation: opposite,
     state: id === bannerStory ? bannerPreview : undefined,
@@ -2240,7 +2236,10 @@ try {
       const scan = scans[index];
       const stateLabel =
         scan.state?.label ?? (scan.state?.trigger ? 'opened state' : null);
-      const label = `${scan.id} (${scan.variation ?? values.variation ?? 'default'}${stateLabel ? `, ${stateLabel}` : ''})`;
+      const mode = fullPageStories.includes(scan.id)
+        ? 'authored sections'
+        : (scan.variation ?? values.variation ?? 'default');
+      const label = `${scan.id} (${mode}${stateLabel ? `, ${stateLabel}` : ''})`;
       let retried = false;
       try {
         const issues = await auditAttempt(browser, server.baseUrl, scan).catch(
@@ -2274,7 +2273,7 @@ try {
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
   const passed = scans.length - failed - passedOnRetry;
   console.log(
-    `Accessibility variants: ${storyIds.length} ${opposite} stories, ${textured} textured previews, ${opened} opened states, and the default textured Banner. ${passed} passed, ${passedOnRetry} passed on retry, ${failed} failed in ${seconds}s.`,
+    `Accessibility variants: ${oppositeStories.length} ${opposite} stories, ${fullPageStories.length} full pages, ${textured} textured previews, ${opened} opened states, and the default textured Banner. ${passed} passed, ${passedOnRetry} passed on retry, ${failed} failed in ${seconds}s.`,
   );
   if (failed) process.exitCode = 1;
 } finally {

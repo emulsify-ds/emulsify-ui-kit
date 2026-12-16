@@ -18,6 +18,8 @@ export function pageDocs(description, components) {
     description: {
       component: `${description}
 
+Use **Skin** to restyle the whole page. Full pages lock **Container Colorway** and **Container Colorway Variation**. The frame uses the installed default in light. Sections can choose their own colors, including the dark footer. Try a section example to change both toolbar selections.
+
 ## Components and layout
 
 ${links.map(({ title, href }) => `- [${title}](${href})`).join('\n')}

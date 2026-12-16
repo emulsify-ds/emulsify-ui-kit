@@ -6,11 +6,16 @@ import { renderTwig } from '@emulsify/core/storybook';
 import { storybookContainerContext } from '../../../util/storybookContainer.js';
 import template from './search-results.twig';
 import { pageDocs } from './pages.docs.js';
-import { loadPageIcons, pageParameters } from './pages.preview.component.js';
+import {
+  loadPageIcons,
+  pageGlobals,
+  pageParameters,
+} from './pages.preview.component.js';
 
 export default {
   title: 'Examples/Search Results',
   tags: ['autodocs'],
+  globals: pageGlobals,
   parameters: {
     ...pageParameters,
     docs: pageDocs(

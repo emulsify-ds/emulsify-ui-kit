@@ -4,7 +4,12 @@ import { EventEmitter } from 'node:events';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
-import { contrastCases, paletteCases } from '../scripts/palette-matrix.mjs';
+import { fullPageStories } from '../scripts/full-page-examples.mjs';
+import {
+  contrastCases,
+  distinctPreviews,
+  paletteCases,
+} from '../scripts/palette-matrix.mjs';
 import { storybookGlobals } from '../scripts/storybook-globals.mjs';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import { parseThemeFile } from '../src/util/theme-file.js';
@@ -115,7 +120,7 @@ test('considers dark borders in the prescan and confirms the painted glyphs', ()
 test('contrast covers every selected Container mapping, both variations and System', () => {
   const stories = [
     { id: 'article', title: 'Components/Article' },
-    { id: 'home', title: 'Examples/Home' },
+    { id: 'examples-sections--faq', title: 'Examples/Sections' },
   ];
   const colorways = ['sea-salt', 'studio'];
   const cases = contrastCases(stories, colorways, {});
@@ -148,7 +153,9 @@ test('contrast covers every selected Container mapping, both variations and Syst
     assert.ok(
       styled.every(
         (c) =>
-          c.story === 'home' && c.skin === 'air' && c.palette === 'default',
+          c.story === 'examples-sections--faq' &&
+          c.skin === 'air' &&
+          c.palette === 'default',
       ),
     );
   }
@@ -159,6 +166,63 @@ test('contrast covers every selected Container mapping, both variations and Syst
       colorway: 'system',
       variation,
     })),
+  );
+});
+
+test('contrast checks each full page once per skin, palette and setting', () => {
+  const stories = fullPageStories.map((id) => ({ id, title: 'Examples/Page' }));
+  const cases = contrastCases(stories, Object.keys(tokens.colorways), {});
+  for (const id of fullPageStories) {
+    const previews = cases.filter(({ story }) => story === id);
+    assert.deepEqual(
+      previews.map(({ skin, palette, settings }) => [skin, palette, settings]),
+      [
+        ['air', 'default', 'none'],
+        ['air', 'default', 'serif'],
+        ['air', 'default', 'rounded'],
+        ['air', 'custom', 'none'],
+        ['air', 'alternate', 'none'],
+        ['classic', 'default', 'none'],
+        ['classic', 'custom', 'none'],
+        ['classic', 'alternate', 'none'],
+      ],
+    );
+  }
+});
+
+test('filtered contrast and palette reach retain locked pages and every section choice', () => {
+  const home = 'examples-home--home';
+  const tags = 'examples-tags--highlight';
+  const choices = Object.keys(tokens.colorways);
+  const frame = { colorway: tokens.defaultColorway, variation: 'light' };
+  const filtered = contrastCases(
+    [{ id: home, title: 'Examples/Home' }],
+    choices,
+    { skin: 'none', colorway: 'system', variation: 'dark' },
+  );
+  assert.deepEqual(filtered, [
+    {
+      story: home,
+      skin: 'none',
+      palette: 'default',
+      settings: 'none',
+      ...frame,
+    },
+  ]);
+
+  const reach = paletteCases(choices, { palette: 'custom' }, { reach: true });
+  const previews = distinctPreviews(
+    reach.flatMap((choice) =>
+      [home, tags].map((story) => ({ story, ...choice })),
+    ),
+  );
+  assert.deepEqual(
+    previews.filter(({ story }) => story === home),
+    [{ story: home, palette: 'custom', ...frame }],
+  );
+  assert.deepEqual(
+    previews.filter(({ story }) => story === tags),
+    reach.map((choice) => ({ story: tags, ...choice })),
   );
 });
 
