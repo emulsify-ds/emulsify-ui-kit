@@ -66,6 +66,8 @@ function mockNativePopover(dialog) {
       : matches(selector);
   const toggle = (next) => {
     open = next;
+    // Match dialog:popover-open so the pane can receive focus without an open attribute.
+    dialog.style.display = open ? 'block' : '';
     dialog.dispatchEvent(new Event('toggle'));
   };
   dialog.showPopover = () => toggle(true);

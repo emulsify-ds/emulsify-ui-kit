@@ -127,7 +127,8 @@ $grid-row-items: ':not(:empty, [hidden], :nth-last-child(1 of #{$grid-items}))';
     inline-size: 100%;
     overflow-wrap: anywhere;
 
-    > * {
+    // Keep grid items shrinkable even when a component's CSS loads after layout.
+    .grid > & > * {
       min-inline-size: 0;
     }
 

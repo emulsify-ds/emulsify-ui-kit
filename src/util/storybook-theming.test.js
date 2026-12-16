@@ -53,20 +53,6 @@ test('hides, observes, and restores colorway and skin layers in their original o
   late.textContent = source;
   document.head.append(initial);
 
-  // jsdom parses layer blocks but does not expose the browser's name API.
-  const layer = initial.sheet.cssRules[0].cssRules[0].constructor;
-  Object.defineProperty(globalThis, 'CSSLayerBlockRule', {
-    configurable: true,
-    value: layer,
-  });
-  Object.defineProperty(layer.prototype, 'name', {
-    configurable: true,
-    /** Returns jsdom's layer name. @returns {string} Layer name. */
-    get() {
-      return this.layerName;
-    },
-  });
-
   const {
     globalTypes,
     initialGlobals,
@@ -209,8 +195,6 @@ test('hides, observes, and restores colorway and skin layers in their original o
     fonts.remove();
     initial.remove();
     late.remove();
-    delete globalThis.CSSLayerBlockRule;
-    delete layer.prototype.name;
   }
 });
 

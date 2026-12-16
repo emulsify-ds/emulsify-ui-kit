@@ -108,7 +108,7 @@ test('focuses the first available radio and scrolls to the fieldset legend', () 
     .spyOn(legend, 'getBoundingClientRect')
     .mockReturnValue({ top: 8, bottom: 29 });
   // At high zoom the question and radio can fit within a short viewport.
-  jest.replaceProperty(window, 'innerHeight', 218);
+  jest.spyOn(window, 'innerHeight', 'get').mockReturnValue(218);
   legend.scrollIntoView = jest.fn();
 
   expect(activate(link)).toBe(true);

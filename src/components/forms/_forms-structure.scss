@@ -8,9 +8,9 @@
     padding: space(16);
     border: var(--bw-sm, 1px) solid currentColor;
 
+    // Keep Base's reset padding whether this stylesheet loads first or last.
     > legend {
       max-inline-size: 100%;
-      padding-inline: space(8);
       overflow-wrap: anywhere;
 
       > span:first-child {
