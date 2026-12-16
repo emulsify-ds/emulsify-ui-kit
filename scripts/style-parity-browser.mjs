@@ -5,6 +5,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { launch } from 'puppeteer';
+import { fullPageStories } from './full-page-examples.mjs';
 import { elementKey } from './style-parity-model.mjs';
 import {
   applySettingsPreset,
@@ -345,11 +346,15 @@ export async function captureStyles(
   if (stories.length === 0)
     throw new Error('No stories found in the Storybook index.');
 
-  const checks = stories.flatMap((story) =>
-    viewports.flatMap((viewport) =>
-      variations.map((variation) => ({ story, viewport, variation })),
-    ),
-  );
+  const checks = stories.flatMap((story) => {
+    // Keep the requested case key when comparing an older dark-only capture.
+    const modes = fullPageStories.includes(story)
+      ? variations.slice(0, 1)
+      : variations;
+    return viewports.flatMap((viewport) =>
+      modes.map((variation) => ({ story, viewport, variation })),
+    );
+  });
   const server = await startPaletteServer(storybookDir, [values.palette]);
   let browser;
   try {

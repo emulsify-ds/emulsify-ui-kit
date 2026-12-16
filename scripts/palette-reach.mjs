@@ -11,7 +11,7 @@ import {
   storybookGlobals,
   waitForPreviewGlobals,
 } from './storybook-globals.mjs';
-import { paletteCases } from './palette-matrix.mjs';
+import { distinctPreviews, paletteCases } from './palette-matrix.mjs';
 
 const usage =
   'Usage: npm run test:palette-reach -- [--palette custom|alternate] [--colorway <name>] [--variation light|dark] [--skin <name|none>] [--storybook-dir <dir>]';
@@ -406,15 +406,17 @@ async function run() {
       args: ['--no-sandbox', '--disable-setuid-sandbox'],
     });
     for (const overlay of palettes) {
-      const checks = choices
-        .filter(({ palette }) => palette === overlay)
-        .flatMap((choice) =>
-          stories.map((story) => ({
-            story,
-            skin: values.skin,
-            ...choice,
-          })),
-        );
+      const checks = distinctPreviews(
+        choices
+          .filter(({ palette }) => palette === overlay)
+          .flatMap((choice) =>
+            stories.map((story) => ({
+              story,
+              skin: values.skin,
+              ...choice,
+            })),
+          ),
+      );
       const results = new Array(checks.length);
       let next = 0;
       let completed = 0;

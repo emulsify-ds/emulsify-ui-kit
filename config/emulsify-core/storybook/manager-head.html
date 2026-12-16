@@ -83,3 +83,22 @@
     outline-offset: -2px;
   }
 </style>
+<script>
+  // Storybook 11.0.5 sets aria-expanded on a disabled Select even though
+  // it never renders the listbox. Leave toolbar navigation and focus intact.
+  document.addEventListener(
+    'keydown',
+    (event) => {
+      if (
+        event.target.matches?.(
+          '[role="toolbar"] button[aria-disabled="true"][aria-label^="Container Colorway "]',
+        ) &&
+        ['Enter', ' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(event.key)
+      ) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    },
+    true,
+  );
+</script>

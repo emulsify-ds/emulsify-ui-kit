@@ -14,6 +14,7 @@ import {
 import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 
+import { fullPageStories } from './full-page-examples.mjs';
 import {
   decodeCase,
   encodeCase,
@@ -48,7 +49,7 @@ async function outputPath(file) {
   });
 }
 
-async function* compareCapture(baselinePath, current, allow) {
+export async function* compareCapture(baselinePath, current, allow) {
   const remaining = new Map(current.map(({ key, archive }) => [key, archive]));
   const previous = new Set();
   for await (const entry of readCapture(baselinePath)) {
@@ -58,7 +59,21 @@ async function* compareCapture(baselinePath, current, allow) {
       throw new Error(`Duplicate style parity case ${key}.`);
     previous.add(key);
     const archive = remaining.get(key);
-    const fresh = archive && (await decodeCase(archive));
+    let fresh = archive && (await decodeCase(archive));
+    // Older baselines captured pages under both toolbar variations. Compare
+    // their dark pass (resting state only) to the same authored page too.
+    if (
+      !archive &&
+      entry.variation === 'dark' &&
+      fullPageStories.includes(entry.story)
+    ) {
+      const light = caseKey({ ...entry, variation: 'light' });
+      const page = current.find((item) => item.key === light);
+      if (page) {
+        const rendered = await decodeCase(page.archive);
+        fresh = { ...rendered, states: { default: rendered.states.default } };
+      }
+    }
     yield diffCase(entry, fresh, allow);
     remaining.delete(key);
   }
@@ -213,9 +228,11 @@ async function run() {
   if (unexpected) process.exitCode = 1;
 }
 
-try {
-  await run();
-} catch (error) {
-  console.error(error.message);
-  process.exitCode = 1;
+if (import.meta.main) {
+  try {
+    await run();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }

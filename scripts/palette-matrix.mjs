@@ -1,5 +1,8 @@
 /** @file Select real Container choices for the painted contrast and palette checks. */
 
+import { installedColorways } from '../src/util/storybook-colorways.js';
+import { fullPageStories } from './full-page-examples.mjs';
+
 const overlays = ['custom', 'alternate'];
 const variations = ['light', 'dark'];
 const presets = ['serif', 'rounded'];
@@ -45,6 +48,28 @@ export function paletteCases(colorways, values, { reach = false } = {}) {
   return cases;
 }
 
+/**
+ * Full pages ignore both colorway globals. Keep the first matching case even
+ * when a filter excluded the default, and report the actual page frame.
+ */
+export function distinctPreviews(cases) {
+  const seen = new Set();
+  return cases.flatMap((preview) => {
+    const { story, skin, palette, settings } = preview;
+    if (!fullPageStories.includes(story)) return [preview];
+    const key = [story, skin, palette, settings].join('/');
+    if (seen.has(key)) return [];
+    seen.add(key);
+    return [
+      {
+        ...preview,
+        colorway: installedColorways.selected.value,
+        variation: 'light',
+      },
+    ];
+  });
+}
+
 /** Add the skin and settings coverage around each story's Container selections. */
 export function contrastCases(stories, colorways, values) {
   const selected = select('settings', values.settings, ['none', ...presets]);
@@ -73,5 +98,5 @@ export function contrastCases(stories, colorways, values) {
       }
     }
   }
-  return cases;
+  return distinctPreviews(cases);
 }

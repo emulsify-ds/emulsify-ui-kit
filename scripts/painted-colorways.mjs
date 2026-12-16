@@ -4,6 +4,7 @@
 
 import assert from 'node:assert/strict';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
+import { fullPageStories } from './full-page-examples.mjs';
 
 const { defaultColorway, colorwayRoleValues } = tokens;
 const roles = ['body', 'background', 'link', 'focus'];
@@ -99,7 +100,10 @@ export async function assertPaintedColorways(page, values) {
   )
     return;
 
-  const { colorway, variation = 'light' } = values;
+  const fullPage = fullPageStories.includes(id);
+  const { colorway, variation = 'light' } = fullPage
+    ? { colorway: defaultColorway }
+    : values;
   const system = colorway === 'system' || !defaultColorway;
   const name = Object.hasOwn(colorwayRoleValues, colorway)
     ? colorway
@@ -124,12 +128,26 @@ export async function assertPaintedColorways(page, values) {
     modes.map((mode) => pair(name, mode)),
     id + ' preview selections',
   );
+  if (fullPage) {
+    assert.ok(
+      scopes.some((scope) => scope.footer),
+      id + ' must include its dark footer',
+    );
+    if (Object.keys(colorwayRoleValues).length > 1)
+      assert.ok(
+        scopes.some((scope) => !scope.selection.startsWith(name + ' ')),
+        id + ' must select another colorway',
+      );
+  }
   if (id === 'examples-home--home')
     assert.equal(
       scopes.find((scope) => scope.id === 'section-home-introduction')
         ?.selection,
-      pair(name, 'dark'),
-      'Home keeps its dark Hero',
+      pair(
+        colorwayRoleValues['sea-salt'] ? 'sea-salt' : defaultColorway,
+        'dark',
+      ),
+      'Home keeps its Sea Salt dark Hero',
     );
   if (id === 'examples-locations-page--locations-page')
     assert.equal(

@@ -3,6 +3,7 @@
  */
 import assert from 'node:assert/strict';
 import { launch } from 'puppeteer';
+import { fullPageStories } from './full-page-examples.mjs';
 import { startPaletteServer } from './storybook-globals.mjs';
 import { installedColorways } from '../src/util/storybook-colorways.js';
 
@@ -46,7 +47,7 @@ async function select(page, label, value) {
 }
 
 /** Wait for the expected Twig output, then check first paint and the settled scope. */
-async function expectPreview(page, item, mode, skin, firstPaint = false) {
+async function expectFrame(page, item, mode, skin, firstPaint = false) {
   const frame = await page.waitForFrame((candidate) =>
     candidate.url().includes('/iframe.html?'),
   );
@@ -57,17 +58,15 @@ async function expectPreview(page, item, mode, skin, firstPaint = false) {
     [expected, mode, skin, ''].join('|'),
   );
   const frames = await page.evaluate(() => window.__kitPaints);
-  const { scopes, selection, scheme, color } = await frame.evaluate(() => {
-    const nodes = document.querySelectorAll('.js-container');
-    const css = getComputedStyle(nodes[0]);
+  const { selection, scheme, color } = await frame.evaluate(() => {
+    const node = document.querySelector('.js-container');
+    const css = getComputedStyle(node);
     return {
-      scopes: nodes.length,
-      selection: nodes[0].dataset.componentColorway,
+      selection: node.dataset.componentColorway,
       scheme: css.colorScheme,
       color: css.getPropertyValue('--clr-body').trim(),
     };
   });
-  assert.equal(scopes, 1, 'Use just one Container for the preview');
   assert.equal(selection, expected);
   assert.equal(scheme, mode);
   assert.ok(color);
@@ -80,6 +79,101 @@ async function expectPreview(page, item, mode, skin, firstPaint = false) {
     );
   assert.equal(frames.at(-1), settled);
   return frame;
+}
+
+/** Ordinary stories have a single toolbar-controlled Container. */
+async function expectPreview(...args) {
+  const frame = await expectFrame(...args);
+  const scopes = await frame.$$('.js-container');
+  assert.equal(scopes.length, 1, 'Use just one Container for the preview');
+  return frame;
+}
+
+/** Read the page frame and all local selections in document order. */
+async function pageSelections(frame) {
+  await frame.waitForSelector('#storybook-root main');
+  return frame.$$eval('#storybook-root [data-component-colorway]', (nodes) =>
+    nodes.map((node) => node.dataset.componentColorway),
+  );
+}
+
+/** Let the Hero inherit temporarily and check that its neighbors don't repaint. */
+async function checkNeighbors(frame) {
+  const { before, after, original, inherited } = await frame.evaluate(() => {
+    const hero = document.querySelector('#section-home-introduction');
+    const colors = (node) => {
+      const css = getComputedStyle(node);
+      return ['--clr-body', '--clr-background', '--clr-focus'].map((role) =>
+        css.getPropertyValue(role).trim(),
+      );
+    };
+    const neighbors = () =>
+      ['header', '#student-stories .js-container', 'footer'].map((selector) =>
+        colors(document.querySelector(selector)),
+      );
+    const before = neighbors();
+    const original = colors(hero);
+    const scope = hero.getAttributeNode('data-component-colorway');
+    hero.removeAttributeNode(scope);
+    const inherited = colors(hero);
+    const after = neighbors();
+    hero.setAttributeNode(scope);
+    return { before, after, original, inherited };
+  });
+  assert.notDeepEqual(original, inherited, 'Hero must change color');
+  assert.deepEqual(after, before, 'Changing the Hero must stay local');
+}
+
+/** Direct links, reload and skin switches preserve a full page's own scopes. */
+async function checkFullPages(page, open) {
+  const direct = `colorway:${second.value};colorwayVariation:dark;skin:classic`;
+  const pages = new Map();
+  for (const id of fullPageStories) {
+    await open('story/' + id, direct);
+    const frame = await expectFrame(page, selected, 'light', 'classic', true);
+    for (const label of [selected.title, 'Variation Light']) {
+      const locked = await page.waitForSelector(
+        `button[aria-label="Container Colorway ${label}"][aria-disabled="true"]`,
+        { visible: true },
+      );
+      if (id === 'examples-home--home') {
+        for (const key of ['Enter', 'Space', 'ArrowDown']) {
+          await locked.press(key);
+          assert.equal(await locked.evaluate((el) => el.ariaExpanded), 'false');
+        }
+      }
+    }
+    const scopes = await pageSelections(frame);
+    pages.set(id, scopes);
+    if (id === 'examples-home--home') await checkNeighbors(frame);
+    for (const skin of ['none', 'air']) {
+      await select(page, 'Preview an installed skin', skin);
+      await expectFrame(page, selected, 'light', skin);
+      assert.deepEqual(await pageSelections(frame), scopes, id + ' in ' + skin);
+    }
+  }
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expectFrame(page, selected, 'light', 'air', true);
+
+  // Returning through the sidebar must recover the user's original dark choice.
+  await page.focus('[data-item-id="examples-tags"]');
+  await page.keyboard.press('ArrowRight');
+  const tags = await page.waitForSelector(
+    '[data-item-id="examples-tags--highlight"]',
+  );
+  await tags.press('Enter');
+  await expectPreview(page, second, 'dark', 'air');
+  await select(page, 'Container Colorway', first.value);
+  await expectPreview(page, first, 'dark', 'air');
+  await select(page, 'Container Colorway Variation', 'light');
+  await expectPreview(page, first, 'light', 'air');
+
+  await open('docs/examples-event-page--docs', direct);
+  const event = 'examples-event-page--event-page';
+  const embedded = await page.waitForFrame((frame) =>
+    frame.url().includes('id=' + event),
+  );
+  assert.deepEqual(await pageSelections(embedded), pages.get(event));
 }
 
 /** An Air panel and its control share an external SVG, even across skin switches. */
@@ -180,10 +274,11 @@ try {
   await open('docs/components-banner--docs', 'skin:air');
   const bannerDocs = await expectPreview(page, selected, 'light', 'air');
   await expectGlass(bannerDocs, 'air');
+  await checkFullPages(page, open);
   assert.deepEqual([...filters], ['/dist/assets/air/refraction.svg']);
   assert.deepEqual(errors, []);
   console.log(
-    'Canvas, Docs, first frames, reload, stale URLs, story and skin switches passed.',
+    'Canvas, Docs, first frames, full-page locks, reload, stale URLs, story and skin switches passed.',
   );
 } finally {
   await browser?.close();
