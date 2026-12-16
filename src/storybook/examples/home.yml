@@ -1,149 +1,89 @@
 menu_items:
-  - title: 'Academics'
-    url: '#'
-    below:
-      - title: 'Menu Item 1 Sub 1'
-        url: '#'
-      - title: 'Menu Item 1 Sub 2'
-        url: '#'
-        below:
-          - title: 'Menu Item 1 Sub Sub 1'
-            url: '#'
-          - title: 'Menu Item 1 Sub Sub 2'
-            url: '#'
-      - title: 'Menu Item 1 Sub 3'
-        url: '#'
-      - title: 'Menu Item 1 Sub 4'
-        url: '#'
-  - title: 'Admissions'
-    url: '#'
-    below:
-      - title: 'Menu Item 2 Sub 1'
-        url: '#'
-      - title: 'Menu Item 2 Sub 2'
-        url: '#'
-      - title: 'Menu Item 2 Sub 3'
-        url: '#'
-  - title: 'Research'
-    url: '#'
-    below:
-      - title: 'Menu Item 3 Sub 1'
-        url: '#'
-      - title: 'Menu Item 3 Sub 2'
-        url: '#'
-      - title: 'Menu Item 3 Sub 3'
-        url: '#'
-      - title: 'Menu Item 3 Sub 4'
-        url: '#'
-  - title: 'About'
-    url: '#'
-teasers:
-  - teaser__style: card
-    teaser__image:
-      src: 'assets/images/example/watch-Image.png'
-      alt: ''
-      decorative: true
-    teaser__subheading: 'social science ‘23'
-    teaser__heading: 'Eara Mclusky'
-    teaser__content: 'This nationally lauded scholar is helping Spanish speakers learn complex science.'
-    teaser__ctas:
-      - content: 'Read profile'
-    teaser__url: '#'
-    teaser__layout: inline
-  - teaser__style: card
-    teaser__image:
-      src: 'assets/images/example/watch-Image-1.png'
-      alt: ''
-      decorative: true
-    teaser__subheading: 'Medicine ‘24'
-    teaser__heading: 'Tyler Weber'
-    teaser__content: 'Studying trauma and its impact.'
-    teaser__ctas:
-      - content: 'Read profile'
-    teaser__url: '#'
-  - teaser__style: card
-    teaser__image:
-      src: 'assets/images/example/watch-Image-2.png'
-      alt: ''
-      decorative: true
-    teaser__subheading: 'Engineering ‘25'
-    teaser__heading: 'Jewell Riddle'
-    teaser__content: 'An engineering student who leads by example'
-    teaser__ctas:
-      - content: 'Read profile'
-    teaser__url: '#'
-celebratingTeasers:
-  - teaser__style: card
-    teaser__image:
-      src: 'assets/images/example/celebrating-Image-1.png'
-      alt: ''
-      decorative: true
-    teaser__subheading: 'Student Opportunities'
-    teaser__heading: 'Recent Honors College Graduate Selected for Fulbright English Teaching Award to Spain'
-    teaser__content: 'May 09, 2023'
-    teaser__layout: inline
-  - teaser__style: card
-    teaser__image:
-      src: 'assets/images/example/celebrating-Image-2.png'
-      alt: ''
-      decorative: true
-    teaser__subheading: 'University News'
-    teaser__heading: 'Council of Trustees approved three naming resolutions'
-    teaser__content: 'May 09, 2023'
-    teaser__layout: inline
-  - teaser__style: card
-    teaser__image:
-      src: 'assets/images/example/celebrating-Image-3.png'
-      alt: ''
-      decorative: true
-    teaser__subheading: 'Research'
-    teaser__heading: 'WUP is set to "level up" its quantum capabilities with an $11.6 million investment'
-    teaser__content: 'May 01, 2023'
-    teaser__layout: inline
-  - teaser__style: card
-    teaser__image:
-      src: 'assets/images/example/celebrating-Image-4.png'
-      alt: ''
-      decorative: true
-    teaser__subheading: 'Arts and Humanities'
-    teaser__heading: 'How to live more creatively, according to a faculty poet'
-    teaser__content: 'May 01, 2023'
-    teaser__layout: inline
+  - title: Docs
+    url: https://www.emulsify.info/docs
+  - title: Blog
+    url: https://www.emulsify.info/blog
+
+hero:
+  hero__heading: Build Beautiful Design Systems with Ease
+  hero__heading_level: 1
+  hero__id: home-hero
+  hero__text: Emulsify is an open-source toolset that helps designers and developers create design systems for your Drupal website.
+  hero__ctas:
+    - content: Install Drupal theme
+      url: https://www.emulsify.info/docs/emulsify-drupal
+    - content: Standalone installation
+      url: https://www.emulsify.info/docs/emulsify-drupal#standalone-for-prototyping-outside-of-a-drupal-install
+  hero__media_type: image
+  hero__media_alignment: right
+  hero__image:
+    src: ./assets/images/example/hero.jpg
+    decorative: true
+    width: 1440
+    height: 650
+  hero__show_background: false
+  hero__width: wide
+
+collaboration:
+  id: collaboration
+  heading: Make and implement design systems in Drupal together
+  colorway: blue-plate
+  gradient: true
+  cards:
+    - icon: link
+      heading: Develop a component-based product experience
+      text: A component-based product experience allows for greater efficiency and improved quality in the design and development process.
+    - icon: star-solid
+      heading: Create a fully customized Drupal theme from scratch
+      text: Creating from scratch allows you to tailor your design system to your specific needs. This is useful when you have strict branding guidelines or must create a unique user experience.
+    - icon: tag
+      heading: Use the shared language of design tokens
+      text: Improve efficiency and quality in the design and development process for designers and developers, making collaboration easier and more effective.
+
+consistency:
+  id: consistency
+  heading: Keep brand consistency across all of your websites (while maintaining accessibility)
+  colorway: sea-salt
+  texture: dot-grid
+  cards:
+    - icon: copy
+      heading: Get brand consistency, efficiently
+      text: Guidelines and components establish a cohesive web presence, even with unique department and school expressions. Emulsify provides tools and frameworks for new or updated websites, ensuring brand consistency is done efficiently.
+    - icon: language
+      heading: Let departments and schools express themselves
+      text: Give clear guidelines to departments, schools, and other entities on how to express themselves while staying true to your brand. Find a balance between individuality and consistency to maintain a cohesive brand image.
+    - icon: circle-check
+      heading: Include everyone with high accessibility standards
+      text: Early identification and addressing potential accessibility issues create a more accessible experience for everyone, including users with disabilities who may struggle with inaccessible websites.
+
+episode:
+  heading: What is Emulsify?
+  video: Emulsify Drupal
+  url: https://www.youtube.com/watch?v=Yk_0fARuBas
+  text: '<p>Watch the full episode at <a href="https://www.talkingdrupal.com/340">Talking Drupal #340 - Storybook</a>.</p>'
+
+callout:
+  callout__id: try-emulsify
+  callout__width: wide
+  callout__alignment: center
+  callout__colorway: pilot-light
+  callout__colorway__variation: dark
+  callout__show_background: true
+  callout__heading: Ready to build your beautiful design system?
+  callout__heading_level: 2
+  callout__ctas:
+    - content: Try Emulsify Today
+      url: https://www.emulsify.info/docs
+
 footer:
   footer__id: example-footer
-  footer__layout: columns
-  footer__logo:
-    src: assets/images/logo-text-white.svg
-    alt: Emulsify UI Kit home
-    url: './?path=/story/examples-home--home'
-    width: 140
-    height: 48
-  footer__nav_label: Quick links and resources
-  footer__menus:
-    - heading: About the site
-      items:
-        - { title: About, url: /about }
-        - { title: Contact, url: /contact }
-    - heading: "What's on"
-      items:
-        - { title: Events, url: /events }
-        - { title: News, url: /news }
-    - heading: Site policies
-      items:
-        - { title: Accessibility, url: /accessibility }
-        - { title: Privacy policy, url: /privacy }
-        - { title: Terms of use, url: /terms }
-  footer__legal_text: © 2026 Emulsify
+  footer__branding_content: '<p>Emulsify is a product of <a href="https://www.fourkitchens.com">Four Kitchens</a></p>'
+  footer__text: Our team creates digital experiences that delight, scale, and deliver measurable results. If you need help creating a design system, the Web Chefs have you covered.
   footer__social_items:
-    - title: 'Instagram'
-      url: '#'
-      icon: 'instagram'
-    - title: 'Mastodon'
-      url: '#'
-      icon: 'mastodon'
-    - title: 'Slack'
-      url: '#'
-      icon: 'slack'
-    - title: 'YouTube'
-      url: '#'
-      icon: 'youtube'
+    - title: GitHub
+      url: https://github.com/emulsify-ds
+    - title: Slack
+      url: https://join.slack.com/t/emulsify/shared_invite/zt-1ujfwwcvr-ynvUPkEgWYuaby~wPaHt8g
+    - title: Figma
+      url: https://www.figma.com/community/file/1141071510618977331/emulsify-ui-kit-beta
+  footer__legal_text: Emulsify is a registered trademark of Four Kitchens.

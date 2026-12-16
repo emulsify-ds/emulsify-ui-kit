@@ -45027,355 +45027,13 @@ exports[`Examples/Home home 1`] = `
                         <div
                           class="base-menu__item-label main-nav__item-label"
                         >
-                          <span
-                            class="base-menu__label js-menu__fallback-label main-nav__placeholder"
+                          <a
+                            class="base-menu__link js-menu__link main-nav__link"
+                            href="https://www.emulsify.info/docs"
                           >
-                            Academics
-                          </span>
-                          <button
-                            aria-controls="example-header-navigation--key-0--submenu"
-                            aria-expanded="true"
-                            class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
-                            data-cta-close-on-escape="false"
-                            data-cta-collapse="hidden"
-                            data-cta-expanded="false"
-                            data-cta-variant="clean"
-                            data-menu-toggle="submenu"
-                            hidden=""
-                            type="button"
-                          >
-                            <span
-                              class="cta__label"
-                            >
-                              Academics
-                            </span>
-                            <svg
-                              aria-hidden="true"
-                              class="cta__icon icon"
-                              focusable="false"
-                              viewBox="0 -960 960 960"
-                            >
-                              <path
-                                d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-                              />
-                            </svg>
-                          </button>
+                            Docs
+                          </a>
                         </div>
-                        <ul
-                          class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
-                          id="example-header-navigation--key-0--submenu"
-                          role="list"
-                        >
-                          <li
-                            class="base-menu__item main-nav__item main-nav__item--level-1"
-                          >
-                            <div
-                              class="base-menu__item-label main-nav__item-label"
-                            >
-                              <a
-                                class="base-menu__link js-menu__link main-nav__link"
-                                href="#"
-                              >
-                                Menu Item 1 Sub 1
-                              </a>
-                            </div>
-                          </li>
-                          <li
-                            class="base-menu__item main-nav__item main-nav__item--level-1"
-                          >
-                            <div
-                              class="base-menu__item-label main-nav__item-label"
-                            >
-                              <span
-                                class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-                              >
-                                Menu Item 1 Sub 2
-                              </span>
-                              <button
-                                aria-controls="example-header-navigation--key-0--key-1--submenu"
-                                aria-expanded="true"
-                                class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
-                                data-cta-close-on-escape="false"
-                                data-cta-collapse="hidden"
-                                data-cta-expanded="false"
-                                data-cta-variant="clean"
-                                data-menu-toggle="submenu"
-                                hidden=""
-                                type="button"
-                              >
-                                <span
-                                  class="cta__label"
-                                >
-                                  Menu Item 1 Sub 2
-                                </span>
-                                <svg
-                                  aria-hidden="true"
-                                  class="cta__icon icon"
-                                  focusable="false"
-                                  viewBox="0 -960 960 960"
-                                >
-                                  <path
-                                    d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-                                  />
-                                </svg>
-                              </button>
-                            </div>
-                            <ul
-                              class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
-                              id="example-header-navigation--key-0--key-1--submenu"
-                              role="list"
-                            >
-                              <li
-                                class="base-menu__item main-nav__item main-nav__item--level-2"
-                              >
-                                <div
-                                  class="base-menu__item-label main-nav__item-label"
-                                >
-                                  <a
-                                    class="base-menu__link js-menu__link main-nav__link"
-                                    href="#"
-                                  >
-                                    Menu Item 1 Sub Sub 1
-                                  </a>
-                                </div>
-                              </li>
-                              <li
-                                class="base-menu__item main-nav__item main-nav__item--level-2"
-                              >
-                                <div
-                                  class="base-menu__item-label main-nav__item-label"
-                                >
-                                  <a
-                                    class="base-menu__link js-menu__link main-nav__link"
-                                    href="#"
-                                  >
-                                    Menu Item 1 Sub Sub 2
-                                  </a>
-                                </div>
-                              </li>
-                            </ul>
-                          </li>
-                          <li
-                            class="base-menu__item main-nav__item main-nav__item--level-1"
-                          >
-                            <div
-                              class="base-menu__item-label main-nav__item-label"
-                            >
-                              <a
-                                class="base-menu__link js-menu__link main-nav__link"
-                                href="#"
-                              >
-                                Menu Item 1 Sub 3
-                              </a>
-                            </div>
-                          </li>
-                          <li
-                            class="base-menu__item main-nav__item main-nav__item--level-1"
-                          >
-                            <div
-                              class="base-menu__item-label main-nav__item-label"
-                            >
-                              <a
-                                class="base-menu__link js-menu__link main-nav__link"
-                                href="#"
-                              >
-                                Menu Item 1 Sub 4
-                              </a>
-                            </div>
-                          </li>
-                        </ul>
-                      </li>
-                      <li
-                        class="base-menu__item main-nav__item main-nav__item--level-0"
-                      >
-                        <div
-                          class="base-menu__item-label main-nav__item-label"
-                        >
-                          <span
-                            class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-                          >
-                            Admissions
-                          </span>
-                          <button
-                            aria-controls="example-header-navigation--key-1--submenu"
-                            aria-expanded="true"
-                            class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
-                            data-cta-close-on-escape="false"
-                            data-cta-collapse="hidden"
-                            data-cta-expanded="false"
-                            data-cta-variant="clean"
-                            data-menu-toggle="submenu"
-                            hidden=""
-                            type="button"
-                          >
-                            <span
-                              class="cta__label"
-                            >
-                              Admissions
-                            </span>
-                            <svg
-                              aria-hidden="true"
-                              class="cta__icon icon"
-                              focusable="false"
-                              viewBox="0 -960 960 960"
-                            >
-                              <path
-                                d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-                              />
-                            </svg>
-                          </button>
-                        </div>
-                        <ul
-                          class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
-                          id="example-header-navigation--key-1--submenu"
-                          role="list"
-                        >
-                          <li
-                            class="base-menu__item main-nav__item main-nav__item--level-1"
-                          >
-                            <div
-                              class="base-menu__item-label main-nav__item-label"
-                            >
-                              <a
-                                class="base-menu__link js-menu__link main-nav__link"
-                                href="#"
-                              >
-                                Menu Item 2 Sub 1
-                              </a>
-                            </div>
-                          </li>
-                          <li
-                            class="base-menu__item main-nav__item main-nav__item--level-1"
-                          >
-                            <div
-                              class="base-menu__item-label main-nav__item-label"
-                            >
-                              <a
-                                class="base-menu__link js-menu__link main-nav__link"
-                                href="#"
-                              >
-                                Menu Item 2 Sub 2
-                              </a>
-                            </div>
-                          </li>
-                          <li
-                            class="base-menu__item main-nav__item main-nav__item--level-1"
-                          >
-                            <div
-                              class="base-menu__item-label main-nav__item-label"
-                            >
-                              <a
-                                class="base-menu__link js-menu__link main-nav__link"
-                                href="#"
-                              >
-                                Menu Item 2 Sub 3
-                              </a>
-                            </div>
-                          </li>
-                        </ul>
-                      </li>
-                      <li
-                        class="base-menu__item main-nav__item main-nav__item--level-0"
-                      >
-                        <div
-                          class="base-menu__item-label main-nav__item-label"
-                        >
-                          <span
-                            class="base-menu__label js-menu__fallback-label main-nav__placeholder"
-                          >
-                            Research
-                          </span>
-                          <button
-                            aria-controls="example-header-navigation--key-2--submenu"
-                            aria-expanded="true"
-                            class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
-                            data-cta-close-on-escape="false"
-                            data-cta-collapse="hidden"
-                            data-cta-expanded="false"
-                            data-cta-variant="clean"
-                            data-menu-toggle="submenu"
-                            hidden=""
-                            type="button"
-                          >
-                            <span
-                              class="cta__label"
-                            >
-                              Research
-                            </span>
-                            <svg
-                              aria-hidden="true"
-                              class="cta__icon icon"
-                              focusable="false"
-                              viewBox="0 -960 960 960"
-                            >
-                              <path
-                                d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-                              />
-                            </svg>
-                          </button>
-                        </div>
-                        <ul
-                          class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
-                          id="example-header-navigation--key-2--submenu"
-                          role="list"
-                        >
-                          <li
-                            class="base-menu__item main-nav__item main-nav__item--level-1"
-                          >
-                            <div
-                              class="base-menu__item-label main-nav__item-label"
-                            >
-                              <a
-                                class="base-menu__link js-menu__link main-nav__link"
-                                href="#"
-                              >
-                                Menu Item 3 Sub 1
-                              </a>
-                            </div>
-                          </li>
-                          <li
-                            class="base-menu__item main-nav__item main-nav__item--level-1"
-                          >
-                            <div
-                              class="base-menu__item-label main-nav__item-label"
-                            >
-                              <a
-                                class="base-menu__link js-menu__link main-nav__link"
-                                href="#"
-                              >
-                                Menu Item 3 Sub 2
-                              </a>
-                            </div>
-                          </li>
-                          <li
-                            class="base-menu__item main-nav__item main-nav__item--level-1"
-                          >
-                            <div
-                              class="base-menu__item-label main-nav__item-label"
-                            >
-                              <a
-                                class="base-menu__link js-menu__link main-nav__link"
-                                href="#"
-                              >
-                                Menu Item 3 Sub 3
-                              </a>
-                            </div>
-                          </li>
-                          <li
-                            class="base-menu__item main-nav__item main-nav__item--level-1"
-                          >
-                            <div
-                              class="base-menu__item-label main-nav__item-label"
-                            >
-                              <a
-                                class="base-menu__link js-menu__link main-nav__link"
-                                href="#"
-                              >
-                                Menu Item 3 Sub 4
-                              </a>
-                            </div>
-                          </li>
-                        </ul>
                       </li>
                       <li
                         class="base-menu__item main-nav__item main-nav__item--level-0"
@@ -45385,97 +45043,15 @@ exports[`Examples/Home home 1`] = `
                         >
                           <a
                             class="base-menu__link js-menu__link main-nav__link"
-                            href="#"
+                            href="https://www.emulsify.info/blog"
                           >
-                            About
+                            Blog
                           </a>
                         </div>
                       </li>
                     </ul>
                   </div>
                 </nav>
-              </div>
-            </div>
-            <div
-              class="header__search"
-            >
-              <div
-                class="js-search search"
-              >
-                <button
-                  aria-controls="example-header-search"
-                  aria-expanded="true"
-                  class="cta cta--clean js-cta js-search__toggle search__toggle"
-                  data-cta-close-on-escape="true"
-                  data-cta-collapse="hidden"
-                  data-cta-expanded="false"
-                  data-cta-variant="clean"
-                  hidden=""
-                  type="button"
-                >
-                  <span
-                    class="cta__label"
-                  >
-                    Search
-                  </span>
-                  <svg
-                    aria-hidden="true"
-                    class="cta__icon icon"
-                    focusable="false"
-                    viewBox="0 -960 960 960"
-                  >
-                    <path
-                      d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
-                    />
-                  </svg>
-                </button>
-                <search
-                  aria-label="Site search"
-                  class="js-search__panel search__panel"
-                  id="example-header-search"
-                >
-                  <form
-                    action="/search"
-                    class="search__form"
-                    method="get"
-                  >
-                    <label
-                      class="search__field"
-                    >
-                      <span
-                        class="search__label visually-hidden"
-                      >
-                        Search this site
-                      </span>
-                      <input
-                        class="js-search__input search__input"
-                        name="keys"
-                        type="search"
-                      />
-                    </label>
-                    <button
-                      class="cta search__submit"
-                      data-cta-variant="primary"
-                      type="submit"
-                    >
-                      <span
-                        class="cta__label"
-                      >
-                        Search
-                      </span>
-                      <svg
-                        aria-hidden="true"
-                        class="cta__icon icon"
-                        focusable="false"
-                        viewBox="0 -960 960 960"
-                      >
-                        <path
-                          d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
-                        />
-                      </svg>
-                    </button>
-                  </form>
-                </search>
               </div>
             </div>
             <div
@@ -45553,351 +45129,115 @@ exports[`Examples/Home home 1`] = `
           id="main-content"
           tabindex="-1"
         >
-          <section
-            aria-labelledby="hero-heading-home-introduction"
+          <div
             class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
             data-component-bg="true"
             data-component-colorway="sea-salt dark"
+            data-component-gradient="true"
             data-component-layout="stacked"
-            data-component-spacing="two"
+            data-component-spacing="none"
             data-component-style="none"
-            data-component-width="wide"
+            data-component-texture="waves"
+            data-component-width="full"
             id="section-home-introduction"
           >
             <div
               class="container__inner"
             >
-              <div
-                class="hero"
-                data-hero-height="auto"
-                data-hero-media-alignment="right"
-                data-hero-media-type="image"
+              <section
+                aria-labelledby="hero-heading-home-hero"
+                class="container js-container"
+                data-align-container-intro="left"
+                data-component-alignment="center"
+                data-component-layout="stacked"
+                data-component-spacing="two"
+                data-component-style="none"
+                data-component-width="wide"
+                id="section-home-hero"
               >
                 <div
-                  class="hero__content"
+                  class="container__inner"
                 >
-                  <h1
-                    class="heading hero__heading hero__heading--display"
-                    data-heading-style="display"
-                    id="hero-heading-home-introduction"
-                  >
-                    Future of Education
-                  </h1>
                   <div
-                    class="hero__text"
+                    class="hero"
+                    data-hero-height="auto"
+                    data-hero-media-alignment="right"
+                    data-hero-media-type="image"
                   >
-                    Innovative approaches for tomorrow’s learners.
-                  </div>
-                  <div
-                    class="hero__actions"
-                  >
-                    <a
-                      class="cta cta--primary"
-                      data-cta-variant="primary"
-                      href="#student-stories"
+                    <div
+                      class="hero__content"
                     >
-                      <span
-                        class="cta__label"
+                      <h1
+                        class="heading hero__heading hero__heading--display"
+                        data-heading-style="display"
+                        id="hero-heading-home-hero"
                       >
-                        Meet the students
-                      </span>
-                    </a>
-                    <a
-                      class="cta cta--secondary"
-                      data-cta-variant="secondary"
-                      href="#section-plan-a-visit"
+                        Build Beautiful Design Systems with Ease
+                      </h1>
+                      <div
+                        class="hero__text"
+                      >
+                        Emulsify is an open-source toolset that helps designers and developers create design systems for your Drupal website.
+                      </div>
+                      <div
+                        class="hero__actions"
+                      >
+                        <a
+                          class="cta cta--primary"
+                          data-cta-variant="primary"
+                          href="https://www.emulsify.info/docs/emulsify-drupal"
+                        >
+                          <span
+                            class="cta__label"
+                          >
+                            Install Drupal theme
+                          </span>
+                        </a>
+                        <a
+                          class="cta cta--secondary"
+                          data-cta-variant="secondary"
+                          href="https://www.emulsify.info/docs/emulsify-drupal#standalone-for-prototyping-outside-of-a-drupal-install"
+                        >
+                          <span
+                            class="cta__label"
+                          >
+                            Standalone installation
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                    <div
+                      class="hero__media"
                     >
-                      <span
-                        class="cta__label"
-                      >
-                        Plan a visit
-                      </span>
-                    </a>
+                      <img
+                        alt=""
+                        class="image"
+                        fetchpriority="high"
+                        height="650"
+                        loading="eager"
+                        src="./assets/images/example/hero.jpg"
+                        width="1440"
+                      />
+                    </div>
                   </div>
                 </div>
-                <div
-                  class="hero__media"
-                >
-                  <img
-                    alt=""
-                    class="image"
-                    fetchpriority="high"
-                    loading="eager"
-                    src="assets/images/example/hero.jpg"
-                  />
-                </div>
-              </div>
+              </section>
             </div>
-          </section>
-          <div
-            id="student-stories"
-          >
-            <section
-              class="container container--with-bg js-container"
-              data-align-container-intro="left"
-              data-component-alignment="center"
-              data-component-bg="true"
-              data-component-layout="stacked"
-              data-component-spacing="one"
-              data-component-style="none"
-              data-component-width="wide"
-            >
-              <div
-                class="container__inner"
-              >
-                <div
-                  class="container__intro"
-                >
-                  <h2
-                    class="container__heading"
-                  >
-                    The Ones to Watch
-                  </h2>
-                </div>
-                <div
-                  class="grid"
-                  data-grid-alignment="left"
-                  data-grid-columns="3"
-                  data-grid-last-item-alignment="none"
-                  data-grid-spacing="one"
-                  data-grid-type="equal"
-                >
-                  <div
-                    class="grid__inner"
-                  >
-                    <article
-                      class="teaser"
-                      data-teaser-layout="inline"
-                      data-teaser-media-alignment="right"
-                      data-teaser-media-shape="landscape"
-                      data-teaser-style="card"
-                    >
-                      <div
-                        class="teaser__inner"
-                      >
-                        <div
-                          class="teaser__media"
-                          data-teaser-media="plain-image"
-                        >
-                          <img
-                            alt=""
-                            class="image teaser__image"
-                            loading="lazy"
-                            src="assets/images/example/watch-Image.png"
-                          />
-                        </div>
-                        <div
-                          class="teaser__content"
-                        >
-                          <h3
-                            class="heading teaser__heading teaser__heading--h4"
-                            data-heading-style="h4"
-                          >
-                             
-                            <a
-                              class="teaser__heading-link"
-                              href="#"
-                            >
-                              Eara Mclusky
-                            </a>
-                          </h3>
-                          <p
-                            class="teaser__subheading"
-                          >
-                            social science ‘23
-                          </p>
-                          <div
-                            class="teaser__summary-wrapper"
-                          >
-                            <p
-                              class="teaser__summary"
-                            >
-                              This nationally lauded scholar is helping Spanish speakers learn complex science.
-                            </p>
-                          </div>
-                          <div
-                            class="teaser__actions"
-                          >
-                            <div
-                              class="teaser__labels"
-                            >
-                              <span
-                                aria-hidden="true"
-                                class="cta teaser__cta teaser__cta--clean"
-                                data-cta-variant="clean"
-                              >
-                                <span
-                                  class="cta__label"
-                                >
-                                  Read profile
-                                </span>
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                    <article
-                      class="teaser"
-                      data-teaser-layout="stacked"
-                      data-teaser-media-alignment="right"
-                      data-teaser-media-shape="landscape"
-                      data-teaser-style="card"
-                    >
-                      <div
-                        class="teaser__inner"
-                      >
-                        <div
-                          class="teaser__media"
-                          data-teaser-media="plain-image"
-                        >
-                          <img
-                            alt=""
-                            class="image teaser__image"
-                            loading="lazy"
-                            src="assets/images/example/watch-Image-1.png"
-                          />
-                        </div>
-                        <div
-                          class="teaser__content"
-                        >
-                          <h3
-                            class="heading teaser__heading teaser__heading--h4"
-                            data-heading-style="h4"
-                          >
-                             
-                            <a
-                              class="teaser__heading-link"
-                              href="#"
-                            >
-                              Tyler Weber
-                            </a>
-                          </h3>
-                          <p
-                            class="teaser__subheading"
-                          >
-                            Medicine ‘24
-                          </p>
-                          <div
-                            class="teaser__summary-wrapper"
-                          >
-                            <p
-                              class="teaser__summary"
-                            >
-                              Studying trauma and its impact.
-                            </p>
-                          </div>
-                          <div
-                            class="teaser__actions"
-                          >
-                            <div
-                              class="teaser__labels"
-                            >
-                              <span
-                                aria-hidden="true"
-                                class="cta teaser__cta teaser__cta--clean"
-                                data-cta-variant="clean"
-                              >
-                                <span
-                                  class="cta__label"
-                                >
-                                  Read profile
-                                </span>
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                    <article
-                      class="teaser"
-                      data-teaser-layout="stacked"
-                      data-teaser-media-alignment="right"
-                      data-teaser-media-shape="landscape"
-                      data-teaser-style="card"
-                    >
-                      <div
-                        class="teaser__inner"
-                      >
-                        <div
-                          class="teaser__media"
-                          data-teaser-media="plain-image"
-                        >
-                          <img
-                            alt=""
-                            class="image teaser__image"
-                            loading="lazy"
-                            src="assets/images/example/watch-Image-2.png"
-                          />
-                        </div>
-                        <div
-                          class="teaser__content"
-                        >
-                          <h3
-                            class="heading teaser__heading teaser__heading--h4"
-                            data-heading-style="h4"
-                          >
-                             
-                            <a
-                              class="teaser__heading-link"
-                              href="#"
-                            >
-                              Jewell Riddle
-                            </a>
-                          </h3>
-                          <p
-                            class="teaser__subheading"
-                          >
-                            Engineering ‘25
-                          </p>
-                          <div
-                            class="teaser__summary-wrapper"
-                          >
-                            <p
-                              class="teaser__summary"
-                            >
-                              An engineering student who leads by example
-                            </p>
-                          </div>
-                          <div
-                            class="teaser__actions"
-                          >
-                            <div
-                              class="teaser__labels"
-                            >
-                              <span
-                                aria-hidden="true"
-                                class="cta teaser__cta teaser__cta--clean"
-                                data-cta-variant="clean"
-                              >
-                                <span
-                                  class="cta__label"
-                                >
-                                  Read profile
-                                </span>
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  </div>
-                </div>
-              </div>
-            </section>
           </div>
           <section
             class="container container--with-bg js-container"
-            data-align-container-intro="left"
+            data-align-container-intro="center"
             data-component-alignment="center"
             data-component-bg="true"
-            data-component-colorway="blue-plate light"
+            data-component-colorway="blue-plate dark"
+            data-component-gradient="true"
             data-component-layout="stacked"
             data-component-spacing="one"
             data-component-style="none"
             data-component-width="wide"
+            id="section-collaboration"
           >
             <div
               class="container__inner"
@@ -45908,13 +45248,13 @@ exports[`Examples/Home home 1`] = `
                 <h2
                   class="container__heading"
                 >
-                  Celebrating Academic Excellence
+                  Make and implement design systems in Drupal together
                 </h2>
               </div>
               <div
                 class="grid"
                 data-grid-alignment="left"
-                data-grid-columns="2"
+                data-grid-columns="3"
                 data-grid-last-item-alignment="none"
                 data-grid-spacing="one"
                 data-grid-type="equal"
@@ -45922,207 +45262,696 @@ exports[`Examples/Home home 1`] = `
                 <div
                   class="grid__inner"
                 >
-                  <article
-                    class="teaser"
-                    data-teaser-layout="inline"
-                    data-teaser-media-alignment="right"
-                    data-teaser-media-shape="landscape"
-                    data-teaser-style="card"
+                  <div
+                    class="container js-container"
+                    data-align-container-intro="left"
+                    data-component-alignment="center"
+                    data-component-layout="stacked"
+                    data-component-spacing="none"
+                    data-component-style="contained"
+                    data-component-width="full"
                   >
                     <div
-                      class="teaser__inner"
+                      class="container__inner"
                     >
                       <div
-                        class="teaser__media"
-                        data-teaser-media="plain-image"
+                        class="container js-container"
+                        data-align-container-intro="left"
+                        data-component-alignment="center"
+                        data-component-layout="stacked"
+                        data-component-spacing="none"
+                        data-component-style="none"
+                        data-component-width="full"
                       >
-                        <img
-                          alt=""
-                          class="image teaser__image"
-                          loading="lazy"
-                          src="assets/images/example/celebrating-Image-1.png"
-                        />
-                      </div>
-                      <div
-                        class="teaser__content"
-                      >
-                        <h3
-                          class="heading teaser__heading teaser__heading--h4"
-                          data-heading-style="h4"
-                        >
-                          Recent Honors College Graduate Selected for Fulbright English Teaching Award to Spain
-                        </h3>
-                        <p
-                          class="teaser__subheading"
-                        >
-                          Student Opportunities
-                        </p>
                         <div
-                          class="teaser__summary-wrapper"
+                          class="container__inner"
                         >
-                          <p
-                            class="teaser__summary"
+                          <div
+                            class="container__intro"
                           >
-                            May 09, 2023
-                          </p>
+                            <h3
+                              class="container__heading"
+                            >
+                              Develop a component-based product experience
+                            </h3>
+                            <div
+                              class="container__text"
+                            >
+                              A component-based product experience allows for greater efficiency and improved quality in the design and development process.
+                            </div>
+                          </div>
+                          <div
+                            class="media-box"
+                            data-media-type="image"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"
+                              />
+                            </svg>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </article>
-                  <article
-                    class="teaser"
-                    data-teaser-layout="inline"
-                    data-teaser-media-alignment="right"
-                    data-teaser-media-shape="landscape"
-                    data-teaser-style="card"
+                  </div>
+                  <div
+                    class="container js-container"
+                    data-align-container-intro="left"
+                    data-component-alignment="center"
+                    data-component-layout="stacked"
+                    data-component-spacing="none"
+                    data-component-style="contained"
+                    data-component-width="full"
                   >
                     <div
-                      class="teaser__inner"
+                      class="container__inner"
                     >
                       <div
-                        class="teaser__media"
-                        data-teaser-media="plain-image"
+                        class="container js-container"
+                        data-align-container-intro="left"
+                        data-component-alignment="center"
+                        data-component-layout="stacked"
+                        data-component-spacing="none"
+                        data-component-style="none"
+                        data-component-width="full"
                       >
-                        <img
-                          alt=""
-                          class="image teaser__image"
-                          loading="lazy"
-                          src="assets/images/example/celebrating-Image-2.png"
-                        />
-                      </div>
-                      <div
-                        class="teaser__content"
-                      >
-                        <h3
-                          class="heading teaser__heading teaser__heading--h4"
-                          data-heading-style="h4"
-                        >
-                          Council of Trustees approved three naming resolutions
-                        </h3>
-                        <p
-                          class="teaser__subheading"
-                        >
-                          University News
-                        </p>
                         <div
-                          class="teaser__summary-wrapper"
+                          class="container__inner"
                         >
-                          <p
-                            class="teaser__summary"
+                          <div
+                            class="container__intro"
                           >
-                            May 09, 2023
-                          </p>
+                            <h3
+                              class="container__heading"
+                            >
+                              Create a fully customized Drupal theme from scratch
+                            </h3>
+                            <div
+                              class="container__text"
+                            >
+                              Creating from scratch allows you to tailor your design system to your specific needs. This is useful when you have strict branding guidelines or must create a unique user experience.
+                            </div>
+                          </div>
+                          <div
+                            class="media-box"
+                            data-media-type="image"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="m233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z"
+                              />
+                            </svg>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </article>
-                  <article
-                    class="teaser"
-                    data-teaser-layout="inline"
-                    data-teaser-media-alignment="right"
-                    data-teaser-media-shape="landscape"
-                    data-teaser-style="card"
+                  </div>
+                  <div
+                    class="container js-container"
+                    data-align-container-intro="left"
+                    data-component-alignment="center"
+                    data-component-layout="stacked"
+                    data-component-spacing="none"
+                    data-component-style="contained"
+                    data-component-width="full"
                   >
                     <div
-                      class="teaser__inner"
+                      class="container__inner"
                     >
                       <div
-                        class="teaser__media"
-                        data-teaser-media="plain-image"
+                        class="container js-container"
+                        data-align-container-intro="left"
+                        data-component-alignment="center"
+                        data-component-layout="stacked"
+                        data-component-spacing="none"
+                        data-component-style="none"
+                        data-component-width="full"
                       >
-                        <img
-                          alt=""
-                          class="image teaser__image"
-                          loading="lazy"
-                          src="assets/images/example/celebrating-Image-3.png"
-                        />
-                      </div>
-                      <div
-                        class="teaser__content"
-                      >
-                        <h3
-                          class="heading teaser__heading teaser__heading--h4"
-                          data-heading-style="h4"
-                        >
-                          WUP is set to "level up" its quantum capabilities with an $11.6 million investment
-                        </h3>
-                        <p
-                          class="teaser__subheading"
-                        >
-                          Research
-                        </p>
                         <div
-                          class="teaser__summary-wrapper"
+                          class="container__inner"
                         >
-                          <p
-                            class="teaser__summary"
+                          <div
+                            class="container__intro"
                           >
-                            May 01, 2023
-                          </p>
+                            <h3
+                              class="container__heading"
+                            >
+                              Use the shared language of design tokens
+                            </h3>
+                            <div
+                              class="container__text"
+                            >
+                              Improve efficiency and quality in the design and development process for designers and developers, making collaboration easier and more effective.
+                            </div>
+                          </div>
+                          <div
+                            class="media-box"
+                            data-media-type="image"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="m240-160 40-160H120l20-80h160l40-160H180l20-80h160l40-160h80l-40 160h160l40-160h80l-40 160h160l-20 80H660l-40 160h160l-20 80H600l-40 160h-80l40-160H360l-40 160h-80Zm140-240h160l40-160H420l-40 160Z"
+                              />
+                            </svg>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </article>
-                  <article
-                    class="teaser"
-                    data-teaser-layout="inline"
-                    data-teaser-media-alignment="right"
-                    data-teaser-media-shape="landscape"
-                    data-teaser-style="card"
-                  >
-                    <div
-                      class="teaser__inner"
-                    >
-                      <div
-                        class="teaser__media"
-                        data-teaser-media="plain-image"
-                      >
-                        <img
-                          alt=""
-                          class="image teaser__image"
-                          loading="lazy"
-                          src="assets/images/example/celebrating-Image-4.png"
-                        />
-                      </div>
-                      <div
-                        class="teaser__content"
-                      >
-                        <h3
-                          class="heading teaser__heading teaser__heading--h4"
-                          data-heading-style="h4"
-                        >
-                          How to live more creatively, according to a faculty poet
-                        </h3>
-                        <p
-                          class="teaser__subheading"
-                        >
-                          Arts and Humanities
-                        </p>
-                        <div
-                          class="teaser__summary-wrapper"
-                        >
-                          <p
-                            class="teaser__summary"
-                          >
-                            May 01, 2023
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
+                  </div>
                 </div>
               </div>
             </div>
           </section>
           <section
-            class="container js-container"
+            class="container container--with-bg js-container"
+            data-align-container-intro="center"
+            data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="cast-iron light"
+            data-component-layout="stacked"
+            data-component-spacing="one"
+            data-component-style="none"
+            data-component-texture="blueprint"
+            data-component-width="wide"
+            id="section-clients"
+          >
+            <div
+              class="container__inner"
+            >
+              <div
+                class="container__intro"
+              >
+                <h2
+                  class="container__heading"
+                >
+                  Client logos
+                </h2>
+              </div>
+              <div
+                class="grid"
+                data-grid-alignment="left"
+                data-grid-columns="4"
+                data-grid-last-item-alignment="none"
+                data-grid-spacing="one"
+                data-grid-type="equal"
+              >
+                <div
+                  class="grid__inner"
+                >
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                  <div
+                    class="placeholder"
+                  >
+                    <span
+                      class="placeholder__content"
+                    >
+                       Client logo 
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section
+            class="container container--with-bg js-container"
+            data-align-container-intro="center"
+            data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="sea-salt dark"
+            data-component-layout="stacked"
+            data-component-spacing="one"
+            data-component-style="none"
+            data-component-texture="dot-grid"
+            data-component-width="wide"
+            id="section-consistency"
+          >
+            <div
+              class="container__inner"
+            >
+              <div
+                class="container__intro"
+              >
+                <h2
+                  class="container__heading"
+                >
+                  Keep brand consistency across all of your websites (while maintaining accessibility)
+                </h2>
+              </div>
+              <div
+                class="grid"
+                data-grid-alignment="left"
+                data-grid-columns="3"
+                data-grid-last-item-alignment="none"
+                data-grid-spacing="one"
+                data-grid-type="equal"
+              >
+                <div
+                  class="grid__inner"
+                >
+                  <div
+                    class="container js-container"
+                    data-align-container-intro="left"
+                    data-component-alignment="center"
+                    data-component-layout="stacked"
+                    data-component-spacing="none"
+                    data-component-style="contained"
+                    data-component-width="full"
+                  >
+                    <div
+                      class="container__inner"
+                    >
+                      <div
+                        class="container js-container"
+                        data-align-container-intro="left"
+                        data-component-alignment="center"
+                        data-component-layout="stacked"
+                        data-component-spacing="none"
+                        data-component-style="none"
+                        data-component-width="full"
+                      >
+                        <div
+                          class="container__inner"
+                        >
+                          <div
+                            class="container__intro"
+                          >
+                            <h3
+                              class="container__heading"
+                            >
+                              Get brand consistency, efficiently
+                            </h3>
+                            <div
+                              class="container__text"
+                            >
+                              Guidelines and components establish a cohesive web presence, even with unique department and school expressions. Emulsify provides tools and frameworks for new or updated websites, ensuring brand consistency is done efficiently.
+                            </div>
+                          </div>
+                          <div
+                            class="media-box"
+                            data-media-type="image"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="container js-container"
+                    data-align-container-intro="left"
+                    data-component-alignment="center"
+                    data-component-layout="stacked"
+                    data-component-spacing="none"
+                    data-component-style="contained"
+                    data-component-width="full"
+                  >
+                    <div
+                      class="container__inner"
+                    >
+                      <div
+                        class="container js-container"
+                        data-align-container-intro="left"
+                        data-component-alignment="center"
+                        data-component-layout="stacked"
+                        data-component-spacing="none"
+                        data-component-style="none"
+                        data-component-width="full"
+                      >
+                        <div
+                          class="container__inner"
+                        >
+                          <div
+                            class="container__intro"
+                          >
+                            <h3
+                              class="container__heading"
+                            >
+                              Let departments and schools express themselves
+                            </h3>
+                            <div
+                              class="container__text"
+                            >
+                              Give clear guidelines to departments, schools, and other entities on how to express themselves while staying true to your brand. Find a balance between individuality and consistency to maintain a cohesive brand image.
+                            </div>
+                          </div>
+                          <div
+                            class="media-box"
+                            data-media-type="image"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Zm0-82q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="container js-container"
+                    data-align-container-intro="left"
+                    data-component-alignment="center"
+                    data-component-layout="stacked"
+                    data-component-spacing="none"
+                    data-component-style="contained"
+                    data-component-width="full"
+                  >
+                    <div
+                      class="container__inner"
+                    >
+                      <div
+                        class="container js-container"
+                        data-align-container-intro="left"
+                        data-component-alignment="center"
+                        data-component-layout="stacked"
+                        data-component-spacing="none"
+                        data-component-style="none"
+                        data-component-width="full"
+                      >
+                        <div
+                          class="container__inner"
+                        >
+                          <div
+                            class="container__intro"
+                          >
+                            <h3
+                              class="container__heading"
+                            >
+                              Include everyone with high accessibility standards
+                            </h3>
+                            <div
+                              class="container__text"
+                            >
+                              Early identification and addressing potential accessibility issues create a more accessible experience for everyone, including users with disabilities who may struggle with inaccessible websites.
+                            </div>
+                          </div>
+                          <div
+                            class="media-box"
+                            data-media-type="image"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div
+            class="container container--with-bg js-container"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="sea-salt light"
+            data-component-layout="stacked"
+            data-component-spacing="none"
+            data-component-style="none"
+            data-component-texture="waves"
+            data-component-width="full"
+            id="section-what-is-emulsify"
+          >
+            <div
+              class="container__inner"
+            >
+              <div
+                class="container js-container"
+                data-align-container-intro="left"
+                data-component-alignment="center"
+                data-component-layout="stacked"
+                data-component-spacing="one"
+                data-component-style="none"
+                data-component-width="content"
+              >
+                <div
+                  class="container__inner"
+                >
+                  <div
+                    class="text-with-media"
+                    data-component-display="side-by-side"
+                    data-component-focus="equal"
+                    data-media-alignment="left"
+                    data-media-type="image"
+                  >
+                    <div
+                      class="text-with-media__header"
+                    >
+                      <h2
+                        class="heading text-with-media__heading text-with-media__heading--h2"
+                        data-heading-style="h2"
+                      >
+                        What is Emulsify?
+                      </h2>
+                    </div>
+                    <div
+                      class="text-with-media__media"
+                    >
+                      <div
+                        class="placeholder"
+                      >
+                        <span
+                          class="placeholder__content"
+                        >
+                           Emulsify Drupal 
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="text-with-media__body"
+                    >
+                      <div
+                        class="text-with-media__text"
+                      >
+                         
+                        <p>
+                          Watch the full episode at 
+                          <a
+                            href="https://www.talkingdrupal.com/340"
+                          >
+                            Talking Drupal #340 - Storybook
+                          </a>
+                          .
+                        </p>
+                        <a
+                          class="cta cta--primary"
+                          data-cta-variant="primary"
+                          href="https://www.youtube.com/watch?v=Yk_0fARuBas"
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >
+                          <span
+                            class="cta__label"
+                          >
+                            Watch on YouTube
+                          </span>
+                          <svg
+                            aria-hidden="true"
+                            class="cta__icon icon"
+                            focusable="false"
+                            viewBox="0 -960 960 960"
+                          >
+                            <path
+                              d="M320-200v-560l440 280-440 280Z"
+                            />
+                          </svg>
+                          <span
+                            class="visually-hidden"
+                          >
+                             (opens in a new tab)
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <section
+            class="container container--with-bg js-container"
+            data-align-container-intro="left"
+            data-component-alignment="center"
+            data-component-bg="true"
+            data-component-colorway="pilot-light dark"
             data-component-layout="stacked"
             data-component-spacing="one"
             data-component-style="none"
             data-component-width="wide"
-            id="section-plan-a-visit"
+            id="section-try-emulsify"
           >
             <div
               class="container__inner"
@@ -46137,13 +45966,8 @@ exports[`Examples/Home home 1`] = `
                     class="callout__heading heading"
                     data-heading-style="h2"
                   >
-                    Plan a campus visit
+                    Ready to build your beautiful design system?
                   </h2>
-                  <div
-                    class="callout__text"
-                  >
-                    Meet current students and see where you could study.
-                  </div>
                 </div>
                 <div
                   class="callout__actions"
@@ -46151,12 +45975,12 @@ exports[`Examples/Home home 1`] = `
                   <a
                     class="cta cta--primary"
                     data-cta-variant="primary"
-                    href="./?path=/story/examples-basic--basic"
+                    href="https://www.emulsify.info/docs"
                   >
                     <span
                       class="cta__label"
                     >
-                      Explore undergraduate courses
+                      Try Emulsify Today
                     </span>
                   </a>
                 </div>
@@ -46168,7 +45992,7 @@ exports[`Examples/Home home 1`] = `
           class="container js-container"
           data-align-container-intro="left"
           data-component-alignment="center"
-          data-component-colorway="cast-iron dark"
+          data-component-colorway="sea-salt dark"
           data-component-layout="stacked"
           data-component-spacing="none"
           data-component-style="none"
@@ -46179,7 +46003,7 @@ exports[`Examples/Home home 1`] = `
           >
             <footer
               class="footer"
-              data-footer-layout="columns"
+              data-footer-layout="row"
               id="example-footer"
             >
               <div
@@ -46201,138 +46025,34 @@ exports[`Examples/Home home 1`] = `
                     <div
                       class="footer__branding"
                     >
-                      <div
-                        class="logo logo--footer"
-                      >
+                      <p>
+                        Emulsify is a product of 
                         <a
-                          class="logo__link"
-                          href="./?path=/story/examples-home--home"
+                          href="https://www.fourkitchens.com"
                         >
-                          <img
-                            alt="Emulsify UI Kit home"
-                            class="image logo__image"
-                            height="48"
-                            loading="eager"
-                            src="assets/images/logo-text-white.svg"
-                            width="140"
-                          />
+                          Four Kitchens
                         </a>
-                      </div>
+                      </p>
+                      <p
+                        class="footer__description"
+                      >
+                        Our team creates digital experiences that delight, scale, and deliver measurable results. If you need help creating a design system, the Web Chefs have you covered.
+                      </p>
                     </div>
                     <div
                       class="footer__navigation-group"
                     >
-                      <nav
-                        aria-label="Quick links and resources"
-                        class="base-menu footer__navigation js-menu"
+                      <a
+                        class="cta cta--primary"
+                        data-cta-variant="primary"
+                        href="https://www.fourkitchens.com/"
                       >
-                        <ul
-                          class="base-menu__list footer__menus footer__navigation__menu-list footer__navigation__menu-list--level-0 js-menu__list"
-                          role="list"
+                        <span
+                          class="cta__label"
                         >
-                          <li
-                            class="footer__menu"
-                          >
-                            <h2
-                              class="footer__menu-heading"
-                            >
-                              About the site
-                            </h2>
-                            <ul
-                              class="footer__link-list"
-                              role="list"
-                            >
-                               
-                              <li>
-                                <a
-                                  class="footer__link"
-                                  href="/about"
-                                >
-                                  About
-                                </a>
-                              </li>
-                              <li>
-                                <a
-                                  class="footer__link"
-                                  href="/contact"
-                                >
-                                  Contact
-                                </a>
-                              </li>
-                            </ul>
-                          </li>
-                          <li
-                            class="footer__menu"
-                          >
-                            <h2
-                              class="footer__menu-heading"
-                            >
-                              What's on
-                            </h2>
-                            <ul
-                              class="footer__link-list"
-                              role="list"
-                            >
-                               
-                              <li>
-                                <a
-                                  class="footer__link"
-                                  href="/events"
-                                >
-                                  Events
-                                </a>
-                              </li>
-                              <li>
-                                <a
-                                  class="footer__link"
-                                  href="/news"
-                                >
-                                  News
-                                </a>
-                              </li>
-                            </ul>
-                          </li>
-                          <li
-                            class="footer__menu"
-                          >
-                            <h2
-                              class="footer__menu-heading"
-                            >
-                              Site policies
-                            </h2>
-                            <ul
-                              class="footer__link-list"
-                              role="list"
-                            >
-                               
-                              <li>
-                                <a
-                                  class="footer__link"
-                                  href="/accessibility"
-                                >
-                                  Accessibility
-                                </a>
-                              </li>
-                              <li>
-                                <a
-                                  class="footer__link"
-                                  href="/privacy"
-                                >
-                                  Privacy policy
-                                </a>
-                              </li>
-                              <li>
-                                <a
-                                  class="footer__link"
-                                  href="/terms"
-                                >
-                                  Terms of use
-                                </a>
-                              </li>
-                            </ul>
-                          </li>
-                        </ul>
-                      </nav>
+                          Get in touch
+                        </span>
+                      </a>
                       <nav
                         aria-label="Social media"
                         class="base-menu js-menu social-nav"
@@ -46346,36 +46066,12 @@ exports[`Examples/Home home 1`] = `
                           >
                             <a
                               class="social-nav__link"
-                              href="#"
-                            >
-                              <svg
-                                aria-hidden="true"
-                                class="icon social-nav__icon"
-                                focusable="false"
-                                viewBox="0 0 448 512"
-                              >
-                                <path
-                                  d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
-                                />
-                              </svg>
-                              <span
-                                class="social-nav__text visually-hidden"
-                              >
-                                Instagram
-                              </span>
-                            </a>
-                          </li>
-                          <li
-                            class="social-nav__item"
-                          >
-                            <a
-                              class="social-nav__link"
-                              href="#"
+                              href="https://github.com/emulsify-ds"
                             >
                               <span
                                 class="social-nav__text"
                               >
-                                Mastodon
+                                GitHub
                               </span>
                             </a>
                           </li>
@@ -46384,7 +46080,7 @@ exports[`Examples/Home home 1`] = `
                           >
                             <a
                               class="social-nav__link"
-                              href="#"
+                              href="https://join.slack.com/t/emulsify/shared_invite/zt-1ujfwwcvr-ynvUPkEgWYuaby~wPaHt8g"
                             >
                               <span
                                 class="social-nav__text"
@@ -46398,12 +46094,12 @@ exports[`Examples/Home home 1`] = `
                           >
                             <a
                               class="social-nav__link"
-                              href="#"
+                              href="https://www.figma.com/community/file/1141071510618977331/emulsify-ui-kit-beta"
                             >
                               <span
                                 class="social-nav__text"
                               >
-                                YouTube
+                                Figma
                               </span>
                             </a>
                           </li>
@@ -46415,7 +46111,7 @@ exports[`Examples/Home home 1`] = `
                     class="footer__legal"
                   >
                     <p>
-                      © 2026 Emulsify
+                      Emulsify is a registered trademark of Four Kitchens.
                     </p>
                   </div>
                 </div>

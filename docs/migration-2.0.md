@@ -56,6 +56,8 @@ Move custom Welcome pages and examples from `src/components/docs/` to `src/story
 
 Use Guides → Patterns for Notifications, Disclosures, Empty States, and Listing Pages. Examples contains section recipes with copyable Twig and full-page templates. Use Listing Page and Search Results for [listings](../src/storybook/guides/patterns/ListingPages.mdx). See [News Post](../src/storybook/examples/pages/news-post.twig) for a long article with a lead Media Box, a Jump Menu and copyable code samples.
 
+[Home](../src/storybook/examples/home.twig) keeps the `examples-home--home` story ID. It now recreates the sections of [emulsify.info](https://www.emulsify.info/) with the kit's gradients, textures and local colorways. If you used the old campus example as a starting point, its menu and footer data now live in [Basic](../src/storybook/examples/basic.yml).
+
 Update bookmarks, embeds, and other links to renamed Storybook entries. Use labelled controls to reproduce previous views. Form Inputs has separate stories for each field family. The table includes IDs from 1.x and earlier 2.0 previews.
 
 | Previous entry ID or prefix | Current entry and control settings |

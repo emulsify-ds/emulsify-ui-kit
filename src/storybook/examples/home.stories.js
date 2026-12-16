@@ -1,5 +1,5 @@
 /**
- * @file Presents Examples/Home examples in Storybook.
+ * @file Composes the Emulsify homepage from kit sections.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -7,12 +7,16 @@ import { storybookContainerContext } from '../../util/storybookContainer.js';
 import template from './home.twig';
 import data from './home.yml';
 import {
+  loadPageIcons,
   pageGlobals,
   pageParameters,
 } from './pages/pages.preview.component.js';
 import serif from '../settings/serif.css?raw';
 import rounded from '../settings/rounded.css?raw';
-import '../../components/forms/search/search.js';
+
+const icons = [...data.collaboration.cards, ...data.consistency.cards].map(
+  (card) => card.icon,
+);
 
 export default {
   title: 'Examples/Home',
@@ -28,9 +32,13 @@ export default {
       ],
     },
   },
-  render: renderTwig(template, { context: storybookContainerContext }),
+  loaders: [() => loadPageIcons([...icons, 'play'])],
+  render: renderTwig(template, {
+    context: (args, storyContext) => ({
+      ...storybookContainerContext(args, storyContext),
+      ...data,
+    }),
+  }),
 };
 
-export const home = {
-  args: data,
-};
+export const home = {};

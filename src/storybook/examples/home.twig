@@ -1,65 +1,100 @@
-{% set example__base_class = example__base_class|default('example') %}
 {% set page %}
   {{ include('@examples/examples/assets/_header.twig', {
     menu_items: menu_items,
     colorwayVariation: colorwayVariation,
+    show_search: false,
   }, with_context: false) }}
-  {% set example__main_attributes = {
-    class: bem('', [], example__base_class),
-    id: 'main-content',
-    tabindex: '-1',
-  } %}
+  {% set example__main_attributes = { id: 'main-content', tabindex: '-1' } %}
   <main {{ add_attributes(example__main_attributes) }}>
-    {{ include('emulsify-ui-kit:hero', {
-      hero__heading: 'Future of Education',
-      hero__heading_level: 1,
-      hero__id: 'home-introduction',
-      hero__text: 'Innovative approaches for tomorrow’s learners.',
-      hero__ctas: [
-        { content: 'Meet the students', url: '#student-stories' },
-        { content: 'Plan a visit', url: '#section-plan-a-visit' },
-      ],
-      hero__media_type: 'image',
-      hero__image: {
-        src: 'assets/images/example/hero.jpg',
-      },
-      hero__colorway: 'sea-salt',
-      hero__colorway__variation: 'dark',
-      hero__show_background: true,
-      hero__width: 'wide',
+    {{ include('@layout/container/container.twig', {
+      container__id: 'home-introduction',
+      container__width: 'full',
+      container__spacing: 'none',
+      container__colorway: 'sea-salt',
+      container__gradient: true,
+      container__texture: 'waves',
+      container__content: include('emulsify-ui-kit:hero', hero, with_context: false),
     }, with_context: false) }}
-    {% set example__student_stories_attributes = {
-      class: bem('', [], example__base_class),
-      id: 'student-stories',
-    } %}
-    <div {{ add_attributes(example__student_stories_attributes) }}>
-      {{ include('@components/teaser/examples/_teaser-grid.twig', {
-        heading: 'The Ones to Watch',
-        teasers: teasers,
-        columns: 3,
-        width: 'wide',
+
+    {{ include('@examples/examples/_home-features.twig', { group: collaboration }, with_context: false) }}
+
+    {% set marks %}
+      {% for index in 1..16 %}
+        {{ include('@layout/placeholder/placeholder.twig', { placeholder__text: 'Client logo' }, with_context: false) }}
+      {% endfor %}
+    {% endset %}
+    {% set logos %}
+      {{ include('@layout/grid/grid.twig', {
+        grid__columns: 4,
+        grid__content: marks,
       }, with_context: false) }}
-    </div>
-    {{ include('@components/teaser/examples/_teaser-grid.twig', {
-      heading: 'Celebrating Academic Excellence',
-      teasers: celebratingTeasers,
-      teaser_grid__colorway: 'blue-plate',
-      columns: 2,
-      width: 'wide',
+    {% endset %}
+    {{ include('@layout/container/container.twig', {
+      container__element: 'section',
+      container__id: 'clients',
+      container__heading: 'Client logos',
+      container__heading_level: 2,
+      container__align_intro: 'center',
+      container__width: 'wide',
+      container__colorway: 'cast-iron',
+      container__colorway__variation: 'light',
+      container__show_background: true,
+      container__texture: 'blueprint',
+      container__content: logos,
     }, with_context: false) }}
-    {{ include('emulsify-ui-kit:callout', {
-      callout__id: 'plan-a-visit',
-      callout__width: 'wide',
-      callout__heading: 'Plan a campus visit',
-      callout__text: 'Meet current students and see where you could study.',
-      callout__ctas: [{ content: 'Explore undergraduate courses', url: './?path=/story/examples-basic--basic' }],
+
+    {{ include('@examples/examples/_home-features.twig', { group: consistency }, with_context: false) }}
+
+    {# Video's poster delays interaction, but its lazy iframe can still load on scroll. #}
+    {% set episode_links %}
+      {{ episode.text }}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__text: 'Watch on YouTube',
+        cta__url: episode.url,
+        cta__icon: 'play',
+        cta__open_in_new_tab: true,
+        cta__modifiers: ['primary'],
+      }, with_context: false) }}
+    {% endset %}
+    {% set interview %}
+      {{ include('emulsify-ui-kit:text-with-media', {
+        text_with_media__heading: episode.heading,
+        text_with_media__heading_level: 2,
+        text_with_media__text: episode_links,
+        text_with_media__media_content: include('@layout/placeholder/placeholder.twig', {
+          placeholder__text: episode.video,
+        }, with_context: false),
+      }, with_context: false) }}
+    {% endset %}
+    {{ include('@layout/container/container.twig', {
+      container__id: 'what-is-emulsify',
+      container__width: 'full',
+      container__spacing: 'none',
+      container__colorway: 'sea-salt',
+      container__colorway__variation: 'light',
+      container__show_background: true,
+      container__texture: 'waves',
+      container__content: interview,
     }, with_context: false) }}
+
+    {{ include('emulsify-ui-kit:callout', callout, with_context: false) }}
   </main>
-  {{ include('@examples/examples/pages/_page-footer.twig', { footer: footer, colorway: colorway }, with_context: false) }}
+
+  {% set contact %}
+    {{ include('emulsify-ui-kit:cta', {
+      cta__text: 'Get in touch',
+      cta__url: 'https://www.fourkitchens.com/',
+      cta__modifiers: ['primary'],
+    }, with_context: false) }}
+  {% endset %}
+  {{ include('@examples/examples/pages/_page-footer.twig', {
+    colorway: 'sea-salt',
+    footer: footer|merge({ footer__navigation_content: contact }),
+  }, with_context: false) }}
 {% endset %}
 
 {{ include('@layout/container/container.twig', {
-  container__additional_classes: [example__base_class],
+  container__additional_classes: ['example'],
   container__width: 'full',
   container__spacing: 'none',
   container__colorway: colorway,

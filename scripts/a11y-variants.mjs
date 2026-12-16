@@ -82,6 +82,11 @@ const bannerGradientStories = [
 ];
 const bannerGradientSurface =
   '.container--banner[data-component-gradient="true"] .banner__content';
+const homeStory = 'examples-home--home';
+const homeGradients = [
+  '#section-home-introduction[data-component-gradient="true"]',
+  '#section-collaboration[data-component-gradient="true"]',
+];
 const linkGroupStory = 'components-link-group--link-group';
 const kitchenSinkBackgroundsStory =
   'components-forms-kitchen-sink-form--kitchen-sink-on-backgrounds';
@@ -94,6 +99,11 @@ const kitchenSinkTexture = {
 const teaserBackgroundsStory = 'components-teaser-examples--on-backgrounds';
 const teaserProfileStory = 'components-teaser-examples--profile';
 const teaserBackgrounds = '#section-teasers-texture, #section-teasers-gradient';
+const paintedBackgrounds = {
+  [homeStory]: textureSurface,
+  [kitchenSinkBackgroundsStory]: kitchenSinkBackgrounds,
+  [teaserBackgroundsStory]: teaserBackgrounds,
+};
 const headerStory = 'components-header--header';
 const tabsStory = 'components-tabs--tabs';
 const jumpMenuStory = 'components-navigation-jump-menu--jump-menu';
@@ -1078,14 +1088,14 @@ const scans = [
  * gradient stories also measure every visible text run in the section.
  * @param {import('puppeteer').Page} page - The audited story.
  * @param {object[]} issues - Findings from the normal Axe scan.
- * @param {string} [requiredSurface] - Surface whose visible text must be measured.
+ * @param {string[]} requiredSurfaces - Surfaces whose visible text must be measured.
  * @param {string} [extraScope] - Additional painted surfaces for this story.
  * @returns {Promise<object[]>} Unresolved contrast reviews and other findings.
  */
 async function reviewRenderedSurfaceContrast(
   page,
   issues,
-  requiredSurface,
+  requiredSurfaces,
   extraScope,
 ) {
   const candidates = issues.filter(
@@ -1094,7 +1104,7 @@ async function reviewRenderedSurfaceContrast(
   );
   const scope = [
     skin === 'air' ? airPaintSurfaces : gradientSurface,
-    requiredSurface,
+    ...requiredSurfaces,
     extraScope,
   ]
     .filter(Boolean)
@@ -1117,8 +1127,10 @@ async function reviewRenderedSurfaceContrast(
       scope,
     ),
   );
-  const selections = new Set(selectionByIssue.values());
-  if (requiredSurface) selections.add(requiredSurface);
+  const selections = new Set([
+    ...selectionByIssue.values(),
+    ...requiredSurfaces,
+  ]);
   if (!selections.size) return issues;
 
   // The two Kitchen Sink forms span nearly 10,000px. A single off-screen
@@ -1165,7 +1177,7 @@ async function reviewRenderedSurfaceContrast(
     return [{ ...issue, message: `${issue.message} ${detail}` }];
   });
 
-  if (requiredSurface) {
+  for (const requiredSurface of requiredSurfaces) {
     const measured = measurements.get(requiredSurface);
     const failed = measured?.ratios.find(
       ({ ratio, minimum }) => ratio < minimum,
@@ -1362,6 +1374,47 @@ async function reviewNativeListboxContrast(page, issues) {
     if (verified) resolved.add(review);
   }
   return issues.filter((issue) => !resolved.has(issue));
+}
+
+// Rounded can leave a News Post snippet on the edge of Axe's scrollport.
+// Require an explicit pass for the same code element after bringing it into view.
+async function reviewOffscreenCodeContrast(page, issues) {
+  const verified = new Set();
+  for (const issue of issues) {
+    if (
+      issue.code !== 'color-contrast' ||
+      !issue.runnerExtras?.needsFurtherReview
+    )
+      continue;
+    const passed = await page.evaluate(async (selector) => {
+      const code = document.querySelector(selector);
+      if (
+        !code?.matches('.code__pre > .code__source') ||
+        code.getBoundingClientRect().top < innerHeight
+      )
+        return false;
+      const original = scrollY;
+      try {
+        code.scrollIntoView({ block: 'center', behavior: 'instant' });
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        const rect = code.getBoundingClientRect();
+        if (rect.top < 0 || rect.bottom > innerHeight) return false;
+        const { passes } = await window.axe.run(code, {
+          runOnly: ['color-contrast'],
+        });
+        return passes.some(({ nodes }) =>
+          nodes.some(
+            ({ target }) =>
+              target.length === 1 && document.querySelector(target[0]) === code,
+          ),
+        );
+      } finally {
+        window.scrollTo({ top: original, behavior: 'instant' });
+      }
+    }, issue.selector);
+    if (passed) verified.add(issue);
+  }
+  return issues.filter((issue) => !verified.has(issue));
 }
 
 async function reviewOffscreenSlideContrast(page, issues) {
@@ -2051,11 +2104,11 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
 
   // Axe reports these landmark rules at lower severities than Core retains.
   let findings = issues;
-  const requiredSurface = bannerGradientStories.includes(id)
-    ? bannerGradientSurface
-    : gradientStories.includes(id)
-      ? gradientSurface
-      : undefined;
+  const requiredSurfaces = [];
+  if (bannerGradientStories.includes(id))
+    requiredSurfaces.push(bannerGradientSurface);
+  if (gradientStories.includes(id)) requiredSurfaces.push(gradientSurface);
+  if (id === homeStory) requiredSurfaces.push(...homeGradients);
   const backgroundsStory = id === kitchenSinkBackgroundsStory;
   const teasersOnBackgrounds = id === teaserBackgroundsStory;
   if (backgroundsStory) {
@@ -2065,22 +2118,16 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
       kitchenSinkBackgrounds,
     );
   }
+  const extraScope = paintedBackgrounds[id];
   if (
     skin !== 'none' &&
-    (skin === 'air' ||
-      requiredSurface ||
-      backgroundsStory ||
-      teasersOnBackgrounds)
+    (skin === 'air' || requiredSurfaces.length || extraScope)
   )
     findings = await reviewRenderedSurfaceContrast(
       page,
       findings,
-      requiredSurface,
-      backgroundsStory
-        ? kitchenSinkBackgrounds
-        : teasersOnBackgrounds
-          ? teaserBackgrounds
-          : undefined,
+      requiredSurfaces,
+      extraScope,
     );
   if (footerTextureStories.includes(id)) {
     findings = await reviewTextureContrast(page, findings, footerTexture);
@@ -2091,6 +2138,9 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   }
   if (id === kitchenSinkStory || backgroundsStory) {
     findings = await reviewNativeListboxContrast(page, findings);
+  }
+  if (id === 'examples-news-post--news-post') {
+    findings = await reviewOffscreenCodeContrast(page, findings);
   }
   if (id === 'components-slider--slider') {
     findings = await reviewOffscreenSlideContrast(page, findings);

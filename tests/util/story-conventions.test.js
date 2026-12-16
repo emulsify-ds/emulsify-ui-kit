@@ -206,31 +206,78 @@ test.each(['Serif', 'Rounded'])(
   },
 );
 
-test('Home sets its Hero and second grid independently of the light page frame', async () => {
-  const { default: meta, home } =
+test('Home composes the Emulsify sections in their own colorways', async () => {
+  const { default: meta } =
     await import('../../src/storybook/examples/home.stories.js');
   const preview = document.createElement('div');
   preview.innerHTML = renderToStaticMarkup(
-    meta.render(home.args, {
-      viewMode: 'story',
-      globals: meta.globals,
-    }),
+    meta.render({}, { viewMode: 'story', globals: meta.globals }),
   );
   const selections = [...preview.querySelectorAll('[data-component-colorway]')];
   expect(selections.map((node) => node.dataset.componentColorway)).toEqual([
     defaultColorway + ' light',
     'sea-salt dark',
-    'blue-plate light',
-    defaultColorway + ' dark',
+    'blue-plate dark',
+    'cast-iron light',
+    'sea-salt dark',
+    'sea-salt light',
+    'pilot-light dark',
+    'sea-salt dark',
   ]);
-  expect(selections[0]).toBe(preview.firstElementChild.firstElementChild);
-  expect(selections[1].id).toBe('section-home-introduction');
-  expect(selections[2].textContent).toContain(
-    'Celebrating Academic Excellence',
+  const [
+    frame,
+    hero,
+    collaboration,
+    clients,
+    consistency,
+    interview,
+    closing,
+    footer,
+  ] = selections;
+  expect(frame).toBe(preview.firstElementChild.firstElementChild);
+  expect(
+    frame.querySelector('header').closest('[data-component-colorway]'),
+  ).toBe(frame);
+  expect([...preview.querySelector('main').children]).toEqual(
+    selections.slice(1, -1),
   );
-  expect(selections[3].querySelector('footer')).not.toBeNull();
-  const grid = preview.querySelector('#student-stories .js-container');
-  expect(grid.closest('[data-component-colorway]')).toBe(selections[0]);
+  expect(preview.querySelectorAll('h1')).toHaveLength(1);
+  expect(hero.id).toBe('section-home-introduction');
+  expect(hero.querySelector('h1').textContent).toContain(
+    'Build Beautiful Design Systems with Ease',
+  );
+  expect(hero.dataset.componentTexture).toBe('waves');
+  expect(selections.filter((node) => node.dataset.componentGradient)).toEqual([
+    hero,
+    collaboration,
+  ]);
+  for (const group of [collaboration, consistency]) {
+    expect(group.querySelectorAll('h2')).toHaveLength(1);
+    expect(group.querySelectorAll('h3')).toHaveLength(3);
+    expect(
+      group.querySelector('.grid').closest('[data-component-colorway]'),
+    ).toBe(group);
+  }
+  expect(clients.dataset.componentTexture).toBe('blueprint');
+  expect(clients.querySelectorAll('.placeholder')).toHaveLength(16);
+  expect(consistency.dataset.componentTexture).toBe('dot-grid');
+  expect(interview.dataset.componentTexture).toBe('waves');
+  // An iframe under a poster can still load a third-party player on scroll.
+  expect(preview.querySelector('iframe, [src*="youtube"]')).toBeNull();
+  expect(
+    interview.querySelector(
+      'a[href="https://www.youtube.com/watch?v=Yk_0fARuBas"][target="_blank"]',
+    ),
+  ).not.toBeNull();
+  expect(
+    interview.querySelector('a[href="https://www.talkingdrupal.com/340"]'),
+  ).not.toBeNull();
+  expect(closing.querySelector('a').href).toBe(
+    'https://www.emulsify.info/docs',
+  );
+  expect(
+    footer.querySelector('footer [data-component-texture="waves"]'),
+  ).not.toBeNull();
 });
 
 test('News Post links to every article heading and preserves the article excerpts', async () => {
