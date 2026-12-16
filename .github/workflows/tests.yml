@@ -22,6 +22,7 @@ jobs:
               - 'assets/**'
               - 'config/**'
               - 'package*.json'
+              - 'scripts/verify-sdc.mjs'
               - '.nvmrc'
               - '.github/workflows/tests.yml'
       - name: Setup Node
@@ -36,6 +37,9 @@ jobs:
       - name: Build storybook
         if: steps.component_changes.outputs.components == 'true'
         run: npm run storybook-build
+      - name: Verify the kit's single-directory components
+        if: steps.component_changes.outputs.components == 'true'
+        run: node scripts/verify-sdc.mjs
       - name: Run Percy Tests
         if: steps.component_changes.outputs.components == 'true'
         run: |
@@ -246,11 +250,11 @@ jobs:
           }
           for skin in air classic none; do
             EMULSIFY_SKIN="$skin" npm run build
-            check_unlayered_css dist
+            check_unlayered_css dist components
             node tests/cli/verify-structure.mjs --unlayered
           done
           npm run storybook-build
-          check_unlayered_css dist .out
+          check_unlayered_css dist components .out
       - name: Verify Air Heading sizes with Base loaded last
         env:
           PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
@@ -475,6 +479,7 @@ jobs:
         run: |
           if [ "$STARTER_PLATFORM" = drupal ]; then
             npm run build
+            node "$GITHUB_WORKSPACE/scripts/verify-sdc.mjs"
             node "$GITHUB_WORKSPACE/tests/cli/verify-structure.mjs"
             npm run storybook-build
           else
@@ -504,7 +509,7 @@ jobs:
           const require = createRequire(import.meta.resolve('@emulsify/core/package.json'));
           const { parse } = require('postcss-scss');
           const designBlocks = [];
-          for (const directory of ['dist', '.out']) {
+          for (const directory of ['dist', 'components', '.out']) {
             const files = globSync(`${directory}/**/*.css`);
             if (!files.length) throw new Error('No compiled CSS found in ' + directory);
             for (const file of files) {
@@ -521,8 +526,9 @@ jobs:
       - name: Package built Drupal starter
         if: matrix.platform == 'drupal' && (matrix.skin == 'none' || (matrix.skin == 'air' && matrix.colorways == 'all'))
         run: |
+          # Exercise built SDC templates and partials without a source fallback.
           tar -czf "$RUNNER_TEMP/drupal-starter.tgz" \
-            --exclude=node_modules --exclude=.out --exclude=.git \
+            --exclude=node_modules --exclude=.out --exclude=.git --exclude=./src/components \
             -C emulsify_drupal_starter .
       - name: Share built Drupal starter
         if: matrix.platform == 'drupal' && (matrix.skin == 'none' || (matrix.skin == 'air' && matrix.colorways == 'all'))
@@ -539,6 +545,7 @@ jobs:
           emulsify skin add classic
           emulsify skin use classic
           npm run build
+          node "$GITHUB_WORKSPACE/scripts/verify-sdc.mjs"
           grep -r -q --include='*.css' 'fonts/inter/' dist
           emulsify skin use air
           emulsify skin remove classic
