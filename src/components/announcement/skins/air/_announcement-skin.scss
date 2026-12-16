@@ -1,0 +1,145 @@
+// Air skin for Announcement.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+
+@include skin {
+  .container.container--announcement[data-announcement-type] {
+    border-block-end: var(--bw-sm) solid
+      var(--announcement-border-color, var(--clr-border));
+
+    &[data-component-bg='true'][data-announcement-type='normal'] {
+      // Let a painted announcement use its parent's context for the backdrop.
+      --local-glass-context: inherit;
+      @include glass.glass(
+        regular,
+        $paint: var(--announcement-background, #{glass.paint(regular)}),
+        $solid-paint: var(--announcement-background, var(--clr-background))
+      );
+
+      color-scheme: var(--clr-scheme);
+    }
+
+    &[data-announcement-type='important'] {
+      @include status-accent('warning', '--local-announcement-accent');
+
+      border-block-start: var(--bw-lg) solid
+        var(
+          --announcement-accent,
+          color-mix(in srgb, var(--clr-warning) 30%, var(--clr-body))
+        );
+      color-scheme: var(--clr-scheme);
+      background-color: var(
+        --announcement-background,
+        color-mix(
+          in srgb,
+          var(
+              --announcement-accent,
+              var(--local-announcement-accent, var(--clr-warning))
+            )
+            8%,
+          var(--clr-background)
+        )
+      );
+
+      .announcement__icon-tile {
+        color: var(--announcement-icon-color, var(--clr-body));
+        background-color: color-mix(
+          in srgb,
+          var(
+              --announcement-accent,
+              var(--local-announcement-accent, var(--clr-warning))
+            )
+            20%,
+          var(--clr-background)
+        );
+      }
+    }
+
+    &[data-announcement-type='emergency'] {
+      --clr-body: var(--clr-on-error);
+      --clr-heading: var(--clr-on-error);
+      --clr-link: var(--clr-on-error);
+      --clr-link-hover: var(--clr-on-error);
+      --clr-focus: var(--clr-on-error);
+
+      border-block-end-color: var(--clr-on-error);
+      color: var(--clr-on-error);
+      color-scheme: var(--clr-scheme);
+      background-color: var(--clr-error);
+
+      .announcement__icon-tile {
+        border: var(--bw-sm) solid currentcolor;
+        color: var(--clr-on-error);
+        background-color: transparent;
+      }
+
+      .cta[data-cta-variant='primary'] {
+        --cta-color: var(--clr-error);
+        --cta-background-color: var(--clr-on-error);
+        --cta-color-hover: var(--clr-on-error);
+        --cta-background-color-hover: var(--clr-error);
+
+        border-color: var(--clr-on-error);
+      }
+
+      .cta[data-cta-variant='secondary'] {
+        --cta-color: var(--clr-on-error);
+        --cta-background-color: var(--clr-error);
+        --cta-border-color: var(--clr-on-error);
+        --cta-color-hover: var(--clr-error);
+        --cta-background-color-hover: var(--clr-on-error);
+      }
+    }
+  }
+
+  .announcement__icon-tile {
+    border-radius: 50%;
+    color: var(--announcement-icon-color, var(--clr-highlight));
+    background-color: var(--announcement-accent, transparent);
+  }
+
+  .announcement__text {
+    gap: space(8);
+  }
+
+  .announcement__type-label {
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-body);
+  }
+
+  .announcement__close > .cta {
+    @include glass.glass(
+      control,
+      $paint: var(--cta-background-color, #{glass.paint(control)}),
+      $solid-paint: var(--cta-background-color, var(--clr-background))
+    );
+
+    gap: 0;
+    border-color: var(--cta-border-color, #{glass.hairline()});
+    border-width: var(--bw-sm);
+    border-radius: var(--cta-border-radius, var(--r-md));
+    color: var(--cta-color, var(--clr-heading));
+
+    &:is(:hover, :focus-visible) {
+      @include glass.glass-hover(
+        control,
+        $paint: var(
+            --cta-background-color-hover,
+            #{glass.paint(control, $hover: true)}
+          ),
+        $solid-paint: var(
+            --cta-background-color-hover,
+            var(--cta-background-color, var(--clr-background))
+          )
+      );
+
+      color: var(--cta-color-hover, var(--clr-heading));
+    }
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+    }
+  }
+}

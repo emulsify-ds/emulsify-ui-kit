@@ -1,0 +1,99 @@
+// Air skin for Forms.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/form-field' as field;
+
+@include skin {
+  :where(
+    .form-item input[type='checkbox'],
+    .form-item--checkbox__item input[type='checkbox'],
+    input.form-checkbox
+  ):not(:where([switch], [role='switch'])) {
+    --local-forms-choice-mark: var(--clr-background);
+
+    &::after {
+      @include transition(opacity);
+
+      background-color: var(--local-forms-choice-mark-ink);
+      clip-path: none;
+      mask: field.$check-mark center / contain no-repeat;
+    }
+
+    &:indeterminate::after {
+      clip-path: inset(42% 10%);
+      mask: none;
+    }
+
+    &:is(:checked, :indeterminate) {
+      --local-forms-choice-fill: var(--clr-link);
+    }
+  }
+
+  :where(
+    .form-item input[type='checkbox'],
+    .form-item--checkbox__item input[type='checkbox'],
+    input.form-checkbox
+  ):is([switch], [role='switch']) {
+    --local-forms-choice-fill: color-mix(
+      in srgb,
+      var(--clr-body) 10%,
+      var(--clr-background)
+    );
+    --local-forms-choice-mark: var(--local-forms-choice-edge);
+
+    inline-size: 3.125rem;
+    border-radius: calc(var(--r-sm) * 4 / 3);
+
+    &::before {
+      inline-size: 3.125rem;
+      block-size: 1.75rem;
+      border-radius: inherit;
+    }
+
+    &::after {
+      @include transition((background-color, color, inset-inline-start), 160ms);
+
+      inset-inline-start: -0.6875rem;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      border-radius: var(--r-sm);
+      font-size: 0.875rem;
+      font-weight: font-weight('primary-bold');
+      line-height: 1;
+      color: var(--clr-background);
+      background-color: var(--local-forms-choice-mark-ink);
+    }
+
+    &:checked::before {
+      box-shadow: inset 0 1px 2px color-mix(in srgb, black 18%, transparent);
+    }
+
+    &:checked::after {
+      inset-inline-start: 0.6875rem;
+      color: var(--clr-link);
+    }
+
+    &:checked {
+      --local-forms-choice-fill: var(--clr-link);
+      --local-forms-choice-mark: var(--clr-background);
+    }
+
+    @media (forced-colors: active) {
+      --local-forms-choice-fill: Canvas;
+      --local-forms-choice-mark: ButtonText;
+
+      &::after {
+        color: Canvas;
+      }
+
+      &:checked {
+        --local-forms-choice-fill: Highlight;
+        --local-forms-choice-mark: HighlightText;
+      }
+
+      &:checked::after {
+        color: Highlight;
+      }
+    }
+  }
+}

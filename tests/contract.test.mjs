@@ -1223,7 +1223,11 @@ test('the CLI offers every kit skin, its assets and every named colorway', () =>
     [...shared, ...colorways.map(colorwayPath)].sort(),
   );
   for (const variant of variants) {
-    assert.deepEqual(variant.skins, { default: defaultSkin, items: skins });
+    assert.deepEqual(variant.skins, {
+      default: defaultSkin,
+      moduleDirectory: 'skins',
+      items: skins,
+    });
     assert.ok(!Object.hasOwn(variant, 'themes'));
     assert.deepEqual(variant.colorways.files, shared.map(colorwayFile));
     assert.equal(variant.colorways.rebuild, 'npm run tokens:build');
@@ -1246,9 +1250,10 @@ test('the CLI offers every kit skin, its assets and every named colorway', () =>
   }
 });
 
-test('component and layout skin modules use current tokens', () => {
+test('skin libraries and Base skin modules use current tokens', () => {
+  // checkComponent already checks the SCSS under each component and layout.
   const issues = [];
-  for (const file of globSync('src/skins/*/{components,layout}/**/*.scss', {
+  for (const file of globSync('src/{base/skins,skins}/**/*.scss', {
     cwd: root,
   })) {
     const path = join(root, file);

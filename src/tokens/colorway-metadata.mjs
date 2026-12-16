@@ -17,8 +17,10 @@ export async function writeColorwayMetadata(
   project,
   colorwayNames,
   defaultColorway,
+  baseDirectory,
 ) {
   const cwd = project instanceof URL ? fileURLToPath(project) : project;
+  const base = baseDirectory ?? join(cwd, 'src/base');
   const schemaPatterns = [
     'src/components/**/*.component.yml',
     'src/layout/*/*.yml',
@@ -51,9 +53,9 @@ export async function writeColorwayMetadata(
     `{% macro names() %}${colorwayNames.join(' ')}{% endmacro %}`,
     '',
   ].join('\n');
-  await writeFile(join(cwd, 'src/base/_colorways.twig'), twig);
+  await writeFile(join(base, '_colorways.twig'), twig);
 
-  const colorsPath = join(cwd, 'src/base/colors/colors.stories.js');
+  const colorsPath = join(base, 'colors/colors.stories.js');
   const colors = await readFile(colorsPath, 'utf8').catch((error) => {
     if (error.code !== 'ENOENT') throw error;
   });

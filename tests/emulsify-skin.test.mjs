@@ -41,7 +41,11 @@ const radio = 'components/forms/radio/_radio-skin.scss';
 const input = 'components/forms/form-input/_form-input-skin.scss';
 const colors = '.sample { color: var(--clr-body); }\n';
 
-function fixture(t) {
+function beside(skin, slot) {
+  return join('src', dirname(slot), 'skins', basename(skin), basename(slot));
+}
+
+function fixture(t, { legacy = false } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'emulsify-skin-test-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const path of [
@@ -93,7 +97,7 @@ function fixture(t) {
     );
     write(
       root,
-      join(classic, path),
+      legacy ? join(classic, path) : beside(classic, path),
       `// Classic skin for ${basename(path)}.\n${colors}`,
     );
   }
@@ -140,7 +144,7 @@ test('lists skins, inheritance and the source that chose the active one', (t) =>
   assert.ok(!exists(root, demo));
   run(root, ['new', 'demo', '--extends', 'classic', '--label', 'Demo']);
   assert.deepEqual(readdirSync(join(root, demo, 'tokens')), []);
-  assert.match(read(root, join(demo, skinTokens)), /--r-md: 0\.625rem;/u);
+  assert.match(read(root, beside(demo, skinTokens)), /--r-md: 0\.625rem;/u);
   assert.deepEqual(readJson(root, join(demo, 'skin.json')), {
     name: 'demo',
     label: 'Demo',
@@ -148,7 +152,11 @@ test('lists skins, inheritance and the source that chose the active one', (t) =>
     assets: [],
     hooks: [],
   });
-  assert.ok(!exists(root, join(demo, cta)));
+  assert.ok(!exists(root, beside(demo, cta)));
+  assert.deepEqual(readdirSync(join(root, dirname(beside(demo, base)))), [
+    '_tokens-skin.scss',
+  ]);
+  assert.ok(!exists(root, join(demo, skinTokens)));
   assert.match(run(root, ['list']), /demo \(Demo\) extends classic/);
   assert.match(
     run(root, ['list'], { skin: 'demo' }),
@@ -175,16 +183,16 @@ test('copy keeps modules, skin libraries, asset declarations and inheritance', (
   const root = fixture(t);
   write(
     root,
-    join(classic, cta),
+    beside(classic, cta),
     '// Classic styles Call to Action.\n' + colors,
   );
   write(
     root,
-    join(classic, intro),
+    beside(classic, intro),
     '// Add the skin styles for the introduction here.\n',
   );
   write(root, join(classic, 'lib/_helper.scss'), '$token: 1;\n');
-  write(root, join(classic, 'base/_fonts.scss'), '.fonts {}\n');
+  write(root, beside(classic, 'base/_fonts.scss'), '.fonts {}\n');
   run(root, ['new', 'demo', '--copy', 'classic', '--label', 'Demo']);
   assert.deepEqual(readJson(root, join(demo, 'skin.json')), {
     ...readJson(root, join(classic, 'skin.json')),
@@ -192,15 +200,15 @@ test('copy keeps modules, skin libraries, asset declarations and inheritance', (
     label: 'Demo',
   });
   assert.equal(
-    read(root, join(demo, cta)),
+    read(root, beside(demo, cta)),
     '// Demo skin for Call to Action.\n' + colors,
   );
   assert.equal(
-    read(root, join(demo, intro)),
+    read(root, beside(demo, intro)),
     '// Demo skin for the introduction.\n',
   );
   assert.equal(read(root, join(demo, 'lib/_helper.scss')), '$token: 1;\n');
-  assert.equal(read(root, join(demo, 'base/_fonts.scss')), '.fonts {}\n');
+  assert.equal(read(root, beside(demo, 'base/_fonts.scss')), '.fonts {}\n');
   assert.equal(
     read(root, join(demo, 'tokens/shape.tokens.json')),
     read(root, join(classic, 'tokens/shape.tokens.json')),
@@ -225,6 +233,57 @@ test('copy keeps modules, skin libraries, asset declarations and inheritance', (
     run(root, ['new', 'newline', '--label', 'New\nLine'], { status: 1 }),
     /single-line/,
   );
+});
+
+for (const legacy of [true, false]) {
+  test(`copy moves ${legacy ? 'package' : 'beside'} modules and rebases Sass loads to the new skin`, (t) => {
+    const root = fixture(t, { legacy });
+    const source = legacy ? join(classic, cta) : beside(classic, cta);
+    const helper = legacy
+      ? '../../lib/helper'
+      : '../../../../skins/classic/lib/helper';
+    write(
+      root,
+      source,
+      `@use '${helper}';\n.sample { margin: helper.$token; }\n`,
+    );
+    write(root, join(classic, 'lib/_helper.scss'), '$token: 11px;\n');
+    write(
+      root,
+      legacy ? join(classic, skinTokens) : beside(classic, skinTokens),
+      '// generated\n',
+    );
+    assert.match(
+      run(root, ['new', 'demo', '--copy', 'classic', '--dry-run']),
+      /Would create src\/components\/cta\/skins\/demo\/_cta-skin.scss/u,
+    );
+    assert.ok(!exists(root, demo));
+    assert.ok(!exists(root, beside(demo, cta)));
+    run(root, ['new', 'demo', '--copy', 'classic']);
+    assert.match(run(root, ['check']), /Checked 2 skin package/u);
+    assert.equal(exists(root, beside(classic, skinTokens)), !legacy);
+    assert.ok(!exists(root, join(demo, cta)));
+    assert.ok(!exists(root, join(demo, skinTokens)));
+    assert.match(read(root, beside(demo, skinTokens)), /--r-md: 0\.625rem;/u);
+    assert.match(read(root, beside(demo, cta)), /skins\/demo\/lib\/helper/u);
+    run(root, ['use', 'demo']);
+    run(root, ['remove', 'classic']);
+    assert.match(run(root, ['check']), /Checked 1 skin package/u);
+    const { css } = compileString("@use 'components/cta/cta-skin';", {
+      loadPaths: [join(root, 'src')],
+      importers: [createSkinImporter({ projectDir: root, skin: 'demo' })],
+    });
+    assert.match(css, /margin: 11px/u);
+  });
+}
+
+test('a failed token build cleans up the new package and its copied modules', (t) => {
+  const root = fixture(t);
+  write(root, 'src/tokens/build-tokens.mjs', 'process.exit(1);\n');
+  run(root, ['new', 'demo', '--copy', 'classic'], { status: 1 });
+  assert.ok(!exists(root, demo));
+  assert.ok(!exists(root, dirname(beside(demo, cta))));
+  assert.ok(exists(root, beside(classic, cta)));
 });
 
 test('selects a default, respects the environment and writes project skin only when present', (t) => {
@@ -261,71 +320,115 @@ test('overrides inherited modules and supports clearing an active or named skin'
     run(root, ['override', 'container', '--skin', 'demo', '--dry-run']),
     /Would create .*_container-intro-skin\.scss/,
   );
-  assert.ok(!exists(root, join(demo, intro)));
+  assert.ok(!exists(root, beside(demo, intro)));
   run(root, ['use', 'demo']);
   run(root, ['override', 'cta', 'container']);
   for (const path of [cta, container, intro]) {
-    assert.match(read(root, join(demo, path)), /\/\/ Demo skin for/);
-    assert.ok(read(root, join(demo, path)).endsWith(colors));
+    assert.match(read(root, beside(demo, path)), /\/\/ Demo skin for/);
+    assert.ok(read(root, beside(demo, path)).endsWith(colors));
   }
   const custom = '// Existing project design.\n.sample { color: orange; }\n';
-  write(root, join(demo, cta), custom);
+  write(root, beside(demo, cta), custom);
   assert.match(run(root, ['override', 'cta']), /No changes needed/);
-  assert.equal(read(root, join(demo, cta)), custom);
+  assert.equal(read(root, beside(demo, cta)), custom);
   assert.match(
     run(root, ['clear', 'cta', '--dry-run']),
     /Would update .*_cta-skin\.scss/,
   );
-  assert.equal(read(root, join(demo, cta)), custom);
+  assert.equal(read(root, beside(demo, cta)), custom);
   run(root, ['clear', 'cta']);
   assert.equal(
-    read(root, join(demo, cta)),
+    read(root, beside(demo, cta)),
     '// Demo skin for Call to Action. This slot emits no styles.\n',
   );
-  assert.ok(read(root, join(classic, cta)).endsWith(colors));
+  assert.ok(read(root, beside(classic, cta)).endsWith(colors));
 
   run(root, ['clear', 'base']);
-  assert.ok(exists(root, join(demo, navigation)));
-  assert.ok(!exists(root, join(demo, base)));
+  assert.ok(exists(root, beside(demo, navigation)));
+  assert.ok(!exists(root, beside(demo, base)));
   run(root, ['clear', '--base']);
   assert.equal(
-    read(root, join(demo, base)),
+    read(root, beside(demo, base)),
     '// Demo skin for Base. This slot emits no styles.\n',
   );
 
   run(root, ['override', 'forms']);
-  assert.ok(exists(root, join(demo, forms)));
-  assert.ok(exists(root, join(demo, radio)));
-  assert.ok(!exists(root, join(demo, input)));
+  assert.ok(exists(root, beside(demo, forms)));
+  assert.ok(exists(root, beside(demo, radio)));
+  assert.ok(!exists(root, beside(demo, input)));
   assert.match(
     run(root, ['override', 'form-input', 'unknown'], { status: 1 }),
     /Unknown component or layout/,
   );
-  assert.ok(!exists(root, join(demo, input)));
+  assert.ok(!exists(root, beside(demo, input)));
   run(root, ['use', 'none']);
   assert.match(
     run(root, ['clear', 'cta'], { status: 1 }),
     /Choose an installed skin/,
   );
   run(root, ['clear', 'form-input', '--skin', 'demo']);
-  assert.ok(exists(root, join(demo, input)));
+  assert.ok(exists(root, beside(demo, input)));
 });
 
-test('an override keeps a relative package-local Sass helper available', (t) => {
+test('an override keeps a relative helper beside the parent slot available', (t) => {
   const root = fixture(t);
   write(
     root,
-    join(classic, base),
+    beside(classic, base),
     "// Classic skin for Base.\n@use 'sass:meta';\n@include meta.load-css('./fonts');\n",
+  );
+  write(root, beside(classic, 'base/_fonts.scss'), '.fonts {}\n');
+  run(root, ['new', 'demo', '--extends', 'classic']);
+  run(root, ['override', '--base', '--skin', 'demo']);
+  assert.match(
+    read(root, beside(demo, base)),
+    /load-css\('\.\.\/classic\/fonts'\)/,
+  );
+  assert.ok(!exists(root, beside(demo, 'base/_fonts.scss')));
+});
+
+test('overrides inherited package modules beside the slot and migrates cleared legacy modules', (t) => {
+  const root = fixture(t, { legacy: true });
+  write(
+    root,
+    join(classic, base),
+    "@use 'sass:meta';\n@include meta.load-css('./fonts');\n",
   );
   write(root, join(classic, 'base/_fonts.scss'), '.fonts {}\n');
   run(root, ['new', 'demo', '--extends', 'classic']);
   run(root, ['override', '--base', '--skin', 'demo']);
+  assert.match(read(root, beside(demo, base)), /skins\/classic\/base\/fonts/u);
+  write(root, join(demo, cta), colors);
+  const clear = ['clear', 'cta', '--skin', 'demo'];
   assert.match(
-    read(root, join(demo, base)),
-    /load-css\('\.\.\/\.\.\/classic\/base\/fonts'\)/,
+    run(root, [...clear, '--dry-run']),
+    /Would remove src\/skins\/demo\/components\/cta/u,
   );
-  assert.ok(!exists(root, join(demo, 'base/_fonts.scss')));
+  assert.equal(read(root, join(demo, cta)), colors);
+  run(root, clear);
+  assert.match(read(root, beside(demo, cta)), /emits no styles/u);
+  assert.ok(!exists(root, join(demo, cta)));
+  assert.match(run(root, ['check']), /Checked 2 skin package/u);
+});
+
+test('overrides preserve plain CSS and directory-index modules', (t) => {
+  const root = fixture(t);
+  const plain = beside(classic, 'components/cta/cta-skin.css');
+  const indexed = join(
+    dirname(beside(classic, container)),
+    'container-skin/_index.scss',
+  );
+  rmSync(join(root, beside(classic, cta)));
+  rmSync(join(root, beside(classic, container)));
+  write(root, plain, colors);
+  write(root, indexed, colors);
+  run(root, ['new', 'demo', '--extends', 'classic']);
+  run(root, ['override', 'container', 'cta', '--skin', 'demo']);
+  for (const path of [plain, indexed]) {
+    const override = path.replace('skins/classic', 'skins/demo');
+    assert.ok(read(root, override).endsWith(colors));
+  }
+  assert.match(run(root, ['check']), /Checked 2 skin package/u);
 });
 
 test('uses configured component, layout and Base roots', (t) => {
@@ -341,9 +444,19 @@ test('uses configured component, layout and Base roots', (t) => {
   renameSync(join(root, 'src/layout'), join(root, 'src/regions'));
   renameSync(join(root, 'src/base'), join(root, 'src/foundation'));
   run(root, ['new', 'demo', '--extends', 'classic']);
+  assert.ok(exists(root, 'src/foundation/skins/demo/_tokens-skin.scss'));
+  assert.ok(!exists(root, 'src/base'));
   run(root, ['override', '--base', 'cta', 'container', '--skin', 'demo']);
   for (const path of [base, cta, container, intro])
-    assert.ok(exists(root, join(demo, path)));
+    assert.ok(
+      exists(
+        root,
+        beside(demo, path)
+          .replace('/components/', '/widgets/')
+          .replace('/base/', '/foundation/')
+          .replace('/layout/', '/regions/'),
+      ),
+    );
   assert.match(run(root, ['check']), /Checked 2 skin package/);
 });
 
@@ -373,6 +486,20 @@ test('removal protects active skins, parents, and shared asset folders', (t) => 
   );
 
   const data = readJson(root, join(demo, 'skin.json'));
+  data.assets = ['src/components/cta'];
+  writeJson(root, join(demo, 'skin.json'), data);
+  assert.match(
+    run(root, ['remove', 'demo'], { status: 1 }),
+    /unexpected asset path/u,
+  );
+  assert.ok(exists(root, beside(classic, cta)));
+  data.assets = ['src/base/utility'];
+  writeJson(root, join(demo, 'skin.json'), data);
+  assert.match(
+    run(root, ['remove', 'demo'], { status: 1 }),
+    /unexpected asset path/u,
+  );
+  assert.ok(exists(root, 'src/base/utility/_layers.scss'));
   data.assets = ['assets/fonts', 'assets/demo'];
   writeJson(root, join(demo, 'skin.json'), data);
   write(root, 'assets/demo/logo.svg', 'demo');
@@ -389,6 +516,18 @@ test('removal protects active skins, parents, and shared asset folders', (t) => 
   assert.ok(!exists(root, 'assets/fonts/inter'));
   assert.ok(!exists(root, 'assets/textures'));
   assert.ok(exists(root, join('src', cta)));
+  for (const path of [
+    base,
+    skinTokens,
+    navigation,
+    cta,
+    container,
+    forms,
+    radio,
+    input,
+  ])
+    assert.ok(!exists(root, dirname(beside(classic, path))));
+  assert.match(run(root, ['check']), /Checked 0 skin package/);
 });
 
 test('check rejects bad metadata, inheritance, assets and unmatched or nested skin URLs', (t) => {
@@ -426,6 +565,27 @@ test('check rejects bad metadata, inheritance, assets and unmatched or nested sk
     run(root, ['check'], { status: 1 }),
     /Only a slot can load an emulsify-skin:/,
   );
+});
+
+test('check rejects duplicate locations, orphan skin folders and modules missing their slot', (t) => {
+  const root = fixture(t);
+  write(root, join(classic, cta), colors);
+  for (const command of [['check'], ['new', 'demo', '--copy', 'classic']]) {
+    const output = run(root, command, { status: 1 });
+    assert.match(output, /Ambiguous skin module/u);
+    assert.ok(output.includes(beside(classic, cta)));
+    assert.ok(output.includes(join(classic, cta)));
+  }
+  assert.ok(!exists(root, demo));
+  rmSync(join(root, classic, cta));
+  write(root, beside(demo, cta), colors);
+  assert.match(
+    run(root, ['check'], { status: 1 }),
+    /No installed skin for .*skins\/demo/u,
+  );
+  rmSync(join(root, dirname(beside(demo, cta))), { recursive: true });
+  rmSync(join(root, 'src', cta));
+  assert.match(run(root, ['check'], { status: 1 }), /no matching slot/u);
 });
 
 test('a child overrides one skin token without changing the inherited tokens', (t) => {
@@ -498,9 +658,21 @@ test('a child overrides one skin token without changing the inherited tokens', (
     /Skin inheritance cycle: classic -> demo -> classic/u,
   );
   assert.equal(
-    read(root, join(demo, skinTokens)).includes('--r-md: 1rem;'),
+    read(root, beside(demo, skinTokens)).includes('--r-md: 1rem;'),
     true,
   );
+});
+
+test('new refuses to rebuild a symlinked skin token module', (t) => {
+  const root = fixture(t);
+  const target = 'assets/textures/tile.png';
+  symlinkSync(join(root, target), join(root, beside(classic, skinTokens)));
+  assert.match(
+    run(root, ['new', 'demo', '--extends', 'classic'], { status: 1 }),
+    /unexpected path/u,
+  );
+  assert.equal(read(root, target), 'texture');
+  assert.ok(!exists(root, demo));
 });
 
 test('refuses escaping or symlinked paths before changing other files', (t) => {
@@ -519,7 +691,7 @@ test('refuses escaping or symlinked paths before changing other files', (t) => {
     run(root, ['clear', 'cta', '--skin', 'demo'], { status: 1 }),
     /Path .* leaves/,
   );
-  assert.ok(!exists(root, join(demo, cta)));
+  assert.ok(!exists(root, beside(demo, cta)));
 
   project.variant.structureImplementations.find(
     ({ name }) => name === 'components',
@@ -533,6 +705,17 @@ test('refuses escaping or symlinked paths before changing other files', (t) => {
   );
   assert.ok(!exists(root, 'assets/_cta-skin.scss'));
   rmSync(join(root, demo, 'components/cta'));
+  const folder = join(root, dirname(beside(demo, cta)));
+  symlinkSync(join(root, 'assets'), folder);
+  for (const command of [
+    ['clear', 'cta', '--skin', 'demo'],
+    ['remove', 'demo'],
+    ['check'],
+  ])
+    assert.match(run(root, command, { status: 1 }), /unexpected path/u);
+  assert.ok(!exists(root, 'assets/_cta-skin.scss'));
+  assert.ok(exists(root, demo));
+  rmSync(folder);
   const data = readJson(root, join(demo, 'skin.json'));
   data.assets = ['assets/demo', '../outside'];
   writeJson(root, join(demo, 'skin.json'), data);

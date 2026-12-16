@@ -162,28 +162,42 @@ test('layout partials follow the same structure and skin boundary', async () => 
   assert.match(skin[0].text, /Move the layout declaration/u);
 });
 
-test('all Sass under a skin package uses the skin boundary', async () => {
-  const warnings = await check(
-    '.fixture { font-size: 1rem; display: grid; }',
+test('skin helpers follow the skin boundary in packages and beside slots', async () => {
+  for (const file of [
     'src/skins/classic/lib/_fixture-structure.scss',
-  );
-  assert.equal(warnings.length, 1);
-  assert.match(warnings[0].text, /Move the layout declaration/u);
+    'src/base/skins/air/_fonts.scss',
+    'src/components/navigation/base/skins/air/_fixture-structure.scss',
+    'src/layout/container/skins/classic/_helper.scss',
+  ]) {
+    const warnings = await check(
+      '.fixture { font-size: 1rem; display: grid; }',
+      file,
+    );
+    assert.equal(warnings.length, 1, file);
+    assert.match(warnings[0].text, /Move the layout declaration/u, file);
+  }
 });
 
 test('skin modules remap color roles and keep the component ban on hex colors', async () => {
-  const warnings = await check(
-    '.fixture { --clr-body: red; --clr-link: var(--clr-primary); color: #123; }',
+  for (const file of [
+    'src/components/fixture/skins/classic/_fixture-skin.scss',
     'src/skins/classic/components/fixture/_fixture-skin.scss',
-  );
-  assert.deepEqual(warnings.map(({ rule }) => rule).sort(), [
-    'color-no-hex',
-    ruleName,
-  ]);
-  assert.match(
-    warnings.find(({ rule }) => rule === ruleName).text,
-    /skin roles only remap existing values/u,
-  );
+  ]) {
+    const warnings = await check(
+      '.fixture { --clr-body: red; --clr-link: var(--clr-primary); color: #123; }',
+      file,
+    );
+    assert.deepEqual(
+      warnings.map(({ rule }) => rule).sort(),
+      ['color-no-hex', ruleName],
+      file,
+    );
+    assert.match(
+      warnings.find(({ rule }) => rule === ruleName).text,
+      /skin roles only remap existing values/u,
+      file,
+    );
+  }
 });
 
 test('both partials reject palette references and important declarations', async () => {

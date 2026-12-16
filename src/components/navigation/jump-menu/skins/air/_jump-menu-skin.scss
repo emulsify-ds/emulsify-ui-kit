@@ -1,0 +1,166 @@
+// Air skin for Jump Menu.
+
+@use '../../../../../base' as *;
+@use '../../../../../skins/air/lib/glass';
+
+@mixin -bar-glass {
+  --local-jump-menu-background-color: #{glass.paint(regular)};
+
+  @include glass.glass(
+    regular,
+    always,
+    $paint: var(
+        --jump-menu-background-color,
+        var(--local-jump-menu-background-color)
+      ),
+    $solid-paint: var(--jump-menu-background-color, var(--clr-background))
+  );
+}
+
+@include skin {
+  .jump-menu {
+    color: var(--jump-menu-color, var(--clr-body));
+
+    &[data-jump-menu-layout='list'][data-jump-menu-ready='true'] {
+      background-color: var(
+        --jump-menu-background-color,
+        var(--clr-background)
+      );
+    }
+
+    @media (scripting: enabled) {
+      &[data-jump-menu-layout='list']:not([hidden], [data-jump-menu-ready]) {
+        background-color: var(
+          --jump-menu-background-color,
+          var(--clr-background)
+        );
+      }
+    }
+  }
+
+  .jump-menu__heading {
+    border-block-end: var(--bw-sm) solid glass.hairline();
+  }
+
+  .jump-menu[data-jump-menu-layout='list'] .jump-menu__item + .jump-menu__item {
+    border-block-start: var(--bw-sm) solid glass.hairline();
+  }
+
+  .jump-menu__menu-list.jump-menu__menu-list--level-1 {
+    border-inline-start-color: glass.hairline();
+
+    .jump-menu__link {
+      font-size: font-size('caption');
+    }
+  }
+
+  .jump-menu__link {
+    @include transition((color, background-color, text-decoration-thickness));
+
+    min-block-size: max(44px, 2.75rem);
+    border-radius: var(--r-md);
+    color: var(--clr-link);
+    text-decoration: none;
+
+    &:where(:hover, :focus-visible) {
+      color: var(--clr-link-hover);
+      text-decoration: underline;
+      background-color: var(--clr-layer);
+    }
+
+    /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- :target-current is the native scroll marker. */
+    &:is(:target-current, [aria-current='true']) {
+      --local-jump-menu-border-inline-start-color-current: var(--clr-highlight);
+
+      padding-inline-start: calc(#{space(12)} - 3px);
+      border-inline-start-color: var(
+        --jump-menu-border-inline-start-color-current,
+        var(--local-jump-menu-border-inline-start-color-current)
+      );
+      border-inline-start-width: 3px;
+      border-radius: 0;
+      font-weight: font-weight('primary-bold');
+      color: var(--clr-heading);
+      background-color: var(--clr-layer);
+
+      @media (forced-colors: active) {
+        border-inline-start-color: Highlight;
+      }
+    }
+  }
+
+  .jump-menu[data-jump-menu-layout='bar'] {
+    --local-base-scroll-surface: var(
+      --jump-menu-background-color,
+      var(--clr-background)
+    );
+    --local-base-scroll-list-surface: transparent;
+
+    @include -bar-glass;
+
+    border-block-end: var(--bw-sm) solid glass.hairline();
+
+    > .jump-menu__heading {
+      @include body-s;
+
+      border: 0;
+      font-weight: font-weight('primary-bold');
+    }
+
+    .jump-menu__link {
+      border-block-end-width: 2px;
+      color: var(--clr-heading);
+
+      &:where(:hover, :focus-visible) {
+        color: var(--clr-heading);
+      }
+
+      /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- :target-current is the native scroll marker. */
+      &:is(:target-current, [aria-current='true']) {
+        padding-inline-start: space(12);
+        border-block-end-color: var(
+          --jump-menu-border-block-end-color-current,
+          var(--clr-link)
+        );
+        border-inline-start-width: 0;
+        color: var(--clr-link);
+
+        // Keep the link role legible when changing content moves behind the bar.
+        background-color: var(--clr-layer);
+
+        @media (forced-colors: active) {
+          border-block-end-color: Highlight;
+        }
+      }
+    }
+
+    @media (min-height: 32rem) {
+      &[data-jump-menu-sticky='true'] {
+        @supports (container-type: inline-size scroll-state) {
+          // Only the paint gets a filter, so the sticky bar keeps the existing
+          // containing blocks for the scroll buttons and the stuck-state query.
+          background-color: transparent;
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+          box-shadow: none;
+
+          &::before {
+            --local-glass-ambient-shadow: 0 0 transparent;
+
+            @include -bar-glass;
+
+            pointer-events: none;
+            content: '';
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+
+            @container jump-menu-bar scroll-state(stuck: block-start) {
+              --local-glass-ambient-shadow: inherit;
+            }
+          }
+        }
+      }
+    }
+  }
+}

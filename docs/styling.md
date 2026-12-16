@@ -210,7 +210,24 @@ emulsify skin use classic
 
 Restart the development build and Storybook after changing `system.skin`. Use `emulsify skin use none` to disable the skin while keeping its files. To remove Classic, switch back with `emulsify skin use air`, then run `emulsify skin remove classic`. The CLI keeps shared assets and refuses to delete edited files, an active skin or a skin another installed skin extends.
 
-Source slots stay beside their structure partials. For example, `src/components/cta/_cta-skin.scss` forwards `emulsify-skin:components/cta/cta-skin`. Core fills it with `src/skins/<skin>/components/cta/_cta-skin.scss`. Put `emulsify-skin:` URLs only in slots. Load shared Base and other Sass from modules using relative paths. With a partial skin, Core checks the active package first and follows its `extends` chain. An empty module ends that lookup without emitting CSS.
+### Find a skin module
+
+Edit the design beside the slot that loads it. Accordion keeps the following files together in the kit.
+
+```text
+src/components/accordion/
+  accordion.scss
+  _accordion-structure.scss
+  _accordion-skin.scss                 slot
+  skins/air/_accordion-skin.scss       Air design
+  skins/classic/_accordion-skin.scss   Classic design
+```
+
+The slot contains `@forward 'emulsify-skin:components/accordion/accordion-skin';`. With Air selected, Core checks `skins/air/_accordion-skin.scss` beside the slot and then the legacy path `src/skins/air/components/accordion/_accordion-skin.scss`. Supplying both is an error. If neither exists, Core repeats those checks for each parent in the skin's `extends` chain. An empty module stops the search. With no match or with `none` selected, the slot emits no CSS.
+
+Apply the same rule at each slot’s depth, including nested components, `src/layout/` and `src/base/`. The CLI installs modules for the selected skin and its ancestors with each installed component. Adding a skin later supplies its modules for the components already installed. Keep the skin’s `skin.json`, shared `lib/` and token sources in `src/skins/<skin>/`. Reserve `emulsify-skin:` URLs for slots. In Air's Accordion module, import Base with `@use '../../../../base' as *;` and glass with `@use '../../../../skins/air/lib/glass';`. [Upgrade earlier skin modules](migration-2.0.md#move-skin-modules-beside-their-slots)
+
+### Choose and customize a skin
 
 Core checks `EMULSIFY_SKIN`, the project's `system.skin`, and the default from `src/skins/skins.json` in that order. With no setting, Core uses the only installed skin or `none` when several or none are installed.
 
@@ -219,12 +236,12 @@ For authors and projects without the CLI, the kit includes local scripts for ins
 | Command | Use |
 | --- | --- |
 | `npm run skin:list` | Show installed skins, their parents, and how Core selects the active skin. |
-| `npm run skin:new -- studio --extends classic` | Make Studio inherit Classic. Use `--copy classic` for an independent copy and `--label Studio` to set its display name. |
+| `npm run skin:new -- studio --extends classic` | Inherit Classic. Use `--copy classic` instead to copy the installed modules beside their slots, the library, asset list and token sources. Use `--label Studio` to set the display name. |
 | `npm run skin:use studio` | Select Studio in project configuration and restart the dev build and Storybook. Use `none` for Structure only. |
-| `npm run skin:override -- cta --skin studio` | Copy the inherited CTA modules to Studio for editing. |
+| `npm run skin:override -- cta --skin studio` | Copy the inherited CTA modules into `src/components/cta/skins/studio/` for editing. |
 | `npm run skin:clear -- cta --skin studio` | Write empty modules that leave CTA unstyled in Studio. |
-| `npm run skin:remove -- studio` | Delete an inactive package with no descendants and remove its unshared asset folders. |
-| `npm run skin:check` | Validate installed packages, parents, modules, and assets. |
+| `npm run skin:remove -- studio` | Delete an inactive package with no descendants, its modules beside slots and its unshared asset folders. |
+| `npm run skin:check` | Check metadata, parents, assets, unmatched modules, duplicate locations and skin folders without packages. |
 
 Without `--skin`, override and clear edit the active package. Use the name found in the component index. For example, `base` selects Navigation Base and `--base` selects the shared Base stylesheet. Use `--dry-run` with commands that write or remove files. [Installed-theme scripts](../README.md#start-with-structure-only)
 
@@ -248,7 +265,7 @@ For example, after creating Studio with `npm run skin:new -- studio --extends cl
 }
 ```
 
-Run `npm run tokens:build` after editing the sources. It writes each installed skin's resolved values to `src/skins/<skin>/base/_tokens-skin.scss`. Base loads this generated module through its token slot, and Storybook switches the values with the skin. The Base Sass functions use the contract's fallbacks when no skin supplies values. The `skin:new` command runs the token build and starts an extending skin with an empty token directory. Use `--copy` to duplicate another skin's token files. [Token build setup for installed themes](../README.md#rebuild-tokens-in-an-installed-theme)
+Run `npm run tokens:build` after editing the sources. It writes the resolved values to `src/base/skins/<skin>/_tokens-skin.scss`. If a project already has `src/skins/<skin>/base/_tokens-skin.scss`, the build updates that file in place. Keep only one copy. Base loads this generated module through its token slot, and Storybook switches the values with the skin. The Base Sass functions use the contract's fallbacks when no skin supplies values. `skin:new` runs the token build. With `--extends`, the new skin has an empty `tokens/` directory and just one module, the generated token stylesheet. [Token build setup for installed themes](../README.md#rebuild-tokens-in-an-installed-theme)
 
 ### Corners and accents
 

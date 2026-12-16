@@ -1,0 +1,133 @@
+// Air skin for Forms.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/form-field' as field;
+
+@include skin {
+  :where(
+    .form-item input:is([type='checkbox'], [type='radio']),
+    .form-item--checkbox__item input[type='checkbox'],
+    .form-item--radio__item input[type='radio'],
+    input.form-checkbox,
+    input.form-radio
+  ) {
+    --local-forms-choice-edge: #{field.$border};
+    --local-forms-choice-fill: var(
+      --forms-background-color,
+      var(--clr-field-2)
+    );
+    --local-forms-choice-hover: color-mix(
+      in srgb,
+      var(--clr-body) 4%,
+      var(--local-forms-choice-fill)
+    );
+    --local-forms-choice-mark: var(--clr-background);
+    --local-forms-choice-mark-ink: var(
+      --forms-background-color-choice-mark,
+      var(--local-forms-choice-mark)
+    );
+
+    @include transition(outline-offset);
+
+    border-radius: var(--r-sm);
+
+    &::before {
+      @include transition((background-color, border-color, box-shadow));
+
+      inline-size: 1.375rem;
+      block-size: 1.375rem;
+      border-color: var(--local-forms-choice-edge);
+      border-width: 1.5px;
+      border-radius: var(--r-sm);
+      background-color: var(--local-forms-choice-fill);
+    }
+
+    &:hover:enabled:not(:checked, [type='checkbox']:indeterminate)::before {
+      background-color: var(--local-forms-choice-hover);
+    }
+
+    &:is(:checked, [type='checkbox']:indeterminate) {
+      --local-forms-choice-edge: var(--clr-link);
+    }
+
+    &:is([aria-invalid='true'], .error, :user-invalid)::before,
+    .form-item--error &::before {
+      border-color: field.$error-ink;
+      border-width: 2px;
+    }
+
+    @media (forced-colors: active) {
+      --local-forms-choice-mark-ink: var(--local-forms-choice-mark);
+      --local-forms-choice-edge: ButtonText;
+      --local-forms-choice-fill: Canvas;
+      --local-forms-choice-hover: Canvas;
+      --local-forms-choice-mark: ButtonText;
+
+      &:is(:checked, [type='checkbox']:indeterminate) {
+        --local-forms-choice-edge: Highlight;
+        --local-forms-choice-fill: Highlight;
+        --local-forms-choice-mark: HighlightText;
+      }
+
+      &:disabled:not(:checked, [type='checkbox']:indeterminate) {
+        --local-forms-choice-edge: GrayText;
+      }
+
+      &:is([aria-invalid='true'], .error, :user-invalid)::before,
+      .form-item--error &::before {
+        border-color: CanvasText;
+      }
+    }
+  }
+
+  :where(.form-item--tiles)
+    :where(
+      .form-item--checkbox__item,
+      .form-item--radio__item,
+      .form-type-checkbox,
+      .js-form-type-checkbox,
+      .form-type-radio,
+      .js-form-type-radio
+    ) {
+    @include field.frame;
+
+    padding: 0.875rem;
+
+    > label:not(.visually-hidden) {
+      font-weight: font-weight('primary-bold');
+      color: var(--clr-heading);
+    }
+
+    &:hover:has(> input:enabled) {
+      background-color: field.$hover-fill;
+    }
+
+    &:has(> input:checked) {
+      border-color: var(--clr-link);
+      border-width: 2px;
+      background-color: color-mix(
+        in srgb,
+        var(--clr-link) 10%,
+        var(--local-forms-field-fill)
+      );
+
+      // Leave the native input, label and description in their existing cells.
+      &::after {
+        pointer-events: none;
+        content: '✓' / '';
+        display: grid;
+        grid-area: 1 / 3;
+        place-items: center;
+        place-self: start end;
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        border-radius: var(--r-sm);
+        font-size: 0.875rem;
+        font-weight: font-weight('primary-bold');
+        line-height: 1;
+        color: var(--forms-background-color-choice-mark, var(--clr-background));
+        background-color: var(--clr-link);
+      }
+    }
+  }
+}

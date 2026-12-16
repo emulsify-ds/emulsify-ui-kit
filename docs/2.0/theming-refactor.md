@@ -110,8 +110,8 @@ Migrate the kit's color vocabulary throughout code, exports, UI, tests and guide
 
 - The installed **colorways** supply one ordered list for Container, Storybook, Colorway Builder and the generated schemas. Ship **Cast Iron** (default), **Sea Salt**, **Blue Plate** and **Pilot Light**. Respect subsets and custom names. System is the fallback when the list is empty.
 - A **palette** supplies reusable color ramps. Keep project palette imports and exports. Retire the Basil and Plum samples from the shipped experience.
-- A **skin** is a package of styles. **Skin settings** customize its type, shape, space, motion, effects, and component hooks.
-- A **slot** is a component's `_<name>-skin.scss` partial. A **module** is a skin's stylesheet for that slot. Slots stay in the component folders so the entry files remain stable.
+- A **skin** supplies a package of metadata, tokens and shared Sass plus modules beside the slots. **Skin settings** customize its type, shape, space, motion, effects, and component hooks.
+- A **slot** is a component's `_<name>-skin.scss` partial. A **module** is a skin's stylesheet in `skins/<skin>/` beside that slot. The Sass entry and slot URL stay stable.
 
 ```text
 src/colorways/
@@ -122,16 +122,21 @@ src/skins/
   skins.json                  optional default skin
   <skin>/
     skin.json                 name, label, description, extends, assets, hooks
-    base/                     mirrors src/base/
-    components/               mirrors src/components/
-    layout/                   mirrors src/layout/
     lib/                      optional skin-specific Sass
     tokens/                   DTCG skin token overrides
+src/components/accordion/
+  _accordion-skin.scss        slot
+  skins/<skin>/_accordion-skin.scss
+src/layout/container/skins/<skin>/_container-skin.scss
+src/base/skins/<skin>/
+  _base-skin.scss
+  _fonts.scss
+  _tokens-skin.scss           generated
 ```
 
 ### Resolving a skin
 
-Emulsify Core 5.0 resolves slots starting in step 96b. Each slot contains one Sass line, `@forward 'emulsify-skin:<path>/<name>-skin';`, where `<path>` is the slot's folder relative to `src`. Core looks for `src/skins/<skin>/<path>/_<name>-skin.scss` in the active skin and follows its `extends` chain when a module is missing. The slot is empty when the chain has no matching module or the active skin is `none`.
+Each slot contains `@forward 'emulsify-skin:<path>/<name>-skin';`, where `<path>` is the slot's folder relative to `src`. For the active skin, Core checks `skins/<skin>/_<name>-skin.scss` beside the slot, then `src/skins/<skin>/<path>/_<name>-skin.scss` in the package. Supplying both is an error. If neither exists, Core repeats the lookup for each parent in the `extends` chain. An empty module stops inheritance. With no match or with `none`, the slot emits no CSS. [Accordion example](../styling.md#find-a-skin-module)
 
 Core takes the first available setting in this order.
 
@@ -220,6 +225,7 @@ Measure text contrast against the backdrop that actually paints. Meet 4.5:1 for 
 
 - Keep `skin:list`, `skin:new`, `skin:use`, `skin:override`, `skin:clear`, `skin:remove` and `skin:check`. Add and remove local colorways with `colorway:new` and `colorway:remove` after 97c.
 - The target CLI installs Air and every colorway by default. Use `--skin <name|none>` and `--colorways <all|none|names>`. After install, use `emulsify skin list|use|add|remove` and `emulsify colorway list|add|remove`. Preserve edits tracked by `emulsify.lock.json` through upgrades and reinstalls. Rebuild tokens after changing the selection.
+- Set `skins.moduleDirectory` to `skins` so the CLI installs modules for the selected skins and their ancestors beside each installed slot, including nested components. A Structure only install omits them. [Upgrade existing modules](../migration-2.0.md#move-skin-modules-beside-their-slots)
 - Keep the tested CLI commit from `feat/skins-and-themes` pinned in CI until R3. Advance that pin deliberately for the new contract. Leave `minimumCliVersion` unset until publication.
 
 ### Core 5.0 dependency
@@ -246,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
 
-- [ ] [104 · Skins beside components](refinement-prompts.md#104-skins-beside-components) · `2.0/104-skins-beside-components` — Keep each component's skin modules in its own folder. Needs Core 5.0.0 change C2 and CLI change L1.
 - [ ] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` — Rerun the 97l checks on the new candidate.
 
 Step 105 reruns the [97l checks](integration-checks.md) and stays last before release work.
@@ -308,3 +313,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [103 · Single-directory components](refinement-prompts.md#103-single-directory-components) · `2.0/103-single-directory-components` · [#319](https://github.com/emulsify-ds/emulsify-ui-kit/pull/319) — Build complete components in `components/`. Uses [Core 5.0.0 change C1](https://github.com/emulsify-ds/emulsify-core/pull/353).
 - [x] [101 · News Post example](refinement-prompts.md#101-news-post-example) · `2.0/101-news-post-example` · [#317](https://github.com/emulsify-ds/emulsify-ui-kit/pull/317) — Add a long article page, with a Media Box, from the Emulsify blog.
 - [x] [102 · Home example](refinement-prompts.md#102-home-example) · `2.0/102-home-example` · [#318](https://github.com/emulsify-ds/emulsify-ui-kit/pull/318) — Rebuild Home from emulsify.info's sections with kit components only.
+- [x] [104 · Skins beside components](refinement-prompts.md#104-skins-beside-components) · `2.0/104-skins-beside-components` · [#320](https://github.com/emulsify-ds/emulsify-ui-kit/pull/320) — Keep each component's skin modules in its own folder. Uses [Core 5.0.0 change C2](https://github.com/emulsify-ds/emulsify-core/pull/354), [CLI change L1](https://github.com/emulsify-ds/emulsify-cli/pull/392) and [nested component filtering](https://github.com/emulsify-ds/emulsify-cli/pull/393).

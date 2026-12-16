@@ -148,5 +148,9 @@ export async function readSkinTokens(
     config?.system?.skin ??
     settings?.default ??
     (names.length === 1 ? names[0] : 'none');
-  return { contract, skins, resolved, defaultSkin };
+  const baseDirectory =
+    config?.variant?.structureImplementations?.find(
+      ({ name }) => name === 'base',
+    )?.directory ?? 'src/base';
+  return { contract, skins, resolved, defaultSkin, baseDirectory };
 }

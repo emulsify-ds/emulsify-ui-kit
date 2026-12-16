@@ -1,0 +1,227 @@
+// Air skin for Banner.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+
+@function -banner-paint($surface, $hover: false) {
+  @if $surface != clear {
+    @return glass.paint($surface, $hover: $hover);
+  }
+
+  // Banner's gradient always uses the dark variation. Give the clear tint a
+  // single color so minification cannot split light-dark() inside color-mix().
+  $opacity: var(--local-glass-clear-opacity, 32%);
+  @if $hover {
+    $opacity: calc(#{$opacity} + 8%);
+  }
+
+  @return color-mix(in srgb, black #{$opacity}, transparent);
+}
+
+@mixin -panel-glass($surface, $solid: var(--clr-background)) {
+  --local-banner-panel-paint: var(
+    --banner-panel-background,
+    #{-banner-paint($surface)}
+  );
+  --local-banner-panel-solid: var(--banner-panel-background, #{$solid});
+
+  @include glass.glass(
+    $surface,
+    $paint: var(--local-banner-panel-paint),
+    $solid-paint: var(--local-banner-panel-solid)
+  );
+}
+
+@mixin -banner-action($surface, $ink, $solid, $border: glass.hairline()) {
+  @include glass.glass(
+    $surface,
+    $paint: var(--cta-background-color, #{-banner-paint($surface)}),
+    $solid-paint: var(--cta-background-color, #{$solid})
+  );
+
+  min-block-size: max(44px, 2.75rem);
+  padding: var(--cta-padding, #{space(12)} #{space(24)});
+  border: var(--bw-sm) solid var(--cta-border-color, #{$border});
+  border-radius: var(--cta-border-radius, var(--r-md));
+  font-weight: font-weight('primary-bold');
+  color: var(--cta-color, #{$ink});
+
+  .cta__label {
+    text-decoration: none;
+  }
+
+  &:where(:hover, :focus-visible) {
+    @include glass.glass-hover(
+      $surface,
+      $paint: var(
+          --cta-background-color-hover,
+          #{-banner-paint($surface, $hover: true)}
+        ),
+      $solid-paint: var(--cta-background-color-hover, #{$solid})
+    );
+
+    color: var(--cta-color-hover, #{$ink});
+  }
+}
+
+@include skin {
+  .container--banner {
+    --local-container-texture-color: var(
+      --container-texture-color,
+      color-mix(in srgb, var(--clr-body) 12%, transparent)
+    );
+
+    &:has(> .banner__background) {
+      @include glass.glass-context;
+    }
+
+    // The Container texture recipe supplies this wash when texture is present.
+    &[data-component-bg='true']:not(
+        [data-component-texture],
+        [data-component-gradient='true']
+      ):has(> .container__inner > .banner[data-banner-style='color-block']) {
+      background-image: linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--clr-highlight) 12%, var(--clr-background)),
+        var(--clr-background) 62%
+      );
+    }
+  }
+
+  .banner {
+    color: var(--clr-body);
+  }
+
+  .banner__content {
+    @include layer-surface($background-color: null);
+
+    padding: var(--banner-padding, #{space(32)} #{space(12)});
+    color: var(--clr-body);
+
+    [data-banner-style='overlay'] > & {
+      border-radius: var(--r-lg);
+    }
+
+    @include breakpoint('md') {
+      padding: var(--banner-padding, #{space(32)} #{space(40)});
+    }
+  }
+
+  .container--banner:not([data-component-gradient='true'])
+    > .container__inner
+    > .banner[data-banner-style='color-block']
+    > .banner__content {
+    @include -panel-glass(regular);
+  }
+
+  .container--banner:not([data-component-gradient='true'])
+    > .container__inner
+    > .banner[data-banner-style='overlay']
+    > .banner__content {
+    @include -panel-glass(photo);
+
+    .banner__actions > .cta[data-cta-variant='link']:nth-child(2) {
+      @include -banner-action(
+        control,
+        var(--clr-heading),
+        var(--clr-background)
+      );
+    }
+  }
+
+  .container--banner[data-component-gradient='true']
+    > .container__inner
+    > .banner
+    > .banner__content {
+    --heading-color: white;
+    --formatted-text-color: white;
+
+    @include -panel-glass(clear, var(--clr-deep));
+
+    color: white;
+
+    .banner__actions > .cta[data-cta-variant='link']:nth-child(2) {
+      @include -banner-action(clear, white, var(--clr-deep));
+    }
+
+    .cta[data-cta-variant='secondary'] {
+      --cta-background-color: #{-banner-paint(clear)};
+      --cta-background-color-hover: #{-banner-paint(clear, $hover: true)};
+    }
+  }
+
+  .banner__overline {
+    @include overline;
+
+    margin: 0 0 space(8);
+    font-weight: font-weight('primary-bold');
+    text-transform: none;
+  }
+
+  .banner__heading {
+    margin: 0 0 space(16);
+
+    &:last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .banner__text > :where(:first-child) {
+    margin-block-start: 0;
+  }
+
+  .banner__text > :where(:last-child) {
+    margin-block-end: 0;
+  }
+
+  .banner__actions {
+    gap: space(16);
+
+    &:not(:first-child) {
+      margin-block-start: space(32);
+
+      @include breakpoint('md') {
+        margin-block-start: space(40);
+      }
+    }
+
+    // Banner keeps both native link variants in its shared markup.
+    > .cta[data-cta-variant='link']:first-child {
+      @include -banner-action(
+        primary,
+        var(--clr-background),
+        var(--clr-link),
+        transparent
+      );
+    }
+  }
+
+  .banner__background > .video > .video__player {
+    background-color: transparent;
+  }
+
+  .banner__media {
+    @include glass.glass-context;
+
+    // Keep the Color Block seam straight, including the video poster.
+    :is(img, picture, .video__player, video) {
+      border-radius: 0;
+    }
+  }
+
+  .banner__background {
+    @include glass.glass-context;
+  }
+
+  .banner__caption {
+    @include body-s;
+
+    margin-block-start: space(8);
+
+    [data-banner-style='overlay'] > & {
+      padding: space(4) space(8);
+      color: var(--clr-body);
+      background-color: var(--clr-background);
+    }
+  }
+}

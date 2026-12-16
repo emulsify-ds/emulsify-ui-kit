@@ -1,0 +1,31 @@
+// Air skin for Social Navigation.
+
+@use '../../../../../base' as *;
+@use '../../../../../skins/air/lib/glass';
+
+@include skin {
+  .social-nav__link {
+    @include glass.glass(control, $background-property: background);
+
+    min-inline-size: max(44px, 2.75rem);
+    min-block-size: max(44px, 2.75rem);
+    padding: space(8);
+    border-radius: var(--social-border-radius, var(--r-md));
+    color: var(--social-color, var(--clr-heading));
+
+    &:is(:hover, :focus-visible) {
+      --local-social-background-hover: #{glass.paint(control, $hover: true)};
+
+      @include glass.glass-hover(
+        control,
+        $paint: var(
+            --social-background-hover,
+            var(--local-social-background-hover)
+          ),
+        $solid-paint: var(--social-background-hover, var(--clr-layer))
+      );
+
+      color: var(--social-color-hover, var(--clr-link-hover));
+    }
+  }
+}

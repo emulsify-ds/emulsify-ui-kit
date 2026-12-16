@@ -1,0 +1,57 @@
+// Air skin for Code.
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+
+@include skin {
+  .code {
+    @include layer-surface(var(--code-background-color, var(--clr-layer)));
+    @include glass.glass-context(false);
+
+    border: thin solid var(--code-border-color, var(--clr-border));
+    border-radius: var(--code-border-radius, var(--r-md));
+    color: var(--code-color, var(--clr-body));
+  }
+
+  .code__pre {
+    margin-block: space(16);
+    padding-inline: space(16);
+    line-height: line-height('normal');
+  }
+
+  .code__toolbar:not([hidden]) {
+    gap: space(8);
+    padding: space(8) space(12);
+    border-block-end: var(--bw-sm) solid var(--clr-border);
+  }
+
+  .code__button:not([hidden]) {
+    @include glass.glass(control);
+
+    gap: space(4);
+    min-block-size: max(44px, 2.75rem);
+    padding: space(4) space(8);
+    border: var(--bw-sm) solid #{glass.hairline()};
+    border-radius: var(--r-md);
+    font-family: inherit;
+    font-size: font-size('small');
+    font-weight: font-weight('primary-bold');
+    line-height: line-height('tight');
+    color: var(--clr-heading);
+
+    &:is(:hover, :focus-visible) {
+      @include glass.glass-hover(control);
+    }
+  }
+
+  .code__status {
+    font-size: font-size('small');
+
+    &:not(:empty) {
+      padding: space(4) space(8);
+      border: var(--bw-sm) solid var(--clr-border);
+      border-radius: var(--r-sm);
+      color: var(--clr-body);
+      background: var(--clr-layer);
+    }
+  }
+}

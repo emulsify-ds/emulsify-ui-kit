@@ -69,6 +69,7 @@
       ],
       "skins": {
         "default": "air",
+        "moduleDirectory": "skins",
         "items": [
           {
             "name": "air",

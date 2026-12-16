@@ -164,6 +164,8 @@ export function generateComponentIndexes(root = process.cwd()) {
     `${layoutRoot}/**/*.{twig,scss,js}`,
   ]);
   for (const file of sources) {
+    // Attribute beside modules to their skin and load its library below.
+    if (file.includes('/skins/')) continue;
     const isLayout = file.startsWith(`${layoutRoot}/`);
     const component = findComponent(file, isLayout ? layouts : components);
     if (!component) continue;
@@ -223,9 +225,12 @@ export function generateComponentIndexes(root = process.cwd()) {
       ]),
     );
     for (const file of sourcesIn([
+      `src/{components,layout}/**/skins/${skin}/_*-skin.scss`,
       `${folder}/{components,layout}/**/_*-skin.scss`,
     ])) {
-      const path = `src/${file.slice(folder.length + 1)}`;
+      const path = file.startsWith(`${folder}/`)
+        ? `src/${file.slice(folder.length + 1)}`
+        : file;
       const owners = path.startsWith(`${layoutRoot}/`) ? layouts : components;
       const component = findComponent(path, owners);
       if (component) {

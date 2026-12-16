@@ -28,7 +28,7 @@ const edits = new Map([
     token.$description = 'Edited by the project.';
     return [path, JSON.stringify(data, null, 2) + '\n'];
   }),
-  ['src/skins/air/components/cta/_cta-skin.scss', '// Project CTA\n'],
+  ['src/components/cta/skins/air/_cta-skin.scss', '// Project CTA\n'],
   ['src/base/_config.scss', '$layers: false !default;\n'],
 ]);
 

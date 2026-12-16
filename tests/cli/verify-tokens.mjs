@@ -2,13 +2,18 @@
  * @file Verify installed metadata independently of the token builder.
  */
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { globSync, readFileSync, readdirSync } from 'node:fs';
 
 const { STARTER_SKIN: skin, STARTER_COLORWAYS: selection } = process.env;
 const read = (path) => readFileSync(path, 'utf8');
 const tokens = JSON.parse(read('src/base/tokens/tokens.json'));
 assert.deepEqual(Object.keys(tokens.skins), skin === 'none' ? [] : [skin]);
 assert.equal(tokens.defaultSkin, skin);
+assert.deepEqual(
+  globSync('src/**/skins/*/**/_tokens-skin.scss'),
+  skin === 'none' ? [] : [`src/base/skins/${skin}/_tokens-skin.scss`],
+  'Rebuild only beside the installed Base token slot',
+);
 
 const directory = 'src/colorways';
 const { colorways: order = [], defaultColorway: preferred } =

@@ -1,0 +1,128 @@
+// Air skin for Video.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+
+@include skin {
+  .video__player,
+  .video__placeholder {
+    @include glass.glass-context;
+
+    background-color: var(--video-backdrop, black);
+  }
+
+  .video__placeholder {
+    @include transition((opacity, visibility), 200ms);
+  }
+
+  .video__player {
+    border-radius: var(--r-lg);
+  }
+
+  .video__play-icon {
+    @include glass.glass(
+      media,
+      always,
+      $paint: var(--video-background-color-play, #{glass.paint(media)}),
+      $solid-paint: var(--video-background-color-play, black)
+    );
+
+    inline-size: max(72px, 4.5rem);
+    block-size: max(72px, 4.5rem);
+    border-radius: var(--video-border-radius-play, var(--r-md));
+    color: var(--video-color-play, white);
+
+    .video__play:hover & {
+      @include glass.glass-hover(
+        media,
+        $paint: var(
+            --video-background-color-play-hover,
+            #{glass.paint(media, $hover: true)}
+          ),
+        $solid-paint: var(
+            --video-background-color-play-hover,
+            var(--video-background-color-play, black)
+          )
+      );
+    }
+
+    .video__play:focus-visible & {
+      @include glass.media-focus;
+    }
+  }
+
+  .video__toggle {
+    @include glass.glass(media, always);
+
+    min-inline-size: max(44px, 2.75rem);
+    min-block-size: max(44px, 2.75rem);
+    padding: space(8);
+    border-color: transparent;
+    border-radius: var(--r-md);
+    color: white;
+
+    &:hover {
+      @include glass.glass-hover(media);
+    }
+
+    &:focus-visible {
+      @include glass.media-focus;
+    }
+
+    @media screen {
+      // The native button's text continues to name the current action.
+      font-size: 0;
+
+      &::before {
+        content: '';
+        display: block;
+        inline-size: space(16);
+        block-size: space(16);
+        margin-inline: auto;
+        background-color: currentcolor;
+        clip-path: polygon(18% 0, 100% 50%, 18% 100%);
+      }
+
+      [data-video-playing] &::before {
+        clip-path: polygon(
+          12% 0,
+          37% 0,
+          37% 100%,
+          63% 100%,
+          63% 0,
+          88% 0,
+          88% 100%,
+          12% 100%
+        );
+      }
+    }
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+      font-size: inherit;
+      color: CanvasText;
+
+      &::before {
+        content: none;
+      }
+    }
+
+    @media print {
+      color: CanvasText;
+      color-scheme: light;
+    }
+  }
+
+  .video__figcaption {
+    @include body-xs;
+
+    gap: space(4) space(16);
+    padding-block-start: space(8);
+    color: var(--video-color-caption, var(--clr-body));
+  }
+
+  .video__credit {
+    font: inherit;
+    color: var(--video-color-credit, var(--clr-secondary));
+  }
+}
