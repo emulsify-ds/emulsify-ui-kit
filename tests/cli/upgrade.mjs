@@ -13,7 +13,7 @@ import {
   unlinkSync,
   writeFileSync,
 } from 'node:fs';
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 
 const kit = process.env.GITHUB_WORKSPACE;
 const cli = (...args) => execFileSync('emulsify', args, { stdio: 'inherit' });
@@ -34,8 +34,10 @@ for (const [path, entry] of Object.entries(before.files)) {
 const palette = 'src/themes/palette.tokens.json';
 const mapping = 'src/themes/project-sky.tokens.json';
 const component = 'src/components/cta/cta.twig';
+const legacySkin = 'src/skins/air/components/cta/_cta-skin.scss';
+const missingSkin = 'src/skins/air/base/_fonts.scss';
 const missing = 'src/components/status/status.component.yml';
-for (const path of [palette, component, missing]) {
+for (const path of [palette, component, legacySkin, missingSkin, missing]) {
   assert.ok(before.files[path], path);
 }
 const edited = json(palette);
@@ -45,6 +47,7 @@ custom.light.body.$description = 'Sets the body color in Project Sky light.';
 const edits = new Map([
   [palette, bytes(edited)],
   [mapping, bytes(custom)],
+  [legacySkin, Buffer.from('// Project CTA skin\n')],
   [
     component,
     Buffer.from(readFileSync(component, 'utf8') + '\n{# Project CTA #}\n'),
@@ -54,6 +57,12 @@ for (const [path, contents] of edits) {
   writeFileSync(path, contents, { flag: path === mapping ? 'wx' : 'w' });
 }
 unlinkSync(missing);
+unlinkSync(missingSkin);
+
+function besideSlot(path) {
+  const relative = path.slice('src/skins/air/'.length);
+  return join('src', dirname(relative), 'skins/air', basename(relative));
+}
 
 function install() {
   const saved = readFileSync(lockPath);
@@ -79,8 +88,31 @@ assert.equal(system.checkout, 'emulsify-ci-system');
 assert.equal(after.repository, system.repository);
 assert.equal(after.checkout, system.checkout);
 for (const [path, contents] of edits) {
-  const target = path.replace('src/themes/', 'src/colorways/');
+  const target =
+    path === legacySkin
+      ? besideSlot(path)
+      : path.replace('src/themes/', 'src/colorways/');
   assert.deepEqual(readFileSync(target), contents, target);
+}
+// Check every package module, including nested components, layout and Base.
+// The edited one keeps its installed hash. Missing and unedited files take
+// the candidate's contents, including its updated relative Sass imports.
+const legacyModules = Object.keys(before.files).filter((path) =>
+  /^src\/skins\/air\/(?:components|layout|base)\//u.test(path),
+);
+for (const path of legacyModules) {
+  const target = besideSlot(path);
+  assert.ok(!existsSync(path), path);
+  assert.ok(!after.files[path], path);
+  const entry = after.files[target];
+  assert.equal(entry.source, target);
+  assert.ok(
+    entry.owners.every((owner) => owner.startsWith('skin-module:air:')),
+    target,
+  );
+  const expected =
+    path === legacySkin ? before.files[path].sha256 : hash(join(kit, target));
+  assert.equal(entry.sha256, expected, target);
 }
 assert.deepEqual(
   readFileSync(missing),
@@ -105,7 +137,7 @@ for (const [path, entry] of Object.entries(after.files)) {
   for (const owner of entry.owners) {
     assert.ok(after.installedOwners.includes(owner), path);
   }
-  if (path !== component && path !== moved) {
+  if (path !== component && path !== moved && path !== besideSlot(legacySkin)) {
     assert.equal(hash(path), entry.sha256, path);
   }
 }
@@ -146,5 +178,5 @@ for (const [path, digest] of upgraded) {
   assert.equal(repeated.get(path), digest, 'Second install changed ' + path);
 }
 console.log(
-  `Verified ${Object.keys(after.files).length} lock entries, edits, colorway migration, restoration and repeat install.`,
+  `Verified ${Object.keys(after.files).length} lock entries, ${legacyModules.length} moved skin modules, edits, colorway migration, restoration and repeat install.`,
 );

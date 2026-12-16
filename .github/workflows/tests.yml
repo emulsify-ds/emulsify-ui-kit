@@ -415,7 +415,9 @@ jobs:
           STARTER_DIRECTORY: ${{ matrix.directory }}
       - name: Verify installed designs, lock, indexes, IDs and packages
         working-directory: ${{ matrix.directory }}
-        run: node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
+        run: |
+          node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
+          node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" "$STARTER_SKIN"
       - name: Install starter dependencies and pinned Emulsify Core
         working-directory: ${{ matrix.directory }}
         run: |
@@ -463,6 +465,7 @@ jobs:
         working-directory: ${{ matrix.directory }}
         run: |
           emulsify skin add classic
+          node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" air classic
           npm run tokens:build
           cat >> config/emulsify-core/storybook/preview.js <<'PREVIEW'
 
@@ -544,11 +547,13 @@ jobs:
         run: |
           emulsify skin add classic
           emulsify skin use classic
+          node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" air classic
           npm run build
           node "$GITHUB_WORKSPACE/scripts/verify-sdc.mjs"
           grep -r -q --include='*.css' 'fonts/inter/' dist
           emulsify skin use air
           emulsify skin remove classic
+          node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" air
           test ! -e src/skins/classic
           test ! -e assets/fonts/inter
           test -f src/skins/air/skin.json

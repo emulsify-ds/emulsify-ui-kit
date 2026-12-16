@@ -1223,7 +1223,11 @@ test('the CLI offers every kit skin, its assets and every named colorway', () =>
     [...shared, ...colorways.map(colorwayPath)].sort(),
   );
   for (const variant of variants) {
-    assert.deepEqual(variant.skins, { default: defaultSkin, items: skins });
+    assert.deepEqual(variant.skins, {
+      default: defaultSkin,
+      moduleDirectory: 'skins',
+      items: skins,
+    });
     assert.ok(!Object.hasOwn(variant, 'themes'));
     assert.deepEqual(variant.colorways.files, shared.map(colorwayFile));
     assert.equal(variant.colorways.rebuild, 'npm run tokens:build');
