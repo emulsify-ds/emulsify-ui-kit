@@ -377,8 +377,12 @@ test('internal components have no Storybook stories', () => {
   ).toEqual([]);
 });
 
+const typographyStories = [];
 for (const file of storyFiles) {
   const { default: meta, ...stories } = await import(resolve(root, file));
+  if (meta.title.startsWith('Components/Typography/')) {
+    typographyStories.push([meta.title, file]);
+  }
   const segment = meta.title.split('/').at(-1);
   const formInputs = file === formInputsFile;
   const teaserExamples = file === teaserExamplesFile;
@@ -543,3 +547,15 @@ for (const file of storyFiles) {
     },
   );
 }
+
+test('Typography groups stories in the sidebar only', () => {
+  expect(typographyStories).toEqual(
+    ['Heading', 'List', 'Text'].map((name) => {
+      const slug = name.toLowerCase();
+      return [
+        `Components/Typography/${name}`,
+        `src/components/${slug}/${slug}.stories.js`,
+      ];
+    }),
+  );
+});

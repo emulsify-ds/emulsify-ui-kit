@@ -252,6 +252,18 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
 
+- [ ] [108 · Full-page examples](refinement-prompts.md#108-full-page-examples) · `2.0/108-full-page-examples` — Keep only full-page layouts in Examples, and move other coverage to component stories.
+- [ ] [109 · Plain Disclosure](refinement-prompts.md#109-plain-disclosure) · `2.0/109-plain-disclosure` — Style Disclosure like a native details element, with an arrow before its label.
+- [ ] [110 · Remove Summary Box](refinement-prompts.md#110-remove-summary-box) · `2.0/110-remove-summary-box` — Remove Summary Box and compose key points from other components.
+- [ ] [111 · Gradient options](refinement-prompts.md#111-gradient-options) · `2.0/111-gradient-options` — Offer None and three brand gradients on Container, Banner and six more sections.
+- [ ] [112 · Layered backgrounds](refinement-prompts.md#112-layered-backgrounds) · `2.0/112-layered-backgrounds` — Stack texture, then gradient, over background media.
+- [ ] [113 · Hero redesign](refinement-prompts.md#113-hero-redesign) · `2.0/113-hero-redesign` — Make Hero a large, full-bleed page opener with height controls.
+- [ ] [114 · Reverse motion](refinement-prompts.md#114-reverse-motion) · `2.0/114-reverse-motion` — Give every state-triggered animation a matching exit.
+- [ ] [115 · Tabs panel blocks](refinement-prompts.md#115-tabs-panel-blocks) · `2.0/115-tabs-panel-blocks` — Compose Tabs panels from other components through a panel partial and its Twig block.
+- [ ] [116 · Deep links](refinement-prompts.md#116-deep-links) · `2.0/116-deep-links` — Write and follow URL fragments for Tabs and Accordion items.
+- [ ] [117 · Air Tabs](refinement-prompts.md#117-air-tabs) · `2.0/117-air-tabs` — Give Tabs a glass segmented look in Air.
+- [ ] [118 · Build output layout](refinement-prompts.md#118-build-output-layout) · `2.0/118-build-output-layout` — Adopt Core 5.0.0 change C4: no src/ in output, and Storybook-only files out of the application build.
+- [ ] [119 · Storybook theme](refinement-prompts.md#119-storybook-theme) · `2.0/119-storybook-theme` — Adopt Core 5.0.0 change C5 and keep only the kit's brand in the theme.
 - [ ] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` — Rerun the 97l checks on the new candidate.
 
 Step 105 reruns the [97l checks](integration-checks.md) and stays last before release work.
@@ -315,3 +327,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [102 · Home example](refinement-prompts.md#102-home-example) · `2.0/102-home-example` · [#318](https://github.com/emulsify-ds/emulsify-ui-kit/pull/318) — Rebuild Home from emulsify.info's sections with kit components only.
 - [x] [104 · Skins beside components](refinement-prompts.md#104-skins-beside-components) · `2.0/104-skins-beside-components` · [#320](https://github.com/emulsify-ds/emulsify-ui-kit/pull/320) — Keep each component's skin modules in its own folder. Uses [Core 5.0.0 change C2](https://github.com/emulsify-ds/emulsify-core/pull/354), [CLI change L1](https://github.com/emulsify-ds/emulsify-cli/pull/392) and [nested component filtering](https://github.com/emulsify-ds/emulsify-cli/pull/393).
 - [x] [106 · Lean package.json](refinement-prompts.md#106-lean-packagejson) · `2.0/106-lean-package-json` · [#321](https://github.com/emulsify-ds/emulsify-ui-kit/pull/321) — Use Core's copies of shared tools and check that the kit resolves the same packages.
+- [x] [107 · Typography group](refinement-prompts.md#107-typography-group) · `2.0/107-typography-group` · [#323](https://github.com/emulsify-ds/emulsify-ui-kit/pull/323) — Group Heading, Text and List under Components → Typography in Storybook.

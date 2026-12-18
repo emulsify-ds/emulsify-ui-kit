@@ -17,7 +17,7 @@ The sequence keeps each change testable. The CLI must understand the new manifes
 
 Use this prompt for a Core dependency. [Step 99](integration-checks.md#99-core-5-and-storybook-11) moved the kit from `feat/skins` to the [Core 5 draft](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md).
 
-**C1** (complete component output for 103) and **C2** (skin resolution beside components for 104) are Core 5.0.0 changes on `codex/release-5.0.0`. **L1** (installation of those skin modules for 104) is a CLI change on `feat/skins-and-themes`.
+**C1** (complete component output for 103), **C2** (skin resolution beside components for 104), **C4** (organized build output for 118) and **C5** (the Storybook theme for 119) are Core 5.0.0 changes on `codex/release-5.0.0`. **L1** (installation of those skin modules for 104) is a CLI change on `feat/skins-and-themes`.
 
 ```text
 Reproduce the UI Kit dependency against the kit's locked Core and the current
@@ -476,17 +476,174 @@ npm audit and compare the dependency tree, lint warnings, three skin
 baselines and Storybook inventory. Keep installed projects unchanged.
 ```
 
+### 107 Typography group
+
+```text
+Implement only 107 on 2.0/107-typography-group. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Group Heading, Text and List
+under Components → Typography in the sidebar. Keep the source folders,
+component IDs and story exports unchanged.
+
+Check sidebar order. Update links, tests and the migration table. Compare
+the inventory and parity across the renamed stories and Docs pages.
+```
+
+### 108 Full-page examples
+
+```text
+Implement only 108 on 2.0/108-full-page-examples. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Keep full-page layouts under
+Examples. Move section and component previews to the stories for the
+components they demonstrate.
+
+Update links and story IDs. Compare the inventory, Percy snapshots and
+accessibility checks to verify that each preview still has coverage. Check
+that only full pages lock the colorway controls.
+```
+
+### 109 Plain Disclosure
+
+```text
+Implement only 109 on 2.0/109-plain-disclosure. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Style Disclosure like a native
+details element. Place the arrow before the label and show whether the
+content is open or closed.
+
+Check keyboard operation, focus, long labels and the expanded state with
+and without JavaScript. Verify the examples that use Disclosure.
+```
+
+### 110 Remove Summary Box
+
+```text
+Implement only 110 on 2.0/110-remove-summary-box. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Replace Summary Box with
+compositions of existing components that present the same key points.
+Remove Summary Box from the kit and install manifest.
+
+Show how to migrate an existing use. Check headings, reading order and
+links in each replacement and verify the installed component index.
+```
+
+### 111 Gradient options
+
+```text
+Implement only 111 on 2.0/111-gradient-options. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Offer None and three brand
+gradients on Container, Banner and six more sections. Keep the choices
+consistent in Twig, schemas, stories and documentation.
+
+Check each choice in both skins and Structure only. Verify colorway
+inheritance, contrast and migration from the existing gradient option.
+```
+
+### 112 Layered backgrounds
+
+```text
+Implement only 112 on 2.0/112-layered-backgrounds. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Layer section backgrounds with
+texture on top, gradient in the middle and media underneath. Keep the
+section content above all three layers.
+
+Check each layer alone and in combination. Measure text and control
+contrast over bright and dark media and when the media fails to load.
+```
+
+### 113 Hero redesign
+
+```text
+Implement only 113 on 2.0/113-hero-redesign. Follow the working agreement
+in docs/2.0/refinement-prompts.md. Make Hero a large, full-bleed page
+opener. Expose height controls and demonstrate the choices in Storybook.
+
+Check long headings, actions and media at narrow and wide widths. Verify
+that content stays visible at each height on the pages that use Hero.
+```
+
+### 114 Reverse motion
+
+```text
+Implement only 114 on 2.0/114-reverse-motion. Follow the working agreement
+in docs/2.0/refinement-prompts.md. Review every animation triggered by a
+state change. Give each entrance a matching exit when the state reverses.
+
+Test both directions and rapid reversals with keyboard and pointer input.
+Verify the final state, focus and visibility with reduced motion enabled.
+```
+
+### 115 Tabs panel blocks
+
+```text
+Implement only 115 on 2.0/115-tabs-panel-blocks. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Give Tabs a panel partial with
+a Twig block so authors can compose each panel from other components. Show
+the composition in Storybook.
+
+Check panel labels, keyboard navigation and the no-script view. Verify the
+same composition in Twig.js, Drupal and WordPress.
+```
+
+### 116 Deep links
+
+```text
+Implement only 116 on 2.0/116-deep-links. Follow the working agreement in
+docs/2.0/refinement-prompts.md. Write URL fragments for Tabs and Accordion
+items and follow those fragments to reveal the matching panel.
+
+Test direct links, refresh, Back and Forward, and multiple instances on one
+page. Check keyboard focus, scrolling and unrelated fragments.
+```
+
+### 117 Air Tabs
+
+```text
+Implement only 117 on 2.0/117-air-tabs. Follow the working agreement in
+docs/2.0/refinement-prompts.md. Give Tabs a glass segmented look in Air
+using the shared Air glass mixins. Preserve the tab semantics and keyboard
+behavior.
+
+Check selection, focus, contrast and long labels on narrow screens. Verify
+reduced transparency, forced colors and print. Compare Classic and
+Structure only for unintended changes.
+```
+
+### 118 Build output layout
+
+```text
+Implement only 118 on 2.0/118-build-output-layout. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Verify Core 5.0.0 change C4 on
+codex/release-5.0.0 and lock the tested revision. Remove src/ from output
+paths and keep Storybook-only files out of the application build.
+
+Inspect kit and installed builds. Check component directories, shared
+assets and URLs in the application, development server and static
+Storybook. Update output checks and deployment instructions.
+```
+
+### 119 Storybook theme
+
+```text
+Implement only 119 on 2.0/119-storybook-theme. Follow the working agreement
+in docs/2.0/refinement-prompts.md. Verify Core 5.0.0 change C5 on
+codex/release-5.0.0 and lock the tested revision. Use Core's Storybook
+theme and keep only the kit's branding in the project theme.
+
+Check the sidebar, toolbar, addon panels and Docs in development and static
+builds. Compare the inventory and verify focus and contrast.
+```
+
 ### 105 Integration recheck
 
 ```text
 Implement only 105 on 2.0/105-integration-recheck. Follow the working
 agreement in docs/2.0/refinement-prompts.md. Rerun the 97l integration
 prompt and the matrix in docs/2.0/integration-checks.md on the new
-release-2.x candidate, including steps 99–104 and 106.
+release-2.x candidate, covering steps 99–119.
 
-Verify the Storybook inventory, full-page examples, installed component
-output and skin modules. Record the revisions, results, visual differences
-and unresolved reviews separately from 97l. Keep R1–R6 postponed.
+Verify the Storybook theme, inventory and full-page examples. Check the
+updated components, backgrounds, motion and deep links. Inspect installed
+component output and skin modules. Record the revisions, results, visual
+differences and unresolved reviews separately from 97l. Keep R1–R6 postponed.
 ```
 
 ## Postponed prompts

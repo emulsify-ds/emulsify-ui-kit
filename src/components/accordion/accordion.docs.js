@@ -43,7 +43,7 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 | Need | Component |
 | --- | --- |
 | Explain a sequence with step headings or dates. | [Process List](./?path=/docs/components-process-list--docs) |
-| Group short items in an ordered or unordered list. | [List](./?path=/docs/components-list--docs) |
+| Group short items in an ordered or unordered list. | [List](./?path=/docs/components-typography-list--docs) |
 | Let readers expand related sections with their own headings. | Accordion |
 
 ## Anatomy & composition

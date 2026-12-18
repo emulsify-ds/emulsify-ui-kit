@@ -235,11 +235,20 @@ try {
   await expectPreview(page, second, 'light', 'classic');
   await select(page, 'Preview an installed skin', 'none');
   const canvas = await expectPreview(page, second, 'light', 'none');
-  // Storybook 11 generates DOM IDs for its treegrid. Item IDs stay stable.
-  await page.locator('[data-item-id="components-heading"]').click();
-  await page.locator('[data-item-id="components-heading--heading"]').click();
+  // Storybook virtualizes the treegrid. Bring Typography into the rendered
+  // rows before expanding it, without navigating away from the CTA story.
+  await page.focus('[data-item-id="components-cta--cta"]');
+  await page.keyboard.press('End');
+  for (const id of ['components-typography', 'components-typography-heading']) {
+    const group = await page.waitForSelector(`[data-item-id="${id}"]`);
+    await group.press('ArrowRight');
+  }
+  const heading = await page.waitForSelector(
+    '[data-item-id="components-typography-heading--heading"]',
+  );
+  await heading.press('Enter');
   await page.waitForFunction(() =>
-    location.search.includes('components-heading--heading'),
+    location.search.includes('components-typography-heading--heading'),
   );
   // CTA and Heading share a paint signature. Wait for the new story to mount
   // before reading its Container, even when the manager URL has changed.

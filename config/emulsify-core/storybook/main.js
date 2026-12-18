@@ -5,8 +5,22 @@
 import { fileURLToPath } from 'node:url';
 import { listSkins, resolveActiveSkin } from '@emulsify/core/skins';
 
+// Keep discovery order, including Examples stored under a component such as
+// Teaser. Sort Typography as if its three stories shared a component folder.
+function componentFolder({ title, importPath }) {
+  if (title.startsWith('Components/Typography/')) return 'typography';
+  return importPath.match(/\/components\/([^/]+)\//u)?.[1];
+}
+
 export default {
   addons: ['@storybook/addon-docs'],
+  storySorts: [
+    (a, b) => {
+      const left = componentFolder(a);
+      const right = componentFolder(b);
+      return left && right ? left.localeCompare(right, 'en') : 0;
+    },
+  ],
 };
 
 const sourcePath = fileURLToPath(

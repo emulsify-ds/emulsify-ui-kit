@@ -346,7 +346,7 @@ test('a canceled Serif preview cannot apply its late stylesheet', async () => {
   try {
     applySkinSettings(window, css, { tokens });
     const loading = preload({
-      id: 'components-heading--heading',
+      id: 'components-typography-heading--heading',
       globals: { skin: 'classic' },
       abortSignal: controller.signal,
     });

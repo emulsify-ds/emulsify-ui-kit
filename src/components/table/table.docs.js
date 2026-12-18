@@ -13,7 +13,7 @@ Table presents data with relationships across rows and columns.
 
 Use Detail List when facts belong in a main content section as a description list with one or more values per label.
 Use Stats Group when a responsive grid should present several related metrics, each with its own label.
-Use Text for a table that belongs to an editorial field. Both use the shared table styles. [Text](./?path=/docs/components-text--docs)
+Use Text for a table that belongs to an editorial field. Both use the shared table styles. [Text](./?path=/docs/components-typography-text--docs)
 
 ### When to use
 
