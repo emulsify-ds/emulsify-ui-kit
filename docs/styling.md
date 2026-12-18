@@ -489,7 +489,7 @@ Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` st
 
 ## Check rendered contrast
 
-Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers across Components, Layout, and Examples at 1280 × 800 with reduced motion. The default matrix covers Air, Classic, both variations of every installed colorway on the default palette and two test palettes, and both System variations. It also checks Air Examples with Serif and Rounded on the default palette and System.
+Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers across Components, Layout, and Examples at 1280 × 800 with reduced motion. The default matrix covers Air, Classic, both variations of every installed colorway on the default palette and two test palettes, and both System variations. It also checks the full pages and their component states in Air with Serif and Rounded on the default palette and System.
 
 Full-page examples already contain multiple selections. The contrast and palette checks run them once per skin, palette and setting, even when filtering by colorway. Parity captures each full page once per viewport and also compares that rendering to any older dark baseline.
 
@@ -499,7 +499,7 @@ The audit waits for fonts, images including CSS textures and video posters, and 
 
 ```sh
 npm run storybook-build
-npm run test:rendered-contrast -- --skin air --colorway sea-salt --palette custom --settings none --stories '^examples-' --report /tmp/air-custom-contrast.json
+npm run test:rendered-contrast -- --skin air --colorway sea-salt --palette custom --settings none --examples --report /tmp/air-custom-contrast.json
 ```
 
 Use `--skin`, `--colorway`, `--variation`, `--palette`, `--settings`, or a `--stories` regular expression to narrow the check. Use `--storybook-dir` to check an existing build outside `.out`. Pair the rendered audit with `npm run a11y` for semantics, interactive variants, and targeted checks for overlapping text.

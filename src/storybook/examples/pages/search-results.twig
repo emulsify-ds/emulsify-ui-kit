@@ -13,12 +13,14 @@
   {% set actions %}
     {{ include('emulsify-ui-kit:cta', {
       cta__text: 'Browse museum events',
-      cta__url: './iframe.html?id=examples-listing-page--listing-page&viewMode=story',
+      cta__url: './?path=/story/examples-listing-page--listing-page',
+      cta__attributes: { target: '_top' },
       cta__modifiers: ['primary'],
     }, with_context: false) }}
     {{ include('emulsify-ui-kit:cta', {
       cta__text: 'Read the archive guide',
-      cta__url: './iframe.html?id=examples-documentation-page--documentation-page&viewMode=story',
+      cta__url: './?path=/story/examples-documentation-page--documentation-page',
+      cta__attributes: { target: '_top' },
       cta__modifiers: ['secondary'],
     }, with_context: false) }}
   {% endset %}

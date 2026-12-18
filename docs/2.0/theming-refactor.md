@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
 
-- [ ] [108 · Full-page examples](refinement-prompts.md#108-full-page-examples) · `2.0/108-full-page-examples` — Keep only full-page layouts in Examples, and move other coverage to component stories.
 - [ ] [109 · Plain Disclosure](refinement-prompts.md#109-plain-disclosure) · `2.0/109-plain-disclosure` — Style Disclosure like a native details element, with an arrow before its label.
 - [ ] [110 · Remove Summary Box](refinement-prompts.md#110-remove-summary-box) · `2.0/110-remove-summary-box` — Remove Summary Box and compose key points from other components.
 - [ ] [111 · Gradient options](refinement-prompts.md#111-gradient-options) · `2.0/111-gradient-options` — Offer None and three brand gradients on Container, Banner and six more sections.
@@ -328,3 +327,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [104 · Skins beside components](refinement-prompts.md#104-skins-beside-components) · `2.0/104-skins-beside-components` · [#320](https://github.com/emulsify-ds/emulsify-ui-kit/pull/320) — Keep each component's skin modules in its own folder. Uses [Core 5.0.0 change C2](https://github.com/emulsify-ds/emulsify-core/pull/354), [CLI change L1](https://github.com/emulsify-ds/emulsify-cli/pull/392) and [nested component filtering](https://github.com/emulsify-ds/emulsify-cli/pull/393).
 - [x] [106 · Lean package.json](refinement-prompts.md#106-lean-packagejson) · `2.0/106-lean-package-json` · [#321](https://github.com/emulsify-ds/emulsify-ui-kit/pull/321) — Use Core's copies of shared tools and check that the kit resolves the same packages.
 - [x] [107 · Typography group](refinement-prompts.md#107-typography-group) · `2.0/107-typography-group` · [#323](https://github.com/emulsify-ds/emulsify-ui-kit/pull/323) — Group Heading, Text and List under Components → Typography in Storybook.
+- [x] [108 · Full-page examples](refinement-prompts.md#108-full-page-examples) · `2.0/108-full-page-examples` · [#324](https://github.com/emulsify-ds/emulsify-ui-kit/pull/324) — Keep only full-page layouts in Examples, and move other coverage to component stories.

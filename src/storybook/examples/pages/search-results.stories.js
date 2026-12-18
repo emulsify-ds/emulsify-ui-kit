@@ -29,7 +29,7 @@ export default {
       ],
     },
     docs: pageDocs(
-      'A museum search with a labelled search field, a result count, and a list of result teasers. The example shows the first page of a search for aurora. See [a search with no results](./?path=/story/examples-search-results--search-results&args=noResults:!true) for ways to help readers continue.',
+      'A museum search with a labelled search field, a result count, and a list of result teasers. The example shows the first page of a search for aurora. See <a href="./?path=/story/examples-search-results--search-results&args=noResults:!true" target="_blank" rel="noopener">a search with no results</a> for ways to help readers continue.',
       [
         'header',
         'page-title',
