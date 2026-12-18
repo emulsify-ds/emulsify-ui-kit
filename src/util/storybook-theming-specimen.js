@@ -70,6 +70,7 @@ export async function loadThemingSpecimen() {
   await import('./behaviors.js');
   const loads = [
     loadStorybookIcons([
+      'arrow-down',
       'arrow-right',
       'chevron-down',
       'chevron-left',

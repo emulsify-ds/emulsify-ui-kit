@@ -3838,29 +3838,14 @@
           ]
         },
         "customProperties": {
-          "--disclosure-border-color": [
-            "var(--clr-border)",
-            "var(--local-disclosure-border-color)"
-          ],
-          "--disclosure-color": [
-            "var(--clr-link)",
-            "var(--local-disclosure-color)"
-          ],
-          "--disclosure-color-hover": [
-            "var(--clr-link-hover)",
-            "var(--local-disclosure-color-hover)"
-          ]
+          "--disclosure-color": "var(--clr-body)",
+          "--disclosure-color-hover": "var(--clr-link)"
         },
         "customPropertyLayers": {
-          "--disclosure-border-color": "skin",
           "--disclosure-color": "skin",
           "--disclosure-color-hover": "skin"
         },
         "customPropertySkins": {
-          "--disclosure-border-color": [
-            "air",
-            "classic"
-          ],
           "--disclosure-color": [
             "air",
             "classic"

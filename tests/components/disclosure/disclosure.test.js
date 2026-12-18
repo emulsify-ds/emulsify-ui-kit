@@ -31,6 +31,7 @@ test('renders a closed native disclosure with its summary first', () => {
   expect(summary.matches('summary.disclosure__summary')).toBe(true);
   expect(summary.textContent.trim()).toBe(summaryText);
   expect(summary.hasAttribute('aria-expanded')).toBe(false);
+  expect(summary.firstElementChild).toBe(icon);
   expect(icon.classList.contains('disclosure__icon')).toBe(true);
   expect(icon.getAttribute('aria-hidden')).toBe('true');
   expect(icon.getAttribute('focusable')).toBe('false');
@@ -96,6 +97,11 @@ test('places the show-more excerpt outside details and supplies both labels and 
     'Check the fee waiver criteria.',
   );
   expect(details.tagName).toBe('DETAILS');
+  expect(
+    summary.firstElementChild.matches(
+      'svg.disclosure__icon[aria-hidden="true"]',
+    ),
+  ).toBe(true);
   expect(summary.querySelector('.disclosure__more').textContent.trim()).toBe(
     'Show more',
   );

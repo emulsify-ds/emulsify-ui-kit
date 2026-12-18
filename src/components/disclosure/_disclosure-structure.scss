@@ -1,9 +1,13 @@
 @use '../../base' as *;
 
+$arrow-size: 1em;
+$summary-gap: 0.5em;
+
 @include structure {
   .disclosure__summary {
     cursor: pointer;
     display: flex;
+    gap: $summary-gap;
     align-items: center;
     inline-size: fit-content;
     max-inline-size: 100%;
@@ -20,11 +24,34 @@
   }
 
   .disclosure__icon {
-    --icon-size: #{space(20)};
+    --icon-size: #{$arrow-size};
+  }
 
-    .disclosure__details[open] > .disclosure__summary > & {
-      rotate: 180deg;
-    }
+  // The build rewrites :dir() to language selectors. Follow the nearest dir.
+  :where([dir='rtl' i]) {
+    --local-disclosure-closed-angle: 90deg;
+  }
+
+  :where([dir='rtl' i] [dir='ltr' i]) {
+    --local-disclosure-closed-angle: initial;
+  }
+
+  .disclosure[data-disclosure-style='default']
+    > .disclosure__details:not([open])
+    > .disclosure__summary
+    > .disclosure__icon {
+    rotate: var(--local-disclosure-closed-angle, -90deg);
+  }
+
+  .disclosure[data-disclosure-style='show-more']
+    > .disclosure__details[open]
+    > .disclosure__summary
+    > .disclosure__icon {
+    rotate: 180deg;
+  }
+
+  .disclosure__body {
+    padding-inline-start: calc($arrow-size + $summary-gap);
   }
 
   .disclosure__details:not([open]) > .disclosure__summary > .disclosure__less,
@@ -41,7 +68,7 @@
   }
 
   @supports selector(details::details-content) and
-    (interpolate-size: allow-keywords) {
+    (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
     @include motion-safe {
       .disclosure__details {
         &::details-content {

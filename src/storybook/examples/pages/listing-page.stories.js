@@ -37,7 +37,7 @@ export default {
       ],
     ),
   },
-  loaders: [() => loadPageIcons(['chevron-down'])],
+  loaders: [() => loadPageIcons(['arrow-down'])],
   render: renderTwig(template, { context: storybookContainerContext }),
 };
 

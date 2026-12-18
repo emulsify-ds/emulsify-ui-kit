@@ -8229,7 +8229,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            498 tokens
+            497 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -9037,7 +9037,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-support-300 palette sets the 300 step of the violet support ramp. announcement banner container disclosure form-input jump-menu list main offcanvas process-list pull-quote section stats-group summary-box tags teaser text text-with-media"
+              data-token-keywords="--pal-support-300 palette sets the 300 step of the violet support ramp. announcement banner container form-input jump-menu list main offcanvas process-list pull-quote section stats-group summary-box tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --pal-support-300"
@@ -9061,12 +9061,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #dfa8d8
               </code>
               <p>
-                Used by announcement, banner, container, disclosure, form-input, jump-menu, list, main, offcanvas, process-list, pull-quote, section, stats-group, summary-box, tags, teaser, text, text-with-media.
+                Used by announcement, banner, container, form-input, jump-menu, list, main, offcanvas, process-list, pull-quote, section, stats-group, summary-box, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-support-400 palette sets the 400 step of the violet support ramp. announcement banner container disclosure form-input jump-menu list main offcanvas process-list pull-quote section stats-group summary-box tags teaser text text-with-media"
+              data-token-keywords="--pal-support-400 palette sets the 400 step of the violet support ramp. announcement banner container form-input jump-menu list main offcanvas process-list pull-quote section stats-group summary-box tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --pal-support-400"
@@ -9090,7 +9090,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #ce7cc5
               </code>
               <p>
-                Used by announcement, banner, container, disclosure, form-input, jump-menu, list, main, offcanvas, process-list, pull-quote, section, stats-group, summary-box, tags, teaser, text, text-with-media.
+                Used by announcement, banner, container, form-input, jump-menu, list, main, offcanvas, process-list, pull-quote, section, stats-group, summary-box, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -9121,7 +9121,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-support-600 palette sets the 600 step of the violet support ramp. announcement banner container disclosure form-input jump-menu list main offcanvas process-list pull-quote section stats-group summary-box tags teaser text text-with-media"
+              data-token-keywords="--pal-support-600 palette sets the 600 step of the violet support ramp. announcement banner container form-input jump-menu list main offcanvas process-list pull-quote section stats-group summary-box tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --pal-support-600"
@@ -9145,7 +9145,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #ae259e
               </code>
               <p>
-                Used by announcement, banner, container, disclosure, form-input, jump-menu, list, main, offcanvas, process-list, pull-quote, section, stats-group, summary-box, tags, teaser, text, text-with-media.
+                Used by announcement, banner, container, form-input, jump-menu, list, main, offcanvas, process-list, pull-quote, section, stats-group, summary-box, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -10118,7 +10118,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-20 role sets the 20 step of the spacing scale. accordion cta detail-list disclosure footer form-input forms gallery grid hero language list process-list resource-list status teaser"
+              data-token-keywords="--space-20 role sets the 20 step of the spacing scale. accordion cta detail-list footer form-input forms gallery grid hero language list process-list resource-list status teaser"
             >
               <button
                 aria-label="Copy --space-20"
@@ -10142,7 +10142,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 1.25rem
               </code>
               <p>
-                Used by accordion, cta, detail-list, disclosure, footer, form-input, forms, gallery, grid, hero, language, list, process-list, resource-list, status, teaser.
+                Used by accordion, cta, detail-list, footer, form-input, forms, gallery, grid, hero, language, list, process-list, resource-list, status, teaser.
               </p>
             </li>
             <li
@@ -10489,7 +10489,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--bw-md skin sets the md border width. disclosure footer form-input forms jump-menu placeholder process-list search section slider teaser"
+              data-token-keywords="--bw-md skin sets the md border width. footer form-input forms jump-menu placeholder process-list search section slider teaser"
             >
               <button
                 aria-label="Copy --bw-md"
@@ -10536,7 +10536,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by disclosure, footer, form-input, forms, jump-menu, placeholder, process-list, search, section, slider, teaser.
+                Used by footer, form-input, forms, jump-menu, placeholder, process-list, search, section, slider, teaser.
               </p>
             </li>
             <li
@@ -12026,7 +12026,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fw-primary-medium skin sets the primary medium font weight. footer form-input forms header language main resource-list section tabs tags teaser"
+              data-token-keywords="--fw-primary-medium skin sets the primary medium font weight. disclosure footer form-input forms header language main resource-list section tabs tags teaser"
             >
               <button
                 aria-label="Copy --fw-primary-medium"
@@ -12073,7 +12073,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by footer, form-input, forms, header, language, main, resource-list, section, tabs, tags, teaser.
+                Used by disclosure, footer, form-input, forms, header, language, main, resource-list, section, tabs, tags, teaser.
               </p>
             </li>
             <li
@@ -13752,7 +13752,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--r-lg skin sets the lg corner radius. accordion aside audio-player banner callout disclosure embed footer form-input forms image language main search stats-group summary-box teaser text-with-media video"
+              data-token-keywords="--r-lg skin sets the lg corner radius. accordion aside audio-player banner callout embed footer form-input forms image language main search stats-group summary-box teaser text-with-media video"
             >
               <button
                 aria-label="Copy --r-lg"
@@ -13799,7 +13799,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, aside, audio-player, banner, callout, disclosure, embed, footer, form-input, forms, image, language, main, search, stats-group, summary-box, teaser, text-with-media, video.
+                Used by accordion, aside, audio-player, banner, callout, embed, footer, form-input, forms, image, language, main, search, stats-group, summary-box, teaser, text-with-media, video.
               </p>
             </li>
             <li
@@ -14398,7 +14398,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration skin sets the default motion duration. cta disclosure offcanvas stats-group"
+              data-token-keywords="--mo-duration skin sets the default motion duration. cta offcanvas stats-group"
             >
               <button
                 aria-label="Copy --mo-duration"
@@ -14445,12 +14445,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by cta, disclosure, offcanvas, stats-group.
+                Used by cta, offcanvas, stats-group.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing skin sets the default motion easing curve. disclosure"
+              data-token-keywords="--mo-easing skin sets the default motion easing curve."
             >
               <button
                 aria-label="Copy --mo-easing"
@@ -14496,9 +14496,6 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
-              <p>
-                Used by disclosure.
-              </p>
             </li>
             <li
               class="sb-token-card"
@@ -18773,7 +18770,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-layer-1 role sets the layer 1 color in the active colorway variation. banner disclosure form-input forms offcanvas process-list summary-box table text"
+              data-token-keywords="--clr-layer-1 role sets the layer 1 color in the active colorway variation. banner form-input forms offcanvas process-list summary-box table text"
             >
               <button
                 aria-label="Copy --clr-layer-1"
@@ -18856,7 +18853,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by banner, disclosure, form-input, forms, offcanvas, process-list, summary-box, table, text.
+                Used by banner, form-input, forms, offcanvas, process-list, summary-box, table, text.
               </p>
             </li>
             <li
@@ -20181,7 +20178,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-link-hover role sets the link hover color in the active colorway variation. accordion back-to-top container cta disclosure footer form-input forms jump-menu language main offcanvas section social"
+              data-token-keywords="--clr-link-hover role sets the link hover color in the active colorway variation. accordion back-to-top container cta footer form-input forms jump-menu language main offcanvas section social"
             >
               <button
                 aria-label="Copy --clr-link-hover"
@@ -20264,7 +20261,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, back-to-top, container, cta, disclosure, footer, form-input, forms, jump-menu, language, main, offcanvas, section, social.
+                Used by accordion, back-to-top, container, cta, footer, form-input, forms, jump-menu, language, main, offcanvas, section, social.
               </p>
             </li>
             <li
@@ -21586,7 +21583,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-highlight role paints decorative accents, glows, and gradient stops. announcement banner container disclosure form-input jump-menu list main offcanvas process-list pull-quote section stats-group summary-box tags teaser text text-with-media"
+              data-token-keywords="--clr-highlight role paints decorative accents, glows, and gradient stops. announcement banner container form-input jump-menu list main offcanvas process-list pull-quote section stats-group summary-box tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --clr-highlight"
@@ -21669,7 +21666,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by announcement, banner, container, disclosure, form-input, jump-menu, list, main, offcanvas, process-list, pull-quote, section, stats-group, summary-box, tags, teaser, text, text-with-media.
+                Used by announcement, banner, container, form-input, jump-menu, list, main, offcanvas, process-list, pull-quote, section, stats-group, summary-box, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -25122,44 +25119,6 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--disclosure-border-color hook adjusts the disclosure border color. disclosure"
-            >
-              <button
-                aria-label="Copy --disclosure-border-color"
-                class="js-copy-trigger sb-copy-trigger"
-                data-usage="var(--disclosure-border-color)"
-                type="button"
-              >
-                <code
-                  class="sb-custom-property-name"
-                >
-                  --disclosure-border-color
-                </code>
-              </button>
-              <strong>
-                Hook
-              </strong>
-              <p>
-                Adjusts the disclosure border color.
-              </p>
-              <ul>
-                <li>
-                  <code>
-                    var(--clr-border)
-                  </code>
-                </li>
-                <li>
-                  <code>
-                    var(--local-disclosure-border-color)
-                  </code>
-                </li>
-              </ul>
-              <p>
-                Used by disclosure.
-              </p>
-            </li>
-            <li
-              class="sb-token-card"
               data-token-keywords="--disclosure-color hook adjusts the disclosure color. disclosure"
             >
               <button
@@ -25180,18 +25139,9 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the disclosure color.
               </p>
-              <ul>
-                <li>
-                  <code>
-                    var(--clr-link)
-                  </code>
-                </li>
-                <li>
-                  <code>
-                    var(--local-disclosure-color)
-                  </code>
-                </li>
-              </ul>
+              <code>
+                var(--clr-body)
+              </code>
               <p>
                 Used by disclosure.
               </p>
@@ -25218,18 +25168,9 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the disclosure color hover.
               </p>
-              <ul>
-                <li>
-                  <code>
-                    var(--clr-link-hover)
-                  </code>
-                </li>
-                <li>
-                  <code>
-                    var(--local-disclosure-color-hover)
-                  </code>
-                </li>
-              </ul>
+              <code>
+                var(--clr-link)
+              </code>
               <p>
                 Used by disclosure.
               </p>
@@ -44920,9 +44861,6 @@ exports[`Examples/Listing Page ListingPage 1`] = `
                   <summary
                     class="disclosure__summary"
                   >
-                    <span>
-                      Filters
-                    </span>
                     <svg
                       aria-hidden="true"
                       class="disclosure__icon icon"
@@ -44930,9 +44868,12 @@ exports[`Examples/Listing Page ListingPage 1`] = `
                       viewBox="0 -960 960 960"
                     >
                       <path
-                        d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                        d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                       />
                     </svg>
+                    <span>
+                      Filters
+                    </span>
                   </summary>
                   <div
                     class="disclosure__body"
@@ -50456,9 +50397,6 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
               <summary
                 class="disclosure__summary"
               >
-                <span>
-                  Container Colorways
-                </span>
                 <svg
                   aria-hidden="true"
                   class="disclosure__icon icon"
@@ -50466,9 +50404,12 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                   viewBox="0 -960 960 960"
                 >
                   <path
-                    d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                   />
                 </svg>
+                <span>
+                  Container Colorways
+                </span>
               </summary>
               <div
                 class="disclosure__body"
@@ -50736,9 +50677,6 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
               <summary
                 class="disclosure__summary"
               >
-                <span>
-                  Shared Palette
-                </span>
                 <svg
                   aria-hidden="true"
                   class="disclosure__icon icon"
@@ -50746,9 +50684,12 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                   viewBox="0 -960 960 960"
                 >
                   <path
-                    d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                   />
                 </svg>
+                <span>
+                  Shared Palette
+                </span>
               </summary>
               <div
                 class="disclosure__body"
@@ -50816,9 +50757,6 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                     <summary
                       class="disclosure__summary"
                     >
-                      <span>
-                        Brand Steps
-                      </span>
                       <svg
                         aria-hidden="true"
                         class="disclosure__icon icon"
@@ -50826,9 +50764,12 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                         viewBox="0 -960 960 960"
                       >
                         <path
-                          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                          d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                         />
                       </svg>
+                      <span>
+                        Brand Steps
+                      </span>
                     </summary>
                     <div
                       class="disclosure__body"
@@ -51284,9 +51225,6 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                     <summary
                       class="disclosure__summary"
                     >
-                      <span>
-                        Accent Steps
-                      </span>
                       <svg
                         aria-hidden="true"
                         class="disclosure__icon icon"
@@ -51294,9 +51232,12 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                         viewBox="0 -960 960 960"
                       >
                         <path
-                          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                          d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                         />
                       </svg>
+                      <span>
+                        Accent Steps
+                      </span>
                     </summary>
                     <div
                       class="disclosure__body"
@@ -51602,9 +51543,6 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                     <summary
                       class="disclosure__summary"
                     >
-                      <span>
-                        Neutral Steps
-                      </span>
                       <svg
                         aria-hidden="true"
                         class="disclosure__icon icon"
@@ -51612,9 +51550,12 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                         viewBox="0 -960 960 960"
                       >
                         <path
-                          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                          d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                         />
                       </svg>
+                      <span>
+                        Neutral Steps
+                      </span>
                     </summary>
                     <div
                       class="disclosure__body"
@@ -52020,9 +51961,6 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                     <summary
                       class="disclosure__summary"
                     >
-                      <span>
-                        Support Steps
-                      </span>
                       <svg
                         aria-hidden="true"
                         class="disclosure__icon icon"
@@ -52030,9 +51968,12 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                         viewBox="0 -960 960 960"
                       >
                         <path
-                          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                          d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                         />
                       </svg>
+                      <span>
+                        Support Steps
+                      </span>
                     </summary>
                     <div
                       class="disclosure__body"
@@ -52313,9 +52254,6 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                     <summary
                       class="disclosure__summary"
                     >
-                      <span>
-                        Status Colors
-                      </span>
                       <svg
                         aria-hidden="true"
                         class="disclosure__icon icon"
@@ -52323,9 +52261,12 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                         viewBox="0 -960 960 960"
                       >
                         <path
-                          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                          d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                         />
                       </svg>
+                      <span>
+                        Status Colors
+                      </span>
                     </summary>
                     <div
                       class="disclosure__body"
@@ -53546,9 +53487,6 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                         <summary
                           class="disclosure__summary"
                         >
-                          <span>
-                            Heading Scale
-                          </span>
                           <svg
                             aria-hidden="true"
                             class="disclosure__icon icon"
@@ -53556,9 +53494,12 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                             viewBox="0 -960 960 960"
                           >
                             <path
-                              d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                              d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                             />
                           </svg>
+                          <span>
+                            Heading Scale
+                          </span>
                         </summary>
                         <div
                           class="disclosure__body"
@@ -54818,9 +54759,6 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
             <summary
               class="disclosure__summary"
             >
-              <span>
-                Contrast Matrix
-              </span>
               <svg
                 aria-hidden="true"
                 class="disclosure__icon icon"
@@ -54828,9 +54766,12 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                 viewBox="0 -960 960 960"
               >
                 <path
-                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                  d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                 />
               </svg>
+              <span>
+                Contrast Matrix
+              </span>
             </summary>
             <div
               class="disclosure__body"
@@ -57536,9 +57477,6 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
             <summary
               class="disclosure__summary"
             >
-              <span>
-                Design Tool Exports
-              </span>
               <svg
                 aria-hidden="true"
                 class="disclosure__icon icon"
@@ -57546,9 +57484,12 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                 viewBox="0 -960 960 960"
               >
                 <path
-                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                  d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                 />
               </svg>
+              <span>
+                Design Tool Exports
+              </span>
             </summary>
             <div
               class="disclosure__body"
@@ -57599,9 +57540,6 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
             <summary
               class="disclosure__summary"
             >
-              <span>
-                Import a Draft
-              </span>
               <svg
                 aria-hidden="true"
                 class="disclosure__icon icon"
@@ -57609,9 +57547,12 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                 viewBox="0 -960 960 960"
               >
                 <path
-                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                  d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                 />
               </svg>
+              <span>
+                Import a Draft
+              </span>
             </summary>
             <div
               class="disclosure__body"
@@ -58071,9 +58012,6 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
               <summary
                 class="disclosure__summary"
               >
-                <span>
-                  Skin Tokens
-                </span>
                 <svg
                   aria-hidden="true"
                   class="disclosure__icon icon"
@@ -58081,9 +58019,12 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                   viewBox="0 -960 960 960"
                 >
                   <path
-                    d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                   />
                 </svg>
+                <span>
+                  Skin Tokens
+                </span>
               </summary>
               <div
                 class="disclosure__body"
@@ -58109,9 +58050,6 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
               <summary
                 class="disclosure__summary"
               >
-                <span>
-                  Density
-                </span>
                 <svg
                   aria-hidden="true"
                   class="disclosure__icon icon"
@@ -58119,9 +58057,12 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                   viewBox="0 -960 960 960"
                 >
                   <path
-                    d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                   />
                 </svg>
+                <span>
+                  Density
+                </span>
               </summary>
               <div
                 class="disclosure__body"
@@ -58190,9 +58131,6 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
               <summary
                 class="disclosure__summary"
               >
-                <span>
-                  Skin and Component Hooks
-                </span>
                 <svg
                   aria-hidden="true"
                   class="disclosure__icon icon"
@@ -58200,9 +58138,12 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                   viewBox="0 -960 960 960"
                 >
                   <path
-                    d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                   />
                 </svg>
+                <span>
+                  Skin and Component Hooks
+                </span>
               </summary>
               <div
                 class="disclosure__body"
@@ -58319,9 +58260,6 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
               <summary
                 class="disclosure__summary"
               >
-                <span>
-                  Local Font Preview
-                </span>
                 <svg
                   aria-hidden="true"
                   class="disclosure__icon icon"
@@ -58329,9 +58267,12 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                   viewBox="0 -960 960 960"
                 >
                   <path
-                    d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                   />
                 </svg>
+                <span>
+                  Local Font Preview
+                </span>
               </summary>
               <div
                 class="disclosure__body"
@@ -58780,9 +58721,6 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                       <summary
                         class="disclosure__summary"
                       >
-                        <span>
-                          Heading Scale
-                        </span>
                         <svg
                           aria-hidden="true"
                           class="disclosure__icon icon"
@@ -58790,9 +58728,12 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                           viewBox="0 -960 960 960"
                         >
                           <path
-                            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                            d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                           />
                         </svg>
+                        <span>
+                          Heading Scale
+                        </span>
                       </summary>
                       <div
                         class="disclosure__body"
@@ -59492,9 +59433,6 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
             <summary
               class="disclosure__summary"
             >
-              <span>
-                Import Settings
-              </span>
               <svg
                 aria-hidden="true"
                 class="disclosure__icon icon"
@@ -59502,9 +59440,12 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                 viewBox="0 -960 960 960"
               >
                 <path
-                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                  d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
                 />
               </svg>
+              <span>
+                Import Settings
+              </span>
             </summary>
             <div
               class="disclosure__body"
@@ -88299,9 +88240,6 @@ exports[`src/components/disclosure/disclosure.component.yml CMS attributes 1`] =
       <summary
         class="disclosure__summary"
       >
-        <span>
-          About eligibility
-        </span>
         <svg
           aria-hidden="true"
           class="disclosure__icon icon"
@@ -88309,9 +88247,12 @@ exports[`src/components/disclosure/disclosure.component.yml CMS attributes 1`] =
           viewBox="0 -960 960 960"
         >
           <path
-            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+            d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
           />
         </svg>
+        <span>
+          About eligibility
+        </span>
       </summary>
       <div
         class="disclosure__body"
@@ -88339,9 +88280,6 @@ exports[`src/components/disclosure/disclosure.component.yml base_class = renamed
       <summary
         class="renamed__summary"
       >
-        <span>
-          About eligibility
-        </span>
         <svg
           aria-hidden="true"
           class="icon renamed__icon"
@@ -88349,9 +88287,12 @@ exports[`src/components/disclosure/disclosure.component.yml base_class = renamed
           viewBox="0 -960 960 960"
         >
           <path
-            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+            d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
           />
         </svg>
+        <span>
+          About eligibility
+        </span>
       </summary>
       <div
         class="renamed__body"
@@ -88379,9 +88320,6 @@ exports[`src/components/disclosure/disclosure.component.yml blockname = parent 1
       <summary
         class="disclosure__summary"
       >
-        <span>
-          About eligibility
-        </span>
         <svg
           aria-hidden="true"
           class="disclosure__icon icon"
@@ -88389,9 +88327,12 @@ exports[`src/components/disclosure/disclosure.component.yml blockname = parent 1
           viewBox="0 -960 960 960"
         >
           <path
-            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+            d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
           />
         </svg>
+        <span>
+          About eligibility
+        </span>
       </summary>
       <div
         class="disclosure__body"
@@ -88419,9 +88360,6 @@ exports[`src/components/disclosure/disclosure.component.yml disclosure__style = 
       <summary
         class="disclosure__summary"
       >
-        <span>
-          About eligibility
-        </span>
         <svg
           aria-hidden="true"
           class="disclosure__icon icon"
@@ -88429,9 +88367,12 @@ exports[`src/components/disclosure/disclosure.component.yml disclosure__style = 
           viewBox="0 -960 960 960"
         >
           <path
-            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+            d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
           />
         </svg>
+        <span>
+          About eligibility
+        </span>
       </summary>
       <div
         class="disclosure__body"
@@ -88464,6 +88405,16 @@ exports[`src/components/disclosure/disclosure.component.yml disclosure__style = 
       <summary
         class="disclosure__summary"
       >
+        <svg
+          aria-hidden="true"
+          class="disclosure__icon icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
+          />
+        </svg>
         <span
           class="disclosure__more"
         >
@@ -88479,16 +88430,6 @@ exports[`src/components/disclosure/disclosure.component.yml disclosure__style = 
         >
           About eligibility
         </span>
-        <svg
-          aria-hidden="true"
-          class="disclosure__icon icon"
-          focusable="false"
-          viewBox="0 -960 960 960"
-        >
-          <path
-            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-          />
-        </svg>
       </summary>
       <div
         class="disclosure__body"
@@ -88516,9 +88457,6 @@ exports[`src/components/disclosure/disclosure.component.yml disclosure__style = 
       <summary
         class="disclosure__summary"
       >
-        <span>
-          About eligibility
-        </span>
         <svg
           aria-hidden="true"
           class="disclosure__icon icon"
@@ -88526,9 +88464,12 @@ exports[`src/components/disclosure/disclosure.component.yml disclosure__style = 
           viewBox="0 -960 960 960"
         >
           <path
-            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+            d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
           />
         </svg>
+        <span>
+          About eligibility
+        </span>
       </summary>
       <div
         class="disclosure__body"
@@ -88556,9 +88497,6 @@ exports[`src/components/disclosure/disclosure.component.yml schema args 1`] = `
       <summary
         class="disclosure__summary"
       >
-        <span>
-          About eligibility
-        </span>
         <svg
           aria-hidden="true"
           class="disclosure__icon icon"
@@ -88566,9 +88504,12 @@ exports[`src/components/disclosure/disclosure.component.yml schema args 1`] = `
           viewBox="0 -960 960 960"
         >
           <path
-            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+            d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
           />
         </svg>
+        <span>
+          About eligibility
+        </span>
       </summary>
       <div
         class="disclosure__body"
