@@ -10,6 +10,7 @@ import { createContainerWidthControls } from '../../util/storybookContainerContr
 import '../video/video.js';
 import schema from './banner.component.yml';
 import docs from './banner.docs.js';
+import { bannerGradients } from '../../util/storybook-section-states.js';
 import template from './banner.twig';
 
 const { properties } = schema.props;
@@ -40,6 +41,7 @@ export default {
     docs,
     percy: {
       additionalSnapshots: [
+        ...bannerGradients,
         {
           suffix: ' (Sea Salt Dark)',
           globals: { colorway: 'sea-salt', colorwayVariation: 'dark' },

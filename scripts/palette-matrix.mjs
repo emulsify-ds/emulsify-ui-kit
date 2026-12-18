@@ -57,7 +57,7 @@ export function distinctPreviews(cases) {
   return cases.flatMap((preview) => {
     const { story, skin, palette, settings } = preview;
     if (!fullPageStories.includes(story)) return [preview];
-    const key = [story, skin, palette, settings].join('/');
+    const key = [story, preview.args, skin, palette, settings].join('/');
     if (seen.has(key)) return [];
     seen.add(key);
     return [
@@ -86,14 +86,20 @@ export function contrastCases(stories, colorways, values) {
   const cases = [];
   for (const skin of skins) {
     for (const choice of choices) {
-      for (const { id, title } of stories) {
+      for (const { id, args, example } of stories) {
         const examples =
           skin === 'air' &&
           choice.palette === 'default' &&
-          title.startsWith('Examples/');
+          (example || fullPageStories.includes(id));
         const settings = values.settings || examples ? selected : ['none'];
         for (const preset of settings) {
-          cases.push({ story: id, skin, ...choice, settings: preset });
+          cases.push({
+            story: id,
+            ...(args && { args }),
+            skin,
+            ...choice,
+            settings: preset,
+          });
         }
       }
     }

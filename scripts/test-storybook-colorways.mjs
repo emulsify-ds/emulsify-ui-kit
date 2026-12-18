@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { launch } from 'puppeteer';
 import { fullPageStories } from './full-page-examples.mjs';
+import { highlightTags } from './storybook-cases.mjs';
 import { startPaletteServer } from './storybook-globals.mjs';
 import { installedColorways } from '../src/util/storybook-colorways.js';
 
@@ -156,13 +157,19 @@ async function checkFullPages(page, open) {
   await expectFrame(page, selected, 'light', 'air', true);
 
   // Returning through the sidebar must recover the user's original dark choice.
-  await page.focus('[data-item-id="examples-tags"]');
+  await page.focus('[data-item-id="components-tags"]');
   await page.keyboard.press('ArrowRight');
   const tags = await page.waitForSelector(
-    '[data-item-id="examples-tags--highlight"]',
+    `[data-item-id="${highlightTags.id}"]`,
   );
   await tags.press('Enter');
-  await expectPreview(page, second, 'dark', 'air');
+  const preview = await expectPreview(page, second, 'dark', 'air');
+  await preview.waitForSelector('#storybook-root .tags');
+  const url = new URL(page.url());
+  url.searchParams.set('args', highlightTags.args);
+  await page.goto(url.href, { waitUntil: 'domcontentloaded' });
+  const accents = await expectPreview(page, second, 'dark', 'air', true);
+  await accents.waitForSelector('#storybook-root [data-tag-color="highlight"]');
   await select(page, 'Container Colorway', first.value);
   await expectPreview(page, first, 'dark', 'air');
   await select(page, 'Container Colorway Variation', 'light');

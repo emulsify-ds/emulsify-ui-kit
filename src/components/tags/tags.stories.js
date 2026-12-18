@@ -11,6 +11,7 @@ import {
 import schema from './tags.component.yml';
 import docs from './tags.docs.js';
 import './tags.js';
+import { highlightTags } from '../../util/storybook-section-states.js';
 import tagsTwig from './tags.twig';
 
 const fixture = argsFromSchema(schema.props);
@@ -41,10 +42,7 @@ export default {
     docs,
     percy: {
       additionalSnapshots: [
-        {
-          name: 'Components/Tags: Color Accents',
-          args: { showColorAccents: true },
-        },
+        highlightTags,
         {
           name: 'Components/Tags: Statuses',
           args: { showStatuses: true },

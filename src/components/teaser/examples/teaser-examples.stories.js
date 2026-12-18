@@ -44,7 +44,7 @@ export const Event = example('Event', {
   teaser__heading: 'Mount St. Helens field workshop',
   teaser__content:
     'Join a guided walk to learn how plants and wildlife return after an eruption.',
-  teaser__url: './?path=/story/examples-basic--basic',
+  teaser__url: './?path=/story/examples-event-page--event-page',
   teaser__date: {
     datetime: '2027-06-12',
     label: 'June 12, 2027',
@@ -100,7 +100,7 @@ export const Profile = example('Profile', {
     { content: 'Call', url: 'tel:+12025550123', icon: 'call' },
     {
       content: 'Projects',
-      url: './?path=/story/examples-basic--basic',
+      url: './?path=/story/examples-listing-page--listing-page',
       icon: 'link',
     },
   ],
@@ -299,7 +299,7 @@ function renderOnBackgrounds({ colorway, colorwayVariation }) {
           teaser__overline: 'Support',
           teaser__heading: 'Help keep the planetarium free for schools',
           teaser__content: 'Your gift funds school visits.',
-          teaser__url: './?path=/story/examples-basic--basic',
+          teaser__url: './?path=/story/examples-home--home',
         },
       ],
     },

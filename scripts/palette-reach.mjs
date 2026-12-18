@@ -2,6 +2,7 @@
  * @file Checks that Storybook stories leave no replaced Emulsify palette colors behind.
  */
 
+import { storyPreviews } from './storybook-cases.mjs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -271,6 +272,7 @@ async function checkStory(page, server, scenario, palette, allow) {
     url.search = new URLSearchParams({
       id: story,
       viewMode: 'story',
+      ...(scenario.args && { args: scenario.args }),
       globals: storybookGlobals(scenario),
     });
     await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout });
@@ -295,7 +297,12 @@ async function checkStory(page, server, scenario, palette, allow) {
       palette,
       allow.filter((entry) => entry.story === story),
     );
-    return { story, colorway, variation, ...matches };
+    return {
+      story: [story, scenario.args].filter(Boolean).join(' '),
+      colorway,
+      variation,
+      ...matches,
+    };
   } catch (error) {
     throw new Error(
       `${story} (${scenario.palette}, ${colorway}/${variation}): ${error.message}`,
@@ -371,19 +378,18 @@ async function run() {
     ].map(async (file) => JSON.parse(await readFile(file, 'utf8'))),
   );
   const palette = tokens.reference.filter(({ tier }) => tier === 'palette');
-  const stories = Object.values(index.entries)
-    .filter(
+  const stories = storyPreviews(
+    Object.values(index.entries).filter(
       ({ title, type }) => type === 'story' && groups.has(title.split('/')[0]),
-    )
-    .map(({ id }) => id)
-    .sort();
+    ),
+  ).sort((a, b) => a.id.localeCompare(b.id));
   if (!palette.length || !stories.length)
     throw new Error(
       'The built tokens or Storybook index has no entries to check.',
     );
   for (const rule of allow) {
     if (
-      !stories.includes(rule.story) ||
+      !stories.some(({ id }) => id === rule.story) ||
       !palette.some(({ name }) => name === rule.palette) ||
       ![rule.selector, rule.property, rule.reason].every(
         (value) => typeof value === 'string' && value.trim(),
@@ -410,8 +416,9 @@ async function run() {
         choices
           .filter(({ palette }) => palette === overlay)
           .flatMap((choice) =>
-            stories.map((story) => ({
-              story,
+            stories.map(({ id, args }) => ({
+              story: id,
+              args,
               skin: values.skin,
               ...choice,
             })),

@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { load as parseYaml } from 'js-yaml';
 import { storyNameFromExport, toId } from 'storybook/internal/csf';
 import { fullPageStories } from '../../scripts/full-page-examples.mjs';
+import { emptyResults } from '../../src/util/storybook-section-states.js';
 import {
   expectNoColorwayControls,
   mockStoryModules,
@@ -170,7 +171,12 @@ test('only full-page examples lock colorway globals and keep Skin available', as
           colorwayVariation: 'light',
         });
         expect(globals).toEqual(meta.globals);
-        const shots = meta.parameters.percy.additionalSnapshots;
+        const { additionalSnapshots } = meta.parameters.percy;
+        const search = id === 'examples-search-results--search-results';
+        if (search) expect(additionalSnapshots.at(-1)).toEqual(emptyResults);
+        const shots = search
+          ? additionalSnapshots.slice(0, -1)
+          : additionalSnapshots;
         expect(shots.map(({ suffix }) => suffix)).toEqual([
           ' (Custom palette)',
           ' (Classic)',
@@ -185,6 +191,40 @@ test('only full-page examples lock colorway globals and keep Skin available', as
     }
   }
   expect(pages.sort()).toEqual([...fullPageStories].sort());
+});
+
+test('Teaser examples include both adjustable grids and their Percy baselines', async () => {
+  const {
+    default: meta,
+    Workshops,
+    Resources,
+  } = await import('../../src/components/teaser/examples/teaser-grid.stories.js');
+  expect(meta.title).toBe('Components/Teaser/Examples');
+  expect(meta.parameters.controls.include).toEqual(['width', 'columns']);
+  expect(Workshops.parameters.percy.name).toBe(
+    'Examples/Teaser grid: Workshops',
+  );
+  expect(Resources.parameters.percy).toEqual({
+    name: 'Examples/Teaser grid: Resources',
+    additionalSnapshots: [
+      { suffix: ' (Dark)', globals: { colorwayVariation: 'dark' } },
+    ],
+  });
+  for (const [story, columns, style, images] of [
+    [Workshops, 3, 'card', 1],
+    [Resources, 2, 'postcard', 0],
+  ]) {
+    const preview = document.createElement('div');
+    preview.innerHTML = renderToStaticMarkup(
+      meta.render({ ...meta.args, ...story.args }, { viewMode: 'story' }),
+    );
+    const grid = preview.querySelector('[data-grid-columns]');
+    expect(grid.dataset.gridColumns).toBe(String(columns));
+    expect(
+      grid.querySelectorAll(`[data-teaser-style="${style}"]`),
+    ).toHaveLength(columns);
+    expect(grid.querySelectorAll('[data-teaser-media]')).toHaveLength(images);
+  }
 });
 
 test.each(['Serif', 'Rounded'])(

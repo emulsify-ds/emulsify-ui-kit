@@ -1,5 +1,5 @@
 /**
- * @file Presents Examples/Teaser Grid examples in Storybook.
+ * @file Presents grids of cards and text-only postcards alongside the Teaser examples.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -13,7 +13,8 @@ const widthControls = createContainerWidthControls({
 });
 
 export default {
-  title: 'Examples/Teaser Grid',
+  title: 'Components/Teaser/Examples',
+  tags: ['!autodocs'],
   parameters: {
     layout: 'fullscreen',
     controls: { include: ['width', 'columns'] },

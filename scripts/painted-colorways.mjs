@@ -4,6 +4,7 @@
 
 import assert from 'node:assert/strict';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
+import { bannerGradients, containerGradients } from './storybook-cases.mjs';
 import { fullPageStories } from './full-page-examples.mjs';
 
 const { defaultColorway, colorwayRoleValues } = tokens;
@@ -12,6 +13,31 @@ const paletteNames = tokens.reference
   .map(({ name }) => name)
   .filter((name) => name.startsWith('--pal-'));
 const pair = (name, variation) => [name, variation].filter(Boolean).join(' ');
+
+// A valid story with an ignored URL arg must not silently audit the default.
+function checkSection(id, args, surface) {
+  if (!args) return;
+  const preview = [...bannerGradients, ...containerGradients].find(
+    (item) => item.id === id && item.args === args,
+  );
+  if (!preview) return;
+  const { controls } = preview;
+  assert.ok(surface.gradient, preview.label);
+  assert.equal(
+    surface.texture ?? 'none',
+    controls.banner__texture ?? controls.container__texture ?? 'none',
+    preview.label,
+  );
+  if (controls.banner__style) {
+    assert.equal(surface.banner, controls.banner__style, preview.label);
+  } else {
+    assert.equal(
+      surface.style,
+      controls.container__style ?? 'none',
+      preview.label,
+    );
+  }
+}
 
 function previewModes(id, variation, gradient) {
   switch (id) {
@@ -71,6 +97,9 @@ function paintedScopes(roleNames, paletteTokens, system) {
         owner: node.matches('.js-container'),
         first: node === first,
         top: !node.parentElement.closest('[data-component-colorway]'),
+        banner: node.querySelector('[data-banner-style]')?.dataset.bannerStyle,
+        texture: node.dataset.componentTexture,
+        style: node.dataset.componentStyle,
         gradient: node.dataset.componentGradient === 'true',
         image: styled ? css.backgroundImage : null,
         scheme: css.colorScheme,
@@ -120,6 +149,7 @@ export async function assertPaintedColorways(page, values) {
   );
   // Mixed grounds are sibling selections. The remaining page sections may
   // choose their own local colorways and variations inside a page Container.
+  checkSection(id, params.get('args'), scopes[0]);
   const modes = previewModes(id, variation, scopes[0].gradient);
   assert.deepEqual(
     scopes
@@ -163,6 +193,18 @@ export async function assertPaintedColorways(page, values) {
       ),
       'Locations keeps its Blue Plate Hero',
     );
+  if (id === 'examples-home--home') {
+    const clients = scopes.find((scope) => scope.id === 'section-clients');
+    assert.equal(
+      clients?.selection,
+      pair(
+        colorwayRoleValues['cast-iron'] ? 'cast-iron' : defaultColorway,
+        'light',
+      ),
+      'Client logos keep a light surface',
+    );
+    assert.equal(clients.texture, 'blueprint');
+  }
   if (id === 'examples-sections--logo-grid')
     assert.deepEqual(
       scopes.filter((scope) => !scope.top).map((scope) => scope.selection),

@@ -184,11 +184,11 @@ jobs:
         run: npm ci
       - name: Build Storybook
         run: npm run storybook-build
-      - name: Check rendered contrast in Examples
+      - name: Check rendered contrast on pages and component states
         run: >
           npm run test:rendered-contrast --
           --skin "$SKIN" --palette "$PALETTE" --settings "$SETTINGS"
-          --stories '^examples-' --report "$RUNNER_TEMP/rendered-contrast.json"
+          --examples --report "$RUNNER_TEMP/rendered-contrast.json"
       - name: Upload rendered contrast report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

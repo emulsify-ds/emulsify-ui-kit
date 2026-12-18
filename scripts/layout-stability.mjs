@@ -2,6 +2,7 @@
  * @file Measures initial layout stability and checks the built Storybook.
  */
 
+import { storyPreviews } from './storybook-cases.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -51,8 +52,8 @@ const viewports = [
   { width: 1280, height: 800 },
   { width: 320, height: 640 },
 ];
-const checks = stories.flatMap(({ id }) =>
-  viewports.map((viewport) => ({ id, viewport })),
+const checks = storyPreviews(stories).flatMap(({ id, args }) =>
+  viewports.map((viewport) => ({ id, args, viewport })),
 );
 const threshold = 0.1;
 const clsAllowlist = {};
@@ -203,7 +204,7 @@ function watchErrors(page, baseUrl, issues) {
   };
 }
 
-async function measure(browser, baseUrl, { id, viewport }) {
+async function measure(browser, baseUrl, { id, args, viewport }) {
   const issues = new Set();
   const page = await browser.newPage({ type: 'window' });
   const checkMedia = watchErrors(page, baseUrl, issues);
@@ -216,6 +217,7 @@ async function measure(browser, baseUrl, { id, viewport }) {
     url.search = new URLSearchParams({
       id,
       viewMode: 'story',
+      ...(args && { args }),
       ...(globals ? { globals } : {}),
     });
     await page.goto(url.href, { waitUntil: 'domcontentloaded' });
@@ -250,11 +252,12 @@ async function measure(browser, baseUrl, { id, viewport }) {
         `horizontal overflow: ${measurements.overflow}px (${measurements.overflowingElements.join(', ')})`,
       );
     }
-    return { id, ...viewport, ...measurements, issues: [...issues] };
+    return { id, args, ...viewport, ...measurements, issues: [...issues] };
   } catch (error) {
     checkMedia();
     return {
       id,
+      args,
       ...viewport,
       cls: null,
       issues: [...issues, `measurement error: ${error.message}`],
@@ -282,8 +285,8 @@ function report(results) {
 
   let failed = 0;
   let allowed = 0;
-  for (const { id, width, height, cls, issues } of results) {
-    const knownShift = clsAllowlist[id]?.[width];
+  for (const { id, args, width, height, cls, issues } of results) {
+    const knownShift = !args && clsAllowlist[id]?.[width];
     const problems = [...issues];
     if (cls > threshold) {
       if (knownShift) {
@@ -295,7 +298,9 @@ function report(results) {
     }
     if (problems.length) failed += 1;
     for (const problem of problems) {
-      console.error(`${id} ${width}×${height} | ${problem}`);
+      console.error(
+        `${id}${args ? ' ' + args : ''} ${width}×${height} | ${problem}`,
+      );
     }
   }
   console.log(

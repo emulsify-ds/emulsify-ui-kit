@@ -211,7 +211,7 @@ test('older dark page captures still compare, and missing section cases still fa
   );
   const section = sample(
     { color: 'white' },
-    { story: 'examples-tags--highlight', variation: 'dark' },
+    { story: 'components-tags--tags', variation: 'dark' },
   );
   const archive = async (entry) => ({
     key: caseKey(entry),

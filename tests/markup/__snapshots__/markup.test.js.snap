@@ -39952,7 +39952,7 @@ exports[`Components/Teaser/Examples Event 1`] = `
                  
                 <a
                   class="teaser__heading-link"
-                  href="./?path=/story/examples-basic--basic"
+                  href="./?path=/story/examples-event-page--event-page"
                 >
                   Mount St. Helens field workshop
                 </a>
@@ -40778,7 +40778,7 @@ exports[`Components/Teaser/Examples OnBackgrounds 1`] = `
                      
                     <a
                       class="teaser__heading-link teaser__heading-link--stretched"
-                      href="./?path=/story/examples-basic--basic"
+                      href="./?path=/story/examples-home--home"
                     >
                       Help keep the planetarium free for schools 
                       <svg
@@ -41192,7 +41192,7 @@ exports[`Components/Teaser/Examples Profile 1`] = `
                   <li>
                     <a
                       class="teaser__link"
-                      href="./?path=/story/examples-basic--basic"
+                      href="./?path=/story/examples-listing-page--listing-page"
                     >
                       <svg
                         aria-hidden="true"
@@ -41312,6 +41312,127 @@ exports[`Components/Teaser/Examples Resource 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Components/Teaser/Examples Resources 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <section
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="one"
+      data-component-style="none"
+      data-component-width="wide"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="container__intro"
+        >
+          <h2
+            class="container__heading"
+          >
+            Resources for new volunteers
+          </h2>
+        </div>
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="2"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="one"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+          >
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="landscape"
+              data-teaser-style="postcard"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__content"
+                >
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                     
+                    <a
+                      class="teaser__heading-link"
+                      href="/volunteer/first-shift"
+                    >
+                      Plan your first shift
+                    </a>
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      Review what to bring and where to meet your shift leader.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="landscape"
+              data-teaser-style="postcard"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__content"
+                >
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                     
+                    <a
+                      class="teaser__heading-link"
+                      href="/volunteer/training"
+                    >
+                      Explore training resources
+                    </a>
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      Find the training materials for your volunteer role.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Components/Teaser/Examples SearchResult 1`] = `
 <DocumentFragment>
   <div
@@ -41414,6 +41535,319 @@ exports[`Components/Teaser/Examples SearchResult 1`] = `
         </article>
       </div>
     </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Teaser/Examples Workshops 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <section
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="one"
+      data-component-style="none"
+      data-component-width="wide"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="container__intro"
+        >
+          <h2
+            class="container__heading"
+          >
+            Upcoming workshops
+          </h2>
+        </div>
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="one"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+          >
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="landscape"
+              data-teaser-style="card"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__media"
+                  data-teaser-media="plain-image"
+                >
+                  <img
+                    alt="A film camera on a tripod"
+                    class="image teaser__image"
+                    loading="lazy"
+                    src="assets/images/example/basic-camera-image.png"
+                  />
+                </div>
+                <div
+                  class="teaser__content"
+                >
+                  <p
+                    class="teaser__overline"
+                  >
+                    Workshop
+                  </p>
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                     
+                    <a
+                      class="teaser__heading-link"
+                      href="/workshops/film-photography"
+                    >
+                      Film photography basics
+                    </a>
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      Learn to load film, set exposure, and compose a shot.
+                    </p>
+                  </div>
+                  <dl
+                    class="teaser__meta"
+                  >
+                    <div
+                      class="teaser__meta-item"
+                    >
+                      <dt>
+                        Duration
+                      </dt>
+                      <dd>
+                        90 minutes
+                      </dd>
+                    </div>
+                  </dl>
+                  <div
+                    class="teaser__actions"
+                  >
+                    <div
+                      class="teaser__labels"
+                    >
+                      <span
+                        aria-hidden="true"
+                        class="cta teaser__cta teaser__cta--clean"
+                        data-cta-variant="clean"
+                      >
+                        <span
+                          class="cta__label"
+                        >
+                          See workshop details
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          class="cta__icon icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="landscape"
+              data-teaser-style="card"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__content"
+                >
+                  <p
+                    class="teaser__overline"
+                  >
+                    Workshop
+                  </p>
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                     
+                    <a
+                      class="teaser__heading-link"
+                      href="/workshops/short-stories"
+                    >
+                      Write a short story
+                    </a>
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      Turn an everyday observation into a short story.
+                    </p>
+                  </div>
+                  <dl
+                    class="teaser__meta"
+                  >
+                    <div
+                      class="teaser__meta-item"
+                    >
+                      <dt>
+                        Duration
+                      </dt>
+                      <dd>
+                        60 minutes
+                      </dd>
+                    </div>
+                  </dl>
+                  <div
+                    class="teaser__actions"
+                  >
+                    <div
+                      class="teaser__labels"
+                    >
+                      <span
+                        aria-hidden="true"
+                        class="cta teaser__cta teaser__cta--clean"
+                        data-cta-variant="clean"
+                      >
+                        <span
+                          class="cta__label"
+                        >
+                          See workshop details
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          class="cta__icon icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article
+              class="teaser"
+              data-teaser-layout="stacked"
+              data-teaser-media-alignment="right"
+              data-teaser-media-shape="landscape"
+              data-teaser-style="card"
+            >
+              <div
+                class="teaser__inner"
+              >
+                <div
+                  class="teaser__content"
+                >
+                  <p
+                    class="teaser__overline"
+                  >
+                    Workshop
+                  </p>
+                  <h3
+                    class="heading teaser__heading teaser__heading--h4"
+                    data-heading-style="h4"
+                  >
+                     
+                    <a
+                      class="teaser__heading-link"
+                      href="/workshops/ink-drawing"
+                    >
+                      Draw with ink
+                    </a>
+                  </h3>
+                  <div
+                    class="teaser__summary-wrapper"
+                  >
+                    <p
+                      class="teaser__summary"
+                    >
+                      Practice mark making with a pen and brush.
+                    </p>
+                  </div>
+                  <dl
+                    class="teaser__meta"
+                  >
+                    <div
+                      class="teaser__meta-item"
+                    >
+                      <dt>
+                        Duration
+                      </dt>
+                      <dd>
+                        90 minutes
+                      </dd>
+                    </div>
+                  </dl>
+                  <div
+                    class="teaser__actions"
+                  >
+                    <div
+                      class="teaser__labels"
+                    >
+                      <span
+                        aria-hidden="true"
+                        class="cta teaser__cta teaser__cta--clean"
+                        data-cta-variant="clean"
+                      >
+                        <span
+                          class="cta__label"
+                        >
+                          See workshop details
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          class="cta__icon icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 </DocumentFragment>
 `;
@@ -54154,440 +54588,6 @@ exports[`Examples/Tags Highlight 1`] = `
         </ul>
       </div>
     </div>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`Examples/Teaser Grid Resources 1`] = `
-<DocumentFragment>
-  <div
-    data-emulsify-twig-story=""
-  >
-    <section
-      class="container container--with-bg js-container"
-      data-align-container-intro="left"
-      data-component-alignment="center"
-      data-component-bg="true"
-      data-component-colorway="cast-iron light"
-      data-component-layout="stacked"
-      data-component-spacing="one"
-      data-component-style="none"
-      data-component-width="wide"
-    >
-      <div
-        class="container__inner"
-      >
-        <div
-          class="container__intro"
-        >
-          <h2
-            class="container__heading"
-          >
-            Resources for new volunteers
-          </h2>
-        </div>
-        <div
-          class="grid"
-          data-grid-alignment="left"
-          data-grid-columns="2"
-          data-grid-last-item-alignment="none"
-          data-grid-spacing="one"
-          data-grid-type="equal"
-        >
-          <div
-            class="grid__inner"
-          >
-            <article
-              class="teaser"
-              data-teaser-layout="stacked"
-              data-teaser-media-alignment="right"
-              data-teaser-media-shape="landscape"
-              data-teaser-style="postcard"
-            >
-              <div
-                class="teaser__inner"
-              >
-                <div
-                  class="teaser__content"
-                >
-                  <h3
-                    class="heading teaser__heading teaser__heading--h4"
-                    data-heading-style="h4"
-                  >
-                     
-                    <a
-                      class="teaser__heading-link"
-                      href="/volunteer/first-shift"
-                    >
-                      Plan your first shift
-                    </a>
-                  </h3>
-                  <div
-                    class="teaser__summary-wrapper"
-                  >
-                    <p
-                      class="teaser__summary"
-                    >
-                      Review what to bring and where to meet your shift leader.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article
-              class="teaser"
-              data-teaser-layout="stacked"
-              data-teaser-media-alignment="right"
-              data-teaser-media-shape="landscape"
-              data-teaser-style="postcard"
-            >
-              <div
-                class="teaser__inner"
-              >
-                <div
-                  class="teaser__content"
-                >
-                  <h3
-                    class="heading teaser__heading teaser__heading--h4"
-                    data-heading-style="h4"
-                  >
-                     
-                    <a
-                      class="teaser__heading-link"
-                      href="/volunteer/training"
-                    >
-                      Explore training resources
-                    </a>
-                  </h3>
-                  <div
-                    class="teaser__summary-wrapper"
-                  >
-                    <p
-                      class="teaser__summary"
-                    >
-                      Find the training materials for your volunteer role.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-</DocumentFragment>
-`;
-
-exports[`Examples/Teaser Grid Workshops 1`] = `
-<DocumentFragment>
-  <div
-    data-emulsify-twig-story=""
-  >
-    <section
-      class="container container--with-bg js-container"
-      data-align-container-intro="left"
-      data-component-alignment="center"
-      data-component-bg="true"
-      data-component-colorway="cast-iron light"
-      data-component-layout="stacked"
-      data-component-spacing="one"
-      data-component-style="none"
-      data-component-width="wide"
-    >
-      <div
-        class="container__inner"
-      >
-        <div
-          class="container__intro"
-        >
-          <h2
-            class="container__heading"
-          >
-            Upcoming workshops
-          </h2>
-        </div>
-        <div
-          class="grid"
-          data-grid-alignment="left"
-          data-grid-columns="3"
-          data-grid-last-item-alignment="none"
-          data-grid-spacing="one"
-          data-grid-type="equal"
-        >
-          <div
-            class="grid__inner"
-          >
-            <article
-              class="teaser"
-              data-teaser-layout="stacked"
-              data-teaser-media-alignment="right"
-              data-teaser-media-shape="landscape"
-              data-teaser-style="card"
-            >
-              <div
-                class="teaser__inner"
-              >
-                <div
-                  class="teaser__media"
-                  data-teaser-media="plain-image"
-                >
-                  <img
-                    alt="A film camera on a tripod"
-                    class="image teaser__image"
-                    loading="lazy"
-                    src="assets/images/example/basic-camera-image.png"
-                  />
-                </div>
-                <div
-                  class="teaser__content"
-                >
-                  <p
-                    class="teaser__overline"
-                  >
-                    Workshop
-                  </p>
-                  <h3
-                    class="heading teaser__heading teaser__heading--h4"
-                    data-heading-style="h4"
-                  >
-                     
-                    <a
-                      class="teaser__heading-link"
-                      href="/workshops/film-photography"
-                    >
-                      Film photography basics
-                    </a>
-                  </h3>
-                  <div
-                    class="teaser__summary-wrapper"
-                  >
-                    <p
-                      class="teaser__summary"
-                    >
-                      Learn to load film, set exposure, and compose a shot.
-                    </p>
-                  </div>
-                  <dl
-                    class="teaser__meta"
-                  >
-                    <div
-                      class="teaser__meta-item"
-                    >
-                      <dt>
-                        Duration
-                      </dt>
-                      <dd>
-                        90 minutes
-                      </dd>
-                    </div>
-                  </dl>
-                  <div
-                    class="teaser__actions"
-                  >
-                    <div
-                      class="teaser__labels"
-                    >
-                      <span
-                        aria-hidden="true"
-                        class="cta teaser__cta teaser__cta--clean"
-                        data-cta-variant="clean"
-                      >
-                        <span
-                          class="cta__label"
-                        >
-                          See workshop details
-                        </span>
-                        <svg
-                          aria-hidden="true"
-                          class="cta__icon icon"
-                          focusable="false"
-                          viewBox="0 -960 960 960"
-                        >
-                          <path
-                            d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-                          />
-                        </svg>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article
-              class="teaser"
-              data-teaser-layout="stacked"
-              data-teaser-media-alignment="right"
-              data-teaser-media-shape="landscape"
-              data-teaser-style="card"
-            >
-              <div
-                class="teaser__inner"
-              >
-                <div
-                  class="teaser__content"
-                >
-                  <p
-                    class="teaser__overline"
-                  >
-                    Workshop
-                  </p>
-                  <h3
-                    class="heading teaser__heading teaser__heading--h4"
-                    data-heading-style="h4"
-                  >
-                     
-                    <a
-                      class="teaser__heading-link"
-                      href="/workshops/short-stories"
-                    >
-                      Write a short story
-                    </a>
-                  </h3>
-                  <div
-                    class="teaser__summary-wrapper"
-                  >
-                    <p
-                      class="teaser__summary"
-                    >
-                      Turn an everyday observation into a short story.
-                    </p>
-                  </div>
-                  <dl
-                    class="teaser__meta"
-                  >
-                    <div
-                      class="teaser__meta-item"
-                    >
-                      <dt>
-                        Duration
-                      </dt>
-                      <dd>
-                        60 minutes
-                      </dd>
-                    </div>
-                  </dl>
-                  <div
-                    class="teaser__actions"
-                  >
-                    <div
-                      class="teaser__labels"
-                    >
-                      <span
-                        aria-hidden="true"
-                        class="cta teaser__cta teaser__cta--clean"
-                        data-cta-variant="clean"
-                      >
-                        <span
-                          class="cta__label"
-                        >
-                          See workshop details
-                        </span>
-                        <svg
-                          aria-hidden="true"
-                          class="cta__icon icon"
-                          focusable="false"
-                          viewBox="0 -960 960 960"
-                        >
-                          <path
-                            d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-                          />
-                        </svg>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article
-              class="teaser"
-              data-teaser-layout="stacked"
-              data-teaser-media-alignment="right"
-              data-teaser-media-shape="landscape"
-              data-teaser-style="card"
-            >
-              <div
-                class="teaser__inner"
-              >
-                <div
-                  class="teaser__content"
-                >
-                  <p
-                    class="teaser__overline"
-                  >
-                    Workshop
-                  </p>
-                  <h3
-                    class="heading teaser__heading teaser__heading--h4"
-                    data-heading-style="h4"
-                  >
-                     
-                    <a
-                      class="teaser__heading-link"
-                      href="/workshops/ink-drawing"
-                    >
-                      Draw with ink
-                    </a>
-                  </h3>
-                  <div
-                    class="teaser__summary-wrapper"
-                  >
-                    <p
-                      class="teaser__summary"
-                    >
-                      Practice mark making with a pen and brush.
-                    </p>
-                  </div>
-                  <dl
-                    class="teaser__meta"
-                  >
-                    <div
-                      class="teaser__meta-item"
-                    >
-                      <dt>
-                        Duration
-                      </dt>
-                      <dd>
-                        90 minutes
-                      </dd>
-                    </div>
-                  </dl>
-                  <div
-                    class="teaser__actions"
-                  >
-                    <div
-                      class="teaser__labels"
-                    >
-                      <span
-                        aria-hidden="true"
-                        class="cta teaser__cta teaser__cta--clean"
-                        data-cta-variant="clean"
-                      >
-                        <span
-                          class="cta__label"
-                        >
-                          See workshop details
-                        </span>
-                        <svg
-                          aria-hidden="true"
-                          class="cta__icon icon"
-                          focusable="false"
-                          viewBox="0 -960 960 960"
-                        >
-                          <path
-                            d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-                          />
-                        </svg>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 </DocumentFragment>
 `;

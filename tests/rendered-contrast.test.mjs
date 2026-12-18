@@ -4,6 +4,12 @@ import { EventEmitter } from 'node:events';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
+import {
+  storyPreviews,
+  componentPreviews,
+  emptyResults,
+  highlightTags,
+} from '../scripts/storybook-cases.mjs';
 import { fullPageStories } from '../scripts/full-page-examples.mjs';
 import {
   contrastCases,
@@ -120,7 +126,7 @@ test('considers dark borders in the prescan and confirms the painted glyphs', ()
 test('contrast covers every selected Container mapping, both variations and System', () => {
   const stories = [
     { id: 'article', title: 'Components/Article' },
-    { id: 'examples-sections--faq', title: 'Examples/Sections' },
+    { ...highlightTags, example: true },
   ];
   const colorways = ['sea-salt', 'studio'];
   const cases = contrastCases(stories, colorways, {});
@@ -153,7 +159,8 @@ test('contrast covers every selected Container mapping, both variations and Syst
     assert.ok(
       styled.every(
         (c) =>
-          c.story === 'examples-sections--faq' &&
+          c.story === highlightTags.id &&
+          c.args === highlightTags.args &&
           c.skin === 'air' &&
           c.palette === 'default',
       ),
@@ -192,7 +199,7 @@ test('contrast checks each full page once per skin, palette and setting', () => 
 
 test('filtered contrast and palette reach retain locked pages and every section choice', () => {
   const home = 'examples-home--home';
-  const tags = 'examples-tags--highlight';
+  const tags = highlightTags.id;
   const choices = Object.keys(tokens.colorways);
   const frame = { colorway: tokens.defaultColorway, variation: 'light' };
   const filtered = contrastCases(
@@ -278,4 +285,59 @@ test('test-only overlays each replace all ramp steps without touching roles', as
       distinct.add(root[name]);
     }
   }
+});
+
+test('the CI sample keeps component states and both Search Results outcomes', () => {
+  const stories = [
+    ...fullPageStories,
+    'components-teaser-examples--workshops',
+    'components-teaser-examples--resources',
+    'components-detail-list--detail-list',
+    'components-forms-kitchen-sink-form--kitchen-sink-form',
+    'components-forms-search--search',
+    'components-logo--logo',
+    'components-media-box--media-box',
+    'components-typography-heading--heading',
+    'components-typography-text--text',
+    ...new Set(
+      componentPreviews
+        .map(({ id }) => id)
+        .filter((id) => !fullPageStories.includes(id)),
+    ),
+  ].map((id) => ({ id }));
+  const previews = storyPreviews(stories).filter(({ example }) => example);
+  const cases = contrastCases(previews, ['cast-iron'], {
+    skin: 'air',
+    settings: 'serif',
+    colorway: 'cast-iron',
+  });
+  for (const { id, args } of componentPreviews) {
+    const matching = cases.filter((c) => c.story === id && c.args === args);
+    assert.equal(
+      matching.length,
+      id === emptyResults.id ? 1 : 2,
+      id + ' ' + args,
+    );
+  }
+  assert.deepEqual(
+    cases.filter((c) => c.story === emptyResults.id).map((c) => c.args),
+    [undefined, emptyResults.args],
+  );
+  assert.deepEqual(
+    cases
+      .filter(
+        (c) =>
+          c.story === 'layout-container--container' && c.variation === 'dark',
+      )
+      .map((c) => c.args),
+    [
+      'container__gradient:!true',
+      'container__gradient:!true;container__show_texture:!true;container__texture:waves',
+      'container__gradient:!true;container__style:contained',
+    ],
+  );
+  assert.throws(
+    () => storyPreviews(stories.filter(({ id }) => id !== highlightTags.id)),
+    /Missing Storybook preview/,
+  );
 });
