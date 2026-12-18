@@ -345,7 +345,12 @@ test('News Post links to every article heading and preserves the article excerpt
     [...article.querySelectorAll(selector)].map((node) =>
       node.textContent.trim(),
     );
-  const points = text('#news-key-points li');
+  const region = article.querySelector('section#news-key-points');
+  const label = region.querySelector('h3');
+  expect(label.textContent.trim()).toBe('Key points');
+  expect(label.id).toBe('news-key-points-heading');
+  expect(region.getAttribute('aria-labelledby')).toBe(label.id);
+  const points = text('#news-key-points h3 + ul > li');
   expect(points).toHaveLength(5);
   expect(text('.text strong')).toEqual(expect.arrayContaining(points));
   expect(points).toContain(
@@ -357,12 +362,13 @@ test('News Post links to every article heading and preserves the article excerpt
   );
   expect(article.querySelectorAll('thead th[scope="col"]')).toHaveLength(3);
   expect(article.querySelectorAll('tbody th[scope="row"]')).toHaveLength(7);
-  const { sections: source } = parseYaml(
+  const { sections: source, points: sourcePoints } = parseYaml(
     readFileSync(
       resolve(root, 'src/storybook/examples/pages/news-post.yml'),
       'utf8',
     ),
   );
+  expect(points).toEqual(sourcePoints.map(({ content }) => content));
   const snippets = source.flatMap(({ blocks }) =>
     blocks.filter((block) => block.code).map((block) => block.code),
   );

@@ -49001,19 +49001,26 @@ npm run develop
                     </div>
                     <section
                       aria-labelledby="news-key-points-heading"
-                      class="summary-box"
+                      class="container container--with-bg js-container"
+                      data-align-container-intro="left"
+                      data-component-alignment="center"
+                      data-component-bg="true"
+                      data-component-layout="stacked"
+                      data-component-spacing="none"
+                      data-component-style="contained"
+                      data-component-width="full"
                       id="news-key-points"
                     >
-                      <h3
-                        class="heading summary-box__heading summary-box__heading--h3"
-                        data-heading-style="h3"
-                        id="news-key-points-heading"
-                      >
-                        Key points
-                      </h3>
                       <div
-                        class="summary-box__body"
+                        class="container__inner"
                       >
+                        <h3
+                          class="heading"
+                          data-heading-style="h3"
+                          id="news-key-points-heading"
+                        >
+                          Key points
+                        </h3>
                         <ul
                           class="list"
                           data-list-style="default"
