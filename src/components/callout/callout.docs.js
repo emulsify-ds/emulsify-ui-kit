@@ -27,7 +27,7 @@ Use Media Box when a heading and introduction should sit above an image, video, 
 - Use a plain link for a reference within a sentence.
 - Use Announcement for a published notice about a temporary change, such as disrupted service.
 - Use Status for platform feedback after someone takes an action.
-- Use Summary Box for key points in the main content, or Aside for supporting facts.
+- Use Aside for supporting facts.
 
 ### Choose between Announcement, Status and Callout
 
@@ -38,13 +38,14 @@ Use Media Box when a heading and introduction should sit above an image, video, 
 | Report the outcome of an operation, such as saving a preference. | [Status](./?path=/docs/components-status--docs) |
 | Give readers one or two prominent actions in their own section. | Callout |
 
-### Choose between Summary Box, Aside and Callout
+### Choose between Aside and Callout
 
 | Need | Component |
 | --- | --- |
-| Highlight key points or next steps in a named region within the main content. | [Summary Box](./?path=/docs/components-summary-box--docs) |
 | Group supporting facts as labelled values beside the main content. | [Aside](./?path=/docs/components-aside--docs) |
 | Give readers one or two prominent actions in their own section. | Callout |
+
+Keep key points in the main content. In [News Post](./?path=/story/examples-news-post--news-post), a Container with a background holds a level-three Heading followed by a List. The Container renders a section labelled by the Heading through \`aria-labelledby\`.
 
 ## Anatomy & composition
 

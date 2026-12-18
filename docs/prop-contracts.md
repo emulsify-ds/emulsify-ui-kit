@@ -68,7 +68,9 @@ For prose within an unformatted content area, use its dedicated rich-text prop o
 
 ## Composition
 
-Use [Process List](../src/components/process-list/process-list.docs.js) to give numbered steps or dated milestones their own headings. Use [Summary Box](../src/components/summary-box/summary-box.docs.js) to highlight key points in a named region within the main content. The rich-text props use Base prose formatting. Rendered items and body slots keep their own styles.
+Use [Process List](../src/components/process-list/process-list.docs.js) to give numbered steps or dated milestones their own headings. Its rich-text props use Base prose formatting. Rendered items and body slots keep their own styles.
+
+For key points within the main content, pass a Heading followed by a List through `container__content`. Set `container__element` to `section`, enable `container__show_background`, and point `container__attributes['aria-labelledby']` at the Heading’s unique ID. See the [News Post template](../src/storybook/examples/pages/news-post.twig).
 
 Teaser places its primary destination on the heading. Use `teaser__file` and `teaser__links` for independent actions. Navigation is the only preset that stretches its heading link to the entire card, and its heading is its sole interactive element. [Teaser](../src/components/teaser/teaser.docs.js)
 

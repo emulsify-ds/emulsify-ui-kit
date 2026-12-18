@@ -25,15 +25,15 @@ Use Resource List when each entry links to a resource and can display a date or 
 - Use Detail List when the facts belong in the main content.
 - Use Resource List when each entry is a link to a resource with optional dates or file details.
 - Use Callout when the main purpose is to highlight an action.
-- Use Summary Box to highlight key points or next steps within the main content.
 
-### Choose between Summary Box, Aside and Callout
+### Choose between Aside and Callout
 
 | Need | Component |
 | --- | --- |
-| Highlight key points or next steps in a named region within the main content. | [Summary Box](./?path=/docs/components-summary-box--docs) |
 | Group supporting facts as labelled values beside the main content. | Aside |
 | Give readers one or two prominent actions in their own section. | [Callout](./?path=/docs/components-callout--docs) |
+
+Keep key points in the main content. In [News Post](./?path=/story/examples-news-post--news-post), a Container with a background holds a level-three Heading followed by a List. The Container renders a section labelled by the Heading through \`aria-labelledby\`.
 
 ## Anatomy & composition
 
