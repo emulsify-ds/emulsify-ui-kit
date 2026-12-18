@@ -6,7 +6,10 @@ import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
-import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
+import {
+  createContainerWidthControls,
+  gradientControl,
+} from '../../util/storybookContainerControls.js';
 import '../video/video.js';
 import schema from './text-with-media.component.yml';
 import docs from './text-with-media.docs.js';
@@ -18,6 +21,7 @@ const widthControls = createContainerWidthControls({
 });
 const schemaArgs = argsFromSchema(schema.props);
 const {
+  text_with_media__gradient,
   text_with_media__heading,
   text_with_media__text,
   text_with_media__display,
@@ -64,6 +68,7 @@ export default {
   ),
   args: {
     ...widthControls.args,
+    text_with_media__gradient,
     text_with_media__display,
     text_with_media__media_alignment,
     text_with_media__focus,
@@ -73,6 +78,7 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
+    text_with_media__gradient: gradientControl,
     text_with_media__display: {
       name: 'Text with Media Display',
       description:

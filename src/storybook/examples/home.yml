@@ -28,7 +28,7 @@ collaboration:
   id: collaboration
   heading: Make and implement design systems in Drupal together
   colorway: blue-plate
-  gradient: true
+  gradient: option-1
   cards:
     - icon: link
       heading: Develop a component-based product experience

@@ -5,7 +5,10 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
-import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
+import {
+  createContainerWidthControls,
+  gradientControl,
+} from '../../util/storybookContainerControls.js';
 import imageSchema from '../image/image.component.yml';
 import image from '../image/image.twig';
 import breadcrumbs from '../navigation/breadcrumbs/breadcrumbs.twig';
@@ -18,6 +21,7 @@ const widthControls = createContainerWidthControls({
   defaultWidth: schema.props.properties.page_title__width.default,
 });
 const {
+  page_title__gradient,
   page_title__layout,
   page_title__alignment,
   page_title__media_alignment,
@@ -108,6 +112,7 @@ export default {
   ),
   args: {
     ...widthControls.args,
+    page_title__gradient,
     page_title__layout,
     page_title__alignment,
     page_title__media_alignment,
@@ -120,6 +125,7 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
+    page_title__gradient: gradientControl,
     page_title__layout: {
       name: 'Page Title Layout',
       control: {

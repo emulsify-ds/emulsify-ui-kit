@@ -15,6 +15,7 @@
  # - hero__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
  # - hero__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
  # - hero__show_background: Paint the active colorway's background on the section.
+ # - hero__gradient: Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.
  # - hero__spacing: Vertical spacing from the shared Container scale.
  # - hero__id: Page-unique suffix for the section anchor and heading ID.
  # - hero__container__modifiers: BEM modifiers for the section container.
@@ -145,6 +146,7 @@
   container__colorway: hero__colorway,
   container__colorway__variation: hero__colorway__variation,
   container__show_background: hero__show_background is defined and hero__show_background is not same as(null) ? hero__show_background : true,
+  container__gradient: hero__gradient,
   container__spacing: hero__spacing|default('two'),
   container__id: hero__id,
   container__modifiers: hero__container__modifiers,

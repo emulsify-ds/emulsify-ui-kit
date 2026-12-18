@@ -259,14 +259,33 @@ test.each([
   );
 });
 
-test.each(['color-block', 'overlay'])(
-  'uses its colorway’s dark variation for a gradient %s banner',
-  (style) => {
+test.each(['none', null, true, false, 'true', 'option-4'])(
+  'keeps Overlay media and its variation with gradient %j',
+  (gradient) => {
+    const section = renderBanner({
+      banner__style: 'overlay',
+      banner__gradient: gradient,
+      banner__colorway: 'sea-salt',
+      banner__image: { src: '/workshop.jpg', alt: '' },
+    });
+    expect(section.dataset.componentGradient).toBeUndefined();
+    expect(section.dataset.componentColorway).toBe('sea-salt light');
+    expect(section.querySelector('.banner__background img')).not.toBeNull();
+  },
+);
+
+test.each(
+  ['option-1', 'option-2', 'option-3'].flatMap((gradient) =>
+    ['color-block', 'overlay'].map((style) => [gradient, style]),
+  ),
+)(
+  'uses its colorway’s dark variation for %s on a %s banner',
+  (gradient, style) => {
     const section = renderBanner({
       banner__style: style,
       banner__colorway: 'sea-salt',
       banner__colorway__variation: 'light',
-      banner__gradient: true,
+      banner__gradient: gradient,
       banner__show_background: false,
       banner__texture: 'waves',
       banner__image: {
@@ -278,7 +297,7 @@ test.each(['color-block', 'overlay'])(
     expect(section.dataset).toMatchObject({
       componentColorway: 'sea-salt dark',
       componentBg: 'true',
-      componentGradient: 'true',
+      componentGradient: gradient,
       componentTexture: 'waves',
     });
     expect(section.querySelector('.banner').dataset.bannerStyle).toBe(style);
@@ -292,13 +311,13 @@ test.each(['color-block', 'overlay'])(
 test('uses the default dark colorway for a media-free gradient Overlay', () => {
   const section = renderBanner({
     banner__style: 'overlay',
-    banner__gradient: true,
+    banner__gradient: 'option-1',
     banner__media_type: 'none',
     banner__texture: 'none',
   });
 
   expect(section.dataset.componentColorway).toBe('cast-iron dark');
-  expect(section.dataset.componentGradient).toBe('true');
+  expect(section.dataset.componentGradient).toBe('option-1');
   expect(section.dataset.componentTexture).toBeUndefined();
   expect(section.querySelector('.banner').dataset.bannerStyle).toBe('overlay');
 });
@@ -306,7 +325,7 @@ test('uses the default dark colorway for a media-free gradient Overlay', () => {
 test('keeps a composed media slot in a gradient Color Block', () => {
   const section = renderBanner({
     banner__style: 'overlay',
-    banner__gradient: true,
+    banner__gradient: 'option-1',
     banner__media_content: '<span>Composed media</span>',
   });
 

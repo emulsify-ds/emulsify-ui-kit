@@ -5,11 +5,27 @@
 $texture-url: '/assets/textures';
 
 @include skin {
-  .container[data-component-gradient='true'] {
+  .container[data-component-gradient='option-1'] {
     background-image: linear-gradient(
       118deg,
       var(--clr-deep),
       var(--clr-deep-highlight)
+    );
+  }
+
+  .container[data-component-gradient='option-2'] {
+    background-image: linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--clr-signal) 26%, var(--clr-deep-highlight)),
+      var(--clr-deep)
+    );
+  }
+
+  .container[data-component-gradient='option-3'] {
+    background-image: radial-gradient(
+      ellipse at 50% 100%,
+      color-mix(in srgb, var(--clr-primary) 13%, var(--clr-deep)),
+      var(--clr-deep-highlight) 85%
     );
   }
 

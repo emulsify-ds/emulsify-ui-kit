@@ -6,9 +6,19 @@
 $texture-url: '/assets/textures';
 
 @include skin {
-  .container[data-component-gradient='true'] {
+  .container[data-component-gradient='option-1'] {
     @include backgrounds.brand-gradient;
+  }
 
+  .container[data-component-gradient='option-2'] {
+    @include backgrounds.diagonal-gradient;
+  }
+
+  .container[data-component-gradient='option-3'] {
+    @include backgrounds.aurora-gradient;
+  }
+
+  .container[data-component-gradient] {
     &::before,
     > .container__inner::before {
       --local-container-texture-color: color-mix(

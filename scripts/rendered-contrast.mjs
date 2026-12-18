@@ -2,7 +2,11 @@
  * @file Audits browser-painted Storybook text across the supported design matrix.
  */
 
-import { storyPreviews } from './storybook-cases.mjs';
+import {
+  gradientComparison,
+  gradientPreview,
+  storyPreviews,
+} from './storybook-cases.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -141,6 +145,12 @@ async function audit(browser, server, cases, allow) {
             },
             timeout * 3,
           );
+          if (
+            !measured.runs &&
+            (scenario.story === gradientComparison ||
+              gradientPreview(scenario.story, scenario.args))
+          )
+            throw new Error('The gradient preview had no measurable text.');
           results[index] = { ...scenario, ...measured };
         } catch (error) {
           results[index] = {

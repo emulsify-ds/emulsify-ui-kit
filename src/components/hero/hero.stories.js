@@ -5,7 +5,10 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
-import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
+import {
+  createContainerWidthControls,
+  gradientControl,
+} from '../../util/storybookContainerControls.js';
 import '../video/video.js';
 import schema from './hero.component.yml';
 import docs from './hero.docs.js';
@@ -16,6 +19,7 @@ const widthControls = createContainerWidthControls({
   defaultWidth: schema.props.properties.hero__width.default,
 });
 const {
+  hero__gradient,
   hero__height,
   hero__media_type,
   hero__media_alignment,
@@ -128,6 +132,7 @@ export default {
   ),
   args: {
     ...widthControls.args,
+    hero__gradient,
     hero__height,
     hero__media_alignment,
     hero__media_type,
@@ -137,6 +142,7 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
+    hero__gradient: gradientControl,
     hero__height: {
       name: 'Hero Height',
       control: { type: 'select', labels: { auto: 'Auto', tall: 'Tall' } },

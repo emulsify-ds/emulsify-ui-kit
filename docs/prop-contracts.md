@@ -31,6 +31,8 @@ Only [Container](styling.md#container-colorways) emits `data-component-colorway`
 
 Include `'emulsify-ui-kit:cta'` for calls to action. Use an anchor for navigation, a button for actions, and a span for a presentational label inside a linked composite. Use a plain anchor for text links. The Base stylesheet provides their color, underline, and focus styles.
 
+Use `container__gradient` or the corresponding `__gradient` prop on Banner, Hero, Page Title, Callout, Stats Group, Pull Quote and Text with Media. Forward the choice to Container. Omission, `null` and the default `none` leave the variation alone. Each of `option-1`, `option-2` and `option-3` sets the matching `data-component-gradient` value and selects dark. Booleans are invalid. [Gradient examples](styling.md#brand-gradients)
+
 ## Navigation
 
 Build every component navigation landmark by including `'emulsify-ui-kit:base'` by ID. Pass the extender’s BEM block, its items or the items slot, and the prefix and suffix slots when needed. Keep visual styles in the extender. Base Navigation is internal (`noUi: true`) and has no Storybook story.

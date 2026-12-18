@@ -66,9 +66,9 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | --- | --- |
 | `docs-cover--cover` | `welcome--docs` |
 | `pages-basic--basic`, `examples-basic--basic`, `examples-basic--docs` | Start with `examples-documentation-page--documentation-page` for the page frame and `components-forms-kitchen-sink-form--kitchen-sink-form` for a form. |
-| `examples-banner--color-block-gradient`, `examples-banner--color-block-gradient-with-texture` | `components-banner--banner` with Color Block, Brand Gradient on and Banner Texture set to None or Waves. Enable the secondary CTA for both actions. |
-| `examples-banner--overlay-gradient`, `examples-banner--overlay-gradient-with-texture` | `components-banner--banner` with Overlay, Brand Gradient on and Banner Texture set to None or Waves. Enable the secondary CTA for both actions. |
-| `examples-container--gradient`, `examples-container--gradient-with-texture`, `examples-container--gradient-contained` | `layout-container--container` with Brand Gradient on. Enable Show Background Texture for Waves or select Contained for Container Style. |
+| `examples-banner--color-block-gradient`, `examples-banner--color-block-gradient-with-texture` | `components-banner--banner` with Color Block, Brand Gradient set to Option 1 and Banner Texture set to None or Waves. Enable the secondary CTA for both actions. |
+| `examples-banner--overlay-gradient`, `examples-banner--overlay-gradient-with-texture` | `components-banner--banner` with Overlay, Brand Gradient set to Option 1 and Banner Texture set to None or Waves. Enable the secondary CTA for both actions. |
+| `examples-container--gradient`, `examples-container--gradient-with-texture`, `examples-container--gradient-contained` | `layout-container--container` with Brand Gradient set to Option 1. Enable Show Background Texture for Waves or select Contained for Container Style. |
 | `examples-tags--highlight` | `components-tags--tags` with `showColorAccents:!true`. The Family tag uses Highlight. |
 | `examples-teaser-grid--workshops`, `examples-teaser-grid--resources` | `components-teaser-examples--workshops` and `components-teaser-examples--resources` retain Width and Teaser Grid Columns. |
 | `examples-sections--docs` | Use the full pages in Examples and the Integration section in each component's Docs for Twig. |
@@ -275,9 +275,11 @@ If a typography override relied on `--lh-normal`, `--lh-tight`, or `--ls-0` to c
 
 ### Review Air surfaces and shared options
 
-Both kit skins now draw Container sections with `container__gradient: true` and Tags with `color: highlight`. The gradient selects the dark variation of the section's colorway and can sit behind a texture. Highlight Tags use the colorway's highlight and highlight-text roles.
+Choose `none` (default), `option-1`, `option-2` or `option-3` for `container__gradient`, `banner__gradient`, `hero__gradient`, `page_title__gradient`, `callout__gradient`, `stats_group__gradient`, `pull_quote__gradient` and `text_with_media__gradient`. In pre-release 2.0 templates, replace `true` on Container and Banner with `'option-1'` to keep the original appearance. Replace `false` with `'none'` or omit the prop. Update selectors for the old `data-component-gradient="true"` to `[data-component-gradient]` for all three or `[data-component-gradient="option-1"]` for the original.
 
-Both skins support `banner__gradient: true`. The gradient uses the dark variation of the Banner colorway and can be paired with a texture. Overlay uses it in place of decorative cover media. Color Block keeps its inline media.
+Each [brand gradient](styling.md#brand-gradients) selects the dark variation of the section’s colorway and can sit behind a texture. Banner Overlay uses it in place of decorative cover media. Color Block keeps its inline media.
+
+Both skins support Tags with `color: highlight`. Highlight Tags use the colorway's highlight and highlight-text roles.
 
 Air uses solid fields with visible boundaries and glass for floating option lists and the date picker. Preview form controls on both backgrounds in **Kitchen sink on backgrounds**. Form Input supports `form_input__show_password_toggle: true` on password fields in either skin. The reveal button has a 44px target in Air and appears when JavaScript attaches.
 

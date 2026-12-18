@@ -1,5 +1,6 @@
 /** @file Exercise section states through the public Controls of their owners. */
 import * as states from '../src/util/storybook-section-states.js';
+import { gradientControl } from '../src/util/storybookContainerControls.js';
 import { fullPageStories } from './full-page-examples.mjs';
 
 function preview(id, { name, args }) {
@@ -16,12 +17,46 @@ function preview(id, { name, args }) {
   };
 }
 
-export const bannerGradients = states.bannerGradients.map((state) =>
-  preview('components-banner--banner', state),
+export const gradientComparison = 'layout-container--gradients';
+export const gradientOptions = gradientControl.options.filter(
+  (option) => option !== 'none',
 );
-export const containerGradients = states.containerGradients.map((state) =>
-  preview('layout-container--container', state),
-);
+
+function gradients(name, variants = [{ name, args: {} }]) {
+  const id =
+    name === 'container'
+      ? 'layout-container--container'
+      : `components-${name}--${name}`;
+  const key = name.replaceAll('-', '_') + '__gradient';
+  return gradientOptions.flatMap((gradient) =>
+    variants.map((variant) => ({
+      ...preview(id, {
+        name: `${variant.name} (${gradient})`,
+        args: { ...variant.args, [key]: gradient },
+      }),
+      gradient,
+      // Keep both toolbar variations on the shared Percy fixtures. The
+      // additional cases always render dark, even with the toolbar on light.
+      singleVariation: variant.args[key] !== gradient,
+    })),
+  );
+}
+
+export const gradientPreviews = [
+  ...gradients('banner', states.bannerGradients),
+  ...gradients('container', states.containerGradients),
+  ...gradients('hero'),
+  ...gradients('page-title'),
+  ...gradients('callout'),
+  ...gradients('stats-group'),
+  ...gradients('pull-quote'),
+  ...gradients('text-with-media'),
+];
+
+export function gradientPreview(id, args) {
+  return gradientPreviews.find((item) => item.id === id && item.args === args);
+}
+
 export const highlightTags = preview(
   'components-tags--tags',
   states.highlightTags,
@@ -33,8 +68,7 @@ export const emptyResults = preview(
 
 // A component used by several compositions needs each distinct state once.
 export const componentPreviews = [
-  ...bannerGradients,
-  ...containerGradients,
+  ...gradientPreviews,
   highlightTags,
   emptyResults,
   preview('components-accordion--accordion', {
@@ -122,6 +156,7 @@ export const componentPreviews = [
 // it in CI's focused contrast run without duplicating it in the full suite.
 const exampleDefaults = new Set([
   ...fullPageStories,
+  gradientComparison,
   'components-teaser-examples--resources',
   'components-teaser-examples--workshops',
   'components-forms-kitchen-sink-form--kitchen-sink-form',

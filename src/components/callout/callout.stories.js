@@ -5,7 +5,10 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
-import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
+import {
+  createContainerWidthControls,
+  gradientControl,
+} from '../../util/storybookContainerControls.js';
 import schema from './callout.component.yml';
 import docs from './callout.docs.js';
 import template from './callout.twig';
@@ -15,6 +18,7 @@ const widthControls = createContainerWidthControls({
   defaultWidth: schema.props.properties.callout__width.default,
 });
 const {
+  callout__gradient,
   callout__alignment,
   callout__ctas: actions,
   ...fixture
@@ -60,12 +64,14 @@ export default {
   ),
   args: {
     ...widthControls.args,
+    callout__gradient,
     callout__alignment,
     showPrimaryCta: true,
     showSecondaryCta: true,
   },
   argTypes: {
     ...widthControls.argTypes,
+    callout__gradient: gradientControl,
     callout__alignment: {
       name: 'Callout Alignment',
       control: {

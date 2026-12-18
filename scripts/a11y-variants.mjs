@@ -17,9 +17,9 @@ import { measureRenderedContrast } from './a11y-rendered-contrast.mjs';
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
 import { fullPageStories } from './full-page-examples.mjs';
 import {
-  bannerGradients,
   componentPreviews,
-  containerGradients,
+  gradientComparison,
+  gradientOptions,
   highlightTags,
 } from './storybook-cases.mjs';
 import {
@@ -74,12 +74,12 @@ const textureSurface = [
   '#storybook-root .container[data-component-texture]:not([data-component-style="contained"])',
   '#storybook-root .container[data-component-texture][data-component-style="contained"] > .container__inner',
 ].join(', ');
-const gradientSurface = '.js-container[data-component-gradient="true"]';
-const bannerGradient = '.container--banner[data-component-gradient="true"]';
+const gradientSurface = (gradient) =>
+  `.js-container[data-component-gradient="${gradient}"]`;
 const homeStory = 'examples-home--home';
 const homeGradients = [
-  '#section-home-introduction[data-component-gradient="true"]',
-  '#section-collaboration[data-component-gradient="true"]',
+  '#section-home-introduction[data-component-gradient="option-1"]',
+  '#section-collaboration[data-component-gradient="option-1"]',
 ];
 const linkGroupStory = 'components-link-group--link-group';
 const kitchenSinkBackgroundsStory =
@@ -102,6 +102,7 @@ const headerStory = 'components-header--header';
 const tabsStory = 'components-tabs--tabs';
 const jumpMenuStory = 'components-navigation-jump-menu--jump-menu';
 const measuredDefaults = [
+  gradientComparison,
   kitchenSinkBackgroundsStory,
   teaserBackgroundsStory,
   ...(skin === 'air'
@@ -996,27 +997,30 @@ const storyStates = {
 // Give previews driven by Controls the same default and opposite scans as
 // standalone stories. A full page always uses its authored sections.
 for (const item of componentPreviews) {
-  const { id, label, args } = item;
+  const { id, label, args, gradient, controls } = item;
   const state = { label, args };
-  if (bannerGradients.includes(item)) {
-    state.gradientSurface = `${bannerGradient} .banner__content`;
-    state.expected = `${bannerGradient}[data-component-colorway~="dark"]:has(.banner__actions .cta[data-cta-variant="link"] + .cta[data-cta-variant="link"])`;
-  } else if (containerGradients.includes(item)) {
-    state.gradientSurface = gradientSurface;
-    const actions = ['primary', 'secondary', 'link', 'clean']
-      .map((variant) => `:has(.cta[data-cta-variant="${variant}"])`)
-      .join('');
-    state.expected = `${gradientSurface}[data-component-colorway~="dark"]${actions}`;
+  if (gradient) {
+    state.gradientSurface = gradientSurface(gradient);
+    state.expected = `${state.gradientSurface}[data-component-colorway~="dark"]`;
+    if (controls.banner__gradient) {
+      state.gradientSurface += ' .banner__content';
+      state.expected +=
+        '.container--banner:has(.banner__actions .cta[data-cta-variant="link"] + .cta[data-cta-variant="link"])';
+    } else if (controls.container__gradient) {
+      state.expected += ['primary', 'secondary', 'link', 'clean']
+        .map((variant) => `:has(.cta[data-cta-variant="${variant}"])`)
+        .join('');
+    }
   } else if (item === highlightTags) {
     state.expected = '.js-container:has([data-tag-color="highlight"])';
   }
-  const states = [
-    ...[storyStates[id] ?? []].flat(),
-    {
+  const states = [storyStates[id] ?? []].flat();
+  if (!item.singleVariation) {
+    states.push({
       ...state,
       variations: fullPageStories.includes(id) ? [null] : [null, opposite],
-    },
-  ];
+    });
+  }
   if (state.gradientSurface || item === highlightTags) {
     for (const colorway of colorways) {
       states.push({
@@ -2098,6 +2102,8 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   let findings = issues;
   const requiredSurfaces = [];
   if (state?.gradientSurface) requiredSurfaces.push(state.gradientSurface);
+  if (id === gradientComparison)
+    requiredSurfaces.push(...gradientOptions.map(gradientSurface));
   if (id === homeStory) requiredSurfaces.push(...homeGradients);
   const backgroundsStory = id === kitchenSinkBackgroundsStory;
   const teasersOnBackgrounds = id === teaserBackgroundsStory;

@@ -451,7 +451,7 @@ function renderKitchenSinkOnBackgrounds({ colorway, width, showErrorSummary }) {
         container__id: `kitchen-sink-${background}`,
         container__colorway: colorway,
         container__colorway__variation: gradient ? 'dark' : 'light',
-        container__gradient: gradient,
+        container__gradient: gradient ? 'option-1' : 'none',
         container__texture: gradient ? null : 'waves',
         container__style: 'contained',
         container__show_background: true,

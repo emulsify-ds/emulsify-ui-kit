@@ -55,6 +55,8 @@ Choose a display with \`text_with_media__display\`.
 
 Set \`text_with_media__media_alignment\` to \`left\` or \`right\` and use \`text_with_media__focus\` to adjust the width balance with \`equal\`, \`media\`, or \`text\`. These choices take effect at the medium container breakpoint. Below it, the header, full-width media, and body stack in order. The media type defaults to \`image\`. With \`video\`, pass native sources and tracks or an embed URL and player title.
 
+Set \`text_with_media__gradient\` to \`option-1\`, \`option-2\` or \`option-3\` to paint a gradient behind the text and media in the dark variation. The default \`none\` respects \`text_with_media__show_background\`. [Compare the gradients](./?path=/story/layout-container--gradients).
+
 ## Accessibility
 
 Choose the heading level from the page outline. The heading comes first in every display, followed by the media and body. Provide descriptive alternative text for an informative image. Set \`text_with_media__image.decorative\` only for an image whose removal leaves the meaning unchanged.

@@ -331,6 +331,11 @@ test('the index includes styling for layout primitives', () => {
   assert.ok(
     container.dataAttributes['data-component-texture'].includes('waves'),
   );
+  assert.deepEqual(container.dataAttributes['data-component-gradient'], [
+    'option-1',
+    'option-2',
+    'option-3',
+  ]);
   assert.ok('--content-width-wide' in container.customProperties);
 });
 

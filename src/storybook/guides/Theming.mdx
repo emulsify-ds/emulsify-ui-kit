@@ -59,7 +59,9 @@ Air always blurs floating surfaces such as menus, pickers, dialogs, sticky bars,
 
 Set `--glass-opacity`, `--glass-blur`, `--glass-saturation`, or `--glass-shadow` on an ancestor to adjust the glass. Set `--glass-blur: 0` and `--glass-opacity: 100%` for solid Air where style queries are supported. Set `--glass-shadow: none` to remove the rims and shadow. Reduced Transparency uses opaque surfaces, forced colours keep their boundaries, and print removes the tint, blur, and shadow.
 
-Set `container__gradient: true` or `banner__gradient: true` for the brand gradient. Both skins draw these options, which use the section's dark variation for legible text. You can pair the gradient with a texture.
+[Compare the gradients](./?path=/story/layout-container--gradients) in your colorway. Leave **Brand Gradient** at **None** or choose **Option 1**, **Option 2** or **Option 3**. For example, set `container__gradient: 'option-2'` for a warm diagonal. Air and Classic draw each gradient behind the texture, using the dark variation. Structure only keeps the variation without drawing a gradient.
+
+Banner, Hero, Page Title, Callout, Stats Group, Pull Quote and Text with Media offer the same choices through their own props, such as `banner__gradient: 'option-3'`.
 
 Air bends the edges of blurred glass automatically in supported browsers. The skin supplies both SVG filters. Other browsers keep the blur and tint. The same stylesheet works in Storybook, Drupal, WordPress and standalone projects. [Glass hooks and fallbacks](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#glass-in-air)
 

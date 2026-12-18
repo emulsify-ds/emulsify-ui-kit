@@ -27,11 +27,11 @@
     @include glass.glass-context(false);
   }
 
-  .container:where([data-component-texture], [data-component-gradient='true']) {
+  .container:where([data-component-texture], [data-component-gradient]) {
     @include glass.glass-context;
   }
 
-  .container[data-component-texture]:not([data-component-gradient='true']) {
+  .container[data-component-texture]:not([data-component-gradient]) {
     &:not([data-component-style='contained']),
     &[data-component-style='contained'] > .container__inner {
       background-image: linear-gradient(
@@ -111,7 +111,7 @@
     }
   }
 
-  @scope (.container[data-component-gradient='true']) to (.container[data-component-bg='true']:not([data-component-gradient='true'])) {
+  @scope (.container[data-component-gradient]) to (.container[data-component-bg='true']:not([data-component-gradient])) {
     .cta[data-cta-variant='secondary'] {
       --cta-color: white;
       --cta-color-hover: white;

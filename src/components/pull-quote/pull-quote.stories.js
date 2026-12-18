@@ -5,7 +5,10 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
-import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
+import {
+  createContainerWidthControls,
+  gradientControl,
+} from '../../util/storybookContainerControls.js';
 import schema from './pull-quote.component.yml';
 import docs from './pull-quote.docs.js';
 import template from './pull-quote.twig';
@@ -16,6 +19,7 @@ const widthControls = createContainerWidthControls({
   defaultWidth: properties.pull_quote__width.default,
 });
 const {
+  pull_quote__gradient,
   pull_quote__quote,
   pull_quote__name,
   pull_quote__subtitle,
@@ -46,6 +50,7 @@ export default {
   ),
   args: {
     ...widthControls.args,
+    pull_quote__gradient,
     pull_quote__style,
     pull_quote__image_layout,
     pull_quote__quote,
@@ -55,6 +60,7 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
+    pull_quote__gradient: gradientControl,
     pull_quote__style: {
       name: 'Pull Quote Style',
       control: {

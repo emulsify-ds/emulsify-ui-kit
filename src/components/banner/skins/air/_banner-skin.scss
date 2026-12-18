@@ -78,7 +78,7 @@
     // The Container texture recipe supplies this wash when texture is present.
     &[data-component-bg='true']:not(
         [data-component-texture],
-        [data-component-gradient='true']
+        [data-component-gradient]
       ):has(> .container__inner > .banner[data-banner-style='color-block']) {
       background-image: linear-gradient(
         160deg,
@@ -107,14 +107,14 @@
     }
   }
 
-  .container--banner:not([data-component-gradient='true'])
+  .container--banner:not([data-component-gradient])
     > .container__inner
     > .banner[data-banner-style='color-block']
     > .banner__content {
     @include -panel-glass(regular);
   }
 
-  .container--banner:not([data-component-gradient='true'])
+  .container--banner:not([data-component-gradient])
     > .container__inner
     > .banner[data-banner-style='overlay']
     > .banner__content {
@@ -129,7 +129,7 @@
     }
   }
 
-  .container--banner[data-component-gradient='true']
+  .container--banner[data-component-gradient]
     > .container__inner
     > .banner
     > .banner__content {

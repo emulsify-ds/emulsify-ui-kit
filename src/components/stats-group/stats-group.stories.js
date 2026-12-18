@@ -6,7 +6,10 @@ import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
 import { loadStorybookIcons } from '../../util/storybookIcons.js';
-import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
+import {
+  createContainerWidthControls,
+  gradientControl,
+} from '../../util/storybookContainerControls.js';
 import schema from './stats-group.component.yml';
 import docs from './stats-group.docs.js';
 import template from './stats-group.twig';
@@ -16,6 +19,7 @@ const widthControls = createContainerWidthControls({
   defaultWidth: schema.props.properties.stats_group__width.default,
 });
 const {
+  stats_group__gradient,
   stats_group__grid_columns,
   stats_group__alignment,
   stats_group__animate,
@@ -67,6 +71,7 @@ export default {
   ),
   args: {
     ...widthControls.args,
+    stats_group__gradient,
     stats_group__grid_columns,
     stats_group__alignment,
     statsGroupTrends: false,
@@ -74,6 +79,7 @@ export default {
   },
   argTypes: {
     ...widthControls.argTypes,
+    stats_group__gradient: gradientControl,
     stats_group__grid_columns: {
       name: 'Stats Group Columns',
       control: {

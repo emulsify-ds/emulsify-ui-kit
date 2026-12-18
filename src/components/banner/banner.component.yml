@@ -259,10 +259,11 @@ props:
       description: Paint the active colorway's background on the section.
       default: true
     banner__gradient:
-      type: [boolean, 'null']
+      type: [string, 'null']
       title: Brand gradient
-      description: Paint the section's brand gradient and use the dark variation. In Overlay, the gradient replaces the decorative media.
-      default: false
+      description: Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture. In Overlay, the gradient replaces decorative cover media.
+      enum: [none, option-1, option-2, option-3, null]
+      default: none
     banner__texture:
       type: [string, 'null']
       title: Texture

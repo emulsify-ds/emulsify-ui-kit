@@ -39,6 +39,8 @@ Pass the rendered introduction in \`hero__text\`. The introduction and composed 
 
 Set the media type to image, video, or none. Place media on either side when the container is wide enough. The tall variant adds a minimum height to the wide layout. Set the heading level to match the page outline.
 
+The Hero paints its background by default. Choose \`option-1\`, \`option-2\` or \`option-3\` for \`hero__gradient\` to span the copy and media columns with a gradient in the dark variation. The default \`none\` respects \`hero__show_background\`. [Compare the gradients](./?path=/story/layout-container--gradients).
+
 ## Accessibility
 
 Provide alternative text when an image adds information. An image without alternative text is decorative by default. Give informative video a descriptive title, captions for meaningful audio, and a transcript or description when required. Reserve background playback for decorative footage. It starts muted only when the viewer allows motion, responds to changes in that setting, and offers a visible play or pause button. The native controls work before the enhancement attaches. [WCAG Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)

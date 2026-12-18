@@ -21,6 +21,19 @@ function appearanceSelect(name, options, labels, condition) {
   };
 }
 
+const gradientLabels = {
+  none: 'None',
+  'option-1': 'Option 1',
+  'option-2': 'Option 2',
+  'option-3': 'Option 3',
+};
+
+export const gradientControl = appearanceSelect(
+  'Brand Gradient',
+  Object.keys(gradientLabels),
+  gradientLabels,
+);
+
 /**
  * Expose the Container widths that preview markup accepts.
  *
