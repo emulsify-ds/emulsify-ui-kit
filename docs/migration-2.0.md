@@ -93,13 +93,15 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `components-forms--select-dropdowns` | `components-forms-form-inputs--select` |
 | `components-forms-form-input--form-input` | Choose a field family under `components-forms-form-inputs--*`. Use Input Type in Textfield, Checkbox, and Radio to select a variant. |
 | `components-header--compact` | `components-header--header` with Header Width set to Narrow |
-| `components-typography--headings`, `components-heading--display`, `components-heading--linked` | `components-heading--heading`. Choose Display for Heading Size or turn on Link Heading. |
+| `components-heading--heading`, `components-heading--docs` | `components-typography-heading--heading`, `components-typography-heading--docs` |
+| `components-typography--headings`, `components-heading--display`, `components-heading--linked` | `components-typography-heading--heading`. Choose Display for Heading Size or turn on Link Heading. |
 | `components-hero--background-video`, `components-hero--copy-only` | `components-hero--hero` with Media Type set to Video and Background Video on, or Media Type set to None |
 | `components-media-icons--icons`, `components-icons--icons`, `base-icons--library` | `components-icon--icon` lists the kit's SVGs. `guides-icon-browser--icon-browser` searches Google's Material Symbols. |
 | `components-icon--meaningful`, `components-icon--decorative` | `components-icon--icon`. See `components-icon--docs` for meaningful and decorative use. |
 | `components-media-image--image`, `components-image--figure`, `components-image--decorative` | `components-image--image`. Use Show Caption and Show Copyright for the figure. The Image docs and render tests cover decorative images. |
 | `components-link-group--boxes` | `components-link-group--link-group` with Link Group Display set to Boxes |
-| `components-typography-list--unordered`, `components-typography-list--ordered`, `components-list--unordered`, `components-list--ordered`, `components-list--inline` | `components-list--list`. Choose Unordered or Ordered for List Type, or choose Inline for List Style. |
+| `components-list--list`, `components-list--docs` | `components-typography-list--list`, `components-typography-list--docs` |
+| `components-typography-list--unordered`, `components-typography-list--ordered`, `components-list--unordered`, `components-list--ordered`, `components-list--inline` | `components-typography-list--list`. Choose Unordered or Ordered for List Type, or choose Inline for List Style. |
 | `components-logo--linked` | `components-logo--logo` with Link to Home on |
 | `components-media-box--video` | `components-media-box--media-box` with Media Type set to Video |
 | `components-navigation-base--menu` | `components-navigation-main--main` (Base Navigation is internal) |
@@ -115,7 +117,8 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `components-typography--tables`, `components-table--wide` | `components-table--table`. Turn on Wide Table to preview seven columns. |
 | `components-tabs--narrow` | `components-tabs--tabs` with Tabs Width set to Narrow, Show Heading off, and Active Tab set to Access |
 | `components-tags--color-accents` | `components-tags--tags` with Show Color Accents on |
-| `components-typography--random`, `components-text--inline-elements`, `components-text--single-element` | `components-text--text` with Text Example set to Inline Elements or Single Element |
+| `components-text--text`, `components-text--docs` | `components-typography-text--text`, `components-typography-text--docs` |
+| `components-typography--random`, `components-text--inline-elements`, `components-text--single-element` | `components-typography-text--text` with Text Example set to Inline Elements or Single Element |
 | `components-text-with-image--text-with-image`, `components-text-with-image--image-right` | `components-text-with-media--text-with-media`. Set Media Type to Image. Choose Right for Media Alignment and Media for Text with Media Focus to preview the former right-aligned composition. |
 | `components-typography--code`, `components-typography--preformatted` | `components-code--code` |
 | `components-media-video--video-embed`, `components-media-video--video-html-5`, `components-video--video-embed`, `components-video--video-html-5` | `components-video--video` with Video Type set to Embed or HTML5 |
