@@ -281,7 +281,7 @@ function renderOnBackgrounds({ colorway, colorwayVariation }) {
       id: 'gradient',
       title: 'On a brand gradient with the waves texture',
       texture: 'waves',
-      gradient: true,
+      gradient: 'option-1',
       columns: 2,
       focus: 1,
       teasers: [

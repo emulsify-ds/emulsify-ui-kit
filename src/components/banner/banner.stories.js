@@ -6,7 +6,10 @@ import { renderTwig } from '@emulsify/core/storybook';
 
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
-import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
+import {
+  createContainerWidthControls,
+  gradientControl,
+} from '../../util/storybookContainerControls.js';
 import '../video/video.js';
 import schema from './banner.component.yml';
 import docs from './banner.docs.js';
@@ -97,11 +100,7 @@ export default {
       options: properties.banner__style.enum.filter(Boolean),
       table: appearance,
     },
-    banner__gradient: {
-      name: 'Brand Gradient',
-      control: 'boolean',
-      table: appearance,
-    },
+    banner__gradient: gradientControl,
     banner__texture: {
       name: 'Banner Texture',
       control: {

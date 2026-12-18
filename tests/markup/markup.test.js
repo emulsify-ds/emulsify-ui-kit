@@ -301,13 +301,13 @@ for (const [schemaFile, schema] of schemas) {
       ])('renders the Container %s', (label, overrides, colorway) => {
         const markup = renderCase(
           label,
-          { ...args, ...overrides, container__gradient: true },
+          { ...args, ...overrides, container__gradient: 'option-1' },
           true,
           { includeLayout: true },
         );
         expect(markup.firstElementChild.dataset).toMatchObject({
           componentBg: 'true',
-          componentGradient: 'true',
+          componentGradient: 'option-1',
           componentColorway: colorway,
         });
         expect(markup).toMatchSnapshot();
@@ -326,7 +326,7 @@ for (const [schemaFile, schema] of schemas) {
           {
             ...args,
             banner__style: style,
-            banner__gradient: true,
+            banner__gradient: 'option-1',
             banner__texture: texture,
             banner__colorway: 'sea-salt',
             banner__colorway__variation: 'light',
@@ -336,7 +336,7 @@ for (const [schemaFile, schema] of schemas) {
         const section = markup.firstElementChild;
         expect(section.dataset).toMatchObject({
           componentBg: 'true',
-          componentGradient: 'true',
+          componentGradient: 'option-1',
           componentColorway: 'sea-salt dark',
         });
         expect(section.dataset.componentTexture).toBe(
@@ -463,6 +463,7 @@ for (const [schemaFile, schema] of schemas) {
           label,
           { ...args, ...videoSources, ...overrides },
           true,
+          prop === 'container__gradient' ? { includeLayout: true } : undefined,
         );
         if (prop === 'container__intro__position') {
           // The position can reorder the intro, but must preserve its markup.
@@ -588,7 +589,7 @@ function renderState(meta, state, colorwayVariation = 'light') {
 test('Banner and Container gradients force dark without an extra colorway scope', async () => {
   const { default: banner } =
     await import('../../src/components/banner/banner.stories.js');
-  const { default: container } =
+  const { default: container, Container } =
     await import('../../src/layout/container/container.stories.js');
   function treatments(meta, states) {
     return states.map((state) => {
@@ -596,7 +597,7 @@ test('Banner and Container gradients force dark without an extra colorway scope'
       const scopes = markup.querySelectorAll('[data-component-colorway]');
       expect(scopes).toHaveLength(1);
       expect(scopes[0].dataset.componentColorway).toBe('sea-salt dark');
-      expect(scopes[0].dataset.componentGradient).toBe('true');
+      expect(scopes[0].dataset.componentGradient).toBe('option-1');
       const style =
         markup.querySelector('[data-banner-style]')?.dataset.bannerStyle ??
         scopes[0].dataset.componentStyle;
@@ -609,7 +610,9 @@ test('Banner and Container gradients force dark without an extra colorway scope'
     ['overlay', undefined],
     ['overlay', 'waves'],
   ]);
-  expect(treatments(container, containerGradients)).toEqual([
+  expect(
+    treatments({ ...container, ...Container }, containerGradients),
+  ).toEqual([
     ['none', undefined],
     ['none', 'waves'],
     ['contained', undefined],

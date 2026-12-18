@@ -47,10 +47,11 @@ props:
       description: Paint the active colorway's background on the outer wrapper.
       default: false
     container__gradient:
-      type: [boolean, 'null']
+      type: [string, 'null']
       title: Brand gradient
-      description: Paint a brand gradient behind the section. The section renders in its colorway's dark variation, so text stays readable, and a texture draws over it.
-      default: false
+      description: Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.
+      enum: [none, option-1, option-2, option-3, null]
+      default: none
     container__texture:
       type: [string, 'null']
       title: Background texture

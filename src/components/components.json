@@ -1693,13 +1693,20 @@
         {
           "name": "banner__gradient",
           "type": [
-            "boolean",
+            "string",
             "null"
           ],
           "title": "Brand gradient",
-          "description": "Paint the section's brand gradient and use the dark variation. In Overlay, the gradient replaces the decorative media.",
+          "description": "Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture. In Overlay, the gradient replaces decorative cover media.",
           "required": false,
-          "default": false
+          "enum": [
+            "none",
+            "option-1",
+            "option-2",
+            "option-3",
+            null
+          ],
+          "default": "none"
         },
         {
           "name": "banner__heading",
@@ -1935,9 +1942,7 @@
           "data-component-bg": [
             "true"
           ],
-          "data-component-gradient": [
-            "true"
-          ],
+          "data-component-gradient": [],
           "data-component-texture": [],
           "data-cta-variant": [
             "link",
@@ -15591,13 +15596,20 @@
         {
           "name": "container__gradient",
           "type": [
-            "boolean",
+            "string",
             "null"
           ],
           "title": "Brand gradient",
-          "description": "Paint a brand gradient behind the section. The section renders in its colorway's dark variation, so text stays readable, and a texture draws over it.",
+          "description": "Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.",
           "required": false,
-          "default": false
+          "enum": [
+            "none",
+            "option-1",
+            "option-2",
+            "option-3",
+            null
+          ],
+          "default": "none"
         },
         {
           "name": "container__heading",
@@ -15958,7 +15970,10 @@
           ],
           "data-component-colorway": [],
           "data-component-gradient": [
-            "true"
+            "none",
+            "option-1",
+            "option-2",
+            "option-3"
           ],
           "data-component-layout": [
             "inline",

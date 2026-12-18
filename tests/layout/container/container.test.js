@@ -91,19 +91,27 @@ test.each([
     'sea-salt dark',
   ],
 ])('uses dark colorway roles for a gradient with %j', (props, colorway) => {
-  const container = renderContainer({ ...props, container__gradient: true });
+  for (const gradient of ['option-1', 'option-2', 'option-3']) {
+    const container = renderContainer({
+      ...props,
+      container__gradient: gradient,
+    });
 
-  expect(container.dataset.componentColorway).toBe(colorway);
-  expect(container.dataset.componentGradient).toBe('true');
-  expect(container.dataset.componentBg).toBe('true');
+    expect(container.dataset.componentColorway).toBe(colorway);
+    expect(container.dataset.componentGradient).toBe(gradient);
+    expect(container.dataset.componentBg).toBe('true');
+  }
 });
 
-test.each([false, null])('leaves the gradient off for %j', (gradient) => {
-  const container = renderContainer({ container__gradient: gradient });
+test.each(['none', null, true, false, 'true', 'option-4'])(
+  'leaves the gradient off for %j',
+  (gradient) => {
+    const container = renderContainer({ container__gradient: gradient });
 
-  expect(container.dataset.componentGradient).toBeUndefined();
-  expect(container.dataset.componentColorway).toBeUndefined();
-});
+    expect(container.dataset.componentGradient).toBeUndefined();
+    expect(container.dataset.componentColorway).toBeUndefined();
+  },
+);
 
 function withColorways(names, defaultName) {
   const source = readFileSync(template.path, 'utf8').replace(
@@ -147,7 +155,7 @@ test('keeps an explicitly requested variation without installed colorways', () =
       'dark',
     ],
     [{ container__colorway__variation: 'dark' }, 'dark'],
-    [{ container__gradient: true }, 'dark'],
+    [{ container__gradient: 'option-1' }, 'dark'],
     [{}, undefined],
   ]) {
     document.body.innerHTML = system.render(props);

@@ -9,7 +9,7 @@
  # - container__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
  # - container__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
  # - container__show_background: Paint the active colorway's background on the outer wrapper.
- # - container__gradient: Paint a brand gradient behind the section. The section renders in its colorway's dark variation, so text stays readable, and a texture draws over it.
+ # - container__gradient: Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.
  # - container__texture: Decorative pattern on the container's background surface.
  # - container__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
  # - container__layout: Stack the introduction and content or lay them out side by side at the medium container breakpoint.
@@ -62,7 +62,11 @@
 {% set container__width = legacy_widths[container__width]|default(container__width) %}
 {% set container__width = container__width in ['narrow', 'content', 'wide', 'full'] ? container__width : 'content' %}
 
-{% set gradient = container__gradient is same as(true) %}
+{% set gradient = (
+  container__gradient is same as('option-1') or
+  container__gradient is same as('option-2') or
+  container__gradient is same as('option-3')
+) ? container__gradient : null %}
 {% set colorway = container__colorway|default('')|trim %}
 {% set scope = null %}
 {% if gradient or colorway or container__colorway__variation %}
@@ -97,7 +101,7 @@
   'data-component-layout': container__layout|default('stacked'),
   'data-component-style': container__style|default('none'),
   'data-component-spacing': container__spacing|default('one'),
-  'data-component-gradient': gradient ? 'true' : null,
+  'data-component-gradient': gradient,
   'data-component-texture': container__texture in ['waves', 'blueprint', 'dot-grid', 'contour'] ? container__texture : null,
 }) %}
 

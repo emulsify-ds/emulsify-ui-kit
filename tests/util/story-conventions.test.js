@@ -39,6 +39,7 @@ const navigationNames = {
   Social: 'Social Navigation',
 };
 const formInputsFile = 'src/components/forms/form-input/form-input.stories.js';
+const containerFile = 'src/layout/container/container.stories.js';
 const kitchenSinkFile = 'src/components/forms/forms.stories.js';
 const formInputStories = [
   'Checkbox',
@@ -107,7 +108,7 @@ function expectTeaserBackgrounds(markup, { colorway, colorwayVariation }) {
       'waves',
       undefined,
     ],
-    ['section-teasers-gradient', `${colorway} dark`, 'waves', 'true'],
+    ['section-teasers-gradient', `${colorway} dark`, 'waves', 'option-1'],
     ['section-teasers-dark', `${colorway} dark`, undefined, undefined],
   ]);
   for (const style of ['minimal', 'framed', 'card', 'postcard', 'spotlight']) {
@@ -455,7 +456,9 @@ for (const file of storyFiles) {
           ].sort()
         : file === kitchenSinkFile
           ? [segment, 'Kitchen sink on backgrounds']
-          : [segment];
+          : file === containerFile
+            ? ['Container', 'Gradients']
+            : [segment];
     expect(names.sort()).toEqual(expected);
     if (formInputs) expect(meta.title).toBe('Components/Forms/Form Inputs');
     if (teaserExamples) expect(meta.title).toBe('Components/Teaser/Examples');
@@ -578,7 +581,27 @@ for (const file of storyFiles) {
             `language__display:${values.language__display};currentLanguage:${link.hreflang}`,
           );
         }
-        if (teaserExamples && story.name === teaserBackgroundsName) {
+        if (file === containerFile && exportName === 'Gradients') {
+          expect(story.parameters.controls.include).toEqual([
+            'container__show_texture',
+            'container__texture',
+          ]);
+          expect(
+            [...selected].map(({ dataset }) => [
+              dataset.componentGradient,
+              dataset.componentColorway,
+              dataset.componentTexture,
+            ]),
+          ).toEqual(
+            [undefined, 'option-1', 'option-2', 'option-3'].map((option) => [
+              option,
+              colorway + ' ' + (option ? 'dark' : colorwayVariation),
+              values.container__show_texture
+                ? values.container__texture
+                : undefined,
+            ]),
+          );
+        } else if (teaserExamples && story.name === teaserBackgroundsName) {
           expectTeaserBackgrounds(markup, { colorway, colorwayVariation });
         } else if (
           file === kitchenSinkFile &&

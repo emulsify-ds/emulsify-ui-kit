@@ -5,11 +5,15 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
-import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
+import {
+  createContainerWidthControls,
+  gradientControl,
+} from '../../util/storybookContainerControls.js';
 import { containerGradients } from '../../util/storybook-section-states.js';
 import docs from './container.docs.js';
 import schema from './container.yml';
 import containerTwig from './container.twig';
+import gridTwig from '../grid/grid.twig';
 
 const { argTypes: widthControls, args: widthDefaults } =
   createContainerWidthControls({ componentName: 'Container' });
@@ -23,6 +27,9 @@ const spacingLabels = {
   three: '3x Spacing',
   four: '4x Spacing',
 };
+const activeGradients = gradientControl.options.filter(
+  (value) => value !== 'none',
+);
 const textureLabels = {
   waves: 'Waves',
   blueprint: 'Blueprint',
@@ -59,7 +66,7 @@ function gradientContent() {
 export default {
   title: 'Layout/Container',
   tags: ['autodocs'],
-  parameters: { docs, percy: { additionalSnapshots: containerGradients } },
+  parameters: { docs },
   render: renderTwig(
     ({
       width,
@@ -71,7 +78,7 @@ export default {
       containerTwig({
         ...fixture,
         ...args,
-        ...(args.container__gradient &&
+        ...(activeGradients.includes(args.container__gradient) &&
           ctaTwig && {
             container__id: 'sky',
             container__content: gradientContent(),
@@ -126,11 +133,7 @@ export default {
         schema.props.properties.container__align_intro.enum.filter(Boolean),
       table: appearance,
     },
-    container__gradient: {
-      name: 'Brand Gradient',
-      control: 'boolean',
-      table: appearance,
-    },
+    container__gradient: gradientControl,
     container__show_texture: {
       name: 'Show Background Texture',
       control: 'boolean',
@@ -181,4 +184,42 @@ export default {
   },
 };
 
-export const Container = {};
+export const Container = {
+  parameters: { percy: { additionalSnapshots: containerGradients } },
+};
+
+export const Gradients = {
+  parameters: {
+    controls: { include: ['container__show_texture', 'container__texture'] },
+  },
+  render: renderTwig(
+    ({
+      colorway,
+      colorwayVariation,
+      container__show_texture,
+      container__texture,
+    }) =>
+      gridTwig({
+        grid__columns: 4,
+        grid__spacing: 'quarter',
+        grid__content: gradientControl.options
+          .map((option) =>
+            containerTwig({
+              container__colorway: colorway,
+              container__colorway__variation: colorwayVariation,
+              container__show_background: true,
+              container__gradient: option,
+              container__texture: container__show_texture
+                ? container__texture
+                : 'none',
+              container__spacing: 'two',
+              container__heading: gradientControl.control.labels[option],
+              container__content:
+                'Explore the night sky with guides from the planetarium.',
+            }),
+          )
+          .join(''),
+      }),
+    { context: storybookContainerContext },
+  ),
+};

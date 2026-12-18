@@ -16,7 +16,7 @@ function gradient(name, style, texture = 'none') {
     name: 'Examples/Banner: ' + name,
     args: {
       banner__style: style,
-      banner__gradient: true,
+      banner__gradient: 'option-1',
       banner__texture: texture,
       showSecondaryCta: true,
     },
@@ -31,18 +31,21 @@ export const bannerGradients = [
 ];
 
 export const containerGradients = [
-  { name: 'Examples/Container: Gradient', args: { container__gradient: true } },
+  {
+    name: 'Examples/Container: Gradient',
+    args: { container__gradient: 'option-1' },
+  },
   {
     name: 'Examples/Container: Gradient With Texture',
     args: {
-      container__gradient: true,
+      container__gradient: 'option-1',
       container__show_texture: true,
       container__texture: 'waves',
     },
   },
   {
     name: 'Examples/Container: Gradient Contained',
-    args: { container__gradient: true, container__style: 'contained' },
+    args: { container__gradient: 'option-1', container__style: 'contained' },
   },
 ];
 

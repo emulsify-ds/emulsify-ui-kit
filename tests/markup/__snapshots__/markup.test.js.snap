@@ -8440,7 +8440,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-600 palette sets the 600 step of the brand blue ramp. accordion banner disclosure form-input forms offcanvas process-list pull-quote table tags teaser text"
+              data-token-keywords="--pal-brand-600 palette sets the 600 step of the brand blue ramp. accordion banner container disclosure form-input forms offcanvas process-list pull-quote table tags teaser text"
             >
               <button
                 aria-label="Copy --pal-brand-600"
@@ -8464,7 +8464,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #009fe4
               </code>
               <p>
-                Used by accordion, banner, disclosure, form-input, forms, offcanvas, process-list, pull-quote, table, tags, teaser, text.
+                Used by accordion, banner, container, disclosure, form-input, forms, offcanvas, process-list, pull-quote, table, tags, teaser, text.
               </p>
             </li>
             <li
@@ -8843,7 +8843,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-accent-600 palette sets the 600 step of the accent orange ramp. accordion banner disclosure form-input forms offcanvas process-list pull-quote table tags teaser text"
+              data-token-keywords="--pal-accent-600 palette sets the 600 step of the accent orange ramp. accordion banner container disclosure form-input forms offcanvas process-list pull-quote table tags teaser text"
             >
               <button
                 aria-label="Copy --pal-accent-600"
@@ -8867,7 +8867,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #ffa705
               </code>
               <p>
-                Used by accordion, banner, disclosure, form-input, forms, offcanvas, process-list, pull-quote, table, tags, teaser, text.
+                Used by accordion, banner, container, disclosure, form-input, forms, offcanvas, process-list, pull-quote, table, tags, teaser, text.
               </p>
             </li>
             <li
@@ -19650,7 +19650,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-primary role sets the primary color in the active colorway variation. accordion disclosure form-input forms offcanvas process-list pull-quote table tags teaser text"
+              data-token-keywords="--clr-primary role sets the primary color in the active colorway variation. accordion container disclosure form-input forms offcanvas process-list pull-quote table tags teaser text"
             >
               <button
                 aria-label="Copy --clr-primary"
@@ -19733,7 +19733,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, disclosure, form-input, forms, offcanvas, process-list, pull-quote, table, tags, teaser, text.
+                Used by accordion, container, disclosure, form-input, forms, offcanvas, process-list, pull-quote, table, tags, teaser, text.
               </p>
             </li>
             <li
@@ -21935,7 +21935,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-signal role colors decorative signals such as badge dots and date icons. tags teaser"
+              data-token-keywords="--clr-signal role colors decorative signals such as badge dots and date icons. container tags teaser"
             >
               <button
                 aria-label="Copy --clr-signal"
@@ -22018,7 +22018,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by tags, teaser.
+                Used by container, tags, teaser.
               </p>
             </li>
             <li
@@ -37641,7 +37641,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkOnBackgrounds 1`] = `
       data-component-alignment="center"
       data-component-bg="true"
       data-component-colorway="cast-iron dark"
-      data-component-gradient="true"
+      data-component-gradient="option-1"
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="contained"
@@ -40466,7 +40466,7 @@ exports[`Components/Teaser/Examples OnBackgrounds 1`] = `
       data-component-alignment="center"
       data-component-bg="true"
       data-component-colorway="cast-iron dark"
-      data-component-gradient="true"
+      data-component-gradient="option-1"
       data-component-layout="stacked"
       data-component-spacing="one"
       data-component-style="none"
@@ -43429,7 +43429,7 @@ exports[`Examples/Home home 1`] = `
             data-component-alignment="center"
             data-component-bg="true"
             data-component-colorway="sea-salt dark"
-            data-component-gradient="true"
+            data-component-gradient="option-1"
             data-component-layout="stacked"
             data-component-spacing="none"
             data-component-style="none"
@@ -43526,7 +43526,7 @@ exports[`Examples/Home home 1`] = `
             data-component-alignment="center"
             data-component-bg="true"
             data-component-colorway="blue-plate dark"
-            data-component-gradient="true"
+            data-component-gradient="option-1"
             data-component-layout="stacked"
             data-component-spacing="one"
             data-component-style="none"
@@ -75248,6 +75248,537 @@ exports[`src/components/banner/banner.component.yml banner__colorway__variation 
 </DocumentFragment>
 `;
 
+exports[`src/components/banner/banner.component.yml banner__gradient = "none" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--banner container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="dot-grid"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="banner"
+        data-banner-alignment="left"
+        data-banner-style="color-block"
+      >
+        <div
+          class="banner__content"
+        >
+          <p
+            class="banner__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="banner__heading banner__heading--h2 heading"
+            data-heading-style="h2"
+          >
+            Make room for creativity
+          </h2>
+          <div
+            class="banner__text"
+          >
+            Try a hands-on activity and learn to use equipment in the library workshop.
+          </div>
+          <div
+            class="banner__actions"
+          >
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/hours"
+            >
+              <span
+                class="cta__label"
+              >
+                See library hours
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div
+          class="banner__media"
+        >
+          <img
+            alt="A film camera on a tripod"
+            class="image"
+            height="451"
+            loading="eager"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/banner/banner.component.yml banner__gradient = "option-1" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--banner container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-1"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="dot-grid"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="banner"
+        data-banner-alignment="left"
+        data-banner-style="color-block"
+      >
+        <div
+          class="banner__content"
+        >
+          <p
+            class="banner__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="banner__heading banner__heading--h2 heading"
+            data-heading-style="h2"
+          >
+            Make room for creativity
+          </h2>
+          <div
+            class="banner__text"
+          >
+            Try a hands-on activity and learn to use equipment in the library workshop.
+          </div>
+          <div
+            class="banner__actions"
+          >
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/hours"
+            >
+              <span
+                class="cta__label"
+              >
+                See library hours
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div
+          class="banner__media"
+        >
+          <img
+            alt="A film camera on a tripod"
+            class="image"
+            height="451"
+            loading="eager"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/banner/banner.component.yml banner__gradient = "option-2" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--banner container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-2"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="dot-grid"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="banner"
+        data-banner-alignment="left"
+        data-banner-style="color-block"
+      >
+        <div
+          class="banner__content"
+        >
+          <p
+            class="banner__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="banner__heading banner__heading--h2 heading"
+            data-heading-style="h2"
+          >
+            Make room for creativity
+          </h2>
+          <div
+            class="banner__text"
+          >
+            Try a hands-on activity and learn to use equipment in the library workshop.
+          </div>
+          <div
+            class="banner__actions"
+          >
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/hours"
+            >
+              <span
+                class="cta__label"
+              >
+                See library hours
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div
+          class="banner__media"
+        >
+          <img
+            alt="A film camera on a tripod"
+            class="image"
+            height="451"
+            loading="eager"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/banner/banner.component.yml banner__gradient = "option-3" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--banner container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-3"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="dot-grid"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="banner"
+        data-banner-alignment="left"
+        data-banner-style="color-block"
+      >
+        <div
+          class="banner__content"
+        >
+          <p
+            class="banner__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="banner__heading banner__heading--h2 heading"
+            data-heading-style="h2"
+          >
+            Make room for creativity
+          </h2>
+          <div
+            class="banner__text"
+          >
+            Try a hands-on activity and learn to use equipment in the library workshop.
+          </div>
+          <div
+            class="banner__actions"
+          >
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/hours"
+            >
+              <span
+                class="cta__label"
+              >
+                See library hours
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div
+          class="banner__media"
+        >
+          <img
+            alt="A film camera on a tripod"
+            class="image"
+            height="451"
+            loading="eager"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/banner/banner.component.yml banner__gradient = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--banner container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="dot-grid"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="banner"
+        data-banner-alignment="left"
+        data-banner-style="color-block"
+      >
+        <div
+          class="banner__content"
+        >
+          <p
+            class="banner__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="banner__heading banner__heading--h2 heading"
+            data-heading-style="h2"
+          >
+            Make room for creativity
+          </h2>
+          <div
+            class="banner__text"
+          >
+            Try a hands-on activity and learn to use equipment in the library workshop.
+          </div>
+          <div
+            class="banner__actions"
+          >
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--link"
+              data-cta-variant="link"
+              href="/hours"
+            >
+              <span
+                class="cta__label"
+              >
+                See library hours
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div
+          class="banner__media"
+        >
+          <img
+            alt="A film camera on a tripod"
+            class="image"
+            height="451"
+            loading="eager"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
 exports[`src/components/banner/banner.component.yml banner__heading_level = 2 1`] = `
 <DocumentFragment>
   <section
@@ -78424,7 +78955,7 @@ exports[`src/components/banner/banner.component.yml renders the Banner color-blo
     data-component-alignment="center"
     data-component-bg="true"
     data-component-colorway="sea-salt dark"
-    data-component-gradient="true"
+    data-component-gradient="option-1"
     data-component-layout="stacked"
     data-component-spacing="two"
     data-component-style="none"
@@ -78530,7 +79061,7 @@ exports[`src/components/banner/banner.component.yml renders the Banner color-blo
     data-component-alignment="center"
     data-component-bg="true"
     data-component-colorway="sea-salt dark"
-    data-component-gradient="true"
+    data-component-gradient="option-1"
     data-component-layout="stacked"
     data-component-spacing="two"
     data-component-style="none"
@@ -78637,7 +79168,7 @@ exports[`src/components/banner/banner.component.yml renders the Banner overlay g
     data-component-alignment="center"
     data-component-bg="true"
     data-component-colorway="sea-salt dark"
-    data-component-gradient="true"
+    data-component-gradient="option-1"
     data-component-layout="stacked"
     data-component-spacing="two"
     data-component-style="none"
@@ -78731,7 +79262,7 @@ exports[`src/components/banner/banner.component.yml renders the Banner overlay g
     data-component-alignment="center"
     data-component-bg="true"
     data-component-colorway="sea-salt dark"
-    data-component-gradient="true"
+    data-component-gradient="option-1"
     data-component-layout="stacked"
     data-component-spacing="two"
     data-component-style="none"
@@ -175139,6 +175670,305 @@ exports[`src/layout/container/container.yml container__element = null 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/layout/container/container.yml container__gradient = "none" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/container/container.yml container__gradient = "option-1" 1`] = `
+<DocumentFragment>
+  <div
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-1"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/container/container.yml container__gradient = "option-2" 1`] = `
+<DocumentFragment>
+  <div
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-2"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/container/container.yml container__gradient = "option-3" 1`] = `
+<DocumentFragment>
+  <div
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-3"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/layout/container/container.yml container__gradient = null 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <div
+          class="container__overline"
+        >
+          Field guide
+        </div>
+        <h2
+          class="container__heading"
+        >
+          Plan a community workshop
+        </h2>
+        <div
+          class="container__subheading"
+        >
+          Set a goal, invite your neighbors, and share the plan.
+        </div>
+        <div
+          class="container__text"
+        >
+          The checklist covers everything from choosing a venue to planning follow-up.
+        </div>
+        <a
+          class="container__link"
+          href="?id=layout-grid--grid&viewMode=story"
+        >
+          Explore the grid layout
+        </a>
+      </div>
+      <div
+        class="placeholder"
+      >
+        <span
+          class="placeholder__content"
+        >
+           Placeholder content 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/layout/container/container.yml container__heading_level = "2" 1`] = `
 <DocumentFragment>
   <div
@@ -178051,7 +178881,7 @@ exports[`src/layout/container/container.yml renders the Container contained grad
     data-component-alignment="center"
     data-component-bg="true"
     data-component-colorway="pilot-light dark"
-    data-component-gradient="true"
+    data-component-gradient="option-1"
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="contained"
@@ -178112,7 +178942,7 @@ exports[`src/layout/container/container.yml renders the Container gradient 1`] =
     data-component-alignment="center"
     data-component-bg="true"
     data-component-colorway="cast-iron dark"
-    data-component-gradient="true"
+    data-component-gradient="option-1"
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="none"
@@ -178173,7 +179003,7 @@ exports[`src/layout/container/container.yml renders the Container textured gradi
     data-component-alignment="center"
     data-component-bg="true"
     data-component-colorway="sea-salt dark"
-    data-component-gradient="true"
+    data-component-gradient="option-1"
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="none"
