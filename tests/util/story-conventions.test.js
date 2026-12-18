@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { load as parseYaml } from 'js-yaml';
 import { storyNameFromExport, toId } from 'storybook/internal/csf';
 import { fullPageStories } from '../../scripts/full-page-examples.mjs';
+import { emptyResults } from '../../src/util/storybook-section-states.js';
 import {
   expectNoColorwayControls,
   mockStoryModules,
@@ -52,6 +53,7 @@ const formInputStories = [
 const teaserExamplesFile =
   'src/components/teaser/examples/teaser-examples.stories.js';
 const teaserBackgroundsName = 'On backgrounds';
+const teaserGridStories = ['Workshops', 'Resources'];
 const teaserExampleTreatments = {
   Event: {
     preset: 'event',
@@ -152,25 +154,33 @@ mockStoryModules(templates);
 const { selectSpecimenColorway } =
   await import('../../src/util/storybook-theming-specimen.js');
 
-test('only full-page examples lock colorway globals and keep Skin available', async () => {
+test('Examples holds only full pages, locking colorways and keeping Skin available', async () => {
   const pages = [];
   for (const file of globSync('src/**/examples/**/*.stories.js', {
     cwd: root,
   })) {
     const { default: meta, ...stories } = await import(resolve(root, file));
-    if (!meta.title.startsWith('Examples/')) continue;
+    if (file.startsWith('src/storybook/examples/')) {
+      expect(meta.title).toMatch(/^Examples\//u);
+    }
     for (const [name, story] of Object.entries(stories)) {
       const id = toId(meta.title, storyNameFromExport(name));
       const globals = { ...meta.globals, ...story.globals };
       expect(globals).not.toHaveProperty('skin');
-      if (meta.parameters?.hasPageMain) {
+      if (meta.title.startsWith('Examples/')) {
+        expect(meta.parameters.hasPageMain).toBe(true);
         pages.push(id);
         expect(meta.globals).toEqual({
           colorway: defaultColorway,
           colorwayVariation: 'light',
         });
         expect(globals).toEqual(meta.globals);
-        const shots = meta.parameters.percy.additionalSnapshots;
+        const { additionalSnapshots } = meta.parameters.percy;
+        const search = id === 'examples-search-results--search-results';
+        if (search) expect(additionalSnapshots.at(-1)).toEqual(emptyResults);
+        const shots = search
+          ? additionalSnapshots.slice(0, -1)
+          : additionalSnapshots;
         expect(shots.map(({ suffix }) => suffix)).toEqual([
           ' (Custom palette)',
           ' (Classic)',
@@ -184,7 +194,40 @@ test('only full-page examples lock colorway globals and keep Skin available', as
       }
     }
   }
+  expect(pages).toHaveLength(7);
   expect(pages.sort()).toEqual([...fullPageStories].sort());
+});
+
+test('Teaser examples include both adjustable grids and their Percy baselines', async () => {
+  const { Workshops, Resources } = await import(
+    resolve(root, teaserExamplesFile)
+  );
+  expect(Workshops.parameters.percy.name).toBe(
+    'Examples/Teaser grid: Workshops',
+  );
+  expect(Resources.parameters.percy).toEqual({
+    name: 'Examples/Teaser grid: Resources',
+    additionalSnapshots: [
+      { suffix: ' (Dark)', globals: { colorwayVariation: 'dark' } },
+    ],
+  });
+  for (const [story, columns, style, images] of [
+    [Workshops, 3, 'card', 1],
+    [Resources, 2, 'postcard', 0],
+  ]) {
+    expect(story.parameters.layout).toBe('fullscreen');
+    expect(story.parameters.controls.include).toEqual(['width', 'columns']);
+    const preview = document.createElement('div');
+    preview.innerHTML = renderToStaticMarkup(
+      story.render({ ...story.args }, { viewMode: 'story' }),
+    );
+    const grid = preview.querySelector('[data-grid-columns]');
+    expect(grid.dataset.gridColumns).toBe(String(columns));
+    expect(
+      grid.querySelectorAll(`[data-teaser-style="${style}"]`),
+    ).toHaveLength(columns);
+    expect(grid.querySelectorAll('[data-teaser-media]')).toHaveLength(images);
+  }
 });
 
 test.each(['Serif', 'Rounded'])(
@@ -402,6 +445,7 @@ for (const file of storyFiles) {
         ? [
             ...Object.keys(teaserExampleTreatments),
             teaserBackgroundsName,
+            ...teaserGridStories,
           ].sort()
         : file === kitchenSinkFile
           ? [segment, 'Kitchen sink on backgrounds']
@@ -415,6 +459,8 @@ for (const file of storyFiles) {
     `${file} (%s)`,
     (exportName, story) => {
       const storyName = storyNameFromExport(exportName);
+      const teaserGrid =
+        teaserExamples && teaserGridStories.includes(storyName);
       const args = { ...meta.args, ...story.args };
       const argTypes = { ...meta.argTypes, ...story.argTypes };
 
@@ -425,7 +471,10 @@ for (const file of storyFiles) {
       });
 
       test('labels visible controls in Appearance, Content, Behavior order', () => {
-        expect(Object.keys(argTypes).sort()).toEqual(Object.keys(args).sort());
+        const controls = teaserGrid
+          ? story.parameters.controls.include
+          : Object.keys(args);
+        expect(Object.keys(argTypes).sort()).toEqual([...controls].sort());
         const order = Object.values(argTypes).map(({ table }) =>
           categories.indexOf(table?.category),
         );
@@ -434,7 +483,7 @@ for (const file of storyFiles) {
           [...order].sort((first, second) => first - second),
         );
         // Storybook's Controls panel groups rows in the order it sees the args.
-        const argsOrder = Object.keys(args).map((key) =>
+        const argsOrder = controls.map((key) =>
           categories.indexOf(argTypes[key].table?.category),
         );
         expect(argsOrder).toEqual(
@@ -454,8 +503,12 @@ for (const file of storyFiles) {
         }
 
         expectNoColorwayControls(args, argTypes);
-        if (argTypes.width) expect(argTypes.width.name).toBe(name + ' Width');
-        if (teaserExamples) expect(Object.keys(argTypes)).toEqual([]);
+        if (argTypes.width)
+          expect(argTypes.width.name).toBe(
+            teaserGrid ? 'Teaser Grid Width' : name + ' Width',
+          );
+        if (teaserExamples && !teaserGrid)
+          expect(Object.keys(argTypes)).toEqual([]);
 
         if (formInputs) {
           if (['Checkbox', 'Radio', 'Textfield'].includes(storyName)) {
@@ -535,7 +588,10 @@ for (const file of storyFiles) {
             colorway + ' ' + (componentGradient ? 'dark' : colorwayVariation),
           );
         }
-        if (teaserExamples && story.name !== teaserBackgroundsName) {
+        if (teaserGrid) {
+          expect(selected[0].dataset.componentWidth).toBe(values.width);
+          expect(markup).toContain(`data-grid-columns="${values.columns}"`);
+        } else if (teaserExamples && story.name !== teaserBackgroundsName) {
           const treatment = teaserExampleTreatments[storyName];
           for (const [attribute, value] of Object.entries(treatment)) {
             expect(markup).toContain(`data-teaser-${attribute}="${value}"`);

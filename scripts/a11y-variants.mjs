@@ -17,6 +17,12 @@ import { measureRenderedContrast } from './a11y-rendered-contrast.mjs';
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
 import { fullPageStories } from './full-page-examples.mjs';
 import {
+  bannerGradients,
+  componentPreviews,
+  containerGradients,
+  highlightTags,
+} from './storybook-cases.mjs';
+import {
   applySettingsPreset,
   startPaletteServer,
   storybookGlobals,
@@ -68,20 +74,8 @@ const textureSurface = [
   '#storybook-root .container[data-component-texture]:not([data-component-style="contained"])',
   '#storybook-root .container[data-component-texture][data-component-style="contained"] > .container__inner',
 ].join(', ');
-const gradientStories = [
-  'examples-container--gradient',
-  'examples-container--gradient-with-texture',
-  'examples-container--gradient-contained',
-];
-const gradientSurface = '#section-sky[data-component-gradient="true"]';
-const bannerGradientStories = [
-  'examples-banner--color-block-gradient',
-  'examples-banner--color-block-gradient-with-texture',
-  'examples-banner--overlay-gradient',
-  'examples-banner--overlay-gradient-with-texture',
-];
-const bannerGradientSurface =
-  '.container--banner[data-component-gradient="true"] .banner__content';
+const gradientSurface = '.js-container[data-component-gradient="true"]';
+const bannerGradient = '.container--banner[data-component-gradient="true"]';
 const homeStory = 'examples-home--home';
 const homeGradients = [
   '#section-home-introduction[data-component-gradient="true"]',
@@ -108,8 +102,6 @@ const headerStory = 'components-header--header';
 const tabsStory = 'components-tabs--tabs';
 const jumpMenuStory = 'components-navigation-jump-menu--jump-menu';
 const measuredDefaults = [
-  ...gradientStories,
-  ...bannerGradientStories,
   kitchenSinkBackgroundsStory,
   teaserBackgroundsStory,
   ...(skin === 'air'
@@ -117,7 +109,6 @@ const measuredDefaults = [
     : []),
 ];
 const airPaintSurfaces = [
-  gradientSurface,
   textureSurface,
   '.banner__content, .banner__caption',
   '.announcement, .audio-player',
@@ -220,7 +211,7 @@ const motionStory = 'base-motion--motion';
 const motionPreview = { variations: [null] };
 const motionPanelOpen = '.js-motion-panel[data-motion-state="open"]';
 const teaserStory = 'components-teaser--teaser';
-const teaserResourcesStory = 'examples-teaser-grid--resources';
+const teaserResourcesStory = 'components-teaser-examples--resources';
 const teaserStyles = ['minimal', 'framed', 'card', 'postcard', 'spotlight'];
 const storyStates = {
   [kitchenSinkBackgroundsStory]: colorways.map((colorway) => ({
@@ -228,22 +219,6 @@ const storyStates = {
     colorway,
     expected: '#section-kitchen-sink-texture[data-component-colorway~="light"]',
     variations: [null],
-  })),
-  ...Object.fromEntries(
-    gradientStories.map((id) => [
-      id,
-      colorways.map((colorway) => ({
-        label: `${colorway} gradient on a light preview`,
-        colorway,
-        expected: `${gradientSurface}[data-component-colorway~="dark"]`,
-        variations: ['light'],
-      })),
-    ]),
-  ),
-  'examples-tags--highlight': colorways.map((colorway) => ({
-    label: `${colorway} highlight tag`,
-    colorway,
-    expected: '.js-container:has([data-tag-color="highlight"])',
   })),
   'components-code--code': [
     {
@@ -400,19 +375,6 @@ const storyStates = {
       target: '.js-video__placeholder[data-video-dismissed]',
     },
   ],
-  ...Object.fromEntries(
-    bannerGradientStories.map((id) => [
-      id,
-      colorways.map((name) => ({
-        label: `${name} gradient banner`,
-        colorway: name,
-        expected:
-          '.container--banner[data-component-gradient="true"][data-component-colorway~="dark"]',
-        // Force dark even when the toolbar explicitly asks for light.
-        variations: ['light'],
-      })),
-    ]),
-  ),
   'components-offcanvas--offcanvas': [
     dialog,
     ...overDarkSystem(dialog),
@@ -1039,6 +1001,44 @@ const storyStates = {
   ],
 };
 
+// Give previews driven by Controls the same default and opposite scans as
+// standalone stories. A full page always uses its authored sections.
+for (const item of componentPreviews) {
+  const { id, label, args } = item;
+  const state = { label, args };
+  if (bannerGradients.includes(item)) {
+    state.gradientSurface = `${bannerGradient} .banner__content`;
+    state.expected = `${bannerGradient}[data-component-colorway~="dark"]:has(.banner__actions .cta[data-cta-variant="link"] + .cta[data-cta-variant="link"])`;
+  } else if (containerGradients.includes(item)) {
+    state.gradientSurface = gradientSurface;
+    const actions = ['primary', 'secondary', 'link', 'clean']
+      .map((variant) => `:has(.cta[data-cta-variant="${variant}"])`)
+      .join('');
+    state.expected = `${gradientSurface}[data-component-colorway~="dark"]${actions}`;
+  } else if (item === highlightTags) {
+    state.expected = '.js-container:has([data-tag-color="highlight"])';
+  }
+  const states = [
+    ...[storyStates[id] ?? []].flat(),
+    {
+      ...state,
+      variations: fullPageStories.includes(id) ? [null] : [null, opposite],
+    },
+  ];
+  if (state.gradientSurface || item === highlightTags) {
+    for (const colorway of colorways) {
+      states.push({
+        ...state,
+        colorway,
+        label: `${colorway} ${label}`,
+        // A gradient must force dark even when the toolbar requests light.
+        variations: state.gradientSurface ? ['light'] : ['light', 'dark'],
+      });
+    }
+  }
+  storyStates[id] = states;
+}
+
 const { entries } = JSON.parse(
   await readFile(join(buildDir, 'index.json'), 'utf8'),
 );
@@ -1085,7 +1085,7 @@ const scans = [
 
 /**
  * Resolves Axe's review findings with actual painted backgrounds. Explicit
- * gradient stories also measure every visible text run in the section.
+ * gradient previews also measure every visible text run in the section.
  * @param {import('puppeteer').Page} page - The audited story.
  * @param {object[]} issues - Findings from the normal Axe scan.
  * @param {string[]} requiredSurfaces - Surfaces whose visible text must be measured.
@@ -1103,7 +1103,7 @@ async function reviewRenderedSurfaceContrast(
       code === 'color-contrast' && runnerExtras?.needsFurtherReview,
   );
   const scope = [
-    skin === 'air' ? airPaintSurfaces : gradientSurface,
+    skin === 'air' ? airPaintSurfaces : null,
     ...requiredSurfaces,
     extraScope,
   ]
@@ -2105,9 +2105,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   // Axe reports these landmark rules at lower severities than Core retains.
   let findings = issues;
   const requiredSurfaces = [];
-  if (bannerGradientStories.includes(id))
-    requiredSurfaces.push(bannerGradientSurface);
-  if (gradientStories.includes(id)) requiredSurfaces.push(gradientSurface);
+  if (state?.gradientSurface) requiredSurfaces.push(state.gradientSurface);
   if (id === homeStory) requiredSurfaces.push(...homeGradients);
   const backgroundsStory = id === kitchenSinkBackgroundsStory;
   const teasersOnBackgrounds = id === teaserBackgroundsStory;

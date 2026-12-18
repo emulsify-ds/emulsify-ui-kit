@@ -11,6 +11,12 @@ import { load } from 'js-yaml';
 
 import { argsFromSchema } from '../../src/util/argsFromSchema.js';
 import {
+  bannerGradients,
+  containerGradients,
+  emptyResults,
+  highlightTags,
+} from '../../src/util/storybook-section-states.js';
+import {
   expectNoColorwayControls,
   mockStoryModules,
   renderToStaticMarkup,
@@ -573,6 +579,69 @@ afterAll(() => {
 
 mockStoryModules(templates);
 
+function renderState(meta, state, colorwayVariation = 'light') {
+  const args = fresh({ ...meta.args, ...state.args });
+  expectNoColorwayControls(args, meta.argTypes);
+  expect(meta.parameters.percy.additionalSnapshots).toContainEqual(state);
+  const globals = { colorway: 'sea-salt', colorwayVariation, ...meta.globals };
+  return normalize(
+    renderToStaticMarkup(meta.render(args, { viewMode: 'docs', globals })),
+  );
+}
+
+test('Banner and Container gradients force dark without an extra colorway scope', async () => {
+  const { default: banner } =
+    await import('../../src/components/banner/banner.stories.js');
+  const { default: container } =
+    await import('../../src/layout/container/container.stories.js');
+  function treatments(meta, states) {
+    return states.map((state) => {
+      const markup = renderState(meta, state);
+      const scopes = markup.querySelectorAll('[data-component-colorway]');
+      expect(scopes).toHaveLength(1);
+      expect(scopes[0].dataset.componentColorway).toBe('sea-salt dark');
+      expect(scopes[0].dataset.componentGradient).toBe('true');
+      const style =
+        markup.querySelector('[data-banner-style]')?.dataset.bannerStyle ??
+        scopes[0].dataset.componentStyle;
+      return [style, scopes[0].dataset.componentTexture];
+    });
+  }
+  expect(treatments(banner, bannerGradients)).toEqual([
+    ['color-block', undefined],
+    ['color-block', 'waves'],
+    ['overlay', undefined],
+    ['overlay', 'waves'],
+  ]);
+  expect(treatments(container, containerGradients)).toEqual([
+    ['none', undefined],
+    ['none', 'waves'],
+    ['contained', undefined],
+  ]);
+});
+
+test('the accent control shows a Highlight tag in the selected colorway', async () => {
+  const { default: tags } =
+    await import('../../src/components/tags/tags.stories.js');
+  const markup = renderState(tags, highlightTags, 'dark');
+  for (const color of ['highlight', 'yellow']) {
+    const tag = markup.querySelector(`[data-tag-color="${color}"]`);
+    expect(
+      tag.closest('[data-component-colorway]').dataset.componentColorway,
+    ).toBe('sea-salt dark');
+  }
+});
+
+test('empty search keeps the form and offers recovery actions in place of results and pagination', async () => {
+  const { default: search } =
+    await import('../../src/storybook/examples/pages/search-results.stories.js');
+  const main = renderState(search, emptyResults).querySelector('main');
+  expect(main.querySelector('#museum-search')).not.toBeNull();
+  expect(main.querySelector('h2').textContent.trim()).toBe('No results found');
+  expect(main.querySelectorAll('a[data-cta-variant]')).toHaveLength(2);
+  expect(main.querySelector('[data-teaser-preset], .pager')).toBeNull();
+});
+
 const storyFiles = [
   ...glob('src/{base,storybook,util}/**/*.stories.js'),
   ...glob('src/components/**/examples/*.stories.js'),
@@ -586,6 +655,7 @@ for (const storyFile of storyFiles) {
       const render = story.render ?? meta.render;
       if (
         meta.title.startsWith('Examples/') ||
+        meta.title === 'Components/Teaser/Examples' ||
         meta.title.startsWith('Base/') ||
         meta.title === 'Guides/Icon Browser'
       ) {
@@ -595,12 +665,9 @@ for (const storyFile of storyFiles) {
             ...meta.argTypes,
             ...story.argTypes,
           });
-          const gradient = ['Examples/Container', 'Examples/Banner'].includes(
-            meta.title,
-          );
           const globals = {
             colorway: 'sea-salt',
-            colorwayVariation: gradient ? 'light' : 'dark',
+            colorwayVariation: 'dark',
             ...meta.globals,
             ...story.globals,
           };
@@ -623,22 +690,6 @@ for (const storyFile of storyFiles) {
               light.colorway + ' light',
               dark.colorway + ' dark',
             ]);
-          } else if (meta.title === 'Examples/Sections') {
-            const roots = markup.firstElementChild.children;
-            // Only the logo artwork has a separate light surface.
-            expect(sections).toHaveLength(
-              roots.length + (name === 'LogoGrid' ? 1 : 0),
-            );
-            for (const section of roots) {
-              expect(section.dataset.componentColorway).toBe('sea-salt dark');
-            }
-            if (name === 'LogoGrid')
-              expect(sections[1].dataset.componentColorway).toBe(
-                'cast-iron light',
-              );
-          } else if (gradient) {
-            expect(sections).toHaveLength(1);
-            expect(sections[0].dataset.componentGradient).toBe('true');
           }
         });
       }

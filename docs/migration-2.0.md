@@ -56,16 +56,31 @@ Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map
 
 Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
 
-Use Guides → Patterns for Notifications, Disclosures, Empty States, and Listing Pages. Examples contains section recipes with copyable Twig and full-page templates. Use Listing Page and Search Results for [listings](../src/storybook/guides/patterns/ListingPages.mdx). See [News Post](../src/storybook/examples/pages/news-post.twig) for a long article with a lead Media Box, a Jump Menu and copyable code samples.
+Use Guides → Patterns for Notifications, Disclosures, Empty States, and Listing Pages. Examples contains only full pages. Use the Integration section in each component’s Docs for copyable Twig. Use Listing Page and Search Results for [listings](../src/storybook/guides/patterns/ListingPages.mdx). See [News Post](../src/storybook/examples/pages/news-post.twig) for a long article with a lead Media Box, a Jump Menu and copyable code samples.
 
-[Home](../src/storybook/examples/home.twig) keeps the `examples-home--home` story ID. It now recreates the sections of [emulsify.info](https://www.emulsify.info/) with the kit's gradients, textures and local colorways. If you used the old campus example as a starting point, its menu and footer data now live in [Basic](../src/storybook/examples/basic.yml).
+[Home](../src/storybook/examples/home.twig) keeps the `examples-home--home` story ID. It now recreates the sections of [emulsify.info](https://www.emulsify.info/) with the kit's gradients, textures and local colorways. The old campus menu and footer data have retired with Basic. To build a page shell, adapt the museum [header](../src/storybook/examples/pages/_page-header.twig) and [footer](../src/storybook/examples/pages/_page-footer.twig).
 
 Update bookmarks, embeds, and other links to renamed Storybook entries. Use labelled controls to reproduce previous views. Form Inputs has separate stories for each field family. The table includes IDs from 1.x and earlier 2.0 previews.
 
 | Previous entry ID or prefix | Current entry and control settings |
 | --- | --- |
 | `docs-cover--cover` | `welcome--docs` |
-| `pages-basic--basic` | `examples-basic--basic` |
+| `pages-basic--basic`, `examples-basic--basic`, `examples-basic--docs` | Start with `examples-documentation-page--documentation-page` for the page frame and `components-forms-kitchen-sink-form--kitchen-sink-form` for a form. |
+| `examples-banner--color-block-gradient`, `examples-banner--color-block-gradient-with-texture` | `components-banner--banner` with Color Block, Brand Gradient on and Banner Texture set to None or Waves. Enable the secondary CTA for both actions. |
+| `examples-banner--overlay-gradient`, `examples-banner--overlay-gradient-with-texture` | `components-banner--banner` with Overlay, Brand Gradient on and Banner Texture set to None or Waves. Enable the secondary CTA for both actions. |
+| `examples-container--gradient`, `examples-container--gradient-with-texture`, `examples-container--gradient-contained` | `layout-container--container` with Brand Gradient on. Enable Show Background Texture for Waves or select Contained for Container Style. |
+| `examples-tags--highlight` | `components-tags--tags` with `showColorAccents:!true`. The Family tag uses Highlight. |
+| `examples-teaser-grid--workshops`, `examples-teaser-grid--resources` | `components-teaser-examples--workshops` and `components-teaser-examples--resources` retain Width and Teaser Grid Columns. |
+| `examples-sections--docs` | Use the full pages in Examples and the Integration section in each component's Docs for Twig. |
+| `examples-sections--faq`, `examples-sections--faq-docs` | `components-accordion--accordion` with controls for expanding and collapsing all items. |
+| `examples-sections--features`, `examples-sections--features-docs` | `examples-home--home` shows Media Boxes in three-column grids. |
+| `examples-sections--contact`, `examples-sections--contact-docs` | Combine `components-text-with-media--text-with-media`, `components-detail-list--detail-list` and the text and email fields and textarea in Form Inputs. |
+| `examples-sections--newsletter-sign-up`, `examples-sections--newsletter-sign-up-docs` | Use `components-callout--callout` with one action and `components-forms-form-inputs--textfield` with Email selected and Required on. |
+| `examples-sections--logo-grid`, `examples-sections--logo-grid-docs` | See the client grid in `examples-home--home`. Use `components-logo--logo` for the artwork. |
+| `examples-sections--testimonials`, `examples-sections--testimonials-docs` | Use `components-pull-quote--pull-quote` with Bar and no image, and `components-slider--slider` with two slides per view, stacked controls and the current and total count. |
+| `examples-sections--article-list`, `examples-sections--article-list-docs` | `examples-listing-page--listing-page` shows linked cards and pagination. |
+| `examples-sections--empty-results`, `examples-sections--empty-results-docs` | `examples-search-results--search-results` with `args=noResults:!true`. See Guides → Patterns → Empty States. |
+| `examples-sections--not-found`, `examples-sections--404-page-docs`, `examples-sections--server-error`, `examples-sections--500-page-docs` | Compose a narrow `components-page-title--page-title` with an overline, Text, `components-forms-search--search` and `components-link-group--link-group` with Boxes. |
 | `pages-home--home` | `examples-home--home` |
 | `tokens-*` | `base-*`. Use the rows below for merged token topics. |
 | `tokens-colors--colors`, `base-colors--colors`, `base-colors--light`, `base-colors--dark` | `base-colors--cast-iron` shows both variations. Each named colorway has its own Base/Colors story. |
@@ -238,7 +253,7 @@ Replace `data-component-theme` in CSS, exported role remaps and observers with `
 
 In Storybook, remove the Brand registration and `createContainerThemeControls()`. Replace `args=theme:sea-salt;themeVariation:dark` with `globals=colorway:sea-salt;colorwayVariation:dark` in links. Remove equivalent color defaults and argTypes from Docs and stories. Pass `{ context: storybookContainerContext }` to `renderTwig` so the preview uses the selection on its first frame. Actual section props still belong to the Twig template. [Preview setup](../README.md#preview-colorways-in-storybook)
 
-To share a toolbar selection, link to a component or a section example such as `examples-tags--highlight`. [Full-page examples](storybook-conventions.md#example-colorways) now keep their authored section colors even when old links specify a different colorway. The Skin control still applies to the whole page. Installed component APIs are unchanged.
+To share a toolbar selection, link to a component or layout story such as `?path=/story/components-tags--tags&args=showColorAccents:!true`. [Full-page examples](storybook-conventions.md#example-colorways) now keep their authored section colors even when old links specify a different colorway. The Skin control still applies to the whole page. Installed component APIs are unchanged.
 
 Replace `--brand none` with `--colorway system` in browser checks. For custom palette coverage use `--palette custom` or `--palette alternate` and run `npm run test:palette-reach`.
 

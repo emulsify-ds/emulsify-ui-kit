@@ -6,6 +6,7 @@ import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
 import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
+import { containerGradients } from '../../util/storybook-section-states.js';
 import docs from './container.docs.js';
 import schema from './container.yml';
 import containerTwig from './container.twig';
@@ -29,10 +30,36 @@ const textureLabels = {
   contour: 'Contour',
 };
 
+// Layout is installed even when the project does not select CTA.
+const actionTemplates = import.meta.env
+  ? import.meta.glob('../../components/cta/cta.twig', { eager: true })
+  : {};
+const ctaTwig = actionTemplates['../../components/cta/cta.twig']?.default;
+
+// Exercise inline links and each CTA on the dark gradient in the same story.
+function gradientContent() {
+  const actions = {
+    primary: 'Get tickets',
+    secondary: 'Browse events',
+    link: 'See opening hours',
+    clean: 'Visitor information',
+  };
+  return [
+    '<p>Explore the night sky with guides from the planetarium. <a href="#section-sky">Read the visitor guide</a> before you arrive.</p>',
+    ...Object.entries(actions).map(([variant, label]) =>
+      ctaTwig({
+        cta__text: label,
+        cta__url: '#section-sky',
+        cta__modifiers: [variant],
+      }),
+    ),
+  ].join(' ');
+}
+
 export default {
   title: 'Layout/Container',
   tags: ['autodocs'],
-  parameters: { docs },
+  parameters: { docs, percy: { additionalSnapshots: containerGradients } },
   render: renderTwig(
     ({
       width,
@@ -44,6 +71,11 @@ export default {
       containerTwig({
         ...fixture,
         ...args,
+        ...(args.container__gradient &&
+          ctaTwig && {
+            container__id: 'sky',
+            container__content: gradientContent(),
+          }),
         container__width: width,
         container__colorway: colorway,
         container__colorway__variation: colorwayVariation,

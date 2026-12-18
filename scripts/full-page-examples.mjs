@@ -1,7 +1,6 @@
 /** @file Full-page examples with authored colorways, verified against their story metas. */
 
 export const fullPageStories = [
-  'examples-basic--basic',
   'examples-home--home',
   'examples-documentation-page--documentation-page',
   'examples-event-page--event-page',

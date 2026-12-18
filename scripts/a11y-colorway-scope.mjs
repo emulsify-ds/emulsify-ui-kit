@@ -3,6 +3,7 @@
  */
 import assert from 'node:assert/strict';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
+import { highlightTags } from './storybook-cases.mjs';
 import {
   applySettingsPreset,
   storybookGlobals,
@@ -42,7 +43,8 @@ export async function checkColorwayScope(browser, baseUrl, options) {
       const selection = { ...options, colorway, variation };
       preview.search = new URLSearchParams({
         viewMode: 'story',
-        id: 'examples-tags--highlight',
+        id: highlightTags.id,
+        args: highlightTags.args,
         globals: storybookGlobals(selection),
       });
       await page.goto(preview.href, { waitUntil: 'domcontentloaded' });

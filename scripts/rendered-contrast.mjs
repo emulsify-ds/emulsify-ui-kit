@@ -2,6 +2,7 @@
  * @file Audits browser-painted Storybook text across the supported design matrix.
  */
 
+import { storyPreviews } from './storybook-cases.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -19,7 +20,7 @@ import {
 import { contrastCases } from './palette-matrix.mjs';
 
 const usage =
-  'Usage: npm run test:rendered-contrast -- [--skin air|classic|none] [--colorway <name|system>] [--variation light|dark] [--palette default|custom|alternate] [--settings none|serif|rounded] [--stories <regex>] [--report <file>] [--storybook-dir <dir>]';
+  'Usage: npm run test:rendered-contrast -- [--skin air|classic|none] [--colorway <name|system>] [--variation light|dark] [--palette default|custom|alternate] [--settings none|serif|rounded] [--examples] [--stories <regex>] [--report <file>] [--storybook-dir <dir>]';
 const groups = new Set(['Components', 'Layout', 'Examples']);
 const viewport = { width: 1280, height: 800 };
 const timeout = 30_000;
@@ -50,6 +51,7 @@ async function loadPreview(page, baseUrl, scenario, phase) {
   url.search = new URLSearchParams({
     id: story,
     viewMode: 'story',
+    ...(scenario.args && { args: scenario.args }),
     globals: storybookGlobals(scenario),
   });
   await phase('Loading preview', () =>
@@ -183,8 +185,16 @@ async function audit(browser, server, cases, allow) {
   return results;
 }
 
-function previewLabel({ story, skin, palette, settings, colorway, variation }) {
-  return `${story} (${skin}, ${palette}, ${colorway}/${variation}, settings ${settings})`;
+function previewLabel({
+  story,
+  args,
+  skin,
+  palette,
+  settings,
+  colorway,
+  variation,
+}) {
+  return `${story}${args ? ' ' + args : ''} (${skin}, ${palette}, ${colorway}/${variation}, settings ${settings})`;
 }
 
 function printFindings(result, allow) {
@@ -298,6 +308,7 @@ async function run() {
       variation: { type: 'string' },
       settings: { type: 'string' },
       stories: { type: 'string' },
+      examples: { type: 'boolean' },
       report: { type: 'string' },
       'storybook-dir': { type: 'string', default: '.out' },
       help: { type: 'boolean', short: 'h' },
@@ -309,12 +320,10 @@ async function run() {
   }
   storybookGlobals(values);
 
-  const examplesOnly = values.settings && values.settings !== 'none';
-  const pattern = values.stories
-    ? new RegExp(values.stories, 'u')
-    : examplesOnly
-      ? /^examples-/u
-      : null;
+  const examplesOnly =
+    values.examples ||
+    (!values.stories && values.settings && values.settings !== 'none');
+  const pattern = values.stories ? new RegExp(values.stories, 'u') : null;
   const directory = values['storybook-dir'];
   const [{ entries }, tokens] = await Promise.all(
     [
@@ -325,7 +334,8 @@ async function run() {
   const allStories = Object.values(entries).filter(
     ({ title, type }) => type === 'story' && groups.has(title.split('/')[0]),
   );
-  const stories = allStories
+  const stories = storyPreviews(allStories)
+    .filter(({ example }) => !examplesOnly || example)
     .filter(({ id }) => !pattern || pattern.test(id))
     .sort((a, b) => a.id.localeCompare(b.id));
   if (!stories.length)

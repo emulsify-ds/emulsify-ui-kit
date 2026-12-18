@@ -2,13 +2,16 @@
  * @file Resolves the component and layout documentation links used by Examples.
  */
 
-import index from '../../components/components.json';
+import index from '../../components/components.json' with { type: 'json' };
 
 const documentationTitles = {
   cta: 'Components/CTA',
   forms: 'Components/Forms/Kitchen Sink Form',
   'form-input': 'Components/Forms/Form Inputs',
+  heading: 'Components/Typography/Heading',
+  list: 'Components/Typography/List',
   section: 'Components/Navigation/Section',
+  text: 'Components/Typography/Text',
 };
 const entries = new Map(
   [...index.components, ...index.layouts].map((entry) => [entry.name, entry]),
