@@ -17,7 +17,7 @@
  # - banner__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
  # - banner__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
  # - banner__show_background: Paint the active colorway's background on the section.
- # - banner__gradient: Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture. In Overlay, the gradient replaces decorative cover media.
+ # - banner__gradient: Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture. In Overlay, decorative media shows through the gradient.
  # - banner__texture: Decorative pattern on the section background. Use none for a plain background.
  # - banner__spacing: Section spacing preset from Container.
  # - banner__container__modifiers: Additional BEM modifiers applied to the section alongside the banner modifier.
@@ -53,11 +53,10 @@
   banner__gradient is same as('option-2') or
   banner__gradient is same as('option-3')
 ) ? banner__gradient : null %}
-{% set banner_gradient_overlay = banner_wants_overlay and banner_gradient %}
 {% set banner_media %}
   {% if banner_media_slot|trim is not empty %}
     {{ banner_media_slot }}
-  {% elseif not banner_gradient_overlay and banner_media_type == 'video' and video.sources is not empty %}
+  {% elseif banner_media_type == 'video' and video.sources is not empty %}
     {{ include('emulsify-ui-kit:video', {
       video__sources: video.sources,
       video__title: video.title|default('Banner video'),
@@ -70,8 +69,9 @@
       video__autoplay: banner_wants_overlay,
       video__loop: banner_wants_overlay,
       video__decorative: banner_wants_overlay,
+      video__attributes: banner_wants_overlay ? { 'data-video-cover': 'true' } : {},
     }, with_context: false) }}
-  {% elseif not banner_gradient_overlay and banner_media_type == 'image' and image.src %}
+  {% elseif banner_media_type == 'image' and image.src %}
     {{ include('emulsify-ui-kit:image', {
       image__src: image.src,
       image__alt: image.alt|default(''),
@@ -85,9 +85,13 @@
     }, with_context: false) }}
   {% endif %}
 {% endset %}
-{% set banner_overlay = banner_wants_overlay and (banner_gradient or banner_media|trim is not empty) %}
+{% set banner_has_cover = banner_wants_overlay and banner_media|trim is not empty %}
+{% set banner_overlay = banner_has_cover or (banner_wants_overlay and banner_gradient) %}
+{% if banner_has_cover %}
+  {% set banner__attributes = banner__attributes|merge({ 'data-component-background-media': 'true' }) %}
+{% endif %}
 {% set banner_background %}
-  {% if banner_overlay and not banner_gradient %}
+  {% if banner_has_cover %}
     {% set banner__background_attributes = { class: bem('background', [], banner__base_class) } %}
     <div {{ add_attributes(banner__background_attributes) }}>{{ banner_media }}</div>
   {% endif %}

@@ -228,6 +228,7 @@ test.each(['none', 'option-1', 'option-2', 'option-3'])(
     );
     expect(player.dataset).toMatchObject({
       videoAutoplay: 'true',
+      videoCover: 'true',
       videoDecorative: 'true',
     });
     expect(video.defaultMuted).toBe(true);

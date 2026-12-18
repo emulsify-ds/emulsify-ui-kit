@@ -1,11 +1,14 @@
 // Classic styles Container.
 
 @use '../../../../base' as *;
+@use '../../container-utils';
 
 $texture-url: '/assets/textures';
 
 @include skin {
   .container[data-component-gradient='option-1'] {
+    @include container-utils.gradient-over-media(0.56);
+
     background-image: linear-gradient(
       118deg,
       var(--clr-deep),
@@ -14,6 +17,8 @@ $texture-url: '/assets/textures';
   }
 
   .container[data-component-gradient='option-2'] {
+    @include container-utils.gradient-over-media(0.52);
+
     background-image: linear-gradient(
       45deg,
       color-mix(in srgb, var(--clr-signal) 26%, var(--clr-deep-highlight)),
@@ -22,6 +27,8 @@ $texture-url: '/assets/textures';
   }
 
   .container[data-component-gradient='option-3'] {
+    @include container-utils.gradient-over-media(0.48);
+
     background-image: radial-gradient(
       ellipse at 50% 100%,
       color-mix(in srgb, var(--clr-primary) 13%, var(--clr-deep)),

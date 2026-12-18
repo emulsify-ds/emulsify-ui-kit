@@ -4,8 +4,7 @@
   .container--banner {
     overflow: clip;
 
-    &:has(> .banner__background) {
-      isolation: isolate;
+    &[data-component-background-media='true'] {
       display: flow-root;
 
       > .container__inner {
@@ -49,6 +48,16 @@
     color: CanvasText;
     color-scheme: var(--clr-scheme);
     background-color: Canvas;
+
+    // Keep the focus ring and glyph overhang on Canvas above bright media.
+    :where(
+        [data-component-background-media='true'] > .container__inner > .banner
+      )
+      > & {
+      padding: calc(
+        max(2px, var(--bw-focus, 2px)) + var(--focus-offset, 0.125rem) + 2px
+      );
+    }
 
     [data-banner-alignment='center'] > & {
       text-align: center;
@@ -100,11 +109,11 @@
   .banner__background {
     pointer-events: none;
 
-    // Media sits between the section fill and its texture at z-index: -1.
+    // Keep the control above the layers by positioning only the media here.
     > :is(img, picture),
     .video__media {
       position: absolute;
-      z-index: -2;
+      z-index: -3;
       inset: 0;
     }
 
@@ -138,6 +147,11 @@
     .video__toggle,
     .video__media[controls] {
       pointer-events: auto;
+    }
+
+    @media (forced-colors: active) {
+      // Drop the decorative cover and its playback control together.
+      display: none;
     }
   }
 

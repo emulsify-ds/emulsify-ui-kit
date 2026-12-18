@@ -1697,7 +1697,7 @@
             "null"
           ],
           "title": "Brand gradient",
-          "description": "Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture. In Overlay, the gradient replaces decorative cover media.",
+          "description": "Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture. In Overlay, decorative media shows through the gradient.",
           "required": false,
           "enum": [
             "none",
@@ -1939,6 +1939,9 @@
             "color-block",
             "overlay"
           ],
+          "data-component-background-media": [
+            "true"
+          ],
           "data-component-bg": [
             "true"
           ],
@@ -1947,6 +1950,9 @@
           "data-cta-variant": [
             "link",
             "secondary"
+          ],
+          "data-video-cover": [
+            "true"
           ]
         },
         "customProperties": {
@@ -16075,6 +16081,9 @@
             "center",
             "left",
             "right"
+          ],
+          "data-component-background-media": [
+            "true"
           ],
           "data-component-bg": [
             "true"
