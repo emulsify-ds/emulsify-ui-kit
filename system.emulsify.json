@@ -418,6 +418,12 @@
           "description": "Icon - Angle Down"
         },
         {
+          "name": "icon-arrow-down",
+          "path": "./assets/icons/arrow-down.svg",
+          "destinationPath": "./assets/icons/arrow-down.svg",
+          "description": "Icon - Arrow Down"
+        },
+        {
           "name": "icon-arrow-left",
           "path": "./assets/icons/arrow-left.svg",
           "destinationPath": "./assets/icons/arrow-left.svg",

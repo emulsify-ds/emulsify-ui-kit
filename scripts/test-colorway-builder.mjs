@@ -320,9 +320,7 @@ async function exercise(page, baseUrl) {
 
   // Palette edits reach all scopes, but never mutate an applied snapshot.
   const field = `[data-token="${step}"]`;
-  await page.$eval(field, (node) => {
-    node.closest('details').open = true;
-  });
+  await openGroup(page, `details:not([open]):has(${field})`);
   const swatch = `[data-swatch-value="${step}"]`;
   const initial = await page.$eval(swatch, (node) => node.textContent);
   await page.type(field, '#223344');

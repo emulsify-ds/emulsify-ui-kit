@@ -10,6 +10,7 @@ import {
   withStorybookContainer,
 } from '../../util/storybookContainer.js';
 import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
+import { loadStorybookIcons } from '../../util/storybookIcons.js';
 import schema from './disclosure.component.yml';
 import docs from './disclosure.docs.js';
 import template from './disclosure.twig';
@@ -31,20 +32,10 @@ function paragraph(text, id = '') {
   return escaped ? `<p${id ? ` id="${id}"` : ''}>${escaped}</p>` : '';
 }
 
-async function loadChevron() {
-  const { getAssetText, whenAssetTextLoaded } =
-    await import('virtual:emulsify-twig-asset-sources');
-  const path = '@assets/icons/chevron-down.svg';
-  // WebKit can finish loading a Twig asset before the preview subscribes.
-  getAssetText(path);
-  await whenAssetTextLoaded(path);
-  return {};
-}
-
 export default {
   title: 'Components/Disclosure',
   tags: ['autodocs', 'experimental'],
-  loaders: [loadChevron],
+  loaders: [() => loadStorybookIcons(['arrow-down'])],
   parameters: {
     docs,
     percy: {

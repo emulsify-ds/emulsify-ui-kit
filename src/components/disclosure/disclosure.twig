@@ -49,6 +49,11 @@
   <details {{ add_attributes(disclosure__details_attributes) }}>
     {% set disclosure__summary_attributes = { class: bem('summary', [], disclosure__base_class) } %}
     <summary {{ add_attributes(disclosure__summary_attributes) }}>
+      {{ include('emulsify-ui-kit:icon', {
+        icon__name: 'arrow-down',
+        icon__decorative: true,
+        icon__blockname: disclosure__base_class,
+      }, with_context: false) }}
       {% if disclosure__style == 'show-more' %}
         {% set disclosure__more_attributes = { class: bem('more', [], disclosure__base_class) } %}
         <span {{ add_attributes(disclosure__more_attributes) }}>{{ disclosure__more_label|default('Show more')|e('html', null, true) }}</span>
@@ -59,11 +64,6 @@
       {% else %}
         <span>{{ disclosure__summary|e('html', null, true) }}</span>
       {% endif %}
-      {{ include('emulsify-ui-kit:icon', {
-        icon__name: 'chevron-down',
-        icon__decorative: true,
-        icon__blockname: disclosure__base_class,
-      }, with_context: false) }}
     </summary>
     {% set disclosure__body_attributes = { class: bem('body', [], disclosure__base_class) } %}
     <div {{ add_attributes(disclosure__body_attributes) }}>

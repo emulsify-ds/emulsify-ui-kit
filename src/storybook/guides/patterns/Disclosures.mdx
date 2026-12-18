@@ -11,13 +11,15 @@ Let readers open optional content when they need it. Keep required instructions,
 
 ## Reveal short, optional details
 
-Use Disclosure for one or a few short expandable sections whose labels can stand on their own, such as “Where to find your reference number.” The native `<summary>` opens and closes `<details>` without JavaScript. For a group where only one item should open at a time, give the disclosures a shared `disclosure__name`. Where grouping is unsupported, each item opens independently. <a href="./?path=/docs/components-disclosure--docs" target="_top">Disclosure</a> · [HTML details element](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element)
+Use Disclosure for a short aside such as “Where to find your reference number.” A plain label with a leading arrow fits beside the field it explains. The arrow points toward the end of the line when closed and down when open. The answer lines up under the label.
+
+The native `<summary>` opens and closes `<details>` without JavaScript. For an excerpt, choose Show More. Its arrow points down to reveal the rest and up to collapse it. To let readers open one disclosure at a time, give the group a shared `disclosure__name`. Where grouping is unsupported, each item opens independently. <a href="./?path=/docs/components-disclosure--docs" target="_top">Disclosure</a> · [HTML details element](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element)
 
 <PatternCanvas storyId="components-disclosure--disclosure" title="Native disclosure" height={180} />
 
 ## Give each expandable section a heading
 
-Use Accordion when each section needs its own heading in the page outline, such as a set of topics in a reference page. Each heading holds its panel's button, and readers can open multiple panels. Offer Expand all and Collapse all when people may need to scan the whole set. Without JavaScript, the headings and panels stay visible. <a href="./?path=/docs/components-accordion--docs" target="_top">Accordion</a> · [WAI-ARIA Accordion Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
+Choose Accordion for related topics that need their own headings in the page outline. Each row has a heading with a button that controls its panel. Readers can open multiple panels. Offer Expand all and Collapse all when people may need to scan the whole set. Without JavaScript, the headings and panels stay visible. <a href="./?path=/docs/components-accordion--docs" target="_top">Accordion</a> · [WAI-ARIA Accordion Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
 
 <PatternCanvas storyId="components-accordion--accordion" title="Accordion with expandable headings" height={450} args="accordion__show_controls:true" />
 

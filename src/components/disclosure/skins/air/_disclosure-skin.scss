@@ -1,141 +1,38 @@
-// Air skin for Disclosure.
-
 @use '../../../../base' as *;
-@use '../../../../skins/air/lib/editorial';
-@use '../../../../skins/air/lib/glass';
 
 @include skin {
-  .disclosure {
-    --local-disclosure-color: var(--clr-link);
-    --local-disclosure-color-hover: var(--clr-link-hover);
-    --local-disclosure-border-color: var(--clr-border);
+  .disclosure__summary {
+    font-weight: font-weight('primary-medium');
+    color: var(--disclosure-color, var(--clr-body));
+
+    &:hover {
+      > span {
+        text-decoration: underline;
+      }
+
+      > .disclosure__icon {
+        color: var(--disclosure-color-hover, var(--clr-link));
+      }
+    }
   }
 
-  .disclosure__summary {
-    gap: space(4);
-    min-block-size: max(44px, 2.75rem);
-    padding-block: space(4);
-    color: var(--disclosure-color, var(--local-disclosure-color));
-
-    &:where(:hover, :focus-visible) {
-      color: var(--disclosure-color-hover, var(--local-disclosure-color-hover));
-    }
+  .disclosure__icon {
+    @include transition(rotate);
   }
 
   :where(.disclosure__text, .disclosure__excerpt) {
     @include formatted-text($include-structure: false);
-    @include editorial.accents(var(--clr-highlight), var(--clr-layer-1));
-  }
-
-  .disclosure__body {
-    margin-block-start: space(8);
-    padding-block: space(4);
-    padding-inline-start: space(16);
-    border-inline-start: var(--bw-md) solid
-      var(--disclosure-border-color, var(--local-disclosure-border-color));
-
-    @media (forced-colors: active) {
-      border-inline-start-color: CanvasText;
-    }
-  }
-
-  .disclosure[data-disclosure-style='default'] {
-    --local-disclosure-color: var(--clr-heading);
-    --local-disclosure-color-hover: var(--clr-heading);
-    --local-disclosure-border-color: #{glass.hairline()};
-
-    > .disclosure__details {
-      --local-disclosure-glass-paint: color-mix(
-        in srgb,
-        var(--clr-layer) var(--glass-opacity, var(--local-glass-opacity, 66%)),
-        transparent
-      );
-      @include glass.glass(
-        regular,
-        $paint: var(--local-disclosure-glass-paint),
-        $solid-paint: var(--clr-layer)
-      );
-
-      padding-inline: space(20);
-      border-radius: var(--r-lg);
-    }
-
-    > .disclosure__details > .disclosure__summary {
-      gap: space(12);
-      box-sizing: border-box;
-      inline-size: 100%;
-      padding-block: space(16);
-      font-family: font-family('heading');
-      font-size: 1.0625rem;
-      font-weight: font-weight('primary-bold');
-      line-height: line-height('normal');
-    }
-
-    > .disclosure__details > .disclosure__summary > .disclosure__icon {
-      margin-inline-start: auto;
-      color: var(--clr-link);
-    }
-
-    @supports (d: path('M0 0')) {
-      > .disclosure__details > .disclosure__summary > .disclosure__icon path {
-        d: path('M440-680h80v160h160v80H520v160h-80v-160H280v-80h160Z');
-      }
-
-      > .disclosure__details[open]
-        > .disclosure__summary
-        > .disclosure__icon
-        path {
-        d: path('M280-520h400v80H280Z');
-      }
-    }
-
-    > .disclosure__details > .disclosure__body {
-      margin-block-start: 0;
-      padding-block: space(12) space(20);
-      padding-inline-start: 0;
-      border-block-start: var(--bw-sm) solid
-        var(--disclosure-border-color, var(--local-disclosure-border-color));
-      border-inline-start: 0;
-      color: var(--clr-body);
-
-      @media (forced-colors: active) {
-        border-block-start-color: CanvasText;
-      }
-    }
-  }
-
-  .disclosure[data-disclosure-style='show-more'] {
-    > .disclosure__details > .disclosure__summary {
-      @include link-underline;
-    }
-
-    > .disclosure__details > .disclosure__summary > .disclosure__icon {
-      @include transition(rotate);
-    }
-  }
-
-  .disclosure__excerpt {
-    margin-block-end: space(4);
-
-    @media (forced-colors: none) {
-      .disclosure:has(> .disclosure__details:not([open]))
-        > &:not(:focus-within) {
-        mask-image: linear-gradient(to top, transparent, black 1.5lh);
-      }
-    }
   }
 
   @supports selector(details::details-content) and
-    (interpolate-size: allow-keywords) {
-    @include motion-safe {
-      .disclosure__details {
-        interpolate-size: allow-keywords;
+    (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    .disclosure__details::details-content {
+      @include transition(
+        (block-size, content-visibility),
+        $allow-discrete: true
+      );
 
-        &[open]::details-content {
-          // Animate the open state so closing remains instant.
-          transition: block-size var(--mo-duration) var(--mo-easing);
-        }
-      }
+      interpolate-size: allow-keywords;
     }
   }
 }

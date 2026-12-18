@@ -7,6 +7,7 @@ The interface artwork comes from Google's [Material Symbols Outlined SVGs at com
 | Kit file | Material Symbol | 24 px style |
 | --- | --- | --- |
 | `angle-down.svg` | `expand_more` | Outlined |
+| `arrow-down.svg` | `arrow_downward` | Outlined (downloaded December 18, 2026) |
 | `arrow-left.svg` | `arrow_back` | Outlined |
 | `arrow-right.svg` | `arrow_forward` | Outlined |
 | `arrow-up.svg` | `arrow_upward` | Outlined |
