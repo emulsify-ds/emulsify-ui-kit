@@ -69,13 +69,6 @@ const formattedTwigWrappers = new Map([
     'process_list__items[].content',
     { attributes: 'process_list__text_attributes', output: 'item.content' },
   ],
-  [
-    'summary_box__content',
-    {
-      attributes: 'summary_box__text_attributes',
-      output: 'summary_box__content',
-    },
-  ],
 ]);
 
 const twigCode = (expression) => expression.trim().replace(/-$/, '').trim();
@@ -323,7 +316,6 @@ const formattedTextWrappers = new Set([
   ':where(.disclosure__text, .disclosure__excerpt)',
   ':where(.offcanvas__text)',
   ':where(.process-list__text)',
-  ':where(.summary-box__text)',
 ]);
 
 export function checkFormattedTextWrappers(sheet, issue) {

@@ -131,7 +131,6 @@ const airPaintSurfaces = [
   '.js-form-input__picker:modal',
   '.teaser:is([data-teaser-style="framed"], [data-teaser-style="card"], [data-teaser-style="postcard"], [data-teaser-style="spotlight"])',
   '.callout',
-  '.summary-box',
   '.aside',
   '[data-link-group-display="boxes"] .link-group__link',
   '.stats-group__item',
@@ -720,13 +719,6 @@ const storyStates = {
       label: 'process timeline',
       args: 'processListStyle:timeline',
       expected: '.container:has(.process-list time[datetime])',
-    },
-  ],
-  'components-summary-box--summary-box': [
-    {
-      label: 'summary next steps',
-      args: 'summaryBoxExample:next-steps',
-      expected: '.container:has(.summary-box .tags)',
     },
   ],
   'components-tags--tags': [

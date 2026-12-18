@@ -133,10 +133,6 @@ const markupProbes = {
     slider__items: [{ content: markupProbe }],
     slider__controls: 'none',
   },
-  'summary-box': {
-    summary_box__heading: 'Markup probe',
-    summary_box__content: markupProbe,
-  },
 };
 
 function escapeMarkupProps(props, paths) {

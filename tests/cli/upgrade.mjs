@@ -94,17 +94,49 @@ for (const [path, contents] of edits) {
       : path.replace('src/themes/', 'src/colorways/');
   assert.deepEqual(readFileSync(target), contents, target);
 }
+
+// A retired component has no slot to migrate to. Its unedited files and
+// ownership must disappear, even when the old skin lived outside its folder.
+const retired = [];
+for (const [path, entry] of Object.entries(before.files)) {
+  if (
+    !path.endsWith('.component.yml') ||
+    existsSync(join(kit, dirname(path)))
+  ) {
+    continue;
+  }
+  retired.push(dirname(path) + '/');
+  for (const owner of entry.owners) {
+    assert.ok(!after.installedOwners.includes(owner), owner);
+  }
+}
+const belongsToRetiredComponent = (path) =>
+  retired.some((directory) => path.startsWith(directory));
+for (const path of Object.keys(before.files)) {
+  if (belongsToRetiredComponent(path)) {
+    assert.ok(!existsSync(path), path);
+    assert.ok(!after.files[path], path);
+  }
+}
+
 // Check every package module, including nested components, layout and Base.
 // The edited one keeps its installed hash. Missing and unedited files take
 // the candidate's contents, including its updated relative Sass imports.
 const legacyModules = Object.keys(before.files).filter((path) =>
   /^src\/skins\/air\/(?:components|layout|base)\//u.test(path),
 );
+let movedModules = 0;
 for (const path of legacyModules) {
   const target = besideSlot(path);
   assert.ok(!existsSync(path), path);
   assert.ok(!after.files[path], path);
   const entry = after.files[target];
+  if (belongsToRetiredComponent(target)) {
+    assert.ok(!existsSync(target), target);
+    assert.ok(!entry, target);
+    continue;
+  }
+  assert.ok(entry, target);
   assert.equal(entry.source, target);
   assert.ok(
     entry.owners.every((owner) => owner.startsWith('skin-module:air:')),
@@ -113,6 +145,7 @@ for (const path of legacyModules) {
   const expected =
     path === legacySkin ? before.files[path].sha256 : hash(join(kit, target));
   assert.equal(entry.sha256, expected, target);
+  movedModules += 1;
 }
 assert.deepEqual(
   readFileSync(missing),
@@ -178,5 +211,5 @@ for (const [path, digest] of upgraded) {
   assert.equal(repeated.get(path), digest, 'Second install changed ' + path);
 }
 console.log(
-  `Verified ${Object.keys(after.files).length} lock entries, ${legacyModules.length} moved skin modules, edits, colorway migration, restoration and repeat install.`,
+  `Verified ${Object.keys(after.files).length} lock entries, ${movedModules} moved skin modules, retired component cleanup, edits, colorway migration, restoration and repeat install.`,
 );
