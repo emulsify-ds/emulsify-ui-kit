@@ -39,6 +39,11 @@ function checkSection(id, args, surface) {
   );
   if (controls.banner__style) {
     assert.equal(surface.banner, controls.banner__style, preview.label);
+    assert.equal(
+      surface.backgroundMedia,
+      controls.banner__style === 'overlay',
+      preview.label + ' background media',
+    );
   } else {
     assert.equal(
       surface.style,
@@ -94,6 +99,21 @@ function paintedScopes(roleNames, paletteTokens, system) {
           );
         }
       }
+      const backgroundMedia = node.dataset.componentBackgroundMedia === 'true';
+      if (backgroundMedia && node.dataset.componentGradient) {
+        const layer = getComputedStyle(node, '::after');
+        if (
+          styled &&
+          (layer.content === 'none' ||
+            layer.backgroundImage !== css.backgroundImage ||
+            !(Number(layer.opacity) > 0 && Number(layer.opacity) < 1))
+        )
+          throw new Error('Expected a translucent gradient over the media.');
+        if (!styled && layer.backgroundImage !== 'none')
+          throw new Error(
+            'Structure only must not paint a gradient over media.',
+          );
+      }
       if (node.dataset.componentGradient && node.dataset.componentTexture) {
         const surface =
           node.dataset.componentStyle === 'contained'
@@ -117,6 +137,7 @@ function paintedScopes(roleNames, paletteTokens, system) {
         first: node === first,
         top: !node.parentElement.closest('[data-component-colorway]'),
         banner: node.querySelector('[data-banner-style]')?.dataset.bannerStyle,
+        backgroundMedia,
         texture: node.dataset.componentTexture,
         style: node.dataset.componentStyle,
         gradient: node.dataset.componentGradient,

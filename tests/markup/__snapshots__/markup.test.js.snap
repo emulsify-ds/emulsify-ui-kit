@@ -10593,7 +10593,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--bw-focus role sets the focus outline width above the accessibility floor. announcement audio-player back-to-top breadcrumbs code cta disclosure embed error-summary form-input forms language logo offcanvas pager process-list search slider social status table tabs teaser text video"
+              data-token-keywords="--bw-focus role sets the focus outline width above the accessibility floor. announcement audio-player back-to-top banner breadcrumbs code cta disclosure embed error-summary form-input forms language logo offcanvas pager process-list search slider social status table tabs teaser text video"
             >
               <button
                 aria-label="Copy --bw-focus"
@@ -10617,12 +10617,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 2px
               </code>
               <p>
-                Used by announcement, audio-player, back-to-top, breadcrumbs, code, cta, disclosure, embed, error-summary, form-input, forms, language, logo, offcanvas, pager, process-list, search, slider, social, status, table, tabs, teaser, text, video.
+                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, code, cta, disclosure, embed, error-summary, form-input, forms, language, logo, offcanvas, pager, process-list, search, slider, social, status, table, tabs, teaser, text, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--focus-offset role sets the distance between a focus outline and its control. announcement audio-player back-to-top breadcrumbs code cta disclosure embed error-summary form-input forms language logo offcanvas pager process-list search slider social status table tabs teaser text video"
+              data-token-keywords="--focus-offset role sets the distance between a focus outline and its control. announcement audio-player back-to-top banner breadcrumbs code cta disclosure embed error-summary form-input forms language logo offcanvas pager process-list search slider social status table tabs teaser text video"
             >
               <button
                 aria-label="Copy --focus-offset"
@@ -10646,7 +10646,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0.125rem
               </code>
               <p>
-                Used by announcement, audio-player, back-to-top, breadcrumbs, code, cta, disclosure, embed, error-summary, form-input, forms, language, logo, offcanvas, pager, process-list, search, slider, social, status, table, tabs, teaser, text, video.
+                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, code, cta, disclosure, embed, error-summary, form-input, forms, language, logo, offcanvas, pager, process-list, search, slider, social, status, table, tabs, teaser, text, video.
               </p>
             </li>
             <li
