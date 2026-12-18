@@ -218,6 +218,8 @@ Commit `emulsify.lock.json` alongside `project.emulsify.json`. The lock records 
 
 A reinstall updates unchanged files, restores missing ones and reports edited files with the cached copies to compare. It keeps the last installed hash for edits. A pre-existing file without a lock entry is protected unless it matches the incoming file. Preview a component reinstall with `emulsify component install cta --force --dry-run`. Even with `--force`, the CLI keeps local edits. Use `--discard-changes` only when you intend to replace those files.
 
+To keep a 2.0 preview’s Summary Box as your own component, save its complete source and skin modules before reinstalling. The CLI removes unchanged files and leaves edited and untracked files in place. Delete unwanted leftovers and rebuild from a clean output directory to clear any stale Drupal component.
+
 ### Move skin modules beside their slots
 
 For a step 97 or 97l install, keep `emulsify.lock.json` and [reinstall the same system](#reinstall-the-kit) with the updated CLI and Core. The CLI moves tracked modules for the selected skins to the installed components, layouts and Base. It updates unchanged modules and restores missing ones. It moves an edited module with its contents and last installed hash intact. Untracked files and edited modules without an incoming match stay in place. If the destination already exists, the CLI preserves both files. Compare them, resolve the collision and retry. Core rejects two modules for the same slot and skin.
@@ -548,15 +550,14 @@ Markup props and slots use normal Twig autoescape. A plain HTML string in any of
 | Embed | `embed__iframe` |
 | Process List | `process_list__text`, `process_list__items[].content`, `process_list__items_content` |
 | Slider | `slider__items[].content`, `slider__slides_content` |
-| Summary Box | `summary_box__content`, `summary_box__body_content` |
 
 Pass a rendered field or safe processed text in Drupal. In WordPress, sanitize prose in PHP with `wp_kses_post()` and mark the sanitized result safe inside a Twig capture in the integrating template. For an iframe, use the generated Embed iframe or a provider-specific allowlist. In standalone Twig, use a site-approved sanitizer before capturing the markup.
 
 ```twig
-{% set summary_body %}{{ sanitized_summary_html|raw }}{% endset %}
-{{ include('my_theme:summary-box', {
-  summary_box__heading: summary_title,
-  summary_box__content: summary_body,
+{% set intro %}{{ sanitized_intro_html|raw }}{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__heading: section_title,
+  container__text: intro,
 }, with_context: false) }}
 ```
 
@@ -763,7 +764,6 @@ The Slider props and `slider__slides_content` slot still apply. Update custom ma
 - **Language Navigation** is experimental in 2.0. Install `navigation/language` for a list, two-language toggle, or dropdown of links to the current page’s translations. Supply endonyms and language tags through `language__items`. Each choice shows a badge with its primary language subtag. [Language Navigation](../src/components/navigation/language/language.docs.js)
 - **Back to Top** is experimental in 2.0. Install `back-to-top` and place the fragment link after long content. Add a focusable target before the page’s first keyboard control. Activation scrolls smoothly with JavaScript when the reader allows motion. [Back to Top](../src/components/back-to-top/back-to-top.docs.js)
 - **Process List** is experimental in 2.0. Pass step headings and trusted rich text in `process_list__items`. Use the default numbered style for procedures or `process_list__style: 'timeline'` for dated milestones. [Process List](../src/components/process-list/process-list.docs.js)
-- **Summary Box** is experimental in 2.0. Highlight key points in a named region within the main content. Pass trusted rich text in `summary_box__content` or rendered components in `summary_box__body_content`. [Summary Box](../src/components/summary-box/summary-box.docs.js)
 - **Error Summary** is experimental in 2.0. Pass validation messages and their field IDs in `error_summary__items`. It takes focus after a failed submission and links each message to its control. [Error Summary](../src/components/forms/error-summary/error-summary.docs.js)
 
 ### Translatable labels

@@ -76,13 +76,27 @@
       {% endfor %}
     {% endfor %}
 
-    {{ include('emulsify-ui-kit:summary-box', {
-      summary_box__id: 'news-key-points',
-      summary_box__heading: 'Key points',
-      summary_box__heading_level: 3,
-      summary_box__body_content: include('emulsify-ui-kit:list', {
+    {% set key_points %}
+      {{ include('emulsify-ui-kit:heading', {
+        heading__attributes: { id: 'news-key-points-heading' },
+        heading__level: 3,
+        heading__content: 'Key points',
+      }, with_context: false) }}
+      {{ include('emulsify-ui-kit:list', {
         list__items: post.points,
-      }, with_context: false),
+      }, with_context: false) }}
+    {% endset %}
+    {{ include('@layout/container/container.twig', {
+      container__element: 'section',
+      container__attributes: {
+        id: 'news-key-points',
+        'aria-labelledby': 'news-key-points-heading',
+      },
+      container__width: 'full',
+      container__spacing: 'none',
+      container__style: 'contained',
+      container__show_background: true,
+      container__content: key_points,
     }, with_context: false) }}
     {{ include('@layout/container/container.twig', {
       container__width: 'full',

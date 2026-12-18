@@ -36,7 +36,7 @@ export default {
         'image',
         'placeholder',
         'pull-quote',
-        'summary-box',
+        'heading',
         'tags',
         'resource-list',
         'link-group',
