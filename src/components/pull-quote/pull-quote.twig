@@ -13,6 +13,7 @@
  # - pull_quote__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
  # - pull_quote__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
  # - pull_quote__show_background: Paint the active colorway's background on the section.
+ # - pull_quote__gradient: Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.
  # - pull_quote__spacing: Section spacing preset from Container.
  # - pull_quote__id: Stable page-unique suffix for the section anchor.
  # - pull_quote__container__modifiers: Additional BEM modifiers applied to the section alongside the pull-quote modifier.
@@ -117,6 +118,7 @@
   container__colorway: pull_quote__colorway,
   container__colorway__variation: pull_quote__colorway__variation,
   container__show_background: pull_quote__show_background,
+  container__gradient: pull_quote__gradient,
   container__spacing: pull_quote__spacing|default('one'),
   container__id: pull_quote__id,
   container__modifiers: pull_quote__container__modifiers|default([])|merge(['pull-quote']),

@@ -2609,6 +2609,24 @@
           "default": []
         },
         {
+          "name": "callout__gradient",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Brand gradient",
+          "description": "Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.",
+          "required": false,
+          "enum": [
+            "none",
+            "option-1",
+            "option-2",
+            "option-3",
+            null
+          ],
+          "default": "none"
+        },
+        {
           "name": "callout__heading",
           "type": [
             "string",
@@ -6725,6 +6743,24 @@
           "required": false
         },
         {
+          "name": "hero__gradient",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Brand gradient",
+          "description": "Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.",
+          "required": false,
+          "enum": [
+            "none",
+            "option-1",
+            "option-2",
+            "option-3",
+            null
+          ],
+          "default": "none"
+        },
+        {
           "name": "hero__heading",
           "type": "string",
           "title": "Heading",
@@ -9806,6 +9842,24 @@
           "default": []
         },
         {
+          "name": "page_title__gradient",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Brand gradient",
+          "description": "Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.",
+          "required": false,
+          "enum": [
+            "none",
+            "option-1",
+            "option-2",
+            "option-3",
+            null
+          ],
+          "default": "none"
+        },
+        {
           "name": "page_title__heading",
           "type": "string",
           "title": "Heading",
@@ -10689,6 +10743,24 @@
           "description": "Additional BEM modifiers applied to the section alongside the pull-quote modifier.",
           "required": false,
           "default": []
+        },
+        {
+          "name": "pull_quote__gradient",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Brand gradient",
+          "description": "Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.",
+          "required": false,
+          "enum": [
+            "none",
+            "option-1",
+            "option-2",
+            "option-3",
+            null
+          ],
+          "default": "none"
         },
         {
           "name": "pull_quote__id",
@@ -12559,6 +12631,24 @@
           "title": "Introduction",
           "description": "Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.",
           "required": false
+        },
+        {
+          "name": "stats_group__gradient",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Brand gradient",
+          "description": "Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.",
+          "required": false,
+          "enum": [
+            "none",
+            "option-1",
+            "option-2",
+            "option-3",
+            null
+          ],
+          "default": "none"
         },
         {
           "name": "stats_group__grid_columns",
@@ -14728,6 +14818,24 @@
             null
           ],
           "default": "equal"
+        },
+        {
+          "name": "text_with_media__gradient",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Brand gradient",
+          "description": "Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.",
+          "required": false,
+          "enum": [
+            "none",
+            "option-1",
+            "option-2",
+            "option-3",
+            null
+          ],
+          "default": "none"
         },
         {
           "name": "text_with_media__heading",

@@ -61,6 +61,8 @@ Pass the rendered supporting copy through \`callout__text\`. The copy keeps its 
 
 With two actions, the first is primary and the second is secondary. The section stacks on narrow layouts and places copy and actions next to each other when space allows.
 
+Choose \`option-1\`, \`option-2\` or \`option-3\` for \`callout__gradient\` to paint a gradient behind the panel. The section uses the dark variation. The default \`none\` respects \`callout__show_background\`. [Compare the gradients](./?path=/story/layout-container--gradients).
+
 ## Accessibility
 
 Choose a heading level that fits the page outline. Each action uses a native link, follows the source order, and inherits the CTA focus and target styles.

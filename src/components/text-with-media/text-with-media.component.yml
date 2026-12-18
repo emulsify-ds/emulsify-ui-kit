@@ -309,6 +309,12 @@ props:
       title: Show background
       description: Paint the active colorway's background on the section.
       default: false
+    text_with_media__gradient:
+      type: [string, 'null']
+      title: Brand gradient
+      description: Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.
+      enum: [none, option-1, option-2, option-3, null]
+      default: none
     text_with_media__spacing:
       type: [string, 'null']
       title: Section spacing

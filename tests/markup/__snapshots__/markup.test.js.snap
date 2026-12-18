@@ -80647,6 +80647,410 @@ exports[`src/components/callout/callout.component.yml callout__colorway__variati
 </DocumentFragment>
 `;
 
+exports[`src/components/callout/callout.component.yml callout__gradient = "none" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="callout"
+      >
+        <div
+          class="callout__copy"
+        >
+          <p
+            class="callout__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="callout__heading heading"
+            data-heading-style="h2"
+          >
+            Make something at the library
+          </h2>
+          <div
+            class="callout__text"
+          >
+            Join a free workshop and learn a skill from a local maker.
+          </div>
+        </div>
+        <div
+          class="callout__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/workshops"
+          >
+            <span
+              class="cta__label"
+            >
+              Find a workshop
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/makerspace"
+          >
+            <span
+              class="cta__label"
+            >
+              About the makerspace
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/callout/callout.component.yml callout__gradient = "option-1" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-1"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="callout"
+      >
+        <div
+          class="callout__copy"
+        >
+          <p
+            class="callout__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="callout__heading heading"
+            data-heading-style="h2"
+          >
+            Make something at the library
+          </h2>
+          <div
+            class="callout__text"
+          >
+            Join a free workshop and learn a skill from a local maker.
+          </div>
+        </div>
+        <div
+          class="callout__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/workshops"
+          >
+            <span
+              class="cta__label"
+            >
+              Find a workshop
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/makerspace"
+          >
+            <span
+              class="cta__label"
+            >
+              About the makerspace
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/callout/callout.component.yml callout__gradient = "option-2" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-2"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="callout"
+      >
+        <div
+          class="callout__copy"
+        >
+          <p
+            class="callout__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="callout__heading heading"
+            data-heading-style="h2"
+          >
+            Make something at the library
+          </h2>
+          <div
+            class="callout__text"
+          >
+            Join a free workshop and learn a skill from a local maker.
+          </div>
+        </div>
+        <div
+          class="callout__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/workshops"
+          >
+            <span
+              class="cta__label"
+            >
+              Find a workshop
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/makerspace"
+          >
+            <span
+              class="cta__label"
+            >
+              About the makerspace
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/callout/callout.component.yml callout__gradient = "option-3" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-3"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="callout"
+      >
+        <div
+          class="callout__copy"
+        >
+          <p
+            class="callout__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="callout__heading heading"
+            data-heading-style="h2"
+          >
+            Make something at the library
+          </h2>
+          <div
+            class="callout__text"
+          >
+            Join a free workshop and learn a skill from a local maker.
+          </div>
+        </div>
+        <div
+          class="callout__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/workshops"
+          >
+            <span
+              class="cta__label"
+            >
+              Find a workshop
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/makerspace"
+          >
+            <span
+              class="cta__label"
+            >
+              About the makerspace
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/callout/callout.component.yml callout__gradient = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="callout"
+      >
+        <div
+          class="callout__copy"
+        >
+          <p
+            class="callout__overline"
+          >
+            Library programs
+          </p>
+          <h2
+            class="callout__heading heading"
+            data-heading-style="h2"
+          >
+            Make something at the library
+          </h2>
+          <div
+            class="callout__text"
+          >
+            Join a free workshop and learn a skill from a local maker.
+          </div>
+        </div>
+        <div
+          class="callout__actions"
+        >
+          <a
+            class="cta cta--primary"
+            data-cta-variant="primary"
+            href="/workshops"
+          >
+            <span
+              class="cta__label"
+            >
+              Find a workshop
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+              />
+            </svg>
+          </a>
+          <a
+            class="cta cta--secondary"
+            data-cta-variant="secondary"
+            href="/makerspace"
+          >
+            <span
+              class="cta__label"
+            >
+              About the makerspace
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
 exports[`src/components/callout/callout.component.yml callout__heading_level = 2 1`] = `
 <DocumentFragment>
   <section
@@ -110376,6 +110780,417 @@ exports[`src/components/hero/hero.component.yml hero__colorway__variation = null
 </DocumentFragment>
 `;
 
+exports[`src/components/hero/hero.component.yml hero__gradient = "none" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+        data-hero-height="auto"
+        data-hero-media-alignment="right"
+        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__gradient = "option-1" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-1"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+        data-hero-height="auto"
+        data-hero-media-alignment="right"
+        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__gradient = "option-2" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-2"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+        data-hero-height="auto"
+        data-hero-media-alignment="right"
+        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__gradient = "option-3" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-3"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+        data-hero-height="auto"
+        data-hero-media-alignment="right"
+        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__gradient = null 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+        data-hero-height="auto"
+        data-hero-media-alignment="right"
+        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
 exports[`src/components/hero/hero.component.yml hero__heading_level = 1 1`] = `
 <DocumentFragment>
   <section
@@ -131965,6 +132780,210 @@ exports[`src/components/page-title/page-title.component.yml page_title__colorway
 </DocumentFragment>
 `;
 
+exports[`src/components/page-title/page-title.component.yml page_title__gradient = "none" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="page-title"
+        data-media-alignment="right"
+        data-page-title-layout="inline"
+      >
+        <div
+          class="page-title__body"
+        >
+          <div
+            class="page-title__copy"
+          >
+            <h1
+              class="heading page-title__heading"
+              data-heading-style="h1"
+            >
+              Explore the film collection
+            </h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/page-title/page-title.component.yml page_title__gradient = "option-1" 1`] = `
+<DocumentFragment>
+  <div
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-1"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="page-title"
+        data-media-alignment="right"
+        data-page-title-layout="inline"
+      >
+        <div
+          class="page-title__body"
+        >
+          <div
+            class="page-title__copy"
+          >
+            <h1
+              class="heading page-title__heading"
+              data-heading-style="h1"
+            >
+              Explore the film collection
+            </h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/page-title/page-title.component.yml page_title__gradient = "option-2" 1`] = `
+<DocumentFragment>
+  <div
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-2"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="page-title"
+        data-media-alignment="right"
+        data-page-title-layout="inline"
+      >
+        <div
+          class="page-title__body"
+        >
+          <div
+            class="page-title__copy"
+          >
+            <h1
+              class="heading page-title__heading"
+              data-heading-style="h1"
+            >
+              Explore the film collection
+            </h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/page-title/page-title.component.yml page_title__gradient = "option-3" 1`] = `
+<DocumentFragment>
+  <div
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-3"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="page-title"
+        data-media-alignment="right"
+        data-page-title-layout="inline"
+      >
+        <div
+          class="page-title__body"
+        >
+          <div
+            class="page-title__copy"
+          >
+            <h1
+              class="heading page-title__heading"
+              data-heading-style="h1"
+            >
+              Explore the film collection
+            </h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/page-title/page-title.component.yml page_title__gradient = null 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="page-title"
+        data-media-alignment="right"
+        data-page-title-layout="inline"
+      >
+        <div
+          class="page-title__body"
+        >
+          <div
+            class="page-title__copy"
+          >
+            <h1
+              class="heading page-title__heading"
+              data-heading-style="h1"
+            >
+              Explore the film collection
+            </h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/components/page-title/page-title.component.yml page_title__layout = "inline" 1`] = `
 <DocumentFragment>
   <div
@@ -139356,6 +140375,300 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__colorway
 `;
 
 exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__colorway__variation = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__gradient = "none" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__gradient = "option-1" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-1"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__gradient = "option-2" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-2"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__gradient = "option-3" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--pull-quote container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-3"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <figure
+        class="pull-quote"
+        data-pull-quote-image="avatar"
+        data-pull-quote-style="quote-mark"
+      >
+        <blockquote
+          cite="https://example.com/workshop-notes"
+          class="pull-quote__quote"
+        >
+          Leave enough room for an idea to grow.
+        </blockquote>
+        <figcaption
+          class="pull-quote__caption"
+        >
+          <div
+            class="pull-quote__image"
+          >
+            <img
+              alt=""
+              class="image"
+              height="300"
+              loading="lazy"
+              src="assets/images/example/watch-Image.png"
+              width="300"
+            />
+          </div>
+          <span
+            class="pull-quote__name"
+          >
+            Dana Whitfield
+          </span>
+          <span
+            class="pull-quote__subtitle"
+          >
+            Workshop facilitator
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__gradient = null 1`] = `
 <DocumentFragment>
   <section
     class="container container--pull-quote js-container"
@@ -153607,6 +154920,480 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__color
 `;
 
 exports[`src/components/stats-group/stats-group.component.yml stats_group__colorway__variation = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="left"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="narrow"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          The library in numbers
+        </h2>
+        <div
+          class="container__text"
+        >
+          Here is what our community made possible this year.
+        </div>
+      </div>
+      <div
+        class="stats-group"
+        data-stats-group-animate="false"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="one"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+          >
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Workshop participants
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                1,240
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Community events
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                36
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Participant satisfaction
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                92%
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/stats-group/stats-group.component.yml stats_group__gradient = "none" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="left"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="narrow"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          The library in numbers
+        </h2>
+        <div
+          class="container__text"
+        >
+          Here is what our community made possible this year.
+        </div>
+      </div>
+      <div
+        class="stats-group"
+        data-stats-group-animate="false"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="one"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+          >
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Workshop participants
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                1,240
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Community events
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                36
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Participant satisfaction
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                92%
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/stats-group/stats-group.component.yml stats_group__gradient = "option-1" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="left"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-1"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="narrow"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          The library in numbers
+        </h2>
+        <div
+          class="container__text"
+        >
+          Here is what our community made possible this year.
+        </div>
+      </div>
+      <div
+        class="stats-group"
+        data-stats-group-animate="false"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="one"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+          >
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Workshop participants
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                1,240
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Community events
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                36
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Participant satisfaction
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                92%
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/stats-group/stats-group.component.yml stats_group__gradient = "option-2" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="left"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-2"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="narrow"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          The library in numbers
+        </h2>
+        <div
+          class="container__text"
+        >
+          Here is what our community made possible this year.
+        </div>
+      </div>
+      <div
+        class="stats-group"
+        data-stats-group-animate="false"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="one"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+          >
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Workshop participants
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                1,240
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Community events
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                36
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Participant satisfaction
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                92%
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/stats-group/stats-group.component.yml stats_group__gradient = "option-3" 1`] = `
+<DocumentFragment>
+  <section
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="left"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-3"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="narrow"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          The library in numbers
+        </h2>
+        <div
+          class="container__text"
+        >
+          Here is what our community made possible this year.
+        </div>
+      </div>
+      <div
+        class="stats-group"
+        data-stats-group-animate="false"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="one"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+          >
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Workshop participants
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                1,240
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Community events
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                36
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Participant satisfaction
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                92%
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/stats-group/stats-group.component.yml stats_group__gradient = null 1`] = `
 <DocumentFragment>
   <section
     class="container js-container"
@@ -169248,6 +171035,340 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
 `;
 
 exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__focus = null 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__gradient = "none" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__gradient = "option-1" 1`] = `
+<DocumentFragment>
+  <div
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-1"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__gradient = "option-2" 1`] = `
+<DocumentFragment>
+  <div
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-2"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__gradient = "option-3" 1`] = `
+<DocumentFragment>
+  <div
+    class="container container--with-bg js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-colorway="cast-iron dark"
+    data-component-gradient="option-3"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="text-with-media"
+        data-component-display="side-by-side"
+        data-component-focus="equal"
+        data-media-alignment="left"
+        data-media-type="image"
+      >
+        <div
+          class="text-with-media__header"
+        >
+          <div
+            class="text-with-media__overline"
+          >
+            Workshop series
+          </div>
+          <h2
+            class="heading text-with-media__heading text-with-media__heading--h2"
+            data-heading-style="h2"
+          >
+            Learn to film an interview
+          </h2>
+        </div>
+        <div
+          class="text-with-media__media"
+        >
+          <img
+            alt="Video camera mounted on a tripod"
+            class="image"
+            height="451"
+            loading="lazy"
+            src="assets/images/example/basic-camera-image.png"
+            width="847"
+          />
+        </div>
+        <div
+          class="text-with-media__body"
+        >
+          <div
+            class="text-with-media__text"
+          >
+            <p>
+              Practice framing an interview and recording clear audio in a hands-on workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/text-with-media/text-with-media.component.yml text_with_media__gradient = null 1`] = `
 <DocumentFragment>
   <div
     class="container js-container"

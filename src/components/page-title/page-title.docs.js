@@ -34,6 +34,8 @@ The optional breadcrumbs, description, and media slots keep the formatting of th
 
 Inline media sits beside the copy when the component has enough space. Set the media alignment to left or right. Stacked media always sits below the copy. Both layouts keep the copy before the media in the document order.
 
+Set \`page_title__gradient\` to \`option-1\`, \`option-2\` or \`option-3\` to place the title and optional media on a gradient in the dark variation. The default \`none\` respects \`page_title__show_background\`. [Compare the gradients](./?path=/story/layout-container--gradients).
+
 ## Accessibility
 
 Page Title renders one h1. Use it once inside the main landmark and place the rest of the page under h2 headings. Keep breadcrumbs in a labelled navigation landmark and give meaningful media a text alternative.

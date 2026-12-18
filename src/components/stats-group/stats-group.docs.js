@@ -40,6 +40,8 @@ Choose up to six columns depending on the number of items. The grid reduces the 
 
 An item’s \`trend.direction\` selects an up, down, or flat arrow. Its required \`text\` explains the comparison. Its optional \`status\` chooses success, error, or neutral coloring. Neutral is the default.
 
+Set \`stats_group__gradient\` to \`option-1\`, \`option-2\` or \`option-3\` to paint a gradient behind the introduction and all tiles in the dark variation. The default \`none\` respects \`stats_group__show_background\`. [Compare the gradients](./?path=/story/layout-container--gradients).
+
 ## Accessibility
 
 Labels and values follow the same order on screen and in the document. Set the section heading level to match the page outline. Optional entrance motion respects reduced-motion preferences.

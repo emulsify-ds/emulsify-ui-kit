@@ -13,6 +13,7 @@
  # - stats_group__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
  # - stats_group__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
  # - stats_group__show_background: Paint the active colorway's background on the section.
+ # - stats_group__gradient: Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.
  # - stats_group__spacing: Vertical space around the section, using the container spacing scale.
  # - stats_group__id: Stable suffix for the section anchor.
  # - stats_group__container__modifiers: BEM modifiers for the layout container.
@@ -92,6 +93,7 @@
   container__colorway: stats_group__colorway,
   container__colorway__variation: stats_group__colorway__variation,
   container__show_background: stats_group__show_background,
+  container__gradient: stats_group__gradient,
   container__spacing: stats_group__spacing|default('two'),
   container__id: stats_group__id,
   container__modifiers: stats_group__container__modifiers,

@@ -39,6 +39,8 @@ Choose Quote Mark for the default decorative opening mark or Bar for an inline-s
 
 The section defaults to content width, one spacing unit, and a transparent background. It inherits the surrounding colorway. Use the width, colorway, variant, and image controls to review these options in Storybook.
 
+Set \`pull_quote__gradient\` to \`option-1\`, \`option-2\` or \`option-3\` to place the quotation and attribution on a gradient in the dark variation. The default \`none\` respects \`pull_quote__show_background\`. [Compare the gradients](./?path=/story/layout-container--gradients).
+
 ## Accessibility
 
 The quotation comes before the name and subtitle in reading order. The opening mark is decorative. A portrait or avatar with an empty alternative is decorative when the attribution identifies the speaker. Supply concise alternative text when the image adds information. When passing image markup through the slot, supply the appropriate alternative in that markup.
