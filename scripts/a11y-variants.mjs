@@ -711,7 +711,7 @@ const storyStates = {
       expected: '.container:has(a.cta[target="_blank"])',
     },
   ],
-  'components-heading--heading': [
+  'components-typography-heading--heading': [
     {
       label: 'display heading',
       args: 'headingSize:display;heading__content:Explore the library;heading__level:2',
@@ -729,7 +729,7 @@ const storyStates = {
       expected: '.container:has(table tbody svg.icon[aria-hidden="true"])',
     },
   ],
-  'components-list--list': [
+  'components-typography-list--list': [
     {
       label: 'ordered list',
       args: 'list__type:ol',
@@ -838,7 +838,7 @@ const storyStates = {
           },
         ]
       : [],
-  'components-text--text': [
+  'components-typography-text--text': [
     {
       label: 'formatted table and captioned image',
       args: 'textExample:tables',

@@ -51,17 +51,23 @@ const iconItems = [
 ];
 
 export default {
-  title: 'Components/List',
+  title: 'Components/Typography/List',
   tags: ['autodocs'],
   parameters: {
     docs,
     percy: {
-      name: 'Components/List: Unordered',
+      name: 'Components/Typography/List: Unordered',
       additionalSnapshots: [
-        { name: 'Components/List: Ordered', args: { list__type: 'ol' } },
-        { name: 'Components/List: Inline', args: { listStyle: 'inline' } },
         {
-          name: 'Components/List: Icons',
+          name: 'Components/Typography/List: Ordered',
+          args: { list__type: 'ol' },
+        },
+        {
+          name: 'Components/Typography/List: Inline',
+          args: { listStyle: 'inline' },
+        },
+        {
+          name: 'Components/Typography/List: Icons',
           args: { list__icon: 'check', list__icon_status: 'success' },
         },
       ],

@@ -16,7 +16,7 @@ try {
   ]) {
     const url = new URL('/iframe.html', server.baseUrl);
     url.search = new URLSearchParams({
-      id: 'components-heading--heading',
+      id: 'components-typography-heading--heading',
       viewMode: 'story',
       globals: 'skin:air',
       args: 'heading__level:1;headingSize:' + size,

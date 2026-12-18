@@ -29,14 +29,14 @@ const levels = schema.props.properties.heading__level.enum.filter(Boolean);
 const content = { category: 'Content' };
 
 export default {
-  title: 'Components/Heading',
+  title: 'Components/Typography/Heading',
   tags: ['autodocs'],
   parameters: {
     docs,
     percy: {
       additionalSnapshots: [
         {
-          name: 'Components/Heading: Display',
+          name: 'Components/Typography/Heading: Display',
           args: {
             headingSize: 'display',
             heading__content: 'Explore the library',
@@ -44,7 +44,7 @@ export default {
           },
         },
         {
-          name: 'Components/Heading: Linked',
+          name: 'Components/Typography/Heading: Linked',
           args: {
             linkHeading: true,
             heading__content: 'Browse components',

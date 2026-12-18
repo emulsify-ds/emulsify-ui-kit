@@ -169,7 +169,7 @@ async function exercise(page, baseUrl) {
           await page.select(colorway, name);
           await page.select(variation, mode);
         } else {
-          await open('components-heading--heading', name, mode);
+          await open('components-typography-heading--heading', name, mode);
           if (css) await page.addStyleTag({ content: css });
         }
         const { selection, tokens } = await page.$eval(

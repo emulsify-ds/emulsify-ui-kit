@@ -63,22 +63,22 @@ const formattedExamples = {
 };
 
 export default {
-  title: 'Components/Text',
+  title: 'Components/Typography/Text',
   tags: ['autodocs'],
   parameters: {
     docs,
     percy: {
       additionalSnapshots: [
         {
-          name: 'Components/Text: Tables and Figures',
+          name: 'Components/Typography/Text: Tables and Figures',
           args: { textExample: 'tables' },
         },
         {
-          name: 'Components/Text: Inline Elements',
+          name: 'Components/Typography/Text: Inline Elements',
           args: { textExample: 'inline' },
         },
         {
-          name: 'Components/Text: Single Element',
+          name: 'Components/Typography/Text: Single Element',
           args: { textExample: 'single' },
         },
       ],
