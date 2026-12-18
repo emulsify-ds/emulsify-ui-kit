@@ -45,11 +45,6 @@ function previewModes(id, variation, gradient) {
       return ['light', 'dark'];
     case 'components-teaser-examples--on-backgrounds':
       return [variation, variation, 'dark', 'dark'];
-    case 'examples-sections--contact':
-    case 'examples-sections--newsletter-sign-up':
-    case 'examples-sections--not-found':
-    case 'examples-sections--server-error':
-      return [variation, variation];
     default:
       return [gradient ? 'dark' : variation];
   }
@@ -205,12 +200,6 @@ export async function assertPaintedColorways(page, values) {
     );
     assert.equal(clients.texture, 'blueprint');
   }
-  if (id === 'examples-sections--logo-grid')
-    assert.deepEqual(
-      scopes.filter((scope) => !scope.top).map((scope) => scope.selection),
-      [pair(defaultColorway, 'light')],
-      'Logo Grid keeps its artwork on one light surface',
-    );
   for (const scope of scopes) {
     const { selection, scheme, colors, palette } = scope;
     const label = id + ' ' + selection;

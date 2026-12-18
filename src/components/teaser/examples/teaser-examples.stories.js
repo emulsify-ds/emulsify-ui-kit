@@ -1,5 +1,5 @@
 /**
- * @file Previews Teaser examples with fixed content and appearance.
+ * @file Previews Teaser treatments and grids of cards and postcards.
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
@@ -9,7 +9,9 @@ import {
   storybookContainerContext,
   withStorybookContainer,
 } from '../../../util/storybookContainer.js';
+import { createContainerWidthControls } from '../../../util/storybookContainerControls.js';
 import teaserTwig from '../teaser.twig';
+import teaserGridTwig from './_teaser-grid.twig';
 
 export default {
   title: 'Components/Teaser/Examples',
@@ -385,4 +387,119 @@ export const OnBackgrounds = {
   render: renderTwig(renderOnBackgrounds, {
     context: storybookContainerContext,
   }),
+};
+
+const widthControls = createContainerWidthControls({
+  componentName: 'Teaser Grid',
+  defaultWidth: 'wide',
+});
+const gridParameters = {
+  layout: 'fullscreen',
+  controls: { include: ['width', 'columns'] },
+};
+const gridStory = {
+  render: renderTwig(
+    ({ colorway, colorwayVariation, ...args }) =>
+      teaserGridTwig({
+        ...args,
+        teaser_grid__colorway: colorway,
+        teaser_grid__colorway__variation: colorwayVariation,
+      }),
+    { context: storybookContainerContext },
+  ),
+  argTypes: {
+    ...widthControls.argTypes,
+    columns: {
+      name: 'Teaser Grid Columns',
+      control: { type: 'range', min: 1, max: 6, step: 1 },
+      table: { category: 'Appearance' },
+    },
+  },
+};
+
+export const Workshops = {
+  ...gridStory,
+  // Keep the existing Percy baselines for the renamed sidebar group.
+  parameters: {
+    ...gridParameters,
+    percy: { name: 'Examples/Teaser grid: Workshops' },
+  },
+  args: {
+    ...widthControls.args,
+    columns: 3,
+    heading: 'Upcoming workshops',
+    teasers: [
+      {
+        teaser__heading: 'Film photography basics',
+        teaser__overline: 'Workshop',
+        teaser__url: '/workshops/film-photography',
+        teaser__content:
+          'Learn to load film, set exposure, and compose a shot.',
+        teaser__image: {
+          src: 'assets/images/example/basic-camera-image.png',
+          alt: 'A film camera on a tripod',
+        },
+        teaser__meta: [{ label: 'Duration', value: '90 minutes' }],
+        teaser__style: 'card',
+        teaser__ctas: [
+          { content: 'See workshop details', icon: 'arrow-right' },
+        ],
+      },
+      {
+        teaser__heading: 'Write a short story',
+        teaser__overline: 'Workshop',
+        teaser__url: '/workshops/short-stories',
+        teaser__content: 'Turn an everyday observation into a short story.',
+        teaser__meta: [{ label: 'Duration', value: '60 minutes' }],
+        teaser__style: 'card',
+        teaser__ctas: [
+          { content: 'See workshop details', icon: 'arrow-right' },
+        ],
+      },
+      {
+        teaser__heading: 'Draw with ink',
+        teaser__overline: 'Workshop',
+        teaser__url: '/workshops/ink-drawing',
+        teaser__content: 'Practice mark making with a pen and brush.',
+        teaser__meta: [{ label: 'Duration', value: '90 minutes' }],
+        teaser__style: 'card',
+        teaser__ctas: [
+          { content: 'See workshop details', icon: 'arrow-right' },
+        ],
+      },
+    ],
+  },
+};
+
+export const Resources = {
+  ...gridStory,
+  parameters: {
+    ...gridParameters,
+    percy: {
+      name: 'Examples/Teaser grid: Resources',
+      additionalSnapshots: [
+        { suffix: ' (Dark)', globals: { colorwayVariation: 'dark' } },
+      ],
+    },
+  },
+  args: {
+    ...widthControls.args,
+    columns: 2,
+    heading: 'Resources for new volunteers',
+    teasers: [
+      {
+        teaser__heading: 'Plan your first shift',
+        teaser__url: '/volunteer/first-shift',
+        teaser__content:
+          'Review what to bring and where to meet your shift leader.',
+        teaser__style: 'postcard',
+      },
+      {
+        teaser__heading: 'Explore training resources',
+        teaser__url: '/volunteer/training',
+        teaser__content: 'Find the training materials for your volunteer role.',
+        teaser__style: 'postcard',
+      },
+    ],
+  },
 };

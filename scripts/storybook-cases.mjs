@@ -144,7 +144,7 @@ export function storyPreviews(stories) {
   return [
     ...stories.map(({ id }) => ({
       id,
-      example: id.startsWith('examples-') || exampleDefaults.has(id),
+      example: exampleDefaults.has(id),
     })),
     ...componentPreviews.map(({ id, args }) => ({ id, args, example: true })),
   ];

@@ -665,12 +665,9 @@ for (const storyFile of storyFiles) {
             ...meta.argTypes,
             ...story.argTypes,
           });
-          const gradient = ['Examples/Container', 'Examples/Banner'].includes(
-            meta.title,
-          );
           const globals = {
             colorway: 'sea-salt',
-            colorwayVariation: gradient ? 'light' : 'dark',
+            colorwayVariation: 'dark',
             ...meta.globals,
             ...story.globals,
           };
@@ -693,22 +690,6 @@ for (const storyFile of storyFiles) {
               light.colorway + ' light',
               dark.colorway + ' dark',
             ]);
-          } else if (meta.title === 'Examples/Sections') {
-            const roots = markup.firstElementChild.children;
-            // Only the logo artwork has a separate light surface.
-            expect(sections).toHaveLength(
-              roots.length + (name === 'LogoGrid' ? 1 : 0),
-            );
-            for (const section of roots) {
-              expect(section.dataset.componentColorway).toBe('sea-salt dark');
-            }
-            if (name === 'LogoGrid')
-              expect(sections[1].dataset.componentColorway).toBe(
-                'cast-iron light',
-              );
-          } else if (gradient) {
-            expect(sections).toHaveLength(1);
-            expect(sections[0].dataset.componentGradient).toBe('true');
           }
         });
       }
