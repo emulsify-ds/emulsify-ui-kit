@@ -49,11 +49,24 @@ Use your installed component ID. Keep a neutral `div` wrapper so the component r
 | Name only | Use that installed colorway in light. |
 | Variation only | Use the installed default in light or dark as requested. |
 | Both | Select that pair, for example `data-component-colorway="sea-salt dark"`. |
-| Gradient | Keep the selected name or use the default. Paint the gradient in dark. |
+| Any [brand gradient](#brand-gradients) | Keep the selected name or use the default. Switch to dark. |
 
 Use names from the generated schema. A retired name falls back at render time to the configured default, then the first installed colorway, then System. With no installed names, an explicit selection sets only `light` or `dark` on the Container. Unwrapped content remains on System.
 
 Each selection resets the regular and inverse roles, focus color, layer and field steps, and the scheme for native controls. Nested sections and siblings keep their own selections. `container__show_background` controls paint separately. On a transparent section, check contrast against the actual surface behind the text.
+
+### Brand gradients
+
+Set `container__gradient` directly or use the section’s own prop, such as `hero__gradient: 'option-2'`. Banner, Hero, Page Title, Callout, Stats Group, Pull Quote and Text with Media forward the choice to their Container. Leave it at `none` to keep the current variation and background settings.
+
+| Brand Gradient | Value | Air | Classic |
+| --- | --- | --- | --- |
+| None | `none` | No gradient | No gradient |
+| Option 1 | `option-1` | A signal glow over a sweep from deep to highlight | A linear blend from deep to deep-highlight |
+| Option 2 | `option-2` | A warm diagonal with a band of highlight | A warmer linear blend in the opposite direction |
+| Option 3 | `option-3` | Two glows in opposite corners | A single glow at the lower edge |
+
+Every active option selects dark, paints the section background and sets `data-component-gradient` to the option name. Structure only keeps the dark selection and draws no gradient. The skins mix the selected colorway’s roles, so compare all four choices in **Layout → Container → Gradients** with your palette. Use the texture controls there to check the pattern over each choice.
 
 ## Base API
 
@@ -298,7 +311,7 @@ Use `glass.glass-hover()` for the regular, control, clear, media, or primary hov
 
 Contextual glass blurs when its nearest paint context enables blur. Textured and gradient Containers, and wrappers with media behind the controls, enable it with `glass.glass-context()`. A skin that paints a solid surface resets the context with `glass.glass-context(false)`. Over plain surfaces, contextual glass retains its tint, rims, and shadow. Choose `$backdrop: always` for controls or panels over changing content, such as floating menus. Check fixed or absolute descendants before applying the filter to their ancestor. A positioned host's decorative pseudo-element can paint the glass while keeping the descendants in their original containing block. [Where to use glass](design-decisions.md#use-glass-where-it-shows-something)
 
-Use the Air mixins in Air's modules. Keep body text, tables, code, form fields, status messages, and logos free of glass. Container's `container__gradient` and Banner's `banner__gradient` use dark-variation roles and can be paired with a texture in both Air and Classic. In Air, clear glass uses white ink on the gradient.
+Use the Air mixins in Air's modules. Keep body text, tables, code, form fields, status messages, and logos free of glass. Clear glass uses white ink on all three [brand gradients](#brand-gradients).
 
 Contained sections keep overlays and stretched links in their original containing blocks. The texture uses `::before`, so a textured panel paints its glass on `::after`. A gradient panel without a texture uses an anchor-positioned pseudo-element on the outer Container. Browsers without CSS Anchor Positioning give that panel an opaque tint.
 
@@ -493,7 +506,7 @@ Build Storybook and run `npm run test:rendered-contrast`. It measures text, nati
 
 Full-page examples already contain multiple selections. The contrast and palette checks run them once per skin, palette and setting, even when filtering by colorway. Parity captures each full page once per viewport and also compares that rendering to any older dark baseline.
 
-Use `--examples` to run the CI contrast selection. It includes the full pages, Search Results with no matches, and the [component and layout previews](../scripts/storybook-cases.mjs) that exercise individual sections. For example, it checks both Banner styles on gradients with and without Waves, Container's gradient treatments, and Tags with color accents. A `--stories '^examples-'` filter selects only full pages.
+Use `--examples` to run the CI contrast selection. It includes the full pages, Search Results with no matches, and the [component and layout previews](../scripts/storybook-cases.mjs) that exercise individual sections. For example, it checks all three gradients on Container, both Banner styles and the six other sections, as well as Tags with color accents. A `--stories '^examples-'` filter selects only full pages.
 
 The audit waits for fonts, images including CSS textures and video posters, and finite transitions. It records text colour and opacity, hides the ink, and samples the actual background pixels under each text run. When a text rectangle includes pixels below the threshold, the audit confirms where the glyphs paint before calculating the fifth percentile. This keeps borders and line spacing out of the measurement. Ordinary text requires 4.5:1 and large text requires 3:1. Disabled controls are exempt. An approved exemption needs an exact story ID, a selector, and a reason in `tests/fixtures/rendered-contrast-allow.json`. The report keeps failures and exemptions visible.
 

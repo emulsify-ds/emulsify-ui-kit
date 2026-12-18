@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
 
-- [ ] [111 · Gradient options](refinement-prompts.md#111-gradient-options) · `2.0/111-gradient-options` — Offer None and three brand gradients on Container, Banner and six more sections.
 - [ ] [112 · Layered backgrounds](refinement-prompts.md#112-layered-backgrounds) · `2.0/112-layered-backgrounds` — Stack texture, then gradient, over background media.
 - [ ] [113 · Hero redesign](refinement-prompts.md#113-hero-redesign) · `2.0/113-hero-redesign` — Make Hero a large, full-bleed page opener with height controls.
 - [ ] [114 · Reverse motion](refinement-prompts.md#114-reverse-motion) · `2.0/114-reverse-motion` — Give every state-triggered animation a matching exit.
@@ -328,3 +327,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [108 · Full-page examples](refinement-prompts.md#108-full-page-examples) · `2.0/108-full-page-examples` · [#324](https://github.com/emulsify-ds/emulsify-ui-kit/pull/324) — Keep only full-page layouts in Examples, and move other coverage to component stories.
 - [x] [109 · Plain Disclosure](refinement-prompts.md#109-plain-disclosure) · `2.0/109-plain-disclosure` · [#325](https://github.com/emulsify-ds/emulsify-ui-kit/pull/325) — Style Disclosure like a native details element, with an arrow before its label.
 - [x] [110 · Remove Summary Box](refinement-prompts.md#110-remove-summary-box) · `2.0/110-remove-summary-box` · [#326](https://github.com/emulsify-ds/emulsify-ui-kit/pull/326) — Remove Summary Box and compose key points from other components.
+- [x] [111 · Gradient options](refinement-prompts.md#111-gradient-options) · `2.0/111-gradient-options` · [#327](https://github.com/emulsify-ds/emulsify-ui-kit/pull/327) — Offer None and three brand gradients on Container, Banner and six more sections.
