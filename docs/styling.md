@@ -68,6 +68,16 @@ Set `container__gradient` directly or use the section’s own prop, such as `her
 
 Every active option selects dark, paints the section background and sets `data-component-gradient` to the option name. Structure only keeps the dark selection and draws no gradient. The skins mix the selected colorway’s roles, so compare all four choices in **Layout → Container → Gradients** with your palette. Use the texture controls there to check the pattern over each choice.
 
+### Layered backgrounds
+
+Use Banner Overlay to show a decorative image or video behind the copy. Set `banner__gradient` and `banner__texture` independently. For a gradient without media, set `banner__media_type: 'none'`. Color Block keeps its media beside the panel.
+
+A section that supplies a cover in the Container prefix sets `data-component-background-media="true"` on the outer Container. This internal marker lets Container isolate the layers without a public media prop. Keep the playback control above the layers and position only the image, picture or video at −3. The gradient uses `::after` at −2 and the texture uses `::before` at −1. Content and controls stay in front.
+
+In the skin’s gradient rule, `container-utils.gradient-over-media()` reuses the Container’s background image on the translucent layer. Air uses 68%, 62% and 58% opacity for Options 1–3. Classic uses 56%, 52% and 48%. The full gradient underneath remains visible while the media loads or if it fails. Without a cover, only the original gradient paints. Structure only shows the cover without either decorative layer.
+
+With reduced motion, a background video shows its poster until the viewer starts playback. In forced colors mode, the cover, playback control, texture and gradient disappear and text uses system colors. Banner passes the internal `data-video-cover` marker through `video__attributes` so Video also stops decoding the hidden cover. The viewer can resume playback when the control returns.
+
 ## Base API
 
 Import the API with `@use '../../base' as *;`, adjusting the relative path for nested components. Load `src/base/base.scss` as the global stylesheet to provide the token properties. Base supplies System roles at the root, even when named colorways are installed. Choose a [Container colorway](#container-colorways) to change them locally.

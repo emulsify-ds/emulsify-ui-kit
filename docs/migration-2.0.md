@@ -277,7 +277,7 @@ If a typography override relied on `--lh-normal`, `--lh-tight`, or `--ls-0` to c
 
 Choose `none` (default), `option-1`, `option-2` or `option-3` for `container__gradient`, `banner__gradient`, `hero__gradient`, `page_title__gradient`, `callout__gradient`, `stats_group__gradient`, `pull_quote__gradient` and `text_with_media__gradient`. In pre-release 2.0 templates, replace `true` on Container and Banner with `'option-1'` to keep the original appearance. Replace `false` with `'none'` or omit the prop. Update selectors for the old `data-component-gradient="true"` to `[data-component-gradient]` for all three or `[data-component-gradient="option-1"]` for the original.
 
-Each [brand gradient](styling.md#brand-gradients) selects the dark variation of the section’s colorway and can sit behind a texture. Banner Overlay uses it in place of decorative cover media. Color Block keeps its inline media.
+Each [brand gradient](styling.md#brand-gradients) selects the dark variation of the section’s colorway and can sit behind a texture. Banner Overlay now shows decorative images and videos through the gradient. To preserve a gradient-only background from an earlier 2.0 preview, set `banner__media_type: 'none'` and omit the media slot. Color Block keeps its inline media.
 
 Both skins support Tags with `color: highlight`. Highlight Tags use the colorway's highlight and highlight-text roles.
 
@@ -1130,7 +1130,7 @@ Select `image`, `video`, or `none` with `banner__media_type`. Integrations that 
 
 `banner__style` defaults to `color-block`. From the medium container breakpoint, media fills about two-thirds of the row to the left of a copy panel in the opposite variation of the same named colorway. At narrower widths, the media sits above the copy. Remove `banner__media_alignment` from integrations drafted against earlier 2.0 prereleases. Use `banner__alignment` to align copy and actions and position the Overlay panel at wider widths. Spacing now defaults to `two`. Pass `banner__spacing: 'one'` for the former 2.0 spacing. Set `banner__texture: 'none'` to turn off the default Dot Grid texture.
 
-Set `banner__style: 'overlay'` with a valid image URL or native video source to fill the outer Container with decorative media. Overlay video loops muted, uses its poster as a fallback, and provides a play and pause control that respects reduced motion. The selected texture appears over the media. The copy panel and any caption stay within the configured inner width on solid backgrounds in the Container's palette. Custom media, no media, and missing or invalid sources use Color Block.
+Set `banner__style: 'overlay'` with a valid image URL or native video source to fill the outer Container with decorative media. Overlay video loops muted, uses its poster as a fallback, and provides a play and pause control that respects reduced motion. The texture sits above the gradient and media. The copy panel and any caption stay within the configured inner width. Overlay still works with a gradient alone. Without a gradient or a valid source, Banner falls back to Color Block. Custom media always uses Color Block.
 
 Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a heading is present, its accessible section label. Use Banner’s Media Type control to preview Image, Video, or None.
 
