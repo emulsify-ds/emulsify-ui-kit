@@ -304,7 +304,7 @@ Contained sections keep overlays and stretched links in their original containin
 
 Header paints its bar on `::before` so the existing Search panel and navigation keep their positioning. If your project makes Header sticky, include `sticky` in `header__modifiers` to enable blur as content passes behind it. The sticky Jump Menu bar also paints on `::before` so it can retain its scroll controls and add an ambient shadow when stuck. The scroller clips link paint at the edges occupied by its glass buttons. Its existing focus behavior reveals each focused link in the clear area. Main and Language paint their own floating panels. Offcanvas paints glass on the native dialog or pane, with a separate scrim behind it.
 
-Header and Footer center the supplied Logo in the branding row. The bundled `assets/images/logo-text-monochrome.svg` uses a dark or white fill in browsers that pass the surrounding color scheme to SVG images. Home and Basic select fixed monochrome artwork for each variation so the logos stay visible in WebKit.
+Header and Footer center the supplied Logo in the branding row. The bundled `assets/images/logo-text-monochrome.svg` uses a dark or white fill in browsers that pass the surrounding color scheme to SVG images. Home selects fixed monochrome artwork for each variation so the logos stay visible in WebKit.
 
 Set Air's hooks on an ancestor or in Skin Settings.
 
@@ -407,7 +407,7 @@ Run `npm run tokens:check -- --theme src/tokens/studio.css` to validate the file
 
 In an installed project's `config/emulsify-core/storybook/preview.js`, load a permanent palette stylesheet with a side-effect import such as `import '../../../src/tokens/studio.css'`. Pass the virtual skin module to `createStorybookTheming({ skins })` and merge its exports with your existing globals, loaders and decorators. [Preview setup](../README.md#preview-colorways-in-storybook)
 
-Use `?path=/story/examples-tags--highlight&globals=colorway:sea-salt;colorwayVariation:dark` to share a selection. A stale name falls back to your installed default. A section's own selection still wins and gradients stay dark. [Full-page examples](storybook-conventions.md#example-colorways) lock both colorway controls and let each section choose its colors.
+Use `?path=/story/components-tags--tags&args=showColorAccents:!true&globals=colorway:sea-salt;colorwayVariation:dark` to share the Tags story with the highlight color on the Family tag. A stale name falls back to your installed default. A section's own selection still wins and gradients stay dark. [Full-page examples](storybook-conventions.md#example-colorways) lock both colorway controls and let each section choose its colors.
 
 ## Colorway Builder
 
@@ -492,6 +492,8 @@ Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` st
 Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers across Components, Layout, and Examples at 1280 × 800 with reduced motion. The default matrix covers Air, Classic, both variations of every installed colorway on the default palette and two test palettes, and both System variations. It also checks Air Examples with Serif and Rounded on the default palette and System.
 
 Full-page examples already contain multiple selections. The contrast and palette checks run them once per skin, palette and setting, even when filtering by colorway. Parity captures each full page once per viewport and also compares that rendering to any older dark baseline.
+
+Use `--examples` to run the CI contrast selection. It includes the full pages, Search Results with no matches, and the [component and layout previews](../scripts/storybook-cases.mjs) that exercise individual sections. For example, it checks both Banner styles on gradients with and without Waves, Container's gradient treatments, and Tags with color accents. A `--stories '^examples-'` filter selects only full pages.
 
 The audit waits for fonts, images including CSS textures and video posters, and finite transitions. It records text colour and opacity, hides the ink, and samples the actual background pixels under each text run. When a text rectangle includes pixels below the threshold, the audit confirms where the glyphs paint before calculating the fifth percentile. This keeps borders and line spacing out of the measurement. Ordinary text requires 4.5:1 and large text requires 3:1. Disabled controls are exempt. An approved exemption needs an exact story ID, a selector, and a reason in `tests/fixtures/rendered-contrast-allow.json`. The report keeps failures and exemptions visible.
 

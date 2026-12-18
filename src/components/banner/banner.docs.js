@@ -46,9 +46,9 @@ Set \`banner__media_type\` to \`image\`, \`video\`, or \`none\`. Image is the de
 
 In Color Block, the media sits to the left of the copy from the medium container breakpoint and above the copy at narrower widths. The copy comes first in reading order in both styles. Set \`banner__alignment\` to \`left\`, \`center\`, or \`right\` to align the copy and actions. From the medium breakpoint, the same setting positions the Overlay panel within the inner content area.
 
-Set \`banner__gradient: true\` to paint the brand gradient in the selected colorway's dark variation. In Overlay the gradient replaces decorative cover media. Color Block keeps its inline media. Set \`banner__texture: 'waves'\` for a texture above the gradient, or use \`none\` for plain color. See the [Overlay](?path=/story/examples-banner--overlay-gradient) and [Color Block](?path=/story/examples-banner--color-block-gradient) gradient examples.
+Set \`banner__gradient: true\` to paint the brand gradient in the selected colorway's dark variation. In [Overlay](./?path=/story/components-banner--banner&args=banner__style:overlay;banner__gradient:!true;banner__texture:none;showSecondaryCta:!true) the gradient replaces decorative cover media. [Color Block](./?path=/story/components-banner--banner&args=banner__style:color-block;banner__gradient:!true;banner__texture:none;showSecondaryCta:!true) keeps its inline media. Set \`banner__texture: 'waves'\` for a texture above the gradient or \`none\` for the gradient alone.
 
-Banner defaults to wide width, left alignment, two spacing units, and a Dot Grid texture. The Banner story starts in Sea Salt dark with Color Block, an image, and one action. Its labelled controls let you change the style, colorway, texture, alignment, media, and actions.
+Banner defaults to wide width, left alignment, two spacing units, and a Dot Grid texture. The Banner story starts with Color Block, an image, and one action. Use the toolbar to select a colorway and the Controls panel to change the style, texture, alignment, media, and actions.
 
 ## Accessibility
 
