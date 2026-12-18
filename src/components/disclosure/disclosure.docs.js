@@ -9,7 +9,7 @@ export default {
     component: `
 ## Overview
 
-Disclosure wraps optional help in one native expandable section. Use Accordion when several related sections each need a heading in the page outline. Use Tabs to switch between panels while keeping every label visible.
+Use Disclosure for optional help that fits into the flow of a page. A small arrow precedes a plain summary, and the content opens under its label. Choose Accordion for a group of related sections that each need a heading in the page outline. Use Tabs to switch between panels while keeping every label visible.
 
 ### When to use
 
@@ -33,7 +33,7 @@ Disclosure wraps optional help in one native expandable section. Use Accordion w
 
 ## Anatomy & composition
 
-The native \`<details>\` holds a \`<summary>\` with a text label and decorative chevron, followed by the expandable body. The body formats trusted rich text from \`disclosure__content\` like Text. Content supplied through \`disclosure__body_content\` keeps its own styling. In Show More, the excerpt sits before the native disclosure and stays visible while the body opens and closes.
+The native \`<details>\` starts with a single \`<summary>\` control. Its decorative \`arrow-down\` icon and label share one focus target. The body formats trusted rich text from \`disclosure__content\` like Text. Content supplied through \`disclosure__body_content\` keeps its own styling. In Show More, the excerpt sits before the native disclosure and stays visible while the body opens and closes.
 
 | Markup input | Handling |
 | --- | --- |
@@ -41,8 +41,8 @@ The native \`<details>\` holds a \`<summary>\` with a text label and decorative 
 
 ## Variants
 
-- **Default** displays the summary text in both states.
-- **Show More** displays an excerpt and switches between \`disclosure__more_label\` (Show more) and \`disclosure__less_label\` (Show less). The excerpt fades near its end while the disclosure is closed.
+- **Default** keeps the same label. The closed arrow points right in left-to-right text and left in right-to-left text. It points down when open.
+- **Show More** displays an excerpt. The arrow points down beside \`disclosure__more_label\` (Show more) and up beside \`disclosure__less_label\` (Show less).
 
 Pass \`disclosure__open: true\` to start expanded. Assign the same \`disclosure__name\` to several disclosures for an exclusive group. Use a different name for each group and start at most one member open. Browsers that ignore the group name let readers open several members.
 
@@ -58,12 +58,12 @@ In Show More, the accessible name starts with the visible label and adds the sum
 - With a screen reader, verify the summary name and expanded state. Check that “Show more” and “Show less” both announce their context.
 - Search for a word in the closed body with Find in page, then load a fragment targeting an element inside it.
 - Open a second disclosure in a named group and check that the first one closes where grouping is supported.
-- At 400% zoom, check text wrapping and visible focus. Check summary, icon, and border contrast in light, dark, and forced colors.
-- Enable reduced motion and confirm the body opens and the chevron turns immediately.
+- At 400% zoom, check long labels, body alignment and visible focus. Check the arrow and label in both reading directions and in light, dark and forced colors.
+- Enable reduced motion and confirm the body and arrow change immediately when opening and closing.
 
 ## Content guidelines
 
-Describe what the reader will reveal, such as “Where to find your reference number”. For Show More, use a short summary phrase that reads naturally after both labels, such as “about eligibility”. Keep links and controls out of the excerpt’s last lines at narrow widths. Put actions inside the expandable body or before the excerpt. Keep information everyone needs visible. [GOV.UK Details guidance](https://design-system.service.gov.uk/components/details/)
+Describe what the reader will reveal, such as “Where to find your reference number”. For Show More, use a short summary phrase that reads naturally after both labels, such as “about eligibility”. Keep information everyone needs visible. [GOV.UK Details guidance](https://design-system.service.gov.uk/components/details/)
 
 ## Integration
 
@@ -105,9 +105,9 @@ Pass a plain map for HTML attributes. Translate fixed text with the theme's text
 
 ## Theming
 
-Disclosure inherits the surrounding colorway. The summary uses the link color and Base focus treatment. The body has an inset border in the colorway’s border color. The content and excerpt props use Base prose formatting. Opening animates only when the browser supports both \`::details-content\` and \`interpolate-size: allow-keywords\` and the reader allows motion.
+Air and Classic use medium-weight body text on the surrounding surface. Hover underlines the label and gives the arrow the link color. The Base focus ring surrounds the summary. The arrow turns in both directions. Browsers that support \`::details-content\`, intrinsic size interpolation and discrete transitions also animate the body opening and closing.
 
-Without the skin, structure keeps the native summary target, keyboard focus indicator, open and closed labels, and chevron direction.
+Structure only keeps the native target, focus ring, label alignment and arrow directions. State changes are immediate in Structure only and with reduced motion.
 
 ${componentStyling('disclosure')}
 
