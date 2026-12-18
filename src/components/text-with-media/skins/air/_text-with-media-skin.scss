@@ -36,6 +36,13 @@
 }
 
 @include skin {
+  // Keep Option 1’s bright corner clear of long lines in the right column.
+  .container[data-component-gradient='option-1']:has(
+      > .container__inner > .text-with-media
+    ) {
+    background-size: 125% 100%;
+  }
+
   .text-with-media[data-component-display='spotlight'] {
     > .text-with-media__body {
       @include layer-surface($background-color: null);

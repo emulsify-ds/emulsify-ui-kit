@@ -2,6 +2,7 @@
 
 import { installedColorways } from '../src/util/storybook-colorways.js';
 import { fullPageStories } from './full-page-examples.mjs';
+import { gradientPreview } from './storybook-cases.mjs';
 
 const overlays = ['custom', 'alternate'];
 const variations = ['light', 'dark'];
@@ -49,17 +50,27 @@ export function paletteCases(colorways, values, { reach = false } = {}) {
 }
 
 /**
- * Full pages ignore both colorway globals. Keep the first matching case even
- * when a filter excluded the default, and report the actual page frame.
+ * Full pages ignore both colorway globals. Forced-dark sections still follow
+ * the selected colorway. Keep the first requested variation for each one.
  */
 export function distinctPreviews(cases) {
   const seen = new Set();
   return cases.flatMap((preview) => {
-    const { story, skin, palette, settings } = preview;
-    if (!fullPageStories.includes(story)) return [preview];
-    const key = [story, preview.args, skin, palette, settings].join('/');
+    const { story, args, skin, palette, settings, colorway } = preview;
+    const page = fullPageStories.includes(story);
+    if (!page && !gradientPreview(story, args)?.singleVariation)
+      return [preview];
+    const key = [
+      story,
+      args,
+      skin,
+      palette,
+      settings,
+      page ? null : colorway,
+    ].join('/');
     if (seen.has(key)) return [];
     seen.add(key);
+    if (!page) return [preview];
     return [
       {
         ...preview,

@@ -21,12 +21,12 @@
     linear-gradient(
       45deg,
       transparent 30%,
-      color-mix(in srgb, var(--clr-highlight) 22%, transparent) 48%,
+      color-mix(in srgb, var(--clr-highlight) 14%, transparent) 48%,
       transparent 66%
     ),
     linear-gradient(
       45deg,
-      color-mix(in srgb, var(--clr-signal) 32%, var(--clr-deep-highlight)),
+      color-mix(in srgb, var(--clr-signal) 26%, var(--clr-deep-highlight)),
       var(--clr-deep-highlight) 42%,
       var(--clr-deep) 80%
     );
@@ -36,12 +36,12 @@
   background-image:
     radial-gradient(
       55% 105% at 16% 100%,
-      color-mix(in srgb, var(--clr-highlight) 34%, var(--clr-deep-highlight)),
+      color-mix(in srgb, var(--clr-highlight) 25%, var(--clr-deep-highlight)),
       transparent
     ),
     radial-gradient(
       55% 100% at 88% 4%,
-      color-mix(in srgb, var(--clr-primary) 18%, var(--clr-deep)),
+      color-mix(in srgb, var(--clr-primary) 9%, var(--clr-deep)),
       transparent
     ),
     linear-gradient(155deg, var(--clr-deep), var(--clr-deep-highlight));

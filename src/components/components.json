@@ -15065,6 +15065,9 @@
             "media",
             "text"
           ],
+          "data-component-gradient": [
+            "option-1"
+          ],
           "data-media-alignment": [
             "left",
             "right"
@@ -16078,7 +16081,6 @@
           ],
           "data-component-colorway": [],
           "data-component-gradient": [
-            "none",
             "option-1",
             "option-2",
             "option-3"

@@ -223,7 +223,13 @@ function twigStyling(
               key === 'data-component-colorway'
                 ? []
                 : twigValues(expression, bindings, known).filter(Boolean);
-            add(data, key, values);
+            // Container omits this attribute when the control is set to None.
+            const gradient = key === 'data-component-gradient';
+            add(
+              data,
+              key,
+              gradient ? values.filter((v) => v !== 'none') : values,
+            );
           } else classValues(expression).forEach(recordClass);
         }
       } else if (token === 'bem' && tokens[index + 1] === '(') {

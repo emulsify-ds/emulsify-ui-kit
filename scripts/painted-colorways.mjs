@@ -4,7 +4,12 @@
 
 import assert from 'node:assert/strict';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
-import { bannerGradients, containerGradients } from './storybook-cases.mjs';
+import {
+  gradientComparison,
+  gradientOptions,
+  gradientPreview,
+  gradientPreviews,
+} from './storybook-cases.mjs';
 import { fullPageStories } from './full-page-examples.mjs';
 
 const { defaultColorway, colorwayRoleValues } = tokens;
@@ -16,13 +21,17 @@ const pair = (name, variation) => [name, variation].filter(Boolean).join(' ');
 
 // A valid story with an ignored URL arg must not silently audit the default.
 function checkSection(id, args, surface) {
-  if (!args) return;
-  const preview = [...bannerGradients, ...containerGradients].find(
-    (item) => item.id === id && item.args === args,
-  );
+  if (!args && gradientPreviews.some((item) => item.id === id)) {
+    assert.equal(
+      surface.gradient,
+      undefined,
+      id + ' must default to no gradient',
+    );
+  }
+  const preview = gradientPreview(id, args);
   if (!preview) return;
   const { controls } = preview;
-  assert.ok(surface.gradient, preview.label);
+  assert.equal(surface.gradient, preview.gradient, preview.label);
   assert.equal(
     surface.texture ?? 'none',
     controls.banner__texture ?? controls.container__texture ?? 'none',
@@ -41,6 +50,8 @@ function checkSection(id, args, surface) {
 
 function previewModes(id, variation, gradient) {
   switch (id) {
+    case gradientComparison:
+      return [variation, ...gradientOptions.map(() => 'dark')];
     case 'components-forms-kitchen-sink-form--kitchen-sink-on-backgrounds':
       return ['light', 'dark'];
     case 'components-teaser-examples--on-backgrounds':
@@ -83,6 +94,19 @@ function paintedScopes(roleNames, paletteTokens, system) {
           );
         }
       }
+      if (node.dataset.componentGradient && node.dataset.componentTexture) {
+        const surface =
+          node.dataset.componentStyle === 'contained'
+            ? node.querySelector(':scope > .container__inner')
+            : node;
+        if (
+          (getComputedStyle(surface, '::before').maskImage !== 'none') !==
+          styled
+        )
+          throw new Error(
+            'The gradient section did not apply its texture mask.',
+          );
+      }
       return {
         id: node.id,
         footer: Boolean(
@@ -95,8 +119,9 @@ function paintedScopes(roleNames, paletteTokens, system) {
         banner: node.querySelector('[data-banner-style]')?.dataset.bannerStyle,
         texture: node.dataset.componentTexture,
         style: node.dataset.componentStyle,
-        gradient: node.dataset.componentGradient === 'true',
-        image: styled ? css.backgroundImage : null,
+        gradient: node.dataset.componentGradient,
+        image: css.backgroundImage,
+        styled,
         scheme: css.colorScheme,
         emergency: styled && node.dataset.announcementType === 'emergency',
         colors: Object.fromEntries(
@@ -145,6 +170,23 @@ export async function assertPaintedColorways(page, values) {
   // Mixed grounds are sibling selections. The remaining page sections may
   // choose their own local colorways and variations inside a page Container.
   checkSection(id, params.get('args'), scopes[0]);
+  if (id === gradientComparison) {
+    assert.deepEqual(
+      scopes.map((scope) => scope.gradient),
+      [undefined, ...gradientOptions],
+      'Only the three gradient choices should set a gradient attribute',
+    );
+    if (!scopes[0].texture)
+      assert.equal(scopes[0].image, 'none', 'None must stay plain');
+    if (scopes[0].styled) {
+      const images = scopes.slice(1).map((scope) => scope.image);
+      assert.equal(
+        new Set(images).size,
+        gradientOptions.length,
+        'Each gradient must paint differently',
+      );
+    }
+  }
   const modes = previewModes(id, variation, scopes[0].gradient);
   assert.deepEqual(
     scopes
@@ -170,7 +212,11 @@ export async function assertPaintedColorways(page, values) {
       ['collaboration', 'blue-plate'],
     ]) {
       const surface = scopes.find((scope) => scope.id === 'section-' + section);
-      assert.ok(surface?.gradient, section + ' must paint its gradient');
+      assert.equal(
+        surface?.gradient,
+        'option-1',
+        section + ' must keep its gradient',
+      );
       assert.equal(
         surface.selection,
         pair(colorwayRoleValues[colorway] ? colorway : defaultColorway, 'dark'),
@@ -203,6 +249,11 @@ export async function assertPaintedColorways(page, values) {
   for (const scope of scopes) {
     const { selection, scheme, colors, palette } = scope;
     const label = id + ' ' + selection;
+    if (
+      scope.id === 'section-kitchen-sink-gradient' ||
+      scope.id === 'section-teasers-gradient'
+    )
+      assert.equal(scope.gradient, 'option-1', label + ' keeps its gradient');
     assert.ok(scope.owner, label + ' must belong to a Container');
     if (scope.footer && id.startsWith('examples-')) {
       const footer =
@@ -225,10 +276,16 @@ export async function assertPaintedColorways(page, values) {
       label + ' must contain one exact pair',
     );
     assert.equal(scheme, mode, label + ' color-scheme');
-    if (scope.gradient) {
+    if (scope.gradient !== undefined) {
+      assert.ok(
+        gradientOptions.includes(scope.gradient),
+        label + ' gradient option',
+      );
       assert.equal(scheme, 'dark', label + ' gradient');
-      if (scope.image !== null)
+      if (scope.styled)
         assert.match(scope.image, /gradient\(/, label + ' gradient paint');
+      else
+        assert.equal(scope.image, 'none', label + ' Structure has no gradient');
     }
     // Compare the actual roles with the installed mappings. Resolve each
     // reference against the live palette, including any test-only overlay.

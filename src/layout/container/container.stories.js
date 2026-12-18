@@ -63,10 +63,33 @@ function gradientContent() {
   ].join(' ');
 }
 
+const textureControls = {
+  container__show_texture: {
+    name: 'Show Background Texture',
+    control: 'boolean',
+    table: appearance,
+  },
+  container__texture: {
+    name: 'Background Texture',
+    control: { type: 'select', labels: textureLabels },
+    options: Object.keys(textureLabels),
+    if: { arg: 'container__show_texture', truthy: true },
+    table: appearance,
+  },
+};
+const textureDefaults = {
+  container__show_texture: false,
+  container__texture: 'waves',
+};
+
 export default {
   title: 'Layout/Container',
   tags: ['autodocs'],
   parameters: { docs },
+};
+
+export const Container = {
+  parameters: { percy: { additionalSnapshots: containerGradients } },
   render: renderTwig(
     ({
       width,
@@ -134,18 +157,7 @@ export default {
       table: appearance,
     },
     container__gradient: gradientControl,
-    container__show_texture: {
-      name: 'Show Background Texture',
-      control: 'boolean',
-      table: appearance,
-    },
-    container__texture: {
-      name: 'Background Texture',
-      control: { type: 'select', labels: textureLabels },
-      options: Object.keys(textureLabels),
-      if: { arg: 'container__show_texture', truthy: true },
-      table: appearance,
-    },
+    ...textureControls,
     container__overline: {
       name: 'Container Overline',
       control: 'text',
@@ -175,8 +187,7 @@ export default {
     container__alignment: fixture.container__alignment,
     container__align_intro: fixture.container__align_intro,
     container__gradient: fixture.container__gradient,
-    container__show_texture: false,
-    container__texture: 'waves',
+    ...textureDefaults,
     container__overline: fixture.container__overline,
     container__heading: fixture.container__heading,
     container__subheading: fixture.container__subheading,
@@ -184,14 +195,9 @@ export default {
   },
 };
 
-export const Container = {
-  parameters: { percy: { additionalSnapshots: containerGradients } },
-};
-
 export const Gradients = {
-  parameters: {
-    controls: { include: ['container__show_texture', 'container__texture'] },
-  },
+  argTypes: textureControls,
+  args: textureDefaults,
   render: renderTwig(
     ({
       colorway,

@@ -582,7 +582,7 @@ for (const file of storyFiles) {
           );
         }
         if (file === containerFile && exportName === 'Gradients') {
-          expect(story.parameters.controls.include).toEqual([
+          expect(Object.keys(argTypes)).toEqual([
             'container__show_texture',
             'container__texture',
           ]);

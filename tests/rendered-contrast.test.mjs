@@ -8,6 +8,7 @@ import {
   storyPreviews,
   componentPreviews,
   emptyResults,
+  gradientPreviews,
   highlightTags,
 } from '../scripts/storybook-cases.mjs';
 import { fullPageStories } from '../scripts/full-page-examples.mjs';
@@ -290,6 +291,7 @@ test('test-only overlays each replace all ramp steps without touching roles', as
 test('the CI sample keeps component states and both Search Results outcomes', () => {
   const stories = [
     ...fullPageStories,
+    'layout-container--gradients',
     'components-teaser-examples--workshops',
     'components-teaser-examples--resources',
     'components-detail-list--detail-list',
@@ -311,11 +313,11 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
     settings: 'serif',
     colorway: 'cast-iron',
   });
-  for (const { id, args } of componentPreviews) {
+  for (const { id, args, singleVariation } of componentPreviews) {
     const matching = cases.filter((c) => c.story === id && c.args === args);
     assert.equal(
       matching.length,
-      id === emptyResults.id ? 1 : 2,
+      id === emptyResults.id || singleVariation ? 1 : 2,
       id + ' ' + args,
     );
   }
@@ -331,13 +333,64 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
       )
       .map((c) => c.args),
     [
-      'container__gradient:!true',
-      'container__gradient:!true;container__show_texture:!true;container__texture:waves',
-      'container__gradient:!true;container__style:contained',
+      'container__gradient:option-1',
+      'container__gradient:option-1;container__show_texture:!true;container__texture:waves',
+      'container__gradient:option-1;container__style:contained',
     ],
   );
   assert.throws(
     () => storyPreviews(stories.filter(({ id }) => id !== highlightTags.id)),
     /Missing Storybook preview/,
   );
+  assert.deepEqual(
+    cases
+      .filter((c) => c.story === 'layout-container--gradients')
+      .map((c) => c.variation),
+    ['light', 'dark'],
+  );
+});
+
+test('palette reach retains the section, Banner and Container cases for every gradient', () => {
+  const colorways = Object.keys(tokens.colorways);
+  const choices = paletteCases(colorways, {}, { reach: true });
+  const checks = distinctPreviews(
+    choices.flatMap((choice) =>
+      gradientPreviews.map(({ id, args }) => ({ story: id, args, ...choice })),
+    ),
+  );
+  for (const { colorway, palette } of choices.filter(
+    ({ variation }) => variation === 'light',
+  )) {
+    const controls = new Set(
+      checks
+        .filter(
+          (item) => item.colorway === colorway && item.palette === palette,
+        )
+        .map(({ args }) => args),
+    );
+    for (const option of ['option-1', 'option-2', 'option-3']) {
+      const expected = [
+        ...[
+          'hero',
+          'page_title',
+          'callout',
+          'stats_group',
+          'pull_quote',
+          'text_with_media',
+          'container',
+        ].map((name) => name + '__gradient:' + option),
+        'container__gradient:' +
+          option +
+          ';container__show_texture:!true;container__texture:waves',
+        'container__gradient:' + option + ';container__style:contained',
+        ...['color-block', 'overlay'].flatMap((style) =>
+          ['none', 'waves'].map(
+            (texture) =>
+              `banner__style:${style};banner__gradient:${option};banner__texture:${texture};showSecondaryCta:!true`,
+          ),
+        ),
+      ];
+      for (const args of expected) assert.ok(controls.has(args), args);
+    }
+  }
 });
