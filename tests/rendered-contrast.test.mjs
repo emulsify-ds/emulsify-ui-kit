@@ -20,7 +20,10 @@ import {
 import { storybookGlobals } from '../scripts/storybook-globals.mjs';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import { parseThemeFile } from '../src/util/theme-file.js';
-import { trackPreviewImages } from '../scripts/rendered-contrast-browser.mjs';
+import {
+  setContrastPhoto,
+  trackPreviewImages,
+} from '../scripts/rendered-contrast-browser.mjs';
 import { createContrastMeter } from '../scripts/rendered-contrast-metrics.mjs';
 
 const { clip, percentile, ratio, sample } = createContrastMeter();
@@ -71,6 +74,56 @@ test(
     assert.equal(complete, true);
   },
 );
+
+test('contrast follows the requested Banner photo across remounts', async () => {
+  const story = 'components-banner--banner';
+  const channel = new EventEmitter();
+  let image;
+  const root = {
+    defaultView: { __STORYBOOK_ADDONS_CHANNEL__: channel },
+    querySelector: () => image,
+  };
+  function render(src) {
+    return {
+      ownerDocument: root,
+      attributes: { width: { value: '847' }, height: { value: '451' } },
+      getAttribute: () => src,
+      src,
+      currentSrc: src,
+      complete: true,
+      naturalWidth: src === 'index.json' ? 0 : 1600,
+      checkVisibility: () => true,
+    };
+  }
+  image = render('camera.png');
+  let requested;
+  channel.on('updateStoryArgs', ({ storyId, updatedArgs }) => {
+    assert.equal(storyId, story);
+    requested = updatedArgs.banner__image.src;
+    image = render(requested);
+  });
+  const page = {
+    $eval: (_, update, ...args) => update(image, ...args),
+    waitForFunction: (ready, _, expected) => {
+      assert.ok(ready(expected, root));
+      return { dispose() {} };
+    },
+    evaluate: (ready, expected) => ready(expected, root),
+  };
+  for (const bannerPhoto of ['amazon-river', 'aurora', 'unavailable']) {
+    const verify = await setContrastPhoto(page, { story, bannerPhoto });
+    assert.equal(
+      requested,
+      bannerPhoto === 'unavailable'
+        ? 'index.json'
+        : `assets/images/example/gallery/${bannerPhoto}.webp`,
+    );
+    image = render(requested);
+    await verify();
+    image = render('camera.png');
+    await assert.rejects(verify, /image changed/);
+  }
+});
 
 test('compares sRGB luminance after compositing translucent ink', () => {
   assert.equal(ratio([0, 0, 0, 1], [255, 255, 255]), 21);

@@ -13,6 +13,7 @@ import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import {
   measurePageContrast,
+  setContrastPhoto,
   trackPreviewImages,
 } from './rendered-contrast-browser.mjs';
 import {
@@ -49,32 +50,6 @@ async function reviewPhase(label, run, limit = timeout) {
   }
 }
 
-// Exercise the real Overlay panel against sunglint, night sky and a failed
-// image. The gallery supplies both photos without adding Storybook controls.
-async function setBannerPhoto(photo) {
-  const image = document.querySelector(
-    '#storybook-root [data-component-background-media="true"] > .banner__background img',
-  );
-  if (
-    !image?.checkVisibility({ opacityProperty: true, visibilityProperty: true })
-  )
-    throw new Error('Banner Overlay has no visible background image.');
-  image.removeAttribute('srcset');
-  if (photo === 'unavailable') {
-    // Trigger an actual decode failure without requesting a nonexistent URL.
-    const failed = new Promise((resolve) =>
-      image.addEventListener('error', resolve, { once: true }),
-    );
-    image.src = 'data:,';
-    await failed;
-  } else {
-    image.src = `./assets/images/example/gallery/${photo}.webp`;
-    await image.decode();
-    if (image.currentSrc !== image.src || !image.isConnected)
-      throw new Error('Banner Overlay did not load the requested photo.');
-  }
-}
-
 async function loadPreview(page, baseUrl, scenario, phase) {
   const { story } = scenario;
   const url = new URL('/iframe.html', baseUrl);
@@ -99,10 +74,6 @@ async function loadPreview(page, baseUrl, scenario, phase) {
   await phase('Applying preview globals', () =>
     waitForPreviewGlobals(page, scenario),
   );
-  if (scenario.bannerPhoto)
-    await phase('Setting Banner photo', () =>
-      page.evaluate(setBannerPhoto, scenario.bannerPhoto),
-    );
   await page.evaluate(() => {
     for (const media of document.querySelectorAll(
       '#storybook-root video, #storybook-root audio',
@@ -110,6 +81,10 @@ async function loadPreview(page, baseUrl, scenario, phase) {
       media.pause();
     }
   });
+  if (scenario.bannerPhoto)
+    return phase('Setting Banner photo', () =>
+      setContrastPhoto(page, scenario),
+    );
 }
 
 async function createPreview(browser, baseUrl, scenario) {
@@ -170,8 +145,20 @@ async function audit(browser, server, cases, allow) {
           const measured = await reviewPhase(
             'Checking preview',
             async () => {
-              await loadPreview(page, baseUrl, scenario, phase);
-              return measurePageContrast(page, phase, waitForImages);
+              const verifyPhoto = await loadPreview(
+                page,
+                baseUrl,
+                scenario,
+                phase,
+              );
+              const result = await measurePageContrast(
+                page,
+                phase,
+                waitForImages,
+              );
+              if (verifyPhoto)
+                await phase('Verifying Banner photo', verifyPhoto);
+              return result;
             },
             timeout * 3,
           );

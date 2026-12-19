@@ -1,5 +1,56 @@
 /** @file Samples visible story text against the preview Chromium actually paints. */
+import { UPDATE_STORY_ARGS } from 'storybook/internal/core-events';
 import { createContrastMeter } from './rendered-contrast-metrics.mjs';
+
+// Read the current node each time. A preview can remount while decoding.
+function photoReady({ selector, src, failed }, root = document) {
+  const image = root.querySelector(selector);
+  return (
+    image?.getAttribute('src') === src &&
+    image.currentSrc === image.src &&
+    image.complete &&
+    (failed ? image.naturalWidth === 0 : image.naturalWidth > 0) &&
+    image.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+  );
+}
+
+/** Keep the image in Storybook's args across rerenders and verify the capture. */
+export async function setContrastPhoto(page, { story, bannerPhoto }) {
+  // URL args reject file paths. The local story index intentionally fails
+  // image decoding without introducing a missing resource.
+  const failed = bannerPhoto === 'unavailable';
+  const src = failed
+    ? 'index.json'
+    : `assets/images/example/gallery/${bannerPhoto}.webp`;
+  const selector =
+    '#storybook-root [data-component-background-media="true"] > .banner__background img';
+  await page.$eval(
+    selector,
+    (image, event, storyId, src) => {
+      const { width, height } = image.attributes;
+      image.ownerDocument.defaultView.__STORYBOOK_ADDONS_CHANNEL__.emit(event, {
+        storyId,
+        updatedArgs: {
+          banner__image: {
+            src,
+            width: Number(width.value),
+            height: Number(height.value),
+          },
+        },
+      });
+    },
+    UPDATE_STORY_ARGS,
+    story,
+    src,
+  );
+  const expected = { selector, src, failed };
+  const ready = await page.waitForFunction(photoReady, {}, expected);
+  await ready.dispose();
+  return async () => {
+    if (!(await page.evaluate(photoReady, expected)))
+      throw new Error('The background image changed during contrast capture.');
+  };
+}
 
 /** @param {import('puppeteer').Page} page - A preview page before navigation. */
 export function trackPreviewImages(page) {
