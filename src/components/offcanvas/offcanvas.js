@@ -142,7 +142,10 @@ Drupal.behaviors.emulsifyOffcanvas =
          * @param {ToggleEvent} event - The incoming native dialog or pane state.
          */
         (event) => {
-          dialog.inert = event.newState === 'closed';
+          const closing = event.newState === 'closed';
+          // Native focus return can precede the queued close or toggle event.
+          if (closing) setExpanded(false);
+          dialog.inert = closing;
         },
         { signal },
       );

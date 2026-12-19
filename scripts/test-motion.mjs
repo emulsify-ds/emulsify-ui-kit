@@ -130,6 +130,16 @@ async function checkOffcanvas({ page, open, pair, reduced, skin }) {
     await open(`components-${story}--${story}`, dialog, args);
     const type = await page.$eval(dialog, (node) => node.dataset.offcanvasType);
     await page.focus(opener);
+    await page.$eval(opener, (trigger) => {
+      trigger.addEventListener(
+        'focus',
+        () => {
+          trigger.dataset.expandedOnReturn =
+            trigger.getAttribute('aria-expanded');
+        },
+        { once: true },
+      );
+    });
     const toggle = () => page.keyboard.press('Enter');
     await pair(dialog, toggle, () => page.keyboard.press('Escape'), {
       properties: [
@@ -166,6 +176,16 @@ async function checkOffcanvas({ page, open, pair, reduced, skin }) {
         assert.equal(state.open, entering, story);
         assert.equal(state.inert, !entering, story);
         assert.ok(entering ? state.focus : state.returned, story);
+        if (!entering) {
+          assert.equal(
+            await page.$eval(
+              opener,
+              (button) => button.dataset.expandedOnReturn,
+            ),
+            'false',
+            story,
+          );
+        }
         assert.equal(state.backdrop, animated, story);
         assert.equal(state.width > 0, entering || animated, story);
       },

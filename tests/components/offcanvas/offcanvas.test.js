@@ -197,8 +197,8 @@ test.each([
   expect(dialog.getAttribute('closedby')).toBe(expected);
 });
 
-test('a closing surface is inert until a reopen or unload', () => {
-  const { wrapper, dialog } = render({ offcanvas__type: 'modal' });
+test('before native focus return the surface is inert and the trigger collapsed', () => {
+  const { wrapper, dialog, trigger } = render({ offcanvas__type: 'modal' });
   mockNativeDialog(dialog);
   behavior.attach(wrapper);
   const toggle = (newState) =>
@@ -206,7 +206,11 @@ test('a closing surface is inert until a reopen or unload', () => {
       Object.assign(new Event('beforetoggle'), { newState }),
     );
 
+  trigger.click();
+  expect(trigger.getAttribute('aria-expanded')).toBe('true');
   toggle('closed');
+  expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  expect(trigger.hasAttribute('aria-controls')).toBe(false);
   expect(dialog.inert).toBe(true);
   toggle('open');
   expect(dialog.inert).toBe(false);
