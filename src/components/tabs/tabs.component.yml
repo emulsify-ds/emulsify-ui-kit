@@ -83,7 +83,7 @@ props:
     tabs__display:
       type: [string, 'null']
       title: Display
-      description: Horizontal layout with an underline marking the selected tab.
+      description: Horizontal tabs. Classic underlines the selected tab and Air raises it in a glass pill.
       enum: [horizontal-plain, null]
       default: horizontal-plain
     tabs__width:

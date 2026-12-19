@@ -13554,7 +13554,7 @@
             "null"
           ],
           "title": "Display",
-          "description": "Horizontal layout with an underline marking the selected tab.",
+          "description": "Horizontal tabs. Classic underlines the selected tab and Air raises it in a glass pill.",
           "required": false,
           "enum": [
             "horizontal-plain",
