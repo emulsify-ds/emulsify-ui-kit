@@ -22,6 +22,10 @@
     list-style: none;
   }
 
+  .tabs__nav[data-tabs-fragment] {
+    scroll-margin-block-start: space(24);
+  }
+
   .tabs__item {
     max-inline-size: 100%;
   }

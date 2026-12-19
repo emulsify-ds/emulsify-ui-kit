@@ -298,6 +298,17 @@ test('selects a panel found by the browser without moving focus', async () => {
   expect(document.activeElement).toBe(matchedPanel);
 });
 
+test('does not transfer focus when a fragment triggers beforematch before hashchange', () => {
+  const view = parts(render());
+  Drupal.behaviors.emulsifyTabs.attach(document);
+  view.panels[0].focus();
+  window.history.replaceState(null, '', '#' + view.panels[1].id);
+  view.panels[1].dispatchEvent(new Event('beforematch', { bubbles: true }));
+  window.dispatchEvent(new HashChangeEvent('hashchange'));
+  expectSelection(view, 1);
+  expect(document.activeElement).toBe(view.panels[0]);
+});
+
 test('moves focus out of a panel that beforematch will hide', () => {
   const container = render({
     tabs__items: [
