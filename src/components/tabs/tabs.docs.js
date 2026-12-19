@@ -49,7 +49,13 @@ Pass introduction markup in \`tabs__text\` and panel markup in \`tabs__items[].c
 
 ## Variants
 
-The horizontal list wraps onto additional lines in a narrow container. The selected tab follows \`tabs__active\` on first paint, or the first tab when that input has no match. A matching URL fragment takes priority over that selection.
+The \`horizontal-plain\` display takes its selection marker from the skin. Air centers the labels above a padded panel. The selected tab rises out of the panel and shares its color. When the tabs outgrow the track, they scroll in one row. Classic underlines the selected tab and wraps the list when space is tight.
+
+Switch tabs to compare a gallery schedule built with Text with Media, a list of library services with icons, and directions built with Text. Turn on **With Components** to try a Teaser grid, Media Box and Accordion.
+
+Use **Tabs Background** to compare Plain, Gradient and Photo. The gradient selects the colorway’s dark variation. The photo keeps the selected variation. These backgrounds belong to the preview.
+
+The selected tab follows \`tabs__active\` on first paint, or the first tab when that input has no match. A matching URL fragment takes priority over that selection.
 
 ## Accessibility
 
@@ -63,7 +69,7 @@ Inactive panels use \`hidden="until-found"\` and leave the tab order. In support
 
 - Use the keyboard to use Tab to reach the selected tab, then check Left and Right Arrow wrapping and Home and End. Tab onwards into the current panel.
 - With a screen reader, verify the tab-list name, selected state, and the panel’s name.
-- At 400% zoom, check that tab labels wrap and focus remains visible as panels change.
+- At 400% zoom, check that Air brings the selected tab into view, Classic wraps the list and the focus ring stays visible in both directions.
 - Check contrast for labels, selected states, and focus indicators in light and dark variations.
 - Disable JavaScript and verify every panel remains available in reading order.
 - In a browser with findable panel support, search for text in an inactive panel and verify its tab becomes selected. Use Tab to check that only the selected panel is in the tab order.
@@ -225,6 +231,10 @@ Prepare the panels as items with stable IDs, labels, and rendered content, or fi
 ## Theming
 
 Tabs inherit the active light or dark variation. The shared Container props set the width, alignment, colorway, and spacing.
+
+Air uses the inverse colorway roles for the panel and the selected label. The raised tab has a translucent highlight that fades into the solid reading surface. Curved corners join the two where CSS shapes are supported. The tab slides in browsers that animate scoped CSS anchors. Other browsers, including Firefox, draw the selection in place. Reduced motion switches immediately. Forced colors mark the selection with a system outline inside the separate keyboard focus ring.
+
+Set \`--tabs-border-color\` on an ancestor for the panel edge in Air or the rule below the list in Classic. Use \`--tabs-border-color-selected\` for the optional raised tab edge or Classic underline. The fills use \`--tabs-background-color-selected\` and \`--tabs-background-color-hover\`. Set \`--tabs-color\` to override the label and icon color.
 
 Without the skin, structure keeps the wrapping tablist, 48-pixel targets, selected-tab underline, and panel visibility, including the view without JavaScript.
 

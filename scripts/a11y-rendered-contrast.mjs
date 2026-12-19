@@ -57,19 +57,22 @@ function prepareMeasurements(selectors, filePart) {
         continue;
       const style = getComputedStyle(parent);
       if (style.visibility !== 'visible') continue;
-      const ancestors = [];
+      const paints = [];
       for (let element = parent; element; element = element.parentElement)
-        ancestors.push(element);
+        paints.push(getComputedStyle(element));
+      // A range can return boxes inside a hidden-until-found panel even
+      // though the browser paints no glyphs. Check the computed state so
+      // revealed panels and the no-script view are measured normally.
+      if (paints.some((paint) => paint.contentVisibility === 'hidden'))
+        continue;
       // A translucent ancestor or altered ink needs separate compositing.
       if (
-        ancestors.some((element) => {
-          const paint = getComputedStyle(element);
-          return (
+        paints.some(
+          (paint) =>
             paint.opacity !== '1' ||
             paint.filter !== 'none' ||
-            paint.mixBlendMode !== 'normal'
-          );
-        }) ||
+            paint.mixBlendMode !== 'normal',
+        ) ||
         style.webkitTextStrokeWidth !== '0px'
       ) {
         runs.push({ selector, unsupported: true });
