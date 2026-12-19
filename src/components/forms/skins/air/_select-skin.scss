@@ -18,7 +18,7 @@
       :not([multiple], [size])
     ) {
       &::picker(select) {
-        @include transition(
+        @include state-transition(
           (opacity, scale, display, overlay),
           $allow-discrete: true
         );
@@ -31,22 +31,22 @@
         border-width: 1.5px;
         border-radius: var(--r-lg);
         color: var(--clr-body);
+      }
 
+      // Leave the open scale at its natural size so it cannot override the first frame.
+      &:not(:open)::picker(select) {
         @include motion-safe {
           scale: 0.96;
         }
       }
 
       &:open::picker(select) {
+        @include state-enter;
         @include transition-start($opacity: 0, $scale: 0.96);
-
-        @include motion-safe {
-          scale: 1;
-        }
       }
 
       &::picker-icon {
-        @include transition((background-color, rotate));
+        @include state-transition((background-color, rotate));
 
         content: '';
         inline-size: 1.25rem;
@@ -62,6 +62,8 @@
       }
 
       &:open::picker-icon {
+        @include state-enter;
+
         @include motion-safe {
           rotate: 180deg;
         }
@@ -72,12 +74,14 @@
       }
 
       option {
-        @include transition((background-color, border-color));
+        @include state-transition((background-color, border-color));
 
         border-inline-start-width: var(--bw-md);
         color: var(--clr-body);
 
         &:enabled:is(:hover, :focus-visible, :checked) {
+          @include state-enter;
+
           border-inline-start-color: var(--clr-link);
           background-color: var(--clr-layer-1);
         }

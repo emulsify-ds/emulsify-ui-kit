@@ -66,14 +66,17 @@
     font-size: font-size('small');
     background-color: var(--form-input-value-fill);
 
+    &[data-form-input-entering],
+    &[data-form-input-removing] {
+      @include state-transition((opacity, scale));
+    }
+
     &[data-form-input-entering] {
-      @include animate-show($opacity: true);
-      @include expand-in($scale: 0.9, $opacity: true);
+      @include state-enter;
+      @include transition-start($opacity: 0, $scale: 0.9);
     }
 
     &[data-form-input-removing] {
-      @include transition((opacity, scale));
-
       @include motion-safe {
         scale: 0.9;
       }
@@ -86,18 +89,20 @@
 
   .form-input__combobox-handle,
   .form-input__combobox-remove {
-    @include transition(background-color);
+    @include state-transition(background-color);
 
     border-radius: 50%;
 
     &:hover,
     &[aria-expanded='true'] {
+      @include state-enter;
+
       background-color: var(--forms-control-hover-fill);
     }
   }
 
   .form-input__combobox-move {
-    @include transition(background-color);
+    @include interaction-transition(background-color);
 
     border-color: var(--forms-control-edge, var(--clr-secondary));
     border-radius: var(--r-sm);
@@ -124,6 +129,8 @@
 
     @include layer-surface;
 
+    @include state-transition((opacity, scale, display), $allow-discrete: true);
+
     transform-origin: top;
     border-color: var(--forms-control-edge, var(--clr-secondary));
     border-radius: var(--r-md);
@@ -133,8 +140,16 @@
       color-mix(in srgb, var(--clr-body) 22%, transparent);
 
     &:not([hidden]) {
-      @include animate-show($opacity: true);
-      @include expand-in($scale: 0.96, $opacity: true);
+      @include state-enter;
+      @include transition-start($opacity: 0, $scale: 0.96);
+    }
+
+    &[inert] {
+      opacity: 0;
+
+      @include motion-safe {
+        scale: 0.96;
+      }
     }
 
     [data-form-input-placement='up'] > & {
@@ -149,9 +164,11 @@
   }
 
   .form-input__combobox-option {
-    @include transition((background-color, border-color));
+    @include state-transition((background-color, border-color));
 
     &:not([aria-disabled='true']):is(:hover, [aria-selected='true']) {
+      @include state-enter;
+
       border-inline-start-color: var(--clr-link);
       background-color: var(--form-input-option-fill);
 

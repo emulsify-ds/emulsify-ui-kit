@@ -27,12 +27,16 @@
       var(--local-forms-choice-mark)
     );
 
-    @include transition(outline-offset);
+    @include state-transition(outline-offset);
 
     border-radius: var(--r-sm);
 
+    &:focus-visible {
+      @include state-enter;
+    }
+
     &::before {
-      @include transition((background-color, border-color, box-shadow));
+      @include state-transition((background-color, border-color, box-shadow));
 
       inline-size: 1.375rem;
       block-size: 1.375rem;
@@ -46,12 +50,18 @@
       background-color: var(--local-forms-choice-hover);
     }
 
+    &:is(:hover:enabled, :checked, [type='checkbox']:indeterminate)::before {
+      @include state-enter;
+    }
+
     &:is(:checked, [type='checkbox']:indeterminate) {
       --local-forms-choice-edge: var(--clr-link);
     }
 
     &:is([aria-invalid='true'], .error, :user-invalid)::before,
     .form-item--error &::before {
+      @include state-enter;
+
       border-color: field.$error-ink;
       border-width: 2px;
     }
@@ -103,6 +113,8 @@
     }
 
     &:has(> input:checked) {
+      @include state-enter;
+
       border-color: var(--clr-link);
       border-width: 2px;
       background-color: color-mix(

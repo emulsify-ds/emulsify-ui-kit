@@ -13,10 +13,14 @@
     }
 
     &::after {
-      @include transition((opacity, scale));
+      @include state-transition((opacity, scale));
 
       border-radius: 50%;
       background-color: var(--forms-choice-mark);
+    }
+
+    &:checked::after {
+      @include state-enter;
     }
 
     &:not(:checked)::after {

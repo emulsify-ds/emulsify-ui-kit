@@ -10,7 +10,7 @@
 }
 
 @mixin range-thumb {
-  @include transition((background-color, border-color, scale));
+  @include state-transition((background-color, border-color, scale));
 
   border-color: var(--clr-link);
   border-width: var(--bw-md);
@@ -76,12 +76,16 @@
     }
 
     &:enabled:is(:hover, :focus-visible)::-webkit-slider-thumb {
+      @include state-enter;
+
       @include motion-safe {
         scale: 1.16;
       }
     }
 
     &:enabled:is(:hover, :focus-visible)::-moz-range-thumb {
+      @include state-enter;
+
       @include motion-safe {
         scale: 1.16;
       }
@@ -89,7 +93,9 @@
   }
 
   :where(.form-item input[type='file'], input.form-file) {
-    @include transition((background-color, border-color, box-shadow));
+    @include interaction-transition(
+      (background-color, border-color, box-shadow)
+    );
 
     border-color: var(--forms-control-border, var(--clr-border));
     border-width: var(--bw-md);
@@ -108,6 +114,8 @@
     }
 
     &:enabled[data-forms-dragging] {
+      @include state-enter;
+
       border-color: var(--clr-link);
       background-color: color-mix(
         in srgb,
@@ -117,7 +125,7 @@
     }
 
     &::file-selector-button {
-      @include transition((background-color, color, scale));
+      @include state-transition((background-color, color, scale));
 
       border-width: var(--bw-sm);
       border-radius: var(--r-sm);
@@ -127,6 +135,8 @@
     }
 
     &:enabled:is(:hover, :focus-visible)::file-selector-button {
+      @include state-enter;
+
       color: var(--clr-link-hover);
       background-color: color-mix(
         in srgb,
@@ -136,6 +146,8 @@
     }
 
     &:enabled:active::file-selector-button {
+      @include state-enter;
+
       @include motion-safe {
         scale: 0.96;
       }
@@ -159,7 +171,7 @@
   }
 
   :where(.form-item input[type='color'], input.form-color) {
-    @include transition((border-color, box-shadow, scale));
+    @include interaction-transition((border-color, box-shadow, scale));
 
     border-color: var(--forms-control-border, var(--clr-border));
     border-width: var(--bw-md);
@@ -174,6 +186,8 @@
     }
 
     &:active:enabled {
+      @include state-enter;
+
       @include motion-safe {
         scale: 0.95;
       }

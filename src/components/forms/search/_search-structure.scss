@@ -10,7 +10,7 @@
     color-scheme: var(--clr-scheme);
   }
 
-  .search__toggle:not([hidden]) + .search__panel:not([hidden]) {
+  .search__toggle:not([hidden]) + .search__panel:is(:not([hidden]), [inert]) {
     border: var(--bw-sm, 1px) solid currentcolor;
     background-color: Canvas;
   }

@@ -32,9 +32,22 @@
   background-color: var(--forms-control-fill);
 
   // stylelint-disable-next-line order/order -- Emit the transition after the frame declarations.
-  @include transition(
+  @include state-transition(
     (background-color, border-color, box-shadow, outline-offset)
   );
+
+  &:where(
+    :hover,
+    :focus-within,
+    :disabled,
+    :autofill,
+    [aria-invalid='true'],
+    .error,
+    :user-invalid
+  ),
+  .form-item--error & {
+    @include state-enter;
+  }
 
   // Keep the error outline legible in both color schemes.
   @supports (color: light-dark(black, white)) {

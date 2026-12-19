@@ -9,7 +9,7 @@
     input.form-checkbox
   ):not(:where([switch], [role='switch'])) {
     &::after {
-      @include transition((opacity, clip-path));
+      @include state-transition((opacity, clip-path));
 
       background-color: var(--forms-choice-mark);
     }
@@ -18,6 +18,10 @@
       @include motion-safe {
         clip-path: polygon(0 53%, 13% 39%, 37% 63%, 37% 63%, 49% 77%, 37% 90%);
       }
+    }
+
+    &:is(:checked, :indeterminate)::after {
+      @include state-enter;
     }
   }
 
@@ -31,7 +35,7 @@
     }
 
     &::after {
-      @include transition((background-color, color, inset-inline-start));
+      @include state-transition((background-color, color, inset-inline-start));
 
       border-radius: 50%;
       font-size: font-size('tiny');
@@ -39,6 +43,10 @@
       line-height: 1;
       color: var(--forms-choice-surface);
       background-color: var(--forms-choice-mark);
+    }
+
+    &:checked::after {
+      @include state-enter;
     }
   }
 }

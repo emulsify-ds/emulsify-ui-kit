@@ -13,7 +13,7 @@
   }
 
   .form-input__picker-trigger:not([hidden]) {
-    @include transition(background-color);
+    @include interaction-transition(background-color);
 
     min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
@@ -68,7 +68,7 @@
   .form-input__picker-arrow,
   .form-input__picker-day,
   .form-input__picker-button {
-    @include transition((color, background-color));
+    @include interaction-transition((color, background-color));
 
     min-block-size: 2.75rem;
     border-radius: var(--r-sm);
@@ -98,6 +98,7 @@
     }
 
     [aria-selected='true'] > & {
+      @include state-enter;
       @include glass.glass(primary, $backdrop: always);
 
       border-color: var(--clr-link);

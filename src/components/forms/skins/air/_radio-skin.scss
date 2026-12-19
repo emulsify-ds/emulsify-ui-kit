@@ -19,12 +19,16 @@
     }
 
     &::after {
-      @include transition((opacity, scale));
+      @include state-transition((opacity, scale));
 
       inline-size: 0.625rem;
       block-size: 0.625rem;
       border-radius: 50%;
       background-color: var(--local-forms-choice-mark-ink);
+    }
+
+    &:checked::after {
+      @include state-enter;
     }
 
     &:not(:checked)::after {

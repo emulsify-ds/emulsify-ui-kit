@@ -120,9 +120,16 @@ describe.each(['CTA first', 'Search first'])('%s', (order) => {
     }
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     expect(panel.hidden).toBe(true);
+    expect(panel.inert).toBe(true);
     expect(document.activeElement).toBe(toggle);
 
+    toggle.click();
+    expect(panel.inert).toBe(false);
+    expect(document.activeElement).toBe(field);
+    toggle.click();
+
     detach(search);
+    expect(panel.inert).toBe(false);
     expect(toggle.hidden).toBe(true);
     expect(panel.hidden).toBe(false);
     expect(search.dataset.searchReady).toBeUndefined();

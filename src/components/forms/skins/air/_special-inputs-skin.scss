@@ -107,6 +107,8 @@
     }
 
     &:enabled[data-forms-dragging] {
+      @include state-enter;
+
       border-color: var(--clr-link);
       background-color: color-mix(
         in srgb,
@@ -120,7 +122,7 @@
     }
 
     &::file-selector-button {
-      @include transition((background-color, color));
+      @include state-transition((background-color, color));
       @include glass.glass-context(false);
       @include glass.glass(control);
 
@@ -132,6 +134,8 @@
     }
 
     &:enabled:is(:hover, :focus-visible)::file-selector-button {
+      @include state-enter;
+
       @include glass.glass-hover(control);
     }
 
