@@ -14420,7 +14420,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration skin sets the default motion duration. cta offcanvas stats-group"
+              data-token-keywords="--mo-duration skin sets the default motion duration. accordion back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section stats-group tags teaser video"
             >
               <button
                 aria-label="Copy --mo-duration"
@@ -14467,7 +14467,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by cta, offcanvas, stats-group.
+                Used by accordion, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, stats-group, tags, teaser, video.
               </p>
             </li>
             <li
@@ -14521,7 +14521,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-enter skin sets the easing curve for entrances. offcanvas"
+              data-token-keywords="--mo-easing-enter skin sets the easing curve for entrances. accordion back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section stats-group tags teaser video"
             >
               <button
                 aria-label="Copy --mo-easing-enter"
@@ -14568,12 +14568,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by offcanvas.
+                Used by accordion, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, stats-group, tags, teaser, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-exit skin sets the easing curve for exits."
+              data-token-keywords="--mo-easing-exit skin sets the easing curve for exits. accordion back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section tags teaser video"
             >
               <button
                 aria-label="Copy --mo-easing-exit"
@@ -14619,6 +14619,9 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by accordion, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, tags, teaser, video.
+              </p>
             </li>
             <li
               class="sb-token-card"

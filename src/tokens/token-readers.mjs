@@ -69,6 +69,12 @@ function styleReferences(source, typography, mixins, seen = new Set()) {
   const names = new Set(
     [...scss.matchAll(cssVariables)].map(([, name]) => name),
   );
+  // Base aliases these properties outside the mixin bodies we inspect.
+  for (const [, key] of scss.matchAll(
+    /\$motion-(duration|easing(?:-enter|-exit)?)\b/gu,
+  )) {
+    names.add(`--mo-${key}`);
+  }
   for (const [, fn, , key] of scss.matchAll(functionCalls)) {
     if (fn === 'breakpoint') {
       names.add(`breakpoint.${key}`);
