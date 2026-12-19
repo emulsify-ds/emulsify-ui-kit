@@ -356,6 +356,125 @@ async function checkDisclosures({ page, open, pair, reduced, skin }) {
   }
 }
 
+/** Air moves one indicator between tabs, using the same curve in either direction. */
+async function checkTabs({ page, open, reduced }) {
+  const list = '.js-tabs__nav';
+  await open('components-tabs--tabs', '[data-tabs-enhanced] ' + list);
+  const anchors = await page.evaluate(() =>
+    CSS.supports('(anchor-scope: none) and (top: anchor(top))'),
+  );
+  for (const index of [1, 0]) {
+    // Read the transitions in the click task so a slow test runner can't miss them.
+    const slides = await page.$eval(
+      list,
+      (nav, destination) => {
+        nav.querySelectorAll('[role="tab"]')[destination].click();
+        const tokens = getComputedStyle(nav);
+        const time = tokens.getPropertyValue('--mo-duration').trim();
+        const ms = parseFloat(time) * (time.endsWith('ms') ? 1 : 1000);
+        const style = document.createElement('div').style;
+        style.transitionTimingFunction = tokens.getPropertyValue('--mo-easing');
+        return nav
+          .getAnimations({ subtree: true })
+          .filter(
+            (a) =>
+              a.effect.target === nav &&
+              a.effect.pseudoElement === '::after' &&
+              ['left', 'right'].includes(a.transitionProperty),
+          )
+          .map((a) => {
+            const { duration, easing } = a.effect.getTiming();
+            return {
+              property: a.transitionProperty,
+              timed: duration > 0 && Math.abs(duration - ms) < 1,
+              eased: easing === style.transitionTimingFunction,
+            };
+          });
+      },
+      index,
+    );
+    const expected = anchors && !reduced ? ['left', 'right'] : [];
+    assert.deepEqual(slides.map((a) => a.property).sort(), expected);
+    assert.ok(
+      slides.every((a) => a.timed && a.eased),
+      JSON.stringify(slides),
+    );
+    await settle(page, list);
+    const painted = await page.$eval(
+      list,
+      (nav, destination, anchored) => {
+        const tab = nav.querySelectorAll('[role="tab"]')[destination];
+        const trackPill = getComputedStyle(nav, '::after');
+        const tabPill = getComputedStyle(tab, '::before');
+        const pill = anchored ? trackPill : tabPill;
+        return (
+          tab.ariaSelected === 'true' &&
+          pill.content !== 'none' &&
+          (anchored ? tabPill : trackPill).content === 'none' &&
+          pill.backgroundColor !== 'rgba(0, 0, 0, 0)' &&
+          (!anchored || Math.abs(parseFloat(pill.left) - tab.offsetLeft) < 1)
+        );
+      },
+      index,
+      anchors,
+    );
+    assert.ok(painted, `Missing Air pill on tab ${index}`);
+  }
+
+  await page.setViewport({ width: 320, height: 800 });
+  // Make the middle tab straddle the scrollport edge after End.
+  await page.$eval(list, (nav) => {
+    nav.querySelectorAll('.cta__label')[1].textContent = 'Library services';
+  });
+  await paint(page);
+  await page.focus(list + ' [aria-selected="true"]');
+  for (const [action, index] of [
+    ['End', 2],
+    ['ArrowLeft', 1],
+    ['Home', 0],
+    ['fragment', 2],
+  ]) {
+    if (action === 'fragment') {
+      // Isolate the handler from the browser's own fragment focus behavior.
+      await page.$eval(list, (nav) => {
+        const id = nav
+          .querySelector('li:last-child [role="tab"]')
+          .getAttribute('aria-controls');
+        history.replaceState(history.state, '', '#' + id);
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      });
+    } else await page.keyboard.press(action);
+    await paint(page);
+    const state = await page.$eval(
+      list,
+      (nav, selected, focused) => {
+        const tabs = nav.querySelectorAll('[role="tab"]');
+        const tab = tabs[selected];
+        const track = nav.getBoundingClientRect();
+        const segment = tab.getBoundingClientRect();
+        const middle = tabs[1].getBoundingClientRect();
+        return {
+          focus: tabs[focused] === document.activeElement,
+          linked:
+            tab.ariaSelected === 'true' &&
+            location.hash === '#' + tab.getAttribute('aria-controls'),
+          room: Math.min(
+            segment.left - track.left,
+            track.right - segment.right,
+          ),
+          clipped: middle.left < track.left && middle.right > track.left,
+        };
+      },
+      index,
+      action === 'fragment' ? 0 : index,
+    );
+    const label = `${action} ${JSON.stringify(state)}`;
+    assert.ok(state.focus && state.linked && state.room >= 4, label);
+    if (action === 'End') assert.ok(state.clipped, label);
+  }
+  await page.setViewport({ width: 1280, height: 800 });
+}
+
 // Main changes direction immediately. Section and Language animate the glyph.
 async function checkNavigation({ page, open, pair, reduced, skin }) {
   for (const [name, selector, args] of [
@@ -678,6 +797,7 @@ try {
         for (const check of [
           checkOffcanvas,
           checkDisclosures,
+          ...(skin === 'air' ? [checkTabs] : []),
           checkNavigation,
           checkForms,
           checkSlider,
