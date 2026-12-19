@@ -117,7 +117,14 @@ The global stylesheet establishes a root query container for standalone componen
 | `expand-in($scale: 0.9, $opacity: false, $duration, $delay)` | Grow to full size with the entrance curve and optional fade. |
 | `interactive-scale($scale: 1.1, $duration, $delay)` | Scale on hover and keyboard focus when motion is allowed. |
 
-Motion timing defaults to `var(--mo-duration)` and a zero delay. `--mo-easing` supplies the standard curve and `--mo-easing-enter` supplies the entrance curve. Waiting entrance states apply only when motion is allowed.
+Motion timing defaults to `var(--mo-duration)` and a zero delay. `--mo-easing` supplies the standard curve for ordinary transitions. Paired states use `--mo-easing-enter` on activation and `--mo-easing-exit` (`cubic-bezier(0.4, 0, 1, 1)`) on return. Waiting entrance states apply only when motion is allowed.
+
+**State changes to check in both directions**
+
+- Open and close Offcanvas (including Gallery and the Header drawer), its backdrop, Disclosure, Accordion, navigation submenus, Search, the select picker and the combobox. Check the indicator separately when the panel switches instantly.
+- Scroll both ways past Back to Top and the navigation scroll controls. Reverse Slider selections before the first scroll paints.
+- Select and clear choices, add and remove chips, and focus and blur floating labels. Check hover, keyboard focus and press feedback on links, buttons, fields, Teaser and Gallery.
+- A first render of Process List, animated Stats Group or a field error has no matching close action. Video poster dismissal and a scroll to a destination are also one-way actions.
 
 Each colorway defines `--clr-layer-1`, `--clr-layer-2`, `--clr-field-1`, and `--clr-field-2`. Use `layer-surface` to paint raised surfaces and `--clr-field` to paint form fields. The contextual roles start at step 1 on the page root and at each explicit colorway, and stop at step 2 inside raised surfaces. Use the body and heading roles for text and keep a visible border where a surface or control needs one.
 

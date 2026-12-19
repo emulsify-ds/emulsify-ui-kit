@@ -2968,6 +2968,11 @@
       "$value": "cubic-bezier(0, 0, 1, 1)",
       "$type": "cubicBezier",
       "$description": "Sets the easing curve for entrances."
+    },
+    "easing-exit": {
+      "$value": "cubic-bezier(0, 0, 1, 1)",
+      "$type": "cubicBezier",
+      "$description": "Sets the easing curve for exits."
     }
   }
 }

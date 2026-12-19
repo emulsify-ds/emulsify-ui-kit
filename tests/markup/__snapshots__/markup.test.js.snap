@@ -6863,6 +6863,28 @@ exports[`Base/Motion Motion 1`] = `
               </code>
             </button>
           </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              easing-exit
+            </strong>
+            <code>
+              cubic-bezier(0.4, 0, 1, 1)
+            </code>
+            <button
+              aria-label="Copy var(--mo-easing-exit)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--mo-easing-exit)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--mo-easing-exit)
+              </code>
+            </button>
+          </li>
         </ul>
         <h2>
           Transition
@@ -8229,7 +8251,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            493 tokens
+            494 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -14548,6 +14570,55 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Used by offcanvas.
               </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--mo-easing-exit skin sets the easing curve for exits."
+            >
+              <button
+                aria-label="Copy --mo-easing-exit"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--mo-easing-exit)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --mo-easing-exit
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the easing curve for exits.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    cubic-bezier(0.4, 0, 1, 1)
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    cubic-bezier(0.4, 0, 1, 1)
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    cubic-bezier(0, 0, 1, 1)
+                  </code>
+                </dd>
+              </dl>
             </li>
             <li
               class="sb-token-card"
