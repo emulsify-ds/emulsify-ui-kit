@@ -4,6 +4,7 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
+import '../../components/hero/hero.js';
 import template from './home.twig';
 import data from './home.yml';
 import {

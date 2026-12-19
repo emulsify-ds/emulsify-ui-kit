@@ -10,6 +10,8 @@ import {
   gradientControl,
 } from '../../util/storybookContainerControls.js';
 import '../video/video.js';
+import './hero.js';
+import illustration from './examples/_illustration.twig';
 import schema from './hero.component.yml';
 import docs from './hero.docs.js';
 import template from './hero.twig';
@@ -20,7 +22,10 @@ const widthControls = createContainerWidthControls({
 });
 const {
   hero__gradient,
-  hero__height,
+  hero__layout,
+  hero__alignment,
+  hero__texture,
+  hero__media_position,
   hero__media_type,
   hero__media_alignment,
   hero__ctas: actions,
@@ -41,7 +46,7 @@ const videoFixture = {
   hero__text: 'Visit the community garden and explore the seasonal displays.',
   hero__id: 'community-garden',
   hero__video: {
-    poster: imageFixture.hero__image.src,
+    poster: 'assets/images/example/flower-poster.jpg',
     sources: [
       {
         src: './assets/video/flower.mp4',
@@ -65,12 +70,13 @@ const copyFixture = {
 };
 const mediaFixtures = {
   image: imageFixture,
+  illustration: { hero__heading: 'Design in motion', hero__id: 'illustration' },
   video: videoFixture,
   none: copyFixture,
 };
 const videoActions = [
   { content: 'Plan a garden visit', url: '/garden' },
-  actions[1],
+  actions[0],
 ];
 
 export default {
@@ -84,12 +90,24 @@ export default {
           name: 'Components/Hero: Background Video',
           args: {
             hero__media_type: 'video',
-            hero__height: 'tall',
+            hero__height: 'three-quarters',
             hero__media_alignment: 'left',
             videoBackground: true,
             showSecondaryCta: false,
           },
           globals: { colorwayVariation: 'dark' },
+        },
+        {
+          name: 'Components/Hero: Illustration',
+          args: { hero__media_type: 'illustration' },
+        },
+        {
+          name: 'Components/Hero: Split',
+          args: { hero__layout: 'split', hero__media_alignment: 'right' },
+        },
+        {
+          name: 'Components/Hero: Auto',
+          args: { hero__height: 'auto' },
         },
         {
           name: 'Components/Hero: Copy Only',
@@ -112,6 +130,10 @@ export default {
         ...fixture,
         ...mediaFixtures[args.hero__media_type],
         ...args,
+        ...(args.hero__media_type === 'illustration' && {
+          hero__media_type: 'image',
+          hero__media_content: illustration({}),
+        }),
         hero__width: width,
         hero__colorway: colorway,
         hero__colorway__variation: colorwayVariation,
@@ -133,20 +155,82 @@ export default {
   args: {
     ...widthControls.args,
     hero__gradient,
-    hero__height,
+    hero__layout,
+    hero__height: 'full',
+    hero__alignment,
+    hero__texture,
+    hero__media_position,
     hero__media_alignment,
     hero__media_type,
     showPrimaryCta: true,
     showSecondaryCta: true,
-    videoBackground: video?.background ?? false,
+    videoBackground: true,
   },
   argTypes: {
     ...widthControls.argTypes,
     hero__gradient: gradientControl,
+    hero__layout: {
+      name: 'Hero Layout',
+      control: {
+        type: 'select',
+        labels: { overlay: 'Overlay', split: 'Split' },
+      },
+      options: ['overlay', 'split'],
+      table: { category: 'Appearance' },
+    },
+    hero__alignment: {
+      name: 'Copy Alignment',
+      control: {
+        type: 'select',
+        labels: { left: 'Left', center: 'Center', right: 'Right' },
+      },
+      options: ['left', 'center', 'right'],
+      table: { category: 'Appearance' },
+    },
+    hero__texture: {
+      name: 'Hero Texture',
+      control: {
+        type: 'select',
+        labels: {
+          none: 'None',
+          waves: 'Waves',
+          blueprint: 'Blueprint',
+          'dot-grid': 'Dot Grid',
+          contour: 'Contour',
+        },
+      },
+      options: schema.props.properties.hero__texture.enum.filter(Boolean),
+      table: { category: 'Appearance' },
+    },
+    hero__media_position: {
+      name: 'Media Position',
+      control: {
+        type: 'select',
+        labels: {
+          center: 'Center',
+          top: 'Top',
+          bottom: 'Bottom',
+          left: 'Left',
+          right: 'Right',
+        },
+      },
+      options:
+        schema.props.properties.hero__media_position.enum.filter(Boolean),
+      if: { arg: 'hero__media_type', neq: 'none' },
+      table: { category: 'Appearance' },
+    },
     hero__height: {
       name: 'Hero Height',
-      control: { type: 'select', labels: { auto: 'Auto', tall: 'Tall' } },
-      options: ['auto', 'tall'],
+      control: {
+        type: 'select',
+        labels: {
+          auto: 'Auto',
+          half: 'Half screen',
+          'three-quarters': 'Three-quarters screen',
+          full: 'Full screen',
+        },
+      },
+      options: schema.props.properties.hero__height.enum.filter(Boolean),
       table: { category: 'Appearance' },
     },
     hero__media_alignment: {
@@ -160,9 +244,14 @@ export default {
       name: 'Media Type',
       control: {
         type: 'select',
-        labels: { image: 'Image', video: 'Video', none: 'None' },
+        labels: {
+          image: 'Image',
+          video: 'Video',
+          illustration: 'Illustration',
+          none: 'None',
+        },
       },
-      options: ['image', 'video', 'none'],
+      options: ['image', 'video', 'illustration', 'none'],
       table: { category: 'Content' },
     },
     showPrimaryCta: {
