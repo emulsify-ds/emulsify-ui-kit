@@ -1,6 +1,7 @@
 // Air skin for Audio Player.
 
 @use '../../../../base' as *;
+@use '../../audio-player-motion';
 @use '../../../../skins/air/lib/glass';
 
 @include skin {
@@ -34,6 +35,8 @@
     --waveform-line-height: #{line-height(normal)};
     --waveform-body-gap: #{space(8)};
     --waveform-track-gap: #{space(12)};
+
+    @include audio-player-motion.feedback;
 
     .waveform-btn {
       --wfp-btn-size: #{target-size(48)};

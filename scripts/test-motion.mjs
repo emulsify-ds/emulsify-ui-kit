@@ -598,7 +598,7 @@ async function checkForms({ page, open, pair, reduced, skin }) {
 }
 
 /** Exercise both a trigger and effects applied to its descendants. */
-async function checkFeedback({ open, page, pair }) {
+async function checkFeedback({ open, page, pair, skin }) {
   const leave = () => page.mouse.move(1, 1);
   const hover = (selector) => () => page.hover(selector);
   await leave();
@@ -607,6 +607,16 @@ async function checkFeedback({ open, page, pair }) {
     properties: ['background-color'],
     reduced: [],
   });
+
+  // The unskinned player uses the third-party stylesheet's own timing.
+  if (skin !== 'none') {
+    const play = '[data-audio-player-state="ready"] .waveform-btn:enabled';
+    await open('components-audio-player--audio-player', play);
+    await pair(play, hover(play), leave, {
+      properties: ['transform'],
+      reduced: [],
+    });
+  }
 
   const arrow = '.teaser__heading-arrow';
   await open('components-teaser-examples--on-backgrounds', arrow);

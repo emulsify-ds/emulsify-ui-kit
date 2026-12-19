@@ -14529,7 +14529,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-enter skin sets the easing curve for entrances. accordion back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section stats-group tags teaser video"
+              data-token-keywords="--mo-easing-enter skin sets the easing curve for entrances. accordion audio-player back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section stats-group tags teaser video"
             >
               <button
                 aria-label="Copy --mo-easing-enter"
@@ -14576,12 +14576,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, stats-group, tags, teaser, video.
+                Used by accordion, audio-player, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, stats-group, tags, teaser, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-exit skin sets the easing curve for exits. accordion back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section tags teaser video"
+              data-token-keywords="--mo-easing-exit skin sets the easing curve for exits. accordion audio-player back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section tags teaser video"
             >
               <button
                 aria-label="Copy --mo-easing-exit"
@@ -14628,7 +14628,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, tags, teaser, video.
+                Used by accordion, audio-player, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, tags, teaser, video.
               </p>
             </li>
             <li
