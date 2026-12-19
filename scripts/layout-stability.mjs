@@ -2,7 +2,7 @@
  * @file Measures initial layout stability and checks the built Storybook.
  */
 
-import { storyPreviews } from './storybook-cases.mjs';
+import { heroStory, storyPreviews } from './storybook-cases.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -52,11 +52,105 @@ const viewports = [
   { width: 1280, height: 800 },
   { width: 320, height: 640 },
 ];
-const checks = storyPreviews(stories).flatMap(({ id, args }) =>
-  viewports.map((viewport) => ({ id, args, viewport })),
+const openers = new Set([
+  heroStory,
+  'examples-home--home',
+  'examples-locations-page--locations-page',
+]);
+const heroViewports = [
+  ...viewports,
+  { width: 390, height: 844 },
+  { width: 800, height: 600 },
+  // At 200% desktop zoom a 1280 × 800 window has half as many CSS pixels.
+  { width: 640, height: 400, deviceScaleFactor: 2 },
+];
+const checks = [
+  ...storyPreviews(stories),
+  ...[
+    'hero__media_type:video;videoBackground:!true',
+    'hero__media_type:illustration;hero__alignment:center',
+    'hero__layout:split;hero__media_alignment:right;hero__height:half',
+    'hero__layout:split;hero__media_alignment:left;hero__height:three-quarters',
+    'hero__height:auto;hero__alignment:right',
+  ].map((args) => ({ id: heroStory, args })),
+].flatMap(({ id, args }) =>
+  (openers.has(id) ? heroViewports : viewports).map((viewport) => ({
+    id,
+    args,
+    viewport,
+  })),
 );
 const threshold = 0.1;
 const clsAllowlist = {};
+
+// Runs in the preview. Check rendered geometry, including the space a real
+// header occupies, without capping the height of a wrapping copy column.
+function checkHero(args) {
+  const section = document.querySelector('#storybook-root .container--hero');
+  const problems = [];
+  if (!section) return ['missing opener'];
+  const box = section.getBoundingClientRect();
+  const copy = section.querySelector('.hero__content').getBoundingClientRect();
+  const { heroHeight, heroLayout, heroMediaAlignment } = section.dataset;
+  const fraction = { auto: 0, half: 0.5, 'three-quarters': 0.75, full: 1 };
+  const offset = heroHeight === 'full' ? box.top : 0;
+  const minimum = innerHeight * fraction[heroHeight] - offset;
+  if (!Number.isFinite(minimum) || box.height < minimum - 1)
+    problems.push('Hero falls short of its selected minimum height');
+  if (
+    heroHeight === 'full' &&
+    box.top > 0 &&
+    innerWidth >= 1280 &&
+    Math.abs(box.bottom - innerHeight) > 1
+  )
+    problems.push('Full Hero must fit below the header');
+  if (copy.top < box.top - 1 || copy.bottom > box.bottom + 1)
+    problems.push('copy outside Hero');
+
+  const type = args?.includes('hero__media_type:video')
+    ? 'video'
+    : args?.includes('hero__media_type:illustration')
+      ? 'svg'
+      : 'img';
+  const media = section.querySelector('.hero__media ' + type);
+  if (!media) return [...problems, 'missing Hero ' + type];
+  if (
+    type === 'img' &&
+    (!media.naturalWidth ||
+      media.loading !== 'eager' ||
+      media.fetchPriority !== 'high' ||
+      !media.srcset ||
+      media.sizes !== '100vw')
+  )
+    problems.push('expected an eager, high-priority responsive Hero image');
+  if (type === 'video' && (!media.poster || !media.muted || !media.loop))
+    problems.push('background video needs its poster, mute and loop');
+  const rect = media.getBoundingClientRect();
+  if (heroLayout === 'overlay') {
+    if (
+      ['left', 'right', 'top', 'bottom'].some(
+        (side) => Math.abs(rect[side] - box[side]) > 1,
+      )
+    )
+      problems.push('overlay media does not reach every edge');
+    if (box.width >= 768 && copy.width > box.width * 0.7 + 1)
+      problems.push('overlay copy runs past the protected area');
+  } else if (box.width >= 768) {
+    const column = section
+      .querySelector('.hero__media')
+      .getBoundingClientRect();
+    if (
+      Math.abs(column.height - box.height) > 1 ||
+      Math.abs(column.width - box.width / 2) > 1 ||
+      (heroMediaAlignment === 'left'
+        ? column.right > copy.left
+        : column.left < copy.right)
+    )
+      problems.push('split media must fill its side beside the copy');
+  } else if (rect.top < copy.bottom || Math.abs(rect.width - box.width) > 1)
+    problems.push('split media must stack below the copy');
+  return problems;
+}
 
 function startLayoutObserver() {
   const shifts = [];
@@ -247,7 +341,14 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
       errors: media.flatMap((frame) => frame?.errors ?? []),
       loaded: media.flatMap((frame) => frame?.loaded ?? []),
     });
-    if (viewport.width === 320 && measurements.overflow > 0) {
+    if (openers.has(id)) {
+      for (const problem of await page.evaluate(checkHero, args))
+        issues.add(problem);
+    }
+    if (
+      (viewport.width === 320 || openers.has(id)) &&
+      measurements.overflow > 0
+    ) {
       issues.add(
         `horizontal overflow: ${measurements.overflow}px (${measurements.overflowingElements.join(', ')})`,
       );

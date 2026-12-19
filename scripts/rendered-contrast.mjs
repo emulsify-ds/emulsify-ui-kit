@@ -59,9 +59,12 @@ async function loadPreview(page, baseUrl, scenario, phase) {
     ...(scenario.args && { args: scenario.args }),
     globals: storybookGlobals(scenario),
   });
-  await phase('Loading preview', () =>
-    page.goto(url.href, { waitUntil: 'domcontentloaded', timeout }),
-  );
+  // Consecutive Hero photos share an iframe only when all URL args and
+  // globals match. Storybook applies the next image and texture together.
+  if (!scenario.heroPhoto || page.url() !== url.href)
+    await phase('Loading preview', () =>
+      page.goto(url.href, { waitUntil: 'domcontentloaded', timeout }),
+    );
   const error = '.sb-show-errordisplay .sb-errordisplay';
   await phase('Waiting for story', () =>
     page.waitForSelector(`#storybook-root > *, ${error}`),
@@ -71,6 +74,12 @@ async function loadPreview(page, baseUrl, scenario, phase) {
     error,
   );
   if (errorText) throw new Error(`Storybook preview error: ${errorText}`);
+  const verifyPhoto =
+    scenario.heroPhoto || scenario.bannerPhoto
+      ? await phase('Setting background photo', () =>
+          setContrastPhoto(page, scenario),
+        )
+      : undefined;
   await phase('Applying preview globals', () =>
     waitForPreviewGlobals(page, scenario),
   );
@@ -81,10 +90,7 @@ async function loadPreview(page, baseUrl, scenario, phase) {
       media.pause();
     }
   });
-  if (scenario.bannerPhoto)
-    return phase('Setting Banner photo', () =>
-      setContrastPhoto(page, scenario),
-    );
+  return verifyPhoto;
 }
 
 async function createPreview(browser, baseUrl, scenario) {
@@ -157,17 +163,18 @@ async function audit(browser, server, cases, allow) {
                 waitForImages,
               );
               if (verifyPhoto)
-                await phase('Verifying Banner photo', verifyPhoto);
+                await phase('Verifying background photo', verifyPhoto);
               return result;
             },
             timeout * 3,
           );
           if (
             !measured.runs &&
-            (scenario.story === gradientComparison ||
+            (scenario.heroPhoto ||
+              scenario.story === gradientComparison ||
               gradientPreview(scenario.story, scenario.args))
           )
-            throw new Error('The gradient preview had no measurable text.');
+            throw new Error('The background preview had no measurable text.');
           results[index] = { ...scenario, ...measured };
         } catch (error) {
           results[index] = {
@@ -216,13 +223,17 @@ function previewLabel({
   story,
   args,
   bannerPhoto,
+  heroPhoto,
+  heroTexture,
   skin,
   palette,
   settings,
   colorway,
   variation,
 }) {
-  const label = [story, args, bannerPhoto].filter(Boolean).join(' ');
+  const label = [story, args, bannerPhoto, heroPhoto, heroTexture]
+    .filter(Boolean)
+    .join(' ');
   return `${label} (${skin}, ${palette}, ${colorway}/${variation}, settings ${settings})`;
 }
 

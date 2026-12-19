@@ -20,6 +20,7 @@ import {
   componentPreviews,
   gradientComparison,
   gradientOptions,
+  heroStory,
   highlightTags,
 } from './storybook-cases.mjs';
 import {
@@ -103,6 +104,7 @@ const tabsStory = 'components-tabs--tabs';
 const jumpMenuStory = 'components-navigation-jump-menu--jump-menu';
 const measuredDefaults = [
   gradientComparison,
+  heroStory,
   kitchenSinkBackgroundsStory,
   teaserBackgroundsStory,
   ...(skin === 'air'
@@ -584,11 +586,14 @@ const storyStates = {
   'components-embed--embed': [
     { label: 'map', args: 'embedSource:map;embed__ratio:4-3' },
   ],
-  'components-hero--hero': [
+  [heroStory]: [
     {
       label: 'background video',
-      args: 'hero__media_type:video;hero__height:tall;hero__media_alignment:left;videoBackground:!true;showSecondaryCta:!false',
+      args: 'hero__media_type:video;hero__height:three-quarters;hero__media_alignment:left;videoBackground:!true;showSecondaryCta:!false',
     },
+    { label: 'illustration', args: 'hero__media_type:illustration' },
+    { label: 'split', args: 'hero__layout:split;hero__media_alignment:right' },
+    { label: 'auto', args: 'hero__height:auto' },
     { label: 'copy only', args: 'hero__media_type:none;width:narrow' },
   ],
   'components-link-group--link-group': [
@@ -1184,8 +1189,8 @@ async function reviewRenderedSurfaceContrast(
         type: 'error',
         selector: requiredSurface,
         message: failed
-          ? `Painted gradient contrast for “${failed.text}” was ${failed.ratio.toFixed(2)}:1, below ${failed.minimum}:1.`
-          : 'Could not measure all painted gradient text.',
+          ? `Painted background contrast for “${failed.text}” was ${failed.ratio.toFixed(2)}:1, below ${failed.minimum}:1.`
+          : 'Could not measure all painted text on the background.',
       });
   }
   return result;
@@ -2102,6 +2107,10 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   let findings = issues;
   const requiredSurfaces = [];
   if (state?.gradientSurface) requiredSurfaces.push(state.gradientSurface);
+  // Axe can't resolve text over cover media. Measure every copy run on the
+  // actual image, including the default photo with no gradient selected.
+  if (id === heroStory && !state?.gradientSurface)
+    requiredSurfaces.push('.container--hero .hero__content');
   if (id === gradientComparison)
     requiredSurfaces.push(...gradientOptions.map(gradientSurface));
   if (id === homeStory) requiredSurfaces.push(...homeGradients);

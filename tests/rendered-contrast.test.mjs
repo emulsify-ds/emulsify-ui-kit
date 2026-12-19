@@ -366,7 +366,8 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
     settings: 'serif',
     colorway: 'cast-iron',
   });
-  const originals = cases.filter((c) => !c.bannerPhoto);
+  assert.equal(cases.filter((c) => c.heroPhoto).length, 50);
+  const originals = cases.filter((c) => !c.bannerPhoto && !c.heroPhoto);
   for (const { id, args, singleVariation } of componentPreviews) {
     const matching = originals.filter((c) => c.story === id && c.args === args);
     assert.equal(
@@ -414,6 +415,55 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
       .map((c) => c.variation),
     ['light', 'dark'],
   );
+});
+
+test('Hero measures both photos and every texture on each distinct ground', () => {
+  const id = 'components-hero--hero';
+  const previews = [
+    { id },
+    ...gradientPreviews.filter((item) => item.id === id),
+  ];
+  const names = Object.keys(tokens.colorways);
+  for (const skin of ['air', 'classic', 'none']) {
+    const cases = contrastCases(previews, names, { skin, settings: 'none' });
+    const expected = [];
+    for (const { palette, colorway } of paletteCases(names, {
+      variation: 'light',
+    })) {
+      for (const ground of [
+        'light',
+        'dark',
+        'option-1',
+        'option-2',
+        'option-3',
+      ]) {
+        for (const texture of [
+          'none',
+          'waves',
+          'blueprint',
+          'dot-grid',
+          'contour',
+        ]) {
+          for (const photo of ['amazon-river', 'aurora'])
+            expected.push(
+              [palette, colorway, ground, texture, photo].join('/'),
+            );
+        }
+      }
+    }
+    const actual = cases
+      .filter((c) => c.heroPhoto)
+      .map((c) =>
+        [
+          c.palette,
+          c.colorway,
+          c.args?.replace('hero__gradient:', '') ?? c.variation,
+          c.heroTexture,
+          c.heroPhoto,
+        ].join('/'),
+      );
+    assert.deepEqual(actual.sort(), expected.sort(), skin);
+  }
 });
 
 test('palette reach retains the section, Banner and Container cases for every gradient', () => {
