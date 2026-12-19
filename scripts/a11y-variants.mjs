@@ -539,6 +539,15 @@ const storyStates = {
       label: 'narrow',
       args: 'width:narrow;showHeading:!false;tabs__active:access',
     },
+    ...[
+      ['hours', '.grid .teaser'],
+      ['services', '.media-box img'],
+      ['access', '.js-accordion'],
+    ].map(([id, content]) => ({
+      label: `composed ${id}`,
+      args: `withComponents:!true;tabs__active:${id}`,
+      expected: `:has(.js-tabs__panel:not([hidden]) ${content})`,
+    })),
   ],
   'components-video--video': {
     trigger: '.js-video__play',

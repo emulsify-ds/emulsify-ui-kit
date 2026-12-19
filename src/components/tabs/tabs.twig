@@ -25,7 +25,7 @@
  # - tabs__attributes: Attributes for the tabs wrapper.
  #
  # Slots:
- # - tabs__panels_content: Replace the generated panels with complete tabpanel elements. Not formatted.
+ # - tabs__panels_content: Supply complete panels by hand or embed @components/tabs/_tabs-panel.twig for each item and fill tabs__panel__body_content. Not formatted.
  #}
 
 {% set tabs__base_class = tabs__base_class|default('tabs') %}
@@ -93,22 +93,15 @@
 
 {% set default_panels %}
   {% for item in items %}
-    {% set tabs__panel_attributes = { class: bem('panel', [], tabs__base_class, ['js-tabs__panel']) } %}
-    {% if valid_items %}
-      {% set selected = item.id is same as(active_id) %}
-      {% set tabs__panel_attributes = tabs__panel_attributes|merge({
-        id: widget_id ~ ':panel:' ~ item.id,
-        role: 'tabpanel',
-        'aria-labelledby': widget_id ~ ':tab:' ~ item.id,
-        tabindex: selected ? '0' : null,
-        hidden: selected ? null : 'until-found',
-      }) %}
-    {% endif %}
-    <div {{ add_attributes(tabs__panel_attributes) }}>
-      {% set tabs__panel_heading_attributes = { class: bem('panel-heading', [], tabs__base_class) } %}
-      <h{{ panel_heading_level }} {{ add_attributes(tabs__panel_heading_attributes) }}>{{ item.label|e('html', null, true) }}</h{{ panel_heading_level }}>
-      {{ item.content }}
-    </div>
+    {{ include('@components/tabs/_tabs-panel.twig', {
+      tabs__id: valid_items ? tabs_id : null,
+      tabs__base_class: tabs__base_class,
+      tabs__panel__id: item.id,
+      tabs__panel__label: item.label,
+      tabs__panel__heading_level: panel_heading_level,
+      tabs__panel__selected: item.id is same as(active_id),
+      tabs__panel__content: item.content,
+    }, with_context: false) }}
   {% endfor %}
 {% endset %}
 

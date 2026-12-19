@@ -155,4 +155,4 @@ props:
 slots:
   tabs__panels_content:
     title: Tab panels
-    description: Replace the generated panels with complete tabpanel elements. Not formatted.
+    description: Supply complete panels by hand or embed @components/tabs/_tabs-panel.twig for each item and fill tabs__panel__body_content. Not formatted.

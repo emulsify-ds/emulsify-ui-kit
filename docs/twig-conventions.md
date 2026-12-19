@@ -40,6 +40,58 @@ In WordPress, prepare plain data in PHP and pass it to Timber. For example, set 
 } only %}
 ```
 
+## Composing Tabs and Accordion
+
+Use one partial per item. Keep the parent ID stable and unique on the page. Give each item a stable ID unique in that set.
+
+| Parent slot | Partial | Body block | Item fields |
+| --- | --- | --- | --- |
+| `tabs__panels_content` | [`@components/tabs/_tabs-panel.twig`](../src/components/tabs/_tabs-panel.twig) | `tabs__panel__body_content` | `tabs__panel__id`, `tabs__panel__label`, `tabs__panel__heading_level`, `tabs__panel__selected` |
+| `accordion__items_content` | [`@components/accordion/_accordion-item.twig`](../src/components/accordion/_accordion-item.twig) | `accordion__item__body_content` | `accordion__item__id`, `accordion__item__heading`, `accordion__item__heading_level` |
+
+Pass the same `tabs__id` or `accordion__id` to parent and partial. Forward the parent’s base class if you customize it. Each body block falls back to the partial’s unformatted content prop, `tabs__panel__content` or `accordion__item__content`.
+
+For Tabs, keep the panels in `tabs__items` order. The schema requires `content` even when a block supplies the body. Select the item matching `tabs__active`, falling back to the first for an absent or unknown ID. Set the panel heading level one below the set heading (up to 6), or use the set’s level if it has no visible heading.
+
+In PHP Twig, an integrating template can embed both levels directly.
+
+```twig
+{% set items = [
+  { id: 'hours', label: 'Hours', content: '' },
+  { id: 'access', label: 'Access', content: '' },
+] %}
+{% embed 'emulsify-ui-kit:tabs' with {
+  tabs__id: 'library',
+  tabs__label: 'Visiting the library',
+  tabs__items: items,
+  tabs__active: 'access',
+} only %}
+  {% block tabs__panels_content %}
+    {% for item in tabs__items %}
+      {% embed '@components/tabs/_tabs-panel.twig' with {
+        tabs__id: tabs__id,
+        tabs__panel__id: item.id,
+        tabs__panel__label: item.label,
+        tabs__panel__heading_level: 2,
+        tabs__panel__selected: item.id == tabs__active,
+      } only %}
+        {% block tabs__panel__body_content %}
+          {{ include('emulsify-ui-kit:text', {
+            text__content: tabs__panel__id == 'hours' ? 'Open daily at 9.' : 'Use the north ramp.',
+            text__width: 'full',
+            text__spacing: 'none',
+          }, with_context: false) }}
+        {% endblock %}
+      {% endembed %}
+    {% endfor %}
+  {% endblock %}
+{% endembed %}
+```
+
+In Twig.js, capture the loop with `{% set panels %}` before rendering Tabs and pass it as `tabs__panels_content: panels`. This keeps block overrides at one level. See the [Tabs preview](../src/components/tabs/examples/_tabs-with-components.twig).
+
+For Drupal Paragraphs, render the children in the parent slot with the parent ID. In the child template, embed the partial using the same item ID and print the formatted body field inside its body block. See the parent and child templates in [Tabs](../src/components/tabs/tabs.docs.js) and [Accordion](../src/components/accordion/accordion.docs.js).
+
 ## Root
 
 Default the component's `<block>__attributes` prop to `[]`. Feed existing caller classes into `bem()` before merging. Default `<block>__base_class` to the component's stock block class. When `<block>__blockname` is set, keep the effective base class alongside the nested BEM name. Add a static `js-<block>` extra class when the root has a behavior.

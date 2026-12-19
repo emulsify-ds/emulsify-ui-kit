@@ -7,6 +7,9 @@ import { argsFromSchema } from '../../util/argsFromSchema.js';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
 import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import './tabs.js';
+import '../cta/cta.js';
+import '../accordion/accordion.js';
+import withComponentsTemplate from './examples/_tabs-with-components.twig';
 import schema from './tabs.component.yml';
 import docs from './tabs.docs.js';
 import template from './tabs.twig';
@@ -37,26 +40,43 @@ export default {
           name: 'Components/Tabs: Narrow',
           args: { width: 'narrow', showHeading: false, tabs__active: 'access' },
         },
+        {
+          name: 'Components/Tabs: With components',
+          args: { withComponents: true },
+        },
       ],
     },
   },
   render: renderTwig(
-    ({ width, colorway, colorwayVariation, showHeading, ...args }) =>
-      template({
+    ({
+      width,
+      colorway,
+      colorwayVariation,
+      showHeading,
+      withComponents,
+      ...args
+    }) => {
+      const render = withComponents ? withComponentsTemplate : template;
+      return render({
         ...fixture,
         ...args,
+        tabs__active: Object.hasOwn(tabLabels, args.tabs__active)
+          ? args.tabs__active
+          : fixture.tabs__items[0].id,
         tabs__width: width,
         tabs__colorway: colorway,
         tabs__colorway__variation: colorwayVariation,
         tabs__show_background: true,
         tabs__heading: showHeading ? heading : null,
-      }),
+      });
+    },
     { context: storybookContainerContext },
   ),
   args: {
     ...widthControls.args,
     tabs__alignment,
     showHeading: true,
+    withComponents: false,
     tabs__active: fixture.tabs__items[0].id,
   },
   argTypes: {
@@ -72,6 +92,11 @@ export default {
     },
     showHeading: {
       name: 'Show Heading',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    withComponents: {
+      name: 'With Components',
       control: 'boolean',
       table: { category: 'Content' },
     },
