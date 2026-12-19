@@ -13554,7 +13554,7 @@
             "null"
           ],
           "title": "Display",
-          "description": "Horizontal tabs. Classic underlines the selected tab and Air raises it in a glass pill.",
+          "description": "Horizontal tabs. Classic underlines the selected tab. Air joins a raised glass tab to its panel.",
           "required": false,
           "enum": [
             "horizontal-plain",
@@ -13727,15 +13727,15 @@
           "--tabs-background-color-selected": [
             "color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))",
             "var(--local-tabs-background-color-selected)",
-            "var(--local-tabs-pill)"
+            "var(--local-tabs-surface)"
           ],
           "--tabs-border-color": [
             "var(--clr-border)",
             "var(--local-tabs-border-color)"
           ],
           "--tabs-border-color-selected": [
-            "var(--clr-link)",
-            "var(--local-tabs-indicator)"
+            "transparent",
+            "var(--clr-link)"
           ],
           "--tabs-color": [
             "var(--clr-body)",

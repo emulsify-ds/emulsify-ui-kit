@@ -3,77 +3,109 @@
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
 
+$panel-roles:
+  background, body, border, field-1, field-2, focus, heading, highlight,
+  highlight-text, layer-1, layer-2, link, link-hover, primary, secondary,
+  scheme, signal, signal-text, success, info, warning, error, on-error;
+
 @include skin {
+  .tabs {
+    --local-tabs-inset: clamp(#{space(20)}, 5cqi, #{space(48)});
+    --local-tabs-surface: var(--clr-inverse-background);
+    --local-tabs-border-color: transparent;
+
+    row-gap: 0;
+
+    @container style(--clr-scheme: light) {
+      --local-tabs-surface: color-mix(
+        in srgb,
+        var(--clr-deep) 36%,
+        var(--clr-inverse-background)
+      );
+    }
+  }
+
+  .tabs__heading,
+  .tabs__intro {
+    margin-block-end: space(24);
+    text-align: center;
+  }
+
   .tabs__nav {
     --local-tabs-container: scroll-state;
     --local-tabs-position: relative;
     --local-tabs-wrap: nowrap;
     --local-tabs-overflow: auto;
     --local-tabs-shrink: 0;
-    --local-tabs-track: color-mix(
-      in srgb,
-      var(--clr-body) 8%,
-      var(--clr-background)
-    );
-    --local-tabs-border-color: color-mix(
-      in srgb,
-      var(--clr-heading) 80%,
-      var(--clr-background)
-    );
-    @include glass.glass(
-      control,
-      $paint: glass.paint(control, $tint: var(--local-tabs-track)),
-      $solid-paint: var(--local-tabs-track)
-    );
+    --local-tabs-track: var(--clr-background);
 
-    scrollbar-width: thin;
-    scroll-padding-inline: space(8);
+    // Reserve room for the focus ring and the curve at each end.
+    --local-tabs-gutter: #{space(32)};
+
+    scrollbar-width: none;
+    scroll-padding-inline: var(--local-tabs-gutter);
     scroll-snap-type: x mandatory;
     isolation: isolate;
     overscroll-behavior-inline: contain;
     box-sizing: border-box;
-    inline-size: fit-content;
-    max-inline-size: 100%;
-    padding: space(8);
-    border: var(--bw-sm) solid
-      var(--tabs-border-color, var(--local-tabs-border-color));
-    border-radius: 100vmax;
-    outline: var(--bw-sm) solid var(--clr-background);
+    padding: space(8) var(--local-tabs-gutter);
+    border: 0;
   }
 
   .container[data-component-background-media] .tabs__nav {
     @include glass.glass-context;
   }
 
+  .tabs__panels {
+    // Space the frame once. Inactive until-found panels still occupy padding.
+    padding: var(--local-tabs-inset);
+    border-radius: var(--r-xl);
+  }
+
+  .tabs__panel {
+    gap: space(16);
+  }
+
   .tabs__item {
     scroll-snap-align: center;
-    margin-block: auto;
+
+    // Keep short tabs joined to the panel when a longer label spans two lines.
+    margin-block-start: auto;
+
+    // Center the group while it fits. Auto margins collapse when it scrolls.
+    &:first-child {
+      margin-inline-start: auto;
+    }
+
+    &:last-child {
+      margin-inline-end: auto;
+    }
   }
 
   .tabs__tab.cta {
     --local-tabs-color: var(--clr-body);
 
-    // A light link tint would wash out the selected label in dark colorways.
+    // Leave the selected tab continuous with the panel on hover.
     --local-tabs-background-color-hover: #{glass.paint(
         control,
         $tint: color-mix(in srgb, var(--clr-deep) 15%, transparent)
       )};
 
-    padding: space(8) space(20);
+    padding: space(8) space(24);
     border: 0;
     border-radius: 100vmax;
     font-weight: font-weight('primary-medium');
     color: var(--tabs-color, var(--local-tabs-color));
     text-align: center;
 
-    &:hover {
+    &:hover:not([aria-selected='true']) {
       background-color: var(
         --tabs-background-color-hover,
         var(--local-tabs-background-color-hover)
       );
     }
 
-    &:active {
+    &:active:not([aria-selected='true']) {
       background-color: color-mix(in srgb, black 10%, transparent);
     }
 
@@ -98,11 +130,50 @@
   }
 
   @media screen and (forced-colors: none) {
+    .tabs__panels {
+      // Solid under the copy, with a wash of light away from the join.
+      --local-tabs-panel-paint:
+        radial-gradient(
+          ellipse 85% 100% at 100% 100%,
+          color-mix(in srgb, var(--clr-highlight) 16%, transparent),
+          transparent
+        ),
+        var(--local-tabs-surface);
+      @include glass.glass-context(false);
+      @include glass.glass(
+        inverse,
+        $paint: var(--local-tabs-panel-paint),
+        $solid-paint: var(--local-tabs-surface),
+        $background-property: background,
+        $shadow: var(--glass-shadow, var(--local-glass-ambient-shadow))
+      );
+
+      border: var(--bw-sm) solid
+        var(--tabs-border-color, var(--local-tabs-border-color));
+    }
+
+    // Only the selected label and the panel use the opposite ink.
+    .tabs__tab.cta[aria-selected='true'] {
+      --local-tabs-color: var(--clr-inverse-heading);
+      --clr-focus: var(--clr-inverse-focus);
+      --focus-offset: -5px;
+    }
+
+    .tabs__panel {
+      @each $role in $panel-roles {
+        --clr-#{$role}: var(--clr-inverse-#{$role});
+      }
+
+      --clr-layer: var(--clr-layer-1);
+      --clr-field: var(--clr-field-1);
+
+      color: var(--clr-body);
+      color-scheme: var(--clr-scheme);
+    }
+
     // Fade only a scrollable edge. Keep the rim and focus outline intact.
     @supports (container-type: scroll-state) {
       .tabs__nav {
-        scrollbar-width: none;
-
         &::before {
           pointer-events: none;
           content: '';
@@ -112,8 +183,9 @@
           flex: none;
           box-sizing: content-box;
           inline-size: 100%;
-          margin-inline: calc(-1 * #{space(8)}) calc(-100% - 2 * #{space(8)});
-          padding-inline: space(8);
+          margin-inline: calc(-1 * var(--local-tabs-gutter))
+            calc(-100% - var(--local-tabs-gutter) - #{space(8)});
+          padding-inline: var(--local-tabs-gutter);
           background-image:
             linear-gradient(
               to right,
@@ -153,17 +225,14 @@
 
     .tabs__nav::after,
     .tabs__tab.cta[aria-selected='true']::before {
-      --local-tabs-pill: color-mix(in srgb, var(--clr-background) 90%, white);
-      --local-tabs-indicator: color-mix(
-        in srgb,
-        var(--clr-link) 72%,
-        var(--clr-heading)
-      );
-      --local-tabs-background-color-selected: #{glass.paint(
-          control,
-          $hover: true,
-          $tint: var(--local-tabs-pill)
-        )};
+      --local-tabs-background-color-selected:
+        radial-gradient(
+          ellipse 58% 41% at 28% 0%,
+          rgb(255 255 255 / 14%),
+          transparent
+        ),
+        linear-gradient(transparent, var(--local-tabs-surface) 70%),
+        #{glass.paint(inverse, $hover: true, $tint: var(--local-tabs-surface))};
       @include glass.glass(
         control,
         $paint: var(
@@ -172,19 +241,41 @@
           ),
         $solid-paint: var(
             --tabs-background-color-selected,
-            var(--local-tabs-pill)
-          )
+            var(--local-tabs-surface)
+          ),
+        $background-property: background,
+        $shadow: none
       );
 
       pointer-events: none;
       position: absolute;
       z-index: -1;
-      border: var(--bw-md) solid
-        var(--tabs-border-color-selected, var(--local-tabs-indicator));
-      border-radius: 100vmax;
+      margin-block-end: calc(-1 * #{space(8)});
+      border: var(--bw-sm) solid var(--tabs-border-color-selected, transparent);
+      border-block-end: 0;
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+
+      // Round the shoulders into the panel. Older engines keep a rounded top.
+      @supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
+        margin-inline: -16px;
+        border-radius: 0;
+        clip-path: shape(
+          from 0 100%,
+          curve to 16px calc(100% - 16px) with 16px 100%,
+          vline to 20px,
+          curve to 36px 0 with 16px 0,
+          hline to calc(100% - 36px),
+          curve to calc(100% - 16px) 20px with calc(100% - 16px) 0,
+          vline to calc(100% - 16px),
+          curve to 100% 100% with calc(100% - 16px) 100%,
+          close
+        );
+      }
     }
 
-    @supports (anchor-scope: none) and (top: anchor(top)) {
+    // Gecko mispositions an anchored pseudo-element in a scrolling RTL row.
+    @supports (anchor-scope: none) and (top: anchor(top)) and
+      (not (-moz-orient: inline)) {
       .tabs__nav {
         --local-tabs-anchor: --tabs-selected;
 

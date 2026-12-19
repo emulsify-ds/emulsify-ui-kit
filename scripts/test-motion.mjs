@@ -360,8 +360,23 @@ async function checkDisclosures({ page, open, pair, reduced, skin }) {
 async function checkTabs({ page, open, reduced }) {
   const list = '.js-tabs__nav';
   await open('components-tabs--tabs', '[data-tabs-enhanced] ' + list);
+  const layout = await page.$eval(list, (nav) => {
+    const track = nav.getBoundingClientRect();
+    const first = nav.firstElementChild.getBoundingClientRect();
+    const last = nav.lastElementChild.getBoundingClientRect();
+    const frame = nav.nextElementSibling;
+    return {
+      centered:
+        Math.abs(first.left - track.left - (track.right - last.right)) < 1,
+      joined: Math.abs(frame.getBoundingClientRect().top - track.bottom) < 1,
+      padded: parseFloat(getComputedStyle(frame).paddingInlineStart) >= 16,
+    };
+  });
+  assert.deepEqual(layout, { centered: true, joined: true, padded: true });
   const anchors = await page.evaluate(() =>
-    CSS.supports('(anchor-scope: none) and (top: anchor(top))'),
+    CSS.supports(
+      '(anchor-scope: none) and (top: anchor(top)) and (not (-moz-orient: inline))',
+    ),
   );
   for (const index of [1, 0]) {
     // Read the transitions in the click task so a slow test runner can't miss them.
@@ -412,13 +427,14 @@ async function checkTabs({ page, open, reduced }) {
           pill.content !== 'none' &&
           (anchored ? tabPill : trackPill).content === 'none' &&
           pill.backgroundColor !== 'rgba(0, 0, 0, 0)' &&
+          pill.backgroundImage.includes('radial-gradient') &&
           (!anchored || Math.abs(parseFloat(pill.left) - tab.offsetLeft) < 1)
         );
       },
       index,
       anchors,
     );
-    assert.ok(painted, `Missing Air pill on tab ${index}`);
+    assert.ok(painted, `Missing raised glass on tab ${index}`);
   }
 
   await page.setViewport({ width: 320, height: 800 });
@@ -472,6 +488,20 @@ async function checkTabs({ page, open, reduced }) {
     assert.ok(state.focus && state.linked && state.room >= 4, label);
     if (action === 'End') assert.ok(state.clipped, label);
   }
+  await page.$eval(list, (nav) => {
+    nav.querySelector('.cta__label').textContent =
+      'Opening hours during school holidays and term breaks';
+  });
+  await paint(page);
+  const bottoms = await page.$eval(list, (nav) =>
+    [...nav.querySelectorAll('[role="tab"]')].map(
+      (tab) => tab.getBoundingClientRect().bottom,
+    ),
+  );
+  assert.ok(
+    Math.max(...bottoms) - Math.min(...bottoms) < 1,
+    'Uneven tab bases',
+  );
   await page.setViewport({ width: 1280, height: 800 });
 }
 
