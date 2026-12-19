@@ -4,6 +4,13 @@
     > .container__inner
     > .container[data-component-colorway~='light'] {
     background-color: color-mix(in srgb, Canvas 72%, transparent);
+
+    // Without a skin there is no gradient. Resolve both system colors in
+    // this light scope instead of inheriting the outer dark CanvasText.
+    :where(head[data-emulsify-skin='none'] ~ body) & {
+      color: CanvasText;
+      background-color: Canvas;
+    }
   }
 
   .sb-tabs-photo {
