@@ -56,6 +56,15 @@
         box-shadow: none;
       }
 
+      // Focus keeps the glass active when the pointer leaves and the scale returns.
+      @include motion-safe {
+        &:enabled:focus-visible:not(:hover) {
+          transition-timing-function:
+            $motion-easing-enter, $motion-easing-enter, $motion-easing-enter,
+            $motion-easing-exit;
+        }
+      }
+
       // The library shortens the transition but still scales on hover.
       @media (prefers-reduced-motion: reduce) {
         transform: none;

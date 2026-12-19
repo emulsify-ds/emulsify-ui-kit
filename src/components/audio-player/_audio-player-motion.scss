@@ -9,10 +9,16 @@
       transition-timing-function: $motion-easing-exit;
     }
 
-    .waveform-btn:enabled:is(:hover, :focus-visible),
-    .waveform-ctrl:is(:hover, [aria-pressed='true']),
+    .waveform-btn:enabled:hover,
+    .waveform-ctrl[aria-pressed='true'],
     .waveform-surface:is(:hover, :active) .waveform-hover-time {
       @include state-enter;
+    }
+
+    // Hover changes the ink. Only pressing the mute control fills its background.
+    .waveform-ctrl:hover:not([aria-pressed='true']) {
+      transition-timing-function: $motion-easing-enter, $motion-easing-exit;
+      transition-property: color, background-color;
     }
   }
 }
