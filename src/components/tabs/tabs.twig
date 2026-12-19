@@ -10,12 +10,13 @@
  # - tabs__heading: A visible heading that also names the tab list.
  # - tabs__heading_level: Semantic level of the section heading.
  # - tabs__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
- # - tabs__display: Horizontal layout with an underline marking the selected tab.
+ # - tabs__display: Horizontal tabs. Classic underlines the selected tab. Air joins a raised glass tab to its panel.
  # - tabs__width: Maximum width of the layout container.
- # - tabs__alignment: Horizontal placement of the inner container.
+ # - tabs__alignment: Align the tabs within the tab list. The heading and panels stay in place.
  # - tabs__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
  # - tabs__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
  # - tabs__show_background: Paint the active colorway's background on the section.
+ # - tabs__texture: Decorative pattern on the section's background surface.
  # - tabs__spacing: Vertical spacing preset from the container component.
  # - tabs__container__modifiers: Additional BEM modifiers on the section container.
  # - tabs__blockname: Optional parent BEM block name.
@@ -54,6 +55,7 @@
     {% set tabs__nav_attributes = {
       class: bem('nav', [], tabs__base_class, ['js-tabs__nav']),
       role: 'tablist',
+      'data-tabs-alignment': tabs__alignment in ['left', 'right'] ? tabs__alignment : 'center',
     } %}
     {% set tabs__nav_attributes = tabs__nav_attributes|merge(heading ? {
       'aria-labelledby': heading_id,
@@ -140,10 +142,10 @@
 {{ include('@layout/container/container.twig', {
   container__attributes: tabs__attributes,
   container__width: tabs__width|default('wide'),
-  container__alignment: tabs__alignment|default('center'),
   container__colorway: tabs__colorway,
   container__colorway__variation: tabs__colorway__variation,
   container__show_background: tabs__show_background,
+  container__texture: tabs__texture,
   container__spacing: tabs__spacing,
   container__id: valid_instance ? tabs_id : null,
   container__modifiers: tabs__container__modifiers,

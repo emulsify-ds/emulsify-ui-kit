@@ -9,6 +9,7 @@ import {
   gradientOptions,
   gradientPreview,
   gradientPreviews,
+  tabsStory,
 } from './storybook-cases.mjs';
 import { fullPageStories } from './full-page-examples.mjs';
 
@@ -21,6 +22,19 @@ const pair = (name, variation) => [name, variation].filter(Boolean).join(' ');
 
 // A valid story with an ignored URL arg must not silently audit the default.
 function checkSection(id, args, surface, heroTexture) {
+  if (id === tabsStory) {
+    const background = args?.match(/(?:^|;)background:([^;]+)/u)?.[1];
+    const photo = background === 'photo';
+    const texture = args?.match(/(?:^|;)tabs__texture:([^;]+)/u)?.[1];
+    assert.equal(surface.texture ?? 'none', texture ?? 'none', 'Tabs texture');
+    assert.equal(
+      surface.gradient,
+      background === 'gradient' ? 'option-1' : undefined,
+      'Tabs gradient',
+    );
+    assert.equal(surface.backgroundMedia, photo, 'Tabs background media');
+    if (photo) assert.match(surface.image, /url\(/u, 'Tabs photo');
+  }
   if (!args && gradientPreviews.some((item) => item.id === id)) {
     assert.equal(
       surface.gradient,
@@ -56,6 +70,8 @@ function checkSection(id, args, surface, heroTexture) {
 
 function previewModes(id, variation, gradient) {
   switch (id) {
+    case tabsStory:
+      return gradient ? ['dark', variation] : [variation];
     case gradientComparison:
       return [variation, ...gradientOptions.map(() => 'dark')];
     case 'components-forms-kitchen-sink-form--kitchen-sink-on-backgrounds':

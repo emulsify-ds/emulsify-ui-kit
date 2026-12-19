@@ -13,13 +13,27 @@
   }
 
   .tabs__nav {
+    position: var(--local-tabs-position, static);
+
+    // A segmented skin can opt into a single scrolling row.
+    container-type: var(--local-tabs-container, normal);
+    overflow-x: var(--local-tabs-overflow, visible);
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: var(--local-tabs-wrap, wrap);
     gap: space(8);
     margin: 0;
     padding: 0 0 space(8);
     border-block-end: var(--bw-sm, 1px) solid transparent;
     list-style: none;
+
+    // On an overflowing row, keep the first tab reachable at the start.
+    &[data-tabs-alignment='center'] {
+      justify-content: safe center;
+    }
+
+    &[data-tabs-alignment='right'] {
+      justify-content: safe end;
+    }
   }
 
   .tabs__nav[data-tabs-fragment] {
@@ -27,10 +41,12 @@
   }
 
   .tabs__item {
+    flex-shrink: var(--local-tabs-shrink, 1);
     max-inline-size: 100%;
   }
 
   .tabs__tab.cta {
+    position: var(--local-tabs-tab-position, static);
     box-sizing: border-box;
     min-block-size: target-size(48);
     border-block-end: calc(#{space(4)}) solid transparent;

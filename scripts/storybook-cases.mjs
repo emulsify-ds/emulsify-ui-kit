@@ -18,6 +18,7 @@ function preview(id, { name, args }) {
 }
 
 export const heroStory = 'components-hero--hero';
+export const tabsStory = 'components-tabs--tabs';
 export const gradientComparison = 'layout-container--gradients';
 export const gradientOptions = gradientControl.options.filter(
   (option) => option !== 'none',
@@ -70,6 +71,7 @@ export const emptyResults = preview(
 // A component used by several compositions needs each distinct state once.
 export const componentPreviews = [
   ...gradientPreviews,
+  ...states.tabsBackgrounds.map((state) => preview(tabsStory, state)),
   highlightTags,
   emptyResults,
   preview('components-accordion--accordion', {
@@ -159,6 +161,7 @@ const exampleDefaults = new Set([
   ...fullPageStories,
   gradientComparison,
   heroStory,
+  tabsStory,
   'components-teaser-examples--resources',
   'components-teaser-examples--workshops',
   'components-forms-kitchen-sink-form--kitchen-sink-form',

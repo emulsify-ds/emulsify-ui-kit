@@ -49,6 +49,15 @@ export const containerGradients = [
   },
 ];
 
+export const tabsBackgrounds = [
+  { name: 'Components/Tabs: Gradient', args: { background: 'gradient' } },
+  {
+    name: 'Components/Tabs: Gradient with texture',
+    args: { background: 'gradient', tabs__texture: 'waves' },
+  },
+  { name: 'Components/Tabs: Photo', args: { background: 'photo' } },
+];
+
 export const highlightTags = {
   name: 'Components/Tags: Color Accents',
   args: { showColorAccents: true },

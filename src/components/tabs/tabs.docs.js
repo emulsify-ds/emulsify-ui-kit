@@ -49,7 +49,17 @@ Pass introduction markup in \`tabs__text\` and panel markup in \`tabs__items[].c
 
 ## Variants
 
-The horizontal list wraps onto additional lines in a narrow container. The selected tab follows \`tabs__active\` on first paint, or the first tab when that input has no match. A matching URL fragment takes priority over that selection.
+The \`horizontal-plain\` display takes its selection marker from the skin. In Air the selected tab rises out of a padded glass panel. When the tabs outgrow the track, they scroll in one row. Classic underlines the selected tab and wraps the list when space is tight.
+
+**Tabs Alignment** centers the labels by default. Choose Left or Right to move the group within the row. The heading, introduction and panels stay in place. In right-to-left text the start and end positions mirror.
+
+Switch tabs to compare a gallery schedule built with Text with Media, a list of library services with icons, and directions built with Text. Turn on **With Components** to try a Teaser grid, Media Box and Accordion.
+
+Use **Tabs Background** to compare Plain, Gradient and Photo. **Container Colorway Variation** changes Tabs in all three previews. A gradient uses dark roles on its outer Container. Tabs uses the toolbar variation inside it, with a light veil behind the heading and labels in light mode. The gradient and photo belong to the preview.
+
+Choose **Tabs Texture** to layer Waves, Blueprint, Dot Grid or Contour over the background. In Twig, pass \`tabs__texture\` as \`waves\`, \`blueprint\`, \`dot-grid\` or \`contour\`. It defaults to \`none\`. When the parent Container supplies a gradient or photo, set its \`container__texture\` instead so the pattern covers the whole section once.
+
+The selected tab follows \`tabs__active\` on first paint, or the first tab when that input has no match. A matching URL fragment takes priority over that selection.
 
 ## Accessibility
 
@@ -63,7 +73,7 @@ Inactive panels use \`hidden="until-found"\` and leave the tab order. In support
 
 - Use the keyboard to use Tab to reach the selected tab, then check Left and Right Arrow wrapping and Home and End. Tab onwards into the current panel.
 - With a screen reader, verify the tab-list name, selected state, and the panel’s name.
-- At 400% zoom, check that tab labels wrap and focus remains visible as panels change.
+- At 400% zoom, check that Air brings the selected tab into view, Classic wraps the list and the focus ring stays visible in both directions.
 - Check contrast for labels, selected states, and focus indicators in light and dark variations.
 - Disable JavaScript and verify every panel remains available in reading order.
 - In a browser with findable panel support, search for text in an inactive panel and verify its tab becomes selected. Use Tab to check that only the selected panel is in the tab order.
@@ -224,7 +234,13 @@ Prepare the panels as items with stable IDs, labels, and rendered content, or fi
 
 ## Theming
 
-Tabs inherit the active light or dark variation. The shared Container props set the width, alignment, colorway, and spacing.
+Tabs inherit the active light or dark variation. The shared Container props set the width, texture, colorway and spacing. Use \`tabs__alignment\` for the row of tabs.
+
+Air uses the inverse colorway roles for the panel and the selected label. Both surfaces frost the background over textures, gradients and photos. Reduced transparency gives both a solid fill. Curved corners join them where CSS shapes are supported. The tab slides in browsers that animate scoped CSS anchors. Other browsers, including Firefox, draw the selection in place. Forced colors mark the selection with a system outline inside the separate keyboard focus ring.
+
+Air and Classic tint the label background on hover and keyboard focus. The incoming panel fades in as soon as selection changes. The previous panel leaves the layout immediately. Focusing the new panel finishes the fade. Reduced motion switches immediately.
+
+Set \`--tabs-border-color\` on an ancestor for the panel edge in Air or the rule below the list in Classic. Use \`--tabs-border-color-selected\` for the optional raised tab edge or Classic underline. The fills use \`--tabs-background-color-selected\` and \`--tabs-background-color-hover\`. Set \`--tabs-color\` to override the label and icon color.
 
 Without the skin, structure keeps the wrapping tablist, 48-pixel targets, selected-tab underline, and panel visibility, including the view without JavaScript.
 

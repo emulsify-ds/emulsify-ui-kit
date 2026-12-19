@@ -22,6 +22,7 @@ import {
   gradientOptions,
   heroStory,
   highlightTags,
+  tabsStory,
 } from './storybook-cases.mjs';
 import {
   applySettingsPreset,
@@ -100,7 +101,6 @@ const paintedBackgrounds = {
   [teaserBackgroundsStory]: teaserBackgrounds,
 };
 const headerStory = 'components-header--header';
-const tabsStory = 'components-tabs--tabs';
 const jumpMenuStory = 'components-navigation-jump-menu--jump-menu';
 const measuredDefaults = [
   gradientComparison,
@@ -124,7 +124,8 @@ const airPaintSurfaces = [
   'dialog.offcanvas__dialog:is(:modal, :popover-open)',
   '.accordion__items',
   '.disclosure[data-disclosure-style="default"] > .disclosure__details',
-  '.tabs__tab[aria-selected="true"]',
+  '.tabs__nav',
+  '.tabs__panels',
   '.back-to-top',
   '.container[data-component-style="contained"] > .container__inner',
   '.cta:is([data-cta-variant="primary"], [data-cta-variant="secondary"])',
@@ -1025,11 +1026,28 @@ for (const item of componentPreviews) {
         .map((variant) => `:has(.cta[data-cta-variant="${variant}"])`)
         .join('');
     }
+  } else if (id === tabsStory) {
+    // The preview wraps the whole component, including its heading and panels.
+    state.tabsSurface =
+      controls.background === 'photo'
+        ? '.sb-tabs-photo'
+        : gradientSurface('option-1');
   } else if (item === highlightTags) {
     state.expected = '.js-container:has([data-tag-color="highlight"])';
   }
   const states = [storyStates[id] ?? []].flat();
-  if (!item.singleVariation) {
+  if (state.tabsSurface) {
+    // Measure each panel while its text is painted on this background.
+    for (const panel of ['hours', 'services', 'access']) {
+      states.push({
+        ...state,
+        label: `${label} ${panel}`,
+        args: `${args};tabs__active:${panel}`,
+        expected: `${state.tabsSurface}:has(.js-tabs__panel[id$=":panel:${panel}"]:not([hidden]))`,
+        variations: [null, opposite],
+      });
+    }
+  } else if (!item.singleVariation) {
     states.push({
       ...state,
       variations: fullPageStories.includes(id) ? [null] : [null, opposite],
@@ -2116,6 +2134,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   let findings = issues;
   const requiredSurfaces = [];
   if (state?.gradientSurface) requiredSurfaces.push(state.gradientSurface);
+  if (state?.tabsSurface) requiredSurfaces.push(state.tabsSurface);
   // Include the video toggle outside the copy column. Axe can also flag
   // text above the SVG in Structure only, even on the system surface.
   if (id === heroStory && !state?.gradientSurface)
@@ -2135,6 +2154,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   const extraScope = paintedBackgrounds[id];
   if (
     id === heroStory ||
+    state?.tabsSurface ||
     (skin !== 'none' &&
       (skin === 'air' || requiredSurfaces.length || extraScope))
   )

@@ -9,6 +9,8 @@
  * Clicks and navigation keys replace the URL fragment. The capture phase of
  * emulsify:fragment reveals nested panels from the outside in without focus.
  * data-tabs-fragment applies scroll clearance just for the linked list.
+ * An overflowing list scrolls horizontally to reveal the selection, even
+ * when a fragment or a browser match selects a tab without focusing it.
  * Drupal.behaviors.emulsifyTabs uses the emulsify-tabs once key and releases
  * listeners, pending scrolling and markers on unload.
  */
@@ -169,6 +171,29 @@
     );
 
     /**
+     * Scroll only the row, leaving the document and enclosing panels in place.
+     * Physical coordinates handle both writing directions, including negative
+     * scrollLeft in RTL. The list padding reserves room for the focus ring.
+     *
+     * @param {HTMLElement} tab - The newly selected button.
+     */
+    function revealTab(tab) {
+      if (list.scrollWidth <= list.clientWidth) return;
+      const track = list.getBoundingClientRect();
+      const button = tab.getBoundingClientRect();
+      const inset = parseFloat(getComputedStyle(list).paddingInlineStart);
+      if (
+        button.left < track.left + inset ||
+        button.right > track.right - inset
+      ) {
+        list.scrollBy({
+          left: (button.left + button.right - track.left - track.right) / 2,
+          behavior: 'instant',
+        });
+      }
+    }
+
+    /**
      * Keeps one visible panel and one tab in the sequential focus order.
      *
      * @param {number} index - The position of the active tab.
@@ -202,6 +227,7 @@
           syncAttribute(panel, 'tabindex', selected ? '0' : null);
         },
       );
+      revealTab(pairs[index].tab);
       if (rescueFocus && focusWouldHide)
         pairs[index].panel.focus({ preventScroll: true });
     }

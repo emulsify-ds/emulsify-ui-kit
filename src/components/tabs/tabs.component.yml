@@ -83,7 +83,7 @@ props:
     tabs__display:
       type: [string, 'null']
       title: Display
-      description: Horizontal layout with an underline marking the selected tab.
+      description: Horizontal tabs. Classic underlines the selected tab. Air joins a raised glass tab to its panel.
       enum: [horizontal-plain, null]
       default: horizontal-plain
     tabs__width:
@@ -95,7 +95,7 @@ props:
     tabs__alignment:
       type: [string, 'null']
       title: Alignment
-      description: Horizontal placement of the inner container.
+      description: Align the tabs within the tab list. The heading and panels stay in place.
       enum: [left, center, right, null]
       default: center
     tabs__colorway:
@@ -115,6 +115,12 @@ props:
       title: Show background
       description: Paint the active colorway's background on the section.
       default: false
+    tabs__texture:
+      type: [string, 'null']
+      title: Texture
+      description: Decorative pattern on the section's background surface.
+      enum: [none, waves, blueprint, dot-grid, contour, null]
+      default: none
     tabs__spacing:
       type: [string, 'null']
       title: Section spacing
