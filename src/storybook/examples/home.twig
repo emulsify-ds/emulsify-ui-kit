@@ -6,15 +6,7 @@
   }, with_context: false) }}
   {% set example__main_attributes = { id: 'main-content', tabindex: '-1' } %}
   <main {{ add_attributes(example__main_attributes) }}>
-    {{ include('@layout/container/container.twig', {
-      container__id: 'home-introduction',
-      container__width: 'full',
-      container__spacing: 'none',
-      container__colorway: 'sea-salt',
-      container__gradient: 'option-1',
-      container__texture: 'waves',
-      container__content: include('emulsify-ui-kit:hero', hero, with_context: false),
-    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:hero', hero, with_context: false) }}
 
     {{ include('@examples/examples/_home-features.twig', { group: collaboration }, with_context: false) }}
 

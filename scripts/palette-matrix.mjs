@@ -2,8 +2,10 @@
 
 import { installedColorways } from '../src/util/storybook-colorways.js';
 import { fullPageStories } from './full-page-examples.mjs';
-import { gradientPreview } from './storybook-cases.mjs';
+import { gradientPreview, heroStory } from './storybook-cases.mjs';
 
+const photos = ['amazon-river', 'aurora'];
+const textures = ['none', 'waves', 'blueprint', 'dot-grid', 'contour'];
 const overlays = ['custom', 'alternate'];
 const variations = ['light', 'dark'];
 const presets = ['serif', 'rounded'];
@@ -116,9 +118,21 @@ export function contrastCases(stories, colorways, values) {
     }
   }
   return distinctPreviews(cases).flatMap((preview) => {
-    // Keep the original Controls cases. Each gradient selects dark, so
-    // exercise the additional photos just once per colorway and setting.
     const controls = gradientPreview(preview.story, preview.args)?.controls;
+    // A Hero without a gradient keeps both variations. distinctPreviews
+    // already selects one toolbar variation for each forced-dark gradient.
+    if (
+      preview.story === heroStory &&
+      (!preview.args || controls?.hero__gradient)
+    )
+      return [
+        preview,
+        ...textures.flatMap((heroTexture) =>
+          photos.map((heroPhoto) => ({ ...preview, heroPhoto, heroTexture })),
+        ),
+      ];
+    // Banner's original Percy cases still check both toolbar choices.
+    // Exercise the additional photos once per colorway and setting.
     if (
       controls?.banner__style !== 'overlay' ||
       controls.banner__texture !== 'waves' ||
@@ -127,7 +141,7 @@ export function contrastCases(stories, colorways, values) {
       return [preview];
     return [
       preview,
-      ...['amazon-river', 'aurora', 'unavailable'].map((bannerPhoto) => ({
+      ...[...photos, 'unavailable'].map((bannerPhoto) => ({
         ...preview,
         bannerPhoto,
       })),

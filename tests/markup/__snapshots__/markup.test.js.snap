@@ -8237,7 +8237,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
           >
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-100 palette sets the 100 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-100 palette sets the 100 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-100"
@@ -8261,7 +8261,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #e6f5fc
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -8353,7 +8353,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-300"
@@ -8377,7 +8377,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #99d9f4
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -8495,7 +8495,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-800 palette sets the 800 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-800 palette sets the 800 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-800"
@@ -8519,7 +8519,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #005f89
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -8611,7 +8611,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-900 palette sets the 900 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading image jump-menu language link-group logo main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-900 palette sets the 900 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group logo main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-900"
@@ -8635,7 +8635,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #00405b
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, image, jump-menu, language, link-group, logo, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, logo, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -8698,7 +8698,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-accent-100 palette sets the 100 step of the accent orange ramp. accordion announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-accent-100 palette sets the 100 step of the accent orange ramp. accordion announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-accent-100"
@@ -8722,7 +8722,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #fff6e6
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -9547,7 +9547,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-neutral-700 palette sets the 700 step of the neutral gray ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-neutral-700 palette sets the 700 step of the neutral gray ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-neutral-700"
@@ -9571,7 +9571,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #212c31
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -10147,7 +10147,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-24 role sets the 24 step of the spacing scale. accordion announcement aside back-to-top banner base callout container cta detail-list disclosure error-summary footer form-input forms header icon language link-group list offcanvas page-title process-list pull-quote resource-list slider social stats-group status tags teaser text text-with-media"
+              data-token-keywords="--space-24 role sets the 24 step of the spacing scale. accordion announcement aside back-to-top banner base callout container cta detail-list disclosure error-summary footer form-input forms header hero icon language link-group list offcanvas page-title process-list pull-quote resource-list slider social stats-group status tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --space-24"
@@ -10171,12 +10171,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 1.5rem
               </code>
               <p>
-                Used by accordion, announcement, aside, back-to-top, banner, base, callout, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, header, icon, language, link-group, list, offcanvas, page-title, process-list, pull-quote, resource-list, slider, social, stats-group, status, tags, teaser, text, text-with-media.
+                Used by accordion, announcement, aside, back-to-top, banner, base, callout, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, header, hero, icon, language, link-group, list, offcanvas, page-title, process-list, pull-quote, resource-list, slider, social, stats-group, status, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-32 role sets the 32 step of the spacing scale. announcement banner base code container footer form-input forms header hero jump-menu language main offcanvas pager process-list slider teaser text-with-media video"
+              data-token-keywords="--space-32 role sets the 32 step of the spacing scale. announcement banner base code container footer form-input forms header jump-menu language main offcanvas pager process-list slider teaser text-with-media video"
             >
               <button
                 aria-label="Copy --space-32"
@@ -10200,7 +10200,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 2rem
               </code>
               <p>
-                Used by announcement, banner, base, code, container, footer, form-input, forms, header, hero, jump-menu, language, main, offcanvas, pager, process-list, slider, teaser, text-with-media, video.
+                Used by announcement, banner, base, code, container, footer, form-input, forms, header, jump-menu, language, main, offcanvas, pager, process-list, slider, teaser, text-with-media, video.
               </p>
             </li>
             <li
@@ -10292,7 +10292,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-64 role sets the 64 step of the spacing scale. accordion announcement audio-player back-to-top banner form-input teaser text-with-media video"
+              data-token-keywords="--space-64 role sets the 64 step of the spacing scale. accordion announcement audio-player back-to-top banner form-input hero teaser text-with-media video"
             >
               <button
                 aria-label="Copy --space-64"
@@ -10316,7 +10316,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 4rem
               </code>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, form-input, teaser, text-with-media, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, form-input, hero, teaser, text-with-media, video.
               </p>
             </li>
             <li
@@ -10593,7 +10593,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--bw-focus role sets the focus outline width above the accessibility floor. announcement audio-player back-to-top banner breadcrumbs code cta disclosure embed error-summary form-input forms language logo offcanvas pager process-list search slider social status table tabs teaser text video"
+              data-token-keywords="--bw-focus role sets the focus outline width above the accessibility floor. announcement audio-player back-to-top banner breadcrumbs code cta disclosure embed error-summary form-input forms hero language logo offcanvas pager process-list search slider social status table tabs teaser text video"
             >
               <button
                 aria-label="Copy --bw-focus"
@@ -10617,12 +10617,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 2px
               </code>
               <p>
-                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, code, cta, disclosure, embed, error-summary, form-input, forms, language, logo, offcanvas, pager, process-list, search, slider, social, status, table, tabs, teaser, text, video.
+                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, code, cta, disclosure, embed, error-summary, form-input, forms, hero, language, logo, offcanvas, pager, process-list, search, slider, social, status, table, tabs, teaser, text, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--focus-offset role sets the distance between a focus outline and its control. announcement audio-player back-to-top banner breadcrumbs code cta disclosure embed error-summary form-input forms language logo offcanvas pager process-list search slider social status table tabs teaser text video"
+              data-token-keywords="--focus-offset role sets the distance between a focus outline and its control. announcement audio-player back-to-top banner breadcrumbs code cta disclosure embed error-summary form-input forms hero language logo offcanvas pager process-list search slider social status table tabs teaser text video"
             >
               <button
                 aria-label="Copy --focus-offset"
@@ -10646,7 +10646,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0.125rem
               </code>
               <p>
-                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, code, cta, disclosure, embed, error-summary, form-input, forms, language, logo, offcanvas, pager, process-list, search, slider, social, status, table, tabs, teaser, text, video.
+                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, code, cta, disclosure, embed, error-summary, form-input, forms, hero, language, logo, offcanvas, pager, process-list, search, slider, social, status, table, tabs, teaser, text, video.
               </p>
             </li>
             <li
@@ -11622,7 +11622,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-hero skin sets the hero font size. pull-quote"
+              data-token-keywords="--fs-hero skin sets the hero font size. hero pull-quote"
             >
               <button
                 aria-label="Copy --fs-hero"
@@ -11669,7 +11669,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by pull-quote.
+                Used by hero, pull-quote.
               </p>
             </li>
             <li
@@ -13804,7 +13804,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--r-xl skin sets the extra-large corner radius for standalone media and centered dialogs. form-input hero offcanvas page-title"
+              data-token-keywords="--r-xl skin sets the extra-large corner radius for standalone media and centered dialogs. form-input offcanvas page-title"
             >
               <button
                 aria-label="Copy --r-xl"
@@ -13851,7 +13851,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by form-input, hero, offcanvas, page-title.
+                Used by form-input, offcanvas, page-title.
               </p>
             </li>
             <li
@@ -18594,7 +18594,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-background role sets the background color in the active colorway variation. announcement aside audio-player back-to-top banner base callout container cta disclosure embed error-summary footer form-input forms gallery header image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--clr-background role sets the background color in the active colorway variation. announcement aside audio-player back-to-top banner base callout container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --clr-background"
@@ -18677,7 +18677,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by announcement, aside, audio-player, back-to-top, banner, base, callout, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by announcement, aside, audio-player, back-to-top, banner, base, callout, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -22627,7 +22627,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-scheme role sets the active color scheme. announcement aside back-to-top banner callout code container disclosure error-summary footer form-input forms gallery header jump-menu language link-group main offcanvas process-list resource-list search stats-group teaser text text-with-media"
+              data-token-keywords="--clr-scheme role sets the active color scheme. announcement aside back-to-top banner callout code container disclosure error-summary footer form-input forms gallery header hero jump-menu language link-group main offcanvas process-list resource-list search stats-group teaser text text-with-media"
             >
               <button
                 aria-label="Copy --clr-scheme"
@@ -22710,7 +22710,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by announcement, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, process-list, resource-list, search, stats-group, teaser, text, text-with-media.
+                Used by announcement, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, main, offcanvas, process-list, resource-list, search, stats-group, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -26090,18 +26090,9 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the hero gap.
               </p>
-              <ul>
-                <li>
-                  <code>
-                    #{space(32)}
-                  </code>
-                </li>
-                <li>
-                  <code>
-                    #{space(48)}
-                  </code>
-                </li>
-              </ul>
+              <code>
+                #{space(48)}
+              </code>
               <p>
                 Used by hero.
               </p>
@@ -43423,103 +43414,94 @@ exports[`Examples/Home home 1`] = `
           id="main-content"
           tabindex="-1"
         >
-          <div
-            class="container container--with-bg js-container"
+          <section
+            aria-labelledby="hero-heading-home-introduction"
+            class="container container--hero container--with-bg js-container js-hero"
             data-align-container-intro="left"
             data-component-alignment="center"
+            data-component-background-media="true"
             data-component-bg="true"
             data-component-colorway="sea-salt dark"
             data-component-gradient="option-1"
             data-component-layout="stacked"
-            data-component-spacing="none"
+            data-component-spacing="two"
             data-component-style="none"
             data-component-texture="waves"
-            data-component-width="full"
+            data-component-width="wide"
+            data-hero-alignment="left"
+            data-hero-height="full"
+            data-hero-layout="overlay"
+            data-hero-media-alignment="right"
+            data-hero-media-position="center"
+            data-hero-media-type="image"
             id="section-home-introduction"
           >
             <div
               class="container__inner"
             >
-              <section
-                aria-labelledby="hero-heading-home-hero"
-                class="container js-container"
-                data-align-container-intro="left"
-                data-component-alignment="center"
-                data-component-layout="stacked"
-                data-component-spacing="two"
-                data-component-style="none"
-                data-component-width="wide"
-                id="section-home-hero"
+              <div
+                class="hero"
               >
                 <div
-                  class="container__inner"
+                  class="hero__content"
                 >
-                  <div
-                    class="hero"
-                    data-hero-height="auto"
-                    data-hero-media-alignment="right"
-                    data-hero-media-type="image"
+                  <h1
+                    class="heading hero__heading hero__heading--display"
+                    data-heading-style="display"
+                    id="hero-heading-home-introduction"
                   >
-                    <div
-                      class="hero__content"
+                    Build Beautiful Design Systems with Ease
+                  </h1>
+                  <div
+                    class="hero__text"
+                  >
+                    Emulsify is an open-source toolset that helps designers and developers create design systems for your Drupal website.
+                  </div>
+                  <div
+                    class="hero__actions"
+                  >
+                    <a
+                      class="cta cta--primary"
+                      data-cta-variant="primary"
+                      href="https://www.emulsify.info/docs/emulsify-drupal"
                     >
-                      <h1
-                        class="heading hero__heading hero__heading--display"
-                        data-heading-style="display"
-                        id="hero-heading-home-hero"
+                      <span
+                        class="cta__label"
                       >
-                        Build Beautiful Design Systems with Ease
-                      </h1>
-                      <div
-                        class="hero__text"
-                      >
-                        Emulsify is an open-source toolset that helps designers and developers create design systems for your Drupal website.
-                      </div>
-                      <div
-                        class="hero__actions"
-                      >
-                        <a
-                          class="cta cta--primary"
-                          data-cta-variant="primary"
-                          href="https://www.emulsify.info/docs/emulsify-drupal"
-                        >
-                          <span
-                            class="cta__label"
-                          >
-                            Install Drupal theme
-                          </span>
-                        </a>
-                        <a
-                          class="cta cta--secondary"
-                          data-cta-variant="secondary"
-                          href="https://www.emulsify.info/docs/emulsify-drupal#standalone-for-prototyping-outside-of-a-drupal-install"
-                        >
-                          <span
-                            class="cta__label"
-                          >
-                            Standalone installation
-                          </span>
-                        </a>
-                      </div>
-                    </div>
-                    <div
-                      class="hero__media"
+                        Install Drupal theme
+                      </span>
+                    </a>
+                    <a
+                      class="cta cta--secondary"
+                      data-cta-variant="secondary"
+                      href="https://www.emulsify.info/docs/emulsify-drupal#standalone-for-prototyping-outside-of-a-drupal-install"
                     >
-                      <img
-                        alt=""
-                        class="image"
-                        fetchpriority="high"
-                        height="650"
-                        loading="eager"
-                        src="./assets/images/example/hero.jpg"
-                        width="1440"
-                      />
-                    </div>
+                      <span
+                        class="cta__label"
+                      >
+                        Standalone installation
+                      </span>
+                    </a>
                   </div>
                 </div>
-              </section>
+              </div>
             </div>
-          </div>
+            <div
+              class="hero__media"
+            >
+              <img
+                alt=""
+                class="image"
+                fetchpriority="high"
+                height="650"
+                loading="eager"
+                sizes="100vw"
+                src="./assets/images/example/hero.jpg"
+                srcset="./assets/images/example/hero.jpg 1440w"
+                width="1440"
+              />
+            </div>
+          </section>
           <section
             class="container container--with-bg js-container"
             data-align-container-intro="center"
@@ -45626,7 +45608,7 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
         >
           <section
             aria-labelledby="hero-heading-landscapes-introduction"
-            class="container container--with-bg js-container"
+            class="container container--hero container--with-bg js-container js-hero"
             data-align-container-intro="left"
             data-component-alignment="center"
             data-component-bg="true"
@@ -45635,16 +45617,20 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
             data-component-spacing="two"
             data-component-style="none"
             data-component-width="wide"
+            data-hero-alignment="left"
+            data-hero-height="half"
+            data-hero-layout="split"
+            data-hero-media-alignment="right"
+            data-hero-media-position="center"
+            data-hero-media-type="image"
             id="section-landscapes-introduction"
           >
             <div
               class="container__inner"
+              data-component-spacing="two"
             >
               <div
                 class="hero"
-                data-hero-height="auto"
-                data-hero-media-alignment="right"
-                data-hero-media-type="image"
               >
                 <div
                   class="hero__content"
@@ -45662,33 +45648,35 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
                     Explore four places photographed from the International Space Station. Look for the marks left by ice, wind, and volcanic eruptions.
                   </div>
                 </div>
-                <div
-                  class="hero__media"
-                >
-                  <figure
-                    class="image__figure"
-                  >
-                    <img
-                      alt="Turquoise Caribbean waters and islands seen through the space station’s cupola"
-                      class="image"
-                      fetchpriority="high"
-                      height="1067"
-                      loading="eager"
-                      src="assets/images/example/gallery/caribbean.webp"
-                      width="1600"
-                    />
-                    <figcaption
-                      class="image__caption"
-                    >
-                      <span
-                        class="image__credit"
-                      >
-                        Earth Science and Remote Sensing Unit, NASA Johnson Space Center
-                      </span>
-                    </figcaption>
-                  </figure>
-                </div>
               </div>
+            </div>
+            <div
+              class="hero__media"
+            >
+              <figure
+                class="image__figure"
+              >
+                <img
+                  alt="Turquoise Caribbean waters and islands seen through the space station’s cupola"
+                  class="image"
+                  fetchpriority="high"
+                  height="1067"
+                  loading="eager"
+                  sizes="100vw"
+                  src="assets/images/example/gallery/caribbean.webp"
+                  srcset="assets/images/example/gallery/caribbean.webp 1600w"
+                  width="1600"
+                />
+                <figcaption
+                  class="image__caption"
+                >
+                  <span
+                    class="image__credit"
+                  >
+                    Earth Science and Remote Sensing Unit, NASA Johnson Space Center
+                  </span>
+                </figcaption>
+              </figure>
             </div>
           </section>
           <nav
@@ -109913,7 +109901,7 @@ exports[`src/components/hero/hero.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg contextual-region js-container"
+    class="container container--hero container--with-bg contextual-region js-container js-hero"
     data-align-container-intro="left"
     data-cms-region="provided"
     data-component-alignment="center"
@@ -109922,6 +109910,12 @@ exports[`src/components/hero/hero.component.yml CMS attributes 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="cms-region"
   >
     <div
@@ -109929,9 +109923,6 @@ exports[`src/components/hero/hero.component.yml CMS attributes 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -109995,7 +109986,7 @@ exports[`src/components/hero/hero.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110003,6 +109994,12 @@ exports[`src/components/hero/hero.component.yml base_class = renamed 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110010,9 +110007,6 @@ exports[`src/components/hero/hero.component.yml base_class = renamed 1`] = `
     >
       <div
         class="renamed"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="renamed__content"
@@ -110076,7 +110070,7 @@ exports[`src/components/hero/hero.component.yml blockname = parent 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110084,6 +110078,12 @@ exports[`src/components/hero/hero.component.yml blockname = parent 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110091,9 +110091,342 @@ exports[`src/components/hero/hero.component.yml blockname = parent 1`] = `
     >
       <div
         class="hero parent__hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__alignment = "center" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="center"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__alignment = "left" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__alignment = "right" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="right"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__alignment = null 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
       >
         <div
           class="hero__content"
@@ -110157,7 +110490,7 @@ exports[`src/components/hero/hero.component.yml hero__colorway = "blue-plate" 1`
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110166,6 +110499,12 @@ exports[`src/components/hero/hero.component.yml hero__colorway = "blue-plate" 1`
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110173,9 +110512,6 @@ exports[`src/components/hero/hero.component.yml hero__colorway = "blue-plate" 1`
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -110239,7 +110575,7 @@ exports[`src/components/hero/hero.component.yml hero__colorway = "cast-iron" 1`]
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110248,6 +110584,12 @@ exports[`src/components/hero/hero.component.yml hero__colorway = "cast-iron" 1`]
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110255,9 +110597,6 @@ exports[`src/components/hero/hero.component.yml hero__colorway = "cast-iron" 1`]
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -110321,7 +110660,7 @@ exports[`src/components/hero/hero.component.yml hero__colorway = "pilot-light" 1
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110330,6 +110669,12 @@ exports[`src/components/hero/hero.component.yml hero__colorway = "pilot-light" 1
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110337,9 +110682,6 @@ exports[`src/components/hero/hero.component.yml hero__colorway = "pilot-light" 1
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -110403,7 +110745,7 @@ exports[`src/components/hero/hero.component.yml hero__colorway = "sea-salt" 1`] 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110412,6 +110754,12 @@ exports[`src/components/hero/hero.component.yml hero__colorway = "sea-salt" 1`] 
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110419,9 +110767,6 @@ exports[`src/components/hero/hero.component.yml hero__colorway = "sea-salt" 1`] 
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -110485,7 +110830,7 @@ exports[`src/components/hero/hero.component.yml hero__colorway = null 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110493,6 +110838,12 @@ exports[`src/components/hero/hero.component.yml hero__colorway = null 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110500,9 +110851,6 @@ exports[`src/components/hero/hero.component.yml hero__colorway = null 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -110566,7 +110914,7 @@ exports[`src/components/hero/hero.component.yml hero__colorway__variation = "dar
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110575,6 +110923,12 @@ exports[`src/components/hero/hero.component.yml hero__colorway__variation = "dar
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110582,9 +110936,6 @@ exports[`src/components/hero/hero.component.yml hero__colorway__variation = "dar
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -110648,7 +110999,7 @@ exports[`src/components/hero/hero.component.yml hero__colorway__variation = "lig
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110657,6 +111008,12 @@ exports[`src/components/hero/hero.component.yml hero__colorway__variation = "lig
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110664,9 +111021,6 @@ exports[`src/components/hero/hero.component.yml hero__colorway__variation = "lig
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -110730,7 +111084,7 @@ exports[`src/components/hero/hero.component.yml hero__colorway__variation = null
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110738,6 +111092,12 @@ exports[`src/components/hero/hero.component.yml hero__colorway__variation = null
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110745,9 +111105,6 @@ exports[`src/components/hero/hero.component.yml hero__colorway__variation = null
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -110811,7 +111168,7 @@ exports[`src/components/hero/hero.component.yml hero__gradient = "none" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110819,6 +111176,12 @@ exports[`src/components/hero/hero.component.yml hero__gradient = "none" 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110826,9 +111189,6 @@ exports[`src/components/hero/hero.component.yml hero__gradient = "none" 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -110892,7 +111252,7 @@ exports[`src/components/hero/hero.component.yml hero__gradient = "option-1" 1`] 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110902,6 +111262,12 @@ exports[`src/components/hero/hero.component.yml hero__gradient = "option-1" 1`] 
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110909,9 +111275,6 @@ exports[`src/components/hero/hero.component.yml hero__gradient = "option-1" 1`] 
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -110975,7 +111338,7 @@ exports[`src/components/hero/hero.component.yml hero__gradient = "option-2" 1`] 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -110985,6 +111348,12 @@ exports[`src/components/hero/hero.component.yml hero__gradient = "option-2" 1`] 
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -110992,9 +111361,6 @@ exports[`src/components/hero/hero.component.yml hero__gradient = "option-2" 1`] 
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -111058,7 +111424,7 @@ exports[`src/components/hero/hero.component.yml hero__gradient = "option-3" 1`] 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -111068,6 +111434,12 @@ exports[`src/components/hero/hero.component.yml hero__gradient = "option-3" 1`] 
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -111075,9 +111447,6 @@ exports[`src/components/hero/hero.component.yml hero__gradient = "option-3" 1`] 
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -111141,7 +111510,7 @@ exports[`src/components/hero/hero.component.yml hero__gradient = null 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -111149,6 +111518,12 @@ exports[`src/components/hero/hero.component.yml hero__gradient = null 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -111156,9 +111531,6 @@ exports[`src/components/hero/hero.component.yml hero__gradient = null 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -111222,7 +111594,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 1 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -111230,6 +111602,12 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 1 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -111237,9 +111615,6 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 1 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -111303,7 +111678,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 2 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -111311,6 +111686,12 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 2 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -111318,9 +111699,6 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 2 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -111384,7 +111762,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 3 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -111392,6 +111770,12 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 3 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -111399,9 +111783,6 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 3 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -111465,7 +111846,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 4 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -111473,6 +111854,12 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 4 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -111480,9 +111867,6 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 4 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -111546,7 +111930,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 5 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -111554,6 +111938,12 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 5 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -111561,9 +111951,6 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 5 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -111627,7 +112014,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 6 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -111635,6 +112022,12 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 6 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -111642,9 +112035,6 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = 6 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -111708,7 +112098,7 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = null 1`] =
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -111716,6 +112106,12 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = null 1`] =
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -111723,9 +112119,6 @@ exports[`src/components/hero/hero.component.yml hero__heading_level = null 1`] =
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -111789,7 +112182,7 @@ exports[`src/components/hero/hero.component.yml hero__height = "auto" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -111797,6 +112190,12 @@ exports[`src/components/hero/hero.component.yml hero__height = "auto" 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="auto"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -111804,9 +112203,6 @@ exports[`src/components/hero/hero.component.yml hero__height = "auto" 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -111866,11 +112262,11 @@ exports[`src/components/hero/hero.component.yml hero__height = "auto" 1`] = `
 </DocumentFragment>
 `;
 
-exports[`src/components/hero/hero.component.yml hero__height = "tall" 1`] = `
+exports[`src/components/hero/hero.component.yml hero__height = "full" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -111878,6 +112274,12 @@ exports[`src/components/hero/hero.component.yml hero__height = "tall" 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="full"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -111885,9 +112287,174 @@ exports[`src/components/hero/hero.component.yml hero__height = "tall" 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="tall"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__height = "half" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="half"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__height = "three-quarters" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
       >
         <div
           class="hero__content"
@@ -111951,7 +112518,7 @@ exports[`src/components/hero/hero.component.yml hero__height = null 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -111959,6 +112526,12 @@ exports[`src/components/hero/hero.component.yml hero__height = null 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -111966,9 +112539,6 @@ exports[`src/components/hero/hero.component.yml hero__height = null 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -112032,7 +112602,7 @@ exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = "au
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -112040,6 +112610,12 @@ exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = "au
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -112047,9 +112623,6 @@ exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = "au
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -112113,7 +112686,7 @@ exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = "hi
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -112121,6 +112694,12 @@ exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = "hi
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -112128,9 +112707,6 @@ exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = "hi
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -112194,7 +112770,7 @@ exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = "lo
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -112202,6 +112778,12 @@ exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = "lo
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -112209,9 +112791,6 @@ exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = "lo
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -112275,7 +112854,7 @@ exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = nul
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -112283,6 +112862,12 @@ exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = nul
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -112290,9 +112875,258 @@ exports[`src/components/hero/hero.component.yml hero__image__fetchpriority = nul
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__layout = "overlay" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__layout = "split" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="split"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__layout = null 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
       >
         <div
           class="hero__content"
@@ -112356,7 +113190,7 @@ exports[`src/components/hero/hero.component.yml hero__media_alignment = "left" 1
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -112364,6 +113198,12 @@ exports[`src/components/hero/hero.component.yml hero__media_alignment = "left" 1
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="left"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -112371,9 +113211,6 @@ exports[`src/components/hero/hero.component.yml hero__media_alignment = "left" 1
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="left"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -112437,7 +113274,7 @@ exports[`src/components/hero/hero.component.yml hero__media_alignment = "right" 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -112445,6 +113282,12 @@ exports[`src/components/hero/hero.component.yml hero__media_alignment = "right" 
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -112452,9 +113295,6 @@ exports[`src/components/hero/hero.component.yml hero__media_alignment = "right" 
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -112518,7 +113358,7 @@ exports[`src/components/hero/hero.component.yml hero__media_alignment = null 1`]
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -112526,6 +113366,12 @@ exports[`src/components/hero/hero.component.yml hero__media_alignment = null 1`]
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -112533,9 +113379,510 @@ exports[`src/components/hero/hero.component.yml hero__media_alignment = null 1`]
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__media_position = "bottom" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="bottom"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__media_position = "center" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__media_position = "left" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="left"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__media_position = "right" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="right"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__media_position = "top" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="top"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__media_position = null 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
       >
         <div
           class="hero__content"
@@ -112599,7 +113946,7 @@ exports[`src/components/hero/hero.component.yml hero__media_type = "image" 1`] =
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -112607,6 +113954,12 @@ exports[`src/components/hero/hero.component.yml hero__media_type = "image" 1`] =
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -112614,9 +113967,6 @@ exports[`src/components/hero/hero.component.yml hero__media_type = "image" 1`] =
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -112680,7 +114030,7 @@ exports[`src/components/hero/hero.component.yml hero__media_type = "none" 1`] = 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -112688,6 +114038,12 @@ exports[`src/components/hero/hero.component.yml hero__media_type = "none" 1`] = 
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -112695,9 +114051,6 @@ exports[`src/components/hero/hero.component.yml hero__media_type = "none" 1`] = 
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -112761,7 +114114,7 @@ exports[`src/components/hero/hero.component.yml hero__media_type = "video" 1`] =
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -112769,6 +114122,12 @@ exports[`src/components/hero/hero.component.yml hero__media_type = "video" 1`] =
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="split"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -112776,9 +114135,6 @@ exports[`src/components/hero/hero.component.yml hero__media_type = "video" 1`] =
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -112842,7 +114198,7 @@ exports[`src/components/hero/hero.component.yml hero__media_type = null 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -112850,6 +114206,12 @@ exports[`src/components/hero/hero.component.yml hero__media_type = null 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -112857,9 +114219,514 @@ exports[`src/components/hero/hero.component.yml hero__media_type = null 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__texture = "blueprint" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="blueprint"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__texture = "contour" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="contour"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__texture = "dot-grid" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="dot-grid"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__texture = "none" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__texture = "waves" 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-texture="waves"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
+      >
+        <div
+          class="hero__content"
+        >
+          <h1
+            class="heading hero__heading hero__heading--display"
+            data-heading-style="display"
+            id="hero-heading-introducing-the-studio"
+          >
+            Make something new
+          </h1>
+          <div
+            class="hero__text"
+          >
+            Discover tools, classes, and open studio time for every skill level.
+          </div>
+          <div
+            class="hero__actions"
+          >
+            <a
+              class="cta cta--primary"
+              data-cta-variant="primary"
+              href="/workshops"
+            >
+              <span
+                class="cta__label"
+              >
+                Explore workshops
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                />
+              </svg>
+            </a>
+            <a
+              class="cta cta--secondary"
+              data-cta-variant="secondary"
+              href="/visit"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/hero/hero.component.yml hero__texture = null 1`] = `
+<DocumentFragment>
+  <section
+    aria-labelledby="hero-heading-introducing-the-studio"
+    class="container container--hero container--with-bg js-container js-hero"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-bg="true"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
+    id="section-introducing-the-studio"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="hero"
       >
         <div
           class="hero__content"
@@ -112923,7 +114790,7 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "1:1
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -112931,6 +114798,12 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "1:1
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -112938,9 +114811,6 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "1:1
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113004,7 +114874,7 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "4:3
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113012,6 +114882,12 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "4:3
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113019,9 +114895,6 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "4:3
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113085,7 +114958,7 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "9:1
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113093,6 +114966,12 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "9:1
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113100,9 +114979,6 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "9:1
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113166,7 +115042,7 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "16:
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113174,6 +115050,12 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "16:
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113181,9 +115063,6 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = "16:
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113247,7 +115126,7 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = null
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113255,6 +115134,12 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = null
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113262,9 +115147,6 @@ exports[`src/components/hero/hero.component.yml hero__video__aspect_ratio = null
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113328,7 +115210,7 @@ exports[`src/components/hero/hero.component.yml hero__video__type = "embed" 1`] 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113336,6 +115218,12 @@ exports[`src/components/hero/hero.component.yml hero__video__type = "embed" 1`] 
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113343,9 +115231,6 @@ exports[`src/components/hero/hero.component.yml hero__video__type = "embed" 1`] 
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113409,7 +115294,7 @@ exports[`src/components/hero/hero.component.yml hero__video__type = "html5" 1`] 
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113417,6 +115302,12 @@ exports[`src/components/hero/hero.component.yml hero__video__type = "html5" 1`] 
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113424,9 +115315,6 @@ exports[`src/components/hero/hero.component.yml hero__video__type = "html5" 1`] 
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113490,7 +115378,7 @@ exports[`src/components/hero/hero.component.yml hero__video__type = null 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113498,6 +115386,12 @@ exports[`src/components/hero/hero.component.yml hero__video__type = null 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113505,9 +115399,6 @@ exports[`src/components/hero/hero.component.yml hero__video__type = null 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113571,7 +115462,7 @@ exports[`src/components/hero/hero.component.yml hero__width = "content" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113579,6 +115470,12 @@ exports[`src/components/hero/hero.component.yml hero__width = "content" 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="content"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113586,9 +115483,6 @@ exports[`src/components/hero/hero.component.yml hero__width = "content" 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113652,7 +115546,7 @@ exports[`src/components/hero/hero.component.yml hero__width = "full" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113660,6 +115554,12 @@ exports[`src/components/hero/hero.component.yml hero__width = "full" 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="full"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113667,9 +115567,6 @@ exports[`src/components/hero/hero.component.yml hero__width = "full" 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113733,7 +115630,7 @@ exports[`src/components/hero/hero.component.yml hero__width = "narrow" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113741,6 +115638,12 @@ exports[`src/components/hero/hero.component.yml hero__width = "narrow" 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="narrow"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113748,9 +115651,6 @@ exports[`src/components/hero/hero.component.yml hero__width = "narrow" 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113814,7 +115714,7 @@ exports[`src/components/hero/hero.component.yml hero__width = "wide" 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113822,6 +115722,12 @@ exports[`src/components/hero/hero.component.yml hero__width = "wide" 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113829,9 +115735,6 @@ exports[`src/components/hero/hero.component.yml hero__width = "wide" 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113895,7 +115798,7 @@ exports[`src/components/hero/hero.component.yml hero__width = null 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113903,6 +115806,12 @@ exports[`src/components/hero/hero.component.yml hero__width = null 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113910,9 +115819,6 @@ exports[`src/components/hero/hero.component.yml hero__width = null 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"
@@ -113976,7 +115882,7 @@ exports[`src/components/hero/hero.component.yml schema args 1`] = `
 <DocumentFragment>
   <section
     aria-labelledby="hero-heading-introducing-the-studio"
-    class="container container--with-bg js-container"
+    class="container container--hero container--with-bg js-container js-hero"
     data-align-container-intro="left"
     data-component-alignment="center"
     data-component-bg="true"
@@ -113984,6 +115890,12 @@ exports[`src/components/hero/hero.component.yml schema args 1`] = `
     data-component-spacing="two"
     data-component-style="none"
     data-component-width="wide"
+    data-hero-alignment="left"
+    data-hero-height="three-quarters"
+    data-hero-layout="overlay"
+    data-hero-media-alignment="right"
+    data-hero-media-position="center"
+    data-hero-media-type="none"
     id="section-introducing-the-studio"
   >
     <div
@@ -113991,9 +115903,6 @@ exports[`src/components/hero/hero.component.yml schema args 1`] = `
     >
       <div
         class="hero"
-        data-hero-height="auto"
-        data-hero-media-alignment="right"
-        data-hero-media-type="none"
       >
         <div
           class="hero__content"

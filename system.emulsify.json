@@ -286,6 +286,12 @@
           "description": "Source, rights, and credits for the Gallery photos."
         },
         {
+          "name": "example-flower-poster",
+          "path": "./assets/images/example/flower-poster.jpg",
+          "destinationPath": "./assets/images/example/flower-poster.jpg",
+          "description": "Opening frame of the CC0 flower video for the Hero example."
+        },
+        {
           "name": "example-gallery-amazon-river-thumb",
           "path": "./assets/images/example/gallery/amazon-river-thumb.webp",
           "destinationPath": "./assets/images/example/gallery/amazon-river-thumb.webp",
@@ -385,7 +391,7 @@
           "name": "example-hero-image",
           "path": "./assets/images/example/hero.jpg",
           "destinationPath": "./assets/images/example/hero.jpg",
-          "description": "Image and video poster for Hero examples."
+          "description": "Photo for Hero examples."
         },
         {
           "name": "example-logo",

@@ -72,11 +72,11 @@ Every active option selects dark, paints the section background and sets `data-c
 
 Use Banner Overlay to show a decorative image or video behind the copy. Set `banner__gradient` and `banner__texture` independently. For a gradient without media, set `banner__media_type: 'none'`. Color Block keeps its media beside the panel.
 
-A section that supplies a cover in the Container prefix sets `data-component-background-media="true"` on the outer Container. This internal marker lets Container isolate the layers without a public media prop. Keep the playback control above the layers and position only the image, picture or video at −3. The gradient uses `::after` at −2 and the texture uses `::before` at −1. Content and controls stay in front.
+A section that supplies a cover directly in the Container prefix (Banner) or suffix (Hero, to keep the actions before the video control) sets `data-component-background-media="true"` on the outer Container. This internal marker lets Container isolate the layers without a public media prop. Keep the playback control above the layers and position only the image, picture or video at −3. The gradient uses `::after` at −2 and the texture uses `::before` at −1. Content and controls stay in front.
 
 In the skin’s gradient rule, `container-utils.gradient-over-media()` reuses the Container’s background image on the translucent layer. Air uses 68%, 62% and 58% opacity for Options 1–3. Classic uses 56%, 52% and 48%. The full gradient underneath remains visible while the media loads or if it fails. Without a cover, only the original gradient paints. Structure only shows the cover without either decorative layer.
 
-With reduced motion, a background video shows its poster until the viewer starts playback. In forced colors mode, the cover, playback control, texture and gradient disappear and text uses system colors. Banner passes the internal `data-video-cover` marker through `video__attributes` so Video also stops decoding the hidden cover. The viewer can resume playback when the control returns.
+With reduced motion, a background video shows its poster until the viewer starts playback. In forced colors mode, the cover, playback control, texture and gradient disappear and text uses system colors. Banner and Hero pass the internal `data-video-cover` marker through `video__attributes` so Video also stops decoding the hidden cover. The viewer can resume playback when the control returns.
 
 ## Base API
 

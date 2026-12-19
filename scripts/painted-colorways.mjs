@@ -20,7 +20,7 @@ const paletteNames = tokens.reference
 const pair = (name, variation) => [name, variation].filter(Boolean).join(' ');
 
 // A valid story with an ignored URL arg must not silently audit the default.
-function checkSection(id, args, surface) {
+function checkSection(id, args, surface, heroTexture) {
   if (!args && gradientPreviews.some((item) => item.id === id)) {
     assert.equal(
       surface.gradient,
@@ -29,27 +29,28 @@ function checkSection(id, args, surface) {
     );
   }
   const preview = gradientPreview(id, args);
-  if (!preview) return;
-  const { controls } = preview;
-  assert.equal(surface.gradient, preview.gradient, preview.label);
+  if (!preview && !heroTexture) return;
+  const { controls = {}, gradient, label = id } = preview ?? {};
+  assert.equal(surface.gradient, gradient, label);
   assert.equal(
     surface.texture ?? 'none',
-    controls.banner__texture ?? controls.container__texture ?? 'none',
-    preview.label,
+    heroTexture ??
+      controls.banner__texture ??
+      controls.container__texture ??
+      'none',
+    label,
   );
+  if (heroTexture)
+    assert.ok(surface.backgroundMedia, 'Hero photo must cover its Container');
   if (controls.banner__style) {
-    assert.equal(surface.banner, controls.banner__style, preview.label);
+    assert.equal(surface.banner, controls.banner__style, label);
     assert.equal(
       surface.backgroundMedia,
       controls.banner__style === 'overlay',
-      preview.label + ' background media',
+      label + ' background media',
     );
   } else {
-    assert.equal(
-      surface.style,
-      controls.container__style ?? 'none',
-      preview.label,
-    );
+    assert.equal(surface.style, controls.container__style ?? 'none', label);
   }
 }
 
@@ -114,7 +115,10 @@ function paintedScopes(roleNames, paletteTokens, system) {
             'Structure only must not paint a gradient over media.',
           );
       }
-      if (node.dataset.componentGradient && node.dataset.componentTexture) {
+      if (
+        (node.dataset.componentGradient || backgroundMedia) &&
+        node.dataset.componentTexture
+      ) {
         const surface =
           node.dataset.componentStyle === 'contained'
             ? node.querySelector(':scope > .container__inner')
@@ -190,7 +194,7 @@ export async function assertPaintedColorways(page, values) {
   );
   // Mixed grounds are sibling selections. The remaining page sections may
   // choose their own local colorways and variations inside a page Container.
-  checkSection(id, params.get('args'), scopes[0]);
+  checkSection(id, params.get('args'), scopes[0], values.heroTexture);
   if (id === gradientComparison) {
     assert.deepEqual(
       scopes.map((scope) => scope.gradient),

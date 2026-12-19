@@ -12,7 +12,7 @@ export default {
 Use Banner for a section introduction that pairs a copy panel and up to two actions with prominent media. Choose Color Block for media beside a contrasting panel or Overlay for edge-to-edge decorative media behind a panel in the section's palette.
 
 Use Page Title when the page needs its primary \`h1\` with a place for optional breadcrumbs above it.
-Use Hero when the introduction needs a display heading with a configurable level and a tall layout option.
+Use Hero for a full-bleed page opener with a display heading and screen-relative height.
 
 ### When to use
 
@@ -23,7 +23,7 @@ Use Hero when the introduction needs a display heading with a configurable level
 ### When not to use
 
 - Use Page Title when the page needs a primary heading with optional breadcrumbs.
-- Use Hero when an introduction needs a display heading and a tall layout option.
+- Use Hero once at the start of the main content to introduce the whole page.
 - Use Text with Media when several paragraphs belong alongside the image or video.
 
 ## Anatomy & composition

@@ -163,6 +163,7 @@ const renderSections = withStorybookContainer(
       hero__text:
         'Explore places photographed from the International Space Station.',
       hero__media_type: 'none',
+      hero__height: 'auto',
       hero__width: args.width,
     });
     const navigation = template({

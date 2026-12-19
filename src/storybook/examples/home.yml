@@ -7,7 +7,11 @@ menu_items:
 hero:
   hero__heading: Build Beautiful Design Systems with Ease
   hero__heading_level: 1
-  hero__id: home-hero
+  hero__id: home-introduction
+  hero__height: full
+  hero__colorway: sea-salt
+  hero__gradient: option-1
+  hero__texture: waves
   hero__text: Emulsify is an open-source toolset that helps designers and developers create design systems for your Drupal website.
   hero__ctas:
     - content: Install Drupal theme
@@ -15,13 +19,11 @@ hero:
     - content: Standalone installation
       url: https://www.emulsify.info/docs/emulsify-drupal#standalone-for-prototyping-outside-of-a-drupal-install
   hero__media_type: image
-  hero__media_alignment: right
   hero__image:
     src: ./assets/images/example/hero.jpg
     decorative: true
     width: 1440
     height: 650
-  hero__show_background: false
   hero__width: wide
 
 collaboration:

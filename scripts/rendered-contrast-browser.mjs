@@ -1,5 +1,65 @@
 /** @file Samples visible story text against the preview Chromium actually paints. */
+import { UPDATE_STORY_ARGS } from 'storybook/internal/core-events';
 import { createContrastMeter } from './rendered-contrast-metrics.mjs';
+
+// Read the current node each time. A preview can remount while decoding.
+function photoReady({ selector, src, failed, heroTexture }, root = document) {
+  const image = root.querySelector(selector);
+  return (
+    image?.getAttribute('src') === src &&
+    image.currentSrc === image.src &&
+    image.complete &&
+    (!heroTexture ||
+      (image.closest('.container--hero').dataset.componentTexture ?? 'none') ===
+        heroTexture) &&
+    (failed ? image.naturalWidth === 0 : image.naturalWidth > 0) &&
+    image.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+  );
+}
+
+/** Keep the image in Storybook's args across rerenders and verify the capture. */
+export async function setContrastPhoto(
+  page,
+  { story, bannerPhoto, heroPhoto, heroTexture },
+) {
+  // URL args reject file paths. The local story index intentionally fails
+  // image decoding without introducing a missing resource.
+  const failed = bannerPhoto === 'unavailable';
+  const src = failed
+    ? 'index.json'
+    : `assets/images/example/gallery/${heroPhoto ?? bannerPhoto}.webp`;
+  const selector = heroPhoto
+    ? '#storybook-root .container--hero[data-component-background-media="true"] .hero__media img'
+    : '#storybook-root [data-component-background-media="true"] > .banner__background img';
+  await page.$eval(
+    selector,
+    (image, event, storyId, src, texture) => {
+      const { width, height } = image.attributes;
+      const photo = {
+        src,
+        width: Number(width.value),
+        height: Number(height.value),
+      };
+      image.ownerDocument.defaultView.__STORYBOOK_ADDONS_CHANNEL__.emit(event, {
+        storyId,
+        updatedArgs: texture
+          ? { hero__image: { ...photo, srcset: src }, hero__texture: texture }
+          : { banner__image: photo },
+      });
+    },
+    UPDATE_STORY_ARGS,
+    story,
+    src,
+    heroTexture,
+  );
+  const expected = { selector, src, failed, heroTexture };
+  const ready = await page.waitForFunction(photoReady, {}, expected);
+  await ready.dispose();
+  return async () => {
+    if (!(await page.evaluate(photoReady, expected)))
+      throw new Error('The background image changed during contrast capture.');
+  };
+}
 
 /** @param {import('puppeteer').Page} page - A preview page before navigation. */
 export function trackPreviewImages(page) {

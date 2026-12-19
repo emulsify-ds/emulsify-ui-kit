@@ -20,7 +20,10 @@ import {
 import { storybookGlobals } from '../scripts/storybook-globals.mjs';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import { parseThemeFile } from '../src/util/theme-file.js';
-import { trackPreviewImages } from '../scripts/rendered-contrast-browser.mjs';
+import {
+  setContrastPhoto,
+  trackPreviewImages,
+} from '../scripts/rendered-contrast-browser.mjs';
 import { createContrastMeter } from '../scripts/rendered-contrast-metrics.mjs';
 
 const { clip, percentile, ratio, sample } = createContrastMeter();
@@ -71,6 +74,56 @@ test(
     assert.equal(complete, true);
   },
 );
+
+test('contrast follows the requested Banner photo across remounts', async () => {
+  const story = 'components-banner--banner';
+  const channel = new EventEmitter();
+  let image;
+  const root = {
+    defaultView: { __STORYBOOK_ADDONS_CHANNEL__: channel },
+    querySelector: () => image,
+  };
+  function render(src) {
+    return {
+      ownerDocument: root,
+      attributes: { width: { value: '847' }, height: { value: '451' } },
+      getAttribute: () => src,
+      src,
+      currentSrc: src,
+      complete: true,
+      naturalWidth: src === 'index.json' ? 0 : 1600,
+      checkVisibility: () => true,
+    };
+  }
+  image = render('camera.png');
+  let requested;
+  channel.on('updateStoryArgs', ({ storyId, updatedArgs }) => {
+    assert.equal(storyId, story);
+    requested = updatedArgs.banner__image.src;
+    image = render(requested);
+  });
+  const page = {
+    $eval: (_, update, ...args) => update(image, ...args),
+    waitForFunction: (ready, _, expected) => {
+      assert.ok(ready(expected, root));
+      return { dispose() {} };
+    },
+    evaluate: (ready, expected) => ready(expected, root),
+  };
+  for (const bannerPhoto of ['amazon-river', 'aurora', 'unavailable']) {
+    const verify = await setContrastPhoto(page, { story, bannerPhoto });
+    assert.equal(
+      requested,
+      bannerPhoto === 'unavailable'
+        ? 'index.json'
+        : `assets/images/example/gallery/${bannerPhoto}.webp`,
+    );
+    image = render(requested);
+    await verify();
+    image = render('camera.png');
+    await assert.rejects(verify, /image changed/);
+  }
+});
 
 test('compares sRGB luminance after compositing translucent ink', () => {
   assert.equal(ratio([0, 0, 0, 1], [255, 255, 255]), 21);
@@ -313,7 +366,8 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
     settings: 'serif',
     colorway: 'cast-iron',
   });
-  const originals = cases.filter((c) => !c.bannerPhoto);
+  assert.equal(cases.filter((c) => c.heroPhoto).length, 50);
+  const originals = cases.filter((c) => !c.bannerPhoto && !c.heroPhoto);
   for (const { id, args, singleVariation } of componentPreviews) {
     const matching = originals.filter((c) => c.story === id && c.args === args);
     assert.equal(
@@ -361,6 +415,55 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
       .map((c) => c.variation),
     ['light', 'dark'],
   );
+});
+
+test('Hero measures both photos and every texture on each distinct ground', () => {
+  const id = 'components-hero--hero';
+  const previews = [
+    { id },
+    ...gradientPreviews.filter((item) => item.id === id),
+  ];
+  const names = Object.keys(tokens.colorways);
+  for (const skin of ['air', 'classic', 'none']) {
+    const cases = contrastCases(previews, names, { skin, settings: 'none' });
+    const expected = [];
+    for (const { palette, colorway } of paletteCases(names, {
+      variation: 'light',
+    })) {
+      for (const ground of [
+        'light',
+        'dark',
+        'option-1',
+        'option-2',
+        'option-3',
+      ]) {
+        for (const texture of [
+          'none',
+          'waves',
+          'blueprint',
+          'dot-grid',
+          'contour',
+        ]) {
+          for (const photo of ['amazon-river', 'aurora'])
+            expected.push(
+              [palette, colorway, ground, texture, photo].join('/'),
+            );
+        }
+      }
+    }
+    const actual = cases
+      .filter((c) => c.heroPhoto)
+      .map((c) =>
+        [
+          c.palette,
+          c.colorway,
+          c.args?.replace('hero__gradient:', '') ?? c.variation,
+          c.heroTexture,
+          c.heroPhoto,
+        ].join('/'),
+      );
+    assert.deepEqual(actual.sort(), expected.sort(), skin);
+  }
 });
 
 test('palette reach retains the section, Banner and Container cases for every gradient', () => {

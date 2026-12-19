@@ -17,6 +17,7 @@ function preview(id, { name, args }) {
   };
 }
 
+export const heroStory = 'components-hero--hero';
 export const gradientComparison = 'layout-container--gradients';
 export const gradientOptions = gradientControl.options.filter(
   (option) => option !== 'none',
@@ -157,6 +158,7 @@ export const componentPreviews = [
 const exampleDefaults = new Set([
   ...fullPageStories,
   gradientComparison,
+  heroStory,
   'components-teaser-examples--resources',
   'components-teaser-examples--workshops',
   'components-forms-kitchen-sink-form--kitchen-sink-form',

@@ -349,6 +349,76 @@ for (const [schemaFile, schema] of schemas) {
       });
     }
 
+    if (name === 'hero') {
+      // The enum cases use the schema's empty media. Exercise real includes
+      // and require their HTML to match in both PHP renderers.
+      test.each([
+        [
+          'overlay photo',
+          {
+            hero__height: 'full',
+            hero__alignment: 'center',
+            hero__media_position: 'bottom',
+            hero__image: {
+              src: '/garden.jpg',
+              srcset: '/garden.jpg 1200w',
+              width: 1200,
+              height: 600,
+            },
+          },
+          '.hero__media img[sizes="100vw"][fetchpriority="high"]',
+        ],
+        [
+          'overlay video',
+          {
+            hero__media_type: 'video',
+            hero__video: {
+              background: true,
+              poster: '/garden.jpg',
+              sources: [{ src: '/garden.mp4', type: 'video/mp4' }],
+            },
+          },
+          '[data-video-cover="true"] video[poster][muted][loop]',
+        ],
+        [
+          'split photo',
+          {
+            hero__layout: 'split',
+            hero__height: 'half',
+            hero__image: {
+              src: '/garden.jpg',
+              alt: 'A garden in bloom',
+              credit: 'Garden team',
+            },
+          },
+          '.hero__media figure figcaption',
+        ],
+      ])(
+        'renders a Hero with a layered background and %s',
+        (label, props, selector) => {
+          const markup = renderCase(
+            label,
+            {
+              hero__heading: 'Visit the garden',
+              hero__colorway: 'sea-salt',
+              hero__gradient: 'option-1',
+              hero__texture: 'waves',
+              ...props,
+            },
+            true,
+            {},
+          );
+          expect(markup.firstElementChild.dataset).toMatchObject({
+            componentColorway: 'sea-salt dark',
+            componentGradient: 'option-1',
+            componentTexture: 'waves',
+            heroLayout: props.hero__layout ?? 'overlay',
+          });
+          expect(markup.querySelector(selector)).not.toBeNull();
+        },
+      );
+    }
+
     if (name === 'form-input') {
       test('renders extra attributes on the native field', () => {
         const markup = renderCase(
@@ -504,6 +574,17 @@ test('prop defaults and examples match their schemas', () => {
   const { count, issues } = checkProps.samples();
   expect(issues).toEqual([]);
   console.info(`Validated ${count} schema prop defaults and examples.`);
+});
+
+test('rejects the earlier Hero height in an include', () => {
+  const issue = checkProps.include({
+    parent: 'test',
+    component: 'hero',
+    context: { hero__heading: 'Visit the garden', hero__height: 'tall' },
+  });
+  expect(issue).toContain(
+    'data/hero__height must be equal to one of the allowed values',
+  );
 });
 
 test('rejects an uninstalled colorway on an included section', () => {

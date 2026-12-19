@@ -1,0 +1,82 @@
+@use '../../base' as *;
+
+// A soft edge follows the copy column. Keep photo detail on the opposite side.
+@mixin scrim($opacity) {
+  @media screen and (forced-colors: none) {
+    --local-hero-scrim: color-mix(
+      in srgb,
+      var(--clr-background) #{$opacity},
+      transparent
+    );
+    --local-hero-direction: to right;
+
+    .hero__content {
+      color: inherit;
+      background-color: transparent;
+    }
+
+    &[data-hero-alignment='right']:dir(ltr),
+    &[data-hero-alignment='left']:dir(rtl) {
+      --local-hero-direction: to left;
+    }
+
+    // On phones, keep the top of the image clear. Anchor the fade to
+    // the copy so long headings and enlarged text stay on the solid end.
+    > .container__inner {
+      @include breakpoint('md') {
+        --local-hero-fade: none;
+      }
+    }
+
+    .hero__content::before {
+      pointer-events: none;
+      content: var(--local-hero-fade, '');
+      position: absolute;
+      z-index: -1;
+      inset: -12rem -100vw -100svh;
+      background-image: linear-gradient(
+        transparent,
+        var(--local-hero-scrim) 12rem
+      );
+    }
+
+    > .hero__media::after {
+      @include breakpoint('md') {
+        pointer-events: none;
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+          var(--local-hero-direction),
+          var(--local-hero-scrim) 54%,
+          transparent 90%
+        );
+      }
+    }
+
+    &[data-hero-alignment='center'] > .hero__media::after {
+      @include breakpoint('md') {
+        background-image: linear-gradient(
+          to right,
+          transparent -10%,
+          var(--local-hero-scrim) 18% 82%,
+          transparent 110%
+        );
+      }
+    }
+
+    // Before enhancement, the browser paints its controls inside the video.
+    // Keep the bottom strip clear until Video supplies the separate toggle.
+    &:has(.video__media[controls]) {
+      &::before,
+      &::after,
+      > .hero__media::after {
+        clip-path: inset(0 0 #{space(64)});
+      }
+
+      .hero__content::before {
+        inset-block-end: 0;
+      }
+    }
+  }
+}
