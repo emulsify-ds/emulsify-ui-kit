@@ -5,7 +5,7 @@
 
 @include skin {
   .language__link {
-    @include transition((color, background-color, border-color));
+    @include interaction-transition((color, background-color, border-color));
 
     padding-block: space(4);
     padding-inline: space(12);
@@ -76,6 +76,8 @@
     color: var(--language-color, var(--clr-heading));
 
     &:is(:hover, :focus-visible, [aria-expanded='true']) {
+      @include state-enter;
+
       @include glass.glass-hover(
         control,
         $paint: var(
@@ -90,7 +92,11 @@
     }
 
     &::after {
-      @include transition(rotate);
+      @include state-transition(rotate);
+    }
+
+    &[aria-expanded='true']::after {
+      @include state-enter;
     }
 
     @media (forced-colors: active) {

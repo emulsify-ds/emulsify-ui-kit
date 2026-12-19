@@ -55,7 +55,9 @@
   }
 
   .jump-menu__link {
-    @include transition((color, background-color, text-decoration-thickness));
+    @include interaction-transition(
+      (color, background-color, text-decoration-thickness)
+    );
 
     min-block-size: max(44px, 2.75rem);
     border-radius: var(--r-md);
@@ -71,6 +73,8 @@
     /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- :target-current is the native scroll marker. */
     &:is(:target-current, [aria-current='true']) {
       --local-jump-menu-border-inline-start-color-current: var(--clr-highlight);
+
+      @include state-enter;
 
       padding-inline-start: calc(#{space(12)} - 3px);
       border-inline-start-color: var(

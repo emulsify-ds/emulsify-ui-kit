@@ -95,11 +95,13 @@ $scroll-surface: var(
     }
 
     &:focus {
+      @include state-enter;
+
       opacity: 1;
     }
 
     @include motion-safe {
-      @include transition((opacity, visibility));
+      @include state-transition((opacity, visibility));
     }
 
     @media (forced-colors: active) {
@@ -120,6 +122,8 @@ $scroll-surface: var(
       > .base-menu__scroll-area,
       > .base-menu__panel > .base-menu__scroll-area {
         > .base-menu__scroll-control[data-menu-scroll='#{$direction}'] {
+          @include state-enter;
+
           opacity: 1;
         }
       }
