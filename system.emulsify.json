@@ -26,11 +26,22 @@
       "structureImplementations": [
         {
           "name": "components",
-          "directory": "./src/components/"
+          "directory": "./src/components/",
+          "storybook": ["components.json", "components.summary.json"]
         },
         {
           "name": "base",
-          "directory": "./src/base/"
+          "directory": "./src/base/",
+          "storybook": [
+            "_editor-controls.twig",
+            "colorway-builder/**",
+            "icons/*.twig",
+            "motion/motion.twig",
+            "reference/**",
+            "skin-settings/**",
+            "tokens/tokens.json",
+            "typography/typography.twig"
+          ]
         },
         {
           "name": "layout",
