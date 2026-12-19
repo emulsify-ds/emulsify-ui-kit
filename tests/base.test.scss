@@ -330,6 +330,45 @@
 }
 
 @include test.describe('Motion') {
+  @include test.it(
+    'pairs state curves and retains only the fade and its display lifetime under reduced motion'
+  ) {
+    @include test.assert {
+      @include test.output {
+        @include base.state-transition(
+          (opacity, scale, display, overlay),
+          200ms,
+          $allow-discrete: true
+        );
+
+        &[open] {
+          @include base.state-enter;
+        }
+      }
+
+      @include test.expect {
+        transition:
+          opacity 200ms var(--mo-easing-exit) 0ms,
+          display 200ms var(--mo-easing-exit) 0ms,
+          overlay 200ms var(--mo-easing-exit) 0ms;
+        transition-behavior: allow-discrete;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition:
+            opacity 200ms var(--mo-easing-exit) 0ms,
+            scale 200ms var(--mo-easing-exit) 0ms,
+            display 200ms var(--mo-easing-exit) 0ms,
+            overlay 200ms var(--mo-easing-exit) 0ms;
+          transition-behavior: allow-discrete;
+        }
+
+        &[open] {
+          transition-timing-function: var(--mo-easing-enter);
+        }
+      }
+    }
+  }
+
   @include test.it('keeps stationary transitions outside the movement query') {
     @include test.assert {
       @include test.output {

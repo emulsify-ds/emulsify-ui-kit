@@ -31,11 +31,15 @@
     color-scheme: var(--clr-scheme);
     background-color: Canvas;
 
+    &[inert]::backdrop {
+      pointer-events: none;
+    }
+
     &:modal {
       overscroll-behavior: contain;
     }
 
-    &:is(:modal, :popover-open)::backdrop {
+    &:is(:modal, :popover-open, [inert])::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
     }
@@ -43,8 +47,13 @@
 
   .offcanvas[data-offcanvas-ready]
     > .offcanvas__dialog:is([open], :popover-open) {
-    position: fixed;
     display: flex;
+  }
+
+  // The inert exit frame keeps its size and position until display flips.
+  .offcanvas[data-offcanvas-ready]
+    > .offcanvas__dialog:is([open], :popover-open, [inert]) {
+    position: fixed;
     flex-direction: column;
     max-block-size: calc(100dvh - #{space(32)});
 
@@ -136,7 +145,7 @@
     min-block-size: 0;
     padding: 4px;
 
-    .offcanvas__dialog:modal & {
+    .offcanvas__dialog:is(:modal, [inert][data-offcanvas-type='modal']) & {
       overscroll-behavior: contain;
     }
   }

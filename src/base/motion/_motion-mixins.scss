@@ -5,6 +5,7 @@
 $motion-duration: var(--mo-duration);
 $motion-easing: var(--mo-easing);
 $motion-easing-enter: var(--mo-easing-enter);
+$motion-easing-exit: var(--mo-easing-exit);
 $motion-delay: 0ms;
 $-stationary-properties: (
   color,
@@ -57,21 +58,22 @@ $-slide-positions: (
   }
 }
 
-// Name individual properties so stationary effects also run with reduced motion.
-@mixin transition(
+@mixin -transitions(
   $properties,
-  $duration: $motion-duration,
-  $delay: $motion-delay,
-  $allow-discrete: false
+  $duration,
+  $delay,
+  $allow-discrete,
+  $easing,
+  $reduced
 ) {
   $transitions: ();
   $stationary: ();
 
   @each $property in $properties {
-    $definition: #{$property} $duration $motion-easing $delay;
+    $definition: #{$property} $duration $easing $delay;
     $transitions: list.append($transitions, $definition, comma);
 
-    @if list.index($-stationary-properties, $property) {
+    @if list.index($reduced, $property) {
       $stationary: list.append($stationary, $definition, comma);
     }
   }
@@ -84,6 +86,63 @@ $-slide-positions: (
     @include motion-safe {
       @include -property-transition($transitions, $allow-discrete);
     }
+  }
+}
+
+// Keep the standard curve and stationary effects for ordinary transitions.
+@mixin transition(
+  $properties,
+  $duration: $motion-duration,
+  $delay: $motion-delay,
+  $allow-discrete: false
+) {
+  @include -transitions(
+    $properties,
+    $duration,
+    $delay,
+    $allow-discrete,
+    $motion-easing,
+    $-stationary-properties
+  );
+}
+
+// The after-change style sets the curve. Keep the exit on the resting rule.
+@mixin state-transition(
+  $properties,
+  $duration: $motion-duration,
+  $delay: $motion-delay,
+  $allow-discrete: false
+) {
+  $reduced: ();
+
+  @if list.index($properties, opacity) {
+    // Keep the box rendered just long enough for its fade.
+    $reduced: (opacity, visibility, display, overlay);
+  }
+
+  @include -transitions(
+    $properties,
+    $duration,
+    $delay,
+    $allow-discrete,
+    $motion-easing-exit,
+    $reduced
+  );
+}
+
+@mixin state-enter {
+  transition-timing-function: $motion-easing-enter;
+}
+
+@mixin interaction-transition(
+  $properties,
+  $duration: $motion-duration,
+  $delay: $motion-delay
+) {
+  @include state-transition($properties, $duration, $delay);
+
+  &:where(:hover, :focus-visible) {
+    @include state-enter;
   }
 }
 

@@ -19,7 +19,7 @@
       display: block;
     }
 
-    .offcanvas__dialog:modal .media-box img {
+    .offcanvas__dialog:is(:modal, [inert]) .media-box img {
       // Reserve room for the dialog controls, padding, and a short caption and credit.
       max-block-size: calc(100dvh - #{space(120)} - #{space(56)});
       object-fit: contain;

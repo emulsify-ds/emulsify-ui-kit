@@ -72,14 +72,8 @@ function preview(page, baseUrl, skin, reduced) {
             )
             .map((animation) => ({
               property: animation.transitionProperty ?? animation.animationName,
-              frames: animation.transitionProperty
-                ? []
-                : Object.keys(animation.effect.getKeyframes()[0]).map((name) =>
-                    name.replace(
-                      /[A-Z]/gu,
-                      (letter) => '-' + letter.toLowerCase(),
-                    ),
-                  ),
+              easing: animation.effect.getTiming().easing,
+              pseudo: animation.effect.pseudoElement,
               duration: animation.effect.getTiming().duration,
             }));
         },
@@ -98,13 +92,21 @@ function preview(page, baseUrl, skin, reduced) {
       for (const property of expected) {
         const effect = running.find(
           (item) =>
-            item.property === property || item.frames.includes(property),
+            item.property === property &&
+            (property === 'backdrop-filter' || item.pseudo !== '::backdrop'),
         );
         assert.ok(effect?.duration > 0, `${label} missing ${property}`);
+        assert.equal(
+          effect.easing,
+          phase === 'enter'
+            ? 'cubic-bezier(0, 0, 0.2, 1)'
+            : 'cubic-bezier(0.4, 0, 1, 1)',
+          label,
+        );
         if (phase === 'enter') durations.set(property, effect.duration);
         else assert.equal(effect.duration, durations.get(property), label);
       }
-      if (options.check) await options.check(phase);
+      if (options.check) await options.check(phase, running);
     }
     await settle(page, selector);
   }
@@ -126,12 +128,28 @@ async function checkOffcanvas({ page, open, pair, reduced, skin }) {
   ]) {
     if (story === 'header') await page.setViewport({ width: 480, height: 800 });
     await open(`components-${story}--${story}`, dialog, args);
+    const type = await page.$eval(dialog, (node) => node.dataset.offcanvasType);
     await page.focus(opener);
     const toggle = () => page.keyboard.press('Enter');
     await pair(dialog, toggle, () => page.keyboard.press('Escape'), {
-      properties: ['opacity', 'transform', 'backdrop-filter'],
+      properties: [
+        'opacity',
+        type === 'modal' ? 'scale' : 'translate',
+        'backdrop-filter',
+      ],
+      self: true,
       reduced: [],
-      async check(phase) {
+      async check(phase, running) {
+        if (animated && phase === 'exit') {
+          for (const property of ['overlay', 'display']) {
+            assert.ok(
+              running.some(
+                (item) => !item.pseudo && item.property === property,
+              ),
+              property,
+            );
+          }
+        }
         const state = await page.$eval(dialog, (node) => ({
           open: node.matches(':modal,:popover-open'),
           focus: node.contains(document.activeElement),
@@ -141,10 +159,12 @@ async function checkOffcanvas({ page, open, pair, reduced, skin }) {
           backdrop: node
             .getAnimations({ subtree: true })
             .some((a) => a.effect.pseudoElement === '::backdrop'),
+          inert: node.inert,
           width: node.getBoundingClientRect().width,
         }));
         const entering = phase === 'enter';
         assert.equal(state.open, entering, story);
+        assert.equal(state.inert, !entering, story);
         assert.ok(entering ? state.focus : state.returned, story);
         assert.equal(state.backdrop, animated, story);
         assert.equal(state.width > 0, entering || animated, story);
@@ -177,6 +197,7 @@ async function checkOffcanvas({ page, open, pair, reduced, skin }) {
   }
   await page.setViewport({ width: 1280, height: 800 });
 }
+
 /** A smooth scroll that has not painted yet must not undo the second selection. */
 async function checkSlider({ page, open }) {
   await open(
@@ -397,7 +418,7 @@ async function checkNavigation({ page, open, pair, reduced, skin }) {
     {
       properties: skin === 'none' ? [] : ['translate', 'opacity', 'visibility'],
       self: true,
-      reduced: fade,
+      reduced: [],
       async check() {
         if (!reduced && skin !== 'none')
           assert.equal(

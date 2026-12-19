@@ -197,6 +197,26 @@ test.each([
   expect(dialog.getAttribute('closedby')).toBe(expected);
 });
 
+test('a closing surface is inert until a reopen or unload', () => {
+  const { wrapper, dialog } = render({ offcanvas__type: 'modal' });
+  mockNativeDialog(dialog);
+  behavior.attach(wrapper);
+  const toggle = (newState) =>
+    dialog.dispatchEvent(
+      Object.assign(new Event('beforetoggle'), { newState }),
+    );
+
+  toggle('closed');
+  expect(dialog.inert).toBe(true);
+  toggle('open');
+  expect(dialog.inert).toBe(false);
+  toggle('closed');
+  behavior.detach(wrapper, {}, 'unload');
+  expect(dialog.inert).toBe(false);
+  toggle('closed');
+  expect(dialog.inert).toBe(false);
+});
+
 test('once enhances a custom-class modal and leaves Tab and Escape to the browser', () => {
   const { wrapper, dialog, trigger, close } = render({
     offcanvas__type: 'modal',
