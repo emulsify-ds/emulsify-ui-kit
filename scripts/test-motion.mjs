@@ -635,10 +635,27 @@ async function checkFeedback({ open, page, pair, skin }) {
       reduced: [],
     },
   );
-  await pair('.gallery__expand', hover('.js-offcanvas__trigger'), leave, {
-    properties: ['opacity'],
-    reduced: ['opacity'],
+  // Some headless Linux devices report (hover: none) even with a mouse.
+  // Gallery keeps the affordance visible there, including after pointer exit.
+  const alwaysVisible = await page.evaluate(
+    () => matchMedia('(hover: none)').matches,
+  );
+  const badge = '.gallery__expand';
+  const opacity = () =>
+    page.$eval(badge, (node) => getComputedStyle(node).opacity);
+  const resting = alwaysVisible ? '1' : '0';
+  await settle(page, badge);
+  assert.equal(await opacity(), resting);
+  const fade = alwaysVisible ? [] : ['opacity'];
+  await pair(badge, hover('.js-offcanvas__trigger'), leave, {
+    properties: fade,
+    reduced: fade,
+    async check(phase) {
+      if (alwaysVisible || skin === 'none')
+        assert.equal(await opacity(), phase === 'enter' ? '1' : resting);
+    },
   });
+  assert.equal(await opacity(), resting);
 }
 
 const server = await startPaletteServer('.out');
