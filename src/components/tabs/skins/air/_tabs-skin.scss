@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../tabs-motion';
 
 $panel-roles:
   background, body, border, field-1, field-2, focus, heading, highlight,
@@ -9,6 +10,8 @@ $panel-roles:
   scheme, signal, signal-text, success, info, warning, error, on-error;
 
 @include skin {
+  @include tabs-motion.motion;
+
   .tabs {
     --local-tabs-inset: clamp(#{space(20)}, 5cqi, #{space(48)});
     --local-tabs-surface: var(--clr-inverse-background);
@@ -19,7 +22,7 @@ $panel-roles:
     @container style(--clr-scheme: light) {
       --local-tabs-surface: color-mix(
         in srgb,
-        var(--clr-deep) 36%,
+        var(--clr-deep) 64%,
         var(--clr-inverse-background)
       );
     }
@@ -52,7 +55,7 @@ $panel-roles:
     border: 0;
   }
 
-  .container[data-component-background-media] .tabs__nav {
+  .container[data-component-background-media] .tabs {
     @include glass.glass-context;
   }
 
@@ -72,24 +75,29 @@ $panel-roles:
     // Keep short tabs joined to the panel when a longer label spans two lines.
     margin-block-start: auto;
 
-    // Center the group while it fits. Auto margins collapse when it scrolls.
-    &:first-child {
+    // Keep the sticky edge fade anchored at the start of the scrollport.
+    // Absorb free space on the items only, never on the fade itself.
+    [data-tabs-alignment='center'] > &:first-child,
+    [data-tabs-alignment='right'] > &:first-child {
       margin-inline-start: auto;
     }
 
-    &:last-child {
+    [data-tabs-alignment='center'] > &:last-child {
       margin-inline-end: auto;
     }
   }
 
   .tabs__tab.cta {
     --local-tabs-color: var(--clr-body);
-
-    // Leave the selected tab continuous with the panel on hover.
-    --local-tabs-background-color-hover: #{glass.paint(
-        control,
-        $tint: color-mix(in srgb, var(--clr-deep) 15%, transparent)
-      )};
+    --local-tabs-background-color-hover: color-mix(
+      in srgb,
+      var(--clr-body) 9%,
+      transparent
+    );
+    @include interaction-transition(
+      background-color,
+      $duration: calc(var(--mo-duration) / 2)
+    );
 
     padding: space(8) space(24);
     border: 0;
@@ -98,7 +106,7 @@ $panel-roles:
     color: var(--tabs-color, var(--local-tabs-color));
     text-align: center;
 
-    &:hover:not([aria-selected='true']) {
+    &:is(:hover, :focus-visible):not([aria-selected='true']) {
       background-color: var(
         --tabs-background-color-hover,
         var(--local-tabs-background-color-hover)
@@ -106,7 +114,7 @@ $panel-roles:
     }
 
     &:active:not([aria-selected='true']) {
-      background-color: color-mix(in srgb, black 10%, transparent);
+      background-color: color-mix(in srgb, var(--clr-body) 14%, transparent);
     }
 
     &[aria-selected='true'] {
@@ -131,21 +139,27 @@ $panel-roles:
 
   @media screen and (forced-colors: none) {
     .tabs__panels {
-      // Solid under the copy, with a wash of light away from the join.
+      // Carry the tab's frost across the join. Keep reflections away from
+      // the reading area and use the library's solid fallback in both places.
       --local-tabs-panel-paint:
         radial-gradient(
-          ellipse 85% 100% at 100% 100%,
-          color-mix(in srgb, var(--clr-highlight) 16%, transparent),
+          ellipse 75% 62% at 12% 0%,
+          rgb(255 255 255 / 8%),
           transparent
         ),
-        var(--local-tabs-surface);
-      @include glass.glass-context(false);
+        radial-gradient(
+          ellipse 85% 100% at 100% 100%,
+          color-mix(in srgb, var(--clr-highlight) 12%, transparent),
+          transparent
+        ),
+        #{glass.paint(inverse, $tint: var(--local-tabs-surface))};
+      --local-glass-top-rim-opacity: 16%;
+      --local-glass-rim-opacity: 8%;
       @include glass.glass(
         inverse,
         $paint: var(--local-tabs-panel-paint),
         $solid-paint: var(--local-tabs-surface),
-        $background-property: background,
-        $shadow: var(--glass-shadow, var(--local-glass-ambient-shadow))
+        $background-property: background
       );
 
       border: var(--bw-sm) solid
@@ -227,12 +241,12 @@ $panel-roles:
     .tabs__tab.cta[aria-selected='true']::before {
       --local-tabs-background-color-selected:
         radial-gradient(
-          ellipse 58% 41% at 28% 0%,
-          rgb(255 255 255 / 14%),
+          ellipse 65% 24% at 28% 0%,
+          rgb(255 255 255 / 28%),
           transparent
         ),
-        linear-gradient(transparent, var(--local-tabs-surface) 70%),
-        #{glass.paint(inverse, $hover: true, $tint: var(--local-tabs-surface))};
+        linear-gradient(120deg, rgb(255 255 255 / 5%), transparent 48%),
+        #{glass.paint(inverse, $tint: var(--local-tabs-surface))};
       @include glass.glass(
         control,
         $paint: var(

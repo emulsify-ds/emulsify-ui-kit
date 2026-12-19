@@ -1,19 +1,25 @@
 // Classic styles Tabs.
 
 @use '../../../../base' as *;
+@use '../../tabs-motion';
 
 @include skin {
+  @include tabs-motion.motion;
+
   .tabs__nav {
     border-block-end-color: var(--tabs-border-color, var(--clr-border));
   }
 
   .tabs__tab.cta {
+    @include interaction-transition((background-color, border-block-end-color));
+
     padding: space(8) space(12);
     border-radius: var(--r-sm) var(--r-sm) 0 0;
     font-weight: font-weight('primary-bold');
     color: var(--tabs-color, var(--clr-body));
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       background-color: var(
         --tabs-background-color-hover,
         color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))
@@ -21,6 +27,8 @@
     }
 
     &[aria-selected='true'] {
+      @include state-enter;
+
       background-color: var(
         --tabs-background-color-selected,
         color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))

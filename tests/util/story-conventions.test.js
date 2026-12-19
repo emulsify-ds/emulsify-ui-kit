@@ -601,6 +601,15 @@ for (const file of storyFiles) {
                 : undefined,
             ]),
           );
+        } else if (
+          meta.title === 'Components/Tabs' &&
+          values.background === 'gradient'
+        ) {
+          expect(
+            [...selected].map((node) => node.dataset.componentColorway),
+          ).toEqual([colorway + ' dark', colorway + ' ' + colorwayVariation]);
+          expect(selected[0].dataset.componentGradient).toBe('option-1');
+          expect(selected[1].querySelector('.js-tabs')).not.toBeNull();
         } else if (teaserExamples && story.name === teaserBackgroundsName) {
           expectTeaserBackgrounds(markup, { colorway, colorwayVariation });
         } else if (

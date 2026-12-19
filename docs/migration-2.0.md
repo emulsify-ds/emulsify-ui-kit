@@ -1232,6 +1232,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - To compose panels, embed `@components/tabs/_tabs-panel.twig` once per item in `tabs__panels_content`. Put the child components in `tabs__panel__body_content`. Pass the matching IDs and mark the active item selected, falling back to the first. [Tabs and Accordion examples](twig-conventions.md#composing-tabs-and-accordion)
 - The tablist and selected panel render visible. In custom markup, give only the selected panel `tabindex="0"`. Set `hidden="until-found"` on each inactive panel and omit its `tabindex`. Update overrides that assume a hidden tablist or initially visible inactive panels. Keep each panel’s heading and load Tabs’ stylesheet to show all headings and panels when scripting is disabled.
 - Replace `container__component_width` and `tab__component_theme` inputs with `tabs__width` and the shared Tabs colorway props. Use the corrected `horizontal-plain` display name. Air joins the selected glass tab to its panel, uses inverse colors inside it and scrolls the row at narrow widths. Classic and Structure only keep the underline and wrap the list. Use `.tabs__tab` and `.tabs__panel` for component styling.
+- `tabs__alignment` positions the labels within the row. If you used an earlier 2.0 preview to move the entire widget, set `container__alignment` on an enclosing Container instead. The optional `tabs__texture` accepts the Container patterns and defaults to `none`.
 
 ### Offcanvas
 

@@ -86,8 +86,8 @@ test('renders the APG relationships with a visible tab list and one selected pan
     tabs__colorway: 'cast-iron',
     tabs__colorway__variation: 'dark',
     tabs__show_background: true,
+    tabs__texture: 'blueprint',
     tabs__width: 'narrow',
-    tabs__alignment: 'right',
     tabs__spacing: 'half',
     tabs__container__modifiers: ['visit'],
   });
@@ -95,13 +95,15 @@ test('renders the APG relationships with a visible tab list and one selected pan
   expect(container.id).toBe('section-library-visit');
   expect(container.dataset.componentColorway).toBe('cast-iron dark');
   expect(container.dataset.componentWidth).toBe('narrow');
-  expect(container.dataset.componentAlignment).toBe('right');
+  expect(container.dataset.componentTexture).toBe('blueprint');
+  expect(container.dataset.componentAlignment).toBe('center');
   expect(container.dataset.componentSpacing).toBe('half');
   expect(container.classList.contains('container--visit')).toBe(true);
   expect(container.querySelector('.tabs').dataset.tabsDisplay).toBe(
     'horizontal-plain',
   );
   expect(list.tagName).toBe('UL');
+  expect(list.dataset.tabsAlignment).toBe('center');
   expect(list.hidden).toBe(false);
   expect(
     document.getElementById(list.getAttribute('aria-labelledby')).textContent,
@@ -121,6 +123,15 @@ test('renders the APG relationships with a visible tab list and one selected pan
     expect(panel.querySelector('h3').textContent).toBe(items[index].label);
   });
 });
+
+test.each(['left', 'center', 'right'])(
+  'aligns only the tab list contents to %s',
+  (alignment) => {
+    const container = render({ tabs__alignment: alignment });
+    expect(parts(container).list.dataset.tabsAlignment).toBe(alignment);
+    expect(container.dataset.componentAlignment).toBe('center');
+  },
+);
 
 test('preserves the original selected and inactive panel markup', () => {
   const { panels } = parts(render({ tabs__items: items.slice(0, 2) }));

@@ -26,6 +26,7 @@ const widthControls = createContainerWidthControls({
 });
 const {
   tabs__alignment,
+  tabs__texture,
   tabs__heading: heading,
   ...fixture
 } = argsFromSchema(schema.props);
@@ -122,6 +123,7 @@ export default {
     ({
       width,
       background,
+      tabs__texture: texture,
       colorway,
       colorwayVariation,
       showHeading,
@@ -131,7 +133,7 @@ export default {
       const render = withComponents ? withComponentsTemplate : template;
       const gradient = background === 'gradient';
       const photo = background === 'photo';
-      const inherit = gradient || photo;
+      const preview = gradient || photo;
       const tabs = render({
         ...fixture,
         ...args,
@@ -142,14 +144,16 @@ export default {
           ? args.tabs__active
           : fixture.tabs__items[0].id,
         tabs__width: width,
-        tabs__colorway: inherit ? null : colorway,
-        tabs__colorway__variation: inherit ? null : colorwayVariation,
-        tabs__show_background: !inherit,
+        tabs__colorway: photo ? null : colorway,
+        tabs__colorway__variation: photo ? null : colorwayVariation,
+        tabs__show_background: !preview,
+        tabs__texture: preview ? 'none' : texture,
         tabs__heading: showHeading ? heading : null,
       });
-      if (!inherit) return tabs;
+      if (!preview) return tabs;
 
-      // The preview owns the background and colorway. Tabs keeps its own width.
+      // Gradients always use dark roles. Give Tabs its own variation above
+      // that background, with just one texture on the outer surface.
       return container({
         container__width: 'full',
         container__spacing: 'none',
@@ -157,12 +161,13 @@ export default {
         container__colorway__variation: colorwayVariation,
         container__show_background: true,
         container__gradient: gradient ? 'option-1' : 'none',
+        container__texture: texture,
         container__attributes: photo
           ? {
               class: ['sb-tabs-photo'],
               'data-component-background-media': 'true',
             }
-          : {},
+          : { class: ['sb-tabs-gradient'] },
         container__content: tabs,
       });
     },
@@ -171,6 +176,7 @@ export default {
   args: {
     ...widthControls.args,
     tabs__alignment,
+    tabs__texture,
     background: 'plain',
     showHeading: true,
     withComponents: false,
@@ -194,6 +200,21 @@ export default {
         labels: { plain: 'Plain', gradient: 'Gradient', photo: 'Photo' },
       },
       options: ['plain', 'gradient', 'photo'],
+      table: { category: 'Appearance' },
+    },
+    tabs__texture: {
+      name: 'Tabs Texture',
+      control: {
+        type: 'select',
+        labels: {
+          none: 'None',
+          waves: 'Waves',
+          blueprint: 'Blueprint',
+          'dot-grid': 'Dot Grid',
+          contour: 'Contour',
+        },
+      },
+      options: schema.props.properties.tabs__texture.enum.filter(Boolean),
       table: { category: 'Appearance' },
     },
     showHeading: {

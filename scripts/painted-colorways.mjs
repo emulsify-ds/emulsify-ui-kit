@@ -25,6 +25,8 @@ function checkSection(id, args, surface, heroTexture) {
   if (id === tabsStory) {
     const background = args?.match(/(?:^|;)background:([^;]+)/u)?.[1];
     const photo = background === 'photo';
+    const texture = args?.match(/(?:^|;)tabs__texture:([^;]+)/u)?.[1];
+    assert.equal(surface.texture ?? 'none', texture ?? 'none', 'Tabs texture');
     assert.equal(
       surface.gradient,
       background === 'gradient' ? 'option-1' : undefined,
@@ -68,6 +70,8 @@ function checkSection(id, args, surface, heroTexture) {
 
 function previewModes(id, variation, gradient) {
   switch (id) {
+    case tabsStory:
+      return gradient ? ['dark', variation] : [variation];
     case gradientComparison:
       return [variation, ...gradientOptions.map(() => 'dark')];
     case 'components-forms-kitchen-sink-form--kitchen-sink-on-backgrounds':

@@ -356,6 +356,57 @@ async function checkDisclosures({ page, open, pair, reduced, skin }) {
   }
 }
 
+/** Only the newly selected panel can satisfy the fade check. */
+async function checkTabPanels({ page, open, reduced, skin }) {
+  const widget = '[data-tabs-enhanced]';
+  await open('components-tabs--tabs', widget);
+  let duration;
+  for (const index of [1, 0]) {
+    // Inspect the short fade in the click task, before a busy runner can miss it.
+    const { selected, effects, limit } = await page.$eval(
+      widget,
+      (tabs, destination) => {
+        const tab = tabs.querySelectorAll('[role="tab"]')[destination];
+        tab.click();
+        const panels = [...tabs.querySelectorAll('.js-tabs__panel')];
+        const incoming = panels[destination];
+        const time = getComputedStyle(incoming)
+          .getPropertyValue('--mo-duration')
+          .trim();
+        return {
+          selected:
+            tab.ariaSelected === 'true' &&
+            tab.getAttribute('aria-controls') === incoming.id &&
+            panels.every((panel) =>
+              panel === incoming
+                ? !panel.hidden && panel.tabIndex === 0
+                : panel.hidden === 'until-found',
+            ),
+          effects: incoming.getAnimations().map(({ effect }) => ({
+            opacity: effect
+              .getKeyframes()
+              .map((frame) => Number(frame.opacity)),
+            duration: effect.getTiming().duration,
+          })),
+          limit: parseFloat(time) * (time.endsWith('ms') ? 1 : 1000),
+        };
+      },
+      index,
+    );
+    const label = `${skin} panel ${index} ${JSON.stringify(effects)}`;
+    assert.ok(selected, label);
+    assert.equal(effects.length, reduced ? 0 : 1, label);
+    if (!reduced) {
+      const [fade] = effects;
+      assert.ok(fade.opacity[0] < 1 && fade.opacity.at(-1) === 1, label);
+      assert.ok(fade.duration > 0 && fade.duration < limit, label);
+      duration ??= fade.duration;
+      assert.equal(fade.duration, duration, label);
+    }
+    await settle(page, widget);
+  }
+}
+
 /** Air moves one indicator between tabs, using the same curve in either direction. */
 async function checkTabs({ page, open, reduced }) {
   const list = '.js-tabs__nav';
@@ -366,13 +417,19 @@ async function checkTabs({ page, open, reduced }) {
     const last = nav.lastElementChild.getBoundingClientRect();
     const frame = nav.nextElementSibling;
     return {
+      fits: nav.scrollWidth === nav.clientWidth,
       centered:
         Math.abs(first.left - track.left - (track.right - last.right)) < 1,
       joined: Math.abs(frame.getBoundingClientRect().top - track.bottom) < 1,
       padded: parseFloat(getComputedStyle(frame).paddingInlineStart) >= 16,
     };
   });
-  assert.deepEqual(layout, { centered: true, joined: true, padded: true });
+  assert.deepEqual(layout, {
+    fits: true,
+    centered: true,
+    joined: true,
+    padded: true,
+  });
   const anchors = await page.evaluate(() =>
     CSS.supports(
       '(anchor-scope: none) and (top: anchor(top)) and (not (-moz-orient: inline))',
@@ -827,6 +884,7 @@ try {
         for (const check of [
           checkOffcanvas,
           checkDisclosures,
+          ...(skin !== 'none' ? [checkTabPanels] : []),
           ...(skin === 'air' ? [checkTabs] : []),
           checkNavigation,
           checkForms,

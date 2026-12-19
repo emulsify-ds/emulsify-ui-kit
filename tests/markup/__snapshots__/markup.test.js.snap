@@ -14532,7 +14532,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-enter skin sets the easing curve for entrances. accordion audio-player back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section stats-group tags teaser video"
+              data-token-keywords="--mo-easing-enter skin sets the easing curve for entrances. accordion audio-player back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section stats-group tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-easing-enter"
@@ -14579,12 +14579,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, audio-player, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, stats-group, tags, teaser, video.
+                Used by accordion, audio-player, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, stats-group, tabs, tags, teaser, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-exit skin sets the easing curve for exits. accordion audio-player back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section tags teaser video"
+              data-token-keywords="--mo-easing-exit skin sets the easing curve for exits. accordion audio-player back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-easing-exit"
@@ -14631,7 +14631,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, audio-player, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, tags, teaser, video.
+                Used by accordion, audio-player, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, tabs, tags, teaser, video.
               </p>
             </li>
             <li
@@ -53727,6 +53727,7 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                             <ul
                               aria-labelledby="tabs-colorway-builder-tabs:heading"
                               class="js-tabs__nav tabs__nav"
+                              data-tabs-alignment="center"
                               role="tablist"
                             >
                               <li
@@ -58961,6 +58962,7 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                           <ul
                             aria-labelledby="tabs-skin-settings-tabs:heading"
                             class="js-tabs__nav tabs__nav"
+                            data-tabs-alignment="center"
                             role="tablist"
                           >
                             <li
@@ -160047,6 +160049,7 @@ exports[`src/components/tabs/tabs.component.yml CMS attributes 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -160196,6 +160199,7 @@ exports[`src/components/tabs/tabs.component.yml base_class = renamed 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav renamed__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -160345,6 +160349,7 @@ exports[`src/components/tabs/tabs.component.yml blockname = parent 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -160494,6 +160499,7 @@ exports[`src/components/tabs/tabs.component.yml schema args 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -160643,6 +160649,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__alignment = "center" 1`] =
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -160767,7 +160774,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__alignment = "left" 1`] = `
   <div
     class="container js-container"
     data-align-container-intro="left"
-    data-component-alignment="left"
+    data-component-alignment="center"
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="none"
@@ -160792,6 +160799,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__alignment = "left" 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="left"
           role="tablist"
         >
           <li
@@ -160916,7 +160924,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__alignment = "right" 1`] = 
   <div
     class="container js-container"
     data-align-container-intro="left"
-    data-component-alignment="right"
+    data-component-alignment="center"
     data-component-layout="stacked"
     data-component-spacing="one"
     data-component-style="none"
@@ -160941,6 +160949,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__alignment = "right" 1`] = 
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="right"
           role="tablist"
         >
           <li
@@ -161090,6 +161099,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__alignment = null 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -161240,6 +161250,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__colorway = "blue-plate" 1`
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -161390,6 +161401,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__colorway = "cast-iron" 1`]
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -161540,6 +161552,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__colorway = "pilot-light" 1
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -161690,6 +161703,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__colorway = "sea-salt" 1`] 
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -161839,6 +161853,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__colorway = null 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -161989,6 +162004,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__colorway__variation = "dar
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -162139,6 +162155,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__colorway__variation = "lig
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -162288,6 +162305,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__colorway__variation = null
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -162437,6 +162455,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__display = "horizontal-plai
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -162586,6 +162605,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__display = null 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -162735,6 +162755,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 2 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -162884,6 +162905,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 3 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -163033,6 +163055,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 4 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -163182,6 +163205,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 5 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -163331,6 +163355,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__heading_level = 6 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -163480,6 +163505,911 @@ exports[`src/components/tabs/tabs.component.yml tabs__heading_level = null 1`] =
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
+          role="tablist"
+        >
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:hours"
+              aria-selected="true"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:hours"
+              role="tab"
+              tabindex="0"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Opening hours
+              </span>
+            </button>
+          </li>
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:services"
+              aria-selected="false"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:services"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Services
+              </span>
+            </button>
+          </li>
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:access"
+              aria-selected="false"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:access"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Building access
+              </span>
+            </button>
+          </li>
+        </ul>
+        <div
+          class="js-tabs__panels tabs__panels"
+        >
+           
+          <div
+            aria-labelledby="tabs-library-visit:tab:hours"
+            class="js-tabs__panel tabs__panel"
+            id="tabs-library-visit:panel:hours"
+            role="tabpanel"
+            tabindex="0"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Opening hours
+            </h3>
+             The library opens at 9 a.m. on weekdays and 10 a.m. on weekends. 
+          </div>
+          <div
+            aria-labelledby="tabs-library-visit:tab:services"
+            class="js-tabs__panel tabs__panel"
+            hidden="until-found"
+            id="tabs-library-visit:panel:services"
+            role="tabpanel"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Services
+            </h3>
+             Borrow books, use a study room, or ask a librarian for help. 
+          </div>
+          <div
+            aria-labelledby="tabs-library-visit:tab:access"
+            class="js-tabs__panel tabs__panel"
+            hidden="until-found"
+            id="tabs-library-visit:panel:access"
+            role="tabpanel"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Building access
+            </h3>
+             Use the ramp on the north side for a step-free entrance. 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/tabs/tabs.component.yml tabs__texture = "blueprint" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-texture="blueprint"
+    data-component-width="wide"
+    id="section-library-visit"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="js-tabs tabs"
+        data-tabs-display="horizontal-plain"
+        id="tabs-library-visit"
+      >
+        <h2
+          class="heading tabs__heading"
+          data-heading-style="h2"
+          id="tabs-library-visit:heading"
+        >
+          Visiting the library
+        </h2>
+        <ul
+          aria-labelledby="tabs-library-visit:heading"
+          class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
+          role="tablist"
+        >
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:hours"
+              aria-selected="true"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:hours"
+              role="tab"
+              tabindex="0"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Opening hours
+              </span>
+            </button>
+          </li>
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:services"
+              aria-selected="false"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:services"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Services
+              </span>
+            </button>
+          </li>
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:access"
+              aria-selected="false"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:access"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Building access
+              </span>
+            </button>
+          </li>
+        </ul>
+        <div
+          class="js-tabs__panels tabs__panels"
+        >
+           
+          <div
+            aria-labelledby="tabs-library-visit:tab:hours"
+            class="js-tabs__panel tabs__panel"
+            id="tabs-library-visit:panel:hours"
+            role="tabpanel"
+            tabindex="0"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Opening hours
+            </h3>
+             The library opens at 9 a.m. on weekdays and 10 a.m. on weekends. 
+          </div>
+          <div
+            aria-labelledby="tabs-library-visit:tab:services"
+            class="js-tabs__panel tabs__panel"
+            hidden="until-found"
+            id="tabs-library-visit:panel:services"
+            role="tabpanel"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Services
+            </h3>
+             Borrow books, use a study room, or ask a librarian for help. 
+          </div>
+          <div
+            aria-labelledby="tabs-library-visit:tab:access"
+            class="js-tabs__panel tabs__panel"
+            hidden="until-found"
+            id="tabs-library-visit:panel:access"
+            role="tabpanel"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Building access
+            </h3>
+             Use the ramp on the north side for a step-free entrance. 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/tabs/tabs.component.yml tabs__texture = "contour" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-texture="contour"
+    data-component-width="wide"
+    id="section-library-visit"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="js-tabs tabs"
+        data-tabs-display="horizontal-plain"
+        id="tabs-library-visit"
+      >
+        <h2
+          class="heading tabs__heading"
+          data-heading-style="h2"
+          id="tabs-library-visit:heading"
+        >
+          Visiting the library
+        </h2>
+        <ul
+          aria-labelledby="tabs-library-visit:heading"
+          class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
+          role="tablist"
+        >
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:hours"
+              aria-selected="true"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:hours"
+              role="tab"
+              tabindex="0"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Opening hours
+              </span>
+            </button>
+          </li>
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:services"
+              aria-selected="false"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:services"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Services
+              </span>
+            </button>
+          </li>
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:access"
+              aria-selected="false"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:access"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Building access
+              </span>
+            </button>
+          </li>
+        </ul>
+        <div
+          class="js-tabs__panels tabs__panels"
+        >
+           
+          <div
+            aria-labelledby="tabs-library-visit:tab:hours"
+            class="js-tabs__panel tabs__panel"
+            id="tabs-library-visit:panel:hours"
+            role="tabpanel"
+            tabindex="0"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Opening hours
+            </h3>
+             The library opens at 9 a.m. on weekdays and 10 a.m. on weekends. 
+          </div>
+          <div
+            aria-labelledby="tabs-library-visit:tab:services"
+            class="js-tabs__panel tabs__panel"
+            hidden="until-found"
+            id="tabs-library-visit:panel:services"
+            role="tabpanel"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Services
+            </h3>
+             Borrow books, use a study room, or ask a librarian for help. 
+          </div>
+          <div
+            aria-labelledby="tabs-library-visit:tab:access"
+            class="js-tabs__panel tabs__panel"
+            hidden="until-found"
+            id="tabs-library-visit:panel:access"
+            role="tabpanel"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Building access
+            </h3>
+             Use the ramp on the north side for a step-free entrance. 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/tabs/tabs.component.yml tabs__texture = "dot-grid" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-texture="dot-grid"
+    data-component-width="wide"
+    id="section-library-visit"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="js-tabs tabs"
+        data-tabs-display="horizontal-plain"
+        id="tabs-library-visit"
+      >
+        <h2
+          class="heading tabs__heading"
+          data-heading-style="h2"
+          id="tabs-library-visit:heading"
+        >
+          Visiting the library
+        </h2>
+        <ul
+          aria-labelledby="tabs-library-visit:heading"
+          class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
+          role="tablist"
+        >
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:hours"
+              aria-selected="true"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:hours"
+              role="tab"
+              tabindex="0"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Opening hours
+              </span>
+            </button>
+          </li>
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:services"
+              aria-selected="false"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:services"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Services
+              </span>
+            </button>
+          </li>
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:access"
+              aria-selected="false"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:access"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Building access
+              </span>
+            </button>
+          </li>
+        </ul>
+        <div
+          class="js-tabs__panels tabs__panels"
+        >
+           
+          <div
+            aria-labelledby="tabs-library-visit:tab:hours"
+            class="js-tabs__panel tabs__panel"
+            id="tabs-library-visit:panel:hours"
+            role="tabpanel"
+            tabindex="0"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Opening hours
+            </h3>
+             The library opens at 9 a.m. on weekdays and 10 a.m. on weekends. 
+          </div>
+          <div
+            aria-labelledby="tabs-library-visit:tab:services"
+            class="js-tabs__panel tabs__panel"
+            hidden="until-found"
+            id="tabs-library-visit:panel:services"
+            role="tabpanel"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Services
+            </h3>
+             Borrow books, use a study room, or ask a librarian for help. 
+          </div>
+          <div
+            aria-labelledby="tabs-library-visit:tab:access"
+            class="js-tabs__panel tabs__panel"
+            hidden="until-found"
+            id="tabs-library-visit:panel:access"
+            role="tabpanel"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Building access
+            </h3>
+             Use the ramp on the north side for a step-free entrance. 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/tabs/tabs.component.yml tabs__texture = "none" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+    id="section-library-visit"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="js-tabs tabs"
+        data-tabs-display="horizontal-plain"
+        id="tabs-library-visit"
+      >
+        <h2
+          class="heading tabs__heading"
+          data-heading-style="h2"
+          id="tabs-library-visit:heading"
+        >
+          Visiting the library
+        </h2>
+        <ul
+          aria-labelledby="tabs-library-visit:heading"
+          class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
+          role="tablist"
+        >
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:hours"
+              aria-selected="true"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:hours"
+              role="tab"
+              tabindex="0"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Opening hours
+              </span>
+            </button>
+          </li>
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:services"
+              aria-selected="false"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:services"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Services
+              </span>
+            </button>
+          </li>
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:access"
+              aria-selected="false"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:access"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Building access
+              </span>
+            </button>
+          </li>
+        </ul>
+        <div
+          class="js-tabs__panels tabs__panels"
+        >
+           
+          <div
+            aria-labelledby="tabs-library-visit:tab:hours"
+            class="js-tabs__panel tabs__panel"
+            id="tabs-library-visit:panel:hours"
+            role="tabpanel"
+            tabindex="0"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Opening hours
+            </h3>
+             The library opens at 9 a.m. on weekdays and 10 a.m. on weekends. 
+          </div>
+          <div
+            aria-labelledby="tabs-library-visit:tab:services"
+            class="js-tabs__panel tabs__panel"
+            hidden="until-found"
+            id="tabs-library-visit:panel:services"
+            role="tabpanel"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Services
+            </h3>
+             Borrow books, use a study room, or ask a librarian for help. 
+          </div>
+          <div
+            aria-labelledby="tabs-library-visit:tab:access"
+            class="js-tabs__panel tabs__panel"
+            hidden="until-found"
+            id="tabs-library-visit:panel:access"
+            role="tabpanel"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Building access
+            </h3>
+             Use the ramp on the north side for a step-free entrance. 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/tabs/tabs.component.yml tabs__texture = "waves" 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-texture="waves"
+    data-component-width="wide"
+    id="section-library-visit"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="js-tabs tabs"
+        data-tabs-display="horizontal-plain"
+        id="tabs-library-visit"
+      >
+        <h2
+          class="heading tabs__heading"
+          data-heading-style="h2"
+          id="tabs-library-visit:heading"
+        >
+          Visiting the library
+        </h2>
+        <ul
+          aria-labelledby="tabs-library-visit:heading"
+          class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
+          role="tablist"
+        >
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:hours"
+              aria-selected="true"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:hours"
+              role="tab"
+              tabindex="0"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Opening hours
+              </span>
+            </button>
+          </li>
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:services"
+              aria-selected="false"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:services"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Services
+              </span>
+            </button>
+          </li>
+          <li
+            class="tabs__item"
+            role="presentation"
+          >
+            <button
+              aria-controls="tabs-library-visit:panel:access"
+              aria-selected="false"
+              class="cta cta--clean js-tabs__tab tabs__tab"
+              data-cta-variant="clean"
+              id="tabs-library-visit:tab:access"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Building access
+              </span>
+            </button>
+          </li>
+        </ul>
+        <div
+          class="js-tabs__panels tabs__panels"
+        >
+           
+          <div
+            aria-labelledby="tabs-library-visit:tab:hours"
+            class="js-tabs__panel tabs__panel"
+            id="tabs-library-visit:panel:hours"
+            role="tabpanel"
+            tabindex="0"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Opening hours
+            </h3>
+             The library opens at 9 a.m. on weekdays and 10 a.m. on weekends. 
+          </div>
+          <div
+            aria-labelledby="tabs-library-visit:tab:services"
+            class="js-tabs__panel tabs__panel"
+            hidden="until-found"
+            id="tabs-library-visit:panel:services"
+            role="tabpanel"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Services
+            </h3>
+             Borrow books, use a study room, or ask a librarian for help. 
+          </div>
+          <div
+            aria-labelledby="tabs-library-visit:tab:access"
+            class="js-tabs__panel tabs__panel"
+            hidden="until-found"
+            id="tabs-library-visit:panel:access"
+            role="tabpanel"
+          >
+            <h3
+              class="tabs__panel-heading"
+            >
+              Building access
+            </h3>
+             Use the ramp on the north side for a step-free entrance. 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/tabs/tabs.component.yml tabs__texture = null 1`] = `
+<DocumentFragment>
+  <div
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="wide"
+    id="section-library-visit"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="js-tabs tabs"
+        data-tabs-display="horizontal-plain"
+        id="tabs-library-visit"
+      >
+        <h2
+          class="heading tabs__heading"
+          data-heading-style="h2"
+          id="tabs-library-visit:heading"
+        >
+          Visiting the library
+        </h2>
+        <ul
+          aria-labelledby="tabs-library-visit:heading"
+          class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -163629,6 +164559,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__width = "content" 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -163778,6 +164709,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__width = "full" 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -163927,6 +164859,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__width = "narrow" 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -164076,6 +165009,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__width = "wide" 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li
@@ -164225,6 +165159,7 @@ exports[`src/components/tabs/tabs.component.yml tabs__width = null 1`] = `
         <ul
           aria-labelledby="tabs-library-visit:heading"
           class="js-tabs__nav tabs__nav"
+          data-tabs-alignment="center"
           role="tablist"
         >
           <li

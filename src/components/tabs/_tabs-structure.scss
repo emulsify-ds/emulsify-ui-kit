@@ -25,6 +25,15 @@
     padding: 0 0 space(8);
     border-block-end: var(--bw-sm, 1px) solid transparent;
     list-style: none;
+
+    // On an overflowing row, keep the first tab reachable at the start.
+    &[data-tabs-alignment='center'] {
+      justify-content: safe center;
+    }
+
+    &[data-tabs-alignment='right'] {
+      justify-content: safe end;
+    }
   }
 
   .tabs__nav[data-tabs-fragment] {
