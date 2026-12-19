@@ -2107,10 +2107,10 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   let findings = issues;
   const requiredSurfaces = [];
   if (state?.gradientSurface) requiredSurfaces.push(state.gradientSurface);
-  // Axe can't resolve text over cover media. Measure every copy run on the
-  // actual image, including the default photo with no gradient selected.
+  // Include the video toggle outside the copy column. Axe can also flag
+  // text above the SVG in Structure only, even on the system surface.
   if (id === heroStory && !state?.gradientSurface)
-    requiredSurfaces.push('.container--hero .hero__content');
+    requiredSurfaces.push('.container--hero');
   if (id === gradientComparison)
     requiredSurfaces.push(...gradientOptions.map(gradientSurface));
   if (id === homeStory) requiredSurfaces.push(...homeGradients);
@@ -2125,8 +2125,9 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   }
   const extraScope = paintedBackgrounds[id];
   if (
-    skin !== 'none' &&
-    (skin === 'air' || requiredSurfaces.length || extraScope)
+    id === heroStory ||
+    (skin !== 'none' &&
+      (skin === 'air' || requiredSurfaces.length || extraScope))
   )
     findings = await reviewRenderedSurfaceContrast(
       page,
