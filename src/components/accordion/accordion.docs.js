@@ -107,6 +107,41 @@ In a Drupal template, pass the CMS attributes as \`accordion__attributes: attrib
 }, with_context: false) }}
 \`\`\`
 
+For a parent Accordion paragraph, configure \`field_items\` to render Accordion Item paragraphs. Each item has a required, publicly readable plain-text \`field_label\` and a formatted \`field_body\`. Render each child directly in the slot. This example uses the parent’s ID once per page.
+
+\`paragraph--accordion.html.twig\`
+
+\`\`\`twig
+{{ { '#cache': content.field_items['#cache']|default({}) } }}
+{% set set_id = 'faq-' ~ paragraph.id() %}
+{% set items %}
+  {% for child in content.field_items %}
+    {% if child['#paragraph'] is defined %}
+      {{ child|merge({ '#accordion_id': set_id }) }}
+    {% endif %}
+  {% endfor %}
+{% endset %}
+{{ include('emulsify-ui-kit:accordion', {
+  accordion__id: set_id,
+  accordion__attributes: attributes.toArray(),
+  accordion__items_content: items,
+}, with_context: false) }}
+\`\`\`
+
+\`paragraph--accordion-item.html.twig\`
+
+\`\`\`twig
+{% embed '@components/accordion/_accordion-item.twig' with {
+  accordion__id: elements['#accordion_id'],
+  accordion__item__id: 'item-' ~ paragraph.id(),
+  accordion__item__heading: paragraph.field_label.value,
+  accordion__item__heading_level: 2,
+  body: content.field_body,
+} only %}
+  {% block accordion__item__body_content %}{{ body }}{% endblock %}
+{% endembed %}
+\`\`\`
+
 ### WordPress
 
 In PHP, sanitize the introduction and each panel’s \`content\` with \`wp_kses_post()\`. Pass the results as \`intro_html\` and as the panel content in the item list, then capture each value in Twig.

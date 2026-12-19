@@ -25,7 +25,7 @@
  # - tabs__attributes: Attributes for the tabs wrapper.
  #
  # Slots:
- # - tabs__panels_content: Replace the generated panels with complete tabpanel elements. Not formatted.
+ # - tabs__panels_content: Supply complete panels by hand or embed @components/tabs/_tabs-panel.twig for each item and fill tabs__panel__body_content. Not formatted.
  #}
 
 {% set tabs__base_class = tabs__base_class|default('tabs') %}

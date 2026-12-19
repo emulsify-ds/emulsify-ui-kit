@@ -76,6 +76,47 @@ Use concise, distinct labels. Keep all panel content local so keyboard selection
 
 Pass slot variables by name when including this component (\`tabs__panels_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots. Panels leave their contents unformatted. Supply prose as a formatted text field or a Text component. Pass other rendered components directly. Use \`text__spacing: 'none'\` and \`text__width: 'full'\` for nested Text.
 
+Turn on **With Components** in the Tabs story to switch between a Teaser grid, a Media Box and an Accordion. Use **Active Tab** to check the initial selection.
+
+For composed panels, pass one item per tab with a stable \`id\`, a \`label\` and \`content: ''\` to satisfy the schema. In \`tabs__panels_content\`, embed \`@components/tabs/_tabs-panel.twig\` once per item in the same order. The partial supplies the panel’s ID, accessible name, classes, visibility and no-script heading. It uses \`tabs__panel__content\` unless you supply \`tabs__panel__body_content\`.
+
+Pass the same \`tabs__id\` to both templates. If you change \`tabs__base_class\`, pass it to both as well. Set \`tabs__panel__heading_level\` one level below the visible heading, up to 6. Without a visible heading, use the set’s own heading level. Set \`tabs__panel__selected\` for the item matching \`tabs__active\` or for the first item when no ID matches.
+
+In PHP Twig you can nest the embeds directly. In Twig.js, capture the panel loop before rendering Tabs, then pass the result as the \`tabs__panels_content\` variable.
+
+\`\`\`twig
+{% set items = [
+  { id: 'hours', label: 'Hours', content: '' },
+  { id: 'access', label: 'Access', content: '' },
+] %}
+{% embed 'emulsify-ui-kit:tabs' with {
+  tabs__id: 'library',
+  tabs__label: 'Visiting the library',
+  tabs__items: items,
+  tabs__active: 'access',
+} only %}
+  {% block tabs__panels_content %}
+    {% for item in tabs__items %}
+      {% embed '@components/tabs/_tabs-panel.twig' with {
+        tabs__id: tabs__id,
+        tabs__panel__id: item.id,
+        tabs__panel__label: item.label,
+        tabs__panel__heading_level: 2,
+        tabs__panel__selected: item.id == tabs__active,
+      } only %}
+        {% block tabs__panel__body_content %}
+          {{ include('emulsify-ui-kit:text', {
+            text__content: tabs__panel__id == 'hours' ? 'Open daily at 9.' : 'Use the north ramp.',
+            text__width: 'full',
+            text__spacing: 'none',
+          }, with_context: false) }}
+        {% endblock %}
+      {% endembed %}
+    {% endfor %}
+  {% endblock %}
+{% endembed %}
+\`\`\`
+
 ### Drupal
 
 Build \`tab_items\` with the rendered field or safe processed text for each panel’s \`content\` key. Pass the rendered introduction field separately.
@@ -92,6 +133,62 @@ Provide a page-unique \`tabs__id\` and stable, unique \`id\` values for items. T
   tabs__label: 'Event information'|t,
   tabs__text: content.field_panels_intro,
 }, with_context: false) }}
+\`\`\`
+
+For Paragraphs, configure the Tabs paragraph’s \`field_tabs\` to render Tab paragraphs in order. Each Tab has a required plain-text \`field_label\` visible to everyone who can see the Tab and a formatted \`field_body\`. Use a dedicated view mode for these children if they also appear outside Tabs.
+
+The parent uses the same child ID for the tab list and the panel. Set \`active_id\` in preprocess to a value such as \`tab-42\` to select that child. The first item wins when the value is missing or unknown. The parent passes its stable ID and the selection through each child’s render array. Render this set once per page, or add a stable placement suffix to \`set_id\` for repeated instances.
+
+\`paragraph--tabs.html.twig\`
+
+\`\`\`twig
+{{ { '#cache': content.field_tabs['#cache']|default({}) } }}
+{% set set_id = 'visit-' ~ paragraph.id() %}
+{% set items = [] %}
+{% set children = [] %}
+{% for child in content.field_tabs %}
+  {% if child['#paragraph'] is defined %}
+    {% set tab = child['#paragraph'] %}
+    {% set items = items|merge([{
+      id: 'tab-' ~ tab.id(), label: tab.field_label.value, content: '',
+    }]) %}
+    {% set children = children|merge([child]) %}
+  {% endif %}
+{% endfor %}
+{% if items %}
+  {% set active = active_id|default('') in items|column('id') ? active_id : items[0].id %}
+  {% set panels %}
+    {% for child in children %}
+      {{ child|merge({
+        '#tabs_id': set_id,
+        '#tabs_selected': items[loop.index0].id == active,
+      }) }}
+    {% endfor %}
+  {% endset %}
+  {{ include('emulsify-ui-kit:tabs', {
+    tabs__attributes: attributes.toArray(),
+    tabs__id: set_id,
+    tabs__label: 'Visitor information'|t,
+    tabs__items: items,
+    tabs__active: active,
+    tabs__panels_content: panels,
+  }, with_context: false) }}
+{% endif %}
+\`\`\`
+
+\`paragraph--tab.html.twig\`
+
+\`\`\`twig
+{% embed '@components/tabs/_tabs-panel.twig' with {
+  tabs__id: elements['#tabs_id'],
+  tabs__panel__id: 'tab-' ~ paragraph.id(),
+  tabs__panel__label: paragraph.field_label.value,
+  tabs__panel__heading_level: 2,
+  tabs__panel__selected: elements['#tabs_selected'],
+  body: content.field_body,
+} only %}
+  {% block tabs__panel__body_content %}{{ body }}{% endblock %}
+{% endembed %}
 \`\`\`
 
 ### WordPress
