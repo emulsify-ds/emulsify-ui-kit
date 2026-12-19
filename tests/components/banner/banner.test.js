@@ -204,36 +204,44 @@ test('renders the decorative Overlay backdrop outside the inner Container width'
   );
 });
 
-test('renders a muted, looping Overlay video with motion-aware playback controls', () => {
-  const section = renderBanner({
-    banner__style: 'overlay',
-    banner__media_type: 'video',
-    banner__video: {
-      sources: [{ src: '/tour.mp4' }],
-      tracks: [{ src: '/captions.vtt' }],
-      poster: '/preview.jpg',
-      show_placeholder: true,
-    },
-  });
-  const backdrop = section.querySelector(':scope > .banner__background');
-  const player = backdrop.querySelector('.js-video');
-  const video = player.querySelector('video');
+test.each(['none', 'option-1', 'option-2', 'option-3'])(
+  'keeps the muted Overlay video, poster and playback control with gradient %s',
+  (gradient) => {
+    const section = renderBanner({
+      banner__style: 'overlay',
+      banner__gradient: gradient,
+      banner__media_type: 'video',
+      banner__video: {
+        sources: [{ src: '/tour.mp4' }],
+        tracks: [{ src: '/captions.vtt' }],
+        poster: '/preview.jpg',
+        show_placeholder: true,
+      },
+    });
+    const backdrop = section.querySelector(':scope > .banner__background');
+    expect(backdrop).not.toBeNull();
+    const player = backdrop.querySelector('.js-video');
+    const video = player.querySelector('video');
 
-  expect(section.querySelector('.banner').dataset.bannerStyle).toBe('overlay');
-  expect(player.dataset).toMatchObject({
-    videoAutoplay: 'true',
-    videoDecorative: 'true',
-  });
-  expect(video.defaultMuted).toBe(true);
-  expect(video.loop).toBe(true);
-  expect(video.playsInline).toBe(true);
-  expect(video.autoplay).toBe(false);
-  expect(video.getAttribute('poster')).toBe('/preview.jpg');
-  expect(video.querySelector('source').getAttribute('src')).toBe('/tour.mp4');
-  expect(video.querySelector('track')).toBeNull();
-  expect(player.querySelector('.js-video__toggle').hidden).toBe(true);
-  expect(player.querySelector('.js-video__placeholder')).toBeNull();
-});
+    expect(section.querySelector('.banner').dataset.bannerStyle).toBe(
+      'overlay',
+    );
+    expect(player.dataset).toMatchObject({
+      videoAutoplay: 'true',
+      videoCover: 'true',
+      videoDecorative: 'true',
+    });
+    expect(video.defaultMuted).toBe(true);
+    expect(video.loop).toBe(true);
+    expect(video.playsInline).toBe(true);
+    expect(video.autoplay).toBe(false);
+    expect(video.getAttribute('poster')).toBe('/preview.jpg');
+    expect(video.querySelector('source').getAttribute('src')).toBe('/tour.mp4');
+    expect(video.querySelector('track')).toBeNull();
+    expect(player.querySelector('.js-video__toggle').hidden).toBe(true);
+    expect(player.querySelector('.js-video__placeholder')).toBeNull();
+  },
+);
 
 test.each([
   ['missing image', {}],
@@ -301,7 +309,18 @@ test.each(
       componentTexture: 'waves',
     });
     expect(section.querySelector('.banner').dataset.bannerStyle).toBe(style);
-    expect(section.querySelector('.banner__background')).toBeNull();
+    const background = section.querySelector(':scope > .banner__background');
+    if (style === 'overlay') {
+      expect(background).not.toBeNull();
+      expect(background.querySelector('img').getAttribute('src')).toBe(
+        '/workshop.jpg',
+      );
+      expect(background.querySelector('img').alt).toBe('');
+      expect(section.dataset.componentBackgroundMedia).toBe('true');
+    } else {
+      expect(background).toBeNull();
+      expect(section.dataset.componentBackgroundMedia).toBeUndefined();
+    }
     expect(Boolean(section.querySelector('.banner__media img'))).toBe(
       style === 'color-block',
     );
@@ -318,6 +337,8 @@ test('uses the default dark colorway for a media-free gradient Overlay', () => {
 
   expect(section.dataset.componentColorway).toBe('cast-iron dark');
   expect(section.dataset.componentGradient).toBe('option-1');
+  expect(section.dataset.componentBackgroundMedia).toBeUndefined();
+  expect(section.querySelector('.banner__background')).toBeNull();
   expect(section.dataset.componentTexture).toBeUndefined();
   expect(section.querySelector('.banner').dataset.bannerStyle).toBe('overlay');
 });

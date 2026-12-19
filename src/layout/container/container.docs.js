@@ -24,7 +24,7 @@ Container sets the width, colorway, and spacing for a page section. Use Cast Iro
 
 ## Anatomy & composition
 
-The outer wrapper contains a prefix, an inner wrapper, and a suffix. The inner wrapper holds an optional introduction and the \`container__content\` block. Override \`container__intro__link\` to provide a custom introduction link. A CSS layer paints the optional texture behind the content.
+The outer wrapper contains a prefix, an inner wrapper, and a suffix. The inner wrapper holds an optional introduction and the \`container__content\` block. Override \`container__intro__link\` to provide a custom introduction link. From front to back, the section paints content, texture, gradient and any decorative cover media.
 
 Pass introduction markup and composed slots with their own formatting. Use Text to apply prose styles.
 
@@ -107,6 +107,8 @@ Register the layout directory as a Twig namespace. In PHP, set \`$context['intro
 ## Theming
 
 Without its skin, Container keeps the width limits, alignment, section spacing, and responsive arrangement.
+
+For a background image or video, use <a href="./?path=/story/components-banner--banner&args=banner__style:overlay;banner__gradient:option-2;banner__texture:waves" target="_blank" rel="noopener">Banner Overlay</a>. Banner supplies the media and sets the internal \`data-component-background-media\` attribute. Air and Classic soften the gradient over the media. Without media, the gradient stays at full strength. Structure only shows the media without a gradient or texture.
 
 A selected Container sets the color scheme for native controls and scrollbars even when it paints no background. The outer wrapper, contained inner panel, glass and textures keep square corners in every skin, including with the Rounded preset.
 

@@ -313,14 +313,27 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
     settings: 'serif',
     colorway: 'cast-iron',
   });
+  const originals = cases.filter((c) => !c.bannerPhoto);
   for (const { id, args, singleVariation } of componentPreviews) {
-    const matching = cases.filter((c) => c.story === id && c.args === args);
+    const matching = originals.filter((c) => c.story === id && c.args === args);
     assert.equal(
       matching.length,
       id === emptyResults.id || singleVariation ? 1 : 2,
       id + ' ' + args,
     );
   }
+  assert.deepEqual(
+    cases
+      .filter((c) => c.bannerPhoto)
+      .map(({ story, args, bannerPhoto }) => [story, args, bannerPhoto]),
+    ['option-1', 'option-2', 'option-3'].flatMap((option) =>
+      ['amazon-river', 'aurora', 'unavailable'].map((photo) => [
+        'components-banner--banner',
+        `banner__style:overlay;banner__gradient:${option};banner__texture:waves;showSecondaryCta:!true`,
+        photo,
+      ]),
+    ),
+  );
   assert.deepEqual(
     cases.filter((c) => c.story === emptyResults.id).map((c) => c.args),
     [undefined, emptyResults.args],

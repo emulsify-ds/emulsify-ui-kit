@@ -115,5 +115,22 @@ export function contrastCases(stories, colorways, values) {
       }
     }
   }
-  return distinctPreviews(cases);
+  return distinctPreviews(cases).flatMap((preview) => {
+    // Keep the original Controls cases. Each gradient selects dark, so
+    // exercise the additional photos just once per colorway and setting.
+    const controls = gradientPreview(preview.story, preview.args)?.controls;
+    if (
+      controls?.banner__style !== 'overlay' ||
+      controls.banner__texture !== 'waves' ||
+      preview.variation !== choices[0].variation
+    )
+      return [preview];
+    return [
+      preview,
+      ...['amazon-river', 'aurora', 'unavailable'].map((bannerPhoto) => ({
+        ...preview,
+        bannerPhoto,
+      })),
+    ];
+  });
 }

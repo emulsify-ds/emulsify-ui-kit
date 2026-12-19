@@ -8,6 +8,7 @@
  * .js-video__toggle controls playback according to data-video-autoplay and
  * data-video-decorative, reading data-video-play-label and data-video-pause-label
  * for its name. data-video-playing reflects background playback for styling.
+ * Forced colors hide data-video-cover backgrounds, so pause those players.
  * Unload detaches listeners and restores native controls and placeholder state.
  */
 
@@ -291,19 +292,24 @@ function enhanceBackground(wrapper, media, signal) {
       media.setAttribute('aria-hidden', 'true');
     }
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    motion.addEventListener(
-      'change',
-      /**
-       * Stops automatic motion when reduced motion is requested.
-       *
-       * @param {MediaQueryListEvent} event - Updated motion preference.
-       */
-      (event) => {
-        if (event.matches) media.pause();
-      },
-      { signal },
-    );
-    if (!motion.matches) playNative(media, signal);
+    const forcedColors =
+      wrapper.dataset.videoCover === 'true'
+        ? window.matchMedia('(forced-colors: active)')
+        : null;
+
+    /**
+     * Stops playback when the viewer requests less motion or hides the cover.
+     *
+     * @param {MediaQueryListEvent} event - Updated display preference.
+     */
+    function pauseIfMatched(event) {
+      if (event.matches) media.pause();
+    }
+
+    // A viewer can press Play with reduced motion on, then enable forced colors.
+    motion.addEventListener('change', pauseIfMatched, { signal });
+    forcedColors?.addEventListener('change', pauseIfMatched, { signal });
+    if (!motion.matches && !forcedColors?.matches) playNative(media, signal);
   }
 
   /**

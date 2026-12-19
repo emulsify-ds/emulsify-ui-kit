@@ -261,7 +261,7 @@ props:
     banner__gradient:
       type: [string, 'null']
       title: Brand gradient
-      description: Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture. In Overlay, the gradient replaces decorative cover media.
+      description: Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture. In Overlay, decorative media shows through the gradient.
       enum: [none, option-1, option-2, option-3, null]
       default: none
     banner__texture:

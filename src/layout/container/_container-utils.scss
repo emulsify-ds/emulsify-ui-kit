@@ -27,3 +27,21 @@ $container-spacings: (
     }
   }
 }
+
+// The host gradient remains the fallback while the cover loads. Reuse its
+// exact stops above the cover, below the texture and outside the controls.
+@mixin gradient-over-media($opacity) {
+  @media screen {
+    &[data-component-background-media='true']:not(
+        [data-component-style='contained']
+      )::after {
+      pointer-events: none;
+      content: '';
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      opacity: $opacity;
+      background-image: inherit;
+    }
+  }
+}

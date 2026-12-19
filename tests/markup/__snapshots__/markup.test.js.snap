@@ -10593,7 +10593,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--bw-focus role sets the focus outline width above the accessibility floor. announcement audio-player back-to-top breadcrumbs code cta disclosure embed error-summary form-input forms language logo offcanvas pager process-list search slider social status table tabs teaser text video"
+              data-token-keywords="--bw-focus role sets the focus outline width above the accessibility floor. announcement audio-player back-to-top banner breadcrumbs code cta disclosure embed error-summary form-input forms language logo offcanvas pager process-list search slider social status table tabs teaser text video"
             >
               <button
                 aria-label="Copy --bw-focus"
@@ -10617,12 +10617,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 2px
               </code>
               <p>
-                Used by announcement, audio-player, back-to-top, breadcrumbs, code, cta, disclosure, embed, error-summary, form-input, forms, language, logo, offcanvas, pager, process-list, search, slider, social, status, table, tabs, teaser, text, video.
+                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, code, cta, disclosure, embed, error-summary, form-input, forms, language, logo, offcanvas, pager, process-list, search, slider, social, status, table, tabs, teaser, text, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--focus-offset role sets the distance between a focus outline and its control. announcement audio-player back-to-top breadcrumbs code cta disclosure embed error-summary form-input forms language logo offcanvas pager process-list search slider social status table tabs teaser text video"
+              data-token-keywords="--focus-offset role sets the distance between a focus outline and its control. announcement audio-player back-to-top banner breadcrumbs code cta disclosure embed error-summary form-input forms language logo offcanvas pager process-list search slider social status table tabs teaser text video"
             >
               <button
                 aria-label="Copy --focus-offset"
@@ -10646,7 +10646,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0.125rem
               </code>
               <p>
-                Used by announcement, audio-player, back-to-top, breadcrumbs, code, cta, disclosure, embed, error-summary, form-input, forms, language, logo, offcanvas, pager, process-list, search, slider, social, status, table, tabs, teaser, text, video.
+                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, code, cta, disclosure, embed, error-summary, form-input, forms, language, logo, offcanvas, pager, process-list, search, slider, social, status, table, tabs, teaser, text, video.
               </p>
             </li>
             <li
@@ -77379,6 +77379,7 @@ exports[`src/components/banner/banner.component.yml banner__style = "overlay" 1`
     class="container container--banner container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
+    data-component-background-media="true"
     data-component-bg="true"
     data-component-layout="stacked"
     data-component-spacing="two"
@@ -79166,6 +79167,7 @@ exports[`src/components/banner/banner.component.yml renders the Banner overlay g
     class="container container--banner container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
+    data-component-background-media="true"
     data-component-bg="true"
     data-component-colorway="sea-salt dark"
     data-component-gradient="option-1"
@@ -79174,6 +79176,18 @@ exports[`src/components/banner/banner.component.yml renders the Banner overlay g
     data-component-style="none"
     data-component-width="wide"
   >
+    <div
+      class="banner__background"
+    >
+      <img
+        alt=""
+        class="image"
+        height="451"
+        loading="eager"
+        src="assets/images/example/basic-camera-image.png"
+        width="847"
+      />
+    </div>
     <div
       class="container__inner"
     >
@@ -79260,6 +79274,7 @@ exports[`src/components/banner/banner.component.yml renders the Banner overlay g
     class="container container--banner container--with-bg js-container"
     data-align-container-intro="left"
     data-component-alignment="center"
+    data-component-background-media="true"
     data-component-bg="true"
     data-component-colorway="sea-salt dark"
     data-component-gradient="option-1"
@@ -79269,6 +79284,18 @@ exports[`src/components/banner/banner.component.yml renders the Banner overlay g
     data-component-texture="waves"
     data-component-width="wide"
   >
+    <div
+      class="banner__background"
+    >
+      <img
+        alt=""
+        class="image"
+        height="451"
+        loading="eager"
+        src="assets/images/example/basic-camera-image.png"
+        width="847"
+      />
+    </div>
     <div
       class="container__inner"
     >

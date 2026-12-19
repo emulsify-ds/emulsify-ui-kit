@@ -2,20 +2,24 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/backgrounds';
+@use '../../container-utils';
 
 $texture-url: '/assets/textures';
 
 @include skin {
   .container[data-component-gradient='option-1'] {
     @include backgrounds.brand-gradient;
+    @include container-utils.gradient-over-media(0.68);
   }
 
   .container[data-component-gradient='option-2'] {
     @include backgrounds.diagonal-gradient;
+    @include container-utils.gradient-over-media(0.62);
   }
 
   .container[data-component-gradient='option-3'] {
     @include backgrounds.aurora-gradient;
+    @include container-utils.gradient-over-media(0.58);
   }
 
   .container[data-component-gradient] {

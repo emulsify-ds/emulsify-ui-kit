@@ -93,12 +93,14 @@ it('omits rejected video sources, tracks, and poster images', () => {
 describe('video playback', () => {
   let reduceMotion;
   let motion;
+  let forcedColors;
   let behavior;
 
   beforeAll(async () => {
     globalThis.Drupal = { behaviors: {} };
     globalThis.once = once;
-    window.matchMedia = jest.fn(() => {
+    window.matchMedia = jest.fn((query) => {
+      if (query === '(forced-colors: active)') return forcedColors;
       motion = new EventTarget();
       motion.matches = reduceMotion;
       return motion;
@@ -109,6 +111,8 @@ describe('video playback', () => {
 
   beforeEach(() => {
     reduceMotion = false;
+    forcedColors = new EventTarget();
+    forcedColors.matches = false;
   });
 
   afterEach(() => {
@@ -367,6 +371,40 @@ describe('video playback', () => {
     expect(enabled.media.hasAttribute('muted')).toBe(true);
     expect(enabled.media.hasAttribute('autoplay')).toBe(false);
     expect(enabled.media.play).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([true, false])(
+    'only suppresses autoplay for hidden covers in forced colors (cover: %s)',
+    (cover) => {
+      forcedColors.matches = true;
+      const { element, media } = setup({
+        video__autoplay: true,
+        video__decorative: true,
+        video__attributes: cover ? { 'data-video-cover': 'true' } : {},
+      });
+      behavior.attach(element);
+      expect(media.paused).toBe(cover);
+    },
+  );
+
+  it('stops a manually played cover when forced colors hide it, even with reduced motion', () => {
+    reduceMotion = true;
+    const { element, media, toggle } = setup({
+      video__autoplay: true,
+      video__decorative: true,
+      video__attributes: { 'data-video-cover': 'true' },
+    });
+    behavior.attach(element);
+    toggle.click();
+    expect(media.paused).toBe(false);
+    const change = new Event('change');
+    change.matches = true;
+    forcedColors.dispatchEvent(change);
+    expect(media.paused).toBe(true);
+    expect(toggle.textContent).toBe('Play video');
+    behavior.detach(element, {}, 'unload');
+    forcedColors.dispatchEvent(change);
+    expect(media.pause).toHaveBeenCalledTimes(1);
   });
 
   it('mutes slotted background video before playback and restores its settings on unload', () => {
