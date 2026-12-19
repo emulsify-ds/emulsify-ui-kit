@@ -13715,7 +13715,8 @@
         "dataAttributes": {
           "data-tabs-display": [
             "horizontal-plain"
-          ]
+          ],
+          "data-tabs-fragment": []
         },
         "customProperties": {
           "--tabs-background-color-hover": [

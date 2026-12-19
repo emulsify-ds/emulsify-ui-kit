@@ -6,8 +6,11 @@
  * .js-tabs__panel under .js-tabs__panels. Selection updates aria-selected,
  * panel visibility and tab stops, and data-tabs-enhanced identifies initialized
  * markup. beforematch selects a panel found by the browser without moving focus.
- * Drupal.behaviors.emulsifyTabs uses once() to attach widgets and clears their
- * listeners and markers on unload.
+ * Clicks and navigation keys replace the URL fragment. The capture phase of
+ * emulsify:fragment reveals nested panels from the outside in without focus.
+ * data-tabs-fragment applies scroll clearance just for the linked list.
+ * Drupal.behaviors.emulsifyTabs uses the emulsify-tabs once key and releases
+ * listeners, pending scrolling and markers on unload.
  */
 
 /**
@@ -169,8 +172,9 @@
      * Keeps one visible panel and one tab in the sequential focus order.
      *
      * @param {number} index - The position of the active tab.
+     * @param {boolean} [rescueFocus=true] - Move stranded focus except during fragment navigation.
      */
-    function select(index) {
+    function select(index, rescueFocus = true) {
       const focused = widget.ownerDocument.activeElement;
       const focusWouldHide = pairs.some(
         /**
@@ -198,59 +202,122 @@
           syncAttribute(panel, 'tabindex', selected ? '0' : null);
         },
       );
-      if (focusWouldHide) pairs[index].panel.focus({ preventScroll: true });
+      if (rescueFocus && focusWouldHide)
+        pairs[index].panel.focus({ preventScroll: true });
     }
 
     /**
-     * Selects the tab named by a valid tab or panel fragment.
+     * Records an explicit user selection without navigating or creating history.
+     *
+     * @param {number} index - The selected pair in this tab list.
      */
-    function selectFragment() {
-      let fragment;
-      try {
-        fragment = decodeURIComponent(window.location.hash.slice(1));
-      } catch {
-        return;
-      }
-      const index = pairs.findIndex(
-        /**
-         * Allows deep links to use the ID of either side of a tab pair.
-         *
-         * @param {TabPair} pair - A validated tab relationship.
-         * @param {HTMLElement} pair.tab - The paired tab.
-         * @param {HTMLElement} pair.panel - The paired panel.
-         * @returns {boolean} Whether either ID matches the fragment.
-         */
-        ({ tab, panel }) => [tab.id, panel.id].includes(fragment),
-      );
-      if (index !== -1) select(index);
+    function writeFragment(index) {
+      const url = new URL(window.location.href);
+      url.hash = pairs[index].panel.id;
+      window.history.replaceState(window.history.state, '', url);
     }
 
-    select(defaultIndex);
+    /**
+     * Resolves the current link without using its ID in a CSS selector.
+     *
+     * @returns {Element|null} The linked node or null for missing or malformed links.
+     */
+    function fragmentTarget() {
+      const { hash } = window.location;
+      if (!hash) return null;
+      try {
+        return widget.ownerDocument.getElementById(
+          decodeURIComponent(hash.slice(1)),
+        );
+      } catch {
+        return null;
+      }
+    }
+
+    /**
+     * Wait for outer behaviors to reveal their panels, even on late attach.
+     *
+     * @param {Element} element - Widget or linked element on the reveal path.
+     * @returns {boolean} Whether it or a containing element is still hidden.
+     */
+    function isHidden(element) {
+      for (let node = element; node; node = node.parentElement) {
+        if (node.hidden) return true;
+      }
+      return false;
+    }
+
+    let scrollFrame;
+
+    /**
+     * Reveals this level before nested widgets handle the same fragment.
+     *
+     * @param {Event|CustomEvent} event - A browser match or a link with a shared scroll destination.
+     */
+    function revealFragment(event) {
+      const { target, detail } = event;
+      const index = pairs.findIndex(
+        /**
+         * Matches either side of a tab pair, including IDs within its content.
+         *
+         * @param {TabPair} pair - A validated pair in this widget.
+         * @returns {boolean} Whether this pair contains the destination.
+         */
+        ({ tab, panel }) => tab.contains(target) || panel.contains(target),
+      );
+      if (index === -1 || isHidden(widget)) return;
+      const find = event.type === 'beforematch';
+      // Fragment navigation can fire beforematch before hashchange. Only
+      // rescue focus for a search that would otherwise hide the focused panel.
+      select(index, find && !pairs[index].panel.contains(fragmentTarget()));
+      if (find) return;
+
+      // An inner component can claim the scroll before the next paint.
+      detail.start = list;
+      window.cancelAnimationFrame(scrollFrame);
+      scrollFrame = window.requestAnimationFrame(
+        /** Scroll only the deepest control once all behaviors have attached. */
+        () => {
+          if (
+            detail.start !== list ||
+            !target.isConnected ||
+            isHidden(target) ||
+            window.location.hash !== detail.hash
+          )
+            return;
+          // A panel inserted after navigation may never match :target.
+          list.setAttribute('data-tabs-fragment', '');
+          list.scrollIntoView({
+            block: 'start',
+            behavior: window.matchMedia(
+              '(prefers-reduced-motion: no-preference)',
+            ).matches
+              ? 'smooth'
+              : 'instant',
+          });
+          list.removeAttribute('data-tabs-fragment');
+        },
+      );
+    }
+
+    /** Reconcile the URL even when the browser revealed a panel before attach. */
+    function selectFragment() {
+      const target = fragmentTarget();
+      if (widget.contains(target)) {
+        target.dispatchEvent(
+          new CustomEvent('emulsify:fragment', {
+            detail: { hash: window.location.hash },
+          }),
+        );
+      }
+    }
+
+    const capture = { ...options, capture: true };
+    widget.addEventListener('emulsify:fragment', revealFragment, capture);
+    widget.addEventListener('beforematch', revealFragment, capture);
+    select(defaultIndex, false);
     selectFragment();
     window.addEventListener('hashchange', selectFragment, options);
-
-    widget.addEventListener(
-      'beforematch',
-      /**
-       * Synchronizes selection before the browser reveals an owned panel.
-       *
-       * @param {Event} event - The browser's reveal event for the matching panel.
-       */
-      (event) => {
-        const index = pairs.findIndex(
-          /**
-           * Identifies a panel owned by this widget.
-           *
-           * @param {TabPair} pair - A validated tab relationship.
-           * @param {HTMLElement} pair.panel - The paired panel.
-           * @returns {boolean} Whether this panel is about to be revealed.
-           */
-          ({ panel }) => panel === event.target,
-        );
-        if (index !== -1) select(index);
-      },
-      options,
-    );
 
     list.addEventListener(
       'focusin',
@@ -278,12 +345,7 @@
         if (index === -1) return;
 
         select(index);
-        // Preserve the current history entry while recording the new selection.
-        window.history.replaceState(
-          window.history.state,
-          '',
-          '#' + pairs[index].panel.id,
-        );
+        writeFragment(index);
       },
       options,
     );
@@ -312,7 +374,9 @@
 
         event.preventDefault();
         // The delegated focus handler selects the newly focused tab.
-        tabs[destinations[event.key]].focus();
+        const destination = destinations[event.key];
+        tabs[destination].focus();
+        writeFragment(destination);
       },
       options,
     );
@@ -326,6 +390,7 @@
        */
       () => {
         controller.abort();
+        window.cancelAnimationFrame(scrollFrame);
         widget.removeAttribute('data-tabs-enhanced');
         select(defaultIndex);
         pairs.forEach(

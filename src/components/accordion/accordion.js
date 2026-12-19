@@ -4,7 +4,10 @@
  * CTA owns individual disclosure states and native button activation.
  * .js-accordion__bulk uses data-accordion-bulk to request states through
  * emulsify:set-expanded. Drupal.behaviors.emulsifyAccordion uses once() for
- * roots and toggles. Unload releases listeners and restores bulk button states.
+ * .js-accordion roots and .js-accordion__toggle buttons. After CTA updates
+ * aria-expanded, individual clicks (including keyboard activation) link to
+ * .js-accordion__item. Capturing emulsify:fragment reveals nested items without
+ * moving focus. Unload releases listeners and restores bulk button states.
  */
 
 Drupal.behaviors.emulsifyAccordion =
@@ -137,6 +140,46 @@ Drupal.behaviors.emulsifyAccordion =
     }
 
     /**
+     * Reads encoded links without interpolating IDs into a selector.
+     *
+     * @param {Document} doc - Document containing the linked item.
+     * @returns {Element|null} The current fragment target, when it exists.
+     */
+    function fragmentTarget(doc) {
+      const { hash } = doc.defaultView.location;
+      if (!hash) return null;
+      try {
+        return doc.getElementById(decodeURIComponent(hash.slice(1)));
+      } catch {
+        return null;
+      }
+    }
+
+    /**
+     * Handles individual activations after CTA has updated the disclosure.
+     * Its generic toggle event also fires on attach, bulk actions and search.
+     *
+     * @param {MouseEvent} event - A pointer or keyboard click bubbling from CTA.
+     */
+    function itemClick(event) {
+      const toggle = event.target.closest?.(toggleSelector);
+      if (
+        toggle?.closest(rootSelector) !== event.currentTarget ||
+        !once.filter('emulsify-accordion-toggle', [toggle]).length
+      )
+        return;
+      const item = toggle.closest(itemSelector);
+      const doc = item.ownerDocument;
+      const expanded = isExpanded(toggle);
+      if (!item.id || (!expanded && fragmentTarget(doc) !== item)) return;
+
+      const { history, location } = doc.defaultView;
+      const url = new URL(location.href);
+      url.hash = expanded ? item.id : '';
+      history.replaceState(history.state, '', url);
+    }
+
+    /**
      * Requests the selected bulk action for this Accordion's disclosures.
      *
      * @param {MouseEvent} event - Native button activation bubbling to the root.
@@ -170,35 +213,86 @@ Drupal.behaviors.emulsifyAccordion =
     }
 
     /**
-     * Opens the item and its ancestor panels when a fragment points into them.
+     * Replays the reveal path when a containing item becomes ready.
      *
      * @param {Document} doc - Document whose URL supplies the fragment.
+     * @param {Element} [toggle] - Newly available CTA, omitted on hashchange.
      */
-    function openFragment(doc) {
-      let id = doc.defaultView.location.hash.slice(1);
-      try {
-        id = decodeURIComponent(id);
-      } catch {
-        // An invalid escape should not interrupt behavior attachment.
+    function openFragment(doc, toggle) {
+      const target = fragmentTarget(doc);
+      if (
+        !target?.closest(itemSelector) ||
+        (toggle && !toggle.closest(itemSelector).contains(target))
+      )
+        return;
+      target.dispatchEvent(
+        new CustomEvent('emulsify:fragment', {
+          detail: { hash: doc.defaultView.location.hash },
+        }),
+      );
+    }
+
+    /**
+     * Wait for outer behaviors to reveal their panels, even on late attach.
+     *
+     * @param {Element} element - Widget or linked element on the reveal path.
+     * @returns {boolean} Whether it or a containing element is still hidden.
+     */
+    function isHidden(element) {
+      for (let node = element; node; node = node.parentElement) {
+        if (node.hidden) return true;
       }
-      const target = id ? doc.getElementById(id) : null;
-      let opened = false;
-      for (
-        let item = target?.closest(itemSelector);
-        item;
-        item = item.parentElement?.closest(itemSelector)
-      ) {
-        const toggle = item.querySelector(toggleSelector);
-        if (
-          toggle?.closest(itemSelector) === item &&
-          !toggle.hidden &&
-          !isExpanded(toggle)
-        ) {
-          requestExpanded(toggle, true);
-          opened ||= isExpanded(toggle);
-        }
-      }
-      if (opened) target.scrollIntoView?.();
+      return false;
+    }
+
+    let scrollFrame;
+
+    /**
+     * Opens this Accordion's item before any nested widget handles the link.
+     *
+     * @param {Event|CustomEvent} event - A browser match or a link with a shared scroll destination.
+     */
+    function revealFragment(event) {
+      const root = event.currentTarget;
+      if (isHidden(root)) return;
+      const { target, detail } = event;
+      const toggle = readyToggles(root).find(
+        /**
+         * Limits this step to the item owned by the current Accordion.
+         *
+         * @param {Element} button - A ready CTA toggle.
+         * @returns {boolean} Whether the link points into this item.
+         */
+        (button) => button.closest(itemSelector).contains(target),
+      );
+      if (!toggle) return;
+      if (!isExpanded(toggle)) requestExpanded(toggle, true);
+      if (event.type === 'beforematch') return;
+
+      const item = toggle.closest(itemSelector);
+      detail.start = item;
+      const win = root.ownerDocument.defaultView;
+      win.cancelAnimationFrame(scrollFrame);
+      scrollFrame = win.requestAnimationFrame(
+        /** Leave scrolling to a more deeply nested control if one claimed it. */
+        () => {
+          if (
+            detail.start !== item ||
+            !target.isConnected ||
+            isHidden(target) ||
+            win.location.hash !== detail.hash ||
+            !rootCleanups.has(root)
+          )
+            return;
+          item.scrollIntoView({
+            block: 'start',
+            behavior: win.matchMedia('(prefers-reduced-motion: no-preference)')
+              .matches
+              ? 'smooth'
+              : 'instant',
+          });
+        },
+      );
     }
 
     /**
@@ -216,7 +310,7 @@ Drupal.behaviors.emulsifyAccordion =
       ) {
         return;
       }
-      if (prepareToggle(toggle)) openFragment(root.ownerDocument);
+      if (prepareToggle(toggle)) openFragment(root.ownerDocument, toggle);
       updateControls(root);
     }
 
@@ -245,7 +339,6 @@ Drupal.behaviors.emulsifyAccordion =
             { signal: controller.signal },
           );
         }
-        let enhanced = false;
         for (const root of roots) {
           if (once('emulsify-accordion', [root]).length) {
             const restorers = [];
@@ -254,14 +347,16 @@ Drupal.behaviors.emulsifyAccordion =
             }
             rootCleanups.set(root, restorers);
             root.addEventListener('click', bulkClick);
+            root.addEventListener('click', itemClick);
+            root.addEventListener('emulsify:fragment', revealFragment, true);
+            root.addEventListener('beforematch', revealFragment, true);
             root.addEventListener('emulsify:toggle', toggleChanged);
           }
           for (const toggle of owned(root, toggleSelector)) {
-            if (prepareToggle(toggle)) enhanced = true;
+            if (prepareToggle(toggle)) openFragment(doc, toggle);
           }
           updateControls(root);
         }
-        if (enhanced) openFragment(doc);
       },
 
       /**
@@ -282,6 +377,9 @@ Drupal.behaviors.emulsifyAccordion =
           within(context, rootSelector),
         )) {
           root.removeEventListener('click', bulkClick);
+          root.removeEventListener('click', itemClick);
+          root.removeEventListener('emulsify:fragment', revealFragment, true);
+          root.removeEventListener('beforematch', revealFragment, true);
           root.removeEventListener('emulsify:toggle', toggleChanged);
           for (const restore of rootCleanups.get(root) ?? []) restore();
           rootCleanups.delete(root);
@@ -292,6 +390,7 @@ Drupal.behaviors.emulsifyAccordion =
         if (
           !once.filter('emulsify-accordion', within(doc, rootSelector)).length
         ) {
+          doc.defaultView.cancelAnimationFrame(scrollFrame);
           fragments.get(doc)?.abort();
           fragments.delete(doc);
           once.remove('emulsify-accordion-fragment', [doc.documentElement]);

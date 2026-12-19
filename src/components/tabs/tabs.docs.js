@@ -49,7 +49,7 @@ Pass introduction markup in \`tabs__text\` and panel markup in \`tabs__items[].c
 
 ## Variants
 
-The horizontal list wraps onto additional lines in a narrow container. The selected tab follows \`tabs__active\` on first paint, or the first tab when that input has no match. The behavior honors a URL fragment that points to a tab or panel.
+The horizontal list wraps onto additional lines in a narrow container. The selected tab follows \`tabs__active\` on first paint, or the first tab when that input has no match. A matching URL fragment takes priority over that selection.
 
 ## Accessibility
 
@@ -73,6 +73,16 @@ Inactive panels use \`hidden="until-found"\` and leave the tab order. In support
 Use concise, distinct labels. Keep all panel content local so keyboard selection updates immediately. Provide a visible heading for the set or a specific \`tabs__label\`.
 
 ## Integration
+
+**Link to a tab**
+
+Click a tab or select it with Left, Right, Home or End, then copy the page URL. The fragment names the panel, for example \`#tabs-library-visit:panel:access\`. A tab ID or the ID of an element inside a panel also works. Opening the link reveals enclosing tabs and accordion items first and scrolls to the tab list without moving focus.
+
+The last tab or individual accordion item you open supplies the fragment. Selecting a tab replaces the current history entry, so Back still returns to the previous page. Find in page leaves the URL alone.
+
+In Storybook, open the canvas in a new tab and copy the iframe URL. The manager address stays the same. For sticky site headers and Drupal toolbars, set \`scroll-padding-block-start\` on the scroll container to their combined height.
+
+In Drupal, derive \`tabs__id\` and item IDs from stable entity identifiers. Include the placement when an entity appears twice. Translated labels and row positions can change.
 
 Pass slot variables by name when including this component (\`tabs__panels_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots. Panels leave their contents unformatted. Supply prose as a formatted text field or a Text component. Pass other rendered components directly. Use \`text__spacing: 'none'\` and \`text__width: 'full'\` for nested Text.
 

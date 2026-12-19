@@ -155,12 +155,14 @@ describe.each(['CTA first', 'Accordion first'])('%s', (order) => {
     await user.tab({ shift: true });
     expect(document.activeElement).toBe(first);
     await user.keyboard('{Enter}');
+    expect(window.location.hash).toBe('#accordion-library--hours');
     expect(first.getAttribute('aria-expanded')).toBe('true');
     expect(panel.hasAttribute('hidden')).toBe(false);
     await user.tab();
     expect(document.activeElement).toBe(link);
     await user.tab({ shift: true });
     await user.keyboard(' ');
+    expect(window.location.hash).toBe('');
     expect(first.getAttribute('aria-expanded')).toBe('false');
     expect(panel.getAttribute('hidden')).toBe('until-found');
     expect(document.activeElement).toBe(first);
@@ -197,6 +199,35 @@ describe.each(['CTA first', 'Accordion first'])('%s', (order) => {
     expect(document.activeElement).toBe(collapse);
   });
 
+  test('only individual activations replace the current URL and only the named item clears it', () => {
+    const url = '/library?section=help&lang=en';
+    const state = { key: 'visit' };
+    window.history.replaceState(state, '', url + '#intro');
+    const length = window.history.length;
+    document.body.innerHTML = render({ accordion__show_controls: true });
+    attach(document);
+    const [expand, collapse] = document.querySelectorAll('.js-accordion__bulk');
+    expand.click();
+    expect(window.location.hash).toBe('#intro');
+    collapse.click();
+    getPanel(getToggle()).dispatchEvent(
+      new Event('beforematch', { bubbles: true }),
+    );
+    expect(window.location.hash).toBe('#intro');
+
+    getToggle('rooms').querySelector('.cta__label').click();
+    expect(window.location.hash).toBe('#accordion-library--rooms');
+    getToggle().click();
+    expect(window.location.hash).toBe('#accordion-library--rooms');
+    collapse.click();
+    expect(window.location.hash).toBe('#accordion-library--rooms');
+    expand.click();
+    getToggle('rooms').click();
+    expect(window.location.href).toBe(window.location.origin + url);
+    expect(window.history.length).toBe(length);
+    expect(window.history.state).toEqual(state);
+  });
+
   test('opens a matching fragment on attach and after hash changes', () => {
     document.body.innerHTML = render();
     window.history.replaceState(null, '', '#accordion-library--%68ours');
@@ -205,6 +236,7 @@ describe.each(['CTA first', 'Accordion first'])('%s', (order) => {
     expect(getPanel(getToggle('rooms')).hidden).toBe(true);
 
     getToggle().click();
+    expect(window.location.hash).toBe('');
     attach(document);
     expect(getPanel(getToggle()).hidden).toBe(true);
 
@@ -246,6 +278,9 @@ describe.each(['CTA first', 'Accordion first'])('%s', (order) => {
     detach(root);
 
     expect(root.isEqualNode(initialMarkup)).toBe(true);
+    // A still-linked item would reopen on the next attachment.
+    expect(window.location.hash).toBe('#accordion-library--hours');
+    window.history.replaceState(null, '', '/');
     getPanel(getToggle()).dispatchEvent(
       new Event('beforematch', { bubbles: true }),
     );

@@ -83,9 +83,19 @@ Write a concise question or topic for each item heading. Add an introduction whe
 
 ## Integration
 
-Pass a page-unique \`accordion__id\` and supply \`id\`, \`heading\`, and \`content\` for each item. Use identifiers with letters and digits separated by single hyphens or underscores. Link to an item using \`#accordion-{accordion__id}--{item.id}\`. The panel leaves its contents unformatted. Supply prose as a formatted text field or a Text component. Pass other rendered components directly. Use \`text__spacing: 'none'\` and \`text__width: 'full'\` for nested Text.
+Pass a page-unique \`accordion__id\` and supply \`id\`, \`heading\`, and \`content\` for each item. Use identifiers with letters and digits separated by single hyphens or underscores. The panel leaves its contents unformatted. Supply prose as a formatted text field or a Text component. Pass other rendered components directly. Use \`text__spacing: 'none'\` and \`text__width: 'full'\` for nested Text.
 
 To compose the items, pass rendered content in \`accordion__items_content\`. The slot can include \`@components/accordion/_accordion-item.twig\` with the accordion ID, a distinct item ID, and the intended level. Supply structured panel markup through that partial's \`accordion__item__body_content\` slot. Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
+
+**Link to an item**
+
+Open one item with a click, Enter or Space and copy the URL. Its fragment is \`#accordion-{accordion__id}--{item.id}\`, for example \`#accordion-library-services--meeting-rooms\`. Following a link to the item or an ID inside it opens the enclosing panels from the outside in and scrolls to the item's heading without moving focus.
+
+The last tab or individual item you open replaces the fragment in the current history entry. Closing the named item clears its fragment and keeps the path and query. Closing another item, Expand all, Collapse all and Find in page leave the URL alone.
+
+In Storybook, open the canvas in a new tab and copy the iframe URL. The manager address stays the same. For sticky site headers and Drupal toolbars, set \`scroll-padding-block-start\` on the scroll container to their combined height.
+
+In Drupal, use stable IDs from the parent and child entities. Include a placement identifier for repeated instances so links survive edits and reordering.
 
 ### Drupal
 
