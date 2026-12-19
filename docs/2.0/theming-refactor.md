@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
 
-- [ ] [113 · Hero redesign](refinement-prompts.md#113-hero-redesign) · `2.0/113-hero-redesign` — Make Hero a large, full-bleed page opener with height controls.
 - [ ] [114 · Reverse motion](refinement-prompts.md#114-reverse-motion) · `2.0/114-reverse-motion` — Give every state-triggered animation a matching exit.
 - [ ] [115 · Tabs panel blocks](refinement-prompts.md#115-tabs-panel-blocks) · `2.0/115-tabs-panel-blocks` — Compose Tabs panels from other components through a panel partial and its Twig block.
 - [ ] [116 · Deep links](refinement-prompts.md#116-deep-links) · `2.0/116-deep-links` — Write and follow URL fragments for Tabs and Accordion items.
@@ -328,3 +327,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [110 · Remove Summary Box](refinement-prompts.md#110-remove-summary-box) · `2.0/110-remove-summary-box` · [#326](https://github.com/emulsify-ds/emulsify-ui-kit/pull/326) — Remove Summary Box and compose key points from other components.
 - [x] [111 · Gradient options](refinement-prompts.md#111-gradient-options) · `2.0/111-gradient-options` · [#327](https://github.com/emulsify-ds/emulsify-ui-kit/pull/327) — Offer None and three brand gradients on Container, Banner and six more sections.
 - [x] [112 · Layered backgrounds](refinement-prompts.md#112-layered-backgrounds) · `2.0/112-layered-backgrounds` · [#328](https://github.com/emulsify-ds/emulsify-ui-kit/pull/328) — Stack texture, then gradient, over background media.
+- [x] [113 · Hero redesign](refinement-prompts.md#113-hero-redesign) · `2.0/113-hero-redesign` · [#329](https://github.com/emulsify-ds/emulsify-ui-kit/pull/329) — Make Hero a large, full-bleed page opener with height controls.

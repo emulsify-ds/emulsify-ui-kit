@@ -9,21 +9,21 @@ export default {
     component: `
 ## Overview
 
-Hero introduces a page or major section with a display heading, supporting copy, and up to two actions.
+Use Hero once, first in \`main\`. It introduces the page with a display heading, supporting copy and up to two actions. The heading defaults to \`h1\`. If the page already has a title, choose the next level in the outline.
 
 Use Page Title when the page needs its primary \`h1\` with a place for optional breadcrumbs above it.
-Use Banner when a section introduction needs independent copy alignment and a slot for a caption below its media.
+Use [Banner](./?path=/docs/components-banner--docs) for a feature further down the page.
 
 ### When to use
 
 - Introduce a landing page with one prominent heading and a short summary.
 - Pair an opening message with one or two next steps, such as exploring a collection or booking a visit.
-- Use a tall opening section when a photograph or a silent video helps establish the subject.
+- Choose an expansive opening photograph or a silent video that establishes the subject.
 
 ### When not to use
 
 - Use Page Title for a standard page heading with optional breadcrumbs.
-- Use Banner when an editorial feature needs independently aligned copy or uses a contrasting copy panel.
+- Use Banner to introduce a section with its own copy panel.
 
 ## Anatomy & composition
 
@@ -37,9 +37,21 @@ Pass the rendered introduction in \`hero__text\`. The introduction and composed 
 
 ## Variants
 
-Set the media type to image, video, or none. Place media on either side when the container is wide enough. The tall variant adds a minimum height to the wide layout. Set the heading level to match the page outline.
+Overlay fills the section with media behind the copy. Split fills the left or right half and stacks media after the copy on narrow screens. Hero uses Split for captions, credits and foreground players so they remain visible and operable.
 
-The Hero paints its background by default. Choose \`option-1\`, \`option-2\` or \`option-3\` for \`hero__gradient\` to span the copy and media columns with a gradient in the dark variation. The default \`none\` respects \`hero__show_background\`. [Compare the gradients](./?path=/story/layout-container--gradients).
+| Try in Controls | Settings from Reset |
+| --- | --- |
+| Full-screen photo | Image, Overlay and Full screen are already selected. |
+| Background footage | Choose Video. Leave Background Video on. |
+| Composed illustration | Choose Illustration to render an SVG in \`hero__media_content\`. |
+| Photo on the right | Choose Split with Media Alignment set to Right. |
+| Content height | Choose Auto under Hero Height. |
+
+The story starts at Full screen to show the largest option. In Twig, \`hero__height\` defaults to \`three-quarters\` (75svh). Use \`half\` for 50svh, \`full\` for 100svh minus the space above the opener, or \`auto\` to fit its contents. These are minimum heights. Copy can grow and actions can wrap. The Hero behavior measures the offset on attachment and when the kit Header resizes. Without JavaScript, Full uses 100svh.
+
+Set \`hero__alignment\` to \`left\` (default), \`center\` or \`right\` for the copy. Set \`hero__media_alignment\` to \`left\` or \`right\` (default) to place Split media. Use \`hero__media_position\` to keep the \`center\` (default), \`top\`, \`bottom\`, \`left\` or \`right\` of cropped media in view.
+
+The Hero paints its background by default. Choose \`option-1\`, \`option-2\` or \`option-3\` for \`hero__gradient\` to select the dark variation. Add \`waves\`, \`blueprint\`, \`dot-grid\` or \`contour\` with \`hero__texture\` (default \`none\`). In Overlay, the texture sits over the gradient and cover media. The default \`none\` respects \`hero__show_background\`. [Compare the gradients](./?path=/story/layout-container--gradients).
 
 ## Accessibility
 
@@ -59,7 +71,7 @@ Choose the heading level from the page outline and preserve the source order of 
 
 Introduce the page in the heading and keep supporting text brief. Put the most important action first. Choose a silent clip and a useful still image for a background video. Put any essential information in the copy.
 
-The built-in hero image defaults to high fetch priority and loads eagerly. Use high priority for the likely Largest Contentful Paint (LCP) image, limiting it to one or two critical images per page. Set \`hero__image.fetchpriority: 'auto'\` to let the browser choose the priority when another image is more likely to determine LCP.
+Provide the image’s intrinsic width and height and a width-based \`srcset\`. Hero uses a single width candidate when only the source and width are available. The default \`sizes\` is \`100vw\`. The image loads eagerly with high fetch priority. Use high priority for the likely Largest Contentful Paint (LCP) image, limiting it to one or two critical images per page. Set \`hero__image.fetchpriority: 'auto'\` to let the browser choose the priority when another image is more likely to determine LCP.
 
 ## Integration
 
@@ -69,7 +81,7 @@ Pass slot variables by name when including this component (\`hero__media_content
 
 In a Drupal template, pass the CMS attributes as \`hero__attributes: attributes.toArray()\` and isolate the component's context.
 
-Pass a page-unique ID for the section anchor and the heading relationship. Pass media data in \`hero__image\` or \`hero__video\`. The media slot accepts rendered content. Set \`hero__video.background\` for decorative background footage. Supply a title for informative video or omit the title key when relying on the Hero fallback label. Attach the Video behavior and Drupal once for enhanced background playback.
+Pass a page-unique ID for the section anchor and the heading relationship. Pass media data in \`hero__image\` or \`hero__video\`. Pass a rendered illustration, SVG or canvas in \`hero__media_content\`. Use decorative content for Overlay and choose Split for interactive media. Set \`hero__video.background\` for decorative footage and provide a still in \`hero__video.poster\`. Supply a title for informative video or omit the title key when relying on the Hero fallback label. Attach the Video behavior and Drupal once for enhanced background playback.
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:hero', {
@@ -81,6 +93,9 @@ Pass a page-unique ID for the section anchor and the heading relationship. Pass 
   hero__image: {
     src: photo_url,
     alt: photo_alt,
+    width: photo_width,
+    height: photo_height,
+    srcset: photo_srcset,
   },
   hero__ctas: [{ content: 'Browse workshops'|t, url: workshops_url }],
 }, with_context: false) }}
@@ -110,7 +125,7 @@ Map the post title and featured image to props. Use the media slot when another 
 
 Pass the shared Container width, spacing, and colorway props. The copy and controls use inherited color roles.
 
-Structure keeps the responsive media placement and the background video’s reachable pause control.
+Both skins fade the colorway background behind the copy. Structure keeps the responsive placement, a neutral reading surface and the video toggle. Forced colors hide decorative covers and their controls.
 
 ${componentStyling('hero')}
 

@@ -612,8 +612,10 @@ Pass `null` for an empty media object, or omit the object. Image source and alt 
 
 #### Hero
 
-| Earlier 2.0 prop | Object and key |
+| Earlier 2.0 input | Replacement |
 | --- | --- |
+| `hero__height: 'tall'` | `hero__height: 'three-quarters'` (75svh, the new default). Use `auto` explicitly to keep content height. |
+| Media beside the copy | Set `hero__layout: 'split'` and keep `hero__media_alignment` for the side. The new default is `overlay`. |
 | `hero__image__alt` | `hero__image.alt` |
 | `hero__image__caption` | `hero__image.caption` |
 | `hero__image__credit` | `hero__image.credit` |
@@ -1300,9 +1302,12 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 
 ### Hero
 
-- Use the Hero component ID for a page introduction. Set `hero__heading_level: 1` when Hero owns the page title. Use levels 2–6 within a page that already has a title. Pass up to two `{ content, url, icon?, icon_position? }` items as `hero__ctas`.
+- Use Hero once as the first section in `main`. The display heading defaults to `hero__heading_level: 1`. Use levels 2–6 within a page that already has a title. Pass up to two `{ content, url, icon?, icon_position? }` items as `hero__ctas`.
+- Choose `hero__height` from `auto`, `half`, `three-quarters` (default) and `full`. Load Hero’s behavior to subtract the space above the opener from Full screen. Content can grow beyond each minimum.
+- Set `hero__alignment` for the copy and `hero__media_position` for the crop. Hero passes `hero__gradient` and `hero__texture` to its Container. Remove any extra Container used just to add those layers.
 - Choose `hero__media_type: 'image'`, `'video'`, or `'none'`. Supply a text alternative for a meaningful image, or leave its alt text empty for decoration. Use `hero__media_content` for composed markup and the shared section props for width, spacing, and colorway.
-- Set `background: true` in `hero__video` for decorative, muted looping video. Include the Video behavior to enable motion-aware playback and a visible pause button. Use a regular video with captions and a title for meaningful media.
+- Pass `width`, `height` and responsive candidates in `hero__image.srcset` for the eager opener. The default `sizes` is `100vw`. Captions, credits and interactive video use Split.
+- Set `background: true` and provide `poster` in `hero__video` for decorative, muted looping video. Include the Video behavior to enable motion-aware playback and a visible pause button. Use a regular video with captions and a title for meaningful media.
 
 ### Header
 

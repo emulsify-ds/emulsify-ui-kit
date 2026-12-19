@@ -21,9 +21,11 @@ Use an enum for a choice between named options such as position. Reserve names t
 | `__blockname` | Nest the root under a parent BEM block. The root carries `<parent>__<base>` and any nested modifier classes alongside `<base>`. |
 | `__additional_classes` | Add classes to the component's BEM root while keeping its existing names. |
 | `__modifiers`, `__attributes` | Supply BEM modifiers or a plain map of caller attributes. |
-| `__heading`, `__heading_level` | Prefix each with the block name. Support heading levels 2–6. |
+| `__heading`, `__heading_level` | Prefix each with the block name. Support heading levels 2–6. Hero opens a page and also supports level 1, its default. |
 
-Declare forwarded media as closed objects with `additionalProperties: false`. Copy the supported leaf prop definitions onto unprefixed keys, and map each key explicitly when including the leaf. Keep parent-specific defaults in the template. Hero also accepts the parent-only `background` key in its video object.
+Declare forwarded media as closed objects with `additionalProperties: false`. Copy the supported leaf prop definitions onto unprefixed keys, and map each key explicitly when including the leaf. Keep parent-specific defaults in the template. Hero also accepts the parent-only `background` key in its video object. Give background video a poster and reserve interactive media for Split.
+
+Hero defaults to `hero__layout: 'overlay'` and `hero__height: 'three-quarters'`. Split uses `hero__media_alignment` for the media side. `hero__media_position` controls the crop, and `hero__alignment` positions the copy. Forward `hero__texture` to Container with the same options as Banner. [Hero examples](../src/components/hero/hero.docs.js)
 
 Include `@layout/container/container.twig` for sections and forward the shared props to the corresponding `container__*` keys. `__container__modifiers` maps to `container__modifiers`. Use `narrow`, `content`, `wide`, or `full` for width. Set vertical spacing through `container__spacing` and keep modifiers for component-specific classes. Capture the composed markup and pass it as `container__content`. For repeated items with equal or focused columns, include `@layout/grid/grid.twig` and pass the direct grid items as `grid__content`.
 
