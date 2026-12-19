@@ -122,6 +122,62 @@ test('renders the APG relationships with a visible tab list and one selected pan
   });
 });
 
+test('preserves the original selected and inactive panel markup', () => {
+  const { panels } = parts(render({ tabs__items: items.slice(0, 2) }));
+  expect(panels.map((panel) => panel.outerHTML.replace(/\n +/g, '\n'))).toEqual(
+    [
+      [
+        '<div class="tabs__panel js-tabs__panel" id="tabs-library-visit:panel:hours" role="tabpanel" aria-labelledby="tabs-library-visit:tab:hours" tabindex="0">',
+        '<h2 class="tabs__panel-heading">Opening hours</h2>',
+        'Open weekdays.',
+        '</div>',
+      ].join('\n'),
+      [
+        '<div class="tabs__panel js-tabs__panel" id="tabs-library-visit:panel:services" role="tabpanel" aria-labelledby="tabs-library-visit:tab:services" hidden="until-found">',
+        '<h2 class="tabs__panel-heading">Services</h2>',
+        'Ask a librarian.',
+        '</div>',
+      ].join('\n'),
+    ],
+  );
+});
+
+test('pairs a composed body with its tab and keeps the unformatted fallback', () => {
+  const panel = loadTemplate('@components/tabs/_tabs-panel.twig');
+  const panels = items.map((item, index) =>
+    panel.render({
+      tabs__id: 'library-visit',
+      tabs__base_class: 'visit',
+      tabs__panel__id: item.id,
+      tabs__panel__label: item.label,
+      tabs__panel__heading_level: 4,
+      tabs__panel__selected: index === 1,
+      tabs__panel__content: item.content,
+      tabs__panel__body_content:
+        index === 1 ? '<strong>Reference desk</strong>' : null,
+    }),
+  );
+  const container = render({
+    tabs__base_class: 'visit',
+    tabs__active: 'services',
+    tabs__panels_content: panels.join(''),
+  });
+  Drupal.behaviors.emulsifyTabs.attach(container);
+  const view = parts(container);
+  expect(view.list.hidden).toBe(false);
+  expectSelection(view, 1);
+  expect(view.panels[0].textContent).toContain(items[0].content);
+  const selected = view.panels[1];
+  expect(selected.classList.contains('visit__panel')).toBe(true);
+  expect(selected.querySelector('h4.visit__panel-heading').textContent).toBe(
+    'Services',
+  );
+  expect(selected.querySelector(':scope > strong').textContent).toBe(
+    'Reference desk',
+  );
+  expect(selected.textContent).not.toContain(items[1].content);
+});
+
 test.each([
   ['access', 2],
   ['missing', 0],
