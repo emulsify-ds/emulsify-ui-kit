@@ -73,7 +73,13 @@ Both inventory commands read `.out/` by default. Add `--storybook <dir>` to eith
 
 ## Interface theme
 
-Edit the manager and Docs palettes in [theme-colors.js](../config/emulsify-core/storybook/theme-colors.js). The [theme test](../tests/util/storybook-theme.test.js) checks 4.5:1 for text and 3:1 for control borders, focus indicators, selection states, and icons. Run `npm run a11y` to check rendered contrast in the sidebar, toolbar, Controls panel, search results, and Docs. Check keyboard focus in the sidebar, toolbar, and Controls panel.
+Core supplies the manager theme, Mona Sans, and the light Docs theme. In [theme.js](../config/emulsify-core/storybook/theme.js), export the result of `createEmulsifyTheme()` from `@emulsify/core/storybook` directly. Pass only `brandTitle`, `brandImage`, `brandUrl`, and `brandTarget`. Restart the Storybook dev server after changing the branding.
+
+Leave `parameters.docs.theme` unset so Docs follows Core. Skin and Container Colorway choices still apply to the stories embedded in Docs.
+
+The kit keeps its group labels capitalized in both Controls and Docs. The [manager head](../config/emulsify-core/storybook/manager-head.html) also prevents Storybook 11.0.5 from announcing a listbox when a keyboard user activates a locked colorway control on a full-page example.
+
+The [theme test](../tests/util/storybook-theme.test.js) checks the branding and manager contrast. Run `npm run a11y` to check rendered contrast in the sidebar, toolbar, Controls panel, search results, and Docs. Text needs 4.5:1 contrast and control boundaries and selection indicators need 3:1. Check keyboard focus in the sidebar, toolbar, and Controls panel.
 
 Use document-relative asset paths such as `./assets/` in the theme, head files, and Welcome page so the build can run from a subpath. Use stable Storybook classes, IDs, roles, and ARIA attributes for CSS overrides. Scope preview overrides to Docs.
 
