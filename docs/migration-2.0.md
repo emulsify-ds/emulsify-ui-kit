@@ -12,7 +12,7 @@ Emulsify UI Kit 2.0 is distributed under GPL-3.0-or-later. [License text](../LIC
 
 ## Paths and namespaces
 
-Move shared style imports from `src/foundation/` to `src/base/`. Use `@use '../../base' as *;` for the public Sass API and adjust the relative path to match the component's depth. The stylesheet entry is `src/base/base.scss`, which builds to `dist/css/src/base/base.css`.
+Move shared style imports from `src/foundation/` to `src/base/`. Use `@use '../../base' as *;` for the public Sass API and adjust the relative path to match the component's depth. The stylesheet entry is `src/base/base.scss`, which builds to `dist/base/base.css`.
 
 Change Twig includes from `@foundation/...` to `@base/...`. Update the project structure implementation and CLI system directory to `base` when adapting an existing theme configuration.
 
@@ -40,7 +40,7 @@ An inherited `--offcanvas-modal-width` now overrides the width preset selected w
 
 ### Storybook
 
-Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/a327974793c05a572918c9e42d94d63119091e04/docs/migration-5x.md)
+Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/e91c966bedae12f41fe34f804c2a787d3b9c8960/docs/migration-5x.md)
 
 1. If you declare a Storybook addon, also declare `storybook` at Core’s exact patch to avoid a second copy from peer resolution. Match directly declared Storybook packages, including [the Docs addon](../README.md#preview-colorways-in-storybook), to Core’s exact patch (11.0.5 for the pinned draft). Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
 2. Remove `--no-open` from `storybook dev`. Set toolbar defaults in `initialGlobals` and the starting viewport in `initialGlobals.viewport.value`. Move `parameters.options.storySort` to `storySorts` in the main configuration and `parameters.componentSubtitle` to `parameters.docs.subtitle`.
@@ -54,7 +54,7 @@ Repository Jest suites that use Twig or other test tools now live under `tests/c
 
 Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map the width control and colorway globals to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](storybook-conventions.md)
 
-Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Example styles now build under `dist/storybook/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
+Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Mark that root with `"storybook": true`. Example scripts and styles build under `dist/storybook/examples/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
 
 Use Guides → Patterns for Notifications, Disclosures, Empty States, and Listing Pages. Examples contains only full pages. Use the Integration section in each component’s Docs for copyable Twig. Use Listing Page and Search Results for [listings](../src/storybook/guides/patterns/ListingPages.mdx). See [News Post](../src/storybook/examples/pages/news-post.twig) for a long article with a lead Media Box, a Jump Menu and copyable code samples.
 
@@ -177,7 +177,9 @@ Enable the Components and Emulsify Tools modules. Set `platform` to `drupal` and
 
 Treat the theme’s top-level `components/` as generated output. Before the first build, preserve any hand-written components in source control and move their sources into the configured source tree. Retire any post-build assembly step. If `components` is an old symbolic link, verify its target and remove only the link.
 
-Run `npm run build` and deploy `components/` as built. Each directory includes the component YAML, Twig, partials, compiled styles and scripts where present, and local assets. Ship `dist/` alongside it for shared assets, libraries and [shared chunks](component-npm-packages.md#build-limits-in-emulsify-core-5). Include the theme files, `src/layout/`, `src/base/` and `assets/` for the other namespaces.
+Run `npm run build` and deploy `components/` as built. Each directory includes the component YAML, Twig, partials, compiled styles and scripts where present, and local assets. Keep `dist/base/`, `dist/layout/`, `dist/assets/` and any [shared chunks](component-npm-packages.md#build-limits-in-emulsify-core-5) at their built paths. Keep the theme files and `assets/` too. Twig reads individual icons from `@assets`. Exclude `src/`, `dist/storybook/` and any Core mirror status file from deployment.
+
+**Earlier 2.0 previews.** Refresh the structure roots in `project.emulsify.json` from the system variant, including the `storybook` lists. Rebuild with Core 5. Change the Base and Layout namespaces and the three global library paths as shown below. Drupal now renders from the build, so you can stop shipping `src/`.
 
 In `<theme>.info.yml`, point `@components` at the built directory, use an installed logo and keep your theme machine name in the library attachment.
 
@@ -186,8 +188,8 @@ logo: assets/images/logo-text.svg
 components:
   namespaces:
     components: [components]
-    layout: [src/layout]
-    base: [src/base]
+    layout: [dist/layout]
+    base: [dist/base]
     assets: [assets]
 ```
 
@@ -198,11 +200,11 @@ global:
   version: VERSION
   css:
     base:
-      dist/css/src/base/base.css: {}
+      dist/base/base.css: {}
     layout:
-      dist/css/src/layout/layout.css: {}
+      dist/layout/layout.css: {}
   js:
-    dist/js/src/layout/container/container.js: {}
+    dist/layout/container/container.js: {}
   dependencies:
     - core/drupal
     - core/once

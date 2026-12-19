@@ -79,7 +79,7 @@ The kit build emits the Form Input module, including the date and time pickers, 
 
 ## Build limits in Emulsify Core 5
 
-Drupal SDC builds put the compiled entry beside its Twig and YAML in `components/`. Core rewrites module imports from those entries to shared chunks in `dist/`. [Deploy both directories together](migration-2.0.md#deploy-the-drupal-build) and preserve their relative paths.
+Drupal SDC builds put the compiled entry beside its Twig and YAML in `components/`. Load the shared entries from `dist/base/` and `dist/layout/`. Core rewrites module imports from component entries to shared chunks in `dist/`. Keep Storybook-only scripts and styles in `dist/storybook/` out of application libraries. [Deploy both directories together](migration-2.0.md#deploy-the-drupal-build) and preserve their relative paths.
 
 Two entries importing the same package can produce a shared ES module. [Drupal’s automatic SDC attachment](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Theme%21ComponentPluginManager.php/function/ComponentPluginManager%3A%3AlibraryFromDefinition/11.x) uses classic script attributes, so it cannot execute static imports by default. The kit still limits each runtime package and each runtime module in `src/util/` to one importing component directory.
 

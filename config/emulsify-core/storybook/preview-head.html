@@ -5,6 +5,11 @@
     text-transform: uppercase;
   }
 
+  /* Preserve the kit's Docs group labels until the step 119 theme review. */
+  #storybook-docs .docblock-argstable-body tr[title] td:first-child {
+    text-transform: uppercase;
+  }
+
   /* Arg tables fade out the unselected option, which needs opaque text. */
   .sbdocs .docblock-argstable
   :is([role='switch']:checked + span, [role='switch']:not(:checked) ~ span:last-of-type) {

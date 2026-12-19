@@ -232,7 +232,7 @@ Measure text contrast against the backdrop that actually paints. Meet 4.5:1 for 
 
 For any Core functionality the kit needs, use [Emulsify Core PR #352](https://github.com/emulsify-ds/emulsify-core/pull/352), branch [`codex/release-5.0.0`](https://github.com/emulsify-ds/emulsify-core/tree/codex/release-5.0.0). Base Core fixes on that branch and target it for review. The PR itself targets `develop`.
 
-Step 99 replaces the step-97 `feat/skins` snapshot with [Core `2ae42bf`](https://github.com/emulsify-ds/emulsify-core/commit/2ae42bfad03342a155762ac03c3f0e4b96b9ea8e). Step 103 advances the pin to [Core `a327974`](https://github.com/emulsify-ds/emulsify-core/commit/a327974793c05a572918c9e42d94d63119091e04) for Drupal SDC output. Use Node ≥26.13.0 and match Core’s exact Storybook patch, currently 11.0.5. For each [companion change](refinement-prompts.md#core-50-companion), reproduce the need with the locked revision and test the PR’s current SHA. Prefer existing Core APIs for kit-specific behavior. Follow the [5.x migration guide](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md) and lock only tested revisions over HTTPS. Keep the published package switch in R2.
+Step 99 replaces the step-97 `feat/skins` snapshot with [Core `2ae42bf`](https://github.com/emulsify-ds/emulsify-core/commit/2ae42bfad03342a155762ac03c3f0e4b96b9ea8e). Step 103 advances the pin to [Core `a327974`](https://github.com/emulsify-ds/emulsify-core/commit/a327974793c05a572918c9e42d94d63119091e04) for Drupal SDC output. Step 118 pins [Core `e91c966`](https://github.com/emulsify-ds/emulsify-core/commit/e91c966bedae12f41fe34f804c2a787d3b9c8960) for output by root. Use Node ≥26.13.0 and match Core’s exact Storybook patch, currently 11.0.5. For each [companion change](refinement-prompts.md#core-50-companion), reproduce the need with the locked revision and test the PR’s current SHA. Prefer existing Core APIs for kit-specific behavior. Follow the [5.x migration guide](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md) and lock only tested revisions over HTTPS. Keep the published package switch in R2.
 
 ## Accessibility invariants
 
@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
 
-- [ ] [118 · Build output layout](refinement-prompts.md#118-build-output-layout) · `2.0/118-build-output-layout` — Adopt Core 5.0.0 change C4: no src/ in output, and Storybook-only files out of the application build.
 - [ ] [119 · Storybook theme](refinement-prompts.md#119-storybook-theme) · `2.0/119-storybook-theme` — Adopt Core 5.0.0 change C5 and keep only the kit's brand in the theme.
 - [ ] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` — Rerun the 97l checks on the new candidate.
 
@@ -328,3 +327,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [115 · Tabs panel blocks](refinement-prompts.md#115-tabs-panel-blocks) · `2.0/115-tabs-panel-blocks` · [#331](https://github.com/emulsify-ds/emulsify-ui-kit/pull/331) — Compose Tabs panels from other components through a panel partial and its Twig block.
 - [x] [116 · Deep links](refinement-prompts.md#116-deep-links) · `2.0/116-deep-links` · [#332](https://github.com/emulsify-ds/emulsify-ui-kit/pull/332) — Write and follow URL fragments for Tabs and Accordion items.
 - [x] [117 · Air Tabs](refinement-prompts.md#117-air-tabs) · `2.0/117-air-tabs` · [#333](https://github.com/emulsify-ds/emulsify-ui-kit/pull/333) — Give Tabs a glass segmented look in Air.
+- [x] [118 · Build output layout](refinement-prompts.md#118-build-output-layout) · `2.0/118-build-output-layout` · [#334](https://github.com/emulsify-ds/emulsify-ui-kit/pull/334) — Group shared assets by root and deploy Drupal without source or Storybook files.

@@ -21,7 +21,7 @@ Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for t
 - Browsers that support Baseline Widely available features. [Browser support policy](AGENTS.md#browser-support)
 - Emulsify CLI 2.6.0 or later at release to install this system and rewrite component IDs. For prerelease builds, [build the pinned CLI](AGENTS.md#setup-and-commands).
 
-Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git dependencies so npm 12 can install the locked Core revision. For browser checks, install Chrome and set `PUPPETEER_EXECUTABLE_PATH` to its executable. With npm 12, each project controls which dependency install scripts can run. If you rely on Puppeteer to download Chrome, approve its installer in the project running the tests. [Core runtime setup](https://github.com/emulsify-ds/emulsify-core/blob/a327974793c05a572918c9e42d94d63119091e04/docs/migration-5x.md#upgrade-the-runtime)
+Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git dependencies so npm 12 can install the locked Core revision. For browser checks, install Chrome and set `PUPPETEER_EXECUTABLE_PATH` to its executable. With npm 12, each project controls which dependency install scripts can run. If you rely on Puppeteer to download Chrome, approve its installer in the project running the tests. [Core runtime setup](https://github.com/emulsify-ds/emulsify-core/blob/e91c966bedae12f41fe34f804c2a787d3b9c8960/docs/migration-5x.md#upgrade-the-runtime)
 
 ## Get started
 
@@ -29,7 +29,7 @@ Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git depende
 
 The examples below target the 2.0 release. For a prerelease install, [build the pinned CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout.
 
-The kit locks [Core commit `a327974`](https://github.com/emulsify-ds/emulsify-core/commit/a327974793c05a572918c9e42d94d63119091e04) on `codex/release-5.0.0` over HTTPS. To install that exact revision, export `KIT` to the absolute path of the kit checkout. In the starter, replace the Core install command in either example with these commands. The `--allow-git=root` flag lets npm 12 fetch this direct Git dependency for this install.
+The kit locks [Core commit `e91c966`](https://github.com/emulsify-ds/emulsify-core/commit/e91c966bedae12f41fe34f804c2a787d3b9c8960) on `codex/release-5.0.0` over HTTPS. To install that exact revision, export `KIT` to the absolute path of the kit checkout. In the starter, replace the Core install command in either example with these commands. The `--allow-git=root` flag lets npm 12 fetch this direct Git dependency for this install.
 
 ```sh
 core=$(node -p "require(process.env.KIT + '/package-lock.json').packages['node_modules/@emulsify/core'].resolved")
@@ -63,7 +63,7 @@ npm run tokens:build
 npm run build
 ```
 
-The Drupal build writes ready-to-deploy Single Directory Components to `components/`. Before enabling the theme, [configure the Twig namespaces and shared libraries](docs/migration-2.0.md#deploy-the-drupal-build). Check the installed page with and without JavaScript.
+The Drupal build writes Single Directory Components to `components/`, shared templates and libraries to `dist/base/` and `dist/layout/`, and compiled assets to `dist/assets/`. Deploy those directories with the theme and its `assets/` namespace. Leave `src/` and `dist/storybook/` on the build machine. Before enabling the theme, [configure the Twig namespaces and shared libraries](docs/migration-2.0.md#deploy-the-drupal-build). Check the installed page with and without JavaScript.
 
 Pin a release tag to install the same version across environments. Commit `emulsify.lock.json` with `project.emulsify.json` so reinstalls can preserve edits and restore missing files. [Reinstalling the kit](docs/migration-2.0.md#reinstall-the-kit)
 
@@ -126,7 +126,7 @@ Interactive components register through `Drupal.behaviors` and `once()`. In Word
 
 #### WordPress
 
-Enqueue the shim in the head from the child theme's `functions.php`. Emulsify WordPress loads the built component scripts from `dist/components`.
+Enqueue the shim in the head from the child theme's `functions.php`. The explicit component root puts compiled component scripts in `dist/js/` and styles in `dist/css/`.
 
 ```php
 add_action( 'wp_enqueue_scripts', static function (): void {
@@ -140,7 +140,7 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 }, 5 );
 ```
 
-If the child theme builds component styles and scripts separately, [register the WordPress asset directories](docs/javascript.md#wordpress-asset-directories) in the same file.
+[Register the WordPress asset directories](docs/javascript.md#wordpress-asset-directories) in the same file so the parent discovers those files and the shared Base and Layout libraries.
 
 With the Emulsify WordPress 2.0.0 parent and Timber 2.x, add this filter so Timber reads the helpers' Twig options. This preserves Twig autoescaping and lets the helpers emit their already escaped attribute markup. [Parent theme's Twig registration](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/includes/Runtime/Twig.php)
 

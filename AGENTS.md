@@ -2,7 +2,7 @@
 
 ## What this is
 
-Emulsify UI Kit is a public Twig component library with Storybook and Drupal Single Directory Component metadata, built with Emulsify Core and installable through the Emulsify CLI for Drupal, WordPress, and experimental standalone Twig projects. [System manifest](system.emulsify.json) · [Standalone Twig requirements](README.md#standalone-twig)
+Emulsify UI Kit ships Twig, Storybook and Drupal SDCs. Build with Emulsify Core and install via CLI for Drupal, WordPress or experimental standalone Twig. [System manifest](system.emulsify.json) · [Standalone Twig requirements](README.md#standalone-twig)
 
 ## Setup and commands
 
@@ -28,7 +28,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | Command | Use |
 | --- | --- |
 | `npm run develop` | Start the asset watcher and Storybook together. |
-| `npm run build` | Build deployable Drupal SDCs in `components/` and shared assets in `dist/`. |
+| `npm run build` | Build Drupal SDCs in `components/` and shared files in `dist/{base,layout,assets}/`. [Deploy without source](docs/migration-2.0.md#deploy-the-drupal-build). |
 | `npm run storybook` | Start the Storybook development server on port 6006. |
 | `npm run storybook-build` | Build Drupal assets and export static Storybook to `.out/`. |
 | `npm run test:storybook-inventory` | [Compare stories and Docs across builds](docs/storybook-conventions.md#compare-storybook-builds). |
@@ -56,7 +56,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run tokens:check` | Check colorway contrast and validate CSS skin settings with `--settings <file>`. [Theme files](docs/styling.md#theme-files) · [Skin settings files](docs/styling.md#skin-settings-files) |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
-The [Tests workflow](.github/workflows/tests.yml) runs validation, WCAG 2.2 audits and layout checks for Air, Classic and Structure only. Drupal builds cover Air and Classic with all colorways, Air with Cast Iron alone or Sea Salt and Pilot Light, and Structure only with System colors. CI builds WordPress and standalone starters and exercises both editors in a standalone essentials install. It upgrades an edited step-97 Drupal install with both pinned CLIs, rebuilds tokens and checks a second install byte for byte. After a Drupal build, `node scripts/verify-sdc.mjs` checks each SDC. `node tests/cli/verify-structure.mjs` checks component, Base and layout CSS. CI also checks unlayered CSS in all three skins, skin switches, asset removal and reinstalls. It compares Twig.js renders with strict Drupal schemas (default and Structure only) and the Emulsify WordPress runtime. Percy runs for relevant changes when configured. GitHub Pages runs `npm run storybook-build`, Create tokens runs `npm run tokens:build` and Release runs `npm run test:release`.
+[CI](.github/workflows/tests.yml) validates the kit and checks WCAG 2.2 and layout in all skins. Drupal builds cover Air and Classic with all colorways, Air with Cast Iron alone or Sea Salt and Pilot Light, and Structure only with System colors. CI builds WordPress and standalone starters and exercises both editors in a standalone essentials install. It upgrades an edited step-97 Drupal install with both pinned CLIs, rebuilds tokens and checks a second install byte for byte. After a Drupal build, `node scripts/verify-sdc.mjs` checks SDCs and output paths. `node tests/cli/verify-structure.mjs` checks component, Base and layout CSS. CI also checks unlayered CSS in all three skins, skin switches, asset removal and reinstalls. It compares Twig.js with Drupal (strict schemas, Air and Structure only, no `src/`) and WordPress, checking the documented asset paths. Percy runs for relevant changes when configured. GitHub Pages runs `npm run storybook-build`, Create tokens runs `npm run tokens:build` and Release runs `npm run test:release`.
 
 ## Directory map
 
@@ -69,14 +69,14 @@ The [Tests workflow](.github/workflows/tests.yml) runs validation, WCAG 2.2 audi
 | `src/colorways/` | The DTCG palette, named color role mappings, and their order and default. |
 | `src/skins/` | Skin metadata, `tokens/` and `lib/` per skin. Edit each component’s look beside its slot in `skins/<skin>/_<name>-skin.scss`. Air uses `air/lib/` for glass and `assets/air/refraction.svg` for filters. |
 | `src/util/` | Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules that one component's script imports, such as Form Input's date picker. Core doesn't build this directory by itself. A component's script bundles what it imports from here. |
-| `src/storybook/` | Welcome, guides, and examples. The `examples` implementation provides the `@examples` Twig namespace. |
+| `src/storybook/` | Welcome, guides, and examples. The `@examples` root and Storybook-only globs keep preview assets in `dist/storybook/<root>/`. Match shared root settings in both manifests. |
 | `assets/` | Fonts (Inter for Classic, Mona Sans for Air, and Source Serif 4), icons, images, audio, and video. |
 | `config/` | Emulsify Core, Figma links, and Jest configuration. |
 | `scripts/` | Component scaffold and repository scripts. |
 | `tests/` | Repository-wide contracts, component and layout render tests, markup snapshots, Sass tests, and release checks. |
 | `docs/` | [Design decisions](docs/design-decisions.md), [component npm package guide](docs/component-npm-packages.md), and [migration guide](docs/migration-2.0.md). |
 
-Edit source files and regenerate output with the appropriate build. Leave `components/` and the generated `dist/` and `.out/` directories untouched by hand.
+Edit source. Regenerate `components/`, `dist/` and `.out/` through the build.
 
 In an installed theme, read `src/components/components.summary.json` to choose a component or layout. Look up only its entry in `src/components/components.json` for its props, slots, styling API, and docs. For example, run `jq '.components[] | select(.name == "teaser")' src/components/components.json`. Check that the component is installed locally. Form its ID as `<theme machine name>:<name>`.
 
