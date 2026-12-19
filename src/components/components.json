@@ -13713,6 +13713,7 @@
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-component-background-media": [],
           "data-tabs-display": [
             "horizontal-plain"
           ],
@@ -13725,13 +13726,17 @@
           ],
           "--tabs-background-color-selected": [
             "color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))",
-            "var(--local-tabs-background-color-selected)"
+            "var(--local-tabs-background-color-selected)",
+            "var(--local-tabs-pill)"
           ],
           "--tabs-border-color": [
             "var(--clr-border)",
             "var(--local-tabs-border-color)"
           ],
-          "--tabs-border-color-selected": "var(--clr-link)",
+          "--tabs-border-color-selected": [
+            "var(--clr-link)",
+            "var(--local-tabs-indicator)"
+          ],
           "--tabs-color": [
             "var(--clr-body)",
             "var(--local-tabs-color)"
