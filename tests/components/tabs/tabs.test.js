@@ -227,6 +227,7 @@ test('moves focus and selection with arrows, Home, and End, and then tabs to the
   ]) {
     expect(press(document.activeElement, key)).toBe(true);
     expect(document.activeElement).toBe(view.tabs[index]);
+    expect(window.location.hash).toBe('#' + view.panels[index].id);
     expectSelection(view, index);
   }
 
@@ -260,6 +261,25 @@ test('starts at a matching fragment and keeps separate instances isolated', () =
   expectSelection(second, 1);
 });
 
+test('follows a descendant revealed before attach and ignores unrelated fragments', () => {
+  const container = render();
+  const view = parts(container);
+  const target = document.createElement('span');
+  target.id = 'library hours';
+  view.panels[1].append(target);
+  view.panels[1].removeAttribute('hidden');
+  window.history.replaceState(null, '', '#library%20hours');
+  Drupal.behaviors.emulsifyTabs.attach(document);
+  expectSelection(view, 1);
+  expect(window.location.hash).toBe('#library%20hours');
+
+  for (const hash of ['#missing', '#bad%ZZ', '#']) {
+    window.history.replaceState(null, '', hash);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expectSelection(view, 1);
+  }
+});
+
 test('selects a panel found by the browser without moving focus', async () => {
   const first = parts(render());
   const second = parts(render({ tabs__id: 'second-visit' }));
@@ -271,6 +291,7 @@ test('selects a panel found by the browser without moving focus', async () => {
   expectSelection(first, 2);
   expectSelection(second, 0);
   expect(document.activeElement).toBe(first.tabs[0]);
+  expect(window.location.hash).toBe('');
 
   first.tabs[2].focus();
   await userEvent.setup().tab();
@@ -337,6 +358,8 @@ test('restores the server-rendered selection on unload', () => {
   expect(widget.hasAttribute('data-tabs-enhanced')).toBe(false);
   expectSelection(view, 1);
   expect(press(view.tabs[1], 'End')).toBe(false);
+  // Returning without a fragment restores the server selection.
+  window.history.replaceState(null, '', '/');
   Drupal.behaviors.emulsifyTabs.attach(widget);
   expectSelection(view, 1);
 });
