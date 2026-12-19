@@ -2,11 +2,9 @@
  * @file Applies Emulsify branding to Storybook's manager.
  */
 
-import { create } from 'storybook/theming';
-import { managerPalette } from './theme-colors.js';
+import { createEmulsifyTheme } from '@emulsify/core/storybook';
 
-export default create({
-  ...managerPalette,
+export default createEmulsifyTheme({
   brandTitle: 'Emulsify UI Kit',
   brandImage: './assets/images/logo-text-white.svg',
   brandUrl: './',

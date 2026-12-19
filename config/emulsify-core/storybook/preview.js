@@ -4,12 +4,10 @@
 
 import { createElement, Fragment } from 'react';
 import { DocsPage, useOf } from '@storybook/addon-docs/blocks';
-import { create } from 'storybook/theming';
 import * as skins from 'virtual:emulsify-skins';
 import componentIndex from '../../../src/components/components.json';
 import { componentStatusNotice } from '../../../src/util/component-docs.js';
 import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
-import { docsPalette } from './theme-colors.js';
 
 // The package export omits the leading `./` required by Vite.
 import once from '../../../node_modules/@drupal/once/src/once.js';
@@ -69,7 +67,6 @@ export const parameters = {
   layout: 'fullscreen',
   docs: {
     page: ComponentDocsPage,
-    theme: create(docsPalette),
     codePanel: false,
   },
 };
