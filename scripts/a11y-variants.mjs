@@ -1162,23 +1162,22 @@ async function reviewRenderedSurfaceContrast(
   if (!selections.size) return issues;
 
   // The two Kitchen Sink forms span nearly 10,000px. A single off-screen
-  // capture can mispaint the texture under legends and the glass behind
-  // buttons. Center each legend and action row for the same glyph checks.
+  // capture can mispaint the glass behind the buttons. Center each action
+  // row before measuring it, using the same glyph and contrast checks.
   const measurements = new Map();
   if (extraScope === kitchenSinkBackgrounds) {
     const rows = await page.evaluate(
       (targets) => {
-        const groups = new Map();
+        const forms = new Map();
         for (const target of targets) {
-          const element = document.querySelector(target);
-          const row =
-            element?.closest('legend') ??
-            element?.closest('form > button.cta')?.form;
-          if (!row) continue;
-          if (!groups.has(row)) groups.set(row, []);
-          groups.get(row).push(target);
+          const form = document
+            .querySelector(target)
+            ?.closest('form > button.cta')?.form;
+          if (!form) continue;
+          if (!forms.has(form)) forms.set(form, []);
+          forms.get(form).push(target);
         }
-        return [...groups.values()];
+        return [...forms.values()];
       },
       [...selections],
     );
