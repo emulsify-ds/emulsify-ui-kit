@@ -1,0 +1,29 @@
+{# Renders an unformatted list of Footer links. #}
+{% import '@base/_url.twig' as urls %}
+
+{% set footer__link_list_items %}
+  {% for item in footer__link_items %}
+    {% set title = item.title|default('')|trim %}
+    {% if title %}
+      {% set url = item.url|default('')|trim %}
+      <li>
+        {% if urls.is_safe(url, ['http', 'https', 'mailto', 'tel']) == 'safe' %}
+          {% set footer__link_attributes = {
+            class: bem('link', [], footer__base_class),
+            href: url,
+          } %}
+          <a {{ add_attributes(footer__link_attributes) }}>{{ title|e('html', null, true) }}</a>
+        {% else %}
+          <span>{{ title|e('html', null, true) }}</span>
+        {% endif %}
+      </li>
+    {% endif %}
+  {% endfor %}
+{% endset %}
+{% if footer__link_list_items|trim %}
+  {% set footer__link_list_attributes = {
+    class: bem('link-list', [], footer__base_class),
+    role: 'list',
+  } %}
+  <ul {{ add_attributes(footer__link_list_attributes) }}>{{ footer__link_list_items }}</ul>
+{% endif %}

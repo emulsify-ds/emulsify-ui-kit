@@ -1,0 +1,85 @@
+@use '../../base' as *;
+
+$arrow-size: 1em;
+$summary-gap: 0.5em;
+
+@include structure {
+  .disclosure__summary {
+    cursor: pointer;
+    display: flex;
+    gap: $summary-gap;
+    align-items: center;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    min-block-size: target-size(24);
+    overflow-wrap: anywhere;
+    list-style: none;
+
+    // stylelint-disable-next-line order/order -- Keep the focus states after the summary declarations.
+    @include focus;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .disclosure__icon {
+    --icon-size: #{$arrow-size};
+  }
+
+  // The build rewrites :dir() to language selectors. Follow the nearest dir.
+  :where([dir='rtl' i]) {
+    --local-disclosure-closed-angle: 90deg;
+  }
+
+  :where([dir='rtl' i] [dir='ltr' i]) {
+    --local-disclosure-closed-angle: initial;
+  }
+
+  .disclosure[data-disclosure-style='default']
+    > .disclosure__details:not([open])
+    > .disclosure__summary
+    > .disclosure__icon {
+    rotate: var(--local-disclosure-closed-angle, -90deg);
+  }
+
+  .disclosure[data-disclosure-style='show-more']
+    > .disclosure__details[open]
+    > .disclosure__summary
+    > .disclosure__icon {
+    rotate: 180deg;
+  }
+
+  .disclosure__body {
+    padding-inline-start: calc($arrow-size + $summary-gap);
+  }
+
+  .disclosure__details:not([open]) > .disclosure__summary > .disclosure__less,
+  .disclosure__details[open] > .disclosure__summary > .disclosure__more {
+    display: none;
+  }
+
+  .disclosure__context {
+    @include visually-hidden;
+  }
+
+  :where(.disclosure__text, .disclosure__excerpt) {
+    @include formatted-text-structure;
+  }
+
+  @supports selector(details::details-content) and
+    (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    @include motion-safe {
+      .disclosure__details {
+        &::details-content {
+          overflow: clip;
+          block-size: 0;
+        }
+
+        &[open]::details-content {
+          block-size: auto;
+        }
+      }
+    }
+  }
+}

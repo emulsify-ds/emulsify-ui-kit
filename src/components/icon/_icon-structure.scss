@@ -1,0 +1,12 @@
+@use '../../base' as *;
+
+@include structure {
+  :where(.icon) {
+    display: inline-block;
+    flex: none;
+    inline-size: var(--icon-size, var(--local-icon-size, 1em));
+    block-size: var(--icon-size, var(--local-icon-size, 1em));
+    vertical-align: middle;
+    fill: currentcolor;
+  }
+}

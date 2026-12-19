@@ -1,15 +1,12 @@
 {#
-/**
- * @file
- * Theme override for a 'checkboxes' #type form element.
- *
- * Available variables
- * - attributes: A list of HTML attributes for the wrapper element.
- * - children: The rendered checkboxes.
- *
- * @see template_preprocess_checkboxes()
- */
- @todo: remove this file once https://www.drupal.org/node/1819284 is resolved.
- This is identical to core/modules/system/templates/container.html.twig
-#}
-<div{{ attributes.addClass('form-item--checkboxes') }}>{{ children }}</div>
+ # Wraps a group of checkboxes.
+ # - checkboxes__attributes: Plain HTML attribute map for the wrapper.
+ # - children: Rendered checkbox controls.
+ #}
+{% set checkboxes__attributes = checkboxes__attributes|default([]) %}
+{% set checkboxes__classes = checkboxes__attributes.class|default([]) %}
+{% if checkboxes__classes is not iterable %}
+  {% set checkboxes__classes = [checkboxes__classes] %}
+{% endif %}
+{% set checkboxes__attributes = checkboxes__attributes|merge({class: bem('form-item--checkboxes', [], null, checkboxes__classes)}) %}
+<div {{ add_attributes(checkboxes__attributes) }}>{{ children }}</div>

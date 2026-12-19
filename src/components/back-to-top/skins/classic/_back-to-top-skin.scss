@@ -1,0 +1,38 @@
+// Classic styles Back to Top.
+
+@use '../../../../base' as *;
+@use '../../back-to-top-motion';
+
+@include skin {
+  @include back-to-top-motion.motion;
+
+  .back-to-top {
+    border-color: var(--back-to-top-border-color, var(--clr-border));
+    border-radius: var(--back-to-top-border-radius, 50%);
+    color: var(--back-to-top-color, var(--clr-link));
+    background-color: var(--back-to-top-background-color, var(--clr-layer));
+    box-shadow: 0 space(2) space(8)
+      color-mix(in srgb, var(--clr-body) 12%, transparent);
+
+    &:where(:hover, :focus-visible) {
+      border-color: var(--back-to-top-border-color-hover, var(--clr-link));
+      color: var(--back-to-top-color-hover, var(--clr-link-hover));
+      background-color: var(
+        --back-to-top-background-color-hover,
+        var(--clr-layer-2)
+      );
+    }
+  }
+
+  .back-to-top__label {
+    padding: space(4) space(12);
+    border-color: var(--clr-border);
+    border-radius: var(--r-sm);
+    font-family: font-family('primary');
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-bold');
+    line-height: line-height('relaxed');
+    color: var(--clr-body);
+    background-color: var(--clr-layer);
+  }
+}

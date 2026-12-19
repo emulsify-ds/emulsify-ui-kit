@@ -1,0 +1,46 @@
+{# Keep the play control available when artwork comes from a slot. #}
+{% import '@base/_url.twig' as urls %}
+
+{% set video__placeholder_attributes = {
+  class: bem('placeholder', [], video__base_class, ['js-video__placeholder']),
+  hidden: true,
+} %}
+<div {{ add_attributes(video__placeholder_attributes) }}>
+  {% if video__placeholder_markup|trim is not empty %}
+    {% set video__placeholder_artwork_attributes = {
+      class: bem('placeholder-artwork', [], video__base_class),
+      inert: true,
+    } %}
+    <div {{ add_attributes(video__placeholder_artwork_attributes) }}>{{ video__placeholder_markup }}</div>
+  {% else %}
+    {% set placeholder_src = video__placeholder_src|default('')|trim %}
+    {% if urls.is_safe(placeholder_src, ['http', 'https']) != 'safe' %}
+      {% set placeholder_src = video__poster|default('')|trim %}
+    {% endif %}
+    {% if urls.is_safe(placeholder_src, ['http', 'https']) == 'safe' %}
+      {% set placeholder_alt = video__placeholder_alt|default('')|trim %}
+      {{ include('emulsify-ui-kit:image', {
+        image__src: placeholder_src,
+        image__alt: placeholder_alt,
+        image__decorative: placeholder_alt is empty,
+      }, with_context: false) }}
+    {% endif %}
+  {% endif %}
+  {% set video__play_attributes = {
+    class: bem('play', [], video__base_class, ['js-video__play']),
+    type: 'button',
+  } %}
+  <button {{ add_attributes(video__play_attributes) }}>
+    {% set video__play_label_attributes = {
+      class: bem('play-label', [], video__base_class, ['visually-hidden']),
+    } %}
+    <span {{ add_attributes(video__play_label_attributes) }}>{{ video__play_label|e('html', null, true) }}</span>
+    {% set video__play_icon_attributes = {
+      class: bem('play-icon', [], video__base_class),
+      'aria-hidden': 'true',
+    } %}
+    <span {{ add_attributes(video__play_icon_attributes) }}>
+      {{ include('emulsify-ui-kit:icon', { icon__name: 'play', icon__decorative: true }, with_context: false) }}
+    </span>
+  </button>
+</div>

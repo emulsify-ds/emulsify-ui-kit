@@ -1,0 +1,290 @@
+{#
+ # A compact summary with an optional heading link and related actions.
+ #
+ # Props:
+ # - teaser__heading: Short, descriptive heading and link label.
+ # - teaser__heading_level: Heading level that fits the surrounding content.
+ # - teaser__url: Location linked from the heading. The first CTA URL can supply this when it is omitted.
+ # - teaser__overline: Short category or label above the heading.
+ # - teaser__subheading: Supporting text immediately below the heading.
+ # - teaser__content: Plain-text summary of the destination.
+ # - teaser__preset: Content and layout defaults for common teaser uses.
+ # - teaser__date: Event date with a machine-readable value and a visible localized label.
+ # - teaser__file: Independent download link with an optional file type and size.
+ # - teaser__download_label: Verb shown before the linked file name.
+ # - teaser__links: Independent links with optional decorative icons.
+ # - teaser__display_url: Address displayed as text in a search result.
+ # - teaser__meta: Pairs of descriptive labels and values with optional decorative icons.
+ # - teaser__ctas: Up to two optional visual labels for the heading destination.
+ # - teaser__element: Use an article for a standalone summary or a div for generic grouping.
+ # - teaser__id: Unique suffix used for the teaser wrapper ID.
+ # - teaser__layout: Arrange media and text vertically or alongside one another when space permits.
+ # - teaser__style: Visual treatment for the teaser and its media.
+ # - teaser__show_media: Render the image or media slot when available.
+ # - teaser__media__shape: Crop applied to the image.
+ # - teaser__media__alignment: Side occupied by media in the inline layout.
+ # - teaser__image: Image data forwarded to Image.
+ # - teaser__blockname: Parent block for the teaser BEM class.
+ # - teaser__modifiers: Optional modifier classes for the wrapper.
+ # - teaser__additional_classes: Extra classes for the wrapper.
+ # - teaser__base_class: Optional BEM base class for the component.
+ # - teaser__attributes: Additional wrapper attributes.
+ #
+ # Slots:
+ # - teaser__media_content: Rendered unlinked media that replaces the default image. Navigation presets use image props. Not formatted.
+ # - teaser__summary_content: Rendered summary without links or controls. Navigation presets use the plain-text summary prop. Not formatted.
+ #}
+{% import '@base/_url.twig' as urls %}
+{% set teaser__base_class = teaser__base_class|default('teaser') %}
+{% set image = teaser__image|default({}) %}
+{% set element = teaser__element == 'div' ? 'div' : 'article' %}
+{% set heading_level = teaser__heading_level in [2, 3, 4, 5, 6] ? teaser__heading_level : 3 %}
+{% set ctas = teaser__ctas|default([])|slice(0, 2) %}
+{% set preset = teaser__preset in ['event', 'publication', 'navigation', 'profile', 'result'] ? teaser__preset : null %}
+{% set navigation = preset == 'navigation' %}
+{% set heading_url = teaser__url|default('')|trim %}
+{% set heading_url = heading_url|default(ctas[0].url|default('')|trim) %}
+{% set stretch_heading = navigation and urls.is_safe(heading_url, ['http', 'https', 'mailto', 'tel']) == 'safe' %}
+{% set show_media = teaser__show_media is defined and teaser__show_media is not same as(null) ? teaser__show_media : preset != 'result' %}
+{% set default_shape = {'publication': 'portrait', 'profile': 'circle'} %}
+{% set datetime = teaser__date.datetime|default('')|trim %}
+
+{% set teaser__attributes = teaser__attributes|default([]) %}
+{% set teaser__classes = teaser__attributes.class|default([]) %}
+{% if teaser__classes is not iterable %}
+  {% set teaser__classes = [teaser__classes] %}
+{% endif %}
+{% set teaser__classes = teaser__additional_classes|default([])|merge(teaser__classes)|merge(teaser__blockname ? [teaser__base_class] : []) %}
+{% set teaser__attributes = teaser__attributes|merge({
+  class: bem(teaser__base_class, teaser__modifiers, teaser__blockname, teaser__classes),
+  'data-teaser-preset': preset,
+  'data-teaser-layout': teaser__layout|default(preset == 'profile' ? 'inline' : 'stacked'),
+  'data-teaser-style': teaser__style|default('minimal'),
+  'data-teaser-media-alignment': teaser__media__alignment|default('right'),
+  'data-teaser-media-shape': teaser__media__shape|default(default_shape[preset]|default('landscape')),
+}) %}
+{% if teaser__id %}
+  {% set teaser__attributes = teaser__attributes|merge({ id: 'teaser-' ~ teaser__id }) %}
+{% endif %}
+
+{% set rendered_image %}
+  {%- if show_media and image.src and (navigation or teaser__media_content is empty) -%}
+    {{- include('emulsify-ui-kit:image', {
+      image__src: image.src,
+      image__alt: image.alt|default(''),
+      image__decorative: image.decorative is same as(true),
+      image__srcset: image.srcset|default(null),
+      image__sizes: image.sizes|default(null),
+      image__sources: image.sources|default(null),
+      image__width: image.width|default(null),
+      image__height: image.height|default(null),
+      image__loading: image.loading|default('lazy'),
+      image__fetchpriority: image.fetchpriority|default(null),
+      image__title: image.title|default(null),
+      image__caption: image.caption|default(null),
+      image__credit: image.credit|default(null),
+      image__blockname: teaser__base_class,
+    }, with_context: false) -}}
+  {%- endif -%}
+{% endset %}
+{% set media %}
+  {%- if show_media -%}
+    {%- if navigation -%}
+      {{- rendered_image -}}
+    {%- else -%}
+      {%- block teaser__media_content -%}
+        {{- teaser__media_content is not empty ? teaser__media_content : rendered_image -}}
+      {%- endblock -%}
+    {%- endif -%}
+  {%- endif -%}
+{% endset %}
+{% set summary_text %}
+  {%- if teaser__content and (navigation or teaser__summary_content is empty) -%}
+    {{- include('@components/text/_text.twig', {
+      text__element: 'p',
+      text__content: teaser__content|e('html', null, true),
+      text__base_class: 'summary',
+      text__blockname: teaser__base_class,
+    }, with_context: false) -}}
+  {%- endif -%}
+{% endset %}
+{% set summary %}
+  {%- if navigation -%}
+    {{- summary_text -}}
+  {%- else -%}
+    {%- block teaser__summary_content -%}
+      {{- teaser__summary_content is not empty ? teaser__summary_content : summary_text -}}
+    {%- endblock -%}
+  {%- endif -%}
+{% endset %}
+{% set heading_content %}
+  {{- teaser__heading|e('html', null, true) -}}
+  {%- if stretch_heading -%}
+    {{- include('emulsify-ui-kit:icon', {
+      icon__base_class: 'heading-arrow',
+      icon__blockname: teaser__base_class,
+      icon__additional_classes: ['icon'],
+      icon__name: 'arrow-right',
+      icon__decorative: true,
+    }, with_context: false) -}}
+  {%- endif -%}
+{% endset %}
+{% set labels %}
+  {%- if heading_url -%}
+    {%- for cta in ctas -%}
+      {%- if cta.content and cta.url|default('')|trim|default(heading_url) == heading_url -%}
+        {{- include('emulsify-ui-kit:cta', {
+          cta__element: 'span',
+          cta__blockname: teaser__base_class,
+          cta__modifiers: ['clean'],
+          cta__text: cta.content,
+          cta__icon: cta.icon|default(null),
+          cta__icon_position: cta.icon_position|default('right'),
+          cta__attributes: { 'aria-hidden': 'true' },
+        }, with_context: false) -}}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{% endset %}
+{% set links %}
+  {%- if not navigation -%}
+    {%- for item in teaser__links|default([]) -%}
+      {%- set link_url = item.url|default('')|trim -%}
+      {%- set link_text = item.content|default('')|trim -%}
+      {%- if link_text and urls.is_safe(link_url, ['http', 'https', 'mailto', 'tel']) == 'safe' -%}
+        <li>
+          {% set teaser__link_attributes = {
+            class: bem('link', [], teaser__base_class),
+            href: link_url,
+          } %}
+          <a {{ add_attributes(teaser__link_attributes) }}>
+            {%- if item.icon -%}
+              {{- include('emulsify-ui-kit:icon', {
+                icon__base_class: 'link-icon',
+                icon__blockname: teaser__base_class,
+                icon__additional_classes: ['icon'],
+                icon__name: item.icon,
+                icon__decorative: true,
+              }, with_context: false) -}}
+            {%- endif -%}
+            {{- link_text|e('html', null, true) -}}
+            {%- if preset == 'profile' -%}
+              {%- set teaser__link_context_attributes = {
+                class: bem('link-context', [], teaser__base_class, ['visually-hidden']),
+              } -%}
+              <span {{ add_attributes(teaser__link_context_attributes) }}> {{ teaser__heading|e('html', null, true) }}</span>
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{% endset %}
+
+<{{ element }} {{ add_attributes(teaser__attributes) }}>
+  {% set teaser__inner_attributes = { class: bem('inner', [], teaser__base_class) } %}
+  <div {{ add_attributes(teaser__inner_attributes) }}>
+    {% if media|trim %}
+      {% set plain_image = media == rendered_image
+        and image.caption|default('')|trim is empty
+        and image.credit|default('')|trim is empty %}
+      {% set teaser__media_attributes = {
+        class: bem('media', [], teaser__base_class),
+        'data-teaser-media': plain_image ? 'plain-image' : null,
+      } %}
+      <div {{ add_attributes(teaser__media_attributes) }}>{{ media }}</div>
+    {% endif %}
+    {% set teaser__content_attributes = { class: bem('content', [], teaser__base_class) } %}
+    <div {{ add_attributes(teaser__content_attributes) }}>
+      {% if teaser__overline %}
+        {% set teaser__overline_attributes = { class: bem('overline', [], teaser__base_class) } %}
+        <p {{ add_attributes(teaser__overline_attributes) }}>{{ teaser__overline|e('html', null, true) }}</p>
+      {% endif %}
+      {{ include('emulsify-ui-kit:heading', {
+        heading__level: heading_level,
+        heading__content: heading_content,
+        heading__url: heading_url,
+        heading__blockname: teaser__base_class,
+        heading__link_base_class: 'heading-link',
+        heading__link_blockname: teaser__base_class,
+        heading__link_modifiers: stretch_heading ? ['stretched'] : [],
+        heading__modifiers: ['h4'],
+      }, with_context: false) }}
+      {% if preset == 'event' and datetime %}
+        {% set teaser__date_attributes = { class: bem('date', [], teaser__base_class), datetime: datetime } %}
+        <time {{ add_attributes(teaser__date_attributes) }}>{{ teaser__date.label|default(datetime)|e('html', null, true) }}</time>
+      {% endif %}
+      {% if teaser__subheading %}
+        {% set teaser__subheading_attributes = { class: bem('subheading', [], teaser__base_class) } %}
+        <p {{ add_attributes(teaser__subheading_attributes) }}>{{ teaser__subheading|e('html', null, true) }}</p>
+      {% endif %}
+      {% if preset == 'result' and teaser__display_url %}
+        {% set teaser__display_url_attributes = { class: bem('display-url', [], teaser__base_class) } %}
+        <p {{ add_attributes(teaser__display_url_attributes) }}>{{ teaser__display_url|e('html', null, true) }}</p>
+      {% endif %}
+      {% if summary|trim %}
+        {% set teaser__summary_wrapper_attributes = { class: bem('summary-wrapper', [], teaser__base_class) } %}
+        <div {{ add_attributes(teaser__summary_wrapper_attributes) }}>{{ summary }}</div>
+      {% endif %}
+      {% if teaser__meta %}
+        {% set teaser__meta_attributes = { class: bem('meta', [], teaser__base_class) } %}
+        <dl {{ add_attributes(teaser__meta_attributes) }}>
+          {% for item in teaser__meta %}
+            {% set teaser__meta_item_attributes = { class: bem('meta-item', [], teaser__base_class) } %}
+            <div {{ add_attributes(teaser__meta_item_attributes) }}>
+              <dt>
+                {%- if item.icon -%}
+                  {{- include('emulsify-ui-kit:icon', {
+                    icon__base_class: 'meta-icon',
+                    icon__blockname: teaser__base_class,
+                    icon__additional_classes: ['icon'],
+                    icon__name: item.icon,
+                    icon__decorative: true,
+                  }, with_context: false) -}}
+                {%- endif -%}
+                {{- item.label|e('html', null, true) -}}
+              </dt>
+              <dd>{{ item.value|e('html', null, true) }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+      {% endif %}
+      {% set file_url = teaser__file.url|default('')|trim %}
+      {% set has_file = not navigation and urls.is_safe(file_url, ['http', 'https']) == 'safe' %}
+      {% if labels|trim or has_file or links|trim %}
+        {% set teaser__actions_attributes = { class: bem('actions', [], teaser__base_class) } %}
+        <div {{ add_attributes(teaser__actions_attributes) }}>
+          {% if labels|trim %}
+            {% set teaser__labels_attributes = { class: bem('labels', [], teaser__base_class) } %}
+            <div {{ add_attributes(teaser__labels_attributes) }}>{{ labels }}</div>
+          {% endif %}
+          {% if has_file %}
+            {% set file_details = [] %}
+            {% for detail in [teaser__file.type|default('')|trim, teaser__file.size|default('')|trim] %}
+              {% if detail %}
+                {% set file_details = file_details|merge([detail]) %}
+              {% endif %}
+            {% endfor %}
+            {% set download_label = teaser__download_label|default('Download') %}
+            {% set file_label = download_label ~ ' ' ~ teaser__heading ~ (file_details ? ' (' ~ file_details|join(', ') ~ ')' : '') %}
+            {% set teaser__file_attributes = { class: bem('file', [], teaser__base_class), href: file_url } %}
+            <a {{ add_attributes(teaser__file_attributes) }}>
+              {{- include('emulsify-ui-kit:icon', {
+                icon__base_class: 'file-icon',
+                icon__blockname: teaser__base_class,
+                icon__additional_classes: ['icon'],
+                icon__name: 'download',
+                icon__decorative: true,
+              }, with_context: false) -}}
+              {{- file_label|e('html', null, true) -}}
+            </a>
+          {% endif %}
+          {% if links|trim %}
+            {% set teaser__links_attributes = { class: bem('links', [], teaser__base_class), role: 'list' } %}
+            <ul {{ add_attributes(teaser__links_attributes) }}>{{ links }}</ul>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</{{ element }}>

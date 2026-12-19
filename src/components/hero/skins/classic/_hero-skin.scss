@@ -1,0 +1,46 @@
+// Classic skin for Hero.
+@use '../../../../base' as *;
+@use '../../hero-scrim';
+
+@include skin {
+  .container--hero {
+    &[data-component-background-media] {
+      @include hero-scrim.scrim(91%);
+    }
+
+    &[data-hero-layout='split'] > .container__inner {
+      --local-hero-column-gap: var(--hero-gap, #{space(48)});
+    }
+  }
+
+  .hero {
+    color: var(--hero-color, var(--clr-body));
+  }
+
+  .hero__content {
+    gap: space(20);
+  }
+
+  .hero__heading {
+    max-inline-size: 8.5em;
+    margin: 0;
+    font-size: clamp(2.125rem, 11cqi, font-size('hero'));
+    line-height: 1.09;
+    text-wrap: balance;
+  }
+
+  .hero__text {
+    font-size: clamp(1rem, 3.5cqi, 1.25rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .hero__media {
+    .image__caption {
+      margin: 0;
+      padding: space(12);
+      color: var(--clr-body);
+      background-color: var(--clr-background);
+    }
+  }
+}

@@ -1,0 +1,43 @@
+// Air skin for Heading.
+
+@use '../../../../base' as *;
+@use '../../../../base/config';
+
+@include skin {
+  // Outrank Normalize's h1 when Base loads last without layers.
+  // Two type selectors still yield to a component class.
+  $ancestor: if(sass(config.$layers): null; else: html);
+
+  :where(.heading) {
+    color: var(--heading-color, var(--clr-heading));
+    text-wrap: balance;
+  }
+
+  // Only Normalize's H1 adds margins. Keep the gap on navigation headings.
+  #{$ancestor} h1:where(.heading) {
+    margin: 0;
+  }
+
+  #{$ancestor} :is(h1, h2, h3, h4, h5, h6):where(.heading) {
+    @each $size in (h1, h2, h3, h4, h5) {
+      &:where([data-heading-style='#{$size}']) {
+        @include typography($size);
+      }
+    }
+
+    &:where([data-heading-style='h6']) {
+      @include h5;
+    }
+
+    &:where([data-heading-style='display']) {
+      @include typography('primary-display-bold');
+
+      & {
+        font-family: font-family('heading');
+
+        // Keep whole words together on narrow cards and mobile Hero panels.
+        font-size: min(#{font-size('display')}, max(#{font-size('h1')}, 15cqi));
+      }
+    }
+  }
+}

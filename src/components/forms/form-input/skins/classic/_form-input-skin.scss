@@ -1,0 +1,130 @@
+// Classic styles Form Input.
+
+@use '../../../../../base' as *;
+
+@include skin {
+  :where(.form-input__control) {
+    > input {
+      // Preserve icon clearance over the shared field padding in this layer.
+      padding-inline-start: var(--form-input-icon-text-inset);
+    }
+
+    > .icon {
+      color: var(--clr-link);
+
+      @media (forced-colors: active) {
+        color: CanvasText;
+      }
+    }
+  }
+
+  :is(.form-input__control--contained, .form-input__control--floating) {
+    @include form-control-frame-skin;
+
+    &:has(:is(input, textarea, select):hover:enabled:not([readonly])) {
+      background-color: var(--forms-control-hover-fill);
+    }
+
+    &:has(:is(input, textarea, select):disabled) {
+      background-color: var(--clr-background);
+    }
+
+    &:focus-within {
+      border-color: var(--clr-link);
+
+      > .form-item__label {
+        color: var(--clr-link);
+
+        @supports (color: light-dark(black, white)) {
+          color: light-dark(
+            var(--clr-link),
+            color-mix(in srgb, var(--clr-link) 60%, var(--clr-body))
+          );
+        }
+      }
+    }
+
+    &:has(:is(input, textarea, select):is(:autofill, :-webkit-autofill)) {
+      box-shadow: 0 0 0 var(--bw-md)
+        color-mix(in srgb, var(--clr-info) 48%, var(--clr-body));
+    }
+
+    &:has(
+      :is(input, textarea, select):is([aria-invalid='true'], :user-invalid)
+    ) {
+      border-color: var(--forms-control-error);
+      box-shadow: inset 0 0 0 var(--bw-sm) var(--forms-control-error);
+    }
+
+    > .form-item__label {
+      color: var(--clr-body);
+    }
+
+    > input:not(:has(+ .icon)) {
+      padding-inline-start: space(12);
+    }
+
+    > input,
+    > div > :is(textarea, select) {
+      // The integrated frame supplies the boundary and fill for its child field.
+      padding-block: space(4);
+      border-color: currentcolor;
+      border-width: 0;
+      border-radius: 0 0 var(--r-sm) var(--r-sm);
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    > input:where(
+        [type='date'],
+        [type='time'],
+        [type='datetime-local'],
+        [type='month'],
+        [type='week']
+      ) {
+      padding-block: 0;
+    }
+  }
+
+  @supports selector(:has(input:placeholder-shown)) {
+    // Only move over an empty field. Typing restores the label immediately.
+    .form-input__control--floating:not(:has(.form-input__combobox)):has(
+        :is(input, textarea):placeholder-shown:enabled:not(
+            :is([readonly], [aria-invalid='true'], :user-invalid, :autofill)
+          )
+      ) {
+      > :is(.form-item__label, .icon) {
+        @include state-transition(translate);
+      }
+
+      &:focus-within > :is(.form-item__label, .icon) {
+        @include state-enter;
+      }
+
+      // Reveal the placeholder once the label has cleared the input.
+      &:focus-within :is(input, textarea)::placeholder {
+        @include motion-safe {
+          @include state-transition(opacity, 0ms, $motion-duration);
+        }
+      }
+    }
+  }
+
+  .form-input__control--password-reveal > input {
+    padding-inline: space(12) 48px;
+  }
+
+  .form-input__password-toggle:not([hidden]):enabled {
+    border-radius: var(--r-sm);
+    color: var(--clr-link);
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--clr-link) 12%, transparent);
+      background-clip: content-box;
+    }
+
+    @media (forced-colors: active) {
+      color: ButtonText;
+    }
+  }
+}

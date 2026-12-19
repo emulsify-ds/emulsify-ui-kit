@@ -1,0 +1,36 @@
+@use '../../base' as *;
+
+@include structure {
+  .link-group__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    [data-link-group-display='boxes'] & {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      @include breakpoint('lg') {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+
+  .link-group__item {
+    display: flex;
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .link-group__link.cta {
+    text-align: start;
+
+    [data-link-group-display='boxes'] & {
+      justify-content: space-between;
+      inline-size: 100%;
+    }
+  }
+}

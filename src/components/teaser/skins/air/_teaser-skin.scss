@@ -1,0 +1,639 @@
+// Air skin for Teaser.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+
+$plain-media: ".teaser__media[data-teaser-media='plain-image']";
+$stretched: ':has(.teaser__heading-link--stretched)';
+$link-active: ':has(.teaser__heading-link:is(:hover, :focus-visible))';
+
+@mixin -teaser-glow($strength) {
+  --local-teaser-glow-image: radial-gradient(
+    ellipse at var(--local-teaser-inline-start, left) top,
+    color-mix(in oklab, var(--clr-highlight) #{$strength}, transparent),
+    transparent 60%
+  );
+}
+
+@mixin -teaser-panel($surface: regular, $opaque: false) {
+  $solid: var(
+    --teaser-background,
+    var(--local-teaser-solid-paint, var(--clr-background))
+  );
+  $paint: $solid;
+  @if not $opaque {
+    $paint: var(--teaser-background, #{glass.paint($surface)});
+  }
+
+  --local-teaser-shadow: var(
+    --local-teaser-hover-shadow,
+    var(--teaser-box-shadow, var(--glass-shadow, var(--local-glass-shadow)))
+  );
+
+  @if $opaque {
+    @include glass.glass-context(false);
+  }
+
+  @include glass.glass(
+    $surface,
+    $paint: $paint,
+    $solid-paint: $solid,
+    $shadow: var(--local-teaser-shadow)
+  );
+
+  color-scheme: var(--clr-scheme);
+
+  // The material supplies a system-color boundary in forced colors.
+  @media not (forced-colors: active) {
+    border: var(--bw-sm) solid var(--teaser-border-color, transparent);
+  }
+}
+
+@mixin -teaser-panel-hover($surface: regular, $opaque: false) {
+  $paint: glass.paint($surface, $hover: true);
+  @if $surface == inverse {
+    $paint: color-mix(
+      in srgb,
+      light-dark(var(--clr-deep), var(--clr-inverse-background))
+        min(100%, calc(var(--local-glass-inverse-opacity, 86%) + 8%)),
+      transparent
+    );
+  }
+
+  --local-teaser-hover-shadow: var(
+    --teaser-box-shadow-hover,
+    var(
+      --glass-shadow,
+      var(--local-glass-shadow),
+      0 8px 20px -12px color-mix(in srgb, black 32%, transparent)
+    )
+  );
+
+  @if not $opaque {
+    @include glass.glass-hover(
+      $surface,
+      $paint: var(--teaser-background, #{$paint})
+    );
+  }
+}
+
+@include skin {
+  .slider__slide > .teaser {
+    padding-inline: 0;
+  }
+
+  .teaser {
+    --local-teaser-radius: var(--teaser-radius, var(--r-lg));
+
+    color: var(--teaser-color, var(--clr-body));
+  }
+
+  .teaser__image {
+    [data-teaser-media-shape='circle'] & {
+      border-radius: 50%;
+    }
+  }
+
+  .teaser__heading-link {
+    color: inherit;
+    text-decoration: none;
+
+    &:is(:hover, :focus-visible) {
+      color: var(--clr-link);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .teaser[data-teaser-preset='result'] & {
+      color: var(--clr-link);
+    }
+  }
+
+  .teaser__overline {
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-highlight-text);
+  }
+
+  .teaser__meta,
+  .teaser__labels,
+  .teaser__display-url {
+    font-size: font-size('caption');
+  }
+
+  .teaser__subheading {
+    font-weight: font-weight('primary-medium');
+  }
+
+  .teaser__meta dt,
+  .teaser__labels {
+    font-weight: font-weight('primary-bold');
+  }
+
+  .teaser__summary {
+    line-height: line-height('relaxed');
+  }
+
+  .teaser__meta {
+    gap: space(4);
+    margin-block-start: space(4);
+  }
+
+  .teaser__meta-item {
+    column-gap: space(8);
+  }
+
+  .teaser__labels {
+    column-gap: space(16);
+  }
+
+  .teaser__date {
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-medium');
+
+    &::before {
+      content: '';
+      display: inline-block;
+      inline-size: space(16);
+      block-size: space(16);
+      margin-inline-end: space(4);
+      vertical-align: text-bottom;
+      background-color: var(--clr-signal);
+      mask: url('/assets/icons/calendar.svg') center / contain no-repeat;
+    }
+  }
+
+  .teaser__meta-icon {
+    margin-inline-end: space(4);
+    color: var(--clr-signal);
+  }
+
+  .teaser__heading-arrow {
+    @include state-transition(translate);
+
+    margin-inline-start: space(8);
+
+    @include motion-safe {
+      .teaser__heading-link:is(:hover, :focus-visible) & {
+        @include state-enter;
+
+        translate: calc(#{space(2)} * var(--local-teaser-inline-sign, 1));
+      }
+    }
+  }
+
+  .teaser[data-teaser-style='minimal'] {
+    background-color: var(--teaser-background, transparent);
+
+    .teaser__image {
+      border-radius: var(--teaser-radius, var(--r-md));
+    }
+
+    &[data-teaser-media-shape='circle'] .teaser__image {
+      border-radius: 50%;
+    }
+
+    .teaser__overline {
+      gap: space(8);
+
+      &::before {
+        content: '';
+        flex: none;
+        inline-size: space(16);
+        block-size: 0.125rem;
+        border-radius: 0.125rem;
+        background-color: var(--clr-highlight);
+      }
+    }
+
+    &[data-teaser-preset='result'] > .teaser__inner {
+      border-block-end: var(--bw-sm) solid
+        var(--teaser-border-color, #{glass.hairline()});
+    }
+  }
+
+  .teaser:where(
+    [data-teaser-style='framed'],
+    [data-teaser-style='card'],
+    [data-teaser-style='postcard']
+  ) {
+    border-radius: var(--local-teaser-radius);
+
+    > .teaser__inner {
+      border-radius: inherit;
+    }
+
+    // The positioned Teaser still contains the entire stretched link.
+    &#{$stretched} {
+      isolation: isolate;
+
+      &::before {
+        pointer-events: none;
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        border-radius: inherit;
+      }
+    }
+  }
+
+  .teaser:is([data-teaser-style='framed'], [data-teaser-style='card']) {
+    &:not(#{$stretched}) > .teaser__inner,
+    &#{$stretched}::before {
+      @include -teaser-panel;
+    }
+
+    &#{$link-active} {
+      &:not(#{$stretched}) > .teaser__inner,
+      &#{$stretched}::before {
+        @include -teaser-panel-hover;
+      }
+    }
+  }
+
+  .teaser[data-teaser-style='framed'] {
+    --local-teaser-frame-bleed: 0px;
+
+    > .teaser__inner {
+      padding: var(--teaser-padding, #{space(12)} #{space(12)} #{space(20)});
+    }
+
+    .teaser__content {
+      padding-inline: space(8);
+    }
+
+    .teaser__image {
+      border-radius: var(--teaser-radius, var(--r-md));
+      outline: var(--bw-sm) solid color-mix(in srgb, white 70%, transparent);
+      outline-offset: calc(-1 * var(--bw-sm));
+    }
+
+    &[data-teaser-media-shape='portrait'] #{$plain-media} {
+      margin-inline: min(12%, #{space(40)});
+    }
+
+    &[data-teaser-media-shape='circle'] .teaser__image {
+      border-radius: 50%;
+    }
+  }
+
+  .teaser[data-teaser-style='card'] {
+    .teaser__image {
+      border-start-start-radius: var(--local-teaser-radius);
+      border-start-end-radius: var(--local-teaser-radius);
+    }
+
+    .teaser__content {
+      padding: var(--teaser-padding, #{space(20)});
+    }
+
+    .teaser__actions {
+      margin-inline: calc(-1 * var(--teaser-padding, #{space(20)}));
+      padding: space(12) var(--teaser-padding, #{space(20)}) 0;
+      border-block-start: var(--bw-sm) solid
+        var(--teaser-border-color, #{glass.hairline()});
+    }
+
+    // Event links stay independent. A pair can show a link and a primary action.
+    &[data-teaser-preset='event'] {
+      .teaser__link {
+        min-block-size: max(44px, 2.75rem);
+      }
+
+      .teaser__links > li:nth-child(2):last-child > .teaser__link {
+        @include glass.glass(primary);
+
+        box-sizing: border-box;
+        padding: space(8) space(12);
+        border-radius: var(--r-md);
+        font-size: font-size('caption');
+        font-weight: font-weight('primary-bold');
+        color: var(--clr-background);
+        text-decoration: none;
+
+        &:is(:hover, :focus-visible) {
+          @include glass.glass-hover(primary);
+        }
+      }
+    }
+
+    &[data-teaser-media-shape='circle'] {
+      > .teaser__inner:has(> #{$plain-media}) {
+        @include -teaser-glow(45%);
+
+        background-image:
+          var(--teaser-glow, var(--local-teaser-glow-image)),
+          linear-gradient(var(--clr-deep) 0 0);
+        background-repeat: no-repeat;
+        background-size: 100% calc(#{space(64)} + #{space(8)});
+      }
+
+      #{$plain-media} .teaser__image {
+        max-inline-size: space(120);
+        border-radius: 50%;
+        outline: 0.1875rem solid var(--clr-background);
+      }
+    }
+  }
+
+  .teaser[data-teaser-style='postcard'] {
+    --local-teaser-solid-paint: var(--clr-inverse-background);
+
+    @supports (color: light-dark(white, black)) {
+      --local-teaser-solid-paint: light-dark(
+        var(--clr-deep),
+        var(--clr-inverse-background)
+      );
+    }
+
+    &:not(#{$stretched}) > .teaser__inner,
+    &#{$stretched}::before {
+      @include -teaser-panel(inverse);
+    }
+
+    &#{$link-active} {
+      &:not(#{$stretched}) > .teaser__inner,
+      &#{$stretched}::before {
+        @include -teaser-panel-hover(inverse);
+      }
+    }
+
+    .teaser__content {
+      // Glass uses the outer scheme. Copy and nested controls use inverse ink.
+      --clr-background: var(--clr-inverse-background);
+      --clr-body: var(--clr-inverse-body);
+      --clr-border: var(--clr-inverse-border);
+      --clr-field: var(--clr-inverse-field-2);
+      --clr-field-2: var(--clr-inverse-field-2);
+      --clr-focus: var(--clr-inverse-focus);
+      --clr-heading: var(--clr-inverse-heading);
+      --clr-highlight: var(--clr-inverse-highlight);
+      --clr-highlight-text: var(--clr-inverse-highlight-text);
+      --clr-layer: var(--clr-inverse-layer-2);
+      --clr-layer-2: var(--clr-inverse-layer-2);
+      --clr-link: var(--clr-inverse-link);
+      --clr-link-hover: var(--clr-inverse-link-hover);
+      --clr-primary: var(--clr-inverse-primary);
+      --clr-scheme: var(--clr-inverse-scheme);
+
+      color: var(--teaser-color, var(--clr-body));
+      color-scheme: var(--clr-scheme);
+    }
+
+    .teaser__heading {
+      @include typography(h3);
+    }
+
+    &:not(
+      [data-teaser-preset='publication'],
+      [data-teaser-media-shape='circle']
+    ) {
+      #{$plain-media} {
+        --local-teaser-cut-start: calc(
+          50% - 50% * var(--local-teaser-inline-sign, 1)
+        );
+        --local-teaser-cut-end: calc(
+          50% + 50% * var(--local-teaser-inline-sign, 1)
+        );
+
+        clip-path: polygon(
+          var(--local-teaser-cut-start) 0,
+          var(--local-teaser-cut-end) 0,
+          var(--local-teaser-cut-end) 78%,
+          var(--local-teaser-cut-start) 100%
+        );
+      }
+    }
+
+    > .teaser__inner:not(:has(> .teaser__media)) {
+      @include -teaser-glow(45%);
+
+      min-block-size: 15.625rem;
+      background-image: var(--teaser-glow, var(--local-teaser-glow-image));
+
+      .teaser__content {
+        // Keep underlined links readable across the full glow.
+        --clr-link: var(--clr-inverse-heading);
+        --clr-link-hover: var(--clr-inverse-heading);
+      }
+    }
+
+    &[data-teaser-media-shape='circle']
+      > .teaser__inner:has(> #{$plain-media}) {
+      background-image: var(--teaser-glow, none);
+    }
+
+    &[data-teaser-media-shape='circle'] #{$plain-media} .teaser__image {
+      max-inline-size: space(120);
+      outline: 0.1875rem solid var(--local-teaser-solid-paint);
+    }
+  }
+
+  .teaser[data-teaser-style='spotlight'] {
+    .teaser__media,
+    #{$plain-media} > picture,
+    .teaser__image {
+      border-radius: var(--local-teaser-radius);
+    }
+
+    .teaser__content {
+      padding: var(--teaser-padding, #{space(20)});
+      padding-block-start: var(
+        --local-teaser-panel-padding-start,
+        var(--teaser-padding, #{space(20)})
+      );
+      border-radius: var(--local-teaser-radius);
+      color: inherit;
+      background-image: var(--teaser-glow, none);
+
+      &::before {
+        content: '';
+        flex: none;
+        inline-size: 2.25rem;
+        block-size: 0.1875rem;
+        border-radius: 0.125rem;
+        background-color: var(--teaser-accent-color, var(--clr-highlight));
+      }
+    }
+
+    &:not([data-teaser-preset='publication'])
+      #{$plain-media}
+      + .teaser__content {
+      margin-inline: 0.875rem;
+    }
+
+    &:not(#{$stretched}) .teaser__content {
+      @include -teaser-panel;
+    }
+
+    &:not(#{$stretched}, [data-teaser-preset='publication'])
+      #{$plain-media}
+      + .teaser__content {
+      // The panel overlaps its own image even on a solid page.
+      @include glass.glass-context;
+    }
+
+    &#{$link-active}:not(#{$stretched}) .teaser__content {
+      @include -teaser-panel-hover;
+    }
+
+    &[data-teaser-media-shape='circle']:not(
+        [data-teaser-preset='publication']
+      ) {
+      #{$plain-media} {
+        max-inline-size: space(120);
+        margin-inline: auto;
+
+        .teaser__image {
+          border-radius: 50%;
+          outline: 0.1875rem solid var(--clr-background);
+        }
+      }
+
+      .teaser__content {
+        text-align: center;
+
+        &::before,
+        .teaser__meta,
+        .teaser__actions {
+          margin-inline: auto;
+        }
+      }
+    }
+
+    @media print {
+      &#{$stretched} .teaser__content {
+        border: var(--bw-sm) solid var(--teaser-border-color, transparent);
+        background-color: transparent;
+
+        @media (forced-colors: active) {
+          border-color: CanvasText;
+        }
+      }
+    }
+
+    @media screen {
+      @supports (anchor-scope: none) and (top: anchor(top)) {
+        &#{$stretched} {
+          isolation: isolate;
+          anchor-scope: --teaser-spotlight-panel;
+
+          .teaser__content {
+            // Paint the copy after the glass without containing the card link.
+            isolation: isolate;
+            anchor-name: --teaser-spotlight-panel;
+            border: var(--bw-sm) solid transparent;
+            background-color: transparent;
+          }
+
+          &::before {
+            @include -teaser-panel;
+
+            pointer-events: none;
+            content: '';
+            position: absolute;
+            z-index: 0;
+            inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+            position-anchor: --teaser-spotlight-panel;
+            border-radius: var(--local-teaser-radius);
+          }
+
+          &:not([data-teaser-preset='publication']):has(
+              #{$plain-media}
+            )::before {
+            @include glass.glass-context;
+          }
+
+          &#{$link-active}::before {
+            @include -teaser-panel-hover;
+          }
+        }
+      }
+    }
+
+    // Paint a solid panel in browsers that cannot anchor the decorative glass.
+    @supports not ((anchor-scope: none) and (top: anchor(top))) {
+      &#{$stretched} .teaser__content {
+        @include -teaser-panel($opaque: true);
+      }
+
+      &#{$stretched}#{$link-active} .teaser__content {
+        @include -teaser-panel-hover($opaque: true);
+      }
+    }
+  }
+
+  // Measure the teaser before the treatment's inset padding is applied.
+  @container (inline-size >= 40rem) {
+    .teaser[data-teaser-style='card'][data-teaser-layout='inline'] {
+      &:not([data-teaser-media-shape='circle']) .teaser__image {
+        border-start-end-radius: 0;
+        border-end-start-radius: var(--local-teaser-radius);
+      }
+
+      &[data-teaser-media-alignment='right']:not(
+          [data-teaser-media-shape='circle']
+        )
+        .teaser__image {
+        border-start-start-radius: 0;
+        border-start-end-radius: var(--local-teaser-radius);
+        border-end-start-radius: 0;
+        border-end-end-radius: var(--local-teaser-radius);
+      }
+
+      &[data-teaser-media-shape='circle'] #{$plain-media} {
+        padding-block-start: calc(#{space(32)} + #{space(20)});
+      }
+
+      &[data-teaser-media-shape='circle']
+        > .teaser__inner:has(> #{$plain-media})
+        > .teaser__content {
+        padding-block-start: calc(
+          #{space(64)} + #{space(8)} + var(--teaser-padding, #{space(20)})
+        );
+      }
+    }
+
+    .teaser[data-teaser-style='postcard'][data-teaser-layout='inline'] {
+      &:not(
+        [data-teaser-preset='publication'],
+        [data-teaser-media-shape='circle']
+      ) {
+        #{$plain-media} {
+          --local-teaser-notch-start: calc(
+            50% - 28% * var(--local-teaser-inline-sign, 1)
+          );
+          --local-teaser-notch-end: calc(
+            50% + 28% * var(--local-teaser-inline-sign, 1)
+          );
+
+          clip-path: polygon(
+            var(--local-teaser-cut-start) 0,
+            var(--local-teaser-cut-end) 0,
+            var(--local-teaser-notch-end) 100%,
+            var(--local-teaser-cut-start) 100%
+          );
+        }
+
+        &[data-teaser-media-alignment='right'] #{$plain-media} {
+          clip-path: polygon(
+            var(--local-teaser-notch-start) 0,
+            var(--local-teaser-cut-end) 0,
+            var(--local-teaser-cut-end) 100%,
+            var(--local-teaser-cut-start) 100%
+          );
+        }
+      }
+    }
+
+    .teaser[data-teaser-style='spotlight'][data-teaser-layout='inline']:not(
+        [data-teaser-preset='publication'],
+        [data-teaser-media-shape='circle']
+      )
+      #{$plain-media}
+      + .teaser__content {
+      margin-inline: 0;
+    }
+  }
+}

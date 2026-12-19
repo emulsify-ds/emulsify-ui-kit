@@ -1,0 +1,25 @@
+@mixin visually-hidden {
+  position: absolute !important;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  overflow-wrap: normal;
+  clip-path: inset(50%);
+}
+
+@mixin focus-styles {
+  outline: max(2px, var(--bw-focus, 2px)) var(--focus-style, solid)
+    var(--clr-focus, currentcolor) !important;
+  outline-offset: var(--focus-offset, 0.125rem);
+}
+
+@mixin focus {
+  &:focus-visible {
+    @include focus-styles;
+  }
+
+  // Browsers without :focus-visible retain their default focus indicator.
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}

@@ -1,0 +1,91 @@
+@use '../../base' as *;
+
+@include structure {
+  .accordion {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .accordion__item {
+    scroll-margin-block-start: space(24);
+  }
+
+  .accordion__item__heading {
+    margin: 0;
+  }
+
+  .accordion__item__heading--static {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: calc(#{space(64)} + #{space(4)});
+    padding-inline-end: calc(#{space(48)} + #{space(4)});
+    text-wrap: pretty;
+  }
+
+  .accordion__item .accordion__item__cta {
+    display: flex;
+    justify-content: space-between;
+    inline-size: 100%;
+    font: inherit;
+    text-align: start;
+
+    .cta__label {
+      flex: 1 1 auto;
+      text-align: start;
+      text-wrap: pretty;
+    }
+
+    .cta__icon {
+      --icon-size: calc(#{space(24)} + #{space(4)});
+
+      inline-size: var(--icon-size);
+      block-size: var(--icon-size);
+    }
+
+    &[aria-expanded='true'] .cta__icon {
+      transform: rotate(180deg);
+    }
+  }
+
+  .accordion__item__panel__inner {
+    overflow-wrap: anywhere;
+  }
+
+  .accordion__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .accordion__controls .accordion__controls__cta[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  .accordion__controls[hidden],
+  .accordion__item__heading[hidden],
+  .accordion__item__cta[hidden],
+  .accordion__item__panel[hidden]:not(:where([hidden='until-found' i])) {
+    display: none;
+  }
+
+  @media (scripting: enabled) {
+    .js-accordion__static-heading:has(+ .js-accordion__toggle-heading),
+    .js-accordion:not(:has(.js-accordion__toggle)) > .js-accordion__controls {
+      display: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .js-accordion__controls,
+    .js-accordion__toggle-heading {
+      display: none;
+    }
+
+    .js-accordion__panel[hidden] {
+      content-visibility: visible;
+      display: block;
+    }
+  }
+}

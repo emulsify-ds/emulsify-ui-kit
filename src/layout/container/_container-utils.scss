@@ -1,0 +1,47 @@
+@use '../../base/spacing/spacing';
+
+$container-spacings: (
+  'none': 0,
+  'quarter': 0.25,
+  'half': 0.5,
+  'one': 1,
+  'two': 2,
+  'three': 3,
+  'four': 4,
+);
+
+@mixin section-spacing {
+  @include spacing.section-padding;
+
+  @each $spacing, $multiplier in $container-spacings {
+    &[data-component-spacing='#{$spacing}'] {
+      @include spacing.section-padding($multiplier);
+    }
+
+    &[data-component-spacing='#{$spacing}-top'] {
+      @include spacing.section-padding-top($multiplier);
+    }
+
+    &[data-component-spacing='#{$spacing}-bottom'] {
+      @include spacing.section-padding-bottom($multiplier);
+    }
+  }
+}
+
+// The host gradient remains the fallback while the cover loads. Reuse its
+// exact stops above the cover, below the texture and outside the controls.
+@mixin gradient-over-media($opacity) {
+  @media screen {
+    &[data-component-background-media='true']:not(
+        [data-component-style='contained']
+      )::after {
+      pointer-events: none;
+      content: '';
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      opacity: $opacity;
+      background-image: inherit;
+    }
+  }
+}

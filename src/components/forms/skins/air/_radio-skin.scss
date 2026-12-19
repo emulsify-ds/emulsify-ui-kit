@@ -1,0 +1,49 @@
+// Air skin for Forms.
+
+@use '../../../../base' as *;
+
+@include skin {
+  :where(
+    .form-item input[type='radio'],
+    .form-item--radio__item input[type='radio'],
+    input.form-radio
+  ) {
+    --local-forms-choice-mark: var(--clr-link);
+
+    &::before {
+      border-radius: 50%;
+    }
+
+    &:checked::before {
+      border-width: 2px;
+    }
+
+    &::after {
+      @include state-transition((opacity, scale));
+
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      border-radius: 50%;
+      background-color: var(--local-forms-choice-mark-ink);
+    }
+
+    &:checked::after {
+      @include state-enter;
+    }
+
+    &:not(:checked)::after {
+      @include motion-safe {
+        scale: 0;
+      }
+    }
+
+    @media (forced-colors: active) {
+      --local-forms-choice-mark: Highlight;
+
+      &:checked {
+        --local-forms-choice-fill: Canvas;
+        --local-forms-choice-mark: Highlight;
+      }
+    }
+  }
+}

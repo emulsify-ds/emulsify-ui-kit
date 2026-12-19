@@ -1,0 +1,102 @@
+{#
+ # A named navigation list with optional parent and submenu disclosure controls.
+ #
+ # Props:
+ # - base__id: Stable and unique identifier for the menu instance.
+ # - base__label: Name distinguishing the navigation landmark.
+ # - base__items: The navigation tree with title, a URL string or an empty URL, and optional child items in below.
+ # - base__collapse_menu: Collapse the whole menu behind a disclosure button after attachment.
+ # - base__compact_width: Show the root toggle below this width in CSS pixels. Null leaves the root toggle independent of width.
+ # - base__toggle_label: Visible text for the overall menu disclosure button.
+ # - base__submenu_label: Text after an item title in its submenu disclosure label. Override the complete label with an item's submenu_label.
+ # - base__collapse_submenus: Collapse submenus behind their own disclosure buttons after attachment.
+ # - base__submenu_start: Open the active trail on attachment and preserve reader choices in active-trail mode.
+ # - base__max_levels: Render up to this many levels from the item tree. Null renders the whole tree.
+ # - base__scroll_overflow: Keep the top-level list on one horizontal row with scroll buttons when it overflows.
+ # - base__scroll_start: Start at the inline start or inline end of the row after attachment.
+ # - base__scroll_previous_label: Accessible name of the button that reveals previous menu items.
+ # - base__scroll_next_label: Accessible name of the button that reveals next menu items.
+ # - base__list_type: Element used for the top-level list.
+ # - base__list_attributes: Additional attributes for the top-level list.
+ # - base__blockname: Optional parent block for the navigation landmark.
+ # - base__modifiers: Optional BEM modifiers for the navigation landmark.
+ # - base__additional_classes: Extra classes for the navigation landmark.
+ # - base__base_class: Optional BEM base class for the component.
+ # - base__attributes: Additional attributes for the navigation landmark.
+ #
+ # Slots:
+ # - base__items_content: Supply complete list items instead of rendering the menu item tree. Not formatted.
+ # - base__prefix_content: Content inside the landmark before the disclosure controls and list. Not formatted.
+ # - base__suffix_content: Content inside the landmark after the list. Not formatted.
+ #}
+{% import '@components/navigation/base/_menu-list.twig' as menu_list %}
+{% set base__base_class = base__base_class|default('menu') %}
+{% set base__attributes = base__attributes|default([]) %}
+{% set base__collapse_menu = base__collapse_menu is same as(true) %}
+{% set base__collapse_submenus = base__collapse_submenus is same as(true) %}
+{% set base__scroll_overflow = base__scroll_overflow is same as(true) %}
+{% set responsive = base__collapse_menu and base__compact_width > 0 %}
+{% set start_on_trail = base__collapse_submenus and base__submenu_start == 'active-trail' %}
+{% set nav_id = base__id|default(base__attributes.id|default(base__base_class)) %}
+{% set panel_id = nav_id ~ '--panel' %}
+{% set items_content %}
+  {% block base__items_content %}{{ base__items_content }}{% endblock %}
+{% endset %}
+{% set list %}
+  {{ menu_list.render(base__items|default([]), {
+    class: base__base_class,
+    element: base__list_type == 'ol' ? 'ol' : 'ul',
+    list_attributes: base__list_attributes|default([]),
+    disclosures: base__collapse_submenus,
+    start_on_trail: start_on_trail,
+    max_levels: base__max_levels,
+    submenu_label: base__submenu_label,
+    items_content: items_content|trim ? items_content : null,
+  }, nav_id, 0) }}
+{% endset %}
+
+{% if list|trim %}
+  {% if base__scroll_overflow %}
+    {% set scroll_list %}
+      {{ include('@components/navigation/base/_menu-scroll.twig', {
+        base__base_class: base__base_class,
+        base__scroll_list: list,
+        base__scroll_previous_label: base__scroll_previous_label|default('Show previous menu items'),
+        base__scroll_next_label: base__scroll_next_label|default('Show next menu items'),
+      }, with_context: false) }}
+    {% endset %}
+    {% set list = scroll_list %}
+  {% endif %}
+  {% set classes = base__attributes.class|default([]) %}
+  {% set classes = classes is iterable ? classes : [classes] %}
+  {% set classes = base__additional_classes|default([])|merge(classes)|merge(base__blockname ? [base__base_class] : [])|merge(['base-menu', 'js-menu']) %}
+  {% set base__attributes = base__attributes|merge({
+    id: base__attributes.id|default(base__id|default(base__collapse_menu or base__collapse_submenus ? nav_id : null)),
+    class: bem(base__base_class, base__modifiers|default([]), base__blockname|default(''), classes),
+    'aria-label': base__attributes['aria-labelledby'] ? null : base__label|default('Navigation'),
+    'data-menu-compact-width': responsive ? base__compact_width : null,
+    'data-menu-submenu-start': start_on_trail ? 'active-trail' : null,
+    'data-menu-scroll-start': base__scroll_overflow ? (base__scroll_start == 'end' ? 'end' : 'start') : null,
+    tabindex: base__attributes.tabindex|default(responsive ? '-1' : null),
+  }) %}
+  <nav {{ add_attributes(base__attributes) }}>
+    {% block base__prefix_content %}{{ base__prefix_content }}{% endblock %}
+    {% if base__collapse_menu %}
+      {{ include('@components/navigation/base/menu-toggle/menu-toggle.twig', {
+        menu_toggle__label: base__toggle_label|default('Menu'),
+        menu_toggle__controls: panel_id,
+        menu_toggle__is_root: true,
+        menu_toggle__icon: 'menu',
+        menu__base_class: base__base_class,
+      }, with_context: false) }}
+      {% set base__root_panel_attributes = {
+        id: panel_id,
+        class: bem('menu-list-wrapper', ['level-0'], base__base_class, ['base-menu__panel', 'js-menu__root-panel']),
+      } %}
+      <div {{ add_attributes(base__root_panel_attributes) }}>{{ list }}</div>
+    {% else %}
+      {{ list }}
+    {% endif %}
+    {% block base__suffix_content %}{{ base__suffix_content }}{% endblock %}
+  </nav>
+{% endif %}

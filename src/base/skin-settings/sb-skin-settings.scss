@@ -1,0 +1,12 @@
+@use '../spacing/space' as *;
+
+.sb-skin-settings {
+  [data-skin-settings-applied] {
+    min-block-size: 1.5em;
+  }
+
+  [data-skin-settings-density-fields],
+  [data-skin-settings-transfer] {
+    margin-block-start: space(16);
+  }
+}

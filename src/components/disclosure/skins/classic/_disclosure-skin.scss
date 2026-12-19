@@ -1,0 +1,46 @@
+@use '../../../../base' as *;
+
+@include skin {
+  .disclosure__summary {
+    font-weight: font-weight('primary-medium');
+    color: var(--disclosure-color, var(--clr-body));
+
+    &:hover {
+      > span {
+        text-decoration: underline;
+      }
+
+      > .disclosure__icon {
+        color: var(--disclosure-color-hover, var(--clr-link));
+      }
+    }
+  }
+
+  .disclosure__icon {
+    @include state-transition(rotate);
+  }
+
+  .disclosure__details[open] > .disclosure__summary > .disclosure__icon {
+    @include state-enter;
+  }
+
+  :where(.disclosure__text, .disclosure__excerpt) {
+    @include formatted-text($include-structure: false);
+  }
+
+  @supports selector(details::details-content) and
+    (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    .disclosure__details::details-content {
+      @include state-transition(
+        (block-size, content-visibility),
+        $allow-discrete: true
+      );
+
+      interpolate-size: allow-keywords;
+    }
+
+    .disclosure__details[open]::details-content {
+      @include state-enter;
+    }
+  }
+}

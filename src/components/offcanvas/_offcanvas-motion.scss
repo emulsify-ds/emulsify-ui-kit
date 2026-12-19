@@ -1,0 +1,72 @@
+@use '../../base' as *;
+
+// The same frame starts an entrance and ends an exit.
+@mixin -closed {
+  opacity: 0;
+
+  &[data-offcanvas-type='modal'] {
+    scale: 0.98;
+  }
+
+  &[data-offcanvas-direction='right'] {
+    translate: 100%;
+  }
+
+  &[data-offcanvas-direction='left'] {
+    translate: -100%;
+  }
+
+  &[data-offcanvas-direction='top'] {
+    translate: 0 -100%;
+  }
+
+  &[data-offcanvas-direction='bottom'] {
+    translate: 0 100%;
+  }
+}
+
+// Closing stays native. Only browsers that can retain the top layer
+// need to keep rendering the inert panel and its backdrop.
+@mixin popup {
+  @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+    @include motion-safe {
+      @include state-transition(
+        (opacity, translate, scale, display, overlay),
+        $allow-discrete: true
+      );
+
+      &[inert] {
+        @include -closed;
+      }
+
+      &:is([open], :popover-open) {
+        @include state-enter;
+
+        @starting-style {
+          @include -closed;
+        }
+      }
+
+      &::backdrop {
+        @include state-transition(
+          (opacity, backdrop-filter, display, overlay),
+          $allow-discrete: true
+        );
+      }
+
+      &[inert]::backdrop {
+        opacity: 0;
+        backdrop-filter: blur(0);
+      }
+
+      &:is([open], :popover-open)::backdrop {
+        @include state-enter;
+
+        @starting-style {
+          opacity: 0;
+          backdrop-filter: blur(0);
+        }
+      }
+    }
+  }
+}

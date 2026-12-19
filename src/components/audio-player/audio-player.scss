@@ -1,3 +1,2 @@
-.audio-player__player {
-  width: 100%;
-}
+@use 'audio-player-structure';
+@use 'audio-player-skin';

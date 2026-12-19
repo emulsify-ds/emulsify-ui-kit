@@ -1,0 +1,65 @@
+// Air skin for Gallery.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+
+@include skin {
+  .gallery__offcanvas > .offcanvas__trigger {
+    border-radius: var(--r-md);
+  }
+
+  .gallery__thumbnail {
+    border-radius: var(--r-md);
+
+    img {
+      @include state-transition((filter, scale));
+
+      // The thumbnail already clips the image, including while it scales.
+      border-radius: 0;
+    }
+
+    .offcanvas__trigger:is(:hover, :focus-visible) & img {
+      @include state-enter;
+
+      filter: brightness(0.78);
+
+      @include motion-safe {
+        scale: 1.04;
+      }
+    }
+  }
+
+  .gallery__expand {
+    @include state-transition(opacity);
+    @include glass.glass(
+      media,
+      always,
+      $paint: var(--gallery-background-color-expand, #{glass.paint(media)}),
+      $solid-paint: var(--gallery-background-color-expand, black)
+    );
+
+    inline-size: max(44px, 2.75rem);
+    block-size: max(44px, 2.75rem);
+    border-radius: var(--gallery-border-radius-expand, var(--r-md));
+    color: var(--gallery-color-expand, white);
+    color-scheme: var(--clr-scheme);
+
+    .offcanvas__trigger:is(:hover, :focus-visible) & {
+      @include state-enter;
+    }
+
+    .offcanvas__trigger:hover & {
+      @include glass.glass-hover(
+        media,
+        $paint: var(
+            --gallery-background-color-expand,
+            #{glass.paint(media, $hover: true)}
+          )
+      );
+    }
+
+    .offcanvas__trigger:focus-visible & {
+      @include glass.media-focus;
+    }
+  }
+}

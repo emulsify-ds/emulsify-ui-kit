@@ -1,0 +1,16 @@
+@use '../../base' as *;
+
+@include structure {
+  .table__scroll {
+    @include table-scroll;
+  }
+
+  :where(table).table,
+  .text-field table {
+    @include table-structure;
+
+    .table__cell--empty {
+      text-align: center;
+    }
+  }
+}

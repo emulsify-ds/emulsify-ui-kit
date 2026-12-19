@@ -1,0 +1,13 @@
+// Air skin for Text.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/editorial';
+
+@include skin {
+  .text,
+  .text-long,
+  .ck-content {
+    @include formatted-text($include-structure: false);
+    @include editorial.accents(var(--clr-highlight), var(--clr-layer-1));
+  }
+}

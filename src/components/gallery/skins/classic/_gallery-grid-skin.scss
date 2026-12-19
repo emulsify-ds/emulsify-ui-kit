@@ -1,0 +1,37 @@
+// Classic styles Gallery.
+
+@use '../../../../base' as *;
+
+@include skin {
+  .gallery__thumbnail {
+    img {
+      @include state-transition((filter, scale));
+    }
+
+    .offcanvas__trigger:is(:hover, :focus-visible) & img {
+      @include state-enter;
+
+      filter: brightness(0.78);
+
+      @include motion-safe {
+        scale: 1.04;
+      }
+    }
+  }
+
+  .gallery__expand {
+    @include state-transition(opacity);
+
+    border-radius: var(--gallery-border-radius-expand, var(--r-sm));
+    color: var(--gallery-color-expand, var(--clr-link));
+    color-scheme: var(--clr-scheme);
+    background-color: var(
+      --gallery-background-color-expand,
+      var(--clr-background)
+    );
+
+    .offcanvas__trigger:is(:hover, :focus-visible) & {
+      @include state-enter;
+    }
+  }
+}

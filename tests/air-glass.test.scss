@@ -1,0 +1,102 @@
+@use 'sass:string';
+@use 'true' as test with (
+  $terminal-output: false
+);
+@use '../src/skins/air/lib/glass';
+
+@include test.describe('Air glass paint') {
+  @each $surface,
+    $expected
+      in (
+        regular:
+          'var(--clr-background) var(--glass-opacity, var(--local-glass-opacity, 66%))',
+        control:
+          'var(--clr-background) var(--glass-opacity, var(--local-glass-opacity, 66%))',
+        clear: 'light-dark(white, black) var(--local-glass-clear-opacity, 16%)',
+        media: 'black 32%',
+        primary: 'var(--clr-link) 90%',
+        inverse:
+          'light-dark(var(--clr-deep), var(--clr-inverse-background)) var(--local-glass-inverse-opacity, 86%)',
+        photo: 'var(--clr-background) var(--local-glass-photo-opacity, 76%)'
+      )
+  {
+    @include test.it('sets the #{$surface} tint and opacity') {
+      @include test.assert-equal(
+        glass.paint($surface),
+        string.unquote('color-mix(in srgb, #{$expected}, transparent)')
+      );
+    }
+  }
+
+  @include test.it(
+    'retains a custom scroll surface when raising control opacity'
+  ) {
+    @include test.assert-equal(
+      glass.paint(
+        control,
+        $hover: true,
+        $tint: var(--base-scroll-control-background)
+      ),
+      string.unquote(
+        'color-mix(in srgb, var(--base-scroll-control-background) min(100%, var(--glass-opacity, var(--local-glass-opacity, 66%)) + 8%), transparent)'
+      )
+    );
+  }
+
+  @include test.it('uses the full primary tint on hover') {
+    @include test.assert-equal(
+      glass.paint(primary, $hover: true),
+      var(--clr-link)
+    );
+  }
+
+  @include test.it('darkens media glass to a forty percent tint on hover') {
+    @include test.assert-equal(
+      glass.paint(media, $hover: true),
+      string.unquote('color-mix(in srgb, black 40%, transparent)')
+    );
+  }
+
+  @include test.it('adds eight points to the regular and clear hover tints') {
+    @include test.assert-equal(
+      glass.paint(control, $hover: true),
+      string.unquote(
+        'color-mix(in srgb, var(--clr-background) min(100%, var(--glass-opacity, var(--local-glass-opacity, 66%)) + 8%), transparent)'
+      )
+    );
+    @include test.assert-equal(
+      glass.paint(clear, $hover: true),
+      string.unquote(
+        'color-mix(in srgb, light-dark(white, black) calc(var(--local-glass-clear-opacity, 16%) + 8%), transparent)'
+      )
+    );
+  }
+}
+
+@include test.describe('Air glass context') {
+  @include test.it(
+    'activates contextual filters and resets them at solid surfaces'
+  ) {
+    @include test.assert {
+      @include test.output {
+        .textured {
+          @include glass.glass-context;
+        }
+
+        .solid {
+          @include glass.glass-context(false);
+        }
+      }
+
+      @include test.expect {
+        .textured {
+          --local-glass-context: #{' '};
+        }
+
+        .solid {
+          --local-glass-context: initial;
+        }
+      }
+    }
+  }
+}

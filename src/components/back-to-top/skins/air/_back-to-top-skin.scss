@@ -1,0 +1,54 @@
+// Air skin for Back to Top.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+@use '../../back-to-top-motion';
+
+@include skin {
+  @include back-to-top-motion.motion;
+
+  .back-to-top {
+    @include glass.glass(
+      control,
+      always,
+      $paint: var(--back-to-top-background-color, #{glass.paint(control)}),
+      $solid-paint: var(--back-to-top-background-color, var(--clr-background))
+    );
+
+    border-color: var(--back-to-top-border-color, var(--clr-border));
+    border-radius: var(--back-to-top-border-radius, var(--r-md));
+    color: var(--back-to-top-color, var(--clr-heading));
+
+    &:where(:hover, :focus-visible) {
+      @include glass.glass-hover(
+        control,
+        $paint: var(
+            --back-to-top-background-color-hover,
+            var(
+              --back-to-top-background-color,
+              #{glass.paint(control, $hover: true)}
+            )
+          ),
+        $solid-paint: var(
+            --back-to-top-background-color-hover,
+            var(--back-to-top-background-color, var(--clr-background))
+          )
+      );
+
+      border-color: var(--back-to-top-border-color-hover, var(--clr-link));
+      color: var(--back-to-top-color-hover, var(--clr-heading));
+    }
+  }
+
+  .back-to-top__label {
+    padding: space(4) space(12);
+    border-color: var(--clr-border);
+    border-radius: var(--r-sm);
+    font-family: font-family('primary');
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-bold');
+    line-height: line-height('relaxed');
+    color: var(--clr-body);
+    background-color: var(--clr-layer);
+  }
+}

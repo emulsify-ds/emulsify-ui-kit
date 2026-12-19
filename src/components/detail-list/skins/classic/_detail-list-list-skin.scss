@@ -1,0 +1,8 @@
+// Classic styles Detail List.
+
+@use '../../../../base' as *;
+@use '../../../../components/detail-list/detail-list-list' as *;
+
+@include skin {
+  @include detail-list-list-skin;
+}

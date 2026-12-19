@@ -1,0 +1,34 @@
+{# Maps flat choice data to the shared select and optgroup markup. #}
+{% import '@base/_url.twig' as urls %}
+{% set options = {} %}
+{% for choice in choices %}
+  {% set description = searchable ? choice.description|default('')|trim : '' %}
+  {% set image = searchable and urls.is_safe(choice.image_src, ['http', 'https']) == 'safe' ? choice.image_src : null %}
+  {% set label = description is not empty ? choice.label ~ ' — ' ~ description : choice.label %}
+  {% set option = {
+    type: 'option',
+    value: choice.value,
+    label: label|e('html', null, true),
+    option__attributes: {
+      'data-option-label': description is not empty or image ? choice.label : null,
+      'data-option-description': description|default(null),
+      'data-option-image': image,
+    },
+    selected: choice.selected is defined and choice.selected is not null
+      ? choice.selected
+      : current_value is not null and (choice.value ~ '') == (current_value ~ ''),
+    disabled: choice.disabled|default(false),
+  } %}
+  {% if choice.group|default('') is not empty %}
+    {% set key = 'group-' ~ choice.group %}
+    {% set group = options[key]|default({type: 'optgroup', label: choice.group, options: []}) %}
+    {% set options = options|merge({(key): group|merge({options: group.options|merge([option])})}) %}
+  {% else %}
+    {% set key = 'option-' ~ loop.index %}
+    {% set options = options|merge({(key): option}) %}
+  {% endif %}
+{% endfor %}
+{{ include('@components/forms/_select-element.twig', {
+  select__attributes: select__attributes,
+  options: options,
+}, with_context: false) }}

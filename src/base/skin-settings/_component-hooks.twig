@@ -1,0 +1,10 @@
+{% import '@base/_editor-controls.twig' as ui %}
+{% set hooks %}
+  <p>Use a color role such as <code>var(--clr-link)</code> to follow each Container’s colorway. Apply your draft before following a component link to see the changes there.</p>
+  {{ ui.field('skin-settings-hook-search', 'Filter Components and Hooks', {'data-hook-search': true}, {type: 'search'}) }}
+  {{ ui.field('skin-settings-hook-component', 'Hook Group', {'data-hook-component': true}, {type: 'select'}) }}
+  <p><a data-hook-story target="_top" hidden>View component in Storybook</a></p>
+  {{ ui.grid('', 2, {'data-hook-fields': true}) }}
+  {{ ui.live({'data-hook-status': true}) }}
+{% endset %}
+{{ ui.group('Skin and Component Hooks', hooks, {'data-skin-settings-hooks': true}) }}

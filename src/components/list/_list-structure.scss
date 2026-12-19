@@ -1,0 +1,70 @@
+@use '../../base' as *;
+
+@include structure {
+  :where(.list[data-list-style]) {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  :where(.list[data-list-style='default']) {
+    // Reserve room for native markers when the skin is removed.
+    padding-inline-start: 1.5rem;
+  }
+
+  :where(ol.list[data-list-style='default']) {
+    list-style-type: decimal;
+
+    :where(ol.list[data-list-style='default']) {
+      list-style-type: lower-alpha;
+
+      :where(ol.list[data-list-style='default']) {
+        list-style-type: lower-roman;
+      }
+    }
+  }
+
+  :where(
+    .list[data-list-style='plain'],
+    .list[data-list-style='inline'],
+    .list[data-list-style='icon']
+  ) {
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  :where(.list[data-list-style='icon']) {
+    --list-icon-size: #{space(20)};
+    --list-icon-gap: #{space(8)};
+
+    > li > :where(.list[data-list-style]) {
+      margin-inline-start: calc(var(--list-icon-size) + var(--list-icon-gap));
+    }
+  }
+
+  :where(.list__item-row) {
+    display: grid;
+    grid-template-columns: var(--list-icon-size) minmax(0, 1fr);
+    gap: var(--list-icon-gap);
+    align-items: start;
+  }
+
+  :where(.list__item-icon) {
+    --icon-size: var(--list-icon-size);
+
+    margin-block-start: space(2);
+  }
+
+  :where(.list__item-content) {
+    grid-column: 2;
+  }
+
+  :where(.list[data-list-style='inline']) {
+    display: flex;
+    flex-flow: column wrap;
+    gap: 0.25em 0.5em;
+
+    @include breakpoint('sm') {
+      flex-direction: row;
+    }
+  }
+}

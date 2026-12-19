@@ -1,0 +1,84 @@
+// Shared keyframes are loaded by the global Base stylesheet.
+@keyframes motion-show {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  to {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+@keyframes motion-hide {
+  from {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@keyframes motion-slide-in-from-bottom {
+  from {
+    translate: 0 var(--motion-slide-distance);
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes motion-slide-in-from-top {
+  from {
+    translate: 0 calc(var(--motion-slide-distance) * -1);
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes motion-slide-in-from-left {
+  from {
+    translate: calc(var(--motion-slide-distance) * -1);
+  }
+
+  to {
+    translate: 0;
+  }
+}
+
+@keyframes motion-slide-in-from-right {
+  from {
+    translate: var(--motion-slide-distance);
+  }
+
+  to {
+    translate: 0;
+  }
+}
+
+@keyframes motion-expand-in {
+  from {
+    scale: var(--motion-expand-scale);
+  }
+
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

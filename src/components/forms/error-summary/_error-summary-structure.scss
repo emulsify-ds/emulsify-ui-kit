@@ -1,0 +1,41 @@
+@use '../../../base' as *;
+
+@include structure {
+  .error-summary {
+    display: grid;
+    gap: space(12);
+    min-inline-size: 0;
+
+    // Keep the summary's focus outline clear of the first field label.
+    margin-block-end: max(8px, 0.5rem);
+    overflow-wrap: anywhere;
+
+    &:focus {
+      @include focus-styles;
+    }
+  }
+
+  .error-summary__header {
+    display: flex;
+    gap: space(8);
+    align-items: flex-start;
+  }
+
+  .error-summary__icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    margin-block-start: space(4);
+  }
+
+  .error-summary__text {
+    margin: 0;
+  }
+
+  .error-summary__list {
+    display: grid;
+    gap: space(8);
+    margin: 0;
+    padding-inline-start: space(24);
+  }
+}

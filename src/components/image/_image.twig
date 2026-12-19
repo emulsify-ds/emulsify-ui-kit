@@ -1,44 +1,21 @@
-{% set image__base_class = image__base_class|default('image') %}
+{# Render a fallback image from plain values. #}
+{% import '@base/_url.twig' as urls %}
 
-{% set image__attributes = image__attributes|default({
-  'class': bem(image__base_class, image__modifiers, image__blockname),
-  'src': image__src,
-}) %}
-
-{% if image__srcset %}
+{% set image__src = image__src|default('')|trim %}
+{% set image__alt = image__decorative ? '' : image__alt|default('') %}
+{% if urls.is_safe(image__src, ['http', 'https']) == 'safe' and (image__decorative or image__alt|trim is not empty) %}
+  {% set image__classes = image__additional_classes|default([])|merge(image__blockname ? [image__base_class] : [])|merge(image__classes) %}
   {% set image__attributes = image__attributes|merge({
-    'srcset': image__srcset,
+    class: bem(image__base_class, image__modifiers, image__blockname, image__classes),
+    src: image__src,
+    alt: null,
+    srcset: image__srcset|default(null),
+    sizes: image__sizes|default(null),
+    width: image__width|default(null),
+    height: image__height|default(null),
+    loading: image__fetchpriority == 'high' ? 'eager' : image__loading|default('lazy'),
+    fetchpriority: image__fetchpriority in ['high', 'low'] ? image__fetchpriority : null,
+    title: image__title|default(null),
   }) %}
+  <img {{ add_attributes(image__attributes) }} alt="{{ image__alt|e('html_attr') }}">
 {% endif %}
-
-{% if image__sizes %}
-  {% set image__attributes = image__attributes|merge({
-    'sizes': image__sizes,
-  }) %}
-{% endif %}
-
-{% if image__alt %}
-  {% set image__attributes = image__attributes|merge({
-    'alt': image__alt,
-  }) %}
-{% endif %}
-
-{% if image__title %}
-  {% set image__attributes = image__attributes|merge({
-    'title': image__title,
-  }) %}
-{% endif %}
-
-{% if image__width %}
-  {% set image__attributes = image__attributes|merge({
-    'title': image__width,
-  }) %}
-{% endif %}
-
-{% if image__height %}
-  {% set image__attributes = image__attributes|merge({
-    'title': image__height,
-  }) %}
-{% endif %}
-
-<img {{ add_attributes(image__attributes) }}/>

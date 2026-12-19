@@ -1,0 +1,99 @@
+{% import '@base/_editor-controls.twig' as ui %}
+{% set skin_settings__base_class = 'sb-colorway-builder' %}
+{% set skin_settings__attributes = { class: bem(skin_settings__base_class, [], '', ['sb-skin-settings', 'js-skin-settings']) } %}
+{% set skin_settings__header_attributes = { class: bem('header', [], skin_settings__base_class) } %}
+{% set skin_settings__workspace_attributes = { class: bem('workspace', [], skin_settings__base_class) } %}
+{% set skin_settings__controls_attributes = { class: bem('controls', [], skin_settings__base_class) } %}
+{% set skin_settings__preview_attributes = { class: bem('preview', [], skin_settings__base_class) } %}
+{% set skin_settings__transfer_attributes = { class: bem('transfer', [], skin_settings__base_class) } %}
+{% set skin_settings__actions_attributes = { class: bem('actions', [], skin_settings__base_class) } %}
+<section {{ add_attributes(skin_settings__attributes) }} aria-labelledby="skin-settings-heading">
+  <header {{ add_attributes(skin_settings__header_attributes) }}>
+    {{ ui.heading('Skin Settings', 1, 'skin-settings-heading') }}
+    <p>Edit a draft in the component preview. Apply it to every colorway in this Storybook tab for the selected skin.</p>
+  </header>
+
+  <div {{ add_attributes(skin_settings__workspace_attributes) }}>
+    <section {{ add_attributes(skin_settings__controls_attributes) }} aria-labelledby="skin-settings-controls-heading">
+      {{ ui.heading('Settings', 2, 'skin-settings-controls-heading') }}
+      {% set choices %}
+        {% set skin_options = [] %}
+        {% for name, skin in skins %}
+          {% set skin_options = skin_options|merge([{value: name, label: skin.label}]) %}
+        {% endfor %}
+        {{ ui.field('skin-settings-skin', 'Skin', {'data-skin-settings-skin': true}, {type: 'select', options: skin_options}) }}
+        {% set preset_options = [{value: 'Custom', label: 'Custom', disabled: true}] %}
+        {% for preset in presets %}
+          {% set preset_options = preset_options|merge([{value: preset, label: preset}]) %}
+        {% endfor %}
+        {{ ui.field('skin-settings-preset', 'Preset', {'data-skin-settings-preset': true}, {type: 'select', options: preset_options}) }}
+      {% endset %}
+      {{ ui.grid(choices) }}
+      {{ ui.live({'data-skin-settings-applied': true}) }}
+      <div {{ add_attributes(skin_settings__actions_attributes) }} data-skin-settings-actions>
+        {% for action, label in {apply: 'Apply to Storybook', clear: 'Clear preview', reset: 'Reset draft'} %}
+          {{ ui.action(label, {'data-skin-settings-action': action}) }}
+        {% endfor %}
+      </div>
+      <p data-skin-settings-help>Clear preview keeps your draft. Reset draft restores the skin defaults here and leaves the applied preview in place.</p>
+      {{ ui.live({'data-skin-settings-storage': true}) }}
+      {{ ui.live({'data-skin-settings-status': true}) }}
+      {% set tokens %}
+        <p>Leave a value blank to keep the selected skin’s default.</p>
+        <div data-skin-settings-token-fields></div>
+      {% endset %}
+      {{ ui.group('Skin Tokens', tokens, {'data-skin-settings-tokens': true}) }}
+      {% set density %}
+        {{ ui.field('skin-settings-factor', 'Spacing Factor', {'data-skin-settings-factor': true}, {
+          type: 'number', min: '0.25', max: '4', step: 'any', value: '1',
+          help: '1 keeps the original spacing. Use a factor between 0.25 and 4.',
+        }) }}
+        <div data-skin-settings-density-fields></div>
+      {% endset %}
+      {{ ui.group('Density', density, {'data-skin-settings-density': true}) }}
+      {{ include('@base/skin-settings/_component-hooks.twig', {}, with_context: false) }}
+      {{ include('@base/skin-settings/_local-fonts.twig', {}, with_context: false) }}
+    </section>
+
+    <section {{ add_attributes(skin_settings__preview_attributes) }} aria-labelledby="skin-settings-preview-heading">
+      {{ ui.heading('Component Preview', 2, 'skin-settings-preview-heading') }}
+      {% set preview %}
+        {{ ui.field('skin-settings-theme', 'Container Colorway', {'data-skin-settings-theme': true}, {
+          type: 'select', options: colorways|default([{value: '', label: 'System'}]),
+        }) }}
+        {{ ui.field('skin-settings-variation', 'Container Colorway Variation', {'data-skin-settings-variation': true}, {
+          type: 'select', options: [{value: 'light', label: 'Light'}, {value: 'dark', label: 'Dark', selected: colorwayVariation == 'dark'}],
+        }) }}
+      {% endset %}
+      {{ ui.grid(preview) }}
+      {{ include('@base/colorway-builder/_specimen.twig', {
+        specimen_prefix: 'skin-settings',
+        specimen_colorway: colorway,
+        specimen_variation: colorwayVariation,
+      }, with_context: false) }}
+    </section>
+  </div>
+
+  <section {{ add_attributes(skin_settings__transfer_attributes) }} aria-labelledby="skin-settings-transfer-heading" data-skin-settings-transfer>
+    {{ ui.heading('Import and Export', 2, 'skin-settings-transfer-heading') }}
+    <p>Imports and downloads use the draft. Apply it separately to update Storybook.</p>
+    <p>Use CSS for your full draft. The skin token file includes token edits for your skin’s <code>tokens/</code> directory.</p>
+    <div {{ add_attributes(skin_settings__actions_attributes) }}>
+      {{ ui.action('Copy Settings CSS', {class: ['js-copy-trigger'], 'data-skin-settings-action': 'copy-css'}) }}
+      {{ ui.action('Download Settings CSS', {'data-skin-settings-action': 'download-css'}) }}
+      {{ ui.action('Download Skin Tokens', {'data-skin-settings-action': 'download-tokens'}) }}
+      {{ ui.action('Download Figma ZIP', {'data-skin-settings-action': 'download-figma'}) }}
+    </div>
+    {% set importer %}
+      {{ ui.field('skin-settings-file', 'Settings File', {'data-skin-settings-file': true}, {
+        type: 'file', accept: '.css,.json,text/css,application/json',
+      }) }}
+      {{ ui.field('skin-settings-paste', 'Paste Settings CSS or Token JSON', {'data-skin-settings-paste': true, spellcheck: 'false'}, {
+        type: 'textarea', rows: 5,
+      }) }}
+      {{ ui.action('Import Pasted Settings', {'data-skin-settings-action': 'import'}) }}
+    {% endset %}
+    {{ ui.group('Import Settings', importer) }}
+    {{ ui.live({'data-skin-settings-transfer-status': true}) }}
+  </section>
+</section>

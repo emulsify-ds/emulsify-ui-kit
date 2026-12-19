@@ -1,0 +1,84 @@
+// Classic styles Offcanvas.
+
+@use '../../../../base' as *;
+@use '../../offcanvas-motion';
+
+@include skin {
+  .offcanvas__dialog {
+    @include layer-surface(var(--offcanvas-background, var(--clr-layer)));
+
+    border-color: var(--offcanvas-border-color, var(--clr-border));
+    color: var(--clr-body);
+
+    &[data-offcanvas-type='modal']:is(:modal, [inert]) {
+      border-radius: var(--offcanvas-border-radius, var(--r-md));
+    }
+
+    &:is(:modal, :popover-open, [inert])::backdrop {
+      background-color: var(
+        --offcanvas-backdrop,
+        color-mix(in srgb, var(--clr-background) 45%, transparent)
+      );
+      backdrop-filter: blur(3px);
+    }
+  }
+
+  .offcanvas[data-offcanvas-ready]
+    > .offcanvas__dialog:is([open], :popover-open, [inert]) {
+    @include offcanvas-motion.popup;
+
+    box-shadow: 0 space(8) space(24)
+      color-mix(in srgb, var(--clr-background) 40%, transparent);
+
+    &[data-offcanvas-type='pane'] {
+      border-color: currentColor;
+      border-left-color: var(--offcanvas-border-color, var(--clr-border));
+
+      &[data-offcanvas-direction='left'] {
+        border-right-color: var(--offcanvas-border-color, var(--clr-border));
+        border-left-color: currentColor;
+      }
+
+      &[data-offcanvas-direction='top'],
+      &[data-offcanvas-direction='bottom'] {
+        border-left-color: currentColor;
+      }
+
+      &[data-offcanvas-direction='top'] {
+        border-bottom-color: var(--offcanvas-border-color, var(--clr-border));
+      }
+
+      &[data-offcanvas-direction='bottom'] {
+        border-top-color: var(--offcanvas-border-color, var(--clr-border));
+      }
+    }
+  }
+
+  .offcanvas__header,
+  .offcanvas__content,
+  .offcanvas__suffix {
+    padding: space(24);
+  }
+
+  .offcanvas__heading {
+    @include h2;
+
+    color: var(--offcanvas-color-heading, var(--clr-heading));
+
+    .offcanvas__dialog[data-offcanvas-type='pane'] & {
+      @include h3;
+    }
+  }
+
+  .offcanvas__close {
+    padding: space(8);
+  }
+
+  :where(.offcanvas__text) {
+    @include formatted-text($include-structure: false);
+  }
+
+  .offcanvas__suffix {
+    border-block-start-color: var(--offcanvas-border-color, var(--clr-border));
+  }
+}

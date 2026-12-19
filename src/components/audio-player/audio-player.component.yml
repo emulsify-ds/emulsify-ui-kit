@@ -1,18 +1,185 @@
-# ball audio file by marini24 under CC 3.0
-$schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
-
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Audio Player
-group: Components/Media
+description: Interactive audio waveform with native playback as a fallback and an optional transcript link.
+group: Components
 status: stable
+libraryOverrides:
+  dependencies: [core/drupal, core/once]
 props:
   type: object
-  required:
-    - audio_content
   properties:
-    audio_content:
-      type: array
-      title: Audio player content
-      description: The content of the audio players.
-      data:
-        - '/assets/audio/ball.ogg'
-        - '/assets/audio/ball.mp3'
+    audio_player__sources:
+      type: [array, 'null']
+      title: Audio sources
+      description: Ordered audio URLs or source objects for different formats.
+      default: []
+      items:
+        type: [string, object]
+        required: [src]
+        properties:
+          src:
+            type: string
+            format: uri-reference
+          type:
+            type: [string, 'null']
+      examples:
+        - - src: assets/audio/waveform-demo.mp3
+            type: audio/mpeg
+    audio_player__label:
+      type: [string, 'null']
+      title: Player label
+      description: Accessible name distinguishing this audio player.
+      examples: ['Nine-second chime']
+      default: 'Audio player'
+    audio_player__waveform_style:
+      type: [string, 'null']
+      title: Waveform style
+      description: Visual style of the waveform.
+      enum: [mirror, bars, line, blocks, dots, seekbar, null]
+      default: mirror
+      examples: [mirror, bars]
+    audio_player__show_play_button:
+      type: [boolean, 'null']
+      title: Play button
+      description: Show the separate play and pause button beside the waveform.
+      default: true
+      examples: [true, false]
+    audio_player__show_info:
+      type: [boolean, 'null']
+      title: Info row
+      description: Show the recording information and any time or volume controls beneath the waveform.
+      default: true
+      examples: [true, false]
+    audio_player__show_time:
+      type: [boolean, 'null']
+      title: Time
+      description: Show current and total time when the info row is visible.
+      default: true
+      examples: [true, false]
+    audio_player__show_hover_time:
+      type: [boolean, 'null']
+      title: Hover time
+      description: Show a time preview when a pointer hovers over the waveform.
+      default: true
+      examples: [true, false]
+    audio_player__title:
+      type: [string, 'null']
+      title: Recording title
+      description: Recording title in the info row. Defaults to the player label when omitted.
+      default: null
+      examples: ['Nine-second chime']
+    audio_player__artist:
+      type: [string, 'null']
+      title: Artist
+      description: Creator or performer credited in the info row.
+      default: null
+      examples: ['Emulsify UI Kit']
+    audio_player__play_label:
+      type: [string, 'null']
+      title: Play label
+      description: Accessible name of the play control while playback is paused.
+      default: 'Play'
+      examples: ['Play']
+    audio_player__pause_label:
+      type: [string, 'null']
+      title: Pause label
+      description: Accessible name of the play control while audio is playing.
+      default: 'Pause'
+      examples: ['Pause']
+    audio_player__seek_label:
+      type: [string, 'null']
+      title: Seek label
+      description: Accessible name of the waveform seek slider.
+      default: 'Seek'
+      examples: ['Seek']
+    audio_player__seek_value_label:
+      type: [string, 'null']
+      title: Seek value label
+      description: Spoken time format with %1$s for the current time and %2$s for the total time.
+      default: '%1$s of %2$s'
+      examples: ['%1$s of %2$s']
+    audio_player__mute_label:
+      type: [string, 'null']
+      title: Mute label
+      description: Accessible name of the mute toggle when a recording starts muted.
+      default: 'Mute'
+      examples: ['Mute']
+    audio_player__volume_label:
+      type: [string, 'null']
+      title: Volume label
+      description: Accessible name of the volume slider when a recording starts muted.
+      default: 'Volume'
+      examples: ['Volume']
+    audio_player__error_text:
+      type: [string, 'null']
+      title: Audio error message
+      description: Message announced and shown if the recording cannot load.
+      default: 'Unable to load audio'
+      examples: ['Unable to load audio']
+    audio_player__preload:
+      type: [string, 'null']
+      title: Preload
+      description: Browser loading hint for the audio file.
+      enum: [none, metadata, auto, null]
+      default: none
+    audio_player__loop:
+      type: [boolean, 'null']
+      title: Loop
+      description: Repeat playback after a listener starts it.
+      default: false
+    audio_player__muted:
+      type: [boolean, 'null']
+      title: Muted
+      description: Start with the audio muted.
+      default: false
+    audio_player__no_download:
+      type: [boolean, 'null']
+      title: Hide download control
+      description: Hide the download option where the browser supports it and omit the fallback file link.
+      default: false
+    audio_player__transcript_url:
+      type: [string, 'null']
+      title: Transcript URL
+      description: Link to an equivalent written description or transcript.
+      format: uri-reference
+      default: null
+    audio_player__transcript_label:
+      type: [string, 'null']
+      title: Transcript link text
+      description: Optional specific label for the transcript link.
+      default: 'Read the transcript'
+    audio_player__unsupported_text:
+      type: [string, 'null']
+      title: Audio support message
+      description: Text for browsers without the audio player when downloads are disabled.
+      default: 'Your browser does not support audio playback.'
+    audio_player__fallback_link_text:
+      type: [string, 'null']
+      title: Fallback audio link text
+      description: Text of the source link in browsers without the audio player.
+      default: 'Your browser does not support audio playback. Open the audio file.'
+    audio_player__blockname:
+      type: [string, 'null']
+      title: Parent block
+      description: Optional parent BEM block name.
+    audio_player__modifiers:
+      type: [array, 'null']
+      title: Modifiers
+      description: BEM modifiers for the player wrapper.
+      items:
+        type: string
+    audio_player__additional_classes:
+      type: [array, 'null']
+      title: Classes
+      description: Additional classes for the player wrapper.
+      items:
+        type: string
+    audio_player__base_class:
+      type: [string, 'null']
+      title: Base class
+      description: Optional BEM base class for the component.
+      default: audio-player
+    audio_player__attributes:
+      type: [object, 'null']
+      title: Attributes
+      description: Attributes for the player wrapper.

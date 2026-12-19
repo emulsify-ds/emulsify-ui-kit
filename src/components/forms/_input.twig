@@ -1,13 +1,16 @@
 {#
-/**
- * @file
- * Theme override for an 'input' #type form element.
- *
- * Available variables:
- * - attributes: A list of HTML attributes for the input element.
- * - children: Optional additional rendered elements.
- *
- * @see template_preprocess_input()
- */
-#}
-<input{{ attributes.addClass('form-item__textfield') }} />{{ children }}
+ # Renders a native input.
+ # - input__attributes: Plain HTML attribute map for the input.
+ # - children: Optional rendered markup following the input.
+ #}
+{% set input__attributes = input__attributes|default([]) %}
+{% set input__classes = input__attributes.class|default([]) %}
+{% if input__classes is not iterable %}
+  {% set input__classes = [input__classes] %}
+{% endif %}
+{% set input__type = input__attributes.type|default('text')|lower %}
+{% if input__type in ['range', 'file'] %}
+  {% set input__classes = input__classes|merge(['js-forms__' ~ input__type]) %}
+{% endif %}
+{% set input__attributes = input__attributes|merge({class: bem('form-item__textfield', [], null, input__classes)}) %}
+<input {{ add_attributes(input__attributes) }} />{{ children }}

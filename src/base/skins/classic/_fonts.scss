@@ -1,0 +1,104 @@
+$font-url: '/assets/fonts';
+
+/* Inter */
+
+@font-face {
+  font-family: Inter;
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src:
+    url('#{$font-url}/inter/Inter-Black.woff2') format('woff2'),
+    url('#{$font-url}/inter/Inter-Black.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src:
+    url('#{$font-url}/inter/Inter-Bold.woff2') format('woff2'),
+    url('#{$font-url}/inter/Inter-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src:
+    url('#{$font-url}/inter/Inter-ExtraBold.woff2') format('woff2'),
+    url('#{$font-url}/inter/Inter-ExtraBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+  src:
+    url('#{$font-url}/inter/Inter-ExtraLight.woff2') format('woff2'),
+    url('#{$font-url}/inter/Inter-ExtraLight.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src:
+    url('#{$font-url}/inter/Inter-Light.woff2') format('woff2'),
+    url('#{$font-url}/inter/Inter-Light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src:
+    url('#{$font-url}/inter/Inter-Medium.woff2') format('woff2'),
+    url('#{$font-url}/inter/Inter-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src:
+    url('#{$font-url}/inter/Inter-Regular.woff2') format('woff2'),
+    url('#{$font-url}/inter/Inter-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src:
+    url('#{$font-url}/inter/Inter-SemiBold.woff2') format('woff2'),
+    url('#{$font-url}/inter/Inter-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+  src:
+    url('#{$font-url}/inter/Inter-Thin.woff2') format('woff2'),
+    url('#{$font-url}/inter/Inter-Thin.ttf') format('truetype');
+}
+
+/* Source Serif 4 */
+
+@font-face {
+  font-family: 'Source Serif 4';
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('#{$font-url}/source-serif-4/SourceSerif4Variable-Roman.ttf.woff2')
+    format('woff2');
+}

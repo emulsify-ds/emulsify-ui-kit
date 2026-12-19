@@ -1,0 +1,698 @@
+/**
+ * @file Check actual entry and exit transitions in the static Storybook.
+ */
+import assert from 'node:assert/strict';
+import { launch } from 'puppeteer';
+import { startPaletteServer, storybookGlobals } from './storybook-globals.mjs';
+
+/** Allow scroll-state queries and native toggle events to reach a paint. */
+async function paint(page) {
+  await page.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+}
+
+/** Ignore unrelated infinite loops, but finish a reversal before the next action. */
+async function settle(page, selector) {
+  await page.waitForFunction(
+    (query) =>
+      !document
+        .querySelector(query)
+        ?.getAnimations({ subtree: true })
+        .some(
+          (a) =>
+            a.playState === 'running' &&
+            a.effect.getTiming().iterations !== Infinity,
+        ),
+    {},
+    selector,
+  );
+}
+
+/** Check each property on each leg, so a child's hover can't stand in for a missing exit. */
+function preview(page, baseUrl, skin, reduced) {
+  async function open(id, ready, args = '') {
+    const query = new URLSearchParams({
+      id,
+      viewMode: 'story',
+      globals: storybookGlobals({ skin }),
+      args,
+    });
+    await page.goto(`${baseUrl}/iframe.html?${query}`);
+    await page.waitForSelector(`head[data-emulsify-skin="${skin}"]`);
+    await page.waitForSelector(ready);
+    await page.evaluate(() => document.fonts.ready);
+    await paint(page);
+  }
+
+  async function pair(selector, enter, exit, options) {
+    const expected =
+      skin === 'none' ? [] : reduced ? options.reduced : options.properties;
+    const durations = new Map();
+    for (const [phase, action] of [
+      ['enter', enter],
+      ['exit', exit],
+    ]) {
+      await settle(page, selector);
+      await action();
+      await paint(page);
+      const running = await page.evaluate(
+        (query, self) => {
+          const node = document.querySelector(query);
+          if (!node) return [];
+          return node
+            .getAnimations({ subtree: true })
+            .filter(
+              (a) =>
+                a.playState === 'running' &&
+                (!self || a.effect.target === node),
+            )
+            .map((animation) => ({
+              property: animation.transitionProperty ?? animation.animationName,
+              easing: animation.effect.getTiming().easing,
+              pseudo: animation.effect.pseudoElement,
+              duration: animation.effect.getTiming().duration,
+            }));
+        },
+        selector,
+        options.self,
+      );
+      const label = `${skin} ${reduced ? 'reduced' : 'normal'} ${selector} ${phase} ${JSON.stringify(running)}`;
+      if (!expected.length) assert.equal(running.length, 0, label);
+      if (reduced) {
+        for (const { property } of running)
+          assert.ok(
+            ['opacity', 'display', 'overlay', 'visibility'].includes(property),
+            label,
+          );
+      }
+      for (const property of expected) {
+        const effect = running.find(
+          (item) =>
+            item.property === property &&
+            (property === 'backdrop-filter' || item.pseudo !== '::backdrop'),
+        );
+        assert.ok(effect?.duration > 0, `${label} missing ${property}`);
+        assert.equal(
+          effect.easing,
+          phase === 'enter'
+            ? 'cubic-bezier(0, 0, 0.2, 1)'
+            : 'cubic-bezier(0.4, 0, 1, 1)',
+          label,
+        );
+        if (phase === 'enter') durations.set(property, effect.duration);
+        else assert.equal(effect.duration, durations.get(property), label);
+      }
+      if (options.check) await options.check(phase, running);
+    }
+    await settle(page, selector);
+  }
+  return { page, open, pair, reduced, skin };
+}
+
+async function checkOffcanvas({ page, open, pair, reduced, skin }) {
+  const animated = !reduced && skin !== 'none';
+  const dialog = '[data-offcanvas-ready] > .js-offcanvas__dialog';
+  const opener = '.js-offcanvas__trigger';
+  for (const [story, args] of [
+    ['offcanvas', 'offcanvas__type:modal'],
+    ...['left', 'top', 'right', 'bottom'].map((edge) => [
+      'offcanvas',
+      `offcanvas__type:pane;offcanvas__direction:${edge}`,
+    ]),
+    ['gallery', ''],
+    ['header', ''],
+  ]) {
+    if (story === 'header') await page.setViewport({ width: 480, height: 800 });
+    await open(`components-${story}--${story}`, dialog, args);
+    const type = await page.$eval(dialog, (node) => node.dataset.offcanvasType);
+    await page.focus(opener);
+    await page.$eval(opener, (trigger) => {
+      trigger.addEventListener(
+        'focus',
+        () => {
+          trigger.dataset.expandedOnReturn =
+            trigger.getAttribute('aria-expanded');
+        },
+        { once: true },
+      );
+    });
+    const toggle = () => page.keyboard.press('Enter');
+    await pair(dialog, toggle, () => page.keyboard.press('Escape'), {
+      properties: [
+        'opacity',
+        type === 'modal' ? 'scale' : 'translate',
+        'backdrop-filter',
+      ],
+      self: true,
+      reduced: [],
+      async check(phase, running) {
+        if (animated && phase === 'exit') {
+          for (const property of ['overlay', 'display']) {
+            assert.ok(
+              running.some(
+                (item) => !item.pseudo && item.property === property,
+              ),
+              property,
+            );
+          }
+        }
+        const state = await page.$eval(dialog, (node) => ({
+          open: node.matches(':modal,:popover-open'),
+          focus: node.contains(document.activeElement),
+          returned:
+            node.parentElement.querySelector('.js-offcanvas__trigger') ===
+            document.activeElement,
+          backdrop: node
+            .getAnimations({ subtree: true })
+            .some((a) => a.effect.pseudoElement === '::backdrop'),
+          inert: node.inert,
+          width: node.getBoundingClientRect().width,
+        }));
+        const entering = phase === 'enter';
+        assert.equal(state.open, entering, story);
+        assert.equal(state.inert, !entering, story);
+        assert.ok(entering ? state.focus : state.returned, story);
+        if (!entering) {
+          assert.equal(
+            await page.$eval(
+              opener,
+              (button) => button.dataset.expandedOnReturn,
+            ),
+            'false',
+            story,
+          );
+        }
+        assert.equal(state.backdrop, animated, story);
+        assert.equal(state.width > 0, entering || animated, story);
+      },
+    });
+    assert.equal(
+      await page.$eval(dialog, (node) => node.getClientRects().length),
+      0,
+    );
+    if (story === 'offcanvas') {
+      await toggle();
+      await page.keyboard.press('Escape');
+      await toggle();
+      await paint(page);
+      assert.ok(
+        await page.$eval(
+          dialog,
+          (node) =>
+            node.contains(document.activeElement) &&
+            node.matches(':modal,:popover-open'),
+        ),
+      );
+      await page.$eval('.js-offcanvas__close', (button) => button.click());
+      await settle(page, dialog);
+      assert.equal(
+        await page.$eval(dialog, (node) => node.getClientRects().length),
+        0,
+      );
+    }
+  }
+  await page.setViewport({ width: 1280, height: 800 });
+}
+
+/** A smooth scroll that has not painted yet must not undo the second selection. */
+async function checkSlider({ page, open }) {
+  await open(
+    'components-slider--slider',
+    '[data-slider-ready] .js-slider__dot',
+    'slider__pager:active-state;slider__loop:!false;slider__autoplay:!false',
+  );
+  await page.evaluate(() => {
+    const [first, second] = document.querySelectorAll('.js-slider__dot');
+    second.click();
+    first.focus();
+    first.click();
+  });
+  // Leave enough frames for the browser to start any queued scroll.
+  await paint(page);
+  await paint(page);
+  assert.deepEqual(
+    await page.evaluate(() => [
+      document.querySelector('.js-slider__viewport').scrollLeft,
+      document.activeElement.matches('.js-slider__dot[aria-current="true"]'),
+      document.querySelector('.js-slider__previous').disabled,
+    ]),
+    [0, true, true],
+  );
+}
+
+async function checkDisclosures({ page, open, pair, reduced, skin }) {
+  const instant = reduced || skin === 'none';
+  const summary = '.disclosure__summary';
+  const press = () => page.keyboard.press('Enter');
+  for (const style of ['default', 'show-more']) {
+    await open(
+      'components-disclosure--disclosure',
+      summary,
+      'disclosure__style:' + style,
+    );
+    await page.focus(summary);
+    const click = () => page.click(summary);
+    const toggle = style === 'default' ? press : click;
+    await pair('.disclosure__details', toggle, toggle, {
+      properties: skin === 'none' ? [] : ['rotate'],
+      reduced: [],
+      async check(phase) {
+        const expanded = phase === 'enter';
+        assert.deepEqual(
+          await page.$eval(summary, (node) => [
+            node.parentElement.open,
+            node === document.activeElement,
+          ]),
+          [expanded, true],
+        );
+        // Chromium omits ::details-content from getAnimations(). Sample its size mid-flight.
+        await page.waitForFunction(
+          (instant, expanded) => {
+            const style = getComputedStyle(
+              document.querySelector('.disclosure__details'),
+              '::details-content',
+            );
+            const full =
+              document.querySelector('.disclosure__body').offsetHeight;
+            const size = parseFloat(style.blockSize);
+            return instant
+              ? (style.contentVisibility === 'visible') === expanded
+              : style.contentVisibility === 'visible' &&
+                  size > 0 &&
+                  size < full;
+          },
+          { timeout: 1500 },
+          instant,
+          expanded,
+        );
+      },
+    });
+    const reverse = style === 'default' ? click : press;
+    await reverse();
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        ),
+    );
+    await reverse();
+    await page.waitForFunction(() => {
+      const node = document.querySelector('.disclosure__details');
+      return (
+        !node.open &&
+        getComputedStyle(node, '::details-content').contentVisibility ===
+          'hidden'
+      );
+    });
+  }
+
+  const button = '.js-accordion__toggle';
+  await open(
+    'components-accordion--accordion',
+    button + '[aria-expanded="false"]',
+  );
+  await page.mouse.move(5, 5);
+  if (skin === 'classic' && !reduced) {
+    await pair(
+      button,
+      () => page.hover(button),
+      () => page.mouse.move(5, 5),
+      { properties: ['color'] },
+    );
+  }
+  await page.focus(button);
+  const state = async (expanded) => {
+    const actual = await page.$eval(button, (node) => {
+      const panel = document.getElementById(node.getAttribute('aria-controls'));
+      return [
+        node.ariaExpanded,
+        panel.getAttribute('hidden'),
+        node === document.activeElement,
+      ];
+    });
+    assert.deepEqual(actual, [
+      String(expanded),
+      expanded ? null : 'until-found',
+      true,
+    ]);
+  };
+  await pair(
+    button + ' .cta__icon',
+    press,
+    () => page.keyboard.press('Space'),
+    {
+      properties: skin === 'classic' ? ['transform'] : [],
+      reduced: [],
+      check: (phase) => state(phase === 'enter'),
+    },
+  );
+  for (const expanded of [true, false, true, false]) {
+    await page.click(button);
+    await state(expanded);
+  }
+}
+
+// Main changes direction immediately. Section and Language animate the glyph.
+async function checkNavigation({ page, open, pair, reduced, skin }) {
+  for (const [name, selector, args] of [
+    ['main', '.main-nav[data-menu-mode="inline"] [data-menu-toggle="submenu"]'],
+    [
+      'section',
+      '.section__item--level-0:not(.section__item--active-trail) [data-menu-toggle="submenu"]',
+    ],
+    ['language', '.language__toggle', 'language__display:dropdown'],
+  ]) {
+    await open(
+      `components-navigation-${name}--${name}`,
+      selector + ':not([hidden])[aria-expanded="false"]',
+      args,
+    );
+    const state = async (expanded) => {
+      const actual = await page.$eval(selector, (toggle) => {
+        const panel = document.getElementById(
+          toggle.getAttribute('aria-controls'),
+        );
+        return [
+          toggle.ariaExpanded,
+          panel.checkVisibility(),
+          toggle === document.activeElement,
+        ];
+      });
+      assert.deepEqual(actual, [String(expanded), expanded, true], name);
+    };
+    const press = async (key, expanded) => {
+      await page.keyboard.press(key);
+      await state(expanded);
+    };
+    await page.focus(selector);
+    await pair(
+      name === 'language' ? selector : selector + ' .cta__icon',
+      () => press('Enter', true),
+      () => press('Escape', false),
+      {
+        self: true,
+        properties: name === 'main' || skin === 'none' ? [] : ['rotate'],
+        reduced: [],
+      },
+    );
+    for (const expanded of [true, false, true, false]) {
+      await page.click(selector);
+      await state(expanded);
+    }
+  }
+
+  const link = '.js-back-to-top';
+  await open('components-back-to-top--back-to-top', '.sb-back-to-top__article');
+  await page.mouse.move(5, 5);
+  const scroll = (top) =>
+    page.evaluate(async (y) => {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      // A scroll-state query updates on a later frame.
+      await new Promise((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(done)),
+      );
+    }, top);
+  const shown = (visible) =>
+    page.waitForFunction(
+      (selector, expected) => {
+        const style = getComputedStyle(document.querySelector(selector));
+        return (
+          style.visibility === (expected ? 'visible' : 'hidden') &&
+          +style.opacity === +expected
+        );
+      },
+      { timeout: 3000 },
+      link,
+      visible,
+    );
+  await shown(false);
+  const fade = skin === 'none' ? [] : ['opacity'];
+  await pair(
+    link,
+    () => scroll(600),
+    () => scroll(0),
+    {
+      properties: skin === 'none' ? [] : ['translate', 'opacity', 'visibility'],
+      self: true,
+      reduced: [],
+      async check() {
+        if (!reduced && skin !== 'none')
+          assert.equal(
+            await page.$eval(link, (el) => getComputedStyle(el).visibility),
+            'visible',
+          );
+      },
+    },
+  );
+  await shown(false);
+  await scroll(600);
+  await shown(true);
+  const hover = () => page.hover(link);
+  const leave = () => page.mouse.move(5, 5);
+  await pair('.back-to-top__arrow', hover, leave, {
+    self: true,
+    properties: skin === 'none' ? [] : ['translate'],
+    reduced: [],
+  });
+  await pair('.back-to-top__label', hover, leave, {
+    self: true,
+    properties: fade,
+    reduced: fade,
+  });
+  await page.focus(link);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector(link + '[data-back-to-top-label-dismissed]:focus');
+  await page.keyboard.press('Enter');
+  await shown(false);
+  await page.waitForSelector('#top:focus');
+  if (reduced) assert.equal(await page.evaluate(() => scrollY), 0);
+}
+
+async function checkForms({ page, open, pair, reduced, skin }) {
+  const fields = 'components-forms-form-inputs--';
+  const key = (name) => () => page.keyboard.press(name);
+  const escape = key('Escape');
+  const enter = key('Enter');
+  const focused = (selector) =>
+    page.$eval(selector, (el) => el === document.activeElement);
+  const toggle = '.js-search__toggle';
+  const panel = '.js-search__panel';
+  await open(
+    'components-forms-search--search',
+    toggle,
+    'search__show_toggle:!true',
+  );
+  await page.focus(toggle);
+  await pair(panel, enter, escape, {
+    properties: ['opacity', 'translate'],
+    reduced: ['opacity'],
+    self: true,
+    async check(phase) {
+      assert.ok(
+        await focused(phase === 'enter' ? '.js-search__input' : toggle),
+      );
+    },
+  });
+  await page.click(toggle);
+  await escape();
+  await enter();
+  assert.ok(await focused('.js-search__input'));
+  await escape();
+  assert.ok(await focused(toggle));
+
+  const editor = '.js-form-input__editor';
+  const list = '.form-input__combobox-options';
+  const expand = {
+    properties: ['opacity', 'scale'],
+    reduced: ['opacity'],
+    self: true,
+  };
+  await open(fields + 'select', editor, 'form_input__searchable:!true');
+  await pair(list, () => page.click(editor), escape, expand);
+  await key('ArrowDown')();
+  await escape();
+  await page.click(editor);
+  assert.ok(await page.$eval(editor, (el) => el.ariaExpanded === 'true'));
+  await escape();
+  assert.ok(await page.$eval(list, (el) => el.hidden));
+  assert.ok(await focused(editor));
+
+  await open(fields + 'textfield', editor, 'inputType:tags');
+  await page.type(editor, 'Motion');
+  const chip = '.form-input__combobox-value:has([aria-label="Remove Motion"])';
+  await pair(chip, enter, key('Backspace'), expand);
+  await page.waitForSelector(chip, { hidden: true });
+  assert.ok(await focused(editor));
+
+  const label = '.form-input__control--floating > .form-item__label';
+  await open(
+    fields + 'textfield',
+    label,
+    'inputType:email;form_input__label_style:floating;form_input__placeholder:Email',
+  );
+  await pair(label, () => page.focus('input[type=email]'), key('Tab'), {
+    properties: ['translate'],
+    reduced: [],
+  });
+
+  // Chrome exposes the native picker through computed styles, not getAnimations().
+  const select = '.form-item__select';
+  await open(fields + 'select', select);
+  await page.focus(select);
+  for (const opening of [true, false]) {
+    await page.keyboard.press(opening ? 'Space' : 'Escape');
+    if (skin !== 'none')
+      await page.waitForFunction(
+        (query, entering, stationary) => {
+          const field = document.querySelector(query);
+          const style = getComputedStyle(field, '::picker(select)');
+          const scaling = Number(style.scale) > 0.96 && Number(style.scale) < 1;
+          return (
+            field.matches(':open') === entering &&
+            style.overlay === 'auto' &&
+            +style.opacity > 0 &&
+            +style.opacity < 1 &&
+            (stationary ? style.scale === 'none' : scaling)
+          );
+        },
+        { timeout: 1500 },
+        select,
+        opening,
+        reduced,
+      );
+    await page.waitForFunction(
+      (query, visible) => {
+        const picker = getComputedStyle(
+          document.querySelector(query),
+          '::picker(select)',
+        );
+        return (
+          +picker.opacity === +visible &&
+          (picker.display !== 'none') === visible
+        );
+      },
+      {},
+      select,
+      opening,
+    );
+  }
+  assert.ok(await focused(select));
+
+  const track = 'input[role="switch"]';
+  await open(fields + 'checkbox', track, 'inputType:switch');
+  await page.focus(track);
+  const checked = () => page.$eval(track, (el) => el.checked);
+  if (await checked()) await page.keyboard.press('Space');
+  // Chromium reports inset-inline-start as left in the LTR story.
+  await pair(track, key('Space'), key('Space'), {
+    properties: ['left'],
+    reduced: [],
+    async check(phase) {
+      assert.equal(await checked(), phase === 'enter');
+    },
+  });
+}
+
+/** Exercise both a trigger and effects applied to its descendants. */
+async function checkFeedback({ open, page, pair, skin }) {
+  const leave = () => page.mouse.move(1, 1);
+  const hover = (selector) => () => page.hover(selector);
+  await leave();
+  await open('components-cta--cta', '.cta');
+  await pair('.cta', hover('.cta'), leave, {
+    properties: ['background-color'],
+    reduced: [],
+  });
+
+  // The unskinned player uses the third-party stylesheet's own timing.
+  if (skin !== 'none') {
+    const play = '[data-audio-player-state="ready"] .waveform-btn:enabled';
+    await open('components-audio-player--audio-player', play);
+    await pair(play, hover(play), leave, {
+      properties: ['transform'],
+      reduced: [],
+    });
+  }
+
+  const arrow = '.teaser__heading-arrow';
+  await open('components-teaser-examples--on-backgrounds', arrow);
+  await pair(arrow, hover('.teaser__heading-link:has(' + arrow + ')'), leave, {
+    properties: ['translate'],
+    reduced: [],
+  });
+
+  await open('components-gallery--gallery', '.gallery__thumbnail img');
+  await pair(
+    '.gallery__thumbnail img',
+    hover('.js-offcanvas__trigger'),
+    leave,
+    {
+      properties: ['scale', 'filter'],
+      reduced: [],
+    },
+  );
+  // Some headless Linux devices report (hover: none) even with a mouse.
+  // Gallery keeps the affordance visible there, including after pointer exit.
+  const alwaysVisible = await page.evaluate(
+    () => matchMedia('(hover: none)').matches,
+  );
+  const badge = '.gallery__expand';
+  const opacity = () =>
+    page.$eval(badge, (node) => getComputedStyle(node).opacity);
+  const resting = alwaysVisible ? '1' : '0';
+  await settle(page, badge);
+  assert.equal(await opacity(), resting);
+  const fade = alwaysVisible ? [] : ['opacity'];
+  await pair(badge, hover('.js-offcanvas__trigger'), leave, {
+    properties: fade,
+    reduced: fade,
+    async check(phase) {
+      if (alwaysVisible || skin === 'none')
+        assert.equal(await opacity(), phase === 'enter' ? '1' : resting);
+    },
+  });
+  assert.equal(await opacity(), resting);
+}
+
+const server = await startPaletteServer('.out');
+try {
+  const browser = await launch({
+    defaultViewport: { width: 1280, height: 800 },
+  });
+  try {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(8000);
+    for (const skin of ['air', 'classic', 'none']) {
+      for (const reduced of [false, true]) {
+        await page.emulateMediaFeatures([
+          {
+            name: 'prefers-reduced-motion',
+            value: reduced ? 'reduce' : 'no-preference',
+          },
+        ]);
+        const context = preview(page, server.baseUrl, skin, reduced);
+        for (const check of [
+          checkOffcanvas,
+          checkDisclosures,
+          checkNavigation,
+          checkForms,
+          checkSlider,
+          checkFeedback,
+        ]) {
+          await check(context);
+          console.log(
+            `${skin} ${reduced ? 'reduced' : 'normal'} ${check.name} passed`,
+          );
+        }
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+} finally {
+  await server.close();
+}

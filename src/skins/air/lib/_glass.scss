@@ -1,0 +1,228 @@
+@use 'sass:map';
+
+$background: var(--clr-background);
+$link: var(--clr-link);
+$regular-opacity: var(--glass-opacity, var(--local-glass-opacity, 66%));
+$inverse-tint: light-dark(var(--clr-deep), var(--clr-inverse-background));
+$surfaces: (
+  regular: (
+    tint: $background,
+    opacity: $regular-opacity,
+    solid: $background,
+  ),
+  control: (
+    tint: $background,
+    opacity: $regular-opacity,
+    solid: $background,
+    small: true,
+  ),
+  clear: (
+    tint: light-dark(white, black),
+    opacity: var(--local-glass-clear-opacity, 16%),
+    solid: var(--clr-deep),
+  ),
+  media: (
+    tint: black,
+    opacity: 32%,
+    solid: black,
+    small: true,
+  ),
+  primary: (
+    tint: $link,
+    opacity: 90%,
+    solid: $link,
+    small: true,
+  ),
+  inverse: (
+    tint: $inverse-tint,
+    opacity: var(--local-glass-inverse-opacity, 86%),
+    solid: var(--clr-inverse-background),
+  ),
+  photo: (
+    tint: $background,
+    opacity: var(--local-glass-photo-opacity, 76%),
+    solid: $background,
+  ),
+);
+
+@function -surface($surface) {
+  $settings: map.get($surfaces, $surface);
+  @if not $settings {
+    @error 'Unknown Air glass surface "#{$surface}".';
+  }
+  @return $settings;
+}
+
+// Use the local colorway, including any role remaps.
+@function hairline() {
+  @return color-mix(
+    in srgb,
+    var(--clr-body) var(--local-glass-hairline-opacity, 16%),
+    transparent
+  );
+}
+
+// Returns complete paint for a component hook or a glass surface override.
+@function paint($surface, $hover: false, $tint: null) {
+  $settings: -surface($surface);
+  $tint: $tint or map.get($settings, tint);
+  $opacity: map.get($settings, opacity);
+
+  @if $hover {
+    @if $surface == regular or $surface == control {
+      $opacity: min(100%, calc(#{$opacity} + 8%));
+    } @else if $surface == clear {
+      $opacity: calc(#{$opacity} + 8%);
+    } @else if $surface == media {
+      $opacity: 40%;
+    } @else if $surface == primary {
+      @return $tint;
+    }
+  }
+
+  @return color-mix(in srgb, #{$tint} #{$opacity}, transparent);
+}
+
+@mixin glass-context($enabled: true) {
+  // An empty token enables the filter. A missing or initial token makes
+  // the declaration compute to none, so solid sections create no backdrop.
+  @if $enabled {
+    --local-glass-context: #{' '};
+  } @else {
+    --local-glass-context: initial;
+  }
+}
+
+@mixin glass(
+  $surface,
+  $backdrop: contextual,
+  $paint: null,
+  $solid-paint: null,
+  $background-property: background-color,
+  $shadow: null
+) {
+  $settings: -surface($surface);
+  $blur: var(--local-glass-panel-blur, 14px);
+  $lens: url('/assets/air/refraction.svg#emulsify-lens-large');
+  $context: null;
+  $brightness: null;
+  $top-rim: var(--local-glass-top-rim-opacity, 62%);
+  $tint: $paint or paint($surface);
+  $solid: $solid-paint or map.get($settings, solid);
+
+  @if map.get($settings, small) {
+    $blur: var(--local-glass-control-blur, 10px);
+    $lens: url('/assets/air/refraction.svg#emulsify-lens');
+  }
+  @if $backdrop == contextual {
+    $context: var(--local-glass-context);
+  } @else if $backdrop != always {
+    @error 'Unknown Air glass backdrop "#{$backdrop}".';
+  }
+  @if $surface == photo {
+    $brightness: brightness(var(--local-glass-photo-brightness, 1.7));
+  } @else if $surface == media {
+    // The 32% tint alone cannot give white icons 3:1 over a white frame.
+    $brightness: brightness(0.8);
+  }
+  @if $surface == primary {
+    $top-rim: 42%;
+  }
+
+  $filter: blur(var(--glass-blur, var(--local-glass-blur)))
+    saturate(var(--glass-saturation, var(--local-glass-saturation, 160%)))
+    $brightness;
+
+  --local-glass-blur: #{$blur};
+  --local-glass-solid-paint: #{$solid};
+  --local-glass-glow-strength: var(--local-glass-glow-opacity, 8%);
+  --local-glass-shadow:
+    inset 0 1px 0 color-mix(in srgb, white #{$top-rim}, transparent),
+    inset 0 -1px 0 color-mix(in srgb, white 10%, transparent),
+    inset 0 0 0 1px
+      color-mix(in srgb, white var(--local-glass-rim-opacity, 22%), transparent),
+    inset 0 0 18px
+      color-mix(in srgb, white var(--local-glass-glow-strength), transparent),
+    var(--local-glass-ambient-shadow);
+
+  #{$background-property}: var(--local-glass-solid-paint);
+  box-shadow: $shadow or var(--glass-shadow, var(--local-glass-shadow));
+
+  @if $surface == inverse and not $solid-paint {
+    @supports (color: light-dark(white, black)) {
+      --local-glass-solid-paint: #{$inverse-tint};
+    }
+  }
+
+  @supports (
+      (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+    )
+    and (color: light-dark(white, black)) {
+    --local-glass-paint: #{$tint};
+
+    #{$background-property}: var(--local-glass-paint);
+    -webkit-backdrop-filter: $context $filter;
+    backdrop-filter: $context $filter;
+
+    // WebKit and Gecko can parse a URL without painting the SVG backdrop.
+    // Keep the URL in this stylesheet so Core rebases it for each installed entry.
+    @supports (backdrop-filter: url('#filter') blur(1px)) {
+      @supports not (
+        (font: -apple-system-body) or (-webkit-touch-callout: none) or
+          (-moz-orient: inline)
+      ) {
+        backdrop-filter: $context $lens $filter;
+      }
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    #{$background-property}: var(--local-glass-solid-paint);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @container style(--glass-blur: 0) and style(--glass-opacity: 100%) {
+    #{$background-property}: var(--local-glass-solid-paint);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+    #{$background-property}: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  @media print {
+    #{$background-property}: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+
+@mixin glass-hover($surface, $paint: null, $solid-paint: null) {
+  @supports (color: light-dark(white, black)) {
+    --local-glass-paint: #{$paint or paint($surface, $hover: true)};
+  }
+
+  @if $solid-paint {
+    --local-glass-solid-paint: #{$solid-paint};
+  }
+  @if $surface == primary {
+    --local-glass-glow-strength: 22%;
+  }
+}
+
+@mixin media-focus {
+  // Either ring remains visible when the image behind the control changes.
+  @media screen and (forced-colors: none) {
+    box-shadow:
+      0 0 0 2px white,
+      0 0 0 4px black,
+      var(--glass-shadow, var(--local-glass-shadow));
+  }
+}

@@ -1,0 +1,148 @@
+{# The roster and color data come from the installed token reference. #}
+{% import '@base/_editor-controls.twig' as ui %}
+{% set colorway_builder__base_class = 'sb-colorway-builder' %}
+{% set colorway_builder__actions_attributes = {class: bem('actions', [], colorway_builder__base_class)} %}
+{% set colorway_builder__attributes = { class: bem(colorway_builder__base_class, [], '', ['js-colorway-builder']) } %}
+<section {{ add_attributes(colorway_builder__attributes) }} aria-labelledby="colorway-builder-heading"{% if colorways is empty %} data-ready{% endif %}>
+  {% set colorway_builder__header_attributes = { class: bem('header', [], colorway_builder__base_class) } %}
+  <header {{ add_attributes(colorway_builder__header_attributes) }}>
+    {{ ui.heading('Colorway Builder', 1, 'colorway-builder-heading') }}
+    <p>Edit one Container Colorway or change the shared palette. Preview your draft on components and check contrast in light and dark.</p>
+  </header>
+
+  {% if colorways is empty %}
+    <p>System is active. Add a Container Colorway with <code>npm run colorway:new -- studio</code>, then rebuild Storybook to start editing its colours.</p>
+  {% else %}
+  {% set colorway_builder__workspace_attributes = { class: bem('workspace', [], colorway_builder__base_class) } %}
+  <div {{ add_attributes(colorway_builder__workspace_attributes) }}>
+    {% set controls %}
+      {{ ui.heading('Draft', 2, 'colorway-builder-draft-heading') }}
+      {% set draft %}
+        {{ ui.field('colorway-builder-name', 'Draft Name', {
+          maxlength: 100, 'aria-describedby': 'colorway-builder-input-status',
+        }, {value: 'Custom Colorway'}) }}
+        {{ ui.action('Reset Draft', {'data-colorway-action': 'reset'}) }}
+      {% endset %}
+      {{ ui.grid(draft) }}
+      {{ ui.live({id: 'colorway-builder-input-status', 'data-colorway-builder-input-status': true}) }}
+      {{ include('@base/colorway-builder/_mappings.twig', {colorways: colorways}, with_context: false) }}
+      {% set palette %}
+        <p id="colorway-builder-color-help">Palette edits affect every colorway using those steps. Enter hex, RGB, HSL, or OKLCH. Editing a seed replaces that ramp. Leave a step blank to use its generated value.</p>
+        {{ ui.field('colorway-builder-exact-seed', 'Keep each seed at its nearest step', {}, {type: 'checkbox', checked: true}) }}
+        {% for ramp in palettes %}
+          {{ ui.field('colorway-builder-' ~ ramp.family ~ '-seed', ramp.label ~ ' Seed', {
+            'data-seed': ramp.family, spellcheck: 'false',
+            'aria-describedby': 'colorway-builder-color-help colorway-builder-input-status',
+          }, {name: ramp.family, placeholder: ramp.suggestedSeed}) }}
+          {% set steps %}
+            {% for step in ramp.fields %}
+              {{ ui.field(step.id, step.label, {
+                'data-token': step.name, spellcheck: 'false', 'aria-describedby': 'colorway-builder-input-status',
+              }, {name: step.name, placeholder: step.value}) }}
+            {% endfor %}
+          {% endset %}
+          {{ ui.group(ramp.label ~ ' Steps', ui.grid(steps)) }}
+        {% endfor %}
+        {% set colors %}
+          {% for entry in status %}
+            {{ ui.field(entry.id, entry.label, {
+              'data-token': entry.name, spellcheck: 'false', 'aria-describedby': 'colorway-builder-input-status',
+            }, {name: entry.name, value: entry.value, placeholder: entry.value}) }}
+          {% endfor %}
+        {% endset %}
+        {{ ui.group('Status Colors', ui.grid(colors)) }}
+      {% endset %}
+      {{ ui.group('Shared Palette', palette, {}, true) }}
+    {% endset %}
+    {% set colorway_builder__controls_attributes = {
+      class: ['sb-colorway-builder__controls'], 'data-colorway-builder-controls': true,
+      'aria-labelledby': 'colorway-builder-draft-heading',
+    } %}
+    {{ include('emulsify-ui-kit:forms', {
+      forms__attributes: colorway_builder__controls_attributes, forms__fields_content: controls,
+    }, {with_context: false, ignore_missing: true}) }}
+
+    {% set colorway_builder__preview_attributes = { class: bem('preview', [], colorway_builder__base_class) } %}
+    <section {{ add_attributes(colorway_builder__preview_attributes) }} aria-labelledby="colorway-builder-specimen-heading">
+      {{ ui.heading('Component Preview', 2, 'colorway-builder-specimen-heading') }}
+      {% set preview %}
+        {{ ui.field('colorway-builder-colorway', 'Container Colorway', {}, {type: 'select', options: colorways}) }}
+        {{ ui.field('colorway-builder-variation', 'Container Colorway Variation', {}, {
+          type: 'select', options: [{value: 'light', label: 'Light'}, {value: 'dark', label: 'Dark', selected: colorwayVariation == 'dark'}],
+        }) }}
+        {{ ui.field('colorway-builder-preview-width', 'Preview Width', {}, {type: 'select', options: [
+          {value: 'content', label: 'Content'}, {value: 'narrow', label: 'Narrow'},
+          {value: 'wide', label: 'Wide'}, {value: 'full', label: 'Full'},
+        ]}) }}
+      {% endset %}
+      {{ ui.grid(preview, 3) }}
+      <div data-colorway-builder-stage>
+        {% set colorway_builder__ramps_attributes = { class: bem('ramps', [], colorway_builder__base_class) } %}
+        <div {{ add_attributes(colorway_builder__ramps_attributes) }}>
+          {% for ramp in palettes %}
+            {% set colorway_builder__swatches_attributes = {
+              class: bem('swatches', [], colorway_builder__base_class), role: 'list', 'aria-label': ramp.label,
+            } %}
+            <ul {{ add_attributes(colorway_builder__swatches_attributes) }}>
+              {% for step in ramp.fields %}
+                <li>
+                  {% include '../../util/_color-swatch.twig' with {row: {
+                    name: step.label, value: step.value, usage: 'var(' ~ step.name ~ ')', token: step.name,
+                  }} only %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endfor %}
+        </div>
+
+        {{ include('@base/colorway-builder/_specimen.twig', {
+          specimen_prefix: 'colorway-builder',
+          specimen_colorway: colorway,
+          specimen_variation: colorwayVariation,
+        }, {with_context: false}) }}
+
+        <div data-colorway-builder-probes data-colorway-names="{{ colorway_names }}" hidden>
+          {{ ui.probes(colorways, roles) }}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  {% set colorway_builder__audit_attributes = {class: bem('audit', [], colorway_builder__base_class)} %}
+  <section {{ add_attributes(colorway_builder__audit_attributes) }} aria-labelledby="colorway-builder-contrast-heading">
+    {{ ui.heading('Contrast', 2, 'colorway-builder-contrast-heading') }}
+    {{ ui.live({'data-colorway-builder-contrast-status': true}) }}
+    {{ ui.group('Contrast Matrix', ui.table(colorways, pairs)) }}
+  </section>
+
+  {% set colorway_builder__transfer_attributes = {class: bem('transfer', [], colorway_builder__base_class)} %}
+  <section {{ add_attributes(colorway_builder__transfer_attributes) }} aria-labelledby="colorway-builder-transfer-heading" data-colorway-builder-transfer hidden>
+    {{ ui.heading('Save and Share', 2, 'colorway-builder-transfer-heading') }}
+    <p>Try your draft on stories in this tab. Apply again after editing, or clear the preview to restore the installed palette.</p>
+    <div {{ add_attributes(colorway_builder__actions_attributes) }}>
+      {{ ui.action('Apply to Storybook', {'data-colorway-builder-action': 'apply'}) }}
+      {{ ui.action('Clear Preview', {'data-colorway-builder-action': 'clear'}) }}
+    </div>
+    {{ ui.live({'data-colorway-builder-preview-status': true}) }}
+    <p data-colorway-builder-overlay-only hidden>Only installed colorways can change in Storybook. To add, rename or remove names, save the token overlay to <code>src/tokens/brand.tokens.json</code>, run <code>npm run tokens:build</code> and rebuild Storybook.</p>
+    <div {{ add_attributes(colorway_builder__actions_attributes) }}>
+      {{ ui.action('Copy CSS', {class: ['js-copy-trigger'], 'data-colorway-builder-action': 'copy-css'}) }}
+      {{ ui.action('Download CSS', {'data-colorway-builder-action': 'download-css'}) }}
+      {{ ui.action('Copy Token Overlay', {class: ['js-copy-trigger'], 'data-colorway-builder-action': 'copy-tokens'}) }}
+      {{ ui.action('Download Token Overlay', {'data-colorway-builder-action': 'download-tokens'}) }}
+    </div>
+    {{ include('@base/colorway-builder/_design-exports.twig', {}, with_context: false) }}
+    {% set importer %}
+      {{ ui.field('colorway-builder-file', 'Choose a CSS or DTCG File', {'data-colorway-builder-file': true}, {
+        type: 'file', accept: '.css,.json,text/css,application/json',
+      }) }}
+      {{ ui.field('colorway-builder-paste', 'Paste Colorway CSS or Token Overlay', {'data-colorway-builder-paste': true}, {
+        type: 'textarea', rows: 4,
+      }) }}
+      {{ ui.action('Import Draft', {'data-colorway-builder-action': 'import'}) }}
+    {% endset %}
+    {{ ui.group('Import a Draft', importer, {'data-colorway-builder-import': true}) }}
+    {{ ui.live({'data-colorway-builder-transfer-status': true}) }}
+  </section>
+  {% endif %}
+</section>

@@ -1,0 +1,73 @@
+@use '../../base' as *;
+
+@mixin motion {
+  .back-to-top__label {
+    @include state-transition(opacity);
+
+    .back-to-top:where(:hover, :focus):not([data-back-to-top-label-dismissed])
+      & {
+      @include state-enter;
+    }
+  }
+
+  @include motion-safe {
+    :root[data-back-to-top-smooth] {
+      scroll-behavior: smooth;
+    }
+
+    .back-to-top {
+      @supports not (
+        (container-type: scroll-state) and (interactivity: inert)
+      ) {
+        @include interaction-transition(
+          (color, background-color, border-color, box-shadow)
+        );
+      }
+
+      // The observer fallback would fade out a visible link on first paint.
+      // Animate only when CSS knows the initial state and can block focus.
+      @supports (container-type: scroll-state) and (interactivity: inert) {
+        $reveal: var(--local-back-to-top-reveal, $motion-easing-enter);
+        $feedback: var(--local-back-to-top-feedback, $motion-easing-exit);
+
+        // Leaving hover while the link stays visible reverses only the feedback.
+        transition:
+          opacity $motion-duration $reveal,
+          visibility $motion-duration $reveal,
+          translate $motion-duration $reveal,
+          color $motion-duration $feedback,
+          background-color $motion-duration $feedback,
+          border-color $motion-duration $feedback,
+          box-shadow $motion-duration $feedback;
+
+        &:where(:hover, :focus-visible) {
+          --local-back-to-top-feedback: #{$motion-easing-enter};
+        }
+
+        &:not(:focus) {
+          --local-back-to-top-reveal: #{$motion-easing-exit};
+
+          translate: 0 space(8);
+        }
+
+        @container scroll-state(scrollable: top) {
+          &:not(:focus) {
+            --local-back-to-top-reveal: #{$motion-easing-enter};
+
+            translate: none;
+          }
+        }
+      }
+    }
+
+    .back-to-top__arrow {
+      @include state-transition(translate);
+
+      .back-to-top:where(:hover, :focus-visible) & {
+        @include state-enter;
+
+        translate: 0 calc(-1 * space(2));
+      }
+    }
+  }
+}

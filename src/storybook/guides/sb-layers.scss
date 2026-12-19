@@ -1,0 +1,36 @@
+@use '../../base' as *;
+
+.sb-layers {
+  display: grid;
+  gap: space(8);
+
+  summary {
+    @include typography(body-s);
+
+    cursor: pointer;
+    min-block-size: space(40);
+    padding: space(8) space(12);
+    border: var(--bw-sm) solid var(--clr-border);
+  }
+}
+
+.sb-layers__surface {
+  display: grid;
+  gap: space(24);
+  padding: space(16);
+  color: var(--clr-body);
+
+  h3 {
+    @include typography(h3);
+
+    margin-block: 0 space(12);
+    color: var(--clr-heading);
+  }
+}
+
+.sb-layers__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: space(16);
+  align-items: start;
+}

@@ -1,0 +1,41 @@
+// Air skin for Pager.
+
+@use '../../../../../base' as *;
+@use '../../../../../skins/air/lib/glass';
+
+@include skin {
+  .pager__items {
+    color: var(--pager-color, var(--clr-body));
+  }
+
+  .pager__item--ellipsis {
+    padding-inline: space(8);
+  }
+
+  .pager__link {
+    min-inline-size: max(44px, 2.75rem);
+    min-block-size: max(44px, 2.75rem);
+    padding-inline: space(4);
+    border-radius: var(--pager-border-radius, var(--r-md));
+
+    &[href]:is(:hover, :focus-visible) {
+      background-color: var(--clr-layer);
+    }
+
+    &[aria-current='page'] {
+      @include glass.glass(primary);
+
+      border-color: var(--pager-border-color-current, var(--clr-link));
+      font-weight: var(
+        --pager-font-weight-current,
+        #{font-weight('primary-bold')}
+      );
+      color: var(--clr-background);
+
+      @media (forced-colors: active) {
+        border-color: CanvasText;
+        color: CanvasText;
+      }
+    }
+  }
+}

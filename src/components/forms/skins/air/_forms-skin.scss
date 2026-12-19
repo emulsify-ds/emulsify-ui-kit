@@ -1,0 +1,23 @@
+// Air skin for Forms.
+
+@use '../../../../base' as *;
+
+@include skin {
+  :where(.form-fieldset, fieldset.form-wrapper) {
+    padding: 0;
+    border: 0;
+
+    > legend {
+      padding-inline: 0;
+      font-size: 1.1875rem;
+      font-weight: font-weight('primary-bold');
+      color: var(--clr-heading);
+      letter-spacing: -0.01em;
+    }
+
+    &:has(> :is(.form-item--checkboxes, .form-item--radio)) > legend {
+      font-size: 0.9375rem;
+      letter-spacing: normal;
+    }
+  }
+}

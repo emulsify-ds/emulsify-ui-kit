@@ -1,0 +1,131 @@
+import { TwigStory } from '@emulsify/core/storybook';
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import tokens from '../../base/tokens/tokens.json';
+import '../../components/offcanvas/offcanvas.js';
+import layersPreview from './layers-preview.twig';
+
+<Meta title="Guides/Theming" />
+
+# Theming
+
+Base supplies shared spacing, type, and color tokens. Load its compiled stylesheet in the theme and use semantic roles such as `--clr-body`, `--clr-background`, and `--clr-focus`. A component inherits the roles at its location.
+
+## Choose a Container colorway
+
+Base supplies System colors at the page root, following the device’s light or dark preference. Only Container selects a named colorway. Sections such as Banner and Callout forward the same two inputs to their Container. Omit both to inherit the closest selection. The built-in choices are Cast Iron (the default), Sea Salt, Blue Plate and Pilot Light.
+
+A name alone selects light. A variation alone uses the installed default, or System when no colorways are installed. Each selection resets all color roles and the native control scheme. Set `container__show_background` to paint the surface, independently of the selection. A gradient always uses dark.
+
+For a separate Header, Footer or Offcanvas colorway, put the component inside a full-width Container without section spacing. Keep a dialog and its trigger together.
+
+```twig
+{{ include('@layout/container/container.twig', {
+  container__colorway: 'blue-plate',
+  container__colorway__variation: 'dark',
+  container__width: 'full',
+  container__spacing: 'none',
+  container__show_background: true,
+  container__content: include('emulsify-ui-kit:footer', footer, with_context: false),
+}, with_context: false) }}
+```
+
+Use **Container Colorway** and **Container Colorway Variation** in the Storybook toolbar. Component and layout stories follow your choices in Canvas and Docs. Gradients always use dark. With no colorways installed, the toolbar shows System.
+
+Compare the highlight color on the **Family** tag in <a href="./?path=/story/components-tags--tags&args=showColorAccents:!true&globals=colorway:blue-plate;colorwayVariation:dark" target="_top">Blue Plate dark</a> and <a href="./?path=/story/components-tags--tags&args=showColorAccents:!true&globals=colorway:sea-salt;colorwayVariation:light" target="_top">Sea Salt light</a>.
+
+Full pages such as <a href="./?path=/story/examples-home--home" target="_top">Home</a> lock both colorway controls. The page frame uses the installed default in light, and individual sections set their own colors. **Skin** still restyles the whole page. Return to a component or layout story to resume your previous colorway and variation.
+
+## Colorway Builder
+
+Open <a target="_top" href="./?path=/story/guides-colorway-builder--colorway-builder">Guides → Colorway Builder</a>. Under **Container Colorways**, choose a **Container Colorway** and **Container Colorway Variation** to remap a role locally. Use **Shared Palette** to change a step everywhere it is used. Check the contrast matrix for both variations.
+
+Choose **Apply to Storybook** to try your edits on installed colorways in this tab. **Clear Preview** restores installed colors and keeps your draft. Import a saved CSS or DTCG export to continue. New names stay in the editor until you save the overlay to `src/tokens/brand.tokens.json`, run `npm run tokens:build` and rebuild Storybook. Use **Skin Settings** for type, shape, spacing, motion, fonts and hooks.
+
+Run `npm run tokens:check -- --theme <file>` before loading a palette and its role remaps in a project. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
+
+## Skin Settings
+
+Open <a target="_top" href="./?path=/story/guides-skin-settings--skin-settings">Guides → Skin Settings</a> and choose a skin. Try **Serif** or **Rounded** or edit the tokens, density and hooks. Your edits appear in the specimen first.
+
+Choose **Apply to Storybook** to use that snapshot on every colorway in Canvas and Docs. Switch skins and return to see your snapshot again in this tab. **Structure only** stays free of settings. The page tells you when you have unapplied edits.
+
+**Clear preview** keeps your draft. **Reset draft** restores the skin defaults in the editor and leaves the applied snapshot in place. Neither changes your Colorway Builder preview.
+
+## Air and Classic
+
+Air is the default skin. Mona Sans sets its body and headings. Violet highlights and gold signals sit alongside the active brand colours, and glass separates controls and panels from the content behind them. Choose **Classic** in the **Skin** toolbar for the original Inter design, or choose **Structure only** for shared layout and behaviour. After a default install, run `emulsify skin add classic` and `emulsify skin use classic`, or use `emulsify skin use none` to disable the skin. Without the CLI, run `npm run skin:use classic` with Classic installed, or `npm run skin:use none`. Restart the development build and Storybook.
+
+Air always blurs floating surfaces such as menus, pickers, dialogs, sticky bars, and controls over media. Cards, buttons, and contained panels blur over photographs, gradients, or textures. On plain backgrounds they keep their tint, rims, and shadow. Reading surfaces, form fields, status messages, and logos stay solid or flat.
+
+Set `--glass-opacity`, `--glass-blur`, `--glass-saturation`, or `--glass-shadow` on an ancestor to adjust the glass. Set `--glass-blur: 0` and `--glass-opacity: 100%` for solid Air where style queries are supported. Set `--glass-shadow: none` to remove the rims and shadow. Reduced Transparency uses opaque surfaces, forced colours keep their boundaries, and print removes the tint, blur, and shadow.
+
+[Compare the gradients](./?path=/story/layout-container--gradients) in your colorway. Leave **Brand Gradient** at **None** or choose **Option 1**, **Option 2** or **Option 3**. For example, set `container__gradient: 'option-2'` for a warm diagonal. Air and Classic draw each gradient behind the texture, using the dark variation. Structure only keeps the variation without drawing a gradient.
+
+Banner, Hero, Page Title, Callout, Stats Group, Pull Quote and Text with Media offer the same choices through their own props, such as `banner__gradient: 'option-3'`.
+
+Air bends the edges of blurred glass automatically in supported browsers. The skin supplies both SVG filters. Other browsers keep the blur and tint. The same stylesheet works in Storybook, Drupal, WordPress and standalone projects. [Glass hooks and fallbacks](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#glass-in-air)
+
+## Use layers and fields
+
+Use `--clr-background` for the page or section. Use `layer-surface` for a raised surface such as a card or dialog and `--clr-field` for an input's fill. At a selected Container boundary, `--clr-layer` and `--clr-field` start at `--clr-layer-1` and `--clr-field-1`. The mixin paints the current layer and gives its contents the second layer and field roles. Further nesting stays at step 2. A new selection starts at step 1.
+
+Use `--clr-body` and `--clr-heading` for text. Keep an edge such as a `--clr-border` border on a control or surface that needs a visible boundary.
+
+```scss
+.contact-card {
+  @include layer-surface;
+  border: var(--bw-sm) solid var(--clr-border);
+}
+```
+
+Open a colorway variation to compare a Teaser card, a text field, and an Offcanvas dialog on its background and inside a contained Container.
+
+<Unstyled>
+  <TwigStory
+    template={layersPreview}
+    args={{ colorways: Object.entries(tokens.colorways).map(([name, { label }]) => ({ name, label })) }}
+  />
+</Unstyled>
+
+## Add a named colorway
+
+Run `npm run colorway:new -- studio` to start a colorway with the default role mappings. Edit its light and dark roles in `src/colorways/studio.tokens.json`. Set `colorways` and `defaultColorway` in `src/colorways/colorways.json`, then run `npm run tokens:build` to regenerate the selectors, Storybook choices, and schema enums. A project overlay can also add colorways and choose the default through `$extensions["org.emulsify"]`.
+
+Use a name-qualified selector to adjust roles locally in a consuming theme.
+
+```css
+[data-component-colorway~='studio'][data-component-colorway~='light'] {
+  --clr-link: var(--studio-link-light);
+  --clr-link-hover: var(--studio-link-hover-light);
+  --clr-layer-1: var(--studio-layer-1-light);
+  --clr-layer-2: var(--studio-layer-2-light);
+  --clr-field-1: var(--studio-field-1-light);
+  --clr-field-2: var(--studio-field-2-light);
+}
+
+[data-component-colorway~='studio'][data-component-colorway~='dark'] {
+  --clr-link: var(--studio-link-dark);
+  --clr-link-hover: var(--studio-link-hover-dark);
+  --clr-layer-1: var(--studio-layer-1-dark);
+  --clr-layer-2: var(--studio-layer-2-dark);
+  --clr-field-1: var(--studio-field-1-dark);
+  --clr-field-2: var(--studio-field-2-dark);
+}
+```
+
+Define the `--studio-*` values in your theme's tokens. Pass `container__colorway: 'studio'` and `container__colorway__variation: 'dark'` to Container and let its children inherit. Run `npm run tokens:check` to verify contrast in the generated colorway variations. Review local overrides and textured surfaces in Storybook.
+
+## Override one component
+
+Open the component’s Docs page and find **Styling API** at the end of Theming. It lists the available classes, modifiers, data attributes, and custom properties with their defaults. Use a documented custom property on a wrapper to scope an override to that instance.
+
+```css
+.newsletter-actions {
+  --cta-background-color: var(--clr-body);
+  --cta-color: var(--clr-background);
+  --cta-background-color-hover: var(--clr-link);
+  --cta-color-hover: var(--clr-background);
+}
+```
+
+Override palette steps on `:root` to rebrand all roles that reference them. Use **Base → Token Reference** to find values and component usage. Use the installed-theme setup to rebuild an overlay in a consumer. [Token build instructions](https://github.com/emulsify-ds/emulsify-ui-kit#rebuild-tokens-in-an-installed-theme)

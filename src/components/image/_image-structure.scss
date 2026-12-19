@@ -1,0 +1,26 @@
+@use '../../base' as *;
+
+@include structure {
+  .image,
+  .image__picture,
+  .image__figure,
+  .image__link,
+  .image__media,
+  :where(.image__media :is(img, picture)) {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .image,
+  :where(.image__media img) {
+    block-size: auto;
+  }
+
+  .image__figure {
+    margin: 0;
+  }
+
+  .image__credit {
+    display: block;
+  }
+}
