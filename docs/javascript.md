@@ -32,17 +32,22 @@ For WordPress and standalone Twig setup, see [Loading component behaviors](../RE
 
 ### WordPress asset directories
 
-Emulsify Core's WordPress build can write assets to `dist/css` and `dist/js`. If your starter uses those directories, add this filter to the child theme’s `functions.php` so the parent theme loads the built styles and scripts. [Emulsify WordPress asset loading](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/docs/asset-loading.md)
+With the kit’s named roots, Core 5 writes shared styles and scripts to `dist/base/` and `dist/layout/`. The WordPress adapter keeps component styles in `dist/css/` and scripts in `dist/js/`. Register both pairs with the parent’s [asset loader](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/docs/asset-loading.md). Leave `dist/storybook/` out of both searches.
+
+Add this filter in the child theme’s `functions.php`. Omit the opening PHP tag when pasting into existing PHP.
 
 ```php
+<?php
 add_filter(
   'emulsify_theme_asset_directories',
   static function ( array $directories, string $directory ): array {
-    if ( 'dist/components' !== $directory ) {
-      return $directories;
-    }
+    $paths = match ( $directory ) {
+      'dist/global' => array( '/dist/base', '/dist/layout' ),
+      'dist/components' => array( '/dist/css', '/dist/js' ),
+      default => array(),
+    };
 
-    foreach ( array( '/dist/css', '/dist/js' ) as $path ) {
+    foreach ( $paths as $path ) {
       $directories[] = array(
         'path' => get_stylesheet_directory() . $path,
         'uri' => get_stylesheet_directory_uri() . $path,

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Emulsify\Theme\Runtime\Assets;
 use Emulsify\Theme\Runtime\Twig as EmulsifyTwig;
 use Emulsify\Theme\Support\ProjectConfig;
 use Emulsify\Theme\Twig\ProjectComponentLoader;
@@ -12,16 +13,21 @@ use Twig\TwigFunction;
 
 require_once __DIR__ . '/markup-props.php';
 
-if ($argc !== 6) {
-    fwrite(STDERR, "Usage: php wordpress.php <parent-theme> <wordpress-source> <project> <cases.json> <results.json>\n");
+if ($argc !== 7) {
+    fwrite(STDERR, "Usage: php wordpress.php <parent-theme> <wordpress-source> <project> <cases.json> <results.json> <asset-filter.php>\n");
     exit(2);
 }
 
-[, $parent, $wordpress, $project, $casesPath, $resultsPath] = $argv;
+[, $parent, $wordpress, $project, $casesPath, $resultsPath, $assetFilter] = $argv;
 
 function get_stylesheet_directory(): string
 {
     return $GLOBALS['project'];
+}
+
+function get_stylesheet_directory_uri(): string
+{
+    return 'https://example.test/child';
 }
 
 function get_template_directory(): string
@@ -37,6 +43,33 @@ define('WPINC', 'wp-includes');
 require ABSPATH . WPINC . '/plugin.php';
 require ABSPATH . WPINC . '/functions.php';
 require ABSPATH . WPINC . '/kses.php';
+
+// Run the documented filter through the parent theme's frontend asset scanner.
+require $assetFilter;
+$assets = [];
+add_filter('emulsify_theme_asset_files', static function (array $files, string $scope) use (&$assets): array {
+    foreach ($files as $file) {
+        if (str_contains($file['uri'], '/dist/storybook/')) {
+            throw new RuntimeException('Storybook asset on the frontend: ' . $file['uri']);
+        }
+        $assets[$scope][] = $file['uri'];
+    }
+    return $files;
+}, 10, 2);
+$scanner = new Assets();
+$scanner->styles();
+$scanner->frontend_scripts();
+foreach ([
+    'dist/global' => ['base/base.css', 'layout/layout.css', 'layout/container/container.js'],
+    'dist/components' => ['css/accordion/accordion.css', 'js/accordion/accordion.js'],
+] as $scope => $paths) {
+    foreach ($paths as $path) {
+        $uri = get_stylesheet_directory_uri() . '/dist/' . $path;
+        if (!in_array($uri, $assets[$scope] ?? [], true)) {
+            throw new RuntimeException("WordPress did not discover $uri in $scope.");
+        }
+    }
+}
 
 $runtime = new EmulsifyTwig();
 $runtime->register();

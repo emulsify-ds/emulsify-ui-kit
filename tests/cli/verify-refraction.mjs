@@ -20,7 +20,7 @@ assert.deepEqual(
 
 const files = globSync(`${root}/**/*.css`);
 assert.ok(files.length, 'Build the starter before checking Air refraction');
-if (mirrored) files.push(...globSync('dist/css/**/*.css'));
+files.push(...globSync('dist/{base,layout}/**/*.css'));
 const filters = new Set(['emulsify-lens', 'emulsify-lens-large']);
 const references = new Set();
 for (const file of files) {

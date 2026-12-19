@@ -81,11 +81,11 @@ for (const { path, name, styling } of index.components) {
 }
 assert.ok(count, 'No installed component entries found');
 
-const layout = structure('dist/css/src/layout/layout.css');
+const layout = structure('dist/layout/layout.css');
 for (const { styling } of index.layouts) {
   layout(blockSelector(styling.block));
 }
-structure('dist/css/src/base/base.css', 'base')(
+structure('dist/base/base.css', 'base')(
   /^:focus-visible$/u,
   'outline',
   /max\(2px,\s*var\(--bw-focus/u,

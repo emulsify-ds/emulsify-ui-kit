@@ -90,7 +90,7 @@ Drupal attaches \`cta.js\` through the CTA component library when a template inc
 
 Pass the link field's URL string and text. Translate a fixed action or new-tab notice in the theme.
 
-Load the behavior shim before the built \`dist/components/cta/cta.js\` script. [WordPress asset loading](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Load the behavior shim before the built \`dist/js/cta/cta.js\` script. [WordPress asset loading](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:cta', {

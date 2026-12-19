@@ -26,6 +26,11 @@ const variant = manifest.variants.find((entry) =>
   entry.platform.split('||').some((name) => name.trim() === platform),
 );
 const { project, system, variant: installed } = json('project.emulsify.json');
+assert.deepEqual(
+  installed.structureImplementations,
+  variant.structureImplementations,
+  'The CLI must preserve the structure roots and Storybook-only files',
+);
 const lock = json('emulsify.lock.json');
 assert.equal(system.skin, skin);
 assert.equal(lock.repository, system.repository);

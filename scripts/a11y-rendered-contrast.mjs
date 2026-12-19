@@ -146,6 +146,16 @@ function prepareMeasurements(selectors, filePart) {
       .form-input__combobox-options[role='listbox']:has([data-emulsify-contrast-ink]) {
       background-color: white !important;
     }
+    /* A legend's font box can overlap the next tile's antialiased edge.
+       Keep that edge from registering as ink between diagnostic paints. */
+    :root:is([data-emulsify-contrast-paint='black'], [data-emulsify-contrast-paint='white'])
+      .form-item--tiles:has(> legend [data-emulsify-contrast-ink])
+      :is(.form-type-radio, .form-type-checkbox) {
+      transition: none !important;
+      border-radius: 0 !important;
+      border-color: white !important;
+      background-color: white !important;
+    }
     :root[data-emulsify-contrast-paint='black'] { --emulsify-contrast-paint: black; }
     :root[data-emulsify-contrast-paint='white'] { --emulsify-contrast-paint: white; }
     :root[data-emulsify-contrast-paint='muted'] { --emulsify-contrast-paint: transparent; }
@@ -338,9 +348,10 @@ export async function measureRenderedContrast(
         clip.y + clip.height > bounds.y + bounds.height)
     )
       return [];
+    // Sample the real background before applying any diagnostic styles.
+    const muted = await capture('muted', clip);
     const black = await capture('black', clip);
     const white = await capture('white', clip);
-    const muted = await capture('muted', clip);
     return await page.evaluate(comparePixels, {
       black,
       white,
