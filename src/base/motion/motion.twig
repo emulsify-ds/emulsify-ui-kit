@@ -1,10 +1,10 @@
 {% set motion__feedback = [
   {
     heading: 'Transition',
-    description: 'Hover over each preview or focus it with Tab to see its transition.',
+    description: 'Hover or focus a preview, then move away. The same properties return to their resting values over the same duration.',
     demos: [
-      { title: 'Border and movement', effect: 'transition', usage: 'transition((border-color, translate))' },
-      { title: 'Fade', effect: 'fade', usage: 'fade()' },
+      { title: 'Border and movement', effect: 'transition', usage: 'state-transition((border-color, translate))' },
+      { title: 'Fade', effect: 'fade', usage: 'state-transition(opacity)' },
     ],
   },
   {
@@ -26,7 +26,7 @@
 {% set motion__box_attributes = { class: bem('box', [], 'sb-motion'), 'aria-hidden': 'true' } %}
 {% set content %}
   <h1>Motion</h1>
-  <p>The mixins use the motion tokens by default. With reduced motion enabled, colors and fades still change, and elements stay in place at their final size.</p>
+  <p>Paired transitions use <code>--mo-easing-enter</code> on activation and <code>--mo-easing-exit</code> on return. With reduced motion, only fades continue.</p>
 
   {% include '../../util/_token-groups.twig' with { sections: sections } only %}
 
@@ -54,7 +54,7 @@
   {% endfor %}
 
   <h2>Show and hide</h2>
-  <p>Use <code>animate-show($opacity: true)</code> and <code>animate-hidden($opacity: true)</code> to fade a panel in and out.</p>
+  <p>Put <code>state-transition((opacity, visibility))</code> on the panel and <code>state-enter</code> on its open state. Toggle it again mid-fade to reverse direction.</p>
   {% set motion__toggle_attributes = {
     class: bem('button', [], 'sb-motion', ['js-motion-toggle']),
     type: 'button',

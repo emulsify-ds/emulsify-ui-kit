@@ -6788,7 +6788,15 @@ exports[`Base/Motion Motion 1`] = `
           Motion
         </h1>
         <p>
-          The mixins use the motion tokens by default. With reduced motion enabled, colors and fades still change, and elements stay in place at their final size.
+          Paired transitions use 
+          <code>
+            --mo-easing-enter
+          </code>
+           on activation and 
+          <code>
+            --mo-easing-exit
+          </code>
+           on return. With reduced motion, only fades continue.
         </p>
         <h2>
           Tokens
@@ -6890,7 +6898,7 @@ exports[`Base/Motion Motion 1`] = `
           Transition
         </h2>
         <p>
-          Hover over each preview or focus it with Tab to see its transition.
+          Hover or focus a preview, then move away. The same properties return to their resting values over the same duration.
         </p>
         <div
           class="sb-motion__demos"
@@ -6915,7 +6923,7 @@ exports[`Base/Motion Motion 1`] = `
               />
             </div>
             <code>
-              transition((border-color, translate))
+              state-transition((border-color, translate))
             </code>
           </div>
           <div
@@ -6938,7 +6946,7 @@ exports[`Base/Motion Motion 1`] = `
               />
             </div>
             <code>
-              fade()
+              state-transition(opacity)
             </code>
           </div>
         </div>
@@ -6979,15 +6987,15 @@ exports[`Base/Motion Motion 1`] = `
           Show and hide
         </h2>
         <p>
-          Use 
+          Put 
           <code>
-            animate-show($opacity: true)
+            state-transition((opacity, visibility))
           </code>
-           and 
+           on the panel and 
           <code>
-            animate-hidden($opacity: true)
+            state-enter
           </code>
-           to fade a panel in and out.
+           on its open state. Toggle it again mid-fade to reverse direction.
         </p>
         <button
           aria-controls="motion-show-hide-panel"

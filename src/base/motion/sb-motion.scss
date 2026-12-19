@@ -52,10 +52,12 @@
 
 .sb-motion__stage--transition {
   .sb-motion__box {
-    @include transition((border-color, translate));
+    @include state-transition((border-color, translate));
   }
 
   &:is(:hover, :focus-visible) .sb-motion__box {
+    @include state-enter;
+
     border-color: var(--clr-link);
 
     @include motion-safe {
@@ -66,10 +68,12 @@
 
 .sb-motion__stage--fade {
   .sb-motion__box {
-    @include fade;
+    @include state-transition(opacity);
   }
 
   &:is(:hover, :focus-visible) .sb-motion__box {
+    @include state-enter;
+
     opacity: 0;
   }
 }
@@ -80,7 +84,7 @@
 
 .sb-motion__button {
   @include focus;
-  @include transition(background-color);
+  @include interaction-transition(background-color);
 
   cursor: pointer;
   min-block-size: space(40);
@@ -101,6 +105,8 @@
 }
 
 .sb-motion__panel {
+  @include state-transition((opacity, visibility));
+
   max-inline-size: calc(4 * space(96));
   padding: space(16);
   border: var(--bw-sm) solid var(--clr-border);
@@ -109,11 +115,10 @@
   opacity: 0;
 
   &[data-motion-state='open'] {
-    @include animate-show($opacity: true);
-  }
+    @include state-enter;
 
-  &[data-motion-state='closed'] {
-    @include animate-hidden($opacity: true);
+    visibility: visible;
+    opacity: 1;
   }
 }
 
