@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
 
-- [ ] [116 · Deep links](refinement-prompts.md#116-deep-links) · `2.0/116-deep-links` — Write and follow URL fragments for Tabs and Accordion items.
 - [ ] [117 · Air Tabs](refinement-prompts.md#117-air-tabs) · `2.0/117-air-tabs` — Give Tabs a glass segmented look in Air.
 - [ ] [118 · Build output layout](refinement-prompts.md#118-build-output-layout) · `2.0/118-build-output-layout` — Adopt Core 5.0.0 change C4: no src/ in output, and Storybook-only files out of the application build.
 - [ ] [119 · Storybook theme](refinement-prompts.md#119-storybook-theme) · `2.0/119-storybook-theme` — Adopt Core 5.0.0 change C5 and keep only the kit's brand in the theme.
@@ -328,3 +327,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [113 · Hero redesign](refinement-prompts.md#113-hero-redesign) · `2.0/113-hero-redesign` · [#329](https://github.com/emulsify-ds/emulsify-ui-kit/pull/329) — Make Hero a large, full-bleed page opener with height controls.
 - [x] [114 · Reverse motion](refinement-prompts.md#114-reverse-motion) · `2.0/114-reverse-motion` · [#330](https://github.com/emulsify-ds/emulsify-ui-kit/pull/330) — Give every state-triggered animation a matching exit.
 - [x] [115 · Tabs panel blocks](refinement-prompts.md#115-tabs-panel-blocks) · `2.0/115-tabs-panel-blocks` · [#331](https://github.com/emulsify-ds/emulsify-ui-kit/pull/331) — Compose Tabs panels from other components through a panel partial and its Twig block.
+- [x] [116 · Deep links](refinement-prompts.md#116-deep-links) · `2.0/116-deep-links` · [#332](https://github.com/emulsify-ds/emulsify-ui-kit/pull/332) — Write and follow URL fragments for Tabs and Accordion items.
