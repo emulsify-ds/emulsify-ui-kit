@@ -419,7 +419,7 @@
     }
   }
 
-  @include test.it('uses the standard curve for fade and visibility effects') {
+  @include test.it('uses a standard fade and directional visibility curves') {
     @include test.assert {
       @include test.output {
         .fade {
@@ -443,13 +443,13 @@
         .show {
           visibility: visible;
           opacity: 1;
-          animation: motion-show var(--mo-duration) var(--mo-easing) 0ms both;
+          animation: motion-show var(--mo-duration) var(--mo-easing-enter) 0ms both;
         }
 
         .hide {
           visibility: hidden;
           opacity: 0;
-          animation: motion-hide var(--mo-duration) var(--mo-easing) 0ms both;
+          animation: motion-hide var(--mo-duration) var(--mo-easing-exit) 0ms both;
         }
       }
     }
@@ -507,7 +507,7 @@
 
       @include test.expect {
         @media (prefers-reduced-motion: no-preference) {
-          transition: scale var(--mo-duration) var(--mo-easing) 0ms;
+          transition: scale var(--mo-duration) var(--mo-easing-exit) 0ms;
         }
 
         @media (prefers-reduced-motion: no-preference) {
@@ -515,6 +515,7 @@
 
           &:hover,
           &:focus-visible {
+            transition-timing-function: var(--mo-easing-enter);
             scale: 1.1;
           }
         }

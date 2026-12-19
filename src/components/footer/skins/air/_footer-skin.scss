@@ -73,7 +73,9 @@
   }
 
   .footer__link {
-    @include transition((color, text-decoration-thickness, box-shadow));
+    @include interaction-transition(
+      (color, text-decoration-thickness, box-shadow)
+    );
 
     box-sizing: border-box;
     min-block-size: max(44px, 2.75rem);

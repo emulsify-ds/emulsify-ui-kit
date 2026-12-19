@@ -389,6 +389,8 @@ Drupal.behaviors.emulsifySlider =
         markSlide(index);
         syncAutoplay();
         if (Math.abs(viewport.scrollLeft - target) <= tolerance) {
+          // A previous smooth scroll may still be waiting for its first frame.
+          viewport.scrollTo({ left: target, behavior: 'instant' });
           settle();
           return;
         }

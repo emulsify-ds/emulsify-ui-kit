@@ -577,6 +577,40 @@ async function checkForms({ page, open, pair, reduced, skin }) {
   });
 }
 
+/** Exercise both a trigger and effects applied to its descendants. */
+async function checkFeedback({ open, page, pair }) {
+  const leave = () => page.mouse.move(1, 1);
+  const hover = (selector) => () => page.hover(selector);
+  await leave();
+  await open('components-cta--cta', '.cta');
+  await pair('.cta', hover('.cta'), leave, {
+    properties: ['background-color'],
+    reduced: [],
+  });
+
+  const arrow = '.teaser__heading-arrow';
+  await open('components-teaser-examples--on-backgrounds', arrow);
+  await pair(arrow, hover('.teaser__heading-link:has(' + arrow + ')'), leave, {
+    properties: ['translate'],
+    reduced: [],
+  });
+
+  await open('components-gallery--gallery', '.gallery__thumbnail img');
+  await pair(
+    '.gallery__thumbnail img',
+    hover('.js-offcanvas__trigger'),
+    leave,
+    {
+      properties: ['scale', 'filter'],
+      reduced: [],
+    },
+  );
+  await pair('.gallery__expand', hover('.js-offcanvas__trigger'), leave, {
+    properties: ['opacity'],
+    reduced: ['opacity'],
+  });
+}
+
 const server = await startPaletteServer('.out');
 try {
   const browser = await launch({
@@ -600,6 +634,7 @@ try {
           checkNavigation,
           checkForms,
           checkSlider,
+          checkFeedback,
         ]) {
           await check(context);
           console.log(

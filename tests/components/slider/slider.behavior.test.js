@@ -183,6 +183,23 @@ test.each([true, false])(
   },
 );
 
+test('cancels a smooth scroll reversed before its first frame', () => {
+  const { dots, viewport, previous, status } = renderSlider({
+    pager: 'active-state',
+  });
+  dots[1].click();
+  dots[0].focus();
+  dots[0].click();
+  expect(viewport.scrollTo).toHaveBeenLastCalledWith({
+    left: 0,
+    behavior: 'instant',
+  });
+  expect(dots[0].getAttribute('aria-current')).toBe('true');
+  expect(previous.disabled).toBe(true);
+  expect(status.textContent).toBe('');
+  expect(document.activeElement).toBe(dots[0]);
+});
+
 test('moves a page from the pending target and hands focus over at the ends', () => {
   const { viewport, status, previous, next, fraction, settle } = renderSlider({
     pager: 'current-total',

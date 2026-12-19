@@ -177,7 +177,7 @@ $-slide-positions: (
 
   @if $opacity {
     opacity: 1;
-    animation: motion-show $duration $motion-easing $delay both;
+    animation: motion-show $duration $motion-easing-enter $delay both;
   }
 }
 
@@ -190,7 +190,7 @@ $-slide-positions: (
 
   @if $opacity {
     opacity: 0;
-    animation: motion-hide $duration $motion-easing $delay both;
+    animation: motion-hide $duration $motion-easing-exit $delay both;
   }
 }
 
@@ -272,13 +272,15 @@ $-slide-positions: (
   $duration: $motion-duration,
   $delay: $motion-delay
 ) {
-  @include transition(scale, $duration, $delay);
+  @include state-transition(scale, $duration, $delay);
 
   @include motion-safe {
     scale: 1;
 
     &:hover,
     &:focus-visible {
+      @include state-enter;
+
       scale: $scale;
     }
   }
