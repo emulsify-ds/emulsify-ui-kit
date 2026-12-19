@@ -52,9 +52,11 @@
 
   .tabs__tab.cta {
     --local-tabs-color: var(--clr-body);
+
+    // A light link tint would wash out the selected label in dark colorways.
     --local-tabs-background-color-hover: #{glass.paint(
         control,
-        $tint: color-mix(in srgb, var(--clr-link) 15%, transparent)
+        $tint: color-mix(in srgb, var(--clr-deep) 15%, transparent)
       )};
 
     padding: space(8) space(20);
@@ -72,7 +74,7 @@
     }
 
     &:active {
-      background-color: color-mix(in srgb, var(--clr-body) 14%, transparent);
+      background-color: color-mix(in srgb, black 10%, transparent);
     }
 
     &[aria-selected='true'] {

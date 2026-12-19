@@ -22366,7 +22366,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-deep role paints the deep surface behind gradients and postcard panels. banner container footer form-input offcanvas teaser"
+              data-token-keywords="--clr-deep role paints the deep surface behind gradients and postcard panels. banner container footer form-input offcanvas tabs teaser"
             >
               <button
                 aria-label="Copy --clr-deep"
@@ -22449,7 +22449,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by banner, container, footer, form-input, offcanvas, teaser.
+                Used by banner, container, footer, form-input, offcanvas, tabs, teaser.
               </p>
             </li>
             <li
