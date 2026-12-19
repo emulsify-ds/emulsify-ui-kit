@@ -25,7 +25,7 @@ try {
     const selector = '#storybook-root h1.heading';
     await page.waitForSelector(selector, { visible: true });
     // Reproduce the problematic order even if the bundler changes its order.
-    await page.addStyleTag({ path: 'dist/css/src/base/base.css' });
+    await page.addStyleTag({ path: 'dist/base/base.css' });
     const actual = await page.$eval(selector, (heading) => {
       const style = getComputedStyle(heading);
       return [style.fontSize, style.marginTop, style.marginBottom];

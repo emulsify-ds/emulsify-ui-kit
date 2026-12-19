@@ -21,6 +21,15 @@ if (!$cases) {
 }
 $theme = \Drupal::config('system.theme')->get('default');
 \Drupal::theme()->setActiveTheme(\Drupal::service('theme.initialization')->initTheme($theme));
+$library = \Drupal::service('library.discovery')->getLibraryByName($theme, 'global');
+$paths = array_column(array_merge($library['css'], $library['js']), 'data');
+$themePath = \Drupal::service('extension.list.theme')->getPath($theme);
+foreach (['dist/base/base.css', 'dist/layout/layout.css', 'dist/layout/container/container.js'] as $file) {
+  $path = "$themePath/$file";
+  if (!in_array($path, $paths, TRUE) || !is_file(DRUPAL_ROOT . "/$path")) {
+    throw new LogicException("Missing deployed global asset $path.");
+  }
+}
 $components = [];
 foreach (\Drupal::service('plugin.manager.sdc')->getAllComponents() as $component) {
   $components[$component->getPluginId()] = $component;

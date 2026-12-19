@@ -22,6 +22,8 @@ jobs:
               - 'assets/**'
               - 'config/**'
               - 'package*.json'
+              - 'project.emulsify.json'
+              - 'system.emulsify.json'
               - 'scripts/verify-sdc.mjs'
               - '.nvmrc'
               - '.github/workflows/tests.yml'
@@ -535,9 +537,10 @@ jobs:
       - name: Package built Drupal starter
         if: matrix.platform == 'drupal' && (matrix.skin == 'none' || (matrix.skin == 'air' && matrix.colorways == 'all'))
         run: |
-          # Exercise built SDC templates and partials without a source fallback.
+          # Deploy only runtime namespaces. Never fall back to source or previews.
           tar -czf "$RUNNER_TEMP/drupal-starter.tgz" \
-            --exclude=node_modules --exclude=.out --exclude=.git --exclude=./src/components \
+            --exclude=node_modules --exclude=.out --exclude=.git --exclude=./src \
+            --exclude=./dist/storybook --exclude=./dist/.emulsify-mirror-state.json \
             -C emulsify_drupal_starter .
       - name: Share built Drupal starter
         if: matrix.platform == 'drupal' && (matrix.skin == 'none' || (matrix.skin == 'air' && matrix.colorways == 'all'))
@@ -622,7 +625,7 @@ jobs:
         run: |
           npm ci
           if [ "${{ matrix.skin }}" = none ]; then
-            export EMULSIFY_SYSTEM_COLORWAYS="$RUNNER_TEMP/drupal-starter/src/base/_colorways.twig"
+            export EMULSIFY_SYSTEM_COLORWAYS="$RUNNER_TEMP/drupal-starter/dist/base/_colorways.twig"
           fi
           npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
       - name: Render components with schema validation
@@ -687,10 +690,19 @@ jobs:
         run: |
           npm ci
           npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
-      - name: Render with Emulsify WordPress
+      - name: Build WordPress assets and extract the documented directory filter
+        run: |
+          EMULSIFY_PLATFORM=wordpress npm run build
+          awk '/^### WordPress asset directories$/ { section=1 }
+               section && /^```php$/ { snippet=1; next }
+               snippet && /^```$/ { exit }
+               snippet' docs/javascript.md > "$RUNNER_TEMP/wp-filter.php"
+          test -s "$RUNNER_TEMP/wp-filter.php"
+      - name: Check frontend assets and render with Emulsify WordPress
         run: |
           php tests/render/wordpress.php \
             "$PWD/.render-runtime/emulsify-wordpress" "$PWD/.render-runtime/wordpress" "$PWD" \
-            "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"
+            "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json" \
+            "$RUNNER_TEMP/wp-filter.php"
       - name: Compare with Twig.js
         run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"

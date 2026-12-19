@@ -7,6 +7,9 @@ starter=$(cd "$2" && pwd)
 test ! -e "$site"
 test -d "$starter/components"
 test ! -L "$starter/components"
+test ! -e "$starter/src"
+test ! -e "$starter/dist/storybook"
+guide="$(cd "$(dirname "$0")/../.." && pwd)/docs/migration-2.0.md"
 
 composer create-project --no-interaction --no-progress --no-install \
   drupal/recommended-project "$site" '11.4.*'
@@ -31,11 +34,18 @@ php -r '
   require "vendor/autoload.php";
   $info = Symfony\Component\Yaml\Yaml::parseFile($argv[1]);
   $info["enforce_prop_schemas"] = true;
-  foreach (["components" => "components", "layout" => "src/layout", "base" => "src/base", "assets" => "assets"] as $name => $path) {
+  foreach (["components" => "components", "layout" => "dist/layout", "base" => "dist/base", "assets" => "assets"] as $name => $path) {
     $info["components"]["namespaces"][$name] = [$path];
   }
   file_put_contents($argv[1], Symfony\Component\Yaml\Yaml::dump($info, 8));
 ' "$theme_path/$theme.info.yml"
+
+# Exercise the global library from the deployment guide in the empty starter.
+awk '/^### Deploy the Drupal build$/ { section=1 }
+     section && /^global:$/ { library=1 }
+     library && /^```$/ { exit }
+     library' "$guide" > "$theme_path/$theme.libraries.yml"
+test -s "$theme_path/$theme.libraries.yml"
 
 vendor/bin/drush site:install minimal --yes --quiet \
   --db-url='sqlite://default/files/.ht.sqlite' \
