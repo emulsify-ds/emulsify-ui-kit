@@ -1,0 +1,12 @@
+// Keep the heading and panel text readable over the photograph in every skin.
+@media screen and (forced-colors: none) {
+  .sb-tabs-photo {
+    --sb-tabs-veil: color-mix(in srgb, Canvas 75%, transparent);
+
+    background-image:
+      linear-gradient(var(--sb-tabs-veil), var(--sb-tabs-veil)),
+      url('../../../assets/images/example/gallery/patagonia.webp');
+    background-position: center;
+    background-size: cover;
+  }
+}
