@@ -6652,6 +6652,23 @@
           "required": false
         },
         {
+          "name": "hero__alignment",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Copy alignment",
+          "description": "Position the heading, supporting text and actions within the copy area.",
+          "required": false,
+          "enum": [
+            "left",
+            "center",
+            "right",
+            null
+          ],
+          "default": "left"
+        },
+        {
           "name": "hero__attributes",
           "type": [
             "object",
@@ -6800,14 +6817,16 @@
             "null"
           ],
           "title": "Height",
-          "description": "Tall adds a minimum height when there is room for the full layout.",
+          "description": "Minimum height in small viewport units. Full leaves room for the page header. Auto fits the content.",
           "required": false,
           "enum": [
             "auto",
-            "tall",
+            "half",
+            "three-quarters",
+            "full",
             null
           ],
-          "default": "auto"
+          "default": "three-quarters"
         },
         {
           "name": "hero__id",
@@ -6831,6 +6850,22 @@
           "default": null
         },
         {
+          "name": "hero__layout",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Layout",
+          "description": "Overlay places the copy over cover media. Split keeps the media beside the copy.",
+          "required": false,
+          "enum": [
+            "overlay",
+            "split",
+            null
+          ],
+          "default": "overlay"
+        },
+        {
           "name": "hero__media_alignment",
           "type": [
             "string",
@@ -6845,6 +6880,25 @@
             null
           ],
           "default": "right"
+        },
+        {
+          "name": "hero__media_position",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Media position",
+          "description": "Point to keep in view when cropping a cover image or video.",
+          "required": false,
+          "enum": [
+            "center",
+            "top",
+            "bottom",
+            "left",
+            "right",
+            null
+          ],
+          "default": "center"
         },
         {
           "name": "hero__media_type",
@@ -6907,6 +6961,25 @@
           "required": false
         },
         {
+          "name": "hero__texture",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Texture",
+          "description": "Decorative pattern on the section's background surface.",
+          "required": false,
+          "enum": [
+            "none",
+            "waves",
+            "blueprint",
+            "dot-grid",
+            "contour",
+            null
+          ],
+          "default": "none"
+        },
+        {
           "name": "hero__video",
           "type": [
             "object",
@@ -6961,40 +7034,66 @@
         "text",
         "video"
       ],
+      "behavior": "emulsifyHero",
       "docs": "src/components/hero/hero.docs.js",
       "styling": {
         "block": "hero",
         "elements": [
           "hero__actions",
           "hero__content",
+          "hero__heading",
           "hero__media",
           "hero__text"
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-component-background-media": [
+            "true"
+          ],
+          "data-component-spacing": [
+            "two"
+          ],
+          "data-hero-alignment": [
+            "center",
+            "left",
+            "right"
+          ],
           "data-hero-background-video": [
             "true"
           ],
           "data-hero-height": [
             "auto",
-            "tall"
+            "full",
+            "half",
+            "three-quarters"
+          ],
+          "data-hero-layout": [
+            "overlay",
+            "split"
           ],
           "data-hero-media-alignment": [
             "left",
             "right"
           ],
+          "data-hero-media-position": [
+            "bottom",
+            "center",
+            "left",
+            "right",
+            "top"
+          ],
           "data-hero-media-type": [
             "image",
             "none",
             "video"
+          ],
+          "data-video-cover": [
+            "true"
           ]
         },
         "customProperties": {
           "--hero-color": "var(--clr-body)",
-          "--hero-gap": [
-            "#{space(32)}",
-            "#{space(48)}"
-          ]
+          "--hero-gap": "#{space(48)}"
         },
         "customPropertyLayers": {
           "--hero-color": "skin",
@@ -7010,7 +7109,9 @@
             "classic"
           ]
         },
-        "hooks": [],
+        "hooks": [
+          "js-hero"
+        ],
         "sharedClasses": []
       }
     },
