@@ -125,6 +125,7 @@ const airPaintSurfaces = [
   '.accordion__items',
   '.disclosure[data-disclosure-style="default"] > .disclosure__details',
   '.tabs__nav',
+  '.tabs__panels',
   '.back-to-top',
   '.container[data-component-style="contained"] > .container__inner',
   '.cta:is([data-cta-variant="primary"], [data-cta-variant="secondary"])',
@@ -1031,12 +1032,22 @@ for (const item of componentPreviews) {
       controls.background === 'photo'
         ? '.sb-tabs-photo'
         : gradientSurface('option-1');
-    state.expected = state.tabsSurface;
   } else if (item === highlightTags) {
     state.expected = '.js-container:has([data-tag-color="highlight"])';
   }
   const states = [storyStates[id] ?? []].flat();
-  if (!item.singleVariation) {
+  if (state.tabsSurface) {
+    // Measure each panel while its text is painted on this background.
+    for (const panel of ['hours', 'services', 'access']) {
+      states.push({
+        ...state,
+        label: `${label} ${panel}`,
+        args: `${args};tabs__active:${panel}`,
+        expected: `${state.tabsSurface}:has(.js-tabs__panel[id$=":panel:${panel}"]:not([hidden]))`,
+        variations: [null, opposite],
+      });
+    }
+  } else if (!item.singleVariation) {
     states.push({
       ...state,
       variations: fullPageStories.includes(id) ? [null] : [null, opposite],
