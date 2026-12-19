@@ -1,0 +1,24 @@
+@use '../../base' as *;
+
+// Keep the player's own durations and reduced-motion fallback.
+@mixin feedback {
+  @include motion-safe {
+    .waveform-btn,
+    .waveform-ctrl,
+    .waveform-hover-time {
+      transition-timing-function: $motion-easing-exit;
+    }
+
+    .waveform-btn:enabled:hover,
+    .waveform-ctrl[aria-pressed='true'],
+    .waveform-surface:is(:hover, :active) .waveform-hover-time {
+      @include state-enter;
+    }
+
+    // Hover changes the ink. Only pressing the mute control fills its background.
+    .waveform-ctrl:hover:not([aria-pressed='true']) {
+      transition-timing-function: $motion-easing-enter, $motion-easing-exit;
+      transition-property: color, background-color;
+    }
+  }
+}

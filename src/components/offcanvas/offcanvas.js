@@ -131,6 +131,25 @@ Drupal.behaviors.emulsifyOffcanvas =
       close.hidden = false;
       wrapper.dataset.offcanvasReady = 'true';
 
+      // Keep the departing surface out of the tab order while the browser
+      // finishes its discrete display transition. Reopening clears inert
+      // before native focus placement, even mid-transition.
+      dialog.addEventListener(
+        'beforetoggle',
+        /**
+         * Prevents interaction with a closing dialog.
+         *
+         * @param {ToggleEvent} event - The incoming native dialog or pane state.
+         */
+        (event) => {
+          const closing = event.newState === 'closed';
+          // Native focus return can precede the queued close or toggle event.
+          if (closing) setExpanded(false);
+          dialog.inert = closing;
+        },
+        { signal },
+      );
+
       trigger.addEventListener(
         'click',
         /**
@@ -260,6 +279,7 @@ Drupal.behaviors.emulsifyOffcanvas =
             dialog.removeAttribute('popover');
             openPanes.delete(dialog);
           }
+          dialog.inert = false;
           dialog.open = true;
           close.hidden = true;
           trigger.hidden = true;

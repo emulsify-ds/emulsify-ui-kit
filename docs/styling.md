@@ -94,7 +94,7 @@ The global stylesheet establishes a root query container for standalone componen
 | `typography($style)` | Emit a type style through the `--ff-*`, `--fs-*`, `--fw-*`, `--lh-*`, and `--ls-*` properties with resolved fallbacks. Text transform and decoration stay literal. Set color separately with a color role. |
 | `formatted-text`, `formatted-text-structure` | Apply shared prose styles in `.text`, `.text-long`, `.ck-content`, and the scoped rich-text wrappers `.disclosure__text`, `.disclosure__excerpt`, `.offcanvas__text`, and `.process-list__text`. For split styles, use `formatted-text-structure` in structure and `formatted-text($include-structure: false)` in skin. The default call includes both. [Content area contract](prop-contracts.md#markup-props) |
 | `table-scroll`, `table-structure`, `table-styles` | Use `table-scroll` for a scroll wrapper and `table-structure` for table geometry. Both belong in structure. Use `table-styles($include-structure: false)` in skin for cells, borders, and stripes. The default `table-styles` call includes table geometry. |
-| `link-underline` | Apply the Base underline and its hover and focus treatment to a custom link style. |
+| `link-underline($transition: true)` | Apply the Base underline and its hover and focus treatment. Pass `false` when the control already owns its transitions. |
 | `grid-tracks($tracks: 12)` | Set up a one-column grid that expands at the `md` container breakpoint, with a `--grid-spacing` gutter that falls back to `space(40)`. |
 | `grid-column($span, $start: auto, $from: 'md')` | Place an item on the tracks at the selected container breakpoint. Use `$from: none` for unconditional placement. |
 | `str-replace($string, $search, $replace: '')` | Replace all occurrences of a substring. |
@@ -107,6 +107,9 @@ The global stylesheet establishes a root query container for standalone componen
 | `@base/_status.twig` → `icon(type)` | Resolve a status icon in Twig. Info uses `circle-info`, success `circle-check`, warning `triangle-exclamation`, and error `circle-exclamation`. Neutral emits an empty string. |
 | `motion-safe` | Apply movement or resizing only when the user expresses no reduced-motion preference. |
 | `transition($properties, $duration, $delay, $allow-discrete: false)` | Transition the listed properties with the standard curve. Only the properties that change geometry are gated by `motion-safe`. |
+| `state-transition($properties, $duration, $delay, $allow-discrete: false)` | Declare the properties and exit curve on the resting selector. With reduced motion only opacity can animate, with visibility, display and overlay retained for the fade. |
+| `state-enter` | Choose the entrance curve on the active selector. Keep the same properties, delay and duration in both directions. |
+| `interaction-transition($properties, $duration, $delay)` | Pair the two mixins for a control that responds to hover and visible keyboard focus. |
 | `transition-start($opacity: null, $translate: null, $scale: null)` | Set the first frame with `@starting-style`. Translation and scaling are gated by `motion-safe`. |
 | `fade($duration, $delay)` | Transition opacity with the standard curve. |
 | `animate-show($opacity: false, $duration, $delay)` | Reveal content with an optional opacity fade. |
@@ -117,7 +120,38 @@ The global stylesheet establishes a root query container for standalone componen
 | `expand-in($scale: 0.9, $opacity: false, $duration, $delay)` | Grow to full size with the entrance curve and optional fade. |
 | `interactive-scale($scale: 1.1, $duration, $delay)` | Scale on hover and keyboard focus when motion is allowed. |
 
-Motion timing defaults to `var(--mo-duration)` and a zero delay. `--mo-easing` supplies the standard curve and `--mo-easing-enter` supplies the entrance curve. Waiting entrance states apply only when motion is allowed.
+### Paired motion
+
+Motion timing defaults to `var(--mo-duration)` and a zero delay. `--mo-easing` supplies the standard curve for ordinary transitions. Paired states use `--mo-easing-enter` on activation and `--mo-easing-exit` (`cubic-bezier(0.4, 0, 1, 1)`) on return. Waiting entrance states apply only when motion is allowed.
+
+CSS takes its timing function from the state it is moving toward. Keep the transition on the element when it closes so an interrupted movement can reverse from its current position. For example, the **Base → Motion** panel uses this pattern.
+
+```scss
+.panel {
+  @include state-transition((opacity, visibility));
+
+  visibility: hidden;
+  opacity: 0;
+
+  &[data-motion-state='open'] {
+    @include state-enter;
+
+    visibility: visible;
+    opacity: 1;
+  }
+}
+```
+
+For a dialog or popover, use `@starting-style` for its first frame and transition `display` and `overlay` with `$allow-discrete: true` to keep it painted through the last frame. Close it immediately, return focus and make the departing content inert. Offcanvas skips the effect when the browser cannot hold the top layer or when reduced motion is on. Disclosure pairs `block-size` with discrete `content-visibility` where supported. Other browsers use the native change of state.
+
+Run `npm run test:motion` after `npm run storybook-build` to check both directions in Chrome with normal and reduced motion. Include these cases in manual reviews too.
+
+- Open and close Offcanvas (including Gallery and the Header drawer), its backdrop, Disclosure, Accordion, navigation submenus, Search, the select picker and the combobox. Check the indicator separately when the panel switches instantly.
+- Scroll both ways past Back to Top and the navigation scroll controls. Reverse Slider selections before the first scroll paints.
+- Select and clear choices, add and remove chips, and focus and blur floating labels. Check hover, keyboard focus and press feedback on links, buttons, fields, Teaser and Gallery.
+- A first render of Process List, animated Stats Group or a field error has no matching close action. Video poster dismissal and a scroll to a destination are also one-way actions.
+
+### Surfaces and messages
 
 Each colorway defines `--clr-layer-1`, `--clr-layer-2`, `--clr-field-1`, and `--clr-field-2`. Use `layer-surface` to paint raised surfaces and `--clr-field` to paint form fields. The contextual roles start at step 1 on the page root and at each explicit colorway, and stop at step 2 inside raised surfaces. Use the body and heading roles for text and keep a visible border where a surface or control needs one.
 

@@ -46,6 +46,7 @@
     "test:storybook-colorways": "node scripts/test-storybook-colorways.mjs",
     "test:storybook-inventory": "node scripts/storybook-inventory.mjs",
     "test:contract": "node --test tests/components-index.test.mjs tests/contract.test.mjs tests/core-package-policy.test.mjs tests/docs.test.mjs tests/emulsify-skin.test.mjs tests/emulsify-colorway.test.mjs tests/npm-package-imports.test.mjs tests/npm-package-policy.test.mjs tests/page-styles.test.mjs tests/rendered-contrast.test.mjs tests/colorway-builder.test.mjs tests/scaffold.test.mjs tests/split-styles.test.mjs tests/storybook-inventory.test.mjs tests/stylelint-structure-skin.test.mjs tests/style-parity.test.mjs tests/theme-file.test.mjs tests/token-overlay.test.mjs tests/twig-reference-patterns.test.mjs tests/twig-urls.test.mjs tests/verify-sdc.test.mjs",
+    "test:motion": "node scripts/test-motion.mjs",
     "test:layout": "node scripts/layout-stability.mjs",
     "test:parity": "node scripts/style-parity.mjs",
     "test:rendered-contrast": "node scripts/rendered-contrast.mjs",

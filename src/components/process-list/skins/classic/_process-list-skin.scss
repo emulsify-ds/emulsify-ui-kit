@@ -17,7 +17,7 @@
   }
 
   .process-list__item:not(:last-child)::before {
-    @include transition((inset-block-start, inset-block-end));
+    @include state-transition((inset-block-start, inset-block-end));
 
     border-inline-start-color: var(
       --process-list-border-inline-start-color,
@@ -26,7 +26,7 @@
   }
 
   .process-list__marker {
-    @include transition(
+    @include state-transition(
       (
         background-color,
         inset-block-start,
@@ -49,9 +49,15 @@
   }
 
   .process-list__list[data-process-list-style='timeline']
-    > .process-list__item
+    > .process-list__item {
+    &:not(:last-child)::before,
     > .process-list__marker {
-    background-color: currentColor;
+      @include state-enter;
+    }
+
+    > .process-list__marker {
+      background-color: currentColor;
+    }
   }
 
   .process-list__date {

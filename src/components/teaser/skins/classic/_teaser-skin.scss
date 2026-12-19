@@ -86,12 +86,14 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   }
 
   .teaser__heading-arrow {
-    @include transition(translate);
+    @include state-transition(translate);
 
     margin-inline-start: space(8);
 
     @include motion-safe {
       .teaser__heading-link:hover & {
+        @include state-enter;
+
         translate: calc(#{space(4)} * var(--local-teaser-inline-sign, 1));
       }
     }
@@ -142,10 +144,14 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
 
     &#{$stretched-hover} {
       --local-teaser-frame-color: var(--clr-link);
+
+      > .teaser__inner {
+        @include state-enter;
+      }
     }
 
     > .teaser__inner {
-      @include transition((border-color, box-shadow));
+      @include state-transition((border-color, box-shadow));
 
       border: var(--bw-md) solid var(--local-teaser-frame-color);
       color-scheme: var(--clr-scheme);
@@ -181,7 +187,9 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
 
       @include layer-surface(var(--local-teaser-card-background));
 
-      @include transition((box-shadow, margin-block-start, margin-block-end));
+      @include state-transition(
+        (box-shadow, margin-block-start, margin-block-end)
+      );
 
       border: var(--bw-sm) solid var(--teaser-border-color, transparent);
       border-radius: inherit;
@@ -193,6 +201,8 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
     }
 
     &#{$stretched-hover} > .teaser__inner {
+      @include state-enter;
+
       box-shadow: var(
         --teaser-box-shadow-hover,
         0 2px 4px color-mix(in oklab, black 12%, transparent),
@@ -297,11 +307,13 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
         );
 
         .teaser__image {
-          @include transition(scale);
+          @include state-transition(scale);
         }
       }
 
       &#{$stretched-hover} #{$plain-media} .teaser__image {
+        @include state-enter;
+
         @include motion-safe {
           scale: 1.05;
         }
@@ -340,7 +352,9 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       @include teaser-glow(16%);
       @include layer-surface(var(--teaser-background, var(--clr-layer)));
 
-      @include transition((box-shadow, margin-block-start, margin-block-end));
+      @include state-transition(
+        (box-shadow, margin-block-start, margin-block-end)
+      );
 
       border: var(--bw-sm) solid var(--teaser-border-color, transparent);
       border-block-start: var(--bw-lg) solid
@@ -357,6 +371,8 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
     }
 
     &#{$stretched-hover} .teaser__content {
+      @include state-enter;
+
       box-shadow: var(
         --teaser-box-shadow-hover,
         0 4px 8px color-mix(in oklab, black 14%, transparent),

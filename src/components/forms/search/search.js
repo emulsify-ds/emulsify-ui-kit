@@ -44,6 +44,9 @@ Drupal.behaviors.emulsifySearch =
       ) {
         return;
       }
+      // A display transition can keep the form rendered after CTA closes it.
+      // The initial hidden state has no exit to protect.
+      if (search.dataset.searchReady) panel.inert = !event.detail.expanded;
       search.dataset.searchReady = 'true';
       if (!event.detail.expanded) return;
       const input =
@@ -85,6 +88,8 @@ Drupal.behaviors.emulsifySearch =
         if (trigger !== 'unload') return;
         for (const search of once.remove(behaviorId, searchesIn(context))) {
           search.removeEventListener('emulsify:toggle', onToggle);
+          const panel = search.querySelector(':scope > .js-search__panel');
+          if (panel?.inert) panel.inert = false;
           delete search.dataset.searchReady;
         }
       },

@@ -143,14 +143,16 @@ describe('form-control()', () => {
     );
   });
 
-  it('animates the focus outline offset only when motion is allowed', () => {
+  it('pairs the field and outline transitions only when motion is allowed', () => {
     const transitions = css.match(/transition: [^;]+;/gu);
-    assert.equal(transitions?.length, 2);
-    assert.match(transitions[0], /background-color.+border-color.+box-shadow/u);
-    assert.doesNotMatch(transitions[0], /outline-offset/u);
+    assert.equal(transitions?.length, 1);
     assert.match(
       css,
-      /@media \(prefers-reduced-motion: no-preference\) \{\s*\.field\s*\{\s*transition:[^;]+outline-offset/u,
+      /@media \(prefers-reduced-motion: no-preference\) \{\s*\.field\s*\{\s*transition: background-color[^;]+border-color[^;]+box-shadow[^;]+outline-offset[^;]+var\(--mo-easing-exit\)/u,
+    );
+    assert.match(
+      css,
+      /\.field:where\(:hover,\s*:focus-within[^{}]*\{\s*transition-timing-function: var\(--mo-easing-enter\)/u,
     );
   });
 

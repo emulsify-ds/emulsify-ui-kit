@@ -41,7 +41,7 @@ $warning-ink: var(
   --local-forms-field-border: #{$border};
   --local-forms-field-fill: var(--forms-background-color, var(--clr-field-2));
 
-  @include transition(
+  @include state-transition(
     (background-color, border-color, box-shadow, outline-offset)
   );
 
@@ -50,6 +50,19 @@ $warning-ink: var(
   border-radius: var(--forms-border-radius, var(--r-md));
   color-scheme: var(--clr-scheme);
   background-color: var(--local-forms-field-fill);
+
+  &:where(
+    :hover,
+    :focus-within,
+    :disabled,
+    :autofill,
+    [aria-invalid='true'],
+    .error,
+    :user-invalid
+  ),
+  .form-item--error & {
+    @include state-enter;
+  }
 }
 
 @mixin control {

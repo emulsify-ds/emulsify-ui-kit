@@ -179,6 +179,35 @@ test('keeps a CSV input named, uses the label, and commits both suggestions and 
   expect(status.textContent).toBe('Removed Sass.');
 });
 
+test('removing two tags updates the field immediately and lets each exit finish', async () => {
+  const { form, editor, source } = mount(fixtures.tags);
+  editor.focus();
+  typeInto(editor, 'CSS');
+  press(editor, 'Enter');
+  const chips = form.querySelector('.form-input__combobox-values');
+  const [html, css] = chips.children;
+  const first = Promise.withResolvers();
+  const last = Promise.withResolvers();
+  css.getAnimations = () => [{ finished: first.promise }];
+  html.getAnimations = () => [{ finished: last.promise }];
+
+  press(editor, 'Backspace');
+  press(editor, 'Backspace');
+  expect(source.value).toBe('');
+  expect(css.hasAttribute('data-form-input-entering')).toBe(false);
+  expect(css.inert).toBe(true);
+  expect(html.inert).toBe(true);
+  first.resolve();
+  await Promise.allSettled([first.promise]);
+  expect(chipLabels(form)).toEqual(['HTML']);
+  expect(chips.hidden).toBe(false);
+
+  last.resolve();
+  await Promise.allSettled([last.promise]);
+  expect(chips.hidden).toBe(true);
+  expect(document.activeElement).toBe(editor);
+});
+
 test('preserves native select state and emits native events for a detailed option', () => {
   const { form, editor, list, source } = mount(fixtures.select);
   const submitted = [];
@@ -248,6 +277,26 @@ test('consumes Escape only when the popup is open and leaves Tab unhandled', () 
   expect(escaped).toHaveBeenCalledTimes(1);
   expect(press(editor, 'Escape').defaultPrevented).toBe(false);
   expect(escaped).toHaveBeenCalledTimes(2);
+  expect(list.inert).toBe(true);
+  press(editor, 'ArrowDown');
+  expect(list.hidden).toBe(false);
+  expect(list.inert).toBe(false);
+  expect(document.activeElement).toBe(editor);
+});
+
+test('keeps the outgoing options inert until a new query replaces them', () => {
+  const { editor, list } = mount(fixtures.tags);
+  editor.focus();
+  typeInto(editor, 'css');
+  expect(list.textContent).toBe('CSS');
+  typeInto(editor, 'no matches');
+  expect(list.hidden).toBe(true);
+  expect(list.inert).toBe(true);
+  expect(list.textContent).toBe('CSS');
+  typeInto(editor, 'twig');
+  expect(list.hidden).toBe(false);
+  expect(list.inert).toBe(false);
+  expect(list.textContent).toBe('Twig');
 });
 
 test('bridges native validity and restores defaults and markup on reset and unload', () => {

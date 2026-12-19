@@ -12,13 +12,15 @@
     border-radius: var(--r-md);
 
     img {
-      @include transition((filter, scale));
+      @include state-transition((filter, scale));
 
       // The thumbnail already clips the image, including while it scales.
       border-radius: 0;
     }
 
     .offcanvas__trigger:is(:hover, :focus-visible) & img {
+      @include state-enter;
+
       filter: brightness(0.78);
 
       @include motion-safe {
@@ -28,7 +30,7 @@
   }
 
   .gallery__expand {
-    @include fade;
+    @include state-transition(opacity);
     @include glass.glass(
       media,
       always,
@@ -41,6 +43,10 @@
     border-radius: var(--gallery-border-radius-expand, var(--r-md));
     color: var(--gallery-color-expand, white);
     color-scheme: var(--clr-scheme);
+
+    .offcanvas__trigger:is(:hover, :focus-visible) & {
+      @include state-enter;
+    }
 
     .offcanvas__trigger:hover & {
       @include glass.glass-hover(

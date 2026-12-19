@@ -52,9 +52,13 @@ $rule-color: color-mix(in srgb, var(--clr-primary) 25%, transparent);
     }
 
     .cta__icon {
-      @include transition(transform);
+      @include state-transition(transform);
 
       color: var(--clr-secondary);
+    }
+
+    &[aria-expanded='true'] .cta__icon {
+      @include state-enter;
     }
   }
 
@@ -81,7 +85,7 @@ $rule-color: color-mix(in srgb, var(--clr-primary) 25%, transparent);
     }
 
     &:is(:hover, :focus-visible) .cta__label {
-      @include link-underline;
+      @include link-underline($transition: false);
     }
 
     &:not([aria-disabled='true']):is(:hover, :focus-visible) {

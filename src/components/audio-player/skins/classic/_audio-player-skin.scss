@@ -1,6 +1,7 @@
 // Classic styles Audio Player.
 
 @use '../../../../base' as *;
+@use '../../audio-player-motion';
 
 @include skin {
   .audio-player {
@@ -30,6 +31,8 @@
     --waveform-line-height: #{line-height(normal)};
     --waveform-body-gap: #{space(8)};
     --waveform-track-gap: #{space(12)};
+
+    @include audio-player-motion.feedback;
 
     .waveform-btn {
       opacity: 1;

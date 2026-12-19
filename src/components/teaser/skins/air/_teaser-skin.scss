@@ -169,12 +169,14 @@ $link-active: ':has(.teaser__heading-link:is(:hover, :focus-visible))';
   }
 
   .teaser__heading-arrow {
-    @include transition(translate);
+    @include state-transition(translate);
 
     margin-inline-start: space(8);
 
     @include motion-safe {
       .teaser__heading-link:is(:hover, :focus-visible) & {
+        @include state-enter;
+
         translate: calc(#{space(2)} * var(--local-teaser-inline-sign, 1));
       }
     }

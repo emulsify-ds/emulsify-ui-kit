@@ -12,7 +12,7 @@
     --local-forms-choice-mark: var(--clr-background);
 
     &::after {
-      @include transition(opacity);
+      @include state-transition(opacity);
 
       background-color: var(--local-forms-choice-mark-ink);
       clip-path: none;
@@ -26,6 +26,10 @@
 
     &:is(:checked, :indeterminate) {
       --local-forms-choice-fill: var(--clr-link);
+    }
+
+    &:is(:checked, :indeterminate)::after {
+      @include state-enter;
     }
   }
 
@@ -51,7 +55,10 @@
     }
 
     &::after {
-      @include transition((background-color, color, inset-inline-start), 160ms);
+      @include state-transition(
+        (background-color, color, inset-inline-start),
+        160ms
+      );
 
       inset-inline-start: -0.6875rem;
       inline-size: 1.25rem;
@@ -69,6 +76,8 @@
     }
 
     &:checked::after {
+      @include state-enter;
+
       inset-inline-start: 0.6875rem;
       color: var(--clr-link);
     }

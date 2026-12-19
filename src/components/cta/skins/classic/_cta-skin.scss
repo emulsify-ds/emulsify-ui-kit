@@ -4,10 +4,7 @@
 
 @include skin {
   .cta {
-    @include transition(
-      (color, background-color, border-color),
-      var(--mo-duration)
-    );
+    @include interaction-transition((color, background-color, border-color));
 
     gap: var(--cta-gap, #{space(8)});
     color: var(--cta-color, var(--clr-link));

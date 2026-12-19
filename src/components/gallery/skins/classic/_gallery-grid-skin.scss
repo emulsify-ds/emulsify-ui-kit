@@ -5,10 +5,12 @@
 @include skin {
   .gallery__thumbnail {
     img {
-      @include transition((filter, scale));
+      @include state-transition((filter, scale));
     }
 
     .offcanvas__trigger:is(:hover, :focus-visible) & img {
+      @include state-enter;
+
       filter: brightness(0.78);
 
       @include motion-safe {
@@ -18,7 +20,7 @@
   }
 
   .gallery__expand {
-    @include fade;
+    @include state-transition(opacity);
 
     border-radius: var(--gallery-border-radius-expand, var(--r-sm));
     color: var(--gallery-color-expand, var(--clr-link));
@@ -27,5 +29,9 @@
       --gallery-background-color-expand,
       var(--clr-background)
     );
+
+    .offcanvas__trigger:is(:hover, :focus-visible) & {
+      @include state-enter;
+    }
   }
 }

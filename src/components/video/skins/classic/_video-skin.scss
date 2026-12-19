@@ -9,7 +9,11 @@
   }
 
   .video__placeholder {
-    @include transition((opacity, visibility), 200ms);
+    @include state-transition((opacity, visibility), 200ms);
+
+    &:not([data-video-dismissed]) {
+      @include state-enter;
+    }
   }
 
   .video__play {

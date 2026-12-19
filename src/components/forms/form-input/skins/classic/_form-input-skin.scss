@@ -87,17 +87,25 @@
   }
 
   @supports selector(:has(input:placeholder-shown)) {
-    .form-input__control--floating:not(
-        :focus-within,
-        :has(.form-input__combobox)
-      ):has(
+    // Only move over an empty field. Typing restores the label immediately.
+    .form-input__control--floating:not(:has(.form-input__combobox)):has(
         :is(input, textarea):placeholder-shown:enabled:not(
             :is([readonly], [aria-invalid='true'], :user-invalid, :autofill)
           )
       ) {
-      // Animate the return after blur so the label never crosses a visible value.
       > :is(.form-item__label, .icon) {
-        @include transition(translate);
+        @include state-transition(translate);
+      }
+
+      &:focus-within > :is(.form-item__label, .icon) {
+        @include state-enter;
+      }
+
+      // Reveal the placeholder once the label has cleared the input.
+      &:focus-within :is(input, textarea)::placeholder {
+        @include motion-safe {
+          @include state-transition(opacity, 0ms, $motion-duration);
+        }
       }
     }
   }

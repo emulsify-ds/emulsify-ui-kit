@@ -483,6 +483,8 @@ function enhanceCombobox(source) {
    */
   function close() {
     navigation.stop();
+    // Stop pointer selection as soon as the list starts to fade.
+    if (!list.hidden) list.inert = true;
     list.hidden = true;
   }
 
@@ -562,6 +564,7 @@ function enhanceCombobox(source) {
     const chip = rendered.get(key);
     if (chip) {
       chip.inert = true;
+      chip.removeAttribute('data-form-input-entering');
       chip.setAttribute('data-form-input-removing', '');
     }
     dispatchChange();
@@ -638,7 +641,7 @@ function enhanceCombobox(source) {
       /** Releases the departing chip without changing the native field again. */
       () => {
         chip.remove();
-        if (!rendered.size) chips.hidden = true;
+        if (!chips.childElementCount) chips.hidden = true;
       },
     );
   }
@@ -728,7 +731,7 @@ function enhanceCombobox(source) {
   function show(query) {
     if (editor.disabled || editor.readOnly || composing) return;
     close();
-    list.replaceChildren();
+    const suggestions = document.createDocumentFragment();
 
     const search = query.trim().toLocaleLowerCase();
     const selected = selectedKeys();
@@ -767,7 +770,7 @@ function enhanceCombobox(source) {
 
       const group = option.parentElement;
       if (group.localName !== 'optgroup') {
-        list.append(item);
+        suggestions.append(item);
         continue;
       }
       if (!groups.has(group)) {
@@ -780,13 +783,16 @@ function enhanceCombobox(source) {
         choices.setAttribute('role', 'group');
         choices.setAttribute('aria-labelledby', heading.id);
         section.append(heading, choices);
-        list.append(section);
+        suggestions.append(section);
         groups.set(group, choices);
       }
       groups.get(group).append(item);
     }
 
-    if (!list.childElementCount) return;
+    // Keep the previous choices visible through an empty result's exit.
+    if (!suggestions.childElementCount) return;
+    list.replaceChildren(suggestions);
+    list.inert = false;
     list.hidden = false;
     positionList(frame, list);
     navigation.start();

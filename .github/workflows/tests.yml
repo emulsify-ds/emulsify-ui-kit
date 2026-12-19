@@ -104,6 +104,9 @@ jobs:
       - name: Check Skin Settings across Canvas and Docs
         if: matrix.skin == 'default'
         run: npm run test:skin-settings
+      - name: Check entrances, exits and reduced motion in every skin
+        if: matrix.skin == 'default'
+        run: npm run test:motion
       - name: Check Storybook layout stability
         run: npm run test:layout -- ${{ matrix.skin != 'default' && format('--skin {0}', matrix.skin) || '' }} --report "$RUNNER_TEMP/layout-stability.json"
       - name: Upload layout stability measurements

@@ -1,5 +1,16 @@
 @use '../../base' as *;
 
+// A fading link is still painted, but must not take clicks or focus.
+@mixin -hidden {
+  visibility: hidden;
+  opacity: 0;
+
+  @include motion-safe {
+    pointer-events: none;
+    interactivity: inert;
+  }
+}
+
 @include structure {
   .back-to-top {
     @include focus;
@@ -27,14 +38,18 @@
 
       // CSS preserves the focused link until the reader moves on.
       &:not(:focus) {
-        visibility: hidden;
-        opacity: 0;
+        @include -hidden;
       }
 
       @container scroll-state(scrollable: top) {
         &:not(:focus) {
           visibility: visible;
           opacity: 1;
+
+          @include motion-safe {
+            pointer-events: auto;
+            interactivity: auto;
+          }
         }
       }
     }
@@ -46,8 +61,7 @@
     }
 
     &[data-back-to-top-visible='false']:not(:focus) {
-      visibility: hidden;
-      opacity: 0;
+      @include -hidden;
     }
   }
 

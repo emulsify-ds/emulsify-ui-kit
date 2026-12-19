@@ -1,7 +1,9 @@
 @use '../motion/motion-mixins' as *;
 
-@mixin link-underline {
-  @include transition(text-decoration-thickness);
+@mixin link-underline($transition: true) {
+  @if $transition {
+    @include interaction-transition(text-decoration-thickness);
+  }
 
   text-decoration: underline;
   text-decoration-thickness: 0.08em;

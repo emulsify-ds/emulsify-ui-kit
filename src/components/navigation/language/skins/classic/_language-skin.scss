@@ -4,7 +4,7 @@
 
 @include skin {
   .language__link {
-    @include transition((color, background-color, border-color));
+    @include interaction-transition((color, background-color, border-color));
 
     padding-block: space(4);
     padding-inline: space(12);
@@ -60,6 +60,8 @@
       background-color: var(--language-background-color, var(--clr-background));
 
       &:is(:hover, :focus-visible, [aria-expanded='true']) {
+        @include state-enter;
+
         border-color: var(--language-border-color-hover, var(--clr-link));
         background-color: var(
           --language-background-color-hover,
@@ -68,7 +70,11 @@
       }
 
       &::after {
-        @include transition(rotate);
+        @include state-transition(rotate);
+      }
+
+      &[aria-expanded='true']::after {
+        @include state-enter;
       }
     }
 

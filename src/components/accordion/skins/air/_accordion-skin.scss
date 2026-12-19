@@ -103,7 +103,7 @@
     }
 
     &:is(:hover, :focus-visible) .cta__label {
-      @include link-underline;
+      @include link-underline($transition: false);
     }
 
     &:not([aria-disabled='true']):is(:hover, :focus-visible) {

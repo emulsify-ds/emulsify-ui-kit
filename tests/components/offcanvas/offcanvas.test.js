@@ -197,6 +197,30 @@ test.each([
   expect(dialog.getAttribute('closedby')).toBe(expected);
 });
 
+test('before native focus return the surface is inert and the trigger collapsed', () => {
+  const { wrapper, dialog, trigger } = render({ offcanvas__type: 'modal' });
+  mockNativeDialog(dialog);
+  behavior.attach(wrapper);
+  const toggle = (newState) =>
+    dialog.dispatchEvent(
+      Object.assign(new Event('beforetoggle'), { newState }),
+    );
+
+  trigger.click();
+  expect(trigger.getAttribute('aria-expanded')).toBe('true');
+  toggle('closed');
+  expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  expect(trigger.hasAttribute('aria-controls')).toBe(false);
+  expect(dialog.inert).toBe(true);
+  toggle('open');
+  expect(dialog.inert).toBe(false);
+  toggle('closed');
+  behavior.detach(wrapper, {}, 'unload');
+  expect(dialog.inert).toBe(false);
+  toggle('closed');
+  expect(dialog.inert).toBe(false);
+});
+
 test('once enhances a custom-class modal and leaves Tab and Escape to the browser', () => {
   const { wrapper, dialog, trigger, close } = render({
     offcanvas__type: 'modal',

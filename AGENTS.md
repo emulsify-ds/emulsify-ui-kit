@@ -40,7 +40,8 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
 | `npm run components:index` | Regenerate the full and compact component indexes. |
 | `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
-| `npm run test:layout` | Check the built Storybook in Chromium for layout shift, browser errors and warnings, failed local requests, cross-origin requests, and overflow at 320 CSS pixels. |
+| `npm run test:motion` | Check paired transitions, focus and reduced motion. |
+| `npm run test:layout` | Check Storybook for layout shift, browser errors and warnings, failed or cross-origin requests, and overflow at 320px. |
 | `npm run test:rendered-contrast` | Sample real text and form contrast across skins, colorways and palettes in the built Storybook. [Rendered contrast](docs/styling.md#check-rendered-contrast) |
 | `npm run test:palette-reach` | Verify both test palettes in each colorway and variation. |
 | `npm run test:skin-settings` | Check page-applied snapshots, drafts, skin isolation and component links in Canvas and Docs. [Skin Settings](docs/styling.md#skin-settings) |
@@ -103,7 +104,7 @@ Component changes span the source, schema, docs, stories, and install manifest. 
 Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive patterns. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
 
 - Provide a visible focus indicator with at least 3:1 contrast. Keep Base's important focus ring in `emulsify.base.structure` with a 2px minimum. Use `--focus-style: none` on a control whose wrapper draws the ring. [Focus ring policy](docs/styling.md#cascade-layers)
-- Gate movement and resizing with `prefers-reduced-motion`. Keep the final state available with reduced motion enabled. Color changes and fades can still run.
+- Gate movement and resizing with `prefers-reduced-motion`. Keep the final state available with reduced motion enabled. Only fades continue on paired controls.
 - Size interactive targets to at least 24 × 24 CSS pixels with `target-size(24)` or the larger `target-size(48)`. [Base API](docs/styling.md#base-api)
 - Keep content readable without JavaScript. Preserve the inline and expanded views for `@media (scripting: none)`.
 - With scripting enabled, use HTML and CSS to paint the state the behavior will set. Attach listeners and update state without moving the layout. Where CSS targets an unattached state, select it by the behavior’s data attribute, such as `data-offcanvas-ready` or `data-menu-mode`. Accordion and Tabs render their initial interactive state in HTML and use `@media (scripting: none)` to show all panels under their headings. Controls that paint early stay inert until their scripts load.

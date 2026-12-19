@@ -382,9 +382,9 @@ The heading mixins use a CSS weight of `700`. The `h1` and `h2` styles use zero 
 
 #### Motion
 
-`--mo-duration` changes from `0.3s` to `333ms`. `--mo-easing` changes from `ease-in-out` to `cubic-bezier(0.4, 0, 0.2, 1)`. Entrances use the new `--mo-easing-enter` token, `cubic-bezier(0, 0, 0.2, 1)`. Import these values into Tokens Studio before the next Figma sync.
+`--mo-duration` changes from `0.3s` to `333ms`. `--mo-easing` changes from `ease-in-out` to `cubic-bezier(0.4, 0, 0.2, 1)`. Entrances use `--mo-easing-enter` (`cubic-bezier(0, 0, 0.2, 1)`) and exits use `--mo-easing-exit` (`cubic-bezier(0.4, 0, 1, 1)`). Import these values into Tokens Studio before the next Figma sync.
 
-Use the Base `transition`, `transition-start` and `fade` mixins for state changes, `animate-show` and `animate-hidden` for visibility, `slide-in` and `expand-in` for entrances, and `interactive-scale` for hover and keyboard focus. Use the paired start-state mixins for entrances that wait for a trigger. With reduced motion enabled, movement and resizing are skipped and entrances show their final state. Color and opacity transitions still run. See [the Base API](styling.md#base-api).
+Use `state-transition` on the resting selector and `state-enter` on the active selector, or `interaction-transition` for hover and keyboard focus. With reduced motion only fades continue on paired controls. The standard `transition`, `transition-start`, `fade`, `animate-show` and `animate-hidden` mixins remain available. Use `slide-in` and `expand-in` for one-time entrances. See [paired motion](styling.md#paired-motion).
 
 #### Secondary font
 
