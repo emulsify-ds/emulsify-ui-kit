@@ -42,7 +42,13 @@ const before = {
       name: 'Accordion',
       toolbar,
       tabs: ['Controls', 'Actions'],
-      controls: [width],
+      controls: [
+        width,
+        {
+          name: 'Show Expand/Collapse Controls',
+          control: [{ type: 'checkbox', checked: true, label: ['FalseTrue'] }],
+        },
+      ],
     },
     [docs]: {
       id: docs,
@@ -91,6 +97,17 @@ test('reports toolbar selections, tab order and disabled options', () => {
   checkChange(story, (entry) => entry.tabs.reverse());
   checkChange(story, (entry) => {
     entry.controls[0].control[0].options[1].disabled = true;
+  });
+});
+
+test('reports changed switch captions, order and selection', () => {
+  for (const caption of ['NoYes', 'TrueFalse']) {
+    checkChange(story, (entry) => {
+      entry.controls[1].control[0].label = [caption];
+    });
+  }
+  checkChange(story, (entry) => {
+    entry.controls[1].control[0].checked = false;
   });
 });
 

@@ -91,7 +91,17 @@ export function visibleFeatures(type) {
       }
       if (field.type === 'radio' || field.type === 'checkbox') {
         result.checked = field.checked;
-        result.label = Array.from(field.labels || [], label);
+        result.label = Array.from(field.labels || [], (node) => {
+          // Flex inserts a newline between the switch captions in innerText.
+          // Keep their visible text and order identical to an inline switch.
+          const captions = node.querySelectorAll(
+            ':scope > [role=switch] ~ span',
+          );
+          const parts = Array.from(captions, label);
+          if (parts.length === 2 && node.innerText === parts.join('\n'))
+            return parts.join('');
+          return label(node);
+        });
       }
       if (field.type === 'number' || field.type === 'range') {
         result.range = [field.min, field.max, field.step];

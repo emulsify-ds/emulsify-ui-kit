@@ -5,20 +5,8 @@
     text-transform: uppercase;
   }
 
-  /* Preserve the kit's Docs group labels until the step 119 theme review. */
+  /* Keep the kit's published ArgTypes group labels in capitals. */
   #storybook-docs .docblock-argstable-body tr[title] td:first-child {
     text-transform: uppercase;
-  }
-
-  /* Arg tables fade out the unselected option, which needs opaque text. */
-  .sbdocs .docblock-argstable
-  :is([role='switch']:checked + span, [role='switch']:not(:checked) ~ span:last-of-type) {
-    color: inherit;
-  }
-
-  /* Keep long selectors and defaults inside the Styling API table on narrow pages. */
-  .sbdocs #styling-api + p + table code {
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
 </style>

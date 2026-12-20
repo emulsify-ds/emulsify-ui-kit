@@ -11,6 +11,10 @@
     min-block-size: space(40);
     padding: space(8) space(12);
     border: var(--bw-sm) solid var(--clr-border);
+
+    // The guide labels sit on the light Docs page, outside each colorway.
+    color: CanvasText;
+    color-scheme: light;
   }
 }
 
