@@ -132,23 +132,39 @@ async function sample(page, node, marker) {
       box: height / 2 - 6,
     };
     return {
-      x: Math.floor(scrollX + x + (marker === 'edge' ? 1 : width / 2 - 2)),
-      y: Math.floor(scrollY + y + (offset[marker] ?? 6)),
+      x: Math.floor(x + (marker === 'edge' ? 1 : width / 2 - 2)),
+      y: Math.floor(y + (offset[marker] ?? 6)),
       width: marker === 'edge' ? 1 : 5,
       height: marker === 'edge' ? 5 : 1,
     };
   }, marker);
-  const png = await page.screenshot({ clip, encoding: 'base64' });
-  return page.evaluate(async (data) => {
-    const image = new Image();
-    image.src = 'data:image/png;base64,' + data;
-    await image.decode();
-    const ctx = document.createElement('canvas').getContext('2d');
-    ctx.drawImage(image, 0, 0, 1, 1);
-    return [...ctx.getImageData(0, 0, 1, 1).data]
-      .slice(0, 3)
-      .map((v) => v / 255);
-  }, png);
+  // A clipped screenshot changes the viewport and can clear :hover in
+  // headed Chromium. Crop the same pixels in the canvas instead.
+  const png = await page.screenshot({
+    encoding: 'base64',
+    captureBeyondViewport: false,
+  });
+  return page.evaluate(
+    async (data, { x, y, width, height }) => {
+      const image = new Image();
+      image.src = 'data:image/png;base64,' + data;
+      await image.decode();
+      if (
+        x < 0 ||
+        y < 0 ||
+        x + width > image.width ||
+        y + height > image.height
+      )
+        throw new Error('Paint sample outside the viewport');
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.drawImage(image, x, y, width, height, 0, 0, 1, 1);
+      return [...ctx.getImageData(0, 0, 1, 1).data]
+        .slice(0, 3)
+        .map((v) => v / 255);
+    },
+    png,
+    clip,
+  );
 }
 
 /** Ink is the paint on text-only controls. Teaser and choices paint on ::before. */
@@ -180,6 +196,20 @@ async function appearance(page, node, control) {
       ['box', 'dot'].includes(control.marker) ? control.marker : undefined,
     );
   return state;
+}
+
+/** Establish real hover before measuring. A headed window can lose its
+ * pointer when the browser restores the viewport after a screenshot. */
+async function hoverControl(page, node) {
+  const hovered = () => node.evaluate((el) => el.matches(':hover'));
+  await node.hover();
+  await settle(page);
+  if (!(await hovered())) {
+    await page.mouse.move(1, 1);
+    await node.hover();
+    await settle(page);
+    assert.ok(await hovered(), 'Pointer missed the control');
+  }
 }
 
 /** Move the pointer away, then use real keyboard events to reach this control. */
@@ -234,10 +264,7 @@ async function press(page, node, { card, pseudo }, skin, pointer = node) {
       pseudo,
       skin,
     );
-  assert.ok(
-    await pointer.evaluate((el) => el.matches(':hover')),
-    'Pointer missed the control',
-  );
+  await hoverControl(page, pointer);
   await pointer.evaluate((el) =>
     el.addEventListener('mousedown', (event) => event.preventDefault(), {
       once: true,
@@ -333,9 +360,15 @@ async function check(page, baseUrl, scenario, control) {
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
     );
   }
-  const node = await page.waitForSelector(target, { visible: true });
   await waitForPreviewGlobals(page, scenario);
+  // Slider can remount while Storybook applies its globals. Acquire the
+  // handle for the interaction only after the rendered controls settle.
+  if (story === 'slider--slider') {
+    await page.waitForSelector('[data-slider-ready]');
+    await settle(page);
+  }
   await page.evaluate(() => document.fonts.ready);
+  const node = await page.waitForSelector(target, { visible: true });
   // The only stretched card in the fixtures sits on Waves. Use a plain ground here.
   if (card)
     await node.evaluate((el) =>
@@ -356,15 +389,12 @@ async function check(page, baseUrl, scenario, control) {
   const { skin, variation } = scenario;
   const compareHover = skin === 'air' && controls.includes(control);
   const rest = compareHover && (await appearance(page, node, control));
-  await node.hover();
-  await settle(page);
+  if (compareHover) await hoverControl(page, node);
   const hover = compareHover && (await appearance(page, node, control));
   const changed = await press(page, node, control, skin);
   const failures = changed ? [] : ['press matches hover'];
   if (marker === 'box' || marker === 'dot') {
     const label = await node.evaluateHandle((el) => el.labels[0]);
-    await label.hover();
-    await settle(page);
     if (!(await press(page, node, control, skin, label)))
       failures.push('label press matches hover');
   }
@@ -375,8 +405,6 @@ async function check(page, baseUrl, scenario, control) {
   }[target];
   if (guard) {
     await node.evaluate((el, attr) => el.setAttribute(attr, 'true'), guard);
-    await node.hover();
-    await settle(page);
     if (await press(page, node, control, skin))
       failures.push(`press changed a ${guard} control`);
     await node.evaluate((el, attr) => el.removeAttribute(attr), guard);
@@ -416,12 +444,7 @@ async function check(page, baseUrl, scenario, control) {
     const difference = contrastRatio(active, hover.paint);
     selection = `, selected ${difference.toFixed(3)}`;
     if (!(difference >= 1.2)) failures.push('selection is indistinct');
-    await current.hover();
-    await settle(page);
-    assert.ok(
-      await current.evaluate((el) => el.matches(':hover')),
-      'Pointer missed selected item',
-    );
+    await hoverControl(page, current);
     if (
       !isDeepStrictEqual(active, await sample(page, current, marker)) ||
       (fill && !isDeepStrictEqual(fill, await sample(page, current)))
@@ -433,8 +456,7 @@ async function check(page, baseUrl, scenario, control) {
       visible: true,
     });
     const before = await appearance(page, disabled, control);
-    await disabled.hover();
-    await settle(page);
+    await hoverControl(page, disabled);
     const after = await appearance(page, disabled, control);
     assert.equal(
       await press(page, disabled, control, skin),
