@@ -73,11 +73,11 @@ $surfaces: (
 }
 
 // Borderless controls keep their hit area and yield to the Base focus ring.
-@mixin inset-control-edge($color: control-edge()) {
+@mixin inset-control-edge($color: control-edge(), $offset: -1px) {
   @media screen and (forced-colors: none) {
     &:not(:focus-visible) {
       outline: 1px solid $color;
-      outline-offset: -1px;
+      outline-offset: $offset;
     }
   }
 }
