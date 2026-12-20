@@ -1,4 +1,5 @@
-// Paint the background using the active colorway's roles.
+// Balance the highlight with its dark role. System accents can approach white
+// where the signal glow overlaps the end of the gradient.
 @mixin brand-gradient {
   background-image:
     radial-gradient(
@@ -10,7 +11,7 @@
       118deg,
       var(--clr-deep) 0%,
       var(--clr-deep-highlight) 58%,
-      color-mix(in srgb, var(--clr-highlight) 80%, var(--clr-deep-highlight))
+      color-mix(in srgb, var(--clr-highlight) 50%, var(--clr-deep-highlight))
         100%
     );
 }
