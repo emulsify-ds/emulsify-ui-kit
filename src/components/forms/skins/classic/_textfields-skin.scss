@@ -1,6 +1,7 @@
 // Classic styles Forms.
 
 @use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
 
 @include skin {
   :where(.form-item) {
@@ -37,6 +38,7 @@
     .form-item textarea
   ) {
     @include form-control-skin;
+    @include interaction.press($properties: null);
   }
 
   :where(.form-item__description, .form-item .description) {

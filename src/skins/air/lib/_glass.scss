@@ -291,3 +291,43 @@ $surfaces: (
       var(--glass-shadow, var(--local-glass-shadow));
   }
 }
+
+// A raised surface keeps the two footprints of --el-raised at half
+// opacity. A lifted surface returns to raised while it is held down.
+@mixin pressed($surface) {
+  $top: var(--local-glass-top-rim-opacity, 62%);
+  @if $surface == primary {
+    $top: 42%;
+  }
+
+  @include -rims(calc(#{$top} / 2));
+  @if $surface == floating {
+    @include elevation(lifted);
+  } @else if $surface == clear or $surface == media {
+    @include elevation(flat);
+  } @else {
+    --local-glass-shadow:
+      var(--local-glass-rims), 0 1px 2px rgb(0 0 0 / 4%),
+      0 10px 24px -12px rgb(0 0 0 / 17%);
+
+    @supports (color: light-dark(white, black)) {
+      --local-glass-shadow:
+        var(--local-glass-rims),
+        0 1px 2px light-dark(rgb(0 0 0 / 4%), rgb(0 0 0 / 15%)),
+        0 10px 24px -12px light-dark(rgb(0 0 0 / 17%), rgb(0 0 0 / 30%));
+    }
+
+    @container style(--el-raised: none) {
+      --local-glass-shadow: var(--local-glass-rims);
+    }
+
+    @if $surface != primary {
+      @media (hover: hover) {
+        @include elevation(raised);
+        @if $surface != inverse {
+          @include -rims(calc(min(100%, #{$top} + 20%) / 2));
+        }
+      }
+    }
+  }
+}

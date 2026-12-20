@@ -95,7 +95,7 @@ $panel-roles:
       var(--clr-body) 9%,
       transparent
     );
-    @include interaction-transition(background-color, $category: feedback);
+    @include interaction.press($properties: background-color);
 
     padding: space(8) space(24);
     border: 0;
@@ -111,10 +111,6 @@ $panel-roles:
           var(--local-tabs-background-color-hover)
         );
       }
-    }
-
-    &:active:not([aria-selected='true']) {
-      background-color: color-mix(in srgb, var(--clr-body) 14%, transparent);
     }
 
     &[aria-selected='true'] {

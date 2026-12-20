@@ -1,0 +1,6 @@
+@use '../../../base/motion/motion-mixins' as motion;
+
+// Keep Classic's existing depth and darken only the paint.
+@mixin press($options...) {
+  @include motion.press-feedback(rgb(0 0 0 / 8%), $options...);
+}

@@ -44,7 +44,7 @@ $warning-ink: var(
 
   @include state-transition(
     (background-color, border-color, box-shadow, outline-offset),
-    $category: feedback
+    $category: (feedback, feedback, spatial, feedback)
   );
 
   border-color: var(--local-forms-field-border);
@@ -62,13 +62,27 @@ $warning-ink: var(
     :user-invalid
   ),
   .form-item--error & {
-    @include state-enter;
+    @include state-enter(
+      $press: (
+        background-color,
+        border-color,
+        box-shadow,
+        outline-offset,
+      )
+    );
   }
 }
 
 // The boundary belongs to the input or to the frame around its label.
 @mixin highlight {
-  @include state-enter;
+  @include state-enter(
+    $press: (
+      background-color,
+      border-color,
+      box-shadow,
+      outline-offset,
+    )
+  );
 
   border-color: color-mix(
     in srgb,
@@ -109,6 +123,7 @@ $warning-ink: var(
 
 @mixin control {
   @include frame;
+  @include interaction.press($properties: null);
 
   min-block-size: 3rem;
   padding: var(--forms-padding, 0 0.875rem);

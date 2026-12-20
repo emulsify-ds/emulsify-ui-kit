@@ -20,6 +20,7 @@
     );
     --local-link-group-border-color: #{glass.hairline()};
     @include layer-surface($background-color: null);
+    @include interaction.press(regular, $properties: null);
 
     padding: var(--link-group-padding, #{space(16)} #{space(24)});
     border: 1px solid
@@ -60,6 +61,7 @@
   // Keep the shared CTA markup and apply Air's secondary treatment here.
   [data-link-group-display='button']
     .link-group__link.cta[data-cta-variant='primary'] {
+    @include interaction.press(control, $properties: null);
     @include glass.glass(
       control,
       $paint: var(--cta-background-color, #{glass.paint(control)}),

@@ -16,9 +16,13 @@
 
 @include skin {
   .cta {
-    @include interaction-transition(
-      (color, background-color, border-color, box-shadow),
-      $category: feedback
+    @include interaction.press(
+      $properties: (
+        color,
+        background-color,
+        border-color,
+      ),
+      $label: '.cta__label:not(:has(*))'
     );
 
     gap: var(--cta-gap, #{space(8)});
@@ -55,6 +59,8 @@
         $solid-paint: var(--local-cta-glass-solid-paint)
       );
 
+      @include interaction.press(primary, $properties: null);
+
       color: var(--cta-color, var(--clr-background));
 
       @include -highlight {
@@ -87,6 +93,8 @@
         $paint: var(--local-cta-glass-paint),
         $solid-paint: var(--local-cta-glass-solid-paint)
       );
+
+      @include interaction.press(control, $properties: null);
 
       color: var(--cta-color, var(--clr-heading));
 

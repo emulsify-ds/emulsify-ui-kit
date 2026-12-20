@@ -3,6 +3,8 @@
 
 @include skin {
   .disclosure__summary {
+    @include interaction.press;
+
     font-weight: font-weight('primary-medium');
     color: var(--disclosure-color, var(--clr-body));
 

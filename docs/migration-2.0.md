@@ -410,6 +410,8 @@ Keep `--mo-duration` for existing project code. It changes from `0.3s` to the st
 
 Use `state-transition` on the resting selector and `state-enter` on the active selector, or `interaction-transition` for hover and keyboard focus. With reduced motion only fades continue on paired controls. The standard `transition`, `transition-start`, `fade`, `animate-show` and `animate-hidden` mixins remain available. Use `slide-in` and `expand-in` for one-time entrances. See [paired motion](styling.md#paired-motion).
 
+Air and Classic now provide [press feedback](styling.md#interaction-states) on enabled controls. Remove any project `:active` transform that moves the click target. Use the skin’s `interaction.press` mixin on custom controls and keep persistent toggle styling on `[aria-pressed="true"]`. Existing markup and component options stay the same.
+
 #### Secondary font
 
 Source Serif 4 replaces the bundled Sentinel fonts in 2.0. The secondary stack is `'Source Serif 4', Georgia, serif`. To use Sentinel under your own license, serve your font files and register their weights with `@font-face` in your theme. Override `--ff-secondary: 'Sentinel', Georgia, serif` or set `font-family.secondary` in the project overlay and rebuild tokens. Type styles emitted by `typography()` now read the type custom properties with fallbacks. The primary, body, and heading stacks add `system-ui` and `sans-serif` after Inter.

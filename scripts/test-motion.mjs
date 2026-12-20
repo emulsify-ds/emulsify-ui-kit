@@ -913,6 +913,80 @@ async function checkFeedback({ open, page, pair, skin }) {
   assert.equal(await opacity(), resting);
 }
 
+/**
+ * A press is faster than a release. Only the inner label may overshoot.
+ * Record transitionrun so that even the short press is observable on slow CI.
+ */
+async function checkPress({ open, page, skin, reduced }) {
+  await open('components-cta--cta', 'button.cta', 'cta__element:button');
+  const button = await page.$('button.cta');
+  await button.hover();
+  await settle(page, '.cta');
+  const read = () =>
+    button.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        paint: [style.backgroundColor, style.boxShadow],
+        label: getComputedStyle(el.querySelector('.cta__label')).translate,
+      };
+    });
+  const before = await read();
+  const standard = 'cubic-bezier(0.4, 0, 0.2, 1)';
+  const move = skin === 'air' && !reduced;
+  const landing = move && (await settleEasing(page, '.cta'));
+  const effects = await button.evaluateHandle((el) => {
+    const transitions = [];
+    el.addEventListener('transitionrun', (event) => {
+      const effect = event.target
+        .getAnimations()
+        .find((a) => a.transitionProperty === event.propertyName);
+      if (effect) {
+        const { duration, easing } = effect.effect.getTiming();
+        transitions.push({ property: event.propertyName, duration, easing });
+      }
+    });
+    return transitions;
+  });
+  for (const down of [true, false]) {
+    if (down) await page.mouse.down();
+    else await page.mouse.up();
+    await paint(page);
+    await settle(page, '.cta');
+    const state = await read();
+    const transitions = await effects.evaluate((list) => list.splice(0));
+    const label = `${skin} ${down ? 'press' : 'release'} ${JSON.stringify(transitions)}`;
+    if (down && skin !== 'none')
+      assert.notDeepEqual(state.paint, before.paint, label);
+    else assert.deepEqual(state.paint, before.paint, label);
+    assert.equal(state.label, down && move ? '0px 1px' : before.label, label);
+    if (skin === 'none' || reduced) {
+      assert.deepEqual(transitions, [], label);
+      continue;
+    }
+    const press = (skin === 'air' ? air.feedback : 333) / 2;
+    const release = skin === 'air' ? air.spatial : 333;
+    assert.ok(
+      transitions.some(({ property }) =>
+        ['background-color', 'box-shadow'].includes(property),
+      ),
+      label,
+    );
+    assert.equal(
+      transitions.some(({ property }) => property === 'translate'),
+      move,
+      label,
+    );
+    for (const { property, duration, easing } of transitions) {
+      assert.ok(Math.abs(duration - (down ? press : release)) < 0.1, label);
+      assert.equal(
+        easing,
+        property === 'translate' && !down ? landing : standard,
+        label,
+      );
+    }
+  }
+}
+
 /** Fill mode keeps the Stats Group entrance inspectable even on a slow runner. */
 async function checkEntrance({ open, page, reduced, skin }) {
   const item = '[data-stats-group-animate="true"] .stats-group__item';
@@ -961,6 +1035,7 @@ try {
           checkForms,
           checkSlider,
           checkFeedback,
+          checkPress,
           checkEntrance,
         ]) {
           await check(context);

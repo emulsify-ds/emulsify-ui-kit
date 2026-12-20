@@ -1,6 +1,7 @@
 // Classic styles Search.
 
 @use '../../../../../base' as *;
+@use '../../../../../skins/classic/lib/interaction';
 
 @include skin {
   .search__panel {
@@ -45,5 +46,6 @@
 
   .search__input {
     @include form-control-skin;
+    @include interaction.press($properties: null);
   }
 }

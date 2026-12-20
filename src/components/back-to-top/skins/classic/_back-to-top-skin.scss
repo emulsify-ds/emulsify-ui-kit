@@ -1,18 +1,22 @@
 // Classic styles Back to Top.
 
 @use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
 @use '../../back-to-top-motion';
 
 @include skin {
   @include back-to-top-motion.motion;
 
   .back-to-top {
+    $depth: 0 space(2) space(8)
+      color-mix(in srgb, var(--clr-body) 12%, transparent);
+    @include interaction.press($properties: null, $shadow: $depth);
+
     border-color: var(--back-to-top-border-color, var(--clr-border));
     border-radius: var(--back-to-top-border-radius, 50%);
     color: var(--back-to-top-color, var(--clr-link));
     background-color: var(--back-to-top-background-color, var(--clr-layer));
-    box-shadow: 0 space(2) space(8)
-      color-mix(in srgb, var(--clr-body) 12%, transparent);
+    box-shadow: $depth;
 
     &:where(:hover, :focus-visible) {
       border-color: var(--back-to-top-border-color-hover, var(--clr-link));

@@ -27,6 +27,7 @@
 
     .slider__control,
     .slider__toggle {
+      @include interaction.press(control, $properties: null);
       @include glass.glass(
         control,
         $paint: var(--cta-background-color, #{glass.paint(control)}),
@@ -66,6 +67,8 @@
     }
 
     .slider__pager-dot {
+      @include interaction.press;
+
       border-radius: 50%;
       color: var(--slider-color-pager-dot, var(--clr-border));
 

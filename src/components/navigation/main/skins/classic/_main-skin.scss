@@ -1,10 +1,13 @@
 // Classic styles Main Navigation.
 
 @use '../../../../../base' as *;
+@use '../../../../../skins/classic/lib/interaction';
 
 @include skin {
   :where(.js-main-nav) {
     .base-menu__link {
+      @include interaction.press;
+
       color: var(--main-color-link, var(--clr-link));
 
       &[aria-current='page'] {

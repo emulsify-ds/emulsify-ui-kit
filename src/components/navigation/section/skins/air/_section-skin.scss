@@ -13,6 +13,8 @@
     border-block-end: var(--bw-sm) solid glass.hairline();
 
     > a {
+      @include interaction.press;
+
       min-block-size: max(44px, 2.75rem);
       color: var(--clr-heading);
       text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
@@ -73,9 +75,12 @@
   }
 
   .section__link {
-    @include interaction-transition(
-      (color, background-color, text-decoration-thickness),
-      $category: feedback
+    @include interaction.press(
+      $properties: (
+        color,
+        background-color,
+        text-decoration-thickness,
+      )
     );
 
     color: var(--clr-link);
@@ -91,9 +96,12 @@
   }
 
   .section__toggle.cta {
-    @include interaction-transition(
-      (color, background-color, border-color),
-      $category: feedback
+    @include interaction.press(
+      $properties: (
+        color,
+        background-color,
+        border-color,
+      )
     );
 
     min-block-size: max(44px, 2.75rem);

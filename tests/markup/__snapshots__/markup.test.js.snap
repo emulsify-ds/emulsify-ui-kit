@@ -7252,12 +7252,23 @@ exports[`Base/Motion Motion 1`] = `
             <span />
           </div>
         </div>
+        <p
+          id="motion-press-help"
+        >
+          Press and hold Replay timings, or focus the button and hold Space. In Air, the label moves down 1 px and settles back on release. Classic changes only the fill. With reduced motion, the fill changes instantly and the label stays still.
+        </p>
         <button
           aria-controls="motion-timings"
-          class="js-motion-replay sb-motion__button"
+          aria-describedby="motion-press-help"
+          class="cta cta--secondary js-motion-replay"
+          data-cta-variant="secondary"
           type="button"
         >
-          Replay timings
+          <span
+            class="cta__label"
+          >
+            Replay timings
+          </span>
         </button>
         <h2>
           Tokens
@@ -15119,7 +15130,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration skin sets the default motion duration. accordion audio-player back-to-top base code container cta disclosure error-summary footer form-input forms gallery jump-menu language main offcanvas pager process-list search section social stats-group tabs tags teaser video"
+              data-token-keywords="--mo-duration skin sets the default motion duration. accordion audio-player back-to-top base code container cta disclosure error-summary footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-duration"
@@ -15166,12 +15177,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, audio-player, back-to-top, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, main, offcanvas, pager, process-list, search, section, social, stats-group, tabs, tags, teaser, video.
+                Used by accordion, audio-player, back-to-top, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, tabs, tags, teaser, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing skin sets the default motion easing curve. forms tabs"
+              data-token-keywords="--mo-easing skin sets the default motion easing curve. accordion audio-player back-to-top base code container cta disclosure error-summary footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-easing"
@@ -15218,7 +15229,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by forms, tabs.
+                Used by accordion, audio-player, back-to-top, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, tabs, tags, teaser, video.
               </p>
             </li>
             <li
@@ -15327,7 +15338,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-feedback skin times hover and focus changes to color, shadows and opacity. accordion audio-player back-to-top base code container cta disclosure error-summary footer form-input forms gallery jump-menu language main offcanvas pager process-list search section social tabs tags teaser video"
+              data-token-keywords="--mo-duration-feedback skin times hover and focus changes to color, shadows and opacity. accordion audio-player back-to-top base code container cta disclosure error-summary footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-duration-feedback"
@@ -15374,12 +15385,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, audio-player, back-to-top, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, main, offcanvas, pager, process-list, search, section, social, tabs, tags, teaser, video.
+                Used by accordion, audio-player, back-to-top, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, tabs, tags, teaser, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-spatial skin times changes to position and scale. accordion audio-player back-to-top disclosure form-input forms gallery language process-list section tabs teaser"
+              data-token-keywords="--mo-duration-spatial skin times changes to position and scale. accordion audio-player back-to-top cta disclosure form-input forms gallery language link-group main pager process-list search section slider social tabs tags teaser"
             >
               <button
                 aria-label="Copy --mo-duration-spatial"
@@ -15426,7 +15437,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, audio-player, back-to-top, disclosure, form-input, forms, gallery, language, process-list, section, tabs, teaser.
+                Used by accordion, audio-player, back-to-top, cta, disclosure, form-input, forms, gallery, language, link-group, main, pager, process-list, search, section, slider, social, tabs, tags, teaser.
               </p>
             </li>
             <li
@@ -15535,7 +15546,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-settle skin lets a spatial move settle into its final position. forms tabs"
+              data-token-keywords="--mo-easing-settle skin lets a spatial move settle into its final position. cta forms tabs"
             >
               <button
                 aria-label="Copy --mo-easing-settle"
@@ -15582,7 +15593,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by forms, tabs.
+                Used by cta, forms, tabs.
               </p>
             </li>
             <li
@@ -15844,7 +15855,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-lifted skin raises interactive cards and controls on hover or keyboard focus. announcement banner base code cta forms header language link-group main offcanvas slider social teaser"
+              data-token-keywords="--el-lifted skin raises interactive cards and controls on hover or keyboard focus. announcement back-to-top banner base code cta forms header language link-group main offcanvas slider social teaser"
             >
               <button
                 aria-label="Copy --el-lifted"
@@ -15891,7 +15902,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by announcement, banner, base, code, cta, forms, header, language, link-group, main, offcanvas, slider, social, teaser.
+                Used by announcement, back-to-top, banner, base, code, cta, forms, header, language, link-group, main, offcanvas, slider, social, teaser.
               </p>
             </li>
             <li

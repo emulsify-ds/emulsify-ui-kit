@@ -1,6 +1,7 @@
 // Classic styles Pager.
 
 @use '../../../../../base' as *;
+@use '../../../../../skins/classic/lib/interaction';
 
 @include skin {
   .pager__items {
@@ -12,6 +13,8 @@
   }
 
   .pager__link {
+    @include interaction.press;
+
     padding-inline: space(4);
     border-radius: var(--pager-border-radius, var(--r-sm));
 

@@ -1,24 +1,57 @@
 @use '../../base' as *;
 
 // Classic keeps the player's durations. Both skins retain its reduced-motion fallback.
-@mixin feedback {
+@mixin feedback($feedback: 200ms, $scale: 200ms) {
   @include motion-safe {
-    .waveform-btn,
-    .waveform-ctrl,
+    .waveform-btn {
+      transition-timing-function:
+        $motion-easing-exit, $motion-easing-exit, $motion-easing,
+        $motion-easing-exit;
+      transition-duration:
+        $feedback, $feedback, motion-duration(spatial), $scale;
+      transition-property: color, background-color, box-shadow, transform;
+    }
+
+    .waveform-btn:enabled:hover {
+      @include state-enter(
+        $press: (
+          color,
+          background-color,
+          box-shadow,
+          transform,
+        )
+      );
+    }
+
+    .waveform-ctrl {
+      transition-timing-function:
+        $motion-easing-exit, $motion-easing-exit, $motion-easing;
+      transition-duration: $feedback, $feedback, motion-duration(spatial);
+      transition-property: color, background-color, box-shadow;
+    }
+
+    .waveform-ctrl[aria-pressed='true'] {
+      @include state-enter(
+        $press: (
+          color,
+          background-color,
+          box-shadow,
+        )
+      );
+    }
+
+    // Only the selected mute control fills its background.
+    .waveform-ctrl:hover:not([aria-pressed='true']) {
+      transition-timing-function:
+        $motion-easing-enter, $motion-easing-exit, $motion-easing;
+    }
+
     .waveform-hover-time {
       transition-timing-function: $motion-easing-exit;
     }
 
-    .waveform-btn:enabled:hover,
-    .waveform-ctrl[aria-pressed='true'],
     .waveform-surface:is(:hover, :active) .waveform-hover-time {
       @include state-enter;
-    }
-
-    // Hover changes the ink. Only pressing the mute control fills its background.
-    .waveform-ctrl:hover:not([aria-pressed='true']) {
-      transition-timing-function: $motion-easing-enter, $motion-easing-exit;
-      transition-property: color, background-color;
     }
   }
 }

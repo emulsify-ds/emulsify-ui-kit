@@ -1,3 +1,6 @@
+@use '../../../base/motion/motion-mixins' as motion;
+@use 'glass';
+
 // Keep keyboard feedback on touch devices without latching hover after a tap.
 // Use states when a different element, such as the trigger, owns the action.
 @mixin states($focus: ':focus-visible', $hover: ':hover') {
@@ -12,6 +15,28 @@
   @include states($focus, $hover) using ($state) {
     &#{$state} {
       @content;
+    }
+  }
+}
+
+// The ink sits behind the text and inside the existing boundary.
+@mixin press($surface: null, $shadow: null, $options...) {
+  $ink: color-mix(in srgb, var(--clr-body) 6%, transparent);
+  @if $surface {
+    $shadow: var(--glass-shadow, var(--local-glass-shadow));
+  }
+
+  @include motion.press-feedback(
+    var(--local-press-ink, #{$ink}),
+    $shadow: $shadow,
+    $options...
+  ) {
+    @supports (color: light-dark(white, black)) {
+      --local-press-ink: light-dark(#{$ink}, rgb(255 255 255 / 6%));
+    }
+
+    @if $surface {
+      @include glass.pressed($surface);
     }
   }
 }

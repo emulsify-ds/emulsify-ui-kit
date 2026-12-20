@@ -1,6 +1,7 @@
 // Classic styles Section Navigation.
 
 @use '../../../../../base' as *;
+@use '../../../../../skins/classic/lib/interaction';
 
 @include skin {
   .section {
@@ -12,6 +13,8 @@
       color-mix(in srgb, var(--clr-border) 45%, transparent);
 
     > a {
+      @include interaction.press;
+
       color: var(--clr-heading);
       text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 
@@ -66,9 +69,12 @@
   }
 
   .section__link {
-    @include interaction-transition(
-      (color, background-color, text-decoration-thickness),
-      $category: feedback
+    @include interaction.press(
+      $properties: (
+        color,
+        background-color,
+        text-decoration-thickness,
+      )
     );
 
     color: var(--clr-link);
@@ -82,9 +88,12 @@
   }
 
   .section__toggle.cta {
-    @include interaction-transition(
-      (color, background-color, border-color),
-      $category: feedback
+    @include interaction.press(
+      $properties: (
+        color,
+        background-color,
+        border-color,
+      )
     );
 
     border-radius: var(--r-sm);

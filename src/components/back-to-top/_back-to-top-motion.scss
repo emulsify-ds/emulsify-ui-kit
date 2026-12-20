@@ -19,10 +19,15 @@
       @supports not (
         (container-type: scroll-state) and (interactivity: inert)
       ) {
-        @include interaction-transition(
-          (color, background-color, border-color, box-shadow),
-          $category: feedback
+        $properties: (color, background-color, border-color, box-shadow);
+        @include state-transition(
+          $properties,
+          $category: (feedback, feedback, feedback, spatial)
         );
+
+        &:where(:hover, :focus-visible) {
+          @include state-enter($press: $properties);
+        }
       }
 
       // The observer fallback would fade out a visible link on first paint.
@@ -39,7 +44,7 @@
           color motion-duration(feedback) $feedback,
           background-color motion-duration(feedback) $feedback,
           border-color motion-duration(feedback) $feedback,
-          box-shadow motion-duration(feedback) $feedback;
+          box-shadow motion-duration(spatial) $motion-easing;
 
         &:where(:hover, :focus-visible) {
           --local-back-to-top-feedback: #{$motion-easing-enter};

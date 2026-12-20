@@ -1,6 +1,7 @@
 // Classic styles Form Input Date and Time Picker.
 
 @use '../../../../../base' as *;
+@use '../../../../../skins/classic/lib/interaction';
 
 @include skin {
   [data-form-input-picker-ready] {
@@ -120,6 +121,7 @@
 
   .form-input__picker-number {
     @include form-control-skin;
+    @include interaction.press($properties: null);
   }
 
   .form-input__picker-button {

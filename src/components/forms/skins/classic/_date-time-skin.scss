@@ -1,6 +1,7 @@
 // Classic styles Forms.
 
 @use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
 
 @include skin {
   :where(.form-item input, .form-item__textfield, .form-date, .form-time):where(
@@ -11,6 +12,7 @@
     [type='week']
   ) {
     @include form-control-skin;
+    @include interaction.press($properties: null);
 
     padding-block: space(2);
     font-variant-numeric: tabular-nums;

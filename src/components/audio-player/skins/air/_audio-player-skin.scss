@@ -37,10 +37,14 @@
     --waveform-body-gap: #{space(8)};
     --waveform-track-gap: #{space(12)};
 
-    @include audio-player-motion.feedback;
+    @include audio-player-motion.feedback(
+      motion-duration(feedback),
+      motion-duration(spatial)
+    );
 
     .waveform-btn {
       --wfp-btn-size: #{target-size(48)};
+      @include interaction.press(primary, $properties: null);
       @include glass.glass(primary);
 
       border-color: transparent;
@@ -61,13 +65,9 @@
 
       // Focus keeps the glass active when the pointer leaves and the scale returns.
       @include motion-safe {
-        transition-duration:
-          motion-duration(feedback), motion-duration(feedback),
-          motion-duration(feedback), motion-duration(spatial);
-
         &:enabled:focus-visible:not(:hover) {
           transition-timing-function:
-            $motion-easing-enter, $motion-easing-enter, $motion-easing-enter,
+            $motion-easing-enter, $motion-easing-enter, $motion-easing,
             $motion-easing-exit;
         }
       }
@@ -103,6 +103,8 @@
     }
 
     .waveform-ctrl {
+      @include interaction.press($properties: null);
+
       padding: space(4);
       border-radius: var(--r-sm);
       color: var(--wfp-text-secondary-color);
@@ -122,7 +124,8 @@
 
       @include motion-safe {
         &:focus-visible:not([aria-pressed='true']) {
-          transition-timing-function: $motion-easing-enter, $motion-easing-exit;
+          transition-timing-function:
+            $motion-easing-enter, $motion-easing-exit, $motion-easing;
         }
       }
     }
@@ -155,7 +158,6 @@
     }
 
     @include motion-safe {
-      .waveform-ctrl,
       .waveform-hover-time {
         transition-duration: motion-duration(feedback);
       }

@@ -1,6 +1,7 @@
 // Classic styles Audio Player.
 
 @use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
 @use '../../audio-player-motion';
 
 @include skin {
@@ -35,6 +36,8 @@
     @include audio-player-motion.feedback;
 
     .waveform-btn {
+      @include interaction.press($properties: null);
+
       opacity: 1;
     }
 
@@ -55,6 +58,8 @@
     }
 
     .waveform-ctrl {
+      @include interaction.press($properties: null);
+
       padding: space(4);
       border-radius: var(--r-sm);
 

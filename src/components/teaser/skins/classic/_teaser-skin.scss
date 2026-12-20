@@ -1,6 +1,7 @@
 // Classic styles Teaser.
 
 @use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
 
 $plain-media: ".teaser__media[data-teaser-media='plain-image']";
 $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
@@ -12,6 +13,26 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
     color-mix(in oklab, var(--clr-primary) #{$strength}, transparent),
     transparent 60%
   );
+}
+
+// Keep Classic's current shadow underneath the press paint, including
+// the higher shadow on cards already lifted by pointer hover.
+@mixin -press-panel($target, $rest, $hover) {
+  @include interaction.press(
+    $through: '.teaser__heading-link--stretched',
+    $target: $target,
+    $properties: null,
+    $shadow: $rest
+  );
+
+  &#{$stretched-hover} {
+    @include interaction.press(
+      $through: '.teaser__heading-link--stretched',
+      $target: $target,
+      $properties: null,
+      $shadow: $hover
+    );
+  }
 }
 
 @include skin {
@@ -100,6 +121,11 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   }
 
   .teaser[data-teaser-style='minimal'] {
+    @include interaction.press(
+      $through: '.teaser__heading-link--stretched',
+      $target: ' > .teaser__inner'
+    );
+
     background-color: var(--teaser-background, transparent);
 
     .teaser__image {
@@ -135,34 +161,48 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   }
 
   .teaser[data-teaser-style='framed'] {
+    $frame: (
+      inset 0 0 0 space(8) var(--teaser-background, var(--clr-background)),
+      inset 0 0 0 var(--local-teaser-mat-inset)
+        var(--local-teaser-frame-hairline)
+    );
+
     --local-teaser-frame-color: var(--teaser-border-color, var(--clr-heading));
     --local-teaser-frame-hairline: color-mix(
       in oklab,
       var(--local-teaser-frame-color) 30%,
       transparent
     );
+    @include interaction.press(
+      $through: '.teaser__heading-link--stretched',
+      $target: ' > .teaser__inner',
+      $properties: null,
+      $shadow: $frame
+    );
 
     &#{$stretched-hover} {
       --local-teaser-frame-color: var(--clr-link);
 
       > .teaser__inner {
-        @include state-enter;
+        @include state-enter(
+          $press: (
+            border-color,
+            box-shadow,
+          )
+        );
       }
     }
 
     > .teaser__inner {
       @include state-transition(
         (border-color, box-shadow),
-        $category: feedback
+        $category: (feedback, spatial)
       );
 
       border: var(--bw-md) solid var(--local-teaser-frame-color);
       color-scheme: var(--clr-scheme);
       background-color: var(--teaser-background, var(--clr-background));
-      box-shadow:
-        inset 0 0 0 space(8) var(--teaser-background, var(--clr-background)),
-        inset 0 0 0 var(--local-teaser-mat-inset)
-          var(--local-teaser-frame-hairline);
+      box-shadow: $frame;
     }
 
     &[data-teaser-media-shape='circle'] #{$plain-media} .teaser__image {
@@ -180,6 +220,18 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   }
 
   .teaser[data-teaser-style='card'] {
+    $rest: var(
+      --teaser-box-shadow,
+      0 1px 2px color-mix(in oklab, black 8%, transparent),
+      0 8px 24px color-mix(in oklab, black 12%, transparent)
+    );
+    $lifted: var(
+      --teaser-box-shadow-hover,
+      0 2px 4px color-mix(in oklab, black 12%, transparent),
+      0 12px 32px color-mix(in oklab, black 22%, transparent)
+    );
+    @include -press-panel(' > .teaser__inner', $rest, $lifted);
+
     border-radius: var(--teaser-radius, var(--r-md));
 
     > .teaser__inner {
@@ -192,26 +244,24 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
 
       @include state-transition(
         (box-shadow, margin-block-start, margin-block-end),
-        $category: (feedback, spatial, spatial)
+        $category: spatial
       );
 
       border: var(--bw-sm) solid var(--teaser-border-color, transparent);
       border-radius: inherit;
-      box-shadow: var(
-        --teaser-box-shadow,
-        0 1px 2px color-mix(in oklab, black 8%, transparent),
-        0 8px 24px color-mix(in oklab, black 12%, transparent)
-      );
+      box-shadow: $rest;
     }
 
     &#{$stretched-hover} > .teaser__inner {
-      @include state-enter;
-
-      box-shadow: var(
-        --teaser-box-shadow-hover,
-        0 2px 4px color-mix(in oklab, black 12%, transparent),
-        0 12px 32px color-mix(in oklab, black 22%, transparent)
+      @include state-enter(
+        $press: (
+          box-shadow,
+          margin-block-start,
+          margin-block-end,
+        )
       );
+
+      box-shadow: $lifted;
 
       @include motion-safe {
         // Keep the stretched link anchored to the stationary root.
@@ -257,6 +307,11 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   }
 
   .teaser[data-teaser-style='postcard'] {
+    @include interaction.press(
+      $through: '.teaser__heading-link--stretched',
+      $target: ' > .teaser__inner'
+    );
+
     border-radius: var(--teaser-radius, var(--r-lg));
 
     > .teaser__inner {
@@ -341,6 +396,18 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   }
 
   .teaser[data-teaser-style='spotlight'] {
+    $rest: var(
+      --teaser-box-shadow,
+      0 2px 4px color-mix(in oklab, black 12%, transparent),
+      0 16px 36px color-mix(in oklab, black 22%, transparent)
+    );
+    $lifted: var(
+      --teaser-box-shadow-hover,
+      0 4px 8px color-mix(in oklab, black 14%, transparent),
+      0 20px 40px color-mix(in oklab, black 28%, transparent)
+    );
+    @include -press-panel(' .teaser__content', $rest, $lifted);
+
     .teaser__overline {
       @include overline;
 
@@ -358,7 +425,7 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
 
       @include state-transition(
         (box-shadow, margin-block-start, margin-block-end),
-        $category: (feedback, spatial, spatial)
+        $category: spatial
       );
 
       border: var(--bw-sm) solid var(--teaser-border-color, transparent);
@@ -368,21 +435,19 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       border-end-end-radius: var(--teaser-radius, var(--r-md));
       color: inherit;
       background-image: var(--teaser-glow, var(--local-teaser-glow-image));
-      box-shadow: var(
-        --teaser-box-shadow,
-        0 2px 4px color-mix(in oklab, black 12%, transparent),
-        0 16px 36px color-mix(in oklab, black 22%, transparent)
-      );
+      box-shadow: $rest;
     }
 
     &#{$stretched-hover} .teaser__content {
-      @include state-enter;
-
-      box-shadow: var(
-        --teaser-box-shadow-hover,
-        0 4px 8px color-mix(in oklab, black 14%, transparent),
-        0 20px 40px color-mix(in oklab, black 28%, transparent)
+      @include state-enter(
+        $press: (
+          box-shadow,
+          margin-block-start,
+          margin-block-end,
+        )
       );
+
+      box-shadow: $lifted;
 
       @include motion-safe {
         --local-teaser-panel-lift: #{space(4)};
