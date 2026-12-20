@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. Review the [step 105 follow-ups](integration-checks.md#105-follow-ups) for the status of the [97l proposals](integration-checks.md#proposed-follow-ups) and the new findings.
 
-- [ ] [122 · Visible hover](refinement-prompts.md#122-visible-hover) · `2.0/122-visible-hover` — Make hover visible on every ground with tint, rim and lift together.
 - [ ] [123 · Pressed state](refinement-prompts.md#123-pressed-state) · `2.0/123-pressed-state` — Give every control a pressed state that settles on release.
 - [ ] [124 · Edges and contrast](refinement-prompts.md#124-edges-and-contrast) · `2.0/124-edges-and-contrast` — Strengthen control edges, honour prefers-contrast and show Tabs overflow.
 - [ ] [125 · Type roles](refinement-prompts.md#125-type-roles) · `2.0/125-type-roles` — Name label, subhead and numeric roles, and hyphenate long words.
@@ -337,4 +336,5 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [119 · Storybook theme](refinement-prompts.md#119-storybook-theme) · `2.0/119-storybook-theme` · [#335](https://github.com/emulsify-ds/emulsify-ui-kit/pull/335) — Adopt Core 5.0.0 change C5 and keep only the kit's brand in the theme.
 - [x] [120 · Elevation roles](refinement-prompts.md#120-elevation-roles) · `2.0/120-elevation-roles` · [#337](https://github.com/emulsify-ds/emulsify-ui-kit/pull/337) — Give Air five elevation roles, from raised cards to modal dialogs.
 - [x] [121 · Motion categories](refinement-prompts.md#121-motion-categories) · `2.0/121-motion-categories` · [#338](https://github.com/emulsify-ds/emulsify-ui-kit/pull/338) — Time motion by purpose, with a restrained settle for spatial moves.
+- [x] [122 · Visible hover](refinement-prompts.md#122-visible-hover) · `2.0/122-visible-hover` · [#339](https://github.com/emulsify-ds/emulsify-ui-kit/pull/339) — Make hover visible on every ground with tint, rim and lift together.
 - [x] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` · [#336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) — [Recheck the candidate](integration-checks.md#105-integration-recheck) after steps 99–119, including deployed Drupal and both upgrade paths.
