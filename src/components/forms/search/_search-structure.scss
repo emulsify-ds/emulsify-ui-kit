@@ -34,6 +34,12 @@
     min-inline-size: 0;
   }
 
+  .search__label {
+    @include wrap-label;
+
+    min-inline-size: 0;
+  }
+
   .search__input {
     @include form-control-structure;
 

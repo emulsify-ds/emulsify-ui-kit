@@ -22,7 +22,7 @@
   }
 
   .hero__heading {
-    max-inline-size: 8.5em;
+    max-inline-size: min(100%, 8.5em);
     margin: 0;
     font-size: clamp(font-size('hero-min'), 11cqi, font-size('hero'));
     line-height: 1.09;

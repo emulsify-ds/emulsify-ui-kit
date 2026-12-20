@@ -53,6 +53,16 @@
   }
 }
 
+@mixin wrap-label {
+  hyphens: auto;
+  overflow-wrap: break-word;
+
+  // At phone widths with zoom, WebKit can keep a syllable wider than its line.
+  @media (width < 14rem) {
+    -webkit-hyphenate-limit-lines: 2;
+  }
+}
+
 @mixin h1 {
   @include typography(h1);
 }

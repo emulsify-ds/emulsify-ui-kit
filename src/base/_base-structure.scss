@@ -1,5 +1,6 @@
 @use 'sass:meta';
 @use './tokens/maps';
+@use './typography/typography' as type;
 @use './utility/accessibility' as *;
 @use './utility/layers' as *;
 
@@ -40,5 +41,9 @@
 
   * {
     @include focus;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    @include type.wrap-label;
   }
 }

@@ -12,6 +12,7 @@ $marker-offset: var(--local-process-list-marker-offset, 0px);
   }
 
   .process-list__list:has(> .process-list__item) {
+    min-inline-size: 0;
     margin: 0;
     padding: 0;
     list-style: none;

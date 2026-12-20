@@ -1,6 +1,10 @@
 {% set typography__base_class = typography__base_class|default('sb-token-story') %}
 {% set content %}
   <h1>Typography</h1>
+  <h2>Long words</h2>
+  <p>Set the page language so the browser can choose hyphenation points. Narrow this preview to see a German heading wrap.</p>
+  {% set typography__example_attributes = { lang: 'de', 'data-type-style': 'h2' } %}
+  <h3 {{ add_attributes(typography__example_attributes) }}>Werkstattveranstaltungen</h3>
   <h2>Type styles</h2>
   {% set typography__grid_attributes = {
     class: bem('sb-token-grid'),
