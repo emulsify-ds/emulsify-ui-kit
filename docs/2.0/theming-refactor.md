@@ -250,11 +250,7 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 ### Active refinement
 
-The [97l proposals](integration-checks.md#proposed-follow-ups) await review. R1–R6 remain postponed.
-
-- [ ] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` — Rerun the 97l checks on the new candidate.
-
-Step 105 reruns the [97l checks](integration-checks.md) and stays last before release work.
+No active steps. R1–R6 remain postponed. Review the [step 105 follow-ups](integration-checks.md#105-follow-ups) for the status of the [97l proposals](integration-checks.md#proposed-follow-ups) and the new findings.
 
 ### Postponed release work
 
@@ -328,3 +324,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [117 · Air Tabs](refinement-prompts.md#117-air-tabs) · `2.0/117-air-tabs` · [#333](https://github.com/emulsify-ds/emulsify-ui-kit/pull/333) — Give Tabs a glass segmented look in Air.
 - [x] [118 · Build output layout](refinement-prompts.md#118-build-output-layout) · `2.0/118-build-output-layout` · [#334](https://github.com/emulsify-ds/emulsify-ui-kit/pull/334) — Group shared assets by root and deploy Drupal without source or Storybook files.
 - [x] [119 · Storybook theme](refinement-prompts.md#119-storybook-theme) · `2.0/119-storybook-theme` · [#335](https://github.com/emulsify-ds/emulsify-ui-kit/pull/335) — Adopt Core 5.0.0 change C5 and keep only the kit's brand in the theme.
+- [x] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` · [#336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) — [Recheck the candidate](integration-checks.md#105-integration-recheck) after steps 99–119, including deployed Drupal and both upgrade paths.

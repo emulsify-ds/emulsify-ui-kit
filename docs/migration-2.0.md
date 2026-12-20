@@ -156,7 +156,7 @@ For projects using the kit scripts without the CLI, the former `skin:remove` com
 
 A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differing file, including untouched 1.x sources. A direct reinstall can leave old templates and styles alongside 2.0. For projects that already have a lock, [keep it across reinstalls](#reinstall-the-kit).
 
-1. Save the project, including any untracked customizations. Compare your installed files with the original 1.x release to identify local edits. Keep `project.emulsify.json` and run `emulsify system detach --yes` in the project root with the new CLI.
+1. Save the project, including any untracked customizations. Compare your installed files with the original 1.x tag to identify local edits. Reinstalling 1.11.0 from scratch can fail because its manifest lists a missing `assets/icons/twitter.svg`. Update the project’s Node version in `.nvmrc` and CI, then select Node 26 locally. Keep `project.emulsify.json` and run `emulsify system detach --yes` in the project root with the new CLI.
 2. Move the old kit files outside the project. For 1.11.0 these are the installed components under `src/components/`, `src/foundation/`, `src/layout/`, `src/tokens/`, `src/util/`, the kit icons under `assets/icons/`, `config/configma.json` and `config/sd.config.json`. Keep project-owned files separate. Check the old tag’s `system.emulsify.json` for the exact paths.
 3. Install into the existing project. These release commands select Air and all colorways. For prerelease testing, use the [pinned CLI, kit branch and Core revision](../README.md#use-the-emulsify-cli).
 
@@ -167,9 +167,11 @@ A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differi
    npm install '@emulsify/core@^5.0.0'
    ```
 
-4. Replace the starter’s old token scripts with the [installed token scripts and Style Dictionary](../README.md#rebuild-tokens-in-an-installed-theme). Remove `tokens:transform` and `style-dictionary:build` if they still reference the old files. Merge the [Storybook preview annotations](../README.md#preview-colorways-in-storybook), including the `once()` setup for interactive stories.
+4. Replace the starter’s old token scripts with the [installed token scripts and Style Dictionary](../README.md#rebuild-tokens-in-an-installed-theme). Remove `tokens:transform` and `style-dictionary:build` if they still reference the old files. Merge the [Storybook preview annotations](../README.md#preview-colorways-in-storybook), including the `once()` setup for interactive stories. To open component Docs, install the matching Docs addon and register it in `config/emulsify-core/storybook/main.js`.
 5. Review any files the CLI kept. Port each customization into the new source, checking the updated component props and namespaces. For example, pass custom wrapper attributes through `accordion__attributes`. If a local edit must target the interactive element itself, port only that edit to the `accordion__inner_attributes` map inside `accordion.twig`. Leave the installed hashes in `emulsify.lock.json` intact.
-6. Run `npm run tokens:build`, `npm run tokens:check`, `npm run build` and `npm run storybook-build`. Check the edited components in Storybook and commit the project changes, including both lockfiles and `project.emulsify.json`.
+6. Run `npm run tokens:build`, `npm run tokens:check`, `npm run build` and `npm run storybook-build`. Check the edited components in Storybook, then [deploy and test the Drupal page](#deploy-the-drupal-build). Commit the project changes, including both lockfiles and `project.emulsify.json`. An Air-only build can generate `src/base/tokens/tokens.json` differently from the two-skin source. Keep the CLI’s installed hash when reviewing that difference.
+
+For a prerelease Git install, compare the Core commit in the theme’s lockfile with the kit’s after the last npm install. npm 11 can save an HTTPS Git dependency as a GitHub shorthand and resolve it over SSH. Check that your CI runner can fetch the recorded URL before relying on the lockfile.
 
 ### Deploy the Drupal build
 
@@ -212,11 +214,27 @@ global:
 
 For layered builds, load Drupal Normalize and the parent defaults in [the platform layer](styling.md#platform-defaults). For example, replace the original stylesheets in `core/normalize` and `emulsify/global` with layered copies through the child theme’s `libraries-override`. Preserve the [kit layer order](styling.md#cascade-layers) and resolve relative URLs from the deployed files. Loading Normalize again outside that layer can hide Accordion panels when scripting is off.
 
-Rebuild Drupal caches. Check a real page with aggregation off. Verify that the global files, logo and component assets load, that Enter opens an Accordion panel and that all answers remain visible without JavaScript.
+For Drupal 11.4 and Emulsify 7.3, start each replacement file with the layer order, then wrap the corresponding stylesheet in `@layer emulsify.platform { … }`. Add these overrides to `<theme>.info.yml` for a layered build. Include the files in your theme deployment. Check the library keys against the installed versions when updating Drupal or the parent theme.
+
+```yaml
+libraries-override:
+  core/normalize:
+    css:
+      base:
+        assets/vendor/normalize-css/normalize.css: platform/normalize.css
+  emulsify/global:
+    css:
+      theme:
+        dist/css/theme/global.css: platform/parent.css
+```
+
+Rebuild Drupal caches. Check a real page with aggregation off. Verify that the global files, logo and component assets load. Use stable Accordion and item IDs. Open an item with Enter, load its fragment in a fresh window and check that the answer opens in view. Tab to the trigger, close it with Space and check that the path and query remain. Disable scripting and reload to verify that all answers remain visible.
 
 ### Reinstall the kit
 
 Commit `emulsify.lock.json` alongside `project.emulsify.json`. The lock records the repository, checkout, installed selections and each file's owner and SHA-256 after the CLI rewrites component IDs. Keep the lock across `emulsify system detach`, then repeat the install with your chosen flags and checkout.
+
+**Upgrading from step 97.** Keep the same system repository and change its checkout to the target revision. After installing, check `variant.structureImplementations` in `project.emulsify.json` against the system variant. The pinned prerelease CLI warns about the `storybook` keys on the components and Base roots but preserves both lists. Review the [relocated Sass imports](#move-skin-modules-beside-their-slots) and [colorway files](#migrate-color-sources-and-skin-settings) before rebuilding. Replace the old theme scripts with the [colorway and token scripts](../README.md#rebuild-tokens-in-an-installed-theme), then run the build and deployment checks above.
 
 A reinstall updates unchanged files, restores missing ones and reports edited files with the cached copies to compare. It keeps the last installed hash for edits. A pre-existing file without a lock entry is protected unless it matches the incoming file. Preview a component reinstall with `emulsify component install cta --force --dry-run`. Even with `--force`, the CLI keeps local edits. Use `--discard-changes` only when you intend to replace those files.
 

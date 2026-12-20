@@ -79,6 +79,7 @@ const textureSurface = [
 const gradientSurface = (gradient) =>
   `.js-container[data-component-gradient="${gradient}"]`;
 const homeStory = 'examples-home--home';
+const locationsStory = 'examples-locations-page--locations-page';
 const homeGradients = [
   '#section-home-introduction[data-component-gradient="option-1"]',
   '#section-collaboration[data-component-gradient="option-1"]',
@@ -2142,6 +2143,10 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   if (id === gradientComparison)
     requiredSurfaces.push(...gradientOptions.map(gradientSurface));
   if (id === homeStory) requiredSurfaces.push(...homeGradients);
+  // With Serif, Axe reports bgOverlap for the split Hero's photo credit.
+  // Require a complete measurement even when Axe can resolve the background.
+  if (id === locationsStory)
+    requiredSurfaces.push('.container--hero .image__credit');
   const backgroundsStory = id === kitchenSinkBackgroundsStory;
   const teasersOnBackgrounds = id === teaserBackgroundsStory;
   if (backgroundsStory) {
@@ -2180,10 +2185,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   if (id === 'components-slider--slider') {
     findings = await reviewOffscreenSlideContrast(page, findings);
   }
-  if (
-    skin === 'air' &&
-    (id === jumpMenuStory || id === 'examples-locations-page--locations-page')
-  ) {
+  if (skin === 'air' && (id === jumpMenuStory || id === locationsStory)) {
     findings = await reviewJumpMenuScrollContrast(page, findings);
   }
   if (id === 'components-offcanvas--offcanvas' && state === dialog) {
