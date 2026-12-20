@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/form-field' as field;
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   :where(
@@ -49,16 +50,31 @@
       background-color: var(--local-forms-choice-fill);
     }
 
-    &:hover:enabled:not(:checked, [type='checkbox']:indeterminate)::before {
-      background-color: var(--local-forms-choice-hover);
-    }
+    &:where(:enabled:not(:checked, [type='checkbox']:indeterminate)) {
+      @include interaction.highlight {
+        &::before {
+          @include state-enter;
 
-    &:is(:hover:enabled, :checked, [type='checkbox']:indeterminate)::before {
-      @include state-enter;
+          border-color: color-mix(
+            in srgb,
+            var(--clr-link) 50%,
+            var(--local-forms-choice-edge)
+          );
+          background-color: var(--local-forms-choice-hover);
+
+          @media (forced-colors: active) {
+            border-color: Highlight;
+          }
+        }
+      }
     }
 
     &:is(:checked, [type='checkbox']:indeterminate) {
       --local-forms-choice-edge: var(--clr-link);
+
+      &::before {
+        @include state-enter;
+      }
     }
 
     &:is([aria-invalid='true'], .error, :user-invalid)::before,
@@ -111,8 +127,10 @@
       color: var(--clr-heading);
     }
 
-    &:hover:has(> input:enabled) {
-      background-color: field.$hover-fill;
+    &:where(:has(> input:enabled:not(:checked))) {
+      @include interaction.highlight($focus: ':has(> input:focus-visible)') {
+        @include field.highlight;
+      }
     }
 
     &:has(> input:checked) {

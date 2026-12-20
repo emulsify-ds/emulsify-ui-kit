@@ -3,6 +3,7 @@
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/form-field' as field;
 @use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
 
 @include skin {
   .form-input__combobox {
@@ -18,10 +19,6 @@
       @include field.frame;
 
       min-block-size: 3rem;
-
-      &:hover:not(:has(> input:is(:disabled, [readonly]))) {
-        background-color: field.$hover-fill;
-      }
 
       &:has(> input[readonly]) {
         background-color: color-mix(
@@ -39,6 +36,12 @@
 
       &:focus-within {
         border-color: field.$focus-border;
+      }
+
+      &:where(:has(> input:enabled:not([readonly]))) {
+        @include interaction.highlight($focus: ':has(> input:focus-visible)') {
+          @include field.highlight;
+        }
       }
 
       &:has(> input[aria-invalid='true']),
@@ -115,7 +118,14 @@
 
     border-radius: var(--r-sm);
 
-    &:hover,
+    &:enabled {
+      @include interaction.highlight {
+        @include state-enter;
+
+        background-color: color-mix(in srgb, currentColor 8%, transparent);
+      }
+    }
+
     &[aria-expanded='true'] {
       @include state-enter;
 
@@ -137,8 +147,14 @@
     color: var(--clr-body);
     background-color: var(--clr-background);
 
-    &:enabled:hover {
-      background-color: field.$hover-fill;
+    &:enabled {
+      @include interaction.highlight {
+        background-color: color-mix(
+          in srgb,
+          var(--clr-body) 8%,
+          var(--clr-background)
+        );
+      }
     }
 
     &:disabled {
@@ -193,15 +209,8 @@
       $category: feedback
     );
 
-    &:not([aria-disabled='true']):is(:hover, [aria-selected='true']) {
-      @include state-enter;
-
-      border-inline-start-color: var(--clr-link);
-      background-color: var(--clr-layer-1);
-
-      @media (forced-colors: active) {
-        border-inline-start-color: Highlight;
-      }
+    &:not([aria-disabled='true']) {
+      @include field.option("[aria-selected='true']");
     }
 
     &[aria-disabled='true'] {

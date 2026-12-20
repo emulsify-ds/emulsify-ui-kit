@@ -86,11 +86,8 @@
         border-inline-start-width: var(--bw-md);
         color: var(--clr-body);
 
-        &:enabled:is(:hover, :focus-visible, :checked) {
-          @include state-enter;
-
-          border-inline-start-color: var(--clr-link);
-          background-color: var(--clr-layer-1);
+        &:enabled {
+          @include field.option(':checked');
         }
 
         &:checked {
@@ -104,12 +101,6 @@
         &::checkmark {
           font-weight: font-weight('primary-bold');
           color: var(--clr-link);
-        }
-
-        @media (forced-colors: active) {
-          &:enabled:is(:hover, :focus-visible, :checked) {
-            border-inline-start-color: Highlight;
-          }
         }
       }
     }

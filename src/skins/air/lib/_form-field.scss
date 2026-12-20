@@ -1,4 +1,5 @@
 @use '../../../base' as *;
+@use 'interaction';
 
 $check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m3 8 3 3 7-7'/%3E%3C/svg%3E");
 $border: var(--forms-control-border, var(--clr-border));
@@ -53,7 +54,6 @@ $warning-ink: var(
   background-color: var(--local-forms-field-fill);
 
   &:where(
-    :hover,
     :focus-within,
     :disabled,
     :autofill,
@@ -63,6 +63,47 @@ $warning-ink: var(
   ),
   .form-item--error & {
     @include state-enter;
+  }
+}
+
+// The boundary belongs to the input or to the frame around its label.
+@mixin highlight {
+  @include state-enter;
+
+  border-color: color-mix(
+    in srgb,
+    var(--clr-link) 40%,
+    var(--local-forms-field-border)
+  );
+  background-color: $hover-fill;
+}
+
+@mixin -option-paint($fill) {
+  @include state-enter;
+
+  border-inline-start-color: var(--clr-link);
+  background-color: $fill;
+
+  @media (forced-colors: active) {
+    border-inline-start-color: Highlight;
+  }
+}
+
+// Native Select and Combobox keep the selected row's paint while hovered.
+@mixin option($selected) {
+  // Reset Structure's pointer marker on touch screens.
+  border-inline-start-color: transparent;
+
+  &#{$selected} {
+    @include -option-paint(var(--clr-layer-1));
+  }
+
+  &:not(#{$selected}) {
+    @include interaction.highlight {
+      @include -option-paint(
+        color-mix(in srgb, var(--clr-body) 8%, transparent)
+      );
+    }
   }
 }
 
@@ -83,10 +124,6 @@ $warning-ink: var(
     opacity: 1;
   }
 
-  &:hover:enabled:not([readonly]) {
-    background-color: $hover-fill;
-  }
-
   &[readonly] {
     background-color: color-mix(
       in srgb,
@@ -97,6 +134,12 @@ $warning-ink: var(
 
   &:focus {
     border-color: $focus-border;
+  }
+
+  &:where(:enabled:not([readonly])) {
+    @include interaction.highlight {
+      @include highlight;
+    }
   }
 
   &:disabled {

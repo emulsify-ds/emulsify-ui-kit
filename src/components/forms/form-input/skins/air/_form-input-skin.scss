@@ -2,6 +2,7 @@
 
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/form-field' as field;
+@use '../../../../../skins/air/lib/interaction';
 
 @include skin {
   :where(.form-input__control) {
@@ -25,10 +26,6 @@
     box-sizing: border-box;
     min-block-size: 3.625rem;
 
-    &:has(:is(input, textarea, select):hover:enabled:not([readonly])) {
-      background-color: field.$hover-fill;
-    }
-
     &:has(:is(input, textarea)[readonly]) {
       background-color: color-mix(
         in srgb,
@@ -44,6 +41,12 @@
 
     &:focus-within {
       border-color: field.$focus-border;
+    }
+
+    &:where(:has(:is(input, textarea, select):enabled:not([readonly]))) {
+      @include interaction.highlight($focus: ':has(:focus-visible)') {
+        @include field.highlight;
+      }
     }
 
     &:has(:is(input, textarea, select):is(:autofill, :-webkit-autofill)) {
@@ -135,7 +138,7 @@
     border-radius: calc(var(--r-md) + 2px);
     color: var(--clr-heading);
 
-    &:hover {
+    @include interaction.highlight {
       background-color: color-mix(in srgb, var(--clr-body) 8%, transparent);
       background-clip: content-box;
     }
