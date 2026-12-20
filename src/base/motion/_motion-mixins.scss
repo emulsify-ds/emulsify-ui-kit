@@ -208,6 +208,99 @@ $-slide-positions: (
   }
 }
 
+// A press adds one inset paint layer to the surface. Keep its release on
+// the standard curve even when the other hover properties use enter/exit.
+@mixin -press-transition($properties) {
+  $transitions: ();
+  $curves: ();
+  @each $property in $properties {
+    $transitions: list.append(
+      $transitions,
+      $property motion-duration(feedback) $motion-easing-exit,
+      comma
+    );
+    $curves: list.append($curves, $motion-easing-enter, comma);
+  }
+
+  @include motion-safe {
+    transition: list.append(
+      $transitions,
+      box-shadow motion-duration(spatial) $motion-easing,
+      comma
+    );
+  }
+
+  @if list.length($properties) > 0 {
+    &:where(:hover, :focus-visible) {
+      @include state-enter;
+      @include motion-safe {
+        transition-timing-function: list.append($curves, $motion-easing, comma);
+      }
+    }
+  }
+}
+
+// A stretched link owns its card's press. A choice can also be pressed
+// through the adjacent label. Never move the element doing the hit testing.
+@mixin press-feedback(
+  $ink,
+  $properties: (),
+  $target: '',
+  $through: null,
+  $label: null,
+  $shadow: null,
+  $choice: false
+) {
+  $enabled: ":not(:disabled, [aria-disabled='true'], [readonly])";
+  $active: ":is(a[href], button, summary, [role='tab'], input, textarea, select)#{$enabled}:active";
+  @if $through {
+    $active: '#{$enabled}:has(#{$through}#{$active})';
+  } @else if $choice {
+    $active: ":is(input[type='checkbox'], input[type='radio'])#{$enabled}:is(:active, :has(+ label:active))";
+  }
+
+  // A composite control can supply its own transition list.
+  @if $properties {
+    &#{$target} {
+      @include -press-transition($properties);
+    }
+  }
+
+  $time: calc(#{motion-duration(feedback)} / 2);
+  @if $label {
+    @include motion-safe {
+      & > #{$label} {
+        transition: translate motion-duration(spatial) $motion-easing-settle;
+      }
+
+      &#{$active} > #{$label} {
+        translate: 0 1px;
+        transition: translate $time $motion-easing;
+      }
+    }
+  }
+
+  &#{$active}#{$target} {
+    @include motion-safe {
+      transition-timing-function: $motion-easing;
+      transition-duration: $time;
+    }
+
+    @media screen and (forced-colors: none) {
+      // A translucent inset mixes with the existing paint, including a
+      // selected or checked surface. Leave the content and focus ring alone.
+      $wash: inset 0 0 0 100vmax $ink;
+      @if $shadow {
+        box-shadow: $shadow, $wash;
+      } @else {
+        box-shadow: $wash;
+      }
+
+      @content;
+    }
+  }
+}
+
 // Defines the optional first frame when an element starts rendering.
 @mixin transition-start($opacity: null, $translate: null, $scale: null) {
   @if $opacity {
