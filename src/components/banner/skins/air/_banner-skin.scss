@@ -51,6 +51,10 @@
   }
 
   &:where(:hover, :focus-visible) {
+    @if $surface == control {
+      @include glass.elevation(lifted);
+    }
+
     @include glass.glass-hover(
       $surface,
       $paint: var(
@@ -112,6 +116,11 @@
     > .banner[data-banner-style='color-block']
     > .banner__content {
     @include -panel-glass(regular);
+
+    // Keep the seam flat when the panel and its media touch.
+    &:has(+ .banner__media) {
+      @include glass.elevation(flat);
+    }
   }
 
   .container--banner:not([data-component-gradient])
@@ -147,6 +156,7 @@
     .cta[data-cta-variant='secondary'] {
       --cta-background-color: #{-banner-paint(clear)};
       --cta-background-color-hover: #{-banner-paint(clear, $hover: true)};
+      @include glass.elevation(flat);
     }
   }
 

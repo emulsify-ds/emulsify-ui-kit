@@ -94,6 +94,7 @@
           $paint: var(--local-cta-glass-hover-paint),
           $solid-paint: var(--local-cta-glass-hover-solid-paint)
         );
+        @include glass.elevation(lifted);
 
         color: var(--cta-color-hover, var(--clr-heading));
       }

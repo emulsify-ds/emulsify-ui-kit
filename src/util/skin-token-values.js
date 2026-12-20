@@ -16,6 +16,87 @@ const easing = new RegExp(
 const family = String.raw`(?:'[^'\\\r\n]+'|"[^"\\\r\n]+"|[\p{L}\d_-][\p{L}\d_ -]*)`;
 const fontStack = new RegExp(`^${family}(?:\\s*,\\s*${family})*$`, 'u');
 
+const shadowLength = new RegExp(`^(?:0|${number}(?:px|r?em))$`, 'u');
+const shadowBlack = String.raw`(?:black|transparent|#000(?:[\da-f]|000(?:[\da-f]{2})?)?|rgb\(0 0 0 / (?:100%|\d{1,2}(?:\.\d+)?%|0?\.\d+|[01])\))`;
+const shadowColor = new RegExp(
+  `^(?:${shadowBlack}|light-dark\\(${shadowBlack},\\s*${shadowBlack}\\))$`,
+  'iu',
+);
+
+/**
+ * Parse a CSS elevation value for validation and the skin token download.
+ * @param {string} value - A neutral outer shadow list, or none.
+ * @returns {Array|string|undefined} DTCG layers, none or an invalid value.
+ */
+export function shadowLayers(value) {
+  if (value === 'none') return value;
+  const layers = [];
+  // Split between layers, keeping the comma inside light-dark().
+  for (const layer of value.split(/,\s*(?=[.\d+-])/u)) {
+    const parts = layer.trim().split(/\s+/u);
+    const lengths = [];
+    while (lengths.length < 4 && shadowLength.test(parts[0]))
+      lengths.push(parts.shift());
+    const color = parts.join(' ');
+    const [offsetX, offsetY, blur = '0', spread = '0'] = lengths;
+    if (
+      lengths.length < 2 ||
+      Number.parseFloat(blur) < 0 ||
+      !shadowColor.test(color)
+    )
+      return undefined;
+    layers.push({ offsetX, offsetY, blur, spread, color });
+  }
+  return layers;
+}
+
+/**
+ * Convert DTCG shadow objects to the same CSS used by Skin Settings.
+ * @param {*} value - A CSS literal, DTCG shadow or array of shadows.
+ * @returns {string|undefined} CSS shadow list or an invalid value.
+ */
+export function shadowCss(value) {
+  if (typeof value === 'string') return value;
+  const layers = [];
+  for (const layer of Array.isArray(value) ? value : [value]) {
+    if (!layer || (layer.inset !== undefined && layer.inset !== false))
+      return undefined;
+    const lengths = [];
+    for (const key of ['offsetX', 'offsetY', 'blur', 'spread']) {
+      const part = layer[key];
+      const length = Number.isFinite(part?.value)
+        ? `${part.value}${part.unit}`
+        : part;
+      if (
+        typeof length !== 'string' ||
+        !shadowLength.test(length) ||
+        (key === 'blur' && Number.parseFloat(length) < 0)
+      )
+        return undefined;
+      lengths.push(length);
+    }
+    let { color } = layer;
+    if (color?.colorSpace === 'srgb') {
+      const { components, alpha = 1 } = color;
+      if (
+        !Array.isArray(components) ||
+        components.length !== 3 ||
+        components[0] !== 0 ||
+        components[1] !== 0 ||
+        components[2] !== 0 ||
+        !Number.isFinite(alpha) ||
+        alpha < 0 ||
+        alpha > 1
+      )
+        return undefined;
+      color = `rgb(0 0 0 / ${Number((alpha * 100).toFixed(10))}%)`;
+    }
+    if (typeof color !== 'string' || !shadowColor.test(color)) return undefined;
+    layers.push([...lengths, color].join(' '));
+  }
+  return layers.length ? layers.join(', ') : undefined;
+}
+
 /**
  * Checks the CSS literal for one skin token's DTCG type.
  *
@@ -29,6 +110,8 @@ const fontStack = new RegExp(`^${family}(?:\\s*,\\s*${family})*$`, 'u');
 export function tokenTypeMatches(type, value) {
   if (typeof value !== 'string') return false;
   switch (type) {
+    case 'shadow':
+      return Boolean(shadowLayers(value));
     case 'fontFamily':
       return fontStack.test(value);
     case 'fontWeight':

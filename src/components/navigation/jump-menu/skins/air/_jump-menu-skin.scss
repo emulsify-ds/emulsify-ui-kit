@@ -9,6 +9,7 @@
   @include glass.glass(
     regular,
     always,
+    $elevation: flat,
     $paint: var(
         --jump-menu-background-color,
         var(--local-jump-menu-background-color)
@@ -149,8 +150,6 @@
           box-shadow: none;
 
           &::before {
-            --local-glass-ambient-shadow: 0 0 transparent;
-
             @include -bar-glass;
 
             pointer-events: none;
@@ -160,7 +159,7 @@
             inset: 0;
 
             @container jump-menu-bar scroll-state(stuck: block-start) {
-              --local-glass-ambient-shadow: inherit;
+              @include glass.elevation(floating);
             }
           }
         }

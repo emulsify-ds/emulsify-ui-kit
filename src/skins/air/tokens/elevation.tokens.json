@@ -1,0 +1,84 @@
+{
+  "elevation": {
+    "flat": {
+      "$value": "none",
+      "$type": "shadow"
+    },
+    "raised": {
+      "$value": [
+        {
+          "offsetX": "0",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0",
+          "color": "light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 30%))"
+        },
+        {
+          "offsetX": "0",
+          "offsetY": "10px",
+          "blur": "24px",
+          "spread": "-12px",
+          "color": "light-dark(rgb(0 0 0 / 34%), rgb(0 0 0 / 60%))"
+        }
+      ],
+      "$type": "shadow"
+    },
+    "lifted": {
+      "$value": [
+        {
+          "offsetX": "0",
+          "offsetY": "2px",
+          "blur": "4px",
+          "spread": "0",
+          "color": "light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 30%))"
+        },
+        {
+          "offsetX": "0",
+          "offsetY": "16px",
+          "blur": "32px",
+          "spread": "-14px",
+          "color": "light-dark(rgb(0 0 0 / 36%), rgb(0 0 0 / 64%))"
+        }
+      ],
+      "$type": "shadow"
+    },
+    "floating": {
+      "$value": [
+        {
+          "offsetX": "0",
+          "offsetY": "4px",
+          "blur": "10px",
+          "spread": "0",
+          "color": "light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 34%))"
+        },
+        {
+          "offsetX": "0",
+          "offsetY": "22px",
+          "blur": "44px",
+          "spread": "-18px",
+          "color": "light-dark(rgb(0 0 0 / 38%), rgb(0 0 0 / 68%))"
+        }
+      ],
+      "$type": "shadow"
+    },
+    "modal": {
+      "$value": [
+        {
+          "offsetX": "0",
+          "offsetY": "8px",
+          "blur": "20px",
+          "spread": "0",
+          "color": "light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 38%))"
+        },
+        {
+          "offsetX": "0",
+          "offsetY": "36px",
+          "blur": "72px",
+          "spread": "-24px",
+          "color": "light-dark(rgb(0 0 0 / 44%), rgb(0 0 0 / 74%))"
+        }
+      ],
+      "$type": "shadow"
+    }
+  }
+}

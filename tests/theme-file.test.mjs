@@ -63,6 +63,7 @@ test('theme CSS directs noncolour tokens and hooks to skin settings', () => {
     '--r-md': '5px',
     '--space-24': '2rem',
     '--mo-duration': '100ms',
+    '--el-flat': 'none',
     '--op-10': '0.25',
     '--cta-color': '#111',
   })) {
@@ -295,6 +296,9 @@ test('skin settings round trip skin metadata, foundation tokens, and documented 
       '--studio-ink':
         'color-mix(in oklch shorter hue, var(--clr-body) 75%, transparent)',
       '--studio-blur': '8px',
+      '--el-raised': 'none',
+      '--el-modal':
+        '0 2px 4px #0002, 0 8px 20px -2px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 36%))',
     },
   };
   assert.deepEqual(
@@ -339,6 +343,9 @@ test('skin settings reject unknown names, lighting overrides, and nonportable de
   for (const [css, error] of [
     [':root { --r-mdd: 4px; }', /did you mean --r-md/iu],
     [':root { --r-md: round; }', /requires a valid dimension/iu],
+    [':root { --el-modal: 0 5px -1px black; }', /requires a valid shadow/iu],
+    [':root { --el-modal: 0 5px 1px red; }', /requires a valid shadow/iu],
+    [':root { --el-modal: 0 5px url(unsafe); }', /without asset URLs/iu],
     [':root { --cta-colour: var(--clr-link); }', /did you mean --cta-color/iu],
     [':root { --pal-brand-800: #222; }', /unknown skin token or hook/iu],
     [':root { --clr-link: #fff; }', /unknown skin token or hook/iu],

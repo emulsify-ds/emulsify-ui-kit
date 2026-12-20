@@ -66,6 +66,7 @@ const groups = {
   focus: { source: 'focus', prefix: 'focus' },
   opacity: { source: 'opacity', prefix: 'op' },
   motion: { source: 'motion', prefix: 'mo' },
+  elevation: { source: 'elevation', prefix: 'el' },
 };
 
 function cssValue({ $value, path }) {
@@ -274,7 +275,7 @@ const maps = [
     `$${name}: ${sassMap(entries, '', numericKeys)};`,
 );
 
-function customProperties(prefix, entries) {
+function customProperties(prefix, entries, indent = '  ') {
   return Object.entries(entries).map(([name, value]) => {
     const css = String(value)
       .replace(/^#([\da-f])\1([\da-f])\2([\da-f])\3$/i, '#$1$2$3')
@@ -284,7 +285,16 @@ function customProperties(prefix, entries) {
         (_, channels, alpha) =>
           `${channels}${Number((Number(alpha) * 100).toFixed(10))}%)`,
       );
-    return `  --${prefix}-${name}: ${css};`;
+    const property = `${indent}--${prefix}-${name}:`;
+    if (prefix === 'el' && property.length + css.length + 2 > 80) {
+      const wrap = `\n${indent}  `;
+      const layers =
+        css.length + indent.length + 3 > 80
+          ? css.replace(/,\s*(?=[.\d+-])/gu, `,${wrap}`)
+          : css;
+      return `${property}${wrap}${layers};`;
+    }
+    return `${property} ${css};`;
   });
 }
 
@@ -538,9 +548,30 @@ async function writeSkinModule(name, source) {
       : relative(fileURLToPath(directory), resolve(basePath, 'utility/layers'))
           .split(sep)
           .join('/');
+  // Keep light-dark() inside a feature query. Otherwise the production CSS
+  // transform can concatenate both colors in an untyped custom property.
+  const adaptive = {};
   const declarations = Object.values(groups).flatMap(
-    ({ source: group, prefix }) =>
-      customProperties(prefix, groupValues(group, cssValue, source)),
+    ({ source: group, prefix }) => {
+      const entries = groupValues(group, cssValue, source);
+      if (group === 'elevation') {
+        // mergeValues shares untouched contract groups. Leave existing skins'
+        // CSS alone until the skin or an ancestor supplies an elevation role.
+        // Even an explicit reset to none must reach an inherited glass module.
+        if (skinSources.get(name).elevation === contract.elevation) return [];
+        for (const [role, shadow] of Object.entries(entries)) {
+          const light = shadow.replace(
+            /light-dark\(([^,]+),\s*(?:rgb\([^)]+\)|[^)]+)\)/giu,
+            '$1',
+          );
+          if (light !== shadow) {
+            adaptive[role] = shadow;
+            entries[role] = light;
+          }
+        }
+      }
+      return customProperties(prefix, entries, '    ');
+    },
   );
   await mkdir(directory, { recursive: true });
   await writeFile(
@@ -552,7 +583,15 @@ async function writeSkinModule(name, source) {
       '',
       '@include skin(base) {',
       '  :root {',
-      ...declarations.map((rule) => `  ${rule}`),
+      ...declarations,
+      ...(Object.keys(adaptive).length
+        ? [
+            '',
+            '    @supports (color: light-dark(white, black)) {',
+            ...customProperties('el', adaptive, '      '),
+            '    }',
+          ]
+        : []),
       '  }',
       '}',
       '',

@@ -16,6 +16,7 @@
     &:is(:hover, :focus-visible) {
       --local-social-background-hover: #{glass.paint(control, $hover: true)};
 
+      @include glass.elevation(lifted);
       @include glass.glass-hover(
         control,
         $paint: var(

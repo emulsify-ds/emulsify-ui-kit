@@ -28,12 +28,14 @@
   border-width: 2px;
   border-radius: var(--r-sm);
   background-color: var(--forms-background-color, var(--clr-field-2));
-  box-shadow: 0 1px 3px color-mix(in srgb, black 22%, transparent);
+
+  @media screen and (forced-colors: none) {
+    box-shadow: var(--el-raised);
+  }
 
   @media (forced-colors: active) {
     border-color: CanvasText;
     background-color: Canvas;
-    box-shadow: none;
   }
 }
 

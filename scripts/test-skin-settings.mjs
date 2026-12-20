@@ -18,6 +18,7 @@ const { values } = parseArgs({
 const { items, selected } = installedColorways;
 const settings = 'guides-skin-settings--skin-settings';
 const builder = 'guides-colorway-builder--colorway-builder';
+const elevation = 'base-elevation--elevation';
 const cta = '.cta[data-cta-variant="primary"]';
 const specimen = '[data-colorway-builder-specimen] ' + cta;
 const preset = '[data-skin-settings-preset]';
@@ -107,7 +108,26 @@ async function open(page, id, skin = 'air', extra = '') {
     await page.waitForSelector('.js-skin-settings[data-ready]');
   else if (id === builder)
     await page.waitForSelector('.js-colorway-builder[data-ready]');
+  else if (id === elevation)
+    await page.waitForSelector('.sb-elevation__sample');
   else await page.waitForSelector('#storybook-root ' + cta);
+}
+
+// A valid editor value can still be lost when the production CSS is minified.
+// Check the painted properties on both sides of a colorway boundary.
+async function checkElevation(page) {
+  await open(page, elevation);
+  const rows = await page.$$eval('.sb-elevation__samples', (lists) =>
+    lists.map((list) =>
+      Array.from(list.children, (node) => getComputedStyle(node).boxShadow),
+    ),
+  );
+  assert.equal(rows.length, 3, 'White, Waves and dark samples');
+  for (const shadows of rows) {
+    assert.equal(shadows[0], 'none');
+    assert.equal(new Set(shadows).size, 5, 'Air shows five distinct depths');
+  }
+  assert.notDeepEqual(rows[0], rows[2], 'Air adjusts shadows in dark sections');
 }
 
 async function expectState(page, applied) {
@@ -128,6 +148,15 @@ async function applyRounded(page) {
   await open(page, settings);
   await expectState(page, false);
   await checkEditorFields(page);
+  assert.deepEqual(
+    await page.$$eval('[data-skin-token^="--el-"]', (fields) =>
+      fields
+        .filter((field) => CSS.supports('box-shadow', field.placeholder))
+        .map((field) => field.dataset.skinToken),
+    ),
+    ['--el-flat', '--el-raised', '--el-lifted', '--el-floating', '--el-modal'],
+    'Skin Settings lists every elevation role with a valid shadow',
+  );
   await page.select(preset, 'Rounded');
   await openGroup(page, '[data-skin-settings-hooks]');
   await page.select('[data-hook-component]', 'base');
@@ -417,6 +446,7 @@ try {
   await page.emulateMediaFeatures([
     { name: 'prefers-reduced-motion', value: 'reduce' },
   ]);
+  await checkElevation(page);
   await applyRounded(page);
   const otherTab = await browser.newPage();
   await open(otherTab, 'components-cta--cta', 'air', ';settings:rounded');

@@ -10,6 +10,12 @@
     background-color: Canvas;
   }
 
+  @supports (container-type: inline-size scroll-state) {
+    .header--sticky {
+      container-type: inline-size scroll-state;
+    }
+  }
+
   .header__bar {
     --header-menu-mode: compact;
 

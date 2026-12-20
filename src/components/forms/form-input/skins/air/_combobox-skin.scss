@@ -145,7 +145,7 @@
   }
 
   .form-input__combobox-options {
-    @include glass.glass(regular, $backdrop: always);
+    @include glass.glass(regular, $backdrop: always, $elevation: floating);
 
     @include state-transition((opacity, scale, display), $allow-discrete: true);
 

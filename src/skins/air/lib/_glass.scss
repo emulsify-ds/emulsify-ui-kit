@@ -1,3 +1,4 @@
+@use 'sass:list';
 @use 'sass:map';
 
 $background: var(--clr-background);
@@ -93,15 +94,46 @@ $surfaces: (
   }
 }
 
+// Change depth without rebuilding the tint, filter or component shadow hook.
+@mixin elevation($role) {
+  @if not list.index((flat, raised, lifted, floating, modal), $role) {
+    @error 'Unknown Air glass elevation "#{$role}".';
+  }
+
+  // CSS only accepts none on its own. Preserve the inset layers when a
+  // theme removes the outer shadow, including flat glass by default.
+  @if $role == flat {
+    --local-glass-shadow: var(--local-glass-rims);
+
+    @container not style(--el-flat: none) {
+      --local-glass-shadow: var(--local-glass-rims), var(--el-flat);
+    }
+  } @else {
+    --local-glass-shadow: var(--local-glass-rims), var(--el-#{$role});
+
+    @container style(--el-#{$role}: none) {
+      --local-glass-shadow: var(--local-glass-rims);
+    }
+  }
+}
+
 @mixin glass(
   $surface,
   $backdrop: contextual,
   $paint: null,
   $solid-paint: null,
   $background-property: background-color,
-  $shadow: null
+  $shadow: null,
+  $elevation: null
 ) {
   $settings: -surface($surface);
+  @if not $elevation {
+    $elevation: raised;
+    @if $surface == clear or $surface == media {
+      $elevation: flat;
+    }
+  }
+
   $blur: var(--local-glass-panel-blur, 14px);
   $lens: url('/assets/air/refraction.svg#emulsify-lens-large');
   $context: null;
@@ -136,14 +168,14 @@ $surfaces: (
   --local-glass-blur: #{$blur};
   --local-glass-solid-paint: #{$solid};
   --local-glass-glow-strength: var(--local-glass-glow-opacity, 8%);
-  --local-glass-shadow:
+  --local-glass-rims:
     inset 0 1px 0 color-mix(in srgb, white #{$top-rim}, transparent),
     inset 0 -1px 0 color-mix(in srgb, white 10%, transparent),
     inset 0 0 0 1px
       color-mix(in srgb, white var(--local-glass-rim-opacity, 22%), transparent),
     inset 0 0 18px
-      color-mix(in srgb, white var(--local-glass-glow-strength), transparent),
-    var(--local-glass-ambient-shadow);
+      color-mix(in srgb, white var(--local-glass-glow-strength), transparent);
+  @include elevation($elevation);
 
   #{$background-property}: var(--local-glass-solid-paint);
   box-shadow: $shadow or var(--glass-shadow, var(--local-glass-shadow));

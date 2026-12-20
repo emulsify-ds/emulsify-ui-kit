@@ -14475,7 +14475,7 @@
           "--teaser-box-shadow-hover": [
             "0 2px 4px color-mix(in oklab, black 12%, transparent), 0 12px 32px color-mix(in oklab, black 22%, transparent)",
             "0 4px 8px color-mix(in oklab, black 14%, transparent), 0 20px 40px color-mix(in oklab, black 28%, transparent)",
-            "var(--glass-shadow, var(--local-glass-shadow), 0 8px 20px -12px color-mix(in srgb, black 32%, transparent))"
+            "var(--glass-shadow, var(--local-glass-shadow))"
           ],
           "--teaser-color": "var(--clr-body)",
           "--teaser-gap": [

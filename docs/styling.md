@@ -306,7 +306,7 @@ The Storybook **Skin** toolbar shows installed packages by label and offers **St
 
 ### Skin tokens
 
-The DTCG contract in `src/tokens/skin.tokens.json` defines the type, shape, motion, and opacity tokens, their types and descriptions, and neutral fallbacks. The shared typography styles reference the contract's type tokens. For example, `primary-h1-bold` uses `--ff-primary`, `--fw-primary-bold`, `--lh-h1`, `--fs-h1`, and `--ls-h1`. Change the referenced values in the skin to update the style.
+The DTCG contract in `src/tokens/skin.tokens.json` defines the type, shape, motion, opacity, and [elevation](#elevation) tokens, their types and descriptions, and neutral fallbacks. The shared typography styles reference the contract's type tokens. For example, `primary-h1-bold` uses `--ff-primary`, `--fw-primary-bold`, `--lh-h1`, `--fs-h1`, and `--ls-h1`. Change the referenced values in the skin to update the style.
 
 Primary colossus, uber, hero, display, and h1–h5 styles each have a `--lh-*` and `--ls-*` token. The semantic h1–h5 styles use `--lh-heading-h1` through `--lh-heading-h5` and share the heading spacing tokens. This lets Classic keep its tighter semantic leading and Air use the same treatment in both style sets. Use `--fw-primary-medium` for a medium weight. Use `--r-xl` for the largest corners. Base color, radius, and typography stories show the new tokens and the skin values where they differ.
 
@@ -370,7 +370,7 @@ Set Air's hooks on an ancestor or in Skin Settings.
 | `--glass-blur` | Override the blur radius, normally 10px for controls and 14px for panels. |
 | `--glass-saturation` | Override backdrop saturation, normally 160%. |
 | `--glass-opacity` | Override the regular tint as a percentage, normally 66% in light and 88% in dark. |
-| `--glass-shadow` | Override the combined rims, inner glow, and ambient shadow. |
+| `--glass-shadow` | Override the combined rims, inner glow, and outer shadow. Use an [elevation role](#elevation) to change only the outer shadow. |
 
 For solid Air, set `--glass-blur: 0` and `--glass-opacity: 100%` on `:root`. Where style queries are supported, every material uses its opaque paint and clears its backdrop filter. The fallback uses zero blur radius and an opaque regular tint. Set `--glass-shadow: none` to remove the rims and shadow too. Reduced Transparency and browsers without backdrop filters use an opaque tint. Clear glass uses the deep role to keep its light ink readable. Forced colors use a 1px CanvasText boundary. Print clears the tint, blur, and shadow.
 
@@ -382,6 +382,22 @@ The glass mixin keeps the URL in each component stylesheet so Core can resolve i
 
 The ordinary blur, saturation, brightness and tint apply first. The mixin adds the SVG only on the supported path. Accepting a URL in a feature query alone does not establish that a browser can paint it. WebKit and Gecko keep ordinary glass. The contextual rule and the transparency, forced colors and print fallbacks still apply.
 
+## Elevation
+
+Choose depth by the surface's purpose. [Base → Elevation](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/base-elevation--elevation) compares the five roles on white, on Waves, and in a dark section. Each role defaults to `none`. Skin Settings lists all five. The build emits the group once a skin or its parent sets a role. Classic inherits the neutral defaults and keeps its existing shadows. Structure only adds no shadow.
+
+| Role | Use in Air |
+| --- | --- |
+| `--el-flat` | Keep reading surfaces, fields, tables and joined edges on the page plane. Clear and media glass keep just their rims. |
+| `--el-raised` | Resting cards, buttons and panels, including Accordion, Aside, Callout and the Tabs panel. |
+| `--el-lifted` | Hover or keyboard focus on a stretched-link Teaser, secondary CTA or Social link. |
+| `--el-floating` | Menus, suggestions, popovers, the select picker and sticky bars while stuck. |
+| `--el-modal` | Dialogs, including the date and time picker, Offcanvas panes and Gallery viewer. |
+
+Air's `glass.glass()` defaults to raised for regular, control, primary, photo and inverse glass, and flat for clear and media glass. Pass a named argument such as `$elevation: floating` for a menu. Use `@include glass.elevation(lifted)` inside a hover or focus rule to keep the material and change its depth. A Teaser's `--teaser-box-shadow-hover` takes precedence over `--glass-shadow` while lifted.
+
+Edit `src/skins/<skin>/tokens/elevation.tokens.json` and run `npm run tokens:build`, or preview a CSS shadow list in Skin Settings. A role accepts `none` or one or more outer shadows. Use neutral black and adjust its opacity for each variation. Air's `light-dark()` pairs follow the local color scheme, so a dark section can sit inside a light page.
+
 ## Token tiers
 
 | Tier | Use |
@@ -389,7 +405,7 @@ The ordinary blur, saturation, brightness and tint apply first. The mixin adds t
 | Palette | Set the brand, accent, neutral, or support steps, white and black, and the status colors. Palette properties begin with `--pal-` and are declared on `:root`. |
 | Roles | Map each purpose to a color in the current colorway with `--clr-*`. Light and dark role mappings reference the palette for their normal and inverse roles. Texture tints stay literal because their translucent colors have no palette step. |
 | Foundation | Share spacing and section rhythm, breakpoints, content widths, and focus ring measurements across skins and colorways. |
-| Skin | Set typography, radii, border widths, opacity, and motion for each skin. [Skin token contract](#skin-tokens) |
+| Skin | Set typography, radii, border widths, opacity, motion, and elevation for each skin. [Skin token contract](#skin-tokens) |
 | Hooks | Override a documented component property such as `--heading-color` on the component or an ancestor. The kit reads the hook with a fallback. |
 
 Set `--pal-brand-800` on `:root` to replace that step wherever a normal or inverse role uses it. Set `--ff-heading` to change heading type styles or `--ff-body` to change the inherited body font. Set `--space-section` to control section rhythm. It defaults to `--space-32`, with smaller section spacing below `md`. The focus ring uses `--bw-focus` and `--focus-offset` with the policy above.

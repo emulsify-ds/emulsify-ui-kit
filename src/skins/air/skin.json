@@ -29,7 +29,7 @@
     },
     {
       "name": "--glass-shadow",
-      "description": "Replace the combined inset rims, glow and outer shadow."
+      "description": "Replace the inset rims, glow and outer shadow together. To change only depth, edit --el-flat for joined surfaces, --el-raised for cards, --el-lifted for hover and focus, --el-floating for menus or --el-modal for dialogs."
     }
   ]
 }

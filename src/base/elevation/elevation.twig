@@ -1,0 +1,49 @@
+{% set elevation__samples_attributes = {
+  class: bem('samples', [], 'sb-elevation'),
+  role: 'list',
+} %}
+{% set content %}
+  <h1>Elevation</h1>
+  <p>Compare the same surface at five elevations. Air adds highlights to glass separately. Classic and Structure only show flat samples.</p>
+  {% for ground in [
+    { heading: 'White', variation: 'light' },
+    { heading: 'Waves', variation: colorwayVariation, texture: 'waves' },
+    { heading: 'Dark', variation: 'dark' },
+  ] %}
+    {% set samples %}
+      <h2>{{ ground.heading }}</h2>
+      <ul {{ add_attributes(elevation__samples_attributes) }}>
+        {% for role in roles %}
+          {% set elevation__sample_attributes = {
+            class: bem('sample', [], 'sb-elevation'),
+            style: '--sb-token-value: ' ~ role.usage,
+          } %}
+          <li {{ add_attributes(elevation__sample_attributes) }}>
+            <strong>{{ role.name|capitalize }}</strong>
+            {% include '../../util/_copy-usage.twig' with { usage: role.usage } only %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endset %}
+    {{ include('@layout/container/container.twig', {
+      container__width: 'full',
+      container__spacing: 'none',
+      container__colorway: colorway,
+      container__colorway__variation: ground.variation,
+      container__show_background: true,
+      container__texture: ground.texture|default('none'),
+      container__additional_classes: loop.first ? ['sb-elevation--white'] : [],
+      container__inner__additional_classes: ['sb-elevation'],
+      container__content: samples,
+    }, with_context: false) }}
+  {% endfor %}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__width: 'full',
+  container__spacing: 'none',
+  container__colorway: colorway,
+  container__colorway__variation: colorwayVariation,
+  container__inner__additional_classes: ['sb-token-story'],
+  container__content: content,
+}, with_context: false) }}

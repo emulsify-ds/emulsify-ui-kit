@@ -588,6 +588,77 @@ test('check rejects duplicate locations, orphan skin folders and modules missing
   assert.match(run(root, ['check'], { status: 1 }), /no matching slot/u);
 });
 
+test('elevation resolves DTCG shadows into neutral, inheritable skin settings', (t) => {
+  const root = fixture(t);
+  const file = 'src/tokens/build-tokens.mjs';
+  run(root, ['new', 'demo', '--extends', 'classic']);
+  const local = join(demo, 'tokens/elevation.tokens.json');
+  const near = {
+    offsetX: '0',
+    offsetY: { value: 1, unit: 'px' },
+    blur: '2px',
+    spread: '0',
+    color: { colorSpace: 'srgb', components: [0, 0, 0], alpha: 0.08 },
+  };
+  const far = {
+    offsetX: '0',
+    offsetY: '10px',
+    blur: '24px',
+    spread: '-12px',
+    color: 'light-dark(rgb(0 0 0 / 34%), rgb(0 0 0 / 60%))',
+  };
+  writeJson(root, local, {
+    elevation: {
+      raised: { $type: 'shadow', $value: near },
+      lifted: { $type: 'shadow', $value: [near, far] },
+      floating: { $value: '{elevation.lifted}' },
+    },
+  });
+  run(root, [], { file });
+  const first = '0 1px 2px 0 rgb(0 0 0 / 8%)';
+  const both = `${first}, 0 10px 24px -12px ${far.color}`;
+  const { reference } = readJson(root, 'src/base/tokens/tokens.json');
+  const roles = reference.filter(({ name }) => name.startsWith('--el-'));
+  assert.deepEqual(
+    roles.map(({ name }) => name),
+    ['--el-flat', '--el-raised', '--el-lifted', '--el-floating', '--el-modal'],
+  );
+  const css = read(root, beside(demo, skinTokens)).replace(/\s+/gu, ' ');
+  const [fallback, adaptive] = css.split(
+    '@supports (color: light-dark(white, black))',
+  );
+  assert.ok(
+    fallback.includes(
+      `--el-lifted: ${first}, 0 10px 24px -12px rgb(0 0 0 / 34%);`,
+    ),
+  );
+  assert.ok(adaptive.includes(`--el-lifted: ${both};`));
+  assert.doesNotMatch(read(root, beside(classic, skinTokens)), /--el-/u);
+  for (const { name, value, neutral, tier, type } of roles) {
+    assert.equal(type, 'shadow');
+    assert.equal(tier, 'skin');
+    assert.equal(neutral, 'none');
+    assert.equal(value.classic, 'none');
+    assert.ok(css.includes(`${name}: ${value.demo};`));
+  }
+  assert.deepEqual(
+    roles.map(({ value }) => value.demo),
+    ['none', first, both, both, 'none'],
+  );
+  assert.doesNotMatch(
+    read(root, 'src/base/tokens/_custom-properties.scss'),
+    /--el-/u,
+  );
+
+  writeJson(root, local, {
+    elevation: { raised: { $value: [near, { ...far, blur: '-1px' }] } },
+  });
+  assert.match(
+    run(root, [], { file, status: 1 }),
+    /"elevation.raised" must have type "shadow"/u,
+  );
+});
+
 test('a child overrides one skin token without changing the inherited tokens', (t) => {
   const root = fixture(t);
   const build = 'src/tokens/build-tokens.mjs';

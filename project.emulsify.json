@@ -26,6 +26,7 @@
         "storybook": [
           "_editor-controls.twig",
           "colorway-builder/**",
+          "elevation/elevation.twig",
           "icons/*.twig",
           "motion/motion.twig",
           "reference/**",

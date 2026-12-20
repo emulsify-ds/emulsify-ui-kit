@@ -6766,6 +6766,409 @@ exports[`Base/Colors SeaSalt 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Base/Elevation Elevation 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <section
+      class="container js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="none"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner sb-token-story"
+      >
+        <h1>
+          Elevation
+        </h1>
+        <p>
+          Compare the same surface at five elevations. Air adds highlights to glass separately. Classic and Structure only show flat samples.
+        </p>
+        <div
+          class="container container--with-bg js-container sb-elevation--white"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-bg="true"
+          data-component-colorway="cast-iron light"
+          data-component-layout="stacked"
+          data-component-spacing="none"
+          data-component-style="none"
+          data-component-width="full"
+        >
+          <div
+            class="container__inner sb-elevation"
+          >
+            <h2>
+              White
+            </h2>
+            <ul
+              class="sb-elevation__samples"
+              role="list"
+            >
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-flat)"
+              >
+                <strong>
+                  Flat
+                </strong>
+                <button
+                  aria-label="Copy var(--el-flat)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-flat)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-flat)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-raised)"
+              >
+                <strong>
+                  Raised
+                </strong>
+                <button
+                  aria-label="Copy var(--el-raised)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-raised)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-raised)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-lifted)"
+              >
+                <strong>
+                  Lifted
+                </strong>
+                <button
+                  aria-label="Copy var(--el-lifted)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-lifted)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-lifted)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-floating)"
+              >
+                <strong>
+                  Floating
+                </strong>
+                <button
+                  aria-label="Copy var(--el-floating)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-floating)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-floating)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-modal)"
+              >
+                <strong>
+                  Modal
+                </strong>
+                <button
+                  aria-label="Copy var(--el-modal)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-modal)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-modal)
+                  </code>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="container container--with-bg js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-bg="true"
+          data-component-colorway="cast-iron light"
+          data-component-layout="stacked"
+          data-component-spacing="none"
+          data-component-style="none"
+          data-component-texture="waves"
+          data-component-width="full"
+        >
+          <div
+            class="container__inner sb-elevation"
+          >
+            <h2>
+              Waves
+            </h2>
+            <ul
+              class="sb-elevation__samples"
+              role="list"
+            >
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-flat)"
+              >
+                <strong>
+                  Flat
+                </strong>
+                <button
+                  aria-label="Copy var(--el-flat)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-flat)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-flat)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-raised)"
+              >
+                <strong>
+                  Raised
+                </strong>
+                <button
+                  aria-label="Copy var(--el-raised)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-raised)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-raised)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-lifted)"
+              >
+                <strong>
+                  Lifted
+                </strong>
+                <button
+                  aria-label="Copy var(--el-lifted)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-lifted)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-lifted)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-floating)"
+              >
+                <strong>
+                  Floating
+                </strong>
+                <button
+                  aria-label="Copy var(--el-floating)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-floating)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-floating)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-modal)"
+              >
+                <strong>
+                  Modal
+                </strong>
+                <button
+                  aria-label="Copy var(--el-modal)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-modal)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-modal)
+                  </code>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="container container--with-bg js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-bg="true"
+          data-component-colorway="cast-iron dark"
+          data-component-layout="stacked"
+          data-component-spacing="none"
+          data-component-style="none"
+          data-component-width="full"
+        >
+          <div
+            class="container__inner sb-elevation"
+          >
+            <h2>
+              Dark
+            </h2>
+            <ul
+              class="sb-elevation__samples"
+              role="list"
+            >
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-flat)"
+              >
+                <strong>
+                  Flat
+                </strong>
+                <button
+                  aria-label="Copy var(--el-flat)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-flat)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-flat)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-raised)"
+              >
+                <strong>
+                  Raised
+                </strong>
+                <button
+                  aria-label="Copy var(--el-raised)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-raised)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-raised)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-lifted)"
+              >
+                <strong>
+                  Lifted
+                </strong>
+                <button
+                  aria-label="Copy var(--el-lifted)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-lifted)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-lifted)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-floating)"
+              >
+                <strong>
+                  Floating
+                </strong>
+                <button
+                  aria-label="Copy var(--el-floating)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-floating)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-floating)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-modal)"
+              >
+                <strong>
+                  Modal
+                </strong>
+                <button
+                  aria-label="Copy var(--el-modal)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-modal)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-modal)
+                  </code>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Base/Motion Motion 1`] = `
 <DocumentFragment>
   <div
@@ -8259,7 +8662,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            494 tokens
+            499 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -14632,6 +15035,266 @@ exports[`Base/Token Reference TokenReference 1`] = `
               </dl>
               <p>
                 Used by accordion, audio-player, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, tabs, tags, teaser, video.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--el-flat skin keeps reading surfaces, fields and joined surfaces on the page plane. banner gallery header jump-menu video"
+            >
+              <button
+                aria-label="Copy --el-flat"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--el-flat)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --el-flat
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Keeps reading surfaces, fields and joined surfaces on the page plane.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by banner, gallery, header, jump-menu, video.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--el-raised skin sets the resting shadow for cards, panels and buttons. accordion announcement aside audio-player banner base callout code container cta form-input forms header language link-group main offcanvas pager process-list slider social stats-group tabs teaser text-with-media"
+            >
+              <button
+                aria-label="Copy --el-raised"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--el-raised)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --el-raised
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the resting shadow for cards, panels and buttons.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    0 1px 2px 0 light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 30%)), 0 10px 24px -12px light-dark(rgb(0 0 0 / 34%), rgb(0 0 0 / 60%))
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by accordion, announcement, aside, audio-player, banner, base, callout, code, container, cta, form-input, forms, header, language, link-group, main, offcanvas, pager, process-list, slider, social, stats-group, tabs, teaser, text-with-media.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--el-lifted skin raises interactive cards and controls on hover or keyboard focus. banner cta link-group social teaser"
+            >
+              <button
+                aria-label="Copy --el-lifted"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--el-lifted)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --el-lifted
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Raises interactive cards and controls on hover or keyboard focus.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    0 2px 4px 0 light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 30%)), 0 16px 32px -14px light-dark(rgb(0 0 0 / 36%), rgb(0 0 0 / 64%))
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by banner, cta, link-group, social, teaser.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--el-floating skin sets the shadow for menus, pickers, popovers and stuck bars. back-to-top form-input forms header jump-menu language main search"
+            >
+              <button
+                aria-label="Copy --el-floating"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--el-floating)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --el-floating
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the shadow for menus, pickers, popovers and stuck bars.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    0 4px 10px 0 light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 34%)), 0 22px 44px -18px light-dark(rgb(0 0 0 / 38%), rgb(0 0 0 / 68%))
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by back-to-top, form-input, forms, header, jump-menu, language, main, search.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--el-modal skin sets the shadow for dialogs, offcanvas panes and the gallery viewer. form-input offcanvas"
+            >
+              <button
+                aria-label="Copy --el-modal"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--el-modal)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --el-modal
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the shadow for dialogs, Offcanvas panes and the Gallery viewer.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    0 8px 20px 0 light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 38%)), 0 36px 72px -24px light-dark(rgb(0 0 0 / 44%), rgb(0 0 0 / 74%))
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by form-input, offcanvas.
               </p>
             </li>
             <li
@@ -29754,7 +30417,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </li>
                 <li>
                   <code>
-                    var(--glass-shadow, var(--local-glass-shadow), 0 8px 20px -12px color-mix(in srgb, black 32%, transparent))
+                    var(--glass-shadow, var(--local-glass-shadow))
                   </code>
                 </li>
               </ul>
