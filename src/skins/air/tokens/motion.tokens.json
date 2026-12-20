@@ -1,7 +1,7 @@
 {
   "motion": {
     "duration": {
-      "$value": "0.333s",
+      "$value": "{motion.duration-structural}",
       "$type": "duration"
     },
     "easing": {
@@ -15,6 +15,39 @@
     "easing-exit": {
       "$value": "cubic-bezier(0.4, 0, 1, 1)",
       "$type": "cubicBezier"
+    },
+    "duration-feedback": {
+      "$value": "160ms",
+      "$type": "duration"
+    },
+    "duration-spatial": {
+      "$value": "240ms",
+      "$type": "duration"
+    },
+    "duration-structural": {
+      "$value": "360ms",
+      "$type": "duration"
+    },
+    "duration-entrance": {
+      "$value": "560ms",
+      "$type": "duration"
+    },
+    "easing-settle": {
+      "$value": "linear(0, 0.0638, 0.2033, 0.3653, 0.5201, 0.6535, 0.7607, 0.8425, 0.902, 0.9433, 0.9708, 0.988, 0.9981, 1.0035, 1.0058, 1.0063, 1.0058, 1.0049, 1.0039, 1.0029, 1.0021, 1.0015, 1.001, 1.0006, 1)",
+      "$type": "string",
+      "$description": "Unit step from rest, damping ratio 0.85 and natural frequency 40 rad/s. Sample every 10ms for 240ms, round to four decimals and set the last sample to 1."
+    },
+    "distance-sm": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "distance-md": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "distance-lg": {
+      "$value": "16px",
+      "$type": "dimension"
     }
   }
 }

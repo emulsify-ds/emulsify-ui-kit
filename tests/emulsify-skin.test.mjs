@@ -659,6 +659,51 @@ test('elevation resolves DTCG shadows into neutral, inheritable skin settings', 
   );
 });
 
+test('motion categories inherit legacy timing until a skin sets its own values', (t) => {
+  const root = fixture(t);
+  run(root, ['new', 'demo', '--extends', 'classic']);
+  writeJson(root, join(demo, 'tokens/motion.tokens.json'), {
+    motion: {
+      duration: { $value: '300ms' },
+      'duration-feedback': { $value: '120ms' },
+      'distance-sm': { $value: '2px' },
+      'easing-settle': { $value: 'linear(0, 1.02, 1)' },
+    },
+  });
+  run(root, [], { file: 'src/tokens/build-tokens.mjs' });
+  const { reference } = readJson(root, 'src/base/tokens/tokens.json');
+  const token = (key) => reference.find(({ name }) => name === '--mo-' + key);
+  for (const category of ['feedback', 'spatial', 'structural', 'entrance']) {
+    const { value, neutral } = token('duration-' + category);
+    assert.equal(neutral, token('duration').neutral);
+    assert.equal(value.classic, '0.333s');
+    assert.equal(value.demo, category === 'feedback' ? '120ms' : '300ms');
+  }
+  assert.equal(
+    token('easing-settle').value.classic,
+    token('easing').value.classic,
+  );
+  assert.equal(token('easing-settle').neutral, token('easing').neutral);
+  const css = read(root, beside(demo, skinTokens));
+  assert.match(css, /--mo-duration-feedback: 120ms;/u);
+  assert.match(css, /--mo-distance-sm: 2px;/u);
+  assert.match(css, /--mo-easing-settle: linear\(0, 1\.02, 1\);/u);
+  assert.doesNotMatch(
+    read(root, beside(classic, skinTokens)),
+    /--mo-(?:duration-|distance-|easing-settle)/u,
+  );
+
+  writeJson(
+    root,
+    join(demo, 'tokens/motion.tokens.json'),
+    readJson(source, 'src/skins/air/tokens/motion.tokens.json'),
+  );
+  run(root, [], { file: 'src/tokens/build-tokens.mjs' });
+  const air = read(root, beside(demo, skinTokens));
+  assert.match(air, /--mo-duration: var\(--mo-duration-structural\);/u);
+  assert.match(air, /--mo-duration-structural: 360ms;/u);
+});
+
 test('a child overrides one skin token without changing the inherited tokens', (t) => {
   const root = fixture(t);
   const build = 'src/tokens/build-tokens.mjs';

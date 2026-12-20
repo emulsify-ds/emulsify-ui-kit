@@ -78,10 +78,44 @@
     --op-80: 0.8;
     --op-90: 0.9;
     --op-100: 1;
-    --mo-duration: 0.333s;
+    --mo-duration: var(--mo-duration-structural);
     --mo-easing: cubic-bezier(0.4, 0, 0.2, 1);
     --mo-easing-enter: cubic-bezier(0, 0, 0.2, 1);
     --mo-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+    --mo-duration-feedback: 160ms;
+    --mo-duration-spatial: 240ms;
+    --mo-duration-structural: 360ms;
+    --mo-duration-entrance: 560ms;
+    --mo-easing-settle: linear(
+      0,
+      0.0638,
+      0.2033,
+      0.3653,
+      0.5201,
+      0.6535,
+      0.7607,
+      0.8425,
+      0.902,
+      0.9433,
+      0.9708,
+      0.988,
+      0.9981,
+      1.0035,
+      1.0058,
+      1.0063,
+      1.0058,
+      1.0049,
+      1.0039,
+      1.0029,
+      1.0021,
+      1.0015,
+      1.001,
+      1.0006,
+      1
+    );
+    --mo-distance-sm: 4px;
+    --mo-distance-md: 8px;
+    --mo-distance-lg: 16px;
     --el-flat: none;
     --el-raised:
       0 1px 2px 0 rgb(0 0 0 / 8%), 0 10px 24px -12px rgb(0 0 0 / 34%);

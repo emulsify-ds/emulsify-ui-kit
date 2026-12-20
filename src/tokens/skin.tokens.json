@@ -2973,6 +2973,46 @@
       "$value": "cubic-bezier(0, 0, 1, 1)",
       "$type": "cubicBezier",
       "$description": "Sets the easing curve for exits."
+    },
+    "duration-feedback": {
+      "$value": "{motion.duration}",
+      "$type": "duration",
+      "$description": "Times hover and focus changes to color, shadows and opacity."
+    },
+    "duration-spatial": {
+      "$value": "{motion.duration}",
+      "$type": "duration",
+      "$description": "Times changes to position and scale."
+    },
+    "duration-structural": {
+      "$value": "{motion.duration}",
+      "$type": "duration",
+      "$description": "Times panels, dialogs, menus and changes to layout."
+    },
+    "duration-entrance": {
+      "$value": "{motion.duration}",
+      "$type": "duration",
+      "$description": "Times one-time entrances when content first appears."
+    },
+    "easing-settle": {
+      "$value": "{motion.easing}",
+      "$type": "string",
+      "$description": "Lets a spatial move settle into its final position."
+    },
+    "distance-sm": {
+      "$value": "4px",
+      "$type": "dimension",
+      "$description": "Sets the short slide distance."
+    },
+    "distance-md": {
+      "$value": "8px",
+      "$type": "dimension",
+      "$description": "Sets the medium slide distance."
+    },
+    "distance-lg": {
+      "$value": "16px",
+      "$type": "dimension",
+      "$description": "Sets the long slide distance."
     }
   },
   "elevation": {

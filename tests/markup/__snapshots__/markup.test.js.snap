@@ -7215,7 +7215,7 @@ exports[`Base/Motion Motion 1`] = `
               duration
             </strong>
             <code>
-              0.333s
+              360ms
             </code>
             <button
               aria-label="Copy var(--mo-duration)"
@@ -7293,6 +7293,182 @@ exports[`Base/Motion Motion 1`] = `
                 class="sb-custom-property-name"
               >
                 var(--mo-easing-exit)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              duration-feedback
+            </strong>
+            <code>
+              160ms
+            </code>
+            <button
+              aria-label="Copy var(--mo-duration-feedback)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--mo-duration-feedback)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--mo-duration-feedback)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              duration-spatial
+            </strong>
+            <code>
+              240ms
+            </code>
+            <button
+              aria-label="Copy var(--mo-duration-spatial)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--mo-duration-spatial)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--mo-duration-spatial)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              duration-structural
+            </strong>
+            <code>
+              360ms
+            </code>
+            <button
+              aria-label="Copy var(--mo-duration-structural)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--mo-duration-structural)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--mo-duration-structural)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              duration-entrance
+            </strong>
+            <code>
+              560ms
+            </code>
+            <button
+              aria-label="Copy var(--mo-duration-entrance)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--mo-duration-entrance)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--mo-duration-entrance)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              easing-settle
+            </strong>
+            <code>
+              linear(0, 0.0638, 0.2033, 0.3653, 0.5201, 0.6535, 0.7607, 0.8425, 0.902, 0.9433, 0.9708, 0.988, 0.9981, 1.0035, 1.0058, 1.0063, 1.0058, 1.0049, 1.0039, 1.0029, 1.0021, 1.0015, 1.001, 1.0006, 1)
+            </code>
+            <button
+              aria-label="Copy var(--mo-easing-settle)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--mo-easing-settle)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--mo-easing-settle)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              distance-sm
+            </strong>
+            <code>
+              4px
+            </code>
+            <button
+              aria-label="Copy var(--mo-distance-sm)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--mo-distance-sm)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--mo-distance-sm)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              distance-md
+            </strong>
+            <code>
+              8px
+            </code>
+            <button
+              aria-label="Copy var(--mo-distance-md)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--mo-distance-md)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--mo-distance-md)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              distance-lg
+            </strong>
+            <code>
+              16px
+            </code>
+            <button
+              aria-label="Copy var(--mo-distance-lg)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--mo-distance-lg)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--mo-distance-lg)
               </code>
             </button>
           </li>
@@ -8662,7 +8838,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            499 tokens
+            507 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -14857,7 +15033,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    0.333s
+                    360ms
                   </code>
                 </dd>
                 <dt>
@@ -15036,6 +15212,398 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Used by accordion, audio-player, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, tabs, tags, teaser, video.
               </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--mo-duration-feedback skin times hover and focus changes to color, shadows and opacity."
+            >
+              <button
+                aria-label="Copy --mo-duration-feedback"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--mo-duration-feedback)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --mo-duration-feedback
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Times hover and focus changes to color, shadows and opacity.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    160ms
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    0.333s
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    0s
+                  </code>
+                </dd>
+              </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--mo-duration-spatial skin times changes to position and scale."
+            >
+              <button
+                aria-label="Copy --mo-duration-spatial"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--mo-duration-spatial)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --mo-duration-spatial
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Times changes to position and scale.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    240ms
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    0.333s
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    0s
+                  </code>
+                </dd>
+              </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--mo-duration-structural skin times panels, dialogs, menus and changes to layout."
+            >
+              <button
+                aria-label="Copy --mo-duration-structural"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--mo-duration-structural)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --mo-duration-structural
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Times panels, dialogs, menus and changes to layout.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    360ms
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    0.333s
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    0s
+                  </code>
+                </dd>
+              </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--mo-duration-entrance skin times one-time entrances when content first appears."
+            >
+              <button
+                aria-label="Copy --mo-duration-entrance"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--mo-duration-entrance)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --mo-duration-entrance
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Times one-time entrances when content first appears.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    560ms
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    0.333s
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    0s
+                  </code>
+                </dd>
+              </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--mo-easing-settle skin lets a spatial move settle into its final position."
+            >
+              <button
+                aria-label="Copy --mo-easing-settle"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--mo-easing-settle)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --mo-easing-settle
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Lets a spatial move settle into its final position.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    linear(0, 0.0638, 0.2033, 0.3653, 0.5201, 0.6535, 0.7607, 0.8425, 0.902, 0.9433, 0.9708, 0.988, 0.9981, 1.0035, 1.0058, 1.0063, 1.0058, 1.0049, 1.0039, 1.0029, 1.0021, 1.0015, 1.001, 1.0006, 1)
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    cubic-bezier(0.4, 0, 0.2, 1)
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    cubic-bezier(0, 0, 1, 1)
+                  </code>
+                </dd>
+              </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--mo-distance-sm skin sets the short slide distance."
+            >
+              <button
+                aria-label="Copy --mo-distance-sm"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--mo-distance-sm)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --mo-distance-sm
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the short slide distance.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    4px
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    4px
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    4px
+                  </code>
+                </dd>
+              </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--mo-distance-md skin sets the medium slide distance."
+            >
+              <button
+                aria-label="Copy --mo-distance-md"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--mo-distance-md)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --mo-distance-md
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the medium slide distance.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    8px
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    8px
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    8px
+                  </code>
+                </dd>
+              </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--mo-distance-lg skin sets the long slide distance."
+            >
+              <button
+                aria-label="Copy --mo-distance-lg"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--mo-distance-lg)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --mo-distance-lg
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the long slide distance.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    16px
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    16px
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    16px
+                  </code>
+                </dd>
+              </dl>
             </li>
             <li
               class="sb-token-card"

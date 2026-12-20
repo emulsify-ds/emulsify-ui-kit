@@ -286,6 +286,15 @@ function customProperties(prefix, entries, indent = '  ') {
           `${channels}${Number((Number(alpha) * 100).toFixed(10))}%)`,
       );
     const property = `${indent}--${prefix}-${name}:`;
+    if (
+      prefix === 'mo' &&
+      css.startsWith('linear(') &&
+      property.length + css.length + 2 > 80
+    ) {
+      const wrap = `\n${indent}  `;
+      const stops = css.slice(7, -1).split(/,\s*/u);
+      return `${property} linear(${wrap}${stops.join(`,${wrap}`)}\n${indent});`;
+    }
     if (prefix === 'el' && property.length + css.length + 2 > 80) {
       const wrap = `\n${indent}  `;
       const layers =
@@ -554,6 +563,22 @@ async function writeSkinModule(name, source) {
   const declarations = Object.values(groups).flatMap(
     ({ source: group, prefix }) => {
       const entries = groupValues(group, cssValue, source);
+      if (group === 'motion') {
+        const { motion } = skinSources.get(name);
+        // A project using the original hook also follows structural changes
+        // made after the build, including previews in Skin Settings.
+        if (motion.duration.$value === '{motion.duration-structural}')
+          entries.duration = 'var(--mo-duration-structural)';
+        // Leave inherited categories tied to the live duration and easing
+        // hooks, and distances to spacing, through the motion mixins' fallbacks.
+        for (const [key, token] of Object.entries(motion)) {
+          if (
+            token === contract.motion[key] &&
+            /^(?:duration-|easing-settle|distance-)/u.test(key)
+          )
+            delete entries[key];
+        }
+      }
       if (group === 'elevation') {
         // mergeValues shares untouched contract groups. Leave existing skins'
         // CSS alone until the skin or an ancestor supplies an elevation role.

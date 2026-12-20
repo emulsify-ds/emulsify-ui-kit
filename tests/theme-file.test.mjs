@@ -311,6 +311,42 @@ test('skin settings round trip skin metadata, foundation tokens, and documented 
   assert.equal(settingsCss(':root {}').skin, 'none');
 });
 
+test('skin settings accept the Air settle curve and keep existing curves cubic', () => {
+  const settle = tokens.reference.find(
+    ({ name }) => name === '--mo-easing-settle',
+  );
+  const curve = settle.value.air;
+  const stops = curve.slice(7, -1).split(',').map(Number);
+  assert.ok(stops.length >= 20);
+  assert.equal(stops[0], 0);
+  assert.equal(stops.at(-1), 1);
+  const peak = Math.max(...stops);
+  assert.ok(peak > 1 && peak <= 1.03);
+  const index = stops.indexOf(peak);
+  for (let i = 1; i < stops.length; i++) {
+    assert.ok(i <= index ? stops[i] > stops[i - 1] : stops[i] < stops[i - 1]);
+  }
+  for (const value of [curve, settle.value.classic]) {
+    const parsed = settingsCss(':root { --mo-easing-settle: ' + value + '; }');
+    assert.equal(parsed.root['--mo-easing-settle'], value);
+  }
+  for (const value of [
+    'linear(1)',
+    'linear(0, , 1)',
+    'linear(0, var(--x), 1)',
+    'cubic-bezier(2,0,1,1)',
+  ]) {
+    assert.throws(
+      () => settingsCss(':root { --mo-easing-settle: ' + value + '; }'),
+      /--mo-easing-settle requires/,
+    );
+  }
+  assert.throws(
+    () => settingsCss(':root { --mo-easing: ' + curve + '; }'),
+    /valid cubicBezier/,
+  );
+});
+
 test('skin settings rebind role hooks at every Container without permitting new overrides', () => {
   const root = {
     '--cta-background-color': 'var(--clr-link)',
