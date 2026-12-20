@@ -214,8 +214,16 @@ async function press(page, node, { card, pseudo }, skin, pointer = node) {
         const inner = card && skin === 'classic';
         const surface = inner ? box.querySelector('.teaser__inner') : box;
         const style = getComputedStyle(surface, inner ? null : pseudo);
+        // A link's underline or a card's own transition can replace the
+        // shadow transition while the final press paint still looks correct.
+        const index = style.transitionProperty
+          .split(', ')
+          .indexOf('box-shadow');
+        const times = style.transitionDuration.split(', ');
         return {
           paint: [style.backgroundColor, style.boxShadow],
+          duration: index < 0 ? 0 : parseFloat(times[index % times.length]),
+          reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
           bounds: [
             box.getBoundingClientRect().toJSON(),
             el.getBoundingClientRect().toJSON(),
@@ -245,7 +253,16 @@ async function press(page, node, { card, pseudo }, skin, pointer = node) {
       'Control was not pressed',
     );
     assert.deepEqual(down.bounds, before.bounds, 'Press moved the hit area');
-    return !isDeepStrictEqual(down.paint, before.paint);
+    const changed = !isDeepStrictEqual(down.paint, before.paint);
+    if (changed) {
+      const timing = skin === 'air' ? [0.08, 0.24] : [0.1665, 0.333];
+      assert.deepEqual(
+        [down.duration, before.duration],
+        down.reduced ? [0, 0] : timing,
+        'Expected half feedback on press and spatial timing on release',
+      );
+    }
+    return changed;
   } finally {
     // Release outside the control to avoid navigation or a selection change.
     await page.mouse.move(1, 1);

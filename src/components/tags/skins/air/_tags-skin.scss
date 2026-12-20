@@ -21,7 +21,7 @@
   }
 
   .tags__link {
-    @include interaction.press;
+    @include interaction.press($properties: text-decoration-thickness);
 
     padding: var(--tags-padding, #{space(4)} #{space(12)});
     border: var(--bw-sm) solid var(--tags-border-color, var(--clr-link));
@@ -112,7 +112,7 @@
     }
 
     &:is(a) {
-      @include link-underline($pointer-only: true);
+      @include link-underline($transition: false, $pointer-only: true);
     }
   }
 

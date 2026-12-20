@@ -21,7 +21,7 @@
   }
 
   .tags__link {
-    @include interaction.press;
+    @include interaction.press($properties: text-decoration-thickness);
 
     @include body-s;
 
@@ -87,7 +87,7 @@
     }
 
     &:is(a) {
-      @include link-underline;
+      @include link-underline($transition: false);
     }
   }
 
