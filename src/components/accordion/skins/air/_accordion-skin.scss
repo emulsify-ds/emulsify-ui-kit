@@ -20,6 +20,7 @@
     );
     @include glass.glass(
       regular,
+      $elevation: raised,
       $paint: var(--local-accordion-glass-paint),
       $solid-paint: var(--clr-layer)
     );

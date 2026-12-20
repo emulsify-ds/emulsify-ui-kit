@@ -624,6 +624,15 @@ test('elevation resolves DTCG shadows into neutral, inheritable skin settings', 
     ['--el-flat', '--el-raised', '--el-lifted', '--el-floating', '--el-modal'],
   );
   const css = read(root, beside(demo, skinTokens)).replace(/\s+/gu, ' ');
+  const [fallback, adaptive] = css.split(
+    '@supports (color: light-dark(white, black))',
+  );
+  assert.ok(
+    fallback.includes(
+      `--el-lifted: ${first}, 0 10px 24px -12px rgb(0 0 0 / 34%);`,
+    ),
+  );
+  assert.ok(adaptive.includes(`--el-lifted: ${both};`));
   for (const { name, value, neutral, tier, type } of roles) {
     assert.equal(type, 'shadow');
     assert.equal(tier, 'skin');

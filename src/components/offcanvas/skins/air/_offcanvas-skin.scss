@@ -20,6 +20,7 @@
       @include glass.glass(
         regular,
         always,
+        $elevation: modal,
         $paint: var(--offcanvas-background, #{glass.paint(regular)}),
         $solid-paint: var(--offcanvas-background, var(--clr-background))
       );

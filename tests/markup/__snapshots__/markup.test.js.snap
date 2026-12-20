@@ -14740,7 +14740,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-lifted skin raises interactive cards and controls on hover or keyboard focus."
+              data-token-keywords="--el-lifted skin raises interactive cards and controls on hover or keyboard focus. cta teaser"
             >
               <button
                 aria-label="Copy --el-lifted"
@@ -14786,10 +14786,13 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by cta, teaser.
+              </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-floating skin sets the shadow for menus, pickers, popovers and stuck bars."
+              data-token-keywords="--el-floating skin sets the shadow for menus, pickers, popovers and stuck bars. main"
             >
               <button
                 aria-label="Copy --el-floating"
@@ -14835,10 +14838,13 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by main.
+              </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-modal skin sets the shadow for dialogs, offcanvas panes and the gallery viewer."
+              data-token-keywords="--el-modal skin sets the shadow for dialogs, offcanvas panes and the gallery viewer. offcanvas"
             >
               <button
                 aria-label="Copy --el-modal"
@@ -14884,6 +14890,9 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by offcanvas.
+              </p>
             </li>
             <li
               class="sb-token-card"
@@ -30005,7 +30014,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </li>
                 <li>
                   <code>
-                    var(--glass-shadow, var(--local-glass-shadow), 0 8px 20px -12px color-mix(in srgb, black 32%, transparent))
+                    var(--glass-shadow, var(--local-glass-shadow))
                   </code>
                 </li>
               </ul>

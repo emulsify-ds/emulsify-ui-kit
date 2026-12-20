@@ -51,6 +51,13 @@ $link-active: ':has(.teaser__heading-link:is(:hover, :focus-visible))';
 
 @mixin -teaser-panel-hover($surface: regular, $opaque: false) {
   $paint: glass.paint($surface, $hover: true);
+
+  --local-teaser-hover-shadow: var(
+    --teaser-box-shadow-hover,
+    var(--glass-shadow, var(--local-glass-shadow))
+  );
+
+  @include glass.elevation(lifted);
   @if $surface == inverse {
     $paint: color-mix(
       in srgb,
@@ -59,15 +66,6 @@ $link-active: ':has(.teaser__heading-link:is(:hover, :focus-visible))';
       transparent
     );
   }
-
-  --local-teaser-hover-shadow: var(
-    --teaser-box-shadow-hover,
-    var(
-      --glass-shadow,
-      var(--local-glass-shadow),
-      0 8px 20px -12px color-mix(in srgb, black 32%, transparent)
-    )
-  );
 
   @if not $opaque {
     @include glass.glass-hover(

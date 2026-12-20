@@ -10,6 +10,7 @@
   @include glass.glass(
     regular,
     always,
+    $elevation: floating,
     $paint: var(
         --main-nav-panel-background,
         var(--local-main-nav-panel-background)

@@ -84,16 +84,27 @@
     --mo-easing-exit: cubic-bezier(0.4, 0, 1, 1);
     --el-flat: none;
     --el-raised:
-      0 1px 2px 0 light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 30%)),
-      0 10px 24px -12px light-dark(rgb(0 0 0 / 34%), rgb(0 0 0 / 60%));
+      0 1px 2px 0 rgb(0 0 0 / 8%), 0 10px 24px -12px rgb(0 0 0 / 34%);
     --el-lifted:
-      0 2px 4px 0 light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 30%)),
-      0 16px 32px -14px light-dark(rgb(0 0 0 / 36%), rgb(0 0 0 / 64%));
+      0 2px 4px 0 rgb(0 0 0 / 8%), 0 16px 32px -14px rgb(0 0 0 / 36%);
     --el-floating:
-      0 4px 10px 0 light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 34%)),
-      0 22px 44px -18px light-dark(rgb(0 0 0 / 38%), rgb(0 0 0 / 68%));
+      0 4px 10px 0 rgb(0 0 0 / 10%), 0 22px 44px -18px rgb(0 0 0 / 38%);
     --el-modal:
-      0 8px 20px 0 light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 38%)),
-      0 36px 72px -24px light-dark(rgb(0 0 0 / 44%), rgb(0 0 0 / 74%));
+      0 8px 20px 0 rgb(0 0 0 / 12%), 0 36px 72px -24px rgb(0 0 0 / 44%);
+
+    @supports (color: light-dark(white, black)) {
+      --el-raised:
+        0 1px 2px 0 light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 30%)),
+        0 10px 24px -12px light-dark(rgb(0 0 0 / 34%), rgb(0 0 0 / 60%));
+      --el-lifted:
+        0 2px 4px 0 light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 30%)),
+        0 16px 32px -14px light-dark(rgb(0 0 0 / 36%), rgb(0 0 0 / 64%));
+      --el-floating:
+        0 4px 10px 0 light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 34%)),
+        0 22px 44px -18px light-dark(rgb(0 0 0 / 38%), rgb(0 0 0 / 68%));
+      --el-modal:
+        0 8px 20px 0 light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 38%)),
+        0 36px 72px -24px light-dark(rgb(0 0 0 / 44%), rgb(0 0 0 / 74%));
+    }
   }
 }
