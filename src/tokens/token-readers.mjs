@@ -69,6 +69,30 @@ function styleReferences(source, typography, mixins, seen = new Set()) {
   const names = new Set(
     [...scss.matchAll(cssVariables)].map(([, name]) => name),
   );
+  // Air selects the outer shadow inside the library. Trace the call site
+  // so individual components only list the roles they actually request.
+  for (const [, mixin, first, options] of scss.matchAll(
+    /@include\s+glass\.(glass|elevation)\(\s*([\w$-]+)([^;]*);/gu,
+  )) {
+    if (/\$shadow:\s*none\b/u.test(options)) continue;
+    const role = /\$elevation:\s*([\w-]+)/u.exec(options)?.[1];
+    if (mixin === 'elevation' || role) {
+      names.add('--el-' + (role ?? first));
+    } else if (first.startsWith('$')) {
+      // Local wrappers pass the surface through as their first argument.
+      for (const [, surface] of scss.matchAll(
+        /@include\s+-[\w-]+\(\s*(clear|media|control|photo|regular|primary|inverse)\b/gu,
+      )) {
+        names.add(
+          ['clear', 'media'].includes(surface) ? '--el-flat' : '--el-raised',
+        );
+      }
+    } else {
+      names.add(
+        ['clear', 'media'].includes(first) ? '--el-flat' : '--el-raised',
+      );
+    }
+  }
   // Base aliases these properties outside the mixin bodies we inspect.
   for (const [, key] of scss.matchAll(
     /\$motion-(duration|easing(?:-enter|-exit)?)\b/gu,

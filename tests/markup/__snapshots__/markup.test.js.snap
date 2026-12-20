@@ -14636,7 +14636,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-flat skin keeps reading surfaces, fields and joined surfaces on the page plane."
+              data-token-keywords="--el-flat skin keeps reading surfaces, fields and joined surfaces on the page plane. banner gallery video"
             >
               <button
                 aria-label="Copy --el-flat"
@@ -14682,10 +14682,13 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by banner, gallery, video.
+              </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-raised skin sets the resting shadow for cards, panels and buttons."
+              data-token-keywords="--el-raised skin sets the resting shadow for cards, panels and buttons. accordion announcement aside audio-player back-to-top banner base callout code container cta form-input forms header jump-menu language link-group main offcanvas pager process-list search slider social stats-group tabs teaser text-with-media"
             >
               <button
                 aria-label="Copy --el-raised"
@@ -14711,7 +14714,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    none
+                    0 1px 2px 0 light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 30%)), 0 10px 24px -12px light-dark(rgb(0 0 0 / 34%), rgb(0 0 0 / 60%))
                   </code>
                 </dd>
                 <dt>
@@ -14731,6 +14734,9 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, form-input, forms, header, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, slider, social, stats-group, tabs, teaser, text-with-media.
+              </p>
             </li>
             <li
               class="sb-token-card"
@@ -14760,7 +14766,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    none
+                    0 2px 4px 0 light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 30%)), 0 16px 32px -14px light-dark(rgb(0 0 0 / 36%), rgb(0 0 0 / 64%))
                   </code>
                 </dd>
                 <dt>
@@ -14809,7 +14815,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    none
+                    0 4px 10px 0 light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 34%)), 0 22px 44px -18px light-dark(rgb(0 0 0 / 38%), rgb(0 0 0 / 68%))
                   </code>
                 </dd>
                 <dt>
@@ -14858,7 +14864,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    none
+                    0 8px 20px 0 light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 38%)), 0 36px 72px -24px light-dark(rgb(0 0 0 / 44%), rgb(0 0 0 / 74%))
                   </code>
                 </dd>
                 <dt>

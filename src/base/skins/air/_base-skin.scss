@@ -15,9 +15,6 @@
   --local-glass-rim-opacity: 14%;
   --local-glass-glow-opacity: 5%;
   --local-glass-hairline-opacity: 18%;
-  --local-glass-ambient-shadow:
-    0 1px 2px color-mix(in srgb, black 30%, transparent),
-    0 10px 24px -12px color-mix(in srgb, black 60%, transparent);
 }
 
 @include skin(base) {
@@ -42,9 +39,11 @@
     --local-glass-rim-opacity: 22%;
     --local-glass-glow-opacity: 8%;
     --local-glass-hairline-opacity: 16%;
-    --local-glass-ambient-shadow:
-      0 1px 2px color-mix(in srgb, black 8%, transparent),
-      0 10px 24px -12px color-mix(in srgb, black 34%, transparent);
+  }
+
+  // Keep the former ambient shadow name readable for one release.
+  :where(:root, [data-component-colorway]) {
+    --local-glass-ambient-shadow: var(--el-raised);
   }
 
   :where([data-component-colorway~='dark']) {

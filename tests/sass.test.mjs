@@ -269,6 +269,8 @@ describe('Air glass()', () => {
           ),
         );
         assert.ok(css.includes(`${filterPrefix}blur(var(--glass-blur,`));
+        const role = ['clear', 'media'].includes(surface) ? 'flat' : 'raised';
+        assert.ok(css.includes(`var(--local-glass-rims), var(--el-${role})`));
         const refraction = `${filterPrefix}url("/assets/air/refraction.svg#${lens}") blur(var(--glass-blur,`;
         assert.ok(css.includes(refraction));
         assert.ok(
@@ -314,6 +316,32 @@ describe('Air glass()', () => {
       }
     });
   }
+
+  it('changes only the outer shadow and retains the override on interaction', () => {
+    const { css } = sass.compileString(
+      `${source}
+      .panel {
+        @include glass.glass(regular, $elevation: floating);
+        &:hover { @include glass.elevation(lifted); }
+      }`,
+      sassOptions,
+    );
+    assert.match(css, /--local-glass-rims:\s*inset/u);
+    assert.match(css, /var\(--local-glass-rims\), var\(--el-floating\)/u);
+    assert.match(
+      css,
+      /\.panel:hover\s*\{\s*--local-glass-shadow: var\(--local-glass-rims\), var\(--el-lifted\);/u,
+    );
+    assert.equal(css.match(/box-shadow: var\(--glass-shadow,/gu).length, 1);
+    assert.throws(
+      () =>
+        sass.compileString(
+          `${source} .panel { @include glass.glass(control, $elevation: high); }`,
+          sassOptions,
+        ),
+      /Unknown Air glass elevation/u,
+    );
+  });
 
   it('preserves complete paint overrides in both states and fallbacks', () => {
     const { css } = sass.compileString(
