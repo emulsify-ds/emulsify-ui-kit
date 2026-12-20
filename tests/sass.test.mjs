@@ -260,6 +260,10 @@ describe('Air glass()', () => {
           `${source} .material { @include glass.glass(${surface}, ${backdrop}); }`,
           sassOptions,
         );
+        assert.match(
+          css,
+          /@media \(prefers-contrast: more\) \{\s*\.material \{\s*--local-glass-rims: 0 0 transparent;/u,
+        );
         const filterPrefix = `backdrop-filter: ${backdrop === 'contextual' ? 'var(--local-glass-context) ' : ''}`;
         const lens =
           size === 'control' ? 'emulsify-lens' : 'emulsify-lens-large';
@@ -294,7 +298,7 @@ describe('Air glass()', () => {
         );
         assert.match(
           css,
-          /@media \(prefers-reduced-transparency: reduce\) \{\s*\.material \{[^}]*background-color: var\(--local-glass-solid-paint\);[^}]*backdrop-filter: none;/u,
+          /@media \(prefers-reduced-transparency: reduce\), \(prefers-contrast: more\) \{\s*\.material \{[^}]*background-color: var\(--local-glass-solid-paint\);[^}]*backdrop-filter: none;/u,
         );
         assert.match(
           css,

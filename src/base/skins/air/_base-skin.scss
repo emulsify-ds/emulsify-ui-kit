@@ -28,6 +28,11 @@
     --local-glass-saturation: 160%;
 
     color-scheme: var(--clr-scheme);
+
+    @media (prefers-contrast: more) {
+      --bw-focus: 3px;
+      --local-line-opacity: 100%;
+    }
   }
 
   :where(:root, [data-component-colorway~='light']) {
@@ -68,6 +73,14 @@
   @media (prefers-color-scheme: dark) {
     :root {
       @include -dark-glass;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root,
+    [data-component-colorway] {
+      --local-glass-hairline-opacity: 76%;
+      --local-glass-control-edge-opacity: 76%;
     }
   }
 }

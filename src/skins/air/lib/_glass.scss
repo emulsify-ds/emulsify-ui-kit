@@ -156,6 +156,11 @@ $surfaces: (
       color-mix(in srgb, white var(--local-glass-rim-opacity, 22%), transparent),
     inset 0 0 18px
       color-mix(in srgb, white var(--local-glass-glow-strength), transparent);
+
+  // Keep the outer elevation valid in a comma-separated shadow list.
+  @media (prefers-contrast: more) {
+    --local-glass-rims: 0 0 transparent;
+  }
 }
 
 @mixin glass(
@@ -243,7 +248,7 @@ $surfaces: (
     }
   }
 
-  @media (prefers-reduced-transparency: reduce) {
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
     #{$background-property}: var(--local-glass-solid-paint);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -305,8 +310,8 @@ $surfaces: (
   // Either ring remains visible when the image behind the control changes.
   @media screen and (forced-colors: none) {
     box-shadow:
-      0 0 0 2px white,
-      0 0 0 4px black,
+      0 0 0 var(--bw-focus, 2px) white,
+      0 0 0 calc(2 * var(--bw-focus, 2px)) black,
       var(--glass-shadow, var(--local-glass-shadow));
   }
 }

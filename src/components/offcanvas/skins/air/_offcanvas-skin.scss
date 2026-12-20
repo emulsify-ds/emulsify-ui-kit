@@ -59,7 +59,8 @@
         -webkit-backdrop-filter: blur(4px);
         backdrop-filter: blur(4px);
 
-        @media (prefers-reduced-transparency: reduce),
+        @media (prefers-contrast: more),
+          (prefers-reduced-transparency: reduce),
           (forced-colors: active),
           print {
           -webkit-backdrop-filter: none;
