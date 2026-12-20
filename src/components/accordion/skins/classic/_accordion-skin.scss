@@ -11,7 +11,7 @@ $rule-color: color-mix(in srgb, var(--clr-primary) 25%, transparent);
     color: var(--clr-body);
 
     @media (prefers-contrast: more) {
-      --local-accordion-rule-color: var(--clr-border);
+      --local-accordion-rule-color: var(--clr-body);
     }
   }
 

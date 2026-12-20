@@ -11,8 +11,11 @@
  * data-tabs-fragment applies scroll clearance just for the linked list.
  * An overflowing list scrolls horizontally to reveal the selection, even
  * when a fragment or a browser match selects a tab without focusing it.
+ * Without scroll-state queries, data-tabs-overflow enables a scroll timeline.
+ * Without either CSS feature, data-tabs-scroll-start and data-tabs-scroll-end
+ * mark the edges with more tabs beyond them.
  * Drupal.behaviors.emulsifyTabs uses the emulsify-tabs once key and releases
- * listeners, pending scrolling and markers on unload.
+ * listeners, resize observation, pending scrolling and markers on unload.
  */
 
 /**
@@ -157,18 +160,16 @@
         tabindex: panel.getAttribute('tabindex'),
       }),
     );
-    const defaultIndex = Math.max(
-      0,
-      tabs.findIndex(
-        /**
-         * Looks for the selected tab declared in the initial markup.
-         *
-         * @param {HTMLElement} tab - A tab from the validated set.
-         * @returns {boolean} Whether the tab is marked as selected.
-         */
-        (tab) => tab.getAttribute('aria-selected') === 'true',
-      ),
-    );
+    /**
+     * Check the current selection in this widget's validated tab list.
+     *
+     * @param {HTMLElement} tab - A tab in this widget.
+     * @returns {boolean} Whether the tab is marked as selected.
+     */
+    function isSelected(tab) {
+      return tab.getAttribute('aria-selected') === 'true';
+    }
+    const defaultIndex = Math.max(0, tabs.findIndex(isSelected));
 
     /**
      * Scroll only the row, leaving the document and enclosing panels in place.
@@ -345,6 +346,42 @@
     selectFragment();
     window.addEventListener('hashchange', selectFragment, options);
 
+    let observer;
+    if (!window.CSS?.supports?.('container-type', 'scroll-state')) {
+      const timeline = window.CSS?.supports?.(
+        'animation-timeline',
+        'scroll(self inline)',
+      );
+
+      /** Mark hidden edges, allowing for fractional offsets and overscroll. */
+      function updateEdges() {
+        const max = list.scrollWidth - list.clientWidth;
+        if (timeline) {
+          list.toggleAttribute('data-tabs-overflow', max > 0);
+          return;
+        }
+        const sign = getComputedStyle(list).direction === 'rtl' ? -1 : 1;
+        const start = Math.max(0, Math.min(max, sign * list.scrollLeft));
+        list.toggleAttribute('data-tabs-scroll-start', start > 1);
+        list.toggleAttribute('data-tabs-scroll-end', max - start > 1);
+      }
+
+      /** Reveal the selection again when a fitting row starts overflowing. */
+      function resize() {
+        const selected = tabs.find(isSelected);
+        if (selected) revealTab(selected);
+        updateEdges();
+      }
+
+      updateEdges();
+      if (!timeline) list.addEventListener('scroll', updateEdges, options);
+      if (window.ResizeObserver) {
+        observer = new window.ResizeObserver(resize);
+        observer.observe(list);
+        for (const tab of tabs) observer.observe(tab);
+      } else window.addEventListener('resize', resize, options);
+    }
+
     list.addEventListener(
       'focusin',
       /**
@@ -416,6 +453,10 @@
        */
       () => {
         controller.abort();
+        observer?.disconnect();
+        list.removeAttribute('data-tabs-overflow');
+        list.removeAttribute('data-tabs-scroll-start');
+        list.removeAttribute('data-tabs-scroll-end');
         window.cancelAnimationFrame(scrollFrame);
         widget.removeAttribute('data-tabs-enhanced');
         select(defaultIndex);

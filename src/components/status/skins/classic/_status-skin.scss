@@ -19,9 +19,11 @@
     );
 
     @media (prefers-contrast: more) {
+      --local-status-border-color: var(--clr-body);
+
       border-inline-start-color: var(
         --status-border-inline-start-color,
-        var(--clr-body)
+        var(--local-status-border-color)
       );
     }
 

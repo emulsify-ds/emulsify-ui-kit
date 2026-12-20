@@ -13746,7 +13746,10 @@
             "horizontal-plain"
           ],
           "data-tabs-enhanced": [],
-          "data-tabs-fragment": []
+          "data-tabs-fragment": [],
+          "data-tabs-overflow": [],
+          "data-tabs-scroll-end": [],
+          "data-tabs-scroll-start": []
         },
         "customProperties": {
           "--tabs-background-color-hover": [

@@ -181,45 +181,99 @@ $panel-roles:
       color-scheme: var(--clr-scheme);
     }
 
-    // Fade only a scrollable edge. Keep the rim and focus outline intact.
+    // Follow the nearest explicit direction. The build lowers :dir() to :lang().
+    :where([dir='rtl' i]) {
+      --local-tabs-direction: left;
+    }
+
+    :where([dir='ltr' i]) {
+      --local-tabs-direction: right;
+    }
+
     @supports (container-type: scroll-state) {
+      // Align the sticky overlay with the scrollport, including the gutters
+      // reserved for the selected tab's rim and focus outline.
       .tabs__nav {
         &::before {
           pointer-events: none;
           content: '';
           position: sticky;
           z-index: 1;
-          inset-inline-start: 0;
+          inset-inline-start: calc(-1 * var(--local-tabs-gutter));
           flex: none;
           box-sizing: content-box;
           inline-size: 100%;
+          margin-block-end: calc(-1 * #{space(8)});
           margin-inline: calc(-1 * var(--local-tabs-gutter))
             calc(-100% - var(--local-tabs-gutter) - #{space(8)});
           padding-inline: var(--local-tabs-gutter);
-          background-image:
-            linear-gradient(
-              to right,
-              var(--local-tabs-left, transparent),
-              transparent #{space(16)}
-            ),
-            linear-gradient(
-              to left,
-              var(--local-tabs-right, transparent),
-              transparent #{space(16)}
-            );
+          background-image: linear-gradient(
+            to var(--local-tabs-direction, right),
+            var(--local-tabs-start, transparent),
+            transparent var(--local-tabs-gutter),
+            transparent calc(100% - var(--local-tabs-gutter)),
+            var(--local-tabs-end, transparent)
+          );
         }
 
-        @container scroll-state(scrollable: left) {
+        @container scroll-state(scrollable: inline-start) {
           &::before {
-            --local-tabs-left: var(--local-tabs-track);
+            --local-tabs-start: var(--local-tabs-track);
           }
         }
 
-        @container scroll-state(scrollable: right) {
+        @container scroll-state(scrollable: inline-end) {
           &::before {
-            --local-tabs-right: var(--local-tabs-track);
+            --local-tabs-end: var(--local-tabs-track);
           }
         }
+      }
+    }
+
+    // Mask the scrolling row itself in engines that misplace sticky
+    // overlays in right-to-left text. Only the gutter fades.
+    .tabs__nav:is(
+      [data-tabs-overflow],
+      [data-tabs-scroll-start],
+      [data-tabs-scroll-end]
+    ) {
+      mask-image: linear-gradient(
+        to var(--local-tabs-direction, right),
+        var(--local-tabs-start, black),
+        black var(--local-tabs-gutter),
+        black calc(100% - var(--local-tabs-gutter)),
+        var(--local-tabs-end, black)
+      );
+    }
+
+    .tabs__nav[data-tabs-scroll-start] {
+      --local-tabs-start: transparent;
+    }
+
+    .tabs__nav[data-tabs-scroll-end] {
+      --local-tabs-end: transparent;
+    }
+
+    @supports (animation-timeline: scroll(self inline)) and
+      (not (container-type: scroll-state)) {
+      // When the row fits, remove the animation. Some engines otherwise
+      // retain the last frame of an inactive timeline.
+      @keyframes tabs-overflow {
+        0%,
+        99.99% {
+          --local-tabs-end: transparent;
+        }
+
+        0.01%,
+        100% {
+          --local-tabs-start: transparent;
+        }
+      }
+
+      .tabs__nav[data-tabs-overflow] {
+        animation-name: tabs-overflow;
+        animation-fill-mode: both;
+        animation-timeline: scroll(self inline);
       }
     }
 
