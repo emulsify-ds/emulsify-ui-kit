@@ -7252,12 +7252,23 @@ exports[`Base/Motion Motion 1`] = `
             <span />
           </div>
         </div>
+        <p
+          id="motion-press-help"
+        >
+          Press and hold Replay timings, or focus the button and hold Space. In Air, the label moves down 1 px and settles back on release. Classic changes only the fill. With reduced motion, the fill changes instantly and the label stays still.
+        </p>
         <button
           aria-controls="motion-timings"
-          class="js-motion-replay sb-motion__button"
+          aria-describedby="motion-press-help"
+          class="cta cta--secondary js-motion-replay"
+          data-cta-variant="secondary"
           type="button"
         >
-          Replay timings
+          <span
+            class="cta__label"
+          >
+            Replay timings
+          </span>
         </button>
         <h2>
           Tokens

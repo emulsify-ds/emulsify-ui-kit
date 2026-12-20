@@ -41,7 +41,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run components:index` | Regenerate the full and compact component indexes. |
 | `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
 | `npm run test:motion` | Check paired and reduced motion. |
-| `npm run test:states` | Check Air hover, selection and focus. |
+| `npm run test:states` | Check hover, selection, focus and press. |
 | `npm run test:layout` | Check Storybook for layout shift, browser errors and warnings, failed or cross-origin requests, and overflow at 320px. |
 | `npm run test:rendered-contrast` | Sample real text and form contrast across skins, colorways and palettes in the built Storybook. [Rendered contrast](docs/styling.md#check-rendered-contrast) |
 | `npm run test:palette-reach` | Verify both test palettes in each colorway and variation. |

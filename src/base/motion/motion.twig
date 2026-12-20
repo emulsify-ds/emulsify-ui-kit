@@ -1,3 +1,4 @@
+{% import '@base/_editor-controls.twig' as ui %}
 {% set motion__feedback = [
   {
     heading: 'Transition',
@@ -45,12 +46,13 @@
       <div {{ add_attributes(motion__track_attributes) }}><span></span></div>
     {% endfor %}
   </div>
-  {% set motion__replay_attributes = {
-    class: bem('button', [], 'sb-motion', ['js-motion-replay']),
-    type: 'button',
+  {% set motion__press_attributes = { id: 'motion-press-help' } %}
+  <p {{ add_attributes(motion__press_attributes) }}>Press and hold Replay timings, or focus the button and hold Space. In Air, the label moves down 1 px and settles back on release. Classic changes only the fill. With reduced motion, the fill changes instantly and the label stays still.</p>
+  {{ ui.action('Replay timings', {
+    class: ['js-motion-replay'],
     'aria-controls': motion__timings_attributes.id,
-  } %}
-  <button {{ add_attributes(motion__replay_attributes) }}>Replay timings</button>
+    'aria-describedby': motion__press_attributes.id,
+  }) }}
 
   {% include '../../util/_token-groups.twig' with { sections: sections } only %}
 

@@ -108,7 +108,8 @@ The global stylesheet establishes a root query container for standalone componen
 | `motion-safe` | Apply movement or resizing only when the user expresses no reduced-motion preference. |
 | `transition($properties, $duration, $delay, $allow-discrete: false, $category: structural, $settle: false)` | Transition the listed properties with the standard curve. Only the properties that change geometry are gated by `motion-safe`. |
 | `state-transition($properties, $duration, $delay, $allow-discrete: false, $category: structural, $settle: false)` | Declare the properties and exit curve on the resting selector. With reduced motion only opacity can animate, with visibility, display and overlay retained for the fade. |
-| `state-enter` | Choose the entrance curve on the active selector. Keep the same properties, delay and duration in both directions. |
+| `state-enter($press: ())` | Choose the entrance curve on the active selector. For a custom transition list that includes press feedback, pass the properties in order so the shadow keeps standard easing. |
+| `press-feedback($ink, …)` | Use a skin’s `interaction.press` wrapper to paint an enabled control while held. See the [interaction states](#interaction-states) and try **Replay timings** in **Base → Motion**. |
 | `interaction-transition($properties, $duration, $delay, $category: structural, $settle: false)` | Pair the two mixins for a control that responds to hover and visible keyboard focus. |
 | `transition-start($opacity: null, $translate: null, $scale: null)` | Set the first frame with `@starting-style`. Translation and scaling are gated by `motion-safe`. |
 | `fade($duration, $delay, $category: structural)` | Transition opacity with the standard curve. |
@@ -398,13 +399,32 @@ For solid Air, set `--glass-blur: 0` and `--glass-opacity: 100%` on `:root`. Whe
 
 ### Hover and keyboard focus
 
-Load `src/skins/air/lib/_interaction.scss` and use `interaction.highlight` for enabled controls. It applies the same paint on keyboard focus and inside `@media (hover: hover)` for pointers. Keep the Base focus ring. Preserve the current item’s selection mark and fill when the pointer moves over it. Use the feedback duration for the change in both directions.
+Load `src/skins/air/lib/_interaction.scss` and use `interaction.highlight` for enabled controls. It applies the same paint on keyboard focus and inside `@media (hover: hover)` for pointers. Keep the Base focus ring. Preserve the current item’s selection mark and fill when the pointer moves over it. Use the feedback duration for hover tint in both directions. A shadow shared with press feedback returns over the spatial duration.
 
 On regular, control and clear glass, `glass.glass-hover()` mixes the local link color into the tint (8% in light and 12% in dark), increases tint opacity by 8 percentage points, brightens the top rim by 20 points and sets the inner glow to 14%. Raised controls and linked cards take the lifted shadow without moving. Clear controls stay flat. Pass `$elevation: floating` to keep a floating control at its original depth. Primary glass goes solid with a 22% glow.
 
 Fields keep the 4% ink wash. Their edges mix 40% toward the link color, or 50% for unchecked checkboxes and radios. Disabled controls keep their resting appearance.
 
 Run `npm run test:states` after building Storybook. The check samples painted pixels in light and dark and tabs to each control. It requires a 1.1:1 hover change or a changed rim or shadow, a 1.2:1 difference between the selection mark and hovered paint, and a separate focus ring. Use `-- --colorway blue-plate` to check another colorway.
+
+### Interaction states
+
+| State | Air | Classic |
+| --- | --- | --- |
+| Rest | Raised controls have a rim and a soft shadow. Fields stay solid. | The component supplies its usual fill and edge. |
+| Hover | Glass catches light through tint, rim and lift. Fields tint and strengthen their edge. | Links and controls change ink, fill or underline. Linked cards can lift. |
+| Keyboard focus | Hover paint with the Base focus ring. | A Base focus ring around the control, with its component’s focus treatment. |
+| Pressed | A 6% wash of body ink in light or white in dark. The top rim dims by half and the surface drops one step. A plain CTA label moves down 1 px. | An 8% black wash keeps the current shadow and label position. |
+| Selected | The tab surface, current-page mark, check or toggle fill persists after release. | The underline, current-page mark, check or toggle fill persists after release. |
+| Disabled | Muted controls have no press feedback. | The component keeps its disabled appearance without press feedback. |
+
+In a skin module, include `interaction.press` on the control. Pass `$properties` for its other feedback transitions or `null` when the component owns the complete transition list. Use `$target` for a separate painted surface, `$through` for a stretched link and `$choice: true` for a checkbox or radio and its adjacent label. Only the label named by `$label` can move. Keep the hit area still.
+
+Press follows native `:active` on links with a destination, buttons, summaries, tabs, choices, editable fields and Select. Disabled, `aria-disabled="true"` and read-only controls are excluded. A pointer leaving the control cancels the paint. Keyboard focus keeps the ring. Selection such as `aria-pressed="true"` survives the temporary wash. Structure only leaves feedback to the browser.
+
+In Air, lifted glass returns to raised, raised glass uses half the raised shadow opacity, and floating controls drop to lifted. Primary keeps its solid link color under the wash. Press takes half the feedback duration (80 ms in Air, 166.5 ms in Classic). Release takes the spatial duration (240 ms and 333 ms). Paint and shadow use standard easing both ways. Only the Air label settles on return. Reduced motion changes paint immediately without movement. Forced colors retain system focus and selection cues.
+
+`npm run test:states` also compares hover and press in both skins, including fields and Select, and activates a CTA and a stretched Teaser 1 px inside every edge. `npm run test:motion` checks the press and release timing and the reduced-motion path.
 
 ### Automatic edge refraction
 
