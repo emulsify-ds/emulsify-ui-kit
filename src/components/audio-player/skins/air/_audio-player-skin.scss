@@ -98,8 +98,9 @@
 
     .waveform-time,
     .waveform-hover-time {
+      @include numeric;
+
       font-size: font-size(caption);
-      font-variant-numeric: tabular-nums;
     }
 
     .waveform-ctrl {

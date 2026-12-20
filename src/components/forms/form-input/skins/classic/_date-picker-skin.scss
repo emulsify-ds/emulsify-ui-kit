@@ -48,6 +48,12 @@
     color: var(--clr-heading);
   }
 
+  .form-input__picker-month,
+  .form-input__picker-day,
+  .form-input__picker-number {
+    @include numeric;
+  }
+
   .form-input__picker-month {
     font-size: font-size('small');
   }
@@ -74,7 +80,6 @@
 
   .form-input__picker-grid {
     font-size: font-size('small');
-    font-variant-numeric: tabular-nums;
 
     th {
       font-size: font-size('caption');

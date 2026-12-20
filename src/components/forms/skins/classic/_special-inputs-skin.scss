@@ -28,8 +28,9 @@
 
 @include skin {
   :where(.forms__range-value) {
+    @include numeric;
+
     font-size: font-size('small');
-    font-variant-numeric: tabular-nums;
     color: var(--clr-secondary);
   }
 

@@ -64,9 +64,10 @@
 
 @include skin {
   :where(.forms__range-value) {
+    @include numeric;
+
     font-size: font-size('label');
     font-weight: font-weight('primary-bold');
-    font-variant-numeric: tabular-nums;
     color: var(--clr-heading);
   }
 

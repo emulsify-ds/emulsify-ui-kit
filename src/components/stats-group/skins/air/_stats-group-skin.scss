@@ -47,6 +47,7 @@
 
   .stats-group__metric {
     @include typography('h1');
+    @include numeric;
 
     font-weight: font-weight('primary-bold');
     color: var(--stats-group-metric, var(--clr-heading));

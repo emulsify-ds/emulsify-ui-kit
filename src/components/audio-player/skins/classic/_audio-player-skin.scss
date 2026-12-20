@@ -57,6 +57,11 @@
       font-size: font-size(x-small);
     }
 
+    .waveform-time,
+    .waveform-hover-time {
+      @include numeric;
+    }
+
     .waveform-ctrl {
       @include interaction.press($properties: null);
 

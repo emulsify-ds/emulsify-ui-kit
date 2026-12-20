@@ -13,8 +13,7 @@
     [type='week']
   ) {
     @include field.control;
-
-    font-variant-numeric: tabular-nums;
+    @include numeric;
 
     // Keep empty native date and time segments legible on their themed surface.
     @supports (font: -apple-system-body) {

@@ -44,6 +44,7 @@
   }
 
   .process-list__marker {
+    @include numeric;
     @include state-transition(
       (
         background-color,
@@ -58,7 +59,6 @@
     border-radius: 50%;
     font-size: font-size('small');
     font-weight: font-weight('primary-bold');
-    font-variant-numeric: tabular-nums;
     line-height: 1;
     color: var(--process-list-color-marker, var(--clr-link));
 

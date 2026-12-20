@@ -45,6 +45,14 @@
   }
 }
 
+@mixin numeric {
+  font-variant-numeric: lining-nums tabular-nums;
+
+  @supports not (font-variant-numeric: lining-nums tabular-nums) {
+    font-feature-settings: 'lnum', 'tnum';
+  }
+}
+
 @mixin h1 {
   @include typography(h1);
 }
