@@ -212,10 +212,20 @@ Base installs **Guides → Colorway Builder** and **Guides → Skin Settings**. 
 ```js
 import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
 import * as skins from 'virtual:emulsify-skins';
+import { createElement } from 'react';
 
-export const { globalTypes, initialGlobals, loaders, decorators } =
-  createStorybookTheming({ skins });
+const theming = createStorybookTheming({ skins });
+export const { globalTypes, initialGlobals, loaders } = theming;
+export const decorators = [
+  ...theming.decorators,
+  (Story, { parameters, viewMode }) =>
+    viewMode === 'story' && !parameters.hasPageMain
+      ? createElement('main', null, Story())
+      : Story(),
+];
 ```
+
+The last decorator gives a standalone Canvas story a main landmark. Set `parameters.hasPageMain` to `true` on stories that render their own `<main>`. If your project already supplies this landmark, keep just one wrapper. Docs pages manage their own landmarks.
 
 For interactive stories, run `npm install -D -E @drupal/once@1.0.1` in the project. A Storybook iframe runs outside Drupal. Reserve its behavior registry before a direct story import and let Core attach the behaviors. Add these lines to the same preview file if your project does not already provide them.
 
