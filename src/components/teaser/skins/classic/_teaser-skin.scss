@@ -86,7 +86,7 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   }
 
   .teaser__heading-arrow {
-    @include state-transition(translate);
+    @include state-transition(translate, $category: spatial);
 
     margin-inline-start: space(8);
 
@@ -151,7 +151,10 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
     }
 
     > .teaser__inner {
-      @include state-transition((border-color, box-shadow));
+      @include state-transition(
+        (border-color, box-shadow),
+        $category: feedback
+      );
 
       border: var(--bw-md) solid var(--local-teaser-frame-color);
       color-scheme: var(--clr-scheme);
@@ -188,7 +191,8 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       @include layer-surface(var(--local-teaser-card-background));
 
       @include state-transition(
-        (box-shadow, margin-block-start, margin-block-end)
+        (box-shadow, margin-block-start, margin-block-end),
+        $category: (feedback, spatial, spatial)
       );
 
       border: var(--bw-sm) solid var(--teaser-border-color, transparent);
@@ -307,7 +311,7 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
         );
 
         .teaser__image {
-          @include state-transition(scale);
+          @include state-transition(scale, $category: spatial);
         }
       }
 
@@ -353,7 +357,8 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       @include layer-surface(var(--teaser-background, var(--clr-layer)));
 
       @include state-transition(
-        (box-shadow, margin-block-start, margin-block-end)
+        (box-shadow, margin-block-start, margin-block-end),
+        $category: (feedback, spatial, spatial)
       );
 
       border: var(--bw-sm) solid var(--teaser-border-color, transparent);

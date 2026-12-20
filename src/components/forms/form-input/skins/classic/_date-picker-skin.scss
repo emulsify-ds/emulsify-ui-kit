@@ -11,7 +11,7 @@
   }
 
   .form-input__picker-trigger:not([hidden]) {
-    @include interaction-transition(background-color);
+    @include interaction-transition(background-color, $category: feedback);
 
     border-radius: var(--r-sm);
     color: var(--clr-link);
@@ -54,7 +54,10 @@
   .form-input__picker-arrow,
   .form-input__picker-day,
   .form-input__picker-button {
-    @include interaction-transition((color, background-color));
+    @include interaction-transition(
+      (color, background-color),
+      $category: feedback
+    );
 
     border-radius: var(--r-sm);
     color: var(--clr-body);

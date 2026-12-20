@@ -13,7 +13,10 @@
     }
 
     &::after {
-      @include state-transition((opacity, scale));
+      @include state-transition(
+        (opacity, scale),
+        $category: (feedback, spatial)
+      );
 
       border-radius: 50%;
       background-color: var(--forms-choice-mark);

@@ -27,7 +27,7 @@
       var(--local-forms-choice-mark)
     );
 
-    @include state-transition(outline-offset);
+    @include state-transition(outline-offset, $category: feedback);
 
     border-radius: var(--r-sm);
 
@@ -36,7 +36,10 @@
     }
 
     &::before {
-      @include state-transition((background-color, border-color, box-shadow));
+      @include state-transition(
+        (background-color, border-color, box-shadow),
+        $category: feedback
+      );
 
       inline-size: 1.375rem;
       block-size: 1.375rem;

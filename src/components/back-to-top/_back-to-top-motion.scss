@@ -2,7 +2,7 @@
 
 @mixin motion {
   .back-to-top__label {
-    @include state-transition(opacity);
+    @include state-transition(opacity, $category: feedback);
 
     .back-to-top:where(:hover, :focus):not([data-back-to-top-label-dismissed])
       & {
@@ -20,7 +20,8 @@
         (container-type: scroll-state) and (interactivity: inert)
       ) {
         @include interaction-transition(
-          (color, background-color, border-color, box-shadow)
+          (color, background-color, border-color, box-shadow),
+          $category: feedback
         );
       }
 
@@ -32,13 +33,13 @@
 
         // Leaving hover while the link stays visible reverses only the feedback.
         transition:
-          opacity $motion-duration $reveal,
-          visibility $motion-duration $reveal,
-          translate $motion-duration $reveal,
-          color $motion-duration $feedback,
-          background-color $motion-duration $feedback,
-          border-color $motion-duration $feedback,
-          box-shadow $motion-duration $feedback;
+          opacity motion-duration(spatial) $reveal,
+          visibility motion-duration(spatial) $reveal,
+          translate motion-duration(spatial) $reveal,
+          color motion-duration(feedback) $feedback,
+          background-color motion-duration(feedback) $feedback,
+          border-color motion-duration(feedback) $feedback,
+          box-shadow motion-duration(feedback) $feedback;
 
         &:where(:hover, :focus-visible) {
           --local-back-to-top-feedback: #{$motion-easing-enter};
@@ -61,7 +62,7 @@
     }
 
     .back-to-top__arrow {
-      @include state-transition(translate);
+      @include state-transition(translate, $category: spatial);
 
       .back-to-top:where(:hover, :focus-visible) & {
         @include state-enter;

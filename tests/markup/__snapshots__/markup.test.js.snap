@@ -15007,7 +15007,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration skin sets the default motion duration. back-to-top base cta disclosure form-input jump-menu language offcanvas section stats-group tabs"
+              data-token-keywords="--mo-duration skin sets the default motion duration. accordion audio-player back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section stats-group tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-duration"
@@ -15054,12 +15054,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by back-to-top, base, cta, disclosure, form-input, jump-menu, language, offcanvas, section, stats-group, tabs.
+                Used by accordion, audio-player, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, stats-group, tabs, tags, teaser, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing skin sets the default motion easing curve. tabs"
+              data-token-keywords="--mo-easing skin sets the default motion easing curve. forms tabs"
             >
               <button
                 aria-label="Copy --mo-easing"
@@ -15106,7 +15106,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by tabs.
+                Used by forms, tabs.
               </p>
             </li>
             <li
@@ -15215,7 +15215,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-feedback skin times hover and focus changes to color, shadows and opacity. base cta jump-menu language section tabs"
+              data-token-keywords="--mo-duration-feedback skin times hover and focus changes to color, shadows and opacity. accordion audio-player back-to-top base cta error-summary footer form-input forms gallery jump-menu language process-list search section tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-duration-feedback"
@@ -15262,12 +15262,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by base, cta, jump-menu, language, section, tabs.
+                Used by accordion, audio-player, back-to-top, base, cta, error-summary, footer, form-input, forms, gallery, jump-menu, language, process-list, search, section, tabs, tags, teaser, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-spatial skin times changes to position and scale. disclosure language section tabs"
+              data-token-keywords="--mo-duration-spatial skin times changes to position and scale. accordion audio-player back-to-top disclosure form-input forms gallery language process-list section tabs teaser"
             >
               <button
                 aria-label="Copy --mo-duration-spatial"
@@ -15314,12 +15314,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by disclosure, language, section, tabs.
+                Used by accordion, audio-player, back-to-top, disclosure, form-input, forms, gallery, language, process-list, section, tabs, teaser.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-structural skin times panels, dialogs, menus and changes to layout. disclosure offcanvas"
+              data-token-keywords="--mo-duration-structural skin times panels, dialogs, menus and changes to layout. disclosure form-input forms offcanvas process-list search"
             >
               <button
                 aria-label="Copy --mo-duration-structural"
@@ -15366,12 +15366,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by disclosure, offcanvas.
+                Used by disclosure, form-input, forms, offcanvas, process-list, search.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-entrance skin times one-time entrances when content first appears."
+              data-token-keywords="--mo-duration-entrance skin times one-time entrances when content first appears. forms process-list stats-group"
             >
               <button
                 aria-label="Copy --mo-duration-entrance"
@@ -15417,10 +15417,13 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by forms, process-list, stats-group.
+              </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-settle skin lets a spatial move settle into its final position. tabs"
+              data-token-keywords="--mo-easing-settle skin lets a spatial move settle into its final position. forms tabs"
             >
               <button
                 aria-label="Copy --mo-easing-settle"
@@ -15467,7 +15470,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by tabs.
+                Used by forms, tabs.
               </p>
             </li>
             <li
@@ -29951,7 +29954,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Adjusts the stats group duration.
               </p>
               <code>
-                var(--mo-duration)
+                var(--mo-duration-entrance, var(--mo-duration))
               </code>
               <p>
                 Used by stats-group.

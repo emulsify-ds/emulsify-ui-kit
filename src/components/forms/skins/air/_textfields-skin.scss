@@ -58,7 +58,7 @@
   }
 
   :where(.form-item--error-message) {
-    @include slide-in('top', 4, $opacity: true);
+    @include slide-in('top', 4, $opacity: true, $category: entrance);
 
     border-inline-start-color: field.$error-ink;
     color: field.$error-ink;

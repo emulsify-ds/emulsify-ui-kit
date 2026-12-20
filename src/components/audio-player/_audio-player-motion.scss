@@ -1,6 +1,6 @@
 @use '../../base' as *;
 
-// Keep the player's own durations and reduced-motion fallback.
+// Classic keeps the player's durations. Both skins retain its reduced-motion fallback.
 @mixin feedback {
   @include motion-safe {
     .waveform-btn,

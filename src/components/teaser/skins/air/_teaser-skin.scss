@@ -167,7 +167,7 @@ $link-active: ':has(.teaser__heading-link:is(:hover, :focus-visible))';
   }
 
   .teaser__heading-arrow {
-    @include state-transition(translate);
+    @include state-transition(translate, $category: spatial);
 
     margin-inline-start: space(8);
 

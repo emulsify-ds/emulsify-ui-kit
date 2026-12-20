@@ -2,7 +2,10 @@
 
 @mixin link-underline($transition: true) {
   @if $transition {
-    @include interaction-transition(text-decoration-thickness);
+    @include interaction-transition(
+      text-decoration-thickness,
+      $category: feedback
+    );
   }
 
   text-decoration: underline;

@@ -12,7 +12,7 @@
     --local-forms-choice-mark: var(--clr-background);
 
     &::after {
-      @include state-transition(opacity);
+      @include state-transition(opacity, $category: feedback);
 
       background-color: var(--local-forms-choice-mark-ink);
       clip-path: none;
@@ -57,7 +57,8 @@
     &::after {
       @include state-transition(
         (background-color, color, inset-inline-start),
-        160ms
+        $category: (feedback, feedback, spatial),
+        $settle: true
       );
 
       inset-inline-start: -0.6875rem;
@@ -76,10 +77,10 @@
     }
 
     &:checked::after {
-      @include state-enter;
-
       inset-inline-start: 0.6875rem;
       color: var(--clr-link);
+      transition-timing-function:
+        $motion-easing-enter, $motion-easing-enter, $motion-easing-settle;
     }
 
     &:checked {

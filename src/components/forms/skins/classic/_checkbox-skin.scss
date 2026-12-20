@@ -9,7 +9,10 @@
     input.form-checkbox
   ):not(:where([switch], [role='switch'])) {
     &::after {
-      @include state-transition((opacity, clip-path));
+      @include state-transition(
+        (opacity, clip-path),
+        $category: (feedback, spatial)
+      );
 
       background-color: var(--forms-choice-mark);
     }
@@ -35,7 +38,10 @@
     }
 
     &::after {
-      @include state-transition((background-color, color, inset-inline-start));
+      @include state-transition(
+        (background-color, color, inset-inline-start),
+        $category: (feedback, feedback, spatial)
+      );
 
       border-radius: 50%;
       font-size: font-size('tiny');

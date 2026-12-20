@@ -18,7 +18,8 @@
       &::picker(select) {
         @include state-transition(
           (opacity, scale, display, overlay),
-          $allow-discrete: true
+          $allow-discrete: true,
+          $category: structural
         );
 
         transform-origin: top;
@@ -44,7 +45,10 @@
       }
 
       &::picker-icon {
-        @include state-transition((color, rotate));
+        @include state-transition(
+          (color, rotate),
+          $category: (feedback, spatial)
+        );
 
         color: var(--clr-link);
       }
@@ -62,7 +66,10 @@
       }
 
       option {
-        @include state-transition((background-color, border-color));
+        @include state-transition(
+          (background-color, border-color),
+          $category: feedback
+        );
 
         border-inline-start-width: var(--bw-md);
         color: var(--clr-body);

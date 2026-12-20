@@ -10,7 +10,10 @@
 }
 
 @mixin range-thumb {
-  @include state-transition((background-color, border-color, scale));
+  @include state-transition(
+    (background-color, border-color, scale),
+    $category: (feedback, feedback, spatial)
+  );
 
   border-color: var(--clr-link);
   border-width: var(--bw-md);
@@ -94,7 +97,8 @@
 
   :where(.form-item input[type='file'], input.form-file) {
     @include interaction-transition(
-      (background-color, border-color, box-shadow)
+      (background-color, border-color, box-shadow),
+      $category: feedback
     );
 
     border-color: var(--forms-control-border, var(--clr-border));
@@ -125,7 +129,10 @@
     }
 
     &::file-selector-button {
-      @include state-transition((background-color, color, scale));
+      @include state-transition(
+        (background-color, color, scale),
+        $category: (feedback, feedback, spatial)
+      );
 
       border-width: var(--bw-sm);
       border-radius: var(--r-sm);
@@ -171,7 +178,10 @@
   }
 
   :where(.form-item input[type='color'], input.form-color) {
-    @include interaction-transition((border-color, box-shadow, scale));
+    @include interaction-transition(
+      (border-color, box-shadow, scale),
+      $category: (feedback, feedback, spatial)
+    );
 
     border-color: var(--forms-control-border, var(--clr-border));
     border-width: var(--bw-md);
