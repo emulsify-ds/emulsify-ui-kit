@@ -128,6 +128,15 @@ async function applyRounded(page) {
   await open(page, settings);
   await expectState(page, false);
   await checkEditorFields(page);
+  assert.deepEqual(
+    await page.$$eval('[data-skin-token^="--el-"]', (fields) =>
+      fields
+        .filter((field) => CSS.supports('box-shadow', field.placeholder))
+        .map((field) => field.dataset.skinToken),
+    ),
+    ['--el-flat', '--el-raised', '--el-lifted', '--el-floating', '--el-modal'],
+    'Skin Settings lists every elevation role with a valid shadow',
+  );
   await page.select(preset, 'Rounded');
   await openGroup(page, '[data-skin-settings-hooks]');
   await page.select('[data-hook-component]', 'base');

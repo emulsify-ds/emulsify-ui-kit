@@ -66,6 +66,7 @@ const groups = {
   focus: { source: 'focus', prefix: 'focus' },
   opacity: { source: 'opacity', prefix: 'op' },
   motion: { source: 'motion', prefix: 'mo' },
+  elevation: { source: 'elevation', prefix: 'el' },
 };
 
 function cssValue({ $value, path }) {
@@ -284,7 +285,15 @@ function customProperties(prefix, entries) {
         (_, channels, alpha) =>
           `${channels}${Number((Number(alpha) * 100).toFixed(10))}%)`,
       );
-    return `  --${prefix}-${name}: ${css};`;
+    const property = `  --${prefix}-${name}:`;
+    // Allow for the skin layer's two extra spaces. Break long shadow lists
+    // between layers, keeping each light-dark() pair on the same line.
+    if (prefix === 'el' && property.length + css.length + 4 > 80) {
+      const layers = css.split(/,\s*(?=[.\d+-])/u);
+      if (layers.length > 1)
+        return `${property}\n      ${layers.join(',\n      ')};`;
+    }
+    return `${property} ${css};`;
   });
 }
 

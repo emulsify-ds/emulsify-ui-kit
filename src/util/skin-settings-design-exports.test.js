@@ -28,11 +28,19 @@ const reference = [
     type: 'duration',
     description: 'Motion duration.',
   },
+  {
+    name: '--el-floating',
+    path: ['elevation', 'floating'],
+    type: 'shadow',
+    description: 'Menu shadow.',
+  },
 ];
 const overrides = {
   '--ff-heading': '"Source Serif 4", Georgia, serif',
   '--r-md': '0.75rem',
   '--mo-duration': '250ms',
+  '--el-floating':
+    '0 2px 4px 0 #0002, 0 10px 24px -12px light-dark(rgb(0 0 0 / 34%), rgb(0 0 0 / 60%))',
 };
 
 test('round-trips DTCG package tokens and leaves settings-only declarations out', () => {
@@ -41,6 +49,9 @@ test('round-trips DTCG package tokens and leaves settings-only declarations out'
     reference,
   );
   expect(importSkinTokens(source, reference)).toEqual(overrides);
+  const { elevation } = JSON.parse(source);
+  expect(elevation.floating.$value).toHaveLength(2);
+  expect(elevation.floating.$value[1].spread).toBe('-12px');
   expect(source).not.toMatch(/--space|--cta/);
   expect(() =>
     importSkinTokens(

@@ -3,7 +3,7 @@
  */
 
 import { readdir, readFile } from 'node:fs/promises';
-import { tokenTypeMatches } from '../util/skin-token-values.js';
+import { shadowCss, tokenTypeMatches } from '../util/skin-token-values.js';
 
 const skinDirectory = new URL('../skins/', import.meta.url);
 const skinName = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
@@ -76,7 +76,10 @@ function mergeValues(parent, patch, contract, skin, file) {
         Object.hasOwn(contract[group], name) && contract[group][name];
       if (!token)
         throw new Error(`Skin "${skin}" has an unknown token "${path}".`);
-      const value = override?.$value;
+      const value =
+        token.$type === 'shadow'
+          ? shadowCss(override?.$value)
+          : override?.$value;
       const alias =
         typeof value === 'string' && /^\{([\w-]+)\.([\w-]+)\}$/u.exec(value);
       const compatibleAlias =

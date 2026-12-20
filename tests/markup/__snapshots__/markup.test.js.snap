@@ -8259,7 +8259,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            494 tokens
+            499 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -14633,6 +14633,251 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Used by accordion, audio-player, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, tabs, tags, teaser, video.
               </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--el-flat skin keeps reading surfaces, fields and joined surfaces on the page plane."
+            >
+              <button
+                aria-label="Copy --el-flat"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--el-flat)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --el-flat
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Keeps reading surfaces, fields and joined surfaces on the page plane.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+              </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--el-raised skin sets the resting shadow for cards, panels and buttons."
+            >
+              <button
+                aria-label="Copy --el-raised"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--el-raised)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --el-raised
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the resting shadow for cards, panels and buttons.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+              </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--el-lifted skin raises interactive cards and controls on hover or keyboard focus."
+            >
+              <button
+                aria-label="Copy --el-lifted"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--el-lifted)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --el-lifted
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Raises interactive cards and controls on hover or keyboard focus.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+              </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--el-floating skin sets the shadow for menus, pickers, popovers and stuck bars."
+            >
+              <button
+                aria-label="Copy --el-floating"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--el-floating)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --el-floating
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the shadow for menus, pickers, popovers and stuck bars.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+              </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--el-modal skin sets the shadow for dialogs, offcanvas panes and the gallery viewer."
+            >
+              <button
+                aria-label="Copy --el-modal"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--el-modal)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --el-modal
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the shadow for dialogs, Offcanvas panes and the Gallery viewer.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    none
+                  </code>
+                </dd>
+              </dl>
             </li>
             <li
               class="sb-token-card"

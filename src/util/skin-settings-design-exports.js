@@ -2,6 +2,7 @@
  * @file Exports a skin's DTCG overrides and Figma variables from the settings editor.
  */
 
+import { shadowCss, shadowLayers } from './skin-token-values.js';
 import { writeStoredZip } from './zip-store.js';
 
 /**
@@ -27,7 +28,8 @@ export function exportSkinTokens(overrides, reference) {
     for (const segment of path.slice(0, -1)) group = group[segment] ??= {};
     group[path.at(-1)] = {
       $type: type,
-      $value: overrides[name],
+      $value:
+        type === 'shadow' ? shadowLayers(overrides[name]) : overrides[name],
       $description: description,
     };
   }
@@ -63,13 +65,15 @@ export function importSkinTokens(source, reference) {
       const key = path ? `${path}.${name}` : name;
       const token = contract.get(key);
       if (token) {
+        const literal =
+          token.type === 'shadow' ? shadowCss(value?.$value) : value?.$value;
         if (
           value?.$type !== token.type ||
-          !['string', 'number'].includes(typeof value.$value)
+          !['string', 'number'].includes(typeof literal)
         ) {
           throw new Error(`Use a ${token.type} value for ${key}.`);
         }
-        overrides[token.name] = String(value.$value);
+        overrides[token.name] = String(literal);
       } else if (groups.has(key)) {
         readGroup(value, key);
       } else {

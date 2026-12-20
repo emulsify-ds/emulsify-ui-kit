@@ -2974,5 +2974,32 @@
       "$type": "cubicBezier",
       "$description": "Sets the easing curve for exits."
     }
+  },
+  "elevation": {
+    "flat": {
+      "$value": "none",
+      "$type": "shadow",
+      "$description": "Keeps reading surfaces, fields and joined surfaces on the page plane."
+    },
+    "raised": {
+      "$value": "none",
+      "$type": "shadow",
+      "$description": "Sets the resting shadow for cards, panels and buttons."
+    },
+    "lifted": {
+      "$value": "none",
+      "$type": "shadow",
+      "$description": "Raises interactive cards and controls on hover or keyboard focus."
+    },
+    "floating": {
+      "$value": "none",
+      "$type": "shadow",
+      "$description": "Sets the shadow for menus, pickers, popovers and stuck bars."
+    },
+    "modal": {
+      "$value": "none",
+      "$type": "shadow",
+      "$description": "Sets the shadow for dialogs, Offcanvas panes and the Gallery viewer."
+    }
   }
 }
