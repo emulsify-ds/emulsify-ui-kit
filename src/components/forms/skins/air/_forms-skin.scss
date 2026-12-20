@@ -9,14 +9,14 @@
 
     > legend {
       padding-inline: 0;
-      font-size: 1.1875rem;
+      font-size: font-size('legend');
       font-weight: font-weight('primary-bold');
       color: var(--clr-heading);
       letter-spacing: -0.01em;
     }
 
     &:has(> :is(.form-item--checkboxes, .form-item--radio)) > legend {
-      font-size: 0.9375rem;
+      font-size: font-size('label');
       letter-spacing: normal;
     }
   }

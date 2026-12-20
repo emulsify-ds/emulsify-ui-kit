@@ -37,7 +37,7 @@
 
   .accordion__item__heading {
     font-family: font-family('heading');
-    font-size: 1.0625rem;
+    font-size: font-size('subhead');
     font-weight: font-weight('primary-bold');
     line-height: line-height('normal');
     color: var(--clr-heading);

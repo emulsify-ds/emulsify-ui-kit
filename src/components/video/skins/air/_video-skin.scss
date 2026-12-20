@@ -80,10 +80,7 @@
       @include glass.glass-hover(media);
     }
 
-    @media screen {
-      // The native button's text continues to name the current action.
-      font-size: 0;
-
+    @include icon-only-button {
       &::before {
         content: '';
         display: block;
@@ -110,12 +107,7 @@
 
     @media (forced-colors: active) {
       border-color: CanvasText;
-      font-size: inherit;
       color: CanvasText;
-
-      &::before {
-        content: none;
-      }
     }
 
     @media print {

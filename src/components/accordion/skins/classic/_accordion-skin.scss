@@ -34,6 +34,7 @@ $rule-color: color-mix(in srgb, var(--clr-primary) 25%, transparent);
   .accordion__item__heading {
     @include h5;
 
+    font-size: font-size('subhead');
     color: var(--clr-heading);
   }
 

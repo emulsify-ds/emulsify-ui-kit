@@ -1,5 +1,6 @@
 @use '../motion/motion-mixins' as *;
 @use '../spacing/space' as *;
+@use '../typography/typography' as *;
 @use './accessibility' as *;
 
 // Keep a visible boundary on a field or an integrated label frame.
@@ -110,7 +111,7 @@
   @include form-control-frame-skin;
 
   padding: var(--forms-padding, #{space(4)} #{space(12)});
-  font-size: max(1rem, 1em);
+  font-size: max(font-size('small'), 1em);
   color: var(--clr-body);
 
   &::placeholder {

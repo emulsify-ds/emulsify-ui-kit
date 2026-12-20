@@ -54,7 +54,7 @@
   }
 
   .search__label {
-    font-size: 0.9375rem;
+    font-size: font-size('label');
     font-weight: font-weight('primary-bold');
     color: var(--clr-heading);
   }

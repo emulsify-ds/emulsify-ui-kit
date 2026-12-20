@@ -9,7 +9,7 @@
   }
 
   :where(.form-item__label, .form-item > label) {
-    font-size: font-size('caption');
+    font-size: font-size('label');
     font-weight: font-weight('primary-regular');
     line-height: line-height('normal');
   }
@@ -84,7 +84,7 @@
     );
 
     border-radius: var(--r-sm);
-    font-size: font-size('x-small');
+    font-size: font-size('required');
     font-weight: font-weight('primary-regular');
     color: var(--forms-required-ink);
     color-scheme: var(--clr-scheme);

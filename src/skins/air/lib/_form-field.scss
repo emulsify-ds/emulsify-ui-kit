@@ -127,7 +127,7 @@ $warning-ink: var(
 
   min-block-size: 3rem;
   padding: var(--forms-padding, 0 0.875rem);
-  font-size: max(1rem, 1em);
+  font-size: max(font-size('small'), 1em);
   color: var(--clr-body);
 
   &::placeholder {

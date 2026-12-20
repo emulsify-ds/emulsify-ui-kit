@@ -166,7 +166,7 @@
 
   .form-input__picker-status:not(:empty) {
     margin-block-start: space(8);
-    font-size: 0.875rem;
+    font-size: font-size('caption');
     font-weight: font-weight('primary-medium');
     color: field.$error-ink;
   }

@@ -10,13 +10,15 @@
     > legend {
       @include typography('h5');
 
+      font-size: font-size('legend');
+
       > span:first-child {
         border-block-end: var(--bw-sm) solid var(--clr-secondary);
       }
     }
 
     &:has(> :is(.form-item--checkboxes, .form-item--radio)) > legend {
-      font-size: font-size('caption');
+      font-size: font-size('label');
       font-weight: font-weight('primary-regular');
       line-height: line-height('normal');
       color: var(--clr-body);
