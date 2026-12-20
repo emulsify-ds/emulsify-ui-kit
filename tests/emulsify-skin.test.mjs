@@ -704,6 +704,40 @@ test('motion categories inherit legacy timing until a skin sets its own values',
   assert.match(air, /--mo-duration-structural: 360ms;/u);
 });
 
+test('token reference follows motion call sites through a shared mixin', (t) => {
+  const root = fixture(t);
+  write(
+    root,
+    'src/base/_motions.scss',
+    `
+@mixin preview-motion {
+  @include state-transition((color, translate), $category: (feedback, spatial), $settle: true);
+  @include slide-in('top', 8, $category: entrance);
+}`,
+  );
+  write(root, 'src/components/cta/cta.component.yml', 'name: CTA');
+  write(root, beside(classic, cta), '.cta { @include preview-motion; }');
+  run(root, [], { file: 'src/tokens/build-tokens.mjs' });
+  const { reference } = readJson(root, 'src/base/tokens/tokens.json');
+  assert.deepEqual(
+    reference
+      .filter(
+        ({ name, components }) =>
+          name.startsWith('--mo-') && components.includes('cta'),
+      )
+      .map(({ name }) => name),
+    [
+      '--mo-duration',
+      '--mo-easing',
+      '--mo-duration-feedback',
+      '--mo-duration-spatial',
+      '--mo-duration-entrance',
+      '--mo-easing-settle',
+      '--mo-distance-md',
+    ],
+  );
+});
+
 test('a child overrides one skin token without changing the inherited tokens', (t) => {
   const root = fixture(t);
   const build = 'src/tokens/build-tokens.mjs';

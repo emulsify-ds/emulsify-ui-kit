@@ -93,9 +93,29 @@ function styleReferences(source, typography, mixins, seen = new Set()) {
       );
     }
   }
+  // Trace literal motion arguments, excluding mixin signatures and Sass
+  // forwarding variables. The helpers assemble these CSS names dynamically.
+  for (const [, categories] of scss.matchAll(
+    /(?:\$category:\s*|motion-duration\(\s*)(\([\w,\s-]+\)|[\w-]+)(?=[^;{]*;)/gu,
+  )) {
+    for (const category of categories.match(/[\w-]+/gu) ?? []) {
+      names.add('--mo-duration-' + category);
+      names.add('--mo-duration');
+    }
+  }
+  if (/\$settle:\s*true\b/u.test(scss)) {
+    names.add('--mo-easing-settle');
+    names.add('--mo-easing');
+  }
+  for (const [, step] of scss.matchAll(
+    /@include\s+slide-in(?:-start)?\(\s*[^,;]+,\s*(4|8|16)\b/gu,
+  )) {
+    names.add('--mo-distance-' + { 4: 'sm', 8: 'md', 16: 'lg' }[step]);
+    names.add('--space-' + step);
+  }
   // Base aliases these properties outside the mixin bodies we inspect.
   for (const [, key] of scss.matchAll(
-    /\$motion-(duration|easing(?:-enter|-exit)?)\b/gu,
+    /\$motion-(duration|easing(?:-enter|-exit)?)(?![\w-])/gu,
   )) {
     names.add(`--mo-${key}`);
   }

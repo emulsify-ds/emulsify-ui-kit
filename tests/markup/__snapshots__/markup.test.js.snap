@@ -15007,7 +15007,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration skin sets the default motion duration. accordion back-to-top base cta disclosure error-summary footer form-input forms gallery jump-menu language offcanvas process-list search section stats-group tabs tags teaser video"
+              data-token-keywords="--mo-duration skin sets the default motion duration. back-to-top form-input stats-group tabs"
             >
               <button
                 aria-label="Copy --mo-duration"
@@ -15054,7 +15054,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, back-to-top, base, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, offcanvas, process-list, search, section, stats-group, tabs, tags, teaser, video.
+                Used by back-to-top, form-input, stats-group, tabs.
               </p>
             </li>
             <li
@@ -15460,7 +15460,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-distance-sm skin sets the short slide distance."
+              data-token-keywords="--mo-distance-sm skin sets the short slide distance. forms process-list"
             >
               <button
                 aria-label="Copy --mo-distance-sm"
@@ -15506,10 +15506,13 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by forms, process-list.
+              </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-distance-md skin sets the medium slide distance."
+              data-token-keywords="--mo-distance-md skin sets the medium slide distance. stats-group"
             >
               <button
                 aria-label="Copy --mo-distance-md"
@@ -15555,6 +15558,9 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by stats-group.
+              </p>
             </li>
             <li
               class="sb-token-card"

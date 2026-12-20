@@ -210,10 +210,7 @@
 
 @include test.describe('Typography') {
   @include test.it('uses the font size property with a token fallback') {
-    @include test.assert-equal(
-      base.font-size('body'),
-      var(--fs-body, 1rem)
-    );
+    @include test.assert-equal(base.font-size('body'), var(--fs-body, 1rem));
   }
 
   @include test.it('scales fluid type between the sm and xl breakpoints') {
@@ -369,6 +366,65 @@
     }
   }
 
+  @include test.it(
+    'settles only the spatial indicator and keeps a separate delay'
+  ) {
+    @include test.assert {
+      @include test.output {
+        @include base.state-transition(
+          (opacity, inset, box-shadow, block-size),
+          $delay: 30ms,
+          $category: (feedback, spatial, feedback, structural),
+          $settle: true
+        );
+      }
+      @include test.expect {
+        transition: opacity var(--mo-duration-feedback, var(--mo-duration))
+          var(--mo-easing-exit) 30ms;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition:
+            opacity var(--mo-duration-feedback, var(--mo-duration))
+              var(--mo-easing-exit) 30ms,
+            inset var(--mo-duration-spatial, var(--mo-duration))
+              var(--mo-easing-settle, var(--mo-easing)) 30ms,
+            box-shadow var(--mo-duration-feedback, var(--mo-duration))
+              var(--mo-easing-exit) 30ms,
+            block-size var(--mo-duration-structural, var(--mo-duration))
+              var(--mo-easing-exit) 30ms;
+        }
+      }
+    }
+  }
+
+  @include test.it(
+    'keeps an explicit duration and picks the entrance distance'
+  ) {
+    @include test.assert {
+      @include test.output {
+        @include base.slide-in(
+          'right',
+          4,
+          $duration: 110ms,
+          $category: entrance
+        );
+      }
+      @include test.expect {
+        @media (prefers-reduced-motion: no-preference) {
+          --motion-slide-distance: var(
+            --mo-distance-sm,
+            var(--space-4, 0.25rem)
+          );
+          translate: var(--motion-slide-distance);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          animation: motion-slide-in-from-right 110ms var(--mo-easing-enter) 0ms
+            both;
+        }
+      }
+    }
+  }
+
   @include test.it('keeps stationary transitions outside the movement query') {
     @include test.assert {
       @include test.output {
@@ -380,18 +436,26 @@
 
       @include test.expect {
         transition:
-          background-color var(--mo-duration) var(--mo-easing) 0ms,
-          display var(--mo-duration) var(--mo-easing) 0ms,
-          text-decoration var(--mo-duration) var(--mo-easing) 0ms;
+          background-color var(--mo-duration-structural, var(--mo-duration))
+            var(--mo-easing) 0ms,
+          display var(--mo-duration-structural, var(--mo-duration))
+            var(--mo-easing) 0ms,
+          text-decoration var(--mo-duration-structural, var(--mo-duration))
+            var(--mo-easing) 0ms;
         transition-behavior: allow-discrete;
 
         @media (prefers-reduced-motion: no-preference) {
           transition:
-            background-color var(--mo-duration) var(--mo-easing) 0ms,
-            border var(--mo-duration) var(--mo-easing) 0ms,
-            translate var(--mo-duration) var(--mo-easing) 0ms,
-            display var(--mo-duration) var(--mo-easing) 0ms,
-            text-decoration var(--mo-duration) var(--mo-easing) 0ms;
+            background-color var(--mo-duration-structural, var(--mo-duration))
+              var(--mo-easing) 0ms,
+            border var(--mo-duration-structural, var(--mo-duration))
+              var(--mo-easing) 0ms,
+            translate var(--mo-duration-structural, var(--mo-duration))
+              var(--mo-easing) 0ms,
+            display var(--mo-duration-structural, var(--mo-duration))
+              var(--mo-easing) 0ms,
+            text-decoration var(--mo-duration-structural, var(--mo-duration))
+              var(--mo-easing) 0ms;
           transition-behavior: allow-discrete;
         }
       }
@@ -437,19 +501,24 @@
 
       @include test.expect {
         .fade {
-          transition: opacity var(--mo-duration) var(--mo-easing) 0ms;
+          transition: opacity var(--mo-duration-structural, var(--mo-duration))
+            var(--mo-easing) 0ms;
         }
 
         .show {
           visibility: visible;
           opacity: 1;
-          animation: motion-show var(--mo-duration) var(--mo-easing-enter) 0ms both;
+          animation: motion-show
+            var(--mo-duration-structural, var(--mo-duration))
+            var(--mo-easing-enter) 0ms both;
         }
 
         .hide {
           visibility: hidden;
           opacity: 0;
-          animation: motion-hide var(--mo-duration) var(--mo-easing-exit) 0ms both;
+          animation: motion-hide
+            var(--mo-duration-structural, var(--mo-duration))
+            var(--mo-easing-exit) 0ms both;
         }
       }
     }
@@ -463,16 +532,18 @@
 
       @include test.expect {
         @media (prefers-reduced-motion: no-preference) {
-          --motion-slide-distance: var(--space-16, 1rem);
+          --motion-slide-distance: var(--mo-distance-lg, var(--space-16, 1rem));
           translate: calc(var(--motion-slide-distance) * -1);
           opacity: 0;
         }
 
         @media (prefers-reduced-motion: no-preference) {
           animation:
-            motion-slide-in-from-left var(--mo-duration) var(--mo-easing-enter)
-              0ms both,
-            motion-fade-in var(--mo-duration) var(--mo-easing-enter) 0ms both;
+            motion-slide-in-from-left
+              var(--mo-duration-structural, var(--mo-duration))
+              var(--mo-easing-enter) 0ms both,
+            motion-fade-in var(--mo-duration-structural, var(--mo-duration))
+              var(--mo-easing-enter) 0ms both;
         }
       }
     }
@@ -507,7 +578,8 @@
 
       @include test.expect {
         @media (prefers-reduced-motion: no-preference) {
-          transition: scale var(--mo-duration) var(--mo-easing-exit) 0ms;
+          transition: scale var(--mo-duration-structural, var(--mo-duration))
+            var(--mo-easing-exit) 0ms;
         }
 
         @media (prefers-reduced-motion: no-preference) {
