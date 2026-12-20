@@ -72,13 +72,13 @@ $surfaces: (
 }
 
 // Returns complete paint for a component hook or a glass surface override.
-@function paint($surface, $hover: false, $tint: null) {
+@function paint($surface, $hover: false, $tint: null, $mix-link: true) {
   $settings: -surface($surface);
   $tint: $tint or map.get($settings, tint);
   $opacity: map.get($settings, opacity);
 
   @if $hover {
-    @if list.index((regular, control, clear), $surface) {
+    @if $mix-link and list.index((regular, control, clear), $surface) {
       $tint: hover-tint($tint);
     }
 

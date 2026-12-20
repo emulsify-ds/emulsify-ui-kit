@@ -2,9 +2,14 @@
 
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
 
 @include skin {
   .social-nav__link {
+    @include interaction-transition(
+      (color, background-color, box-shadow),
+      $category: feedback
+    );
     @include glass.glass(control, $background-property: background);
 
     min-inline-size: max(44px, 2.75rem);
@@ -13,15 +18,12 @@
     border-radius: var(--social-border-radius, var(--r-md));
     color: var(--social-color, var(--clr-heading));
 
-    &:is(:hover, :focus-visible) {
-      --local-social-background-hover: #{glass.paint(control, $hover: true)};
-
-      @include glass.elevation(lifted);
+    @include interaction.highlight {
       @include glass.glass-hover(
         control,
         $paint: var(
             --social-background-hover,
-            var(--local-social-background-hover)
+            #{glass.paint(control, $hover: true)}
           ),
         $solid-paint: var(--social-background-hover, var(--clr-layer))
       );

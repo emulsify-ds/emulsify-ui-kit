@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   .gallery__offcanvas > .offcanvas__trigger {
@@ -21,19 +22,21 @@
       border-radius: 0;
     }
 
-    .offcanvas__trigger:is(:hover, :focus-visible) & img {
-      @include state-enter;
+    @include interaction.states using ($state) {
+      .offcanvas__trigger#{$state} & img {
+        @include state-enter;
 
-      filter: brightness(0.78);
+        filter: brightness(0.78);
 
-      @include motion-safe {
-        scale: 1.04;
+        @include motion-safe {
+          scale: 1.04;
+        }
       }
     }
   }
 
   .gallery__expand {
-    @include state-transition(opacity, $category: feedback);
+    @include state-transition((opacity, background-color), $category: feedback);
     @include glass.glass(
       media,
       always,
@@ -47,22 +50,21 @@
     color: var(--gallery-color-expand, white);
     color-scheme: var(--clr-scheme);
 
-    .offcanvas__trigger:is(:hover, :focus-visible) & {
-      @include state-enter;
-    }
-
-    .offcanvas__trigger:hover & {
-      @include glass.glass-hover(
-        media,
-        $paint: var(
-            --gallery-background-color-expand,
-            #{glass.paint(media, $hover: true)}
-          )
-      );
-    }
-
     .offcanvas__trigger:focus-visible & {
       @include glass.media-focus;
+    }
+
+    @include interaction.states using ($state) {
+      .offcanvas__trigger#{$state} & {
+        @include state-enter;
+        @include glass.glass-hover(
+          media,
+          $paint: var(
+              --gallery-background-color-expand,
+              #{glass.paint(media, $hover: true)}
+            )
+        );
+      }
     }
   }
 }

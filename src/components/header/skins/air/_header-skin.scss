@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   .header {
@@ -65,7 +66,7 @@
     font-weight: font-weight('primary-medium');
     color: var(--cta-color, var(--clr-heading));
 
-    &:is(:hover, :focus-visible) {
+    @include interaction.highlight {
       @include glass.glass-hover(
         control,
         $paint: var(

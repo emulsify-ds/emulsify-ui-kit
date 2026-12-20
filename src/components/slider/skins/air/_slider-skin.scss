@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   .slider__heading,
@@ -37,20 +38,22 @@
       border-radius: var(--slider-border-radius-control, var(--r-md));
       color: var(--cta-color, var(--clr-heading));
 
-      &:enabled:is(:hover, :focus-visible) {
-        @include glass.glass-hover(
-          control,
-          $paint: var(
-              --cta-background-color-hover,
-              #{glass.paint(control, $hover: true)}
-            ),
-          $solid-paint: var(
-              --cta-background-color-hover,
-              var(--cta-background-color, var(--clr-background))
-            )
-        );
+      &:enabled {
+        @include interaction.highlight {
+          @include glass.glass-hover(
+            control,
+            $paint: var(
+                --cta-background-color-hover,
+                #{glass.paint(control, $hover: true)}
+              ),
+            $solid-paint: var(
+                --cta-background-color-hover,
+                var(--cta-background-color, var(--clr-background))
+              )
+          );
 
-        color: var(--cta-color-hover, var(--clr-heading));
+          color: var(--cta-color-hover, var(--clr-heading));
+        }
       }
 
       &:disabled {

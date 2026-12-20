@@ -109,7 +109,7 @@
     }
 
     &:is(a) {
-      @include link-underline;
+      @include link-underline($pointer-only: true);
     }
   }
 

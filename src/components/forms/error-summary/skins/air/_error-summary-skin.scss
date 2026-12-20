@@ -42,7 +42,7 @@
   }
 
   .error-summary__link:any-link {
-    @include link-underline;
+    @include link-underline($pointer-only: true);
 
     font-weight: 600;
     color: var(--local-error-summary-ink);

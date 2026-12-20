@@ -3,6 +3,7 @@
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/form-field' as field;
 @use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
 
 @include skin {
   [data-form-input-picker-ready] {
@@ -25,8 +26,10 @@
       block-size: 1.25rem;
     }
 
-    &:is(:hover, :focus-visible) {
-      background-color: color-mix(in srgb, var(--clr-body) 8%, transparent);
+    &:enabled {
+      @include interaction.highlight {
+        background-color: color-mix(in srgb, var(--clr-body) 8%, transparent);
+      }
     }
   }
 
@@ -78,8 +81,10 @@
     border-radius: var(--r-sm);
     color: var(--clr-body);
 
-    &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled) {
-      background-color: var(--clr-layer-1);
+    &:where(:not([aria-disabled='true'], :disabled)) {
+      @include interaction.highlight {
+        background-color: var(--clr-layer-1);
+      }
     }
 
     &:is([aria-disabled='true'], :disabled) {
@@ -109,19 +114,11 @@
       font-weight: font-weight('primary-bold');
       color: var(--clr-background);
 
-      &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled) {
-        @include glass.glass-hover(primary);
-      }
-
       @media (forced-colors: active) {
         border-color: Highlight;
         color: HighlightText;
         forced-color-adjust: none;
         background-color: Highlight;
-
-        &:is(:hover, :focus-visible) {
-          background-color: Highlight;
-        }
 
         &:focus-visible {
           outline-color: CanvasText;
@@ -147,8 +144,10 @@
 
     color: var(--clr-background);
 
-    &:is(:hover, :focus-visible):not(:disabled) {
-      @include glass.glass-hover(primary);
+    &:enabled {
+      @include interaction.highlight {
+        @include glass.glass-hover(primary);
+      }
     }
 
     @media (forced-colors: active) {

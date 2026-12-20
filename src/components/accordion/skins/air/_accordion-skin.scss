@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   .accordion {
@@ -59,8 +60,14 @@
     color: inherit;
     letter-spacing: inherit;
 
-    &[data-cta-variant='clean']:is(:hover, :focus-visible) .cta__label {
-      text-decoration: none;
+    &[data-cta-variant='clean'] {
+      @include interaction.highlight {
+        background-color: color-mix(in srgb, var(--clr-link) 12%, transparent);
+
+        .cta__label {
+          text-decoration: none;
+        }
+      }
     }
 
     .cta__icon {
@@ -103,12 +110,14 @@
       padding-inline-end: 0;
     }
 
-    &:is(:hover, :focus-visible) .cta__label {
-      @include link-underline($transition: false);
-    }
+    &:not([aria-disabled='true']) {
+      @include interaction.highlight {
+        color: var(--clr-link-hover);
 
-    &:not([aria-disabled='true']):is(:hover, :focus-visible) {
-      color: var(--clr-link-hover);
+        .cta__label {
+          @include link-underline($transition: false, $pointer-only: true);
+        }
+      }
     }
 
     &[aria-disabled='true'] {

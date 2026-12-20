@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 
 @function -banner-paint($surface, $hover: false) {
   @if $surface != clear {
@@ -12,7 +13,7 @@
   // single color so minification cannot split light-dark() inside color-mix().
   $opacity: var(--local-glass-clear-opacity, 32%);
   @if $hover {
-    $opacity: calc(#{$opacity} + 8%);
+    @return glass.paint(clear, $hover: true, $tint: black);
   }
 
   @return color-mix(in srgb, black #{$opacity}, transparent);
@@ -50,11 +51,7 @@
     text-decoration: none;
   }
 
-  &:where(:hover, :focus-visible) {
-    @if $surface == control {
-      @include glass.elevation(lifted);
-    }
-
+  @include interaction.highlight(':where(:focus-visible)', ':where(:hover)') {
     @include glass.glass-hover(
       $surface,
       $paint: var(
@@ -155,7 +152,9 @@
 
     .cta[data-cta-variant='secondary'] {
       --cta-background-color: #{-banner-paint(clear)};
-      --cta-background-color-hover: #{-banner-paint(clear, $hover: true)};
+      @supports (color: light-dark(white, black)) {
+        --cta-background-color-hover: #{-banner-paint(clear, $hover: true)};
+      }
       @include glass.elevation(flat);
     }
   }

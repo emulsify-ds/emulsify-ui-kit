@@ -3,6 +3,7 @@
 @use '../../../../base' as *;
 @use '../../audio-player-motion';
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   .audio-player {
@@ -47,8 +48,10 @@
       opacity: 1;
       transition-property: color, background-color, box-shadow, transform;
 
-      &:enabled:is(:hover, :focus-visible) {
-        @include glass.glass-hover(primary);
+      &:enabled {
+        @include interaction.highlight {
+          @include glass.glass-hover(primary);
+        }
       }
 
       &:disabled {
@@ -70,7 +73,7 @@
       }
 
       // The library shortens the transition but still scales on hover.
-      @media (prefers-reduced-motion: reduce) {
+      @media (prefers-reduced-motion: reduce), (hover: none) {
         transform: none;
       }
 
@@ -102,13 +105,25 @@
     .waveform-ctrl {
       padding: space(4);
       border-radius: var(--r-sm);
+      color: var(--wfp-text-secondary-color);
 
       &[aria-pressed='true'] {
+        color: var(--wfp-text-color);
         background-color: color-mix(
           in srgb,
           var(--clr-body) 12%,
           var(--clr-background)
         );
+      }
+
+      @include interaction.highlight {
+        color: var(--wfp-text-color);
+      }
+
+      @include motion-safe {
+        &:focus-visible:not([aria-pressed='true']) {
+          transition-timing-function: $motion-easing-enter, $motion-easing-exit;
+        }
       }
     }
 

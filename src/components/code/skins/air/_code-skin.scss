@@ -1,6 +1,7 @@
 // Air skin for Code.
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   .code {
@@ -25,6 +26,10 @@
   }
 
   .code__button:not([hidden]) {
+    @include interaction-transition(
+      (background-color, box-shadow),
+      $category: feedback
+    );
     @include glass.glass(control);
 
     gap: space(4);
@@ -38,7 +43,7 @@
     line-height: line-height('tight');
     color: var(--clr-heading);
 
-    &:is(:hover, :focus-visible) {
+    @include interaction.highlight {
       @include glass.glass-hover(control);
     }
   }

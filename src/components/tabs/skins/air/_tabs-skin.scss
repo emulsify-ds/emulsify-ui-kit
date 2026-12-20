@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 @use '../../tabs-motion';
 
 $panel-roles:
@@ -103,11 +104,13 @@ $panel-roles:
     color: var(--tabs-color, var(--local-tabs-color));
     text-align: center;
 
-    &:is(:hover, :focus-visible):not([aria-selected='true']) {
-      background-color: var(
-        --tabs-background-color-hover,
-        var(--local-tabs-background-color-hover)
-      );
+    &:not([aria-selected='true']) {
+      @include interaction.highlight {
+        background-color: var(
+          --tabs-background-color-hover,
+          var(--local-tabs-background-color-hover)
+        );
+      }
     }
 
     &:active:not([aria-selected='true']) {

@@ -1,6 +1,7 @@
 // Air skin for Container.
 
 @use '../../../../base' as *;
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   .container__overline {
@@ -22,10 +23,12 @@
   }
 
   .container__link {
+    @include interaction-transition(color, $category: feedback);
+
     color: var(--clr-link);
     text-decoration: underline;
 
-    &:hover {
+    @include interaction.highlight {
       color: var(--clr-link-hover);
     }
   }

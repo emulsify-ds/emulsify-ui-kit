@@ -2,6 +2,7 @@
 
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
 
 $scroll-surface: var(
   --base-scroll-control-background,
@@ -86,12 +87,16 @@ $scroll-surface: var(
       fill: currentColor;
     }
 
-    &[aria-disabled='false']:is(:hover, :focus-visible) {
-      --local-base-scroll-control-paint: #{glass.paint(
+    &[aria-disabled='false'] {
+      @include interaction.highlight {
+        @include glass.glass-hover(
           control,
-          $hover: true,
-          $tint: $scroll-surface
-        )};
+          $paint: var(
+              --cta-background-color,
+              #{glass.paint(control, $hover: true, $tint: $scroll-surface)}
+            )
+        );
+      }
     }
 
     &:focus {
@@ -101,7 +106,10 @@ $scroll-surface: var(
     }
 
     @include motion-safe {
-      @include state-transition((opacity, visibility), $category: feedback);
+      @include state-transition(
+        (opacity, visibility, background-color, box-shadow),
+        $category: feedback
+      );
     }
 
     @media (forced-colors: active) {

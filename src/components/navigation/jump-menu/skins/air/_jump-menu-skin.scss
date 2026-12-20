@@ -2,6 +2,7 @@
 
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
 
 @mixin -bar-glass {
   --local-jump-menu-background-color: #{glass.paint(regular)};
@@ -66,12 +67,6 @@
     color: var(--clr-link);
     text-decoration: none;
 
-    &:where(:hover, :focus-visible) {
-      color: var(--clr-link-hover);
-      text-decoration: underline;
-      background-color: var(--clr-layer);
-    }
-
     /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- :target-current is the native scroll marker. */
     &:is(:target-current, [aria-current='true']) {
       --local-jump-menu-border-inline-start-color-current: var(--clr-highlight);
@@ -92,6 +87,12 @@
       @media (forced-colors: active) {
         border-inline-start-color: Highlight;
       }
+    }
+
+    @include interaction.highlight(':where(:focus-visible)', ':where(:hover)') {
+      color: var(--clr-link-hover);
+      text-decoration: underline;
+      background-color: var(--clr-layer);
     }
   }
 
@@ -117,10 +118,6 @@
       border-block-end-width: 2px;
       color: var(--clr-heading);
 
-      &:where(:hover, :focus-visible) {
-        color: var(--clr-heading);
-      }
-
       /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- :target-current is the native scroll marker. */
       &:is(:target-current, [aria-current='true']) {
         padding-inline-start: space(12);
@@ -137,6 +134,13 @@
         @media (forced-colors: active) {
           border-block-end-color: Highlight;
         }
+      }
+
+      @include interaction.highlight(
+        ':where(:focus-visible)',
+        ':where(:hover)'
+      ) {
+        color: var(--clr-heading);
       }
     }
 
