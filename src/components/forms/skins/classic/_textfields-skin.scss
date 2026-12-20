@@ -46,7 +46,7 @@
 
   :where(.form-item--error-message) {
     @include status-accent('error', '--forms-error-accent');
-    @include slide-in('top', 4, $opacity: true);
+    @include slide-in('top', 4, $opacity: true, $category: entrance);
 
     border-inline-start-color: color-mix(
       in srgb,

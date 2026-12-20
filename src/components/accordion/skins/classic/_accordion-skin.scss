@@ -52,7 +52,7 @@ $rule-color: color-mix(in srgb, var(--clr-primary) 25%, transparent);
     }
 
     .cta__icon {
-      @include state-transition(transform);
+      @include state-transition(transform, $category: spatial);
 
       color: var(--clr-secondary);
     }

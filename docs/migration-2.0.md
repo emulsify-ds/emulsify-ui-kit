@@ -404,7 +404,7 @@ The heading mixins use a CSS weight of `700`. The `h1` and `h2` styles use zero 
 
 #### Motion
 
-`--mo-duration` changes from `0.3s` to `333ms`. `--mo-easing` changes from `ease-in-out` to `cubic-bezier(0.4, 0, 0.2, 1)`. Entrances use `--mo-easing-enter` (`cubic-bezier(0, 0, 0.2, 1)`) and exits use `--mo-easing-exit` (`cubic-bezier(0.4, 0, 1, 1)`). Import these values into Tokens Studio before the next Figma sync.
+Keep `--mo-duration` for existing project code. It changes from `0.3s` to the structural duration (360 ms in Air and 333 ms in Classic). Use the [motion categories](styling.md#motion-categories) to tune feedback, spatial movement, structural changes and entrances separately. Existing project skins inherit their duration and standard easing until they define the new tokens. `--mo-easing` changes from `ease-in-out` to `cubic-bezier(0.4, 0, 0.2, 1)`. Entrances use `--mo-easing-enter` (`cubic-bezier(0, 0, 0.2, 1)`) and exits use `--mo-easing-exit` (`cubic-bezier(0.4, 0, 1, 1)`). Import these values into Tokens Studio before the next Figma sync.
 
 Use `state-transition` on the resting selector and `state-enter` on the active selector, or `interaction-transition` for hover and keyboard focus. With reduced motion only fades continue on paired controls. The standard `transition`, `transition-start`, `fade`, `animate-show` and `animate-hidden` mixins remain available. Use `slide-in` and `expand-in` for one-time entrances. See [paired motion](styling.md#paired-motion).
 
@@ -1175,7 +1175,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 ### Stats Group
 
 - Use `stats_group__width` in place of `stats_group__container_width`. Set `stats_group__animate` to opt into motion. The old Twig input `stats_group__motion` is replaced.
-- The animated entrance uses the shared slide mixin with a 333ms duration and `--mo-easing-enter`, replacing the 350ms `ease-out` entrance. `--stats-group-duration` still overrides the duration.
+- The animated entrance uses the shared slide mixin with the entrance duration (560 ms in Air and 333 ms in Classic) and `--mo-easing-enter`, replacing the 350ms `ease-out` entrance. `--stats-group-duration` still overrides the duration.
 - Pass `stats_group__heading_level` and `stats_group__grid_columns` as integers. Each item's `description` is a plain-text label. Statistics now render as description-list terms and values. Use `stats_group__heading_level` for the section heading.
 - Switch the `stats_group__items__block` override to the `stats_group__items_content` slot. Supply complete statistic items in that slot in place of the old `_stats-group-item.twig` partial, and update CSS selectors to `.stats-group__description` and `.stats-group__metric`.
 - Add an optional `trend: { direction, text, status? }` to a statistic. It renders as a second description after the metric. Direction chooses the arrow and status chooses the color.

@@ -13,7 +13,7 @@
   }
 
   .form-input__picker-trigger:not([hidden]) {
-    @include interaction-transition(background-color);
+    @include interaction-transition(background-color, $category: feedback);
 
     min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
@@ -69,7 +69,10 @@
   .form-input__picker-arrow,
   .form-input__picker-day,
   .form-input__picker-button {
-    @include interaction-transition((color, background-color));
+    @include interaction-transition(
+      (color, background-color),
+      $category: feedback
+    );
 
     min-block-size: 2.75rem;
     border-radius: var(--r-sm);

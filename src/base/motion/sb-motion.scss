@@ -52,7 +52,10 @@
 
 .sb-motion__stage--transition {
   .sb-motion__box {
-    @include state-transition((border-color, translate));
+    @include state-transition(
+      (border-color, translate),
+      $category: (feedback, spatial)
+    );
   }
 
   &:is(:hover, :focus-visible) .sb-motion__box {
@@ -68,7 +71,7 @@
 
 .sb-motion__stage--fade {
   .sb-motion__box {
-    @include state-transition(opacity);
+    @include state-transition(opacity, $category: feedback);
   }
 
   &:is(:hover, :focus-visible) .sb-motion__box {
@@ -79,12 +82,12 @@
 }
 
 .sb-motion__stage--scale {
-  @include interactive-scale;
+  @include interactive-scale($category: spatial);
 }
 
 .sb-motion__button {
   @include focus;
-  @include interaction-transition(background-color);
+  @include interaction-transition(background-color, $category: feedback);
 
   cursor: pointer;
   min-block-size: space(40);
@@ -105,7 +108,7 @@
 }
 
 .sb-motion__panel {
-  @include state-transition((opacity, visibility));
+  @include state-transition((opacity, visibility), $category: structural);
 
   max-inline-size: calc(4 * space(96));
   padding: space(16);
@@ -127,7 +130,7 @@
     @include slide-in-start($direction, $opacity: true);
 
     &[data-motion-played='true'] {
-      @include slide-in($direction, $opacity: true);
+      @include slide-in($direction, $opacity: true, $category: entrance);
     }
   }
 }
@@ -136,6 +139,64 @@
   @include expand-in-start;
 
   &[data-motion-played='true'] {
-    @include expand-in;
+    @include expand-in($category: entrance);
+  }
+}
+
+.sb-motion__timings {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: space(16) space(24);
+  align-items: center;
+  max-inline-size: 48rem;
+  margin-block: space(24);
+}
+
+.sb-motion__track {
+  margin-inline: space(12);
+  border-block-end: var(--bw-sm) solid var(--clr-border);
+
+  span {
+    display: flex;
+    justify-content: flex-end;
+    block-size: 0;
+
+    &::after {
+      content: '';
+      translate: 50% -50%;
+      inline-size: space(12);
+      block-size: space(12);
+      border-radius: 50%;
+      background-color: var(--clr-link);
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
+    }
+  }
+
+  @include motion-safe {
+    @each $category in feedback, spatial, structural, entrance {
+      &--#{$category} span {
+        animation: sb-motion-travel
+          motion-duration($category)
+          $motion-easing
+          both;
+      }
+    }
+
+    &--spatial span {
+      animation-timing-function: $motion-easing-settle;
+    }
+  }
+}
+
+@keyframes sb-motion-travel {
+  from {
+    translate: -100%;
+  }
+
+  to {
+    translate: 0;
   }
 }

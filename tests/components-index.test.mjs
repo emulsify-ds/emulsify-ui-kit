@@ -242,7 +242,10 @@ test('the index records control hooks read through the Air forms library', () =>
 test('the index includes hooks passed as Sass mixin arguments', () => {
   const { styling } = components.find(({ name }) => name === 'stats-group');
   const hook = '--stats-group-duration';
-  assert.equal(styling.customProperties[hook], 'var(--mo-duration)');
+  assert.equal(
+    styling.customProperties[hook],
+    'var(--mo-duration-entrance, var(--mo-duration))',
+  );
   assert.equal(styling.customPropertyLayers[hook], 'skin');
   assert.deepEqual(styling.customPropertySkins[hook], ['air', 'classic']);
   const { styling: video } = components.find(({ name }) => name === 'video');

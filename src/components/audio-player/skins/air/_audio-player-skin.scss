@@ -58,6 +58,10 @@
 
       // Focus keeps the glass active when the pointer leaves and the scale returns.
       @include motion-safe {
+        transition-duration:
+          motion-duration(feedback), motion-duration(feedback),
+          motion-duration(feedback), motion-duration(spatial);
+
         &:enabled:focus-visible:not(:hover) {
           transition-timing-function:
             $motion-easing-enter, $motion-easing-enter, $motion-easing-enter,
@@ -133,6 +137,13 @@
     .waveform-seek-handle {
       background: var(--clr-background);
       box-shadow: 0 0 0 var(--bw-sm) var(--clr-body);
+    }
+
+    @include motion-safe {
+      .waveform-ctrl,
+      .waveform-hover-time {
+        transition-duration: motion-duration(feedback);
+      }
     }
   }
 }

@@ -4,14 +4,18 @@
 @use '../../tabs-motion';
 
 @include skin {
-  @include tabs-motion.motion;
+  // Classic keeps its short panel fade on selection.
+  @include tabs-motion.motion($panel-duration: calc(var(--mo-duration) / 2));
 
   .tabs__nav {
     border-block-end-color: var(--tabs-border-color, var(--clr-border));
   }
 
   .tabs__tab.cta {
-    @include interaction-transition((background-color, border-block-end-color));
+    @include interaction-transition(
+      (background-color, border-block-end-color),
+      $category: feedback
+    );
 
     padding: space(8) space(12);
     border-radius: var(--r-sm) var(--r-sm) 0 0;

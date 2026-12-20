@@ -33,7 +33,7 @@
       var(--clr-body)
     );
 
-    @include state-transition(outline-offset);
+    @include state-transition(outline-offset, $category: feedback);
 
     border-radius: var(--r-sm);
 
@@ -42,7 +42,10 @@
     }
 
     &::before {
-      @include state-transition((background-color, border-color, box-shadow));
+      @include state-transition(
+        (background-color, border-color, box-shadow),
+        $category: feedback
+      );
 
       border-color: var(--forms-choice-edge);
       border-width: var(--bw-sm);
@@ -123,7 +126,8 @@
       .js-form-type-radio
     ) {
     @include interaction-transition(
-      (background-color, border-color, box-shadow, outline-offset, translate)
+      (background-color, border-color, box-shadow, outline-offset, translate),
+      $category: (feedback, feedback, feedback, feedback, spatial)
     );
     @include layer-surface;
 

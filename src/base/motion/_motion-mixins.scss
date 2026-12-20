@@ -6,7 +6,23 @@ $motion-duration: var(--mo-duration);
 $motion-easing: var(--mo-easing);
 $motion-easing-enter: var(--mo-easing-enter);
 $motion-easing-exit: var(--mo-easing-exit);
+$motion-easing-settle: var(--mo-easing-settle, var(--mo-easing));
 $motion-delay: 0ms;
+$-distances: (
+  4: sm,
+  8: md,
+  16: lg,
+);
+
+// Skins that inherit the neutral aliases use the existing duration hook.
+@function motion-duration($category: structural) {
+  @if not list.index((feedback, spatial, structural, entrance), $category) {
+    @error 'Unknown motion category "#{$category}".';
+  }
+
+  @return var(--mo-duration-#{$category}, $motion-duration);
+}
+
 $-stationary-properties: (
   color,
   background-color,
@@ -64,13 +80,43 @@ $-slide-positions: (
   $delay,
   $allow-discrete,
   $easing,
-  $reduced
+  $reduced,
+  $category,
+  $settle
 ) {
   $transitions: ();
   $stationary: ();
 
+  // A mixed transition can give each property its own category, in order.
+  @if list.length($category) != 1 and
+    list.length($category) != list.length($properties)
+  {
+    @error 'Use one motion category or one per property.';
+  }
+
   @each $property in $properties {
-    $definition: #{$property} $duration $easing $delay;
+    $kind: $category;
+    @if list.length($category) > 1 {
+      $kind: list.nth($category, list.length($transitions) + 1);
+    }
+
+    $time: motion-duration($kind);
+    @if $duration {
+      $time: $duration;
+    }
+
+    $curve: $easing;
+    @if $settle and
+      $kind == spatial and
+      list.index(
+        (inset, inset-inline-start, translate, transform, scale),
+        $property
+      )
+    {
+      $curve: $motion-easing-settle;
+    }
+
+    $definition: #{$property} $time $curve $delay;
     $transitions: list.append($transitions, $definition, comma);
 
     @if list.index($reduced, $property) {
@@ -92,9 +138,11 @@ $-slide-positions: (
 // Keep the standard curve and stationary effects for ordinary transitions.
 @mixin transition(
   $properties,
-  $duration: $motion-duration,
+  $duration: null,
   $delay: $motion-delay,
-  $allow-discrete: false
+  $allow-discrete: false,
+  $category: structural,
+  $settle: false
 ) {
   @include -transitions(
     $properties,
@@ -102,16 +150,20 @@ $-slide-positions: (
     $delay,
     $allow-discrete,
     $motion-easing,
-    $-stationary-properties
+    $-stationary-properties,
+    $category,
+    $settle
   );
 }
 
 // The after-change style sets the curve. Keep the exit on the resting rule.
 @mixin state-transition(
   $properties,
-  $duration: $motion-duration,
+  $duration: null,
   $delay: $motion-delay,
-  $allow-discrete: false
+  $allow-discrete: false,
+  $category: structural,
+  $settle: false
 ) {
   $reduced: ();
 
@@ -126,7 +178,9 @@ $-slide-positions: (
     $delay,
     $allow-discrete,
     $motion-easing-exit,
-    $reduced
+    $reduced,
+    $category,
+    $settle
   );
 }
 
@@ -136,10 +190,18 @@ $-slide-positions: (
 
 @mixin interaction-transition(
   $properties,
-  $duration: $motion-duration,
-  $delay: $motion-delay
+  $duration: null,
+  $delay: $motion-delay,
+  $category: structural,
+  $settle: false
 ) {
-  @include state-transition($properties, $duration, $delay);
+  @include state-transition(
+    $properties,
+    $duration,
+    $delay,
+    $category: $category,
+    $settle: $settle
+  );
 
   &:where(:hover, :focus-visible) {
     @include state-enter;
@@ -164,33 +226,43 @@ $-slide-positions: (
   }
 }
 
-@mixin fade($duration: $motion-duration, $delay: $motion-delay) {
-  @include transition(opacity, $duration, $delay);
+@mixin fade($duration: null, $delay: $motion-delay, $category: structural) {
+  @include transition(opacity, $duration, $delay, $category: $category);
 }
 
 @mixin animate-show(
   $opacity: false,
-  $duration: $motion-duration,
-  $delay: $motion-delay
+  $duration: null,
+  $delay: $motion-delay,
+  $category: structural
 ) {
   visibility: visible;
 
   @if $opacity {
     opacity: 1;
-    animation: motion-show $duration $motion-easing-enter $delay both;
+    animation: motion-show
+      ($duration or motion-duration($category))
+      $motion-easing-enter
+      $delay
+      both;
   }
 }
 
 @mixin animate-hidden(
   $opacity: false,
-  $duration: $motion-duration,
-  $delay: $motion-delay
+  $duration: null,
+  $delay: $motion-delay,
+  $category: structural
 ) {
   visibility: hidden;
 
   @if $opacity {
     opacity: 0;
-    animation: motion-hide $duration $motion-easing-exit $delay both;
+    animation: motion-hide
+      ($duration or motion-duration($category))
+      $motion-easing-exit
+      $delay
+      both;
   }
 }
 
@@ -205,7 +277,13 @@ $-slide-positions: (
   }
 
   @include motion-safe {
-    --motion-slide-distance: #{space($distance)};
+    $size: map.get($-distances, $distance);
+    @if $size {
+      --motion-slide-distance: var(--mo-distance-#{$size}, #{space($distance)});
+    } @else {
+      // Existing project calls can still use any other spacing step.
+      --motion-slide-distance: #{space($distance)};
+    }
 
     translate: map.get($-slide-positions, $direction);
 
@@ -233,14 +311,15 @@ $-slide-positions: (
   $direction: 'bottom',
   $distance: 16,
   $opacity: false,
-  $duration: $motion-duration,
-  $delay: $motion-delay
+  $duration: null,
+  $delay: $motion-delay,
+  $category: structural
 ) {
   @include slide-in-start($direction, $distance, $opacity);
   @include -entrance(
     motion-slide-in-from-#{$direction},
     $opacity,
-    $duration,
+    $duration or motion-duration($category),
     $delay
   );
 }
@@ -260,19 +339,26 @@ $-slide-positions: (
 @mixin expand-in(
   $scale: 0.9,
   $opacity: false,
-  $duration: $motion-duration,
-  $delay: $motion-delay
+  $duration: null,
+  $delay: $motion-delay,
+  $category: structural
 ) {
   @include expand-in-start($scale, $opacity);
-  @include -entrance(motion-expand-in, $opacity, $duration, $delay);
+  @include -entrance(
+    motion-expand-in,
+    $opacity,
+    $duration or motion-duration($category),
+    $delay
+  );
 }
 
 @mixin interactive-scale(
   $scale: 1.1,
-  $duration: $motion-duration,
-  $delay: $motion-delay
+  $duration: null,
+  $delay: $motion-delay,
+  $category: structural
 ) {
-  @include state-transition(scale, $duration, $delay);
+  @include state-transition(scale, $duration, $delay, $category: $category);
 
   @include motion-safe {
     scale: 1;

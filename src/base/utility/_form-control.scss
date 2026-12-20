@@ -33,7 +33,8 @@
 
   // stylelint-disable-next-line order/order -- Emit the transition after the frame declarations.
   @include state-transition(
-    (background-color, border-color, box-shadow, outline-offset)
+    (background-color, border-color, box-shadow, outline-offset),
+    $category: feedback
   );
 
   &:where(

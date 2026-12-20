@@ -57,7 +57,8 @@
 
   .jump-menu__link {
     @include interaction-transition(
-      (color, background-color, text-decoration-thickness)
+      (color, background-color, text-decoration-thickness),
+      $category: feedback
     );
 
     min-block-size: max(44px, 2.75rem);

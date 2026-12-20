@@ -27,7 +27,10 @@
     }
 
     &::-webkit-calendar-picker-indicator {
-      @include state-transition((background-color, outline-offset));
+      @include state-transition(
+        (background-color, outline-offset),
+        $category: feedback
+      );
 
       padding: 0.625rem;
       border-radius: var(--r-md);

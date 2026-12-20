@@ -5,7 +5,10 @@
 
 @include skin {
   .language__link {
-    @include interaction-transition((color, background-color, border-color));
+    @include interaction-transition(
+      (color, background-color, border-color),
+      $category: feedback
+    );
 
     padding-block: space(4);
     padding-inline: space(12);
@@ -92,7 +95,7 @@
     }
 
     &::after {
-      @include state-transition(rotate);
+      @include state-transition(rotate, $category: spatial);
     }
 
     &[aria-expanded='true']::after {

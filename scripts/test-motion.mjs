@@ -5,6 +5,18 @@ import assert from 'node:assert/strict';
 import { launch } from 'puppeteer';
 import { startPaletteServer, storybookGlobals } from './storybook-globals.mjs';
 
+// Pin the expected tempos independently of the CSS under test, in milliseconds.
+const air = { feedback: 160, spatial: 240, structural: 360, entrance: 560 };
+
+/** Normalize the token the same way Chromium serializes a transition's easing. */
+async function settleEasing(page, selector) {
+  return page.$eval(selector, (node) => {
+    const easing =
+      getComputedStyle(node).getPropertyValue('--mo-easing-settle');
+    return new KeyframeEffect(null, [], { easing }).getTiming().easing;
+  });
+}
+
 /** Allow scroll-state queries and native toggle events to reach a paint. */
 async function paint(page) {
   await page.evaluate(
@@ -51,6 +63,10 @@ function preview(page, baseUrl, skin, reduced) {
   async function pair(selector, enter, exit, options) {
     const expected =
       skin === 'none' ? [] : reduced ? options.reduced : options.properties;
+    const landing =
+      options.settle && skin === 'air'
+        ? await settleEasing(page, selector)
+        : null;
     const durations = new Map();
     for (const [phase, action] of [
       ['enter', enter],
@@ -96,11 +112,14 @@ function preview(page, baseUrl, skin, reduced) {
             (property === 'backdrop-filter' || item.pseudo !== '::backdrop'),
         );
         assert.ok(effect?.duration > 0, `${label} missing ${property}`);
+        if (options.duration)
+          assert.ok(Math.abs(effect.duration - options.duration) < 1, label);
         assert.equal(
           effect.easing,
-          phase === 'enter'
-            ? 'cubic-bezier(0, 0, 0.2, 1)'
-            : 'cubic-bezier(0.4, 0, 1, 1)',
+          landing ??
+            (phase === 'enter'
+              ? 'cubic-bezier(0, 0, 0.2, 1)'
+              : 'cubic-bezier(0.4, 0, 1, 1)'),
           label,
         );
         if (phase === 'enter') durations.set(property, effect.duration);
@@ -147,6 +166,7 @@ async function checkOffcanvas({ page, open, pair, reduced, skin }) {
         type === 'modal' ? 'scale' : 'translate',
         'backdrop-filter',
       ],
+      duration: skin === 'air' ? air.structural : 333,
       self: true,
       reduced: [],
       async check(phase, running) {
@@ -395,11 +415,16 @@ async function checkTabPanels({ page, open, reduced, skin }) {
     );
     const label = `${skin} panel ${index} ${JSON.stringify(effects)}`;
     assert.ok(selected, label);
+    assert.equal(limit, skin === 'air' ? air.structural : 333, label);
     assert.equal(effects.length, reduced ? 0 : 1, label);
     if (!reduced) {
       const [fade] = effects;
       assert.ok(fade.opacity[0] < 1 && fade.opacity.at(-1) === 1, label);
       assert.ok(fade.duration > 0 && fade.duration < limit, label);
+      assert.ok(
+        Math.abs(fade.duration - (skin === 'air' ? air.feedback : 166.5)) < 1,
+        label,
+      );
       duration ??= fade.duration;
       assert.equal(fade.duration, duration, label);
     }
@@ -435,42 +460,62 @@ async function checkTabs({ page, open, reduced }) {
       '(anchor-scope: none) and (top: anchor(top)) and (not (-moz-orient: inline))',
     ),
   );
+  const easing = await settleEasing(page, list);
   for (const index of [1, 0]) {
     // Read the transitions in the click task so a slow test runner can't miss them.
-    const slides = await page.$eval(
+    const { slides, positions } = await page.$eval(
       list,
       (nav, destination) => {
         nav.querySelectorAll('[role="tab"]')[destination].click();
-        const tokens = getComputedStyle(nav);
-        const time = tokens.getPropertyValue('--mo-duration').trim();
-        const ms = parseFloat(time) * (time.endsWith('ms') ? 1 : 1000);
-        const style = document.createElement('div').style;
-        style.transitionTimingFunction = tokens.getPropertyValue('--mo-easing');
-        return nav
+        const moves = nav
           .getAnimations({ subtree: true })
           .filter(
             (a) =>
               a.effect.target === nav &&
               a.effect.pseudoElement === '::after' &&
               ['left', 'right'].includes(a.transitionProperty),
-          )
-          .map((a) => {
-            const { duration, easing } = a.effect.getTiming();
-            return {
-              property: a.transitionProperty,
-              timed: duration > 0 && Math.abs(duration - ms) < 1,
-              eased: easing === style.transitionTimingFunction,
-            };
-          });
+          );
+        const slides = moves.map((a) => {
+          const { duration, easing } = a.effect.getTiming();
+          return { property: a.transitionProperty, duration, easing };
+        });
+        // Seek both edges together. Real frames can miss a small overshoot.
+        const positions = [];
+        if (slides.length) {
+          const pill = getComputedStyle(nav, '::after');
+          for (let i = 0; i <= 100; i++) {
+            for (const move of moves)
+              move.currentTime = (slides[0].duration * i) / 100;
+            positions.push(parseFloat(pill.left));
+          }
+        }
+        return { slides, positions };
       },
       index,
     );
     const expected = anchors && !reduced ? ['left', 'right'] : [];
     assert.deepEqual(slides.map((a) => a.property).sort(), expected);
-    assert.ok(
-      slides.every((a) => a.timed && a.eased),
-      JSON.stringify(slides),
-    );
+    for (const slide of slides) {
+      assert.ok(
+        Math.abs(slide.duration - air.spatial) < 1,
+        JSON.stringify(slide),
+      );
+      assert.equal(slide.easing, easing);
+    }
+    if (positions.length) {
+      const distance = positions.at(-1) - positions[0];
+      const progress = positions.map((x) => (x - positions[0]) / distance);
+      const peak = Math.max(...progress);
+      assert.ok(peak > 1 && peak <= 1.03, `Tabs peak ${peak}`);
+      const turn = progress.indexOf(peak);
+      for (let i = 1; i < progress.length; i++) {
+        const step = progress[i] - progress[i - 1];
+        assert.ok(
+          i <= turn ? step >= 0 : step <= 0,
+          `Tabs oscillation at ${i}%`,
+        );
+      }
+    }
     await settle(page, list);
     const painted = await page.$eval(
       list,
@@ -796,6 +841,8 @@ async function checkForms({ page, open, pair, reduced, skin }) {
   // Chromium reports inset-inline-start as left in the LTR story.
   await pair(track, key('Space'), key('Space'), {
     properties: ['left'],
+    duration: skin === 'air' ? air.spatial : 333,
+    settle: true,
     reduced: [],
     async check(phase) {
       assert.equal(await checked(), phase === 'enter');
@@ -811,6 +858,7 @@ async function checkFeedback({ open, page, pair, skin }) {
   await open('components-cta--cta', '.cta');
   await pair('.cta', hover('.cta'), leave, {
     properties: ['background-color'],
+    duration: skin === 'air' ? air.feedback : 333,
     reduced: [],
   });
 
@@ -820,6 +868,7 @@ async function checkFeedback({ open, page, pair, skin }) {
     await open('components-audio-player--audio-player', play);
     await pair(play, hover(play), leave, {
       properties: ['transform'],
+      duration: skin === 'air' ? air.spatial : 200,
       reduced: [],
     });
   }
@@ -864,6 +913,27 @@ async function checkFeedback({ open, page, pair, skin }) {
   assert.equal(await opacity(), resting);
 }
 
+/** Fill mode keeps the Stats Group entrance inspectable even on a slow runner. */
+async function checkEntrance({ open, page, reduced, skin }) {
+  const item = '[data-stats-group-animate="true"] .stats-group__item';
+  await open(
+    'components-stats-group--stats-group',
+    item,
+    'stats_group__animate:!true',
+  );
+  const effects = await page.$eval(item, (node) =>
+    node
+      .getAnimations()
+      .map((a) => [a.animationName, a.effect.getTiming().duration]),
+  );
+  assert.deepEqual(
+    effects,
+    reduced || skin === 'none'
+      ? []
+      : [['motion-slide-in-from-bottom', skin === 'air' ? air.entrance : 333]],
+  );
+}
+
 const server = await startPaletteServer('.out');
 try {
   const browser = await launch({
@@ -890,6 +960,7 @@ try {
           checkForms,
           checkSlider,
           checkFeedback,
+          checkEntrance,
         ]) {
           await check(context);
           console.log(

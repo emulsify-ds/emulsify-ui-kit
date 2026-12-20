@@ -68,7 +68,10 @@
 
     &[data-form-input-entering],
     &[data-form-input-removing] {
-      @include state-transition((opacity, scale));
+      @include state-transition(
+        (opacity, scale),
+        $category: (feedback, spatial)
+      );
     }
 
     &[data-form-input-entering] {
@@ -89,7 +92,7 @@
 
   .form-input__combobox-handle,
   .form-input__combobox-remove {
-    @include state-transition(background-color);
+    @include state-transition(background-color, $category: feedback);
 
     border-radius: 50%;
 
@@ -102,7 +105,7 @@
   }
 
   .form-input__combobox-move {
-    @include interaction-transition(background-color);
+    @include interaction-transition(background-color, $category: feedback);
 
     border-color: var(--forms-control-edge, var(--clr-secondary));
     border-radius: var(--r-sm);
@@ -129,7 +132,11 @@
 
     @include layer-surface;
 
-    @include state-transition((opacity, scale, display), $allow-discrete: true);
+    @include state-transition(
+      (opacity, scale, display),
+      $allow-discrete: true,
+      $category: structural
+    );
 
     transform-origin: top;
     border-color: var(--forms-control-edge, var(--clr-secondary));
@@ -164,7 +171,10 @@
   }
 
   .form-input__combobox-option {
-    @include state-transition((background-color, border-color));
+    @include state-transition(
+      (background-color, border-color),
+      $category: feedback
+    );
 
     &:not([aria-disabled='true']):is(:hover, [aria-selected='true']) {
       @include state-enter;

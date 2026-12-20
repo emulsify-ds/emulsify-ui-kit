@@ -106,23 +106,23 @@ The global stylesheet establishes a root query container for standalone componen
 | `status-accent($type, $property)`, `$status-accents` | Assign a status accent to a component custom property. Use neutral, info, success, warning, and error. Neutral uses a transparent accent. |
 | `@base/_status.twig` → `icon(type)` | Resolve a status icon in Twig. Info uses `circle-info`, success `circle-check`, warning `triangle-exclamation`, and error `circle-exclamation`. Neutral emits an empty string. |
 | `motion-safe` | Apply movement or resizing only when the user expresses no reduced-motion preference. |
-| `transition($properties, $duration, $delay, $allow-discrete: false)` | Transition the listed properties with the standard curve. Only the properties that change geometry are gated by `motion-safe`. |
-| `state-transition($properties, $duration, $delay, $allow-discrete: false)` | Declare the properties and exit curve on the resting selector. With reduced motion only opacity can animate, with visibility, display and overlay retained for the fade. |
+| `transition($properties, $duration, $delay, $allow-discrete: false, $category: structural, $settle: false)` | Transition the listed properties with the standard curve. Only the properties that change geometry are gated by `motion-safe`. |
+| `state-transition($properties, $duration, $delay, $allow-discrete: false, $category: structural, $settle: false)` | Declare the properties and exit curve on the resting selector. With reduced motion only opacity can animate, with visibility, display and overlay retained for the fade. |
 | `state-enter` | Choose the entrance curve on the active selector. Keep the same properties, delay and duration in both directions. |
-| `interaction-transition($properties, $duration, $delay)` | Pair the two mixins for a control that responds to hover and visible keyboard focus. |
+| `interaction-transition($properties, $duration, $delay, $category: structural, $settle: false)` | Pair the two mixins for a control that responds to hover and visible keyboard focus. |
 | `transition-start($opacity: null, $translate: null, $scale: null)` | Set the first frame with `@starting-style`. Translation and scaling are gated by `motion-safe`. |
-| `fade($duration, $delay)` | Transition opacity with the standard curve. |
-| `animate-show($opacity: false, $duration, $delay)` | Reveal content with an optional opacity fade. |
-| `animate-hidden($opacity: false, $duration, $delay)` | Hide content with an optional opacity fade. |
+| `fade($duration, $delay, $category: structural)` | Transition opacity with the standard curve. |
+| `animate-show($opacity: false, $duration, $delay, $category: structural)` | Reveal content with an optional opacity fade. |
+| `animate-hidden($opacity: false, $duration, $delay, $category: structural)` | Hide content with an optional opacity fade. |
 | `slide-in-start($direction: 'bottom', $distance: 16, $opacity: false)` | Set a waiting slide position. Use `bottom`, `top`, `left`, or `right` and a `space()` key for distance. |
-| `slide-in($direction: 'bottom', $distance: 16, $opacity: false, $duration, $delay)` | Slide into place with the entrance curve and optional fade. |
+| `slide-in($direction: 'bottom', $distance: 16, $opacity: false, $duration, $delay, $category: structural)` | Slide into place with the entrance curve and optional fade. |
 | `expand-in-start($scale: 0.9, $opacity: false)` | Set a waiting scale and optional opacity. |
-| `expand-in($scale: 0.9, $opacity: false, $duration, $delay)` | Grow to full size with the entrance curve and optional fade. |
-| `interactive-scale($scale: 1.1, $duration, $delay)` | Scale on hover and keyboard focus when motion is allowed. |
+| `expand-in($scale: 0.9, $opacity: false, $duration, $delay, $category: structural)` | Grow to full size with the entrance curve and optional fade. |
+| `interactive-scale($scale: 1.1, $duration, $delay, $category: structural)` | Scale on hover and keyboard focus when motion is allowed. |
 
 ### Paired motion
 
-Motion timing defaults to `var(--mo-duration)` and a zero delay. `--mo-easing` supplies the standard curve for ordinary transitions. Paired states use `--mo-easing-enter` on activation and `--mo-easing-exit` (`cubic-bezier(0.4, 0, 1, 1)`) on return. Waiting entrance states apply only when motion is allowed.
+Transitions default to the structural duration and a zero delay. `--mo-easing` supplies the standard curve for ordinary transitions. Paired states use `--mo-easing-enter` on activation and `--mo-easing-exit` (`cubic-bezier(0.4, 0, 1, 1)`) on return. Waiting entrance states apply only when motion is allowed.
 
 CSS takes its timing function from the state it is moving toward. Keep the transition on the element when it closes so an interrupted movement can reverse from its current position. For example, the **Base → Motion** panel uses this pattern.
 
@@ -150,6 +150,27 @@ Run `npm run test:motion` after `npm run storybook-build` to check both directio
 - Scroll both ways past Back to Top and the navigation scroll controls. Reverse Slider selections before the first scroll paints.
 - Select and clear choices, add and remove chips, and focus and blur floating labels. Check hover, keyboard focus and press feedback on links, buttons, fields, Teaser and Gallery.
 - A first render of Process List, animated Stats Group or a field error has no matching close action. Video poster dismissal and a scroll to a destination are also one-way actions.
+
+#### Motion categories
+
+Choose a duration by what changes. In **Base → Motion**, select **Replay timings** to compare the four durations and see the spatial marker settle.
+
+| Category | Use | CSS token | Air | Classic |
+| --- | --- | --- | --- | --- |
+| Feedback | Hover and focus colors, borders, shadows and fades | `--mo-duration-feedback` | 160 ms | 333 ms |
+| Spatial | Indicators, translation, rotation and scale | `--mo-duration-spatial` | 240 ms | 333 ms |
+| Structural | Expanding content, dialogs, popovers and menus | `--mo-duration-structural` | 360 ms | 333 ms |
+| Entrance | First appearance of a field error, statistic or process step | `--mo-duration-entrance` | 560 ms | 333 ms |
+
+Keep the parts of a single reveal together. Offcanvas uses structural timing for its translation, fade and backdrop. For independent changes, pass a category per property in the same order. An explicit `$duration` wins and `$delay` remains separate.
+
+```scss
+@include interaction-transition((color, scale), $category: (feedback, spatial));
+```
+
+Use `$settle: true` with the spatial category for a landing such as the Tabs indicator. Air’s `--mo-easing-settle` passes the destination once by about 0.63%. Keep the regular curves for color, opacity, shadow and structural size. For paired states the resting rule controls the return. Use `state-enter` on activation for the entrance curve. Reduced motion skips movement and keeps the existing fade rules.
+
+Skins inherit the original duration and standard easing until they set a category or settle curve. In Sass, use `motion-duration(feedback)` to include the fallback. In CSS, write `var(--mo-duration-feedback, var(--mo-duration))` and `var(--mo-easing-settle, var(--mo-easing))`. The original `--mo-duration` follows structural timing in Air. The slide helpers use `--mo-distance-sm`, `--mo-distance-md` and `--mo-distance-lg` for 4, 8 and 16 px, falling back to the matching spacing steps.
 
 ### Surfaces and messages
 

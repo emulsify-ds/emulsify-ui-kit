@@ -27,7 +27,7 @@
       mask-position:
         var(--sb-waves-position, 0 0),
         0 0;
-      transition: mask-position 0.2s ease-out;
+      transition: mask-position var(--mo-duration-spatial, 0.2s) ease-out;
     }
   }
 }

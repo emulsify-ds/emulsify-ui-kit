@@ -14,7 +14,8 @@
 
     @include state-transition(
       (opacity, translate, display),
-      $allow-discrete: true
+      $allow-discrete: true,
+      $category: structural
     );
     @include layer-surface(
       var(--search-background-color-panel, var(--clr-layer))

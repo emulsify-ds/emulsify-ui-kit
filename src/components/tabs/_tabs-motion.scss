@@ -2,7 +2,7 @@
 
 // Only the incoming panel paints. The outgoing panel leaves the layout
 // immediately so it can't intercept focus or add height during the change.
-@mixin motion {
+@mixin motion($panel-duration: null) {
   @media screen and (scripting: enabled) and (forced-colors: none) {
     @include motion-safe {
       .tabs__panel[hidden='until-found' i] {
@@ -12,7 +12,8 @@
       .tabs[data-tabs-enhanced] > .tabs__panels > .tabs__panel {
         @include state-transition(
           opacity,
-          $duration: calc(var(--mo-duration) / 2)
+          $duration: $panel-duration,
+          $category: feedback
         );
 
         &:not([hidden]) {

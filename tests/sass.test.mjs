@@ -397,6 +397,16 @@ describe('Base Sass errors', () => {
       /safe-map-get\(\): role map is null or not a map/,
     ],
     [
+      'rejects unknown motion categories',
+      '.probe { @include base.transition(color, $category: fast); }',
+      /Unknown motion category "fast"/,
+    ],
+    [
+      'rejects a partial list of categories',
+      '.probe { @include base.transition((opacity, translate, scale), $category: (feedback, spatial)); }',
+      /one motion category or one per property/,
+    ],
+    [
       'rejects unknown slide directions',
       ".probe { @include base.slide-in-start('diagonal'); }",
       /Unknown slide direction "diagonal"/,

@@ -124,6 +124,18 @@ export function tokenTypeMatches(type, value) {
       );
     case 'duration':
       return duration.test(value) && parseFloat(value) >= 0;
+    case 'string': {
+      // The settle curve is the contract's one scalar string. DTCG has no
+      // linear() type. Accept equally spaced numeric stops or a Bézier curve.
+      if (!value.startsWith('linear(') || !value.endsWith(')'))
+        return tokenTypeMatches('cubicBezier', value);
+      const stops = value.slice(7, -1).split(',');
+      for (const stop of stops) {
+        if (!numericValue.test(stop.trim()) || !Number.isFinite(+stop))
+          return false;
+      }
+      return stops.length >= 2;
+    }
     case 'cubicBezier': {
       const match = easing.exec(value);
       return (

@@ -20,7 +20,8 @@
       &::picker(select) {
         @include state-transition(
           (opacity, scale, display, overlay),
-          $allow-discrete: true
+          $allow-discrete: true,
+          $category: structural
         );
 
         @include glass.glass(regular, always, $elevation: floating);
@@ -46,7 +47,10 @@
       }
 
       &::picker-icon {
-        @include state-transition((background-color, rotate));
+        @include state-transition(
+          (background-color, rotate),
+          $category: (feedback, spatial)
+        );
 
         content: '';
         inline-size: 1.25rem;
@@ -74,7 +78,10 @@
       }
 
       option {
-        @include state-transition((background-color, border-color));
+        @include state-transition(
+          (background-color, border-color),
+          $category: feedback
+        );
 
         border-inline-start-width: var(--bw-md);
         color: var(--clr-body);

@@ -12921,7 +12921,7 @@
             "var(--clr-background)",
             "var(--clr-layer)"
           ],
-          "--stats-group-duration": "var(--mo-duration)",
+          "--stats-group-duration": "var(--mo-duration-entrance, var(--mo-duration))",
           "--stats-group-metric": "var(--clr-heading)",
           "--stats-group-padding": "#{space(24)}"
         },

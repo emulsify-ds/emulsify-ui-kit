@@ -99,7 +99,7 @@
           )
       ) {
       > :is(.form-item__label, .icon) {
-        @include state-transition(translate);
+        @include state-transition(translate, $category: spatial);
       }
 
       &:focus-within > :is(.form-item__label, .icon) {
@@ -109,7 +109,12 @@
       // Reveal the placeholder once the label has cleared the input.
       &:focus-within :is(input, textarea)::placeholder {
         @include motion-safe {
-          @include state-transition(opacity, 0ms, $motion-duration);
+          @include state-transition(
+            opacity,
+            $duration: 0ms,
+            $delay: motion-duration(spatial),
+            $category: feedback
+          );
         }
       }
 
@@ -125,7 +130,7 @@
   }
 
   .form-input__password-toggle:not([hidden]):enabled {
-    @include interaction-transition(background-color);
+    @include interaction-transition(background-color, $category: feedback);
 
     border-radius: calc(var(--r-md) + 2px);
     color: var(--clr-heading);

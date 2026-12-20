@@ -5,7 +5,10 @@
 @include skin {
   .gallery__thumbnail {
     img {
-      @include state-transition((filter, scale));
+      @include state-transition(
+        (filter, scale),
+        $category: (feedback, spatial)
+      );
     }
 
     .offcanvas__trigger:is(:hover, :focus-visible) & img {
@@ -20,7 +23,7 @@
   }
 
   .gallery__expand {
-    @include state-transition(opacity);
+    @include state-transition(opacity, $category: feedback);
 
     border-radius: var(--gallery-border-radius-expand, var(--r-sm));
     color: var(--gallery-color-expand, var(--clr-link));

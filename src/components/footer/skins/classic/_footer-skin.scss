@@ -62,7 +62,8 @@
 
   .footer__link {
     @include interaction-transition(
-      (color, text-decoration-thickness, box-shadow)
+      (color, text-decoration-thickness, box-shadow),
+      $category: feedback
     );
 
     border-radius: var(--r-sm);
@@ -74,7 +75,10 @@
   }
 
   .footer .social-nav__link {
-    @include interaction-transition((background-color, border-color, color));
+    @include interaction-transition(
+      (background-color, border-color, color),
+      $category: feedback
+    );
 
     padding-inline: space(12);
     border: var(--bw-sm) solid

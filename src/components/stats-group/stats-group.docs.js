@@ -105,7 +105,7 @@ Map the metric, description, and optional trend from a repeater field or pass re
 
 ## Theming
 
-Set \`--stats-group-duration\` to change the entrance animation duration. It defaults to \`var(--mo-duration)\` and respects reduced motion.
+Set \`--stats-group-duration\` to change the entrance animation duration. It defaults to the skin’s entrance duration (560 ms in Air and 333 ms in Classic) and respects reduced motion.
 
 The section accepts the shared Container props. Each item paints the current raised surface role. Set \`--stats-group-accent\` for the straight line across the top. Air rounds only the bottom corners. Customize the fill, metric color and spacing with \`--stats-group-background\`, \`--stats-group-metric\`, and \`--stats-group-padding\`.
 

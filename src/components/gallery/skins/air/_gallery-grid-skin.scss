@@ -12,7 +12,10 @@
     border-radius: var(--r-md);
 
     img {
-      @include state-transition((filter, scale));
+      @include state-transition(
+        (filter, scale),
+        $category: (feedback, spatial)
+      );
 
       // The thumbnail already clips the image, including while it scales.
       border-radius: 0;
@@ -30,7 +33,7 @@
   }
 
   .gallery__expand {
-    @include state-transition(opacity);
+    @include state-transition(opacity, $category: feedback);
     @include glass.glass(
       media,
       always,

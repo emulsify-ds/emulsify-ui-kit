@@ -42,7 +42,8 @@ $warning-ink: var(
   --local-forms-field-fill: var(--forms-background-color, var(--clr-field-2));
 
   @include state-transition(
-    (background-color, border-color, box-shadow, outline-offset)
+    (background-color, border-color, box-shadow, outline-offset),
+    $category: feedback
   );
 
   border-color: var(--local-forms-field-border);

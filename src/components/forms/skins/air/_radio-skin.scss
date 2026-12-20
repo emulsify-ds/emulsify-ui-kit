@@ -19,7 +19,10 @@
     }
 
     &::after {
-      @include state-transition((opacity, scale));
+      @include state-transition(
+        (opacity, scale),
+        $category: (feedback, spatial)
+      );
 
       inline-size: 0.625rem;
       block-size: 0.625rem;

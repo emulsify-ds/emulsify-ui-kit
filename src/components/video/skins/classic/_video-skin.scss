@@ -9,7 +9,11 @@
   }
 
   .video__placeholder {
-    @include state-transition((opacity, visibility), 200ms);
+    @include state-transition(
+      (opacity, visibility),
+      200ms,
+      $category: feedback
+    );
 
     &:not([data-video-dismissed]) {
       @include state-enter;

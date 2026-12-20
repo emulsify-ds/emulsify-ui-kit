@@ -18,7 +18,11 @@
       @include slide-in(
         'bottom',
         8,
-        $duration: var(--stats-group-duration, var(--mo-duration))
+        $duration: var(
+            --stats-group-duration,
+            var(--mo-duration-entrance, var(--mo-duration))
+          ),
+        $category: entrance
       );
     }
   }

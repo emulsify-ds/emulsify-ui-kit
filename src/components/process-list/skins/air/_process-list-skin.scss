@@ -10,7 +10,7 @@
     --local-process-list-marker-size: var(--local-process-list-marker-lane);
     --local-process-list-marker-offset: 0px;
 
-    @include slide-in('bottom', 4);
+    @include slide-in('bottom', 4, $category: entrance);
   }
 
   .process-list__list[data-process-list-style='timeline'] {
@@ -19,7 +19,10 @@
   }
 
   .process-list__item:not(:last-child)::before {
-    @include state-transition((inset-block-start, inset-block-end));
+    @include state-transition(
+      (inset-block-start, inset-block-end),
+      $category: spatial
+    );
 
     border-inline-start-color: var(
       --process-list-border-inline-start-color,
@@ -48,7 +51,8 @@
         inset-inline-start,
         inline-size,
         block-size
-      )
+      ),
+      $category: (feedback, spatial, spatial, structural, structural)
     );
 
     border-radius: 50%;
