@@ -63,6 +63,14 @@ $surfaces: (
   );
 }
 
+// Resolve the amount in the surface's own color scheme.
+@function hover-tint($tint) {
+  @return light-dark(
+    color-mix(in srgb, var(--clr-link) var(--glass-hover-tint, 8%), #{$tint}),
+    color-mix(in srgb, var(--clr-link) var(--glass-hover-tint, 12%), #{$tint})
+  );
+}
+
 // Returns complete paint for a component hook or a glass surface override.
 @function paint($surface, $hover: false, $tint: null) {
   $settings: -surface($surface);
@@ -70,6 +78,10 @@ $surfaces: (
   $opacity: map.get($settings, opacity);
 
   @if $hover {
+    @if list.index((regular, control, clear), $surface) {
+      $tint: hover-tint($tint);
+    }
+
     @if $surface == regular or $surface == control {
       $opacity: min(100%, calc(#{$opacity} + 8%));
     } @else if $surface == clear {
@@ -115,6 +127,16 @@ $surfaces: (
       --local-glass-shadow: var(--local-glass-rims);
     }
   }
+}
+
+@mixin -rims($top-rim) {
+  --local-glass-rims:
+    inset 0 1px 0 color-mix(in srgb, white #{$top-rim}, transparent),
+    inset 0 -1px 0 color-mix(in srgb, white 10%, transparent),
+    inset 0 0 0 1px
+      color-mix(in srgb, white var(--local-glass-rim-opacity, 22%), transparent),
+    inset 0 0 18px
+      color-mix(in srgb, white var(--local-glass-glow-strength), transparent);
 }
 
 @mixin glass(
@@ -168,13 +190,7 @@ $surfaces: (
   --local-glass-blur: #{$blur};
   --local-glass-solid-paint: #{$solid};
   --local-glass-glow-strength: var(--local-glass-glow-opacity, 8%);
-  --local-glass-rims:
-    inset 0 1px 0 color-mix(in srgb, white #{$top-rim}, transparent),
-    inset 0 -1px 0 color-mix(in srgb, white 10%, transparent),
-    inset 0 0 0 1px
-      color-mix(in srgb, white var(--local-glass-rim-opacity, 22%), transparent),
-    inset 0 0 18px
-      color-mix(in srgb, white var(--local-glass-glow-strength), transparent);
+  @include -rims($top-rim);
   @include elevation($elevation);
 
   #{$background-property}: var(--local-glass-solid-paint);
@@ -236,7 +252,12 @@ $surfaces: (
   }
 }
 
-@mixin glass-hover($surface, $paint: null, $solid-paint: null) {
+@mixin glass-hover(
+  $surface,
+  $paint: null,
+  $solid-paint: null,
+  $elevation: null
+) {
   @supports (color: light-dark(white, black)) {
     --local-glass-paint: #{$paint or paint($surface, $hover: true)};
   }
@@ -246,6 +267,18 @@ $surfaces: (
   }
   @if $surface == primary {
     --local-glass-glow-strength: 22%;
+  } @else if list.index((regular, control, clear), $surface) {
+    --local-glass-glow-strength: 14%;
+    @include -rims(min(100%, var(--local-glass-top-rim-opacity, 62%) + 20%));
+
+    // Clear controls stay on their plane. Floating controls keep their depth.
+    @if not $elevation and $surface != clear {
+      $elevation: lifted;
+    }
+  }
+
+  @if $elevation {
+    @include elevation($elevation);
   }
 }
 

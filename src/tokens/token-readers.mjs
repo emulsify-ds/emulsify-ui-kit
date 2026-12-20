@@ -72,12 +72,21 @@ function styleReferences(source, typography, mixins, seen = new Set()) {
   // Air selects the outer shadow inside the library. Trace the call site
   // so individual components only list the roles they actually request.
   for (const [, mixin, first, options] of scss.matchAll(
-    /@include\s+glass\.(glass|elevation)\(\s*([\w$-]+)([^;]*);/gu,
+    /@include\s+glass\.(glass|glass-hover|elevation)\(\s*([\w$-]+)([^;]*);/gu,
   )) {
     if (/\$shadow:\s*none\b/u.test(options)) continue;
     const role = /\$elevation:\s*([\w-]+)/u.exec(options)?.[1];
     if (mixin === 'elevation' || role) {
       names.add('--el-' + (role ?? first));
+    } else if (mixin === 'glass-hover') {
+      // Hover lifts regular and control surfaces, including local wrappers.
+      if (
+        ['regular', 'control'].includes(first) ||
+        (first.startsWith('$') &&
+          /@include\s+-[\w-]+\(\s*(control|regular)\b/u.test(scss))
+      ) {
+        names.add('--el-lifted');
+      }
     } else if (first.startsWith('$')) {
       // Local wrappers pass the surface through as their first argument.
       for (const [, surface] of scss.matchAll(

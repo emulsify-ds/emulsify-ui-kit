@@ -1,0 +1,17 @@
+// Keep keyboard feedback on touch devices without latching hover after a tap.
+// Use states when a different element, such as the trigger, owns the action.
+@mixin states($focus: ':focus-visible', $hover: ':hover') {
+  @content ($focus);
+
+  @media (hover: hover) {
+    @content ($hover);
+  }
+}
+
+@mixin highlight($focus: ':focus-visible', $hover: ':hover') {
+  @include states($focus, $hover) using ($state) {
+    &#{$state} {
+      @content;
+    }
+  }
+}

@@ -145,6 +145,7 @@ async function appearance(page, node, control) {
         ring.outlineColor !== 'rgba(0, 0, 0, 0)',
       border:
         parseFloat(style.borderTopWidth) > 0 ? style.borderTopColor : null,
+      background: style.backgroundColor,
       shadow: style.boxShadow,
       paint: ink ? getComputedStyle(el.querySelector(ink)).color : null,
     };
@@ -228,6 +229,10 @@ async function check(page, baseUrl, scenario, control) {
   const ratio = contrastRatio(rest.paint, hover.paint);
   const rim = rest.border !== hover.border || rest.shadow !== hover.shadow;
   const failures = [];
+  // A broken color-mix() can drop the fill while a new shadow still paints.
+  const clear = 'rgba(0, 0, 0, 0)';
+  if (rest.background !== clear && hover.background === clear)
+    failures.push('hover lost the painted surface');
   if (!(ratio >= 1.1 || rim)) failures.push('hover is indistinct');
   let selection = '';
   if (selected) {
