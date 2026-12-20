@@ -79,6 +79,7 @@ const textureSurface = [
 const gradientSurface = (gradient) =>
   `.js-container[data-component-gradient="${gradient}"]`;
 const homeStory = 'examples-home--home';
+const elevationStory = 'base-elevation--elevation';
 const locationsStory = 'examples-locations-page--locations-page';
 const homeGradients = [
   '#section-home-introduction[data-component-gradient="option-1"]',
@@ -104,6 +105,7 @@ const paintedBackgrounds = {
 const headerStory = 'components-header--header';
 const jumpMenuStory = 'components-navigation-jump-menu--jump-menu';
 const measuredDefaults = [
+  elevationStory,
   gradientComparison,
   heroStory,
   kitchenSinkBackgroundsStory,
@@ -2142,6 +2144,10 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
     requiredSurfaces.push('.container--hero');
   if (id === gradientComparison)
     requiredSurfaces.push(...gradientOptions.map(gradientSurface));
+  // Axe cannot resolve the Waves mask. Measure the heading and all five
+  // samples against the rendered texture, including their copy controls.
+  if (id === elevationStory)
+    requiredSurfaces.push('[data-component-texture="waves"] > .sb-elevation');
   if (id === homeStory) requiredSurfaces.push(...homeGradients);
   // With Serif, Axe reports bgOverlap for the split Hero's photo credit.
   // Require a complete measurement even when Axe can resolve the background.

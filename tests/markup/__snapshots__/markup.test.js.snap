@@ -6766,6 +6766,409 @@ exports[`Base/Colors SeaSalt 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Base/Elevation Elevation 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <section
+      class="container js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="none"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner sb-token-story"
+      >
+        <h1>
+          Elevation
+        </h1>
+        <p>
+          Compare the same surface at five elevations. Air adds highlights to glass separately. Classic and Structure only show flat samples.
+        </p>
+        <div
+          class="container container--with-bg js-container sb-elevation--white"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-bg="true"
+          data-component-colorway="cast-iron light"
+          data-component-layout="stacked"
+          data-component-spacing="none"
+          data-component-style="none"
+          data-component-width="full"
+        >
+          <div
+            class="container__inner sb-elevation"
+          >
+            <h2>
+              White
+            </h2>
+            <ul
+              class="sb-elevation__samples"
+              role="list"
+            >
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-flat)"
+              >
+                <strong>
+                  Flat
+                </strong>
+                <button
+                  aria-label="Copy var(--el-flat)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-flat)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-flat)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-raised)"
+              >
+                <strong>
+                  Raised
+                </strong>
+                <button
+                  aria-label="Copy var(--el-raised)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-raised)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-raised)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-lifted)"
+              >
+                <strong>
+                  Lifted
+                </strong>
+                <button
+                  aria-label="Copy var(--el-lifted)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-lifted)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-lifted)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-floating)"
+              >
+                <strong>
+                  Floating
+                </strong>
+                <button
+                  aria-label="Copy var(--el-floating)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-floating)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-floating)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-modal)"
+              >
+                <strong>
+                  Modal
+                </strong>
+                <button
+                  aria-label="Copy var(--el-modal)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-modal)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-modal)
+                  </code>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="container container--with-bg js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-bg="true"
+          data-component-colorway="cast-iron light"
+          data-component-layout="stacked"
+          data-component-spacing="none"
+          data-component-style="none"
+          data-component-texture="waves"
+          data-component-width="full"
+        >
+          <div
+            class="container__inner sb-elevation"
+          >
+            <h2>
+              Waves
+            </h2>
+            <ul
+              class="sb-elevation__samples"
+              role="list"
+            >
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-flat)"
+              >
+                <strong>
+                  Flat
+                </strong>
+                <button
+                  aria-label="Copy var(--el-flat)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-flat)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-flat)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-raised)"
+              >
+                <strong>
+                  Raised
+                </strong>
+                <button
+                  aria-label="Copy var(--el-raised)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-raised)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-raised)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-lifted)"
+              >
+                <strong>
+                  Lifted
+                </strong>
+                <button
+                  aria-label="Copy var(--el-lifted)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-lifted)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-lifted)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-floating)"
+              >
+                <strong>
+                  Floating
+                </strong>
+                <button
+                  aria-label="Copy var(--el-floating)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-floating)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-floating)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-modal)"
+              >
+                <strong>
+                  Modal
+                </strong>
+                <button
+                  aria-label="Copy var(--el-modal)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-modal)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-modal)
+                  </code>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="container container--with-bg js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-bg="true"
+          data-component-colorway="cast-iron dark"
+          data-component-layout="stacked"
+          data-component-spacing="none"
+          data-component-style="none"
+          data-component-width="full"
+        >
+          <div
+            class="container__inner sb-elevation"
+          >
+            <h2>
+              Dark
+            </h2>
+            <ul
+              class="sb-elevation__samples"
+              role="list"
+            >
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-flat)"
+              >
+                <strong>
+                  Flat
+                </strong>
+                <button
+                  aria-label="Copy var(--el-flat)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-flat)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-flat)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-raised)"
+              >
+                <strong>
+                  Raised
+                </strong>
+                <button
+                  aria-label="Copy var(--el-raised)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-raised)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-raised)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-lifted)"
+              >
+                <strong>
+                  Lifted
+                </strong>
+                <button
+                  aria-label="Copy var(--el-lifted)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-lifted)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-lifted)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-floating)"
+              >
+                <strong>
+                  Floating
+                </strong>
+                <button
+                  aria-label="Copy var(--el-floating)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-floating)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-floating)
+                  </code>
+                </button>
+              </li>
+              <li
+                class="sb-elevation__sample"
+                style="--sb-token-value: var(--el-modal)"
+              >
+                <strong>
+                  Modal
+                </strong>
+                <button
+                  aria-label="Copy var(--el-modal)"
+                  class="js-copy-trigger sb-copy-trigger"
+                  data-usage="var(--el-modal)"
+                  type="button"
+                >
+                  <code
+                    class="sb-custom-property-name"
+                  >
+                    var(--el-modal)
+                  </code>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Base/Motion Motion 1`] = `
 <DocumentFragment>
   <div

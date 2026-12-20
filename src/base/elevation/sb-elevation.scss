@@ -1,0 +1,34 @@
+@use '../spacing/space' as *;
+
+.sb-elevation--white {
+  --container-background-color: var(--pal-white, white);
+}
+
+.sb-elevation {
+  padding: space(24);
+  color: var(--clr-body);
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.sb-elevation__samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: space(40);
+  margin: 0;
+  padding: space(32) 0 space(48);
+  list-style: none;
+}
+
+.sb-elevation__sample {
+  display: grid;
+  gap: space(12);
+  align-content: center;
+  min-inline-size: 0;
+  padding: space(24) space(16);
+  border-radius: var(--r-md);
+  background-color: var(--clr-layer);
+  box-shadow: var(--sb-token-value, none);
+}
