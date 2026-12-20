@@ -632,18 +632,141 @@ Check the sidebar, toolbar, addon panels and Docs in development and static
 builds. Compare the inventory and verify focus and contrast.
 ```
 
+### 120 Elevation roles
+
+```text
+Implement only 120 on 2.0/120-elevation-roles. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Add flat, raised, lifted, floating and modal to the skin token contract.
+Compose Air's glass rims and outer shadows separately. Preserve the glass
+and Teaser overrides and the old ambient alias for one release.
+
+Show the roles in Base. Compare plain surfaces, textures, gradients and
+photos in both variations. Keep Classic and Structure only unchanged.
+```
+
+### 121 Motion categories
+
+```text
+Implement only 121 on 2.0/121-motion-categories. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Group motion by what changes. Use a restrained settle for spatial moves.
+Check interrupted interactions, matching exits and reduced motion.
+```
+
+### 122 Visible hover
+
+```text
+Implement only 122 on 2.0/122-visible-hover. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Combine tint, rim and lift to show hover over plain, textured, gradient
+and photo backgrounds. Verify light and dark surfaces, keyboard focus
+and disabled controls.
+```
+
+### 123 Pressed state
+
+```text
+Implement only 123 on 2.0/123-pressed-state. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Show when a control is pressed and let it settle on release. Exercise
+keyboard and pointer input, cancellation and reduced motion. Keep
+selection and focus distinct.
+```
+
+### 124 Edges and contrast
+
+```text
+Implement only 124 on 2.0/124-edges-and-contrast. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Strengthen control boundaries and respect prefers-contrast. Make Tabs
+overflow visible. Check both ends at narrow widths, in both directions,
+and preserve focus and forced colors.
+```
+
+### 125 Type roles
+
+```text
+Implement only 125 on 2.0/125-type-roles. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Define type roles for labels, subheads and numbers. Allow long words to
+hyphenate. Check labels, figures and long translations at narrow widths
+and high zoom.
+```
+
+### 126 Accordion motion
+
+```text
+Implement only 126 on 2.0/126-accordion-motion. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Animate the change in panel size when Accordion opens and closes.
+Test reversals, nested items, reduced motion and the expanded view
+without JavaScript.
+```
+
+### 127 Busy state
+
+```text
+Implement only 127 on 2.0/127-busy-state. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Add a busy state to CTA and Search. Check how it is announced, what
+happens to focus and how controls recover when work ends.
+```
+
+### 128 Reflective light
+
+```text
+Implement only 128 on 2.0/128-reflective-light. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Add a pointer light to Teaser cards and the Hero action. Keep the
+option off by default. Verify contrast, keyboard use and reduced motion
+with the effect enabled.
+```
+
+### 129 Rolling numerals
+
+```text
+Implement only 129 on 2.0/129-rolling-numerals. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Offer rolling numerals in Stats Group. Keep the option off by default.
+Check the final values without scripting and with reduced motion.
+Preserve stable layout and readable numbers for assistive technology.
+```
+
+### 130 Hero entrance
+
+```text
+Implement only 130 on 2.0/130-hero-entrance. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Offer a Hero entrance and ambient gradient drift. Keep the option off
+by default. Check first paint, loading priority, reduced motion and the
+ability to pause continuous movement.
+```
+
 ### 105 Integration recheck
 
 ```text
 Implement only 105 on 2.0/105-integration-recheck. Follow the working
 agreement in docs/2.0/refinement-prompts.md. Rerun the 97l integration
 prompt and the matrix in docs/2.0/integration-checks.md on the new
-release-2.x candidate, covering steps 99–119.
+release-2.x candidate, covering steps 99–130.
 
 Verify the Storybook theme, inventory and full-page examples. Check the
 updated components, backgrounds, motion and deep links. Inspect installed
 component output and skin modules. Record the revisions, results, visual
-differences and unresolved reviews separately from 97l. Keep R1–R6 postponed.
+differences and unresolved reviews separately from 97l and the earlier
+99–119 recheck. Keep R1–R6 postponed.
 ```
 
 ## Postponed prompts
