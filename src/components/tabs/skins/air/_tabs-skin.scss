@@ -94,10 +94,7 @@ $panel-roles:
       var(--clr-body) 9%,
       transparent
     );
-    @include interaction-transition(
-      background-color,
-      $duration: calc(var(--mo-duration) / 2)
-    );
+    @include interaction-transition(background-color, $category: feedback);
 
     padding: space(8) space(24);
     border: 0;
@@ -296,7 +293,7 @@ $panel-roles:
         anchor-scope: var(--local-tabs-anchor);
 
         &::after {
-          @include transition(inset);
+          @include transition(inset, $category: spatial, $settle: true);
 
           content: '';
           inset: anchor(top) anchor(right) anchor(bottom) anchor(left);

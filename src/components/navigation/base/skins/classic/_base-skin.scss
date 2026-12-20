@@ -60,7 +60,7 @@ $scroll-surface: var(--base-scroll-control-background, var(--clr-background));
     }
 
     @include motion-safe {
-      @include state-transition((opacity, visibility));
+      @include state-transition((opacity, visibility), $category: feedback);
     }
 
     @media (forced-colors: active) {

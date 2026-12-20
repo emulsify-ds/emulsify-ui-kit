@@ -32,7 +32,8 @@
     @include motion-safe {
       @include state-transition(
         (opacity, translate, scale, display, overlay),
-        $allow-discrete: true
+        $allow-discrete: true,
+        $category: structural
       );
 
       &[inert] {
@@ -50,7 +51,8 @@
       &::backdrop {
         @include state-transition(
           (opacity, backdrop-filter, display, overlay),
-          $allow-discrete: true
+          $allow-discrete: true,
+          $category: structural
         );
       }
 

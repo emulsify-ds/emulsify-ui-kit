@@ -17,7 +17,7 @@
   }
 
   .disclosure__icon {
-    @include state-transition(rotate);
+    @include state-transition(rotate, $category: spatial);
   }
 
   .disclosure__details[open] > .disclosure__summary > .disclosure__icon {
@@ -33,7 +33,8 @@
     .disclosure__details::details-content {
       @include state-transition(
         (block-size, content-visibility),
-        $allow-discrete: true
+        $allow-discrete: true,
+        $category: structural
       );
 
       interpolate-size: allow-keywords;

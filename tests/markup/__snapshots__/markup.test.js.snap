@@ -15007,7 +15007,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration skin sets the default motion duration. back-to-top form-input stats-group tabs"
+              data-token-keywords="--mo-duration skin sets the default motion duration. back-to-top base cta disclosure form-input jump-menu language offcanvas section stats-group tabs"
             >
               <button
                 aria-label="Copy --mo-duration"
@@ -15054,7 +15054,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by back-to-top, form-input, stats-group, tabs.
+                Used by back-to-top, base, cta, disclosure, form-input, jump-menu, language, offcanvas, section, stats-group, tabs.
               </p>
             </li>
             <li
@@ -15215,7 +15215,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-feedback skin times hover and focus changes to color, shadows and opacity."
+              data-token-keywords="--mo-duration-feedback skin times hover and focus changes to color, shadows and opacity. base cta jump-menu language section tabs"
             >
               <button
                 aria-label="Copy --mo-duration-feedback"
@@ -15261,10 +15261,13 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by base, cta, jump-menu, language, section, tabs.
+              </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-spatial skin times changes to position and scale."
+              data-token-keywords="--mo-duration-spatial skin times changes to position and scale. disclosure language section tabs"
             >
               <button
                 aria-label="Copy --mo-duration-spatial"
@@ -15310,10 +15313,13 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by disclosure, language, section, tabs.
+              </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-structural skin times panels, dialogs, menus and changes to layout."
+              data-token-keywords="--mo-duration-structural skin times panels, dialogs, menus and changes to layout. disclosure offcanvas"
             >
               <button
                 aria-label="Copy --mo-duration-structural"
@@ -15359,6 +15365,9 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by disclosure, offcanvas.
+              </p>
             </li>
             <li
               class="sb-token-card"
@@ -15411,7 +15420,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-settle skin lets a spatial move settle into its final position."
+              data-token-keywords="--mo-easing-settle skin lets a spatial move settle into its final position. tabs"
             >
               <button
                 aria-label="Copy --mo-easing-settle"
@@ -15457,6 +15466,9 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by tabs.
+              </p>
             </li>
             <li
               class="sb-token-card"

@@ -5,7 +5,10 @@
 
 @include skin {
   .cta {
-    @include interaction-transition((color, background-color, border-color));
+    @include interaction-transition(
+      (color, background-color, border-color),
+      $category: feedback
+    );
 
     gap: var(--cta-gap, #{space(8)});
     color: var(--cta-color, var(--clr-link));

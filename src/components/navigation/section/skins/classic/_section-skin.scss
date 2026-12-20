@@ -67,7 +67,8 @@
 
   .section__link {
     @include interaction-transition(
-      (color, background-color, text-decoration-thickness)
+      (color, background-color, text-decoration-thickness),
+      $category: feedback
     );
 
     color: var(--clr-link);
@@ -81,7 +82,10 @@
   }
 
   .section__toggle.cta {
-    @include interaction-transition((color, background-color, border-color));
+    @include interaction-transition(
+      (color, background-color, border-color),
+      $category: feedback
+    );
 
     border-radius: var(--r-sm);
     color: var(--clr-link);
@@ -99,7 +103,7 @@
 
     &[data-menu-toggle='submenu'] {
       .cta__icon {
-        @include state-transition(rotate);
+        @include state-transition(rotate, $category: spatial);
       }
 
       &[aria-expanded='true'] .cta__icon {

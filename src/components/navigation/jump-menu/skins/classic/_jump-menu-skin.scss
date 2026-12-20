@@ -50,7 +50,8 @@
 
   .jump-menu__link {
     @include interaction-transition(
-      (color, background-color, text-decoration-thickness)
+      (color, background-color, text-decoration-thickness),
+      $category: feedback
     );
 
     border-radius: var(--r-sm);
@@ -123,7 +124,7 @@
       &[data-jump-menu-sticky='true'] {
         @supports (container-type: inline-size scroll-state) {
           &::after {
-            @include state-transition(opacity);
+            @include state-transition(opacity, $category: feedback);
 
             box-shadow: inset 0 space(4) space(8)
               color-mix(in srgb, var(--clr-body) 18%, transparent);
