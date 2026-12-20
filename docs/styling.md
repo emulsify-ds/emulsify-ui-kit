@@ -397,6 +397,12 @@ Set Air's hooks on an ancestor or in Skin Settings.
 
 For solid Air, set `--glass-blur: 0` and `--glass-opacity: 100%` on `:root`. Where style queries are supported, every material uses its opaque paint and clears its backdrop filter. The fallback uses zero blur radius and an opaque regular tint. Set `--glass-shadow: none` to remove the rims and shadow too. Reduced Transparency and browsers without backdrop filters use an opaque tint. Clear glass uses the deep role to keep its light ink readable. Forced colors use a 1px CanvasText boundary. Print clears the tint, blur, and shadow.
 
+### Control edges and increased contrast
+
+Give small Air controls a visible boundary. Use `glass.control-edge()` for an existing border or `@include glass.inset-control-edge` for a borderless control such as a Social link. The inset stroke preserves the hit area and gives way to the focus ring. Both use body ink at 56% in light and 40% in dark. Media controls use white over their dark tint. Keep `glass.hairline()` on cards and panels (16% in light, 18% in dark).
+
+With `prefers-contrast: more`, Air uses the solid paint for each glass surface, removes backdrop filters, inset rims and inner glow, and keeps the outer elevation. Glass edges and hairlines use 76% ink. Air and Classic strengthen muted dividers and use a 3px focus ring. Fields keep their existing border role. Check custom borders and solid paints in both variations, including [rendered edge contrast](#check-rendered-contrast).
+
 ### Hover and keyboard focus
 
 Load `src/skins/air/lib/_interaction.scss` and use `interaction.highlight` for enabled controls. It applies the same paint on keyboard focus and inside `@media (hover: hover)` for pointers. Keep the Base focus ring. Preserve the current item’s selection mark and fill when the pointer moves over it. Use the feedback duration for hover tint in both directions. A shadow shared with press feedback returns over the spatial duration.
@@ -619,6 +625,8 @@ Build Storybook and run `npm run test:rendered-contrast`. It measures text, nati
 Full-page examples already contain multiple selections. The contrast and palette checks run them once per skin, palette and setting, even when filtering by colorway. Parity captures each full page once per viewport and also compares that rendering to any older dark baseline.
 
 Use `--examples` to run the CI contrast selection. It includes the full pages, Search Results with no matches, and the [component and layout previews](../scripts/storybook-cases.mjs) that exercise individual sections. For example, it checks all three gradients on Container, both Banner styles and the six other sections, as well as Tags with color accents. A `--stories '^examples-'` filter selects only full pages.
+
+The CI selection also measures secondary CTA edges in both skins and Social link edges in Air. Classic Social links have no border. At the midpoint of each side, the check compares the outermost pixel inside the control with its immediate neighbour outside, including any shadow. The lowest ratio must reach 2:1 on plain grounds and 3:1 with `prefers-contrast: more`. To run just these previews, add `--examples --stories '^components-(cta--cta|navigation-social--social)$'`.
 
 The audit waits for fonts, images including CSS textures and video posters, and finite transitions. It records text colour and opacity, hides the ink, and samples the actual background pixels under each text run. When a text rectangle includes pixels below the threshold, the audit confirms where the glyphs paint before calculating the fifth percentile. This keeps borders and line spacing out of the measurement. Ordinary text requires 4.5:1 and large text requires 3:1. Disabled controls are exempt. An approved exemption needs an exact story ID, a selector, and a reason in `tests/fixtures/rendered-contrast-allow.json`. The report keeps failures and exemptions visible.
 

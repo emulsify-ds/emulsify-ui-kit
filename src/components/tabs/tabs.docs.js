@@ -49,7 +49,7 @@ Pass introduction markup in \`tabs__text\` and panel markup in \`tabs__items[].c
 
 ## Variants
 
-The \`horizontal-plain\` display takes its selection marker from the skin. In Air the selected tab rises out of a padded glass panel. When the tabs outgrow the track, they scroll in one row. Classic underlines the selected tab and wraps the list when space is tight.
+The \`horizontal-plain\` display takes its selection marker from the skin. In Air the selected tab rises out of a padded glass panel. When the tabs outgrow the track, they scroll in one row. A fade marks each edge with more tabs beyond it. The selected tab scrolls into view on load and on selection. Classic underlines the selected tab and wraps the list when space is tight.
 
 **Tabs Alignment** centers the labels by default. Choose Left or Right to move the group within the row. The heading, introduction and panels stay in place. In right-to-left text the start and end positions mirror.
 
@@ -74,6 +74,7 @@ Inactive panels use \`hidden="until-found"\` and leave the tab order. In support
 - Use the keyboard to use Tab to reach the selected tab, then check Left and Right Arrow wrapping and Home and End. Tab onwards into the current panel.
 - With a screen reader, verify the tab-list name, selected state, and the panel’s name.
 - At 400% zoom, check that Air brings the selected tab into view, Classic wraps the list and the focus ring stays visible in both directions.
+- In Air at 320px and 390px, scroll from start to end in both text directions. The fade switches sides and disappears when the row fits. In forced colors, check the selection outline and keyboard focus.
 - Check contrast for labels, selected states, and focus indicators in light and dark variations.
 - Disable JavaScript and verify every panel remains available in reading order.
 - In a browser with findable panel support, search for text in an inactive panel and verify its tab becomes selected. Use Tab to check that only the selected panel is in the tab order.
