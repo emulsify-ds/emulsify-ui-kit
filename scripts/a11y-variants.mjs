@@ -55,7 +55,16 @@ const { values } = parseArgs({
 });
 const buildDir = resolveStorybookBuildDir(values['storybook-dir']);
 const skin = values.skin ?? resolveActiveSkin().name;
-const globals = storybookGlobals(values);
+
+// Pa11y runs Axe on these URLs. An automatic Storybook panel scan can start
+// on the same document and collide with it while the story is rendering.
+function auditGlobals(selection) {
+  return [storybookGlobals(selection), 'a11y.manual:!true']
+    .filter(Boolean)
+    .join(';');
+}
+
+const globals = auditGlobals(values);
 
 applyProjectA11yConfig(projectConfig);
 const options = {
@@ -1978,13 +1987,12 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
     colorway: state?.colorway ?? values.colorway,
     variation: variation ?? values.variation,
   };
-  const requestedGlobals = storybookGlobals(selection);
   const url = new URL('/iframe.html', baseUrl);
   url.search = new URLSearchParams({
     id,
     viewMode: 'story',
     ...(state?.args ? { args: state.args } : {}),
-    ...(requestedGlobals ? { globals: requestedGlobals } : {}),
+    globals: auditGlobals(selection),
   });
   const viewport =
     state?.viewport ?? options.viewport ?? pa11y.defaults.viewport;
@@ -2299,9 +2307,7 @@ try {
   } else {
     await lintReportAndExit(
       // Core appends the story ID to its iframe URL as a query string.
-      defaults.map((id) =>
-        globals ? `${id}&globals=${encodeURIComponent(globals)}` : id,
-      ),
+      defaults.map((id) => `${id}&globals=${encodeURIComponent(globals)}`),
       { baseUrl: `${server.baseUrl}/iframe.html` },
     );
   }
