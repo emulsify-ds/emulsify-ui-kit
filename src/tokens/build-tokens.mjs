@@ -555,6 +555,10 @@ async function writeSkinModule(name, source) {
     ({ source: group, prefix }) => {
       const entries = groupValues(group, cssValue, source);
       if (group === 'elevation') {
+        // mergeValues shares untouched contract groups. Leave existing skins'
+        // CSS alone until the skin or an ancestor supplies an elevation role.
+        // Even an explicit reset to none must reach an inherited glass module.
+        if (skinSources.get(name).elevation === contract.elevation) return [];
         for (const [role, shadow] of Object.entries(entries)) {
           const light = shadow.replace(
             /light-dark\(([^,]+),\s*(?:rgb\([^)]+\)|[^)]+)\)/giu,

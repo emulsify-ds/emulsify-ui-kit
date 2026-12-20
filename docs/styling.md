@@ -384,7 +384,7 @@ The ordinary blur, saturation, brightness and tint apply first. The mixin adds t
 
 ## Elevation
 
-Choose depth by the surface's purpose. [Base → Elevation](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/base-elevation--elevation) compares the five roles on white, on Waves, and in a dark section. Each role defaults to `none`. Classic keeps its existing shadows and leaves these roles at `none`. Structure only adds no shadow.
+Choose depth by the surface's purpose. [Base → Elevation](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/base-elevation--elevation) compares the five roles on white, on Waves, and in a dark section. Each role defaults to `none`. Skin Settings lists all five. The build emits the group once a skin or its parent sets a role. Classic inherits the neutral defaults and keeps its existing shadows. Structure only adds no shadow.
 
 | Role | Use in Air |
 | --- | --- |
