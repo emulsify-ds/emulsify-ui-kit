@@ -72,3 +72,21 @@ test('repeated initialization toggles only once and a new mount works', () => {
     'open',
   );
 });
+
+test('replay restarts the CSS timings together and leaves focus on the button', () => {
+  const button = document.querySelector('.js-motion-replay');
+  const timings = document.getElementById(button.getAttribute('aria-controls'));
+  const animations = [160, 240, 360, 560].map((currentTime) => ({
+    currentTime,
+    play() {
+      this.played = true;
+    },
+  }));
+  timings.getAnimations = ({ subtree }) => (subtree ? animations : []);
+  button.focus();
+  button.click();
+  expect(document.activeElement).toBe(button);
+  expect(
+    animations.every(({ currentTime, played }) => currentTime === 0 && played),
+  ).toBe(true);
+});

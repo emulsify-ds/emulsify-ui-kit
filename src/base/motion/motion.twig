@@ -3,22 +3,22 @@
     heading: 'Transition',
     description: 'Hover or focus a preview, then move away. The same properties return to their resting values over the same duration.',
     demos: [
-      { title: 'Border and movement', effect: 'transition', usage: 'state-transition((border-color, translate))' },
-      { title: 'Fade', effect: 'fade', usage: 'state-transition(opacity)' },
+      { title: 'Border and movement', effect: 'transition', usage: 'state-transition((border-color, translate), $category: (feedback, spatial))' },
+      { title: 'Fade', effect: 'fade', usage: 'state-transition(opacity, $category: feedback)' },
     ],
   },
   {
     heading: 'Interactive feedback',
     description: 'Scaling gives the same feedback on hover and keyboard focus.',
-    demos: [{ title: 'Scale', effect: 'scale', usage: 'interactive-scale()' }],
+    demos: [{ title: 'Scale', effect: 'scale', usage: 'interactive-scale($category: spatial)' }],
   },
 ] %}
 {% set motion__entrances = [
-  { title: 'Slide from bottom', effect: 'bottom', usage: "slide-in('bottom', $opacity: true)", label: 'slide from bottom' },
-  { title: 'Slide from top', effect: 'top', usage: "slide-in('top', $opacity: true)", label: 'slide from top' },
-  { title: 'Slide from left', effect: 'left', usage: "slide-in('left', $opacity: true)", label: 'slide from left' },
-  { title: 'Slide from right', effect: 'right', usage: "slide-in('right', $opacity: true)", label: 'slide from right' },
-  { title: 'Expand', effect: 'expand', usage: 'expand-in()', label: 'expansion' },
+  { title: 'Slide from bottom', effect: 'bottom', usage: "slide-in('bottom', $opacity: true, $category: entrance)", label: 'slide from bottom' },
+  { title: 'Slide from top', effect: 'top', usage: "slide-in('top', $opacity: true, $category: entrance)", label: 'slide from top' },
+  { title: 'Slide from left', effect: 'left', usage: "slide-in('left', $opacity: true, $category: entrance)", label: 'slide from left' },
+  { title: 'Slide from right', effect: 'right', usage: "slide-in('right', $opacity: true, $category: entrance)", label: 'slide from right' },
+  { title: 'Expand', effect: 'expand', usage: 'expand-in($category: entrance)', label: 'expansion' },
 ] %}
 {% set motion__demos_attributes = { class: bem('demos', [], 'sb-motion') } %}
 {% set motion__card_attributes = { class: bem('card', [], 'sb-motion') } %}
@@ -27,6 +27,30 @@
 {% set content %}
   <h1>Motion</h1>
   <p>Paired transitions use <code>--mo-easing-enter</code> on activation and <code>--mo-easing-exit</code> on return. With reduced motion, only fades continue.</p>
+
+  <h2>Motion categories</h2>
+  <p>Replay the four timings together. In Air, the spatial indicator travels just past the finish and settles back. Classic uses the standard curve and the same duration for all four. With reduced motion, the markers stay at the finish.</p>
+  {% set motion__timings_attributes = {
+    id: 'motion-timings',
+    class: bem('timings', [], 'sb-motion'),
+  } %}
+  <div {{ add_attributes(motion__timings_attributes) }}>
+    {% for category in ['feedback', 'spatial', 'structural', 'entrance'] %}
+      {% set motion__track_attributes = {
+        class: bem('track', [category], 'sb-motion'),
+        dir: 'ltr',
+        'aria-hidden': 'true',
+      } %}
+      <strong>{{ category|capitalize }}</strong>
+      <div {{ add_attributes(motion__track_attributes) }}><span></span></div>
+    {% endfor %}
+  </div>
+  {% set motion__replay_attributes = {
+    class: bem('button', [], 'sb-motion', ['js-motion-replay']),
+    type: 'button',
+    'aria-controls': motion__timings_attributes.id,
+  } %}
+  <button {{ add_attributes(motion__replay_attributes) }}>Replay timings</button>
 
   {% include '../../util/_token-groups.twig' with { sections: sections } only %}
 

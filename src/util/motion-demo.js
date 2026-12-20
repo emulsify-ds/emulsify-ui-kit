@@ -13,7 +13,7 @@ const mounts = new WeakSet();
  */
 function activateDemo(event) {
   const button = event.target.closest(
-    '.js-motion-toggle, .js-motion-entrance-button',
+    '.js-motion-toggle, .js-motion-entrance-button, .js-motion-replay',
   );
   if (!button) return;
 
@@ -21,6 +21,15 @@ function activateDemo(event) {
     '#' + button.getAttribute('aria-controls'),
   );
   if (!target) return;
+
+  if (button.classList.contains('js-motion-replay')) {
+    // Only CSS creates these animations, so reduced motion stays in effect.
+    for (const animation of target.getAnimations({ subtree: true })) {
+      animation.currentTime = 0;
+      animation.play();
+    }
+    return;
+  }
 
   if (button.classList.contains('js-motion-toggle')) {
     const open = button.getAttribute('aria-expanded') === 'false';

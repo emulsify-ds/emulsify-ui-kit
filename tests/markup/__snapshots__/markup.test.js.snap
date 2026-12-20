@@ -7202,6 +7202,64 @@ exports[`Base/Motion Motion 1`] = `
            on return. With reduced motion, only fades continue.
         </p>
         <h2>
+          Motion categories
+        </h2>
+        <p>
+          Replay the four timings together. In Air, the spatial indicator travels just past the finish and settles back. Classic uses the standard curve and the same duration for all four. With reduced motion, the markers stay at the finish.
+        </p>
+        <div
+          class="sb-motion__timings"
+          id="motion-timings"
+        >
+          <strong>
+            Feedback
+          </strong>
+          <div
+            aria-hidden="true"
+            class="sb-motion__track sb-motion__track--feedback"
+            dir="ltr"
+          >
+            <span />
+          </div>
+          <strong>
+            Spatial
+          </strong>
+          <div
+            aria-hidden="true"
+            class="sb-motion__track sb-motion__track--spatial"
+            dir="ltr"
+          >
+            <span />
+          </div>
+          <strong>
+            Structural
+          </strong>
+          <div
+            aria-hidden="true"
+            class="sb-motion__track sb-motion__track--structural"
+            dir="ltr"
+          >
+            <span />
+          </div>
+          <strong>
+            Entrance
+          </strong>
+          <div
+            aria-hidden="true"
+            class="sb-motion__track sb-motion__track--entrance"
+            dir="ltr"
+          >
+            <span />
+          </div>
+        </div>
+        <button
+          aria-controls="motion-timings"
+          class="js-motion-replay sb-motion__button"
+          type="button"
+        >
+          Replay timings
+        </button>
+        <h2>
           Tokens
         </h2>
         <ul
@@ -7214,9 +7272,18 @@ exports[`Base/Motion Motion 1`] = `
             <strong>
               duration
             </strong>
-            <code>
-              360ms
-            </code>
+            <span>
+              Air 
+              <code>
+                360ms
+              </code>
+            </span>
+            <span>
+              Classic 
+              <code>
+                0.333s
+              </code>
+            </span>
             <button
               aria-label="Copy var(--mo-duration)"
               class="js-copy-trigger sb-copy-trigger"
@@ -7302,19 +7369,28 @@ exports[`Base/Motion Motion 1`] = `
             <strong>
               duration-feedback
             </strong>
-            <code>
-              160ms
-            </code>
+            <span>
+              Air 
+              <code>
+                160ms
+              </code>
+            </span>
+            <span>
+              Classic 
+              <code>
+                0.333s
+              </code>
+            </span>
             <button
-              aria-label="Copy var(--mo-duration-feedback)"
+              aria-label="Copy var(--mo-duration-feedback, var(--mo-duration))"
               class="js-copy-trigger sb-copy-trigger"
-              data-usage="var(--mo-duration-feedback)"
+              data-usage="var(--mo-duration-feedback, var(--mo-duration))"
               type="button"
             >
               <code
                 class="sb-custom-property-name"
               >
-                var(--mo-duration-feedback)
+                var(--mo-duration-feedback, var(--mo-duration))
               </code>
             </button>
           </li>
@@ -7324,19 +7400,28 @@ exports[`Base/Motion Motion 1`] = `
             <strong>
               duration-spatial
             </strong>
-            <code>
-              240ms
-            </code>
+            <span>
+              Air 
+              <code>
+                240ms
+              </code>
+            </span>
+            <span>
+              Classic 
+              <code>
+                0.333s
+              </code>
+            </span>
             <button
-              aria-label="Copy var(--mo-duration-spatial)"
+              aria-label="Copy var(--mo-duration-spatial, var(--mo-duration))"
               class="js-copy-trigger sb-copy-trigger"
-              data-usage="var(--mo-duration-spatial)"
+              data-usage="var(--mo-duration-spatial, var(--mo-duration))"
               type="button"
             >
               <code
                 class="sb-custom-property-name"
               >
-                var(--mo-duration-spatial)
+                var(--mo-duration-spatial, var(--mo-duration))
               </code>
             </button>
           </li>
@@ -7346,19 +7431,28 @@ exports[`Base/Motion Motion 1`] = `
             <strong>
               duration-structural
             </strong>
-            <code>
-              360ms
-            </code>
+            <span>
+              Air 
+              <code>
+                360ms
+              </code>
+            </span>
+            <span>
+              Classic 
+              <code>
+                0.333s
+              </code>
+            </span>
             <button
-              aria-label="Copy var(--mo-duration-structural)"
+              aria-label="Copy var(--mo-duration-structural, var(--mo-duration))"
               class="js-copy-trigger sb-copy-trigger"
-              data-usage="var(--mo-duration-structural)"
+              data-usage="var(--mo-duration-structural, var(--mo-duration))"
               type="button"
             >
               <code
                 class="sb-custom-property-name"
               >
-                var(--mo-duration-structural)
+                var(--mo-duration-structural, var(--mo-duration))
               </code>
             </button>
           </li>
@@ -7368,19 +7462,28 @@ exports[`Base/Motion Motion 1`] = `
             <strong>
               duration-entrance
             </strong>
-            <code>
-              560ms
-            </code>
+            <span>
+              Air 
+              <code>
+                560ms
+              </code>
+            </span>
+            <span>
+              Classic 
+              <code>
+                0.333s
+              </code>
+            </span>
             <button
-              aria-label="Copy var(--mo-duration-entrance)"
+              aria-label="Copy var(--mo-duration-entrance, var(--mo-duration))"
               class="js-copy-trigger sb-copy-trigger"
-              data-usage="var(--mo-duration-entrance)"
+              data-usage="var(--mo-duration-entrance, var(--mo-duration))"
               type="button"
             >
               <code
                 class="sb-custom-property-name"
               >
-                var(--mo-duration-entrance)
+                var(--mo-duration-entrance, var(--mo-duration))
               </code>
             </button>
           </li>
@@ -7390,19 +7493,28 @@ exports[`Base/Motion Motion 1`] = `
             <strong>
               easing-settle
             </strong>
-            <code>
-              linear(0, 0.0638, 0.2033, 0.3653, 0.5201, 0.6535, 0.7607, 0.8425, 0.902, 0.9433, 0.9708, 0.988, 0.9981, 1.0035, 1.0058, 1.0063, 1.0058, 1.0049, 1.0039, 1.0029, 1.0021, 1.0015, 1.001, 1.0006, 1)
-            </code>
+            <span>
+              Air 
+              <code>
+                linear(0, 0.0638, 0.2033, 0.3653, 0.5201, 0.6535, 0.7607, 0.8425, 0.902, 0.9433, 0.9708, 0.988, 0.9981, 1.0035, 1.0058, 1.0063, 1.0058, 1.0049, 1.0039, 1.0029, 1.0021, 1.0015, 1.001, 1.0006, 1)
+              </code>
+            </span>
+            <span>
+              Classic 
+              <code>
+                cubic-bezier(0.4, 0, 0.2, 1)
+              </code>
+            </span>
             <button
-              aria-label="Copy var(--mo-easing-settle)"
+              aria-label="Copy var(--mo-easing-settle, var(--mo-easing))"
               class="js-copy-trigger sb-copy-trigger"
-              data-usage="var(--mo-easing-settle)"
+              data-usage="var(--mo-easing-settle, var(--mo-easing))"
               type="button"
             >
               <code
                 class="sb-custom-property-name"
               >
-                var(--mo-easing-settle)
+                var(--mo-easing-settle, var(--mo-easing))
               </code>
             </button>
           </li>
@@ -7416,15 +7528,15 @@ exports[`Base/Motion Motion 1`] = `
               4px
             </code>
             <button
-              aria-label="Copy var(--mo-distance-sm)"
+              aria-label="Copy var(--mo-distance-sm, 4px)"
               class="js-copy-trigger sb-copy-trigger"
-              data-usage="var(--mo-distance-sm)"
+              data-usage="var(--mo-distance-sm, 4px)"
               type="button"
             >
               <code
                 class="sb-custom-property-name"
               >
-                var(--mo-distance-sm)
+                var(--mo-distance-sm, 4px)
               </code>
             </button>
           </li>
@@ -7438,15 +7550,15 @@ exports[`Base/Motion Motion 1`] = `
               8px
             </code>
             <button
-              aria-label="Copy var(--mo-distance-md)"
+              aria-label="Copy var(--mo-distance-md, 8px)"
               class="js-copy-trigger sb-copy-trigger"
-              data-usage="var(--mo-distance-md)"
+              data-usage="var(--mo-distance-md, 8px)"
               type="button"
             >
               <code
                 class="sb-custom-property-name"
               >
-                var(--mo-distance-md)
+                var(--mo-distance-md, 8px)
               </code>
             </button>
           </li>
@@ -7460,15 +7572,15 @@ exports[`Base/Motion Motion 1`] = `
               16px
             </code>
             <button
-              aria-label="Copy var(--mo-distance-lg)"
+              aria-label="Copy var(--mo-distance-lg, 16px)"
               class="js-copy-trigger sb-copy-trigger"
-              data-usage="var(--mo-distance-lg)"
+              data-usage="var(--mo-distance-lg, 16px)"
               type="button"
             >
               <code
                 class="sb-custom-property-name"
               >
-                var(--mo-distance-lg)
+                var(--mo-distance-lg, 16px)
               </code>
             </button>
           </li>
@@ -7502,7 +7614,7 @@ exports[`Base/Motion Motion 1`] = `
               />
             </div>
             <code>
-              state-transition((border-color, translate))
+              state-transition((border-color, translate), $category: (feedback, spatial))
             </code>
           </div>
           <div
@@ -7525,7 +7637,7 @@ exports[`Base/Motion Motion 1`] = `
               />
             </div>
             <code>
-              state-transition(opacity)
+              state-transition(opacity, $category: feedback)
             </code>
           </div>
         </div>
@@ -7558,7 +7670,7 @@ exports[`Base/Motion Motion 1`] = `
               />
             </div>
             <code>
-              interactive-scale()
+              interactive-scale($category: spatial)
             </code>
           </div>
         </div>
@@ -7631,7 +7743,7 @@ exports[`Base/Motion Motion 1`] = `
               Play slide from bottom
             </button>
             <code>
-              slide-in('bottom', $opacity: true)
+              slide-in('bottom', $opacity: true, $category: entrance)
             </code>
           </div>
           <div
@@ -7658,7 +7770,7 @@ exports[`Base/Motion Motion 1`] = `
               Play slide from top
             </button>
             <code>
-              slide-in('top', $opacity: true)
+              slide-in('top', $opacity: true, $category: entrance)
             </code>
           </div>
           <div
@@ -7685,7 +7797,7 @@ exports[`Base/Motion Motion 1`] = `
               Play slide from left
             </button>
             <code>
-              slide-in('left', $opacity: true)
+              slide-in('left', $opacity: true, $category: entrance)
             </code>
           </div>
           <div
@@ -7712,7 +7824,7 @@ exports[`Base/Motion Motion 1`] = `
               Play slide from right
             </button>
             <code>
-              slide-in('right', $opacity: true)
+              slide-in('right', $opacity: true, $category: entrance)
             </code>
           </div>
           <div
@@ -7739,7 +7851,7 @@ exports[`Base/Motion Motion 1`] = `
               Play expansion
             </button>
             <code>
-              expand-in()
+              expand-in($category: entrance)
             </code>
           </div>
         </div>
