@@ -937,6 +937,7 @@ async function checkEntrance({ open, page, reduced, skin }) {
 const server = await startPaletteServer('.out');
 try {
   const browser = await launch({
+    headless: process.env.EMULSIFY_TEST_HEADED !== '1',
     defaultViewport: { width: 1280, height: 800 },
   });
   try {

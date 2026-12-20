@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   .container.container--announcement[data-announcement-type] {
@@ -122,7 +123,7 @@
     border-radius: var(--cta-border-radius, var(--r-md));
     color: var(--cta-color, var(--clr-heading));
 
-    &:is(:hover, :focus-visible) {
+    @include interaction.highlight {
       @include glass.glass-hover(
         control,
         $paint: var(

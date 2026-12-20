@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   .link-group__link.cta {
@@ -41,18 +42,18 @@
       );
     }
 
-    &:where(a[href]):is(:hover, :focus-visible) {
-      --local-link-group-background-hover: var(
-        --link-group-box-background,
-        #{glass.paint(regular, $hover: true)}
-      );
-      @include glass.elevation(lifted);
-      @include glass.glass-hover(
-        regular,
-        $paint: var(--local-link-group-background-hover)
-      );
+    &:where(a[href]) {
+      @include interaction.highlight {
+        @include glass.glass-hover(
+          regular,
+          $paint: var(
+              --link-group-box-background,
+              #{glass.paint(regular, $hover: true)}
+            )
+        );
 
-      color: var(--cta-color-hover, var(--clr-heading));
+        color: var(--cta-color-hover, var(--clr-heading));
+      }
     }
   }
 
@@ -68,20 +69,19 @@
     border-color: var(--cta-border-color, #{glass.hairline()});
     color: var(--cta-color, var(--clr-heading));
 
-    &:where(a[href]):is(:hover, :focus-visible) {
-      // The CTA's primary hover rule otherwise strengthens the inner glow.
-      --local-glass-glow-strength: var(--local-glass-glow-opacity, 8%);
-      @include glass.elevation(lifted);
-      @include glass.glass-hover(
-        control,
-        $paint: var(
-            --cta-background-color-hover,
-            #{glass.paint(control, $hover: true)}
-          ),
-        $solid-paint: var(--cta-background-color-hover, var(--clr-background))
-      );
+    &:where(a[href]) {
+      @include interaction.highlight {
+        @include glass.glass-hover(
+          control,
+          $paint: var(
+              --cta-background-color-hover,
+              #{glass.paint(control, $hover: true)}
+            ),
+          $solid-paint: var(--cta-background-color-hover, var(--clr-background))
+        );
 
-      color: var(--cta-color-hover, var(--clr-heading));
+        color: var(--cta-color-hover, var(--clr-heading));
+      }
     }
   }
 }

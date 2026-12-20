@@ -2,6 +2,7 @@
 
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
 
 @include skin {
   .section {
@@ -16,7 +17,10 @@
       color: var(--clr-heading);
       text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 
-      &:where(:hover, :focus-visible) {
+      @include interaction.highlight(
+        ':where(:focus-visible)',
+        ':where(:hover)'
+      ) {
         color: var(--clr-link-hover);
         text-decoration-color: currentColor;
       }
@@ -77,10 +81,12 @@
     color: var(--clr-link);
     text-decoration: none;
 
-    &:where(:hover, :focus-visible) {
-      color: var(--clr-link-hover);
-      text-decoration: underline;
-      background-color: color-mix(in srgb, var(--clr-link) 6%, transparent);
+    &:where(:not([aria-current='page'])) {
+      @include interaction.highlight {
+        color: var(--clr-link-hover);
+        text-decoration: underline;
+        background-color: color-mix(in srgb, var(--clr-link) 10%, transparent);
+      }
     }
   }
 
@@ -93,11 +99,6 @@
     min-block-size: max(44px, 2.75rem);
     border-radius: var(--r-md);
     color: var(--clr-link);
-
-    &:where(:hover, :focus-visible) {
-      color: var(--clr-link-hover);
-      background-color: color-mix(in srgb, var(--clr-link) 8%, transparent);
-    }
 
     &[data-menu-toggle='root'] {
       border-block-end: var(--bw-sm) solid var(--clr-border);
@@ -113,6 +114,11 @@
       &[aria-expanded='true'] .cta__icon {
         @include state-enter;
       }
+    }
+
+    @include interaction.highlight(':where(:focus-visible)', ':where(:hover)') {
+      color: var(--clr-link-hover);
+      background-color: color-mix(in srgb, var(--clr-link) 8%, transparent);
     }
   }
 

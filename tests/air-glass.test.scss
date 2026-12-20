@@ -38,7 +38,16 @@
         $tint: var(--base-scroll-control-background)
       ),
       string.unquote(
-        'color-mix(in srgb, var(--base-scroll-control-background) min(100%, var(--glass-opacity, var(--local-glass-opacity, 66%)) + 8%), transparent)'
+        'color-mix(in srgb, #{glass.hover-tint(var(--base-scroll-control-background))} min(100%, var(--glass-opacity, var(--local-glass-opacity, 66%)) + 8%), transparent)'
+      )
+    );
+  }
+
+  @include test.it('mixes the local link into the tint in both variations') {
+    @include test.assert-equal(
+      glass.hover-tint(var(--clr-background)),
+      string.unquote(
+        'light-dark(color-mix(in srgb, var(--clr-link) var(--glass-hover-tint, 8%), var(--clr-background)), color-mix(in srgb, var(--clr-link) var(--glass-hover-tint, 12%), var(--clr-background)))'
       )
     );
   }
@@ -61,13 +70,13 @@
     @include test.assert-equal(
       glass.paint(control, $hover: true),
       string.unquote(
-        'color-mix(in srgb, var(--clr-background) min(100%, var(--glass-opacity, var(--local-glass-opacity, 66%)) + 8%), transparent)'
+        'color-mix(in srgb, #{glass.hover-tint(var(--clr-background))} min(100%, var(--glass-opacity, var(--local-glass-opacity, 66%)) + 8%), transparent)'
       )
     );
     @include test.assert-equal(
       glass.paint(clear, $hover: true),
       string.unquote(
-        'color-mix(in srgb, light-dark(white, black) calc(var(--local-glass-clear-opacity, 16%) + 8%), transparent)'
+        'color-mix(in srgb, #{glass.hover-tint(light-dark(white, black))} calc(var(--local-glass-clear-opacity, 16%) + 8%), transparent)'
       )
     );
   }

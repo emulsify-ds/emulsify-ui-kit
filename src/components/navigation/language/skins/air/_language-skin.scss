@@ -2,6 +2,7 @@
 
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
 
 @include skin {
   .language__link {
@@ -19,17 +20,19 @@
     text-decoration: none;
     background-color: var(--language-background-color, var(--clr-background));
 
-    &[href]:is(:hover, :focus-visible) {
-      border-color: var(--language-border-color-hover, var(--clr-link));
-      color: var(--language-color-hover, var(--clr-heading));
-      background-color: var(
-        --language-background-color-hover,
-        var(--clr-layer)
-      );
+    &[href]:where(:not(.language__link--current)) {
+      @include interaction.highlight {
+        border-color: var(--language-border-color-hover, var(--clr-link));
+        color: var(--language-color-hover, var(--clr-heading));
+        background-color: var(
+          --language-background-color-hover,
+          var(--clr-layer)
+        );
 
-      .language__name {
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
+        .language__name {
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
       }
     }
   }
@@ -78,7 +81,17 @@
     font-weight: font-weight('primary-medium');
     color: var(--language-color, var(--clr-heading));
 
-    &:is(:hover, :focus-visible, [aria-expanded='true']) {
+    &::after {
+      @include state-transition(rotate, $category: spatial);
+    }
+
+    &[aria-expanded='true']::after {
+      @include state-enter;
+    }
+
+    @include interaction.highlight(
+      ":is(:focus-visible, [aria-expanded='true'])"
+    ) {
       @include state-enter;
 
       @include glass.glass-hover(
@@ -92,14 +105,6 @@
 
       border-color: var(--language-border-color-hover, var(--clr-link));
       color: var(--language-color-hover, var(--clr-heading));
-    }
-
-    &::after {
-      @include state-transition(rotate, $category: spatial);
-    }
-
-    &[aria-expanded='true']::after {
-      @include state-enter;
     }
 
     @media (forced-colors: active) {
@@ -135,10 +140,10 @@
         border-color: CanvasText;
       }
     }
+  }
 
-    .language__link[href]:not(:hover, :focus-visible) {
-      border-color: transparent;
-      background-color: var(--language-background-color, transparent);
-    }
+  :where(.language[data-language-display='dropdown']) .language__link[href] {
+    border-color: transparent;
+    background-color: var(--language-background-color, transparent);
   }
 }

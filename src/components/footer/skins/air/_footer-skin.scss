@@ -1,6 +1,7 @@
 // Air skin for Footer.
 
 @use '../../../../base' as *;
+@use '../../../../skins/air/lib/interaction';
 
 @mixin -identifier-current-ink {
   .footer__identifier {
@@ -32,7 +33,7 @@
     font-weight: font-weight('primary-medium');
     color: var(--clr-link);
 
-    &:where(:hover, :focus-visible) {
+    @include interaction.highlight(':where(:focus-visible)', ':where(:hover)') {
       color: var(--clr-link-hover);
     }
   }
@@ -82,7 +83,7 @@
     min-block-size: max(44px, 2.75rem);
     border-radius: var(--r-sm);
 
-    &:hover {
+    @include interaction.highlight {
       box-shadow: 0 0 0 space(4)
         color-mix(in srgb, var(--clr-link) 8%, transparent);
     }

@@ -1,6 +1,24 @@
 @use '../motion/motion-mixins' as *;
 
-@mixin link-underline($transition: true) {
+// Air limits pointer paint to devices with hover. Other skins retain their selectors.
+@mixin -highlight($pointer-only) {
+  @if $pointer-only {
+    &:where(:focus-visible) {
+      @content;
+    }
+    @media (hover: hover) {
+      &:where(:hover) {
+        @content;
+      }
+    }
+  } @else {
+    &:where(:hover, :focus-visible) {
+      @content;
+    }
+  }
+}
+
+@mixin link-underline($transition: true, $pointer-only: false) {
   @if $transition {
     @include interaction-transition(
       text-decoration-thickness,
@@ -12,19 +30,19 @@
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.18em;
 
-  &:where(:hover, :focus-visible) {
+  @include -highlight($pointer-only) {
     text-decoration-thickness: 0.14em;
   }
 }
 
-@mixin plain-link {
+@mixin plain-link($pointer-only: false) {
   color: var(--clr-link);
   overflow-wrap: anywhere;
 
   // stylelint-disable-next-line order/order -- Keep the base link declarations before the mixin's nested rules.
-  @include link-underline;
+  @include link-underline($pointer-only: $pointer-only);
 
-  &:where(:hover, :focus-visible) {
+  @include -highlight($pointer-only) {
     color: var(--clr-link-hover);
   }
 }

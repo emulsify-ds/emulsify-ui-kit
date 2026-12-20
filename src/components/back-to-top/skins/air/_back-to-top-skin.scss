@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 @use '../../back-to-top-motion';
 
 @include skin {
@@ -20,9 +21,10 @@
     border-radius: var(--back-to-top-border-radius, var(--r-md));
     color: var(--back-to-top-color, var(--clr-heading));
 
-    &:where(:hover, :focus-visible) {
+    @include interaction.highlight(':where(:focus-visible)', ':where(:hover)') {
       @include glass.glass-hover(
         control,
+        $elevation: floating,
         $paint: var(
             --back-to-top-background-color-hover,
             var(
@@ -51,5 +53,19 @@
     line-height: line-height('relaxed');
     color: var(--clr-body);
     background-color: var(--clr-layer);
+  }
+
+  // A tap can leave the shared label and arrow in their pointer states.
+  @media (hover: none) {
+    .back-to-top:not(:focus-visible) .back-to-top__label {
+      // Clip the label so its invisible area cannot intercept the next tap.
+      clip-path: inset(50%);
+    }
+
+    @include motion-safe {
+      .back-to-top:not(:focus-visible) .back-to-top__arrow {
+        translate: none;
+      }
+    }
   }
 }

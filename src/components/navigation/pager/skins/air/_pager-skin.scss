@@ -2,6 +2,7 @@
 
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
 
 @include skin {
   .pager__items {
@@ -13,13 +14,17 @@
   }
 
   .pager__link {
+    @include interaction-transition(background-color, $category: feedback);
+
     min-inline-size: max(44px, 2.75rem);
     min-block-size: max(44px, 2.75rem);
     padding-inline: space(4);
     border-radius: var(--pager-border-radius, var(--r-md));
 
-    &[href]:is(:hover, :focus-visible) {
-      background-color: var(--clr-layer);
+    &[href]:where(:not([aria-current='page'])) {
+      @include interaction.highlight {
+        background-color: color-mix(in srgb, var(--clr-link) 10%, transparent);
+      }
     }
 
     &[aria-current='page'] {

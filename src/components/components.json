@@ -3368,6 +3368,7 @@
             "var(--clr-link)"
           ],
           "--cta-color-hover": [
+            "color-mix(in srgb, var(--clr-link-hover) 93%, var(--clr-background))",
             "var(--clr-background)",
             "var(--clr-heading)",
             "var(--clr-link-hover)"
@@ -3868,7 +3869,10 @@
         },
         "customProperties": {
           "--disclosure-color": "var(--clr-body)",
-          "--disclosure-color-hover": "var(--clr-link)"
+          "--disclosure-color-hover": [
+            "color-mix(in srgb, var(--clr-link) 92%, var(--clr-background))",
+            "var(--clr-link)"
+          ]
         },
         "customPropertyLayers": {
           "--disclosure-color": "skin",
@@ -12561,9 +12565,9 @@
         "dataAttributes": {},
         "customProperties": {
           "--social-background-hover": [
+            "#{glass.paint(control, $hover: true)}",
             "color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))",
-            "var(--clr-layer)",
-            "var(--local-social-background-hover)"
+            "var(--clr-layer)"
           ],
           "--social-border-radius": [
             "var(--r-md)",

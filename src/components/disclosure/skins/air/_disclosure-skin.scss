@@ -1,27 +1,46 @@
 @use '../../../../base' as *;
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   .disclosure__summary {
     font-weight: font-weight('primary-medium');
     color: var(--disclosure-color, var(--clr-body));
 
-    &:hover {
+    @include interaction.highlight {
       > span {
         text-decoration: underline;
       }
 
       > .disclosure__icon {
-        color: var(--disclosure-color-hover, var(--clr-link));
+        color: var(
+          --disclosure-color-hover,
+          color-mix(in srgb, var(--clr-link) 92%, var(--clr-background))
+        );
+        @include motion-safe {
+          --local-disclosure-color-easing: #{$motion-easing-enter};
+        }
       }
     }
   }
 
   .disclosure__icon {
-    @include state-transition(rotate, $category: spatial);
+    @include state-transition((rotate, color), $category: (spatial, feedback));
+
+    // Closing can reverse the arrow while the summary still has focus.
+    @include motion-safe {
+      transition-timing-function:
+        $motion-easing-exit,
+        var(--local-disclosure-color-easing, #{$motion-easing-exit});
+    }
   }
 
   .disclosure__details[open] > .disclosure__summary > .disclosure__icon {
     @include state-enter;
+    @include motion-safe {
+      transition-timing-function:
+        $motion-easing-enter,
+        var(--local-disclosure-color-easing, #{$motion-easing-exit});
+    }
   }
 
   :where(.disclosure__text, .disclosure__excerpt) {

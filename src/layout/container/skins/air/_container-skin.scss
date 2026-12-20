@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 
 @mixin -panel-glass {
   @include glass.glass(
@@ -121,7 +122,16 @@
 
       @supports (color: light-dark(white, black)) {
         --cta-background-color: #{glass.paint(clear)};
-        --cta-background-color-hover: #{glass.paint(clear, $hover: true)};
+
+        // Preserve the inherited hook until the control itself takes focus or hover.
+        --cta-background-color-hover: #{glass.paint(
+            clear,
+            $hover: true,
+            $mix-link: false
+          )};
+        @include interaction.highlight {
+          --cta-background-color-hover: #{glass.paint(clear, $hover: true)};
+        }
       }
     }
   }

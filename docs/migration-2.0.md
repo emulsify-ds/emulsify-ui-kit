@@ -311,6 +311,8 @@ Air now applies [edge refraction](styling.md#automatic-edge-refraction) automati
 
 Remove `--glass-lens` and `--glass-lens-large` from project CSS. Skin Settings drops the former built-in fragment references when reading an old draft or import and reports the conversion. Re-export the settings before running `tokens:check -- --settings`. The checker rejects retired hooks and asset URLs. Blur, tint, saturation and shadow remain adjustable.
 
+Air adds link color to glass on hover and keyboard focus. Set `--glass-hover-tint` to a percentage to [adjust the mix](styling.md#hover-and-keyboard-focus). Existing component paint and shadow overrides still take precedence.
+
 Air now uses [five elevation roles](styling.md#elevation). For projects using a 2.0 preview, `--local-glass-ambient-shadow` remains a readable alias of `--el-raised` for one release. Move overrides to the appropriate `--el-*` role. Keep `--glass-shadow` to replace the full glass shadow including its rims, or `--teaser-box-shadow-hover` for a stretched-link card's hover and focus shadow.
 
 ### Update corner overrides

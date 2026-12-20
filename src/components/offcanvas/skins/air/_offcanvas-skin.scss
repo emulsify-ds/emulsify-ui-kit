@@ -4,6 +4,7 @@
 @use '../../offcanvas-motion';
 @use '../../../../skins/air/lib/editorial';
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   .offcanvas__dialog {
@@ -42,7 +43,10 @@
           color: var(--local-offcanvas-link-ink);
         }
 
-        &:where(:hover, :focus-visible) {
+        @include interaction.highlight(
+          ':where(:focus-visible)',
+          ':where(:hover)'
+        ) {
           --local-offcanvas-link-color: var(--clr-link-hover);
         }
       }
@@ -100,6 +104,10 @@
   }
 
   .offcanvas__close {
+    @include interaction-transition(
+      (background-color, box-shadow),
+      $category: feedback
+    );
     @include glass.glass(control, always);
 
     min-inline-size: max(44px, 2.75rem);
@@ -108,7 +116,7 @@
     border-radius: var(--r-md);
     color: var(--clr-heading);
 
-    &:is(:hover, :focus-visible) {
+    @include interaction.highlight {
       @include glass.glass-hover(control);
 
       color: var(--clr-heading);

@@ -372,7 +372,7 @@ Load `src/skins/air/lib/_glass.scss` by a relative Sass path from an Air module.
 | `inverse` | Postcard panels with inverse ink |
 | `photo` | Panels over photographs with a variation-specific brightness adjustment |
 
-Use `glass.glass-hover()` for the regular, control, clear, media, or primary hover tint. Media glass darkens the backdrop to 80% brightness before applying the 32% black tint so white icons remain readable over bright images. The hover tint is 40%. Add `glass.media-focus` to the control's focus-visible treatment to keep a dark and light ring over changing frames. `glass.paint()` supplies the recipe tint for a component hook fallback. Pass a complete custom tint as `$paint` and an opaque alternative as `$solid-paint` when a component exposes its own paint hook. Pass `$background-property: background` when a component hook accepts a complete CSS background. Pass `$shadow` when the component already offers its own shadow hook. Keep `--glass-shadow` in that hook’s fallback chain. Use `glass.hairline()` for thin lines on content surfaces. [Air recipe](2.0/theming-refactor.md#the-air-skin)
+Media glass darkens the backdrop to 80% brightness before applying the 32% black tint so white icons remain readable over bright images. The hover tint is 40%. Add `glass.media-focus` to the control's focus-visible treatment to keep a dark and light ring over changing frames. `glass.paint()` supplies the recipe tint for a component hook fallback. Pass a complete custom tint as `$paint` and an opaque alternative as `$solid-paint` when a component exposes its own paint hook. Pass `$background-property: background` when a component hook accepts a complete CSS background. Pass `$shadow` when the component already offers its own shadow hook. Keep `--glass-shadow` in that hook’s fallback chain. Use `glass.hairline()` for thin lines on content surfaces. [Air recipe](2.0/theming-refactor.md#the-air-skin)
 
 Contextual glass blurs when its nearest paint context enables blur. Textured and gradient Containers, and wrappers with media behind the controls, enable it with `glass.glass-context()`. A skin that paints a solid surface resets the context with `glass.glass-context(false)`. Over plain surfaces, contextual glass retains its tint, rims, and shadow. Choose `$backdrop: always` for controls or panels over changing content, such as floating menus. Check fixed or absolute descendants before applying the filter to their ancestor. A positioned host's decorative pseudo-element can paint the glass while keeping the descendants in their original containing block. [Where to use glass](design-decisions.md#use-glass-where-it-shows-something)
 
@@ -391,9 +391,20 @@ Set Air's hooks on an ancestor or in Skin Settings.
 | `--glass-blur` | Override the blur radius, normally 10px for controls and 14px for panels. |
 | `--glass-saturation` | Override backdrop saturation, normally 160%. |
 | `--glass-opacity` | Override the regular tint as a percentage, normally 66% in light and 88% in dark. |
+| `--glass-hover-tint` | Set the percentage of link color in the hover and keyboard focus tint. Defaults to 8% in light and 12% in dark. |
 | `--glass-shadow` | Override the combined rims, inner glow, and outer shadow. Use an [elevation role](#elevation) to change only the outer shadow. |
 
 For solid Air, set `--glass-blur: 0` and `--glass-opacity: 100%` on `:root`. Where style queries are supported, every material uses its opaque paint and clears its backdrop filter. The fallback uses zero blur radius and an opaque regular tint. Set `--glass-shadow: none` to remove the rims and shadow too. Reduced Transparency and browsers without backdrop filters use an opaque tint. Clear glass uses the deep role to keep its light ink readable. Forced colors use a 1px CanvasText boundary. Print clears the tint, blur, and shadow.
+
+### Hover and keyboard focus
+
+Load `src/skins/air/lib/_interaction.scss` and use `interaction.highlight` for enabled controls. It applies the same paint on keyboard focus and inside `@media (hover: hover)` for pointers. Keep the Base focus ring. Preserve the current item’s selection mark and fill when the pointer moves over it. Use the feedback duration for the change in both directions.
+
+On regular, control and clear glass, `glass.glass-hover()` mixes the local link color into the tint (8% in light and 12% in dark), increases tint opacity by 8 percentage points, brightens the top rim by 20 points and sets the inner glow to 14%. Raised controls and linked cards take the lifted shadow without moving. Clear controls stay flat. Pass `$elevation: floating` to keep a floating control at its original depth. Primary glass goes solid with a 22% glow.
+
+Fields keep the 4% ink wash. Their edges mix 40% toward the link color, or 50% for unchecked checkboxes and radios. Disabled controls keep their resting appearance.
+
+Run `npm run test:states` after building Storybook. The check samples painted pixels in light and dark and tabs to each control. It requires a 1.1:1 hover change or a changed rim or shadow, a 1.2:1 difference between the selection mark and hovered paint, and a separate focus ring. Use `-- --colorway blue-plate` to check another colorway.
 
 ### Automatic edge refraction
 
@@ -415,7 +426,7 @@ Choose depth by the surface's purpose. [Base → Elevation](https://emulsify-ds.
 | `--el-floating` | Menus, suggestions, popovers, the select picker and sticky bars while stuck. |
 | `--el-modal` | Dialogs, including the date and time picker, Offcanvas panes and Gallery viewer. |
 
-Air's `glass.glass()` defaults to raised for regular, control, primary, photo and inverse glass, and flat for clear and media glass. Pass a named argument such as `$elevation: floating` for a menu. Use `@include glass.elevation(lifted)` inside a hover or focus rule to keep the material and change its depth. A Teaser's `--teaser-box-shadow-hover` takes precedence over `--glass-shadow` while lifted.
+Air's `glass.glass()` defaults to raised for regular, control, primary, photo and inverse glass, and flat for clear and media glass. Pass a named argument such as `$elevation: floating` for a menu. Use `@include glass.elevation(lifted)` when a surface needs only a depth change. A Teaser's `--teaser-box-shadow-hover` takes precedence over `--glass-shadow` while lifted.
 
 Edit `src/skins/<skin>/tokens/elevation.tokens.json` and run `npm run tokens:build`, or preview a CSS shadow list in Skin Settings. A role accepts `none` or one or more outer shadows. Use neutral black and adjust its opacity for each variation. Air's `light-dark()` pairs follow the local color scheme, so a dark section can sit inside a light page.
 

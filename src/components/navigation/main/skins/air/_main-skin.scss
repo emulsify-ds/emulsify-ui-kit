@@ -2,6 +2,7 @@
 
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
 
 @mixin -menu-sheet {
   --local-main-nav-panel-background: #{glass.paint(regular)};
@@ -42,6 +43,10 @@
 
     .base-menu__link {
       --local-main-color-link: var(--clr-body);
+      @include interaction-transition(
+        (color, background-color),
+        $category: feedback
+      );
 
       color: var(--main-color-link, var(--local-main-color-link));
       text-decoration: none;
@@ -57,9 +62,15 @@
         }
       }
 
-      &:is(:hover, :focus-visible) {
-        color: var(--main-color-link-hover, var(--clr-heading));
-        background-color: var(--clr-layer);
+      &:where(:not([aria-current='page'])) {
+        @include interaction.highlight {
+          color: var(--main-color-link-hover, var(--clr-heading));
+          background-color: color-mix(
+            in srgb,
+            var(--clr-link) 10%,
+            transparent
+          );
+        }
       }
     }
 
@@ -71,9 +82,11 @@
         color: var(--main-color-link, var(--clr-body));
       }
 
-      &[data-menu-toggle='submenu']:is(:hover, :focus-visible) {
-        color: var(--main-color-link-hover, var(--clr-heading));
-        background: var(--base-menu-toggle-background, var(--clr-layer));
+      &[data-menu-toggle='submenu'] {
+        @include interaction.highlight {
+          color: var(--main-color-link-hover, var(--clr-heading));
+          background: var(--base-menu-toggle-background, var(--clr-layer));
+        }
       }
 
       &[data-menu-toggle='root'] {
@@ -95,7 +108,7 @@
         padding: space(8) space(12);
         border-color: glass.hairline();
 
-        &:is(:hover, :focus-visible) {
+        @include interaction.highlight {
           @include glass.glass-hover(
             control,
             $paint: var(
@@ -108,7 +121,7 @@
         @media (forced-colors: active) {
           border-color: ButtonText;
 
-          &:is(:hover, :focus-visible) {
+          @include interaction.highlight {
             background: ButtonFace;
           }
         }
