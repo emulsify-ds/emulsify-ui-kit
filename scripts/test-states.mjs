@@ -1,5 +1,5 @@
 /**
- * @file Compare Air's resting, hovered, selected and keyboard-focused controls.
+ * @file Compare Air's interaction states and check presses in both skins.
  */
 import assert from 'node:assert/strict';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
@@ -80,6 +80,27 @@ const controls = [
     arrows: true,
   },
   { story: 'forms-form-inputs--select', target: 'select' },
+];
+
+const pressOnly = [
+  { story: 'tags--tags', target: '.tags__link[href]' },
+  { story: 'gallery--gallery', target: '.js-offcanvas__trigger' },
+  { story: 'offcanvas--offcanvas', target: '.js-offcanvas__trigger' },
+  { story: 'forms-search--search', target: '.search__submit' },
+  {
+    story: 'audio-player--audio-player',
+    target: '[data-audio-player-state="ready"] .waveform-btn:enabled',
+  },
+  {
+    story: 'slider--slider',
+    target: '[data-slider-ready] .js-slider__next:enabled',
+  },
+  {
+    story: 'slider--slider',
+    target: '.js-slider__dot:not([aria-current="true"])',
+    args: 'slider__pager:active-state',
+  },
+  { story: 'back-to-top--back-to-top', target: '.js-back-to-top' },
 ];
 
 /** Include the final frame of the feedback transition before sampling. */
@@ -181,7 +202,100 @@ async function focusControl(page, node, arrows) {
   await settle(page);
 }
 
-/** Keep the previews and globals identical across each control's three states. */
+/**
+ * Keep focus and native pickers out of the comparison. A mouse down must
+ * change the actual surface, even when the browser doesn't focus the control.
+ */
+async function press(page, node, { card, pseudo }, skin, pointer = node) {
+  const read = () =>
+    node.evaluate(
+      (el, card, pseudo, skin) => {
+        const box = card ? el.closest('.teaser') : el;
+        const inner = card && skin === 'classic';
+        const surface = inner ? box.querySelector('.teaser__inner') : box;
+        const style = getComputedStyle(surface, inner ? null : pseudo);
+        return {
+          paint: [style.backgroundColor, style.boxShadow],
+          bounds: [
+            box.getBoundingClientRect().toJSON(),
+            el.getBoundingClientRect().toJSON(),
+          ],
+        };
+      },
+      card,
+      pseudo,
+      skin,
+    );
+  assert.ok(
+    await pointer.evaluate((el) => el.matches(':hover')),
+    'Pointer missed the control',
+  );
+  await pointer.evaluate((el) =>
+    el.addEventListener('mousedown', (event) => event.preventDefault(), {
+      once: true,
+    }),
+  );
+  const before = await read();
+  await page.mouse.down();
+  try {
+    await settle(page);
+    const down = await read();
+    assert.ok(
+      await pointer.evaluate((el) => el.matches(':active, :disabled')),
+      'Control was not pressed',
+    );
+    assert.deepEqual(down.bounds, before.bounds, 'Press moved the hit area');
+    return !isDeepStrictEqual(down.paint, before.paint);
+  } finally {
+    // Release outside the control to avoid navigation or a selection change.
+    await page.mouse.move(1, 1);
+    await page.mouse.up();
+    await settle(page);
+  }
+}
+
+/** Each outer edge must still activate the real link, including stretched links. */
+async function checkEdges(page, node, card) {
+  await node.evaluate(
+    (el, card) =>
+      (card ? el.closest('.teaser') : el).scrollIntoView({
+        block: 'center',
+        behavior: 'instant',
+      }),
+    card,
+  );
+  await settle(page);
+  const clicks = await node.evaluateHandle((el) => {
+    const received = [];
+    el.addEventListener('mousedown', (event) => event.preventDefault());
+    el.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (event.isTrusted) received.push(true);
+    });
+    return received;
+  });
+  const { x, y, width, height } = await node.evaluate(
+    (el, card) =>
+      (card ? el.closest('.teaser') : el).getBoundingClientRect().toJSON(),
+    card,
+  );
+  for (const [left, top] of [
+    [1, height / 2],
+    [width - 1, height / 2],
+    [width / 2, 1],
+    [width / 2, height - 1],
+  ])
+    await page.mouse.click(x + left, y + top);
+  await page.mouse.move(1, 1);
+  await settle(page);
+  assert.equal(
+    await clicks.evaluate((events) => events.length),
+    4,
+    'Missed an edge click',
+  );
+}
+
+/** Keep the preview and globals identical across each control's states. */
 async function check(page, baseUrl, scenario, control) {
   const { story, target, args = '', selected, marker, card } = control;
   const query = new URLSearchParams({
@@ -194,6 +308,12 @@ async function check(page, baseUrl, scenario, control) {
   await page.goto(`${baseUrl}/iframe.html?${query}`, {
     waitUntil: 'networkidle2',
   });
+  if (target === '.js-back-to-top') {
+    await page.waitForSelector('.sb-back-to-top__article');
+    await page.evaluate(() =>
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
+    );
+  }
   const node = await page.waitForSelector(target, { visible: true });
   await waitForPreviewGlobals(page, scenario);
   await page.evaluate(() => document.fonts.ready);
@@ -214,21 +334,53 @@ async function check(page, baseUrl, scenario, control) {
     el.scrollIntoView({ block: 'center', behavior: 'instant' }),
   );
   await settle(page);
-  const rest = await appearance(page, node, control);
+  const { skin, variation } = scenario;
+  const compareHover = skin === 'air' && controls.includes(control);
+  const rest = compareHover && (await appearance(page, node, control));
+  await node.hover();
+  await settle(page);
+  const hover = compareHover && (await appearance(page, node, control));
+  const changed = await press(page, node, control, skin);
+  const failures = changed ? [] : ['press matches hover'];
+  if (marker === 'box' || marker === 'dot') {
+    const label = await node.evaluateHandle((el) => el.labels[0]);
+    await label.hover();
+    await settle(page);
+    if (!(await press(page, node, control, skin, label)))
+      failures.push('label press matches hover');
+  }
+  const guard = {
+    'input[type=text]': 'readonly',
+    select: 'disabled',
+    '.search__submit': 'aria-disabled',
+  }[target];
+  if (guard) {
+    await node.evaluate((el, attr) => el.setAttribute(attr, 'true'), guard);
+    await node.hover();
+    await settle(page);
+    if (await press(page, node, control, skin))
+      failures.push(`press changed a ${guard} control`);
+    await node.evaluate((el, attr) => el.removeAttribute(attr), guard);
+    await settle(page);
+  }
+  const edges = card || args === 'ctaStyle:primary';
+  if (edges) await checkEdges(page, node, card);
+  const label = `${skin} ${variation} ${story} ${target}${edges ? ' 4 edge clicks' : ''}`;
+  if (!compareHover) {
+    console.log(label, failures.join(', ') || 'press passed');
+    return failures.length === 0;
+  }
   assert.ok(
     !rest.hover && !rest.focus && !rest.ring,
     'Expected an unfocused, unhovered control',
   );
-  await node.hover();
-  await settle(page);
-  const hover = await appearance(page, node, control);
   assert.ok(
     hover.hover && !hover.focus && !hover.ring,
     'Expected pointer hover without a focus ring',
   );
   const ratio = contrastRatio(rest.paint, hover.paint);
   const rim = rest.border !== hover.border || rest.shadow !== hover.shadow;
-  const failures = [];
+
   // A broken color-mix() can drop the fill while a new shadow still paints.
   const clear = 'rgba(0, 0, 0, 0)';
   if (rest.background !== clear && hover.background === clear)
@@ -265,6 +417,11 @@ async function check(page, baseUrl, scenario, control) {
     await disabled.hover();
     await settle(page);
     const after = await appearance(page, disabled, control);
+    assert.equal(
+      await press(page, disabled, control, skin),
+      false,
+      'Press changed a disabled choice',
+    );
     assert.deepEqual(
       { ...after, hover: false },
       before,
@@ -276,7 +433,7 @@ async function check(page, baseUrl, scenario, control) {
   if (!focus.focus || !focus.ring || focus.hover)
     failures.push('missing independent keyboard focus ring');
   console.log(
-    `${scenario.variation} ${target} hover ${ratio.toFixed(3)}${rim ? ', rim/shadow' : ''}${selection} ${failures.join(', ') || 'passed'}`,
+    `${label} hover ${ratio.toFixed(3)}${rim ? ', rim/shadow' : ''}${selection} ${failures.join(', ') || 'passed'}`,
   );
   return failures.length === 0;
 }
@@ -300,14 +457,22 @@ try {
     await page.emulateMediaFeatures([
       { name: 'prefers-color-scheme', value: variation },
     ]);
-    const scenario = { skin: 'air', colorway: values.colorway, variation };
-    for (const control of controls) {
-      try {
-        if (!(await check(page, server.baseUrl, scenario, control)))
+    for (const skin of ['air', 'classic']) {
+      const scenario = { skin, colorway: values.colorway, variation };
+      for (const control of [...controls, ...pressOnly]) {
+        try {
+          if (!(await check(page, server.baseUrl, scenario, control)))
+            failed += 1;
+        } catch (error) {
+          console.error(
+            skin,
+            variation,
+            control.story,
+            control.target,
+            error.message,
+          );
           failed += 1;
-      } catch (error) {
-        console.error(variation, control.target, error.message);
-        failed += 1;
+        }
       }
     }
   }
