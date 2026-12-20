@@ -1,6 +1,7 @@
 // Classic styles Slider.
 
 @use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
 
 @include skin {
   .slider__heading,
@@ -33,6 +34,8 @@
     }
 
     .slider__pager-dot {
+      @include interaction.press;
+
       border-radius: 50%;
       color: var(--slider-color-pager-dot, var(--clr-link));
 

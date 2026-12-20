@@ -738,6 +738,42 @@ test('token reference follows motion call sites through a shared mixin', (t) => 
   );
 });
 
+test('only a moving press label reads the settle curve', (t) => {
+  const root = fixture(t);
+  write(root, 'src/components/cta/cta.component.yml', 'name: CTA');
+  write(root, beside(classic, cta), '.cta { @include interaction.press; }');
+  const readers = () => {
+    run(root, [], { file: 'src/tokens/build-tokens.mjs' });
+    return readJson(root, 'src/base/tokens/tokens.json')
+      .reference.filter(
+        ({ name, components }) =>
+          name.startsWith('--mo-') && components.includes('cta'),
+      )
+      .map(({ name }) => name);
+  };
+  const press = readers();
+  assert.deepEqual(press, [
+    '--mo-duration',
+    '--mo-easing',
+    '--mo-duration-feedback',
+    '--mo-duration-spatial',
+  ]);
+  write(
+    root,
+    beside(classic, cta),
+    ".cta { @include interaction.press($label: '.cta__label', $properties: color); }",
+  );
+  const moving = readers();
+  for (const name of [
+    ...press,
+    '--mo-easing-enter',
+    '--mo-easing-exit',
+    '--mo-easing-settle',
+  ]) {
+    assert.ok(moving.includes(name), name);
+  }
+});
+
 test('a child overrides one skin token without changing the inherited tokens', (t) => {
   const root = fixture(t);
   const build = 'src/tokens/build-tokens.mjs';

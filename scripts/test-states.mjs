@@ -97,7 +97,7 @@ const pressOnly = [
   },
   {
     story: 'slider--slider',
-    target: '.js-slider__dot:not([aria-current="true"])',
+    target: '[data-slider-ready] .js-slider__dot:not([aria-current="true"])',
     args: 'slider__pager:active-state',
   },
   { story: 'back-to-top--back-to-top', target: '.js-back-to-top' },
@@ -306,7 +306,9 @@ async function check(page, baseUrl, scenario, control) {
   });
   await page.mouse.move(1, 1);
   await page.goto(`${baseUrl}/iframe.html?${query}`, {
-    waitUntil: 'networkidle2',
+    // Slider can keep fetching media after its controls are ready. Wait for
+    // data-slider-ready on both controls, as in the motion checks.
+    waitUntil: story === 'slider--slider' ? 'load' : 'networkidle2',
   });
   if (target === '.js-back-to-top') {
     await page.waitForSelector('.sb-back-to-top__article');

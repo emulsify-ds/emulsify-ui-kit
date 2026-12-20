@@ -43,9 +43,11 @@
 
     .base-menu__link {
       --local-main-color-link: var(--clr-body);
-      @include interaction-transition(
-        (color, background-color),
-        $category: feedback
+      @include interaction.press(
+        $properties: (
+          color,
+          background-color,
+        )
       );
 
       color: var(--main-color-link, var(--local-main-color-link));
@@ -53,6 +55,11 @@
 
       &[aria-current='page'] {
         --local-main-color-link: var(--clr-heading);
+
+        @include interaction.press(
+          $properties: null,
+          $shadow: inset 0 -2px 0 var(--clr-highlight)
+        );
 
         border-radius: 0;
         box-shadow: inset 0 -2px 0 var(--clr-highlight);
@@ -104,6 +111,8 @@
             ),
           $background-property: background
         );
+
+        @include interaction.press(control, $properties: null);
 
         padding: space(8) space(12);
         border-color: glass.hairline();

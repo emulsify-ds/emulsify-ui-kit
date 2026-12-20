@@ -1,8 +1,14 @@
 // Classic styles Gallery.
 
 @use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
 
 @include skin {
+  .gallery__offcanvas > .offcanvas__trigger {
+    // The photo covers the button's own paint. Press its visible affordance too.
+    @include interaction.press($target: ' .gallery__expand', $properties: null);
+  }
+
   .gallery__thumbnail {
     img {
       @include state-transition(
@@ -23,7 +29,10 @@
   }
 
   .gallery__expand {
-    @include state-transition(opacity, $category: feedback);
+    @include state-transition(
+      (opacity, background-color, box-shadow),
+      $category: (feedback, feedback, spatial)
+    );
 
     border-radius: var(--gallery-border-radius-expand, var(--r-sm));
     color: var(--gallery-color-expand, var(--clr-link));
@@ -34,7 +43,13 @@
     );
 
     .offcanvas__trigger:is(:hover, :focus-visible) & {
-      @include state-enter;
+      @include state-enter(
+        $press: (
+          opacity,
+          background-color,
+          box-shadow,
+        )
+      );
     }
   }
 }

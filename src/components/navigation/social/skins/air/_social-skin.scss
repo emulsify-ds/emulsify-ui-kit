@@ -6,10 +6,7 @@
 
 @include skin {
   .social-nav__link {
-    @include interaction-transition(
-      (color, background-color, box-shadow),
-      $category: feedback
-    );
+    @include interaction.press(control, $properties: (color, background-color));
     @include glass.glass(control, $background-property: background);
 
     min-inline-size: max(44px, 2.75rem);

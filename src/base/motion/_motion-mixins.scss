@@ -257,14 +257,6 @@ $-slide-positions: (
   $shadow: null,
   $choice: false
 ) {
-  $enabled: ":not(:disabled, [aria-disabled='true'], [readonly])";
-  $active: ":is(a[href], button, summary, [role='tab'], input, textarea, select)#{$enabled}:active";
-  @if $through {
-    $active: '#{$enabled}:has(#{$through}#{$active})';
-  } @else if $choice {
-    $active: ":is(input[type='checkbox'], input[type='radio'])#{$enabled}:is(:active, :has(+ label:active))";
-  }
-
   // A composite control can supply its own transition list.
   @if $properties {
     &#{$target} {
@@ -278,31 +270,61 @@ $-slide-positions: (
       & > #{$label} {
         transition: translate motion-duration(spatial) $motion-easing-settle;
       }
-
-      &#{$active} > #{$label} {
-        translate: 0 1px;
-        transition: translate $time $motion-easing;
-      }
     }
   }
 
-  &#{$active}#{$target} {
-    @include motion-safe {
-      transition-timing-function: $motion-easing;
-      transition-duration: $time;
+  $enabled: ":not(:disabled, [aria-disabled='true'], [readonly])";
+  $control: ":is(a[href], button, summary, [role='tab'], input, textarea, select)#{$enabled}";
+  @if $choice {
+    $control: ":is(input[type='checkbox'], input[type='radio'])#{$enabled}";
+  }
+
+  // A native link drag can leave :active latched after pointercancel.
+  // Match the pointer or keyboard on a desktop and keep touch independent
+  // of :hover. The adjacent label also owns a choice's pointer state.
+  @each $pointer in hover, none {
+    $over: '';
+    @if $pointer == hover {
+      $over: ':where(:hover, :focus-visible)';
     }
 
-    @media screen and (forced-colors: none) {
-      // A translucent inset mixes with the existing paint, including a
-      // selected or checked surface. Leave the content and focus ring alone.
-      $wash: inset 0 0 0 100vmax $ink;
-      @if $shadow {
-        box-shadow: $shadow, $wash;
-      } @else {
-        box-shadow: $wash;
-      }
+    $active: '#{$control}:active#{$over}';
+    @if $through {
+      $active: '#{$enabled}:has(#{$through}#{$active})';
+    } @else if $choice {
+      $active: '#{$control}:is(:active#{$over}, :has(+ label:active#{$over}))';
+    }
 
-      @content;
+    @media (hover: #{$pointer}) {
+      &#{$active} {
+        @if $label {
+          @include motion-safe {
+            & > #{$label} {
+              translate: 0 1px;
+              transition: translate $time $motion-easing;
+            }
+          }
+        }
+        &#{$target} {
+          @include motion-safe {
+            transition-timing-function: $motion-easing;
+            transition-duration: $time;
+          }
+
+          @media screen and (forced-colors: none) {
+            // A translucent inset mixes with the existing paint, including a
+            // selected or checked surface. Leave the content and focus ring alone.
+            $wash: inset 0 0 0 100vmax $ink;
+            @if $shadow {
+              box-shadow: $shadow, $wash;
+            } @else {
+              box-shadow: $wash;
+            }
+
+            @content;
+          }
+        }
+      }
     }
   }
 }

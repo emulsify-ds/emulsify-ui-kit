@@ -1,6 +1,7 @@
 // Classic styles Tags.
 
 @use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
 
 @include skin {
   :where([data-component-colorway]):has(
@@ -20,6 +21,8 @@
   }
 
   .tags__link {
+    @include interaction.press;
+
     @include body-s;
 
     padding: var(--tags-padding, #{space(4)} #{space(12)});

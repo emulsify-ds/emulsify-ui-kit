@@ -20,9 +20,8 @@
 }
 
 // The ink sits behind the text and inside the existing boundary.
-@mixin press($surface: null, $options...) {
+@mixin press($surface: null, $shadow: null, $options...) {
   $ink: color-mix(in srgb, var(--clr-body) 6%, transparent);
-  $shadow: null;
   @if $surface {
     $shadow: var(--glass-shadow, var(--local-glass-shadow));
   }

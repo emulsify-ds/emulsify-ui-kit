@@ -1,6 +1,7 @@
 // Air skin for Tags.
 
 @use '../../../../base' as *;
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   :where([data-component-colorway]):has(
@@ -20,6 +21,8 @@
   }
 
   .tags__link {
+    @include interaction.press;
+
     padding: var(--tags-padding, #{space(4)} #{space(12)});
     border: var(--bw-sm) solid var(--tags-border-color, var(--clr-link));
     border-radius: var(--tags-border-radius, var(--r-sm));

@@ -114,7 +114,7 @@ jobs:
         env:
           EMULSIFY_TEST_HEADED: '1'
         run: xvfb-run -a npm run test:motion
-      - name: Check Air hover, selection and keyboard focus with a mouse
+      - name: Check hover, focus, selection and press feedback
         if: matrix.skin == 'default'
         env:
           EMULSIFY_TEST_HEADED: '1'

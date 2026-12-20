@@ -102,6 +102,22 @@ function styleReferences(source, typography, mixins, seen = new Set()) {
       );
     }
   }
+  // Skin libraries delegate to Base. Count the release, hover pair and
+  // optional label movement at the call site, not for every skin module.
+  for (const [, options] of scss.matchAll(
+    /@include\s+(?:interaction\.press|press-feedback)\b([^;]*);/gu,
+  )) {
+    names.add('--mo-duration');
+    names.add('--mo-duration-feedback');
+    names.add('--mo-duration-spatial');
+    names.add('--mo-easing');
+    if (/\$properties:\s*(?!\s*null\b)/u.test(options)) {
+      names.add('--mo-easing-enter');
+      names.add('--mo-easing-exit');
+    }
+    if (/\$label:/u.test(options)) names.add('--mo-easing-settle');
+    if (/^\(\s*floating\b/u.test(options)) names.add('--el-lifted');
+  }
   // Trace literal motion arguments, excluding mixin signatures and Sass
   // forwarding variables. The helpers assemble these CSS names dynamically.
   for (const [, categories] of scss.matchAll(

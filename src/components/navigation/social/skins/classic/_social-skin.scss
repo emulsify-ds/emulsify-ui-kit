@@ -1,9 +1,12 @@
 // Classic styles Social Navigation.
 
 @use '../../../../../base' as *;
+@use '../../../../../skins/classic/lib/interaction';
 
 @include skin {
   .social-nav__link {
+    @include interaction.press;
+
     padding: space(8);
     border-radius: var(--social-border-radius, var(--r-sm));
     color: var(--social-color, var(--clr-link));

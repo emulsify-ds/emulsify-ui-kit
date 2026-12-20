@@ -9,6 +9,7 @@
   @include back-to-top-motion.motion;
 
   .back-to-top {
+    @include interaction.press(floating, $properties: null);
     @include glass.glass(
       control,
       always,

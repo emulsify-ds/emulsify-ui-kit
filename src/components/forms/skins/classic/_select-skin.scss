@@ -1,10 +1,12 @@
 // Classic styles Forms.
 
 @use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
 
 @include skin {
   :where(.form-item__select, .form-select, .form-item select) {
     @include form-control-skin;
+    @include interaction.press($properties: null);
 
     &:where([multiple], [size]:not([size='1'])) {
       padding: space(8);
