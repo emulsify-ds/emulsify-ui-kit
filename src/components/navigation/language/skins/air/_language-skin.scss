@@ -76,7 +76,7 @@
     );
 
     padding: space(8) space(12);
-    border-color: var(--language-border-color, #{glass.hairline()});
+    border-color: var(--language-border-color, #{glass.control-edge()});
     border-radius: var(--language-border-radius, var(--r-md));
     font-weight: font-weight('primary-medium');
     color: var(--language-color, var(--clr-heading));

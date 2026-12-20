@@ -33,7 +33,7 @@
   );
 }
 
-@mixin -banner-action($surface, $ink, $solid, $border: glass.hairline()) {
+@mixin -banner-action($surface, $ink, $solid, $border: glass.control-edge()) {
   @include glass.glass(
     $surface,
     $paint: var(--cta-background-color, #{-banner-paint($surface)}),

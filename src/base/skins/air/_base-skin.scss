@@ -15,6 +15,7 @@
   --local-glass-rim-opacity: 14%;
   --local-glass-glow-opacity: 5%;
   --local-glass-hairline-opacity: 18%;
+  --local-glass-control-edge-opacity: 40%;
 }
 
 @include skin(base) {
@@ -39,6 +40,7 @@
     --local-glass-rim-opacity: 22%;
     --local-glass-glow-opacity: 8%;
     --local-glass-hairline-opacity: 16%;
+    --local-glass-control-edge-opacity: 56%;
   }
 
   // Keep the former ambient shadow name readable for one release.

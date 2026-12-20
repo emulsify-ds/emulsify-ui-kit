@@ -33,6 +33,7 @@
         $paint: var(--cta-background-color, #{glass.paint(control)}),
         $solid-paint: var(--cta-background-color, var(--clr-background))
       );
+      @include glass.inset-control-edge;
 
       inline-size: max(44px, 2.75rem);
       block-size: max(44px, 2.75rem);

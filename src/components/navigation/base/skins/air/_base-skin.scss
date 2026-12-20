@@ -76,6 +76,7 @@ $scroll-surface: var(
         ),
       $solid-paint: var(--cta-background-color, #{$scroll-surface})
     );
+    @include glass.inset-control-edge;
 
     border-radius: var(--r-md);
     color: var(--cta-color, var(--clr-heading));

@@ -62,7 +62,7 @@
 
     min-block-size: 44px;
     padding: var(--cta-padding, #{space(8)} #{space(12)});
-    border-color: var(--cta-border-color, #{glass.hairline()});
+    border-color: var(--cta-border-color, #{glass.control-edge()});
     font-weight: font-weight('primary-medium');
     color: var(--cta-color, var(--clr-heading));
 

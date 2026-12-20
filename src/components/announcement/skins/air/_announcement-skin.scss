@@ -118,7 +118,7 @@
     );
 
     gap: 0;
-    border-color: var(--cta-border-color, #{glass.hairline()});
+    border-color: var(--cta-border-color, #{glass.control-edge()});
     border-width: var(--bw-sm);
     border-radius: var(--cta-border-radius, var(--r-md));
     color: var(--cta-color, var(--clr-heading));

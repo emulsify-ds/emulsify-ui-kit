@@ -63,6 +63,25 @@ $surfaces: (
   );
 }
 
+// The outside of a raised control meets its shadow as well as the ground.
+@function control-edge($ink: var(--clr-body)) {
+  @return color-mix(
+    in srgb,
+    #{$ink} var(--local-glass-control-edge-opacity, 56%),
+    transparent
+  );
+}
+
+// Borderless controls keep their hit area and yield to the Base focus ring.
+@mixin inset-control-edge($color: control-edge()) {
+  @media screen and (forced-colors: none) {
+    &:not(:focus-visible) {
+      outline: 1px solid $color;
+      outline-offset: -1px;
+    }
+  }
+}
+
 // Resolve the amount in the surface's own color scheme.
 @function hover-tint($tint) {
   @return light-dark(

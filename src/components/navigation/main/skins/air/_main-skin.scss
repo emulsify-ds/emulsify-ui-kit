@@ -114,8 +114,9 @@
 
         @include interaction.press(control, $properties: null);
 
+        @include glass.inset-control-edge;
+
         padding: space(8) space(12);
-        border-color: glass.hairline();
 
         @include interaction.highlight {
           @include glass.glass-hover(

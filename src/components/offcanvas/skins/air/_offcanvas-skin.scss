@@ -109,6 +109,7 @@
       $category: feedback
     );
     @include glass.glass(control, always);
+    @include glass.inset-control-edge;
 
     min-inline-size: max(44px, 2.75rem);
     min-block-size: max(44px, 2.75rem);
