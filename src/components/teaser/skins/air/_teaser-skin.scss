@@ -40,7 +40,7 @@ $stretched: ':has(.teaser__heading-link--stretched)';
   );
   @include state-transition(
     (background-color, box-shadow),
-    $category: feedback
+    $category: (feedback, spatial)
   );
 
   @include glass.glass(
@@ -70,7 +70,12 @@ $stretched: ':has(.teaser__heading-link--stretched)';
     var(--glass-shadow, var(--local-glass-shadow))
   );
 
-  @include state-enter;
+  @include state-enter(
+    $press: (
+      background-color,
+      box-shadow,
+    )
+  );
   @if $surface == inverse or $opaque {
     @include glass.elevation(lifted);
   }
@@ -89,6 +94,15 @@ $stretched: ':has(.teaser__heading-link--stretched)';
       $paint: var(--teaser-background, #{$paint})
     );
   }
+}
+
+@mixin -press-panel($surface: regular, $target: '::before') {
+  @include interaction.press(
+    $surface,
+    $through: '.teaser__heading-link--stretched',
+    $target: $target,
+    $properties: null
+  );
 }
 
 @include skin {
@@ -201,6 +215,8 @@ $stretched: ':has(.teaser__heading-link--stretched)';
   }
 
   .teaser[data-teaser-style='minimal'] {
+    @include interaction.press($through: '.teaser__heading-link--stretched');
+
     background-color: var(--teaser-background, transparent);
 
     .teaser__image {
@@ -257,6 +273,8 @@ $stretched: ':has(.teaser__heading-link--stretched)';
   }
 
   .teaser:is([data-teaser-style='framed'], [data-teaser-style='card']) {
+    @include -press-panel;
+
     &:not(#{$stretched}) > .teaser__inner,
     &#{$stretched}::before {
       @include -teaser-panel;
@@ -321,10 +339,7 @@ $stretched: ':has(.teaser__heading-link--stretched)';
 
       .teaser__links > li:nth-child(2):last-child > .teaser__link {
         @include glass.glass(primary);
-        @include interaction-transition(
-          (background-color, box-shadow),
-          $category: feedback
-        );
+        @include interaction.press(primary, $properties: background-color);
 
         box-sizing: border-box;
         padding: space(8) space(12);
@@ -361,6 +376,7 @@ $stretched: ':has(.teaser__heading-link--stretched)';
 
   .teaser[data-teaser-style='postcard'] {
     --local-teaser-solid-paint: var(--clr-inverse-background);
+    @include -press-panel(inverse);
 
     &:not(#{$stretched}) > .teaser__inner,
     &#{$stretched}::before {
@@ -539,6 +555,8 @@ $stretched: ':has(.teaser__heading-link--stretched)';
 
     @media screen {
       @supports (anchor-scope: none) and (top: anchor(top)) {
+        @include -press-panel;
+
         &#{$stretched} {
           isolation: isolate;
           anchor-scope: --teaser-spotlight-panel;
@@ -580,6 +598,8 @@ $stretched: ':has(.teaser__heading-link--stretched)';
 
     // Paint a solid panel in browsers that cannot anchor the decorative glass.
     @supports not ((anchor-scope: none) and (top: anchor(top))) {
+      @include -press-panel($target: ' .teaser__content');
+
       &#{$stretched} .teaser__content {
         @include -teaser-panel($opaque: true);
       }

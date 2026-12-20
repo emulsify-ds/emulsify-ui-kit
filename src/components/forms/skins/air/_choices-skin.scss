@@ -29,6 +29,11 @@
     );
 
     @include state-transition(outline-offset, $category: feedback);
+    @include interaction.press(
+      $choice: true,
+      $target: '::before',
+      $properties: null
+    );
 
     border-radius: var(--r-sm);
 
@@ -39,7 +44,7 @@
     &::before {
       @include state-transition(
         (background-color, border-color, box-shadow),
-        $category: feedback
+        $category: (feedback, feedback, spatial)
       );
 
       inline-size: 1.375rem;
@@ -53,7 +58,13 @@
     &:where(:enabled:not(:checked, [type='checkbox']:indeterminate)) {
       @include interaction.highlight {
         &::before {
-          @include state-enter;
+          @include state-enter(
+            $press: (
+              background-color,
+              border-color,
+              box-shadow,
+            )
+          );
 
           border-color: color-mix(
             in srgb,
@@ -73,13 +84,25 @@
       --local-forms-choice-edge: var(--clr-link);
 
       &::before {
-        @include state-enter;
+        @include state-enter(
+          $press: (
+            background-color,
+            border-color,
+            box-shadow,
+          )
+        );
       }
     }
 
     &:is([aria-invalid='true'], .error, :user-invalid)::before,
     .form-item--error &::before {
-      @include state-enter;
+      @include state-enter(
+        $press: (
+          background-color,
+          border-color,
+          box-shadow,
+        )
+      );
 
       border-color: field.$error-ink;
       border-width: 2px;

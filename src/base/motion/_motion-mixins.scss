@@ -106,6 +106,11 @@ $-slide-positions: (
     }
 
     $curve: $easing;
+
+    // A pressed surface releases at spatial speed without overshooting.
+    @if $kind == spatial and $property == box-shadow {
+      $curve: $motion-easing;
+    }
     @if $settle and
       $kind == spatial and
       list.index(
@@ -184,8 +189,24 @@ $-slide-positions: (
   );
 }
 
-@mixin state-enter {
+@mixin state-enter($press: ()) {
   transition-timing-function: $motion-easing-enter;
+
+  @if list.length($press) > 0 {
+    $curves: ();
+    @each $property in $press {
+      $curve: $motion-easing-enter;
+      @if $property == box-shadow {
+        $curve: $motion-easing;
+      }
+
+      $curves: list.append($curves, $curve, comma);
+    }
+
+    @include motion-safe {
+      transition-timing-function: $curves;
+    }
+  }
 }
 
 @mixin interaction-transition(
@@ -211,31 +232,16 @@ $-slide-positions: (
 // A press adds one inset paint layer to the surface. Keep its release on
 // the standard curve even when the other hover properties use enter/exit.
 @mixin -press-transition($properties) {
-  $transitions: ();
-  $curves: ();
+  $categories: spatial;
   @each $property in $properties {
-    $transitions: list.append(
-      $transitions,
-      $property motion-duration(feedback) $motion-easing-exit,
-      comma
-    );
-    $curves: list.append($curves, $motion-easing-enter, comma);
+    $categories: list.join(feedback, $categories);
   }
 
-  @include motion-safe {
-    transition: list.append(
-      $transitions,
-      box-shadow motion-duration(spatial) $motion-easing,
-      comma
-    );
-  }
-
+  $effects: list.append($properties, box-shadow, comma);
+  @include state-transition($effects, $category: $categories);
   @if list.length($properties) > 0 {
     &:where(:hover, :focus-visible) {
-      @include state-enter;
-      @include motion-safe {
-        transition-timing-function: list.append($curves, $motion-easing, comma);
-      }
+      @include state-enter($press: $effects);
     }
   }
 }

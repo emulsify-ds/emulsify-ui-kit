@@ -1,12 +1,16 @@
 // Classic styles CTA.
 
 @use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
 
 @include skin {
   .cta {
-    @include interaction-transition(
-      (color, background-color, border-color),
-      $category: feedback
+    @include interaction.press(
+      $properties: (
+        color,
+        background-color,
+        border-color,
+      )
     );
 
     gap: var(--cta-gap, #{space(8)});
