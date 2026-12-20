@@ -16,6 +16,10 @@
       @include glass.glass-context(false);
 
       background: var(--callout-background, var(--clr-layer));
+
+      @media screen and (forced-colors: none) {
+        box-shadow: var(--el-raised);
+      }
     }
 
     &:not(:where([data-component-bg='true'] > .container__inner > *)) {

@@ -112,6 +112,7 @@
       @include glass.glass(
         regular,
         always,
+        $elevation: floating,
         $paint: var(
             --language-background-color-panel,
             var(--local-language-background-color-panel)

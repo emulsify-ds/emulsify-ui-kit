@@ -11,6 +11,7 @@
     @include glass.glass(
       control,
       always,
+      $elevation: floating,
       $paint: var(--back-to-top-background-color, #{glass.paint(control)}),
       $solid-paint: var(--back-to-top-background-color, var(--clr-background))
     );

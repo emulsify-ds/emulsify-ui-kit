@@ -40,6 +40,14 @@
   // The project supplies sticky positioning. This modifier enables its blur.
   .header--sticky {
     @include glass.glass-context;
+
+    &::before {
+      @include glass.elevation(flat);
+
+      @container scroll-state(stuck: block-start) {
+        @include glass.elevation(floating);
+      }
+    }
   }
 
   .header__drawer > .offcanvas__trigger {

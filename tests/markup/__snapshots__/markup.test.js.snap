@@ -14636,7 +14636,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-flat skin keeps reading surfaces, fields and joined surfaces on the page plane. banner gallery video"
+              data-token-keywords="--el-flat skin keeps reading surfaces, fields and joined surfaces on the page plane. banner gallery header jump-menu video"
             >
               <button
                 aria-label="Copy --el-flat"
@@ -14683,12 +14683,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by banner, gallery, video.
+                Used by banner, gallery, header, jump-menu, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-raised skin sets the resting shadow for cards, panels and buttons. accordion announcement aside audio-player back-to-top banner base callout code container cta form-input forms header jump-menu language link-group main offcanvas pager process-list search slider social stats-group tabs teaser text-with-media"
+              data-token-keywords="--el-raised skin sets the resting shadow for cards, panels and buttons. accordion announcement aside audio-player banner base callout code container cta form-input forms header language link-group main offcanvas pager process-list slider social stats-group tabs teaser text-with-media"
             >
               <button
                 aria-label="Copy --el-raised"
@@ -14735,12 +14735,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, form-input, forms, header, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, slider, social, stats-group, tabs, teaser, text-with-media.
+                Used by accordion, announcement, aside, audio-player, banner, base, callout, code, container, cta, form-input, forms, header, language, link-group, main, offcanvas, pager, process-list, slider, social, stats-group, tabs, teaser, text-with-media.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-lifted skin raises interactive cards and controls on hover or keyboard focus. cta teaser"
+              data-token-keywords="--el-lifted skin raises interactive cards and controls on hover or keyboard focus. banner cta link-group social teaser"
             >
               <button
                 aria-label="Copy --el-lifted"
@@ -14787,12 +14787,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by cta, teaser.
+                Used by banner, cta, link-group, social, teaser.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-floating skin sets the shadow for menus, pickers, popovers and stuck bars. main"
+              data-token-keywords="--el-floating skin sets the shadow for menus, pickers, popovers and stuck bars. back-to-top form-input forms header jump-menu language main search"
             >
               <button
                 aria-label="Copy --el-floating"
@@ -14839,12 +14839,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by main.
+                Used by back-to-top, form-input, forms, header, jump-menu, language, main, search.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-modal skin sets the shadow for dialogs, offcanvas panes and the gallery viewer. offcanvas"
+              data-token-keywords="--el-modal skin sets the shadow for dialogs, offcanvas panes and the gallery viewer. form-input offcanvas"
             >
               <button
                 aria-label="Copy --el-modal"
@@ -14891,7 +14891,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by offcanvas.
+                Used by form-input, offcanvas.
               </p>
             </li>
             <li

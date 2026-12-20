@@ -23,7 +23,7 @@
           $allow-discrete: true
         );
 
-        @include glass.glass(regular, always);
+        @include glass.glass(regular, always, $elevation: floating);
 
         transform-origin: top;
         padding: 0.375rem;

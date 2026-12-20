@@ -46,6 +46,7 @@
         --link-group-box-background,
         #{glass.paint(regular, $hover: true)}
       );
+      @include glass.elevation(lifted);
       @include glass.glass-hover(
         regular,
         $paint: var(--local-link-group-background-hover)
@@ -70,6 +71,7 @@
     &:where(a[href]):is(:hover, :focus-visible) {
       // The CTA's primary hover rule otherwise strengthens the inner glow.
       --local-glass-glow-strength: var(--local-glass-glow-opacity, 8%);
+      @include glass.elevation(lifted);
       @include glass.glass-hover(
         control,
         $paint: var(

@@ -43,6 +43,7 @@
       @include glass.glass(
         regular,
         always,
+        $elevation: floating,
         $paint: var(--search-background-color-panel, #{glass.paint(regular)}),
         $solid-paint: var(--search-background-color-panel, var(--clr-layer))
       );
