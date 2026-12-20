@@ -317,6 +317,64 @@ test('skin styles do not load slots', () => {
   assert.deepEqual(errors, []);
 });
 
+function hasTypeRole(node) {
+  if (node?.type !== 'function') return false;
+  const args = node.nodes.filter(
+    ({ type }) => !['space', 'comment', 'div'].includes(type),
+  );
+  if (node.value === 'font-size') return true;
+  if (node.value === 'var') {
+    return args.length === 1
+      ? args[0].value.startsWith('--fs-')
+      : hasTypeRole(args[1]);
+  }
+  if (node.value === 'clamp') {
+    return hasTypeRole(args[0]) && hasTypeRole(args[2]);
+  }
+  if (node.value === 'min' || node.value === 'max') {
+    // A token can cap a fluid size or set a floor on the inherited size.
+    const bounds = args.filter(
+      (arg) =>
+        !(node.value === 'max' && arg.value === '1em') &&
+        !['cqi', 'vw'].includes(parseValue.unit(arg.value).unit),
+    );
+    return bounds.length > 0 && bounds.every(hasTypeRole);
+  }
+  return false;
+}
+
+function validFontSize(value) {
+  if (/^(?:inherit|initial|revert|revert-layer|unset)$/u.test(value))
+    return true;
+  // Unwrap Sass interpolation before parsing CSS functions.
+  const { nodes } = parseValue(value.replaceAll(/#\{([^{}]+)\}/gu, '$1'));
+  return nodes.length === 1 && hasTypeRole(nodes[0]);
+}
+
+test('fluid font sizes need token bounds', () => {
+  assert.ok(validFontSize("clamp(font-size('small'), 3.5cqi, var(--fs-lead))"));
+  assert.ok(validFontSize("max(font-size('small'), 1em)"));
+  assert.ok(!validFontSize('14px'));
+  assert.ok(!validFontSize('max(1rem, 1em)'));
+  assert.ok(!validFontSize("clamp(font-size('small'), 3.5cqi, 1.25rem)"));
+  assert.ok(!validFontSize('min(var(--fs-hero), max(1rem, 15cqi))'));
+});
+
+test('skin font sizes use type roles', () => {
+  const errors = [];
+  for (const path of skinStyles) {
+    const sheet = scss.parse(read(path), { from: path });
+    sheet.walkDecls(/^font-size$/iu, ({ value, source }) => {
+      if (!validFontSize(value)) {
+        errors.push(
+          `${path}:${source.start.line} use a type role for ${value}`,
+        );
+      }
+    });
+  }
+  assert.deepEqual(errors, []);
+});
+
 function containingLayer(node) {
   const names = [];
   for (let parent = node.parent; parent; parent = parent.parent) {
