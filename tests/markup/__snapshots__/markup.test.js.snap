@@ -32140,6 +32140,91 @@ exports[`Base/Typography Typography 1`] = `
           Typography
         </h1>
         <h2>
+          Type roles
+        </h2>
+        <ul
+          class="sb-token-grid"
+          role="list"
+        >
+          <li
+            class="sb-token-card"
+          >
+            <h3>
+              Label
+            </h3>
+            <span
+              data-type-role="label"
+            >
+              Email address
+            </span>
+            <button
+              aria-label="Copy font-size: font-size('label');"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="font-size: font-size('label');"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                font-size: font-size('label');
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <h3>
+              Subhead
+            </h3>
+            <span
+              data-type-role="subhead"
+            >
+              Contact information
+            </span>
+            <button
+              aria-label="Copy font-size: font-size('subhead');"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="font-size: font-size('subhead');"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                font-size: font-size('subhead');
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <h3>
+              Changing numbers
+            </h3>
+            <p>
+              Use tabular lining figures to reduce shifts as the time changes.
+            </p>
+            <span
+              data-type-role="numeric"
+            >
+              11:11
+              <br />
+              08:08
+            </span>
+            <button
+              aria-label="Copy @include numeric;"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="@include numeric;"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                @include numeric;
+              </code>
+            </button>
+          </li>
+        </ul>
+        <h2>
           Long words
         </h2>
         <p>

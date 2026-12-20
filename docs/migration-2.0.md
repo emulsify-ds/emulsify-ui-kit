@@ -406,6 +406,8 @@ Component color overrides such as `--forms-control-border` and `--aside-backgrou
 
 The heading mixins use a CSS weight of `700`. The `h1` and `h2` styles use zero tracking, matching the earlier rendered result of their unitless tracking value.
 
+For a pre-release skin, rebuild tokens to pick up the [type roles](styling.md#type-roles). Use `font-size('label')` and `font-size('subhead')` for short labels and compact headings, and `@include numeric;` for changing figures. Keep the page language on `<html>` so browsers can hyphenate headings and labels.
+
 #### Motion
 
 Keep `--mo-duration` for existing project code. It changes from `0.3s` to the structural duration (360 ms in Air and 333 ms in Classic). Use the [motion categories](styling.md#motion-categories) to tune feedback, spatial movement, structural changes and entrances separately. Existing project skins inherit their duration and standard easing until they define the new tokens. `--mo-easing` changes from `ease-in-out` to `cubic-bezier(0.4, 0, 0.2, 1)`. Entrances use `--mo-easing-enter` (`cubic-bezier(0, 0, 0.2, 1)`) and exits use `--mo-easing-exit` (`cubic-bezier(0.4, 0, 1, 1)`). Import these values into Tokens Studio before the next Figma sync.
