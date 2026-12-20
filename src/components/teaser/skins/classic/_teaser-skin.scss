@@ -154,7 +154,8 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       border-block-end: var(--bw-sm) solid
         color-mix(
           in oklab,
-          var(--teaser-border-color, var(--clr-border)) 35%,
+          var(--teaser-border-color, var(--clr-border))
+            var(--local-line-opacity, 35%),
           transparent
         );
     }
@@ -170,7 +171,7 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
     --local-teaser-frame-color: var(--teaser-border-color, var(--clr-heading));
     --local-teaser-frame-hairline: color-mix(
       in oklab,
-      var(--local-teaser-frame-color) 30%,
+      var(--local-teaser-frame-color) var(--local-line-opacity, 30%),
       transparent
     );
     @include interaction.press(
@@ -284,7 +285,8 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       border-block-start: var(--bw-sm) solid
         color-mix(
           in oklab,
-          var(--teaser-border-color, var(--clr-border)) 30%,
+          var(--teaser-border-color, var(--clr-border))
+            var(--local-line-opacity, 30%),
           transparent
         );
     }
@@ -491,7 +493,8 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       border-block-end: var(--bw-sm) solid
         color-mix(
           in oklab,
-          var(--teaser-border-color, var(--clr-border)) 35%,
+          var(--teaser-border-color, var(--clr-border))
+            var(--local-line-opacity, 35%),
           transparent
         );
     }

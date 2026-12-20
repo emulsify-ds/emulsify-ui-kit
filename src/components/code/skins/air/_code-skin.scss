@@ -35,7 +35,7 @@
     gap: space(4);
     min-block-size: max(44px, 2.75rem);
     padding: space(4) space(8);
-    border: var(--bw-sm) solid #{glass.hairline()};
+    border: var(--bw-sm) solid #{glass.control-edge()};
     border-radius: var(--r-md);
     font-family: inherit;
     font-size: font-size('small');

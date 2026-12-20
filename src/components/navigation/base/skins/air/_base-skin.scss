@@ -77,6 +77,9 @@ $scroll-surface: var(
       $solid-paint: var(--cta-background-color, #{$scroll-surface})
     );
 
+    // Leave a pixel between the stroke and letters clipped by the scrollport.
+    @include glass.inset-control-edge($offset: -2px);
+
     border-radius: var(--r-md);
     color: var(--cta-color, var(--clr-heading));
     opacity: 0;

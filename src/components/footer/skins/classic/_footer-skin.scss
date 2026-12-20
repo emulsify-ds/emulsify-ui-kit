@@ -82,7 +82,11 @@
 
     padding-inline: space(12);
     border: var(--bw-sm) solid
-      color-mix(in srgb, var(--clr-border) 45%, transparent);
+      color-mix(
+        in srgb,
+        var(--clr-border) var(--local-line-opacity, 45%),
+        transparent
+      );
     border-radius: var(--r-lg);
     background-color: var(--clr-layer);
 
@@ -102,7 +106,11 @@
   .footer__legal {
     padding-block-start: space(16);
     border-block-start: var(--bw-sm) solid
-      color-mix(in srgb, var(--clr-border) 55%, transparent);
+      color-mix(
+        in srgb,
+        var(--clr-border) var(--local-line-opacity, 55%),
+        transparent
+      );
   }
 
   .footer__identifier {
@@ -112,7 +120,11 @@
 
     padding: space(12) space(16);
     border: var(--bw-sm) solid
-      color-mix(in srgb, var(--clr-border) 30%, transparent);
+      color-mix(
+        in srgb,
+        var(--clr-border) var(--local-line-opacity, 30%),
+        transparent
+      );
     border-inline-start: var(--bw-md) solid var(--clr-link);
     border-start-end-radius: var(--r-md);
     border-end-end-radius: var(--r-md);

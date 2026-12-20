@@ -64,6 +64,9 @@
 
   .language[data-language-display='dropdown'] > .language__toggle,
   .language[data-language-display='toggle'] .language__link[href] {
+    // The toggle and panel share a border hook. Only the toggle takes
+    // the stronger control opacity.
+    --local-glass-hairline-opacity: var(--local-glass-control-edge-opacity);
     --local-language-background-color: #{glass.paint(control)};
 
     @include glass.glass(

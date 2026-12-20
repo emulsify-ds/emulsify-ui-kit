@@ -617,15 +617,41 @@ async function confirmCandidates(page, candidates, background, meter) {
   }
 }
 
+function controlEdges(pixels, meter, selector, moreContrast) {
+  if (matchMedia('(prefers-contrast: more)').matches !== moreContrast)
+    throw new Error(
+      'The requested contrast preference did not reach the preview.',
+    );
+  const controls = document.querySelectorAll('#storybook-root ' + selector);
+  if (!controls.length)
+    throw new Error('No control edge found for ' + selector);
+  return Array.from(controls, (control, index) => {
+    const box = control.getBoundingClientRect();
+    return {
+      selector,
+      text: 'Control edge ' + (index + 1),
+      minimum: moreContrast ? 3 : 2,
+      ratio: meter.edgeContrast(pixels, {
+        left: box.left + scrollX,
+        right: box.right + scrollX,
+        top: box.top + scrollY,
+        bottom: box.bottom + scrollY,
+      }),
+    };
+  });
+}
+
 /**
  * @param {import('puppeteer').Page} page - A loaded Storybook preview.
  * @param {Function} [phase] - Names and bounds each browser stage.
  * @param {Function} [waitForImages] - Waits for CSS image requests and their paint.
+ * @param {object} [scenario] - Optional control edge and contrast preference.
  */
 export async function measurePageContrast(
   page,
   phase = (_label, run) => run(),
   waitForImages = () => {},
+  { edge, moreContrast = false } = {},
 ) {
   await phase('Waiting for images and fonts', () =>
     page.evaluate(waitForStoryAssets),
@@ -678,7 +704,12 @@ export async function measurePageContrast(
           (ratio === null ? 'Could not locate painted glyphs' : undefined),
       });
     }
-    return { runs: runs.length, findings };
+    if (!edge) return { runs: runs.length, findings };
+    const edges = await phase('Measuring control edges', () =>
+      page.evaluate(controlEdges, background, meter, edge, moreContrast),
+    );
+    findings.push(...edges.filter(({ ratio, minimum }) => ratio < minimum));
+    return { runs: runs.length, findings, edges };
   } finally {
     await mute.evaluate((element) => element.remove());
     await background?.dispose();

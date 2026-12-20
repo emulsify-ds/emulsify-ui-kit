@@ -11,6 +11,11 @@
 
   :root {
     color-scheme: var(--clr-scheme);
+
+    @media (prefers-contrast: more) {
+      --bw-focus: 3px;
+      --local-line-opacity: 100%;
+    }
   }
 
   body {

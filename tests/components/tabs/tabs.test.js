@@ -215,6 +215,104 @@ test.each([
   },
 );
 
+describe('scrolling tab lists', () => {
+  const originalCSS = window.CSS;
+  const originalObserver = window.ResizeObserver;
+
+  afterEach(() => {
+    window.CSS = originalCSS;
+    window.ResizeObserver = originalObserver;
+  });
+
+  test.each([
+    ['ltr', false],
+    ['rtl', false],
+    ['ltr', true],
+    ['rtl', true],
+  ])(
+    'handles %s overflow and resizing without scroll-state (timeline %s)',
+    (direction, timeline) => {
+      const container = render({ tabs__active: 'access' });
+      const { list, tabs } = parts(container);
+      const sign = direction === 'rtl' ? -1 : 1;
+      list.style.direction = direction;
+      list.style.paddingInlineStart = '32px';
+      let width = 300;
+      Object.defineProperties(list, {
+        clientWidth: { get: () => width },
+        scrollWidth: { value: 500 },
+      });
+      list.getBoundingClientRect = () => ({ left: 0, right: width });
+      tabs[2].getBoundingClientRect = () => ({
+        left: 100 + sign * 200 - list.scrollLeft,
+        right: 200 + sign * 200 - list.scrollLeft,
+      });
+      list.scrollBy = ({ left }) => {
+        list.scrollLeft += left;
+      };
+      window.CSS = {
+        supports: (property) => timeline && property === 'animation-timeline',
+      };
+      let resize;
+      let disconnected = false;
+      window.ResizeObserver = class {
+        constructor(update) {
+          resize = update;
+        }
+        observe() {}
+        disconnect() {
+          disconnected = true;
+        }
+      };
+      const edges = () => [
+        list.hasAttribute('data-tabs-scroll-start'),
+        list.hasAttribute('data-tabs-scroll-end'),
+      ];
+      const scroll = (position) => {
+        list.scrollLeft = sign * position;
+        list.dispatchEvent(new Event('scroll'));
+      };
+
+      Drupal.behaviors.emulsifyTabs.attach(container);
+      expect(list.scrollLeft).toBe(sign * 200);
+      expect(list.hasAttribute('data-tabs-overflow')).toBe(timeline);
+      expect(edges()).toEqual([!timeline, false]);
+      scroll(199);
+      expect(edges()).toEqual([!timeline, false]);
+      scroll(100);
+      expect(edges()).toEqual([!timeline, !timeline]);
+      scroll(0);
+      expect(edges()).toEqual([false, !timeline]);
+      width = 500;
+      resize();
+      expect(list.hasAttribute('data-tabs-overflow')).toBe(false);
+      expect(edges()).toEqual([false, false]);
+      width = 300;
+      resize();
+      expect(list.scrollLeft).toBe(sign * 200);
+      expect(list.hasAttribute('data-tabs-overflow')).toBe(timeline);
+      expect(edges()).toEqual([!timeline, false]);
+
+      Drupal.behaviors.emulsifyTabs.detach(container, {}, 'unload');
+      expect(disconnected).toBe(true);
+      scroll(100);
+      expect(list.hasAttribute('data-tabs-overflow')).toBe(false);
+      expect(edges()).toEqual([false, false]);
+    },
+  );
+
+  test('leaves overflow to CSS when the browser tracks scroll position', () => {
+    window.CSS = { supports: () => true };
+    const container = render();
+    const { list } = parts(container);
+    list.style.paddingInlineStart = '0px';
+    Object.defineProperty(list, 'scrollWidth', { value: 500 });
+    Drupal.behaviors.emulsifyTabs.attach(container);
+    list.dispatchEvent(new Event('scroll'));
+    expect(list.hasAttribute('data-tabs-scroll-end')).toBe(false);
+  });
+});
+
 test('moves focus and selection with arrows, Home, and End, and then tabs to the panel', async () => {
   const container = render({ tabs__label: 'Library services' });
   const view = parts(container);

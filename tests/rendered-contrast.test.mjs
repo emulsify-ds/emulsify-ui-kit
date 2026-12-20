@@ -14,6 +14,7 @@ import {
 import { fullPageStories } from '../scripts/full-page-examples.mjs';
 import {
   contrastCases,
+  contrastPreviews,
   distinctPreviews,
   paletteCases,
 } from '../scripts/palette-matrix.mjs';
@@ -26,7 +27,7 @@ import {
 } from '../scripts/rendered-contrast-browser.mjs';
 import { createContrastMeter } from '../scripts/rendered-contrast-metrics.mjs';
 
-const { clip, percentile, ratio, sample } = createContrastMeter();
+const { clip, edgeContrast, percentile, ratio, sample } = createContrastMeter();
 
 test('settings fixtures use the editor, never a preview URL global', () => {
   for (const settings of ['none', 'serif', 'rounded']) {
@@ -130,6 +131,20 @@ test('compares sRGB luminance after compositing translucent ink', () => {
   assert.equal(ratio([0, 0, 0, 0], [255, 255, 255]), 1);
   assert.ok(Math.abs(ratio([0, 0, 0, 0.5], [255, 255, 255]) - 3.9767) < 0.0001);
   assert.ok(ratio([119, 119, 119, 1], [255, 255, 255]) < 4.5);
+});
+
+test('requires each control edge to contrast with the pixel just outside it', () => {
+  const black = [0, 0, 0, 255];
+  const white = [255, 255, 255, 255];
+  const square = { left: 1, top: 1, right: 4, bottom: 4 };
+  const pixels = { width: 5, height: 5, data: Array(25).fill(white).flat() };
+  for (const index of [7, 11, 13, 17])
+    pixels.data.splice(index * 4, 4, ...black);
+  assert.equal(edgeContrast(pixels, square), 21);
+  // The lower shadow weakens an otherwise strong boundary.
+  pixels.data.splice(22 * 4, 4, ...black);
+  assert.equal(edgeContrast(pixels, square), 1);
+  assert.throws(() => edgeContrast(pixels, { ...square, top: 0 }), /outside/);
 });
 
 test('uses the fifth percentile across an entire text run', () => {
@@ -350,6 +365,7 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
     'components-detail-list--detail-list',
     'components-forms-kitchen-sink-form--kitchen-sink-form',
     'components-forms-search--search',
+    'components-navigation-social--social',
     'components-logo--logo',
     'components-media-box--media-box',
     'components-typography-heading--heading',
@@ -360,13 +376,35 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
         .filter((id) => !fullPageStories.includes(id)),
     ),
   ].map((id) => ({ id }));
-  const previews = storyPreviews(stories).filter(({ example }) => example);
+  const previews = contrastPreviews(stories).filter(({ example }) => example);
   const cases = contrastCases(previews, ['cast-iron'], {
     skin: 'air',
     settings: 'serif',
     colorway: 'cast-iron',
   });
   assert.equal(cases.filter((c) => c.heroPhoto).length, 50);
+  for (const skin of ['air', 'classic', 'none']) {
+    const edges = contrastCases(previews, ['cast-iron'], {
+      skin,
+      settings: 'none',
+      colorway: 'cast-iron',
+      palette: 'default',
+    }).filter((c) => c.edge);
+    for (const variation of ['light', 'dark']) {
+      for (const more of [false, true]) {
+        const controls = edges
+          .filter(
+            (c) =>
+              c.variation === variation && Boolean(c.moreContrast) === more,
+          )
+          .map((c) => c.args || c.story);
+        const expected = skin === 'none' ? [] : ['ctaStyle:secondary'];
+        if (skin === 'air')
+          expected.unshift('components-navigation-social--social');
+        assert.deepEqual(controls, expected);
+      }
+    }
+  }
   const originals = cases.filter((c) => !c.bannerPhoto && !c.heroPhoto);
   for (const { id, args, singleVariation } of componentPreviews) {
     const matching = originals.filter((c) => c.story === id && c.args === args);

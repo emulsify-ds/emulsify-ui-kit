@@ -36,7 +36,7 @@
   .section__item--active-trail > .section__menu-list {
     border-inline-start-color: color-mix(
       in srgb,
-      var(--clr-link) 72%,
+      var(--clr-link) var(--local-line-opacity, 72%),
       transparent
     );
   }

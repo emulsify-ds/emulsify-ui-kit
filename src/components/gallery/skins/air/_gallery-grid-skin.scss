@@ -53,6 +53,7 @@
       $paint: var(--gallery-background-color-expand, #{glass.paint(media)}),
       $solid-paint: var(--gallery-background-color-expand, black)
     );
+    @include glass.inset-control-edge(glass.control-edge(white));
 
     inline-size: max(44px, 2.75rem);
     block-size: max(44px, 2.75rem);

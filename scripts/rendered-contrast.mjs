@@ -2,11 +2,7 @@
  * @file Audits browser-painted Storybook text across the supported design matrix.
  */
 
-import {
-  gradientComparison,
-  gradientPreview,
-  storyPreviews,
-} from './storybook-cases.mjs';
+import { gradientComparison, gradientPreview } from './storybook-cases.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -22,7 +18,7 @@ import {
   storybookGlobals,
   waitForPreviewGlobals,
 } from './storybook-globals.mjs';
-import { contrastCases } from './palette-matrix.mjs';
+import { contrastCases, contrastPreviews } from './palette-matrix.mjs';
 
 const usage =
   'Usage: npm run test:rendered-contrast -- [--skin air|classic|none] [--colorway <name|system>] [--variation light|dark] [--palette default|custom|alternate] [--settings none|serif|rounded] [--examples] [--stories <regex>] [--report <file>] [--storybook-dir <dir>]';
@@ -103,6 +99,10 @@ async function createPreview(browser, baseUrl, scenario) {
     page.setDefaultTimeout(timeout);
     await page.emulateMediaFeatures([
       { name: 'prefers-reduced-motion', value: 'reduce' },
+      {
+        name: 'prefers-contrast',
+        value: scenario.moreContrast ? 'more' : 'no-preference',
+      },
     ]);
     await applySettingsPreset(page, baseUrl, scenario);
     return { context, page, waitForImages: trackPreviewImages(page) };
@@ -113,8 +113,10 @@ async function createPreview(browser, baseUrl, scenario) {
 }
 
 /** An applied snapshot belongs to one skin on a single preview origin. */
-function settingsTab({ settings, skin, palette }) {
-  return settings === 'none' ? 'none' : [settings, skin, palette].join('/');
+function settingsTab({ settings, skin, palette, moreContrast }) {
+  const tab =
+    settings === 'none' ? 'none' : [settings, skin, palette].join('/');
+  return moreContrast ? tab + '/more' : tab;
 }
 
 async function audit(browser, server, cases, allow) {
@@ -161,6 +163,7 @@ async function audit(browser, server, cases, allow) {
                 page,
                 phase,
                 waitForImages,
+                scenario,
               );
               if (verifyPhoto)
                 await phase('Verifying background photo', verifyPhoto);
@@ -225,13 +228,21 @@ function previewLabel({
   bannerPhoto,
   heroPhoto,
   heroTexture,
+  moreContrast,
   skin,
   palette,
   settings,
   colorway,
   variation,
 }) {
-  const label = [story, args, bannerPhoto, heroPhoto, heroTexture]
+  const label = [
+    story,
+    args,
+    bannerPhoto,
+    heroPhoto,
+    heroTexture,
+    moreContrast && 'prefers-contrast: more',
+  ]
     .filter(Boolean)
     .join(' ');
   return `${label} (${skin}, ${palette}, ${colorway}/${variation}, settings ${settings})`;
@@ -374,7 +385,7 @@ async function run() {
   const allStories = Object.values(entries).filter(
     ({ title, type }) => type === 'story' && groups.has(title.split('/')[0]),
   );
-  const stories = storyPreviews(allStories)
+  const stories = contrastPreviews(allStories)
     .filter(({ example }) => !examplesOnly || example)
     .filter(({ id }) => !pattern || pattern.test(id))
     .sort((a, b) => a.id.localeCompare(b.id));

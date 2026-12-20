@@ -10,7 +10,11 @@
 
   .section__heading {
     border-block-end: var(--bw-sm) solid
-      color-mix(in srgb, var(--clr-border) 45%, transparent);
+      color-mix(
+        in srgb,
+        var(--clr-border) var(--local-line-opacity, 45%),
+        transparent
+      );
 
     > a {
       @include interaction.press;
@@ -28,7 +32,7 @@
   .section__menu-list:not(.section__menu-list--level-0) {
     border-inline-start-color: color-mix(
       in srgb,
-      var(--clr-border) 45%,
+      var(--clr-border) var(--local-line-opacity, 45%),
       transparent
     );
   }
@@ -36,7 +40,7 @@
   .section__item--active-trail > .section__menu-list {
     border-inline-start-color: color-mix(
       in srgb,
-      var(--clr-link) 72%,
+      var(--clr-link) var(--local-line-opacity, 72%),
       transparent
     );
   }

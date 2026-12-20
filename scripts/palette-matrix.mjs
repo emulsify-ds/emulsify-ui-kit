@@ -2,7 +2,11 @@
 
 import { installedColorways } from '../src/util/storybook-colorways.js';
 import { fullPageStories } from './full-page-examples.mjs';
-import { gradientPreview, heroStory } from './storybook-cases.mjs';
+import {
+  gradientPreview,
+  heroStory,
+  storyPreviews,
+} from './storybook-cases.mjs';
 
 const photos = ['amazon-river', 'aurora'];
 const textures = ['none', 'waves', 'blueprint', 'dot-grid', 'contour'];
@@ -83,6 +87,28 @@ export function distinctPreviews(cases) {
   });
 }
 
+/** Include the two control edges even in CI's focused --examples run. */
+export function contrastPreviews(stories) {
+  const previews = storyPreviews(stories);
+  const social = previews.find(
+    ({ id }) => id === 'components-navigation-social--social',
+  );
+  if (!social) throw new Error('Missing Social preview for control edges.');
+  // Classic Social links have no edge. Both skins outline secondary CTAs.
+  social.example = true;
+  social.edge = { selector: '.social-nav__link', skins: ['air'] };
+  previews.push({
+    id: 'components-cta--cta',
+    args: 'ctaStyle:secondary',
+    example: true,
+    edge: {
+      selector: '.cta[data-cta-variant="secondary"]',
+      skins: ['air', 'classic'],
+    },
+  });
+  return previews;
+}
+
 /** Add the skin and settings coverage around each story's Container selections. */
 export function contrastCases(stories, colorways, values) {
   const selected = select('settings', values.settings, ['none', ...presets]);
@@ -99,7 +125,7 @@ export function contrastCases(stories, colorways, values) {
   const cases = [];
   for (const skin of skins) {
     for (const choice of choices) {
-      for (const { id, args, example } of stories) {
+      for (const { id, args, example, edge } of stories) {
         const examples =
           skin === 'air' &&
           choice.palette === 'default' &&
@@ -109,6 +135,7 @@ export function contrastCases(stories, colorways, values) {
           cases.push({
             story: id,
             ...(args && { args }),
+            ...(edge?.skins.includes(skin) && { edge: edge.selector }),
             skin,
             ...choice,
             settings: preset,
@@ -118,6 +145,7 @@ export function contrastCases(stories, colorways, values) {
     }
   }
   return distinctPreviews(cases).flatMap((preview) => {
+    if (preview.edge) return [preview, { ...preview, moreContrast: true }];
     const controls = gradientPreview(preview.story, preview.args)?.controls;
     // A Hero without a gradient keeps both variations. distinctPreviews
     // already selects one toolbar variation for each forced-dark gradient.

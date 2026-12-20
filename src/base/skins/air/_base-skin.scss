@@ -15,6 +15,7 @@
   --local-glass-rim-opacity: 14%;
   --local-glass-glow-opacity: 5%;
   --local-glass-hairline-opacity: 18%;
+  --local-glass-control-edge-opacity: 40%;
 }
 
 @include skin(base) {
@@ -27,6 +28,11 @@
     --local-glass-saturation: 160%;
 
     color-scheme: var(--clr-scheme);
+
+    @media (prefers-contrast: more) {
+      --bw-focus: 3px;
+      --local-line-opacity: 100%;
+    }
   }
 
   :where(:root, [data-component-colorway~='light']) {
@@ -39,6 +45,7 @@
     --local-glass-rim-opacity: 22%;
     --local-glass-glow-opacity: 8%;
     --local-glass-hairline-opacity: 16%;
+    --local-glass-control-edge-opacity: 56%;
   }
 
   // Keep the former ambient shadow name readable for one release.
@@ -66,6 +73,14 @@
   @media (prefers-color-scheme: dark) {
     :root {
       @include -dark-glass;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root,
+    [data-component-colorway] {
+      --local-glass-hairline-opacity: 76%;
+      --local-glass-control-edge-opacity: 76%;
     }
   }
 }

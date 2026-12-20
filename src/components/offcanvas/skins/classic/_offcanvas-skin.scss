@@ -20,6 +20,10 @@
         color-mix(in srgb, var(--clr-background) 45%, transparent)
       );
       backdrop-filter: blur(3px);
+
+      @media (prefers-contrast: more) {
+        backdrop-filter: none;
+      }
     }
   }
 

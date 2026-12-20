@@ -33,7 +33,7 @@
   );
 }
 
-@mixin -banner-action($surface, $ink, $solid, $border: glass.hairline()) {
+@mixin -banner-action($surface, $ink, $solid, $border: glass.control-edge()) {
   @include glass.glass(
     $surface,
     $paint: var(--cta-background-color, #{-banner-paint($surface)}),
@@ -152,10 +152,13 @@
 
     .cta[data-cta-variant='secondary'] {
       --cta-background-color: #{-banner-paint(clear)};
+      @include glass.elevation(flat);
+      @media (prefers-contrast: more) {
+        --local-cta-glass-solid-color: var(--clr-deep);
+      }
       @supports (color: light-dark(white, black)) {
         --cta-background-color-hover: #{-banner-paint(clear, $hover: true)};
       }
-      @include glass.elevation(flat);
     }
   }
 

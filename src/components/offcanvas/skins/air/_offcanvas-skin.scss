@@ -59,7 +59,8 @@
         -webkit-backdrop-filter: blur(4px);
         backdrop-filter: blur(4px);
 
-        @media (prefers-reduced-transparency: reduce),
+        @media (prefers-contrast: more),
+          (prefers-reduced-transparency: reduce),
           (forced-colors: active),
           print {
           -webkit-backdrop-filter: none;
@@ -109,6 +110,7 @@
       $category: feedback
     );
     @include glass.glass(control, always);
+    @include glass.inset-control-edge;
 
     min-inline-size: max(44px, 2.75rem);
     min-block-size: max(44px, 2.75rem);

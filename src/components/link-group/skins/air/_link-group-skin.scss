@@ -68,7 +68,7 @@
       $solid-paint: var(--cta-background-color, var(--clr-background))
     );
 
-    border-color: var(--cta-border-color, #{glass.hairline()});
+    border-color: var(--cta-border-color, #{glass.control-edge()});
     color: var(--cta-color, var(--clr-heading));
 
     &:where(a[href]) {

@@ -87,7 +87,7 @@
         --local-cta-glass-solid-color,
         var(--cta-background-color, var(--clr-background))
       );
-      --local-cta-glass-border-color: #{glass.hairline()};
+      --local-cta-glass-border-color: #{glass.control-edge()};
       @include glass.glass(
         control,
         $paint: var(--local-cta-glass-paint),

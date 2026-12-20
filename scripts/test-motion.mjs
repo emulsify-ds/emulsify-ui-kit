@@ -432,6 +432,24 @@ async function checkTabPanels({ page, open, reduced, skin }) {
   }
 }
 
+/** Check both overflow edges and the selected tab’s clear gutter. */
+async function checkTabFades(page, start, end) {
+  const edges = await page.$eval('.js-tabs__nav', (nav) => {
+    const sticky = CSS.supports('container-type', 'scroll-state');
+    const style = getComputedStyle(nav);
+    const fade = sticky ? getComputedStyle(nav, '::before') : style;
+    const gutter = parseFloat(style.paddingInlineStart);
+    return {
+      aligned: sticky
+        ? Math.abs(parseFloat(fade.insetInlineStart) + gutter) < 1
+        : (style.maskImage !== 'none') === nav.scrollWidth > nav.clientWidth,
+      start: Boolean(fade.getPropertyValue('--local-tabs-start')),
+      end: Boolean(fade.getPropertyValue('--local-tabs-end')),
+    };
+  });
+  assert.deepEqual(edges, { aligned: true, start, end });
+}
+
 /** Air moves one indicator between tabs, using the same curve in either direction. */
 async function checkTabs({ page, open, reduced }) {
   const list = '.js-tabs__nav';
@@ -455,6 +473,7 @@ async function checkTabs({ page, open, reduced }) {
     joined: true,
     padded: true,
   });
+  await checkTabFades(page, false, false);
   const anchors = await page.evaluate(() =>
     CSS.supports(
       '(anchor-scope: none) and (top: anchor(top)) and (not (-moz-orient: inline))',
@@ -588,6 +607,7 @@ async function checkTabs({ page, open, reduced }) {
     );
     const label = `${action} ${JSON.stringify(state)}`;
     assert.ok(state.focus && state.linked && state.room >= 4, label);
+    await checkTabFades(page, index !== 0, index !== 2);
     if (action === 'End') assert.ok(state.clipped, label);
   }
   await page.$eval(list, (nav) => {

@@ -32,6 +32,7 @@
       $paint: var(--video-background-color-play, #{glass.paint(media)}),
       $solid-paint: var(--video-background-color-play, black)
     );
+    @include glass.inset-control-edge(glass.control-edge(white));
 
     inline-size: max(72px, 4.5rem);
     block-size: max(72px, 4.5rem);
@@ -67,7 +68,7 @@
     min-inline-size: max(44px, 2.75rem);
     min-block-size: max(44px, 2.75rem);
     padding: space(8);
-    border-color: transparent;
+    border-color: glass.control-edge(white);
     border-radius: var(--r-md);
     color: white;
 

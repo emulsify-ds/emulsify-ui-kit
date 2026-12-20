@@ -99,7 +99,11 @@
   .footer__legal {
     padding-block-start: space(16);
     border-block-start: var(--bw-sm) solid
-      color-mix(in srgb, var(--clr-border) 55%, transparent);
+      color-mix(
+        in srgb,
+        var(--clr-border) var(--local-line-opacity, 55%),
+        transparent
+      );
   }
 
   .footer__identifier {
@@ -109,7 +113,11 @@
 
     padding: space(12) space(16);
     border: var(--bw-sm) solid
-      color-mix(in srgb, var(--local-footer-identifier-body) 18%, transparent);
+      color-mix(
+        in srgb,
+        var(--local-footer-identifier-body) var(--local-line-opacity, 18%),
+        transparent
+      );
     border-radius: var(--r-md);
     color: var(--footer-color, var(--local-footer-identifier-body));
     background-color: var(

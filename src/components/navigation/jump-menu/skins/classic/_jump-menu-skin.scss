@@ -25,20 +25,24 @@
 
   .jump-menu__heading {
     border-block-end: var(--bw-sm) solid
-      color-mix(in srgb, var(--clr-border) 45%, transparent);
+      color-mix(
+        in srgb,
+        var(--clr-border) var(--local-line-opacity, 45%),
+        transparent
+      );
   }
 
   .jump-menu__menu-list.jump-menu__menu-list--level-1 {
     border-inline-start-color: color-mix(
       in srgb,
-      var(--clr-border) 45%,
+      var(--clr-border) var(--local-line-opacity, 45%),
       transparent
     );
 
     &:has([aria-current='true']) {
       border-inline-start-color: color-mix(
         in srgb,
-        var(--clr-link) 72%,
+        var(--clr-link) var(--local-line-opacity, 72%),
         transparent
       );
     }

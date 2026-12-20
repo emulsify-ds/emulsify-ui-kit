@@ -9,6 +9,10 @@ $rule-color: color-mix(in srgb, var(--clr-primary) 25%, transparent);
     --local-accordion-rule-color: #{$rule-color};
 
     color: var(--clr-body);
+
+    @media (prefers-contrast: more) {
+      --local-accordion-rule-color: var(--clr-body);
+    }
   }
 
   .accordion__items {

@@ -97,5 +97,42 @@ export function createContrastMeter() {
     return percentile(ratios, fraction);
   }
 
-  return { clip, percentile, ratio, sample };
+  // A border and an inset stroke both paint the outermost pixel inside
+  // the box. Compare it to the actual adjacent paint, including shadows.
+  function edgeContrast({ data, width, height }, box) {
+    const left = Math.round(box.left);
+    const right = Math.round(box.right) - 1;
+    const top = Math.round(box.top);
+    const bottom = Math.round(box.bottom) - 1;
+    if (
+      left < 1 ||
+      top < 1 ||
+      right >= width - 1 ||
+      bottom >= height - 1 ||
+      left >= right ||
+      top >= bottom
+    )
+      throw new Error(
+        'Control edge or adjacent ground outside the screenshot.',
+      );
+    const x = Math.round((left + right) / 2);
+    const y = Math.round((top + bottom) / 2);
+    function compare(column, row, dx, dy) {
+      const edge = (row * width + column) * 4;
+      const ground = edge + 4 * (dy * width + dx);
+      return ratio(
+        [data[edge], data[edge + 1], data[edge + 2], 1],
+        [data[ground], data[ground + 1], data[ground + 2]],
+      );
+    }
+    // Avoid the antialiased corners and require all four sides to pass.
+    return Math.min(
+      compare(left, y, -1, 0),
+      compare(right, y, 1, 0),
+      compare(x, top, 0, -1),
+      compare(x, bottom, 0, 1),
+    );
+  }
+
+  return { clip, edgeContrast, percentile, ratio, sample };
 }
