@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. Review the [step 105 follow-ups](integration-checks.md#105-follow-ups) for the status of the [97l proposals](integration-checks.md#proposed-follow-ups) and the new findings.
 
-- [ ] [129 · Rolling numerals](refinement-prompts.md#129-rolling-numerals) · `2.0/129-rolling-numerals` — Add opt-in rolling numerals to Stats Group.
 - [ ] [130 · Hero entrance](refinement-prompts.md#130-hero-entrance) · `2.0/130-hero-entrance` — Add an opt-in Hero entrance and ambient gradient drift.
 - [ ] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` — Rerun the integration matrix after steps 99–130. Keep this check last.
 
@@ -337,4 +336,5 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [126 · Accordion motion](refinement-prompts.md#126-accordion-motion) · `2.0/126-accordion-motion` · [#343](https://github.com/emulsify-ds/emulsify-ui-kit/pull/343) — Open and close Accordion panels with structural motion.
 - [x] [127 · Busy state](refinement-prompts.md#127-busy-state) · `2.0/127-busy-state` · [#344](https://github.com/emulsify-ds/emulsify-ui-kit/pull/344) — Add a busy state to CTA and Search.
 - [x] [128 · Reflective light](refinement-prompts.md#128-reflective-light) · `2.0/128-reflective-light` · [#345](https://github.com/emulsify-ds/emulsify-ui-kit/pull/345) — Add opt-in pointer light to Teaser cards and the Hero action.
+- [x] [129 · Rolling numerals](refinement-prompts.md#129-rolling-numerals) · `2.0/129-rolling-numerals` · [#346](https://github.com/emulsify-ds/emulsify-ui-kit/pull/346) — Add opt-in rolling numerals to Stats Group.
 - [x] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` · [#336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) — [Recheck the candidate](integration-checks.md#105-integration-recheck) after steps 99–119, including deployed Drupal and both upgrade paths.

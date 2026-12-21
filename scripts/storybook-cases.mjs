@@ -67,6 +67,10 @@ export const emptyResults = preview(
   'examples-search-results--search-results',
   states.emptyResults,
 );
+export const rollingStats = preview('components-stats-group--stats-group', {
+  name: 'Rolling numerals',
+  args: { stats_group__numerals: 'rolling', statsGroupFormattedMetrics: true },
+});
 
 // A component used by several compositions needs each distinct state once.
 export const componentPreviews = [

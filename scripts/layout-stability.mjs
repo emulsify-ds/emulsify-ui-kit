@@ -2,7 +2,7 @@
  * @file Measures initial layout stability and checks the built Storybook.
  */
 
-import { heroStory, storyPreviews } from './storybook-cases.mjs';
+import { heroStory, rollingStats, storyPreviews } from './storybook-cases.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -66,6 +66,7 @@ const heroViewports = [
 ];
 const checks = [
   ...storyPreviews(stories),
+  rollingStats,
   {
     id: 'components-cta--cta',
     args: 'cta__element:button;ctaIcon:arrow-left;cta__icon_position:left',
@@ -186,6 +187,26 @@ function checkHero(args) {
   return problems;
 }
 
+// Check the metrics before, during and after the roll. The optional slide
+// moves the whole tile, so this case enables just the numerals.
+function watchRollingStats() {
+  const boxes = new Set();
+  const stats = { rolled: false };
+  function sample() {
+    const metrics = [...document.querySelectorAll('.stats-group__metric')];
+    if (metrics[0]?.checkVisibility()) {
+      const rects = metrics.map((node) => node.getBoundingClientRect());
+      boxes.add(JSON.stringify(rects));
+      stats.layouts = boxes.size;
+      stats.rolling = !!document.querySelector('.stats-group__strip');
+      stats.rolled ||= stats.rolling;
+    }
+    requestAnimationFrame(sample);
+  }
+  requestAnimationFrame(sample);
+  window.storybookStats = stats;
+}
+
 function startLayoutObserver() {
   const shifts = [];
   const mediaErrors = new Set();
@@ -267,6 +288,7 @@ function startLayoutObserver() {
       shifts: withinWindow,
       overflow,
       overflowingElements,
+      ...(window.storybookStats && { stats: window.storybookStats }),
     };
   };
 }
@@ -341,6 +363,8 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
     await page.evaluateOnNewDocument(startLayoutObserver);
     await page.setRequestInterception(true);
     await applySettingsPreset(page, baseUrl, values);
+    if (args === rollingStats.args)
+      await page.evaluateOnNewDocument(watchRollingStats);
     const url = new URL('/iframe.html', baseUrl);
     url.search = new URLSearchParams({
       id,
@@ -378,6 +402,16 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
     if (openers.has(id)) {
       for (const problem of await page.evaluate(checkHero, args))
         issues.add(problem);
+    }
+    if (args === rollingStats.args) {
+      const { stats, cls } = measurements;
+      const animated = ['air', 'classic'].includes(values.skin ?? 'air');
+      if (cls !== 0 || stats.layouts !== 1)
+        issues.add(
+          `Expected stable metrics, saw ${stats.layouts} layouts and CLS ${cls}`,
+        );
+      if (stats.rolled !== animated || stats.rolling)
+        issues.add('Unexpected rolling numeral state');
     }
     if (
       (id === 'components-cta--cta' && args?.includes('cta__element:button')) ||

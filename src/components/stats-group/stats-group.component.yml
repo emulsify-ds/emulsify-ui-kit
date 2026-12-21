@@ -3,6 +3,8 @@ name: Stats Group
 description: A responsive group of statistics with a label for each metric.
 group: Components
 status: stable
+libraryOverrides:
+  dependencies: [core/drupal, core/once]
 props:
   type: object
   properties:
@@ -80,6 +82,12 @@ props:
       title: Animate
       description: Apply a short entrance motion when reduced motion is off.
       default: false
+    stats_group__numerals:
+      type: [string, 'null']
+      title: Numerals
+      description: Roll the digits into place on first view when the skin supports it and motion is allowed.
+      enum: [static, rolling, null]
+      default: static
     stats_group__width:
       type: [string, 'null']
       title: Width

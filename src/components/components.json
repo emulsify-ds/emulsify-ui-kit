@@ -12916,6 +12916,22 @@
           "required": false
         },
         {
+          "name": "stats_group__numerals",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Numerals",
+          "description": "Roll the digits into place on first view when the skin supports it and motion is allowed.",
+          "required": false,
+          "enum": [
+            "static",
+            "rolling",
+            null
+          ],
+          "default": "static"
+        },
+        {
           "name": "stats_group__show_background",
           "type": [
             "boolean",
@@ -12966,21 +12982,29 @@
       "includes": [
         "icon"
       ],
+      "behavior": "emulsifyStatsGroup",
       "docs": "src/components/stats-group/stats-group.docs.js",
       "styling": {
         "block": "stats-group",
         "elements": [
           "stats-group__description",
+          "stats-group__digit",
           "stats-group__item",
           "stats-group__metric",
+          "stats-group__roll",
+          "stats-group__strip",
           "stats-group__trend",
-          "stats-group__trend-icon"
+          "stats-group__trend-icon",
+          "stats-group__value"
         ],
         "modifiers": [],
         "dataAttributes": {
           "data-stats-group-animate": [
             "false",
             "true"
+          ],
+          "data-stats-group-numerals": [
+            "rolling"
           ],
           "data-stats-group-trend-status": [
             "error",
@@ -13031,7 +13055,9 @@
             "classic"
           ]
         },
-        "hooks": [],
+        "hooks": [
+          "js-stats-group"
+        ],
         "sharedClasses": []
       }
     },

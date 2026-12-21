@@ -3,6 +3,7 @@
  */
 import assert from 'node:assert/strict';
 import { launch } from 'puppeteer';
+import { rollingStats } from './storybook-cases.mjs';
 import { startPaletteServer, storybookGlobals } from './storybook-globals.mjs';
 
 // Pin the expected tempos independently of the CSS under test, in milliseconds.
@@ -1160,6 +1161,110 @@ async function checkEntrance({ open, page, reduced, skin }) {
   );
 }
 
+/** Cross the section's visibility threshold with both entrance effects enabled. */
+async function checkRolling({ open, page, reduced, skin }) {
+  const { id, args } = rollingStats;
+  const group = '.stats-group';
+  const animate = ';stats_group__animate:!true';
+  const values = ['$3.5M', '12,480+', '−4.2%'];
+  const plain = () =>
+    page.$$eval('.stats-group__metric', (nodes) =>
+      nodes.map((n) => n.innerHTML),
+    );
+
+  if (reduced || skin === 'none') {
+    const snapshot = () =>
+      page.$eval(group, (el) => ({
+        html: el.outerHTML,
+        animations: el.getAnimations({ subtree: true }).length,
+        styles: [el, ...el.querySelectorAll('*')].map((node) => {
+          const css = getComputedStyle(node);
+          const styles = {};
+          for (const key of css) styles[key] = css.getPropertyValue(key);
+          return styles;
+        }),
+      }));
+    await open(id, group, 'statsGroupFormattedMetrics:!true' + animate);
+    const baseline = await snapshot();
+    await open(id, group, args + animate);
+    assert.deepEqual(await snapshot(), baseline);
+    assert.deepEqual(await plain(), values);
+    return;
+  }
+
+  const viewport = page.viewport();
+  await page.setViewport({ ...viewport, height: 1 });
+  await open(id, group, args + animate);
+  const { top, height } = await page.$eval(group, (el) =>
+    el.closest('section').getBoundingClientRect().toJSON(),
+  );
+  const reveal = (ratio) =>
+    page.setViewport({ ...viewport, height: Math.round(top + height * ratio) });
+  await reveal(0.39);
+  await paint(page);
+  assert.deepEqual(await plain(), values);
+  assert.equal(
+    await page.$eval(group, (el) => el.getAnimations({ subtree: true }).length),
+    0,
+  );
+
+  const landing =
+    skin === 'air'
+      ? await settleEasing(page, group)
+      : 'cubic-bezier(0.4, 0, 0.2, 1)';
+  await reveal(0.41);
+  // Read every effect on the same frame, including delayed digits.
+  const sample = await page.waitForFunction(() => {
+    const first = document.querySelector('.stats-group__strip');
+    if (first?.getAnimations()[0]?.startTime == null) return false;
+    function timing(node) {
+      const [{ effect, startTime, animationName }] = node.getAnimations();
+      const { delay, duration } = effect.getTiming();
+      const frames = effect.getKeyframes();
+      const moves = frames[0].transform !== frames.at(-1).transform;
+      return {
+        startTime,
+        animationName,
+        delay,
+        duration,
+        easing: frames[0].easing,
+        moves,
+      };
+    }
+    const digits = ':scope > [aria-hidden="true"] .stats-group__strip';
+    const metrics = document.querySelectorAll('.stats-group__metric');
+    return Array.from(metrics, (metric) => ({
+      value: metric.querySelector('span:not([aria-hidden])')?.textContent,
+      slide: timing(metric.parentElement),
+      digits: Array.from(metric.querySelectorAll(digits), timing),
+    }));
+  });
+  const metrics = await sample.jsonValue();
+  assert.deepEqual(
+    metrics.map(({ value }) => value),
+    values,
+  );
+  for (const [index, { value, slide, digits }] of metrics.entries()) {
+    assert.equal(digits.length, value.match(/\d/g).length);
+    assert.equal(slide.animationName, 'motion-slide-in-from-bottom');
+    for (const effect of [slide, ...digits]) {
+      assert.equal(effect.startTime, metrics[0].slide.startTime);
+      assert.equal(effect.delay, 40 * index);
+      assert.equal(effect.duration, skin === 'air' ? air.entrance : 333);
+    }
+    for (const digit of digits) {
+      assert.ok(digit.moves);
+      assert.equal(
+        digit.easing,
+        digit === digits.at(-1) ? landing : 'cubic-bezier(0, 0, 0.2, 1)',
+      );
+    }
+  }
+  await settle(page, group);
+  assert.deepEqual(await plain(), values);
+  await page.setViewport(viewport);
+}
+
 const server = await startPaletteServer('.out');
 try {
   const browser = await launch({
@@ -1190,6 +1295,7 @@ try {
           checkFeedback,
           checkPress,
           checkEntrance,
+          checkRolling,
         ]) {
           await check(context);
           console.log(

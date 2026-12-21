@@ -1,8 +1,11 @@
 // Classic styles Stats Group.
 
 @use '../../../../base' as *;
+@use '../../stats-group-motion';
 
 @include skin {
+  @include stats-group-motion.motion;
+
   .stats-group__item {
     @include layer-surface($background-color: null);
 
@@ -14,7 +17,11 @@
     text-align: center;
     background: var(--stats-group-background, var(--clr-layer));
 
-    .stats-group[data-stats-group-animate='true'] & {
+    .stats-group[data-stats-group-animate='true']
+      &:is(
+        :not([data-stats-group-numerals='rolling'] *),
+        :has(.stats-group__roll)
+      ) {
       @include slide-in(
         'bottom',
         8,
@@ -22,6 +29,7 @@
             --stats-group-duration,
             var(--mo-duration-entrance, var(--mo-duration))
           ),
+        $delay: var(--local-stats-group-delay, 0ms),
         $category: entrance
       );
     }

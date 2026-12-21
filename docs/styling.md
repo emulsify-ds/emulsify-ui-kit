@@ -178,6 +178,10 @@ Use `$settle: true` with the spatial category for a landing such as the Tabs ind
 
 Skins inherit the original duration and standard easing until they set a category or settle curve. In Sass, use `motion-duration(feedback)` to include the fallback. In CSS, write `var(--mo-duration-feedback, var(--mo-duration))` and `var(--mo-easing-settle, var(--mo-easing))`. The original `--mo-duration` follows structural timing in Air. The slide helpers use `--mo-distance-sm`, `--mo-distance-md` and `--mo-distance-lg` for 4, 8 and 16 px, falling back to the matching spacing steps.
 
+**Stats Group numerals.** The default `stats_group__numerals` value is `static`. For `rolling`, Air and Classic include the [Stats Group motion mixin](../src/components/stats-group/_stats-group-motion.scss). It sets `--stats-group-numerals: rolling` on the metric. Structure only and project skins that omit the setting keep the server-rendered text. Reduced motion, the WordPress editor and pages without JavaScript also show the final values immediately.
+
+At 40% visibility the behavior runs once per group. Each metric starts 40 ms after the previous one, together with its optional slide. The digit strips use the entrance duration capped at 800 ms and the entrance curve, with the settle curve on the last digit. The original text keeps the metric sized and accessible while an `aria-hidden` copy moves. Check the formatted example in [Stats Group](../src/components/stats-group/stats-group.docs.js) at narrow widths and 200% zoom.
+
 ### Surfaces and messages
 
 Each colorway defines `--clr-layer-1`, `--clr-layer-2`, `--clr-field-1`, and `--clr-field-2`. Use `layer-surface` to paint raised surfaces and `--clr-field` to paint form fields. The contextual roles start at step 1 on the page root and at each explicit colorway, and stop at step 2 inside raised surfaces. Use the body and heading roles for text and keep a visible border where a surface or control needs one.

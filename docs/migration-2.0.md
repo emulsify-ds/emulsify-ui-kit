@@ -1188,6 +1188,7 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 
 - Use `stats_group__width` in place of `stats_group__container_width`. Set `stats_group__animate` to opt into motion. The old Twig input `stats_group__motion` is replaced.
 - The animated entrance uses the shared slide mixin with the entrance duration (560 ms in Air and 333 ms in Classic) and `--mo-easing-enter`, replacing the 350ms `ease-out` entrance. `--stats-group-duration` still overrides the duration.
+- Metrics remain static by default. To roll digits once on first view in Air or Classic, set `stats_group__numerals` to `rolling` and load the Stats Group behavior. Combine it with `stats_group__animate` to start the slide and roll together.
 - Pass `stats_group__heading_level` and `stats_group__grid_columns` as integers. Each item's `description` is a plain-text label. Statistics now render as description-list terms and values. Use `stats_group__heading_level` for the section heading.
 - Switch the `stats_group__items__block` override to the `stats_group__items_content` slot. Supply complete statistic items in that slot in place of the old `_stats-group-item.twig` partial, and update CSS selectors to `.stats-group__description` and `.stats-group__metric`.
 - Add an optional `trend: { direction, text, status? }` to a statistic. It renders as a second description after the metric. Direction chooses the arrow and status chooses the color.
