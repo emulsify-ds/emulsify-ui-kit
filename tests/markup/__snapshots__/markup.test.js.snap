@@ -14693,7 +14693,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--r-sm skin sets the sm corner radius. audio-player back-to-top code cta error-summary footer form-input forms gallery jump-menu language link-group main pager process-list pull-quote resource-list search section slider social status tabs tags teaser video"
+              data-token-keywords="--r-sm skin sets the sm corner radius. audio-player back-to-top code container cta error-summary footer form-input forms gallery jump-menu language link-group main pager process-list pull-quote resource-list search section slider social status tabs tags teaser video"
             >
               <button
                 aria-label="Copy --r-sm"
@@ -14740,7 +14740,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by audio-player, back-to-top, code, cta, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, pager, process-list, pull-quote, resource-list, search, section, slider, social, status, tabs, tags, teaser, video.
+                Used by audio-player, back-to-top, code, container, cta, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, pager, process-list, pull-quote, resource-list, search, section, slider, social, status, tabs, tags, teaser, video.
               </p>
             </li>
             <li

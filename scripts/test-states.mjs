@@ -105,14 +105,17 @@ const pressOnly = [
 
 /** Include the final frame of the feedback transition before sampling. */
 async function settle(page) {
-  await page.evaluate(async () => {
+  // Switching panels can retire a transition without resolving its original
+  // finished promise. Check the live set through the final paint instead.
+  await page.waitForFunction(async () => {
     await new Promise(requestAnimationFrame);
-    await Promise.all(
-      document
-        .getAnimations()
-        .filter((a) => a.effect.getTiming().iterations !== Infinity)
-        .map((a) => a.finished.catch(() => {})),
-    );
+    return document
+      .getAnimations()
+      .every(
+        (a) =>
+          a.effect.getTiming().iterations === Infinity ||
+          a.playState === 'finished',
+      );
   });
 }
 

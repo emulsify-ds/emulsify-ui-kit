@@ -1,6 +1,6 @@
 # Emulsify 2.0 · Structure, skins and colorways
 
-**15 December 2026 · [Step 99](integration-checks.md#99-core-5-and-storybook-11) moves the kit to Core 5 and Storybook 11.** Step 98 shipped in 96b. [Refinement continues](#active-refinement) through the integration recheck in 105.
+**15 December 2026 · [Step 99](integration-checks.md#99-core-5-and-storybook-11) moves the kit to Core 5 and Storybook 11.** Step 98 shipped in 96b. [Step 105](integration-checks.md#integration-after-step-130) rechecked the candidate through step 130.
 
 This roadmap describes the target. The [styling guide](../styling.md) describes the current build. Until each migration lands, use the existing names and commands in the guide. [Copy one implementation prompt](refinement-prompts.md) at a time.
 
@@ -250,9 +250,7 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 ### Active refinement
 
-R1–R6 remain postponed. Review the [step 105 follow-ups](integration-checks.md#105-follow-ups) for the status of the [97l proposals](integration-checks.md#proposed-follow-ups) and the new findings.
-
-- [ ] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` — Rerun the integration matrix after steps 99–130. Keep this check last.
+There are no active refinement steps. R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
 ### Postponed release work
 
@@ -337,4 +335,5 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [128 · Reflective light](refinement-prompts.md#128-reflective-light) · `2.0/128-reflective-light` · [#345](https://github.com/emulsify-ds/emulsify-ui-kit/pull/345) — Add opt-in pointer light to Teaser cards and the Hero action.
 - [x] [129 · Rolling numerals](refinement-prompts.md#129-rolling-numerals) · `2.0/129-rolling-numerals` · [#346](https://github.com/emulsify-ds/emulsify-ui-kit/pull/346) — Add opt-in rolling numerals to Stats Group.
 - [x] [130 · Hero entrance](refinement-prompts.md#130-hero-entrance) · `2.0/130-hero-entrance` · [#347](https://github.com/emulsify-ds/emulsify-ui-kit/pull/347) — Add an opt-in Hero entrance and ambient gradient drift.
+- [x] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck-130` · [#348](https://github.com/emulsify-ds/emulsify-ui-kit/pull/348) — [Recheck the candidate](integration-checks.md#integration-after-step-130) after steps 99–130.
 - [x] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` · [#336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) — [Recheck the candidate](integration-checks.md#105-integration-recheck) after steps 99–119, including deployed Drupal and both upgrade paths.

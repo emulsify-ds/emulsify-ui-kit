@@ -310,7 +310,7 @@ export const Textfield = preview(fixture.form_input__type, {
         args: {
           inputType: 'email',
           form_input__label: 'Email address',
-          form_input__error: 'Enter a complete email address.',
+          form_input__error: 'Enter a complete email address',
         },
       },
     ],
