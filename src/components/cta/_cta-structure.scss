@@ -49,6 +49,47 @@
     fill: currentColor;
   }
 
+  .cta[data-cta-busy] {
+    cursor: progress;
+
+    // Keep the icon's flex slot and order, including its original gap.
+    > .cta__icon {
+      display: none;
+    }
+
+    &::after {
+      pointer-events: none;
+      content: '◌' / '';
+      display: grid;
+      flex: none;
+      place-content: center;
+      box-sizing: border-box;
+      inline-size: 1em;
+      block-size: 1em;
+      margin: calc((#{space(20)} - 1em) / 2);
+    }
+
+    &:has(> .cta__icon:first-child)::after {
+      order: -1;
+    }
+
+    // Without an icon the label still determines the intrinsic width.
+    &:not(:has(> .cta__icon)) {
+      position: relative;
+
+      > .cta__label {
+        position: relative;
+        inset-inline-end: var(--local-cta-busy-offset, 0);
+      }
+
+      &::after {
+        position: absolute;
+        inset-inline-end: var(--local-cta-busy-inset, -1.25em);
+        margin: 0;
+      }
+    }
+  }
+
   .js-cta[hidden] {
     display: none;
   }

@@ -1,9 +1,12 @@
 // Classic styles CTA.
 
 @use '../../../../base' as *;
+@use '../../cta-motion';
 @use '../../../../skins/classic/lib/interaction';
 
 @include skin {
+  @include cta-motion.busy;
+
   .cta {
     @include interaction.press(
       $properties: (
@@ -18,7 +21,10 @@
     text-decoration: none;
     background-color: var(--cta-background-color, transparent);
 
-    &:where(a[href], button:enabled):is(:hover, :focus-visible) {
+    &:where(a[href], button:enabled:not([data-cta-busy])):is(
+        :hover,
+        :focus-visible
+      ) {
       color: var(--cta-color-hover, var(--clr-link-hover));
     }
 
@@ -35,6 +41,11 @@
       font-weight: font-weight('primary-bold');
       line-height: line-height('relaxed');
       text-transform: uppercase;
+
+      &[data-cta-busy] {
+        --local-cta-busy-inset: 0.25em;
+        --local-cta-busy-offset: 0.625em;
+      }
     }
 
     &[data-cta-variant='primary'] {
@@ -42,7 +53,10 @@
       color: var(--cta-color, var(--clr-background));
       background-color: var(--cta-background-color, var(--clr-link));
 
-      &:where(a[href], button:enabled):is(:hover, :focus-visible) {
+      &:where(a[href], button:enabled:not([data-cta-busy])):is(
+          :hover,
+          :focus-visible
+        ) {
         color: var(--cta-color-hover, var(--clr-background));
         background-color: var(
           --cta-background-color-hover,
@@ -54,7 +68,10 @@
     &[data-cta-variant='secondary'] {
       border-color: var(--cta-border-color, currentColor);
 
-      &:where(a[href], button:enabled):is(:hover, :focus-visible) {
+      &:where(a[href], button:enabled:not([data-cta-busy])):is(
+          :hover,
+          :focus-visible
+        ) {
         background-color: var(
           --cta-background-color-hover,
           color-mix(in srgb, var(--clr-link) 8%, var(--clr-background))
@@ -63,10 +80,10 @@
     }
 
     &[data-cta-variant='link'] .cta__label,
-    &[data-cta-variant='clean']:where(a[href], button:enabled):is(
-        :hover,
-        :focus-visible
-      )
+    &[data-cta-variant='clean']:where(
+        a[href],
+        button:enabled:not([data-cta-busy])
+      ):is(:hover, :focus-visible)
       .cta__label {
       text-decoration: underline;
       text-underline-offset: 0.2em;

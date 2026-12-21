@@ -1,6 +1,7 @@
 // Air skin for CTA.
 
 @use '../../../../base' as *;
+@use '../../cta-motion';
 @use '../../../../skins/air/lib/glass';
 @use '../../../../skins/air/lib/interaction';
 
@@ -15,6 +16,8 @@
 }
 
 @include skin {
+  @include cta-motion.busy;
+
   .cta {
     @include interaction.press(
       $properties: (
@@ -42,6 +45,10 @@
       font-size: font-size('small');
       font-weight: font-weight('primary-bold');
       line-height: line-height('normal');
+
+      &[data-cta-busy] {
+        --local-cta-busy-inset: 0.25em;
+      }
     }
 
     &[data-cta-variant='primary'] {
@@ -62,6 +69,10 @@
       @include interaction.press(primary, $properties: null);
 
       color: var(--cta-color, var(--clr-background));
+
+      &[data-cta-busy] {
+        @include glass.busy-rim(primary);
+      }
 
       @include -highlight {
         --local-cta-glass-hover-paint: var(
@@ -97,6 +108,10 @@
       @include interaction.press(control, $properties: null);
 
       color: var(--cta-color, var(--clr-heading));
+
+      &[data-cta-busy] {
+        @include glass.busy-rim(control);
+      }
 
       @include -highlight {
         @include glass.glass-hover(
