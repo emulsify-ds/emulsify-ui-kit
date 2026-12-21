@@ -71,7 +71,12 @@ $texture-url: '/assets/textures';
         }
 
         > .container__pause {
+          // Keep the label readable as the gradient's brightest stop passes.
+          padding-inline: space(8);
+          border-radius: var(--r-sm);
           font-size: font-size('caption');
+          color: var(--clr-body);
+          background-color: var(--clr-background);
         }
 
         &.active:not(:has(> .container__pause input:checked))
