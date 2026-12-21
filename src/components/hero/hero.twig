@@ -6,6 +6,7 @@
  # - hero__heading_level: Semantic heading level, independent of the display size.
  # - hero__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - hero__ctas: Up to two links to the next steps, ordered by priority.
+ # - hero__entrance: Arrive with a short entrance on first paint.
  # - hero__pointer_light: Let the skin respond to the pointer's position on the primary action.
  # - hero__layout: Overlay places the copy over cover media. Split keeps the media beside the copy.
  # - hero__alignment: Position the heading, supporting text and actions within the copy area.
@@ -101,6 +102,7 @@
 {% set has_media = media_type != 'none' and media|trim is not empty %}
 {% set hero__attributes = hero__attributes|merge({
   'data-hero-layout': layout,
+  'data-hero-entrance': hero__entrance is same as(true) ? 'true' : null,
   'data-hero-height': hero__height in ['auto', 'half', 'full'] ? hero__height : 'three-quarters',
   'data-hero-alignment': hero__alignment in ['center', 'right'] ? hero__alignment : 'left',
   'data-hero-media-type': has_media ? media_type : 'none',

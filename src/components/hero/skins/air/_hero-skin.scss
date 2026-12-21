@@ -2,8 +2,11 @@
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
 @use '../../hero-scrim';
+@use '../../hero-entrance';
 
 @include skin {
+  @include hero-entrance.entrance;
+
   .container--hero {
     &[data-component-background-media] {
       @include hero-scrim.scrim(87%);

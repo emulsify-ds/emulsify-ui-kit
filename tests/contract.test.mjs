@@ -103,6 +103,7 @@ const booleanPropNames = new Set([
   'busy',
   'decorative',
   'dismissible',
+  'entrance',
   'live',
   'next',
   'previous',

@@ -6806,6 +6806,17 @@
           "required": false
         },
         {
+          "name": "hero__entrance",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Entrance",
+          "description": "Arrive with a short entrance on first paint.",
+          "required": false,
+          "default": false
+        },
+        {
           "name": "hero__gradient",
           "type": [
             "string",
@@ -7110,6 +7121,9 @@
             "right"
           ],
           "data-hero-background-video": [
+            "true"
+          ],
+          "data-hero-entrance": [
             "true"
           ],
           "data-hero-height": [
