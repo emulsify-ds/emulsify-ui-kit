@@ -443,6 +443,16 @@ Fields keep the 4% ink wash. Their edges mix 40% toward the link color, or 50% f
 
 Run `npm run test:states` after building Storybook. The check samples painted pixels in light and dark and tabs to each control. It requires a 1.1:1 hover change or a changed rim or shadow, a 1.2:1 difference between the selection mark and hovered paint, and a separate focus ring. Use `-- --colorway blue-plate` to check another colorway.
 
+### Opt-in pointer light
+
+Air can reflect a fine pointer on a Teaser with a stretched heading link (`teaser__pointer_light: true`) or the first Hero action (`hero__pointer_light: true`). Both default to off. Use **Pointer Light** in the Hero story or choose **Navigation** in the Teaser story. Compare a plain background with a **Brand Gradient**.
+
+The [component behaviors](javascript.md) load the helper only for opted-in markup. It measures the surface on entry and writes `--pointer-x` and `--pointer-y` at most once per frame. Air's `glass.pointer-light` uses one radial mask to brighten the tint and the nearest rim below the content. The radius is 45% of the shorter side. The white highlight uses 12% opacity in light and 8% in dark. Coordinates ease over 120 ms. On leave the light fades in place over the feedback duration.
+
+Keep the link and its focus ring usable without the reflection. Keyboard and touch use ordinary feedback. Reduced motion, reduced transparency, increased contrast, forced colors, print and the WordPress block editor suppress the effect. Classic and Structure only leave it unpainted.
+
+After building Storybook, run `npm run test:pointer-light -- --trace /tmp/pointer-light.json` to check text at peak brightness and trace a pointer sweep over twelve cards. The sweep must trigger no layout or task of 50 ms or more.
+
 ### Interaction states
 
 | State | Air | Classic |

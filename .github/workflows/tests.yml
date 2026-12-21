@@ -119,6 +119,11 @@ jobs:
         env:
           EMULSIFY_TEST_HEADED: '1'
         run: xvfb-run -a npm run test:states
+      - name: Trace pointer light and check text under the highlight
+        if: matrix.skin == 'default'
+        env:
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a npm run test:pointer-light
       - name: Check Storybook layout stability
         run: npm run test:layout -- ${{ matrix.skin != 'default' && format('--skin {0}', matrix.skin) || '' }} --report "$RUNNER_TEMP/layout-stability.json"
       - name: Upload layout stability measurements
@@ -648,7 +653,8 @@ jobs:
       - name: Load pointer light from the deployed Drupal modules
         env:
           PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
-        run: node tests/render/pointer-light.mjs "$RUNNER_TEMP/drupal-starter" components "$RUNNER_TEMP/drupal-render.json"
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a node tests/render/pointer-light.mjs "$RUNNER_TEMP/drupal-starter" components "$RUNNER_TEMP/drupal-render.json"
   wordpress-render:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -720,4 +726,5 @@ jobs:
       - name: Load pointer light from WordPress modules
         env:
           PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
-        run: node tests/render/pointer-light.mjs . dist/js "$RUNNER_TEMP/wordpress-render.json"
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a node tests/render/pointer-light.mjs . dist/js "$RUNNER_TEMP/wordpress-render.json"

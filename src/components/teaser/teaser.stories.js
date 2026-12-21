@@ -8,7 +8,12 @@ import {
   storybookContainerContext,
   withStorybookContainer,
 } from '../../util/storybookContainer.js';
-import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
+import {
+  createContainerWidthControls,
+  gradientControl,
+} from '../../util/storybookContainerControls.js';
+import { loadStorybookIcons } from '../../util/storybookIcons.js';
+import './teaser.js';
 import schema from './teaser.component.yml';
 import docs from './teaser.docs.js';
 import teaserTwig from './teaser.twig';
@@ -23,6 +28,7 @@ const {
   teaser__media__alignment: teaserMediaAlignment,
   teaser__media__shape: teaserMediaShape,
   teaser__show_media: teaserShowMedia,
+  teaser__pointer_light,
   teaser__meta: metadata,
   teaser__ctas: actions,
   ...fixture
@@ -53,6 +59,7 @@ const content = { category: 'Content' };
 const withMedia = { arg: 'teaserShowMedia', truthy: true };
 const previewArgs = {
   ...widthControls.args,
+  gradient: 'none',
   teaserStyle,
   teaserLayout,
   teaserMediaAlignment,
@@ -61,11 +68,18 @@ const previewArgs = {
   teaserShowMedia,
   showMetadata: true,
   showActions: true,
+  teaser__pointer_light,
 };
 
 export default {
   title: 'Components/Teaser',
   tags: ['autodocs'],
+  loaders: [
+    ({ args }) =>
+      args.teaserExample === 'navigation'
+        ? loadStorybookIcons(['arrow-right'])
+        : {},
+  ],
   parameters: {
     docs,
     percy: {
@@ -123,12 +137,15 @@ export default {
         teaserShowMedia,
         showMetadata,
         showActions,
+        teaser__pointer_light,
       }) => {
         const workspace = teaserExample === 'workspace';
         const currentActions = workspace ? workspaceActions : actions;
         return teaserTwig({
           ...fixture,
           ...(workspace ? workspaceFixture : {}),
+          teaser__preset: teaserExample === 'navigation' ? 'navigation' : null,
+          teaser__pointer_light,
           teaser__style: teaserStyle,
           teaser__layout: teaserLayout,
           teaser__media__alignment: teaserMediaAlignment,
@@ -145,6 +162,7 @@ export default {
   args: previewArgs,
   argTypes: {
     ...widthControls.argTypes,
+    gradient: gradientControl,
     teaserStyle: {
       name: 'Teaser Style',
       control: { type: 'select', labels: styleLabels },
@@ -179,14 +197,17 @@ export default {
     },
     teaserExample: {
       name: 'Teaser Example',
+      description:
+        'Choose Navigation for a stretched heading link and optional pointer light.',
       control: {
         type: 'select',
         labels: {
           workshop: 'Workshop Program',
           workspace: 'Workspace Booking',
+          navigation: 'Navigation',
         },
       },
-      options: ['workshop', 'workspace'],
+      options: ['workshop', 'workspace', 'navigation'],
       table: content,
     },
     teaserShowMedia: {
@@ -203,6 +224,12 @@ export default {
       name: 'Show Actions',
       control: 'boolean',
       table: content,
+    },
+    teaser__pointer_light: {
+      name: 'Pointer Light',
+      control: 'boolean',
+      if: { arg: 'teaserExample', eq: 'navigation' },
+      table: { category: 'Behavior' },
     },
   },
 };

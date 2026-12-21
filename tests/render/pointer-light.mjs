@@ -7,7 +7,9 @@ import { launch } from 'puppeteer';
 const [root, entries, results] = process.argv.slice(2);
 const cases = JSON.parse(readFileSync(results, 'utf8'));
 const theme = 'https://example.test/themes/child/';
-const browser = await launch();
+const browser = await launch({
+  headless: process.env.EMULSIFY_TEST_HEADED !== '1',
+});
 const chunks = new Set();
 try {
   for (const component of ['hero', 'teaser']) {

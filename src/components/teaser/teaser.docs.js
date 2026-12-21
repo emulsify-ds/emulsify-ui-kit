@@ -52,6 +52,8 @@ Every style works with both layouts. Stacked puts media above the copy. Inline p
 
 Use \`teaser__preset\` to set content and layout defaults. Choose any treatment with \`teaser__style\`.
 
+Set \`teaser__pointer_light\` to \`true\` to let Air light the card under a fine pointer. The default is off. Teaser ignores this option unless Navigation stretches a valid heading link across the card. Try **Teaser Example → Navigation**, **Teaser Style → Card** and **Pointer Light**. Switch **Brand Gradient** between None and Option 1 to compare backgrounds.
+
 In Storybook, find Event, News Post, Profile, Resource, Search Result, and On backgrounds under **Components → Teaser → Examples**. Use the colorway and variation controls to see each example in its own palette. [On backgrounds](./?path=/story/components-teaser-examples--on-backgrounds)
 
 | Preset | When to use it |

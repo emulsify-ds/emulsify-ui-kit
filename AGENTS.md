@@ -10,7 +10,7 @@ From the kit root, run `nvm use` to select Node 26 LTS from `.nvmrc` (minimum 26
 
 At release, install the kit with Emulsify CLI 2.6.0 or later. [Installation commands](README.md#use-the-emulsify-cli)
 
-Until R2, use the Emulsify Core 5.0 draft on `codex/release-5.0.0`. Step 128 temporarily pins `b6b1e1d` for mirrored dynamic imports. After it merges, restore the draft branch in package.json and update deliberately with `npm update @emulsify/core`. Verify the `git+https` URL and SHA in `package-lock.json` and match Core’s exact Storybook patch (11.0.5).
+Until R2, use Core 5 on `codex/release-5.0.0`. Step 128 pins `b6b1e1d` until the import fix merges. Restore the branch, run `npm update @emulsify/core`, check the HTTPS lock SHA and match Storybook 11.0.5.
 
 Until R3, CI packs the CLI pinned by `EMULSIFY_CLI_COMMIT` in `.github/workflows/tests.yml`. Update the pin deliberately. The CLI reports the previous version, so leave `minimumCliVersion` unset until the npm release. To use the CI build in this shell, run these commands after `nvm use`.
 
@@ -69,7 +69,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `src/tokens/` | DTCG foundation sources, the neutral skin contract in `skin.tokens.json`, overlay loading, and the token build and checks. |
 | `src/colorways/` | The DTCG palette, named color role mappings, and their order and default. |
 | `src/skins/` | Skin metadata, `tokens/` and `lib/` per skin. Edit each component’s look beside its slot in `skins/<skin>/_<name>-skin.scss`. Air uses `air/lib/` for glass and `assets/air/refraction.svg` for filters. |
-| `src/util/` | Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules bundled by their importing component. Only Hero and Teaser share a runtime helper. They load pointer-light.js on demand. Core doesn't build this directory by itself. |
+| `src/util/` | Storybook helpers, theme tools, the behaviors shim and runtime helpers bundled by their importing component. Only Hero and Teaser share a helper, loading pointer-light.js on demand. |
 | `src/storybook/` | Welcome, guides, and examples. The `@examples` root and Storybook-only globs keep preview assets in `dist/storybook/<root>/`. Match shared root settings in both manifests. |
 | `assets/` | Fonts (Inter for Classic, Mona Sans for Air, and Source Serif 4), icons, images, audio, and video. |
 | `config/` | Emulsify Core, Figma links, and Jest configuration. |

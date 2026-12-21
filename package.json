@@ -50,6 +50,7 @@
     "test:deep-links": "node scripts/test-deep-links.mjs",
     "test:motion": "node scripts/test-motion.mjs",
     "test:states": "node scripts/test-states.mjs",
+    "test:pointer-light": "node scripts/test-pointer-light.mjs",
     "test:layout": "node scripts/layout-stability.mjs",
     "test:parity": "node scripts/style-parity.mjs",
     "test:rendered-contrast": "node scripts/rendered-contrast.mjs",

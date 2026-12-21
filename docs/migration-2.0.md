@@ -40,7 +40,7 @@ An inherited `--offcanvas-modal-width` now overrides the width preset selected w
 
 ### Storybook
 
-Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/e91c966bedae12f41fe34f804c2a787d3b9c8960/docs/migration-5x.md)
+Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/b6b1e1d0869cd4aee7b086b2bce2752c9536fcfc/docs/migration-5x.md)
 
 1. If you declare a Storybook addon, also declare `storybook` at Core’s exact patch to avoid a second copy from peer resolution. Match directly declared Storybook packages, including [the Docs addon](../README.md#preview-colorways-in-storybook), to Core’s exact patch (11.0.5 for the pinned draft). Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
 2. Remove `--no-open` from `storybook dev`. Set toolbar defaults in `initialGlobals` and the starting viewport in `initialGlobals.viewport.value`. Move `parameters.options.storySort` to `storySorts` in the main configuration and `parameters.componentSubtitle` to `parameters.docs.subtitle`.
@@ -180,6 +180,8 @@ Enable the Components and Emulsify Tools modules. Set `platform` to `drupal` and
 Treat the theme’s top-level `components/` as generated output. Before the first build, preserve any hand-written components in source control and move their sources into the configured source tree. Retire any post-build assembly step. If `components` is an old symbolic link, verify its target and remove only the link.
 
 Run `npm run build` and deploy `components/` as built. Each directory includes the component YAML, Twig, partials, compiled styles and scripts where present, and local assets. Keep `dist/base/`, `dist/layout/`, `dist/assets/` and any [shared chunks](component-npm-packages.md#build-limits-in-emulsify-core-5) at their built paths. Keep the theme files and `assets/` too. Twig reads individual icons from `@assets`. Exclude `src/`, `dist/storybook/` and any Core mirror status file from deployment.
+
+**Hero and Teaser.** Pointer light defaults to off. When updating a preview install, keep the `type: module` overrides for both entries. Deploy their shared pointer light chunk in `dist/assets/` with the same build. Themes that attach these scripts manually must also load them as modules.
 
 **Earlier 2.0 previews.** Refresh the structure roots in `project.emulsify.json` from the system variant, including the `storybook` lists. Rebuild with Core 5. Change the Base and Layout namespaces and the three global library paths as shown below. Drupal now renders from the build, so you can stop shipping `src/`.
 

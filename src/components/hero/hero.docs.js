@@ -46,6 +46,9 @@ Overlay fills the section with media behind the copy. Split fills the left or ri
 | Composed illustration | Choose Illustration to render an SVG in \`hero__media_content\`. |
 | Photo on the right | Choose Split with Media Alignment set to Right. |
 | Content height | Choose Auto under Hero Height. |
+| Pointer light | Choose None under Media Type, turn on Pointer Light and compare None and Option 1 under Brand Gradient. |
+
+Set \`hero__pointer_light\` to \`true\` to let Air light the first action under a fine pointer. The default is off. The second action keeps its usual hover. Without a primary action the option has no effect.
 
 The story starts at Full screen to show the largest option. In Twig, \`hero__height\` defaults to \`three-quarters\` (75svh). Use \`half\` for 50svh, \`full\` for 100svh minus the space above the opener, or \`auto\` to fit its contents. These are minimum heights. Copy can grow and actions can wrap. The Hero behavior measures the offset on attachment and when the kit Header resizes. Without JavaScript, Full uses 100svh.
 
