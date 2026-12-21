@@ -1186,23 +1186,26 @@ async function reviewRenderedSurfaceContrast(
   ]);
   if (!selections.size) return issues;
 
-  // The two Kitchen Sink forms span nearly 10,000px. A single off-screen
-  // capture can mispaint the glass behind the buttons. Center each action
-  // row before measuring it, using the same glyph and contrast checks.
+  // A tall clip spanning both Kitchen Sink forms or Home's gradients and
+  // footer can mispaint off-screen glass. Measure each action row in view.
   const measurements = new Map();
-  if (extraScope === kitchenSinkBackgrounds) {
+  if (
+    extraScope === kitchenSinkBackgrounds ||
+    (skin === 'air' && extraScope === textureSurface)
+  ) {
     const rows = await page.evaluate(
       (targets) => {
-        const forms = new Map();
+        const groups = new Map();
         for (const target of targets) {
-          const form = document
-            .querySelector(target)
-            ?.closest('form > button.cta')?.form;
-          if (!form) continue;
-          if (!forms.has(form)) forms.set(form, []);
-          forms.get(form).push(target);
+          const element = document.querySelector(target);
+          const group =
+            element?.closest('form > button.cta')?.form ??
+            element?.closest('.footer .social-nav__menu-list');
+          if (!group) continue;
+          if (!groups.has(group)) groups.set(group, []);
+          groups.get(group).push(target);
         }
-        return [...forms.values()];
+        return [...groups.values()];
       },
       [...selections],
     );
