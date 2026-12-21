@@ -156,7 +156,7 @@ For projects using the kit scripts without the CLI, the former `skin:remove` com
 
 A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differing file, including untouched 1.x sources. A direct reinstall can leave old templates and styles alongside 2.0. For projects that already have a lock, [keep it across reinstalls](#reinstall-the-kit).
 
-1. Save the project, including any untracked customizations. Compare your installed files with the original 1.x tag to identify local edits. Reinstalling 1.11.0 from scratch can fail because its manifest lists a missing `assets/icons/twitter.svg`. Update the project’s Node version in `.nvmrc` and CI, then select Node 26 locally. Keep `project.emulsify.json` and run `emulsify system detach --yes` in the project root with the new CLI.
+1. Save the project, including any untracked customizations. Compare your installed files with the original 1.x tag to identify local edits. Reinstalling 1.11.0 from scratch can fail because its manifest lists a missing `assets/icons/twitter.svg`. Update the project’s Node version in `.nvmrc`, CI and the `engines.node` field of `package.json` if present, then select Node 26 locally. Keep `project.emulsify.json` and run `emulsify system detach --yes` in the project root with the new CLI.
 2. Move the old kit files outside the project. For 1.11.0 these are the installed components under `src/components/`, `src/foundation/`, `src/layout/`, `src/tokens/`, `src/util/`, the kit icons under `assets/icons/`, `config/configma.json` and `config/sd.config.json`. Keep project-owned files separate. Check the old tag’s `system.emulsify.json` for the exact paths.
 3. Install into the existing project. These release commands select Air and all colorways. For prerelease testing, use the [pinned CLI, kit branch and Core revision](../README.md#use-the-emulsify-cli).
 
@@ -181,7 +181,7 @@ Treat the theme’s top-level `components/` as generated output. Before the firs
 
 Run `npm run build` and deploy `components/` as built. Each directory includes the component YAML, Twig, partials, compiled styles and scripts where present, and local assets. Keep `dist/base/`, `dist/layout/`, `dist/assets/` and any [shared chunks](component-npm-packages.md#build-limits-in-emulsify-core-5) at their built paths. Keep the theme files and `assets/` too. Twig reads individual icons from `@assets`. Exclude `src/`, `dist/storybook/` and any Core mirror status file from deployment.
 
-**Hero and Teaser.** Pointer light defaults to off. When updating a preview install, keep the `type: module` overrides for both entries. Deploy their shared pointer light chunk in `dist/assets/` with the same build. Themes that attach these scripts manually must also load them as modules.
+**Hero and Teaser.** Pointer light defaults to off. When updating a preview install, keep the `type: module` overrides for both entries. Deploy the entire `dist/assets/` directory from the same build. Both entries import the preload helper even with pointer light off. Opting in also loads their shared pointer light chunk. Themes that attach these scripts manually must also load them as modules.
 
 **Earlier 2.0 previews.** Refresh the structure roots in `project.emulsify.json` from the system variant, including the `storybook` lists. Rebuild with Core 5. Change the Base and Layout namespaces and the three global library paths as shown below. Drupal now renders from the build, so you can stop shipping `src/`.
 
