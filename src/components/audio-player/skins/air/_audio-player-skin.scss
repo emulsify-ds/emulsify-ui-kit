@@ -50,7 +50,6 @@
       border-color: transparent;
       border-radius: var(--r-md);
       opacity: 1;
-      transition-property: color, background-color, box-shadow, transform;
 
       &:enabled {
         @include interaction.highlight {
@@ -72,7 +71,11 @@
         }
       }
 
-      // The library shortens the transition but still scales on hover.
+      // The player reduces transitions to 0.01ms. Press feedback must be instant.
+      @media (prefers-reduced-motion: reduce) {
+        transition-property: none;
+      }
+
       @media (prefers-reduced-motion: reduce), (hover: none) {
         transform: none;
       }
