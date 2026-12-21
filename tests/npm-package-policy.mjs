@@ -195,7 +195,14 @@ function closestComponentDirectory(owners) {
 function checkRuntimeUtilImports(components, imports, sourceFiles) {
   const issues = [];
   const importsByFile = new Map();
-  for (const { file, kind, type, specifier } of imports) {
+  // These two module entries have a deployed chunk check in both CMS jobs.
+  const light = 'src/util/pointer-light.js';
+  const lightEntries = new Set([
+    'src/components/hero/hero.js',
+    'src/components/teaser/teaser.js',
+  ]);
+  const lightOwners = new Set();
+  for (const { file, kind, type, specifier, lazy } of imports) {
     if (
       kind !== 'runtime' ||
       type !== 'local' ||
@@ -205,6 +212,18 @@ function checkRuntimeUtilImports(components, imports, sourceFiles) {
     }
     const target = localModulePath(file, specifier, sourceFiles);
     if (!target) continue;
+    if (target === light) {
+      if (
+        !lazy ||
+        specifier !== '../../util/pointer-light.js' ||
+        !lightEntries.has(file) ||
+        lightOwners.has(dirname(file))
+      ) {
+        issues.push(
+          `${file}: only Hero and Teaser may load pointer light, once each via import('../../util/pointer-light.js')`,
+        );
+      } else lightOwners.add(dirname(file));
+    }
     if (!importsByFile.has(file)) importsByFile.set(file, new Set());
     importsByFile.get(file).add(target);
     if (
@@ -241,6 +260,9 @@ function checkRuntimeUtilImports(components, imports, sourceFiles) {
     }
   }
   for (const [file, directories] of importersByUtil) {
+    // Walk the full graph first. Third-party consumers and shared transitive
+    // imports still fail, even if an entry used an approved dynamic import.
+    if (file === light && directories.isSubsetOf(lightOwners)) continue;
     if (directories.size > 1) {
       issues.push(
         `${file}: runtime imports must stay in one component directory because Emulsify Core can emit shared ES modules (${[...directories].join(', ')})`,

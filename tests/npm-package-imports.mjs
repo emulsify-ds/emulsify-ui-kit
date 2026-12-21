@@ -45,7 +45,7 @@ function stringValue(node) {
   return null;
 }
 
-export function* moduleSources(program) {
+function* moduleReferences(program) {
   const nodes = [...walkJavaScript(program)].map(([node]) => node);
   const loaders = new Set(['require']);
   const factories = new Set(
@@ -76,7 +76,12 @@ export function* moduleSources(program) {
       node.type === 'ExportAllDeclaration' ||
       (node.type === 'ExportNamedDeclaration' && node.source)
     ) {
-      yield stringValue(node.source);
+      yield {
+        specifier: stringValue(node.source),
+        lazy:
+          node.type === 'ImportExpression' &&
+          node.source.type === 'StringLiteral',
+      };
     } else if (
       node.type === 'CallExpression' &&
       (loaders.has(node.callee.name) ||
@@ -86,11 +91,15 @@ export function* moduleSources(program) {
         (node.callee.object?.name === 'module' &&
           node.callee.property?.name === 'require'))
     ) {
-      yield stringValue(node.arguments[0]);
+      yield { specifier: stringValue(node.arguments[0]) };
     } else if (node.type === 'TSExternalModuleReference') {
-      yield stringValue(node.expression);
+      yield { specifier: stringValue(node.expression) };
     }
   }
+}
+
+export function* moduleSources(program) {
+  for (const { specifier } of moduleReferences(program)) yield specifier;
 }
 
 export function docStrings(program) {
@@ -179,9 +188,10 @@ function classifyImport(
 }
 
 export function scanJavaScriptImports(program, file, options) {
-  return [...moduleSources(program)].map((specifier) =>
-    classifyImport(specifier, file, options),
-  );
+  return [...moduleReferences(program)].map(({ specifier, lazy }) => ({
+    ...classifyImport(specifier, file, options),
+    lazy: Boolean(lazy),
+  }));
 }
 
 export function scanSassImports(

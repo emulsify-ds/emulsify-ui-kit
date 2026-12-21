@@ -300,6 +300,53 @@ test('rejects a second runtime component importing the same package', () => {
   );
 });
 
+test('only the two literal pointer light imports can share their runtime helper', () => {
+  const { manifest, variant, packageJson } = setup();
+  for (const name of ['hero', 'teaser'])
+    variant.components.push({ name, structure: 'components', dependency: [] });
+  const hero = 'src/components/hero/hero.js';
+  const teaser = 'src/components/teaser/teaser.js';
+  const module = 'src/util/pointer-light.js';
+  const lazy = "import('../../util/pointer-light.js');";
+  function check(overrides) {
+    const sources = {
+      [hero]: lazy,
+      [teaser]: lazy,
+      [module]: '',
+      ...overrides,
+    };
+    const imports = Object.entries(sources).flatMap(([file, source]) =>
+      scanJavaScriptImports(parseJavaScript(source, file), file),
+    );
+    return checkNpmPackagePolicy(manifest, packageJson, imports, {
+      sourceFiles: new Set(Object.keys(sources)),
+    });
+  }
+  assert.deepEqual(check(), []);
+  for (const source of [
+    "import '../../util/pointer-light.js';",
+    "export * from '../../util/pointer-light.js';",
+    "require('../../util/pointer-light.js');",
+    "import('../../util/pointer-light.js?inline');",
+    lazy + lazy,
+  ])
+    assert.match(check({ [hero]: source }).join(), /only Hero and Teaser/);
+  assert.match(
+    check({ [teaser]: 'import(path)' }).join(),
+    /literal module path/,
+  );
+  const other = 'src/components/first/first.js';
+  assert.match(check({ [other]: lazy }).join(), /only Hero and Teaser/);
+  assert.match(
+    check({ [other]: "import '../hero/hero.js';" }).join(),
+    /pointer-light.js: runtime imports/,
+  );
+  assert.match(
+    check({ [module]: "import './shared.js';" }).join(),
+    /shared.js: runtime imports/,
+  );
+});
+
 for (const { name, sources, issues } of fixture.runtimeUtilCases) {
   test(name, () => {
     const imports = Object.entries(sources).flatMap(([file, source]) =>
