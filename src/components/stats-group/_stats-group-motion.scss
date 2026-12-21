@@ -1,0 +1,72 @@
+@use '../../base' as *;
+
+// The original value stays in flow. Only the decorative copy moves.
+@mixin motion {
+  .stats-group__roll {
+    display: none;
+  }
+
+  @media screen {
+    @include motion-safe {
+      [data-stats-group-numerals='rolling']:not(
+          :where(.editor-styles-wrapper *)
+        )
+        .stats-group__metric {
+        --stats-group-numerals: rolling;
+      }
+
+      .stats-group__metric:has(> .stats-group__roll) {
+        position: relative;
+      }
+
+      .stats-group__value {
+        opacity: 0;
+      }
+
+      .stats-group__roll {
+        pointer-events: none;
+        user-select: none;
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+
+      .stats-group__digit {
+        position: relative;
+        overflow: clip;
+        display: inline-block;
+        block-size: 1lh;
+        vertical-align: top;
+
+        // Size each window by its final glyph, even with optical sizing.
+        &::before {
+          content: attr(data-stats-group-digit);
+          visibility: hidden;
+        }
+      }
+
+      .stats-group__strip {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        white-space: pre;
+        animation: stats-group-roll min(800ms, #{motion-duration(entrance)})
+          var(--mo-easing-enter) var(--local-stats-group-delay, 0ms) both;
+      }
+
+      .stats-group__digit:last-of-type .stats-group__strip {
+        animation-timing-function: var(--mo-easing-settle, var(--mo-easing));
+      }
+
+      @keyframes stats-group-roll {
+        from {
+          transform: translateY(0);
+        }
+
+        to {
+          transform: translateY(calc(1lh - 100%));
+        }
+      }
+    }
+  }
+}

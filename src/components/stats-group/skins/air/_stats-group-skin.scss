@@ -2,8 +2,11 @@
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
+@use '../../stats-group-motion';
 
 @include skin {
+  @include stats-group-motion.motion;
+
   .stats-group__item {
     --local-stats-group-accent: var(--clr-highlight);
     --local-stats-group-paint: var(
@@ -32,7 +35,11 @@
     color: var(--clr-body);
     text-align: center;
 
-    .stats-group[data-stats-group-animate='true'] & {
+    .stats-group[data-stats-group-animate='true']
+      &:is(
+        :not([data-stats-group-numerals='rolling'] *),
+        :has(.stats-group__roll)
+      ) {
       @include slide-in(
         'bottom',
         8,
@@ -40,6 +47,7 @@
             --stats-group-duration,
             var(--mo-duration-entrance, var(--mo-duration))
           ),
+        $delay: var(--local-stats-group-delay, 0ms),
         $category: entrance
       );
     }

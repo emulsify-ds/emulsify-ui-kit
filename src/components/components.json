@@ -12988,10 +12988,14 @@
         "block": "stats-group",
         "elements": [
           "stats-group__description",
+          "stats-group__digit",
           "stats-group__item",
           "stats-group__metric",
+          "stats-group__roll",
+          "stats-group__strip",
           "stats-group__trend",
-          "stats-group__trend-icon"
+          "stats-group__trend-icon",
+          "stats-group__value"
         ],
         "modifiers": [],
         "dataAttributes": {

@@ -41,6 +41,7 @@ function rollingLayer(value) {
     }
     const digit = document.createElement('span');
     digit.className = 'stats-group__digit';
+    digit.dataset.statsGroupDigit = part;
     const strip = document.createElement('span');
     strip.className = 'stats-group__strip';
     const sequence = digits.repeat(turns) + digits.slice(0, Number(part) + 1);

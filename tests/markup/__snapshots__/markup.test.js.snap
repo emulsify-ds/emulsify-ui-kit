@@ -161303,6 +161303,286 @@ exports[`src/components/stats-group/stats-group.component.yml stats_group__headi
 </DocumentFragment>
 `;
 
+exports[`src/components/stats-group/stats-group.component.yml stats_group__numerals = "rolling" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container js-stats-group"
+    data-align-container-intro="left"
+    data-component-alignment="left"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="narrow"
+    data-stats-group-numerals="rolling"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          The library in numbers
+        </h2>
+        <div
+          class="container__text"
+        >
+          Here is what our community made possible this year.
+        </div>
+      </div>
+      <div
+        class="stats-group"
+        data-stats-group-animate="false"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="one"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+          >
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Workshop participants
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                1,240
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Community events
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                36
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Participant satisfaction
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                92%
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/stats-group/stats-group.component.yml stats_group__numerals = "static" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="left"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="narrow"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          The library in numbers
+        </h2>
+        <div
+          class="container__text"
+        >
+          Here is what our community made possible this year.
+        </div>
+      </div>
+      <div
+        class="stats-group"
+        data-stats-group-animate="false"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="one"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+          >
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Workshop participants
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                1,240
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Community events
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                36
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Participant satisfaction
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                92%
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/stats-group/stats-group.component.yml stats_group__numerals = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="left"
+    data-component-layout="stacked"
+    data-component-spacing="two"
+    data-component-style="none"
+    data-component-width="narrow"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="container__intro"
+      >
+        <h2
+          class="container__heading"
+        >
+          The library in numbers
+        </h2>
+        <div
+          class="container__text"
+        >
+          Here is what our community made possible this year.
+        </div>
+      </div>
+      <div
+        class="stats-group"
+        data-stats-group-animate="false"
+      >
+        <div
+          class="grid"
+          data-grid-alignment="left"
+          data-grid-columns="3"
+          data-grid-last-item-alignment="none"
+          data-grid-spacing="one"
+          data-grid-type="equal"
+        >
+          <div
+            class="grid__inner"
+          >
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Workshop participants
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                1,240
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Community events
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                36
+              </dd>
+            </dl>
+            <dl
+              class="stats-group__item"
+            >
+              <dt
+                class="stats-group__description"
+              >
+                Participant satisfaction
+              </dt>
+              <dd
+                class="stats-group__metric"
+              >
+                92%
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
 exports[`src/components/stats-group/stats-group.component.yml stats_group__width = "content" 1`] = `
 <DocumentFragment>
   <section
