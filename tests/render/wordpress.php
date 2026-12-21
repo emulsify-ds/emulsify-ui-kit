@@ -35,6 +35,12 @@ function get_template_directory(): string
     return $GLOBALS['parent'];
 }
 
+// Record which scripts the real parent theme sends to the module loader.
+function wp_enqueue_script_module(string $id, string $src): void
+{
+    $GLOBALS['modules'][] = $src;
+}
+
 require $parent . '/vendor/autoload.php';
 
 // Load the real hook and URL-filtering functions without bootstrapping a site.
@@ -59,6 +65,12 @@ add_filter('emulsify_theme_asset_files', static function (array $files, string $
 $scanner = new Assets();
 $scanner->styles();
 $scanner->frontend_scripts();
+foreach (['hero', 'teaser'] as $name) {
+    $uri = get_stylesheet_directory_uri() . "/dist/js/$name/$name.js";
+    if (!in_array($uri, $modules ?? [], true)) {
+        throw new RuntimeException("WordPress did not enqueue $uri as a module.");
+    }
+}
 foreach ([
     'dist/global' => ['base/base.css', 'layout/layout.css', 'layout/container/container.js'],
     'dist/components' => ['css/accordion/accordion.css', 'js/accordion/accordion.js'],

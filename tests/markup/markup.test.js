@@ -349,6 +349,36 @@ for (const [schemaFile, schema] of schemas) {
       });
     }
 
+    if (name === 'hero' || name === 'teaser') {
+      test('renders one optional pointer surface', () => {
+        const props =
+          name === 'hero'
+            ? {
+                hero__heading: 'Our workshops',
+                hero__ctas: [
+                  { content: 'Book', url: '/book' },
+                  { content: 'Learn more', url: '/more' },
+                ],
+                hero__pointer_light: true,
+              }
+            : {
+                teaser__heading: 'Our workshops',
+                teaser__preset: 'navigation',
+                teaser__style: 'card',
+                teaser__url: '/workshops',
+                teaser__pointer_light: true,
+              };
+        const markup = renderCase('pointer light', props, true, {});
+        const surfaces = markup.querySelectorAll('[data-pointer-light]');
+        expect(surfaces).toHaveLength(1);
+        expect(
+          surfaces[0].classList.contains(
+            name === 'hero' ? 'js-hero__action' : 'js-teaser',
+          ),
+        ).toBe(true);
+      });
+    }
+
     if (name === 'hero') {
       // The enum cases use the schema's empty media. Exercise real includes
       // and require their HTML to match in both PHP renderers.

@@ -212,6 +212,31 @@ test('defaults publication media to portrait and keeps the download independent'
   );
 });
 
+test('only lights a stretched link, independently of the BEM base class', () => {
+  const options = {
+    teaser__pointer_light: true,
+    teaser__url: '/workshops',
+    teaser__base_class: 'workshop',
+  };
+  expect(renderTeaser(options).hasAttribute('data-pointer-light')).toBe(false);
+  const navigation = { ...options, teaser__preset: 'navigation' };
+  for (const teaser__url of ['', 'javascript:alert(1)']) {
+    expect(
+      renderTeaser({ ...navigation, teaser__url }).classList.contains(
+        'js-teaser',
+      ),
+    ).toBe(false);
+  }
+  expect(
+    renderTeaser(navigation).matches('.js-teaser[data-pointer-light]'),
+  ).toBe(true);
+  expect(
+    renderTeaser({ ...navigation, teaser__pointer_light: false }).matches(
+      '.js-teaser, [data-pointer-light]',
+    ),
+  ).toBe(false);
+});
+
 test('navigation stretches only the heading link and excludes independent controls', () => {
   const teaser = renderTeaser({
     teaser__preset: 'navigation',

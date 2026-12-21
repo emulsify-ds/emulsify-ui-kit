@@ -8,6 +8,7 @@ Name each boolean prop for what `true` does. Use one of these forms.
 - Use `show_<part>` for a part it adds or a surface it paints, such as `show_heading`, `show_caption`, or `show_background`.
 - Use an adjective for a role or state, such as `decorative`, `dismissible`, `searchable`, or `sticky`. A noun used as an adjective can name a role, as `background` does in the `hero__video` object.
 - Use a verb phrase for a behavior it enables, such as `animate`, `close_on_escape`, `open_in_new_tab`, or `collapse_submenus`.
+- Hero and Teaser use `pointer_light` for the optional pointer tracking behavior. Both default to `false`.
 
 Use an enum for a choice between named options such as position. Reserve names that read as colors, sizes, or URLs for their corresponding types. A boolean prop may also accept `null`. Keep other value types in separate props. The contract checks the names and types in both schema kinds, including nested props.
 

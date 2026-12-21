@@ -34,6 +34,17 @@ $components = [];
 foreach (\Drupal::service('plugin.manager.sdc')->getAllComponents() as $component) {
   $components[$component->getPluginId()] = $component;
 }
+// Module attributes also prevent aggregation moving these relative imports.
+foreach (['hero', 'teaser'] as $name) {
+  $id = $components["$theme:$name"]->getLibraryName();
+  $library = \Drupal::service('library.discovery')->getLibraryByName(...explode('/', $id));
+  $path = "$themePath/components/$name/$name.js";
+  $script = $library['js'][0] ?? [];
+  if (($script['attributes']['type'] ?? '') !== 'module' ||
+    realpath(DRUPAL_ROOT . '/' . $script['data']) !== DRUPAL_ROOT . "/$path") {
+    throw new LogicException("Expected $id to attach $path as a module.");
+  }
+}
 $componentCases = array_filter($cases, static fn (array $case): bool => !isset($case['template']));
 $names = array_unique(array_column($componentCases, 'component'));
 foreach ($names as $name) {

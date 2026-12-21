@@ -5,6 +5,7 @@
  # - teaser__heading: Short, descriptive heading and link label.
  # - teaser__heading_level: Heading level that fits the surrounding content.
  # - teaser__url: Location linked from the heading. The first CTA URL can supply this when it is omitted.
+ # - teaser__pointer_light: Let the skin respond to the pointer's position on the card. Ignored without a stretched heading link.
  # - teaser__overline: Short category or label above the heading.
  # - teaser__subheading: Supporting text immediately below the heading.
  # - teaser__content: Plain-text summary of the destination.
@@ -55,6 +56,10 @@
   {% set teaser__classes = [teaser__classes] %}
 {% endif %}
 {% set teaser__classes = teaser__additional_classes|default([])|merge(teaser__classes)|merge(teaser__blockname ? [teaser__base_class] : []) %}
+{% if stretch_heading and teaser__pointer_light is same as(true) %}
+  {% set teaser__classes = teaser__classes|merge(['js-teaser']) %}
+  {% set teaser__attributes = teaser__attributes|merge({ 'data-pointer-light': 'true' }) %}
+{% endif %}
 {% set teaser__attributes = teaser__attributes|merge({
   class: bem(teaser__base_class, teaser__modifiers, teaser__blockname, teaser__classes),
   'data-teaser-preset': preset,
