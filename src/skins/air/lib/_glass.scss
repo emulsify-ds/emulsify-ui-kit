@@ -1,5 +1,6 @@
 @use 'sass:list';
 @use 'sass:map';
+@use '../../../base/motion/motion-mixins' as motion;
 
 $background: var(--clr-background);
 $link: var(--clr-link);
@@ -303,6 +304,72 @@ $surfaces: (
 
   @if $elevation {
     @include elevation($elevation);
+  }
+}
+
+@mixin pointer-device {
+  @include motion.motion-safe {
+    @media screen and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+      @supports (color: light-dark(white, black)) {
+        @content;
+      }
+    }
+  }
+}
+
+@mixin pointer-light {
+  $fade: motion.motion-duration(feedback);
+
+  @include pointer-device {
+    &[data-pointer-light]:not(:where(.editor-styles-wrapper *)) {
+      isolation: isolate;
+
+      &::after {
+        pointer-events: none;
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        border-radius: inherit;
+        opacity: 0;
+        background-color: light-dark(
+          rgb(255 255 255 / 12%),
+          rgb(255 255 255 / 8%)
+        );
+        box-shadow: inset 0 0 0 1px rgb(255 255 255 / 50%);
+
+        // One mask lights both the surface and the nearest rim. At double
+        // size its radius is the shorter side and the position runs backwards.
+        mask-image: radial-gradient(
+          circle closest-side,
+          black,
+          transparent 45%
+        );
+        mask-position: calc(100% - var(--pointer-x))
+          calc(100% - var(--pointer-y));
+        mask-size: 200% 200%;
+
+        // Hold the last position until the light fades.
+        transition:
+          opacity $fade motion.$motion-easing-exit,
+          --pointer-x 0s $fade,
+          --pointer-y 0s $fade;
+
+        // An unsupported media feature also fails when negated in Firefox.
+        @media (prefers-reduced-transparency: reduce),
+          (prefers-contrast: more) {
+          content: none;
+        }
+      }
+
+      &[data-pointer-lit]::after {
+        opacity: 1;
+        transition:
+          opacity $fade motion.$motion-easing-enter,
+          --pointer-x 120ms motion.$motion-easing-enter,
+          --pointer-y 120ms motion.$motion-easing-enter;
+      }
+    }
   }
 }
 

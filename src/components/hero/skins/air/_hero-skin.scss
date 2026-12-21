@@ -38,6 +38,10 @@
     text-wrap: pretty;
   }
 
+  .hero__actions > .cta {
+    @include glass.pointer-light;
+  }
+
   .hero__media {
     .video__player {
       border-radius: 0;

@@ -267,6 +267,10 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       overflow: clip;
     }
 
+    &[data-pointer-light] .teaser__content {
+      z-index: 1;
+    }
+
     .teaser__content {
       margin-block: calc(
           var(--local-teaser-panel-start, 0px) - var(
