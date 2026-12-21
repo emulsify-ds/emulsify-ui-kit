@@ -67,8 +67,21 @@ try {
       `${entry} must load its chunk on opt-in`,
     );
     chunks.add(scripts.at(-1));
+    // The unstyled Drupal SVG can make the card fill the viewport. Start
+    // outside it so hover crosses the boundary after the lazy import.
+    await page.mouse.move(1, 1);
+    assert.ok(
+      await page.evaluate(
+        () => matchMedia('(hover: hover) and (pointer: fine)').matches,
+      ),
+      `${entry} needs a fine pointer`,
+    );
+    assert.equal(await page.$('[data-pointer-lit]'), null);
     await page.hover('[data-pointer-light]');
-    await page.waitForSelector('[data-pointer-lit]');
+    await page.waitForSelector(
+      `[data-once~="emulsify-${component}-pointer"][data-pointer-lit]`,
+    );
+    console.log(`${entry} activated ${scripts.at(-1)} on pointer entry`);
     await page.evaluate(() => window.Drupal.detachBehaviors());
     assert.equal(await page.$('[data-pointer-lit]'), null);
     assert.deepEqual(errors, []);
