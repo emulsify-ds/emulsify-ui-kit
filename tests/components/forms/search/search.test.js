@@ -48,6 +48,31 @@ test('renders a named search landmark with a usable native GET form', () => {
   );
 });
 
+test('leaves the built-in submit state to CTA and the project', () => {
+  const search = render({
+    search__id: 'local-search',
+    search__show_toggle: true,
+    search__busy: true,
+    search__busy_label: 'Recherche en cours',
+  });
+  const submit = search.querySelector('button[type="submit"]');
+  const toggle = search.querySelector('.search__toggle');
+  expect(submit.hasAttribute('data-cta-busy')).toBe(true);
+  expect(submit.dataset.ctaBusyLabel).toBe('Recherche en cours');
+  expect(toggle.hasAttribute('data-cta-busy')).toBe(false);
+  ctaBehavior.attach(search);
+  searchBehavior.attach(search);
+  toggle.click();
+  expect(submit.getAttribute('aria-disabled')).toBe('true');
+  submit.dispatchEvent(
+    new CustomEvent('emulsify:set-busy', { detail: { busy: false } }),
+  );
+  expect(submit.hasAttribute('aria-disabled')).toBe(false);
+  expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  searchBehavior.detach(search, {}, 'unload');
+  ctaBehavior.detach(search, {}, 'unload');
+});
+
 test('allows a visually hidden label and a Drupal form override', () => {
   let search = render({ search__show_label: false });
   expect(

@@ -46,6 +46,16 @@ props:
       title: Submit label
       description: Label shown on the submit button.
       default: 'Search'
+    search__busy:
+      type: [boolean, 'null']
+      title: Busy submit
+      description: Start the built-in submit button busy.
+      default: false
+    search__busy_label:
+      type: [string, 'null']
+      title: Busy announcement
+      description: Localized status for the busy submit button.
+      default: Loading
     search__show_toggle:
       type: [boolean, 'null']
       title: Collapsible search

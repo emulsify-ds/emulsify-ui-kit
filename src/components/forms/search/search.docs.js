@@ -32,6 +32,8 @@ A rendered form in \`search__form_content\` keeps its own formatting.
 
 The form is visible by default. Set \`search__show_toggle\` with a unique \`search__id\` for a compact disclosure. With scripting enabled, the disclosure starts with its button visible and the form closed. The button responds after the behavior attaches. With scripting disabled, the form stays visible. Set \`search__show_label: false\` to visually hide the input label.
 
+Toggle **Busy** to try the submit button without losing the query. For a request already in progress, set \`search__busy: true\`. Translate \`search__busy_label\` (default “Loading”). These props apply to the built-in submit button. A form supplied through \`search__form_content\` owns its controls.
+
 ## Accessibility
 
 A native label names the input, including when the label is visually hidden. CTA opens and closes the disclosure. Search focuses the input when CTA opens the panel. Escape closes the form and restores focus to the disclosure button. The form remains usable without JavaScript.
@@ -54,6 +56,8 @@ Use a label that describes the scope of the search. Give search landmarks distin
 
 Pass slot variables by name when including this component (\`search__form_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
 
+Search leaves request timing to your project. Dispatch \`emulsify:set-busy\` on the submit button with \`detail: { busy: true }\` when the request starts and \`detail: { busy: false }\` when it finishes, including errors. The disclosure toggle stays available. See [CTA](?path=/docs/components-cta--docs) for the Drupal AJAX behavior and WordPress example.
+
 ### Drupal
 
 Pass the CMS attribute map with \`search__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
@@ -67,6 +71,7 @@ Set \`search__action\` and \`search__input_name\` to match the search route. Whe
   search__form_content: search_form|default(null) ? search_form|render : null,
   search__label: 'Search this site'|t,
   search__submit_label: 'Search'|t,
+  search__busy_label: 'Loading'|t,
 }, with_context: false) }}
 \`\`\`
 
@@ -80,6 +85,7 @@ Use the WordPress home URL as the action and set the query parameter to s. Trans
   search__input_name: 's',
   search__label: __('Search this site', 'textdomain'),
   search__submit_label: __('Search', 'textdomain'),
+  search__busy_label: __('Loading', 'textdomain'),
 }, with_context: false) }}
 \`\`\`
 

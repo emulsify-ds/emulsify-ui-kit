@@ -452,7 +452,10 @@ Run `npm run test:states` after building Storybook. The check samples painted pi
 | Keyboard focus | Hover paint with the Base focus ring. | A Base focus ring around the control, with its component’s focus treatment. |
 | Pressed | A 6% wash of body ink in light or white in dark. The top rim dims by half and the surface drops one step. A plain CTA label moves down 1 px. | An 8% black wash keeps the current shadow and label position. |
 | Selected | The tab surface, current-page mark, check or toggle fill persists after release. | The underline, current-page mark, check or toggle fill persists after release. |
+| Busy | CTA keeps its paint, dims the rim and replaces the icon with a progress indicator. | CTA keeps its paint and shows the same indicator. |
 | Disabled | Muted controls have no press feedback. | The component keeps its disabled appearance without press feedback. |
+
+Busy buttons skip press feedback. The label stays visible and a 1em indicator occupies the icon slot or sits at the inline end. It turns once per second in Air and Classic when motion is allowed. Structure keeps it still.
 
 In a skin module, include `interaction.press` on the control. Pass `$properties` for its other feedback transitions or `null` when the component owns the complete transition list. Use `$target` for a separate painted surface, `$through` for a stretched link and `$choice: true` for a checkbox or radio and its adjacent label. Only the label named by `$label` can move. Keep the hit area still.
 

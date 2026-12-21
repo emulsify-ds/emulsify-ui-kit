@@ -988,6 +988,8 @@ Announcement, Header, Offcanvas, Status, Table, and Video keep their behavior na
 
 The `cta` schema name is **Call to Action**.
 
+Buttons can opt into `cta__busy` and a translated `cta__busy_label`. Dispatch `emulsify:set-busy` with `detail: { busy }` around requests. [CTA integration](../src/components/cta/cta.docs.js) shows how to avoid a second Drupal AJAX progress indicator and how to clear the state in WordPress.
+
 Use the CTA component ID for calls to action. Use a plain anchor for in-text links and let the Base stylesheet supply the themed underline, hover, and focus styles. Update Storybook links to Components → CTA.
 
 | Button or Link input | CTA input |
@@ -1314,6 +1316,8 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - Icons are decorative. The item title names the link and remains visible when no icon is available. Set `social__label` to distinguish separate landmarks and choose a contrasting colorway on the surrounding Container.
 
 ### Search
+
+- For the built-in submit button, use `search__busy` and `search__busy_label` or send the CTA event to the button from the project script. Forms using `search__form_content` handle their own submit state.
 
 - Search moves to `src/components/forms/search` and the CLI name becomes `forms/search`. Update file imports and CLI commands. If a previously installed theme still has `src/components/search`, remove the superseded copy so Drupal discovers one Search SDC. The SDC ID stays `emulsify-ui-kit:search` in this repository and keeps the installed theme's namespace in projects.
 

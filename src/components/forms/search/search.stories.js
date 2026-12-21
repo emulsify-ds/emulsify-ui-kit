@@ -9,6 +9,8 @@ import {
   withStorybookContainer,
 } from '../../../util/storybookContainer.js';
 import { createContainerWidthControls } from '../../../util/storybookContainerControls.js';
+import { loadStorybookIcons } from '../../../util/storybookIcons.js';
+import { busyControl, syncBusy } from '../../../util/storybookBusy.js';
 import schema from './search.component.yml';
 import docs from './search.docs.js';
 import template from './search.twig';
@@ -23,6 +25,7 @@ const { search__show_label, search__show_toggle, ...fixture } = argsFromSchema(
 export default {
   title: 'Components/Forms/Search',
   tags: ['autodocs'],
+  loaders: [() => loadStorybookIcons(['search'])],
   parameters: {
     docs,
     percy: {
@@ -39,6 +42,7 @@ export default {
     ...widthControls.args,
     search__show_label,
     search__show_toggle,
+    busy: false,
   },
   argTypes: {
     ...widthControls.argTypes,
@@ -52,6 +56,7 @@ export default {
       control: 'boolean',
       table: { category: 'Behavior' },
     },
+    busy: busyControl,
   },
   render: renderTwig(
     withStorybookContainer(
@@ -69,4 +74,4 @@ export default {
   ),
 };
 
-export const Search = {};
+export const Search = { afterEach: syncBusy };

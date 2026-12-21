@@ -9,6 +9,8 @@
  # - search__action: Destination that receives the GET query.
  # - search__input_name: Query parameter used for the search term.
  # - search__submit_label: Label shown on the submit button.
+ # - search__busy: Start the built-in submit button busy.
+ # - search__busy_label: Localized status for the busy submit button.
  # - search__show_toggle: Add a disclosure button for the form when a panel ID is set.
  # - search__toggle_label: Label shown on the disclosure button.
  # - search__landmark_label: Name that distinguishes the search landmark.
@@ -56,6 +58,8 @@
     {{ include('emulsify-ui-kit:cta', {
       cta__element: 'button',
       cta__button_type: 'submit',
+      cta__busy: search__busy is same as(true),
+      cta__busy_label: search__busy_label|default('Loading'),
       cta__text: search__submit_label|default('Search'),
       cta__icon: 'search',
       cta__additional_classes: [search__base_class ~ '__submit'],

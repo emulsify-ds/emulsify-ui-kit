@@ -11468,6 +11468,28 @@
           "required": false
         },
         {
+          "name": "search__busy",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Busy submit",
+          "description": "Start the built-in submit button busy.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "search__busy_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Busy announcement",
+          "description": "Localized status for the busy submit button.",
+          "required": false,
+          "default": "Loading"
+        },
+        {
           "name": "search__id",
           "type": [
             "string",
