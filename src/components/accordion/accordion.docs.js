@@ -183,6 +183,12 @@ Use the shared Container props to set width, spacing, and colorway. Accordion de
 
 Structure keeps the expandable panels, toggle layout and keyboard access, and the readable fallback without JavaScript.
 
+**Motion**
+
+In Air and Classic, panels grow and fold over the structural duration. The icon turns at the spatial speed. Toggle again to reverse from the current height. Expand all and Collapse all move the affected panels together.
+
+Links and browser search reveal the full panel immediately. Reduced motion and Structure only keep toggles instant. Browsers without intrinsic size interpolation or discrete transitions switch panel height immediately.
+
 Target \`.accordion__items\` for the item group, \`.accordion__item__heading\` for both heading states, and \`.accordion__item__heading--static\` for the heading shown without JavaScript. Disclosure buttons use \`.accordion__item__cta\`. Use \`.accordion__item__panel\` for the collapsible panel, \`.accordion__item__panel__inner\` for its layout wrapper, and \`.accordion__item__panel__text\` for the content wrapper. Bulk buttons use \`.accordion__controls__cta\`.
 
 ${componentStyling('accordion')}

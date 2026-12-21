@@ -15754,7 +15754,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-structural skin times panels, dialogs, menus and changes to layout. disclosure form-input forms offcanvas process-list search"
+              data-token-keywords="--mo-duration-structural skin times panels, dialogs, menus and changes to layout. accordion disclosure form-input forms offcanvas process-list search"
             >
               <button
                 aria-label="Copy --mo-duration-structural"
@@ -15801,7 +15801,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by disclosure, form-input, forms, offcanvas, process-list, search.
+                Used by accordion, disclosure, form-input, forms, offcanvas, process-list, search.
               </p>
             </li>
             <li

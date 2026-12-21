@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. Review the [step 105 follow-ups](integration-checks.md#105-follow-ups) for the status of the [97l proposals](integration-checks.md#proposed-follow-ups) and the new findings.
 
-- [ ] [126 · Accordion motion](refinement-prompts.md#126-accordion-motion) · `2.0/126-accordion-motion` — Open and close Accordion panels with structural motion.
 - [ ] [127 · Busy state](refinement-prompts.md#127-busy-state) · `2.0/127-busy-state` — Add a busy state to CTA and Search.
 - [ ] [128 · Reflective light](refinement-prompts.md#128-reflective-light) · `2.0/128-reflective-light` — Add opt-in pointer light to Teaser cards and the Hero action.
 - [ ] [129 · Rolling numerals](refinement-prompts.md#129-rolling-numerals) · `2.0/129-rolling-numerals` — Add opt-in rolling numerals to Stats Group.
@@ -337,4 +336,5 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [123 · Pressed state](refinement-prompts.md#123-pressed-state) · `2.0/123-pressed-state` · [#340](https://github.com/emulsify-ds/emulsify-ui-kit/pull/340) — Give every control a pressed state that settles on release.
 - [x] [124 · Edges and contrast](refinement-prompts.md#124-edges-and-contrast) · `2.0/124-edges-and-contrast` · [#341](https://github.com/emulsify-ds/emulsify-ui-kit/pull/341) — Strengthen control edges, honour prefers-contrast and show Tabs overflow.
 - [x] [125 · Type roles](refinement-prompts.md#125-type-roles) · `2.0/125-type-roles` · [#342](https://github.com/emulsify-ds/emulsify-ui-kit/pull/342) — Name label, subhead and numeric roles, and hyphenate long words.
+- [x] [126 · Accordion motion](refinement-prompts.md#126-accordion-motion) · `2.0/126-accordion-motion` · [#343](https://github.com/emulsify-ds/emulsify-ui-kit/pull/343) — Open and close Accordion panels with structural motion.
 - [x] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` · [#336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) — [Recheck the candidate](integration-checks.md#105-integration-recheck) after steps 99–119, including deployed Drupal and both upgrade paths.

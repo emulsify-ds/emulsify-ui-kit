@@ -150,7 +150,9 @@ For a dialog or popover, use `@starting-style` for its first frame and transitio
 
 Run `npm run test:motion` after `npm run storybook-build` to check both directions in Chrome with normal and reduced motion. Include these cases in manual reviews too.
 
-- Open and close Offcanvas (including Gallery and the Header drawer), its backdrop, Disclosure, Accordion, navigation submenus, Search, the select picker and the combobox. Check the indicator separately when the panel switches instantly.
+- Open and close Offcanvas (including Gallery and the Header drawer), its backdrop, Disclosure, navigation submenus, Search, the select picker and the combobox. Check the indicator separately when the panel switches instantly.
+- Reverse an Accordion toggle mid-fold. Air and Classic transition `block-size` between zero and `auto` over the structural duration. A discrete `content-visibility` transition lets the content fade out before the panel hides it. The fade starts 30% into opening and ends 30% before closing finishes. The icon turns over the spatial duration. Each bulk action starts all affected panels together.
+- Check that Tab skips a closing Accordion panel and that links and find-in-page reveal it immediately. Structure only and reduced motion skip both transitions. Without `interpolate-size: allow-keywords` and discrete transitions, the panel changes size immediately.
 - Scroll both ways past Back to Top and the navigation scroll controls. Reverse Slider selections before the first scroll paints.
 - Select and clear choices, add and remove chips, and focus and blur floating labels. Check hover, keyboard focus and press feedback on links, buttons, fields, Teaser and Gallery.
 - A first render of Process List, animated Stats Group or a field error has no matching close action. Video poster dismissal and a scroll to a destination are also one-way actions.

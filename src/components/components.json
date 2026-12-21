@@ -321,6 +321,7 @@
             "collapse",
             "expand"
           ],
+          "data-accordion-reveal": [],
           "data-cta-variant": [
             "clean"
           ]

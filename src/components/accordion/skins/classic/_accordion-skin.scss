@@ -1,10 +1,13 @@
 // Classic styles Accordion.
 
 @use '../../../../base' as *;
+@use '../../accordion-motion';
 
 $rule-color: color-mix(in srgb, var(--clr-primary) 25%, transparent);
 
 @include skin {
+  @include accordion-motion.motion;
+
   .accordion {
     --local-accordion-rule-color: #{$rule-color};
 
@@ -57,13 +60,7 @@ $rule-color: color-mix(in srgb, var(--clr-primary) 25%, transparent);
     }
 
     .cta__icon {
-      @include state-transition(transform, $category: spatial);
-
       color: var(--clr-secondary);
-    }
-
-    &[aria-expanded='true'] .cta__icon {
-      @include state-enter;
     }
   }
 
