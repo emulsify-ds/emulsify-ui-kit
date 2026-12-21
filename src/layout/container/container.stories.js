@@ -14,7 +14,6 @@ import docs from './container.docs.js';
 import schema from './container.yml';
 import containerTwig from './container.twig';
 import gridTwig from '../grid/grid.twig';
-import './container.js';
 
 const { argTypes: widthControls, args: widthDefaults } =
   createContainerWidthControls({ componentName: 'Container' });
@@ -91,6 +90,16 @@ export default {
 
 export const Container = {
   parameters: { percy: { additionalSnapshots: containerGradients } },
+  loaders: [
+    async ({ args }) => {
+      // Only the moving background needs the viewport behavior in this preview.
+      if (
+        args.container__ambient &&
+        activeGradients.includes(args.container__gradient)
+      )
+        await import('./container.js');
+    },
+  ],
   render: renderTwig(
     ({
       width,
