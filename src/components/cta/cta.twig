@@ -6,6 +6,8 @@
  # - cta__url: URL string for an anchor.
  # - cta__element: Use an anchor for navigation, a button for an action, or a span for presentational content.
  # - cta__button_type: Native type attribute for buttons. Defaults to button to prevent accidental form submission.
+ # - cta__busy: Start a button busy and prevent repeat activation. Ignored on links and spans.
+ # - cta__busy_label: Localized status announced once when a button becomes busy. Ignored on links and spans.
  # - cta__controls: ID of the region that a disclosure button shows and hides.
  # - cta__expanded: Open the controlled region when the disclosure behavior attaches.
  # - cta__collapse: Hide the controlled region or keep it available to Find in page.
@@ -40,6 +42,24 @@
 {% set cta__classes = cta__attributes.class|default([]) %}
 {% set cta__classes = cta__classes is iterable ? cta__classes : [cta__classes] %}
 {% set cta__extra_classes = cta__additional_classes|default([])|merge(cta__blockname ? [cta__base_class] : [])|merge(cta__classes) %}
+
+{% if cta__element == 'button' %}
+  {% set cta__attributes = cta__attributes|merge({
+    'data-cta-busy-label': cta__busy_label|default('Loading'),
+  }) %}
+  {% if cta__busy is same as(true) %}
+    {% set cta__extra_classes = cta__extra_classes|merge(['js-cta__button']) %}
+    {# Block native submission until the focusable behavior attaches. #}
+    {% if cta__attributes.disabled is not defined or cta__attributes.disabled is same as(false) or cta__attributes.disabled is null %}
+      {% set cta__attributes = cta__attributes|merge({ disabled: true, 'data-cta-enable-on-attach': 'true' }) %}
+    {% endif %}
+    {% set cta__attributes = cta__attributes|merge({
+      'data-cta-previous-disabled': cta__attributes['aria-disabled'] ?? null,
+      'aria-disabled': 'true',
+      'data-cta-busy': 'true',
+    }) %}
+  {% endif %}
+{% endif %}
 
 {% set cta__controls = cta__controls|default('')|trim %}
 {% if cta__element == 'button' and cta__controls is not same as('') %}

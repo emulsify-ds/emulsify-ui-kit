@@ -276,6 +276,18 @@ test('hydrates a busy disclosure without changing its state and restores server 
   expect(toggle.hasAttribute('data-cta-busy')).toBe(false);
 });
 
+test('respects authored disabled attributes when clearing a busy button', () => {
+  const { root, toggle } = render({
+    cta__controls: null,
+    cta__busy: true,
+    cta__attributes: { disabled: true, 'aria-disabled': 'true' },
+  });
+  behavior.attach(root);
+  requestBusy(toggle, false);
+  expect(toggle.disabled).toBe(true);
+  expect(toggle.getAttribute('aria-disabled')).toBe('true');
+});
+
 test.each(['a', 'span'])('ignores busy state on %s', (element) => {
   const { root, toggle } = render({ cta__element: element, cta__busy: true });
   behavior.attach(root);

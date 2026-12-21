@@ -3138,6 +3138,28 @@
           "required": false
         },
         {
+          "name": "cta__busy",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Busy",
+          "description": "Start a button busy and prevent repeat activation. Ignored on links and spans.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "cta__busy_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Busy announcement",
+          "description": "Localized status announced once when a button becomes busy. Ignored on links and spans.",
+          "required": false,
+          "default": "Loading"
+        },
+        {
           "name": "cta__button_type",
           "type": [
             "string",
@@ -3322,6 +3344,12 @@
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-cta-busy": [
+            "true"
+          ],
+          "data-cta-busy-label": [
+            "Loading"
+          ],
           "data-cta-close-on-escape": [
             "false",
             "true"
@@ -3330,10 +3358,14 @@
             "hidden",
             "until-found"
           ],
+          "data-cta-enable-on-attach": [
+            "true"
+          ],
           "data-cta-expanded": [
             "false",
             "true"
           ],
+          "data-cta-previous-disabled": [],
           "data-cta-variant": [
             "clean",
             "link",
@@ -3427,7 +3459,8 @@
           ]
         },
         "hooks": [
-          "js-cta"
+          "js-cta",
+          "js-cta__button"
         ],
         "sharedClasses": [
           "visually-hidden"

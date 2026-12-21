@@ -1,5 +1,12 @@
 /**
- * @file Enhances .js-cta disclosure buttons with visible region state.
+ * @file Enhances .js-cta disclosures and server-busy .js-cta__button actions.
+ *
+ * emulsify-cta-requests listens for emulsify:set-busy on the document.
+ * The emulsify-cta-busy key attaches only to requested buttons to update
+ * data-cta-busy and aria-disabled, block clicks, Enter and Space without
+ * moving focus, announce data-cta-busy-label and emit emulsify:busy.
+ * data-cta-enable-on-attach and data-cta-previous-disabled preserve authored
+ * disabled states for server-rendered busy buttons.
  *
  * Reads aria-controls and the data-cta-expanded, data-cta-collapse, and
  * data-cta-close-on-escape options. Native activation, beforematch, and
@@ -14,20 +21,23 @@
   const { Drupal, once } = window;
   if (!Drupal?.behaviors || !once) return;
 
-  const selector = '.js-cta';
+  const busyId = 'emulsify-cta-busy';
+  const requestsId = 'emulsify-cta-requests';
+  const actions = new WeakMap();
   const onceId = 'emulsify-cta-toggle';
   const cleanups = new WeakMap();
 
   /**
-   * Selects toggles in a behavior context, including the context itself.
+   * Selects buttons in a behavior context, including the context itself.
    *
    * @param {Document|Element|DocumentFragment} context - Behavior context.
-   * @returns {Element[]} Matching toggle elements.
+   * @param {string} selector - Static CTA hook.
+   * @returns {Element[]} Matching CTA buttons.
    */
-  function togglesIn(context) {
-    const toggles = [...context.querySelectorAll(selector)];
-    if (context.matches?.(selector)) toggles.unshift(context);
-    return toggles;
+  function buttonsIn(context, selector) {
+    const buttons = [...context.querySelectorAll(selector)];
+    if (context.matches?.(selector)) buttons.unshift(context);
+    return buttons;
   }
 
   /**
@@ -40,6 +50,116 @@
   function restoreAttribute(element, attribute, value) {
     if (value === null) element.removeAttribute(attribute);
     else element.setAttribute(attribute, value);
+  }
+
+  /**
+   * Keeps an action focusable while its owner waits for work to finish.
+   *
+   * @param {HTMLButtonElement} button - Native CTA button.
+   */
+  function attachBusy(button) {
+    const controller = new AbortController();
+    const { signal } = controller;
+    const initial = button.hasAttribute('data-cta-busy');
+    const enableOnAttach = button.hasAttribute('data-cta-enable-on-attach');
+    let disabled;
+    let status;
+    let announcement;
+
+    /** Publishes the localized message after the live region is registered. */
+    function announce() {
+      status.textContent = button.dataset.ctaBusyLabel;
+    }
+
+    /** Removes the pending or published status without announcing completion. */
+    function clearStatus() {
+      clearTimeout(announcement);
+      status?.remove();
+      status = null;
+    }
+
+    /**
+     * Applies an idempotent request and notifies listeners after the change.
+     *
+     * @param {boolean} busy - Whether to block another activation.
+     * @param {boolean} [hydrate=false] - Adopt the state rendered by Twig.
+     */
+    function setBusy(busy, hydrate = false) {
+      if (busy === Boolean(status)) return;
+      if (busy) {
+        disabled = hydrate
+          ? button.getAttribute('data-cta-previous-disabled')
+          : button.getAttribute('aria-disabled');
+        button.setAttribute('aria-disabled', 'true');
+        button.setAttribute('data-cta-busy', 'true');
+        status = button.ownerDocument.createElement('span');
+        status.className = 'visually-hidden';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        // Keep adjacent disclosure triggers and panels together.
+        button.parentNode.append(status);
+        announcement = setTimeout(announce, 50);
+      } else {
+        clearStatus();
+        button.removeAttribute('data-cta-busy');
+        restoreAttribute(button, 'aria-disabled', disabled);
+      }
+      button.dispatchEvent(
+        new CustomEvent('emulsify:busy', { bubbles: true, detail: { busy } }),
+      );
+    }
+
+    /**
+     * Intercepts activation before disclosure, form and project handlers.
+     *
+     * @param {MouseEvent|KeyboardEvent} event - Button input.
+     */
+    function guard(event) {
+      if (!status || ('key' in event && !['Enter', ' '].includes(event.key)))
+        return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+
+    /** Restores the button as rendered, including an initial busy state. */
+    function cleanup() {
+      controller.abort();
+      if (status) {
+        clearStatus();
+        restoreAttribute(button, 'aria-disabled', disabled);
+        button.removeAttribute('data-cta-busy');
+      }
+      if (enableOnAttach) button.disabled = true;
+      if (initial) {
+        button.setAttribute('aria-disabled', 'true');
+        button.setAttribute('data-cta-busy', 'true');
+      }
+    }
+
+    actions.set(button, { setBusy, cleanup });
+    for (const type of ['mousedown', 'click', 'keydown', 'keypress', 'keyup'])
+      button.addEventListener(type, guard, { capture: true, signal });
+    if (enableOnAttach) button.disabled = false;
+    if (initial) setBusy(true, true);
+  }
+
+  /**
+   * Listen in capture so a project can send a non-bubbling request directly
+   * to a button. Ordinary CTAs need no listeners until work starts.
+   *
+   * @param {CustomEvent} event - Project request.
+   */
+  function requestBusy(event) {
+    const button = event.target;
+    const busy = event.detail?.busy;
+    if (
+      button.tagName !== 'BUTTON' ||
+      !button.hasAttribute('data-cta-busy-label') ||
+      typeof busy !== 'boolean'
+    )
+      return;
+    if (busy && once(busyId, [button]).length) attachBusy(button);
+    actions.get(button)?.setBusy(busy);
   }
 
   /**
@@ -150,12 +270,21 @@
 
   Drupal.behaviors.emulsifyCta = {
     /**
-     * Enhances rendered buttons with a region in the same document.
+     * Enhances buttons and pairs disclosures with their regions.
      *
      * @param {Document|Element|DocumentFragment} [context=document] - Root to enhance.
      */
     attach(context = document) {
-      for (const toggle of togglesIn(context)) {
+      const doc = context.ownerDocument ?? context;
+      if (once(requestsId, [doc.documentElement]).length)
+        doc.addEventListener('emulsify:set-busy', requestBusy, true);
+      for (const button of once(
+        busyId,
+        buttonsIn(context, '.js-cta__button'),
+      )) {
+        if (button.tagName === 'BUTTON') attachBusy(button);
+      }
+      for (const toggle of buttonsIn(context, '.js-cta')) {
         if (toggle.tagName !== 'BUTTON') continue;
         const region = toggle.ownerDocument.getElementById(
           toggle.getAttribute('aria-controls') ?? '',
@@ -173,7 +302,18 @@
      */
     detach(context = document, settings, trigger) {
       if (trigger !== 'unload') return;
-      for (const toggle of once.remove(onceId, togglesIn(context))) {
+      const doc = context.ownerDocument ?? context;
+      if (context === doc || context === doc.documentElement) {
+        doc.removeEventListener('emulsify:set-busy', requestBusy, true);
+        once.remove(requestsId, [doc.documentElement]);
+      }
+      const buttons = Array.from(once.find(busyId, context));
+      if (actions.has(context)) buttons.push(context);
+      for (const button of once.remove(busyId, buttons)) {
+        actions.get(button)?.cleanup();
+        actions.delete(button);
+      }
+      for (const toggle of once.remove(onceId, buttonsIn(context, '.js-cta'))) {
         cleanups.get(toggle)?.();
         cleanups.delete(toggle);
       }

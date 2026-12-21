@@ -30,6 +30,16 @@ props:
       description: Native type attribute for buttons. Defaults to button to prevent accidental form submission.
       enum: [button, submit, reset, null]
       default: button
+    cta__busy:
+      type: [boolean, 'null']
+      title: Busy
+      description: Start a button busy and prevent repeat activation. Ignored on links and spans.
+      default: false
+    cta__busy_label:
+      type: [string, 'null']
+      title: Busy announcement
+      description: Localized status announced once when a button becomes busy. Ignored on links and spans.
+      default: Loading
     cta__controls:
       type: [string, 'null']
       title: Controlled region
