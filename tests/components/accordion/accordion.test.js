@@ -268,6 +268,41 @@ describe.each(['CTA first', 'Accordion first'])('%s', (order) => {
     expect(document.activeElement).toBe(expand);
   });
 
+  test('protects focus only during a fold and restores search on completion', async () => {
+    document.body.innerHTML = render();
+    attach(document);
+    const button = getToggle();
+    const panel = getPanel(button);
+    const fold = () => {
+      const { promise, resolve } = Promise.withResolvers();
+      panel.getAnimations = () => [
+        { transitionProperty: 'content-visibility', finished: promise },
+      ];
+      button.click();
+      expect(panel.hasAttribute('inert')).toBe(true);
+      return resolve;
+    };
+
+    button.click();
+    const first = fold();
+    panel.dispatchEvent(new Event('beforematch', { bubbles: true }));
+    expect(panel.hasAttribute('inert')).toBe(false);
+    expect(panel.closest('[data-accordion-reveal]')).toBeNull();
+    const second = fold();
+    first();
+    await Promise.resolve();
+    expect(panel.hasAttribute('inert')).toBe(true);
+    second();
+    await Promise.resolve();
+    expect(panel.hasAttribute('inert')).toBe(false);
+    expect(panel.getAttribute('hidden')).toBe('until-found');
+
+    button.click();
+    fold();
+    detach(document);
+    expect(panel.hasAttribute('inert')).toBe(false);
+  });
+
   test('restores the server-rendered accordion when it unloads', () => {
     document.body.innerHTML = render({ accordion__show_controls: true });
     const root = document.querySelector('.js-accordion');

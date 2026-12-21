@@ -7,7 +7,9 @@
  * .js-accordion roots and .js-accordion__toggle buttons. After CTA updates
  * aria-expanded, individual clicks (including keyboard activation) link to
  * .js-accordion__item. Capturing emulsify:fragment reveals nested items without
- * moving focus. Unload releases listeners and restores bulk button states.
+ * moving focus. data-accordion-reveal skips motion for links and beforematch.
+ * Folding panels are inert until hidden. Unload restores their interactivity,
+ * releases listeners and restores bulk button states.
  */
 
 Drupal.behaviors.emulsifyAccordion =
@@ -23,6 +25,7 @@ Drupal.behaviors.emulsifyAccordion =
     const bulkSelector = '.js-accordion__bulk';
     const rootCleanups = new WeakMap();
     const fragments = new WeakMap();
+    const folds = new WeakMap();
 
     /**
      * Searches a context that can itself match the hook.
@@ -66,6 +69,35 @@ Drupal.behaviors.emulsifyAccordion =
         toggle.getAttribute('aria-controls'),
       );
       return item && panel?.closest(itemSelector) === item ? panel : null;
+    }
+
+    /**
+     * Release only the temporary inert state owned by Accordion.
+     *
+     * @param {Element} panel - A panel reopening, finishing or detaching.
+     */
+    function releasePanel(panel) {
+      if (folds.delete(panel)) panel.removeAttribute('inert');
+    }
+
+    /**
+     * Keep Tab out while CSS defers hiding the body. Once hidden, the panel
+     * must be searchable again, even if the transition was interrupted.
+     *
+     * @param {HTMLElement} panel - The panel just collapsed by CTA.
+     */
+    function guardFocus(panel) {
+      if (panel.hasAttribute('inert')) return;
+      for (const effect of panel.getAnimations?.() ?? []) {
+        if (effect.transitionProperty !== 'content-visibility') continue;
+        folds.set(panel, effect);
+        panel.setAttribute('inert', '');
+        /** Ignore stale completions after a rapid close, open and close. */
+        function release() {
+          if (folds.get(panel) === effect) releasePanel(panel);
+        }
+        effect.finished.then(release, release);
+      }
     }
 
     /**
@@ -266,10 +298,14 @@ Drupal.behaviors.emulsifyAccordion =
         (button) => button.closest(itemSelector).contains(target),
       );
       if (!toggle) return;
+      const item = toggle.closest(itemSelector);
+      item.setAttribute('data-accordion-reveal', '');
       if (!isExpanded(toggle)) requestExpanded(toggle, true);
+      // Commit the revealed layout before restoring ordinary toggle motion.
+      item.getBoundingClientRect();
+      item.removeAttribute('data-accordion-reveal');
       if (event.type === 'beforematch') return;
 
-      const item = toggle.closest(itemSelector);
       detail.start = item;
       const win = root.ownerDocument.defaultView;
       win.cancelAnimationFrame(scrollFrame);
@@ -311,6 +347,8 @@ Drupal.behaviors.emulsifyAccordion =
         return;
       }
       if (prepareToggle(toggle)) openFragment(root.ownerDocument, toggle);
+      else if (event.detail.expanded) releasePanel(event.detail.region);
+      else guardFocus(event.detail.region);
       updateControls(root);
     }
 
@@ -368,6 +406,9 @@ Drupal.behaviors.emulsifyAccordion =
        */
       detach(context, settings, trigger) {
         if (trigger !== 'unload') return;
+        for (const panel of within(context, '.js-accordion__panel')) {
+          releasePanel(panel);
+        }
         once.remove(
           'emulsify-accordion-toggle',
           within(context, toggleSelector),

@@ -3,8 +3,11 @@
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/glass';
 @use '../../../../skins/air/lib/interaction';
+@use '../../accordion-motion';
 
 @include skin {
+  @include accordion-motion.motion;
+
   .accordion {
     --local-accordion-rule-color: #{glass.hairline()};
     --local-accordion-gap: #{space(12)};
