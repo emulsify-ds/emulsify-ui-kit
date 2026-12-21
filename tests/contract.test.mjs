@@ -99,10 +99,12 @@ const booleanPropNames = new Set([
   'required',
   'selected',
   // Adjectives for roles or states, including adjacent pager ellipses.
+  'ambient',
   'background',
   'busy',
   'decorative',
   'dismissible',
+  'entrance',
   'live',
   'next',
   'previous',

@@ -15,6 +15,15 @@ function render(props) {
   return document.body.firstElementChild;
 }
 
+test('opts into an entrance only with an explicit boolean', () => {
+  for (const value of [undefined, false, null, 'false']) {
+    expect(
+      render({ hero__entrance: value }).dataset.heroEntrance,
+    ).toBeUndefined();
+  }
+  expect(render({ hero__entrance: true }).dataset.heroEntrance).toBe('true');
+});
+
 test('only opts the primary action into pointer light', () => {
   const hero__ctas = [
     { content: 'Visit', url: '/visit' },

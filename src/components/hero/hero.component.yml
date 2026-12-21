@@ -56,6 +56,11 @@ props:
             type: [string, 'null']
           icon_position:
             enum: [left, right, null]
+    hero__entrance:
+      type: [boolean, 'null']
+      title: Entrance
+      description: Arrive with a short entrance on first paint.
+      default: false
     hero__pointer_light:
       type: [boolean, 'null']
       title: Pointer light

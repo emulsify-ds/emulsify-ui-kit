@@ -52,6 +52,16 @@ props:
       description: Choose a brand gradient for the section. Each gradient uses the dark variation of its colorway and sits behind any texture.
       enum: [none, option-1, option-2, option-3, null]
       default: none
+    container__ambient:
+      type: [boolean, 'null']
+      title: Ambient motion
+      description: Allow slow ambient motion in the section's background when a brand gradient is selected.
+      default: false
+    container__pause_label:
+      type: [string, 'null']
+      title: Pause label
+      description: Label for the checkbox that pauses background motion.
+      default: Pause background motion
     container__texture:
       type: [string, 'null']
       title: Background texture

@@ -76,6 +76,8 @@ A section that supplies a cover directly in the Container prefix (Banner) or suf
 
 In the skin’s gradient rule, `container-utils.gradient-over-media()` reuses the Container’s background image on the translucent layer. Air uses 68%, 62% and 58% opacity for Options 1–3. Classic uses 56%, 52% and 48%. The full gradient underneath remains visible while the media loads or if it fails. Without a cover, only the original gradient paints. Structure only shows the cover without either decorative layer.
 
+When [ambient motion](#motion-categories) is enabled in Air, `.container__ambient` clips a moving `::before` gradient at −2. It replaces the static overlay on a cover and keeps the same opacity. Clipping just this layer leaves focus rings and content outside the animation. The texture and cover stay in place.
+
 With reduced motion, a background video shows its poster until the viewer starts playback. In forced colors mode, the cover, playback control, texture and gradient disappear and text uses system colors. Banner and Hero pass the internal `data-video-cover` marker through `video__attributes` so Video also stops decoding the hidden cover. The viewer can resume playback when the control returns.
 
 ## Base API
@@ -181,6 +183,12 @@ Skins inherit the original duration and standard easing until they set a categor
 **Stats Group numerals.** The default `stats_group__numerals` value is `static`. For `rolling`, Air and Classic include the [Stats Group motion mixin](../src/components/stats-group/_stats-group-motion.scss). It sets `--stats-group-numerals: rolling` on the metric. Structure only and project skins that omit the setting keep the server-rendered text. Reduced motion, the WordPress editor and pages without JavaScript also show the final values immediately.
 
 At 40% visibility the behavior runs once per group. Each metric starts 40 ms after the previous one, together with its optional slide. The digit strips use the entrance duration capped at 800 ms and the entrance curve, with the settle curve on the last digit. The original text keeps the metric sized and accessible while an `aria-hidden` copy moves. Check the formatted example in [Stats Group](../src/components/stats-group/stats-group.docs.js) at narrow widths and 200% zoom.
+
+**Hero entrance.** Set `hero__entrance: true` for a one-time introduction in Air or Classic. The [entrance mixin](../src/components/hero/_hero-entrance.scss) uses `@starting-style` and the entrance curve. The heading rises by `--mo-distance-md` (8px). Text and actions rise and fade in after 70ms and 140ms respectively. Each transition lasts up to 400ms. The media scales from 1.03 to 1 over the whole sequence (540ms in Air, 473ms in Classic). The heading and media stay visible, and the image keeps its loading priority. Leave this off on a Hero that AJAX replaces, since a new element has its own first paint.
+
+**Ambient gradient.** Set `container__ambient: true` with a gradient to let Air slowly shift the background. A linear transform alternates between −1% and 1% on each axis and −0.75° and 0.75° of rotation. Each pass lasts 30 seconds. The [Container behavior](../src/layout/container/container.js) marks visible sections with `active`. Losing that class pauses the animation at its current position. The **Pause background motion** checkbox keeps it paused even after scrolling back. Translate its label through `container__pause_label`. Without scripting the gradient stays still.
+
+Both effects default to off. Reduced motion, print, the WordPress block editor and Structure only skip both. Forced colors hide the gradient and its pause control. Classic keeps its gradient static.
 
 ### Surfaces and messages
 

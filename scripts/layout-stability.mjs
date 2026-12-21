@@ -72,6 +72,8 @@ const checks = [
     args: 'cta__element:button;ctaIcon:arrow-left;cta__icon_position:left',
   },
   ...[
+    'hero__entrance:!true;hero__height:full',
+    'hero__entrance:!true;hero__height:half',
     'hero__media_type:video;videoBackground:!true',
     'hero__media_type:illustration;hero__alignment:center',
     'hero__layout:split;hero__media_alignment:right;hero__height:half',

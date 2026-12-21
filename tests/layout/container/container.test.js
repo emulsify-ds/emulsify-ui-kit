@@ -14,6 +14,37 @@ function renderContainer(props) {
   return document.body.firstElementChild;
 }
 
+test('only opts a valid gradient into ambient motion', () => {
+  for (const gradient of ['option-1', 'option-2', 'option-3']) {
+    const props = { container__gradient: gradient };
+    expect(
+      renderContainer(props).querySelector('.container__ambient'),
+    ).toBeNull();
+    const section = renderContainer({
+      ...props,
+      container__ambient: true,
+      container__pause_label: 'Pause the gradient',
+    });
+    expect(section.dataset.componentAmbient).toBe('true');
+    expect(
+      section.querySelector('.container__ambient').getAttribute('aria-hidden'),
+    ).toBe('true');
+    expect(section.querySelector('.container__pause').textContent.trim()).toBe(
+      'Pause the gradient',
+    );
+  }
+  for (const gradient of [undefined, 'none', 'option-4']) {
+    const section = renderContainer({
+      container__gradient: gradient,
+      container__ambient: true,
+    });
+    expect(section.dataset.componentAmbient).toBeUndefined();
+    expect(
+      section.querySelector('.container__ambient, .container__pause'),
+    ).toBeNull();
+  }
+});
+
 test('writes the section id and layout attributes on the wrapper', () => {
   const container = renderContainer({
     container__element: 'section',

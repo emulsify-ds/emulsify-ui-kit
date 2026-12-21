@@ -1,0 +1,64 @@
+@use '../../base' as *;
+
+// Only the first rendered frame has a starting style. Keep the heading and
+// the likely LCP image visible throughout, including during the copy stagger.
+@mixin entrance {
+  $duration: min(400ms, #{motion-duration(entrance)});
+  $step: 70ms;
+  $rise: 0 var(--mo-distance-md, #{space(8)});
+
+  @media screen {
+    @include motion-safe {
+      .container--hero[data-hero-entrance]:not(
+          :where(.editor-styles-wrapper, .editor-styles-wrapper *)
+        ) {
+        .hero__heading {
+          @include transition(translate, $duration, $category: entrance);
+          @include state-enter;
+          @include transition-start($translate: $rise);
+        }
+
+        .hero__text,
+        .hero__actions {
+          @include transition(
+            (translate, opacity),
+            $duration,
+            $category: entrance
+          );
+          @include state-enter;
+          @include transition-start($opacity: 0, $translate: $rise);
+        }
+
+        .hero__text {
+          transition-delay: $step;
+        }
+
+        .hero__actions {
+          transition-delay: $step * 2;
+        }
+
+        // Never hide a focus ring during the stagger, even for an inline link.
+        .hero__text:focus-within,
+        .hero__actions:focus-within {
+          transition: none;
+        }
+
+        &[data-hero-layout='split'] > .hero__media {
+          overflow: clip;
+        }
+
+        // Leave the scrim, captions and the video toggle in place.
+        > .hero__media :is(img, .video__media),
+        > .hero__media > :is(svg, canvas) {
+          @include transition(
+            scale,
+            calc(#{$duration} + #{$step * 2}),
+            $category: entrance
+          );
+          @include state-enter;
+          @include transition-start($scale: 1.03);
+        }
+      }
+    }
+  }
+}

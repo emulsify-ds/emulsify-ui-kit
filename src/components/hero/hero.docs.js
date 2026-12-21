@@ -46,6 +46,7 @@ Overlay fills the section with media behind the copy. Split fills the left or ri
 | Composed illustration | Choose Illustration to render an SVG in \`hero__media_content\`. |
 | Photo on the right | Choose Split with Media Alignment set to Right. |
 | Content height | Choose Auto under Hero Height. |
+| First paint | Turn on Hero Entrance under Behavior. Try Full screen and Half screen, reloading the preview for each. |
 | Pointer light | Choose None under Media Type, turn on Pointer Light and compare None and Option 1 under Brand Gradient. |
 
 Set \`hero__pointer_light\` to \`true\` to let Air light the first action under a fine pointer. The default is off. The second action keeps its usual hover. Without a primary action the option has no effect.
@@ -55,6 +56,10 @@ The story starts at Full screen to show the largest option. In Twig, \`hero__hei
 Set \`hero__alignment\` to \`left\` (default), \`center\` or \`right\` for the copy. Set \`hero__media_alignment\` to \`left\` or \`right\` (default) to place Split media. Use \`hero__media_position\` to keep the \`center\` (default), \`top\`, \`bottom\`, \`left\` or \`right\` of cropped media in view.
 
 The Hero paints its background by default. Choose \`option-1\`, \`option-2\` or \`option-3\` for \`hero__gradient\` to select the dark variation. Add \`waves\`, \`blueprint\`, \`dot-grid\` or \`contour\` with \`hero__texture\` (default \`none\`). In Overlay, the texture sits over the gradient and cover media. The default \`none\` respects \`hero__show_background\`. [Compare the gradients](./?path=/story/layout-container--gradients).
+
+Set \`hero__entrance: true\` for a short introduction to the page. In Air and Classic the heading rises, the media settles from 103% to its final size, and the text and actions rise and fade in. The heading and media stay visible throughout. The default is off.
+
+The entrance runs once when the browser first renders the Hero. Leave it off if AJAX replaces the Hero, since a replacement gets a fresh entrance. Structure only, reduced motion, the WordPress block editor and browsers without starting styles show the final view immediately.
 
 ## Accessibility
 
@@ -69,6 +74,7 @@ Choose the heading level from the page outline and preserve the source order of 
 - At 400% zoom, verify the heading, copy, actions, and media all fit their containers.
 - Check contrast for copy and focus indicators against the hero background in light and dark variations.
 - Enable reduced motion and verify background media remains paused until requested.
+- Reload with Hero Entrance on. Check that the heading and media stay visible and that reduced motion skips the entrance.
 
 ## Content guidelines
 

@@ -1,8 +1,11 @@
 // Classic skin for Hero.
 @use '../../../../base' as *;
 @use '../../hero-scrim';
+@use '../../hero-entrance';
 
 @include skin {
+  @include hero-entrance.entrance;
+
   .container--hero {
     &[data-component-background-media] {
       @include hero-scrim.scrim(91%);

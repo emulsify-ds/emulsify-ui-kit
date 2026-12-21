@@ -348,6 +348,14 @@ const storyStates = {
     })),
   ],
   'layout-container--container': [
+    {
+      label: 'ambient gradient with a pause option',
+      args: 'container__gradient:option-1;container__ambient:!true',
+      expected: '[data-component-ambient]:has(> .container__pause input)',
+      gradientSurface: gradientSurface('option-1'),
+      reducedMotion: 'no-preference',
+      variations: ['light'],
+    },
     ...colorways.map((colorway) => ({
       label: `${colorway} blueprint`,
       colorway,
@@ -609,6 +617,11 @@ const storyStates = {
     { label: 'map', args: 'embedSource:map;embed__ratio:4-3' },
   ],
   [heroStory]: [
+    ...['full', 'half'].map((height) => ({
+      label: `entrance at ${height} height`,
+      args: `hero__entrance:!true;hero__height:${height}`,
+      expected: `[data-hero-entrance][data-hero-height="${height}"]`,
+    })),
     {
       label: 'background video',
       args: 'hero__media_type:video;hero__height:three-quarters;hero__media_alignment:left;videoBackground:!true;showSecondaryCta:!false',

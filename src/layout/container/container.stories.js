@@ -90,6 +90,16 @@ export default {
 
 export const Container = {
   parameters: { percy: { additionalSnapshots: containerGradients } },
+  loaders: [
+    async ({ args }) => {
+      // Only the moving background needs the viewport behavior in this preview.
+      if (
+        args.container__ambient &&
+        activeGradients.includes(args.container__gradient)
+      )
+        await import('./container.js');
+    },
+  ],
   render: renderTwig(
     ({
       width,
@@ -178,6 +188,12 @@ export const Container = {
       control: 'text',
       table: content,
     },
+    container__ambient: {
+      name: 'Container Ambient',
+      control: 'boolean',
+      if: { arg: 'container__gradient', neq: 'none' },
+      table: { category: 'Behavior' },
+    },
   },
   args: {
     container__style: fixture.container__style,
@@ -192,6 +208,7 @@ export const Container = {
     container__heading: fixture.container__heading,
     container__subheading: fixture.container__subheading,
     container__text: fixture.container__text,
+    container__ambient: fixture.container__ambient,
   },
 };
 
