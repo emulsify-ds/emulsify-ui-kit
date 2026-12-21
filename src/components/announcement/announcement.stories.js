@@ -48,7 +48,7 @@ export default {
             announcement__type: 'emergency',
             announcement__heading: 'Leave the library now',
             announcement__content:
-              'Use the nearest marked exit and follow instructions from staff.',
+              'Use the nearest marked exit and follow instructions from staff',
             showPrimaryCta: false,
           },
         },
