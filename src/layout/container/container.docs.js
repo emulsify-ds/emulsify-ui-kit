@@ -42,16 +42,21 @@ Use \`container__intro__position\` to place the introduction before or after the
 
 Use \`container__texture\` to choose Waves, Blueprint, Dot Grid, or Contour, or leave the default of \`none\`. The \`contained\` style confines the texture to the inner panel. In Storybook, the Container story starts with Cast Iron light and paints the selected colorway's background automatically. The Appearance controls reveal Background Texture when Show Background Texture is on. The Content controls edit the introduction.
 
+Select a gradient, then enable Container Ambient under Behavior to preview a slowly moving background in Air. The default is off. With \`container__ambient: true\`, only the gradient moves. The texture, cover and content stay in place. Classic and Structure only stay still.
+
 ## Accessibility
 
 Choose a wrapper element appropriate to the page structure. Use a heading level from 2 to 6 that follows the page outline. A section anchor uses a stable, unique suffix. Test the reading order when placing the introduction after the content.
 
-The container itself adds no keyboard stop. Choose landmark elements only when they support the page structure and give each important region a useful name. Child content and links remain available without JavaScript. The enhancement marks viewport state for optional effects.
+An animated gradient adds a **Pause background motion** checkbox before the content. Motion pauses when the section leaves the viewport. Checking the box keeps it paused when you return. Reduced motion, forced colors, print, the WordPress block editor and browsing without JavaScript keep the background still and omit the control.
+
+Choose landmark elements only when they support the page structure and give each important region a useful name. Child content and links remain available without JavaScript.
 
 The texture conveys no information. It disappears in print, forced colors, and browsers without mask support. The built-in tint keeps body, heading, link, hovered link, and secondary text at 4.5:1 or higher over a fully visible line of the texture when the section paints its colorway background.
 
 ### Testing checklist
 
+- On an animated gradient, tab to Pause background motion and press Space. Scroll away and back, then press Space to resume.
 - Use the keyboard to tab through the children and check that moving the introduction after the content preserves a meaningful focus order.
 - With a screen reader, check the selected wrapper semantics, heading level, and order of the introduction and children.
 - At 400% zoom, check that padding leaves enough space for readable children and reachable controls.
@@ -67,6 +72,8 @@ Use a short overline, a descriptive heading, and supporting text where needed. G
 Pass slot variables by name when including this layout (\`container__prefix\`, \`container__content\`, \`container__suffix\`, \`container__intro__link\`).
 
 ### Drupal
+
+Load the Container behavior for ambient sections. Pass the translated label as \`container__pause_label: 'Pause background motion'|t\`.
 
 In a Drupal template, pass the CMS attributes as \`container__attributes: attributes.toArray()\` and isolate the component's context.
 
@@ -85,6 +92,8 @@ Include \`@layout/container/container.twig\` by path. Pass a rendered field in \
 \`\`\`
 
 ### WordPress
+
+For ambient sections, pass \`__('Pause background motion', 'your-theme')\` from PHP as \`container__pause_label\`. Load the Container behavior on the front end.
 
 Register the layout directory as a Twig namespace. In PHP, set \`$context['intro_html'] = wp_kses_post((string) $intro);\`. Capture the sanitized HTML in Twig, then supply it as \`container__text\` and provide the section body as a block. Use the same capture for any sanitized phrasing content in the heading or subheading. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
 

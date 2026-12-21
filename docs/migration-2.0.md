@@ -301,6 +301,8 @@ Choose `none` (default), `option-1`, `option-2` or `option-3` for `container__gr
 
 Each [brand gradient](styling.md#brand-gradients) selects the dark variation of the section’s colorway and can sit behind a texture. Banner Overlay now shows decorative images and videos through the gradient. To preserve a gradient-only background from an earlier 2.0 preview, set `banner__media_type: 'none'` and omit the media slot. Color Block keeps its inline media.
 
+Existing sections stay still. For a [first-paint entrance or a moving gradient](styling.md#motion-categories), opt in with `hero__entrance: true` in Air or Classic, or `container__ambient: true` on a gradient Container in Air. Load the existing `dist/layout/container/container.js` behavior for viewport tracking and translate the pause label. Leave the entrance off for Heroes replaced through AJAX.
+
 Both skins support Tags with `color: highlight`. Highlight Tags use the colorway's highlight and highlight-text roles.
 
 Air uses solid fields with visible boundaries and glass for floating option lists and the date picker. Preview form controls on both backgrounds in **Kitchen sink on backgrounds**. Form Input supports `form_input__show_password_toggle: true` on password fields in either skin. The reveal button has a 44px target in Air and appears when JavaScript attaches.
@@ -835,6 +837,7 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `code__copy_failed_label` | Copy failed |
 | `code__expand_label` | Show all lines |
 | `code__collapse_label` | Show fewer lines |
+| `container__pause_label` | Pause background motion |
 | `container__placeholder_text` | Placeholder content |
 | `cta__new_tab_label` | (opens in a new tab) |
 | `disclosure__less_label` | Show less |

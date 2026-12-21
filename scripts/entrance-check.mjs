@@ -6,8 +6,30 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
   for (const type of ['image', 'video']) {
     const height = type === 'image' ? 'full' : 'half';
     const args = `hero__entrance:!true;hero__height:${height};hero__media_type:${type}`;
-    await open(heroStory, '.container--hero', args);
     const enabled = skin !== 'none' && !reduced;
+    // A late icon load used to replace the first Hero during its entrance.
+    const listener = await page.evaluateOnNewDocument(() => {
+      window.heroStarts = 0;
+      document.addEventListener('transitionrun', (event) => {
+        if (
+          event.target.matches('.hero__heading') &&
+          event.propertyName === 'translate'
+        )
+          window.heroStarts += 1;
+      });
+    });
+    try {
+      await open(heroStory, '[data-hero-entrance]', args);
+      await page.$eval('.hero__heading', async (heading) => {
+        await Promise.all(heading.getAnimations().map((a) => a.finished));
+      });
+      assert.equal(
+        await page.evaluate(() => window.heroStarts),
+        enabled ? 1 : 0,
+      );
+    } finally {
+      await page.removeScriptToEvaluateOnNewDocument(listener.identifier);
+    }
     for (const editor of enabled ? [false, true] : [false]) {
       const label = `${skin} ${type} reduced=${reduced} editor=${editor}`;
       const result = await page.$eval(
@@ -53,7 +75,11 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
               opacity: parts.map((el) => getComputedStyle(el).opacity),
             };
           });
+          // A keyboard user can reach the first action during its delay.
+          for (const animation of animations) animation.currentTime = 0;
+          parts[2].querySelector('a, button').focus();
           return {
+            focusedOpacity: getComputedStyle(parts[2]).opacity,
             properties: effects.map((list) =>
               list.map((a) => a.transitionProperty).sort(),
             ),
@@ -68,6 +94,7 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
         editor,
       );
       const moving = enabled && !editor;
+      assert.equal(result.focusedOpacity, '1', label);
       const fade = ['opacity', 'translate'];
       assert.deepEqual(
         result.properties,

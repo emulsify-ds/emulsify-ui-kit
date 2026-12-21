@@ -4,6 +4,7 @@
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
+import { loadStorybookIcons } from '../../util/storybookIcons.js';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
 import {
   createContainerWidthControls,
@@ -22,6 +23,7 @@ const widthControls = createContainerWidthControls({
 });
 const {
   hero__gradient,
+  hero__entrance,
   hero__pointer_light,
   hero__layout,
   hero__alignment,
@@ -83,6 +85,8 @@ const videoActions = [
 export default {
   title: 'Components/Hero',
   tags: ['autodocs'],
+  // A late SVG source would replace the Hero and replay its first frame.
+  loaders: [() => loadStorybookIcons(['arrow-right'])],
   parameters: {
     docs,
     percy: {
@@ -165,6 +169,7 @@ export default {
     hero__media_type,
     showPrimaryCta: true,
     showSecondaryCta: true,
+    hero__entrance,
     hero__pointer_light,
     videoBackground: true,
   },
@@ -266,6 +271,11 @@ export default {
       control: 'boolean',
       if: { arg: 'showPrimaryCta', truthy: true },
       table: { category: 'Content' },
+    },
+    hero__entrance: {
+      name: 'Hero Entrance',
+      control: 'boolean',
+      table: { category: 'Behavior' },
     },
     hero__pointer_light: {
       name: 'Pointer Light',

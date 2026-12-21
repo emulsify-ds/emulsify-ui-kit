@@ -37,6 +37,12 @@
           transition-delay: $step * 2;
         }
 
+        // Never hide a focus ring during the stagger, even for an inline link.
+        .hero__text:focus-within,
+        .hero__actions:focus-within {
+          transition: none;
+        }
+
         &[data-hero-layout='split'] > .hero__media {
           overflow: clip;
         }

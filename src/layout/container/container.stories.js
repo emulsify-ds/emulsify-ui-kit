@@ -14,6 +14,7 @@ import docs from './container.docs.js';
 import schema from './container.yml';
 import containerTwig from './container.twig';
 import gridTwig from '../grid/grid.twig';
+import './container.js';
 
 const { argTypes: widthControls, args: widthDefaults } =
   createContainerWidthControls({ componentName: 'Container' });
@@ -178,6 +179,12 @@ export const Container = {
       control: 'text',
       table: content,
     },
+    container__ambient: {
+      name: 'Container Ambient',
+      control: 'boolean',
+      if: { arg: 'container__gradient', neq: 'none' },
+      table: { category: 'Behavior' },
+    },
   },
   args: {
     container__style: fixture.container__style,
@@ -192,6 +199,7 @@ export const Container = {
     container__heading: fixture.container__heading,
     container__subheading: fixture.container__subheading,
     container__text: fixture.container__text,
+    container__ambient: fixture.container__ambient,
   },
 };
 
