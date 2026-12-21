@@ -8,6 +8,9 @@ import {
   storybookContainerContext,
   withStorybookContainer,
 } from '../../util/storybookContainer.js';
+import { loadStorybookIcons } from '../../util/storybookIcons.js';
+import { busyControl, syncBusy } from '../../util/storybookBusy.js';
+import './cta.js';
 import schema from './cta.component.yml';
 import docs from './cta.docs.js';
 import ctaTwig from './cta.twig';
@@ -40,6 +43,7 @@ const buttonTypeLabels = { button: 'Button', submit: 'Submit', reset: 'Reset' };
 export default {
   title: 'Components/CTA',
   tags: ['autodocs'],
+  loaders: [() => loadStorybookIcons(['arrow-left', 'arrow-right'])],
   parameters: {
     docs,
     percy: {
@@ -125,6 +129,7 @@ export default {
     cta__element,
     cta__open_in_new_tab,
     cta__button_type,
+    busy: false,
   },
   argTypes: {
     ctaStyle: {
@@ -163,6 +168,10 @@ export default {
       if: { arg: 'cta__element', eq: 'a' },
       table: behavior,
     },
+    busy: {
+      ...busyControl,
+      if: { arg: 'cta__element', eq: 'button' },
+    },
     cta__button_type: {
       name: 'Button Type',
       control: { type: 'select', labels: buttonTypeLabels },
@@ -173,4 +182,4 @@ export default {
   },
 };
 
-export const CTA = {};
+export const CTA = { afterEach: syncBusy };

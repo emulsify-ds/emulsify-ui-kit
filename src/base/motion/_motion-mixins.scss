@@ -273,7 +273,7 @@ $-slide-positions: (
     }
   }
 
-  $enabled: ":not(:disabled, [aria-disabled='true'], [readonly])";
+  $enabled: ":not(:disabled, [aria-disabled='true'], [readonly], [data-cta-busy])";
   $control: ":is(a[href], button, summary, [role='tab'], input, textarea, select)#{$enabled}";
   @if $choice {
     $control: ":is(input[type='checkbox'], input[type='radio'])#{$enabled}";

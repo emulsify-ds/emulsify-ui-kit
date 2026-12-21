@@ -1,6 +1,9 @@
 /**
  * @file Focuses the field when CTA opens a .js-search disclosure.
  *
+ * The project owns the request. Dispatch emulsify:set-busy on the CTA
+ * submit button when work starts and ends, independently of disclosure.
+ *
  * A bubbling emulsify:toggle from .js-search__toggle identifies the
  * .js-search__panel containing .js-search__input. CTA manages the disclosure
  * state and returns focus on Escape. The data-search-ready marker reflects

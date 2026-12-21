@@ -316,6 +316,15 @@ $surfaces: (
   }
 }
 
+// A pending action retains its paint and elevation.
+@mixin busy-rim($surface) {
+  @if $surface == primary {
+    @include -rims(33.6%);
+  } @else {
+    @include -rims(calc(var(--local-glass-top-rim-opacity, 62%) * 0.8));
+  }
+}
+
 // A raised surface keeps the two footprints of --el-raised at half
 // opacity. A lifted surface returns to raised while it is held down.
 @mixin pressed($surface) {
