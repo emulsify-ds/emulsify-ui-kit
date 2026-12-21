@@ -10793,7 +10793,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-12 role sets the 12 step of the spacing scale. accordion announcement aside audio-player back-to-top banner callout code cta disclosure error-summary footer form-input forms grid header hero image jump-menu language main offcanvas page-title process-list pull-quote resource-list search section slider status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--space-12 role sets the 12 step of the spacing scale. accordion announcement aside audio-player back-to-top banner callout code container cta disclosure error-summary footer form-input forms grid header hero image jump-menu language main offcanvas page-title process-list pull-quote resource-list search section slider status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --space-12"
@@ -10817,7 +10817,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0.75rem
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, callout, code, cta, disclosure, error-summary, footer, form-input, forms, grid, header, hero, image, jump-menu, language, main, offcanvas, page-title, process-list, pull-quote, resource-list, search, section, slider, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, callout, code, container, cta, disclosure, error-summary, footer, form-input, forms, grid, header, hero, image, jump-menu, language, main, offcanvas, page-title, process-list, pull-quote, resource-list, search, section, slider, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li

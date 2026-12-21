@@ -15897,6 +15897,17 @@
           "default": "center"
         },
         {
+          "name": "container__ambient",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Ambient motion",
+          "description": "Allow slow ambient motion in the section's background when a brand gradient is selected.",
+          "required": false,
+          "default": false
+        },
+        {
           "name": "container__attributes",
           "type": [
             "object",
@@ -16173,6 +16184,17 @@
           "required": false
         },
         {
+          "name": "container__pause_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Pause label",
+          "description": "Label for the checkbox that pauses background motion.",
+          "required": false,
+          "default": "Pause background motion"
+        },
+        {
           "name": "container__placeholder_text",
           "type": [
             "string",
@@ -16333,11 +16355,13 @@
       "styling": {
         "block": "container",
         "elements": [
+          "container__ambient",
           "container__heading",
           "container__inner",
           "container__intro",
           "container__link",
           "container__overline",
+          "container__pause",
           "container__subheading",
           "container__text"
         ],
@@ -16354,6 +16378,9 @@
             "center",
             "left",
             "right"
+          ],
+          "data-component-ambient": [
+            "true"
           ],
           "data-component-background-media": [
             "true"

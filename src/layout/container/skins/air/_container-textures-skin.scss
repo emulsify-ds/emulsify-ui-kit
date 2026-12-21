@@ -6,20 +6,28 @@
 
 $texture-url: '/assets/textures';
 
+@mixin -over-media($opacity) {
+  @include container-utils.gradient-over-media($opacity);
+
+  &[data-component-background-media='true'] > .container__ambient {
+    opacity: $opacity;
+  }
+}
+
 @include skin {
   .container[data-component-gradient='option-1'] {
     @include backgrounds.brand-gradient;
-    @include container-utils.gradient-over-media(0.68);
+    @include -over-media(0.68);
   }
 
   .container[data-component-gradient='option-2'] {
     @include backgrounds.diagonal-gradient;
-    @include container-utils.gradient-over-media(0.62);
+    @include -over-media(0.62);
   }
 
   .container[data-component-gradient='option-3'] {
     @include backgrounds.aurora-gradient;
-    @include container-utils.gradient-over-media(0.58);
+    @include -over-media(0.58);
   }
 
   .container[data-component-gradient] {
@@ -30,6 +38,57 @@ $texture-url: '/assets/textures';
         white 14%,
         transparent
       );
+    }
+  }
+
+  @media screen and (forced-colors: none) and (scripting: enabled) {
+    @include motion-safe {
+      .container[data-component-ambient]:not(:where(.editor-styles-wrapper *)) {
+        isolation: isolate;
+
+        // Replace the cover's static gradient, never the contained glass panel.
+        &[data-component-background-media='true']:not(
+            [data-component-style='contained']
+          )::after {
+          content: none;
+        }
+
+        > .container__ambient,
+        > .container__pause {
+          --local-container-ambient-display: flex;
+        }
+
+        > .container__ambient {
+          background-image: inherit;
+
+          &::before {
+            content: '';
+            position: absolute;
+            inset: -6%;
+            background-image: inherit;
+            animation: container-ambient 30s linear infinite alternate paused;
+          }
+        }
+
+        > .container__pause {
+          font-size: font-size('caption');
+        }
+
+        &.active:not(:has(> .container__pause input:checked))
+          > .container__ambient::before {
+          animation-play-state: running;
+        }
+      }
+
+      @keyframes container-ambient {
+        from {
+          transform: translate(-1%, -1%) rotate(-0.75deg);
+        }
+
+        to {
+          transform: translate(1%, 1%) rotate(0.75deg);
+        }
+      }
     }
   }
 
