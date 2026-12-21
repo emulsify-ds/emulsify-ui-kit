@@ -8,6 +8,7 @@
  # - stats_group__items: Metrics with concise labels that explain what each number measures.
  # - stats_group__grid_columns: Maximum number of columns in the responsive grid.
  # - stats_group__animate: Apply a short entrance motion when reduced motion is off.
+ # - stats_group__numerals: Roll the digits into place on first view when the skin supports it and motion is allowed.
  # - stats_group__width: Maximum width of the layout container.
  # - stats_group__alignment: Placement of the layout container.
  # - stats_group__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
@@ -28,6 +29,10 @@
  #}
 {% set stats_group__base_class = stats_group__base_class|default('stats-group') %}
 {% set stats_group__attributes = stats_group__attributes|default([]) %}
+{% set rolling = stats_group__numerals|default('static') == 'rolling' %}
+{% if rolling %}
+  {% set stats_group__attributes = stats_group__attributes|merge({'data-stats-group-numerals': 'rolling'}) %}
+{% endif %}
 {% set trend_icons = {up: 'trending-up', down: 'trending-down', flat: 'trending-flat'} %}
 
 {% set statistics %}
@@ -84,6 +89,7 @@
 
 {{ include('@layout/container/container.twig', {
   container__attributes: stats_group__attributes,
+  container__additional_classes: rolling ? ['js-stats-group'] : [],
   container__element: 'section',
   container__heading: stats_group__heading,
   container__heading_level: stats_group__heading_level,
