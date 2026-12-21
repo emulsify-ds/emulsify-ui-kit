@@ -66,6 +66,10 @@ const heroViewports = [
 ];
 const checks = [
   ...storyPreviews(stories),
+  {
+    id: 'components-cta--cta',
+    args: 'cta__element:button;ctaIcon:arrow-left;cta__icon_position:left',
+  },
   ...[
     'hero__media_type:video;videoBackground:!true',
     'hero__media_type:illustration;hero__alignment:center',
@@ -82,6 +86,36 @@ const checks = [
 );
 const threshold = 0.1;
 const clsAllowlist = {};
+
+// Exercise the button already mounted in the preview, including Search's
+// icon and the text-only CTA. A rerender would hide a change in geometry.
+function checkBusyButton() {
+  const button = document.querySelector('#storybook-root form button.cta');
+  if (!button) return ['Missing CTA button'];
+  const problems = [];
+  const original = button.getBoundingClientRect();
+  const label = button.querySelector('.cta__label');
+  button.focus({ preventScroll: true });
+  for (const busy of [true, false]) {
+    button.dispatchEvent(
+      new CustomEvent('emulsify:set-busy', { detail: { busy } }),
+    );
+    if (button.hasAttribute('data-cta-busy') !== busy)
+      problems.push('CTA did not respond to the busy request');
+    const rect = button.getBoundingClientRect();
+    if (rect.width !== original.width || rect.height !== original.height)
+      problems.push('CTA changed size when busy changed');
+    if (
+      document.activeElement !== button ||
+      !label.checkVisibility({
+        opacityProperty: true,
+        visibilityProperty: true,
+      })
+    )
+      problems.push('CTA lost focus or its visible label');
+  }
+  return problems;
+}
 
 // Runs in the preview. Check rendered geometry, including the space a real
 // header occupies, without capping the height of a wrapping copy column.
@@ -343,6 +377,13 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
     });
     if (openers.has(id)) {
       for (const problem of await page.evaluate(checkHero, args))
+        issues.add(problem);
+    }
+    if (
+      (id === 'components-cta--cta' && args?.includes('cta__element:button')) ||
+      id === 'components-forms-search--search'
+    ) {
+      for (const problem of await page.evaluate(checkBusyButton))
         issues.add(problem);
     }
     if (

@@ -191,3 +191,96 @@ test('restores the exact server state and allows a fresh attachment on unload', 
   toggle.click();
   expect(region.hidden).toBe(false);
 });
+
+function requestBusy(button, busy) {
+  button.dispatchEvent(
+    new CustomEvent('emulsify:set-busy', { detail: { busy } }),
+  );
+}
+
+test('announces each busy interval once, blocks activation and restores focusable state', async () => {
+  const { root, toggle } = render({
+    cta__controls: null,
+    cta__busy_label: 'Envoi en cours',
+    cta__attributes: { 'aria-disabled': 'false' },
+  });
+  const changes = [];
+  const activations = [];
+  root.addEventListener('emulsify:busy', ({ detail }) => changes.push(detail));
+  toggle.addEventListener('click', () => activations.push('clicked'));
+  behavior.attach(toggle);
+  behavior.attach(root);
+  toggle.focus();
+  requestBusy(toggle, 'true');
+  expect(toggle.hasAttribute('data-cta-busy')).toBe(false);
+  requestBusy(toggle, true);
+  expect(toggle.hasAttribute('data-cta-busy')).toBe(true);
+  expect(toggle.getAttribute('aria-disabled')).toBe('true');
+  expect(toggle.disabled).toBe(false);
+  expect(document.activeElement).toBe(toggle);
+  expect(toggle.textContent.trim()).toBe('Details');
+
+  const status = document.querySelector('[role="status"]');
+  expect(status).not.toBeNull();
+  expect(toggle.contains(status)).toBe(false);
+  const announcements = [];
+  const observer = new MutationObserver(() =>
+    announcements.push(status.textContent),
+  );
+  observer.observe(status, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  expect(status.textContent).toBe('Envoi en cours');
+  requestBusy(toggle, true);
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  expect(announcements).toEqual(['Envoi en cours']);
+  observer.disconnect();
+  toggle.click();
+  for (const key of ['Enter', ' ']) {
+    const event = new KeyboardEvent('keydown', { key, cancelable: true });
+    expect(toggle.dispatchEvent(event)).toBe(false);
+  }
+  expect(activations).toEqual([]);
+  requestBusy(toggle, false);
+  requestBusy(toggle, false);
+  expect(changes).toEqual([{ busy: true }, { busy: false }]);
+  expect(toggle.getAttribute('aria-disabled')).toBe('false');
+  expect(toggle.hasAttribute('data-cta-busy')).toBe(false);
+  expect(document.querySelector('[role="status"]')?.textContent || '').toBe('');
+  expect(document.activeElement).toBe(toggle);
+  toggle.click();
+  expect(activations).toEqual(['clicked']);
+});
+
+test('hydrates a busy disclosure without changing its state and restores server markup on unload', () => {
+  const { root, toggle, region } = render({ cta__busy: true });
+  expect(toggle.getAttribute('aria-disabled')).toBe('true');
+  expect(toggle.hasAttribute('data-cta-busy')).toBe(true);
+  behavior.attach(root);
+  expect(toggle.disabled).toBe(false);
+  toggle.click();
+  expect(region.hidden).toBe(true);
+  requestBusy(toggle, false);
+  expect(toggle.hasAttribute('aria-disabled')).toBe(false);
+  toggle.click();
+  expect(region.hidden).toBe(false);
+  behavior.detach(root, {}, 'unload');
+  expect(toggle.getAttribute('aria-disabled')).toBe('true');
+  expect(toggle.hasAttribute('data-cta-busy')).toBe(true);
+  expect(document.querySelector('[role="status"]')).toBeNull();
+  behavior.attach(toggle);
+  requestBusy(toggle, false);
+  expect(toggle.hasAttribute('data-cta-busy')).toBe(false);
+});
+
+test.each(['a', 'span'])('ignores busy state on %s', (element) => {
+  const { root, toggle } = render({ cta__element: element, cta__busy: true });
+  behavior.attach(root);
+  requestBusy(toggle, true);
+  expect(toggle.hasAttribute('data-cta-busy')).toBe(false);
+  expect(toggle.hasAttribute('aria-disabled')).toBe(false);
+  expect(document.querySelector('[role="status"]')).toBeNull();
+});
