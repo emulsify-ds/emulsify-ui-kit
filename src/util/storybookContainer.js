@@ -47,6 +47,7 @@ export function withStorybookContainer(render, options = {}) {
       container__alignment: componentAlignment,
       container__spacing: spacing,
       container__show_background: showBackground,
+      container__gradient: args.gradient,
       container__inner__additional_classes: innerClass ? [innerClass] : [],
       container__content: render(args),
     });

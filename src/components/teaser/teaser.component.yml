@@ -3,6 +3,12 @@ name: Teaser
 description: A compact summary with an optional heading link and related actions.
 group: Components
 status: stable
+libraryOverrides:
+  js:
+    teaser.js:
+      attributes:
+        type: module
+  dependencies: [core/drupal, core/once]
 props:
   type: object
   required: [teaser__heading]
@@ -25,6 +31,11 @@ props:
       description: Location linked from the heading. The first CTA URL can supply this when it is omitted.
       default: null
       examples: ['#workshops']
+    teaser__pointer_light:
+      type: [boolean, 'null']
+      title: Pointer light
+      description: Let the skin respond to the pointer's position on the card. Ignored without a stretched heading link.
+      default: false
     teaser__overline:
       type: [string, 'null']
       title: Overline

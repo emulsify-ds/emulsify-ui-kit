@@ -6,6 +6,7 @@
  # - hero__heading_level: Semantic heading level, independent of the display size.
  # - hero__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - hero__ctas: Up to two links to the next steps, ordered by priority.
+ # - hero__pointer_light: Let the skin respond to the pointer's position on the primary action.
  # - hero__layout: Overlay places the copy over cover media. Split keeps the media beside the copy.
  # - hero__alignment: Position the heading, supporting text and actions within the copy area.
  # - hero__height: Minimum height in small viewport units. Full leaves room for the page header. Auto fits the content.
@@ -124,6 +125,10 @@
         cta__icon: action.icon,
         cta__icon_position: action.icon_position,
         cta__modifiers: [action_count == 0 ? 'primary' : 'secondary'],
+        cta__attributes: action_count == 0 and hero__pointer_light is same as(true) ? {
+          class: ['js-hero__action'],
+          'data-pointer-light': 'true',
+        } : {},
       }, with_context: false) }}
       {% set action_count = action_count + 1 %}
     {% endif %}

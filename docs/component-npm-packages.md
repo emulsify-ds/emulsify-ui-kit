@@ -81,7 +81,9 @@ The kit build emits the Form Input module, including the date and time pickers, 
 
 Drupal SDC builds put the compiled entry beside its Twig and YAML in `components/`. Load the shared entries from `dist/base/` and `dist/layout/`. Core rewrites module imports from component entries to shared chunks in `dist/`. Keep Storybook-only scripts and styles in `dist/storybook/` out of application libraries. [Deploy both directories together](migration-2.0.md#deploy-the-drupal-build) and preserve their relative paths.
 
-Two entries importing the same package can produce a shared ES module. [Drupal’s automatic SDC attachment](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Theme%21ComponentPluginManager.php/function/ComponentPluginManager%3A%3AlibraryFromDefinition/11.x) uses classic script attributes, so it cannot execute static imports by default. The kit still limits each runtime package and each runtime module in `src/util/` to one importing component directory.
+Two entries importing the same package can produce a shared ES module. [Drupal’s automatic SDC attachment](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Theme%21ComponentPluginManager.php/function/ComponentPluginManager%3A%3AlibraryFromDefinition/11.x) uses classic script attributes, so it cannot execute static imports by default. Limit each runtime package and each runtime module in `src/util/` to one importing component directory.
+
+The only exception is `import('../../util/pointer-light.js')` in `hero.js` and `teaser.js`. Both entries load as modules and request the shared chunk in `dist/assets/` only when their own markup opts in. Keep both SDCs' `libraryOverrides.js` module attributes and the WordPress module loader. The [deployment check](../tests/render/pointer-light.mjs) loads each built entry with its Drupal and WordPress markup and verifies the shared request on opt-in.
 
 When a bundle hoists package code to the top level, load it as a module to isolate scope. Follow Form Input's `libraryOverrides.js` example and keep `core/drupal` and `core/once` as dependencies. In WordPress, enqueue the module after the behavior shim is available.
 

@@ -22,6 +22,7 @@ const widthControls = createContainerWidthControls({
 });
 const {
   hero__gradient,
+  hero__pointer_light,
   hero__layout,
   hero__alignment,
   hero__texture,
@@ -164,6 +165,7 @@ export default {
     hero__media_type,
     showPrimaryCta: true,
     showSecondaryCta: true,
+    hero__pointer_light,
     videoBackground: true,
   },
   argTypes: {
@@ -264,6 +266,12 @@ export default {
       control: 'boolean',
       if: { arg: 'showPrimaryCta', truthy: true },
       table: { category: 'Content' },
+    },
+    hero__pointer_light: {
+      name: 'Pointer Light',
+      control: 'boolean',
+      if: { arg: 'showPrimaryCta', truthy: true },
+      table: { category: 'Behavior' },
     },
     videoBackground: {
       name: 'Background Video',

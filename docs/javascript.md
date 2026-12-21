@@ -94,3 +94,5 @@ Run `npm run lint` to check documentation. The [component scaffold](component-co
 - Use `*.stories.js`, `*.docs.js`, `*.component.js`, `*.min.js`, or `*.test.js` for component files that stay out of the Vite JavaScript build. Treat other component `.js` files as Drupal assets. A leading underscore excludes SCSS partials only.
 
 Use `once()` for initialization on initial page loads and Drupal AJAX attachments. Before importing a package into a behavior or stylesheet, follow the [component npm package guide](component-npm-packages.md).
+
+Hero and Teaser load [pointer light](../src/util/pointer-light.js) with a dynamic import only for an opted-in primary action or stretched link. Their `once()` keys own separate abort signals. Aborting on unload also covers the time between starting the import and attaching the listeners. Keep both entries as ES modules and preserve the [shared chunk paths](component-npm-packages.md#build-limits-in-emulsify-core-5) at deployment.

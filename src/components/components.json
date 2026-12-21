@@ -6968,6 +6968,17 @@
           "required": false
         },
         {
+          "name": "hero__pointer_light",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Pointer light",
+          "description": "Let the skin respond to the pointer's position on the primary action.",
+          "required": false,
+          "default": false
+        },
+        {
           "name": "hero__show_background",
           "type": [
             "boolean",
@@ -7127,6 +7138,9 @@
             "none",
             "video"
           ],
+          "data-pointer-light": [
+            "true"
+          ],
           "data-video-cover": [
             "true"
           ]
@@ -7150,7 +7164,8 @@
           ]
         },
         "hooks": [
-          "js-hero"
+          "js-hero",
+          "js-hero__action"
         ],
         "sharedClasses": []
       }
@@ -14358,6 +14373,17 @@
           "default": null
         },
         {
+          "name": "teaser__pointer_light",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Pointer light",
+          "description": "Let the skin respond to the pointer's position on the card. Ignored without a stretched heading link.",
+          "required": false,
+          "default": false
+        },
+        {
           "name": "teaser__preset",
           "type": [
             "string",
@@ -14448,6 +14474,7 @@
         "image",
         "text"
       ],
+      "behavior": "emulsifyTeaser",
       "docs": "src/components/teaser/teaser.docs.js",
       "styling": {
         "block": "teaser",
@@ -14481,6 +14508,10 @@
           "teaser__heading-link--stretched"
         ],
         "dataAttributes": {
+          "data-pointer-light": [
+            "true"
+          ],
+          "data-pointer-lit": [],
           "data-teaser-layout": [
             "inline",
             "stacked"
@@ -14613,7 +14644,9 @@
             "classic"
           ]
         },
-        "hooks": [],
+        "hooks": [
+          "js-teaser"
+        ],
         "sharedClasses": [
           "icon",
           "visually-hidden"

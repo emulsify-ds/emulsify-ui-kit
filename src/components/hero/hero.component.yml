@@ -4,6 +4,10 @@ description: A page introduction with a display heading, links, and optional ima
 group: Components
 status: stable
 libraryOverrides:
+  js:
+    hero.js:
+      attributes:
+        type: module
   dependencies: [core/drupal, core/once]
 props:
   type: object
@@ -52,6 +56,11 @@ props:
             type: [string, 'null']
           icon_position:
             enum: [left, right, null]
+    hero__pointer_light:
+      type: [boolean, 'null']
+      title: Pointer light
+      description: Let the skin respond to the pointer's position on the primary action.
+      default: false
     hero__layout:
       type: [string, 'null']
       title: Layout

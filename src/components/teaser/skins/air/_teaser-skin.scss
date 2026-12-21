@@ -112,6 +112,7 @@ $stretched: ':has(.teaser__heading-link--stretched)';
 
   .teaser {
     --local-teaser-radius: var(--teaser-radius, var(--r-lg));
+    @include glass.pointer-light;
 
     color: var(--teaser-color, var(--clr-body));
   }
@@ -143,6 +144,22 @@ $stretched: ':has(.teaser__heading-link--stretched)';
     font-size: font-size('caption');
     font-weight: font-weight('primary-bold');
     color: var(--clr-highlight-text);
+  }
+
+  // Keep small text readable under the strongest reflection on dark glass.
+  .teaser[data-pointer-lit] {
+    @include glass.pointer-device {
+      .teaser__overline {
+        color: light-dark(var(--clr-highlight-text), var(--clr-body));
+      }
+
+      .teaser__labels .cta {
+        color: var(
+          --cta-color,
+          light-dark(var(--clr-link), var(--clr-link-hover))
+        );
+      }
+    }
   }
 
   .teaser__meta,
@@ -560,6 +577,11 @@ $stretched: ':has(.teaser__heading-link--stretched)';
         &#{$stretched} {
           isolation: isolate;
           anchor-scope: --teaser-spotlight-panel;
+
+          // Spotlight's glass is above the image, unlike the card tints.
+          &[data-pointer-light]::after {
+            z-index: 0;
+          }
 
           .teaser__content {
             // Paint the copy after the glass without containing the card link.

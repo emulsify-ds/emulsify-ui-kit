@@ -50,6 +50,7 @@
     "test:deep-links": "node scripts/test-deep-links.mjs",
     "test:motion": "node scripts/test-motion.mjs",
     "test:states": "node scripts/test-states.mjs",
+    "test:pointer-light": "node scripts/test-pointer-light.mjs",
     "test:layout": "node scripts/layout-stability.mjs",
     "test:parity": "node scripts/style-parity.mjs",
     "test:rendered-contrast": "node scripts/rendered-contrast.mjs",
@@ -89,7 +90,7 @@
   },
   "dependencies": {
     "@arraypress/waveform-player": "2.1.0",
-    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#codex/release-5.0.0",
+    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#b6b1e1d0869cd4aee7b086b2bce2752c9536fcfc",
     "@github/combobox-nav": "^3.0.2"
   },
   "devDependencies": {

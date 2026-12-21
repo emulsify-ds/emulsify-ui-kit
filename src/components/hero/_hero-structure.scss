@@ -92,6 +92,10 @@
     min-inline-size: 0;
     max-inline-size: 100%;
 
+    > .cta[data-pointer-light] {
+      position: relative;
+    }
+
     [data-hero-alignment='center'] & {
       justify-content: center;
     }

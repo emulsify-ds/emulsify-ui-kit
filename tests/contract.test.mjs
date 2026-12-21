@@ -114,6 +114,7 @@ const booleanPropNames = new Set([
   'collapse_menu',
   'collapse_submenus',
   'open_in_new_tab',
+  'pointer_light',
   'scroll_overflow',
 ]);
 const mediaLeaves = ['image', 'video', 'logo'];

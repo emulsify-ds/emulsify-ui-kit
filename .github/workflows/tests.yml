@@ -119,6 +119,11 @@ jobs:
         env:
           EMULSIFY_TEST_HEADED: '1'
         run: xvfb-run -a npm run test:states
+      - name: Trace pointer light and check text under the highlight
+        if: matrix.skin == 'default'
+        env:
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a npm run test:pointer-light
       - name: Check Storybook layout stability
         run: npm run test:layout -- ${{ matrix.skin != 'default' && format('--skin {0}', matrix.skin) || '' }} --report "$RUNNER_TEMP/layout-stability.json"
       - name: Upload layout stability measurements
@@ -645,6 +650,11 @@ jobs:
             php:script --script-path="$GITHUB_WORKSPACE/tests/render" drupal
       - name: Compare with Twig.js
         run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/drupal-render.json"
+      - name: Load pointer light from the deployed Drupal modules
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a node tests/render/pointer-light.mjs "$RUNNER_TEMP/drupal-starter" components "$RUNNER_TEMP/drupal-render.json"
   wordpress-render:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -713,3 +723,8 @@ jobs:
             "$RUNNER_TEMP/wp-filter.php"
       - name: Compare with Twig.js
         run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"
+      - name: Load pointer light from WordPress modules
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a node tests/render/pointer-light.mjs . dist/js "$RUNNER_TEMP/wordpress-render.json"

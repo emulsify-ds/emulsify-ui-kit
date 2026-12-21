@@ -21951,7 +21951,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-link-hover role sets the link hover color in the active colorway variation. accordion back-to-top container cta footer form-input forms jump-menu language main offcanvas section social"
+              data-token-keywords="--clr-link-hover role sets the link hover color in the active colorway variation. accordion back-to-top container cta footer form-input forms jump-menu language main offcanvas section social teaser"
             >
               <button
                 aria-label="Copy --clr-link-hover"
@@ -22034,7 +22034,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, back-to-top, container, cta, footer, form-input, forms, jump-menu, language, main, offcanvas, section, social.
+                Used by accordion, back-to-top, container, cta, footer, form-input, forms, jump-menu, language, main, offcanvas, section, social, teaser.
               </p>
             </li>
             <li
@@ -26682,7 +26682,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--cta-color hook adjusts the cta color. announcement banner base cta header link-group slider"
+              data-token-keywords="--cta-color hook adjusts the cta color. announcement banner base cta header link-group slider teaser"
             >
               <button
                 aria-label="Copy --cta-color"
@@ -26720,7 +26720,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </li>
               </ul>
               <p>
-                Used by announcement, banner, base, cta, header, link-group, slider.
+                Used by announcement, banner, base, cta, header, link-group, slider, teaser.
               </p>
             </li>
             <li

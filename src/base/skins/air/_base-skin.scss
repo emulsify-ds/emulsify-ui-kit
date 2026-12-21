@@ -4,6 +4,7 @@
 @use '../../../base/typography/links' as *;
 @use '../../../base/typography/typography' as *;
 @use '../../../base/utility/layers' as *;
+@use '../../../skins/air/lib/glass';
 
 @mixin -dark-glass {
   --local-glass-opacity: 88%;
@@ -68,6 +69,16 @@
     @include plain-link($pointer-only: true);
 
     text-underline-offset: 0.2em;
+  }
+
+  @include glass.pointer-device {
+    @each $axis in x, y {
+      @property --pointer-#{$axis} {
+        inherits: true;
+        initial-value: 50%;
+        syntax: '<percentage>';
+      }
+    }
   }
 
   @media (prefers-color-scheme: dark) {

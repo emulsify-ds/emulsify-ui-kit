@@ -15,6 +15,22 @@ function render(props) {
   return document.body.firstElementChild;
 }
 
+test('only opts the primary action into pointer light', () => {
+  const hero__ctas = [
+    { content: 'Visit', url: '/visit' },
+    { content: 'Plan', url: '/plan' },
+  ];
+  expect(
+    render({ hero__ctas }).querySelector(
+      '.js-hero__action, [data-pointer-light]',
+    ),
+  ).toBeNull();
+  const hero = render({ hero__ctas, hero__pointer_light: true });
+  expect([
+    ...hero.querySelectorAll('.js-hero__action, [data-pointer-light]'),
+  ]).toEqual([hero.querySelector('.cta--primary')]);
+});
+
 test('passes shared Container props and renders a labelled section', () => {
   const section = render({
     hero__heading_level: 2,
