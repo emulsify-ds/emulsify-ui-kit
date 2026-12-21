@@ -46,14 +46,14 @@ async function settle(page, selector) {
 
 /** Check each property on each leg, so a child's hover can't stand in for a missing exit. */
 function preview(page, baseUrl, skin, reduced) {
-  async function open(id, ready, args = '') {
+  async function open(id, ready, args = '', fragment = '') {
     const query = new URLSearchParams({
       id,
       viewMode: 'story',
       globals: storybookGlobals({ skin }),
       args,
     });
-    await page.goto(`${baseUrl}/iframe.html?${query}`);
+    await page.goto(`${baseUrl}/iframe.html?${query}${fragment}`);
     await page.waitForSelector(`head[data-emulsify-skin="${skin}"]`);
     await page.waitForSelector(ready);
     await page.evaluate(() => document.fonts.ready);
@@ -365,7 +365,8 @@ async function checkDisclosures({ page, open, pair, reduced, skin }) {
     press,
     () => page.keyboard.press('Space'),
     {
-      properties: skin === 'classic' ? ['transform'] : [],
+      properties: ['transform'],
+      duration: skin === 'air' ? air.spatial : 333,
       reduced: [],
       check: (phase) => state(phase === 'enter'),
     },
@@ -374,6 +375,137 @@ async function checkDisclosures({ page, open, pair, reduced, skin }) {
     await page.click(button);
     await state(expanded);
   }
+}
+
+/** Sample the live CSS transitions at fixed intervals, independent of CI frame rate. */
+async function checkAccordion({ page, open, skin, reduced }) {
+  const story = 'components-accordion--accordion';
+  const toggle =
+    '.js-accordion__toggle[data-once~="emulsify-accordion-toggle"]';
+  const panelSelector = '.js-accordion__panel';
+  await open(story, toggle);
+  const instant = reduced || skin === 'none';
+  const duration = skin === 'air' ? air.structural : 333;
+  for (const opening of [true, false]) {
+    const leg = await page.$eval(toggle, (button) => {
+      const panel = document.getElementById(
+        button.getAttribute('aria-controls'),
+      );
+      const height = () => panel.getBoundingClientRect().height;
+      const start = height();
+      button.click();
+      const transitions = panel.getAnimations();
+      const timing = Object.fromEntries(
+        transitions.map((a) => {
+          const { duration, delay, easing } = a.effect.getTiming();
+          return [a.transitionProperty, { duration, delay, easing }];
+        }),
+      );
+      const size = timing.height ?? timing['block-size'];
+      const samples = [];
+      if (size) {
+        for (let i = 1; i < 10; i += 1) {
+          for (const a of transitions) a.currentTime = (size.duration * i) / 10;
+          samples.push([height(), getComputedStyle(panel).contentVisibility]);
+        }
+        for (const a of transitions) a.finish();
+      }
+      return { start, end: height(), samples, timing };
+    });
+    const { start, end, samples, timing } = leg;
+    const label = JSON.stringify({ skin, reduced, opening, ...leg });
+    assert.equal(opening ? start : end, 0, label);
+    assert.ok((opening ? end : start) > 0, label);
+    if (instant) {
+      assert.deepEqual(timing, {}, label);
+      continue;
+    }
+    const size = timing.height ?? timing['block-size'];
+    assert.ok(size && Math.abs(size.duration - duration) < 1, label);
+    assert.equal(
+      size.easing,
+      opening ? 'cubic-bezier(0, 0, 0.2, 1)' : 'cubic-bezier(0.4, 0, 1, 1)',
+      label,
+    );
+    assert.ok(Math.abs(timing.opacity.duration - duration * 0.7) < 1, label);
+    assert.ok(
+      Math.abs(timing.opacity.delay - (opening ? duration * 0.3 : 0)) < 1,
+      label,
+    );
+    let previous = start;
+    for (const [height, visibility] of samples) {
+      assert.equal(visibility, 'visible', label);
+      assert.ok(
+        opening
+          ? previous < height && height < end
+          : previous > height && height > end,
+        label,
+      );
+      previous = height;
+    }
+  }
+
+  // Interrupt the opening while the content is visible and fold from that height.
+  if (!instant) {
+    const heights = await page.$eval(toggle, (button) => {
+      const panel = document.getElementById(
+        button.getAttribute('aria-controls'),
+      );
+      const height = () => panel.getBoundingClientRect().height;
+      button.click();
+      for (const a of panel.getAnimations())
+        a.currentTime = a.effect.getTiming().duration / 2;
+      const midway = height();
+      button.click();
+      const reversal = height();
+      const effects = panel.getAnimations();
+      for (const a of effects)
+        a.currentTime = a.effect.getTiming().duration / 2;
+      const folding = height();
+      for (const a of effects) a.finish();
+      return [midway, reversal, folding, height()];
+    });
+    const [midway, reversal, folding, end] = heights;
+    assert.ok(
+      Math.abs(midway - reversal) < 1 &&
+        folding > 0 &&
+        folding < reversal &&
+        end === 0,
+      JSON.stringify(heights),
+    );
+  }
+
+  await page.focus(toggle);
+  await page.keyboard.press('Enter');
+  await settle(page, panelSelector);
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Tab');
+  assert.equal(
+    await page.evaluate(
+      () =>
+        document.activeElement.matches(
+          '.js-accordion__toggle[aria-expanded="false"]',
+        ) &&
+        document.activeElement !==
+          document.querySelector('.js-accordion__toggle'),
+    ),
+    true,
+    'Tab must skip the closing panel',
+  );
+
+  // Observe from the first frame, including a reveal before the story is ready.
+  const id = 'accordion-library-services--meeting-rooms';
+  const watch = await page.evaluateOnNewDocument(() => {
+    window.panelTransitions = [];
+    document.addEventListener('transitionrun', (event) => {
+      if (event.target.matches('.js-accordion__panel'))
+        window.panelTransitions.push(event.propertyName);
+    });
+  });
+  await page.goto('about:blank');
+  await open(story, '#' + id + ' [aria-expanded="true"]', '', '#' + id);
+  await page.removeScriptToEvaluateOnNewDocument(watch.identifier);
+  assert.deepEqual(await page.evaluate(() => window.panelTransitions), []);
 }
 
 /** Only the newly selected panel can satisfy the fade check. */
@@ -1047,6 +1179,7 @@ try {
         ]);
         const context = preview(page, server.baseUrl, skin, reduced);
         for (const check of [
+          checkAccordion,
           checkOffcanvas,
           checkDisclosures,
           ...(skin !== 'none' ? [checkTabPanels] : []),
