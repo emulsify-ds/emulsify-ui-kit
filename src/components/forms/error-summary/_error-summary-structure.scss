@@ -19,6 +19,7 @@
     display: flex;
     gap: space(8);
     align-items: flex-start;
+    min-inline-size: 0;
   }
 
   .error-summary__icon {

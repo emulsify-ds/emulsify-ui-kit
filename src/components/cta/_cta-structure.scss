@@ -36,7 +36,9 @@
   }
 
   .cta__label {
-    overflow-wrap: anywhere;
+    @include wrap-label;
+
+    min-inline-size: 0;
   }
 
   .cta__icon {

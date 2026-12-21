@@ -38,6 +38,10 @@
         $background-property: background
       );
     }
+
+    @media (width < 14rem) {
+      padding: var(--callout-padding, #{space(24)} #{space(16)});
+    }
   }
 
   .callout__copy {

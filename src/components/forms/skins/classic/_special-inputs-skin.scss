@@ -28,13 +28,14 @@
 
 @include skin {
   :where(.forms__range-value) {
+    @include numeric;
+
     font-size: font-size('small');
-    font-variant-numeric: tabular-nums;
     color: var(--clr-secondary);
   }
 
   :where(.form-item input[type='range'], input.form-range) {
-    font-size: max(1rem, 1em);
+    font-size: max(font-size('small'), 1em);
 
     &::-webkit-slider-runnable-track {
       --forms-range-fill: var(--clr-link);
@@ -104,7 +105,7 @@
     border-color: var(--forms-control-border, var(--clr-border));
     border-width: var(--bw-md);
     border-radius: var(--r-md);
-    font-size: max(1rem, 1em);
+    font-size: max(font-size('small'), 1em);
     color: var(--clr-body);
     color-scheme: var(--clr-scheme);
     background-color: var(--forms-background-color, var(--clr-field));
@@ -186,7 +187,7 @@
     border-color: var(--forms-control-border, var(--clr-border));
     border-width: var(--bw-md);
     border-radius: 50%;
-    font-size: max(1rem, 1em);
+    font-size: max(font-size('small'), 1em);
     color-scheme: var(--clr-scheme);
     background-color: var(--forms-background-color, var(--clr-field));
 

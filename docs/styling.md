@@ -90,6 +90,9 @@ The global stylesheet establishes a root query container for standalone componen
 | `target-size($px)` | Enforce a literal CSS pixel minimum that also scales with the root font. Use `target-size(24)` for `max(24px, 1.5rem)` or `target-size(48)` for `max(48px, 3rem)`. |
 | `breakpoint($breakpoint, $media: false)` | Use `sm` 360, `md` 768, `lg` 1024, `xl` 1280, or `xxl` 1440. The `md-down`, `lg-down`, and `xl-down` queries cap width 0.05rem below their named cutoff. Use `$media: true` for viewport queries. Unknown names raise a Sass error. |
 | `font-size($key)`, `font-family($key)`, `font-weight($key)`, `line-height($key)`, `letter-spacing($key)` | Use the keys from the generated maps. Each function returns the relevant custom property with a resolved fallback. |
+| `numeric` | Request tabular lining figures for counters, times and other changing numbers. |
+| `wrap-label` | Hyphenate a heading or short label using the language of the text. Allow a last-resort break when a word still cannot fit. |
+| `icon-only-button` | Supply a generated `::before` icon in the block. Keep the native button text as its accessible name and show it in print and forced colors. |
 | `fluid-type($min-px, $max-px)` | Return a clamped size between two pixel values, interpolating from the `sm` to the `xl` viewport width. |
 | `typography($style)` | Emit a type style through the `--ff-*`, `--fs-*`, `--fw-*`, `--lh-*`, and `--ls-*` properties with resolved fallbacks. Text transform and decoration stay literal. Set color separately with a color role. |
 | `formatted-text`, `formatted-text-structure` | Apply shared prose styles in `.text`, `.text-long`, `.ck-content`, and the scoped rich-text wrappers `.disclosure__text`, `.disclosure__excerpt`, `.offcanvas__text`, and `.process-list__text`. For split styles, use `formatted-text-structure` in structure and `formatted-text($include-structure: false)` in skin. The default call includes both. [Content area contract](prop-contracts.md#markup-props) |
@@ -345,6 +348,31 @@ For example, after creating Studio with `npm run skin:new -- studio --extends cl
 ```
 
 Run `npm run tokens:build` after editing the sources. It writes the resolved values to `src/base/skins/<skin>/_tokens-skin.scss`. If a project already has `src/skins/<skin>/base/_tokens-skin.scss`, the build updates that file in place. Keep only one copy. Base loads this generated module through its token slot, and Storybook switches the values with the skin. The Base Sass functions use the contract's fallbacks when no skin supplies values. `skin:new` runs the token build. With `--extends`, the new skin has an empty `tokens/` directory and just one module, the generated token stylesheet. [Token build setup for installed themes](../README.md#rebuild-tokens-in-an-installed-theme)
+
+### Type roles
+
+Use `font-size('label')` for a short form label and `font-size('subhead')` for a compact section heading. Choose the semantic heading level from the page outline. **Base → Typography** shows both roles and the values for each skin.
+
+| Property | Use | Neutral fallback | Air | Classic |
+| --- | --- | --- | --- | --- |
+| `--fs-label` | Field and search labels | small | 0.9375rem | caption |
+| `--fs-subhead` | Compact headings such as Accordion items | h5 | 1.0625rem | h5 |
+| `--fs-legend` | Form group headings | h5 | 1.1875rem | h5 |
+| `--fs-required` | Required field marker | caption | 13.5px | x-small |
+| `--fs-hero-min` | Minimum Hero heading size | h1 | 2.125rem | 2.125rem |
+| `--fs-hero-text-max` | Maximum Hero text size | lead | 1.25rem | 1.25rem |
+
+Use type tokens for the bounds of a fluid size. For example, Hero uses `clamp(font-size('hero-min'), 11cqi, font-size('hero'))`. A field uses `max(font-size('small'), 1em)` to keep larger inherited text. The skin contract test rejects literal font sizes in skin modules and shared skin libraries.
+
+#### Changing numbers
+
+Apply `@include numeric;` to the element that displays the value. Stats Group metrics, Audio Player times, Pager numbers and date and time pickers use tabular lining figures. The mixin falls back to the OpenType features `tnum` and `lnum`. The font supplies the glyph widths, so check the digits in each weight you ship. Leave surrounding prose in its usual figures.
+
+#### Long words
+
+Set the correct `lang` on the document. Drupal and WordPress normally do this in the page template. Mark a language change on the element itself, for example `<h2 lang="de">Werkstattveranstaltungen</h2>`. A browser with a German dictionary can then break the compound at a natural point.
+
+Headings, CTA and tab labels, and the visible Search label use `hyphens: auto` and `overflow-wrap: break-word`. Linked headings inherit the same wrapping. Allow grid and flex items to shrink with `min-inline-size: 0` when a long word would otherwise widen the column. Body text keeps manual hyphenation. Test a long translation with and without dictionary support at 320 and 390 px, then repeat at 200% zoom.
 
 ### Corners and accents
 

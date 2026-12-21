@@ -20,6 +20,18 @@
     }
   }
 
+  @each $role in (label, subhead) {
+    [data-type-role='#{$role}'] {
+      font-size: typography.font-size($role);
+    }
+  }
+
+  [data-type-role='numeric'] {
+    @include typography.numeric;
+
+    font-size: typography.font-size('h4');
+  }
+
   .sb-copy-trigger {
     cursor: copy;
     justify-self: start;

@@ -59,7 +59,7 @@
   }
 
   .form-input__combobox-input {
-    font-size: max(1rem, 1em);
+    font-size: max(font-size('small'), 1em);
 
     &::placeholder {
       color: color-mix(
@@ -75,7 +75,7 @@
     padding: 0.125rem 0.25rem;
     border-color: var(--clr-border);
     border-radius: var(--r-sm);
-    font-size: 0.875rem;
+    font-size: font-size('caption');
     font-weight: font-weight('primary-medium');
     color: var(--clr-highlight-text);
     background-color: var(--clr-background);
@@ -249,7 +249,7 @@
 
   .form-input__combobox-validation {
     border-inline-start-color: field.$error-ink;
-    font-size: 0.875rem;
+    font-size: font-size('caption');
     font-weight: font-weight('primary-medium');
     color: field.$error-ink;
 

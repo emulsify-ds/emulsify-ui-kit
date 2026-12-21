@@ -13,6 +13,7 @@
   }
 
   .pager__link {
+    @include numeric;
     @include interaction.press;
 
     padding-inline: space(4);

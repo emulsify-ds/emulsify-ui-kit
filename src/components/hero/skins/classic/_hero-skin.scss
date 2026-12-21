@@ -22,15 +22,15 @@
   }
 
   .hero__heading {
-    max-inline-size: 8.5em;
+    max-inline-size: min(100%, 8.5em);
     margin: 0;
-    font-size: clamp(2.125rem, 11cqi, font-size('hero'));
+    font-size: clamp(font-size('hero-min'), 11cqi, font-size('hero'));
     line-height: 1.09;
     text-wrap: balance;
   }
 
   .hero__text {
-    font-size: clamp(1rem, 3.5cqi, 1.25rem);
+    font-size: clamp(font-size('small'), 3.5cqi, font-size('hero-text-max'));
     line-height: 1.45;
     text-wrap: pretty;
   }

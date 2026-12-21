@@ -11,7 +11,7 @@
   }
 
   :where(.form-item__label, .form-item > label) {
-    font-size: 0.9375rem;
+    font-size: font-size('label');
     font-weight: font-weight('primary-bold');
     line-height: line-height('normal');
     color: var(--clr-heading);
@@ -46,13 +46,13 @@
   }
 
   :where(.form-item__description, .form-item .description) {
-    font-size: 0.875rem;
+    font-size: font-size('caption');
     line-height: 1.4;
   }
 
   :where(.form-item--error-message, .form-item--warning-message) {
     border-inline-start-width: 2px;
-    font-size: 0.875rem;
+    font-size: font-size('caption');
     font-weight: font-weight('primary-medium');
     line-height: 1.35;
   }
@@ -84,7 +84,7 @@
   :where(.forms__required) {
     padding: 0;
     border: 0;
-    font-size: 13.5px;
+    font-size: font-size('required');
     font-weight: 500;
     color: var(--clr-body);
   }

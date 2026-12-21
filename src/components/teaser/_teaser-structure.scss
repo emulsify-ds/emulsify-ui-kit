@@ -85,6 +85,7 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   .teaser__heading-link {
     display: inline-block;
     min-inline-size: target-size(24);
+    max-inline-size: 100%;
     min-block-size: target-size(24);
   }
 
@@ -105,6 +106,11 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   .teaser__labels {
     display: flex;
     flex-wrap: wrap;
+  }
+
+  .teaser__labels {
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .teaser__actions {

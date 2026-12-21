@@ -81,10 +81,15 @@
     }
   }
 
+  .hero__heading {
+    max-inline-size: 100%;
+  }
+
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: space(12);
+    min-inline-size: 0;
     max-inline-size: 100%;
 
     [data-hero-alignment='center'] & {

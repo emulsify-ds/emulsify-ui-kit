@@ -14,6 +14,10 @@
     @include breakpoint('md') {
       padding: var(--callout-padding, #{space(40)});
     }
+
+    @media (width < 14rem) {
+      padding: var(--callout-padding, #{space(24)} #{space(12)});
+    }
   }
 
   .callout__copy {

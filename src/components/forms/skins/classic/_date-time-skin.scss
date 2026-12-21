@@ -13,9 +13,9 @@
   ) {
     @include form-control-skin;
     @include interaction.press($properties: null);
+    @include numeric;
 
     padding-block: space(2);
-    font-variant-numeric: tabular-nums;
 
     // Keep empty native date and time segments legible on their themed surface.
     @supports (font: -apple-system-body) {

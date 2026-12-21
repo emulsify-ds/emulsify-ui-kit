@@ -96,6 +96,36 @@
       "$value": "3.5rem",
       "$type": "dimension",
       "$description": "Sets the colossus font size."
+    },
+    "label": {
+      "$value": "{font-size.small}",
+      "$type": "dimension",
+      "$description": "Sizes short labels for form controls."
+    },
+    "subhead": {
+      "$value": "{font-size.h5}",
+      "$type": "dimension",
+      "$description": "Sizes compact headings within a section."
+    },
+    "legend": {
+      "$value": "{font-size.h5}",
+      "$type": "dimension",
+      "$description": "Sizes the heading for a group of fields."
+    },
+    "required": {
+      "$value": "{font-size.caption}",
+      "$type": "dimension",
+      "$description": "Sizes the required field marker."
+    },
+    "hero-min": {
+      "$value": "{font-size.h1}",
+      "$type": "dimension",
+      "$description": "Sets the lower bound for a fluid Hero heading."
+    },
+    "hero-text-max": {
+      "$value": "{font-size.lead}",
+      "$type": "dimension",
+      "$description": "Sets the upper bound for fluid Hero text."
     }
   },
   "font-weight": {

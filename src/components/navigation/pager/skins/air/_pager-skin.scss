@@ -14,6 +14,7 @@
   }
 
   .pager__link {
+    @include numeric;
     @include interaction.press($properties: background-color);
 
     min-inline-size: max(44px, 2.75rem);

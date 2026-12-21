@@ -64,15 +64,16 @@
 
 @include skin {
   :where(.forms__range-value) {
-    font-size: 0.9375rem;
+    @include numeric;
+
+    font-size: font-size('label');
     font-weight: font-weight('primary-bold');
-    font-variant-numeric: tabular-nums;
     color: var(--clr-heading);
   }
 
   :where(.form-item input[type='range'], input.form-range) {
     border-radius: var(--r-md);
-    font-size: max(1rem, 1em);
+    font-size: max(font-size('small'), 1em);
 
     &::-webkit-slider-runnable-track {
       --local-forms-range-fill: var(--clr-link);
@@ -131,7 +132,7 @@
     @include field.frame;
 
     padding: var(--forms-padding, 0.625rem 0.875rem);
-    font-size: 0.9375rem;
+    font-size: font-size('label');
     color: var(--clr-body);
     background-color: color-mix(
       in srgb,
@@ -203,7 +204,7 @@
     inline-size: 3rem;
     block-size: 3rem;
     padding: 0;
-    font-size: max(1rem, 1em);
+    font-size: max(font-size('small'), 1em);
 
     &:enabled {
       @include interaction.highlight {

@@ -2797,6 +2797,8 @@
           "--callout-gap": "#{space(24)}",
           "--callout-padding": [
             "#{space(24)}",
+            "#{space(24)} #{space(12)}",
+            "#{space(24)} #{space(16)}",
             "#{space(40)}"
           ],
           "--callout-radius": [

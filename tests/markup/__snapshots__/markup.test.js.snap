@@ -8961,7 +8961,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            507 tokens
+            513 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -10821,7 +10821,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-16 role sets the 16 step of the spacing scale. accordion announcement audio-player back-to-top banner code container cta detail-list disclosure embed footer form-input forms gallery header jump-menu language link-group list main offcanvas page-title placeholder process-list pull-quote slider status tabs tags teaser text text-with-media video"
+              data-token-keywords="--space-16 role sets the 16 step of the spacing scale. accordion announcement audio-player back-to-top banner callout code container cta detail-list disclosure embed footer form-input forms gallery header jump-menu language link-group list main offcanvas page-title placeholder process-list pull-quote slider status tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --space-16"
@@ -10845,7 +10845,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 1rem
               </code>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, detail-list, disclosure, embed, footer, form-input, forms, gallery, header, jump-menu, language, link-group, list, main, offcanvas, page-title, placeholder, process-list, pull-quote, slider, status, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, callout, code, container, cta, detail-list, disclosure, embed, footer, form-input, forms, gallery, header, jump-menu, language, link-group, list, main, offcanvas, page-title, placeholder, process-list, pull-quote, slider, status, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -11782,7 +11782,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-x-small skin sets the x small font size. audio-player form-input forms language teaser video"
+              data-token-keywords="--fs-x-small skin sets the x small font size. audio-player form-input language teaser video"
             >
               <button
                 aria-label="Copy --fs-x-small"
@@ -11829,12 +11829,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by audio-player, form-input, forms, language, teaser, video.
+                Used by audio-player, form-input, language, teaser, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-caption skin sets the caption font size. announcement audio-player back-to-top banner breadcrumbs callout container disclosure embed footer form-input forms image jump-menu offcanvas page-title process-list pull-quote resource-list search tags teaser text text-with-media"
+              data-token-keywords="--fs-caption skin sets the caption font size. announcement audio-player back-to-top banner breadcrumbs callout container disclosure embed footer form-input forms image jump-menu offcanvas page-title process-list pull-quote resource-list tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --fs-caption"
@@ -11881,12 +11881,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, callout, container, disclosure, embed, footer, form-input, forms, image, jump-menu, offcanvas, page-title, process-list, pull-quote, resource-list, search, tags, teaser, text, text-with-media.
+                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, callout, container, disclosure, embed, footer, form-input, forms, image, jump-menu, offcanvas, page-title, process-list, pull-quote, resource-list, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-small skin sets the small font size. accordion banner code cta form-input forms image jump-menu main process-list pull-quote stats-group tags teaser"
+              data-token-keywords="--fs-small skin sets the small font size. accordion banner code cta form-input forms hero image jump-menu main process-list pull-quote search stats-group tags teaser"
             >
               <button
                 aria-label="Copy --fs-small"
@@ -11933,7 +11933,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, banner, code, cta, form-input, forms, image, jump-menu, main, process-list, pull-quote, stats-group, tags, teaser.
+                Used by accordion, banner, code, cta, form-input, forms, hero, image, jump-menu, main, process-list, pull-quote, search, stats-group, tags, teaser.
               </p>
             </li>
             <li
@@ -12501,6 +12501,318 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--fs-label skin sizes short labels for form controls. forms search"
+            >
+              <button
+                aria-label="Copy --fs-label"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--fs-label)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --fs-label
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sizes short labels for form controls.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    0.9375rem
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    0.875rem
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    0.9375rem
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by forms, search.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--fs-subhead skin sizes compact headings within a section. accordion error-summary"
+            >
+              <button
+                aria-label="Copy --fs-subhead"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--fs-subhead)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --fs-subhead
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sizes compact headings within a section.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    1.0625rem
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    1.3125rem
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    1.125rem
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by accordion, error-summary.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--fs-legend skin sizes the heading for a group of fields. forms"
+            >
+              <button
+                aria-label="Copy --fs-legend"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--fs-legend)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --fs-legend
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sizes the heading for a group of fields.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    1.1875rem
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    1.3125rem
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    1.125rem
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by forms.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--fs-required skin sizes the required field marker. forms"
+            >
+              <button
+                aria-label="Copy --fs-required"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--fs-required)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --fs-required
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sizes the required field marker.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    13.5px
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    0.75rem
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    0.875rem
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by forms.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--fs-hero-min skin sets the lower bound for a fluid hero heading. hero"
+            >
+              <button
+                aria-label="Copy --fs-hero-min"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--fs-hero-min)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --fs-hero-min
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the lower bound for a fluid Hero heading.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    2.125rem
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    2.125rem
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    2rem
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by hero.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--fs-hero-text-max skin sets the upper bound for fluid hero text. hero"
+            >
+              <button
+                aria-label="Copy --fs-hero-text-max"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--fs-hero-text-max)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --fs-hero-text-max
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the upper bound for fluid Hero text.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    1.25rem
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    1.25rem
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    1.25rem
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by hero.
+              </p>
             </li>
             <li
               class="sb-token-card"
@@ -25793,6 +26105,16 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </li>
                 <li>
                   <code>
+                    #{space(24)} #{space(12)}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    #{space(24)} #{space(16)}
+                  </code>
+                </li>
+                <li>
+                  <code>
                     #{space(40)}
                   </code>
                 </li>
@@ -31818,6 +32140,103 @@ exports[`Base/Typography Typography 1`] = `
           Typography
         </h1>
         <h2>
+          Type roles
+        </h2>
+        <ul
+          class="sb-token-grid"
+          role="list"
+        >
+          <li
+            class="sb-token-card"
+          >
+            <h3>
+              Label
+            </h3>
+            <span
+              data-type-role="label"
+            >
+              Email address
+            </span>
+            <button
+              aria-label="Copy font-size: font-size('label');"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="font-size: font-size('label');"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                font-size: font-size('label');
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <h3>
+              Subhead
+            </h3>
+            <span
+              data-type-role="subhead"
+            >
+              Contact information
+            </span>
+            <button
+              aria-label="Copy font-size: font-size('subhead');"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="font-size: font-size('subhead');"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                font-size: font-size('subhead');
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <h3>
+              Changing numbers
+            </h3>
+            <p>
+              Use tabular lining figures to reduce shifts as the time changes.
+            </p>
+            <span
+              data-type-role="numeric"
+            >
+              11:11
+              <br />
+              08:08
+            </span>
+            <button
+              aria-label="Copy @include numeric;"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="@include numeric;"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                @include numeric;
+              </code>
+            </button>
+          </li>
+        </ul>
+        <h2>
+          Long words
+        </h2>
+        <p>
+          Set the page language so the browser can choose hyphenation points. Narrow this preview to see a German heading wrap.
+        </p>
+        <h3
+          data-type-style="h2"
+          lang="de"
+        >
+          Werkstattveranstaltungen
+        </h3>
+        <h2>
           Type styles
         </h2>
         <ul
@@ -34034,6 +34453,174 @@ exports[`Base/Typography Typography 1`] = `
                 class="sb-custom-property-name"
               >
                 var(--fs-colossus)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              label
+            </strong>
+            <span>
+              Air 
+              <code>
+                0.9375rem
+              </code>
+            </span>
+            <span>
+              Classic 
+              <code>
+                0.875rem
+              </code>
+            </span>
+            <button
+              aria-label="Copy var(--fs-label)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--fs-label)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--fs-label)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              subhead
+            </strong>
+            <span>
+              Air 
+              <code>
+                1.0625rem
+              </code>
+            </span>
+            <span>
+              Classic 
+              <code>
+                1.3125rem
+              </code>
+            </span>
+            <button
+              aria-label="Copy var(--fs-subhead)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--fs-subhead)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--fs-subhead)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              legend
+            </strong>
+            <span>
+              Air 
+              <code>
+                1.1875rem
+              </code>
+            </span>
+            <span>
+              Classic 
+              <code>
+                1.3125rem
+              </code>
+            </span>
+            <button
+              aria-label="Copy var(--fs-legend)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--fs-legend)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--fs-legend)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              required
+            </strong>
+            <span>
+              Air 
+              <code>
+                13.5px
+              </code>
+            </span>
+            <span>
+              Classic 
+              <code>
+                0.75rem
+              </code>
+            </span>
+            <button
+              aria-label="Copy var(--fs-required)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--fs-required)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--fs-required)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              hero-min
+            </strong>
+            <code>
+              2.125rem
+            </code>
+            <button
+              aria-label="Copy var(--fs-hero-min)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--fs-hero-min)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--fs-hero-min)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              hero-text-max
+            </strong>
+            <code>
+              1.25rem
+            </code>
+            <button
+              aria-label="Copy var(--fs-hero-text-max)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--fs-hero-text-max)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--fs-hero-text-max)
               </code>
             </button>
           </li>

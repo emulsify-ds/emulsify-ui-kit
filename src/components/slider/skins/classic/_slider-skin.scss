@@ -30,7 +30,7 @@
     }
 
     .slider__pager--current-total {
-      font-variant-numeric: tabular-nums;
+      @include numeric;
     }
 
     .slider__pager-dot {

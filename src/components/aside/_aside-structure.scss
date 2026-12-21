@@ -17,5 +17,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: space(12);
+    min-inline-size: 0;
   }
 }

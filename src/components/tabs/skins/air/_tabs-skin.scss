@@ -54,6 +54,10 @@ $panel-roles:
     box-sizing: border-box;
     padding: space(8) var(--local-tabs-gutter);
     border: 0;
+
+    @media (width < 14rem) {
+      --local-tabs-gutter: #{space(12)};
+    }
   }
 
   .container[data-component-background-media] .tabs {
@@ -130,6 +134,10 @@ $panel-roles:
           outline: 2px solid Highlight;
         }
       }
+    }
+
+    @media (width < 14rem) {
+      padding-inline: space(12);
     }
   }
 

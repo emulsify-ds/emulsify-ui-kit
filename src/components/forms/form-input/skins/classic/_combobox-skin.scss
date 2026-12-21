@@ -52,7 +52,7 @@
   }
 
   .form-input__combobox-input {
-    font-size: max(1rem, 1em);
+    font-size: max(font-size('small'), 1em);
 
     &::placeholder {
       color: var(--clr-secondary);

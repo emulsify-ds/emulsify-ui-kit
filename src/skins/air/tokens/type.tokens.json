@@ -77,6 +77,30 @@
     "colossus": {
       "$value": "8.75rem",
       "$type": "dimension"
+    },
+    "label": {
+      "$value": "0.9375rem",
+      "$type": "dimension"
+    },
+    "subhead": {
+      "$value": "1.0625rem",
+      "$type": "dimension"
+    },
+    "legend": {
+      "$value": "1.1875rem",
+      "$type": "dimension"
+    },
+    "required": {
+      "$value": "13.5px",
+      "$type": "dimension"
+    },
+    "hero-min": {
+      "$value": "2.125rem",
+      "$type": "dimension"
+    },
+    "hero-text-max": {
+      "$value": "1.25rem",
+      "$type": "dimension"
     }
   },
   "font-weight": {
