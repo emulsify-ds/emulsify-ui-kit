@@ -15495,7 +15495,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing skin sets the default motion easing curve. accordion audio-player back-to-top base code container cta disclosure error-summary footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social tabs tags teaser video"
+              data-token-keywords="--mo-easing skin sets the default motion easing curve. accordion audio-player back-to-top base code container cta disclosure error-summary footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-easing"
@@ -15542,7 +15542,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, audio-player, back-to-top, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, tabs, tags, teaser, video.
+                Used by accordion, audio-player, back-to-top, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, tabs, tags, teaser, video.
               </p>
             </li>
             <li
@@ -15859,7 +15859,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-settle skin lets a spatial move settle into its final position. cta forms tabs"
+              data-token-keywords="--mo-easing-settle skin lets a spatial move settle into its final position. cta forms stats-group tabs"
             >
               <button
                 aria-label="Copy --mo-easing-settle"
@@ -15906,7 +15906,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by cta, forms, tabs.
+                Used by cta, forms, stats-group, tabs.
               </p>
             </li>
             <li

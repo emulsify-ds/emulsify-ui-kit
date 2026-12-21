@@ -38,6 +38,10 @@ Rendered introductions and statistic groups in \`stats_group__content\` and \`st
 
 Choose up to six columns depending on the number of items. The grid reduces the number of columns when space is limited.
 
+Use \`stats_group__numerals: 'rolling'\` to draw attention to a few headline figures on first view. Keep the default \`static\` for figures that update often or that readers need to compare quickly. Digits roll from zero. Signs, punctuation, currency and units stay in place.
+
+In Controls, set **Stats Group Numerals** to **Rolling**. Turn on **Stats Group Formatted Metrics** to try money, a count with a separator and a negative percentage. Turn on **Animate Numbers** to slide each tile in as its digits roll.
+
 An item’s \`trend.direction\` selects an up, down, or flat arrow. Its required \`text\` explains the comparison. Its optional \`status\` chooses success, error, or neutral coloring. Neutral is the default.
 
 Set \`stats_group__gradient\` to \`option-1\`, \`option-2\` or \`option-3\` to paint a gradient behind the introduction and all tiles in the dark variation. The default \`none\` respects \`stats_group__show_background\`. [Compare the gradients](./?path=/story/layout-container--gradients).
@@ -50,6 +54,8 @@ Use a concise text label that conveys the meaning and units of each value. The s
 
 The trend text follows the metric in reading order. It communicates the whole change, so the arrow is decorative. The direction and wording still distinguish trends in forced colors.
 
+The final value stays available to screen readers throughout the roll. Only the decorative copy is hidden from assistive technology. Structure only, reduced motion, the WordPress editor and pages without JavaScript show the final values immediately.
+
 ### Testing checklist
 
 - Use the keyboard to tab through any links or controls in the enclosing section and check that static stats stay outside the tab order.
@@ -58,6 +64,7 @@ The trend text follows the metric in reading order. It communicates the whole ch
 - At 400% zoom, confirm large values and long labels wrap without obscuring adjacent content.
 - Check value and label contrast against the section background in light and dark variations.
 - Verify the values are visible with JavaScript disabled and with reduced motion enabled.
+- Scroll the group into view twice. Check that the digits roll only on the first visit and each value is read once with its units.
 
 ## Content guidelines
 
@@ -110,6 +117,8 @@ Set \`--stats-group-duration\` to change the entrance animation duration. It def
 The section accepts the shared Container props. Each item paints the current raised surface role. Set \`--stats-group-accent\` for the straight line across the top. Air rounds only the bottom corners. Customize the fill, metric color and spacing with \`--stats-group-background\`, \`--stats-group-metric\`, and \`--stats-group-padding\`.
 
 Structure keeps the description and metric paired and the trend icon beside its text.
+
+Air and Classic enable rolling through the shared \`stats-group-motion.motion\` mixin. Include it in a project’s Stats Group skin to support rolling. Skins without that setting stay static. The behavior starts when 40% of the section is visible. It staggers metrics by 40 ms and caps each roll at 800 ms.
 
 ${componentStyling('stats-group')}
 
