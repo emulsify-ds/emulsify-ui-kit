@@ -87,11 +87,16 @@
     padding: space(24);
   }
 
-  .gallery__offcanvas
-    .offcanvas__dialog:is(:modal, [inert])
+  .gallery__offcanvas .offcanvas__dialog:is(:modal, [inert]) {
     .offcanvas__header {
-    // Gallery has no visible heading. Reserve room for its image attribution.
-    padding-block: space(12);
+      // Gallery has no visible heading. Reserve room for its image attribution.
+      padding-block: space(12);
+    }
+
+    .offcanvas__content {
+      // Keep the scrolling image credit inside the glass rim.
+      margin-block-end: 1px;
+    }
   }
 
   .offcanvas__heading {
