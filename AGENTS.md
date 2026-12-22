@@ -42,8 +42,10 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
 | `npm run test:motion` | Check paired and reduced motion. |
 | `npm run test:states` | Check hover, selection, focus and press. |
-| `npm run test:layout` | Check Storybook for layout shift, browser errors and warnings, failed or cross-origin requests, and overflow at 320px. |
-| `npm run test:rendered-contrast` | Sample real text and form contrast across skins, colorways and palettes in the built Storybook. [Rendered contrast](docs/styling.md#check-rendered-contrast) |
+| `npm run test:forced-colors` | Check icons, fields and focus in both contrast themes. |
+| `npm run test:text-spacing` | Detect clipping at WCAG 1.4.12 spacing. |
+| `npm run test:layout` | Check CLS, errors, warnings, failed or cross-origin requests and 320px overflow. |
+| `npm run test:rendered-contrast` | [Check text and form contrast](docs/styling.md#check-rendered-contrast) across skins, colorways and palettes. |
 | `npm run test:palette-reach` | Verify both test palettes in each colorway and variation. |
 | `npm run test:skin-settings` | Check page-applied snapshots, drafts, skin isolation and component links in Canvas and Docs. [Skin Settings](docs/styling.md#skin-settings) |
 | `npm run test:colorway-builder` | Verify installed choices, isolated role edits, preview, imports and downloads in the static build. [Colorway Builder](docs/styling.md#colorway-builder) |
