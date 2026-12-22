@@ -1,0 +1,97 @@
+/** @file Open the kit's overlay previews before sampling their painted text. */
+
+const offcanvas = {
+  id: 'components-offcanvas--offcanvas',
+  trigger: '[data-offcanvas-ready] .js-offcanvas__trigger',
+};
+const textfield = 'components-forms-form-inputs--textfield';
+const listbox = {
+  trigger: '.js-form-input__editor',
+  panel: '[role="listbox"]:has([role="option"])',
+};
+const main = 'components-navigation-main--main';
+
+const overlays = {
+  pane: { ...offcanvas, panel: 'dialog:popover-open' },
+  modal: { ...offcanvas, args: 'offcanvas__type:modal', panel: 'dialog:modal' },
+  gallery: {
+    id: 'components-gallery--gallery',
+    trigger: '.js-gallery ' + offcanvas.trigger,
+    panel: 'dialog:modal:has(.image__caption)',
+  },
+  date: {
+    id: textfield,
+    args: 'inputType:date',
+    trigger: '.js-form-input__picker-trigger',
+    panel: 'dialog:modal:has([role="grid"])',
+  },
+  select: {
+    ...listbox,
+    id: 'components-forms-form-inputs--select',
+    args: 'form_input__searchable:!true',
+  },
+  // Form Input owns suggestions. Search itself opens a form disclosure.
+  suggestions: {
+    ...listbox,
+    id: textfield,
+    args: 'inputType:tags',
+    query: 'Photo',
+  },
+  search: {
+    id: 'components-forms-search--search',
+    args: 'search__show_toggle:!true;search__show_label:!true',
+    trigger: '[data-search-ready] .js-search__toggle',
+    panel: '.js-search__panel',
+  },
+  submenu: {
+    id: main,
+    trigger:
+      '.js-main-nav[data-menu-mode="inline"] [data-menu-toggle="submenu"]',
+    panel: '.js-menu__list',
+  },
+  compact: {
+    id: main,
+    args: 'width:narrow;longItemTitles:!true',
+    trigger: '.js-main-nav[data-menu-mode="compact"] [data-menu-toggle="root"]',
+    panel: '.js-menu__root-panel',
+  },
+};
+
+export const overlayPreviews = Object.entries(overlays).map(
+  ([overlay, { id, args }]) => ({ id, args, overlay }),
+);
+
+/** Scope text sampling to the opened surface, excluding content obscured behind it. */
+export async function openOverlay(page, { overlay }) {
+  const { trigger, panel, query } = overlays[overlay];
+  const triggerNode = await page.waitForSelector('#storybook-root ' + trigger, {
+    visible: true,
+  });
+  await triggerNode.click();
+  if (query) await page.keyboard.type(query);
+  const selector = await triggerNode.evaluate((control) => {
+    const id = control.getAttribute('aria-controls');
+    if (!id || control.getAttribute('aria-expanded') !== 'true')
+      throw new Error('The overlay trigger did not expand.');
+    return '#' + CSS.escape(id);
+  });
+  const surface = await page.waitForSelector(
+    '#storybook-root ' + panel + selector,
+    {
+      visible: true,
+    },
+  );
+  // Search focuses its input on open. Release real focus before forcing
+  // hover and focus separately, otherwise both probes see the same fill.
+  if (overlay === 'search') {
+    await surface.$eval('input[type="search"]', (input) => input.blur());
+  }
+  if (query) {
+    const choices = await surface.$$eval('[role="option"]', (items) =>
+      items.map((item) => item.innerText),
+    );
+    if (!choices.length || choices.some((label) => !label.includes(query)))
+      throw new Error('Suggestions did not filter by ' + query);
+  }
+  return selector;
+}

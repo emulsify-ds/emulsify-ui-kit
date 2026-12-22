@@ -19,10 +19,16 @@ import {
   storybookGlobals,
   waitForPreviewGlobals,
 } from './storybook-globals.mjs';
-import { contrastCases, contrastPreviews } from './palette-matrix.mjs';
+import { openOverlay } from './contrast-overlays.mjs';
+import { prepareState } from './contrast-states.mjs';
+import {
+  contrastCases,
+  contrastPreviews,
+  contrastGroup,
+} from './palette-matrix.mjs';
 
 const usage =
-  'Usage: npm run test:rendered-contrast -- [--skin air|classic|none] [--colorway <name|system>] [--variation light|dark] [--palette default|custom|alternate] [--settings none|serif|rounded] [--examples] [--stories <regex>] [--report <file>] [--storybook-dir <dir>]';
+  'Usage: npm run test:rendered-contrast -- [--skin air|classic|none] [--colorway <name|system>] [--variation light|dark] [--palette default|custom|alternate] [--settings none|serif|rounded] [--examples] [--group pages|backgrounds|interactions] [--stories <regex>] [--report <file>] [--storybook-dir <dir>]';
 const groups = new Set(['Components', 'Layout', 'Examples']);
 const viewport = { width: 1280, height: 800 };
 const timeout = 30_000;
@@ -167,25 +173,38 @@ async function audit(browser, server, cases, allow) {
                 scenario,
                 phase,
               );
+              if (scenario.state)
+                await phase('Preparing state', () =>
+                  prepareState(page, scenario),
+                );
+              const scope = scenario.overlay
+                ? await phase('Opening overlay', () =>
+                    openOverlay(page, scenario),
+                  )
+                : undefined;
               const result = await measurePageContrast(
                 page,
                 phase,
                 waitForImages,
-                scenario,
+                { ...scenario, scope },
               );
               if (verifyPhoto)
                 await phase('Verifying background photo', verifyPhoto);
               return result;
             },
-            timeout * 3,
+            // Long pages and editor forms each contain dozens of controls.
+            // Keep the 30s limit on every individual capture and interaction.
+            timeout * 10,
           );
           if (
             !measured.runs &&
             (scenario.heroPhoto ||
+              scenario.overlay ||
+              scenario.state ||
               scenario.story === gradientComparison ||
               gradientPreview(scenario.story, scenario.args))
           )
-            throw new Error('The background preview had no measurable text.');
+            throw new Error('The contrast preview had no measurable text.');
           results[index] = { ...scenario, ...measured };
         } catch (error) {
           results[index] = {
@@ -233,6 +252,8 @@ async function audit(browser, server, cases, allow) {
 function previewLabel({
   story,
   args,
+  overlay,
+  state,
   bannerPhoto,
   heroPhoto,
   heroTexture,
@@ -246,6 +267,8 @@ function previewLabel({
   const label = [
     story,
     args,
+    overlay,
+    state,
     bannerPhoto,
     heroPhoto,
     heroTexture,
@@ -377,6 +400,7 @@ async function run() {
       colorway: { type: 'string' },
       variation: { type: 'string' },
       settings: { type: 'string' },
+      group: { type: 'string' },
       stories: { type: 'string' },
       examples: { type: 'boolean' },
       report: { type: 'string' },
@@ -406,10 +430,17 @@ async function run() {
   );
   const stories = contrastPreviews(allStories)
     .filter(({ example }) => !examplesOnly || example)
+    .filter(
+      (preview) => !values.group || contrastGroup(preview) === values.group,
+    )
     .filter(({ id }) => !pattern || pattern.test(id))
     .sort((a, b) => a.id.localeCompare(b.id));
   if (!stories.length)
     throw new Error('No built Storybook stories match this check.');
+  for (const { id } of stories) {
+    if (entries[id]?.type !== 'story')
+      throw new Error('Missing Storybook preview: ' + id);
+  }
   const cases = contrastCases(stories, Object.keys(tokens.colorways), values);
   const allow = await readAllowlist(new Set(allStories.map(({ id }) => id)));
 

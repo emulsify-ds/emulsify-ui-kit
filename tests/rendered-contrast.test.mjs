@@ -15,6 +15,7 @@ import { fullPageStories } from '../scripts/full-page-examples.mjs';
 import {
   contrastCases,
   contrastPreviews,
+  contrastGroup,
   distinctPreviews,
   paletteCases,
 } from '../scripts/palette-matrix.mjs';
@@ -22,6 +23,7 @@ import { storybookGlobals } from '../scripts/storybook-globals.mjs';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import { parseThemeFile } from '../src/util/theme-file.js';
 import {
+  contrastMedia,
   setContrastPhoto,
   trackPreviewImages,
 } from '../scripts/rendered-contrast-browser.mjs';
@@ -393,6 +395,53 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
     settings: 'serif',
     colorway: 'cast-iron',
   });
+  assert.deepEqual(
+    new Set(previews.map(contrastGroup)),
+    new Set(['pages', 'backgrounds', 'interactions']),
+  );
+  const interactions = previews.filter(
+    (preview) => contrastGroup(preview) === 'interactions',
+  );
+  for (const skin of ['air', 'classic', 'none']) {
+    const system = contrastCases(interactions, ['cast-iron'], {
+      skin,
+      colorway: 'system',
+      palette: 'default',
+      settings: 'none',
+    });
+    for (const variation of ['light', 'dark']) {
+      const variants = system.filter((c) => c.variation === variation);
+      assert.deepEqual(
+        variants.map((c) => c.overlay || c.state || c.story),
+        [
+          'components-announcement--announcement',
+          'pane',
+          'modal',
+          'gallery',
+          'date',
+          'select',
+          'suggestions',
+          'search',
+          'submenu',
+          'compact',
+          'status',
+          'error',
+          'disabled',
+          'readonly',
+          'checked',
+          'indeterminate',
+          'colorway-builder',
+          'skin-settings',
+        ],
+      );
+      assert.ok(
+        contrastMedia(variants[0]).some(
+          ({ name, value }) =>
+            name === 'prefers-color-scheme' && value === variation,
+        ),
+      );
+    }
+  }
   assert.equal(cases.filter((c) => c.heroPhoto).length, 50);
   assert.deepEqual(
     cases

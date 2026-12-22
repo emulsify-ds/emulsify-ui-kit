@@ -3,6 +3,7 @@
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/form-field' as field;
 @use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
 
 @include skin {
   .search__panel {
@@ -61,5 +62,34 @@
 
   .search__input {
     @include field.control;
+
+    // Switch the placeholder and fill together, including on the way out.
+    // Once a query replaces the hint, keep the normal field transitions.
+    &:placeholder-shown {
+      $effects: (border-color, box-shadow, outline-offset);
+      @include state-transition(
+        $effects,
+        $category: (feedback, spatial, feedback)
+      );
+
+      @include interaction.highlight {
+        @include state-enter($press: $effects);
+
+        &::placeholder {
+          color: light-dark(
+            color-mix(
+              in srgb,
+              var(--clr-body) 70%,
+              var(--local-forms-field-fill)
+            ),
+            color-mix(
+              in srgb,
+              var(--clr-body) 75%,
+              var(--local-forms-field-fill)
+            )
+          );
+        }
+      }
+    }
   }
 }

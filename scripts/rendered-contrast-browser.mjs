@@ -1,5 +1,6 @@
 /** @file Samples visible story text against the preview Chromium actually paints. */
 import { UPDATE_STORY_ARGS } from 'storybook/internal/core-events';
+import { choiceContrast } from './contrast-states.mjs';
 import { sampleInteractions } from './contrast-transitions.mjs';
 import { createContrastMeter } from './rendered-contrast-metrics.mjs';
 
@@ -126,7 +127,7 @@ async function waitForStoryTransitions() {
   } while (active.length);
 }
 
-function collectRuns(scope) {
+function collectRuns(scope, includeDisabled) {
   const root = document.querySelector('#storybook-root');
   const source = scope ? document.querySelector(scope) : root;
   if (!source) throw new Error('Missing contrast scope: ' + scope);
@@ -285,7 +286,9 @@ function collectRuns(scope) {
         'a[href],button,summary,input,select,textarea,[role=tab],[role=button],[role=option]',
       ) ?? element.closest('label')?.control;
     runs.push({
-      ...(control && { control: selectorOf(control) }),
+      ...(inactive(element)
+        ? { disabled: true }
+        : control && { control: selectorOf(control) }),
       selector: selectorOf(element) + kind,
       paint: svgText ? 'svg' : kind.slice(2) || 'text',
       text: text.trim().replace(/\s+/gu, ' ').slice(0, 100),
@@ -307,7 +310,7 @@ function collectRuns(scope) {
       if (
         !node.textContent.trim() ||
         !element ||
-        inactive(element) ||
+        (!includeDisabled && inactive(element)) ||
         element.closest('script,style,textarea,option,datalist')
       )
         continue;
@@ -356,7 +359,7 @@ function collectRuns(scope) {
     for (const field of source.matches(fields)
       ? [source]
       : source.querySelectorAll(fields)) {
-      if (inactive(field)) continue;
+      if (!includeDisabled && inactive(field)) continue;
       const type = field.type;
       const css = styleOf(field);
       if (
@@ -482,7 +485,12 @@ function collectRuns(scope) {
   } finally {
     mirror.remove();
   }
-  return { runs, width: innerWidth, height: documentBox.bottom };
+  return {
+    runs,
+    width: innerWidth,
+    height: documentBox.bottom,
+    tab: source.matches('[role="tab"]'),
+  };
 }
 
 const muteInk = `
@@ -698,8 +706,9 @@ export async function measurePageContrast(
   return { ...result, samples };
 }
 
-export function contrastMedia({ moreContrast }, motion = 'reduce') {
+export function contrastMedia({ moreContrast, variation }, motion = 'reduce') {
   return [
+    { name: 'prefers-color-scheme', value: variation ?? 'light' },
     { name: 'prefers-reduced-motion', value: motion },
     {
       name: 'prefers-contrast',
@@ -710,14 +719,19 @@ export function contrastMedia({ moreContrast }, motion = 'reduce') {
 
 // Transition samples need only the target's pixels. Keep absolute coordinates
 // for the glyph probes and translate the background lookup in the meter.
-function textClip(runs) {
+function textClip(runs, rowWidth) {
   const boxes = runs.flatMap((run) => run.boxes);
-  const x = Math.floor(Math.min(...boxes.map((box) => box.left)));
+  // Chrome can misplace the anchored selection indicator when an offscreen
+  // crop excludes its anchor. Keep the full row for tab interactions.
+  const x = rowWidth
+    ? 0
+    : Math.floor(Math.min(...boxes.map((box) => box.left)));
   const y = Math.floor(Math.min(...boxes.map((box) => box.top)));
   return {
     x,
     y,
-    width: Math.ceil(Math.max(...boxes.map((box) => box.right))) - x,
+    width:
+      rowWidth || Math.ceil(Math.max(...boxes.map((box) => box.right))) - x,
     height: Math.ceil(Math.max(...boxes.map((box) => box.bottom))) - y,
   };
 }
@@ -725,32 +739,34 @@ function textClip(runs) {
 async function measureFrame(
   page,
   phase,
-  { control, edge, moreContrast = false },
+  { control, scope, state, edge, moreContrast = false },
 ) {
-  const { runs, width, height } = await phase('Reading story text', () =>
-    page.evaluate(collectRuns, control),
+  const { runs, width, height, tab } = await phase('Reading story text', () =>
+    page.evaluate(collectRuns, control ?? scope, state === 'disabled'),
   );
   const controls = [...new Set(runs.map((run) => run.control).filter(Boolean))];
   const meter = await page.evaluateHandle(createContrastMeter);
   const mute = await page.addStyleTag({ content: muteInk });
   let background;
   try {
+    if (tab) await page.evaluate(() => new Promise(requestAnimationFrame));
     background = await phase('Capturing the backdrop', () =>
       capturePixels(
         page,
-        control && runs.length ? textClip(runs) : { x: 0, y: 0, width, height },
+        control && runs.length
+          ? textClip(runs, tab && width)
+          : { x: 0, y: 0, width, height },
       ),
     );
-    const needsGlyphs = await page.evaluate(
+    const estimates = await page.evaluate(
       (pixels, runs, meter) =>
-        runs.map(
-          (run) =>
-            !run.reason &&
-            (meter.sample(pixels, run, { fraction: 0 }) ?? 0) < run.minimum,
-        ),
+        runs.map((run) => meter.sample(pixels, run, { fraction: 0 })),
       background,
       runs,
       meter,
+    );
+    const needsGlyphs = runs.map(
+      (run, index) => !run.reason && (estimates[index] ?? 0) < run.minimum,
     );
     const candidates = runs.filter((_, index) => needsGlyphs[index]);
     const ratios = candidates.length
@@ -759,11 +775,21 @@ async function measureFrame(
         )
       : [];
     const findings = [];
+    const disabled = [];
     let candidate = 0;
     for (const [index, { selector, text, minimum, reason }] of runs.entries()) {
-      if (!reason && !needsGlyphs[index]) continue;
-      const ratio = reason ? null : (ratios[candidate] ?? null);
-      if (!reason) candidate += 1;
+      const ratio = reason
+        ? null
+        : needsGlyphs[index]
+          ? (ratios[candidate] ?? null)
+          : estimates[index];
+      if (needsGlyphs[index]) candidate += 1;
+      // Inactive controls are exempt. Still require measurable glyphs and
+      // keep the value in the report, separate from the required thresholds.
+      if (runs[index].disabled && ratio !== null) {
+        disabled.push({ selector, text, ratio });
+        continue;
+      }
       if (ratio !== null && ratio >= minimum) continue;
       findings.push({
         selector,
@@ -775,12 +801,25 @@ async function measureFrame(
           (ratio === null ? 'Could not locate painted glyphs' : undefined),
       });
     }
-    if (!edge) return { controls, runs: runs.length, findings };
-    const edges = await phase('Measuring control edges', () =>
-      page.evaluate(controlEdges, background, meter, edge, moreContrast),
-    );
-    findings.push(...edges.filter(({ ratio, minimum }) => ratio < minimum));
-    return { controls, runs: runs.length, findings, edges };
+    const result = { controls, runs: runs.length, findings };
+    if (state === 'disabled') {
+      if (!disabled.length) throw new Error('No disabled field text measured');
+      result.disabled = disabled;
+    }
+    if (edge) {
+      result.edges = await phase('Measuring control edges', () =>
+        page.evaluate(controlEdges, background, meter, edge, moreContrast),
+      );
+    }
+    if (state === 'checked' || state === 'indeterminate') {
+      result.marks = await phase('Measuring checkbox mark', () =>
+        page.evaluate(choiceContrast, background, meter, state),
+      );
+    }
+    for (const sample of result.edges ?? result.marks ?? []) {
+      if (sample.ratio < sample.minimum) findings.push(sample);
+    }
+    return result;
   } finally {
     await mute.evaluate((element) => element.remove());
     await background?.dispose();
