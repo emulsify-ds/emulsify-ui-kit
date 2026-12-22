@@ -111,15 +111,12 @@ function inspect(scheme) {
     );
   }
   let controls = 0;
+  // Roving controls, including inactive tabs, can have tabindex="-1".
+  // Plain fragment destinations with that value are not controls.
   for (const el of root.querySelectorAll(
-    'a[href],button,input,textarea,select,summary,[tabindex],[contenteditable="true"],audio[controls],video[controls]',
+    'a[href],button,input,textarea,select,summary,[tabindex]:not([tabindex="-1"]),[role][tabindex],[contenteditable="true"],audio[controls],video[controls]',
   )) {
-    if (
-      !visible(el) ||
-      el.matches(':disabled') ||
-      el.closest('[inert]') ||
-      el.tabIndex < 0
-    )
+    if (!visible(el) || el.matches(':disabled') || el.closest('[inert]'))
       continue;
     if (el.matches('input:not([type="range"]), select, textarea')) {
       const frame = el.closest(
