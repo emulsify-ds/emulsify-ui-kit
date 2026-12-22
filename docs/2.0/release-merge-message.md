@@ -1,0 +1,173 @@
+feat!: release emulsify ui kit 2.0
+
+Emulsify UI Kit now ships 50 components (39 stable, 11 experimental) and 3 layouts. New stable
+components include Aside, Detail List, Embed, Hero, Page Title, Resource List, Stats Group, Tags
+and Teaser. New experimental components include Back to Top, Disclosure, Error Summary, Footer,
+Form Input, Gallery, Jump Menu, Language Navigation, Process List, Section Navigation and Slider.
+Choose Air or Classic, compose sections with colorways, gradients and media, and preview changes
+in Storybook 11. Drupal projects can deploy generated components and shared assets without source
+files. See docs/migration-2.0.md for the upgrade from 1.x.
+
+BREAKING CHANGE: Use Node.js 26.13.0 or later, @emulsify/core ^5.0.0, Emulsify CLI 2.6.0 or later
+and the matching Drupal or WordPress starter release. Review the kit’s GPL-3.0-or-later license.
+
+BREAKING CHANGE: Back up 1.x customizations before reinstalling. Install the skin and colorways
+with --skin and --colorways, check system.skin in project.emulsify.json and port local edits. Keep
+emulsify.lock.json so subsequent installs can recognize edited files.
+
+BREAKING CHANGE: Move src/foundation to src/base, switch @foundation to @base and register the
+assets Twig namespace for inline SVGs. Load dist/base/base.css. Supply any project rules for body
+height, max-width, overflow, scrolling, scroll snapping and body[data-body-frozen] that Base no
+longer sets.
+
+BREAKING CHANGE: Enable singleDirectoryComponents for Drupal. Move hand-written files out of the
+generated components/ directory. Deploy components/, dist/ and assets/ without a copy loop or
+src/. Point the Base and layout namespaces at dist/base and dist/layout. Load
+dist/layout/layout.css and dist/layout/container/container.js and retain shared chunks. Keep
+dist/storybook out of application libraries.
+
+BREAKING CHANGE: Use Twig render callbacks in place of JSX story decorators. Update Welcome,
+Guides, Base and Examples paths and saved story IDs. Heading, Text and List now live under
+Components → Typography. Examples contains only full pages.
+
+BREAKING CHANGE: Move Search imports to forms/search and remove the old standalone directory. The
+search component ID stays the same. Register src/components/forms and src/components/navigation as
+component roots in Emulsify WordPress 2.0.0. Use Kitchen Sink Form and Form Inputs for previews.
+
+BREAKING CHANGE: Replace 1.x token properties with Base roles and scales such as --clr-*,
+--space-* and --ff-*. Use component-local hooks for individual overrides.
+
+BREAKING CHANGE: Replace theme inputs with __colorway and __colorway__variation. Only Container
+sets data-component-colorway. Use cast-iron, light and a background for a white page. Unwrapped
+content follows System. Header, Footer and Offcanvas inherit their colors.
+
+BREAKING CHANGE: Source Serif 4 replaces Sentinel. Projects licensed for Sentinel can provide
+their own files and @font-face and override --ff-secondary.
+
+BREAKING CHANGE: Use sm, md, lg, xl and xxl at 360, 768, 1024, 1280 and 1440 px. The breakpoint()
+mixin now uses container queries by default. Pass $media: true for viewport queries.
+
+BREAKING CHANGE: Use narrow, content, wide or full Container widths and named spacing. Grid uses
+CSS Grid and grid__columns. Change place-holder classes and place_holder inputs to placeholder.
+Include layout primitives by path and pass captured markup to their slots.
+
+BREAKING CHANGE: Include component main templates by quoted single-directory component ID with the
+consuming project’s machine name. Keep paths for partials and layouts. Pass only the data each
+template needs.
+
+BREAKING CHANGE: Supply declared props and slots explicitly. Map the removed Header, Breadcrumbs,
+Pager, Social Navigation and Search fallbacks, pass integer heading levels and adopt prefixed
+inputs and _content slots.
+
+BREAKING CHANGE: Translate labels in the integration and pass label props. Supply plain menu and
+social items and resolved URL strings. Pass action URLs, labels and attributes through cta__url,
+cta__text and cta__attributes.
+
+BREAKING CHANGE: Pass __attributes as a plain map using attributes.toArray() in Drupal. Sections
+apply it to the outer Container. Use __blockname for BEM nesting, __base_class to replace styling
+classes and __additional_classes to append classes.
+
+BREAKING CHANGE: Move behavior selectors to static js- classes. Preserve the data attributes that
+carry state and update references to the emulsify-prefixed Drupal behaviors and once keys.
+
+BREAKING CHANGE: Replace Button and Link actions with CTA. Use Base styles for plain links.
+Buttons default to type button, so specify submit when needed. A disclosure CTA with explicit
+hidden: false renders a visible button.
+
+BREAKING CHANGE: Replace Card with Teaser and the former Call to Action section with Callout.
+Split Typography into Heading, Text, Pull Quote and Code. Use singular Icon, List and Table names
+and consolidate Image and Video variants through their schemas.
+
+BREAKING CHANGE: Rename Text with Image to Text with Media. Use text-with-media for the ID and
+classes and text_with_media__ for props and slots. Change image focus to media. Stacked content
+reads heading, media, body and actions.
+
+BREAKING CHANGE: Update navigation menus, disclosure controls and form partials. When copying
+sources manually, install @github/combobox-nav@^3.0.2 for Forms and Form Input and
+@arraypress/waveform-player@2.1.0 for Audio Player. Attach the component libraries. Translate
+audio control labels and let the user initiate playback. The waveform enhances the native player.
+
+BREAKING CHANGE: Use supported media URLs and descriptive iframe titles. Group forwarded image,
+video and logo inputs into nullable objects with unprefixed keys. Omit incomplete logos and empty
+video titles.
+
+BREAKING CHANGE: Keep __show_caption on Image and Video. Rename __show_copyright to __show_credit
+and __copyright to __credit. Both visibility flags default to true. Set a flag to false to hide
+supplied text. Only visible attribution with text creates a figure.
+
+BREAKING CHANGE: Replace playback-button.twig with video__show_placeholder. Both player types
+honor video__aspect_ratio. Use js-video__play for the optional foreground overlay and
+js-video__toggle for background playback.
+
+BREAKING CHANGE: Update Accordion selectors to accordion__items, accordion__item__heading,
+accordion__item__cta, accordion__item__panel, its inner and text elements, and
+accordion__controls__cta. Width and spacing default to content and two. Pass narrow and one for
+the previous layout. Enable bulk controls with accordion__show_controls.
+
+BREAKING CHANGE: Give Accordion and Tabs stable widget and item IDs. Opening an item or selecting
+a tab replaces the URL fragment with the item or panel ID. Replace tabs with tabs__items and
+tab__content with tabs__panels_content. Compose panels with _tabs-panel.twig and
+tabs__panel__body_content. Keep controls visible initially. Collapsed and inactive panels use
+hidden="until-found". Give only the selected tab panel tabindex="0". Load component styles to
+reveal all panels and headings without JavaScript.
+
+BREAKING CHANGE: Set banner__media_type to video for video sources and banner__alignment for copy
+and Overlay panel alignment. Color Block uses the opposite variation and places media on the left
+in wide layouts. Spacing defaults to two. Set banner__texture to none to remove the dot grid. Two
+actions stack with icons on the right. Overlay inherits Container colors and layers texture and
+gradient over decorative media.
+
+BREAKING CHANGE: Move Announcement selectors to the outer Container with announcement__attributes,
+js-announcement, data-announcement-type and data-announcement-dismissible. Replace variant and
+status selectors, use announcement__heading, announcement__type and announcement__ctas, and let
+the type choose the icon.
+
+BREAKING CHANGE: Replace Blockquote with Pull Quote. Use pull-quote for the ID, BEM block and CSS
+hooks, and pull_quote__ for props and slots. Map the quote, name, subtitle and outer attributes.
+Use bar for bar-left or bar-right and quote-mark for quote-left.
+
+BREAKING CHANGE: Target enhanced Offcanvas panes with :popover-open in the top layer. Panes stay
+inline without JavaScript or the Popover API. Set offcanvas__width for modals or leave it null to
+use --offcanvas-modal-width.
+
+BREAKING CHANGE: Remove private registry settings, token-transformer output and Deprecated
+stories. Replace mapDataToTwig() and controlData.yml with argsFromSchema() and
+withStorybookContainer().
+
+BREAKING CHANGE: Rename __bg_color to __show_background in Container, Link Group and Text. Use
+code__show_copy_button, cta__open_in_new_tab, error_summary__autofocus, base__collapse_menu,
+base__collapse_submenus and base__scroll_overflow for their respective switches. Pass before or
+after to container__intro__position. Separate form_input__checked from form_input__value on
+individual checkboxes and switches.
+
+BREAKING CHANGE: Account for normal Twig escaping in container__text and text__content. Move
+video_content to video__media_content. Sanitize at the integration boundary and pass rendered
+fields or safe processed markup.
+
+BREAKING CHANGE: Review overrides against the emulsify.* cascade layers. Normal unlayered rules
+beat layered styles regardless of specificity. Important declarations reverse layer order.
+Configure unlayered output if required.
+
+BREAKING CHANGE: Build DTCG sources with Style Dictionary and npm run tokens:build. Remove
+figma.tokens.json and @tokens-studio/sd-transforms. Migrate heading and body mixins to
+typography(), which writes custom properties with fallbacks.
+
+BREAKING CHANGE: Move color sources to src/colorways. The emulsify.colorways layer follows
+emulsify.tokens. Update selectors for named scopes. Theme files set color roles only.
+
+BREAKING CHANGE: Split styles into structure and skin partials. Core resolves each
+`_<name>-skin.scss` slot to a module beside it in `skins/<skin>/`. Keep shared metadata, Sass
+libraries and tokens under `src/skins/<skin>/`.
+
+BREAKING CHANGE: Move type, shape, motion, opacity and elevation overrides into skin settings. The
+contract lives in src/tokens/skin.tokens.json. Use skin:use none for Structure only, skin:clear
+for individual modules and skin:remove for an inactive skin.
+
+BREAKING CHANGE: Update transition() calls to pass $properties, $duration and $delay. The third
+argument used to set timing. The first argument to animate-show() and animate-hidden() is now
+$opacity. The --mo-duration hook now follows structural motion. Air uses 160ms for feedback, 240ms
+for spatial moves, 360ms for structural changes and 560ms for entrances. Classic uses 333ms for
+these categories. Pass delays separately and check custom timing against the paired easing curves.
+
+BREAKING CHANGE: Air is now the default skin, with Mona Sans and glass surfaces. Install with
+--skin classic to keep the 1.x design and Inter.
