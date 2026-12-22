@@ -56,12 +56,25 @@ ${styles}
 
 function observeEntrance(earlyLayout) {
   window.heroStarts = 0;
+  window.heroCopy = [];
   document.addEventListener('animationstart', (event) => {
     if (
       event.target.matches('.hero__heading') &&
       event.animationName === 'motion-slide-in-from-bottom'
-    )
+    ) {
       window.heroStarts += 1;
+      const hero = event.target.closest('[data-hero-entrance]');
+      window.heroCopy = ['.hero__text', '.hero__actions'].map((selector) => {
+        const part = hero.querySelector(selector);
+        const style = getComputedStyle(part);
+        // The keyframe can run even if an invalid calculation drops opacity.
+        return {
+          delay: style.animationDelay,
+          opacity: Number(style.opacity),
+          progress: parseFloat(style.getPropertyValue('--local-hero-reveal')),
+        };
+      });
+    }
   });
   window.heroFinishes = [];
   document.addEventListener('animationend', (event) => {
@@ -115,6 +128,7 @@ async function coldEntrance(browser, url, width, earlyLayout) {
         attached: hero.matches('[data-once~="emulsify-hero"]'),
         priority: [image.loading, image.fetchPriority],
         starts: window.heroStarts,
+        copy: window.heroCopy,
         finishes: window.heroFinishes.sort(),
       };
     });
@@ -122,14 +136,23 @@ async function coldEntrance(browser, url, width, earlyLayout) {
     assert.ok(result.attached, 'The deployed Hero module must attach');
     assert.deepEqual(result.priority, ['eager', 'high']);
     assert.deepEqual(
+      result.copy.map((part) => part.delay),
+      ['0.07s', '0.14s'],
+      `Stagger at ${width}px (early layout: ${earlyLayout})`,
+    );
+    for (const { opacity, progress } of result.copy) {
+      assert.ok(
+        Math.abs(opacity - progress) < 0.01,
+        `Hero opacity ${opacity} at progress ${progress} (${width}px, early layout: ${earlyLayout})`,
+      );
+    }
+    assert.deepEqual(
       result.finishes,
       [
-        '.hero__actions motion-fade-in',
-        '.hero__actions motion-slide-in-from-bottom',
+        '.hero__actions hero-reveal',
         '.hero__heading motion-slide-in-from-bottom',
         '.hero__media img motion-expand-in',
-        '.hero__text motion-fade-in',
-        '.hero__text motion-slide-in-from-bottom',
+        '.hero__text hero-reveal',
       ],
       `Incomplete entrance at ${width}px (early layout: ${earlyLayout})`,
     );
@@ -211,16 +234,6 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
             hero.querySelector('.hero__actions'),
             media,
           ];
-          function animatedProperties(animation) {
-            const [first] = animation.effect.getKeyframes();
-            const metadata = [
-              'offset',
-              'computedOffset',
-              'easing',
-              'composite',
-            ];
-            return Object.keys(first).filter((key) => !metadata.includes(key));
-          }
           const effects = parts.map((el) => el.getAnimations());
           const animations = effects.flat();
           const timings = animations.map((a) => a.effect.getComputedTiming());
@@ -242,6 +255,12 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
                     visibilityProperty: true,
                   }) && Number(getComputedStyle(el).opacity) > 0,
               ),
+              rise: parts.slice(0, 3).map((part) => {
+                const { translate } = getComputedStyle(part);
+                return translate === 'none'
+                  ? 0
+                  : parseFloat(translate.split(' ')[1] ?? '0');
+              }),
               scale: getComputedStyle(media).scale,
               opacity: parts.map((el) => getComputedStyle(el).opacity),
             };
@@ -255,8 +274,8 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
           return {
             focusedOpacity,
             blurredOpacity: getComputedStyle(parts[2]).opacity,
-            properties: effects.map((list) =>
-              list.flatMap(animatedProperties).sort(),
+            names: effects.map((list) =>
+              list.map((animation) => animation.animationName),
             ),
             frames,
             duration,
@@ -271,13 +290,15 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
       const moving = enabled && !editor;
       assert.equal(result.focusedOpacity, '1', label);
       assert.equal(result.blurredOpacity, '1', label);
-      const fade = ['opacity', 'translate'];
+      const fade = ['hero-reveal'];
       assert.deepEqual(
-        result.properties,
-        moving ? [['translate'], fade, fade, ['scale']] : [[], [], [], []],
+        result.names,
+        moving
+          ? [['motion-slide-in-from-bottom'], fade, fade, ['motion-expand-in']]
+          : [[], [], [], []],
         label,
       );
-      const [start, , end] = result.frames;
+      const [start, halfway, end] = result.frames;
       for (const frame of result.frames) {
         assert.ok(frame.visible, label);
         assert.deepEqual(frame.layout, end.layout, label);
@@ -286,6 +307,13 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
         assert.ok(result.duration > 0 && result.duration <= 650, label);
         assert.deepEqual(result.delays, [0, 70, 140], label);
         assert.equal(start.scale, '1.03', label);
+        assert.deepEqual(start.rise, [8, 8, 8], label);
+        assert.deepEqual(end.rise, [0, 0, 0], label);
+        for (const index of [1, 2]) {
+          const opacity = Number(halfway.opacity[index]);
+          assert.ok(opacity > 0 && opacity < 1, label);
+          assert.ok(halfway.rise[index] > 0 && halfway.rise[index] < 8, label);
+        }
         assert.deepEqual(start.opacity, ['1', '0', '0', '1'], label);
       }
       assert.ok(['none', '1'].includes(end.scale), label);

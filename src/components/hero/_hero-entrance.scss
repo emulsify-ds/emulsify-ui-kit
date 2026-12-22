@@ -1,7 +1,7 @@
 @use '../../base' as *;
 
 // Keyframes start when the skin applies, even if layout has already run.
-// Backwards fill covers the stagger and leaves no transform after the entrance.
+// Backwards fill covers the stagger without hiding copy when animations are off.
 @mixin entrance {
   $duration: min(400ms, #{motion-duration(entrance)});
   $step: 70ms;
@@ -9,12 +9,30 @@
 
   @media screen {
     @include motion-safe {
+      // A declared zero on the parent would transition from an empty value
+      // when layout precedes the skin. Register the initial value instead.
+      @property --local-hero-skip {
+        inherits: true;
+        initial-value: 0;
+        syntax: '<number>';
+      }
+
+      @property --local-hero-reveal {
+        inherits: false;
+        initial-value: 1;
+        syntax: '<number>';
+      }
+
+      @keyframes hero-reveal {
+        from {
+          --local-hero-reveal: 0;
+        }
+      }
+
       .container--hero[data-hero-entrance]:not(
           :where(.editor-styles-wrapper, .editor-styles-wrapper *)
         ) {
-        .hero__heading,
-        .hero__text,
-        .hero__actions {
+        .hero__heading {
           --motion-slide-distance: var(--mo-distance-md, #{space(8)});
 
           animation: motion-slide-in-from-bottom $duration $motion-easing-enter
@@ -23,14 +41,23 @@
 
         .hero__text,
         .hero__actions {
-          animation-name: motion-slide-in-from-bottom, motion-fade-in;
+          --local-hero-progress: max(
+            var(--local-hero-skip, 0),
+            var(--local-hero-reveal, 1)
+          );
+
+          translate: 0
+            calc(
+              var(--mo-distance-md, #{space(8)}) *
+                (1 - var(--local-hero-progress))
+            );
+          opacity: var(--local-hero-progress);
+          animation: hero-reveal $duration $motion-easing-enter backwards;
         }
 
-        // Skip to the end when focus arrives. Hold that offset on the
+        // Skip to the end when focus arrives. Hold the final state on the
         // parent until the stagger has elapsed, even if focus leaves early.
         .hero__content {
-          --local-hero-skip: 0ms;
-
           @include transition(
             --local-hero-skip,
             0s,
@@ -40,18 +67,18 @@
           );
 
           &:focus-within {
-            --local-hero-skip: #{$window};
+            --local-hero-skip: 1;
 
             transition: none;
           }
         }
 
         .hero__text {
-          animation-delay: calc(#{$step} - var(--local-hero-skip));
+          animation-delay: $step;
         }
 
         .hero__actions {
-          animation-delay: calc(#{$step * 2} - var(--local-hero-skip));
+          animation-delay: $step * 2;
         }
 
         &[data-hero-layout='split'] > .hero__media {
