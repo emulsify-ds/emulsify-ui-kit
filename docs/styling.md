@@ -477,6 +477,10 @@ After building Storybook, run `npm run test:pointer-light -- --trace /tmp/pointe
 | Busy | CTA keeps its paint, dims the rim and replaces the icon with a progress indicator. | CTA keeps its paint and shows the same indicator. |
 | Disabled | Muted controls have no press feedback. | The component keeps its disabled appearance without press feedback. |
 
+**Paired colors.** When ink and fill or border and fill exchange roles, switch them together on both entry and exit. Interpolating between two readable states can produce identical foreground and background colors midway. In a skin that inverts CTA colors, include [`cta-motion.paired-colors`](../src/components/cta/_cta-motion.scss) on the action in its resting rule, as Emergency Announcement does. This keeps the rim and elevation shadow in motion. Keep the focus ring and reduced-motion rules.
+
+Air fields, including Search and searchable Select, switch the placeholder and its fill together while the hint is visible. Hints use 70% body ink at rest and 75% on dark hover or focus. Entering a value restores the usual fill transition. In dark Structure previews, native fields and the Colorway Builder’s seed hints use `FieldText` for placeholders. The transparent combobox editor inherits its text color.
+
 Busy buttons skip press feedback. The label stays visible and a 1em indicator occupies the icon slot or sits at the inline end. It turns once per second in Air and Classic when motion is allowed. Structure keeps it still.
 
 In a skin module, include `interaction.press` on the control. Pass `$properties` for its other feedback transitions or `null` when the component owns the complete transition list. Use `$target` for a separate painted surface, `$through` for a stretched link and `$choice: true` for a checkbox or radio and its adjacent label. Only the label named by `$label` can move. Keep the hit area still.
@@ -675,11 +679,25 @@ Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` st
 
 ## Check rendered contrast
 
-Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers across Components, Layout, and Examples at 1280 × 800 with reduced motion. The default matrix covers Air, Classic, both variations of every installed colorway on the default palette and two test palettes, and both System variations. It also checks the full pages and their component states in Air with Serif and Rounded on the default palette and System.
+Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers in Components, Layout, Examples and both editors at 1280 × 800. It checks the settled preview with reduced motion first. The default matrix covers Air, Classic, both variations of every installed colorway on the default palette and two test palettes, and both System variations. It also checks the full pages and their component states in Air with Serif and Rounded on the default palette and System.
 
 Full-page examples already contain multiple selections. The contrast and palette checks run them once per skin, palette and setting, even when filtering by colorway. Parity captures each full page once per viewport and also compares that rendering to any older dark baseline.
 
 Use `--examples` to run the CI contrast selection. It includes the full pages, Search Results with no matches, and the [component and layout previews](../scripts/storybook-cases.mjs) that exercise individual sections. For example, it checks all three gradients on Container, both Banner styles and the six other sections, as well as Tags with color accents. A `--stories '^examples-'` filter selects only full pages.
+
+CI splits `--examples` into three browser batches. Use `--group` to rerun one. Each runs on Air and Classic with the default, custom and alternate palettes, Air with Serif and Rounded, and Structure only with the default palette. System uses the default palette run and emulates the matching light or dark browser preference.
+
+| Group | What the browser measures |
+| --- | --- |
+| `pages` | Full pages, section states, CTA and Social edges, and the other component and layout previews |
+| `backgrounds` | Hero and Banner, including layered photos and textures |
+| `interactions` | Both Emergency actions, Offcanvas pane and modal, Gallery viewer, date picker, searchable select, filtered tag suggestions, Search disclosure, Main submenu and compact panel, all four Status types, form states and both editors |
+
+The [overlay checks](../scripts/contrast-overlays.mjs) activate each trigger and measure inside the exposed surface. Form Input supplies the suggestions. Search itself opens a form. The [state fixtures](../scripts/contrast-states.mjs) cover error messages and read-only and disabled values. Checked and indeterminate marks must reach 3:1 against their fill. The report lists disabled values separately from threshold failures.
+
+**Transition samples.** For each enabled control with visible text, the browser restores normal motion and forces hover and keyboard focus (`:focus`, `:focus-within` and `:focus-visible`) separately. On entry and exit it pauses running CSS transitions from `document.getAnimations()` and sets each `currentTime` to its delay plus 20%, 50% and 80% of its duration. It finishes each direction before reversing. Instant switches need one sample. The same text thresholds apply to every frame. Failures identify the control, state, direction and offset. On Linux, use `EMULSIFY_TEST_HEADED=1 xvfb-run -a npm run test:rendered-contrast -- --examples --group interactions` for a hover-capable pointer.
+
+Keep running [accessibility variants](../scripts/a11y-variants.mjs) for semantics, focus and keyboard behavior. They also exercise Status dismissal, floating and contained field labels, switches and choice groups, time and datetime pickers, multi-select chips, native Select and the Kitchen Sink validation flow with Error Summary focus.
 
 The CI selection also measures secondary CTA edges in both skins and Social link edges in Air. Classic Social links have no border. At the midpoint of each side, the check compares the outermost pixel inside the control with its immediate neighbour outside, including any shadow. The lowest ratio must reach 2:1 on plain grounds and 3:1 with `prefers-contrast: more`. To run just these previews, add `--examples --stories '^components-(cta--cta|navigation-social--social)$'`.
 
