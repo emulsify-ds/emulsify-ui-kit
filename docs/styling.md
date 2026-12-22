@@ -479,7 +479,9 @@ After building Storybook, run `npm run test:pointer-light -- --trace /tmp/pointe
 
 **Paired colors.** When ink and fill or border and fill exchange roles, switch them together on both entry and exit. Interpolating between two readable states can produce identical foreground and background colors midway. In a skin that inverts CTA colors, include [`cta-motion.paired-colors`](../src/components/cta/_cta-motion.scss) on the action in its resting rule, as Emergency Announcement does. This keeps the rim and elevation shadow in motion. Keep the focus ring and reduced-motion rules.
 
-Air fields, including Search and searchable Select, switch the placeholder and its fill together while the hint is visible. Hints use 70% body ink at rest and 75% on dark hover or focus. Entering a value restores the usual fill transition. In dark Structure previews, native fields and the Colorway Builder’s seed hints use `FieldText` for placeholders. The transparent combobox editor inherits its text color.
+Air fields, including Search and searchable Select, switch the placeholder and its fill together while the hint is visible. Hints use 70% body ink at rest and 75% on dark hover or focus. Entering a value restores the usual fill transition. On dark multi-select chips, the reorder and remove controls switch to body ink with their 8% tint and restore the pair together on release.
+
+In dark Structure previews, native fields and the Colorway Builder’s seed hints use `FieldText` for placeholders. The transparent combobox editor inherits its text color.
 
 Busy buttons skip press feedback. The label stays visible and a 1em indicator occupies the icon slot or sits at the inline end. It turns once per second in Air and Classic when motion is allowed. Structure keeps it still.
 
