@@ -3,6 +3,7 @@
  */
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { pathToFileURL } from 'node:url';
@@ -133,6 +134,111 @@ const releaseNotes = (...messages) =>
     nextRelease: { version: '2.0.0', gitTag: '2.0.0', type: 'major' },
     commits: messages.map((message, index) => commit(message, index + 1)),
   });
+
+const readDoc = (path) =>
+  readFileSync(new URL(`../docs/${path}.md`, import.meta.url), 'utf8')
+    .replaceAll('\r\n', '\n')
+    .trim();
+const prose = (text) => text.replace(/\s+/g, ' ').trim();
+const description = readDoc('2.0/release-pr');
+const squash = readDoc('2.0/release-merge-message');
+const { engines } = require('../package.json');
+const { components, layouts } = require('../src/components/components.json');
+
+// The migration guide identifies additions since 1.x. The index owns their status.
+const additions = readDoc('migration-2.0')
+  .split('### New components\n')
+  .at(1)
+  .split('\n#')[0];
+const titles = Array.from(
+  additions.matchAll(/^- \*\*([^*]+)\*\*/gm),
+  (m) => m[1],
+);
+
+for (const [name, text] of [
+  ['description', description],
+  ['squash message', squash],
+]) {
+  test(`release ${name} requires the package Node floor`, () => {
+    const floors = [
+      ...prose(text).matchAll(
+        /\bNode(?:\.js)?\s+(?:>=\s*)?(\d+\.\d+\.\d+)\b/gi,
+      ),
+    ];
+    assert.deepEqual(
+      floors.map(([, version]) => `>=${version}`),
+      [engines.node],
+    );
+  });
+
+  test(`release ${name} omits retired components and flags`, () => {
+    assert.doesNotMatch(
+      prose(text),
+      /\bsummary[-_ ]?box\b|\blisting\b|--themes\b/i,
+    );
+  });
+
+  test(`release ${name} agrees with the component index`, () => {
+    const record = prose(text);
+    const counts = record.match(
+      /(\d+) components \((\d+) stable, (\d+) experimental\) and (\d+) layouts/,
+    );
+    assert.ok(counts, 'Include component, status and layout counts');
+    assert.deepEqual(counts.slice(1).map(Number), [
+      components.length,
+      components.filter((entry) => entry.status === 'stable').length,
+      components.filter((entry) => entry.status === 'experimental').length,
+      layouts.length,
+    ]);
+
+    const named = [];
+    for (const [, status, list] of record.matchAll(
+      /New (stable|experimental) components include ([^.]+)\./g,
+    )) {
+      for (const title of list.split(/, | and /)) {
+        const component = components.find((entry) => entry.title === title);
+        assert.ok(component, `Unknown component: ${title}`);
+        assert.equal(component.status, status, title);
+        named.push(title);
+      }
+    }
+    assert.ok(titles.length, 'Expected new components in the migration guide');
+    assert.deepEqual(named.sort(), [...titles].sort());
+    if (name === 'description') {
+      assert.ok(record.includes(`there are ${titles.length} additions.`));
+      const [, names] = record.match(/layouts — ([^.]+)\./) ?? [];
+      assert.deepEqual(
+        names?.split(/, | and /).sort(),
+        layouts.map(({ title }) => title).sort(),
+      );
+    }
+  });
+}
+
+test('the release squash retains its highlights and every individual footer', async () => {
+  const [subject, highlights, ...footers] = squash.split('\n\n');
+  assert.match(subject, /^feat!: .+$/);
+  assert.ok(
+    highlights && footers.length,
+    'Include highlights and breaking changes',
+  );
+  assert.equal(
+    footers.length,
+    squash.match(/^BREAKING CHANGE: /gm)?.length,
+    'Separate the highlights and each footer with one blank line',
+  );
+  const changes = footers.map((footer) => {
+    assert.match(footer, /^BREAKING CHANGE: \S/);
+    return prose(footer.slice('BREAKING CHANGE: '.length));
+  });
+  const notes = await releaseNotes(squash);
+  const [contents, breaking] = notes.split('\n### BREAKING CHANGES\n');
+  const [intro] = contents.split('\n### Features\n');
+  assert.equal(prose(intro.split('\n').slice(1).join('\n')), prose(highlights));
+  assert.ok(breaking, 'Release notes dropped the breaking changes');
+  const bullets = breaking.trim().split(/^\* /m).slice(1).map(prose);
+  assert.deepEqual(bullets.sort(), changes.sort());
+});
 
 test('release notes include features, fixes, and breaking changes', async () => {
   const notes = await releaseNotes(
