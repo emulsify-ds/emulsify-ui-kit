@@ -527,7 +527,7 @@ const probeInk = `
   }
 `;
 
-async function capturePixels(page, clip) {
+async function capturePixels(page, clip, viewportOnly = false) {
   // Chromium can return the canvas color beyond 8192px in a tall clip.
   // Paint bounded tiles into one buffer, retaining document coordinates.
   const tileHeight = 4096;
@@ -539,7 +539,7 @@ async function capturePixels(page, clip) {
         y: clip.y + offset,
         height: Math.min(tileHeight, clip.height - offset),
       },
-      captureBeyondViewport: true,
+      captureBeyondViewport: !viewportOnly,
       encoding: 'base64',
     });
     tiles.push({ png, offset });
@@ -568,14 +568,12 @@ async function capturePixels(page, clip) {
   );
 }
 
-async function confirmCandidates(page, candidates, background, meter) {
+async function confirmCandidates(page, candidates, background, meter, tab) {
   // Use the minimum rectangle contrast to find candidates, then the fifth
   // percentile of painted glyphs. Borders and line-box whitespace only
   // nominate a candidate and cannot produce a contrast finding on their own.
   const clip = await page.evaluate((targets) => {
-    let left = Infinity;
     let top = Infinity;
-    let right = 0;
     let bottom = 0;
     for (const { selector, paint, boxes } of targets) {
       const element = document.querySelector(selector.split('::')[0]);
@@ -586,14 +584,14 @@ async function confirmCandidates(page, candidates, background, meter) {
         `${previous} ${paint}`,
       );
       for (const box of boxes) {
-        left = Math.min(left, Math.floor(box.left));
         top = Math.min(top, Math.floor(box.top));
-        right = Math.max(right, Math.ceil(box.right));
         bottom = Math.max(bottom, Math.ceil(box.bottom));
       }
     }
-    return Number.isFinite(left)
-      ? { x: left, y: top, width: right - left, height: bottom - top }
+    // The black and white probes must keep the same wrapping and anchor
+    // geometry as the muted backdrop, even far below the viewport.
+    return Number.isFinite(top)
+      ? { x: 0, y: top, width: innerWidth, height: bottom - top }
       : null;
   }, candidates);
   if (!clip) return [];
@@ -603,13 +601,14 @@ async function confirmCandidates(page, candidates, background, meter) {
   let white;
   try {
     for (const color of ['black', 'white']) {
-      await probe.evaluate((style, paint) => {
+      await probe.evaluate(async (style, paint) => {
         style.sheet.cssRules[0].style.setProperty(
           '--contrast-probe-ink',
           paint,
         );
+        await new Promise(requestAnimationFrame);
       }, color);
-      const pixels = await capturePixels(page, clip);
+      const pixels = await capturePixels(page, clip, tab);
       if (color === 'black') black = pixels;
       else white = pixels;
     }
@@ -693,9 +692,9 @@ export async function measurePageContrast(
 
   // Keep the reduced-motion audit intact, then enable real feedback timing.
   await page.emulateMediaFeatures(contrastMedia(scenario, 'no-preference'));
-  await page.evaluate(waitForStoryTransitions);
+  await phase('Restoring motion', () => page.evaluate(waitForStoryTransitions));
   const samples = [];
-  await sampleInteractions(page, controls, async (step) => {
+  await sampleInteractions(page, controls, phase, async (step) => {
     const frame = await measureFrame(page, phase, { control: step.control });
     if (!frame.runs) throw new Error('No painted text for ' + step.control);
     samples.push({ ...step, runs: frame.runs });
@@ -719,19 +718,15 @@ export function contrastMedia({ moreContrast, variation }, motion = 'reduce') {
 
 // Transition samples need only the target's pixels. Keep absolute coordinates
 // for the glyph probes and translate the background lookup in the meter.
-function textClip(runs, rowWidth) {
+function textClip(runs, width) {
   const boxes = runs.flatMap((run) => run.boxes);
-  // Chrome can misplace the anchored selection indicator when an offscreen
-  // crop excludes its anchor. Keep the full row for tab interactions.
-  const x = rowWidth
-    ? 0
-    : Math.floor(Math.min(...boxes.map((box) => box.left)));
+  // Keep the layout width. A narrow offscreen capture can move an anchored
+  // indicator or cause responsive navigation to reparent its controls.
   const y = Math.floor(Math.min(...boxes.map((box) => box.top)));
   return {
-    x,
+    x: 0,
     y,
-    width:
-      rowWidth || Math.ceil(Math.max(...boxes.map((box) => box.right))) - x,
+    width,
     height: Math.ceil(Math.max(...boxes.map((box) => box.bottom))) - y,
   };
 }
@@ -749,13 +744,13 @@ async function measureFrame(
   const mute = await page.addStyleTag({ content: muteInk });
   let background;
   try {
-    if (tab) await page.evaluate(() => new Promise(requestAnimationFrame));
     background = await phase('Capturing the backdrop', () =>
       capturePixels(
         page,
         control && runs.length
-          ? textClip(runs, tab && width)
+          ? textClip(runs, width)
           : { x: 0, y: 0, width, height },
+        tab,
       ),
     );
     const estimates = await page.evaluate(
@@ -771,7 +766,7 @@ async function measureFrame(
     const candidates = runs.filter((_, index) => needsGlyphs[index]);
     const ratios = candidates.length
       ? await phase('Capturing candidate glyphs', () =>
-          confirmCandidates(page, candidates, background, meter),
+          confirmCandidates(page, candidates, background, meter, tab),
         )
       : [];
     const findings = [];

@@ -34,15 +34,15 @@ const viewport = { width: 1280, height: 800 };
 const timeout = 30_000;
 const workers = 4;
 
-async function reviewPhase(label, run, limit = timeout) {
+async function reviewPhase(label, run) {
   let timer;
   try {
     return await Promise.race([
       run(),
       new Promise((_, reject) => {
         timer = setTimeout(
-          () => reject(new Error(`No response after ${limit / 1000}s`)),
-          limit,
+          () => reject(new Error(`No response after ${timeout / 1000}s`)),
+          timeout,
         );
       }),
     ]);
@@ -114,6 +114,9 @@ async function createPreview(browser, baseUrl, scenario) {
   const context = await browser.createBrowserContext();
   try {
     const page = await context.newPage({ type: 'window' });
+    // A sibling worker can bring its window to the front in Xvfb. Keep real
+    // input focus in this page so blur does not dismiss an open listbox.
+    await page.emulateFocusedPage(true);
     await page.setViewport(viewport);
     page.setDefaultTimeout(timeout);
 
@@ -163,39 +166,26 @@ async function audit(browser, server, cases, allow) {
             );
           }
           const { page, waitForImages } = preview;
-          const measured = await reviewPhase(
-            'Checking preview',
-            async () => {
-              await page.emulateMediaFeatures(contrastMedia(scenario));
-              const verifyPhoto = await loadPreview(
-                page,
-                baseUrl,
-                scenario,
-                phase,
-              );
-              if (scenario.state)
-                await phase('Preparing state', () =>
-                  prepareState(page, scenario),
-                );
-              const scope = scenario.overlay
-                ? await phase('Opening overlay', () =>
-                    openOverlay(page, scenario),
-                  )
-                : undefined;
-              const result = await measurePageContrast(
-                page,
-                phase,
-                waitForImages,
-                { ...scenario, scope },
-              );
-              if (verifyPhoto)
-                await phase('Verifying background photo', verifyPhoto);
-              return result;
+          // Bound each stage and interaction instead of timing out an entire
+          // editor preview while it is still completing control samples.
+          await page.emulateMediaFeatures(contrastMedia(scenario));
+          const verifyPhoto = await loadPreview(page, baseUrl, scenario, phase);
+          if (scenario.state)
+            await phase('Preparing state', () => prepareState(page, scenario));
+          const scope = scenario.overlay
+            ? await phase('Opening overlay', () => openOverlay(page, scenario))
+            : undefined;
+          const measured = await measurePageContrast(
+            page,
+            phase,
+            waitForImages,
+            {
+              ...scenario,
+              scope,
             },
-            // Long pages and editor forms each contain dozens of controls.
-            // Keep the 30s limit on every individual capture and interaction.
-            timeout * 10,
           );
+          if (verifyPhoto)
+            await phase('Verifying background photo', verifyPhoto);
           if (
             !measured.runs &&
             (scenario.heroPhoto ||
@@ -452,7 +442,9 @@ async function run() {
   try {
     browser = await launch({
       headless: process.env.EMULSIFY_TEST_HEADED !== '1',
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+      // Match headless geometry in Xvfb. Screenshot clips otherwise hide
+      // the scrollbar after the text was measured, reflowing long pages.
+      args: ['--no-sandbox', '--disable-setuid-sandbox', '--hide-scrollbars'],
       protocolTimeout: timeout,
     });
     const start = performance.now();
