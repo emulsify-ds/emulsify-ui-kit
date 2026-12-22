@@ -75,6 +75,15 @@
     .js-accordion:not(:has(.js-accordion__toggle)) > .js-accordion__controls {
       display: none;
     }
+
+    // Clear the toggle's focus ring. Collapse with a larger first-child margin.
+    .js-accordion__toggle-heading
+      + .accordion__item__panel
+      > .accordion__item__panel__inner {
+      margin-block-start: calc(
+        max(2px, var(--bw-focus, 2px)) + var(--focus-offset, 0.125rem)
+      );
+    }
   }
 
   @media (scripting: none) {
