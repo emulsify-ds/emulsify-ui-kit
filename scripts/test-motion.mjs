@@ -3,7 +3,11 @@
  */
 import assert from 'node:assert/strict';
 import { launch } from 'puppeteer';
-import { checkAmbient, checkHeroEntrance } from './entrance-check.mjs';
+import {
+  checkAmbient,
+  checkColdHeroEntrance,
+  checkHeroEntrance,
+} from './entrance-check.mjs';
 import { rollingStats } from './storybook-cases.mjs';
 import { startPaletteServer, storybookGlobals } from './storybook-globals.mjs';
 
@@ -1275,6 +1279,7 @@ try {
   try {
     const page = await browser.newPage();
     page.setDefaultTimeout(8000);
+    await checkColdHeroEntrance(page, server.baseUrl);
     for (const skin of ['air', 'classic', 'none']) {
       for (const reduced of [false, true]) {
         await page.emulateMediaFeatures([

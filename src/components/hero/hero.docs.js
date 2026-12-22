@@ -59,7 +59,7 @@ The Hero paints its background by default. Choose \`option-1\`, \`option-2\` or 
 
 Set \`hero__entrance: true\` for a short introduction to the page. In Air and Classic the heading rises, the media settles from 103% to its final size, and the text and actions rise and fade in. The heading and media stay visible throughout. The default is off.
 
-The entrance runs once when the browser first renders the Hero. Leave it off if AJAX replaces the Hero, since a replacement gets a fresh entrance. Structure only, reduced motion, the WordPress block editor and browsers without starting styles show the final view immediately.
+The entrance runs once when the Hero’s skin first applies, even on a cold page load. It does not wait for fonts or JavaScript. Moving focus into the text or actions reveals both immediately. Leave the option off if AJAX replaces the Hero, since a replacement gets a fresh entrance. Structure only, reduced motion and the WordPress block editor show the final view immediately.
 
 ## Accessibility
 
