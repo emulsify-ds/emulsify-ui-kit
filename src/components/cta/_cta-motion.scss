@@ -1,5 +1,11 @@
 @use '../../base' as *;
 
+// For actions that exchange ink and fill. Keep the spatial shadow and let
+// press-feedback shorten it during a press. The label moves independently.
+@mixin paired-colors {
+  @include state-transition(box-shadow, $category: spatial);
+}
+
 @mixin busy {
   .cta[data-cta-busy]::after {
     content: '';

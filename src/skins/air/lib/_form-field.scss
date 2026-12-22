@@ -53,6 +53,15 @@ $warning-ink: var(
   color-scheme: var(--clr-scheme);
   background-color: var(--local-forms-field-fill);
 
+  // On an empty field the hint and its fill must switch together. The
+  // painted frame can be the input itself or a wrapper around the input.
+  &:where(:placeholder-shown, :has(:placeholder-shown)) {
+    @include state-transition(
+      (border-color, box-shadow, outline-offset),
+      $category: (feedback, spatial, feedback)
+    );
+  }
+
   &:where(
     :focus-within,
     :disabled,
@@ -90,6 +99,36 @@ $warning-ink: var(
     var(--local-forms-field-border)
   );
   background-color: $hover-fill;
+
+  &:where(:placeholder-shown, :has(:placeholder-shown)) {
+    @include state-enter(
+      $press: (
+        border-color,
+        box-shadow,
+        outline-offset,
+      )
+    );
+
+    &::placeholder,
+    & :placeholder-shown::placeholder {
+      color: light-dark(placeholder-ink(70%), placeholder-ink(75%));
+    }
+  }
+}
+
+@function placeholder-ink($amount) {
+  @return color-mix(
+    in srgb,
+    var(--clr-body) $amount,
+    var(--local-forms-field-fill, var(--clr-field-2))
+  );
+}
+
+@mixin placeholder {
+  &::placeholder {
+    color: placeholder-ink(70%);
+    opacity: 1;
+  }
 }
 
 @mixin -option-paint($fill) {
@@ -125,19 +164,12 @@ $warning-ink: var(
   @include frame;
   @include interaction.press($properties: null);
 
+  @include placeholder;
+
   min-block-size: 3rem;
   padding: var(--forms-padding, 0 0.875rem);
   font-size: max(font-size('small'), 1em);
   color: var(--clr-body);
-
-  &::placeholder {
-    color: color-mix(
-      in srgb,
-      var(--clr-body) 70%,
-      var(--local-forms-field-fill)
-    );
-    opacity: 1;
-  }
 
   &[readonly] {
     background-color: color-mix(

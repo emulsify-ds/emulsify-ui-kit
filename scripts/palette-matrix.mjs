@@ -1,6 +1,8 @@
 /** @file Select real Container choices for the painted contrast and palette checks. */
 
 import { installedColorways } from '../src/util/storybook-colorways.js';
+import { overlayPreviews } from './contrast-overlays.mjs';
+import { statePreviews } from './contrast-states.mjs';
 import { fullPageStories } from './full-page-examples.mjs';
 import {
   gradientPreview,
@@ -87,7 +89,16 @@ export function distinctPreviews(cases) {
   });
 }
 
-/** Include the two control edges even in CI's focused --examples run. */
+/** Split the slow photographic and interactive previews out of the page batch. */
+export function contrastGroup({ id, overlay, state }) {
+  if (overlay || state || id === 'components-announcement--announcement')
+    return 'interactions';
+  if (id === heroStory || id === 'components-banner--banner')
+    return 'backgrounds';
+  return 'pages';
+}
+
+/** Include the control edges and interaction fixtures in CI's focused run. */
 export function contrastPreviews(stories) {
   const previews = storyPreviews(stories);
   const social = previews.find(
@@ -106,6 +117,14 @@ export function contrastPreviews(stories) {
       skins: ['air', 'classic'],
     },
   });
+  previews.push({
+    id: 'components-announcement--announcement',
+    args: 'announcement__type:emergency;showSecondaryCta:!true',
+    example: true,
+  });
+  for (const preview of [...overlayPreviews, ...statePreviews]) {
+    previews.push({ ...preview, example: true });
+  }
   return previews;
 }
 
@@ -125,7 +144,7 @@ export function contrastCases(stories, colorways, values) {
   const cases = [];
   for (const skin of skins) {
     for (const choice of choices) {
-      for (const { id, args, example, edge } of stories) {
+      for (const { id, args, example, edge, overlay, state } of stories) {
         const examples =
           skin === 'air' &&
           choice.palette === 'default' &&
@@ -135,6 +154,8 @@ export function contrastCases(stories, colorways, values) {
           cases.push({
             story: id,
             ...(args && { args }),
+            ...(overlay && { overlay }),
+            ...(state && { state }),
             ...(edge?.skins.includes(skin) && { edge: edge.selector }),
             skin,
             ...choice,

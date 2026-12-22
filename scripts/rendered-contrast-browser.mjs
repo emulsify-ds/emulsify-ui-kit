@@ -1,5 +1,7 @@
 /** @file Samples visible story text against the preview Chromium actually paints. */
 import { UPDATE_STORY_ARGS } from 'storybook/internal/core-events';
+import { choiceContrast } from './contrast-states.mjs';
+import { sampleInteractions } from './contrast-transitions.mjs';
 import { createContrastMeter } from './rendered-contrast-metrics.mjs';
 
 // Read the current node each time. A preview can remount while decoding.
@@ -125,8 +127,10 @@ async function waitForStoryTransitions() {
   } while (active.length);
 }
 
-function collectRuns() {
+function collectRuns(scope, includeDisabled) {
   const root = document.querySelector('#storybook-root');
+  const source = scope ? document.querySelector(scope) : root;
+  if (!source) throw new Error('Missing contrast scope: ' + scope);
   const documentBox = {
     left: 0,
     right: innerWidth,
@@ -277,7 +281,14 @@ function collectRuns() {
         ? 'Text uses a background fill'
         : undefined;
     if (!coverage && !reason) return;
+    const control =
+      element.closest(
+        'a[href],button,summary,input,select,textarea,[role=tab],[role=button],[role=option]',
+      ) ?? element.closest('label')?.control;
     runs.push({
+      ...(inactive(element)
+        ? { disabled: true }
+        : control && { control: selectorOf(control) }),
       selector: selectorOf(element) + kind,
       paint: svgText ? 'svg' : kind.slice(2) || 'text',
       text: text.trim().replace(/\s+/gu, ' ').slice(0, 100),
@@ -291,26 +302,28 @@ function collectRuns() {
   const inactive = (element) =>
     element.closest(':disabled, [aria-disabled="true"]') ||
     element.closest('label')?.control?.matches(':disabled');
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    const element = node.parentElement;
-    if (
-      !node.textContent.trim() ||
-      !element ||
-      inactive(element) ||
-      element.closest('script,style,textarea,option,datalist')
-    )
-      continue;
-    range.selectNodeContents(node);
-    addRun(
-      element,
-      styleOf(element),
-      node.textContent,
-      [...range.getClientRects()].map(rectOf),
-    );
+  // An empty field or checkbox may paint its only text in a sibling label.
+  for (const target of [source, ...(source.labels ?? [])]) {
+    const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const element = node.parentElement;
+      if (
+        !node.textContent.trim() ||
+        !element ||
+        (!includeDisabled && inactive(element)) ||
+        element.closest('script,style,textarea,option,datalist')
+      )
+        continue;
+      range.selectNodeContents(node);
+      addRun(
+        element,
+        styleOf(element),
+        node.textContent,
+        [...range.getClientRects()].map(rectOf),
+      );
+    }
   }
-
-  for (const marker of root.querySelectorAll(
+  for (const marker of source.querySelectorAll(
     '[data-process-list-style="numbered"] > li > .process-list__marker',
   )) {
     const item = marker.parentElement;
@@ -342,8 +355,11 @@ function collectRuns() {
   });
   document.body.append(mirror);
   try {
-    for (const field of root.querySelectorAll('input, textarea, select')) {
-      if (inactive(field)) continue;
+    const fields = 'input, textarea, select';
+    for (const field of source.matches(fields)
+      ? [source]
+      : source.querySelectorAll(fields)) {
+      if (!includeDisabled && inactive(field)) continue;
       const type = field.type;
       const css = styleOf(field);
       if (
@@ -469,7 +485,12 @@ function collectRuns() {
   } finally {
     mirror.remove();
   }
-  return { runs, width: innerWidth, height: documentBox.bottom };
+  return {
+    runs,
+    width: innerWidth,
+    height: documentBox.bottom,
+    tab: source.matches('[role="tab"]'),
+  };
 }
 
 const muteInk = `
@@ -506,7 +527,7 @@ const probeInk = `
   }
 `;
 
-async function capturePixels(page, clip) {
+async function capturePixels(page, clip, viewportOnly = false) {
   // Chromium can return the canvas color beyond 8192px in a tall clip.
   // Paint bounded tiles into one buffer, retaining document coordinates.
   const tileHeight = 4096;
@@ -518,13 +539,13 @@ async function capturePixels(page, clip) {
         y: clip.y + offset,
         height: Math.min(tileHeight, clip.height - offset),
       },
-      captureBeyondViewport: true,
+      captureBeyondViewport: !viewportOnly,
       encoding: 'base64',
     });
     tiles.push({ png, offset });
   }
   return page.evaluateHandle(
-    async ({ tiles, width, height }) => {
+    async ({ tiles, width, height, x, y }) => {
       const canvas = document.createElement('canvas');
       canvas.width = width;
       canvas.height = height;
@@ -535,20 +556,24 @@ async function capturePixels(page, clip) {
         await image.decode();
         context.drawImage(image, 0, offset);
       }
-      return context.getImageData(0, 0, width, height);
+      return {
+        data: context.getImageData(0, 0, width, height).data,
+        width,
+        height,
+        x,
+        y,
+      };
     },
-    { tiles, width: clip.width, height: clip.height },
+    { tiles, ...clip },
   );
 }
 
-async function confirmCandidates(page, candidates, background, meter) {
+async function confirmCandidates(page, candidates, background, meter, tab) {
   // Use the minimum rectangle contrast to find candidates, then the fifth
   // percentile of painted glyphs. Borders and line-box whitespace only
   // nominate a candidate and cannot produce a contrast finding on their own.
   const clip = await page.evaluate((targets) => {
-    let left = Infinity;
     let top = Infinity;
-    let right = 0;
     let bottom = 0;
     for (const { selector, paint, boxes } of targets) {
       const element = document.querySelector(selector.split('::')[0]);
@@ -559,14 +584,14 @@ async function confirmCandidates(page, candidates, background, meter) {
         `${previous} ${paint}`,
       );
       for (const box of boxes) {
-        left = Math.min(left, Math.floor(box.left));
         top = Math.min(top, Math.floor(box.top));
-        right = Math.max(right, Math.ceil(box.right));
         bottom = Math.max(bottom, Math.ceil(box.bottom));
       }
     }
-    return Number.isFinite(left)
-      ? { x: left, y: top, width: right - left, height: bottom - top }
+    // The black and white probes must keep the same wrapping and anchor
+    // geometry as the muted backdrop, even far below the viewport.
+    return Number.isFinite(top)
+      ? { x: 0, y: top, width: innerWidth, height: bottom - top }
       : null;
   }, candidates);
   if (!clip) return [];
@@ -576,13 +601,14 @@ async function confirmCandidates(page, candidates, background, meter) {
   let white;
   try {
     for (const color of ['black', 'white']) {
-      await probe.evaluate((style, paint) => {
+      await probe.evaluate(async (style, paint) => {
         style.sheet.cssRules[0].style.setProperty(
           '--contrast-probe-ink',
           paint,
         );
+        await new Promise(requestAnimationFrame);
       }, color);
-      const pixels = await capturePixels(page, clip);
+      const pixels = await capturePixels(page, clip, tab);
       if (color === 'black') black = pixels;
       else white = pixels;
     }
@@ -651,7 +677,7 @@ export async function measurePageContrast(
   page,
   phase = (_label, run) => run(),
   waitForImages = () => {},
-  { edge, moreContrast = false } = {},
+  scenario = {},
 ) {
   await phase('Waiting for images and fonts', () =>
     page.evaluate(waitForStoryAssets),
@@ -660,39 +686,105 @@ export async function measurePageContrast(
   await phase('Waiting for story transitions', () =>
     page.evaluate(waitForStoryTransitions),
   );
-  const { runs, width, height } = await phase('Reading story text', () =>
-    page.evaluate(collectRuns),
+  const rest = await measureFrame(page, phase, scenario);
+  const { controls, ...result } = rest;
+  if (!controls.length) return result;
+
+  // Keep the reduced-motion audit intact, then enable real feedback timing.
+  await page.emulateMediaFeatures(contrastMedia(scenario, 'no-preference'));
+  await phase('Restoring motion', () => page.evaluate(waitForStoryTransitions));
+  const samples = [];
+  await sampleInteractions(page, controls, phase, async (step) => {
+    const frame = await measureFrame(page, phase, { control: step.control });
+    if (!frame.runs) throw new Error('No painted text for ' + step.control);
+    samples.push({ ...step, runs: frame.runs });
+    result.findings.push(
+      ...frame.findings.map((finding) => ({ ...finding, interaction: step })),
+    );
+  });
+  return { ...result, samples };
+}
+
+export function contrastMedia({ moreContrast, variation }, motion = 'reduce') {
+  return [
+    { name: 'prefers-color-scheme', value: variation ?? 'light' },
+    { name: 'prefers-reduced-motion', value: motion },
+    {
+      name: 'prefers-contrast',
+      value: moreContrast ? 'more' : 'no-preference',
+    },
+  ];
+}
+
+// Transition samples need only the target's pixels. Keep absolute coordinates
+// for the glyph probes and translate the background lookup in the meter.
+function textClip(runs, width) {
+  const boxes = runs.flatMap((run) => run.boxes);
+  // Keep the layout width. A narrow offscreen capture can move an anchored
+  // indicator or cause responsive navigation to reparent its controls.
+  const y = Math.floor(Math.min(...boxes.map((box) => box.top)));
+  return {
+    x: 0,
+    y,
+    width,
+    height: Math.ceil(Math.max(...boxes.map((box) => box.bottom))) - y,
+  };
+}
+
+async function measureFrame(
+  page,
+  phase,
+  { control, scope, state, edge, moreContrast = false },
+) {
+  const { runs, width, height, tab } = await phase('Reading story text', () =>
+    page.evaluate(collectRuns, control ?? scope, state === 'disabled'),
   );
+  const controls = [...new Set(runs.map((run) => run.control).filter(Boolean))];
   const meter = await page.evaluateHandle(createContrastMeter);
   const mute = await page.addStyleTag({ content: muteInk });
   let background;
   try {
     background = await phase('Capturing the backdrop', () =>
-      capturePixels(page, { x: 0, y: 0, width, height }),
+      capturePixels(
+        page,
+        control && runs.length
+          ? textClip(runs, width)
+          : { x: 0, y: 0, width, height },
+        tab,
+      ),
     );
-    const needsGlyphs = await page.evaluate(
+    const estimates = await page.evaluate(
       (pixels, runs, meter) =>
-        runs.map(
-          (run) =>
-            !run.reason &&
-            (meter.sample(pixels, run, { fraction: 0 }) ?? 0) < run.minimum,
-        ),
+        runs.map((run) => meter.sample(pixels, run, { fraction: 0 })),
       background,
       runs,
       meter,
     );
+    const needsGlyphs = runs.map(
+      (run, index) => !run.reason && (estimates[index] ?? 0) < run.minimum,
+    );
     const candidates = runs.filter((_, index) => needsGlyphs[index]);
     const ratios = candidates.length
       ? await phase('Capturing candidate glyphs', () =>
-          confirmCandidates(page, candidates, background, meter),
+          confirmCandidates(page, candidates, background, meter, tab),
         )
       : [];
     const findings = [];
+    const disabled = [];
     let candidate = 0;
     for (const [index, { selector, text, minimum, reason }] of runs.entries()) {
-      if (!reason && !needsGlyphs[index]) continue;
-      const ratio = reason ? null : (ratios[candidate] ?? null);
-      if (!reason) candidate += 1;
+      const ratio = reason
+        ? null
+        : needsGlyphs[index]
+          ? (ratios[candidate] ?? null)
+          : estimates[index];
+      if (needsGlyphs[index]) candidate += 1;
+      // Inactive controls are exempt. Still require measurable glyphs and
+      // keep the value in the report, separate from the required thresholds.
+      if (runs[index].disabled && ratio !== null) {
+        disabled.push({ selector, text, ratio });
+        continue;
+      }
       if (ratio !== null && ratio >= minimum) continue;
       findings.push({
         selector,
@@ -704,12 +796,25 @@ export async function measurePageContrast(
           (ratio === null ? 'Could not locate painted glyphs' : undefined),
       });
     }
-    if (!edge) return { runs: runs.length, findings };
-    const edges = await phase('Measuring control edges', () =>
-      page.evaluate(controlEdges, background, meter, edge, moreContrast),
-    );
-    findings.push(...edges.filter(({ ratio, minimum }) => ratio < minimum));
-    return { runs: runs.length, findings, edges };
+    const result = { controls, runs: runs.length, findings };
+    if (state === 'disabled') {
+      if (!disabled.length) throw new Error('No disabled field text measured');
+      result.disabled = disabled;
+    }
+    if (edge) {
+      result.edges = await phase('Measuring control edges', () =>
+        page.evaluate(controlEdges, background, meter, edge, moreContrast),
+      );
+    }
+    if (state === 'checked' || state === 'indeterminate') {
+      result.marks = await phase('Measuring checkbox mark', () =>
+        page.evaluate(choiceContrast, background, meter, state),
+      );
+    }
+    for (const sample of result.edges ?? result.marks ?? []) {
+      if (sample.ratio < sample.minimum) findings.push(sample);
+    }
+    return result;
   } finally {
     await mute.evaluate((element) => element.remove());
     await background?.dispose();

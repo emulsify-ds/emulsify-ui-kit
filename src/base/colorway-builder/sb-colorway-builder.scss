@@ -124,6 +124,14 @@ $editor-insets: 12, 20, 24, 40, 48;
     background-color: var(--clr-background);
   }
 
+  // Chromium's default placeholder is too dim on dark native fields.
+  :where(head[data-emulsify-skin='none'] ~ body) & [data-seed]::placeholder {
+    @media (prefers-color-scheme: dark) {
+      color: FieldText;
+      opacity: 1;
+    }
+  }
+
   // The specimen still paints its colorway without a skin. Native link
   // colors can disappear against that surface, especially in dark mode.
   :where(head[data-emulsify-skin='none'] ~ body) &__specimen :where(:any-link) {

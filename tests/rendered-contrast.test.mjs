@@ -15,6 +15,7 @@ import { fullPageStories } from '../scripts/full-page-examples.mjs';
 import {
   contrastCases,
   contrastPreviews,
+  contrastGroup,
   distinctPreviews,
   paletteCases,
 } from '../scripts/palette-matrix.mjs';
@@ -22,6 +23,7 @@ import { storybookGlobals } from '../scripts/storybook-globals.mjs';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import { parseThemeFile } from '../src/util/theme-file.js';
 import {
+  contrastMedia,
   setContrastPhoto,
   trackPreviewImages,
 } from '../scripts/rendered-contrast-browser.mjs';
@@ -145,6 +147,17 @@ test('requires each control edge to contrast with the pixel just outside it', ()
   pixels.data.splice(22 * 4, 4, ...black);
   assert.equal(edgeContrast(pixels, square), 1);
   assert.throws(() => edgeContrast(pixels, { ...square, top: 0 }), /outside/);
+});
+
+test('a cropped transition sample retains document coordinates', () => {
+  const meter = createContrastMeter();
+  const data = new Uint8ClampedArray([255, 255, 255, 255, 0, 0, 0, 255]);
+  const pixels = { x: 120, y: 450, width: 2, height: 1, data };
+  const run = {
+    ink: [0, 0, 0, 1],
+    boxes: [{ left: 120, right: 121, top: 450, bottom: 451 }],
+  };
+  assert.equal(meter.sample(pixels, run), 21);
 });
 
 test('uses the fifth percentile across an entire text run', () => {
@@ -382,7 +395,63 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
     settings: 'serif',
     colorway: 'cast-iron',
   });
+  assert.deepEqual(
+    new Set(previews.map(contrastGroup)),
+    new Set(['pages', 'backgrounds', 'interactions']),
+  );
+  const interactions = previews.filter(
+    (preview) => contrastGroup(preview) === 'interactions',
+  );
+  for (const skin of ['air', 'classic', 'none']) {
+    const system = contrastCases(interactions, ['cast-iron'], {
+      skin,
+      colorway: 'system',
+      palette: 'default',
+      settings: 'none',
+    });
+    for (const variation of ['light', 'dark']) {
+      const variants = system.filter((c) => c.variation === variation);
+      assert.deepEqual(
+        variants.map((c) => c.overlay || c.state || c.story),
+        [
+          'components-announcement--announcement',
+          'pane',
+          'modal',
+          'gallery',
+          'date',
+          'select',
+          'suggestions',
+          'search',
+          'submenu',
+          'compact',
+          'status',
+          'error',
+          'disabled',
+          'readonly',
+          'checked',
+          'indeterminate',
+          'colorway-builder',
+          'skin-settings',
+        ],
+      );
+      assert.ok(
+        contrastMedia(variants[0]).some(
+          ({ name, value }) =>
+            name === 'prefers-color-scheme' && value === variation,
+        ),
+      );
+    }
+  }
   assert.equal(cases.filter((c) => c.heroPhoto).length, 50);
+  assert.deepEqual(
+    cases
+      .filter((c) => c.story === 'components-announcement--announcement')
+      .map((c) => [c.variation, c.args]),
+    ['light', 'dark'].map((variation) => [
+      variation,
+      'announcement__type:emergency;showSecondaryCta:!true',
+    ]),
+  );
   for (const skin of ['air', 'classic', 'none']) {
     const edges = contrastCases(previews, ['cast-iron'], {
       skin,

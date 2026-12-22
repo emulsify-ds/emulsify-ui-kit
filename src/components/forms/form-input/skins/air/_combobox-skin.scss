@@ -59,16 +59,9 @@
   }
 
   .form-input__combobox-input {
-    font-size: max(font-size('small'), 1em);
+    @include field.placeholder;
 
-    &::placeholder {
-      color: color-mix(
-        in srgb,
-        var(--clr-body) 70%,
-        var(--local-forms-field-fill, var(--clr-field-2))
-      );
-      opacity: 1;
-    }
+    font-size: max(font-size('small'), 1em);
   }
 
   .form-input__combobox-value {
@@ -118,18 +111,24 @@
 
     border-radius: var(--r-sm);
 
+    // Dark chip ink can lose contrast against its own tint. Switch to
+    // body ink with the tint and restore the pair together on release.
+    @container style(--clr-scheme: dark) {
+      transition-property: none;
+    }
+
     &:enabled {
-      @include interaction.highlight {
+      @include interaction.highlight(
+        $focus: ':is(:focus-visible, [aria-expanded="true"])'
+      ) {
         @include state-enter;
 
         background-color: color-mix(in srgb, currentColor 8%, transparent);
+
+        @container style(--clr-scheme: dark) {
+          color: var(--clr-body);
+        }
       }
-    }
-
-    &[aria-expanded='true'] {
-      @include state-enter;
-
-      background-color: color-mix(in srgb, currentColor 8%, transparent);
     }
   }
 

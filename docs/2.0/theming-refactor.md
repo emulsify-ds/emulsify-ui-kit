@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [132 · Contrast through transitions](refinement-prompts.md#132-contrast-through-transitions) · `2.0/132-contrast-transitions` — Measure text mid-transition, and switch paired colors together.
 - [ ] [133 · Accordion answers](refinement-prompts.md#133-accordion-answers) · `2.0/133-accordion-answers` — Keep Accordion answers clear of the focus ring.
 - [ ] [134 · Hero first paint](refinement-prompts.md#134-hero-first-paint) · `2.0/134-hero-first-paint` — Play the opt-in Hero entrance consistently on a cold first paint.
 - [ ] [135 · Forced colors and spacing](refinement-prompts.md#135-forced-colors-and-spacing) · `2.0/135-forced-colors-and-spacing` — Give icons system colors, and check forced colors and text spacing.
@@ -354,3 +353,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck-130` · [#348](https://github.com/emulsify-ds/emulsify-ui-kit/pull/348) — [Recheck the candidate](integration-checks.md#integration-after-step-130) after steps 99–130.
 - [x] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` · [#336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) — [Recheck the candidate](integration-checks.md#105-integration-recheck) after steps 99–119, including deployed Drupal and both upgrade paths.
 - [x] [131 · Release record](refinement-prompts.md#131-release-record) · `2.0/131-release-record` · [#349](https://github.com/emulsify-ds/emulsify-ui-kit/pull/349) — Keep #190's description and merge message in the repo, with a test.
+- [x] [132 · Contrast through transitions](refinement-prompts.md#132-contrast-through-transitions) · `2.0/132-contrast-transitions` · [#350](https://github.com/emulsify-ds/emulsify-ui-kit/pull/350) — Measure text mid-transition, and switch paired colors together.

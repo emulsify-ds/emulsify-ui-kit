@@ -171,25 +171,28 @@ jobs:
       - name: Check palette reach across installed colorways in light and dark
         run: npm run test:palette-reach -- --palette "$PALETTE"
   rendered-contrast:
-    name: rendered contrast (${{ matrix.skin }}, ${{ matrix.palette }}, ${{ matrix.settings }})
+    name: rendered contrast (${{ matrix.profile.skin }}, ${{ matrix.profile.palette }}, ${{ matrix.profile.settings }}, ${{ matrix.group }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        skin: [air, classic]
-        palette: [default, custom, alternate]
-        settings: [none]
-        include:
-          - skin: air
-            palette: default
-            settings: serif
-          - skin: air
-            palette: default
-            settings: rounded
+        group: [pages, backgrounds, interactions]
+        profile:
+          - { skin: air, palette: default, settings: none }
+          - { skin: classic, palette: default, settings: none }
+          - { skin: none, palette: default, settings: none }
+          - { skin: air, palette: custom, settings: none }
+          - { skin: classic, palette: custom, settings: none }
+          - { skin: air, palette: alternate, settings: none }
+          - { skin: classic, palette: alternate, settings: none }
+          - { skin: air, palette: default, settings: serif }
+          - { skin: air, palette: default, settings: rounded }
     env:
-      SKIN: ${{ matrix.skin }}
-      PALETTE: ${{ matrix.palette }}
-      SETTINGS: ${{ matrix.settings }}
+      GROUP: ${{ matrix.group }}
+      EMULSIFY_TEST_HEADED: '1'
+      SKIN: ${{ matrix.profile.skin }}
+      PALETTE: ${{ matrix.profile.palette }}
+      SETTINGS: ${{ matrix.profile.settings }}
       PUPPETEER_SKIP_DOWNLOAD: 'true'
       PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
     steps:
@@ -206,14 +209,14 @@ jobs:
         run: npm run storybook-build
       - name: Check rendered contrast on pages and component states
         run: >
-          npm run test:rendered-contrast --
+          xvfb-run -a npm run test:rendered-contrast -- --group "$GROUP"
           --skin "$SKIN" --palette "$PALETTE" --settings "$SETTINGS"
           --examples --report "$RUNNER_TEMP/rendered-contrast.json"
       - name: Upload rendered contrast report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: rendered-contrast-${{ matrix.skin }}-${{ matrix.palette }}-${{ matrix.settings }}
+          name: rendered-contrast-${{ matrix.group }}-${{ matrix.profile.skin }}-${{ matrix.profile.palette }}-${{ matrix.profile.settings }}
           path: ${{ runner.temp }}/rendered-contrast.json
           if-no-files-found: ignore
   cascade-compatibility:
