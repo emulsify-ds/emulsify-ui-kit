@@ -74,6 +74,7 @@ When every disclosure already matches a bulk action, its button uses \`aria-disa
 - With a screen reader, verify the heading levels, each button's label and expanded state, and the bulk group's accessible name. Check that an unavailable action is announced and that each item has only one exposed heading.
 - At 400% zoom, verify long headings wrap and expanded content stays readable.
 - Check contrast for text, toggle icons, and visible focus against their backgrounds in light and dark variations.
+- Follow an item link and Tab to its toggle. Close and reopen it with the keyboard. Check that the ring clears the first line of the answer at normal and increased contrast.
 - Disable JavaScript and verify that the static headings and all panels are readable. Re-enable it and open a deep link to a nested panel.
 - In a browser with findable panel support, search for text in a collapsed panel and verify that the panel and its disclosure state update together.
 
@@ -182,6 +183,8 @@ Map editor fields to a list of stable IDs, headings, and rendered panel content.
 Use the shared Container props to set width, spacing, and colorway. Accordion defaults to \`content\` width and \`two\` spacing. Override \`--accordion-rule-color\` on the Accordion or an ancestor to customize the rules above and between items. It defaults to the primary color mixed with transparency. Set \`--accordion-padding-block\` to change heading padding or \`--accordion-gap\` to adjust the space between the toggle label and icon.
 
 Structure keeps the expandable panels, toggle layout and keyboard access, and the readable fallback without JavaScript.
+
+Each answer leaves room for the toggle's focus ring even before the toggle receives focus. The minimum gap is the ring width (at least 2px) plus its offset. With the default offset, that gives 4px, or 5px in Air and Classic when the reader prefers more contrast. A larger top margin on the first paragraph or list already provides that space.
 
 **Motion**
 

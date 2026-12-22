@@ -35,7 +35,7 @@ The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsi
 
 - [x] **G2 · 131** — Keep this description and the squash message under release tests. Finalize both in R6.
 - [x] **F1 · 132** — Both Emergency actions switch ink and fill together. [Painted contrast](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/styling.md#check-rendered-contrast) checks hover and keyboard focus in both directions.
-- [ ] **F2 · 133** — Keep the Accordion focus ring clear of the first answer line.
+- [x] **F2 · 133** — Accordion answers clear the toggle’s focus ring. The deep-link check covers keyboard and fragment navigation at normal and increased contrast.
 - [ ] **F3 · 134** — Verify the opt-in Hero entrance on cold page loads.
 - [ ] **F4 · 135** — Verify system-colored icons, forced colors and text spacing.
 - [ ] **136–137** — Check font delivery and budgets, then consolidate hover and press guards without visual changes.
