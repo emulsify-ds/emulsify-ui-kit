@@ -147,6 +147,17 @@ test('requires each control edge to contrast with the pixel just outside it', ()
   assert.throws(() => edgeContrast(pixels, { ...square, top: 0 }), /outside/);
 });
 
+test('a cropped transition sample retains document coordinates', () => {
+  const meter = createContrastMeter();
+  const data = new Uint8ClampedArray([255, 255, 255, 255, 0, 0, 0, 255]);
+  const pixels = { x: 120, y: 450, width: 2, height: 1, data };
+  const run = {
+    ink: [0, 0, 0, 1],
+    boxes: [{ left: 120, right: 121, top: 450, bottom: 451 }],
+  };
+  assert.equal(meter.sample(pixels, run), 21);
+});
+
 test('uses the fifth percentile across an entire text run', () => {
   assert.equal(percentile([1, ...Array(19).fill(21)], 0.05), 1);
   assert.equal(percentile([1, ...Array(20).fill(21)], 0.05), 21);
@@ -383,6 +394,15 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
     colorway: 'cast-iron',
   });
   assert.equal(cases.filter((c) => c.heroPhoto).length, 50);
+  assert.deepEqual(
+    cases
+      .filter((c) => c.story === 'components-announcement--announcement')
+      .map((c) => [c.variation, c.args]),
+    ['light', 'dark'].map((variation) => [
+      variation,
+      'announcement__type:emergency;showSecondaryCta:!true',
+    ]),
+  );
   for (const skin of ['air', 'classic', 'none']) {
     const edges = contrastCases(previews, ['cast-iron'], {
       skin,

@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import {
+  contrastMedia,
   measurePageContrast,
   setContrastPhoto,
   trackPreviewImages,
@@ -70,6 +71,18 @@ async function loadPreview(page, baseUrl, scenario, phase) {
     error,
   );
   if (errorText) throw new Error(`Storybook preview error: ${errorText}`);
+  if (scenario.args?.includes('announcement__type:emergency')) {
+    for (const action of ['primary', 'secondary']) {
+      await phase('Waiting for emergency ' + action, () =>
+        page.waitForSelector(
+          '[data-announcement-type="emergency"] .cta[data-cta-variant="' +
+            action +
+            '"]',
+          { visible: true },
+        ),
+      );
+    }
+  }
   const verifyPhoto =
     scenario.heroPhoto || scenario.bannerPhoto
       ? await phase('Setting background photo', () =>
@@ -97,13 +110,7 @@ async function createPreview(browser, baseUrl, scenario) {
     const page = await context.newPage({ type: 'window' });
     await page.setViewport(viewport);
     page.setDefaultTimeout(timeout);
-    await page.emulateMediaFeatures([
-      { name: 'prefers-reduced-motion', value: 'reduce' },
-      {
-        name: 'prefers-contrast',
-        value: scenario.moreContrast ? 'more' : 'no-preference',
-      },
-    ]);
+
     await applySettingsPreset(page, baseUrl, scenario);
     return { context, page, waitForImages: trackPreviewImages(page) };
   } catch (error) {
@@ -153,6 +160,7 @@ async function audit(browser, server, cases, allow) {
           const measured = await reviewPhase(
             'Checking preview',
             async () => {
+              await page.emulateMediaFeatures(contrastMedia(scenario));
               const verifyPhoto = await loadPreview(
                 page,
                 baseUrl,
@@ -267,7 +275,18 @@ function printFindings(result, allow) {
     ]
       .filter(Boolean)
       .join(' ');
-    const line = `${label} | ${selector} | ${description}`;
+    const step = finding.interaction;
+    const frame = step
+      ? [
+          step.control,
+          step.state,
+          step.direction,
+          step.fraction === null ? 'instant' : step.fraction * 100 + '%',
+        ].join(' ')
+      : null;
+    const line = [label, frame, selector, description]
+      .filter(Boolean)
+      .join(' | ');
     if (exemption) {
       exemptions.push({ ...finding, exemption: exemption.reason });
       console.log(`${line} (allowed: ${exemption.reason})`);
@@ -401,6 +420,7 @@ async function run() {
   let browser;
   try {
     browser = await launch({
+      headless: process.env.EMULSIFY_TEST_HEADED !== '1',
       args: ['--no-sandbox', '--disable-setuid-sandbox'],
       protocolTimeout: timeout,
     });

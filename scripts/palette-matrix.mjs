@@ -106,6 +106,11 @@ export function contrastPreviews(stories) {
       skins: ['air', 'classic'],
     },
   });
+  previews.push({
+    id: 'components-announcement--announcement',
+    args: 'announcement__type:emergency;showSecondaryCta:!true',
+    example: true,
+  });
   return previews;
 }
 

@@ -68,10 +68,10 @@ export function createContrastMeter() {
     const ratios = [];
     const cache = new Map();
     const bounds = {
-      left: 0,
-      top: 0,
-      right: pixels.width,
-      bottom: pixels.height,
+      left: pixels.x ?? 0,
+      top: pixels.y ?? 0,
+      right: (pixels.x ?? 0) + pixels.width,
+      bottom: (pixels.y ?? 0) + pixels.height,
     };
     for (const box of run.boxes) {
       const clipped = clip(box, bounds);
@@ -83,7 +83,7 @@ export function createContrastMeter() {
       for (let y = top; y < bottom; y += 1) {
         for (let x = left; x < right; x += 1) {
           if (glyphs && !hasGlyph(glyphs, x, y)) continue;
-          const index = (y * pixels.width + x) * 4;
+          const index = ((y - bounds.top) * pixels.width + x - bounds.left) * 4;
           const red = pixels.data[index];
           const green = pixels.data[index + 1];
           const blue = pixels.data[index + 2];

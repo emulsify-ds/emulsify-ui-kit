@@ -1,5 +1,6 @@
 /** @file Samples visible story text against the preview Chromium actually paints. */
 import { UPDATE_STORY_ARGS } from 'storybook/internal/core-events';
+import { sampleInteractions } from './contrast-transitions.mjs';
 import { createContrastMeter } from './rendered-contrast-metrics.mjs';
 
 // Read the current node each time. A preview can remount while decoding.
@@ -125,8 +126,10 @@ async function waitForStoryTransitions() {
   } while (active.length);
 }
 
-function collectRuns() {
+function collectRuns(scope) {
   const root = document.querySelector('#storybook-root');
+  const source = scope ? document.querySelector(scope) : root;
+  if (!source) throw new Error('Missing contrast scope: ' + scope);
   const documentBox = {
     left: 0,
     right: innerWidth,
@@ -277,7 +280,12 @@ function collectRuns() {
         ? 'Text uses a background fill'
         : undefined;
     if (!coverage && !reason) return;
+    const control =
+      element.closest(
+        'a[href],button,summary,input,select,textarea,[role=tab],[role=button],[role=option]',
+      ) ?? element.closest('label')?.control;
     runs.push({
+      ...(control && { control: selectorOf(control) }),
       selector: selectorOf(element) + kind,
       paint: svgText ? 'svg' : kind.slice(2) || 'text',
       text: text.trim().replace(/\s+/gu, ' ').slice(0, 100),
@@ -291,26 +299,28 @@ function collectRuns() {
   const inactive = (element) =>
     element.closest(':disabled, [aria-disabled="true"]') ||
     element.closest('label')?.control?.matches(':disabled');
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    const element = node.parentElement;
-    if (
-      !node.textContent.trim() ||
-      !element ||
-      inactive(element) ||
-      element.closest('script,style,textarea,option,datalist')
-    )
-      continue;
-    range.selectNodeContents(node);
-    addRun(
-      element,
-      styleOf(element),
-      node.textContent,
-      [...range.getClientRects()].map(rectOf),
-    );
+  // An empty field or checkbox may paint its only text in a sibling label.
+  for (const target of [source, ...(source.labels ?? [])]) {
+    const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const element = node.parentElement;
+      if (
+        !node.textContent.trim() ||
+        !element ||
+        inactive(element) ||
+        element.closest('script,style,textarea,option,datalist')
+      )
+        continue;
+      range.selectNodeContents(node);
+      addRun(
+        element,
+        styleOf(element),
+        node.textContent,
+        [...range.getClientRects()].map(rectOf),
+      );
+    }
   }
-
-  for (const marker of root.querySelectorAll(
+  for (const marker of source.querySelectorAll(
     '[data-process-list-style="numbered"] > li > .process-list__marker',
   )) {
     const item = marker.parentElement;
@@ -342,7 +352,10 @@ function collectRuns() {
   });
   document.body.append(mirror);
   try {
-    for (const field of root.querySelectorAll('input, textarea, select')) {
+    const fields = 'input, textarea, select';
+    for (const field of source.matches(fields)
+      ? [source]
+      : source.querySelectorAll(fields)) {
       if (inactive(field)) continue;
       const type = field.type;
       const css = styleOf(field);
@@ -524,7 +537,7 @@ async function capturePixels(page, clip) {
     tiles.push({ png, offset });
   }
   return page.evaluateHandle(
-    async ({ tiles, width, height }) => {
+    async ({ tiles, width, height, x, y }) => {
       const canvas = document.createElement('canvas');
       canvas.width = width;
       canvas.height = height;
@@ -535,9 +548,15 @@ async function capturePixels(page, clip) {
         await image.decode();
         context.drawImage(image, 0, offset);
       }
-      return context.getImageData(0, 0, width, height);
+      return {
+        data: context.getImageData(0, 0, width, height).data,
+        width,
+        height,
+        x,
+        y,
+      };
     },
-    { tiles, width: clip.width, height: clip.height },
+    { tiles, ...clip },
   );
 }
 
@@ -651,7 +670,7 @@ export async function measurePageContrast(
   page,
   phase = (_label, run) => run(),
   waitForImages = () => {},
-  { edge, moreContrast = false } = {},
+  scenario = {},
 ) {
   await phase('Waiting for images and fonts', () =>
     page.evaluate(waitForStoryAssets),
@@ -660,15 +679,67 @@ export async function measurePageContrast(
   await phase('Waiting for story transitions', () =>
     page.evaluate(waitForStoryTransitions),
   );
+  const rest = await measureFrame(page, phase, scenario);
+  const { controls, ...result } = rest;
+  if (!controls.length) return result;
+
+  // Keep the reduced-motion audit intact, then enable real feedback timing.
+  await page.emulateMediaFeatures(contrastMedia(scenario, 'no-preference'));
+  await page.evaluate(waitForStoryTransitions);
+  const samples = [];
+  await sampleInteractions(page, controls, async (step) => {
+    const frame = await measureFrame(page, phase, { control: step.control });
+    if (!frame.runs) throw new Error('No painted text for ' + step.control);
+    samples.push({ ...step, runs: frame.runs });
+    result.findings.push(
+      ...frame.findings.map((finding) => ({ ...finding, interaction: step })),
+    );
+  });
+  return { ...result, samples };
+}
+
+export function contrastMedia({ moreContrast }, motion = 'reduce') {
+  return [
+    { name: 'prefers-reduced-motion', value: motion },
+    {
+      name: 'prefers-contrast',
+      value: moreContrast ? 'more' : 'no-preference',
+    },
+  ];
+}
+
+// Transition samples need only the target's pixels. Keep absolute coordinates
+// for the glyph probes and translate the background lookup in the meter.
+function textClip(runs) {
+  const boxes = runs.flatMap((run) => run.boxes);
+  const x = Math.floor(Math.min(...boxes.map((box) => box.left)));
+  const y = Math.floor(Math.min(...boxes.map((box) => box.top)));
+  return {
+    x,
+    y,
+    width: Math.ceil(Math.max(...boxes.map((box) => box.right))) - x,
+    height: Math.ceil(Math.max(...boxes.map((box) => box.bottom))) - y,
+  };
+}
+
+async function measureFrame(
+  page,
+  phase,
+  { control, edge, moreContrast = false },
+) {
   const { runs, width, height } = await phase('Reading story text', () =>
-    page.evaluate(collectRuns),
+    page.evaluate(collectRuns, control),
   );
+  const controls = [...new Set(runs.map((run) => run.control).filter(Boolean))];
   const meter = await page.evaluateHandle(createContrastMeter);
   const mute = await page.addStyleTag({ content: muteInk });
   let background;
   try {
     background = await phase('Capturing the backdrop', () =>
-      capturePixels(page, { x: 0, y: 0, width, height }),
+      capturePixels(
+        page,
+        control && runs.length ? textClip(runs) : { x: 0, y: 0, width, height },
+      ),
     );
     const needsGlyphs = await page.evaluate(
       (pixels, runs, meter) =>
@@ -704,12 +775,12 @@ export async function measurePageContrast(
           (ratio === null ? 'Could not locate painted glyphs' : undefined),
       });
     }
-    if (!edge) return { runs: runs.length, findings };
+    if (!edge) return { controls, runs: runs.length, findings };
     const edges = await phase('Measuring control edges', () =>
       page.evaluate(controlEdges, background, meter, edge, moreContrast),
     );
     findings.push(...edges.filter(({ ratio, minimum }) => ratio < minimum));
-    return { runs: runs.length, findings, edges };
+    return { controls, runs: runs.length, findings, edges };
   } finally {
     await mute.evaluate((element) => element.remove());
     await background?.dispose();
