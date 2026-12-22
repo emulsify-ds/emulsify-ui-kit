@@ -96,6 +96,14 @@
     color: inherit;
     background-color: transparent;
     outline: 0;
+
+    // The editor is transparent over Canvas. Match the surrounding ink.
+    @media (prefers-color-scheme: dark) {
+      &::placeholder {
+        color: currentcolor;
+        opacity: 1;
+      }
+    }
   }
 
   .form-input__combobox-values:not([hidden]) {

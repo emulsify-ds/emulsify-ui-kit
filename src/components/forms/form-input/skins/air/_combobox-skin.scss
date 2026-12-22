@@ -59,16 +59,9 @@
   }
 
   .form-input__combobox-input {
-    font-size: max(font-size('small'), 1em);
+    @include field.placeholder;
 
-    &::placeholder {
-      color: color-mix(
-        in srgb,
-        var(--clr-body) 70%,
-        var(--local-forms-field-fill, var(--clr-field-2))
-      );
-      opacity: 1;
-    }
+    font-size: max(font-size('small'), 1em);
   }
 
   .form-input__combobox-value {
