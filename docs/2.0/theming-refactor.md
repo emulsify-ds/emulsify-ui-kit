@@ -250,9 +250,25 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 ### Active refinement
 
-There are no active refinement steps. R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
+R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
+
+- [ ] [132 · Contrast through transitions](refinement-prompts.md#132-contrast-through-transitions) · `2.0/132-contrast-transitions` — Measure text mid-transition, and switch paired colors together.
+- [ ] [133 · Accordion answers](refinement-prompts.md#133-accordion-answers) · `2.0/133-accordion-answers` — Keep Accordion answers clear of the focus ring.
+- [ ] [134 · Hero first paint](refinement-prompts.md#134-hero-first-paint) · `2.0/134-hero-first-paint` — Play the opt-in Hero entrance consistently on a cold first paint.
+- [ ] [135 · Forced colors and spacing](refinement-prompts.md#135-forced-colors-and-spacing) · `2.0/135-forced-colors-and-spacing` — Give icons system colors, and check forced colors and text spacing.
+- [ ] [136 · Fonts](refinement-prompts.md#136-fonts) · `2.0/136-fonts` — Load the serif only where it's used, drop TTF fallbacks and budget font bytes.
+- [ ] [137 · Press guards](refinement-prompts.md#137-press-guards) · `2.0/137-press-guards` — Select hover and press once per component, with no visual change.
+- [ ] [138 · Unlayered previews](refinement-prompts.md#138-unlayered-previews) · `2.0/138-unlayered-previews` — Show only skins an unlayered Storybook build can render correctly.
+- [ ] [139 · API baseline](refinement-prompts.md#139-api-baseline) · `2.0/139-api-baseline` — Record the public API and fail on undeclared breaking changes.
+- [ ] [140 · Dependency review](refinement-prompts.md#140-dependency-review) · `2.0/140-dependency-review` — Clear the high advisories in development tools, and update CI actions.
+- [ ] [141 · Visual review gate](refinement-prompts.md#141-visual-review-gate) · `2.0/141-visual-review` — Require a Percy build for the release PR.
+- [ ] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` — Publish what has been verified, and script the screen-reader sessions.
+- [ ] [143 · Release candidates](refinement-prompts.md#143-release-candidates) · `2.0/143-release-candidates` — Follow Core's release branch and the CLI candidate, so the recheck tests what will publish.
+- [ ] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck-143` — Rerun the checks on the candidate after 143.
 
 ### Postponed release work
+
+Nothing publishes until after 1 January 2027. Core 5.0.0 and CLI 2.6.0 publish first. The kit and both starters then switch to them, and the kit releases 2.0.0 in mid-January.
 
 Keep all six steps required for 2.0. Resume only when refinement is complete and the release push is explicitly resumed. Keep migration notes and usage docs current in each active step.
 
@@ -337,3 +353,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [130 · Hero entrance](refinement-prompts.md#130-hero-entrance) · `2.0/130-hero-entrance` · [#347](https://github.com/emulsify-ds/emulsify-ui-kit/pull/347) — Add an opt-in Hero entrance and ambient gradient drift.
 - [x] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck-130` · [#348](https://github.com/emulsify-ds/emulsify-ui-kit/pull/348) — [Recheck the candidate](integration-checks.md#integration-after-step-130) after steps 99–130.
 - [x] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck` · [#336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) — [Recheck the candidate](integration-checks.md#105-integration-recheck) after steps 99–119, including deployed Drupal and both upgrade paths.
+- [x] [131 · Release record](refinement-prompts.md#131-release-record) · `2.0/131-release-record` · [#349](https://github.com/emulsify-ds/emulsify-ui-kit/pull/349) — Keep #190's description and merge message in the repo, with a test.
