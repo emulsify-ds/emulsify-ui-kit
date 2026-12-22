@@ -32,9 +32,37 @@ function fixture(mode) {
   // The preview can re-render, so prepare each new instance exactly once.
   const prepared = new WeakSet();
   const observer = new MutationObserver(() => {
-    const accordion = document.querySelector('.js-tabs .js-accordion');
+    const accordion = document.querySelector(
+      mode === 'answers' ? '.js-accordion' : '.js-tabs .js-accordion',
+    );
     if (!accordion || prepared.has(accordion)) return;
     prepared.add(accordion);
+
+    if (mode === 'answers') {
+      // Reuse the story's real toggles and unique IDs. Move the last item
+      // into a second group before Drupal attaches the nested behaviors.
+      const answer = (key) =>
+        accordion.querySelector(
+          '#accordion-library-services--' +
+            key +
+            ' .accordion__item__panel__text',
+        );
+      for (const key of ['library-card', 'renewals']) {
+        const plain = answer(key);
+        plain.textContent = plain.querySelector('p').textContent;
+      }
+      answer('returns').querySelector('p').remove();
+      const nested = accordion.cloneNode(false);
+      const items = accordion
+        .querySelector('.accordion__items')
+        .cloneNode(false);
+      items.append(
+        accordion.querySelector('#accordion-library-services--renewals'),
+      );
+      nested.append(items);
+      answer('meeting-rooms').replaceChildren(nested);
+      return;
+    }
 
     // Reuse the composed story in reverse before Storybook attaches behaviors.
     if (mode === 'reverse') {
@@ -89,15 +117,115 @@ async function expectLinked(page, id) {
   );
 }
 
+/** Use the first line box, not a font's potentially taller glyph bounds. */
+function clearance(id) {
+  const item = document.getElementById(id);
+  const toggle = item.querySelector('.js-accordion__toggle');
+  const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+  const text = panel.querySelector('.accordion__item__panel__text');
+  const first = text.querySelector('li') ?? text;
+  const style = getComputedStyle(toggle);
+  const width = Number.parseFloat(style.outlineWidth);
+  const offset = Number.parseFloat(style.outlineOffset);
+  // A zero-size inline box aligned to the line top doesn't add leading.
+  const marker = document.createElement('span');
+  marker.style.cssText =
+    'display:inline-block;vertical-align:top;width:0;height:0';
+  first.prepend(marker);
+  const top = marker.getBoundingClientRect().top;
+  marker.remove();
+  return {
+    focused: toggle.matches(':focus-visible'),
+    visible:
+      toggle.ariaExpanded === 'true' &&
+      !panel.hidden &&
+      first.checkVisibility() &&
+      !!first.textContent.trim(),
+    outline: style.outlineStyle,
+    width,
+    gap: top - toggle.getBoundingClientRect().bottom - width - offset,
+  };
+}
+
+async function checkAnswer(page, name, id, { skin, width, contrast }) {
+  const label = [name, skin, width, contrast].join(' ');
+  const failures = [];
+  await page.waitForSelector(`head[data-emulsify-skin="${skin}"]`);
+  await expectLinked(page, id);
+  await page.evaluate(() => document.fonts.ready);
+  if (name === 'nested')
+    assert.ok(await page.$('.js-accordion .js-accordion #' + id), label);
+  const button = control(id + '--panel');
+  // Following a fragment reveals the item without taking focus.
+  // Tab to the revealed button, then close and reopen by keyboard.
+  for (let i = 0; i < 12; i += 1) {
+    await page.keyboard.press('Tab');
+    if (await page.$(button + ':focus-visible')) break;
+  }
+  for (const origin of ['fragment', 'keyboard']) {
+    if (origin === 'keyboard') {
+      await page.keyboard.press('Enter');
+      assert.ok(await page.$(button + '[aria-expanded="false"]'), label);
+      await page.keyboard.press('Space');
+    }
+    const ring = await page.evaluate(clearance, id);
+    assert.ok(ring.focused && ring.visible, label);
+    assert.notEqual(ring.outline, 'none', label);
+    const wide = contrast === 'more' && skin !== 'none';
+    assert.ok(ring.width >= (wide ? 3 : 2), label);
+    if (ring.gap < 0)
+      failures.push(label + ' ' + origin + ': ' + -ring.gap + 'px overlap');
+  }
+  return failures;
+}
+
+async function checkAnswers(visit, accordion, composed) {
+  const cases = [
+    ['plain', 'accordion-library-services--library-card'],
+    ['list', 'accordion-library-services--returns'],
+    ['nested', 'accordion-library-services--renewals'],
+    ['tabs', 'accordion-library-visit-access--entrance'],
+  ];
+  const failures = [];
+  for (const skin of ['air', 'classic', 'none']) {
+    for (const width of [320, 1280]) {
+      for (const contrast of ['no-preference', 'more']) {
+        for (const [name, id] of cases) {
+          const inTabs = name === 'tabs';
+          const url = inTabs ? composed : accordion;
+          const page = await visit(
+            url + '&globals=skin:' + skin + '#' + id,
+            inTabs ? undefined : 'answers',
+            { width, contrast },
+          );
+          try {
+            failures.push(
+              ...(await checkAnswer(page, name, id, { skin, width, contrast })),
+            );
+          } finally {
+            await page.close();
+          }
+        }
+      }
+    }
+  }
+  assert.equal(failures.length, 0, failures.join('\n'));
+  console.log(
+    'Accordion answer clearance passed in all skins, widths and contrast modes',
+  );
+}
+
 /** Copy the URL after a real activation and open it in a fresh page. */
 async function run(browser, baseUrl) {
   const tabs = `${baseUrl}/iframe.html?viewMode=story&id=components-tabs--tabs`;
   const accordion = `${baseUrl}/iframe.html?viewMode=story&id=components-accordion--accordion`;
   const composed = tabs + '&args=withComponents%3A!true';
 
-  async function visit(url, mode) {
+  async function visit(url, mode, { width, contrast = 'no-preference' } = {}) {
     const page = await browser.newPage();
+    if (width) await page.setViewport({ width, height: 800 });
     await page.emulateMediaFeatures([
+      { name: 'prefers-contrast', value: contrast },
       { name: 'prefers-reduced-motion', value: 'reduce' },
     ]);
     await page.evaluateOnNewDocument(fixture, mode);
@@ -172,6 +300,7 @@ async function run(browser, baseUrl) {
   await expectLinked(page, hours);
   await page.close();
   console.log('Revealed descendants, reload, Back and Forward passed');
+  await checkAnswers(visit, accordion, composed);
 }
 
 const server = await startPaletteServer('.out');
