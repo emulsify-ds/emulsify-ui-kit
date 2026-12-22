@@ -1,6 +1,153 @@
 /** @file Check Hero entrances and ambient gradient motion in the built stories. */
 import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { heroStory } from './storybook-cases.mjs';
+import { startPaletteServer, storybookGlobals } from './storybook-globals.mjs';
+
+// Render the real template once. The cold pages receive HTML in the initial
+// response, without Storybook's client-side insertion or attached behaviors.
+async function heroDocument(page, baseUrl) {
+  const query = new URLSearchParams({
+    id: heroStory,
+    viewMode: 'story',
+    globals: storybookGlobals({
+      skin: 'air',
+      colorway: 'sea-salt',
+      variation: 'light',
+    }),
+    args: 'hero__entrance:!true;hero__layout:split;hero__height:auto;hero__media_type:image',
+  });
+  await page.goto(`${baseUrl}/iframe.html?${query}`);
+  const hero = await page.waitForSelector(
+    '[data-hero-entrance][data-hero-layout="split"][data-hero-height="auto"][data-component-colorway="sea-salt light"]',
+  );
+  const markup = await hero.evaluate((node) => {
+    const copy = node.cloneNode(true);
+    copy.classList.remove('active', 'scrolled');
+    copy.removeAttribute('data-once');
+    for (const child of copy.querySelectorAll('[data-once]'))
+      child.removeAttribute('data-once');
+    return copy.outerHTML;
+  });
+  const styles = ['heading', 'text', 'image', 'icon', 'cta', 'hero']
+    .map(
+      (name) =>
+        `<link rel="stylesheet" href="/components/${name}/${name}.css">`,
+    )
+    .join('\n');
+  const behaviors = await readFile('src/util/behaviors.js', 'utf8');
+  return `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Hero</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/dist/base/base.css">
+<link rel="stylesheet" href="/dist/layout/layout.css">
+${styles}
+</head><body>
+<main>${markup}</main>
+<script>${behaviors}</script>
+<script src="/dist/layout/container/container.js"></script>
+<script src="/components/cta/cta.js"></script>
+<script type="module" src="/components/hero/hero.js"></script>
+</body></html>`;
+}
+
+function observeEntrance(earlyLayout) {
+  window.heroStarts = 0;
+  document.addEventListener('transitionrun', (event) => {
+    if (
+      event.target.matches('.hero__heading') &&
+      event.propertyName === 'translate'
+    )
+      window.heroStarts += 1;
+  });
+  if (!earlyLayout) return;
+  // Reproduce a layout pass between parsing the heading and applying its CSS.
+  const observer = new MutationObserver(() => {
+    const heading = document.querySelector('.hero__heading');
+    if (!heading) return;
+    observer.disconnect();
+    heading.getBoundingClientRect();
+  });
+  observer.observe(document, { childList: true, subtree: true });
+}
+
+async function coldEntrance(browser, url, width, earlyLayout) {
+  const context = await browser.createBrowserContext();
+  try {
+    const page = await context.newPage();
+    await page.setViewport({ width, height: width === 320 ? 640 : 800 });
+    await page.emulateMediaFeatures([
+      { name: 'prefers-reduced-motion', value: 'no-preference' },
+    ]);
+    await page.evaluateOnNewDocument(observeEntrance, earlyLayout);
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('response', (response) => {
+      if (!response.ok()) errors.push(response.url());
+    });
+    await page.goto(url);
+    const result = await page.evaluate(async () => {
+      const hero = document.querySelector('.js-hero');
+      const image = hero.querySelector('img');
+      await image.decode();
+      await document.fonts.ready;
+      const frame = () =>
+        new Promise((resolve) => requestAnimationFrame(resolve));
+      await frame();
+      await Promise.all(
+        hero.getAnimations({ subtree: true }).map((a) => a.finished),
+      );
+      await frame();
+      return {
+        attached: hero.matches('[data-once~="emulsify-hero"]'),
+        priority: [image.loading, image.fetchPriority],
+        starts: window.heroStarts,
+      };
+    });
+    assert.deepEqual(errors, []);
+    assert.ok(result.attached, 'The deployed Hero module must attach');
+    assert.deepEqual(result.priority, ['eager', 'high']);
+    return result.starts;
+  } finally {
+    await context.close();
+  }
+}
+
+export async function checkColdHeroEntrance(page, baseUrl) {
+  const root = await mkdtemp(join(tmpdir(), 'emulsify-hero-'));
+  let server;
+  try {
+    for (const name of ['components', 'dist', 'assets'])
+      await symlink(resolve(name), join(root, name));
+    await writeFile(
+      join(root, 'index.html'),
+      await heroDocument(page, baseUrl),
+    );
+    server = await startPaletteServer(root);
+    const counts = [];
+    for (const width of [320, 1280]) {
+      const run = (early) =>
+        coldEntrance(page.browser(), server.baseUrl, width, early);
+      const cold = [];
+      for (let i = 0; i < 6; i += 1) cold.push(await run(false));
+      const early = await run(true);
+      console.log(
+        `Hero ${width}px cold starts: ${cold.join(', ')}. Early layout: ${early}.`,
+      );
+      counts.push(...cold, early);
+    }
+    assert.ok(
+      counts.every((count) => count === 1),
+      'Expected one entrance per navigation',
+    );
+  } finally {
+    await server?.close();
+    await rm(root, { recursive: true, force: true });
+  }
+}
 
 export async function checkHeroEntrance({ open, page, reduced, skin }) {
   for (const type of ['image', 'video']) {
@@ -8,16 +155,7 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
     const args = `hero__entrance:!true;hero__height:${height};hero__media_type:${type}`;
     const enabled = skin !== 'none' && !reduced;
     // A late icon load used to replace the first Hero during its entrance.
-    const listener = await page.evaluateOnNewDocument(() => {
-      window.heroStarts = 0;
-      document.addEventListener('transitionrun', (event) => {
-        if (
-          event.target.matches('.hero__heading') &&
-          event.propertyName === 'translate'
-        )
-          window.heroStarts += 1;
-      });
-    });
+    const listener = await page.evaluateOnNewDocument(observeEntrance, false);
     try {
       await open(heroStory, '[data-hero-entrance]', args);
       await page.$eval('.hero__heading', async (heading) => {
