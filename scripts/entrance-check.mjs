@@ -56,12 +56,22 @@ ${styles}
 
 function observeEntrance(earlyLayout) {
   window.heroStarts = 0;
-  document.addEventListener('transitionrun', (event) => {
+  document.addEventListener('animationstart', (event) => {
     if (
       event.target.matches('.hero__heading') &&
-      event.propertyName === 'translate'
+      event.animationName === 'motion-slide-in-from-bottom'
     )
       window.heroStarts += 1;
+  });
+  window.heroFinishes = [];
+  document.addEventListener('animationend', (event) => {
+    const part = [
+      '.hero__heading',
+      '.hero__text',
+      '.hero__actions',
+      '.hero__media img',
+    ].find((selector) => event.target.matches(selector));
+    if (part) window.heroFinishes.push(`${part} ${event.animationName}`);
   });
   if (!earlyLayout) return;
   // Reproduce a layout pass between parsing the heading and applying its CSS.
@@ -105,11 +115,24 @@ async function coldEntrance(browser, url, width, earlyLayout) {
         attached: hero.matches('[data-once~="emulsify-hero"]'),
         priority: [image.loading, image.fetchPriority],
         starts: window.heroStarts,
+        finishes: window.heroFinishes.sort(),
       };
     });
     assert.deepEqual(errors, []);
     assert.ok(result.attached, 'The deployed Hero module must attach');
     assert.deepEqual(result.priority, ['eager', 'high']);
+    assert.deepEqual(
+      result.finishes,
+      [
+        '.hero__actions motion-fade-in',
+        '.hero__actions motion-slide-in-from-bottom',
+        '.hero__heading motion-slide-in-from-bottom',
+        '.hero__media img motion-expand-in',
+        '.hero__text motion-fade-in',
+        '.hero__text motion-slide-in-from-bottom',
+      ],
+      `Incomplete entrance at ${width}px (early layout: ${earlyLayout})`,
+    );
     return result.starts;
   } finally {
     await context.close();
@@ -173,7 +196,7 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
       const result = await page.$eval(
         '.container--hero',
         (root, inEditor) => {
-          // Replay @starting-style after fonts load, before a slow runner can miss it.
+          // Insert a fresh Hero to sample its whole entrance after fonts load.
           const hero = root.cloneNode(true);
           if (inEditor)
             root.parentElement.classList.add('editor-styles-wrapper');
@@ -188,6 +211,16 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
             hero.querySelector('.hero__actions'),
             media,
           ];
+          function animatedProperties(animation) {
+            const [first] = animation.effect.getKeyframes();
+            const metadata = [
+              'offset',
+              'computedOffset',
+              'easing',
+              'composite',
+            ];
+            return Object.keys(first).filter((key) => !metadata.includes(key));
+          }
           const effects = parts.map((el) => el.getAnimations());
           const animations = effects.flat();
           const timings = animations.map((a) => a.effect.getComputedTiming());
@@ -215,11 +248,15 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
           });
           // A keyboard user can reach the first action during its delay.
           for (const animation of animations) animation.currentTime = 0;
-          parts[2].querySelector('a, button').focus();
+          const action = parts[2].querySelector('a, button');
+          action.focus();
+          const focusedOpacity = getComputedStyle(parts[2]).opacity;
+          action.blur();
           return {
-            focusedOpacity: getComputedStyle(parts[2]).opacity,
+            focusedOpacity,
+            blurredOpacity: getComputedStyle(parts[2]).opacity,
             properties: effects.map((list) =>
-              list.map((a) => a.transitionProperty).sort(),
+              list.flatMap(animatedProperties).sort(),
             ),
             frames,
             duration,
@@ -233,6 +270,7 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
       );
       const moving = enabled && !editor;
       assert.equal(result.focusedOpacity, '1', label);
+      assert.equal(result.blurredOpacity, '1', label);
       const fade = ['opacity', 'translate'];
       assert.deepEqual(
         result.properties,

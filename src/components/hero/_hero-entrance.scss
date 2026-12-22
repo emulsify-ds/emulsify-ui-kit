@@ -1,46 +1,57 @@
 @use '../../base' as *;
 
-// Only the first rendered frame has a starting style. Keep the heading and
-// the likely LCP image visible throughout, including during the copy stagger.
+// Keyframes start when the skin applies, even if layout has already run.
+// Backwards fill covers the stagger and leaves no transform after the entrance.
 @mixin entrance {
   $duration: min(400ms, #{motion-duration(entrance)});
   $step: 70ms;
-  $rise: 0 var(--mo-distance-md, #{space(8)});
+  $window: calc(#{$duration} + #{$step * 2});
 
   @media screen {
     @include motion-safe {
       .container--hero[data-hero-entrance]:not(
           :where(.editor-styles-wrapper, .editor-styles-wrapper *)
         ) {
-        .hero__heading {
-          @include transition(translate, $duration, $category: entrance);
-          @include state-enter;
-          @include transition-start($translate: $rise);
+        .hero__heading,
+        .hero__text,
+        .hero__actions {
+          --motion-slide-distance: var(--mo-distance-md, #{space(8)});
+
+          animation: motion-slide-in-from-bottom $duration $motion-easing-enter
+            backwards;
         }
 
         .hero__text,
         .hero__actions {
+          animation-name: motion-slide-in-from-bottom, motion-fade-in;
+        }
+
+        // Skip to the end when focus arrives. Hold that offset on the
+        // parent until the stagger has elapsed, even if focus leaves early.
+        .hero__content {
+          --local-hero-skip: 0ms;
+
           @include transition(
-            (translate, opacity),
-            $duration,
+            --local-hero-skip,
+            0s,
+            $window,
+            $allow-discrete: true,
             $category: entrance
           );
-          @include state-enter;
-          @include transition-start($opacity: 0, $translate: $rise);
+
+          &:focus-within {
+            --local-hero-skip: #{$window};
+
+            transition: none;
+          }
         }
 
         .hero__text {
-          transition-delay: $step;
+          animation-delay: calc(#{$step} - var(--local-hero-skip));
         }
 
         .hero__actions {
-          transition-delay: $step * 2;
-        }
-
-        // Never hide a focus ring during the stagger, even for an inline link.
-        .hero__text:focus-within,
-        .hero__actions:focus-within {
-          transition: none;
+          animation-delay: calc(#{$step * 2} - var(--local-hero-skip));
         }
 
         &[data-hero-layout='split'] > .hero__media {
@@ -50,13 +61,9 @@
         // Leave the scrim, captions and the video toggle in place.
         > .hero__media :is(img, .video__media),
         > .hero__media > :is(svg, canvas) {
-          @include transition(
-            scale,
-            calc(#{$duration} + #{$step * 2}),
-            $category: entrance
-          );
-          @include state-enter;
-          @include transition-start($scale: 1.03);
+          --motion-expand-scale: 1.03;
+
+          animation: motion-expand-in $window $motion-easing-enter backwards;
         }
       }
     }
