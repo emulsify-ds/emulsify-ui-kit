@@ -158,6 +158,7 @@ function setPreviewLayers(nextHideSkin, nextHideColorways) {
  * Creates preview annotations for installed skins and colorways.
  *
  * @param {object} [options] - Installed skin configuration.
+ * @param {boolean} [options.unlayered] - Only the built skin can render.
  * @param {object} [options.skins] - Core's virtual skin module.
  * @param {string} [options.skins.activeSkin] - Skin baked into the preview's stylesheets.
  * @param {{name: string, label: string}[]} [options.skins.skins] - Installed skin names and labels.
@@ -166,14 +167,18 @@ function setPreviewLayers(nextHideSkin, nextHideColorways) {
  */
 export function createStorybookTheming({
   skins: { activeSkin = 'none', skins = [], loadSkinStyles } = {},
+  unlayered = false,
 } = {}) {
   const skinItems = [];
-  const skinNames = new Set(['none']);
-  for (const { name, label } of skins) {
+  const skinNames = new Set();
+  for (const { name, label } of [
+    ...skins,
+    { name: 'none', label: 'Structure only' },
+  ]) {
+    if (unlayered && name !== activeSkin) continue;
     skinItems.push({ value: name, title: label });
     skinNames.add(name);
   }
-  skinItems.push({ value: 'none', title: 'Structure only' });
   let useSystem;
   let selectedSkin;
   let toolbarSkin;
@@ -190,11 +195,8 @@ export function createStorybookTheming({
    * @param {string} context.globals.skin - The selected skin.
    * @returns {Promise<object>} Stylesheet to apply during the first render.
    */
-  async function preloadSkin({
-    id,
-    abortSignal,
-    globals: { skin = activeSkin },
-  }) {
+  async function preloadSkin({ id, abortSignal, globals }) {
+    const skin = unlayered ? activeSkin : (globals.skin ?? activeSkin);
     if (!skinNames.has(skin) || skin === 'none') return {};
     const loaded =
       skin === activeSkin
@@ -318,7 +320,11 @@ export function createStorybookTheming({
    */
   function applyPreviewSkin(loadedSkin) {
     const skin = guideSkin ?? toolbarSkin;
-    setPreviewLayers(skin === 'none' || skin !== activeSkin, useSystem);
+    if (unlayered) {
+      document.head.toggleAttribute('data-emulsify-system', useSystem);
+    } else {
+      setPreviewLayers(skin === 'none' || skin !== activeSkin, useSystem);
+    }
     void applySkin(
       skin,
       loadedSkin?.name === skin ? loadedSkin.css : undefined,
@@ -339,9 +345,12 @@ export function createStorybookTheming({
     globalTypes: {
       skin: {
         name: 'Skin',
-        description: 'Preview an installed skin or the component structure.',
+        description: unlayered
+          ? `Skin is fixed to ${skinItems[0].title} because this build uses unlayered CSS. Rebuild to change skins.`
+          : 'Preview an installed skin or the component structure.',
         toolbar: {
           icon: 'paintbrush',
+          ...(unlayered && { title: skinItems[0].title }),
           dynamicTitle: true,
           items: skinItems,
         },

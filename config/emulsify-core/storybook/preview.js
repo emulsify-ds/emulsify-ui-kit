@@ -51,7 +51,10 @@ function ComponentDocsPage() {
   );
 }
 
-const theming = createStorybookTheming({ skins });
+const unlayered = Boolean(
+  document.head.querySelector('[data-emulsify-unlayered]'),
+);
+const theming = createStorybookTheming({ skins, unlayered });
 export const { globalTypes, initialGlobals, loaders } = theming;
 
 export const decorators = [
@@ -63,6 +66,7 @@ export const decorators = [
 ];
 
 export const parameters = {
+  ...(unlayered && { unlayeredSkin: skins.activeSkin }),
   actions: { argTypesRegex: '^on[A-Z].*' },
   layout: 'fullscreen',
   docs: {

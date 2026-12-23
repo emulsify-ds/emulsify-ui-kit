@@ -28,7 +28,7 @@
 
 ## Example colorways
 
-Full-page examples lock **Container Colorway** and **Container Colorway Variation**. **Skin** stays available for the whole page. A direct link with colorway globals leaves the page intact. Returning to a component or layout restores the viewer's selection. Banner, Container, Tags and the Teaser grids follow both controls. Gradients always render in dark.
+Full-page examples lock **Container Colorway** and **Container Colorway Variation**. **Skin** applies to the whole page. [Unlayered previews](styling.md#cascade-layers) offer only the built skin. A direct link with colorway globals leaves the page intact. Returning to a component or layout restores the viewer's selection. Banner, Container, Tags and the Teaser grids follow both controls. Gradients always render in dark.
 
 For a new full page, use `globals: pageGlobals` and spread `pageParameters` from [the shared page helper](../src/storybook/examples/pages/pages.preview.component.js) in its meta. Keep the outer Container on the installed default in light. Let matching sections inherit by omitting both inputs. Set a different section's colorway and variation on its existing Container or forwarded component props. Request background paint independently. Include a dark section and a second colorway. See [Home](../src/storybook/examples/home.twig).
 

@@ -267,7 +267,9 @@ Base loads the vendored Normalize reset in `emulsify.components.structure` so it
 
 With layers enabled, choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Classic** to restore the original design. The direct URL uses `?globals=skin:none`. Run `npm run a11y -- --skin none` and `npm run test:layout -- --skin none` to check the same preview.
 
-With `$layers: false`, the toolbar cannot remove a skin compiled into the stylesheet. Rebuild for each skin. For example, run `EMULSIFY_SKIN=none npm run storybook-build` to check Structure only. After an unlayered Air build, run `node tests/cli/verify-heading.mjs` to verify that H1 sizes and margins survive loading Base last.
+With `$layers: false`, the **Skin** toolbar and **Skin Settings** offer only the built skin. Storybook cannot remove skin rules from unlayered CSS. A link requesting another skin opens with the built skin, and importing settings for another skin prompts you to rebuild. **System** still uses the browser's colors. **Colorway Builder** keeps its own draft colors in the specimen.
+
+Restart Storybook after changing the switch or skin. For a static **Structure only** preview, run `EMULSIFY_SKIN=none npm run storybook-build`. Use `air` or `classic` for the other builds. The [cascade compatibility job](../.github/workflows/tests.yml) compares each preview with separately built CSS in [the unlayered preview check](../tests/cli/verify-unlayered.mjs). After an unlayered Air build, run `node tests/cli/verify-heading.mjs` to verify that H1 sizes and margins survive loading Base last.
 
 ### Platform defaults
 
@@ -347,7 +349,7 @@ For authors and projects without the CLI, the kit includes local scripts for ins
 
 Without `--skin`, override and clear edit the active package. Use the name found in the component index. For example, `base` selects Navigation Base and `--base` selects the shared Base stylesheet. Use `--dry-run` with commands that write or remove files. [Installed-theme scripts](../README.md#start-with-structure-only)
 
-The Storybook **Skin** toolbar shows installed packages by label and offers **Structure only**. It defaults to the configured skin, and `?globals=skin:studio` opens a story with Studio. Browser checks accept the same skin names through `--skin`. Add the installed theme's toolbar using Core's `virtual:emulsify-skins` module. [Preview setup](../README.md#preview-colorways-in-storybook)
+In a [layered build](#cascade-layers), the Storybook **Skin** toolbar shows installed packages by label and offers **Structure only**. It defaults to the configured skin, and `?globals=skin:studio` opens a story with Studio. Browser checks accept the same skin names through `--skin`. Add the installed theme's toolbar using Core's `virtual:emulsify-skins` module. [Preview setup](../README.md#preview-colorways-in-storybook)
 
 ### Skin tokens
 

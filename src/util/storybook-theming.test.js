@@ -373,3 +373,39 @@ test('a canceled Serif preview cannot apply its late stylesheet', async () => {
     window.sessionStorage.clear();
   }
 });
+
+test('unlayered previews ignore unavailable URL and Skin Settings choices', async () => {
+  const {
+    loaders: [preload],
+    decorators: [decorate],
+  } = createStorybookTheming({
+    unlayered: true,
+    skins: {
+      activeSkin: 'air',
+      skins: [
+        { name: 'air', label: 'Air' },
+        { name: 'classic', label: 'Classic' },
+      ],
+    },
+  });
+  const story = {
+    id: 'guides-skin-settings--skin-settings',
+    globals: { skin: 'classic', colorway: 'system' },
+  };
+  try {
+    expect(await preload(story)).toEqual({});
+    decorate(() => 'preview', story);
+    expect(document.head.dataset.emulsifySkin).toBe('air');
+    expect(document.head.hasAttribute('data-emulsify-system')).toBe(true);
+    window.dispatchEvent(
+      new CustomEvent('emulsify:skin-settings-skin-change', { detail: 'none' }),
+    );
+    expect(document.head.dataset.emulsifySkin).toBe('air');
+    story.globals.colorway = tokens.defaultColorway;
+    decorate(() => 'preview', story);
+    expect(document.head.hasAttribute('data-emulsify-system')).toBe(false);
+  } finally {
+    document.head.removeAttribute('data-emulsify-system');
+    document.head.removeAttribute('data-emulsify-skin');
+  }
+});

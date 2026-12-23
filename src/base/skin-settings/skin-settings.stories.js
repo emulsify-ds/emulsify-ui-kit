@@ -17,8 +17,12 @@ export default {
   title: 'Guides/Skin Settings',
   parameters: { controls: { disable: true } },
   loaders: [loadThemingSpecimen],
-  render: renderTwig((selection) => template(skinSettingsContext(selection)), {
-    context: installedColorways.context,
+  render: renderTwig(template, {
+    context: (args, story) =>
+      skinSettingsContext(
+        installedColorways.context(args, story),
+        story?.parameters?.unlayeredSkin,
+      ),
   }),
 };
 
