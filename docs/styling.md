@@ -437,11 +437,21 @@ Contextual glass blurs when its nearest paint context enables blur. Textured and
 
 Use the Air mixins in Air's modules. Keep body text, tables, code, form fields, status messages, and logos free of glass. Clear glass uses white ink on all three [brand gradients](#brand-gradients).
 
+### Glass groups
+
+A glass panel owns the backdrop for the controls in its flow. A filter on a button inside a filtered panel cannot reach the page behind that panel. Apply `@include glass.glass-group` to the panel, or to its content host when a pseudo-element paints the panel. The mixin calls `glass.glass-context(false)` on the direct children. This leaves the panel's own filter in place and lets descendants inherit the reset. A new texture, gradient or media wrapper can enable its own context.
+
+Use contextual glass for the controls in a group, including Banner actions, the Offcanvas close button and the Date Picker's selected day and Apply button. They keep their tint, rims, elevation, hover, press and optional pointer light. Keep `$backdrop: always` on floating panels such as Search and navigation menus, and on controls over scrolling content such as menu scroll buttons and Back to Top. Each covers content that can change independently.
+
+`npm run test:glass` checks visible filters on elements and their `::before` and `::after` layers. It checks for nested filters and opens panels to verify which controls share a backdrop and which keep their own.
+
 Contained sections keep overlays and stretched links in their original containing blocks. The texture uses `::before`, so a textured panel paints its glass on `::after`. A gradient panel without a texture uses an anchor-positioned pseudo-element on the outer Container. Browsers without CSS Anchor Positioning give that panel an opaque tint.
 
 Header paints its bar on `::before` so the existing Search panel and navigation keep their positioning. If your project makes Header sticky, include `sticky` in `header__modifiers` to enable blur as content passes behind it. The sticky Jump Menu bar also paints on `::before` so it can retain its scroll controls and add an ambient shadow when stuck. The scroller clips link paint at the edges occupied by its glass buttons. Its existing focus behavior reveals each focused link in the clear area. Main and Language paint their own floating panels. Offcanvas paints glass on the native dialog or pane, with a separate scrim behind it.
 
 Header and Footer center the supplied Logo in the branding row. The bundled `assets/images/logo-text-monochrome.svg` uses a dark or white fill in browsers that pass the surrounding color scheme to SVG images. Home selects fixed monochrome artwork for each variation so the logos stay visible in WebKit.
+
+### Glass hooks
 
 Set Air's hooks on an ancestor or in Skin Settings.
 

@@ -121,7 +121,7 @@ Use `npm run test:layout -- --report <file>` to save per-story measurements and 
 
 When changing Air navigation or page chrome, check opened menus and sheets with the keyboard and measure any contrast reviews against the browser-painted surface. Verify that sticky glass leaves the scroll controls, anchor positions, and destination focus visible.
 
-Air is the default skin. Apply glass only through Air's mixins. Use always-on blur for floating UI and contextual blur over texture, the gradient, or media. Use solid surfaces for reading and fields, and keep Reduced Transparency, forced colours, and print working. [Glass rules](docs/design-decisions.md#use-glass-where-it-shows-something)
+Air is the default. Use only Air's mixins for glass. A glass panel owns the backdrop for the controls in its flow. Blur floating UI and textured, gradient or media backdrops. Keep reading and field surfaces solid. Respect Reduced Transparency, forced colours and print. [Glass rules](docs/design-decisions.md#use-glass-where-it-shows-something)
 
 ## Browser support
 
