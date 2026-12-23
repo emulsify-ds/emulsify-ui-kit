@@ -1187,7 +1187,8 @@ async function reviewRenderedSurfaceContrast(
   if (!selections.size) return issues;
 
   // A tall clip spanning both Kitchen Sink forms or Home's gradients and
-  // footer can mispaint off-screen glass. Measure each action row in view.
+  // footer can omit off-screen glass fills. Center each action row or
+  // standalone CTA before capturing its ink and backdrop.
   const measurements = new Map();
   if (
     extraScope === kitchenSinkBackgrounds ||
@@ -1200,7 +1201,8 @@ async function reviewRenderedSurfaceContrast(
           const element = document.querySelector(target);
           const group =
             element?.closest('form > button.cta')?.form ??
-            element?.closest('.footer .social-nav__menu-list');
+            element?.closest('.footer .social-nav__menu-list') ??
+            element?.closest('a.cta');
           if (!group) continue;
           if (!groups.has(group)) groups.set(group, []);
           groups.get(group).push(target);
