@@ -15,7 +15,10 @@
 
   .pager__link {
     @include numeric;
-    @include interaction.press($properties: background-color);
+    @include interaction.press(
+      $variable-shadow: true,
+      $properties: background-color
+    );
 
     min-inline-size: max(44px, 2.75rem);
     min-block-size: max(44px, 2.75rem);
@@ -30,7 +33,7 @@
 
     &[aria-current='page'] {
       @include glass.glass(primary);
-      @include interaction.press(primary, $properties: null);
+      @include interaction.press-surface(primary);
 
       border-color: var(--pager-border-color-current, var(--clr-link));
       font-weight: var(

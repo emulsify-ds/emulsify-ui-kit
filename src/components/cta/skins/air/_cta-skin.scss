@@ -5,16 +5,6 @@
 @use '../../../../skins/air/lib/glass';
 @use '../../../../skins/air/lib/interaction';
 
-@mixin -highlight {
-  &:where(a[href], button:enabled):where(
-      :not([aria-disabled='true'], [aria-selected='true'])
-    ) {
-    @include interaction.highlight {
-      @content;
-    }
-  }
-}
-
 @include skin {
   @include cta-motion.busy;
 
@@ -25,6 +15,7 @@
         background-color,
         border-color,
       ),
+      $variable-shadow: true,
       $label: '.cta__label:not(:has(*))'
     );
 
@@ -66,26 +57,12 @@
         $solid-paint: var(--local-cta-glass-solid-paint)
       );
 
-      @include interaction.press(primary, $properties: null);
+      @include interaction.press-surface(primary);
 
       color: var(--cta-color, var(--clr-background));
 
       &[data-cta-busy] {
         @include glass.busy-rim(primary);
-      }
-
-      @include -highlight {
-        --local-cta-glass-hover-paint: var(
-          --cta-background-color-hover,
-          var(--clr-link)
-        );
-        @include glass.glass-hover(
-          primary,
-          $paint: var(--local-cta-glass-hover-paint),
-          $solid-paint: var(--local-cta-glass-hover-paint)
-        );
-
-        color: var(--cta-color-hover, var(--clr-background));
       }
     }
 
@@ -105,28 +82,12 @@
         $solid-paint: var(--local-cta-glass-solid-paint)
       );
 
-      @include interaction.press(control, $properties: null);
+      @include interaction.press-surface(control);
 
       color: var(--cta-color, var(--clr-heading));
 
       &[data-cta-busy] {
         @include glass.busy-rim(control);
-      }
-
-      @include -highlight {
-        @include glass.glass-hover(
-          control,
-          $paint: var(
-              --cta-background-color-hover,
-              #{glass.paint(control, $hover: true)}
-            ),
-          $solid-paint: var(
-              --local-cta-glass-solid-color,
-              var(--cta-background-color-hover, var(--clr-background))
-            )
-        );
-
-        color: var(--cta-color-hover, var(--clr-heading));
       }
     }
 
@@ -135,26 +96,58 @@
       text-underline-offset: 0.2em;
     }
 
-    &[data-cta-variant='clean'] {
-      @include -highlight {
-        .cta__label {
-          text-decoration: underline;
-          text-underline-offset: 0.2em;
-        }
-      }
-    }
-
     &:disabled {
       opacity: var(--op-60);
       box-shadow: none;
     }
 
-    @include -highlight {
-      // Link and hover roles can coincide in a colorway.
-      color: var(
-        --cta-color-hover,
-        color-mix(in srgb, var(--clr-link-hover) 93%, var(--clr-background))
-      );
+    &:where(a[href], button:enabled):where(
+        :not([aria-disabled='true'], [aria-selected='true'])
+      ) {
+      @include interaction.highlight {
+        // Link and hover roles can coincide in a colorway.
+        color: var(
+          --cta-color-hover,
+          color-mix(in srgb, var(--clr-link-hover) 93%, var(--clr-background))
+        );
+
+        &[data-cta-variant='primary'] {
+          --local-cta-glass-hover-paint: var(
+            --cta-background-color-hover,
+            var(--clr-link)
+          );
+          @include glass.glass-hover(
+            primary,
+            $paint: var(--local-cta-glass-hover-paint),
+            $solid-paint: var(--local-cta-glass-hover-paint)
+          );
+
+          color: var(--cta-color-hover, var(--clr-background));
+        }
+
+        &[data-cta-variant='secondary'] {
+          @include glass.glass-hover(
+            control,
+            $paint: var(
+                --cta-background-color-hover,
+                #{glass.paint(control, $hover: true)}
+              ),
+            $solid-paint: var(
+                --local-cta-glass-solid-color,
+                var(--cta-background-color-hover, var(--clr-background))
+              )
+          );
+
+          color: var(--cta-color-hover, var(--clr-heading));
+        }
+
+        &[data-cta-variant='clean'] {
+          .cta__label {
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+          }
+        }
+      }
     }
   }
 }

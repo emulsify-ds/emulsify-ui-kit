@@ -15,24 +15,9 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   );
 }
 
-// Keep Classic's current shadow underneath the press paint, including
-// the higher shadow on cards already lifted by pointer hover.
-@mixin -press-panel($target, $rest, $hover) {
-  @include interaction.press(
-    $through: '.teaser__heading-link--stretched',
-    $target: $target,
-    $properties: null,
-    $shadow: $rest
-  );
-
-  &#{$stretched-hover} {
-    @include interaction.press(
-      $through: '.teaser__heading-link--stretched',
-      $target: $target,
-      $properties: null,
-      $shadow: $hover
-    );
-  }
+// Keep the current depth under the wash. Resolve hooks on the panel.
+@mixin -press-depth($depth) {
+  --local-press-shadow: #{$depth}, var(--local-press-wash);
 }
 
 @include skin {
@@ -120,12 +105,21 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
     }
   }
 
-  .teaser[data-teaser-style='minimal'] {
+  .teaser:not([data-teaser-style='spotlight']) {
     @include interaction.press(
       $through: '.teaser__heading-link--stretched',
-      $target: ' > .teaser__inner'
+      $target: ' > .teaser__inner',
+      $properties: null,
+      $variable-shadow: true
     );
+  }
 
+  .teaser:is([data-teaser-style='minimal'], [data-teaser-style='postcard'])
+    > .teaser__inner {
+    @include state-transition(box-shadow, $category: spatial);
+  }
+
+  .teaser[data-teaser-style='minimal'] {
     background-color: var(--teaser-background, transparent);
 
     .teaser__image {
@@ -174,12 +168,10 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       var(--local-teaser-frame-color) var(--local-line-opacity, 30%),
       transparent
     );
-    @include interaction.press(
-      $through: '.teaser__heading-link--stretched',
-      $target: ' > .teaser__inner',
-      $properties: null,
-      $shadow: $frame
-    );
+
+    &:active > .teaser__inner {
+      @include -press-depth($frame);
+    }
 
     &#{$stretched-hover} {
       --local-teaser-frame-color: var(--clr-link);
@@ -231,7 +223,6 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       0 2px 4px color-mix(in oklab, black 12%, transparent),
       0 12px 32px color-mix(in oklab, black 22%, transparent)
     );
-    @include -press-panel(' > .teaser__inner', $rest, $lifted);
 
     border-radius: var(--teaser-radius, var(--r-md));
 
@@ -251,6 +242,14 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       border: var(--bw-sm) solid var(--teaser-border-color, transparent);
       border-radius: inherit;
       box-shadow: $rest;
+    }
+
+    &:active > .teaser__inner {
+      @include -press-depth($rest);
+    }
+
+    &:active#{$stretched-hover} > .teaser__inner {
+      @include -press-depth($lifted);
     }
 
     &#{$stretched-hover} > .teaser__inner {
@@ -309,11 +308,6 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   }
 
   .teaser[data-teaser-style='postcard'] {
-    @include interaction.press(
-      $through: '.teaser__heading-link--stretched',
-      $target: ' > .teaser__inner'
-    );
-
     border-radius: var(--teaser-radius, var(--r-lg));
 
     > .teaser__inner {
@@ -408,7 +402,12 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       0 4px 8px color-mix(in oklab, black 14%, transparent),
       0 20px 40px color-mix(in oklab, black 28%, transparent)
     );
-    @include -press-panel(' .teaser__content', $rest, $lifted);
+    @include interaction.press(
+      $through: '.teaser__heading-link--stretched',
+      $target: ' .teaser__content',
+      $properties: null,
+      $variable-shadow: true
+    );
 
     .teaser__overline {
       @include overline;
@@ -438,6 +437,14 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
       color: inherit;
       background-image: var(--teaser-glow, var(--local-teaser-glow-image));
       box-shadow: $rest;
+    }
+
+    &:active .teaser__content {
+      @include -press-depth($rest);
+    }
+
+    &:active#{$stretched-hover} .teaser__content {
+      @include -press-depth($lifted);
     }
 
     &#{$stretched-hover} .teaser__content {

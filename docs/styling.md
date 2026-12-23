@@ -292,6 +292,8 @@ A component reads its own hooks with a fallback so values set on an ancestor can
 
 The contract checks slot paths, entry order, layer wrappers, kit skin completeness, and hook names across components and layouts. It compiles the kit with each skin and with none to check that rules stay within the kit's layers. Reserve `emulsify.platform` for projects. Storybook-only `sb-` styles can style Storybook directly. Core's Stylelint rule checks design declarations in structure and layout declarations in skin. Position decorative pseudo-elements in skin when needed. Avoid palette tokens and reserve `!important` for Base accessibility rules and [Icon’s forced colors rule](#cascade-layers). Give any lint disable a reason. Run `npm run components:index` so the Styling API shows each hook's layer and which skin modules read it. Update the component's Theming section with the behavior that structure preserves.
 
+`npm run test:contract` builds the production stylesheets in memory. The [component CSS budgets](../tests/fixtures/component-css-bytes.json) list maximum minified bytes before compression in Air, Classic and Structure only, in that order. The initial limits allow 10% growth over the measured sizes. Check for repeated state selectors before raising a limit. Review new and removed sheets alongside their budget entries.
+
 Capture parity against the untouched build before splitting. Compare again after rebuilding, including hover and focus-visible. When moving a rule changes which declaration wins, restore the original result. Verify a structure-only build in a disposable copy. Run `npm run validate` and exercise `npm run a11y` and `npm run test:layout` in both skin modes. [Parity workflow](#check-computed-style-parity)
 
 ## Skins
@@ -457,6 +459,8 @@ Load `src/skins/air/lib/_interaction.scss` and use `interaction.highlight` for e
 
 On regular, control and clear glass, `glass.glass-hover()` mixes the local link color into the tint (8% in light and 12% in dark), increases tint opacity by 8 percentage points, brightens the top rim by 20 points and sets the inner glow to 14%. Raised controls and linked cards take the lifted shadow without moving. Clear controls stay flat. Pass `$elevation: floating` to keep a floating control at its original depth. Primary glass goes solid with a 22% glow.
 
+Group the variant rules under one `interaction.highlight` on the enabled control. In Air, `glass.glass-hover` updates the private `--local-glass-paint` and optional `--local-glass-solid-paint` values. The surface reads `--local-glass-glow-strength`, `--local-glass-rims` and `--local-glass-shadow` for the highlight and depth. Use the public glass hooks above for theme overrides.
+
 Fields keep the 4% ink wash. Their edges mix 40% toward the link color, or 50% for unchecked checkboxes and radios. Disabled controls keep their resting appearance.
 
 Run `npm run test:states` after building Storybook. The check samples painted pixels in light and dark and tabs to each control. It requires a 1.1:1 hover change or a changed rim or shadow, a 1.2:1 difference between the selection mark and hovered paint, and a separate focus ring. Use `-- --colorway blue-plate` to check another colorway.
@@ -492,6 +496,17 @@ In dark Structure previews, native fields and the Colorway Builder’s seed hint
 Busy buttons skip press feedback. The label stays visible and a 1em indicator occupies the icon slot or sits at the inline end. It turns once per second in Air and Classic when motion is allowed. Structure keeps it still.
 
 In a skin module, include `interaction.press` on the control. Pass `$properties` for its other feedback transitions or `null` when the component owns the complete transition list. Use `$target` for a separate painted surface, `$through` for a stretched link and `$choice: true` for a checkbox or radio and its adjacent label. Only the label named by `$label` can move. Keep the hit area still.
+
+Apply `interaction.press` once per control. When several variants share the control, pass `$variable-shadow: true`. Air’s `interaction.press-surface` lets each variant prepare its own shadow. For example, Link Group supplies the surface for a boxed link and CTA already handles activation. The mixin keeps separate media rules for pointer and touch input, motion timing and forced colors.
+
+The following properties are private to the skin and Base mixins.
+
+| Press values | How the control uses them |
+| --- | --- |
+| `--local-press-ink`, `--local-press-wash` | Air chooses the ink for the current color scheme. Base gives the enabled, active control an inset wash. |
+| `--local-press-top`, `--local-press-rims`, `--local-press-depth` | Air dims the current top rim and combines the rims with the pressed elevation. |
+| `--local-press-shadow` | The guarded rule reads the variant’s shadow including its wash, falling back to the wash alone. |
+| `--local-press-label`, `--local-press-label-time`, `--local-press-label-curve` | The plain CTA label reads its displacement, duration and easing from the control. Releasing restores the defaults. |
 
 Press follows native `:active` on links with a destination, buttons, summaries, tabs, choices, editable fields and Select. Disabled, `aria-disabled="true"` and read-only controls are excluded. A pointer leaving the control cancels the paint. Keyboard focus keeps the ring. Selection such as `aria-pressed="true"` survives the temporary wash. Structure only leaves feedback to the browser.
 

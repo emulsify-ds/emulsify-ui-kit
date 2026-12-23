@@ -44,6 +44,7 @@
     .base-menu__link {
       --local-main-color-link: var(--clr-body);
       @include interaction.press(
+        $variable-shadow: true,
         $properties: (
           color,
           background-color,
@@ -56,13 +57,13 @@
       &[aria-current='page'] {
         --local-main-color-link: var(--clr-heading);
 
-        @include interaction.press(
-          $properties: null,
-          $shadow: inset 0 -2px 0 var(--clr-highlight)
-        );
-
         border-radius: 0;
         box-shadow: inset 0 -2px 0 var(--clr-highlight);
+
+        &:active {
+          --local-press-shadow:
+            inset 0 -2px 0 var(--clr-highlight), var(--local-press-wash);
+        }
 
         @media (forced-colors: active) {
           text-decoration: underline 2px;
@@ -112,7 +113,7 @@
           $background-property: background
         );
 
-        @include interaction.press(control, $properties: null);
+        @include interaction.press-surface(control);
 
         @include glass.inset-control-edge;
 

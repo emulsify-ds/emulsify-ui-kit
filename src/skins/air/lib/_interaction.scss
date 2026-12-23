@@ -19,24 +19,51 @@
   }
 }
 
+// A CTA can get its surface from the component that contains it. Supply
+// the shadow on that variant. The common guard supplies the inset wash.
+@mixin press-surface($surface, $target: '') {
+  &:active#{$target} {
+    --local-press-shadow:
+      var(--glass-shadow, var(--local-press-depth)), var(--local-press-wash);
+    @include glass.pressed($surface);
+  }
+}
+
 // The ink sits behind the text and inside the existing boundary.
-@mixin press($surface: null, $shadow: null, $options...) {
+@mixin press(
+  $surface: null,
+  $shadow: null,
+  $target: '',
+  $choice: false,
+  $variable-shadow: false,
+  $options...
+) {
   $ink: color-mix(in srgb, var(--clr-body) 6%, transparent);
   @if $surface {
-    $shadow: var(--glass-shadow, var(--local-glass-shadow));
+    @include press-surface($surface, $target);
+  }
+  @if $shadow {
+    &:active#{$target} {
+      --local-press-shadow: #{$shadow}, var(--local-press-wash);
+    }
+  }
+
+  @supports (color: light-dark(white, black)) {
+    $trigger: ':active';
+    @if $choice {
+      $trigger: ':is(:active, :has(+ label:active))';
+    }
+
+    &#{$trigger}#{$target} {
+      --local-press-ink: light-dark(#{$ink}, rgb(255 255 255 / 6%));
+    }
   }
 
   @include motion.press-feedback(
     var(--local-press-ink, #{$ink}),
-    $shadow: $shadow,
+    $target: $target,
+    $choice: $choice,
+    $variable-shadow: $variable-shadow or $surface or $shadow,
     $options...
-  ) {
-    @supports (color: light-dark(white, black)) {
-      --local-press-ink: light-dark(#{$ink}, rgb(255 255 255 / 6%));
-    }
-
-    @if $surface {
-      @include glass.pressed($surface);
-    }
-  }
+  );
 }

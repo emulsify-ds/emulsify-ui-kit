@@ -1,5 +1,14 @@
 @use '../../base' as *;
 
+// CTA handles the press. Tabs only changes which properties transition.
+@mixin tab-transition($properties, $categories) {
+  @include state-transition($properties, $category: $categories);
+
+  &:where(:hover, :focus-visible) {
+    @include state-enter($press: $properties);
+  }
+}
+
 // Only the incoming panel paints. The outgoing panel leaves the layout
 // immediately so it can't intercept focus or add height during the change.
 @mixin motion($panel-duration: null) {

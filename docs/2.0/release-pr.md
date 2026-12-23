@@ -40,7 +40,7 @@ The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsi
 - [x] **F3 · 134** — The opt-in Hero entrance plays once on cold loads. The motion check covers 320px and 1280px, including an early layout pass.
 - [x] **F4 · 135** — Icons follow system colors. CI checks icon colors and control boundaries in light and dark forced colors and checks for newly clipped text at increased spacing in all three skins.
 - [x] **136** — Serve local variable fonts, check script coverage and budget cold font requests on each Example. [Review font changes](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#secondary-font).
-- [ ] **137** — Consolidate hover and press guards without visual changes.
+- [x] **137** — Share hover and press guards across variants and check each component’s CSS size in every skin.
 - [ ] **F5 · 138** — Limit unlayered previews to correctly rendered skins.
 - [ ] **139–140** — Record the public API, check breaking changes, clear high development-tool advisories and update CI actions.
 - [ ] **143 → 105** — Test Core’s release branch and the CLI candidate after Core C6/C7 and CLI L2/L3. Repeat the full integration matrix on the exact candidate.

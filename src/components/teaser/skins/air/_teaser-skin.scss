@@ -24,15 +24,18 @@ $stretched: ':has(.teaser__heading-link--stretched)';
   );
 }
 
-@mixin -teaser-panel($surface: regular, $opaque: false) {
+@function -panel-paint($surface) {
+  $paint: var(--teaser-background, #{glass.paint($surface)});
+
+  @return $paint;
+}
+
+@mixin -teaser-panel($opaque: false) {
   $solid: var(
     --teaser-background,
     var(--local-teaser-solid-paint, var(--clr-background))
   );
-  $paint: if(
-    sass($opaque): $solid;
-      else: var(--teaser-background, #{glass.paint($surface)})
-  );
+  $paint: if(sass($opaque): $solid; else: -panel-paint(regular));
 
   --local-teaser-shadow: var(
     --local-teaser-hover-shadow,
@@ -44,7 +47,7 @@ $stretched: ':has(.teaser__heading-link--stretched)';
   );
 
   @include glass.glass(
-    $surface,
+    regular,
     $paint: $paint,
     $solid-paint: $solid,
     $shadow: var(--local-teaser-shadow)
@@ -94,15 +97,6 @@ $stretched: ':has(.teaser__heading-link--stretched)';
       $paint: var(--teaser-background, #{$paint})
     );
   }
-}
-
-@mixin -press-panel($surface: regular, $target: '::before') {
-  @include interaction.press(
-    $surface,
-    $through: '.teaser__heading-link--stretched',
-    $target: $target,
-    $properties: null
-  );
 }
 
 @include skin {
@@ -294,20 +288,28 @@ $stretched: ':has(.teaser__heading-link--stretched)';
     }
   }
 
-  .teaser:is([data-teaser-style='framed'], [data-teaser-style='card']) {
-    @include -press-panel;
+  // The stretched variants share a glass panel behind their link. The
+  // solid Spotlight fallback below paints its content instead.
+  .teaser:not([data-teaser-style='minimal']) {
+    @include interaction.press(
+      regular,
+      $through: '.teaser__heading-link--stretched',
+      $target: '::before',
+      $properties: null
+    );
+  }
 
-    &:not(#{$stretched}) > .teaser__inner,
-    &#{$stretched}::before {
-      @include -teaser-panel;
-    }
-
-    @include -link-active {
-      &:not(#{$stretched}) > .teaser__inner,
-      &#{$stretched}::before {
-        @include -teaser-panel-hover;
-      }
-    }
+  // Stretched panels share the decorative layer. Only create the
+  // Spotlight pseudo-element where it can anchor to the content.
+  .teaser:not([data-teaser-style='minimal'])#{$stretched}::before,
+  .teaser:is(
+      [data-teaser-style='framed'],
+      [data-teaser-style='card'],
+      [data-teaser-style='postcard']
+    ):not(#{$stretched})
+    > .teaser__inner,
+  .teaser[data-teaser-style='spotlight']:not(#{$stretched}) .teaser__content {
+    @include -teaser-panel;
   }
 
   .teaser[data-teaser-style='framed'] {
@@ -398,11 +400,17 @@ $stretched: ':has(.teaser__heading-link--stretched)';
 
   .teaser[data-teaser-style='postcard'] {
     --local-teaser-solid-paint: var(--clr-inverse-background);
-    @include -press-panel(inverse);
 
-    &:not(#{$stretched}) > .teaser__inner,
-    &#{$stretched}::before {
-      @include -teaser-panel(inverse);
+    // Inverse glass uses the regular depth without the brighter top edge.
+    &:active::before {
+      --local-press-top: var(--local-glass-top-rim-opacity, 62%);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      &:not(#{$stretched}) > .teaser__inner,
+      &#{$stretched}::before {
+        --local-glass-paint: #{-panel-paint(inverse)};
+      }
     }
 
     .teaser__content {
@@ -523,10 +531,6 @@ $stretched: ':has(.teaser__heading-link--stretched)';
       margin-inline: 0.875rem;
     }
 
-    &:not(#{$stretched}) .teaser__content {
-      @include -teaser-panel;
-    }
-
     &:not(#{$stretched}, [data-teaser-preset='publication'])
       #{$plain-media}
       + .teaser__content {
@@ -558,12 +562,6 @@ $stretched: ':has(.teaser__heading-link--stretched)';
       }
     }
 
-    @include -link-active {
-      &:not(#{$stretched}) .teaser__content {
-        @include -teaser-panel-hover;
-      }
-    }
-
     @media print {
       &#{$stretched} .teaser__content {
         border: var(--bw-sm) solid var(--teaser-border-color, transparent);
@@ -577,8 +575,6 @@ $stretched: ':has(.teaser__heading-link--stretched)';
 
     @media screen {
       @supports (anchor-scope: none) and (top: anchor(top)) {
-        @include -press-panel;
-
         &#{$stretched} {
           isolation: isolate;
           anchor-scope: --teaser-spotlight-panel;
@@ -597,8 +593,6 @@ $stretched: ':has(.teaser__heading-link--stretched)';
           }
 
           &::before {
-            @include -teaser-panel;
-
             pointer-events: none;
             content: '';
             position: absolute;
@@ -613,19 +607,18 @@ $stretched: ':has(.teaser__heading-link--stretched)';
             )::before {
             @include glass.glass-context;
           }
-
-          @include -link-active {
-            &::before {
-              @include -teaser-panel-hover;
-            }
-          }
         }
       }
     }
 
     // Paint a solid panel in browsers that cannot anchor the decorative glass.
     @supports not ((anchor-scope: none) and (top: anchor(top))) {
-      @include -press-panel($target: ' .teaser__content');
+      @include interaction.press(
+        regular,
+        $through: '.teaser__heading-link--stretched',
+        $target: ' .teaser__content',
+        $properties: null
+      );
 
       &#{$stretched} .teaser__content {
         @include -teaser-panel($opaque: true);
@@ -709,6 +702,24 @@ $stretched: ':has(.teaser__heading-link--stretched)';
       #{$plain-media}
       + .teaser__content {
       margin-inline: 0;
+    }
+  }
+
+  // Match the link that owns the interaction, leaving independent actions alone.
+  @include interaction.states using ($state) {
+    .teaser:not(
+        [data-teaser-style='minimal'],
+        [data-teaser-style='postcard']
+      ):has(.teaser__heading-link--stretched#{$state})::before,
+    .teaser:is([data-teaser-style='framed'], [data-teaser-style='card']):has(
+        .teaser__heading-link#{$state}
+      ):not(#{$stretched})
+      > .teaser__inner,
+    .teaser[data-teaser-style='spotlight']:has(
+        .teaser__heading-link#{$state}
+      ):not(#{$stretched})
+      .teaser__content {
+      @include -teaser-panel-hover;
     }
   }
 }

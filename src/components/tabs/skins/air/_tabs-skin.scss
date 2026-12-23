@@ -99,7 +99,10 @@ $panel-roles:
       var(--clr-body) 9%,
       transparent
     );
-    @include interaction.press($properties: background-color);
+    @include tabs-motion.tab-transition(
+      (background-color, box-shadow),
+      (feedback, spatial)
+    );
 
     padding: space(8) space(24);
     border: 0;
