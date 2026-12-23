@@ -3,13 +3,22 @@
  */
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import {
+  cpSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import test from 'node:test';
-import { pathToFileURL } from 'node:url';
 import { analyzeCommits } from '@semantic-release/commit-analyzer';
 import { generateNotes } from '@semantic-release/release-notes-generator';
-import resolveConfig from 'semantic-release/lib/get-config.js';
+import { resolveConfig } from '@semantic-release/core';
+import { prepare } from '@semantic-release/exec';
 import * as rollout from '../config/semantic-release-v2.js';
 
 const require = createRequire(import.meta.url);
@@ -102,7 +111,11 @@ test('the configured plugin pipeline forces the rollout once and then follows co
     stdout: process.stdout,
     stderr: process.stderr,
   };
-  const { options, plugins } = await resolveConfig(context, { dryRun: true });
+  const { options, plugins } = await resolveConfig(
+    context,
+    { dryRun: true },
+    { buildPlugins: true },
+  );
   for (const [version, message, expected] of [
     ['1.11.0', 'Merge release-2.x', 'major'],
     ['1.12.0', 'fix: update dependencies', 'major'],
@@ -124,8 +137,53 @@ test('the configured plugin pipeline forces the rollout once and then follows co
   }
 });
 
-const releaseNotes = (...messages) =>
-  generateNotes(pluginOptions('@semantic-release/release-notes-generator'), {
+test('prepare updates both package versions and runs the index lifecycle even on a retry', async (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), 'kit-prepare-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  for (const file of ['package.json', 'package-lock.json', 'src']) {
+    cpSync(file, join(cwd, file), { recursive: true });
+  }
+  symlinkSync(resolve('scripts'), join(cwd, 'scripts'), 'junction');
+  const assets = [
+    'package.json',
+    'package-lock.json',
+    'src/components/components.json',
+    'src/components/components.summary.json',
+  ];
+  assert.deepEqual(pluginOptions('@semantic-release/git').assets, assets);
+  const plugins = config.plugins.map((plugin) =>
+    Array.isArray(plugin) ? plugin[0] : plugin,
+  );
+  assert.ok(!plugins.includes('@semantic-release/npm'));
+  assert.ok(
+    plugins.indexOf('@semantic-release/exec') <
+      plugins.indexOf('@semantic-release/git'),
+  );
+  const version = '2.1.0';
+  for (const index of assets.slice(2)) {
+    // A retry must repair stale indexes even if the version already matches.
+    writeFileSync(join(cwd, index), '{}');
+    await prepare(pluginOptions('@semantic-release/exec'), {
+      cwd,
+      env: process.env,
+      logger,
+      stdout: process.stdout,
+      stderr: process.stderr,
+      nextRelease: { version },
+    });
+    for (const file of assets) {
+      const data = JSON.parse(readFileSync(join(cwd, file), 'utf8'));
+      assert.equal(data.version, version, file);
+      if (file === 'package-lock.json')
+        assert.equal(data.packages[''].version, version);
+      if (file.startsWith('src/')) assert.ok(data.components.length);
+    }
+  }
+});
+
+const notesOptions = pluginOptions('@semantic-release/release-notes-generator');
+const renderNotes = (options, messages) =>
+  generateNotes(options, {
     cwd: process.cwd(),
     env: {},
     logger,
@@ -134,6 +192,8 @@ const releaseNotes = (...messages) =>
     nextRelease: { version: '2.0.0', gitTag: '2.0.0', type: 'major' },
     commits: messages.map((message, index) => commit(message, index + 1)),
   });
+
+const releaseNotes = (...messages) => renderNotes(notesOptions, messages);
 
 const readDoc = (path) =>
   readFileSync(new URL(`../docs/${path}.md`, import.meta.url), 'utf8')
@@ -302,24 +362,24 @@ test('a footer-only breaking commit and a regular feature leave highlights empty
   assert.match(notes, /^\* pass an item list$/m);
 });
 
-test('the notes template matches the generator preset after removing highlights', async () => {
-  const generatorRequire = createRequire(
-    require.resolve('@semantic-release/release-notes-generator'),
+test('the preset renders the same notes apart from the squash highlights', async () => {
+  const highlights = 'This breaking release changes the card API.';
+  const messages = [
+    'feat!: change the card\n\n' +
+      highlights +
+      '\n\nBREAKING CHANGE: Use the new prop.',
+    'fix: repair the heading',
+  ];
+  const { preset, parserOpts, writerOpts } = notesOptions;
+  const standard = await renderNotes(
+    {
+      preset,
+      parserOpts,
+      writerOpts: { commitsSort: writerOpts.commitsSort },
+    },
+    messages,
   );
-  const { default: loadAngular } = await import(
-    pathToFileURL(generatorRequire.resolve('conventional-changelog-angular'))
-      .href
-  );
-  const { writer } = await loadAngular();
-  const { writerOpts } = pluginOptions(
-    '@semantic-release/release-notes-generator',
-  );
-
-  assert.equal(
-    writerOpts.mainTemplate.replace(
-      '{{#if highlights}}{{highlights}}\n\n{{/if}}',
-      '',
-    ),
-    writer.mainTemplate,
-  );
+  const notes = await releaseNotes(...messages);
+  assert.ok(notes.includes(highlights));
+  assert.equal(notes.replace(highlights + '\n\n', ''), standard);
 });

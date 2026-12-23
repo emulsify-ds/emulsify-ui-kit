@@ -349,11 +349,11 @@ tag is below 2.0.0 and verifies that the result is exactly `2.0.0`. Once that ta
 exists, subsequent releases follow conventional commits normally. The bootstrap
 plugin can then be removed from `release.config.cjs`.
 
-Before tagging, semantic-release updates `package.json` and `package-lock.json`
-and commits any version changes to `main` as `chore(release): VERSION [skip ci]`.
-The GitHub release, tag, and both package versions agree, including when the
-merged branch already contains the calculated version.
-This project publishes GitHub releases; npm registry publishing is disabled.
+Before tagging, `@semantic-release/exec` runs `npm version` without creating a
+Git tag. The version script rebuilds both component indexes, even when the
+branch already has the calculated version. `@semantic-release/git` commits
+changes to `package.json`, `package-lock.json` and both indexes on `main` as
+`chore(release): VERSION [skip ci]`. The kit publishes only on GitHub.
 
 Configure a repository Actions secret named `RELEASE_TOKEN` with repository
 contents, issues, and pull requests write access and permission to bypass `main`'s

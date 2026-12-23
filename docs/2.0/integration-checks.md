@@ -357,6 +357,82 @@ Compare [the 97k roster](air-coverage.md) against the compact index. Base and gu
 4. **Finish the Core and CLI handoffs.** [Core #370](https://github.com/emulsify-ds/emulsify-core/pull/370) remained open. Keep the tested pin until the branch includes its change, then repeat installation and the deployed dynamic import checks. Teach the CLI to validate the preserved `storybook` keys. In Core’s manager the exiting panel still intercepted three early taps at 207–210 ms. The menu became hittable after 313–315 ms. Check whether it can accept input earlier.
 5. **Review dependencies before release work.** Local npm reported 62 kit findings (8 low, 42 moderate, 12 high), 45 in Drupal Air initially (43 on the fresh install), 24 in WordPress and 52 in standalone including three critical. Triage the installed paths separately. Reaudit the temporary Drupal dependencies before reuse. The runner also warned that the v4 cache and artifact actions target Node 20 and ran them on Node 24. Include the actions in this review. No project dependency changes were made.
 
+## Dependency review after step 140
+
+On 23 December 2026 [#358](https://github.com/emulsify-ds/emulsify-ui-kit/pull/358)
+rechecked the kit at `b6f1ef6d` with Node 26.15.1, npm 11.21.3 and Core
+`b6b1e1d`. Run `npm ci` and `npm ls --all` first. Audit both trees against
+the same registry. Results can change as advisories arrive. The starter
+and temporary Drupal audits above remain separate.
+
+| Command | Lock | Low | Moderate | High | Critical | Total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `npm audit` | Before | 7 | 43 | 16 | 0 | 66 |
+| `npm audit` | After | 11 | 22 | 0 | 0 | 33 |
+| `npm audit --omit=dev` | Both | 0 | 21 | 0 | 0 | 21 |
+
+Both commands still exit 1. `npm audit --audit-level=high` exits 0 on the
+new lock. Runtime dependencies and the repository audit policy are unchanged.
+
+### Development tools
+
+- Percy CLI stays at 1.33.2. Its client and SDK utilities use
+  `pac-proxy-agent@7.2.0`. The old `get-uri@6.0.5` required basic-ftp 5.
+  Pinning get-uri 8.0.2 under that proxy allows basic-ftp 6.2.6. The current
+  audit also caught [Axios](https://github.com/advisories/GHSA-6746-99mh-37fc)
+  in `@percy/storybook`. Override only its 1.20.0 pin to 1.23.0. Remove
+  each override when Percy resolves a patched version itself.
+  After `npm run storybook-build`, `npx percy storybook .out --dry-run`
+  found the same 217 snapshots before and after. No local upload token was set.
+- The npm publisher brought a second npm with tar and promzard. The kit
+  publishes on GitHub. Its explicit `@semantic-release/exec` prepare step
+  runs the installed npm's version lifecycle. semantic-release 26 still
+  installs its unused default npm publisher. That plugin's npm 12 still
+  bundles tar 7.5.22. A scoped alias resolves the CLI's
+  `@semantic-release/npm@14` dependency to exec. Keep the explicit plugin
+  list and check the alias on CLI upgrades. Remove it when the default
+  plugin is optional or its dependency tree passes this review.
+  `npm run test:release` checked both a version bump and a retry.
+  In a scratch clone with a local remote, `npx semantic-release --dry-run --no-ci`
+  calculated 2.0.0 from 1.11.0 and generated notes without changing refs.
+- The [test workflow](../../.github/workflows/tests.yml) runs cache 6,
+  upload-artifact 7 and download-artifact 8 on Node 24. Keep named ZIPs,
+  separate directories for the two CLI packages and digest checks on download.
+
+### Remaining dependency paths
+
+npm counts affected packages, including their dependants. These paths cover
+all 33 remaining findings. Each row starts at the kit or at a package in an
+earlier row. Braces mark alternative dependencies.
+
+| Path to the affected package | Severity |
+| --- | --- |
+| `@emulsify/core → twig → minimatch` | Moderate |
+| `@emulsify/core → {@forumone/twig-drupal-filters, @vituum/vite-plugin-twig} → twig → minimatch` | Moderate |
+| `@emulsify/core → jest → @jest/core → @jest/transform → babel-plugin-istanbul → test-exclude → minimatch` | Moderate |
+| `jest → jest-cli → @jest/core` | Moderate |
+| `@jest/core → {@jest/reporters, jest-runner, jest-runtime, jest-snapshot} → @jest/transform` | Moderate |
+| `@jest/core → jest-config → babel-jest → @jest/transform` | Moderate |
+| `jest-config → jest-circus → jest-runtime → @jest/globals → @jest/expect → jest-snapshot` | Moderate |
+| `@jest/core → jest-resolve-dependencies → jest-snapshot` | Moderate |
+| `@percy/cli → @percy/cli-command → @percy/core` | Low |
+| `@percy/cli → @percy/cli-{app, build, config, doctor, exec, snapshot, upload} → @percy/cli-command` | Low |
+| `@percy/storybook → @percy/cli-command → @percy/core` | Low |
+| `@percy/core → fast-xml-parser` | Moderate for the parser |
+
+- **Core, 21 moderate.** Twig 2.0.0 and 3.0.0 and Jest's coverage tools reach
+  `minimatch@10.2.6` ([glob expansion](https://github.com/advisories/GHSA-g3hv-75wg-m249)
+  and [escaping](https://github.com/advisories/GHSA-c859-jr93-m5j4)). Core
+  installs these even with `--omit=dev`. The kit uses project templates and
+  coverage globs at build and test time. These tools stay out of the deployed
+  assets. npm offers no compatible fix on this Core pin. Recheck with C6.
+- **Percy, 11 low and one moderate.** `fast-xml-parser@4.5.7` has two CPU
+  consumption advisories for [stop nodes](https://github.com/advisories/GHSA-474x-hrwr-fgx4)
+  and [attribute validation](https://github.com/advisories/GHSA-7cfw-w2rf-f3jc).
+  Percy processes the project's own Storybook build in CI. Keep that input
+  trusted. A patched 5.x parser is outside Percy's 4.x range. Recheck when
+  Percy supports it.
+
 # 105 integration recheck
 
 On 20 December 2026, [PR #336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) rechecked steps 99–119 on [release-2.x at a587ed65](https://github.com/emulsify-ds/emulsify-ui-kit/commit/a587ed65d72be8584753cf28bdaf6e0ae256108e). The Drupal page works from built files. The 1.x migration needs a clean install and a deliberate port of local edits. The step-97 upgrade preserves edits in place. See the [remaining decisions](#105-follow-ups) before resuming release work. R1–R6 remain postponed.
