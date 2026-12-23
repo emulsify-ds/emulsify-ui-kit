@@ -272,7 +272,7 @@ Run `npm run skin:use none` to compile structure only and keep the installed ski
 
 ### Use a licensed secondary font
 
-Source Serif 4 is the default secondary font. To use a font licensed for your site, serve its files from your theme, declare the available weights with `@font-face`, and set `--ff-secondary` after the Base stylesheet. This example uses a variable font that covers weights 500 and 700.
+Source Serif 4 is the default secondary font. Air uses it for Pull Quote and Classic also uses it for the [body type roles](docs/styling.md#type-roles). To use a font licensed for your site, serve its files from your theme, declare the available weights with `@font-face`, and set `--ff-secondary` after the Base stylesheet. This example uses a variable font that covers weights 500 and 700.
 
 ```css
 @font-face {
@@ -367,9 +367,7 @@ for checkout, the version commit, tags, and the GitHub release; it falls back to
 
 Emulsify UI Kit is licensed under GPL-3.0-or-later. [License text](LICENSE)
 
-Mona Sans in Air and Inter in Classic are distributed under the SIL Open Font License 1.1. [Mona Sans license](assets/fonts/mona-sans/OFL.txt) · [Inter license](assets/fonts/inter/OFL.txt)
-
-Source Serif 4 is distributed under the SIL Open Font License 1.1. [Source Serif 4 license](assets/fonts/source-serif-4/OFL.txt)
+The kit distributes unmodified variable WOFF2 files under the SIL Open Font License 1.1. Air uses GitHub’s [Mona Sans](assets/fonts/mona-sans/OFL.txt). Classic uses [Inter](assets/fonts/inter/OFL.txt) and both skins use [Source Serif 4](assets/fonts/source-serif-4/OFL.txt) from Google Fonts via Fontsource. See the [font inventory and update instructions](assets/fonts/README.md) for versions, checksums and reserved names.
 
 WaveformPlayer is distributed under the MIT License. Audio Player's built stylesheet includes its copyright and license notice. [WaveformPlayer license](https://github.com/WaveformPlayer/waveform-player/blob/main/LICENSE)
 

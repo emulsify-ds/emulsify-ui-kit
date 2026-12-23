@@ -12,6 +12,7 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 | Area | What to try |
 | --- | --- |
 | Skins | Start with Air’s glass surfaces, elevation and motion categories. Choose Classic for the familiar design or Structure only for your own skin. |
+| Type | Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. Classic uses variable Inter. Both skins serve local WOFF2 files. |
 | Colorways | Try Cast Iron, Sea Salt, Blue Plate and Pilot Light in light and dark. Container layers textures and gradients over media. Unwrapped content follows System. |
 | Installation | Select a skin and colorways with `--skin` and `--colorways`. Keep the CLI lockfile so reinstalls preserve local edits. |
 | Drupal and WordPress | Deploy generated Drupal single-directory components and shared assets without `src/`. Load the built styles and behaviors in a WordPress child theme. |
@@ -38,7 +39,8 @@ The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsi
 - [x] **F2 · 133** — Accordion answers clear the toggle’s focus ring. The deep-link check covers keyboard and fragment navigation at normal and increased contrast.
 - [x] **F3 · 134** — The opt-in Hero entrance plays once on cold loads. The motion check covers 320px and 1280px, including an early layout pass.
 - [x] **F4 · 135** — Icons follow system colors. CI checks icon colors and control boundaries in light and dark forced colors and checks for newly clipped text at increased spacing in all three skins.
-- [ ] **136–137** — Check font delivery and budgets, then consolidate hover and press guards without visual changes.
+- [x] **136** — Serve local variable fonts, check script coverage and budget cold font requests on each Example. [Review font changes](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#secondary-font).
+- [ ] **137** — Consolidate hover and press guards without visual changes.
 - [ ] **F5 · 138** — Limit unlayered previews to correctly rendered skins.
 - [ ] **139–140** — Record the public API, check breaking changes, clear high development-tool advisories and update CI actions.
 - [ ] **143 → 105** — Test Core’s release branch and the CLI candidate after Core C6/C7 and CLI L2/L3. Repeat the full integration matrix on the exact candidate.

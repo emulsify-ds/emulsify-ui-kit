@@ -817,9 +817,13 @@ clipping or loss of content.
 Implement only 136 on 2.0/136-fonts. Follow the working agreement in
 docs/2.0/refinement-prompts.md.
 
-Load the serif only on pages that use it. Remove TTF fallbacks and check
-the font bytes a cold page requests against a documented budget. Check
-layout during loading.
+Use Mona Sans for Air's body styles and keep the serif for Pull Quote
+and the Serif headings preset. Drop the unused Roman width axis and
+retain optical sizing in both faces. Serve Google's variable Inter and
+Source Serif 4 WOFF2s by script, without TTFs. Sync published files and
+ranges, document licenses and hashes, and match local fallback metrics.
+Check every story's character coverage, budget cold font bytes per
+Example and compare line breaks and layout during loading.
 ```
 
 ### 137 Press guards
