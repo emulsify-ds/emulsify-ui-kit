@@ -1,4 +1,5 @@
 @use '../../typography/webfonts';
+@use '../../typography/serif-fallback';
 
 $font-url: '/assets/fonts';
 
@@ -67,3 +68,4 @@ $font-url: '/assets/fonts';
 }
 
 @include webfonts.source-serif-4;
+@include serif-fallback.source-serif-4-fallback;

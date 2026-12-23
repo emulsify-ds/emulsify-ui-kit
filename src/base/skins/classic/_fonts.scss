@@ -1,4 +1,41 @@
 @use '../../typography/webfonts';
+@use '../../typography/serif-fallback';
 
 @include webfonts.inter;
+
+// The Classic text weights use regular Arial for 400 and 500 and bold for 700.
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 100 449;
+  font-style: normal;
+  ascent-override: 90.68%;
+  descent-override: 22.58%;
+  line-gap-override: 0%;
+  size-adjust: 106.83%;
+  src: local('Arial'), local('Liberation Sans');
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 450 599;
+  font-style: normal;
+  ascent-override: 89.83%;
+  descent-override: 22.37%;
+  line-gap-override: 0%;
+  size-adjust: 107.85%;
+  src: local('Arial'), local('Liberation Sans');
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 600 900;
+  font-style: normal;
+  ascent-override: 95.1%;
+  descent-override: 23.68%;
+  line-gap-override: 0%;
+  size-adjust: 101.87%;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+}
+
 @include webfonts.source-serif-4;
+@include serif-fallback.source-serif-4-fallback;

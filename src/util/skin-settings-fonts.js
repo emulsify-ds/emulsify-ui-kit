@@ -8,7 +8,7 @@ const formats = {
   ttf: ['truetype', 'font/ttf'],
   otf: ['opentype', 'font/otf'],
 };
-const fallback = 'Inter, system-ui, sans-serif';
+const fallback = 'Inter, "Inter Fallback", system-ui, sans-serif';
 
 /**
  * Describes one local file without putting any file data in the outputs.

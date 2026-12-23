@@ -5,7 +5,7 @@
 @include skin(base) {
   :root {
     --ff-primary: 'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif;
-    --ff-secondary: 'Source Serif 4', Georgia, serif;
+    --ff-secondary: 'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif;
     --ff-body: 'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif;
     --ff-body-role: var(--ff-body);
     --ff-heading: 'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif;
