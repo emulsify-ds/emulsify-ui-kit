@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { launch } from 'puppeteer';
 import { startPaletteServer } from '../../scripts/storybook-globals.mjs';
+import { installedColorways } from '../../src/util/storybook-colorways.js';
 
 const [, , built, references] = process.argv;
-const skins = ['none', 'classic', 'air'];
+const labels = { none: 'Structure only', classic: 'Classic', air: 'Air' };
+const skins = Object.keys(labels);
 assert.ok(
   skins.includes(built) && references,
   'Pass the built skin and reference directory',
@@ -33,9 +35,18 @@ async function reference(page, skin) {
   for (const file of ['base.css', 'layout.css', 'heading.css']) {
     await page.addStyleTag({ path: join(references, skin, file) });
   }
-  const values = await page.$eval(selector, measure);
-  assert.equal(values.body, 'CanvasText');
-  return values;
+  const system = await page.$eval(selector, measure);
+  assert.equal(system.body, 'CanvasText');
+  // Colorway Builder owns an inline draft for the first installed colorway.
+  await page.$eval(
+    'main',
+    (scope, name) => {
+      scope.dataset.componentColorway = name + ' light';
+    },
+    installedColorways.selected.value,
+  );
+  const named = await page.$eval(selector, measure);
+  return { system, named };
 }
 
 const server = await startPaletteServer('.out');
@@ -47,11 +58,11 @@ try {
   const expected = {};
   for (const skin of skins) expected[skin] = await reference(page, skin);
 
-  async function open(id, requested, mode) {
+  async function open(id, requested, mode, colorway = 'system') {
     const url = new URL(mode ? '/' : '/iframe.html', server.baseUrl);
     url.search = new URLSearchParams({
       ...(mode ? { path: '/' + mode + '/' + id } : { id, viewMode: 'story' }),
-      globals: 'skin:' + requested + ';colorway:system;colorwayVariation:light',
+      globals: `skin:${requested};colorway:${colorway};colorwayVariation:light`,
       ...(id === heading ? { args } : {}),
     });
     await page.goto(url.href, { waitUntil: 'domcontentloaded' });
@@ -72,6 +83,17 @@ try {
         probe.dataset.headingStyle = 'h4';
         probe.textContent = 'Heading';
         node.before(probe);
+        // Keep the draft intact. Compare the surrounding System preview
+        // in a second scope without the editor's inline overrides.
+        if (node.closest('.js-colorway-builder')) {
+          const scope = node.closest('[data-component-colorway]');
+          const sibling = document.createElement('div');
+          sibling.dataset.componentColorway = scope.dataset.componentColorway;
+          const system = probe.cloneNode(true);
+          system.id = 'unlayered-system-probe';
+          sibling.append(system);
+          scope.after(sibling);
+        }
       });
     }
     const target = specimen ? '#unlayered-heading-probe' : selector;
@@ -81,9 +103,17 @@ try {
     console.log(built, surface, skin, actual);
     assert.deepEqual(
       actual,
-      expected[skin],
+      surface === 'colorway-builder'
+        ? expected[skin].named
+        : expected[skin].system,
       surface + ' must match standalone ' + skin,
     );
+    if (surface === 'colorway-builder') {
+      assert.deepEqual(
+        await frame.$eval('#unlayered-system-probe', measure),
+        expected[skin].system,
+      );
+    }
     assert.equal(skin, built, surface + ' must use the built skin');
   }
 
@@ -91,25 +121,38 @@ try {
     await check(await open(heading, skin), 'Direct ' + skin);
   }
 
+  const named = await open(
+    heading,
+    stale,
+    undefined,
+    installedColorways.selected.value,
+  );
+  await named.waitForSelector(selector, { visible: true });
+  assert.deepEqual(await named.$eval(selector, measure), expected[built].named);
+
   const canvas = await open(heading, stale, 'story');
   await check(canvas, 'Canvas');
   const trigger = await page.waitForSelector('button[aria-label*="skin" i]', {
     visible: true,
   });
-  assert.match(
-    await trigger.evaluate((button) => button.ariaLabel),
-    /unlayered/i,
-  );
+  const explanation = await trigger.evaluate((button) => button.ariaLabel);
+  assert.match(explanation, /unlayered/i);
+  assert.ok(explanation.includes(labels[built]));
   await trigger.focus();
+  const tooltip = await page.waitForSelector('[role="tooltip"]', {
+    visible: true,
+  });
+  assert.equal(await tooltip.evaluate((node) => node.textContent), explanation);
   await page.keyboard.press('Enter');
   await page.waitForSelector('[role="listbox"] [role="option"]', {
     visible: true,
   });
   const choices = await page.$$eval(
     '[role="listbox"] [role="option"]',
-    (options) => options.map((item) => item.id.split('-opt-').at(-1)),
+    (options) =>
+      options.map((item) => [item.textContent.trim(), item.ariaSelected]),
   );
-  assert.deepEqual(choices, [built]);
+  assert.deepEqual(choices, [[labels[built], 'true']]);
   await page.keyboard.press('Enter');
   await check(canvas, 'Toolbar');
 

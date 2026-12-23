@@ -66,14 +66,19 @@ function title(name) {
  * @param {object} selection - Installed colorway and variation from Storybook.
  * @param {string} [selection.colorway] - Installed Container Colorway.
  * @param {string} [selection.colorwayVariation] - Light or dark.
+ * @param {string} [unlayeredSkin] - The only skin the preview can render.
  * @returns {object} Initial Skin Settings story context.
  */
-export function skinSettingsContext({ colorway, colorwayVariation } = {}) {
+export function skinSettingsContext(
+  { colorway, colorwayVariation } = {},
+  unlayeredSkin,
+) {
+  const skins = { ...tokens.skins, none: { label: 'Structure only' } };
   return {
     ...themingSpecimenContext(colorway),
     colorway,
     colorwayVariation,
-    skins: { ...tokens.skins, none: { label: 'Structure only' } },
+    skins: unlayeredSkin ? { [unlayeredSkin]: skins[unlayeredSkin] } : skins,
     presets: Object.keys(skinSettingsPresets),
   };
 }
@@ -235,10 +240,9 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
   const transferStatus = get('[data-skin-settings-transfer-status]');
   const file = get('[data-skin-settings-file]');
   const paste = get('[data-skin-settings-paste]');
-  const installedSkin =
-    activeSkin === 'none' || Object.hasOwn(tokens.skins, activeSkin)
-      ? activeSkin
-      : skin.value;
+  const available = new Set();
+  for (const option of skin.options) available.add(option.value);
+  const installedSkin = available.has(activeSkin) ? activeSkin : skin.value;
   let draft = loadDraft(installedSkin, preset);
   status.textContent = draft.notice ?? '';
   let readNumber = 0;
@@ -288,7 +292,9 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
     let message = `No settings applied to ${label} in this tab.`;
     if (draft.skin === 'none') {
       message =
-        'Structure only has no settings. Choose an installed skin to edit a draft.';
+        available.size === 1
+          ? 'Structure only has no settings.'
+          : 'Structure only has no settings. Choose an installed skin to edit a draft.';
     } else if (preview) {
       message = sameValues(preview.root, settingsDeclarations(draft, tokens))
         ? `This draft is applied to ${label} in this tab.`
@@ -502,6 +508,11 @@ export function initSkinSettings(canvas, { activeSkin, preset } = {}) {
           },
         }
       : draftFromCss(parseSkinSettingsFile(source, context, { migrate: true }));
+    if (!available.has(next.skin)) {
+      throw new Error(
+        `Rebuild Storybook with the "${next.skin}" skin to import these settings.`,
+      );
+    }
     setSettings(next, true);
     transferStatus.textContent = `Settings imported into the ${skin.selectedOptions[0].text} draft.`;
   }

@@ -4,6 +4,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { listSkins, resolveActiveSkin } from '@emulsify/core/skins';
+import { compileString } from 'sass';
 
 // Keep discovery order, including Examples stored under a component such as
 // Teaser. Sort Typography as if its three stories shared a component folder.
@@ -36,21 +37,37 @@ export function extendConfig(config, { env }) {
   const hasClassic = listSkins(env.projectDir).some(
     ({ name }) => name === 'classic',
   );
-  const classicIsActive =
-    hasClassic && resolveActiveSkin(env.projectDir).name === 'classic';
+  const classicIsActive = resolveActiveSkin(env.projectDir).name === 'classic';
+  // Ask Sass for the actual switch. Without layers the preview cannot
+  // remove the named mappings, so restore System on each colorway scope.
+  const { css: systemStyles } = compileString(
+    `@use 'sass:meta';
+     @use 'base/config';
+     @if not config.$layers {
+       head[data-emulsify-system] ~ body {
+         @include meta.load-css('base/tokens/system-theme');
+       }
+     }`,
+    { loadPaths: [sourcePath] },
+  );
   const classicFontBase = classicIsActive
     ? './dist/assets/fonts/inter'
     : './assets/fonts/inter';
 
   return {
     ...config,
-    previewHead: hasClassic
-      ? (head) => `${config.previewHead(head)}
+    previewHead(head) {
+      let html = config.previewHead(head);
+      if (systemStyles) {
+        html += `<style data-emulsify-unlayered>${systemStyles}</style>`;
+      }
+      if (!hasClassic || (systemStyles && !classicIsActive)) return html;
+      return `${html}
 <script>
   (() => {
     const skin = new URLSearchParams(location.search).get('globals')
       ?.split(';').find((entry) => entry.startsWith('skin:'))?.slice(5);
-    if (skin ? skin !== 'classic' : !${classicIsActive}) return;
+    if (!${Boolean(systemStyles)} && (skin ? skin !== 'classic' : !${classicIsActive})) return;
 
     const font = document.createElement('link');
     font.rel = 'preload';
@@ -60,8 +77,8 @@ export function extendConfig(config, { env }) {
     font.href = '${classicFontBase}/inter-latin-wght-normal.woff2';
     document.head.append(font);
   })();
-</script>`
-      : config.previewHead,
+</script>`;
+    },
     staticDirs: [
       ...(config.staticDirs ?? []),
       {
