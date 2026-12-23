@@ -44,6 +44,21 @@ $-dark: (
   @include -scheme($-dark, $-light);
 }
 
+@mixin inverse-scope {
+  @each $key in map.keys($-light) {
+    --local-glass-#{$key}: var(--local-glass-opposite-#{$key});
+  }
+
+  @media (prefers-contrast: more) {
+    @include contrast-edges;
+  }
+}
+
+@mixin contrast-edges {
+  --local-glass-hairline-opacity: 76%;
+  --local-glass-control-edge-opacity: 76%;
+}
+
 // Only the painter reads these strengths. A Postcard can change its
 // shared panel's recipe without changing any glass inside the card.
 @mixin surface-rims($surface) {

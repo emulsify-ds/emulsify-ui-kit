@@ -416,7 +416,6 @@ $stretched: ':has(.teaser__heading-link--stretched)';
     }
 
     .teaser__content {
-      // Glass uses the outer scheme. Copy and nested controls use inverse ink.
       --clr-background: var(--clr-inverse-background);
       --clr-body: var(--clr-inverse-body);
       --clr-border: var(--clr-inverse-border);
@@ -432,6 +431,9 @@ $stretched: ':has(.teaser__heading-link--stretched)';
       --clr-link-hover: var(--clr-inverse-link-hover);
       --clr-primary: var(--clr-inverse-primary);
       --clr-scheme: var(--clr-inverse-scheme);
+
+      // The panel uses the outer scheme. Its contents use inverse ink and glass.
+      @include glass.inverse-scope;
 
       color: var(--teaser-color, var(--clr-body));
       color-scheme: var(--clr-scheme);

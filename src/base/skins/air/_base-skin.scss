@@ -76,8 +76,7 @@
   @media (prefers-contrast: more) {
     :root,
     [data-component-colorway] {
-      --local-glass-hairline-opacity: 76%;
-      --local-glass-control-edge-opacity: 76%;
+      @include glass.contrast-edges;
     }
   }
 }
