@@ -96,14 +96,6 @@
   }
 
   .section__toggle.cta {
-    @include interaction.press(
-      $properties: (
-        color,
-        background-color,
-        border-color,
-      )
-    );
-
     min-block-size: max(44px, 2.75rem);
     border-radius: var(--r-md);
     color: var(--clr-link);

@@ -25,9 +25,8 @@
       );
     }
 
-    .slider__control,
-    .slider__toggle {
-      @include interaction.press(control, $properties: null);
+    :is(.slider__control, .slider__toggle) {
+      @include interaction.press-surface(control);
       @include glass.glass(
         control,
         $paint: var(--cta-background-color, #{glass.paint(control)}),

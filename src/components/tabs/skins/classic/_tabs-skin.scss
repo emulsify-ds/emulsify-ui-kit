@@ -1,7 +1,6 @@
 // Classic styles Tabs.
 
 @use '../../../../base' as *;
-@use '../../../../skins/classic/lib/interaction';
 @use '../../tabs-motion';
 
 @include skin {
@@ -13,11 +12,9 @@
   }
 
   .tabs__tab.cta {
-    @include interaction.press(
-      $properties: (
-        background-color,
-        border-block-end-color,
-      )
+    @include tabs-motion.tab-transition(
+      (background-color, border-block-end-color, box-shadow),
+      (feedback, feedback, spatial)
     );
 
     padding: space(8) space(12);

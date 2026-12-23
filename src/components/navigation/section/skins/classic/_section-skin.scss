@@ -92,14 +92,6 @@
   }
 
   .section__toggle.cta {
-    @include interaction.press(
-      $properties: (
-        color,
-        background-color,
-        border-color,
-      )
-    );
-
     border-radius: var(--r-sm);
     color: var(--clr-link);
 
