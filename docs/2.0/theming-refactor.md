@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [140 · Dependency review](refinement-prompts.md#140-dependency-review) · `2.0/140-dependency-review` — Clear the high advisories in development tools, and update CI actions.
 - [ ] [141 · Visual review gate](refinement-prompts.md#141-visual-review-gate) · `2.0/141-visual-review` — Require a Percy build for the release PR.
 - [ ] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` — Publish what has been verified, and script the screen-reader sessions.
 - [ ] [143 · Release candidates](refinement-prompts.md#143-release-candidates) · `2.0/143-release-candidates` — Follow Core's release branch and the CLI candidate, so the recheck tests what will publish.
@@ -354,3 +353,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [137 · Press guards](refinement-prompts.md#137-press-guards) · `2.0/137-press-guards` · [#355](https://github.com/emulsify-ds/emulsify-ui-kit/pull/355) — Share hover and press guards across variants and budget raw component CSS in each skin.
 - [x] [138 · Unlayered previews](refinement-prompts.md#138-unlayered-previews) · `2.0/138-unlayered-previews` · [#356](https://github.com/emulsify-ds/emulsify-ui-kit/pull/356) — Limit unlayered previews to the built skin and compare them with separate builds.
 - [x] [139 · API baseline](refinement-prompts.md#139-api-baseline) · `2.0/139-api-baseline` · [#357](https://github.com/emulsify-ds/emulsify-ui-kit/pull/357) — Record the public API and fail on undeclared breaking changes.
+- [x] [140 · Dependency review](refinement-prompts.md#140-dependency-review) · `2.0/140-dependency-review` · [#358](https://github.com/emulsify-ds/emulsify-ui-kit/pull/358) — Clear the high advisories in development tools, and update CI actions.

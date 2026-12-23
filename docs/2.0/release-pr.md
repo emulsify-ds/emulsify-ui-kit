@@ -43,7 +43,7 @@ The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsi
 - [x] **137** — Share hover and press guards across variants and check each component’s CSS size in every skin.
 - [x] **F5 · 138** — Limit unlayered previews to the built skin and compare Canvas, Docs, direct links and both editors with standalone CSS.
 - [x] **139** — Record the [public API](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/component-contract.md#public-api-baseline) and reject undeclared breaking changes in CI.
-- [ ] **140** — Clear high development-tool advisories and update CI actions.
+- [x] **140** — Clear high development-tool advisories, record the [remaining findings](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#dependency-review-after-step-140) and update CI actions.
 - [ ] **143 → 105** — Test Core’s release branch and the CLI candidate after Core C6/C7 and CLI L2/L3. Repeat the full integration matrix on the exact candidate.
 - [ ] **G3 · 141 → R1** — Require a Percy build and approve one visual review of the release candidate. Record the result in Accessibility status.
 - [ ] **G4 · 142 → R1** — Run the [screen-reader sessions planned in 142](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/refinement-prompts.md#142-accessibility-status) with VoiceOver in Safari and NVDA in Firefox. Record the results in Accessibility status.
