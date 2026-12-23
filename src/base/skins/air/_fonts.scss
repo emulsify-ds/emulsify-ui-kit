@@ -9,8 +9,7 @@ $font-url: '/assets/fonts';
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
-  font-stretch: 75% 125%;
-  src: url('#{$font-url}/mona-sans/MonaSans-Roman.woff2') format('woff2');
+  src: url('#{$font-url}/mona-sans/MonaSans-2.027-Roman.woff2') format('woff2');
 }
 
 @font-face {
@@ -18,8 +17,7 @@ $font-url: '/assets/fonts';
   font-weight: 200 900;
   font-style: italic;
   font-display: swap;
-  font-stretch: 75% 125%;
-  src: url('#{$font-url}/mona-sans/MonaSans-Italic.woff2') format('woff2');
+  src: url('#{$font-url}/mona-sans/MonaSans-2.027-Italic.woff2') format('woff2');
 }
 
 /* Match advance widths for Air's text weights before the webfont loads. */

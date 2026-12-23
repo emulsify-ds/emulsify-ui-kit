@@ -1,6 +1,7 @@
 /**
  * @file Copy published WOFF2s intact and generate the static Sass used by installed themes.
  */
+import { createHash } from 'node:crypto';
 import { copyFile, readFile, writeFile } from 'node:fs/promises';
 
 const fonts = new URL('../assets/fonts/', import.meta.url);
@@ -44,6 +45,21 @@ async function faces({ ranges, folder, family, axes, weight }) {
   }`);
   }
   return `@mixin ${folder} {\n${rules.join('\n\n')}\n}`;
+}
+
+// Mona Sans comes from GitHub. Verify the published bytes before copying any files.
+const inventory = await readFile(new URL('README.md', fonts), 'utf8');
+for (const file of [
+  'MonaSans-2.027-Roman.woff2',
+  'MonaSans-2.027-Italic.woff2',
+]) {
+  const bytes = await readFile(new URL('mona-sans/' + file, fonts));
+  const digest = createHash('sha256').update(bytes).digest('hex');
+  const row = inventory
+    .split('\n')
+    .find((line) => line.startsWith('| `' + file + '` |'));
+  if (!row?.includes('`' + digest + '`'))
+    throw new Error(`Verify ${file} and its SHA-256 in assets/fonts/README.md`);
 }
 
 const mixins = await Promise.all(definitions.map(faces));
