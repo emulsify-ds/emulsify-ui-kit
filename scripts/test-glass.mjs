@@ -2,7 +2,7 @@
 import { checkStories } from './check-stories.mjs';
 import { tabsStory } from './storybook-cases.mjs';
 
-function inspect({ skin, variation, more }, expected) {
+function inspect({ skin, variation, more }, expected = {}, filters = {}) {
   if (matchMedia('(prefers-contrast: more)').matches !== more)
     throw new Error('Contrast emulation did not apply.');
   const failures = [];
@@ -12,7 +12,7 @@ function inspect({ skin, variation, more }, expected) {
   document.body.append(probe);
 
   // Let Chrome serialize each reference shadow, including the local border color.
-  function reference(style, surface) {
+  function reference(el, style, surface) {
     if (more) {
       if (['primary', 'media'].includes(surface)) return 'none';
       const border = style.getPropertyValue('--clr-border').trim();
@@ -23,16 +23,18 @@ function inspect({ skin, variation, more }, expected) {
       const dark =
         surface === 'media' || (surface === 'inverse' ? !scopeDark : scopeDark);
       const white = (amount) => `color(srgb 1 1 1 / ${amount}%)`;
+      // Language keeps its hover rims while the dropdown is expanded.
+      const highlighted = el.matches('.language__toggle[aria-expanded="true"]');
       // The build folds the constant primary highlight to an sRGB literal.
       const top =
         surface === 'primary'
           ? 'rgb(255 255 255 / 42%)'
-          : white(dark ? 28 : 62);
+          : white((dark ? 28 : 62) + (highlighted ? 20 : 0));
       probe.style.boxShadow = `
         inset 0 1px ${top},
         inset 0 -1px rgb(255 255 255 / 10%),
         inset 0 0 0 1px ${white(dark ? 14 : 22)},
-        inset 0 0 18px ${white(dark ? 5 : 8)}`;
+        inset 0 0 18px ${white(highlighted ? 14 : dark ? 5 : 8)}`;
     }
     return getComputedStyle(probe).boxShadow;
   }
@@ -46,6 +48,40 @@ function inspect({ skin, variation, more }, expected) {
     );
   }
 
+  // A floating panel samples the page beneath it. Scroll controls can cover
+  // different links as the strip moves. Each still owns its backdrop.
+  const independent = [
+    '.header__search .search__panel',
+    '.main-nav[data-menu-mode="inline"] .main-nav__item--level-0 > .main-nav__menu-list',
+    '.main-nav[data-menu-mode="compact"] > .main-nav__toggle[aria-expanded="true"]:not([hidden]) + .main-nav__menu-list-wrapper',
+    '.language[data-language-display="dropdown"] > .language__menu-list-wrapper',
+    '.offcanvas__dialog:is(:modal, :popover-open, [inert])',
+    '.form-input__picker:modal',
+    '.form-input__combobox-options',
+    '.base-menu__scroll-control',
+    '.back-to-top',
+  ].join(', ');
+  const owners = new Map();
+
+  function checkBackdrop(el, pseudo, label) {
+    if (more || skin !== 'air') failures.push(`${label} kept a backdrop`);
+    if (!pseudo && el.matches(independent)) return;
+    const control = el.matches(
+      'button, a[href], input, select, [role="button"], [role="tab"]',
+    );
+    for (
+      let parent = pseudo ? el : el.parentElement;
+      parent;
+      parent = parent.parentElement
+    ) {
+      const owner = owners.get(parent);
+      if (owner && (owner.filtered || (parent !== el && control))) {
+        failures.push(`${label} blurs inside ${owner.label}`);
+        break;
+      }
+    }
+  }
+
   function check(el, pseudo) {
     const style = getComputedStyle(el, pseudo);
     const surface = style.getPropertyValue(marker).trim();
@@ -54,6 +90,12 @@ function inspect({ skin, variation, more }, expected) {
       failures.push(`${label} leaked ${surface} glass`);
     if (!painted(style, pseudo)) return;
 
+    const filtered = style.backdropFilter !== 'none';
+    if (filtered) checkBackdrop(el, pseudo, label);
+    // A pseudo-element paints behind its host's children. Even on a plain
+    // ground where the panel needs no blur, its controls must stay unfiltered.
+    if (filtered || (surface && !owners.has(el)))
+      owners.set(el, { label, filtered });
     const shadow = style.boxShadow;
     if (!surface) {
       // An unmarked four-layer rim is a leak even if the marker went missing.
@@ -65,8 +107,6 @@ function inspect({ skin, variation, more }, expected) {
       return;
     }
     painters += 1;
-    if (more && style.backdropFilter !== 'none')
-      failures.push(`${label} kept ${style.backdropFilter}`);
 
     // A joined tab and disabled controls suppress the resting shadow. The
     // contrast edge must still be present, even on these painters.
@@ -79,7 +119,7 @@ function inspect({ skin, variation, more }, expected) {
         failures.push(`${label} expected no resting shadow`);
       return;
     }
-    const rims = reference(style, surface);
+    const rims = reference(el, style, surface);
     const actual =
       shadow
         .split(/, (?![^()]*\))/u)
@@ -106,8 +146,8 @@ function inspect({ skin, variation, more }, expected) {
 
   // Require specific painters in the regression stories. A missing marker,
   // hidden fixture or ignored story argument must not silently pass.
-  if (skin === 'air' && expected) {
-    for (const [target, surface] of Object.entries(expected)) {
+  if (skin === 'air') {
+    for (const target of Object.keys({ ...expected, ...filters })) {
       const [selector, pseudo] = target.split('::');
       const el = document.querySelector(selector);
       if (
@@ -120,6 +160,18 @@ function inspect({ skin, variation, more }, expected) {
         continue;
       }
       const style = getComputedStyle(el, pseudo ? '::' + pseudo : null);
+      if (target in filters) {
+        const blur = !more && filters[target];
+        if (
+          !painted(style, pseudo) ||
+          (style.backdropFilter !== 'none') !== blur
+        )
+          failures.push(
+            target + (blur ? ' expected a backdrop' : ' expected no backdrop'),
+          );
+      }
+      if (!(target in expected)) continue;
+      const surface = expected[target];
       if (
         !painted(style, pseudo) ||
         style.getPropertyValue(marker).trim() !== surface
@@ -158,6 +210,25 @@ function inspect({ skin, variation, more }, expected) {
   return { failures, painters };
 }
 
+function openPanel(trigger, panel, choice) {
+  return async (page) => {
+    await page.waitForSelector(trigger, { visible: true });
+    await page.click(trigger);
+    await page.waitForSelector(panel, { visible: true });
+    if (choice) await page.click(choice);
+    await page.mouse.move(-1, -1);
+    await page.evaluate(async () => {
+      await new Promise(requestAnimationFrame);
+      await Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => Number.isFinite(a.effect.getComputedTiming().endTime))
+          .map((a) => a.finished),
+      );
+    });
+  };
+}
+
 const scenarios = [];
 for (const variation of ['light', 'dark']) {
   for (const skin of ['air', 'classic', 'none']) {
@@ -180,8 +251,120 @@ for (const variation of ['light', 'dark']) {
 await checkStories(
   scenarios,
   (page, name, scenario, story) =>
-    page.evaluate(inspect, scenario, story.expected),
+    page.evaluate(inspect, scenario, story.expected, story.filters),
   [
+    {
+      id: 'components-banner--banner',
+      args: 'banner__style:overlay;banner__media_type:image;showSecondaryCta:!true',
+      filters: {
+        '.banner__content': true,
+        '.banner__actions .cta:first-child': false,
+        '.banner__actions .cta:nth-child(2)': false,
+      },
+    },
+    {
+      id: tabsStory,
+      args: 'background:photo',
+      filters: {
+        '.tabs__panels': true,
+        '.tabs__panel:not([hidden]) .cta': false,
+      },
+    },
+    {
+      id: 'components-forms-kitchen-sink-form--kitchen-sink-on-backgrounds',
+      filters: {
+        '#section-kitchen-sink-texture > .container__inner::after': true,
+        '#section-kitchen-sink-gradient::after': true,
+        '#section-kitchen-sink-texture .search__submit': false,
+        '#section-kitchen-sink-gradient .search__submit': false,
+      },
+    },
+    ...['gallery', 'modal', 'pane'].map((type) => ({
+      id:
+        type === 'gallery'
+          ? 'components-gallery--gallery'
+          : 'components-offcanvas--offcanvas',
+      args: type === 'gallery' ? '' : 'offcanvas__type:' + type,
+      prepare: openPanel(
+        '.js-offcanvas__trigger',
+        '.offcanvas__dialog:is(:modal, :popover-open)',
+      ),
+      filters: {
+        '.offcanvas__dialog:is(:modal, :popover-open)': true,
+        '.offcanvas__dialog:is(:modal, :popover-open) .offcanvas__close': false,
+      },
+    })),
+    {
+      id: 'components-forms-form-inputs--textfield',
+      args: 'inputType:datetime-local',
+      prepare: openPanel(
+        '.js-form-input__picker-trigger',
+        '.form-input__picker:modal',
+        '.form-input__picker-day[tabindex="0"]',
+      ),
+      filters: {
+        '.form-input__picker:modal': true,
+        '[aria-selected="true"] > .form-input__picker-day': false,
+        '.form-input__picker-button--apply': false,
+      },
+    },
+    ...[
+      [
+        '.js-search__toggle',
+        '.search__panel',
+        { '.search__panel .search__submit': false },
+      ],
+      [
+        '.main-nav[data-menu-mode="inline"] [data-menu-toggle="submenu"]',
+        '.main-nav__menu-list--level-1',
+      ],
+    ].map(([toggle, panel, children]) => ({
+      id: 'components-header--header',
+      args: 'header__show_search:!true',
+      prepare: async (page) => {
+        await page.$eval('.header', (el) => el.classList.add('header--sticky'));
+        await openPanel(toggle, panel)(page);
+      },
+      filters: { '.header::before': true, [panel]: true, ...children },
+    })),
+    {
+      id: 'components-navigation-language--language',
+      args: 'language__display:dropdown',
+      prepare: openPanel(
+        '.language .js-menu__toggle',
+        '.language__menu-list-wrapper',
+      ),
+      filters: { '.language__menu-list-wrapper': true },
+    },
+    {
+      id: 'components-forms-form-inputs--select',
+      args: 'form_input__searchable:!true',
+      prepare: openPanel(
+        '.js-form-input__editor',
+        '.form-input__combobox-options',
+      ),
+      filters: { '.form-input__combobox-options': true },
+    },
+    {
+      id: 'components-navigation-jump-menu--jump-menu',
+      args: 'jump_menu__layout:bar;generateFromHeadings:!true;barAtMiddle:!true',
+      prepare: (page) =>
+        page.waitForSelector('.jump-menu[data-menu-scroll-state="both"]'),
+      filters: {
+        '.jump-menu::before': true,
+        '.base-menu__scroll-control': true,
+      },
+    },
+    {
+      id: 'components-back-to-top--back-to-top',
+      prepare: async (page) => {
+        await page.evaluate(() =>
+          window.scrollTo({ top: 600, behavior: 'instant' }),
+        );
+        await page.waitForSelector('.js-back-to-top', { visible: true });
+      },
+      filters: { '.back-to-top': true },
+    },
     {
       id: 'components-video--video',
       args: 'video__show_placeholder:!true',
