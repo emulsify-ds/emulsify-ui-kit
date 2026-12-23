@@ -422,7 +422,11 @@ Air and Classic now provide [press feedback](styling.md#interaction-states) on e
 
 #### Secondary font
 
-Source Serif 4 replaces the bundled Sentinel fonts in 2.0. The secondary stack is `'Source Serif 4', Georgia, serif`. To use Sentinel under your own license, serve your font files and register their weights with `@font-face` in your theme. Override `--ff-secondary: 'Sentinel', Georgia, serif` or set `font-family.secondary` in the project overlay and rebuild tokens. Type styles emitted by `typography()` now read the type custom properties with fallbacks. The primary, body, and heading stacks add `system-ui` and `sans-serif` after Inter.
+Source Serif 4 replaces the bundled Sentinel fonts in 2.0. The secondary stack is `'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif`. To use Sentinel under your own license, serve your font files and register their weights with `@font-face` in your theme. Override `--ff-secondary: 'Sentinel', Georgia, serif` or set `font-family.secondary` in the project overlay and rebuild tokens. Type styles emitted by `typography()` read the type custom properties with fallbacks.
+
+Classic replaces the static Inter files and TTF fallbacks with variable Inter 4.001. Its primary, body and heading stacks use `Inter, 'Inter Fallback', system-ui, sans-serif`. Check line breaks in tight layouts, since individual strings can get wider or narrower. Inter and Source Serif 4 now load by script. Remove preloads for old files. If you preload Classic's Latin face, use `inter/inter-latin-wght-normal.woff2` under the deployed font directory once for all weights.
+
+For an earlier 2.0 preview, refresh [the font files](../assets/fonts/README.md), rebuild tokens and deploy the CSS and fonts together. Air now serves Mona Sans at normal width even when a project sets `font-stretch`. Its five body styles from `body-xl` through `body-xs` use Mona Sans. Pull Quote keeps the secondary family. To restore the former serif body styles, set `--ff-body-role: var(--ff-secondary)` after Base. The Serif preset still changes headings.
 
 ### Component tokens
 

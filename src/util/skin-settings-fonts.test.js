@@ -125,10 +125,10 @@ test('reads font bytes locally, generates install snippets, and saves only the s
     'url("/assets/fonts/Studio%20Sans.otf") format("opentype")',
   );
   expect(css).toContain(
-    '--ff-body: "Studio Body", Inter, system-ui, sans-serif;',
+    '--ff-body: "Studio Body", Inter, "Inter Fallback", system-ui, sans-serif;',
   );
   expect(css).toContain(
-    '--ff-heading: "Studio Sans", Inter, system-ui, sans-serif;',
+    '--ff-heading: "Studio Sans", Inter, "Inter Fallback", system-ui, sans-serif;',
   );
   expect(preload).toContain('as="font" type="font/woff2" crossorigin');
   expect(preload).toContain('as="font" type="font/otf" crossorigin');
@@ -143,8 +143,10 @@ test('reads font bytes locally, generates install snippets, and saves only the s
     name: 'Studio',
     overrides: {
       '--space-section': '2rem',
-      '--ff-body': '"Studio Body", Inter, system-ui, sans-serif',
-      '--ff-heading': '"Studio Sans", Inter, system-ui, sans-serif',
+      '--ff-body':
+        '"Studio Body", Inter, "Inter Fallback", system-ui, sans-serif',
+      '--ff-heading':
+        '"Studio Sans", Inter, "Inter Fallback", system-ui, sans-serif',
     },
   });
   canvas.querySelector('[data-font-action="clear"]').click();

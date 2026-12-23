@@ -228,8 +228,12 @@ for (const token of allTokens) {
     token.original.$value === '{font-family.secondary}'
       ? `var(--ff-secondary, ${secondaryFontStack})`
       : (skinDefaults.get(token.path.join('.')) ?? value);
+  // Resolve the default family where text is painted, so a scoped
+  // --ff-secondary override in a theme or Skin Settings still applies.
+  const fallback =
+    variable === '--ff-body-role' ? `var(--ff-secondary, ${value})` : value;
   liveTypography[style][property] = variable
-    ? `var(${variable}, ${value})`
+    ? `var(${variable}, ${fallback})`
     : value;
 }
 
@@ -238,7 +242,14 @@ function sassMap(entries, indent = '', numericKeys = false) {
     const name = numericKeys && /^\d+$/.test(key) ? key : `'${key}'`;
     const property =
       typeof value === 'object' ? sassMap(value, `${indent}  `) : value;
-    return `${indent}  ${name}: ${property},`;
+    const line = `${indent}  ${name}: ${property},`;
+    if (line.length > 80 && typeof value === 'string') {
+      // Keep long custom-property fallbacks readable in generated Sass.
+      const reference = /^var\((--[\w-]+), (.*)\)$/u.exec(value);
+      if (reference)
+        return `${indent}  ${name}: var(\n${indent}      ${reference[1]},\n${indent}      ${reference[2]}\n${indent}    ),`;
+    }
+    return line;
   });
   return `(\n${body.join('\n')}\n${indent})`;
 }
@@ -563,6 +574,14 @@ async function writeSkinModule(name, source) {
   const declarations = Object.values(groups).flatMap(
     ({ source: group, prefix }) => {
       const entries = groupValues(group, cssValue, source);
+      if (group === 'font-family') {
+        // A change to the body or secondary stack in Skin Settings should
+        // also update the five composite body styles that follow it.
+        const role = skinSources.get(name)[group]['body-role'];
+        const reference = referencedProperty(role.$value);
+        if (reference === '--ff-secondary') delete entries['body-role'];
+        else if (reference) entries['body-role'] = `var(${reference})`;
+      }
       if (group === 'motion') {
         const { motion } = skinSources.get(name);
         // A project using the original hook also follows structural changes

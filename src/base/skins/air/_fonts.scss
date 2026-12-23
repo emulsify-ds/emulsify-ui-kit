@@ -1,3 +1,6 @@
+@use '../../typography/webfonts';
+@use '../../typography/serif-fallback';
+
 $font-url: '/assets/fonts';
 
 /* Mona Sans */
@@ -7,8 +10,7 @@ $font-url: '/assets/fonts';
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
-  font-stretch: 75% 125%;
-  src: url('#{$font-url}/mona-sans/MonaSans-Roman.woff2') format('woff2');
+  src: url('#{$font-url}/mona-sans/MonaSans-2.027-Roman.woff2') format('woff2');
 }
 
 @font-face {
@@ -16,8 +18,7 @@ $font-url: '/assets/fonts';
   font-weight: 200 900;
   font-style: italic;
   font-display: swap;
-  font-stretch: 75% 125%;
-  src: url('#{$font-url}/mona-sans/MonaSans-Italic.woff2') format('woff2');
+  src: url('#{$font-url}/mona-sans/MonaSans-2.027-Italic.woff2') format('woff2');
 }
 
 /* Match advance widths for Air's text weights before the webfont loads. */
@@ -66,13 +67,5 @@ $font-url: '/assets/fonts';
   src: local('Arial Italic'), local('Liberation Sans Italic');
 }
 
-/* Source Serif 4 */
-
-@font-face {
-  font-family: 'Source Serif 4';
-  font-weight: 200 900;
-  font-style: normal;
-  font-display: swap;
-  src: url('#{$font-url}/source-serif-4/SourceSerif4Variable-Roman.ttf.woff2')
-    format('woff2');
-}
+@include webfonts.source-serif-4;
+@include serif-fallback.source-serif-4-fallback;

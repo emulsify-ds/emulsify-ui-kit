@@ -33,6 +33,7 @@
     @include body-xl;
 
     & {
+      font-family: font-family('secondary');
       line-height: 1.5;
       color: var(--pull-quote-text-color, var(--clr-heading));
       text-wrap: balance;
@@ -61,6 +62,7 @@
   .pull-quote__subtitle {
     @include body-s;
 
+    font-family: font-family('secondary');
     color: var(--clr-secondary);
   }
 

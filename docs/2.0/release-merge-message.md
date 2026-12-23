@@ -8,6 +8,8 @@ Choose Air or Classic, compose sections with colorways, gradients and media, and
 in Storybook 11. Emergency actions keep their text readable as focus and hover change. Accordion
 answers stay clear of the toggle’s focus ring. The optional Hero entrance plays once on cold
 loads and keeps the heading and media visible. Icons follow system colors in forced colors mode.
+Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. The layout check
+tracks font bytes and script coverage.
 Drupal projects can deploy generated components and shared assets without source files.
 See docs/migration-2.0.md for the upgrade from 1.x.
 
@@ -46,6 +48,9 @@ content follows System. Header, Footer and Offcanvas inherit their colors.
 
 BREAKING CHANGE: Source Serif 4 replaces Sentinel. Projects licensed for Sentinel can provide
 their own files and @font-face and override --ff-secondary.
+
+BREAKING CHANGE: Classic replaces static Inter and TTF files with variable WOFF2 faces by
+script. Update custom font URLs and preloads and check line breaks in narrow layouts.
 
 BREAKING CHANGE: Use sm, md, lg, xl and xxl at 360, 768, 1024, 1280 and 1440 px. The breakpoint()
 mixin now uses container queries by default. Pass $media: true for viewport queries.

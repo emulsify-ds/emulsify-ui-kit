@@ -8,7 +8,7 @@ export const skinSettingsPresets = {
     density: 1.25,
     overrides: {
       // prettier-ignore
-      '--ff-heading': '\'Source Serif 4\', Georgia, serif',
+      '--ff-heading': '\'Source Serif 4\', \'Source Serif 4 Fallback\', Georgia, serif',
       '--r-sm': '0',
       '--r-md': '0',
       '--r-lg': '0',

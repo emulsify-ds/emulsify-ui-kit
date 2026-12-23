@@ -296,7 +296,7 @@ Capture parity against the untouched build before splitting. Compare again after
 
 ## Skins
 
-Air is the default. It uses Mona Sans for body and headings, Source Serif 4 for secondary type, and its own radius scale and glass surfaces. Air's local Arial and Liberation Sans fallback uses matched metrics while Mona Sans loads. Classic supplies the original Inter design with Source Serif 4 and Container textures. Each skin's `skin.json` lists the assets it owns. Each kit skin has a module for every slot. Project skins can supply only the modules they change and inherit the rest.
+Air is the default. It uses Mona Sans for headings and body type, Source Serif 4 for Pull Quote, and its own radius scale and glass surfaces. Classic pairs Inter with Source Serif 4 and Container textures. Each skin's `skin.json` lists the assets it owns. Each kit skin has a module for every slot. Project skins can supply only the modules they change and inherit the rest.
 
 Emulsify CLI 2.6.0 installs Air by default. Pass `--skin classic` to `emulsify system install` for the 1.x design or `--skin none` to omit skin packages and assets. Combine it with `--colorways none` for structure only. [Install choices and token setup](../README.md#use-the-emulsify-cli)
 
@@ -368,6 +368,8 @@ For example, after creating Studio with `npm run skin:new -- studio --extends cl
 Run `npm run tokens:build` after editing the sources. It writes the resolved values to `src/base/skins/<skin>/_tokens-skin.scss`. If a project already has `src/skins/<skin>/base/_tokens-skin.scss`, the build updates that file in place. Keep only one copy. Base loads this generated module through its token slot, and Storybook switches the values with the skin. The Base Sass functions use the contract's fallbacks when no skin supplies values. `skin:new` runs the token build. With `--extends`, the new skin has an empty `tokens/` directory and just one module, the generated token stylesheet. [Token build setup for installed themes](../README.md#rebuild-tokens-in-an-installed-theme)
 
 ### Type roles
+
+The `body-xl`, `body-l`, `body`, `body-s` and `body-xs` styles read `--ff-body-role`. The contract defaults to `--ff-secondary`, as Classic does. Air sets `font-family.body-role` to its body family, so Page Title subheadings, Jump Menu headings, Video captions and section introductions use Mona Sans. Pull Quote explicitly selects the secondary family. The Serif preset opts headings into Source Serif 4. To override just the five body styles within a section, set `--ff-body-role` on its wrapper.
 
 Use `font-size('label')` for a short form label and `font-size('subhead')` for a compact section heading. Choose the semantic heading level from the page outline. **Base → Typography** shows both roles and the values for each skin.
 
@@ -678,6 +680,22 @@ The editor uses local storage for drafts and session storage for snapshots, keye
 Use **Import Settings** to open or paste a CSS settings file or DTCG token file. CSS restores the full draft. A token file updates its listed skin values in the current draft.
 
 ### Local fonts
+
+The kit serves [local variable WOFF2 files](../assets/fonts/README.md) with `font-display: swap`. Air uses Mona Sans at normal width with optical sizing, including a separate italic face. Classic preloads just the Latin Inter file in Storybook. Its weight range covers 100–900. Both skins use the Roman build of Source Serif 4 with weight and optical size axes.
+
+The Inter and Source Serif 4 faces declare separate ranges for Latin, extended Latin, Vietnamese, Greek, Cyrillic and extended Cyrillic. Inter also covers extended Greek. The browser requests matching ranges as text appears. Classic's decorative switch check and reorder handle use the system font. Local fallbacks match line metrics while the files load. Mona Sans and Inter use Arial or Liberation Sans, and Source Serif 4 uses Georgia. The stacks continue to generic families if the local faces are missing.
+
+After `npm run storybook-build`, run `npm run test:layout -- --report /tmp/layout.json`. The check compares rendered story text, form values and generated symbols with the declared Unicode ranges. It measures the encoded font response bodies on each cold Example, including preloads. The report lists each file, the total bytes and the limit. Repeat with `--skin classic` and `--settings serif`.
+
+| Example | Largest measured total | Budget with about 10% headroom |
+| --- | ---: | ---: |
+| Air without a Pull Quote or Serif headings | 137,252 bytes | 148 KiB |
+| Air with a Pull Quote or Serif headings | 259,612 bytes | 279 KiB |
+| Classic | 170,728 bytes | 184 KiB |
+
+If an Example introduces italics or another script, inspect the requests before changing its budget. The current Examples use Latin and load no italic file.
+
+#### Preview project fonts
 
 Under **Local Font Preview**, select a WOFF2, WOFF, TTF, or OTF file for body or headings. The font renders in the specimen in the current page. **Use These Font Stacks** saves the family names and fallbacks in the draft. Reloading clears the selected files.
 

@@ -5,11 +5,15 @@
       "$type": "fontFamily"
     },
     "secondary": {
-      "$value": "'Source Serif 4', Georgia, serif",
+      "$value": "'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif",
       "$type": "fontFamily"
     },
     "body": {
       "$value": "{font-family.primary}",
+      "$type": "fontFamily"
+    },
+    "body-role": {
+      "$value": "{font-family.body}",
       "$type": "fontFamily"
     },
     "heading": {

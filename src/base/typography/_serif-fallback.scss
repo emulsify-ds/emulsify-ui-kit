@@ -1,0 +1,24 @@
+// Calibrated at 24px for quotes and 32px for bold headings. See assets/fonts/README.md.
+@mixin source-serif-4-fallback {
+  @font-face {
+    font-family: 'Source Serif 4 Fallback';
+    font-weight: 200 599;
+    font-style: normal;
+    ascent-override: 103.51%;
+    descent-override: 33.47%;
+    line-gap-override: 0%;
+    size-adjust: 100.09%;
+    src: local('Georgia');
+  }
+
+  @font-face {
+    font-family: 'Source Serif 4 Fallback';
+    font-weight: 600 900;
+    font-style: normal;
+    ascent-override: 119.18%;
+    descent-override: 38.54%;
+    line-gap-override: 0%;
+    size-adjust: 86.92%;
+    src: local('Georgia Bold');
+  }
+}

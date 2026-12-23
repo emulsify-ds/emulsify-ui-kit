@@ -44,7 +44,8 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run test:states` | Check hover, selection, focus and press. |
 | `npm run test:forced-colors` | Check icons, fields and focus in both contrast themes. |
 | `npm run test:text-spacing` | Detect clipping at WCAG 1.4.12 spacing. |
-| `npm run test:layout` | Check CLS, errors, warnings, failed or cross-origin requests and 320px overflow. |
+| `npm run test:layout` | Check CLS, console, requests, overflow, font coverage and bytes. |
+| `npm run fonts:sync` | [Sync WOFF2 faces](assets/fonts/README.md). |
 | `npm run test:rendered-contrast` | [Check text and form contrast](docs/styling.md#check-rendered-contrast) across skins, colorways and palettes. |
 | `npm run test:palette-reach` | Verify both test palettes in each colorway and variation. |
 | `npm run test:skin-settings` | Check page-applied snapshots, drafts, skin isolation and component links in Canvas and Docs. [Skin Settings](docs/styling.md#skin-settings) |
@@ -111,7 +112,7 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 - Size interactive targets to at least 24 × 24 CSS pixels with `target-size(24)` or the larger `target-size(48)`. [Base API](docs/styling.md#base-api)
 - Keep content readable without JavaScript. Preserve the inline and expanded views for `@media (scripting: none)`.
 - With scripting enabled, use HTML and CSS to paint the state the behavior will set. Attach listeners and update state without moving the layout. Where CSS targets an unattached state, select it by the behavior’s data attribute, such as `data-offcanvas-ready` or `data-menu-mode`. Accordion and Tabs render their initial interactive state in HTML and use `@media (scripting: none)` to show all panels under their headings. Controls that paint early stay inert until their scripts load.
-- Build Storybook and run `npm run test:layout` to check the first paint of all component, layout, and example stories at 1280 and 320 CSS pixels. Keep CLS at or below 0.1. Record the component and planned removal step for a known CLS exception.
+- Build Storybook and run `npm run test:layout` to check first paint at 1280 and 320 CSS pixels. Keep CLS at or below 0.1. Record the component and removal step for a known CLS exception.
 - Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in light and dark.
 - `npm run a11y` checks full pages, dark component and layout stories, section states through Controls and interactions in light and dark, and every colorway in both variations for textured Container and Banner, the Kitchen Sink Form and Teaser background previews, and Announcement's Important and Emergency types. It also measures text on Banner's gradient panels in every colorway and checks nested scopes and native controls. It retries a variant scan once in a fresh browser page after an execution error or timeout. A completed scan with findings fails immediately. Use `storybookContainerContext` with `renderTwig` for the Container Colorway and Container Colorway Variation globals. Keep colors out of story args. Examples holds only full pages. Lock both globals there with `pageGlobals`. Test via `--colorway <slug>` or `--colorway system`, `--variation light` or `dark`, and `--palette custom` or `alternate`. Test interactions and Drupal integrations manually too.
 

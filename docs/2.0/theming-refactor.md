@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [136 · Fonts](refinement-prompts.md#136-fonts) · `2.0/136-fonts` — Load the serif only where it's used, drop TTF fallbacks and budget font bytes.
 - [ ] [137 · Press guards](refinement-prompts.md#137-press-guards) · `2.0/137-press-guards` — Select hover and press once per component, with no visual change.
 - [ ] [138 · Unlayered previews](refinement-prompts.md#138-unlayered-previews) · `2.0/138-unlayered-previews` — Show only skins an unlayered Storybook build can render correctly.
 - [ ] [139 · API baseline](refinement-prompts.md#139-api-baseline) · `2.0/139-api-baseline` — Record the public API and fail on undeclared breaking changes.
@@ -354,3 +353,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [133 · Accordion answers](refinement-prompts.md#133-accordion-answers) · `2.0/133-accordion-answers` · [#351](https://github.com/emulsify-ds/emulsify-ui-kit/pull/351) — Keep Accordion answers clear of the focus ring.
 - [x] [134 · Hero first paint](refinement-prompts.md#134-hero-first-paint) · `2.0/134-hero-first-paint` · [#352](https://github.com/emulsify-ds/emulsify-ui-kit/pull/352) — Play the opt-in Hero entrance consistently on a cold first paint.
 - [x] [135 · Forced colors and spacing](refinement-prompts.md#135-forced-colors-and-spacing) · `2.0/135-forced-colors-and-spacing` · [#353](https://github.com/emulsify-ds/emulsify-ui-kit/pull/353) — Give icons system colors, and check forced colors and text spacing.
+- [x] [136 · Fonts](refinement-prompts.md#136-fonts) · `2.0/136-fonts` · [#354](https://github.com/emulsify-ds/emulsify-ui-kit/pull/354) — Use Mona Sans for Air body styles, serve variable Inter and Source Serif 4 by script, match local fallbacks and check coverage and cold font bytes.

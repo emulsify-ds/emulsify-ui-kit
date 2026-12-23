@@ -104,6 +104,11 @@
     }
   }
 
+  // The decorative drag handle is outside Inter's published ranges.
+  .form-input__combobox-handle > span[aria-hidden='true'] {
+    font-family: system-ui;
+  }
+
   .form-input__combobox-move {
     @include interaction-transition(background-color, $category: feedback);
 
