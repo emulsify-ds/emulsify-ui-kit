@@ -12,8 +12,12 @@ export async function checkStories(scenarios, check, extra = []) {
       skin: { type: 'string' },
     },
   });
+  if (
+    values.skin &&
+    scenarios.every(({ skin }) => skin && skin !== values.skin)
+  )
+    throw new Error(`Unknown skin ${values.skin}.`);
   const dir = values['storybook-dir'];
-  const globals = storybookGlobals(values);
   const { entries } = JSON.parse(
     await readFile(join(dir, 'index.json'), 'utf8'),
   );
@@ -28,17 +32,29 @@ export async function checkStories(scenarios, check, extra = []) {
   let browser;
   const failures = [];
   try {
-    browser = await launch();
+    browser = await launch({
+      headless: process.env.EMULSIFY_TEST_HEADED !== '1',
+    });
     const page = await browser.newPage();
     page.setDefaultTimeout(15000);
-    for (const { name, width, features = [] } of scenarios) {
+    for (const scenario of scenarios) {
+      const {
+        name,
+        width,
+        features = [],
+        skin = values.skin,
+        variation,
+      } = scenario;
+      if (values.skin && skin !== values.skin) continue;
+      const globals = storybookGlobals({ skin, variation });
       await page.setViewport({ width, height: 800 });
       await page.emulateMediaFeatures([
         { name: 'prefers-reduced-motion', value: 'reduce' },
         ...features,
       ]);
       const totals = {};
-      for (const { id, args, prepare } of [...stories, ...extra]) {
+      for (const story of [...stories, ...extra]) {
+        const { id, args, prepare } = story;
         const query = new URLSearchParams({
           id,
           viewMode: 'story',
@@ -50,16 +66,20 @@ export async function checkStories(scenarios, check, extra = []) {
             waitUntil: 'domcontentloaded',
           });
           await page.waitForSelector('#storybook-root > *');
-          if (values.skin)
-            await page.waitForSelector(
-              `head[data-emulsify-skin="${values.skin}"]`,
-            );
+          if (skin)
+            await page.waitForSelector(`head[data-emulsify-skin="${skin}"]`);
+          if (scenario.skin) await page.mouse.move(-1, -1);
           if (prepare) await prepare(page);
           await page.evaluate(async () => {
             await document.fonts.ready;
             await new Promise((resolve) => requestAnimationFrame(resolve));
           });
-          const { failures: issues, ...counts } = await check(page, name);
+          const { failures: issues, ...counts } = await check(
+            page,
+            name,
+            scenario,
+            story,
+          );
           for (const [key, count] of Object.entries(counts))
             totals[key] = (totals[key] ?? 0) + count;
           for (const issue of issues) failures.push(`${name} ${id}: ${issue}`);

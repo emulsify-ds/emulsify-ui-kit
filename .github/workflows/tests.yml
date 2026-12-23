@@ -142,6 +142,11 @@ jobs:
         env:
           EMULSIFY_TEST_HEADED: '1'
         run: xvfb-run -a npm run test:states
+      - name: Check Air glass rims, increased contrast and skin isolation
+        if: matrix.skin == 'default'
+        env:
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a npm run test:glass
       - name: Trace pointer light and check text under the highlight
         if: matrix.skin == 'default'
         env:
