@@ -246,33 +246,9 @@ $-slide-positions: (
   }
 }
 
-// A stretched link owns its card's press. A choice can also be pressed
-// through the adjacent label. Never move the element doing the hit testing.
-@mixin press-feedback(
-  $ink,
-  $properties: (),
-  $target: '',
-  $through: null,
-  $label: null,
-  $shadow: null,
-  $choice: false
-) {
-  // A composite control can supply its own transition list.
-  @if $properties {
-    &#{$target} {
-      @include -press-transition($properties);
-    }
-  }
-
-  $time: calc(#{motion-duration(feedback)} / 2);
-  @if $label {
-    @include motion-safe {
-      & > #{$label} {
-        transition: translate motion-duration(spatial) $motion-easing-settle;
-      }
-    }
-  }
-
+// Keep one enabled-state predicate per input mode. A stretched link and
+// its card both have to be enabled. A choice also responds to its label.
+@mixin -press-trigger($through: null, $choice: false) {
   $enabled: ":not(:disabled, [aria-disabled='true'], [readonly], [data-cta-busy])";
   $control: ":is(a[href], button, summary, [role='tab'], input, textarea, select)#{$enabled}";
   @if $choice {
@@ -297,33 +273,69 @@ $-slide-positions: (
 
     @media (hover: #{$pointer}) {
       &#{$active} {
+        @content;
+      }
+    }
+  }
+}
+
+// Move only a plain label. Keep the element doing the hit testing still.
+@mixin press-feedback(
+  $ink,
+  $properties: (),
+  $target: '',
+  $through: null,
+  $label: null,
+  $shadow: null,
+  $choice: false,
+  $variable-shadow: false
+) {
+  // A composite control can supply its own transition list.
+  @if $properties {
+    &#{$target} {
+      @include -press-transition($properties);
+    }
+  }
+
+  $time: calc(#{motion-duration(feedback)} / 2);
+  @if $label {
+    @include motion-safe {
+      & > #{$label} {
+        translate: var(--local-press-label, none);
+        transition: translate
+          var(--local-press-label-time, #{motion-duration(spatial)})
+          var(--local-press-label-curve, #{$motion-easing-settle});
+      }
+    }
+  }
+
+  // Keep surface values off the expensive selector. Only the guard applies
+  // them. A disabled or cancelled press can never paint the wash.
+  @include -press-trigger($through, $choice) {
+    &#{$target} {
+      @include motion-safe {
         @if $label {
-          @include motion-safe {
-            & > #{$label} {
-              translate: 0 1px;
-              transition: translate $time $motion-easing;
-            }
-          }
+          --local-press-label: 0 1px;
+          --local-press-label-time: #{$time};
+          --local-press-label-curve: #{$motion-easing};
         }
-        &#{$target} {
-          @include motion-safe {
-            transition-timing-function: $motion-easing;
-            transition-duration: $time;
-          }
 
-          @media screen and (forced-colors: none) {
-            // A translucent inset mixes with the existing paint, including a
-            // selected or checked surface. Leave the content and focus ring alone.
-            $wash: inset 0 0 0 100vmax $ink;
-            @if $shadow {
-              box-shadow: $shadow, $wash;
-            } @else {
-              box-shadow: $wash;
-            }
+        transition-timing-function: $motion-easing;
+        transition-duration: $time;
+      }
 
-            @content;
-          }
+      @media screen and (forced-colors: none) {
+        $wash: inset 0 0 0 100vmax $ink;
+        @if $shadow {
+          box-shadow: $shadow, $wash;
+        } @else if $variable-shadow {
+          --local-press-wash: #{$wash};
+
+          box-shadow: var(--local-press-shadow, var(--local-press-wash));
+        } @else {
+          box-shadow: $wash;
         }
+        @content;
       }
     }
   }
