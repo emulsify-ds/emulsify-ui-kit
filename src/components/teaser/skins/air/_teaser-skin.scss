@@ -297,6 +297,11 @@ $stretched: ':has(.teaser__heading-link--stretched)';
       $target: '::before',
       $properties: null
     );
+
+    // Both the stretched-link layer and the inline panel sit behind this copy.
+    .teaser__content {
+      @include glass.glass-group;
+    }
   }
 
   // Stretched panels share the decorative layer. Only create the

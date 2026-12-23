@@ -37,6 +37,7 @@
         $solid-paint: var(--local-callout-background-solid),
         $background-property: background
       );
+      @include glass.glass-group;
     }
 
     @media (width < 14rem) {

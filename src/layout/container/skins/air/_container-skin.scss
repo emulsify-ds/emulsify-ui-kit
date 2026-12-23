@@ -47,6 +47,7 @@
     @include layer-surface(
       var(--container-background-color, var(--clr-background))
     );
+    @include glass.glass-group;
 
     padding: var(--container-padding, #{space(16)});
     border: var(--bw-sm) solid var(--container-border-color, var(--clr-border));

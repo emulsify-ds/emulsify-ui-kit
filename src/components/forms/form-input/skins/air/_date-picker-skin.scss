@@ -36,6 +36,7 @@
   .form-input__picker {
     // Unlike the native select picker, the date/time picker opens a modal.
     @include glass.glass(regular, $backdrop: always, $elevation: modal);
+    @include glass.glass-group;
 
     border-color: var(--clr-border);
     border-radius: var(--r-xl);
@@ -115,7 +116,7 @@
 
     [aria-selected='true'] > & {
       @include state-enter;
-      @include glass.glass(primary, $backdrop: always);
+      @include glass.glass(primary);
 
       border-color: var(--clr-link);
       font-weight: font-weight('primary-bold');
@@ -147,7 +148,7 @@
   }
 
   .form-input__picker-button.form-input__picker-button--apply {
-    @include glass.glass(primary, $backdrop: always);
+    @include glass.glass(primary);
 
     color: var(--clr-background);
 

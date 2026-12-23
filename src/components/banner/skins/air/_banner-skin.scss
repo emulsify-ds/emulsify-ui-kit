@@ -95,6 +95,7 @@
 
   .banner__content {
     @include layer-surface($background-color: null);
+    @include glass.glass-group;
 
     padding: var(--banner-padding, #{space(32)} #{space(12)});
     color: var(--clr-body);

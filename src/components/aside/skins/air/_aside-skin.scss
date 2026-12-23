@@ -26,6 +26,7 @@
         $paint: var(--local-aside-background),
         $solid-paint: var(--local-aside-background-solid)
       );
+      @include glass.glass-group;
     }
 
     // stylelint-disable-next-line order/order -- Keep generated descendant rules after the aside declarations.

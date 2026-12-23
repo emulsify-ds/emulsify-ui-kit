@@ -48,6 +48,7 @@
         $paint: var(--search-background-color-panel, #{glass.paint(regular)}),
         $solid-paint: var(--search-background-color-panel, var(--clr-layer))
       );
+      @include glass.glass-group;
 
       border-radius: var(--r-lg);
     }
