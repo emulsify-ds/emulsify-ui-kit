@@ -151,7 +151,7 @@ jobs:
         run: npm run test:layout -- ${{ matrix.skin != 'default' && format('--skin {0}', matrix.skin) || '' }} --report "$RUNNER_TEMP/layout-stability.json"
       - name: Upload layout stability measurements
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ matrix.skin == 'none' && 'storybook-layout-stability-structure' || matrix.skin == 'classic' && 'storybook-layout-stability-classic' || 'storybook-layout-stability' }}
           path: ${{ runner.temp }}/layout-stability.json
@@ -237,7 +237,7 @@ jobs:
           --examples --report "$RUNNER_TEMP/rendered-contrast.json"
       - name: Upload rendered contrast report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: rendered-contrast-${{ matrix.group }}-${{ matrix.profile.skin }}-${{ matrix.profile.palette }}-${{ matrix.profile.settings }}
           path: ${{ runner.temp }}/rendered-contrast.json
@@ -339,7 +339,7 @@ jobs:
           npm ci
           npm run build
           npm pack --pack-destination "$RUNNER_TEMP"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ matrix.cli == 'step97' && 'emulsify-cli-step97' || 'emulsify-cli' }}
           path: ${{ runner.temp }}/emulsify-cli-*.tgz
@@ -356,9 +356,10 @@ jobs:
       - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .nvmrc
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8.0.2
         with:
           pattern: emulsify-cli*
+          merge-multiple: false
           path: ${{ runner.temp }}/packages
       - name: Install both CLIs separately
         run: |
@@ -446,7 +447,7 @@ jobs:
         uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .nvmrc
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: emulsify-cli
           path: ${{ runner.temp }}/emulsify-cli
@@ -590,7 +591,7 @@ jobs:
             -C emulsify_drupal_starter .
       - name: Share built Drupal starter
         if: matrix.platform == 'drupal' && (matrix.skin == 'none' || (matrix.skin == 'air' && matrix.colorways == 'all'))
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ matrix.skin == 'none' && 'drupal-render-starter-structure' || 'drupal-render-starter' }}
           path: ${{ runner.temp }}/drupal-starter.tgz
@@ -648,7 +649,7 @@ jobs:
           tools: composer:v2
           coverage: none
       - name: Cache Composer downloads
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: ${{ env.COMPOSER_CACHE_DIR }}
           key: ${{ runner.os }}-drupal-render-${{ hashFiles('tests/render/setup-drupal.sh') }}
@@ -658,7 +659,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Download built Drupal starter
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8.0.2
         with:
           name: ${{ matrix.skin == 'none' && 'drupal-render-starter-structure' || 'drupal-render-starter' }}
           path: ${{ runner.temp }}
@@ -725,7 +726,7 @@ jobs:
           tools: composer:v2
           coverage: none
       - name: Cache Composer downloads
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: ${{ env.COMPOSER_CACHE_DIR }}
           key: ${{ runner.os }}-wordpress-render-${{ hashFiles('.render-runtime/emulsify-wordpress/composer.lock') }}
