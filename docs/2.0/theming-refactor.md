@@ -252,6 +252,10 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
+- [ ] [144 · Glass rims](refinement-prompts.md#144-glass-rims) · `2.0/144-glass-rims` — Draw rims for each surface's tint, and keep an edge with increased contrast.
+- [ ] [145 · Glass groups](refinement-prompts.md#145-glass-groups) · `2.0/145-glass-groups` — Give each glass panel one backdrop for the controls inside it.
+- [ ] [146 · Glass edges](refinement-prompts.md#146-glass-edges) · `2.0/146-glass-edges` — Match glass edges and depth to each surface's role.
+- [ ] [147 · Glass feedback](refinement-prompts.md#147-glass-feedback) · `2.0/147-glass-feedback` — Press every glass control the same way, and open floating panels with one entrance.
 - [ ] [141 · Visual review gate](refinement-prompts.md#141-visual-review-gate) · `2.0/141-visual-review` — Require a Percy build for the release PR.
 - [ ] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` — Publish what has been verified, and script the screen-reader sessions.
 - [ ] [143 · Release candidates](refinement-prompts.md#143-release-candidates) · `2.0/143-release-candidates` — Follow Core's release branch and the CLI candidate, so the recheck tests what will publish.
