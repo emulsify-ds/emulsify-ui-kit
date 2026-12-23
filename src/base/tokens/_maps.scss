@@ -735,31 +735,46 @@ $typography: (
     'letter-spacing': var(--ls-h5, 0),
   ),
   'body-xl': (
-    'font-family': var(--ff-body-role, system-ui, sans-serif),
+    'font-family': var(
+        --ff-body-role,
+        var(--ff-secondary, system-ui, sans-serif)
+      ),
     'font-weight': var(--fw-secondary-normal, 400),
     'line-height': var(--lh-loose, 1.5),
     'font-size': var(--fs-lead, 1.25rem),
   ),
   'body-l': (
-    'font-family': var(--ff-body-role, system-ui, sans-serif),
+    'font-family': var(
+        --ff-body-role,
+        var(--ff-secondary, system-ui, sans-serif)
+      ),
     'font-weight': var(--fw-secondary-normal, 400),
     'line-height': var(--lh-loose, 1.5),
     'font-size': var(--fs-lead, 1.25rem),
   ),
   'body': (
-    'font-family': var(--ff-body-role, system-ui, sans-serif),
+    'font-family': var(
+        --ff-body-role,
+        var(--ff-secondary, system-ui, sans-serif)
+      ),
     'font-weight': var(--fw-secondary-normal, 400),
     'line-height': var(--lh-loose, 1.5),
     'font-size': var(--fs-body, 1rem),
   ),
   'body-s': (
-    'font-family': var(--ff-body-role, system-ui, sans-serif),
+    'font-family': var(
+        --ff-body-role,
+        var(--ff-secondary, system-ui, sans-serif)
+      ),
     'font-weight': var(--fw-secondary-normal, 400),
     'line-height': var(--lh-loose, 1.5),
     'font-size': var(--fs-small, 0.9375rem),
   ),
   'body-xs': (
-    'font-family': var(--ff-body-role, system-ui, sans-serif),
+    'font-family': var(
+        --ff-body-role,
+        var(--ff-secondary, system-ui, sans-serif)
+      ),
     'font-weight': var(--fw-secondary-normal, 400),
     'line-height': var(--lh-loose, 1.5),
     'font-size': var(--fs-x-small, 0.8125rem),

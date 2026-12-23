@@ -3,6 +3,7 @@
  */
 
 import { heroStory, rollingStats, storyPreviews } from './storybook-cases.mjs';
+import { checkFontCoverage, measureFonts } from './layout-fonts.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -37,14 +38,7 @@ const buildDir = values['storybook-dir'];
 const { entries } = JSON.parse(
   await readFile(join(buildDir, 'index.json'), 'utf8'),
 );
-const groups = new Set(['Components', 'Layout', 'Examples']);
-const stories = Object.values(entries).filter(
-  ({ id, title, type }) =>
-    type === 'story' &&
-    (groups.has(title.split('/')[0]) ||
-      id === 'guides-colorway-builder--colorway-builder' ||
-      id === 'guides-skin-settings--skin-settings'),
-);
+const stories = Object.values(entries).filter(({ type }) => type === 'story');
 if (!stories.length)
   throw new Error('No stories found in the Storybook index.');
 
@@ -360,8 +354,10 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
   const issues = new Set();
   const page = await browser.newPage({ type: 'window' });
   const checkMedia = watchErrors(page, baseUrl, issues);
+  const example = entries[id].title.startsWith('Examples/');
   try {
     await page.setViewport(viewport);
+    if (example) await page.setCacheEnabled(false);
     await page.evaluateOnNewDocument(startLayoutObserver);
     await page.setRequestInterception(true);
     await applySettingsPreset(page, baseUrl, values);
@@ -388,6 +384,9 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
     );
     if (storyError) throw new Error(`Storybook preview error: ${storyError}`);
     await waitForPreviewGlobals(page, values);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
     const localFrames = page
       .frames()
       .filter((frame) => frame.url().startsWith(`${baseUrl}/`));
@@ -401,6 +400,9 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
       errors: media.flatMap((frame) => frame?.errors ?? []),
       loaded: media.flatMap((frame) => frame?.loaded ?? []),
     });
+    for (const problem of await page.evaluate(checkFontCoverage))
+      issues.add(problem);
+    if (example) measurements.fonts = await measureFonts(page, values, issues);
     if (openers.has(id)) {
       for (const problem of await page.evaluate(checkHero, args))
         issues.add(problem);
@@ -463,7 +465,9 @@ function report(results) {
 
   let failed = 0;
   let allowed = 0;
-  for (const { id, args, width, height, cls, issues } of results) {
+  for (const { id, args, width, height, cls, issues, fonts } of results) {
+    if (fonts)
+      console.log(`${id} ${width}×${height}: ${fonts.bytes} font bytes`);
     const knownShift = !args && clsAllowlist[id]?.[width];
     const problems = [...issues];
     if (cls > threshold) {

@@ -277,6 +277,14 @@ test('waits for Serif only on stories using the applied heading face', async () 
     value: [
       {
         family,
+        unicodeRange: 'U+460-52F',
+        load: () => {
+          throw new Error('Unrequested script');
+        },
+      },
+      {
+        family,
+        unicodeRange: 'U+0-FF, U+131',
         load: () => {
           requests += 1;
           if (requests > 1) return Promise.reject(new Error('Missing font'));
@@ -285,6 +293,7 @@ test('waits for Serif only on stories using the applied heading face', async () 
       },
       {
         family,
+        unicodeRange: 'U+0000-00FF',
         load: () => {
           throw new Error('Obsolete face');
         },

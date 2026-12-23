@@ -11578,7 +11578,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--ff-secondary skin sets the secondary font family. pull-quote"
+              data-token-keywords="--ff-secondary skin sets the secondary font family. accordion banner container jump-menu page-title pull-quote tags video"
             >
               <button
                 aria-label="Copy --ff-secondary"
@@ -11625,7 +11625,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by pull-quote.
+                Used by accordion, banner, container, jump-menu, page-title, pull-quote, tags, video.
               </p>
             </li>
             <li

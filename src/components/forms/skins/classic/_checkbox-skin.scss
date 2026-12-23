@@ -53,6 +53,9 @@
 
     &:checked::after {
       @include state-enter;
+
+      // The switch's check mark is outside Inter's published ranges.
+      font-family: system-ui;
     }
   }
 }

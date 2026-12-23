@@ -211,11 +211,14 @@ export function createStorybookTheming({
       if (loaded.emulsifySkin) await applySkin(skin, loaded.emulsifySkin.css);
       const faces = Array.from(document.fonts ?? []).filter(
         /**
-         * Identify the bundled heading face.
+         * Select the Latin face for the preview headings. Google starts
+         * its Latin range at U+0000, which Chrome serializes as U+0.
          * @param {FontFace} face - Registered font.
          * @returns {boolean} Whether this face matches the Serif preset.
          */
-        (face) => face.family === 'Source Serif 4',
+        (face) =>
+          face.family === 'Source Serif 4' &&
+          /(?:^|,)\s*U\+0+-/iu.test(face.unicodeRange),
       );
       const serif = loaded.emulsifySkin ? faces.at(-1) : faces[0];
       try {
