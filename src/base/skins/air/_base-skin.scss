@@ -11,7 +11,7 @@
   @include meta.load-css('../../../base/motion/motion-keyframes');
 
   // A surface owns its rim recipe, including on a pseudo-element.
-  @each $name in surface, top-strength, ring-strength, glow-strength {
+  @each $name in surface, rims, top-strength, ring-strength, glow-strength {
     @property --local-glass-#{$name} {
       inherits: false;
       syntax: '*';
@@ -70,13 +70,6 @@
   @media (prefers-color-scheme: dark) {
     :root {
       @include glass.dark-scheme;
-    }
-  }
-
-  @media (prefers-contrast: more) {
-    :root,
-    [data-component-colorway] {
-      @include glass.contrast-edges;
     }
   }
 }

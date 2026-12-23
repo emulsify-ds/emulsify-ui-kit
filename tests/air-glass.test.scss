@@ -112,6 +112,17 @@
 
 @include test.describe('Air glass rims') {
   @each $surface in regular, control, clear, photo, primary, inverse, media {
+    @include test.it('keeps an edge on #{$surface} at increased contrast') {
+      @if $surface == primary or $surface == media {
+        @include test.assert-equal(glass.contrast-rims($surface), 0 0 transparent);
+      } @else {
+        @include test.assert-equal(
+          glass.contrast-rims($surface),
+          inset 0 0 0 1px var(--clr-border)
+        );
+      }
+    }
+
     @include test.it('selects the rim strengths on the #{$surface} painter') {
       @include test.assert {
         @include test.output {
@@ -129,9 +140,9 @@
               --local-glass-ring-strength: 14%;
               --local-glass-glow-strength: 5%;
             } @else if $surface == inverse {
-              --local-glass-top-strength: var(--local-glass-opposite-top-rim-opacity, 28%);
-              --local-glass-ring-strength: var(--local-glass-opposite-rim-opacity, 14%);
-              --local-glass-glow-strength: var(--local-glass-opposite-glow-opacity, 5%);
+              --local-glass-top-strength: calc(90% - var(--local-glass-top-rim-opacity, 62%));
+              --local-glass-ring-strength: calc(36% - var(--local-glass-rim-opacity, 22%));
+              --local-glass-glow-strength: calc(13% - var(--local-glass-glow-opacity, 8%));
             } @else {
               @if $surface == primary {
                 --local-glass-top-strength: 42%;
