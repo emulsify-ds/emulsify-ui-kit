@@ -10,6 +10,7 @@ answers stay clear of the toggle’s focus ring. The optional Hero entrance play
 loads and keeps the heading and media visible. Icons follow system colors in forced colors mode.
 Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. The layout check
 tracks font bytes and script coverage. Contract checks limit component CSS bytes in each skin.
+CI compares the public API across revisions and flags undeclared breaking changes.
 Drupal projects can deploy generated components and shared assets without source files.
 See docs/migration-2.0.md for the upgrade from 1.x.
 

@@ -34,9 +34,10 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run test:storybook-inventory` | [Compare stories and Docs across builds](docs/storybook-conventions.md#compare-storybook-builds). |
 | `npm run lint` | Run ESLint and Stylelint. |
 | `npm test` | Run the Jest suite with coverage. |
-| `npm run test:contract` | Check component contracts, guide links and size budgets including component CSS. |
-| `npm run test:sass` | Run Sass True assertions and check Sass compilation errors. |
-| `npm run validate` | Run lint, skin and component contract checks, release and Sass tests, token contrast checks, and Jest. |
+| `npm run test:contract` | Check contracts, guide links and size budgets including CSS. |
+| `npm run test:api` | Check the public API. Regenerate with `npm run api:baseline`. |
+| `npm run test:sass` | Check Sass assertions and compilation errors. |
+| `npm run validate` | Run lint, skin, contract, API, release, Sass, token contrast and Jest checks. |
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
 | `npm run components:index` | Regenerate the full and compact component indexes. |
 | `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |

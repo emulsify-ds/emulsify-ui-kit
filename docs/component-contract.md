@@ -28,6 +28,28 @@ The existing components stay `stable`. New components ship as `experimental`, wh
 
 Storybook reads maturity from the generated component index and shows a Docs notice and a sidebar filter tag for non-stable components. After a YAML status change, update the story tag and regenerate the indexes. For a deprecation, set `thirdPartySettings.emulsify.replacement` in the component YAML to the replacement’s name and explain the transition in the docs.
 
+## Public API baseline
+
+[The generated manifest](../tests/api/public-api.json) records the current 2.0 candidate. R6 refreshes it at the release commit to record the 2.0.0 API. Keep updating it alongside the source on later branches. Git retains the released version.
+
+| Scope | What the comparison checks |
+| --- | --- |
+| Components and layouts | Names, prop types, nullability, required fields, enum values, nested fields and array items, slots, BEM blocks, elements and modifiers, CSS and JavaScript hooks, data attributes and their indexed values, behavior names and the kit events each behavior sends and handles. |
+| Base and Twig | Token custom property names, focus and skin hooks, the exported mixin and function names in the [Base API](styling.md#base-api), the component ID format and the `@base` and `@layout` namespaces. |
+
+The gate protects stable and deprecated entries until removal. Experimental entries have their own section. CI reports their changes and requires an up-to-date manifest, but they can change in a minor release. Moving a stable entry to experimental removes it from the protected API.
+
+Removing or renaming a protected item, dropping an allowed value, narrowing a type, disallowing null or requiring a formerly optional or new field breaks the contract. For example, accepting only integers where a prop took numbers breaks callers. Adding an optional prop or accepting another enum value is compatible. CI lists additions in the job summary.
+
+Review defaults, conditional schema rules, event payloads, Sass arguments, styling and behavior separately. The generator reads literal `emulsify:` event names in runtime `dispatchEvent` and `addEventListener` calls. It excludes editor events and private helpers.
+
+### Update the baseline
+
+1. Edit the source, regenerate affected tokens and run `npm run components:index`. Run `npm run api:baseline` and review `git diff -- tests/api/public-api.json`. Commit the generated changes with the source.
+2. Run `npm run test:api` to check freshness. This runs in `npm run validate` too. A declaration never excuses a stale baseline.
+3. For a breaking change, write [migration notes](migration-2.0.md) and declare it in a PR commit. Use a header such as `feat(heading)!: rename the level prop` or a separate footer paragraph such as `BREAKING CHANGE: Pass heading__rank in place of heading__level.` Keep the declaration in the final merge message.
+4. To repeat the [public-api job](../.github/workflows/tests.yml) locally, check out the PR head and run `npm run test:api -- origin/release-2.x HEAD` with both histories available. It compares the committed manifests and reads only commits in the PR. The first run against a branch without a manifest establishes the baseline.
+
 ## Refining a component
 
 1. Bring its component YAML, Twig, SCSS, JavaScript, docs, and stories up to the contract. Reuse the [shared prop contracts](prop-contracts.md), including CTA and the Container props for sections.
@@ -35,6 +57,6 @@ Storybook reads maturity from the generated component index and shows a Docs not
 3. Add a Jest test for any logic. Keep tests that need repository-only tools under `tests/components/` or `tests/layout/`. Refresh markup snapshots with `npm test -- --updateSnapshot --runTestsByPath tests/markup/markup.test.js` and review the changes.
 4. Follow [the component npm package guide](component-npm-packages.md) for any new runtime package.
 5. Update `system.emulsify.json` with the component and its actual include dependencies. Record changes that affect existing consumers in [the migration guide](migration-2.0.md).
-6. Run `npm run components:index` and include index updates in the component's commit. Run `npm run validate`, `npm run build`, `npm run storybook-build`, `npm run a11y`, and `npm run test:layout` and check the emitted assets. Follow [the Git workflow](../AGENTS.md#git).
+6. Run `npm run components:index` and [update the baseline](#update-the-baseline) for any API changes. Include generated updates in the component's commit. Run `npm run validate`, `npm run build`, `npm run storybook-build`, `npm run a11y`, and `npm run test:layout` and check the emitted assets. Follow [the Git workflow](../AGENTS.md#git).
 
 Start new components with `npm run new:component -- <name>`. Add `--section` for a Container wrapper or `--behavior` for a documented behavior stub. The scaffold creates the component files, a render test, the manifest entry, a skin slot, and an empty module beside it for each kit skin. Nested names such as `navigation/section` and `forms/<name>` set the component group, manifest path, and matching test directory. The SDC ID uses the last path segment. A navigation scaffold includes Base Navigation by ID and declares `navigation/base` in the manifest. Replace each `TODO(scaffold)` line with component-specific text before committing. The contract rejects this marker in any component file. [Skin authoring commands](styling.md#skins)
