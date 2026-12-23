@@ -24,6 +24,11 @@ Run `npm run a11y` from the kit to build Storybook and audit the stories with th
 
 Pa11y checks the preview document and the iframe element. Review the embedded document and provider controls separately.
 
+After building Storybook, run both checks across Components, Layout and Examples. Each uses Air by default. Append `-- --skin classic` or `-- --skin none` to repeat it in Classic or Structure only.
+
+- `npm run test:forced-colors` emulates light and dark contrast themes in Chrome. It checks visible SVG fills and strokes against the system palette, checks masked symbols against their backgrounds and looks for missing field borders and keyboard focus indicators.
+- `npm run test:text-spacing` compares text before and after applying [WCAG 1.4.12 text spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html) at 1280px and 390px. It sets line height to 1.5, paragraph spacing to 2em, letter spacing to 0.12em and word spacing to 0.16em. It reports text newly clipped by hidden or clipped overflow. Check for overlapping text and loss of functionality by hand.
+
 ## Show status without relying on color
 
 Choose a status based on the attention a message needs. Use words that describe the state. Draw the status icon in the body or heading color and pair it with a readable label. Use the accent role for a stripe, tint, or other decoration.

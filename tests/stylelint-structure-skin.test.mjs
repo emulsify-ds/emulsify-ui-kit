@@ -3,8 +3,10 @@
  */
 
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
+import scss from 'postcss-scss';
 import stylelint from 'stylelint';
 
 const root = resolve(import.meta.dirname, '..');
@@ -222,6 +224,45 @@ test('both partials reject palette references and important declarations', async
     );
   }
   assert.deepEqual(await check(code, directory + 'fixture.scss'), []);
+});
+
+test('only Icon can force inherited ink, and only in forced colors', async () => {
+  const file = 'src/components/icon/_icon-structure.scss';
+  const code = await readFile(resolve(root, file), 'utf8');
+  assert.deepEqual(await check(code, file), []);
+
+  // Core checks the file, selector, property and value. Guard the enclosing
+  // media query here because the exception has no media condition option.
+  const important = [];
+  scss.parse(code).walkDecls((decl) => {
+    if (!decl.important) return;
+    const rule = decl.parent;
+    const media = rule.parent;
+    important.push([
+      media.name,
+      media.params,
+      rule.selector,
+      decl.prop,
+      decl.value,
+    ]);
+  });
+  assert.deepEqual(important, [
+    ['media', '(forced-colors: active)', ':where(.icon)', 'color', 'inherit'],
+  ]);
+
+  const example = ':where(.icon) { color: inherit !important; }';
+  for (const [source, path] of [
+    [example, directory + '_fixture-structure.scss'],
+    [example.replace('.icon', '.fixture'), file],
+    [example.replace('color', 'fill'), file],
+    [example.replace('inherit', 'CanvasText'), file],
+  ]) {
+    const warnings = await check(source, path);
+    assert.ok(
+      warnings.some(({ text }) => text.includes('!important')),
+      source,
+    );
+  }
 });
 
 test('only the Base structure file can declare important outline and hiding rules', async () => {

@@ -97,6 +97,10 @@ jobs:
         run: npm ci
       - name: Build Storybook
         run: npm run storybook-build
+      - name: Check icons and control boundaries in forced colors
+        run: npm run test:forced-colors ${{ matrix.skin != 'default' && format('-- --skin {0}', matrix.skin) || '' }}
+      - name: Check for clipping with increased text spacing
+        run: npm run test:text-spacing ${{ matrix.skin != 'default' && format('-- --skin {0}', matrix.skin) || '' }}
       - name: Check Canvas and Docs colorways before first paint
         if: matrix.skin == 'default'
         run: npm run test:storybook-colorways

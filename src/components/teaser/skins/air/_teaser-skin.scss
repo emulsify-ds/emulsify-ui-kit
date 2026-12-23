@@ -207,6 +207,11 @@ $stretched: ':has(.teaser__heading-link--stretched)';
       vertical-align: text-bottom;
       background-color: var(--clr-signal);
       mask: url('/assets/icons/calendar.svg') center / contain no-repeat;
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: CanvasText;
+      }
     }
   }
 

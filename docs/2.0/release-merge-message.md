@@ -7,8 +7,9 @@ Form Input, Gallery, Jump Menu, Language Navigation, Process List, Section Navig
 Choose Air or Classic, compose sections with colorways, gradients and media, and preview changes
 in Storybook 11. Emergency actions keep their text readable as focus and hover change. Accordion
 answers stay clear of the toggle’s focus ring. The optional Hero entrance plays once on cold
-loads and keeps the heading and media visible. Drupal projects can deploy generated components
-and shared assets without source files. See docs/migration-2.0.md for the upgrade from 1.x.
+loads and keeps the heading and media visible. Icons follow system colors in forced colors mode.
+Drupal projects can deploy generated components and shared assets without source files.
+See docs/migration-2.0.md for the upgrade from 1.x.
 
 BREAKING CHANGE: Use Node.js 26.13.0 or later, @emulsify/core ^5.0.0, Emulsify CLI 2.6.0 or later
 and the matching Drupal or WordPress starter release. Review the kit’s GPL-3.0-or-later license.

@@ -37,6 +37,12 @@
             "structureColorProperties": ["^--clr-focus$"],
             "importantExceptions": [
               {
+                "file": "**/src/components/icon/_icon-structure.scss",
+                "property": "color",
+                "selector": "^:where\\(\\.icon\\)$",
+                "value": "inherit"
+              },
+              {
                 "file": "**/src/base/_base-structure.scss",
                 "property": "outline",
                 "selector": "^:focus-visible$"
