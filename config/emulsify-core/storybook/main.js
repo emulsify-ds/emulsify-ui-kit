@@ -52,15 +52,13 @@ export function extendConfig(config, { env }) {
       ?.split(';').find((entry) => entry.startsWith('skin:'))?.slice(5);
     if (skin ? skin !== 'classic' : !${classicIsActive}) return;
 
-    for (const weight of ['Regular', 'Bold']) {
-      const font = document.createElement('link');
-      font.rel = 'preload';
-      font.as = 'font';
-      font.type = 'font/woff2';
-      font.crossOrigin = 'anonymous';
-      font.href = '${classicFontBase}/Inter-' + weight + '.woff2';
-      document.head.append(font);
-    }
+    const font = document.createElement('link');
+    font.rel = 'preload';
+    font.as = 'font';
+    font.type = 'font/woff2';
+    font.crossOrigin = 'anonymous';
+    font.href = '${classicFontBase}/inter-latin-wght-normal.woff2';
+    document.head.append(font);
   })();
 </script>`
       : config.previewHead,

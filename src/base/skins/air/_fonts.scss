@@ -1,3 +1,5 @@
+@use '../../typography/webfonts';
+
 $font-url: '/assets/fonts';
 
 /* Mona Sans */
@@ -66,13 +68,4 @@ $font-url: '/assets/fonts';
   src: local('Arial Italic'), local('Liberation Sans Italic');
 }
 
-/* Source Serif 4 */
-
-@font-face {
-  font-family: 'Source Serif 4';
-  font-weight: 200 900;
-  font-style: normal;
-  font-display: swap;
-  src: url('#{$font-url}/source-serif-4/SourceSerif4Variable-Roman.ttf.woff2')
-    format('woff2');
-}
+@include webfonts.source-serif-4;
