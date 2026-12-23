@@ -83,6 +83,27 @@
 }
 
 @include test.describe('Air glass context') {
+  @include test.it('resets blur below the panel without overriding a new ground') {
+    @include test.assert {
+      @include test.output {
+        .panel {
+          @include glass.glass-context;
+          @include glass.glass-group;
+        }
+      }
+
+      @include test.expect {
+        .panel {
+          --local-glass-context: #{' '};
+        }
+
+        :where(& .panel) > * {
+          --local-glass-context: initial;
+        }
+      }
+    }
+  }
+
   @include test.it(
     'activates contextual filters and resets them at solid surfaces'
   ) {
