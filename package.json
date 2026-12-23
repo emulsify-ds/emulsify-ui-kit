@@ -8,6 +8,7 @@
   },
   "scripts": {
     "a11y": "npm run storybook-build && node scripts/storybook-order.mjs && node scripts/a11y-variants.mjs",
+    "api:baseline": "node scripts/api-manifest.mjs",
     "audit": "sh -c 'node_modules/@emulsify/core/scripts/audit.js \"$@\"; status=$?; printf \"\\nAudit docs: https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md\\n\"; exit $status' --",
     "audit:twig-stories": "sh -c 'node_modules/@emulsify/core/scripts/audit-twig-stories.js \"$@\"; status=$?; printf \"\\nMigration docs: https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md\\n\"; exit $status' --",
     "build": "npm run ensure-dist && vite build --config node_modules/@emulsify/core/config/vite/vite.config.js",
