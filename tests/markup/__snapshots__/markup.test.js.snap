@@ -8962,7 +8962,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            513 tokens
+            514 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -11578,7 +11578,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--ff-secondary skin sets the secondary font family. accordion banner container jump-menu page-title pull-quote tags video"
+              data-token-keywords="--ff-secondary skin sets the secondary font family. pull-quote"
             >
               <button
                 aria-label="Copy --ff-secondary"
@@ -11625,7 +11625,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, banner, container, jump-menu, page-title, pull-quote, tags, video.
+                Used by pull-quote.
               </p>
             </li>
             <li
@@ -11676,6 +11676,58 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--ff-body-role skin sets the family for the body-xl through body-xs type styles. accordion banner container jump-menu page-title pull-quote tags video"
+            >
+              <button
+                aria-label="Copy --ff-body-role"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--ff-body-role)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --ff-body-role
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the family for the body-xl through body-xs type styles.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    'Source Serif 4', Georgia, serif
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    system-ui, sans-serif
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by accordion, banner, container, jump-menu, page-title, pull-quote, tags, video.
+              </p>
             </li>
             <li
               class="sb-token-card"
@@ -19654,7 +19706,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; line-height: 2; font-size: 1.5rem
+                    font-family: 'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif; font-weight: 400; line-height: 2; font-size: 1.5rem
                   </code>
                 </dd>
                 <dt>
@@ -19706,7 +19758,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; line-height: 2; font-size: 1.5rem
+                    font-family: 'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif; font-weight: 400; line-height: 2; font-size: 1.5rem
                   </code>
                 </dd>
                 <dt>
@@ -19758,7 +19810,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; line-height: 2; font-size: 1.125rem
+                    font-family: 'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif; font-weight: 400; line-height: 2; font-size: 1.125rem
                   </code>
                 </dd>
                 <dt>
@@ -19807,7 +19859,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; line-height: 2; font-size: 1rem
+                    font-family: 'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif; font-weight: 400; line-height: 2; font-size: 1rem
                   </code>
                 </dd>
                 <dt>
@@ -19859,7 +19911,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; line-height: 2; font-size: 0.75rem
+                    font-family: 'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif; font-weight: 400; line-height: 2; font-size: 0.75rem
                   </code>
                 </dd>
                 <dt>
@@ -34085,6 +34137,37 @@ exports[`Base/Typography Typography 1`] = `
                 class="sb-custom-property-name"
               >
                 var(--ff-body)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              body-role
+            </strong>
+            <span>
+              Air 
+              <code>
+                'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif
+              </code>
+            </span>
+            <span>
+              Classic 
+              <code>
+                'Source Serif 4', Georgia, serif
+              </code>
+            </span>
+            <button
+              aria-label="Copy var(--ff-body-role)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--ff-body-role)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--ff-body-role)
               </code>
             </button>
           </li>

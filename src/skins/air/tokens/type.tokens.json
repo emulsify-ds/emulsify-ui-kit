@@ -12,6 +12,10 @@
       "$value": "{font-family.primary}",
       "$type": "fontFamily"
     },
+    "body-role": {
+      "$value": "{font-family.body}",
+      "$type": "fontFamily"
+    },
     "heading": {
       "$value": "{font-family.primary}",
       "$type": "fontFamily"

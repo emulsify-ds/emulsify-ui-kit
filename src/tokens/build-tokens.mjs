@@ -563,6 +563,13 @@ async function writeSkinModule(name, source) {
   const declarations = Object.values(groups).flatMap(
     ({ source: group, prefix }) => {
       const entries = groupValues(group, cssValue, source);
+      if (group === 'font-family') {
+        // A change to the body or secondary stack in Skin Settings should
+        // also update the five composite body styles that follow it.
+        const role = skinSources.get(name)[group]['body-role'];
+        const reference = referencedProperty(role.$value);
+        if (reference) entries['body-role'] = `var(${reference})`;
+      }
       if (group === 'motion') {
         const { motion } = skinSources.get(name);
         // A project using the original hook also follows structural changes
