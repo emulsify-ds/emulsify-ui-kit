@@ -154,7 +154,7 @@ fields or safe processed markup.
 
 BREAKING CHANGE: Review overrides against the emulsify.* cascade layers. Normal unlayered rules
 beat layered styles regardless of specificity. Important declarations reverse layer order.
-Configure unlayered output if required.
+Configure unlayered output if required. Rebuild Storybook for each skin in unlayered mode.
 
 BREAKING CHANGE: Build DTCG sources with Style Dictionary and npm run tokens:build. Remove
 figma.tokens.json and @tokens-studio/sd-transforms. Migrate heading and body mixins to

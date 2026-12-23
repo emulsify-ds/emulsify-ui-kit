@@ -142,7 +142,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 
 ### Choose a skin
 
-Air is the default skin for builds and Storybook. It uses Mona Sans, glass surfaces, and violet and gold accents from the colorway roles. To keep the 1.x design with Inter, install with `--skin classic`. After a default install, run `emulsify skin add classic` followed by `emulsify skin use classic`. Restart the development build and Storybook. Pick **Classic** in the **Skin** toolbar to compare installed skins.
+Air is the default skin for builds and Storybook. It uses Mona Sans, glass surfaces, and violet and gold accents from the colorway roles. To keep the 1.x design with Inter, install with `--skin classic`. After a default install, run `emulsify skin add classic` followed by `emulsify skin use classic`. Restart the development build and Storybook. In layered builds, pick **Classic** in the **Skin** toolbar to compare installed skins. With [unlayered CSS](styling.md#cascade-layers), rebuild Storybook for each skin.
 
 The CLI records `system.skin` in `project.emulsify.json`. Use `emulsify skin list` to see available and installed skins, `emulsify skin use none` to disable the design, and `emulsify skin remove classic` to remove an inactive, unmodified Classic and its unshared assets.
 

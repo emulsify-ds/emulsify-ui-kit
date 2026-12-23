@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [138 · Unlayered previews](refinement-prompts.md#138-unlayered-previews) · `2.0/138-unlayered-previews` — Show only skins an unlayered Storybook build can render correctly.
 - [ ] [139 · API baseline](refinement-prompts.md#139-api-baseline) · `2.0/139-api-baseline` — Record the public API and fail on undeclared breaking changes.
 - [ ] [140 · Dependency review](refinement-prompts.md#140-dependency-review) · `2.0/140-dependency-review` — Clear the high advisories in development tools, and update CI actions.
 - [ ] [141 · Visual review gate](refinement-prompts.md#141-visual-review-gate) · `2.0/141-visual-review` — Require a Percy build for the release PR.
@@ -354,3 +353,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [135 · Forced colors and spacing](refinement-prompts.md#135-forced-colors-and-spacing) · `2.0/135-forced-colors-and-spacing` · [#353](https://github.com/emulsify-ds/emulsify-ui-kit/pull/353) — Give icons system colors, and check forced colors and text spacing.
 - [x] [136 · Fonts](refinement-prompts.md#136-fonts) · `2.0/136-fonts` · [#354](https://github.com/emulsify-ds/emulsify-ui-kit/pull/354) — Use Mona Sans for Air body styles, serve variable Inter and Source Serif 4 by script, match local fallbacks and check coverage and cold font bytes.
 - [x] [137 · Press guards](refinement-prompts.md#137-press-guards) · `2.0/137-press-guards` · [#355](https://github.com/emulsify-ds/emulsify-ui-kit/pull/355) — Share hover and press guards across variants and budget raw component CSS in each skin.
+- [x] [138 · Unlayered previews](refinement-prompts.md#138-unlayered-previews) · `2.0/138-unlayered-previews` · [#356](https://github.com/emulsify-ds/emulsify-ui-kit/pull/356) — Limit unlayered previews to the built skin and compare them with separate builds.

@@ -256,6 +256,8 @@ jobs:
           writeFileSync(path, source.replace(defaultSetting, '$layers: false !default;'));
           NODE
       - name: Build and verify unlayered CSS
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
         run: |
           check_unlayered_css() {
             node --input-type=module - "$@" <<'NODE'
@@ -279,9 +281,15 @@ jobs:
             EMULSIFY_SKIN="$skin" npm run build
             check_unlayered_css dist components
             node tests/cli/verify-structure.mjs --unlayered
+            mkdir -p "$RUNNER_TEMP/reference/$skin"
+            cp dist/base/base.css dist/layout/layout.css components/heading/heading.css "$RUNNER_TEMP/reference/$skin/"
           done
-          npm run storybook-build
-          check_unlayered_css dist components .out
+          # Keep Air last for the Base load-order check below.
+          for skin in none classic air; do
+            EMULSIFY_SKIN="$skin" npm run storybook-build
+            check_unlayered_css dist components .out
+            node tests/cli/verify-unlayered.mjs "$skin" "$RUNNER_TEMP/reference"
+          done
       - name: Verify Air Heading sizes with Base loaded last
         env:
           PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
