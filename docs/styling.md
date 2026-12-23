@@ -422,8 +422,14 @@ Load `src/skins/air/lib/_glass.scss` by a relative Sass path from an Air module.
 | `clear` | Translucent controls on the brand gradient |
 | `media` | Dark clear controls over media in either variation |
 | `primary` | Filled buttons tinted with the link role |
-| `inverse` | Postcard panels with inverse ink |
+| `inverse` | Postcard and Tabs panels with inverse ink |
 | `photo` | Panels over photographs with a variation-specific brightness adjustment |
+
+The tint determines the white inset rims. Light tints use a 62% top highlight, 22% ring and 8% inner glow. Dark tints use 28%, 14% and 5%. Both have a 10% bottom edge. Media always uses the dark set. Inverse panels use the opposite set. Primary keeps its 42% top highlight and takes its ring and glow from the local scheme.
+
+Base applies `glass.light-scheme` and `glass.dark-scheme` at colorway boundaries. When switching the color roles of a subtree, include `glass.inverse-scope` alongside the inverse roles, as in `.tabs__panel` and the Postcard Teaser’s `.teaser__content`. A nested card then uses the same opacity and rims as on a section of that scheme. Keep surface adjustments on the element or pseudo-element that paints the glass.
+
+`glass.glass()` marks that painter with the private, non-inheriting `--local-glass-surface` property. Run `npm run test:glass` against a static Storybook build to compare the computed inset shadows in both variations, check increased contrast and confirm that Classic and Structure only have no Air markers or rims.
 
 Media glass darkens the backdrop to 80% brightness before applying the 32% black tint so white icons remain readable over bright images. The hover tint is 40%. Add `glass.media-focus` to the control's focus-visible treatment to keep a dark and light ring over changing frames. `glass.paint()` supplies the recipe tint for a component hook fallback. Pass a complete custom tint as `$paint` and an opaque alternative as `$solid-paint` when a component exposes its own paint hook. Pass `$background-property: background` when a component hook accepts a complete CSS background. Pass `$shadow` when the component already offers its own shadow hook. Keep `--glass-shadow` in that hook’s fallback chain. Use `glass.hairline()` for thin lines on content surfaces. [Air recipe](2.0/theming-refactor.md#the-air-skin)
 
@@ -453,7 +459,7 @@ For solid Air, set `--glass-blur: 0` and `--glass-opacity: 100%` on `:root`. Whe
 
 Give small Air controls a visible boundary. Use `glass.control-edge()` for an existing border or `@include glass.inset-control-edge` for a borderless control such as a Social link. The inset stroke preserves the hit area and gives way to the focus ring. Both use body ink at 56% in light and 40% in dark. Media controls use white over their dark tint. Keep `glass.hairline()` on cards and panels (16% in light, 18% in dark).
 
-With `prefers-contrast: more`, Air uses the solid paint for each glass surface, removes backdrop filters, inset rims and inner glow, and keeps the outer elevation. Glass edges and hairlines use 76% ink. Air and Classic strengthen muted dividers and use a 3px focus ring. Fields keep their existing border role. Check custom borders and solid paints in both variations, including [rendered edge contrast](#check-rendered-contrast).
+With `prefers-contrast: more`, Air uses solid paint without a backdrop filter and keeps the outer elevation. A 1px inset ring in `--clr-border` replaces the white rims and glow without changing layout. Primary and media keep their distinct solid fills without a ring. Control edges and hairlines use 76% ink. Air and Classic strengthen muted dividers and use a 3px focus ring. Fields keep their existing border role. Check custom borders and solid paints in both variations, including [rendered edge contrast](#check-rendered-contrast).
 
 ### Hover and keyboard focus
 

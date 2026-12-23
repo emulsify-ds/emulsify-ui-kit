@@ -870,6 +870,51 @@ them, update CI actions and verify the lockfile, clean install and
 affected workflows.
 ```
 
+### 144 Glass rims
+
+```text
+Implement only 144 on 2.0/144-glass-rims. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Draw Air's glass rims for each surface's own tint: media always takes
+the dark set and inverse the set of its tint. Carry the inverse scheme's
+glass values into inverse scopes, and keep a border-role edge with
+increased contrast. Add npm run test:glass.
+```
+
+### 145 Glass groups
+
+```text
+Implement only 145 on 2.0/145-glass-groups. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Let a glass panel own the backdrop for the controls in its flow, so they
+keep their tint, rims and depth without a second backdrop filter. Keep
+floating descendants and controls over scrolling content blurred.
+```
+
+### 146 Glass edges
+
+```text
+Implement only 146 on 2.0/146-glass-edges. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Give floating and modal glass panels the glass hairline, glass controls
+the control edge and resting bars flat depth. Paint Process List markers
+flat and the Aside with panel glass.
+```
+
+### 147 Glass feedback
+
+```text
+Implement only 147 on 2.0/147-glass-feedback. Follow the working
+agreement in docs/2.0/refinement-prompts.md.
+
+Give every glass control Air's press feedback, with no change in size.
+Open the Main, Language, Search, Select and Combobox panels with one
+entrance from their trigger.
+```
+
 ### 141 Visual review gate
 
 ```text
@@ -909,7 +954,7 @@ and lockfile for 105. Leave npm switches to R2 and R3.
 Implement only 105 on 2.0/105-integration-recheck-143. Follow the working
 agreement in docs/2.0/refinement-prompts.md. Rerun the 97l integration
 prompt and the matrix in docs/2.0/integration-checks.md on the exact
-release-2.x candidate after 143. Cover steps 99–143.
+release-2.x candidate after 143. Cover steps 99–147.
 
 Verify the Storybook theme, inventory and full-page examples. Check the
 updated components, backgrounds, motion and deep links. Inspect installed

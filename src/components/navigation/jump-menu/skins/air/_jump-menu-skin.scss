@@ -149,6 +149,8 @@
         @supports (container-type: inline-size scroll-state) {
           // Only the paint gets a filter, so the sticky bar keeps the existing
           // containing blocks for the scroll buttons and the stuck-state query.
+          --local-glass-surface: initial;
+
           background-color: transparent;
           -webkit-backdrop-filter: none;
           backdrop-filter: none;

@@ -97,8 +97,9 @@
     }
 
     &:disabled {
+      @include glass.disabled-shadow;
+
       opacity: var(--op-60);
-      box-shadow: none;
     }
 
     &:where(a[href], button:enabled):where(

@@ -160,8 +160,6 @@ $panel-roles:
           transparent
         ),
         #{glass.paint(inverse, $tint: var(--local-tabs-surface))};
-      --local-glass-top-rim-opacity: 16%;
-      --local-glass-rim-opacity: 8%;
       @include glass.glass(
         inverse,
         $paint: var(--local-tabs-panel-paint),
@@ -181,15 +179,16 @@ $panel-roles:
     }
 
     .tabs__panel {
-      @each $role in $panel-roles {
-        --clr-#{$role}: var(--clr-inverse-#{$role});
-      }
-
       --clr-layer: var(--clr-layer-1);
       --clr-field: var(--clr-field-1);
+      @include glass.inverse-scope;
 
       color: var(--clr-body);
       color-scheme: var(--clr-scheme);
+
+      @each $role in $panel-roles {
+        --clr-#{$role}: var(--clr-inverse-#{$role});
+      }
     }
 
     // Follow the nearest explicit direction. The build lowers :dir() to :lang().

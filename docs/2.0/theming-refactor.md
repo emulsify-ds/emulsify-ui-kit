@@ -211,7 +211,7 @@ Use 10px blur for controls and 14px for panels and cards. Set saturation to 160%
 | Inverse | Deep at 86% with inverse text roles | Inverse background at 90% with inverse text roles |
 | Photo | Backdrop brightened 1.7×, then background role at 76% | Backdrop darkened to 0.5×, then background role at 80% |
 
-Draw the rims as inset shadows. Use a white top highlight at `0 1px 0` and 62% in light or 28% in dark. Primary uses 42%. Use a white bottom edge at `0 -1px 0` and 10%. Draw the white outline at `0 0 0 1px` and 22% in light or 14% in dark. Draw the white inner glow at `0 0 18px` and 8% in light or 5% in dark.
+Draw the rims as inset shadows for the tint of the surface. Media always takes the dark set. Inverse panels take the dark set in light and the light set in dark. Carry the new scheme’s glass values into the content of Tabs panels and Postcard Teasers. Use a white top highlight at `0 1px 0` and 62% in light or 28% in dark. Primary uses 42%. Use a white bottom edge at `0 -1px 0` and 10%. Draw the white outline at `0 0 0 1px` and 22% in light or 14% in dark. Draw the white inner glow at `0 0 18px` and 8% in light or 5% in dark. With increased contrast, replace the rims with one 1px inset ring in the border role. Primary and media use only their solid fills.
 
 Use an outer black shadow at `0 1px 2px` and 8% plus `0 10px 24px -12px` and 34% in light. In dark, use those same sizes with 30% and 60%. On hover, raise the regular tint by eight percentage points and take clear glass to white 24% in light or black 40% in dark. Primary tint reaches 100% on hover and focus. Draw hairlines in the body color at 16% in light and 18% in dark. Keep buttons and controls free of gloss gradients.
 
@@ -252,6 +252,9 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
+- [ ] [145 · Glass groups](refinement-prompts.md#145-glass-groups) · `2.0/145-glass-groups` — Give each glass panel one backdrop for the controls inside it.
+- [ ] [146 · Glass edges](refinement-prompts.md#146-glass-edges) · `2.0/146-glass-edges` — Match glass edges and depth to each surface's role.
+- [ ] [147 · Glass feedback](refinement-prompts.md#147-glass-feedback) · `2.0/147-glass-feedback` — Press every glass control the same way, and open floating panels with one entrance.
 - [ ] [141 · Visual review gate](refinement-prompts.md#141-visual-review-gate) · `2.0/141-visual-review` — Require a Percy build for the release PR.
 - [ ] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` — Publish what has been verified, and script the screen-reader sessions.
 - [ ] [143 · Release candidates](refinement-prompts.md#143-release-candidates) · `2.0/143-release-candidates` — Follow Core's release branch and the CLI candidate, so the recheck tests what will publish.
@@ -354,3 +357,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [138 · Unlayered previews](refinement-prompts.md#138-unlayered-previews) · `2.0/138-unlayered-previews` · [#356](https://github.com/emulsify-ds/emulsify-ui-kit/pull/356) — Limit unlayered previews to the built skin and compare them with separate builds.
 - [x] [139 · API baseline](refinement-prompts.md#139-api-baseline) · `2.0/139-api-baseline` · [#357](https://github.com/emulsify-ds/emulsify-ui-kit/pull/357) — Record the public API and fail on undeclared breaking changes.
 - [x] [140 · Dependency review](refinement-prompts.md#140-dependency-review) · `2.0/140-dependency-review` · [#358](https://github.com/emulsify-ds/emulsify-ui-kit/pull/358) — Clear the high advisories in development tools, and update CI actions.
+- [x] [144 · Glass rims](refinement-prompts.md#144-glass-rims) · `2.0/144-glass-rims` · [#359](https://github.com/emulsify-ds/emulsify-ui-kit/pull/359) — Draw rims for each surface's tint, and keep an edge with increased contrast.

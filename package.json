@@ -54,6 +54,7 @@
     "test:forced-colors": "node scripts/test-forced-colors.mjs",
     "test:text-spacing": "node scripts/test-text-spacing.mjs",
     "test:motion": "node scripts/test-motion.mjs",
+    "test:glass": "node scripts/test-glass.mjs",
     "test:states": "node scripts/test-states.mjs",
     "test:pointer-light": "node scripts/test-pointer-light.mjs",
     "test:layout": "node scripts/layout-stability.mjs",

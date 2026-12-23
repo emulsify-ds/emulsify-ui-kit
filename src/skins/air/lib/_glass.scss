@@ -2,6 +2,91 @@
 @use 'sass:map';
 @use '../../../base/motion/motion-mixins' as motion;
 
+// Base and inverse content share the same glass settings.
+$-primary-top: 42%;
+$-light: (
+  opacity: 66%,
+  clear-opacity: 16%,
+  inverse-opacity: 86%,
+  photo-opacity: 76%,
+  photo-brightness: 1.7,
+  top-rim-opacity: 62%,
+  rim-opacity: 22%,
+  glow-opacity: 8%,
+  hairline-opacity: 16%,
+  control-edge-opacity: 56%,
+);
+$-dark: (
+  opacity: 88%,
+  clear-opacity: 32%,
+  inverse-opacity: 90%,
+  photo-opacity: 80%,
+  photo-brightness: 0.5,
+  top-rim-opacity: 28%,
+  rim-opacity: 14%,
+  glow-opacity: 5%,
+  hairline-opacity: 18%,
+  control-edge-opacity: 40%,
+);
+
+@mixin -scheme($settings) {
+  @each $key, $value in $settings {
+    --local-glass-#{$key}: #{$value};
+  }
+
+  @media (prefers-contrast: more) {
+    --local-glass-hairline-opacity: 76%;
+    --local-glass-control-edge-opacity: 76%;
+  }
+}
+
+@mixin light-scheme {
+  @include -scheme($-light);
+}
+
+@mixin dark-scheme {
+  @include -scheme($-dark);
+}
+
+// Mirror the nearest colorway, including System on a dark page.
+@mixin inverse-scope {
+  @include dark-scheme;
+
+  @scope ([data-component-colorway~='dark']) to ([data-component-colorway~='light']) {
+    @include light-scheme;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    @scope (:root) to ([data-component-colorway~='light']) {
+      @include light-scheme;
+    }
+  }
+}
+
+// Only the painter reads these strengths. A Postcard can change its
+// shared panel's recipe without changing any glass inside the card.
+@mixin surface-rims($surface) {
+  --local-glass-surface: #{$surface};
+
+  @each $part,
+    $key in (top: top-rim-opacity, ring: rim-opacity, glow: glow-opacity)
+  {
+    $value: var(--local-glass-#{$key}, map.get($-light, $key));
+    @if $surface == media {
+      $value: map.get($-dark, $key);
+    } @else if $surface == inverse {
+      // Subtract the current strength from the pair to get the other one,
+      // even when the painter itself sits in an inverse scope.
+      $pair: map.get($-dark, $key) + map.get($-light, $key);
+      $value: calc($pair - $value);
+    } @else if $surface == primary and $part == top {
+      $value: $-primary-top;
+    }
+
+    --local-glass-#{$part}-strength: #{$value};
+  }
+}
+
 $background: var(--clr-background);
 $link: var(--clr-link);
 $regular-opacity: var(--glass-opacity, var(--local-glass-opacity, 66%));
@@ -153,21 +238,38 @@ $surfaces: (
   }
 }
 
-@mixin -rims($top-rim, $property: --local-glass-rims) {
+@function contrast-rims($surface) {
+  // A transparent layer keeps the outer elevation valid in a shadow list.
+  @if $surface == media or $surface == primary {
+    @return 0 0 transparent;
+  }
+
+  @return inset 0 0 0 1px var(--clr-border);
+}
+
+// A disabled control keeps only its contrast edge.
+@mixin disabled-shadow {
+  box-shadow: none;
+
+  @media screen and (prefers-contrast: more) and (forced-colors: none) {
+    box-shadow: var(--local-glass-rims, none);
+  }
+}
+
+@mixin -rims($surface, $top-rim, $property: --local-glass-rims) {
   #{$property}:
     inset 0 1px 0 color-mix(in srgb, white #{$top-rim}, transparent),
     inset 0 -1px 0 color-mix(in srgb, white 10%, transparent),
     inset 0 0 0 1px
-      color-mix(in srgb, white var(--local-glass-rim-opacity, 22%), transparent),
+      color-mix(in srgb, white var(--local-glass-ring-strength), transparent),
     inset 0 0 18px
       color-mix(in srgb, white var(--local-glass-glow-strength), transparent);
 
   // Keep the hover values together ahead of their media overrides.
   @content;
 
-  // Keep the outer elevation valid in a comma-separated shadow list.
   @media (prefers-contrast: more) {
-    #{$property}: 0 0 transparent;
+    #{$property}: #{contrast-rims($surface)};
   }
 }
 
@@ -192,7 +294,6 @@ $surfaces: (
   $lens: url('/assets/air/refraction.svg#emulsify-lens-large');
   $context: null;
   $brightness: null;
-  $top-rim: var(--local-glass-top-rim-opacity, 62%);
   $tint: $paint or paint($surface);
   $solid: $solid-paint or map.get($settings, solid);
 
@@ -211,9 +312,6 @@ $surfaces: (
     // The 32% tint alone cannot give white icons 3:1 over a white frame.
     $brightness: brightness(0.8);
   }
-  @if $surface == primary {
-    $top-rim: 42%;
-  }
 
   $filter: blur(var(--glass-blur, var(--local-glass-blur)))
     saturate(var(--glass-saturation, var(--local-glass-saturation, 160%)))
@@ -221,12 +319,29 @@ $surfaces: (
 
   --local-glass-blur: #{$blur};
   --local-glass-solid-paint: #{$solid};
-  --local-glass-glow-strength: var(--local-glass-glow-opacity, 8%);
-  @include -rims($top-rim);
-  @include elevation($elevation);
 
   #{$background-property}: var(--local-glass-solid-paint);
-  box-shadow: $shadow or var(--glass-shadow, var(--local-glass-shadow));
+
+  @if $shadow == none {
+    // A joined surface needs only the contrast edge, never a resting shadow.
+    --local-glass-surface: #{$surface};
+
+    box-shadow: none;
+
+    @media (prefers-contrast: more) {
+      box-shadow: contrast-rims($surface);
+    }
+  } @else {
+    $top: if(
+      sass($surface == primary): $-primary-top;
+        else: var(--local-glass-top-strength)
+    );
+    @include surface-rims($surface);
+    @include -rims($surface, $top);
+    @include elevation($elevation);
+
+    box-shadow: $shadow or var(--glass-shadow, var(--local-glass-shadow));
+  }
 
   @if $surface == inverse and not $solid-paint {
     @supports (color: light-dark(white, black)) {
@@ -304,7 +419,7 @@ $surfaces: (
     --local-glass-glow-strength: 14%;
 
     // Clear controls stay on their plane. Floating controls keep their depth.
-    @include -rims(min(100%, var(--local-glass-top-rim-opacity, 62%) + 20%)) {
+    @include -rims($surface, min(100%, var(--local-glass-top-strength) + 20%)) {
       @if $elevation or $surface != clear {
         @include elevation($elevation or lifted);
       }
@@ -392,20 +507,14 @@ $surfaces: (
 
 // A pending action retains its paint and elevation.
 @mixin busy-rim($surface) {
-  @if $surface == primary {
-    @include -rims(33.6%);
-  } @else {
-    @include -rims(calc(var(--local-glass-top-rim-opacity, 62%) * 0.8));
-  }
+  @include -rims($surface, calc(var(--local-glass-top-strength) * 0.8));
 }
 
 // The shadow is a recipe, separate from the applied glass shadow. A variant
 // can prepare it without overriding the busy rim, focus ring or hover paint.
 @mixin pressed($surface) {
-  $top: var(--local-glass-top-rim-opacity, 62%);
-  @if $surface == primary {
-    $top: 42%;
-  } @else if list.index((regular, control, photo), $surface) {
+  $top: var(--local-glass-top-strength);
+  @if list.index((regular, control, photo), $surface) {
     $normal: $top;
     $top: var(--local-press-top, #{$normal});
 
@@ -414,7 +523,7 @@ $surfaces: (
     }
   }
 
-  @include -rims(calc(#{$top} / 2), --local-press-rims);
+  @include -rims($surface, calc(#{$top} / 2), --local-press-rims);
   @if $surface == floating {
     @include -depth(lifted, --local-press-depth, --local-press-rims);
   } @else if $surface == clear or $surface == media {

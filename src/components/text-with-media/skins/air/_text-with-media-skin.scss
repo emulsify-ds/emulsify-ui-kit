@@ -76,6 +76,8 @@
         }
 
         > .text-with-media__body {
+          --local-glass-surface: initial;
+
           border: 0;
           background-color: transparent;
           -webkit-backdrop-filter: none;

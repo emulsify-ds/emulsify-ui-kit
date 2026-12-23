@@ -6,22 +6,17 @@
 @use '../../../base/utility/layers' as *;
 @use '../../../skins/air/lib/glass';
 
-@mixin -dark-glass {
-  --local-glass-opacity: 88%;
-  --local-glass-clear-opacity: 32%;
-  --local-glass-inverse-opacity: 90%;
-  --local-glass-photo-opacity: 80%;
-  --local-glass-photo-brightness: 0.5;
-  --local-glass-top-rim-opacity: 28%;
-  --local-glass-rim-opacity: 14%;
-  --local-glass-glow-opacity: 5%;
-  --local-glass-hairline-opacity: 18%;
-  --local-glass-control-edge-opacity: 40%;
-}
-
 @include skin(base) {
   @include meta.load-css('./fonts');
   @include meta.load-css('../../../base/motion/motion-keyframes');
+
+  // A surface owns its rim recipe, including on a pseudo-element.
+  @each $name in surface, rims, top-strength, ring-strength, glow-strength {
+    @property --local-glass-#{$name} {
+      inherits: false;
+      syntax: '*';
+    }
+  }
 
   :root {
     --local-glass-control-blur: 10px;
@@ -37,16 +32,7 @@
   }
 
   :where(:root, [data-component-colorway~='light']) {
-    --local-glass-opacity: 66%;
-    --local-glass-clear-opacity: 16%;
-    --local-glass-inverse-opacity: 86%;
-    --local-glass-photo-opacity: 76%;
-    --local-glass-photo-brightness: 1.7;
-    --local-glass-top-rim-opacity: 62%;
-    --local-glass-rim-opacity: 22%;
-    --local-glass-glow-opacity: 8%;
-    --local-glass-hairline-opacity: 16%;
-    --local-glass-control-edge-opacity: 56%;
+    @include glass.light-scheme;
   }
 
   // Keep the former ambient shadow name readable for one release.
@@ -55,7 +41,7 @@
   }
 
   :where([data-component-colorway~='dark']) {
-    @include -dark-glass;
+    @include glass.dark-scheme;
   }
 
   body {
@@ -83,15 +69,7 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      @include -dark-glass;
-    }
-  }
-
-  @media (prefers-contrast: more) {
-    :root,
-    [data-component-colorway] {
-      --local-glass-hairline-opacity: 76%;
-      --local-glass-control-edge-opacity: 76%;
+      @include glass.dark-scheme;
     }
   }
 }

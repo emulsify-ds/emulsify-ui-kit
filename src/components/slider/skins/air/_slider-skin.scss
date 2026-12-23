@@ -58,7 +58,7 @@
       }
 
       &:disabled {
-        box-shadow: none;
+        @include glass.disabled-shadow;
       }
     }
 
