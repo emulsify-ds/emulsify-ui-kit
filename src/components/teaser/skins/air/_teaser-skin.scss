@@ -403,12 +403,14 @@ $stretched: ':has(.teaser__heading-link--stretched)';
 
     // Inverse glass uses the regular depth without the brighter top edge.
     &:active::before {
-      --local-press-top: var(--local-glass-top-rim-opacity, 62%);
+      --local-press-top: var(--local-glass-top-strength);
     }
 
-    @supports (color: light-dark(white, black)) {
-      &:not(#{$stretched}) > .teaser__inner,
-      &#{$stretched}::before {
+    &:not(#{$stretched}) > .teaser__inner,
+    &#{$stretched}::before {
+      @include glass.surface-rims(inverse);
+
+      @supports (color: light-dark(white, black)) {
         --local-glass-paint: #{-panel-paint(inverse)};
       }
     }

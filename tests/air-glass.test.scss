@@ -109,3 +109,42 @@
     }
   }
 }
+
+@include test.describe('Air glass rims') {
+  @each $surface in regular, control, clear, photo, primary, inverse, media {
+    @include test.it('selects the rim strengths on the #{$surface} painter') {
+      @include test.assert {
+        @include test.output {
+          .painter {
+            @include glass.surface-rims($surface);
+          }
+        }
+
+        @include test.expect {
+          .painter {
+            --local-glass-surface: #{$surface};
+
+            @if $surface == media {
+              --local-glass-top-strength: 28%;
+              --local-glass-ring-strength: 14%;
+              --local-glass-glow-strength: 5%;
+            } @else if $surface == inverse {
+              --local-glass-top-strength: var(--local-glass-opposite-top-rim-opacity, 28%);
+              --local-glass-ring-strength: var(--local-glass-opposite-rim-opacity, 14%);
+              --local-glass-glow-strength: var(--local-glass-opposite-glow-opacity, 5%);
+            } @else {
+              @if $surface == primary {
+                --local-glass-top-strength: 42%;
+              } @else {
+                --local-glass-top-strength: var(--local-glass-top-rim-opacity, 62%);
+              }
+
+              --local-glass-ring-strength: var(--local-glass-rim-opacity, 22%);
+              --local-glass-glow-strength: var(--local-glass-glow-opacity, 8%);
+            }
+          }
+        }
+      }
+    }
+  }
+}
