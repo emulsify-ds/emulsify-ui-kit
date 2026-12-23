@@ -21,7 +21,7 @@ BREAKING CHANGE: Back up 1.x customizations before reinstalling. Install the ski
 with --skin and --colorways, check system.skin in project.emulsify.json and port local edits. Keep
 emulsify.lock.json so subsequent installs can recognize edited files.
 
-BREAKING CHANGE: Move src/foundation to src/base, switch @foundation to @base and register the
+BREAKING CHANGE: Move src/foundation to src/base, switch `@foundation` to `@base` and register the
 assets Twig namespace for inline SVGs. Load dist/base/base.css. Supply any project rules for body
 height, max-width, overflow, scrolling, scroll snapping and body[data-body-frozen] that Base no
 longer sets.
@@ -48,7 +48,7 @@ sets data-component-colorway. Use cast-iron, light and a background for a white 
 content follows System. Header, Footer and Offcanvas inherit their colors.
 
 BREAKING CHANGE: Source Serif 4 replaces Sentinel. Projects licensed for Sentinel can provide
-their own files and @font-face and override --ff-secondary.
+their own files and `@font-face` and override --ff-secondary.
 
 BREAKING CHANGE: Classic replaces static Inter and TTF files with variable WOFF2 faces by
 script. Update custom font URLs and preloads and check line breaks in narrow layouts.
@@ -81,7 +81,7 @@ carry state and update references to the emulsify-prefixed Drupal behaviors and 
 
 BREAKING CHANGE: Replace Button and Link actions with CTA. Use Base styles for plain links.
 Buttons default to type button, so specify submit when needed. A disclosure CTA with explicit
-hidden: false renders a visible button.
+`hidden: false` renders a visible button.
 
 BREAKING CHANGE: Replace Card with Teaser and the former Call to Action section with Callout.
 Split Typography into Heading, Text, Pull Quote and Code. Use singular Icon, List and Table names

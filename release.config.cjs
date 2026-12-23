@@ -23,24 +23,7 @@ module.exports = {
         },
         writerOpts: {
           commitsSort: ['subject', 'scope'],
-          // Keep the Angular template in sync. The release tests check the copy.
-          mainTemplate: `{{> header}}
-
-{{#if highlights}}{{highlights}}
-
-{{/if}}{{#each commitGroups}}
-
-{{#if title}}
-### {{title}}
-
-{{/if}}
-{{#each commits}}
-{{> commit root=@root}}
-{{/each}}
-
-{{/each}}
-{{> footer}}
-`,
+          // Let the Angular preset place the squash body below its version header.
           finalizeContext(context, _options, commits) {
             const highlights = commits
               .filter(({ notes }) => notes.length)
@@ -52,12 +35,20 @@ module.exports = {
               .filter(Boolean)
               .join('\n\n');
 
-            return { ...context, highlights };
+            return { ...context, preamble: highlights };
           },
         },
       },
     ],
-    ['@semantic-release/npm', { npmPublish: false }],
+    // Run the kit's version lifecycle on retries too. It rebuilds both indexes
+    // before the git plugin commits all four files. Only GitHub publishes.
+    [
+      '@semantic-release/exec',
+      {
+        prepareCmd:
+          'npm version ${nextRelease.version} --no-git-tag-version --allow-same-version',
+      },
+    ],
     [
       '@semantic-release/git',
       {
