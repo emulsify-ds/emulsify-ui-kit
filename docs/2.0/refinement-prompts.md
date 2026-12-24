@@ -915,6 +915,127 @@ Open the Main, Language, Search, Select and Combobox panels with one
 entrance from their trigger.
 ```
 
+### 148 Remove Resource List
+
+```text
+Implement only 148 on 2.0/148-remove-resource-list. Follow the working
+agreement in docs/2.0/refinement-prompts.md.
+
+Remove Resource List and every current reference to it.
+```
+
+### 149 Motion coverage
+
+```text
+Implement only 149 on 2.0/149-motion-coverage. Follow the working
+agreement in docs/2.0/refinement-prompts.md.
+
+Give every state change in Air and Classic a transition that also runs
+in Safari and Firefox, and a fade with reduced motion.
+```
+
+### 150 Link underlines
+
+```text
+Implement only 150 on 2.0/150-link-underlines. Follow the working
+agreement in docs/2.0/refinement-prompts.md.
+
+Animate link underlines on hover and focus.
+```
+
+### 151 Menu closing
+
+```text
+Implement only 151 on 2.0/151-menu-closing. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Keep one Main Navigation menu open at a time, close it from outside, and
+open each panel under its item.
+```
+
+### 152 Mega menu
+
+```text
+Implement only 152 on 2.0/152-mega-menu. Follow the working agreement in
+docs/2.0/refinement-prompts.md.
+
+Add a full-width menu layout that shows three levels.
+```
+
+### 153 Table
+
+```text
+Implement only 153 on 2.0/153-table. Follow the working agreement in
+docs/2.0/refinement-prompts.md.
+
+Add orientation, hover, sticky heads and scroll shadows to Table.
+```
+
+### 154 Process List
+
+```text
+Implement only 154 on 2.0/154-process-list. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Redesign the steps and timeline, with vertical and horizontal layouts.
+```
+
+### 155 Tags
+
+```text
+Implement only 155 on 2.0/155-tags. Follow the working agreement in
+docs/2.0/refinement-prompts.md.
+
+Restyle Tags as quiet labels that don't look like buttons.
+```
+
+### 156 Tabs
+
+```text
+Implement only 156 on 2.0/156-tabs. Follow the working agreement in
+docs/2.0/refinement-prompts.md.
+
+Move the tabs into a bar above plain panels, and align the heading with
+them.
+```
+
+### 157 Loading
+
+```text
+Implement only 157 on 2.0/157-loading. Follow the working agreement in
+docs/2.0/refinement-prompts.md.
+
+Add a Loading component with three rings and a bar.
+```
+
+### 158 Colorway Builder
+
+```text
+Implement only 158 on 2.0/158-colorway-builder. Follow the working
+agreement in docs/2.0/refinement-prompts.md.
+
+Rebuild the guide around creating one new colorway from five seeds.
+```
+
+### 159 Structure only
+
+```text
+Implement only 159 on 2.0/159-structure-only. Follow the working
+agreement in docs/2.0/refinement-prompts.md.
+
+Measure Structure only, remove what isn't function, and hold it with
+budgets.
+```
+
+### 160 Agent guides
+
+```text
+Implement only 160 on 2.0/160-agent-guides. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Write and prove agent guides for creating a skin and a colorway.
+```
+
 ### 141 Visual review gate
 
 ```text
@@ -954,7 +1075,7 @@ and lockfile for 105. Leave npm switches to R2 and R3.
 Implement only 105 on 2.0/105-integration-recheck-143. Follow the working
 agreement in docs/2.0/refinement-prompts.md. Rerun the 97l integration
 prompt and the matrix in docs/2.0/integration-checks.md on the exact
-release-2.x candidate after 143. Cover steps 99–147.
+release-2.x candidate after 143. Cover steps 99–160.
 
 Verify the Storybook theme, inventory and full-page examples. Check the
 updated components, backgrounds, motion and deep links. Inspect installed

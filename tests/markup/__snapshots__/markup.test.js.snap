@@ -8962,7 +8962,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            514 tokens
+            511 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -8970,7 +8970,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
           >
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-100 palette sets the 100 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-100 palette sets the 100 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-100"
@@ -8994,12 +8994,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #e6f5fc
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-175 palette sets the 175 step of the brand blue ramp. accordion aside back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list resource-list search section social stats-group table tabs tags teaser text text-with-media"
+              data-token-keywords="--pal-brand-175 palette sets the 175 step of the brand blue ramp. accordion aside back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list search section social stats-group table tabs tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --pal-brand-175"
@@ -9023,12 +9023,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #d3effb
               </code>
               <p>
-                Used by accordion, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, resource-list, search, section, social, stats-group, table, tabs, tags, teaser, text, text-with-media.
+                Used by accordion, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, search, section, social, stats-group, table, tabs, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-200 palette sets the 200 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner callout code container cta disclosure error-summary footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-200 palette sets the 200 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner callout code container cta disclosure error-summary footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-200"
@@ -9052,7 +9052,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #ccecfa
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, callout, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, callout, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -9086,7 +9086,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-300"
@@ -9110,7 +9110,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #99d9f4
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -9228,7 +9228,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-800 palette sets the 800 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-800 palette sets the 800 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-800"
@@ -9252,7 +9252,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #005f89
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -9315,7 +9315,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-885 palette sets the 885 step of the brand blue ramp. accordion aside back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list resource-list search section social stats-group table tabs tags teaser text text-with-media"
+              data-token-keywords="--pal-brand-885 palette sets the 885 step of the brand blue ramp. accordion aside back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list search section social stats-group table tabs tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --pal-brand-885"
@@ -9339,12 +9339,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #004969
               </code>
               <p>
-                Used by accordion, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, resource-list, search, section, social, stats-group, table, tabs, tags, teaser, text, text-with-media.
+                Used by accordion, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, search, section, social, stats-group, table, tabs, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-900 palette sets the 900 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group logo main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-900 palette sets the 900 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group logo main offcanvas pager process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-900"
@@ -9368,12 +9368,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #00405b
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, logo, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, logo, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-950 palette sets the 950 step of the brand blue ramp. accordion aside back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list resource-list search section social stats-group table tabs tags teaser text text-with-media"
+              data-token-keywords="--pal-brand-950 palette sets the 950 step of the brand blue ramp. accordion aside back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list search section social stats-group table tabs tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --pal-brand-950"
@@ -9397,12 +9397,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #003046
               </code>
               <p>
-                Used by accordion, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, resource-list, search, section, social, stats-group, table, tabs, tags, teaser, text, text-with-media.
+                Used by accordion, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, search, section, social, stats-group, table, tabs, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-1000 palette sets the 1000 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group list logo main offcanvas page-title pager placeholder process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-1000 palette sets the 1000 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group list logo main offcanvas page-title pager placeholder process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-1000"
@@ -9426,12 +9426,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #00202e
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, list, logo, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, list, logo, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-accent-100 palette sets the 100 step of the accent orange ramp. accordion announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-accent-100 palette sets the 100 step of the accent orange ramp. accordion announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-accent-100"
@@ -9455,12 +9455,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #fff6e6
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-accent-200 palette sets the 200 step of the accent orange ramp. accordion aside back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list resource-list search section social stats-group table tabs tags teaser text text-with-media"
+              data-token-keywords="--pal-accent-200 palette sets the 200 step of the accent orange ramp. accordion aside back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list search section social stats-group table tabs tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --pal-accent-200"
@@ -9484,7 +9484,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #ffedcd
               </code>
               <p>
-                Used by accordion, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, resource-list, search, section, social, stats-group, table, tabs, tags, teaser, text, text-with-media.
+                Used by accordion, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, search, section, social, stats-group, table, tabs, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -9993,7 +9993,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-neutral-75 palette sets the 75 step of the neutral gray ramp. accordion aside back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list resource-list search section social stats-group table tabs tags teaser text text-with-media"
+              data-token-keywords="--pal-neutral-75 palette sets the 75 step of the neutral gray ramp. accordion aside back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list search section social stats-group table tabs tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --pal-neutral-75"
@@ -10017,7 +10017,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #f0f1f2
               </code>
               <p>
-                Used by accordion, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, resource-list, search, section, social, stats-group, table, tabs, tags, teaser, text, text-with-media.
+                Used by accordion, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, search, section, social, stats-group, table, tabs, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -10251,7 +10251,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-neutral-600 palette sets the 600 step of the neutral gray ramp. accordion aside audio-player back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list pull-quote resource-list search section social stats-group table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-neutral-600 palette sets the 600 step of the neutral gray ramp. accordion aside audio-player back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list pull-quote search section social stats-group table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-neutral-600"
@@ -10275,12 +10275,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #29373d
               </code>
               <p>
-                Used by accordion, aside, audio-player, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, pull-quote, resource-list, search, section, social, stats-group, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, aside, audio-player, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, pull-quote, search, section, social, stats-group, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-neutral-700 palette sets the 700 step of the neutral gray ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-neutral-700 palette sets the 700 step of the neutral gray ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-neutral-700"
@@ -10304,7 +10304,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #212c31
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -10335,7 +10335,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-neutral-900 palette sets the 900 step of the neutral gray ramp. accordion announcement aside audio-player back-to-top banner breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms header hero image jump-menu language list main offcanvas page-title pager placeholder process-list pull-quote resource-list search section stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-neutral-900 palette sets the 900 step of the neutral gray ramp. accordion announcement aside audio-player back-to-top banner breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms header hero image jump-menu language list main offcanvas page-title pager placeholder process-list pull-quote search section stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-neutral-900"
@@ -10359,7 +10359,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #101618
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, header, hero, image, jump-menu, language, list, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, resource-list, search, section, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, header, hero, image, jump-menu, language, list, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -10390,7 +10390,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-white palette sets the white palette color. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group list logo main offcanvas page-title pager placeholder process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-white palette sets the white palette color. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group list logo main offcanvas page-title pager placeholder process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-white"
@@ -10414,7 +10414,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #ffffff
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, list, logo, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, list, logo, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -10706,7 +10706,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-2 role sets the 2 step of the spacing scale. audio-player back-to-top base disclosure form-input forms jump-menu list offcanvas process-list resource-list section table teaser text video"
+              data-token-keywords="--space-2 role sets the 2 step of the spacing scale. audio-player back-to-top base disclosure form-input forms jump-menu list offcanvas process-list section table teaser text video"
             >
               <button
                 aria-label="Copy --space-2"
@@ -10730,12 +10730,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0.125rem
               </code>
               <p>
-                Used by audio-player, back-to-top, base, disclosure, form-input, forms, jump-menu, list, offcanvas, process-list, resource-list, section, table, teaser, text, video.
+                Used by audio-player, back-to-top, base, disclosure, form-input, forms, jump-menu, list, offcanvas, process-list, section, table, teaser, text, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-4 role sets the 4 step of the spacing scale. accordion audio-player back-to-top banner base callout code detail-list disclosure error-summary footer form-input forms jump-menu language link-group list main offcanvas pager process-list pull-quote resource-list search section slider stats-group status tabs tags teaser text video"
+              data-token-keywords="--space-4 role sets the 4 step of the spacing scale. accordion audio-player back-to-top banner base callout code detail-list disclosure error-summary footer form-input forms jump-menu language link-group list main offcanvas pager process-list pull-quote search section slider stats-group status tabs tags teaser text video"
             >
               <button
                 aria-label="Copy --space-4"
@@ -10759,12 +10759,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0.25rem
               </code>
               <p>
-                Used by accordion, audio-player, back-to-top, banner, base, callout, code, detail-list, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, list, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, stats-group, status, tabs, tags, teaser, text, video.
+                Used by accordion, audio-player, back-to-top, banner, base, callout, code, detail-list, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, list, main, offcanvas, pager, process-list, pull-quote, search, section, slider, stats-group, status, tabs, tags, teaser, text, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-8 role sets the 8 step of the spacing scale. announcement audio-player back-to-top banner breadcrumbs callout code container cta detail-list disclosure error-summary footer form-input forms gallery header hero jump-menu language list main offcanvas pager process-list resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--space-8 role sets the 8 step of the spacing scale. announcement audio-player back-to-top banner breadcrumbs callout code container cta detail-list disclosure error-summary footer form-input forms gallery header hero jump-menu language list main offcanvas pager process-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --space-8"
@@ -10788,12 +10788,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0.5rem
               </code>
               <p>
-                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, gallery, header, hero, jump-menu, language, list, main, offcanvas, pager, process-list, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, gallery, header, hero, jump-menu, language, list, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-12 role sets the 12 step of the spacing scale. accordion announcement aside audio-player back-to-top banner callout code container cta disclosure error-summary footer form-input forms grid header hero image jump-menu language main offcanvas page-title process-list pull-quote resource-list search section slider status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--space-12 role sets the 12 step of the spacing scale. accordion announcement aside audio-player back-to-top banner callout code container cta disclosure error-summary footer form-input forms grid header hero image jump-menu language main offcanvas page-title process-list pull-quote search section slider status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --space-12"
@@ -10817,7 +10817,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0.75rem
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, callout, code, container, cta, disclosure, error-summary, footer, form-input, forms, grid, header, hero, image, jump-menu, language, main, offcanvas, page-title, process-list, pull-quote, resource-list, search, section, slider, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, callout, code, container, cta, disclosure, error-summary, footer, form-input, forms, grid, header, hero, image, jump-menu, language, main, offcanvas, page-title, process-list, pull-quote, search, section, slider, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -10851,7 +10851,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-20 role sets the 20 step of the spacing scale. accordion cta detail-list footer form-input forms gallery grid hero language list process-list resource-list status tabs teaser"
+              data-token-keywords="--space-20 role sets the 20 step of the spacing scale. accordion cta detail-list footer form-input forms gallery grid hero language list process-list status tabs teaser"
             >
               <button
                 aria-label="Copy --space-20"
@@ -10875,12 +10875,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 1.25rem
               </code>
               <p>
-                Used by accordion, cta, detail-list, footer, form-input, forms, gallery, grid, hero, language, list, process-list, resource-list, status, tabs, teaser.
+                Used by accordion, cta, detail-list, footer, form-input, forms, gallery, grid, hero, language, list, process-list, status, tabs, teaser.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-24 role sets the 24 step of the spacing scale. accordion announcement aside back-to-top banner base callout container cta detail-list disclosure error-summary footer form-input forms header hero icon language link-group list offcanvas page-title process-list pull-quote resource-list slider social stats-group status tabs tags teaser text text-with-media"
+              data-token-keywords="--space-24 role sets the 24 step of the spacing scale. accordion announcement aside back-to-top banner base callout container cta detail-list disclosure error-summary footer form-input forms header hero icon language link-group list offcanvas page-title process-list pull-quote slider social stats-group status tabs tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --space-24"
@@ -10904,7 +10904,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 1.5rem
               </code>
               <p>
-                Used by accordion, announcement, aside, back-to-top, banner, base, callout, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, header, hero, icon, language, link-group, list, offcanvas, page-title, process-list, pull-quote, resource-list, slider, social, stats-group, status, tabs, tags, teaser, text, text-with-media.
+                Used by accordion, announcement, aside, back-to-top, banner, base, callout, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, header, hero, icon, language, link-group, list, offcanvas, page-title, process-list, pull-quote, slider, social, stats-group, status, tabs, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -11887,7 +11887,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-caption skin sets the caption font size. announcement audio-player back-to-top banner breadcrumbs callout container disclosure embed footer form-input forms image jump-menu offcanvas page-title process-list pull-quote resource-list tags teaser text text-with-media"
+              data-token-keywords="--fs-caption skin sets the caption font size. announcement audio-player back-to-top banner breadcrumbs callout container disclosure embed footer form-input forms image jump-menu offcanvas page-title process-list pull-quote tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --fs-caption"
@@ -11934,7 +11934,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, callout, container, disclosure, embed, footer, form-input, forms, image, jump-menu, offcanvas, page-title, process-list, pull-quote, resource-list, tags, teaser, text, text-with-media.
+                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, callout, container, disclosure, embed, footer, form-input, forms, image, jump-menu, offcanvas, page-title, process-list, pull-quote, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -12921,7 +12921,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fw-primary-bold skin sets the primary bold font weight. accordion announcement back-to-top banner breadcrumbs callout code container cta detail-list disclosure error-summary footer form-input forms heading jump-menu language link-group main offcanvas page-title pager process-list pull-quote resource-list search section stats-group status table tabs teaser text text-with-media"
+              data-token-keywords="--fw-primary-bold skin sets the primary bold font weight. accordion announcement back-to-top banner breadcrumbs callout code container cta detail-list disclosure error-summary footer form-input forms heading jump-menu language link-group main offcanvas page-title pager process-list pull-quote search section stats-group status table tabs teaser text text-with-media"
             >
               <button
                 aria-label="Copy --fw-primary-bold"
@@ -12968,7 +12968,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, heading, jump-menu, language, link-group, main, offcanvas, page-title, pager, process-list, pull-quote, resource-list, search, section, stats-group, status, table, tabs, teaser, text, text-with-media.
+                Used by accordion, announcement, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, heading, jump-menu, language, link-group, main, offcanvas, page-title, pager, process-list, pull-quote, search, section, stats-group, status, table, tabs, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -13123,7 +13123,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fw-primary-medium skin sets the primary medium font weight. disclosure footer form-input forms header language main resource-list section tabs tags teaser"
+              data-token-keywords="--fw-primary-medium skin sets the primary medium font weight. disclosure footer form-input forms header language main section tabs tags teaser"
             >
               <button
                 aria-label="Copy --fw-primary-medium"
@@ -13170,7 +13170,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by disclosure, footer, form-input, forms, header, language, main, resource-list, section, tabs, tags, teaser.
+                Used by disclosure, footer, form-input, forms, header, language, main, section, tabs, tags, teaser.
               </p>
             </li>
             <li
@@ -13325,7 +13325,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--lh-normal skin sets the normal line height. accordion audio-player code cta disclosure footer forms offcanvas placeholder process-list resource-list search tags text"
+              data-token-keywords="--lh-normal skin sets the normal line height. accordion audio-player code cta disclosure footer forms offcanvas placeholder process-list search tags text"
             >
               <button
                 aria-label="Copy --lh-normal"
@@ -13372,7 +13372,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, audio-player, code, cta, disclosure, footer, forms, offcanvas, placeholder, process-list, resource-list, search, tags, text.
+                Used by accordion, audio-player, code, cta, disclosure, footer, forms, offcanvas, placeholder, process-list, search, tags, text.
               </p>
             </li>
             <li
@@ -14745,7 +14745,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--r-sm skin sets the sm corner radius. audio-player back-to-top code container cta error-summary footer form-input forms gallery jump-menu language link-group main pager process-list pull-quote resource-list search section slider social status tabs tags teaser video"
+              data-token-keywords="--r-sm skin sets the sm corner radius. audio-player back-to-top code container cta error-summary footer form-input forms gallery jump-menu language link-group main pager process-list pull-quote search section slider social status tabs tags teaser video"
             >
               <button
                 aria-label="Copy --r-sm"
@@ -14792,7 +14792,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by audio-player, back-to-top, code, container, cta, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, pager, process-list, pull-quote, resource-list, search, section, slider, social, status, tabs, tags, teaser, video.
+                Used by audio-player, back-to-top, code, container, cta, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, pager, process-list, pull-quote, search, section, slider, social, status, tabs, tags, teaser, video.
               </p>
             </li>
             <li
@@ -20067,7 +20067,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-body role sets the body color in the active colorway variation. accordion announcement aside audio-player back-to-top banner breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms header hero image jump-menu language list main offcanvas page-title pager placeholder process-list pull-quote resource-list search section stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--clr-body role sets the body color in the active colorway variation. accordion announcement aside audio-player back-to-top banner breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms header hero image jump-menu language list main offcanvas page-title pager placeholder process-list pull-quote search section stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --clr-body"
@@ -20150,7 +20150,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, header, hero, image, jump-menu, language, list, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, resource-list, search, section, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, header, hero, image, jump-menu, language, list, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -20419,7 +20419,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-background role sets the background color in the active colorway variation. announcement aside audio-player back-to-top banner base callout container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote resource-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--clr-background role sets the background color in the active colorway variation. announcement aside audio-player back-to-top banner base callout container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --clr-background"
@@ -20502,7 +20502,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by announcement, aside, audio-player, back-to-top, banner, base, callout, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, resource-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by announcement, aside, audio-player, back-to-top, banner, base, callout, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -24452,7 +24452,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-scheme role sets the active color scheme. announcement aside back-to-top banner callout code container disclosure error-summary footer form-input forms gallery header hero jump-menu language link-group main offcanvas process-list resource-list search stats-group tabs teaser text text-with-media"
+              data-token-keywords="--clr-scheme role sets the active color scheme. announcement aside back-to-top banner callout code container disclosure error-summary footer form-input forms gallery header hero jump-menu language link-group main offcanvas process-list search stats-group tabs teaser text text-with-media"
             >
               <button
                 aria-label="Copy --clr-scheme"
@@ -24535,7 +24535,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by announcement, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, main, offcanvas, process-list, resource-list, search, stats-group, tabs, teaser, text, text-with-media.
+                Used by announcement, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, main, offcanvas, process-list, search, stats-group, tabs, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -24628,7 +24628,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-layer role sets the default surface color on the current layer. accordion aside back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list resource-list search section social stats-group tags teaser text text-with-media"
+              data-token-keywords="--clr-layer role sets the default surface color on the current layer. accordion aside back-to-top banner callout code container disclosure error-summary footer form-input forms jump-menu language link-group main offcanvas process-list search section social stats-group tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --clr-layer"
@@ -24711,7 +24711,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, resource-list, search, section, social, stats-group, tags, teaser, text, text-with-media.
+                Used by accordion, aside, back-to-top, banner, callout, code, container, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, main, offcanvas, process-list, search, section, social, stats-group, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -29833,102 +29833,6 @@ exports[`Base/Token Reference TokenReference 1`] = `
               </code>
               <p>
                 Used by pull-quote.
-              </p>
-            </li>
-            <li
-              class="sb-token-card"
-              data-token-keywords="--resource-list-background-type hook adjusts the resource list background type. resource-list"
-            >
-              <button
-                aria-label="Copy --resource-list-background-type"
-                class="js-copy-trigger sb-copy-trigger"
-                data-usage="var(--resource-list-background-type)"
-                type="button"
-              >
-                <code
-                  class="sb-custom-property-name"
-                >
-                  --resource-list-background-type
-                </code>
-              </button>
-              <strong>
-                Hook
-              </strong>
-              <p>
-                Adjusts the resource list background type.
-              </p>
-              <ul>
-                <li>
-                  <code>
-                    color-mix(in srgb, var(--clr-body) 8%, var(--clr-background))
-                  </code>
-                </li>
-                <li>
-                  <code>
-                    var(--local-resource-list-type-background)
-                  </code>
-                </li>
-              </ul>
-              <p>
-                Used by resource-list.
-              </p>
-            </li>
-            <li
-              class="sb-token-card"
-              data-token-keywords="--resource-list-border-radius-type hook adjusts the resource list border radius type. resource-list"
-            >
-              <button
-                aria-label="Copy --resource-list-border-radius-type"
-                class="js-copy-trigger sb-copy-trigger"
-                data-usage="var(--resource-list-border-radius-type)"
-                type="button"
-              >
-                <code
-                  class="sb-custom-property-name"
-                >
-                  --resource-list-border-radius-type
-                </code>
-              </button>
-              <strong>
-                Hook
-              </strong>
-              <p>
-                Adjusts the resource list border radius type.
-              </p>
-              <code>
-                var(--r-sm)
-              </code>
-              <p>
-                Used by resource-list.
-              </p>
-            </li>
-            <li
-              class="sb-token-card"
-              data-token-keywords="--resource-list-color-meta hook adjusts the resource list color meta. resource-list"
-            >
-              <button
-                aria-label="Copy --resource-list-color-meta"
-                class="js-copy-trigger sb-copy-trigger"
-                data-usage="var(--resource-list-color-meta)"
-                type="button"
-              >
-                <code
-                  class="sb-custom-property-name"
-                >
-                  --resource-list-color-meta
-                </code>
-              </button>
-              <strong>
-                Hook
-              </strong>
-              <p>
-                Adjusts the resource list color meta.
-              </p>
-              <code>
-                var(--clr-body)
-              </code>
-              <p>
-                Used by resource-list.
               </p>
             </li>
             <li
@@ -51186,129 +51090,266 @@ npm run develop
                         </ul>
                       </div>
                     </div>
-                    <section
-                      aria-labelledby="resource-list-heading-wordpress-guides"
-                      class="container js-container"
+                    <div
+                      class="container container--link-group js-container"
                       data-align-container-intro="left"
-                      data-component-alignment="center"
+                      data-component-alignment="left"
                       data-component-layout="stacked"
                       data-component-spacing="half"
                       data-component-style="none"
                       data-component-width="full"
+                      data-link-group-display="boxes"
                       id="section-wordpress-guides"
                     >
                       <div
                         class="container__inner"
                       >
                         <div
-                          class="resource-list"
+                          class="container__intro"
                         >
                           <h3
-                            class="heading resource-list__heading resource-list__heading--h2"
-                            data-heading-style="h2"
-                            id="resource-list-heading-wordpress-guides"
+                            class="container__heading"
                           >
                             WordPress guides
                           </h3>
+                        </div>
+                        <div
+                          class="link-group"
+                        >
                           <ul
-                            class="resource-list__list"
+                            class="link-group__list"
                             role="list"
                           >
                              
                             <li
-                              class="resource-list__item"
+                              class="link-group__item"
                             >
                               <a
-                                class="resource-list__link"
+                                class="cta cta--clean link-group__link"
+                                data-cta-variant="clean"
                                 href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/timber-and-twig-authoring.md"
                               >
-                                Timber and Twig authoring guide
+                                <span
+                                  class="cta__label"
+                                >
+                                  Timber and Twig authoring guide
+                                </span>
+                                <svg
+                                  aria-hidden="true"
+                                  class="cta__icon icon"
+                                  focusable="false"
+                                  viewBox="0 -960 960 960"
+                                >
+                                  <path
+                                    d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                                  />
+                                </svg>
                               </a>
                             </li>
                             <li
-                              class="resource-list__item"
+                              class="link-group__item"
                             >
                               <a
-                                class="resource-list__link"
+                                class="cta cta--clean link-group__link"
+                                data-cta-variant="clean"
                                 href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/acf-twig-blocks.md"
                               >
-                                ACF/Twig blocks
+                                <span
+                                  class="cta__label"
+                                >
+                                  ACF/Twig blocks
+                                </span>
+                                <svg
+                                  aria-hidden="true"
+                                  class="cta__icon icon"
+                                  focusable="false"
+                                  viewBox="0 -960 960 960"
+                                >
+                                  <path
+                                    d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                                  />
+                                </svg>
                               </a>
                             </li>
                             <li
-                              class="resource-list__item"
+                              class="link-group__item"
                             >
                               <a
-                                class="resource-list__link"
+                                class="cta cta--clean link-group__link"
+                                data-cta-variant="clean"
                                 href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/native-gutenberg-blocks.md"
                               >
-                                Native Gutenberg blocks
+                                <span
+                                  class="cta__label"
+                                >
+                                  Native Gutenberg blocks
+                                </span>
+                                <svg
+                                  aria-hidden="true"
+                                  class="cta__icon icon"
+                                  focusable="false"
+                                  viewBox="0 -960 960 960"
+                                >
+                                  <path
+                                    d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                                  />
+                                </svg>
                               </a>
                             </li>
                             <li
-                              class="resource-list__item"
+                              class="link-group__item"
                             >
                               <a
-                                class="resource-list__link"
+                                class="cta cta--clean link-group__link"
+                                data-cta-variant="clean"
                                 href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/block-patterns.md"
                               >
-                                Block patterns
+                                <span
+                                  class="cta__label"
+                                >
+                                  Block patterns
+                                </span>
+                                <svg
+                                  aria-hidden="true"
+                                  class="cta__icon icon"
+                                  focusable="false"
+                                  viewBox="0 -960 960 960"
+                                >
+                                  <path
+                                    d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                                  />
+                                </svg>
                               </a>
                             </li>
                             <li
-                              class="resource-list__item"
+                              class="link-group__item"
                             >
                               <a
-                                class="resource-list__link"
+                                class="cta cta--clean link-group__link"
+                                data-cta-variant="clean"
                                 href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/editor-policy.md"
                               >
-                                Editor policy
+                                <span
+                                  class="cta__label"
+                                >
+                                  Editor policy
+                                </span>
+                                <svg
+                                  aria-hidden="true"
+                                  class="cta__icon icon"
+                                  focusable="false"
+                                  viewBox="0 -960 960 960"
+                                >
+                                  <path
+                                    d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                                  />
+                                </svg>
                               </a>
                             </li>
                             <li
-                              class="resource-list__item"
+                              class="link-group__item"
                             >
                               <a
-                                class="resource-list__link"
+                                class="cta cta--clean link-group__link"
+                                data-cta-variant="clean"
                                 href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/editor-enhancements.md"
                               >
-                                Editor enhancements
+                                <span
+                                  class="cta__label"
+                                >
+                                  Editor enhancements
+                                </span>
+                                <svg
+                                  aria-hidden="true"
+                                  class="cta__icon icon"
+                                  focusable="false"
+                                  viewBox="0 -960 960 960"
+                                >
+                                  <path
+                                    d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                                  />
+                                </svg>
                               </a>
                             </li>
                             <li
-                              class="resource-list__item"
+                              class="link-group__item"
                             >
                               <a
-                                class="resource-list__link"
+                                class="cta cta--clean link-group__link"
+                                data-cta-variant="clean"
                                 href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/core-block-twig-rendering.md"
                               >
-                                Core block Twig rendering
+                                <span
+                                  class="cta__label"
+                                >
+                                  Core block Twig rendering
+                                </span>
+                                <svg
+                                  aria-hidden="true"
+                                  class="cta__icon icon"
+                                  focusable="false"
+                                  viewBox="0 -960 960 960"
+                                >
+                                  <path
+                                    d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                                  />
+                                </svg>
                               </a>
                             </li>
                             <li
-                              class="resource-list__item"
+                              class="link-group__item"
                             >
                               <a
-                                class="resource-list__link"
+                                class="cta cta--clean link-group__link"
+                                data-cta-variant="clean"
                                 href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/wp-cli-child-theme-generation.md#bedrock-and-ddev"
                               >
-                                WP-CLI guide
+                                <span
+                                  class="cta__label"
+                                >
+                                  WP-CLI guide
+                                </span>
+                                <svg
+                                  aria-hidden="true"
+                                  class="cta__icon icon"
+                                  focusable="false"
+                                  viewBox="0 -960 960 960"
+                                >
+                                  <path
+                                    d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                                  />
+                                </svg>
                               </a>
                             </li>
                             <li
-                              class="resource-list__item"
+                              class="link-group__item"
                             >
                               <a
-                                class="resource-list__link"
+                                class="cta cta--clean link-group__link"
+                                data-cta-variant="clean"
                                 href="https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/upgrading-1x-to-2x.md"
                               >
-                                1.x to 2.x upgrade guide
+                                <span
+                                  class="cta__label"
+                                >
+                                  1.x to 2.x upgrade guide
+                                </span>
+                                <svg
+                                  aria-hidden="true"
+                                  class="cta__icon icon"
+                                  focusable="false"
+                                  viewBox="0 -960 960 960"
+                                >
+                                  <path
+                                    d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+                                  />
+                                </svg>
                               </a>
                             </li>
                           </ul>
                         </div>
                       </div>
-                    </section>
+                    </div>
                   </article>
                 </div>
               </div>
@@ -146009,4019 +146050,6 @@ exports[`src/components/pull-quote/pull-quote.component.yml schema args 1`] = `
           </span>
         </figcaption>
       </figure>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml CMS attributes 1`] = `
-<DocumentFragment>
-  <section
-    class="container contextual-region js-container"
-    data-align-container-intro="left"
-    data-cms-region="provided"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-    id="cms-region"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml base_class = renamed 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="renamed"
-      >
-        <h2
-          class="heading renamed__heading renamed__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="renamed__list"
-          role="list"
-        >
-           
-          <li
-            class="renamed__item"
-          >
-            <div
-              class="renamed__meta"
-            >
-              <span
-                class="renamed__type"
-              >
-                Report
-              </span>
-              <time
-                class="renamed__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="renamed__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="renamed__item"
-          >
-            <div
-              class="renamed__meta"
-            >
-              <span
-                class="renamed__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="renamed__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="renamed__item"
-          >
-            <a
-              class="renamed__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml blockname = parent 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="parent__resource-list resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__colorway = "blue-plate" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-colorway="blue-plate light"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__colorway = "cast-iron" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-colorway="cast-iron light"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__colorway = "pilot-light" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-colorway="pilot-light light"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__colorway = "sea-salt" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-colorway="sea-salt light"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__colorway = null 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__colorway__variation = "dark" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-colorway="cast-iron dark"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__colorway__variation = "light" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-colorway="cast-iron light"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__colorway__variation = null 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__heading_level = 2 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__heading_level = 3 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h3
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h3>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__heading_level = 4 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h4
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h4>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__heading_level = 5 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h5
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h5>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__heading_level = 6 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h6
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h6>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__heading_level = null 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "four" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="four"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "four-bottom" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="four-bottom"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "four-top" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="four-top"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "half" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="half"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "half-bottom" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="half-bottom"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "half-top" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="half-top"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "none" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="none"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "none-bottom" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="none-bottom"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "none-top" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="none-top"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "one" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "one-bottom" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one-bottom"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "one-top" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one-top"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "quarter" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="quarter"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "quarter-bottom" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="quarter-bottom"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "quarter-top" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="quarter-top"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "three" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="three"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "three-bottom" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="three-bottom"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "three-top" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="three-top"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "two" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="two"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "two-bottom" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="two-bottom"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = "two-top" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="two-top"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__spacing = null 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__width = "content" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__width = "full" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="full"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__width = "narrow" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="narrow"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__width = "wide" 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="wide"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml resource_list__width = null 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</DocumentFragment>
-`;
-
-exports[`src/components/resource-list/resource-list.component.yml schema args 1`] = `
-<DocumentFragment>
-  <section
-    class="container js-container"
-    data-align-container-intro="left"
-    data-component-alignment="center"
-    data-component-layout="stacked"
-    data-component-spacing="one"
-    data-component-style="none"
-    data-component-width="content"
-  >
-    <div
-      class="container__inner"
-    >
-      <div
-        class="resource-list"
-      >
-        <h2
-          class="heading resource-list__heading resource-list__heading--h2"
-          data-heading-style="h2"
-        >
-          Community reports
-        </h2>
-        <ul
-          class="resource-list__list"
-          role="list"
-        >
-           
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Report
-              </span>
-              <time
-                class="resource-list__date"
-                datetime="2025-04-15"
-              >
-                April 15, 2025
-              </time>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/files/annual-report.pdf"
-            >
-              Annual report (PDF, 2 MB)
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <div
-              class="resource-list__meta"
-            >
-              <span
-                class="resource-list__type"
-              >
-                Guide
-              </span>
-            </div>
-            <a
-              class="resource-list__link"
-              href="/programs/handbook"
-            >
-              Program handbook
-            </a>
-          </li>
-          <li
-            class="resource-list__item"
-          >
-            <a
-              class="resource-list__link"
-              href="/meetings/schedule"
-            >
-              Meeting schedule
-            </a>
-          </li>
-        </ul>
-      </div>
     </div>
   </section>
 </DocumentFragment>

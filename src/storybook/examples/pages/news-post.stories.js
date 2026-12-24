@@ -38,7 +38,6 @@ export default {
         'pull-quote',
         'heading',
         'tags',
-        'resource-list',
         'link-group',
         'teaser',
         'footer',

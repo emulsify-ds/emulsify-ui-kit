@@ -11,7 +11,6 @@ export default {
 
 Detail List groups practical facts for an event, service, or location. Use it for details that people are likely to scan together.
 
-Use Resource List when each entry links to a resource and can display a date or file details.
 Use Aside when supporting facts belong in a labeled complementary landmark with optional actions around a compact description list.
 Use Table when readers compare data across rows and columns with headers.
 Use Stats Group when a responsive grid should present several related metrics, each with its own label.
@@ -26,7 +25,7 @@ Use Stats Group when a responsive grid should present several related metrics, e
 
 - Use Table when readers compare information across columns or rows.
 - Use Aside for supporting facts in a complementary landmark with optional actions.
-- Use Resource List when the entries are resources readers need to open or download.
+- Use [Link Group](./?path=/docs/components-link-group--docs) for links to downloads. Include the file type and size in each label.
 
 ## Anatomy & composition
 

@@ -12,7 +12,6 @@ export default {
 Use an Aside for supporting information such as admission details, office hours, or contact options.
 
 Use Detail List when facts belong in a main content section as a description list with one or more values per label.
-Use Resource List when each entry links to a resource and can display a date or file details.
 
 ### When to use
 
@@ -23,7 +22,7 @@ Use Resource List when each entry links to a resource and can display a date or 
 ### When not to use
 
 - Use Detail List when the facts belong in the main content.
-- Use Resource List when each entry is a link to a resource with optional dates or file details.
+- Use [Link Group](./?path=/docs/components-link-group--docs) for a set of related links.
 - Use Callout when the main purpose is to highlight an action.
 
 ### Choose between Aside and Callout

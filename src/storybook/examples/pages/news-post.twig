@@ -111,13 +111,14 @@
         ],
       }, with_context: false),
     }, with_context: false) }}
-    {{ include('emulsify-ui-kit:resource-list', {
-      resource_list__id: 'wordpress-guides',
-      resource_list__heading: 'WordPress guides',
-      resource_list__heading_level: 3,
-      resource_list__items: post.guides,
-      resource_list__width: 'full',
-      resource_list__spacing: 'half',
+    {{ include('emulsify-ui-kit:link-group', {
+      link_group__id: 'wordpress-guides',
+      link_group__heading: 'WordPress guides',
+      link_group__heading_level: 3,
+      link_group__display: 'boxes',
+      link_group__items: post.guides,
+      link_group__width: 'full',
+      link_group__spacing: 'half',
     }, with_context: false) }}
   </article>
 {% endset %}

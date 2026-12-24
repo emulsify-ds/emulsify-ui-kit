@@ -252,6 +252,18 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
+- [ ] [149 · Motion coverage](refinement-prompts.md#149-motion-coverage) · `2.0/149-motion-coverage` — Give every state change in Air and Classic a transition that also runs in Safari and Firefox, and a fade with reduced motion.
+- [ ] [150 · Link underlines](refinement-prompts.md#150-link-underlines) · `2.0/150-link-underlines` — Animate link underlines on hover and focus.
+- [ ] [151 · Menu closing](refinement-prompts.md#151-menu-closing) · `2.0/151-menu-closing` — Keep one Main Navigation menu open at a time, close it from outside, and open each panel under its item.
+- [ ] [152 · Mega menu](refinement-prompts.md#152-mega-menu) · `2.0/152-mega-menu` — Add a full-width menu layout that shows three levels.
+- [ ] [153 · Table](refinement-prompts.md#153-table) · `2.0/153-table` — Add orientation, hover, sticky heads and scroll shadows to Table.
+- [ ] [154 · Process List](refinement-prompts.md#154-process-list) · `2.0/154-process-list` — Redesign the steps and timeline, with vertical and horizontal layouts.
+- [ ] [155 · Tags](refinement-prompts.md#155-tags) · `2.0/155-tags` — Restyle Tags as quiet labels that don't look like buttons.
+- [ ] [156 · Tabs](refinement-prompts.md#156-tabs) · `2.0/156-tabs` — Move the tabs into a bar above plain panels, and align the heading with them.
+- [ ] [157 · Loading](refinement-prompts.md#157-loading) · `2.0/157-loading` — Add a Loading component with three rings and a bar.
+- [ ] [158 · Colorway Builder](refinement-prompts.md#158-colorway-builder) · `2.0/158-colorway-builder` — Rebuild the guide around creating one new colorway from five seeds.
+- [ ] [159 · Structure only](refinement-prompts.md#159-structure-only) · `2.0/159-structure-only` — Measure Structure only, remove what isn't function, and hold it with budgets.
+- [ ] [160 · Agent guides](refinement-prompts.md#160-agent-guides) · `2.0/160-agent-guides` — Write and prove agent guides for creating a skin and a colorway.
 - [ ] [141 · Visual review gate](refinement-prompts.md#141-visual-review-gate) · `2.0/141-visual-review` — Require a Percy build for the release PR.
 - [ ] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` — Publish what has been verified, and script the screen-reader sessions.
 - [ ] [143 · Release candidates](refinement-prompts.md#143-release-candidates) · `2.0/143-release-candidates` — Follow Core's release branch and the CLI candidate, so the recheck tests what will publish.
@@ -358,3 +370,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [145 · Glass groups](refinement-prompts.md#145-glass-groups) · `2.0/145-glass-groups` · [#360](https://github.com/emulsify-ds/emulsify-ui-kit/pull/360) — Give each glass panel one backdrop for the controls inside it.
 - [x] [146 · Glass edges](refinement-prompts.md#146-glass-edges) · `2.0/146-glass-edges` · [#361](https://github.com/emulsify-ds/emulsify-ui-kit/pull/361) — Match glass edges and depth to each surface's role.
 - [x] [147 · Glass feedback](refinement-prompts.md#147-glass-feedback) · `2.0/147-glass-feedback` · [#362](https://github.com/emulsify-ds/emulsify-ui-kit/pull/362) — Press every glass control the same way, and open floating panels with one entrance.
+- [x] [148 · Remove Resource List](refinement-prompts.md#148-remove-resource-list) · `2.0/148-remove-resource-list` · [#363](https://github.com/emulsify-ds/emulsify-ui-kit/pull/363) — Remove Resource List and every current reference to it.

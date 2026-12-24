@@ -125,7 +125,6 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `components-offcanvas--modal` | `components-offcanvas--offcanvas` with Offcanvas Type set to Modal |
 | `components-headers-page-title--*`, `components-page-title--with-breadcrumbs`, `components-page-title--with-media` | `components-page-title--page-title`. Use Show Breadcrumbs or Show Media, and tune the other content controls for the composition. |
 | `components-typography--blockquote`, `components-blockquote--bar-left`, `components-blockquote--bar-right`, `components-blockquote--quote-left` | `components-pull-quote--pull-quote` with Pull Quote Style set to Bar or Quote Mark |
-| `components-resource-list--links-only`, `components-resource-list--dark` | `components-resource-list--resource-list`. Turn off Show Item Details and Show Heading for links only, or choose Dark for Container Colorway Variation. |
 | `component-search--search`, `components-search--search`, `components-search--disclosure` | `components-forms-search--search`. For the disclosure, turn on Show Toggle and turn off Show Label. |
 | `components-stats-group--dark` | `components-stats-group--stats-group` with Container Colorway Variation set to Dark |
 | `components-status--status-examples`, `components-status--dismissible` | `components-status--status` with Dismissible off or on |
@@ -241,6 +240,8 @@ Commit `emulsify.lock.json` alongside `project.emulsify.json`. The lock records 
 A reinstall updates unchanged files, restores missing ones and reports edited files with the cached copies to compare. It keeps the last installed hash for edits. A pre-existing file without a lock entry is protected unless it matches the incoming file. Preview a component reinstall with `emulsify component install cta --force --dry-run`. Even with `--force`, the CLI keeps local edits. Use `--discard-changes` only when you intend to replace those files.
 
 To keep a 2.0 preview’s Summary Box as your own component, save its complete source and skin modules before reinstalling. The CLI removes unchanged files and leaves edited and untracked files in place. Delete unwanted leftovers and rebuild from a clean output directory to clear any stale Drupal component.
+
+If you copied the WordPress guides from an earlier 2.0 preview of [News Post](../src/storybook/examples/pages/news-post.twig), switch to [Link Group](../src/components/link-group/link-group.docs.js). In `link_group__items`, rename each item's `title` to `label` and keep its `url`. For links with descriptions, use [Teaser](../src/components/teaser/teaser.docs.js) in a Grid.
 
 ### Move skin modules beside their slots
 
@@ -564,7 +565,6 @@ Update template inputs and integrations that used the 2.0 preview names. The bac
 | `page_title__bg_color` | `page_title__show_background` |
 | `process_list__bg_color` | `process_list__show_background` |
 | `pull_quote__bg_color` | `pull_quote__show_background` |
-| `resource_list__bg_color` | `resource_list__show_background` |
 | `slider__bg_color` | `slider__show_background` |
 | `stats_group__bg_color` | `stats_group__show_background` |
 | `tabs__bg_color` | `tabs__show_background` |
@@ -789,7 +789,6 @@ The Slider props and `slider__slides_content` slot still apply. Update custom ma
 - **Hero** (stable) presents a page introduction with optional media and up to two calls to action. [Hero props](#hero)
 - **Teaser** (stable) presents a single linked item in a grid or list, including a card style. [Card migration](#card--teaser)
 - **Detail List** (stable) groups labels and values in a description list, with optional decorative icons. Pass facts in `detail_list__items` and follow-up content in `detail_list__suffix_content`. Use the shared container props for the section.
-- **Resource List** (stable) groups plain resource links and optional dates under a section heading. Set the heading level with `resource_list__heading_level`. File type and size are part of each link’s name.
 - **Aside** (stable) adds a compact list of supporting facts and up to two CTAs inside an existing layout. Set `aside__label` to distinguish complementary landmarks. Use `aside__list_content` to replace the list while keeping the CTAs.
 - **Embed** (stable) presents a titled iframe or trusted widget with an optional aspect ratio. [Embed](#embed)
 - **Form Input** is experimental in 2.0. It renders an individual labelled field or choice group, with optional help and validation feedback. [Forms](#forms)
