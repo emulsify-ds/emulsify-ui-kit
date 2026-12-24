@@ -13,26 +13,25 @@
 // immediately so it can't intercept focus or add height during the change.
 @mixin motion($panel-duration: null) {
   @media screen and (scripting: enabled) and (forced-colors: none) {
-    @include motion-safe {
-      .tabs__panel[hidden='until-found' i] {
-        opacity: 0;
+    .tabs__panel[hidden='until-found' i] {
+      opacity: 0;
+    }
+
+    .tabs[data-tabs-enhanced] > .tabs__panels > .tabs__panel {
+      @include state-transition(opacity, $category: feedback);
+      @if $panel-duration {
+        @include motion-safe {
+          transition-duration: $panel-duration;
+        }
       }
 
-      .tabs[data-tabs-enhanced] > .tabs__panels > .tabs__panel {
-        @include state-transition(
-          opacity,
-          $duration: $panel-duration,
-          $category: feedback
-        );
+      &:not([hidden]) {
+        @include state-enter;
+      }
 
-        &:not([hidden]) {
-          @include state-enter;
-        }
-
-        // Never delay the focus indicator if Tab follows selection immediately.
-        &:focus-within {
-          transition-duration: 0s;
-        }
+      // Never delay the focus indicator if Tab follows selection immediately.
+      &:focus-within {
+        transition-duration: 0s;
       }
     }
   }

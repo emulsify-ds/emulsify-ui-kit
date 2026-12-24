@@ -25,11 +25,18 @@
     border-block-end: var(--bw-sm) solid var(--clr-border);
   }
 
+  // Copy and its result share one fade. Only the button changes paint.
+  .code__button,
+  .code__status {
+    @include state-transition(opacity, $category: feedback);
+  }
+
+  .code__button:where(:hover, :focus-visible),
+  .code__status:not(:empty) {
+    @include state-enter;
+  }
+
   .code__button:not([hidden]) {
-    @include interaction-transition(
-      (background-color, box-shadow),
-      $category: feedback
-    );
     @include glass.glass(control);
 
     gap: space(4);
@@ -45,6 +52,10 @@
 
     &:active {
       @include interaction.glass-press;
+    }
+
+    @include motion-safe {
+      transition-property: opacity, background-color, box-shadow;
     }
 
     @include interaction.highlight {

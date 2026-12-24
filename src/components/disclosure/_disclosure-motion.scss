@@ -1,0 +1,31 @@
+@use '../../base' as *;
+
+@mixin motion {
+  @supports selector(details::details-content) and
+    (transition-behavior: allow-discrete) {
+    .disclosure__details::details-content {
+      @include state-transition(
+        (block-size, content-visibility, opacity),
+        $allow-discrete: true,
+        $category: structural
+      );
+
+      opacity: 0;
+
+      // Use Structure's fold instead of a fade where auto can interpolate.
+      @supports (interpolate-size: allow-keywords) {
+        interpolate-size: allow-keywords;
+
+        @include motion-safe {
+          opacity: 1;
+        }
+      }
+    }
+
+    .disclosure__details[open]::details-content {
+      @include state-enter;
+
+      opacity: 1;
+    }
+  }
+}

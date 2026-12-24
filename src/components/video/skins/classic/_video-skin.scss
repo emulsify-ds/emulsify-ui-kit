@@ -9,14 +9,13 @@
   }
 
   .video__placeholder {
-    @include state-transition(
-      (opacity, visibility),
-      200ms,
-      $category: feedback
-    );
+    // Play dismisses the poster once. Reattachment starts with a hidden poster.
+    @include state-transition(opacity, $category: feedback);
 
-    &:not([data-video-dismissed]) {
-      @include state-enter;
+    transition-property: opacity, visibility;
+
+    @include motion-safe {
+      transition-duration: 200ms;
     }
   }
 
@@ -28,6 +27,8 @@
     }
 
     &:hover .video__play-icon {
+      @include state-enter;
+
       background-color: var(
         --video-background-color-play-hover,
         color-mix(in srgb, var(--clr-secondary) 85%, var(--clr-body))
@@ -48,6 +49,8 @@
     background: var(--clr-background);
 
     &:hover {
+      @include state-enter;
+
       color: var(--clr-link);
     }
 
@@ -67,5 +70,14 @@
   .video__credit {
     font: inherit;
     color: var(--video-color-credit, var(--clr-secondary));
+  }
+
+  @include motion-safe {
+    .video__play-icon,
+    .video__toggle {
+      transition-timing-function: $motion-easing-exit;
+      transition-duration: motion-duration(feedback);
+      transition-property: background-color, color;
+    }
   }
 }

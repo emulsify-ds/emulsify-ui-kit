@@ -1,7 +1,10 @@
 @use '../../../../base' as *;
 @use '../../../../skins/classic/lib/interaction';
+@use '../../disclosure-motion';
 
 @include skin {
+  @include disclosure-motion.motion;
+
   .disclosure__summary {
     @include interaction.press;
 
@@ -29,22 +32,5 @@
 
   :where(.disclosure__text, .disclosure__excerpt) {
     @include formatted-text($include-structure: false);
-  }
-
-  @supports selector(details::details-content) and
-    (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
-    .disclosure__details::details-content {
-      @include state-transition(
-        (block-size, content-visibility),
-        $allow-discrete: true,
-        $category: structural
-      );
-
-      interpolate-size: allow-keywords;
-    }
-
-    .disclosure__details[open]::details-content {
-      @include state-enter;
-    }
   }
 }

@@ -1,4 +1,23 @@
 @use '../../base' as *;
+@use '../../base/motion/motion-mixins' as motion;
+
+@mixin entrance($duration) {
+  [data-stats-group-animate='true'] .stats-group__item {
+    // Rolling strips never exist with reduced motion. Fade the final value.
+    @include motion.reduced-fade;
+    @include motion-safe {
+      &:is(
+        :not([data-stats-group-numerals='rolling'] *),
+        :has(.stats-group__roll)
+      ) {
+        --motion-slide-distance: var(--mo-distance-md, #{space(8)});
+
+        animation: motion-slide-in-from-bottom $duration $motion-easing-enter
+          var(--local-stats-group-delay, 0ms) both;
+      }
+    }
+  }
+}
 
 // The original value stays in flow. Only the decorative copy moves.
 @mixin motion {

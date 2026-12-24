@@ -82,7 +82,8 @@ $-slide-positions: (
   $easing,
   $reduced,
   $category,
-  $settle
+  $settle,
+  $paired: false
 ) {
   $transitions: ();
   $stationary: ();
@@ -125,6 +126,12 @@ $-slide-positions: (
     $transitions: list.append($transitions, $definition, comma);
 
     @if list.index($reduced, $property) {
+      // A paired fade and the properties keeping it rendered must finish
+      // together. Preserve explicit durations and ordinary paint transitions.
+      @if $paired and not $duration {
+        $definition: #{$property} motion-duration(feedback) $curve $delay;
+      }
+
       $stationary: list.append($stationary, $definition, comma);
     }
   }
@@ -161,6 +168,16 @@ $-slide-positions: (
   );
 }
 
+// Engines without overlay transitions can drop display immediately.
+// The behavior releases inert after the exit, restoring native hiding.
+@mixin panel-exit($display: block) {
+  @supports (transition-behavior: allow-discrete) and (not (overlay: auto)) {
+    &[hidden][inert] {
+      display: $display;
+    }
+  }
+}
+
 // The after-change style sets the curve. Keep the exit on the resting rule.
 @mixin state-transition(
   $properties,
@@ -174,7 +191,7 @@ $-slide-positions: (
 
   @if list.index($properties, opacity) {
     // Keep the box rendered just long enough for its fade.
-    $reduced: (opacity, visibility, display, overlay);
+    $reduced: (opacity, visibility, content-visibility, display, overlay);
   }
 
   @include -transitions(
@@ -185,7 +202,8 @@ $-slide-positions: (
     $motion-easing-exit,
     $reduced,
     $category,
-    $settle
+    $settle,
+    $paired: true
   );
 }
 
@@ -426,7 +444,17 @@ $-slide-positions: (
   }
 }
 
+// One-way entrances lose both the movement and the stagger. Backwards fill
+// releases opacity to the component as soon as the fade has finished.
+@mixin reduced-fade($name: motion-fade-in) {
+  @media (prefers-reduced-motion: reduce) {
+    animation: $name motion-duration(feedback) $motion-easing-enter backwards;
+  }
+}
+
 @mixin -entrance($name, $opacity, $duration, $delay) {
+  @include reduced-fade;
+
   @include motion-safe {
     $animations: $name $duration $motion-easing-enter $delay both;
 

@@ -382,6 +382,26 @@
     }
   }
 
+  @include test.it('times a reduced panel fade and its lifetime as feedback') {
+    @include test.assert {
+      @include test.output {
+        @include base.state-transition((opacity, translate, visibility));
+      }
+      @include test.expect {
+        transition:
+          opacity var(--mo-duration-feedback, var(--mo-duration)) var(--mo-easing-exit) 0ms,
+          visibility var(--mo-duration-feedback, var(--mo-duration)) var(--mo-easing-exit) 0ms;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition:
+            opacity var(--mo-duration-structural, var(--mo-duration)) var(--mo-easing-exit) 0ms,
+            translate var(--mo-duration-structural, var(--mo-duration)) var(--mo-easing-exit) 0ms,
+            visibility var(--mo-duration-structural, var(--mo-duration)) var(--mo-easing-exit) 0ms;
+        }
+      }
+    }
+  }
+
   @include test.it(
     'settles only the spatial indicator and keeps a separate delay'
   ) {
@@ -432,6 +452,10 @@
             var(--space-4, 0.25rem)
           );
           translate: var(--motion-slide-distance);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          animation: motion-fade-in var(--mo-duration-feedback, var(--mo-duration))
+            var(--mo-easing-enter) backwards;
         }
         @media (prefers-reduced-motion: no-preference) {
           animation: motion-slide-in-from-right 110ms var(--mo-easing-enter) 0ms
@@ -553,6 +577,10 @@
           opacity: 0;
         }
 
+        @media (prefers-reduced-motion: reduce) {
+          animation: motion-fade-in var(--mo-duration-feedback, var(--mo-duration))
+            var(--mo-easing-enter) backwards;
+        }
         @media (prefers-reduced-motion: no-preference) {
           animation:
             motion-slide-in-from-left
@@ -577,6 +605,10 @@
           scale: var(--motion-expand-scale);
         }
 
+        @media (prefers-reduced-motion: reduce) {
+          animation: motion-fade-in var(--mo-duration-feedback, var(--mo-duration))
+            var(--mo-easing-enter) backwards;
+        }
         @media (prefers-reduced-motion: no-preference) {
           animation: motion-expand-in 150ms var(--mo-easing-enter) 20ms both;
         }
