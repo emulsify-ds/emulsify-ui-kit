@@ -14,6 +14,13 @@
     }
   }
 
+  // Options inherit from the native picker. Keep the placement signal
+  // on the panel that owns the transform.
+  @property --local-forms-picker-origin {
+    inherits: false;
+    syntax: '*';
+  }
+
   @supports (appearance: base-select) {
     :where(.form-item__select, .form-select, .form-item select):where(
       :not([multiple], [size])
