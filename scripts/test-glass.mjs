@@ -326,33 +326,43 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
   return { failures, painters, controls };
 }
 
+// Chrome keeps File's transitions inside the user-agent shadow root, outside
+// document.getAnimations(). An offscreen button can stay on its first frame.
+// Finish its actual transitions just as we do for the document below.
+async function finishFileTransitions(client, nodeId) {
+  const { node } = await client.send('DOM.describeNode', {
+    nodeId,
+    depth: 2,
+    pierce: true,
+  });
+  const button = node.shadowRoots
+    ?.flatMap((root) => root.children ?? [])
+    .find((child) => child.attributes?.includes('file-upload-button'));
+  if (!button) throw new Error('Missing native File button');
+  const { object } = await client.send('DOM.resolveNode', {
+    backendNodeId: button.backendNodeId,
+  });
+  const { objectId } = object;
+  try {
+    const { exceptionDetails } = await client.send('Runtime.callFunctionOn', {
+      objectId,
+      functionDeclaration: function finish() {
+        for (const animation of this.getAnimations())
+          if (animation instanceof CSSTransition) animation.finish();
+      }.toString(),
+    });
+    if (exceptionDetails) throw new Error(exceptionDetails.text);
+  } finally {
+    await client.send('Runtime.releaseObject', { objectId });
+  }
+}
+
 // Chrome rounds transition colors slightly. Read the top inset rim separately
 // from the outer elevation, so a wash alone cannot pass for a glass press.
-async function glassState({ index, host, pseudo }) {
+function glassState({ index, host, pseudo }) {
   const nodes = document.querySelectorAll('#storybook-root *');
   const el = nodes[index];
   const style = getComputedStyle(el, pseudo);
-  // File's native button doesn't expose its transitions through getAnimations.
-  // A busy runner can skip frames during a timer. Wait for the duration on
-  // the frame clock and two matching shadow samples after it.
-  if (pseudo === '::file-selector-button') {
-    const seconds = Math.max(
-      ...style.transitionDuration.split(', ').map(parseFloat),
-    );
-    if (seconds) {
-      const end = (await new Promise(requestAnimationFrame)) + seconds * 1000;
-      let previous;
-      for (;;) {
-        const time = await new Promise(requestAnimationFrame);
-        const shadow = style.boxShadow;
-        if (time < end) continue;
-        if (shadow === previous) break;
-        if (time > end + 2000)
-          throw new Error('File button shadow did not settle');
-        previous = shadow;
-      }
-    }
-  }
   for (const animation of document.getAnimations())
     if (animation instanceof CSSTransition) animation.finish();
   const trigger = getComputedStyle(nodes[host]);
@@ -402,11 +412,16 @@ async function checkPress(page, scenario, controls, failures) {
             nodeId: nodeIds[host],
             forcedPseudoClasses,
           });
-        const rest = await page.evaluate(glassState, control);
+        const sample = async () => {
+          if (control.pseudo === '::file-selector-button')
+            await finishFileTransitions(client, nodeIds[control.index]);
+          return page.evaluate(glassState, control);
+        };
+        const rest = await sample();
         await force('hover');
-        const hover = await page.evaluate(glassState, control);
+        const hover = await sample();
         await force('hover', 'active');
-        const press = await page.evaluate(glassState, control);
+        const press = await sample();
         await force();
         if (hover.shape !== rest.shape || press.shape !== rest.shape)
           failures.push(
