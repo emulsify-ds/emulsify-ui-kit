@@ -271,6 +271,7 @@ const storyStates = {
       updated: expanded,
       target: '.language .js-menu__root-panel',
       visible: true,
+      settled: '.language .js-menu__root-panel',
     },
   ],
   'components-back-to-top--back-to-top': [
@@ -473,6 +474,7 @@ const storyStates = {
     {
       trigger: '.js-main-nav button[aria-expanded="false"]:not([hidden])',
       updated: expanded,
+      settled: '.main-nav__menu-list--level-1:not([hidden])',
     },
     {
       label: 'compact with long items',
@@ -485,6 +487,7 @@ const storyStates = {
       args: 'width:narrow;longItemTitles:!true',
       trigger: '.js-menu__toggle[aria-expanded="false"]:not([hidden])',
       updated: '[aria-expanded="true"]',
+      settled: '.js-main-nav .js-menu__root-panel',
       viewport: { width: 480, height: 800 },
     },
   ],
