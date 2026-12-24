@@ -15547,7 +15547,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing skin sets the default motion easing curve. accordion announcement audio-player back-to-top banner base code container cta disclosure error-summary footer form-input forms gallery header jump-menu language link-group main offcanvas pager process-list search section slider social stats-group status tabs tags teaser video"
+              data-token-keywords="--mo-easing skin sets the default motion easing curve. accordion announcement audio-player back-to-top banner base code container cta disclosure error-summary footer form-input forms gallery header hero jump-menu language link-group main offcanvas pager process-list search section slider social stats-group status tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-easing"
@@ -15594,7 +15594,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, tabs, tags, teaser, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, tabs, tags, teaser, video.
               </p>
             </li>
             <li

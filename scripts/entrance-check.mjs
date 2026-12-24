@@ -102,9 +102,10 @@ async function coldEntrance(browser, url, width, earlyLayout) {
   try {
     const page = await context.newPage();
     await page.setViewport({ width, height: width === 320 ? 640 : 800 });
-    await page.emulateMediaFeatures([
-      { name: 'prefers-reduced-motion', value: 'no-preference' },
-    ]);
+    if (browser.protocol === 'cdp')
+      await page.emulateMediaFeatures([
+        { name: 'prefers-reduced-motion', value: 'no-preference' },
+      ]);
     await page.evaluateOnNewDocument(observeEntrance, earlyLayout);
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -137,7 +138,7 @@ async function coldEntrance(browser, url, width, earlyLayout) {
     assert.deepEqual(result.priority, ['eager', 'high']);
     assert.deepEqual(
       result.copy.map((part) => part.delay),
-      ['0.07s', '0.14s'],
+      ['0.12s', '0.24s'],
       `Stagger at ${width}px (early layout: ${earlyLayout})`,
     );
     for (const { opacity, progress } of result.copy) {
@@ -196,10 +197,15 @@ export async function checkColdHeroEntrance(page, baseUrl) {
 }
 
 export async function checkHeroEntrance({ open, page, reduced, skin }) {
-  for (const type of ['image', 'video']) {
+  for (const [type, width] of [
+    ['image', 320],
+    ['image', 1280],
+    ['video', 1280],
+  ]) {
+    await page.setViewport({ width, height: width === 320 ? 640 : 800 });
     const height = type === 'image' ? 'full' : 'half';
     const args = `hero__entrance:!true;hero__height:${height};hero__media_type:${type}`;
-    const enabled = skin !== 'none' && !reduced;
+    const enabled = skin !== 'none';
     // A late icon load used to replace the first Hero during its entrance.
     const listener = await page.evaluateOnNewDocument(observeEntrance, false);
     try {
@@ -209,13 +215,13 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
       });
       assert.equal(
         await page.evaluate(() => window.heroStarts),
-        enabled ? 1 : 0,
+        enabled && !reduced ? 1 : 0,
       );
     } finally {
       await page.removeScriptToEvaluateOnNewDocument(listener.identifier);
     }
     for (const editor of enabled ? [false, true] : [false]) {
-      const label = `${skin} ${type} reduced=${reduced} editor=${editor}`;
+      const label = `${skin} ${type} ${width}px reduced=${reduced} editor=${editor}`;
       const result = await page.$eval(
         '.container--hero',
         (root, inEditor) => {
@@ -279,6 +285,7 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
             ),
             frames,
             duration,
+            durations: timings.map((t) => t.duration),
             delays: [...new Set(timings.map((t) => t.delay))].sort(
               (a, b) => a - b,
             ),
@@ -287,35 +294,57 @@ export async function checkHeroEntrance({ open, page, reduced, skin }) {
         },
         editor,
       );
-      const moving = enabled && !editor;
+      const visible = enabled && !editor;
+      const moving = visible && !reduced;
       assert.equal(result.focusedOpacity, '1', label);
       assert.equal(result.blurredOpacity, '1', label);
-      const fade = ['hero-reveal'];
-      assert.deepEqual(
-        result.names,
-        moving
-          ? [['motion-slide-in-from-bottom'], fade, fade, ['motion-expand-in']]
-          : [[], [], [], []],
-        label,
-      );
       const [start, halfway, end] = result.frames;
       for (const frame of result.frames) {
         assert.ok(frame.visible, label);
         assert.deepEqual(frame.layout, end.layout, label);
+        assert.equal(frame.opacity[0], '1', label);
+        if (!moving) {
+          assert.deepEqual(frame.rise, [0, 0, 0], label);
+          assert.ok(['none', '1'].includes(frame.scale), label);
+        }
       }
       if (moving) {
-        assert.ok(result.duration > 0 && result.duration <= 650, label);
-        assert.deepEqual(result.delays, [0, 70, 140], label);
-        assert.equal(start.scale, '1.03', label);
-        assert.deepEqual(start.rise, [8, 8, 8], label);
-        assert.deepEqual(end.rise, [0, 0, 0], label);
+        const rise = skin === 'air' ? 560 : 333;
+        const total = rise + 240;
+        const fade = ['hero-reveal'];
+        assert.deepEqual(
+          result.names,
+          [['motion-slide-in-from-bottom'], fade, fade, ['motion-expand-in']],
+          label,
+        );
+        assert.deepEqual(result.durations, [rise, rise, rise, total], label);
+        assert.equal(result.duration, total, label);
+        assert.deepEqual(result.delays, [0, 120, 240], label);
+        assert.equal(start.scale, '1.06', label);
+        assert.deepEqual(start.rise, [16, 16, 16], label);
+        for (const offset of halfway.rise)
+          assert.ok(offset > 0 && offset < 16, label);
+        assert.deepEqual(start.opacity, ['1', '0', '0', '1'], label);
+      } else if (visible) {
+        const feedback = skin === 'air' ? 160 : 333;
+        assert.deepEqual(
+          result.durations,
+          [feedback, feedback, feedback],
+          label,
+        );
+        assert.deepEqual(result.delays, [0], label);
+        assert.deepEqual(start.opacity, ['1', '0', '0', '0.6'], label);
+        assert.ok(+halfway.opacity[3] > 0.6 && +halfway.opacity[3] < 1, label);
+      } else {
+        assert.deepEqual(result.names, [[], [], [], []], label);
+      }
+      if (visible) {
         for (const index of [1, 2]) {
           const opacity = Number(halfway.opacity[index]);
           assert.ok(opacity > 0 && opacity < 1, label);
-          assert.ok(halfway.rise[index] > 0 && halfway.rise[index] < 8, label);
         }
-        assert.deepEqual(start.opacity, ['1', '0', '0', '1'], label);
       }
+      assert.deepEqual(end.rise, [0, 0, 0], label);
       assert.ok(['none', '1'].includes(end.scale), label);
       assert.deepEqual(end.opacity, ['1', '1', '1', '1'], label);
       if (type === 'image')
