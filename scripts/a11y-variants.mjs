@@ -15,7 +15,7 @@ import { checkColorwayScope } from './a11y-colorway-scope.mjs';
 import { reviewFormControlContrast } from './a11y-form-control-contrast.mjs';
 import { measureRenderedContrast } from './a11y-rendered-contrast.mjs';
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
-import { waitForStoryTransitions } from './rendered-contrast-browser.mjs';
+import { waitForStoryMotion } from './rendered-contrast-browser.mjs';
 import { fullPageStories } from './full-page-examples.mjs';
 import {
   componentPreviews,
@@ -1640,7 +1640,7 @@ async function reviewJumpMenuScrollContrast(page, issues) {
         left,
         restore,
       );
-      await page.evaluate(waitForStoryTransitions);
+      await page.evaluate(waitForStoryMotion);
       return position;
     }
     const position = await scrollBar(bounds.delta);
@@ -2153,7 +2153,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   await waitForPreview(page, signal);
   // An open dialog or current menu link can still be fading when visible.
   // Use the same settled frame as the painted contrast check.
-  await page.evaluate(waitForStoryTransitions);
+  await page.evaluate(waitForStoryMotion);
   const { issues } = await pa11y(url.href, {
     ...options,
     browser,

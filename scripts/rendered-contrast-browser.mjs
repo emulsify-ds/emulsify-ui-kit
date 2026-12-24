@@ -110,20 +110,23 @@ async function waitForStoryAssets() {
   await document.fonts.ready;
 }
 
-export async function waitForStoryTransitions() {
-  // A colorway or current-item change can start separate ink and surface
-  // transitions. Pair both colors after the rendered state settles.
+export async function waitForStoryMotion() {
+  // Ink and surface transitions can finish independently. A field error
+  // also fades in with keyframes, even with reduced motion. Wait for both
+  // without waiting for scrolling or a continuously animated indicator.
   let active;
   do {
     active = document
       .getAnimations()
       .filter(
         (animation) =>
-          animation instanceof CSSTransition &&
+          (animation instanceof CSSTransition ||
+            (animation instanceof CSSAnimation &&
+              animation.timeline === document.timeline)) &&
           animation.playState === 'running' &&
           Number.isFinite(animation.effect?.getComputedTiming().endTime),
       );
-    await Promise.allSettled(active.map((transition) => transition.finished));
+    await Promise.allSettled(active.map((animation) => animation.finished));
   } while (active.length);
 }
 
@@ -694,8 +697,8 @@ export async function measurePageContrast(
     page.evaluate(waitForStoryAssets),
   );
   await phase('Waiting for CSS images to paint', waitForImages);
-  await phase('Waiting for story transitions', () =>
-    page.evaluate(waitForStoryTransitions),
+  await phase('Waiting for story motion', () =>
+    page.evaluate(waitForStoryMotion),
   );
   const rest = await measureFrame(page, phase, scenario);
   const { controls, ...result } = rest;
@@ -703,7 +706,7 @@ export async function measurePageContrast(
 
   // Keep the reduced-motion audit intact, then enable real feedback timing.
   await page.emulateMediaFeatures(contrastMedia(scenario, 'no-preference'));
-  await phase('Restoring motion', () => page.evaluate(waitForStoryTransitions));
+  await phase('Restoring motion', () => page.evaluate(waitForStoryMotion));
   const samples = [];
   await sampleInteractions(page, controls, phase, async (step) => {
     const frame = await measureFrame(page, phase, { control: step.control });
