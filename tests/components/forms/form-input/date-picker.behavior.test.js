@@ -102,6 +102,42 @@ test.each([true, false])(
   },
 );
 
+test('a script can close and reopen the inert picker without replacing the native field', async () => {
+  window.CSS.supports.mockReturnValue(false);
+  const { form, source, trigger, dialog } = mount({ form_input__type: 'date' });
+  const toggle = (newState) =>
+    dialog.dispatchEvent(
+      Object.assign(new Event('beforetoggle'), { newState }),
+    );
+  function closePicker() {
+    toggle('open');
+    dialog.showModal();
+    expect(dialog.inert).toBe(false);
+    const fade = Promise.withResolvers();
+    dialog.getAnimations = () => [
+      { transitionProperty: 'opacity', finished: fade.promise },
+    ];
+    toggle('closed');
+    dialog.close();
+    expect(dialog.inert).toBe(true);
+    return fade;
+  }
+
+  expect(source.hidden).toBe(false);
+  expect(trigger.hidden).toBe(true);
+  const first = closePicker();
+  const second = closePicker();
+  first.reject(new Error('fade interrupted'));
+  await Promise.resolve();
+  expect(dialog.inert).toBe(true);
+  second.resolve();
+  await second.promise;
+  expect(dialog.inert).toBe(false);
+  closePicker();
+  behavior.detach(form, {}, 'unload');
+  expect(dialog.inert).toBe(false);
+});
+
 test.each(['body', 'dialog'])(
   'returns focus to the trigger when the browser leaves it on the %s',
   (destination) => {

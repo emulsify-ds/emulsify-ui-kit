@@ -1,12 +1,15 @@
 // Air skin for Search.
 
 @use '../../../../../base' as *;
+@use '../../../../../base/motion/motion-mixins' as motion;
 @use '../../../../../skins/air/lib/form-field' as field;
 @use '../../../../../skins/air/lib/glass';
 @use '../../../../../skins/air/lib/interaction';
 
 @include skin {
   .search__panel {
+    @include motion.panel-exit;
+
     padding: var(--search-padding-panel, #{space(12)});
     color: var(--clr-body);
   }

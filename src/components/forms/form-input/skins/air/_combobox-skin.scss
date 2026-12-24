@@ -1,6 +1,7 @@
 // Air skin for Form Input Combobox.
 
 @use '../../../../../base' as *;
+@use '../../../../../base/motion/motion-mixins' as motion;
 @use '../../../../../skins/air/lib/form-field' as field;
 @use '../../../../../skins/air/lib/glass';
 @use '../../../../../skins/air/lib/interaction';
@@ -162,11 +163,17 @@
     }
   }
 
-  .form-input__combobox-options {
+  // Both Form Input popups use the same glass shell. The date/time
+  // picker raises its depth to modal in its own module.
+  .form-input__combobox-options,
+  .form-input__picker {
     @include glass.glass(regular, $backdrop: always, $elevation: floating);
     @include glass.edge;
+  }
 
+  .form-input__combobox-options {
     @include interaction.panel;
+    @include motion.panel-exit;
 
     padding: 0.375rem;
     border-radius: var(--r-lg);

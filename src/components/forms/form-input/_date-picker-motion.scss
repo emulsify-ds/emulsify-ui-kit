@@ -1,0 +1,10 @@
+// Let native close restore focus immediately. When the browser cannot
+// transition overlay, retain the fixed box just until its fade finishes.
+@mixin exit {
+  @supports (transition-behavior: allow-discrete) and (not (overlay: auto)) {
+    &[inert] {
+      z-index: 4;
+      display: block;
+    }
+  }
+}
