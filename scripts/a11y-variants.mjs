@@ -603,7 +603,7 @@ const storyStates = {
     {
       label: 'dismissed',
       trigger: '.js-announcement__dismiss',
-      target: '.js-announcement[hidden]',
+      target: '#storybook-root:not(:has(.js-announcement))',
     },
   ],
   'components-aside--aside': [

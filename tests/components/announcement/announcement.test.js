@@ -393,6 +393,35 @@ describe('announcement dismissal', () => {
     expect(document.activeElement.id).toBe('next');
   });
 
+  test('unloading during dismissal leaves reattached markup intact', async () => {
+    const behavior = Drupal.behaviors.emulsifyAnnouncement;
+    const announcement = renderAnnouncement({
+      announcement__dismissible: true,
+    });
+    const button = announcement.querySelector('.js-announcement__dismiss');
+    const first = Promise.withResolvers();
+    const second = Promise.withResolvers();
+    let exit = first;
+    announcement.getAnimations = () => [
+      { transitionProperty: 'opacity', finished: exit.promise },
+    ];
+    behavior.attach(announcement);
+    button.click();
+    expect(announcement.inert).toBe(true);
+    expect(announcement.isConnected).toBe(true);
+    behavior.detach(announcement, {}, 'unload');
+    expect(announcement.inert).toBe(false);
+    exit = second;
+    behavior.attach(announcement);
+    button.click();
+    first.resolve();
+    await first.promise;
+    expect(announcement.isConnected).toBe(true);
+    second.reject(new Error('Transition cancelled'));
+    await second.promise.catch(() => {});
+    expect(announcement.isConnected).toBe(false);
+  });
+
   test('releases the click handler on unload and can enhance the button again', () => {
     const announcement = renderAnnouncement({
       announcement__dismissible: true,

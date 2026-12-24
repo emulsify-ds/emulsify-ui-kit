@@ -14,6 +14,7 @@ Drupal.behaviors.emulsifyStatus = (
    */
   () => {
     const dismissSelector = '.js-status__dismiss';
+    const exits = new WeakMap();
     const behaviorId = 'emulsify-status-dismiss';
 
     /**
@@ -39,7 +40,32 @@ Drupal.behaviors.emulsifyStatus = (
       const message = button.closest('.js-status__message');
       const group = message.closest('.js-status');
 
-      message.hidden = true;
+      if (message.inert || message.hidden) return;
+      message.inert = true;
+      message.classList.add('is-dismissing');
+      const fade = message.getAnimations?.().find(
+        /**
+         * Identify the exit independently of changes to message content.
+         *
+         * @param {Animation} effect - An effect on the message.
+         * @returns {boolean} Whether this is the opacity transition.
+         */
+        (effect) => effect.transitionProperty === 'opacity',
+      );
+
+      /** Preserve the status group and release the space after the fade. */
+      function finish() {
+        if (fade && exits.get(message) !== fade) return;
+        exits.delete(message);
+        message.hidden = true;
+        message.inert = false;
+        message.classList.remove('is-dismissing');
+      }
+
+      if (fade) {
+        exits.set(message, fade);
+        fade.finished.then(finish, finish);
+      } else finish();
       // Skip controls whose messages are already unavailable to keyboard users.
       const next = [...group.querySelectorAll(dismissSelector)].find(
         /**
@@ -48,8 +74,10 @@ Drupal.behaviors.emulsifyStatus = (
          * @param {HTMLButtonElement} control - Candidate dismiss control in the group.
          * @returns {boolean} Whether the button and its message are both visible.
          */
-        (control) =>
-          !control.hidden && !control.closest('.js-status__message')?.hidden,
+        (control) => {
+          const row = control.closest('.js-status__message');
+          return !control.hidden && !row?.hidden && !row?.inert;
+        },
       );
       (next ?? group).focus();
     }
@@ -92,6 +120,12 @@ Drupal.behaviors.emulsifyStatus = (
            * @param {HTMLButtonElement} button - Previously enhanced dismiss control.
            */
           (button) => {
+            const message = button.closest('.js-status__message');
+            if (message?.classList.contains('is-dismissing')) {
+              exits.delete(message);
+              message.classList.remove('is-dismissing');
+              message.inert = false;
+            }
             button.removeEventListener('click', dismissMessage);
             button.hidden = true;
           },

@@ -17,6 +17,7 @@ Drupal.behaviors.emulsifyAnnouncement =
    */
   (() => {
     const dismissSelector = '.js-announcement__dismiss';
+    const exits = new WeakMap();
     const behaviorId = 'emulsify-announcement-dismiss';
 
     /**
@@ -93,7 +94,7 @@ Drupal.behaviors.emulsifyAnnouncement =
     }
 
     /**
-     * Hides the announcement and restores the reader's place in the page.
+     * Removes the announcement and restores the reader's place in the page.
      *
      * @param {MouseEvent} event - Native click from the dismiss button.
      */
@@ -101,13 +102,51 @@ Drupal.behaviors.emulsifyAnnouncement =
       const announcement = event.currentTarget.closest('.js-announcement');
       if (
         !announcement ||
+        announcement.hidden ||
+        announcement.inert ||
         announcement.dataset.announcementType === 'emergency' ||
         !dismissalMemory(announcement, true)
       )
         return;
-      announcement.hidden = true;
-      if (!announcement.isConnected) return;
+      // Keep this exact node for the exit, even if AJAX replaces the section.
+      announcement.style.setProperty(
+        '--local-announcement-size',
+        `${announcement.offsetHeight}px`,
+      );
+      announcement.inert = true;
+      announcement.classList.add('is-dismissing');
+      const fade = announcement.getAnimations?.().find(
+        /**
+         * Wait only for the section's own fade, never child animations.
+         *
+         * @param {Animation} effect - Active effect on the section.
+         * @returns {boolean} Whether this is the dismissal fade.
+         */
+        (effect) => effect.transitionProperty === 'opacity',
+      );
 
+      /** Ignore a stale completion after Drupal recycles the section. */
+      function finish() {
+        if (fade && exits.get(announcement) !== fade) return;
+        exits.delete(announcement);
+        announcement.hidden = true;
+        announcement.remove();
+      }
+
+      if (fade) {
+        exits.set(announcement, fade);
+        fade.finished.then(finish, finish);
+      }
+      if (announcement.isConnected) restoreFocus(announcement);
+      if (!fade) finish();
+    }
+
+    /**
+     * Move focus while the section still has a position in document order.
+     *
+     * @param {HTMLElement} announcement - The now inert section.
+     */
+    function restoreFocus(announcement) {
       const before = [];
       const candidates = [
         ...announcement.ownerDocument.body.getElementsByTagName('*'),
@@ -166,6 +205,13 @@ Drupal.behaviors.emulsifyAnnouncement =
 
         // Clearing the once key allows Ajax to reattach recycled markup.
         for (const button of once.remove(behaviorId, buttonsIn(context))) {
+          const section = button.closest('.js-announcement');
+          if (section?.classList.contains('is-dismissing')) {
+            exits.delete(section);
+            section.inert = false;
+            section.classList.remove('is-dismissing');
+            section.style.removeProperty('--local-announcement-size');
+          }
           button.removeEventListener('click', dismissAnnouncement);
           button.hidden = true;
         }

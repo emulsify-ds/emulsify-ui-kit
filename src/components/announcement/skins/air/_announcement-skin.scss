@@ -2,12 +2,17 @@
 
 @use '../../../../base' as *;
 @use '../../../cta/cta-motion';
+@use '../../announcement-motion';
 @use '../../../../skins/air/lib/glass';
 @use '../../../../skins/air/lib/interaction';
 
 @include skin {
   :where([data-announcement-type='emergency']) .announcement__actions > .cta {
     @include cta-motion.paired-colors;
+  }
+
+  .container--announcement {
+    @include announcement-motion.dismiss;
   }
 
   .container.container--announcement[data-announcement-type] {

@@ -1,0 +1,31 @@
+@use '../../base' as *;
+
+// Measure the open box once. This also collapses intrinsic content in
+// browsers that cannot interpolate a block size from auto.
+@mixin dismiss {
+  &.is-dismissing {
+    opacity: 0;
+
+    & {
+      @include state-transition(opacity);
+    }
+
+    @include motion-safe {
+      overflow: clip;
+      animation: announcement-collapse motion-duration(structural)
+        $motion-easing-exit forwards;
+    }
+  }
+
+  @keyframes announcement-collapse {
+    from {
+      block-size: var(--local-announcement-size);
+    }
+
+    to {
+      block-size: 0;
+      padding-block: 0;
+      border-block-width: 0;
+    }
+  }
+}

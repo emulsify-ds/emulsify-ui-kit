@@ -18,6 +18,10 @@
       color-mix(in srgb, var(--status-accent) 10%, var(--clr-background))
     );
 
+    & {
+      @include state-transition(opacity);
+    }
+
     @media (prefers-contrast: more) {
       --local-status-border-color: var(--clr-body);
 
@@ -26,11 +30,15 @@
         var(--local-status-border-color)
       );
     }
+  }
 
-    @each $type in 'success', 'warning', 'error' {
-      &[data-status-type='#{$type}'] {
-        @include status-accent($type, '--status-accent');
-      }
+  .status > .is-dismissing {
+    opacity: 0;
+  }
+
+  @each $type in 'success', 'warning', 'error' {
+    [data-status-type='#{$type}'] {
+      @include status-accent($type, '--status-accent');
     }
   }
 
