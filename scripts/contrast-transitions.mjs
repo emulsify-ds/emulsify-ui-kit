@@ -56,12 +56,16 @@ export async function sampleInteractions(page, controls, phase, measure) {
     await page.mouse.move(0, 0);
     for (const control of controls) {
       // Chrome temporarily resizes the page for offscreen screenshots.
-      // Keep anchored tab indicators in the viewport so a capture cannot
-      // start a second transition that slides the pill over another label.
+      // Keep tab indicators and responsive menus in view. A capture must
+      // not slide the pill or collapse and reopen a menu during a sample.
       await page.evaluate(async (selector) => {
-        const tab = document.querySelector(selector);
-        if (!tab?.matches('[role=tab]')) return;
-        tab.scrollIntoView({ block: 'center', behavior: 'instant' });
+        const target = document.querySelector(selector);
+        if (!target?.closest('[role=tab], [data-menu-responsive-mode]')) return;
+        target.scrollIntoView({ block: 'center', behavior: 'instant' });
+        // Let ResizeObserver restore the wide menu before reading effects.
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
         const transitions = document
           .getAnimations()
           .filter((animation) => animation instanceof CSSTransition);

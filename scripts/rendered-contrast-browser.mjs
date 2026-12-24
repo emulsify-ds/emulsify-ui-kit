@@ -492,11 +492,10 @@ function collectRuns(scope, includeDisabled) {
     runs,
     width: innerWidth,
     height: documentBox.bottom,
-    // An offscreen capture can briefly resize Chrome to 1px wide, switching
-    // Main to compact mode and replaying its submenu entrance. Keep a story
-    // that fits in its viewport there, as we do for scrolled tab indicators.
+    // Offscreen captures can resize Chrome to 1px and restart submenu fades.
+    // sampleInteractions scrolls these targets into view before each state.
     viewportOnly:
-      source.matches('[role="tab"]') ||
+      source.closest('[role=tab], [data-menu-responsive-mode]') !== null ||
       (documentBox.bottom === innerHeight && scrollX === 0),
   };
 }

@@ -127,7 +127,7 @@ Use the current section’s Timber menu subtree. Follow Base Navigation’s Timb
 
 Section Navigation inherits the surrounding colorway. Place it within a Container with its own colorway to change the palette. Indentation and guide lines of different widths form an open rail, and a soft highlight and contrasting start bar mark the current page.
 
-Submenus fade in and out as the arrow turns. Air scales the list from the top edge and Classic slides it 4px. With reduced motion the list fades and the arrow changes direction immediately.
+Submenus fade in and out as the arrow turns. Air keeps the list in place and Classic slides it 4px. With reduced motion the list fades and the arrow changes direction immediately.
 
 Structure keeps the tree layout, rail widths, current-page marker, and disclosure targets.
 
