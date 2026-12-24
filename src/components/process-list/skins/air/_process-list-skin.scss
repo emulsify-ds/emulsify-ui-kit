@@ -33,7 +33,7 @@
   .process-list__list[data-process-list-style='numbered']
     > .process-list__item
     > .process-list__marker {
-    @include glass.glass(control);
+    @include glass.glass(control, $elevation: flat);
 
     border-radius: var(--r-sm);
     color: var(--process-list-color-marker, var(--clr-heading));

@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [146 · Glass edges](refinement-prompts.md#146-glass-edges) · `2.0/146-glass-edges` — Match glass edges and depth to each surface's role.
 - [ ] [147 · Glass feedback](refinement-prompts.md#147-glass-feedback) · `2.0/147-glass-feedback` — Press every glass control the same way, and open floating panels with one entrance.
 - [ ] [141 · Visual review gate](refinement-prompts.md#141-visual-review-gate) · `2.0/141-visual-review` — Require a Percy build for the release PR.
 - [ ] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` — Publish what has been verified, and script the screen-reader sessions.
@@ -358,3 +357,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [140 · Dependency review](refinement-prompts.md#140-dependency-review) · `2.0/140-dependency-review` · [#358](https://github.com/emulsify-ds/emulsify-ui-kit/pull/358) — Clear the high advisories in development tools, and update CI actions.
 - [x] [144 · Glass rims](refinement-prompts.md#144-glass-rims) · `2.0/144-glass-rims` · [#359](https://github.com/emulsify-ds/emulsify-ui-kit/pull/359) — Draw rims for each surface's tint, and keep an edge with increased contrast.
 - [x] [145 · Glass groups](refinement-prompts.md#145-glass-groups) · `2.0/145-glass-groups` · [#360](https://github.com/emulsify-ds/emulsify-ui-kit/pull/360) — Give each glass panel one backdrop for the controls inside it.
+- [x] [146 · Glass edges](refinement-prompts.md#146-glass-edges) · `2.0/146-glass-edges` · [#361](https://github.com/emulsify-ds/emulsify-ui-kit/pull/361) — Match glass edges and depth to each surface's role.

@@ -25,11 +25,11 @@
         );
 
         @include glass.glass(regular, always, $elevation: floating);
+        @include glass.edge(var(--forms-control-border, #{glass.hairline()}));
 
         transform-origin: top;
         padding: 0.375rem;
-        border-color: field.$border;
-        border-width: 1.5px;
+        border-width: var(--bw-sm);
         border-radius: var(--r-lg);
         color: var(--clr-body);
       }

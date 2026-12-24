@@ -16116,7 +16116,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-flat skin keeps reading surfaces, fields and joined surfaces on the page plane. banner gallery header jump-menu video"
+              data-token-keywords="--el-flat skin keeps reading surfaces, fields and joined surfaces on the page plane. banner gallery header jump-menu process-list video"
             >
               <button
                 aria-label="Copy --el-flat"
@@ -16163,12 +16163,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by banner, gallery, header, jump-menu, video.
+                Used by banner, gallery, header, jump-menu, process-list, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-raised skin sets the resting shadow for cards, panels and buttons. accordion announcement aside audio-player banner base callout code container cta form-input forms header language link-group main offcanvas pager process-list slider social stats-group tabs teaser text-with-media"
+              data-token-keywords="--el-raised skin sets the resting shadow for cards, panels and buttons. accordion announcement aside audio-player banner base callout code container cta form-input forms header language link-group main offcanvas pager slider social stats-group tabs teaser text-with-media"
             >
               <button
                 aria-label="Copy --el-raised"
@@ -16215,7 +16215,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, aside, audio-player, banner, base, callout, code, container, cta, form-input, forms, header, language, link-group, main, offcanvas, pager, process-list, slider, social, stats-group, tabs, teaser, text-with-media.
+                Used by accordion, announcement, aside, audio-player, banner, base, callout, code, container, cta, form-input, forms, header, language, link-group, main, offcanvas, pager, slider, social, stats-group, tabs, teaser, text-with-media.
               </p>
             </li>
             <li
@@ -25133,7 +25133,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <ul>
                 <li>
                   <code>
-                    #{glass.paint(control)}
+                    #{glass.paint(regular)}
                   </code>
                 </li>
                 <li>
@@ -25503,9 +25503,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the back to top border color.
               </p>
-              <code>
-                var(--clr-border)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    #{glass.control-edge()}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-border)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by back-to-top.
               </p>
@@ -27531,6 +27540,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </li>
                 <li>
                   <code>
+                    #{glass.hairline()}
+                  </code>
+                </li>
+                <li>
+                  <code>
                     var(--clr-link)
                   </code>
                 </li>
@@ -29258,9 +29272,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the offcanvas border color.
               </p>
-              <code>
-                var(--clr-border)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    #{glass.hairline()}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-border)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by offcanvas.
               </p>
@@ -29968,9 +29991,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the search border color panel.
               </p>
-              <code>
-                var(--clr-border)
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    #{glass.hairline()}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    var(--clr-border)
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by search.
               </p>

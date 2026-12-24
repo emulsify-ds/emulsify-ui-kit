@@ -79,7 +79,11 @@
     > .offcanvas__dialog:is([open], :popover-open, [inert]) {
     @include offcanvas-motion.popup;
 
-    border-color: var(--offcanvas-border-color, var(--clr-border));
+    // Match Structure's directional seam when the build omits cascade layers.
+    &,
+    &[data-offcanvas-type='pane'][data-offcanvas-direction] {
+      @include glass.edge(var(--offcanvas-border-color, #{glass.hairline()}));
+    }
   }
 
   .offcanvas__header,
