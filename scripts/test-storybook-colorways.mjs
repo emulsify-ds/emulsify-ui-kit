@@ -183,19 +183,26 @@ async function checkFullPages(page, open) {
   assert.deepEqual(await pageSelections(embedded), pages.get(event));
 }
 
-/** An Air panel and its control share an external SVG, even across skin switches. */
+/** Only a control outside the panel needs its own lens on the same ground. */
 async function expectGlass(frame, skin) {
   const panel = '.banner__content';
   const control = panel + ' .cta[data-cta-variant="primary"]';
   await frame.waitForSelector(control, { visible: true });
-  const [large, small] = await frame.evaluate(
-    (selectors) =>
-      selectors.map(
-        (selector) =>
-          getComputedStyle(document.querySelector(selector)).backdropFilter,
-      ),
-    [panel, control],
+  const [large, grouped, small] = await frame.$eval(
+    control,
+    (cta, selector) => {
+      const content = cta.closest(selector);
+      const standalone = cta.cloneNode(true);
+      content.after(standalone);
+      const filters = [content, cta, standalone].map(
+        (node) => getComputedStyle(node).backdropFilter,
+      );
+      standalone.remove();
+      return filters;
+    },
+    panel,
   );
+  assert.equal(grouped, 'none');
   assert.equal(await frame.$('#emulsify-lens, #emulsify-lens-large'), null);
   if (skin !== 'air') {
     assert.doesNotMatch(large + small, /refraction\.svg/u);

@@ -104,6 +104,7 @@
     --local-base-scroll-list-surface: transparent;
 
     @include -bar-glass;
+    @include glass.glass-group;
 
     border-block-end: var(--bw-sm) solid glass.hairline();
 

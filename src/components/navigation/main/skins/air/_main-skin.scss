@@ -19,6 +19,7 @@
     $solid-paint: var(--main-nav-panel-background, var(--clr-background)),
     $background-property: background
   );
+  @include glass.glass-group;
 
   padding: space(8);
   border: var(--bw-sm) solid var(--main-border-color-panel, #{glass.hairline()});

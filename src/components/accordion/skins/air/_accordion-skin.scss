@@ -28,6 +28,7 @@
       $paint: var(--local-accordion-glass-paint),
       $solid-paint: var(--clr-layer)
     );
+    @include glass.glass-group;
 
     padding: space(4) space(20);
     border-radius: var(--r-lg);

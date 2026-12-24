@@ -47,6 +47,7 @@
     > .text-with-media__body {
       @include layer-surface($background-color: null);
       @include -spotlight-glass;
+      @include glass.glass-group;
 
       color: inherit;
 

@@ -18,6 +18,7 @@
     );
     --local-audio-player-control-color: var(--clr-background);
     @include glass.glass(regular);
+    @include glass.glass-group;
 
     gap: space(8);
     padding: space(16);

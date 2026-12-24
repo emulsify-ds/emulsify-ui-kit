@@ -8,6 +8,7 @@
   .header {
     --local-header-border: #{glass.hairline()};
     --local-header-background: #{glass.paint(regular)};
+    @include glass.glass-group;
 
     // Keep the positioned search and navigation panels outside the filter.
     isolation: isolate;

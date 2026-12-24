@@ -211,6 +211,14 @@ $surfaces: (
   }
 }
 
+// Keep the panel and its pseudo-elements in the surrounding paint context.
+// Its children start on glass. A child with its own ground can opt back in.
+@mixin glass-group {
+  :where(&) > * {
+    @include glass-context(false);
+  }
+}
+
 // Change depth without rebuilding the tint, filter or component shadow hook.
 @mixin elevation($role) {
   @include -depth($role, --local-glass-shadow, --local-glass-rims);

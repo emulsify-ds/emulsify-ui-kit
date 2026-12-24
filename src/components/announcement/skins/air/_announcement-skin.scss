@@ -22,6 +22,7 @@
         $paint: var(--announcement-background, #{glass.paint(regular)}),
         $solid-paint: var(--announcement-background, var(--clr-background))
       );
+      @include glass.glass-group;
 
       color-scheme: var(--clr-scheme);
     }

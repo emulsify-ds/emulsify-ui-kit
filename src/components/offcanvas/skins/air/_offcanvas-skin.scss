@@ -25,6 +25,7 @@
         $paint: var(--offcanvas-background, #{glass.paint(regular)}),
         $solid-paint: var(--offcanvas-background, var(--clr-background))
       );
+      @include glass.glass-group;
 
       // The sheet can extend past a light Container onto a dark System page.
       :where(.offcanvas__text a[href]:not(.cta, [class*='__cta'])) {
@@ -114,7 +115,7 @@
       (background-color, box-shadow),
       $category: feedback
     );
-    @include glass.glass(control, always);
+    @include glass.glass(control);
     @include glass.inset-control-edge;
 
     min-inline-size: max(44px, 2.75rem);

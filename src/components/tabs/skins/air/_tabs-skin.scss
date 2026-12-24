@@ -65,6 +65,8 @@ $panel-roles:
   }
 
   .tabs__panels {
+    @include glass.glass-group;
+
     // Space the frame once. Inactive until-found panels still occupy padding.
     padding: var(--local-tabs-inset);
     border-radius: var(--r-xl);

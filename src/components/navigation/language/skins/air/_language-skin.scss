@@ -133,6 +133,7 @@
             var(--clr-background)
           )
       );
+      @include glass.glass-group;
 
       padding: space(8);
       border-color: var(--language-border-color, #{glass.hairline()});
