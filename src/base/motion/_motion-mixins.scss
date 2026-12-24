@@ -248,7 +248,7 @@ $-slide-positions: (
 
 // Keep one enabled-state predicate per input mode. A stretched link and
 // its card both have to be enabled. A choice also responds to its label.
-@mixin -press-trigger($through: null, $choice: false) {
+@mixin press-trigger($through: null, $choice: false) {
   $enabled: ":not(:disabled, [aria-disabled='true'], [readonly], [data-cta-busy])";
   $control: ":is(a[href], button, summary, [role='tab'], input, textarea, select)#{$enabled}";
   @if $choice {
@@ -311,7 +311,7 @@ $-slide-positions: (
 
   // Keep surface values off the expensive selector. Only the guard applies
   // them. A disabled or cancelled press can never paint the wash.
-  @include -press-trigger($through, $choice) {
+  @include press-trigger($through, $choice) {
     &#{$target} {
       @include motion-safe {
         @if $label {

@@ -130,6 +130,11 @@
 
   :where(.form-item input[type='file'], input.form-file) {
     @include field.frame;
+    @include interaction.press(
+      control,
+      $properties: null,
+      $target: '::file-selector-button'
+    );
 
     padding: var(--forms-padding, 0.625rem 0.875rem);
     font-size: font-size('label');

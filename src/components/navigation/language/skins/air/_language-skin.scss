@@ -62,6 +62,14 @@
     }
   }
 
+  .language__toggle {
+    @include interaction.press-surface(control);
+  }
+
+  .language[data-language-display='toggle'] .language__link[href]:active {
+    @include interaction.glass-press;
+  }
+
   .language[data-language-display='dropdown'] > .language__toggle,
   .language[data-language-display='toggle'] .language__link[href] {
     // The toggle and panel share a border hook. Only the toggle takes
@@ -113,6 +121,11 @@
     @media (forced-colors: active) {
       border-color: CanvasText;
     }
+  }
+
+  // Only the dropdown renders a root panel.
+  .language__menu-list-wrapper {
+    @include interaction.panel(menu);
   }
 
   .language[data-language-display='dropdown'] {

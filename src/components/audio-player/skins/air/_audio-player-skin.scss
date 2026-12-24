@@ -48,6 +48,8 @@
       @include interaction.press(primary, $properties: null);
       @include glass.glass(primary);
 
+      // Keep the library's hover scale off the hit target in Air.
+      transform: none;
       border-color: transparent;
       border-radius: var(--r-md);
       opacity: 1;
@@ -63,22 +65,9 @@
         box-shadow: none;
       }
 
-      // Focus keeps the glass active when the pointer leaves and the scale returns.
-      @include motion-safe {
-        &:enabled:focus-visible:not(:hover) {
-          transition-timing-function:
-            $motion-easing-enter, $motion-easing-enter, $motion-easing,
-            $motion-easing-exit;
-        }
-      }
-
       // The player reduces transitions to 0.01ms. Press feedback must be instant.
       @media (prefers-reduced-motion: reduce) {
         transition-property: none;
-      }
-
-      @media (prefers-reduced-motion: reduce), (hover: none) {
-        transform: none;
       }
 
       @media (forced-colors: active) {

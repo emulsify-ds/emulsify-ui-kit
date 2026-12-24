@@ -19,13 +19,135 @@
   }
 }
 
+// Floating panels keep their trigger-facing edge fixed. The native picker
+// also needs overlay to stay in the top layer until the exit finishes.
+@mixin panel($kind: disclosure, $origin: top) {
+  $picker: $kind == picker;
+  $target: if(sass($picker): '::picker(select)'; else: '');
+
+  // Initial attachment hides the menu before it has ever been opened.
+  // Keep display out of transition until there is an actual exit to paint.
+  $shown: if(sass($kind == menu): ':is(:not([hidden]), [inert])'; else: '');
+  $open: if(sass($picker): ':open'; else: ':not([hidden])');
+  $closed: if(sass($picker): ':not(:open)'; else: '[hidden][inert]');
+  $effects: (opacity, scale, display);
+  @if $picker {
+    $effects: (opacity, scale, display, overlay);
+  }
+
+  &#{$shown}#{$target} {
+    @include motion.state-transition(
+      $effects,
+      $allow-discrete: true,
+      $category: structural
+    );
+
+    @if $origin == start or $origin == end {
+      @include panel-edge($origin);
+    } @else {
+      transform-origin: $origin;
+    }
+  }
+
+  &#{$open}#{$target} {
+    @include motion.state-enter;
+    @include motion.transition-start($opacity: 0, $scale: 0.96);
+  }
+
+  &#{$closed}#{$target} {
+    opacity: 0;
+
+    @include motion.motion-safe {
+      scale: 0.96;
+    }
+  }
+}
+
+// The production build rewrites :dir() to a language list. Follow dir
+// explicitly so a translation and a nested LTR section work independently.
+@mixin panel-edge($edge) {
+  $ltr: if(sass($edge == start): left; else: right);
+  $rtl: if(sass($edge == start): right; else: left);
+
+  transform-origin: top $ltr;
+
+  :where([dir='rtl' i]) & {
+    transform-origin: top $rtl;
+  }
+
+  :where([dir='rtl' i] [dir='ltr' i]) & {
+    transform-origin: top $ltr;
+  }
+}
+
+// Prepare shared values on the active control. Only a glass painter uses
+// them. A separate wash can also reach a child painter such as Video's icon.
+@mixin glass-press-values {
+  :where(button, a[href]) {
+    &:active {
+      @include glass.held-shadows;
+    }
+
+    // A keyboard can also focus a control on a touch-first device.
+    &:active:focus-visible {
+      --local-glass-hover-top: min(100%, var(--local-glass-top-strength) + 20%);
+    }
+
+    @include motion.press-trigger {
+      @media screen and (forced-colors: none) {
+        $ink: color-mix(in srgb, var(--clr-body) 6%, transparent);
+
+        --local-held-factor: 0.5;
+        --local-glass-wash: inset 0 0 0 100vmax #{$ink};
+
+        @supports (color: light-dark(white, black)) {
+          --local-glass-wash: inset 0 0 0 100vmax
+            light-dark(#{$ink}, rgb(255 255 255 / 6%));
+        }
+      }
+    }
+  }
+}
+
+// A native button or link with an existing transition list. The shadow is
+// invalid without the enabled control's wash, leaving the resting glass.
+@mixin glass-press($surface: control) {
+  $depth: if(
+    sass($surface == media): var(--local-glass-shadow);
+      else: var(--local-held-control)
+  );
+  @include motion.motion-safe {
+    transition-timing-function: motion.$motion-easing;
+    transition-duration: calc(#{motion.motion-duration(feedback)} / 2);
+  }
+
+  @media screen and (forced-colors: none) {
+    --local-held-shadow:
+      var(--glass-shadow, #{$depth}), var(--local-glass-wash);
+
+    box-shadow: var(
+      --local-held-shadow,
+      var(--glass-shadow, var(--local-glass-shadow))
+    );
+  }
+  @if $surface == media {
+    @include glass.held-media;
+  }
+}
+
 // A CTA can get its surface from the component that contains it. Supply
 // the shadow on that variant. The common guard supplies the inset wash.
 @mixin press-surface($surface, $target: '') {
   &:active#{$target} {
     --local-press-shadow:
       var(--glass-shadow, var(--local-press-depth)), var(--local-press-wash);
-    @include glass.pressed($surface);
+    @if $surface == control and $target == '' {
+      --local-press-depth: var(--local-held-control);
+    } @else if $surface == clear and $target == '' {
+      --local-press-depth: var(--local-held-flat);
+    } @else {
+      @include glass.pressed($surface);
+    }
   }
 }
 

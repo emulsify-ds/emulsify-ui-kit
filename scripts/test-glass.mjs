@@ -7,6 +7,8 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
     throw new Error('Contrast emulation did not apply.');
   const failures = [];
   let painters = 0;
+  const controls = [];
+  const nodes = Array.from(document.querySelectorAll('#storybook-root *'));
   const marker = '--local-glass-surface';
   const probe = document.createElement('span');
   document.body.append(probe);
@@ -193,6 +195,24 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
       return;
     }
     painters += 1;
+    if (!more) {
+      const host = el.closest(
+        'button, a[href], [role="button"], input[type="file"]',
+      );
+      if (
+        host &&
+        !host.closest('[inert]') &&
+        !host.matches(
+          ':disabled,[aria-disabled="true"],[readonly],[data-cta-busy]',
+        )
+      )
+        controls.push({
+          host: nodes.indexOf(host),
+          index: nodes.indexOf(el),
+          label,
+          pseudo,
+        });
+    }
 
     // A joined tab and disabled controls suppress the resting shadow. The
     // contrast edge must still be present, even on these painters.
@@ -217,7 +237,7 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
       );
   }
 
-  for (const el of document.querySelectorAll('#storybook-root *')) {
+  for (const el of nodes) {
     if (
       !el.checkVisibility({
         opacityProperty: true,
@@ -303,7 +323,130 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
       }
     }
   }
-  return { failures, painters };
+  return { failures, painters, controls };
+}
+
+// Chrome keeps File's transitions inside the user-agent shadow root, outside
+// document.getAnimations(). An offscreen button can stay on its first frame.
+// Finish its actual transitions just as we do for the document below.
+async function finishFileTransitions(client, nodeId) {
+  const { node } = await client.send('DOM.describeNode', {
+    nodeId,
+    depth: 2,
+    pierce: true,
+  });
+  const button = node.shadowRoots
+    ?.flatMap((root) => root.children ?? [])
+    .find((child) => child.attributes?.includes('file-upload-button'));
+  if (!button) throw new Error('Missing native File button');
+  const { object } = await client.send('DOM.resolveNode', {
+    backendNodeId: button.backendNodeId,
+  });
+  const { objectId } = object;
+  try {
+    const { exceptionDetails } = await client.send('Runtime.callFunctionOn', {
+      objectId,
+      functionDeclaration: function finish() {
+        for (const animation of this.getAnimations())
+          if (animation instanceof CSSTransition) animation.finish();
+      }.toString(),
+    });
+    if (exceptionDetails) throw new Error(exceptionDetails.text);
+  } finally {
+    await client.send('Runtime.releaseObject', { objectId });
+  }
+}
+
+// Chrome rounds transition colors slightly. Read the top inset rim separately
+// from the outer elevation, so a wash alone cannot pass for a glass press.
+function glassState({ index, host, pseudo }) {
+  const nodes = document.querySelectorAll('#storybook-root *');
+  const el = nodes[index];
+  const style = getComputedStyle(el, pseudo);
+  for (const animation of document.getAnimations())
+    if (animation instanceof CSSTransition) animation.finish();
+  const trigger = getComputedStyle(nodes[host]);
+  const shadows = style.boxShadow.split(/, (?![^()]*\))/u);
+  const top = shadows.find((s) => s.endsWith(' 0px 1px 0px 0px inset'));
+  return {
+    shape: [
+      style.transform,
+      style.scale,
+      trigger.transform,
+      trigger.scale,
+    ].join(' '),
+    rim: Number(top?.match(/([\d.]+)\)/u)?.[1]),
+    insets: shadows.filter((s) => s.endsWith(' inset')).length,
+    outer: shadows.filter((s) => !s.endsWith(' inset')).join(', '),
+    shadow: style.boxShadow,
+  };
+}
+
+// Use the real enabled controls found by the rim audit, including controls that
+// paint a child. Force each state separately without navigating or closing a popup.
+async function checkPress(page, scenario, controls, failures) {
+  if (!controls.length) return;
+  if (!(await page.evaluate(() => matchMedia('(hover: hover)').matches)))
+    throw new Error('Run with a hover-capable pointer (use Xvfb on Linux).');
+  // Gallery reveals its expand icon on hover. Reset the actual pointer first.
+  await page.mouse.move(-1, -1);
+  const client = await page.createCDPSession();
+  try {
+    await client.send('DOM.enable');
+    await client.send('CSS.enable');
+    const { root } = await client.send('DOM.getDocument');
+    const { nodeIds } = await client.send('DOM.querySelectorAll', {
+      nodeId: root.nodeId,
+      selector: '#storybook-root *',
+    });
+    for (const motion of ['reduce', 'no-preference']) {
+      if (motion === 'no-preference')
+        await page.emulateMediaFeatures([
+          ...scenario.features,
+          { name: 'prefers-reduced-motion', value: motion },
+        ]);
+      for (const control of controls) {
+        const { host, label } = control;
+        const force = (...forcedPseudoClasses) =>
+          client.send('CSS.forcePseudoState', {
+            nodeId: nodeIds[host],
+            forcedPseudoClasses,
+          });
+        const sample = async () => {
+          if (control.pseudo === '::file-selector-button')
+            await finishFileTransitions(client, nodeIds[control.index]);
+          return page.evaluate(glassState, control);
+        };
+        const rest = await sample();
+        await force('hover');
+        const hover = await sample();
+        await force('hover', 'active');
+        const press = await sample();
+        await force();
+        if (hover.shape !== rest.shape || press.shape !== rest.shape)
+          failures.push(
+            `${label} changed transform or scale (${motion}): ${rest.shape} → ${hover.shape} → ${press.shape}`,
+          );
+        // Keep the four glass rims plus one inset ink wash. Flat glass stays flat.
+        if (
+          press.insets !== 5 ||
+          !(Math.abs(hover.rim / 2 - press.rim) < 0.002) ||
+          (hover.outer
+            ? !press.outer || press.outer === hover.outer
+            : !!press.outer)
+        )
+          failures.push(
+            `${label} expected press ink, half the top rim and lower or flat depth (${motion}): ${hover.shadow} → ${press.shadow}`,
+          );
+      }
+    }
+  } finally {
+    await client.detach();
+    await page.emulateMediaFeatures([
+      ...scenario.features,
+      { name: 'prefers-reduced-motion', value: 'reduce' },
+    ]);
+  }
 }
 
 function openPanel(trigger, panel, choice) {
@@ -346,12 +489,77 @@ for (const variation of ['light', 'dark']) {
 
 await checkStories(
   scenarios,
-  (page, name, scenario, story) =>
-    page.evaluate(inspect, scenario, story.expected, story.filters),
+  async (page, name, scenario, story) => {
+    const { controls, failures, painters } = await page.evaluate(
+      inspect,
+      scenario,
+      story.expected,
+      story.filters,
+    );
+    await checkPress(page, scenario, controls, failures);
+    if (page.viewport().width !== scenario.width)
+      await page.setViewport({ width: scenario.width, height: 800 });
+    return { failures, painters, controls: controls.length };
+  },
   [
+    {
+      id: 'components-code--code',
+      args: 'code__max_lines:3',
+      expected: {
+        '.code__button--copy': 'control',
+        '.code__button--toggle': 'control',
+      },
+    },
+    {
+      id: 'components-forms-form-inputs--file',
+      expected: { 'input[type="file"]::file-selector-button': 'control' },
+    },
+    {
+      id: 'components-announcement--announcement',
+      expected: { '.js-announcement__dismiss': 'control' },
+    },
+    {
+      id: 'components-audio-player--audio-player',
+      prepare: (page) =>
+        page.waitForSelector(
+          '[data-audio-player-state="ready"] .waveform-btn:enabled',
+        ),
+      expected: { '.waveform-btn:enabled': 'primary' },
+    },
+    ...['toggle', 'dropdown'].map((display) => ({
+      id: 'components-navigation-language--language',
+      args: 'language__display:' + display,
+      expected: {
+        [display === 'toggle' ? '.language__link[href]' : '.language__toggle']:
+          'control',
+      },
+    })),
+    ...[
+      ['header--header', '.header__drawer > .offcanvas__trigger'],
+      ['navigation-main--main', '.main-nav__toggle[data-menu-toggle="root"]'],
+    ].map(([name, trigger]) => ({
+      id: 'components-' + name,
+      prepare: async (page) => {
+        await page.setViewport({ width: 320, height: 800 });
+        await page.waitForSelector(trigger, { visible: true });
+      },
+      expected: { [trigger]: 'control' },
+    })),
+    {
+      id: 'components-banner--banner',
+      args: 'banner__style:overlay;banner__media_type:image;showSecondaryCta:!true;banner__gradient:option-1',
+      expected: {
+        '.banner__actions .cta:first-child': 'primary',
+        '.banner__actions .cta:nth-child(2)': 'clear',
+      },
+    },
     {
       id: 'components-banner--banner',
       args: 'banner__style:overlay;banner__media_type:image;showSecondaryCta:!true',
+      expected: {
+        '.banner__actions .cta:first-child': 'primary',
+        '.banner__actions .cta:nth-child(2)': 'control',
+      },
       filters: {
         '.banner__content': true,
         '.banner__actions .cta:first-child': false,
@@ -385,6 +593,10 @@ await checkStories(
         '.js-offcanvas__trigger',
         '.offcanvas__dialog:is(:modal, :popover-open)',
       ),
+      expected: {
+        '.offcanvas__dialog:is(:modal, :popover-open) .offcanvas__close':
+          'control',
+      },
       filters: {
         '.offcanvas__dialog:is(:modal, :popover-open)': true,
         '.offcanvas__dialog:is(:modal, :popover-open) .offcanvas__close': false,
@@ -398,6 +610,10 @@ await checkStories(
         '.form-input__picker:modal',
         '.form-input__picker-day[tabindex="0"]',
       ),
+      expected: {
+        '[aria-selected="true"] > .form-input__picker-day': 'primary',
+        '.form-input__picker-button--apply': 'primary',
+      },
       filters: {
         '.form-input__picker:modal': true,
         '[aria-selected="true"] > .form-input__picker-day': false,
@@ -454,6 +670,9 @@ await checkStories(
       args: 'jump_menu__layout:bar;generateFromHeadings:!true;barAtMiddle:!true',
       prepare: (page) =>
         page.waitForSelector('.jump-menu[data-menu-scroll-state="both"]'),
+      expected: {
+        '.base-menu__scroll-control[aria-disabled="false"]': 'control',
+      },
       filters: {
         '.jump-menu::before': true,
         '.base-menu__scroll-control': true,
@@ -467,6 +686,7 @@ await checkStories(
         );
         await page.waitForSelector('.js-back-to-top', { visible: true });
       },
+      expected: { '.back-to-top': 'control' },
       filters: { '.back-to-top': true },
     },
     {

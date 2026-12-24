@@ -518,7 +518,7 @@ $surfaces: (
     box-shadow:
       0 0 0 var(--bw-focus, 2px) white,
       0 0 0 calc(2 * var(--bw-focus, 2px)) black,
-      var(--glass-shadow, var(--local-glass-shadow));
+      var(--local-held-shadow, var(--glass-shadow, var(--local-glass-shadow)));
   }
 }
 
@@ -529,42 +529,59 @@ $surfaces: (
 
 // The shadow is a recipe, separate from the applied glass shadow. A variant
 // can prepare it without overriding the busy rim, focus ring or hover paint.
-@mixin pressed($surface) {
+@mixin held-shadows {
+  @include pressed(control, --local-held-control, --local-held-rims);
+  @include -depth(flat, --local-held-flat, --local-held-rims);
+}
+
+// A media control stays flat. Its icon may sit inside the active button.
+// Dim its own dark rim and leave any keyboard focus shadow in place.
+@mixin held-media {
+  --local-glass-top-strength: calc(
+    #{map.get($-dark, top-rim-opacity)} * var(--local-held-factor, 1)
+  );
+}
+
+@mixin pressed(
+  $surface,
+  $depth: --local-press-depth,
+  $rims: --local-press-rims
+) {
   $top: var(--local-glass-top-strength);
-  @if list.index((regular, control, photo), $surface) {
-    $normal: $top;
-    $top: var(--local-press-top, #{$normal});
+  @if list.index((regular, control, clear, floating), $surface) {
+    $top: var(--local-glass-hover-top, #{$top});
 
     @media (hover: hover) {
-      --local-press-top: min(100%, #{$normal} + 20%);
+      --local-glass-hover-top: min(100%, var(--local-glass-top-strength) + 20%);
     }
   }
 
-  @include -rims($surface, calc(#{$top} / 2), --local-press-rims);
+  @include -rims($surface, calc(#{$top} / 2), $rims);
   @if $surface == floating {
-    @include -depth(lifted, --local-press-depth, --local-press-rims);
+    @include -depth(lifted, $depth, $rims);
   } @else if $surface == clear or $surface == media {
-    @include -depth(flat, --local-press-depth, --local-press-rims);
+    @include -depth(flat, $depth, $rims);
   } @else {
     // A raised surface keeps the two footprints at half opacity.
-    --local-press-depth:
-      var(--local-press-rims), 0 1px 2px rgb(0 0 0 / 4%),
+    #{$depth}:
+      var(#{$rims}),
+      0 1px 2px rgb(0 0 0 / 4%),
       0 10px 24px -12px rgb(0 0 0 / 17%);
 
     @supports (color: light-dark(white, black)) {
-      --local-press-depth:
-        var(--local-press-rims),
+      #{$depth}:
+        var(#{$rims}),
         0 1px 2px light-dark(rgb(0 0 0 / 4%), rgb(0 0 0 / 15%)),
         0 10px 24px -12px light-dark(rgb(0 0 0 / 17%), rgb(0 0 0 / 30%));
     }
 
     @container style(--el-raised: none) {
-      --local-press-depth: var(--local-press-rims);
+      #{$depth}: var(#{$rims});
     }
 
     @if $surface != primary {
       @media (hover: hover) {
-        @include -depth(raised, --local-press-depth, --local-press-rims);
+        @include -depth(raised, $depth, $rims);
       }
     }
   }

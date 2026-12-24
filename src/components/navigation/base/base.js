@@ -8,6 +8,7 @@
  * A menu with data-menu-compact-width observes its available width, reports
  * data-menu-responsive-mode, and moves focus before or after hiding a control.
  * CTA owns aria-expanded and panel visibility through emulsify:set-expanded.
+ * Closing panels become inert while a skin finishes its exit transition.
  * The emulsify:toggle event keeps .js-menu__fallback-label and responsive
  * state in sync when CTA attaches. Drupal.behaviors.emulsifyMenu uses the
  * emulsify-menu once key, releases observers and restores fallback labels.
@@ -494,8 +495,26 @@ Drupal.behaviors.emulsifyMenu = (
       const options = { signal: controller.signal };
       const preserveSubmenus = menu.dataset.menuSubmenuStart === 'active-trail';
 
-      // CTA may attach either before or after this behavior.
+      // Only a panel that was open has an exit. Leave initial and
+      // project-supplied inert states alone, in either attachment order.
+      const opened = new Set();
+      controller.signal.addEventListener(
+        'abort',
+        /** Restore panels for a later attachment or no-script rendering. */
+        () => {
+          for (const region of opened) region.inert = false;
+        },
+      );
       for (const toggle of togglesFor(menu)) {
+        const panel = panelFor(menu, toggle);
+        if (
+          !toggle.hidden &&
+          panel &&
+          !panel.inert &&
+          toggle.getAttribute('aria-expanded') === 'true'
+        ) {
+          opened.add(panel);
+        }
         const label = fallbackLabelFor(toggle);
         if (label && !toggle.hidden) label.hidden = true;
       }
@@ -510,14 +529,17 @@ Drupal.behaviors.emulsifyMenu = (
           const toggle = event.target;
           if (
             !toggle.matches?.(toggleSelector) ||
-            toggle.closest(menuSelector) !== menu ||
-            toggle.hidden
+            toggle.closest(menuSelector) !== menu
           ) {
             return;
           }
+          const { expanded, region } = event.detail;
+          if (expanded && !region.inert) opened.add(region);
+          if (opened.has(region)) region.inert = !expanded;
+          // A hidden root toggle can reopen its panel on a wide viewport.
+          if (toggle.hidden) return;
           const label = fallbackLabelFor(toggle);
           if (label) label.hidden = true;
-          const { expanded, region } = event.detail;
           if (!expanded && !preserveSubmenus) {
             for (const child of togglesFor(menu).reverse()) {
               if (region.contains(child)) requestExpanded(child, false);

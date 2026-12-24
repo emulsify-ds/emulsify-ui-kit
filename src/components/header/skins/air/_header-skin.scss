@@ -53,6 +53,7 @@
 
   .header__drawer > .offcanvas__trigger {
     --local-header-menu-paint: #{glass.paint(control)};
+    @include interaction.press-surface(control);
 
     @include glass.glass(
       control,

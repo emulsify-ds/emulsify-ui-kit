@@ -128,4 +128,9 @@
     font: inherit;
     color: var(--video-color-credit, var(--clr-secondary));
   }
+
+  .video__play:where(:active) .video__play-icon,
+  .video__toggle:where(:active) {
+    @include interaction.glass-press(media);
+  }
 }

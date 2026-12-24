@@ -122,7 +122,8 @@ function preview(page, baseUrl, skin, reduced) {
           assert.ok(Math.abs(effect.duration - options.duration) < 1, label);
         assert.equal(
           effect.easing,
-          landing ??
+          options.easing ??
+            landing ??
             (phase === 'enter'
               ? 'cubic-bezier(0, 0, 0.2, 1)'
               : 'cubic-bezier(0.4, 0, 1, 1)'),
@@ -785,13 +786,22 @@ async function checkNavigation({ page, open, pair, reduced, skin }) {
         const panel = document.getElementById(
           toggle.getAttribute('aria-controls'),
         );
-        return [
-          toggle.ariaExpanded,
-          panel.checkVisibility(),
-          toggle === document.activeElement,
-        ];
+        return {
+          expanded: toggle.ariaExpanded,
+          hidden: panel.hidden,
+          visible: panel.checkVisibility(),
+          inert:
+            panel.inert || getComputedStyle(panel).interactivity === 'inert',
+          focused: toggle === document.activeElement,
+        };
       });
-      assert.deepEqual(actual, [String(expanded), expanded, true], name);
+      assert.equal(actual.expanded, String(expanded), name);
+      assert.equal(actual.hidden, !expanded, name);
+      assert.ok(actual.focused, name);
+      // A fading panel must stop accepting input immediately. Other closures stay instant.
+      if (!expanded && skin === 'air' && name !== 'section')
+        assert.ok(!actual.visible || actual.inert, name);
+      else assert.equal(actual.visible, expanded, name);
     };
     const press = async (key, expanded) => {
       await page.keyboard.press(key);
@@ -881,6 +891,154 @@ async function checkNavigation({ page, open, pair, reduced, skin }) {
   if (reduced) assert.equal(await page.evaluate(() => scrollY), 0);
 }
 
+/**
+ * Chrome exposes ::picker(select) through computed styles only. Read the
+ * same frame for every panel so a child's transition cannot satisfy this check.
+ */
+function panelFrame(selector, picker, opening, settled) {
+  const node = document.querySelector(selector);
+  const style = getComputedStyle(node, picker ? '::picker(select)' : null);
+  const opacity = Number(style.opacity);
+  if (settled)
+    return opening
+      ? style.display !== 'none' &&
+          style.visibility === 'visible' &&
+          opacity === 1 &&
+          style.scale === 'none'
+      : style.display === 'none';
+  if (opacity <= 0 || opacity >= 1) return false;
+  return {
+    open: picker ? node.matches(':open') : !node.hidden,
+    inert: node.inert || style.interactivity === 'inert',
+    direction: style.direction,
+    origin: style.transformOrigin.split(' ').map(parseFloat),
+    width: node.offsetWidth,
+    height: picker ? parseFloat(style.height) : node.offsetHeight,
+    opacity,
+    scale: style.scale,
+    translate: style.translate,
+    transition: style.transition,
+  };
+}
+
+function checkPanelFrame(
+  sample,
+  { opening, picker, reduced, dir, inline, up, label },
+) {
+  const easing = opening
+    ? 'cubic-bezier(0, 0, 0.2, 1)'
+    : 'cubic-bezier(0.4, 0, 1, 1)';
+  const timing = `${air.structural / 1000}s ${easing}`;
+  label += ` ${JSON.stringify(sample)}`;
+  assert.equal(sample.direction, dir, label);
+  assert.equal(sample.open, opening, label);
+  if (!picker) assert.equal(sample.inert, !opening, label);
+  assert.ok(sample.transition.includes('opacity ' + timing), label);
+  assert.equal(sample.translate, 'none', label);
+  const x = (dir === 'rtl' ? 1 - inline : inline) * sample.width;
+  assert.ok(Math.abs(sample.origin[0] - x) < 1, label);
+  assert.ok(Math.abs(sample.origin[1] - (up ? sample.height : 0)) < 1, label);
+  if (reduced) assert.equal(sample.scale, 'none', label);
+  else {
+    assert.ok(sample.transition.includes('scale ' + timing), label);
+    // Opacity and scale must follow the same curve in both directions.
+    const expected = 0.96 + 0.04 * sample.opacity;
+    assert.ok(Math.abs(Number(sample.scale) - expected) < 0.0001, label);
+  }
+}
+
+async function checkFloatingPanels({ page, open, reduced }) {
+  const viewport = page.viewport();
+  const select = 'forms-form-inputs--select';
+  for (const width of [1280, 320]) {
+    await page.setViewport({ ...viewport, width });
+    const wide = width === 1280;
+    const cases = [
+      [
+        'navigation-main--main',
+        wide
+          ? '.main-nav[data-menu-mode="inline"] [data-menu-toggle="submenu"]'
+          : '.main-nav[data-menu-mode="compact"] > .main-nav__toggle:not([hidden])',
+        wide ? '.main-nav__menu-list--level-1' : '.main-nav__menu-list-wrapper',
+        '',
+        0,
+      ],
+      [
+        'navigation-language--language',
+        '.language__toggle',
+        '.language__menu-list-wrapper',
+        'language__display:dropdown',
+      ],
+      [
+        'header--header',
+        '.js-search__toggle',
+        '.js-search__panel',
+        'header__show_search:!true',
+        1,
+      ],
+      [select, '.form-item__select', null],
+      [
+        select,
+        '.js-form-input__editor',
+        '.form-input__combobox-options',
+        'form_input__searchable:!true',
+      ],
+    ];
+    // Inline origin is a fraction from the logical start edge.
+    for (const [story, trigger, panel, args, inline = 0.5] of cases) {
+      const combo = panel === '.form-input__combobox-options';
+      const up = (combo || !panel) && !wide;
+      const key = !panel ? 'Space' : combo ? 'ArrowDown' : 'Enter';
+      const target = panel || trigger;
+      await open('components-' + story, trigger, args);
+      // Attaching the menu must not start an exit from its no-script layout.
+      assert.ok(
+        await page.evaluate(panelFrame, target, !panel, false, true),
+        `${width}px ${target} must start closed`,
+      );
+      for (const dir of ['ltr', 'rtl']) {
+        await page.evaluate(
+          (direction, above) => {
+            document.documentElement.dir = direction;
+            // Leave less than 160px below the field to exercise upward placement.
+            if (above)
+              document.querySelector('#storybook-root').style.paddingTop =
+                'calc(100vh - 180px)';
+          },
+          dir,
+          up,
+        );
+        await page.focus(trigger);
+        await paint(page);
+        for (const opening of [true, false]) {
+          const label = `${width}px ${dir} ${target} ${opening ? 'enter' : 'exit'}`;
+          const sample = [target, !panel, opening];
+          // Start sampling before the key event to catch the first painted frames.
+          const [frame] = await Promise.all([
+            page
+              .waitForFunction(panelFrame, { timeout: 1500 }, ...sample, false)
+              .catch((error) => {
+                throw new Error(label + ' missing fade', { cause: error });
+              }),
+            page.keyboard.press(opening ? key : 'Escape'),
+          ]);
+          checkPanelFrame(await frame.jsonValue(), {
+            opening,
+            picker: !panel,
+            reduced,
+            dir,
+            inline,
+            up,
+            label,
+          });
+          await page.waitForFunction(panelFrame, {}, ...sample, true);
+        }
+      }
+    }
+  }
+  await page.setViewport(viewport);
+}
+
 async function checkForms({ page, open, pair, reduced, skin }) {
   const fields = 'components-forms-form-inputs--';
   const key = (name) => () => page.keyboard.press(name);
@@ -897,7 +1055,7 @@ async function checkForms({ page, open, pair, reduced, skin }) {
   );
   await page.focus(toggle);
   await pair(panel, enter, escape, {
-    properties: ['opacity', 'translate'],
+    properties: ['opacity', skin === 'air' ? 'scale' : 'translate'],
     reduced: ['opacity'],
     self: true,
     async check(phase) {
@@ -1025,9 +1183,20 @@ async function checkFeedback({ open, page, pair, skin }) {
     const play = '[data-audio-player-state="ready"] .waveform-btn:enabled';
     await open('components-audio-player--audio-player', play);
     await pair(play, hover(play), leave, {
-      properties: ['transform'],
+      properties: [skin === 'air' ? 'box-shadow' : 'transform'],
       duration: skin === 'air' ? air.spatial : 200,
+      easing: skin === 'air' ? 'cubic-bezier(0.4, 0, 0.2, 1)' : null,
       reduced: [],
+      check(phase, running) {
+        if (skin === 'air') {
+          assert.ok(
+            !running.some(({ property }) =>
+              ['scale', 'transform'].includes(property),
+            ),
+            `Air play button changed size on ${phase}`,
+          );
+        }
+      },
     });
   }
 
@@ -1296,6 +1465,7 @@ try {
           ...(skin !== 'none' ? [checkTabPanels] : []),
           ...(skin === 'air' ? [checkTabs] : []),
           checkNavigation,
+          ...(skin === 'air' ? [checkFloatingPanels] : []),
           checkForms,
           checkSlider,
           checkFeedback,

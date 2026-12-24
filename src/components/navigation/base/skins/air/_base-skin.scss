@@ -66,6 +66,7 @@ $scroll-surface: var(
         control,
         $tint: $scroll-surface
       )};
+    @include interaction.press-surface(control);
 
     @include glass.glass(
       control,

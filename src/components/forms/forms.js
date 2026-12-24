@@ -4,6 +4,8 @@
  * retain keyboard, focus, and submission behavior. The value copy is hidden
  * from assistive technology. Drupal.behaviors.emulsifyForms uses the
  * emulsify-forms once key and restores the server markup on unload.
+ * The emulsify-forms-picker document listener reads native option focus to
+ * report the trigger edge of a CSS picker. It never changes focus or selection.
  */
 
 Drupal.behaviors.emulsifyForms =
@@ -16,6 +18,48 @@ Drupal.behaviors.emulsifyForms =
     const selector = '.js-forms__range, .js-forms__file';
     const onceKey = 'emulsify-forms';
     const controllers = new WeakMap();
+    const pickerKey = 'emulsify-forms-picker';
+    const edge = '--local-forms-picker-edge';
+    const upward = new WeakMap();
+
+    /**
+     * The browser places a customizable picker before focusing its option.
+     * Read that placement instead of guessing from the available space. Keep
+     * the edge through Escape and the last frame of the closing transition.
+     *
+     * @param {FocusEvent} event - Native option focus in an open picker.
+     */
+    function alignPicker(event) {
+      if (event.target.tagName !== 'OPTION') return;
+      // Native focus can bubble through an optgroup. Only the open picker
+      // that supplies an origin in its stylesheet participates.
+      const select = event.composedPath().find(
+        /**
+         * Find the select that received native option focus.
+         *
+         * @param {EventTarget} node - Member of the native focus path.
+         * @returns {boolean} Whether it owns this option.
+         */
+        (node) => node.tagName === 'SELECT',
+      );
+      if (!select) return;
+      const picker = getComputedStyle(select, '::picker(select)');
+      if (
+        picker.display === 'none' ||
+        !picker.getPropertyValue('--local-forms-picker-origin')
+      )
+        return;
+      const doc = select.ownerDocument;
+      const previous = upward.get(doc);
+      const above = picker.positionArea?.startsWith('self-start');
+      if (above && previous === select) return;
+      previous?.style.removeProperty(edge);
+      upward.delete(doc);
+      if (above) {
+        select.style.setProperty(edge, 'bottom');
+        upward.set(doc, select);
+      }
+    }
 
     /**
      * Includes the context itself when Drupal replaces an individual input.
@@ -149,6 +193,13 @@ Drupal.behaviors.emulsifyForms =
        * @param {Document|DocumentFragment|Element} context - Region being attached.
        */
       attach(context) {
+        const doc = context.ownerDocument ?? context;
+        if (
+          globalThis.CSS?.supports?.('selector(::picker(select))') &&
+          once(pickerKey, [doc.documentElement]).length
+        ) {
+          doc.addEventListener('focusin', alignPicker);
+        }
         once(onceKey, inputsIn(context)).forEach(enhance);
       },
 
@@ -161,6 +212,16 @@ Drupal.behaviors.emulsifyForms =
        */
       detach(context, settings, trigger) {
         if (trigger !== 'unload') return;
+        const doc = context.ownerDocument ?? context;
+        const select = upward.get(doc);
+        if (select && context.contains(select)) {
+          select.style.removeProperty(edge);
+          upward.delete(doc);
+        }
+        if (context === doc || context === doc.documentElement) {
+          doc.removeEventListener('focusin', alignPicker);
+          once.remove(pickerKey, [doc.documentElement]);
+        }
         for (const input of once.remove(onceKey, inputsIn(context))) {
           controllers.get(input)?.abort();
           controllers.delete(input);

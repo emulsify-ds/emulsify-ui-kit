@@ -145,9 +145,14 @@
     // Header removes compact mode when it moves this navigation into its drawer.
     &[data-menu-mode='inline'] .main-nav__item--level-0 > .main-nav__menu-list,
     &[data-menu-mode='compact']
-      > .main-nav__toggle[aria-expanded='true']:not([hidden])
-      + .main-nav__menu-list-wrapper {
+      > .main-nav__toggle:not([hidden])
+      + .main-nav__menu-list-wrapper:is(:not([hidden]), [inert]) {
       @include -menu-sheet;
+    }
+
+    &[data-menu-mode='inline'] .main-nav__item--level-0 > .main-nav__menu-list,
+    &[data-menu-mode='compact'] > .base-menu__panel {
+      @include interaction.panel(menu, $origin: start);
     }
 
     .main-nav__menu-list .main-nav__menu-list .main-nav__menu-list,

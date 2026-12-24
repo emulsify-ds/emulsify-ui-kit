@@ -37,8 +37,13 @@
   @include glass.glass(
     $surface,
     $paint: var(--cta-background-color, #{-banner-paint($surface)}),
-    $solid-paint: var(--cta-background-color, #{$solid})
+    $solid-paint: var(--cta-background-color, #{$solid}),
+    $shadow: var(
+        --local-press-shadow,
+        var(--glass-shadow, var(--local-glass-shadow))
+      )
   );
+  @include interaction.press-surface($surface);
 
   min-block-size: max(44px, 2.75rem);
   padding: var(--cta-padding, #{space(12)} #{space(24)});
@@ -153,6 +158,7 @@
 
     .cta[data-cta-variant='secondary'] {
       --cta-background-color: #{-banner-paint(clear)};
+      @include interaction.press-surface(clear);
       @include glass.elevation(flat);
       @media (prefers-contrast: more) {
         --local-cta-glass-solid-color: var(--clr-deep);

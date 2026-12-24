@@ -3,6 +3,7 @@
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/form-field' as field;
 @use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
 
 @include skin {
   .search__panel {
@@ -12,32 +13,13 @@
 
   // Keep the same surface while the closed panel is painted but inert.
   .search__toggle:not([hidden]) + .search__panel:is(:not([hidden]), [inert]) {
-    $offset: 0 calc(-1 * #{space(8)});
-
-    @include state-transition(
-      (opacity, translate, display),
-      $allow-discrete: true,
-      $category: structural
-    );
+    @include interaction.panel;
     @include layer-surface(
       var(--search-background-color-panel, var(--clr-layer))
     );
 
     border-color: var(--search-border-color-panel, var(--clr-border));
     border-radius: var(--r-md);
-
-    &:not([hidden]) {
-      @include state-enter;
-      @include transition-start($opacity: 0, $translate: $offset);
-    }
-
-    &[hidden] {
-      opacity: 0;
-
-      @include motion-safe {
-        translate: $offset;
-      }
-    }
 
     // Only Header floats the disclosed panel over the page.
     .header__search & {
@@ -52,6 +34,8 @@
       @include glass.edge(
         var(--search-border-color-panel, #{glass.hairline()})
       );
+
+      @include interaction.panel-edge(end);
 
       border-radius: var(--r-lg);
     }

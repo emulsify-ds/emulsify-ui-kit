@@ -489,7 +489,12 @@ function collectRuns(scope, includeDisabled) {
     runs,
     width: innerWidth,
     height: documentBox.bottom,
-    tab: source.matches('[role="tab"]'),
+    // An offscreen capture can briefly resize Chrome to 1px wide, switching
+    // Main to compact mode and replaying its submenu entrance. Keep a story
+    // that fits in its viewport there, as we do for scrolled tab indicators.
+    viewportOnly:
+      source.matches('[role="tab"]') ||
+      (documentBox.bottom === innerHeight && scrollX === 0),
   };
 }
 
@@ -568,7 +573,13 @@ async function capturePixels(page, clip, viewportOnly = false) {
   );
 }
 
-async function confirmCandidates(page, candidates, background, meter, tab) {
+async function confirmCandidates(
+  page,
+  candidates,
+  background,
+  meter,
+  viewportOnly,
+) {
   // Use the minimum rectangle contrast to find candidates, then the fifth
   // percentile of painted glyphs. Borders and line-box whitespace only
   // nominate a candidate and cannot produce a contrast finding on their own.
@@ -608,7 +619,7 @@ async function confirmCandidates(page, candidates, background, meter, tab) {
         );
         await new Promise(requestAnimationFrame);
       }, color);
-      const pixels = await capturePixels(page, clip, tab);
+      const pixels = await capturePixels(page, clip, viewportOnly);
       if (color === 'black') black = pixels;
       else white = pixels;
     }
@@ -736,8 +747,9 @@ async function measureFrame(
   phase,
   { control, scope, state, edge, moreContrast = false },
 ) {
-  const { runs, width, height, tab } = await phase('Reading story text', () =>
-    page.evaluate(collectRuns, control ?? scope, state === 'disabled'),
+  const { runs, width, height, viewportOnly } = await phase(
+    'Reading story text',
+    () => page.evaluate(collectRuns, control ?? scope, state === 'disabled'),
   );
   const controls = [...new Set(runs.map((run) => run.control).filter(Boolean))];
   const meter = await page.evaluateHandle(createContrastMeter);
@@ -750,7 +762,7 @@ async function measureFrame(
         control && runs.length
           ? textClip(runs, width)
           : { x: 0, y: 0, width, height },
-        tab,
+        viewportOnly,
       ),
     );
     const estimates = await page.evaluate(
@@ -766,7 +778,7 @@ async function measureFrame(
     const candidates = runs.filter((_, index) => needsGlyphs[index]);
     const ratios = candidates.length
       ? await phase('Capturing candidate glyphs', () =>
-          confirmCandidates(page, candidates, background, meter, tab),
+          confirmCandidates(page, candidates, background, meter, viewportOnly),
         )
       : [];
     const findings = [];
