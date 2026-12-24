@@ -4,12 +4,16 @@
 @use '../../../../../skins/air/lib/glass';
 @use '../../../../../skins/air/lib/interaction';
 
+@use '../../base-motion';
+
 $scroll-surface: var(
   --base-scroll-control-background,
   var(--local-base-scroll-surface, var(--clr-background))
 );
 
 @include skin {
+  @include base-motion.exit;
+
   // Clear a disappearing overlay immediately when a link gains focus.
   .base-menu__scroll-area:has(> .base-menu__scroller:focus-within)
     > .base-menu__scroll-control {
@@ -80,12 +84,15 @@ $scroll-surface: var(
 
     // Leave a pixel between the stroke and letters clipped by the scrollport.
     @include glass.inset-control-edge($offset: -2px);
+    @include state-transition(
+      (opacity, visibility, background-color, box-shadow),
+      $category: feedback
+    );
 
     border-radius: var(--r-md);
     color: var(--cta-color, var(--clr-heading));
     opacity: 0;
     background-image: var(--base-background-image-scroll-control, none);
-    transition: none;
 
     .cta__icon {
       fill: currentColor;
@@ -107,13 +114,6 @@ $scroll-surface: var(
       @include state-enter;
 
       opacity: 1;
-    }
-
-    @include motion-safe {
-      @include state-transition(
-        (opacity, visibility, background-color, box-shadow),
-        $category: feedback
-      );
     }
 
     @media (forced-colors: active) {

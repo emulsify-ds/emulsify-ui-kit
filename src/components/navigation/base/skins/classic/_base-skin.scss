@@ -1,22 +1,26 @@
 // Classic styles Navigation Base.
 
 @use '../../../../../base' as *;
+@use '../../base-motion';
 
 $scroll-surface: var(--base-scroll-control-background, var(--clr-background));
 
 @include skin {
+  @include base-motion.exit;
+
+  // All toggled lists share Classic's four-pixel entrance.
+  :is(.base-menu__panel, .base-menu__list[id]) {
+    @include base-motion.menu($slide: true);
+  }
+
   // Clear a disappearing overlay immediately when a link gains focus.
   .base-menu__scroll-area:has(> .base-menu__scroller:focus-within)
     > .base-menu__scroll-control {
     transition: none;
   }
 
-  .base-menu[data-menu-scroll-state]:not([data-menu-scroll-state='none']) {
-    > .base-menu__scroll-area > .base-menu__scroller > .base-menu__list,
-    > .base-menu__panel
-      > .base-menu__scroll-area
-      > .base-menu__scroller
-      > .base-menu__list {
+  [data-menu-scroll-state]:not([data-menu-scroll-state='none']) {
+    .base-menu__scroller > .base-menu__list {
       // Match the controls' surface behind links clipped by the scrollport.
       background-color: $scroll-surface;
     }
@@ -24,6 +28,7 @@ $scroll-surface: var(--base-scroll-control-background, var(--clr-background));
 
   .base-menu__scroll-control.cta {
     --base-scroll-fade-direction: to right;
+    @include state-transition((opacity, visibility), $category: feedback);
 
     opacity: 0;
     background-color: var(--cta-background-color, transparent);
@@ -35,7 +40,6 @@ $scroll-surface: var(--base-scroll-control-background, var(--clr-background));
         transparent
       )
     );
-    transition: none;
 
     &[data-menu-scroll='next'] {
       --base-scroll-fade-direction: to left;
@@ -59,10 +63,6 @@ $scroll-surface: var(--base-scroll-control-background, var(--clr-background));
       opacity: 1;
     }
 
-    @include motion-safe {
-      @include state-transition((opacity, visibility), $category: feedback);
-    }
-
     @media (forced-colors: active) {
       color: ButtonText;
       background: ButtonFace;
@@ -74,13 +74,10 @@ $scroll-surface: var(--base-scroll-control-background, var(--clr-background));
       [data-menu-scroll-state='#{$side}'],
       [data-menu-scroll-state='both']
     ) {
-      > .base-menu__scroll-area,
-      > .base-menu__panel > .base-menu__scroll-area {
-        > .base-menu__scroll-control[data-menu-scroll='#{$direction}'] {
-          @include state-enter;
+      .base-menu__scroll-control[data-menu-scroll='#{$direction}'] {
+        @include state-enter;
 
-          opacity: 1;
-        }
+        opacity: 1;
       }
     }
   }

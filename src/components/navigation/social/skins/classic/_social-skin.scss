@@ -5,7 +5,7 @@
 
 @include skin {
   .social-nav__link {
-    @include interaction.press;
+    @include interaction.press($properties: null);
 
     padding: space(8);
     border-radius: var(--social-border-radius, var(--r-sm));
@@ -17,6 +17,18 @@
         --social-background-hover,
         color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))
       );
+    }
+
+    @include motion-safe {
+      // The two timings repeat, giving ink and fill the same feedback curve.
+      transition:
+        color motion-duration(feedback) $motion-easing-exit,
+        box-shadow motion-duration(spatial) $motion-easing;
+      transition-property: color, box-shadow, background-color;
+
+      &:where(:hover, :focus-visible) {
+        transition-timing-function: $motion-easing-enter, $motion-easing;
+      }
     }
   }
 }
