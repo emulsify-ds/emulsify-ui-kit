@@ -142,6 +142,24 @@ test('reflows both toggle states and moves focus when a control becomes hidden',
   expect(document.activeElement).toBe(current);
 });
 
+test.each([true, false])(
+  'keeps a departing panel inert until reopen or unload with CTA-first %s',
+  (ctaFirst) => {
+    const { menu, toggle, panel, resize } = render(320);
+    attach(menu, ctaFirst);
+    expect(panel.inert).toBeFalsy();
+    toggle.click();
+    toggle.click();
+    expect(panel.inert).toBe(true);
+    resize(500);
+    expect(panel.inert).toBe(false);
+    resize(320);
+    expect(panel.inert).toBe(true);
+    unload(menu);
+    expect(panel.inert).toBe(false);
+  },
+);
+
 test('Base owns Escape and focus leaving the compact menu', () => {
   const { menu, toggle, panel, current, resize } = render(320);
   document.body.insertAdjacentHTML('beforeend', '<button>Continue</button>');
