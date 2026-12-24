@@ -4,7 +4,8 @@
  * data-offcanvas-type to open a modal or a manual popover and publishes
  * data-offcanvas-ready for the header. Moves focus into the dialog and handles
  * Escape and outside clicks for panes. Modals keep native keyboard navigation
- * and dismissal, with backdrop click and focus return fallbacks.
+ * and dismissal, with backdrop click and focus return fallbacks. Browsers
+ * without overlay transitions keep an inert exit frame until its fade ends.
  * Drupal.behaviors and once() scope ARIA state and unload cleanup to each
  * instance, restoring the inline dialog on detach.
  */
@@ -86,6 +87,7 @@ Drupal.behaviors.emulsifyOffcanvas =
 
       const controller = new AbortController();
       const { signal } = controller;
+      let exitTimer;
 
       /**
        * Reads the native state of the modal dialog or top-layer pane.
@@ -96,6 +98,50 @@ Drupal.behaviors.emulsifyOffcanvas =
         modal
           ? dialog.open
           : dialog.matches('.js-offcanvas__dialog:popover-open');
+
+      /** Disarm the previous exit when reopening or unloading the dialog. */
+      function cancelExit() {
+        clearTimeout(exitTimer);
+        exitTimer = undefined;
+      }
+
+      /**
+       * Release the fixed fallback after native dismissal has restored focus.
+       * A canceled transition or a missing completion must release it too.
+       */
+      function finishExit() {
+        if (
+          !dialog.inert ||
+          window.CSS?.supports?.('overlay: auto') ||
+          getComputedStyle(dialog).display === 'none'
+        )
+          return;
+        const fade = dialog.getAnimations?.().find(
+          /**
+           * Match only the dialog's opacity transition.
+           * @param {Animation} effect - A running dialog effect.
+           * @returns {boolean} Whether this effect fades the panel.
+           */
+          (effect) => effect.transitionProperty === 'opacity',
+        );
+        if (!fade) {
+          dialog.inert = false;
+          return;
+        }
+
+        /** Ignore the result of a previous close after a fast reopen. */
+        function release() {
+          if (exitTimer !== timer) return;
+          cancelExit();
+          if (!isOpen()) dialog.inert = false;
+        }
+        const timer = setTimeout(
+          release,
+          fade.effect.getComputedTiming().endTime + 100,
+        );
+        exitTimer = timer;
+        fade.finished.then(release, release);
+      }
 
       /**
        * Aligns the trigger's accessibility state with the popup.
@@ -143,6 +189,7 @@ Drupal.behaviors.emulsifyOffcanvas =
          */
         (event) => {
           const closing = event.newState === 'closed';
+          cancelExit();
           // Native focus return can precede the queued close or toggle event.
           if (closing) setExpanded(false);
           dialog.inert = closing;
@@ -257,6 +304,7 @@ Drupal.behaviors.emulsifyOffcanvas =
           const expanded = isOpen();
           setExpanded(expanded);
           if (expanded) return;
+          finishExit();
           // A pointer click does not always focus the trigger before the dialog
           // opens. Keep the browser's restored focus when it has found a target.
           const { activeElement, body } = dialog.ownerDocument;
@@ -272,6 +320,7 @@ Drupal.behaviors.emulsifyOffcanvas =
         () => {
           // Disarm focus restoration before closing on unload.
           controller.abort();
+          cancelExit();
           if (modal) {
             if (dialog.open) dialog.close();
           } else {
