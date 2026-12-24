@@ -467,9 +467,21 @@ For solid Air, set `--glass-blur: 0` and `--glass-opacity: 100%` on `:root`. Whe
 
 ### Control edges and increased contrast
 
-Give small Air controls a visible boundary. Use `glass.control-edge()` for an existing border or `@include glass.inset-control-edge` for a borderless control such as a Social link. The inset stroke preserves the hit area and gives way to the focus ring. Both use body ink at 56% in light and 40% in dark. Media controls use white over their dark tint. Keep `glass.hairline()` on cards and panels (16% in light, 18% in dark).
+Choose the edge and [elevation](#elevation) by role. A floating control such as Back to Top still needs a control edge.
+
+| Role | Edge at rest | Depth |
+| --- | --- | --- |
+| Controls | `glass.control-edge()` uses body ink at 56% in light and 40% in dark. Media controls use white. Solid primary buttons can use a transparent border. | Raised for regular controls, floating for Back to Top, flat for media. |
+| Floating and modal panels | `glass.hairline()` uses body ink at 16% in light and 18% in dark. Use `--bw-sm` on each exposed side, including the single seam of an Offcanvas pane. | Floating for menus, Header Search, Select and Combobox. Modal for Date Picker and Offcanvas. |
+| Bars | Header and Jump Menu keep a block-end hairline. | Flat at rest, floating while stuck. |
+| Panels and cards | Use a hairline on content surfaces. Aside uses regular panel glass with the large lens. | Raised by default. |
+| Content marks | Numbered Process List markers keep their tint and 2px ink border. | Flat, with inset rims only. |
+
+Use `@include glass.edge` to color an existing border with the hairline. Pass a border hook with the role's fallback to preserve project overrides. In forced colors the mixin uses `CanvasText`. On a borderless control such as a Social link, `@include glass.inset-control-edge` preserves the hit area and gives way to the focus ring. Closed fields and the native File button keep the stronger field border.
 
 With `prefers-contrast: more`, Air uses solid paint without a backdrop filter and keeps the outer elevation. A 1px inset ring in `--clr-border` replaces the white rims and glow without changing layout. Primary and media keep their distinct solid fills without a ring. Control edges and hairlines use 76% ink. Air and Classic strengthen muted dividers and use a 3px focus ring. Fields keep their existing border role. Check custom borders and solid paints in both variations, including [rendered edge contrast](#check-rendered-contrast).
+
+`npm run test:glass` opens the panels in both variations, checks their edges and the resting control edges, and checks that resting bars and Process List markers cast no outer shadow. It also changes `--bw-sm` on the open Select to catch a fixed picker width even when the browser rounds both widths to one pixel.
 
 ### Hover and keyboard focus
 
