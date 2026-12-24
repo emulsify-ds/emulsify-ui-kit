@@ -333,12 +333,25 @@ async function glassState({ index, host, pseudo }) {
   const el = nodes[index];
   const style = getComputedStyle(el, pseudo);
   // File's native button doesn't expose its transitions through getAnimations.
+  // A busy runner can skip frames during a timer. Wait for the duration on
+  // the frame clock and two matching shadow samples after it.
   if (pseudo === '::file-selector-button') {
     const seconds = Math.max(
       ...style.transitionDuration.split(', ').map(parseFloat),
     );
-    if (seconds)
-      await new Promise((resolve) => setTimeout(resolve, seconds * 1000 + 30));
+    if (seconds) {
+      const end = (await new Promise(requestAnimationFrame)) + seconds * 1000;
+      let previous;
+      for (;;) {
+        const time = await new Promise(requestAnimationFrame);
+        const shadow = style.boxShadow;
+        if (time < end) continue;
+        if (shadow === previous) break;
+        if (time > end + 2000)
+          throw new Error('File button shadow did not settle');
+        previous = shadow;
+      }
+    }
   }
   for (const animation of document.getAnimations())
     if (animation instanceof CSSTransition) animation.finish();
