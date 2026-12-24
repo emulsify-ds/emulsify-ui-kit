@@ -15,6 +15,7 @@ import { checkColorwayScope } from './a11y-colorway-scope.mjs';
 import { reviewFormControlContrast } from './a11y-form-control-contrast.mjs';
 import { measureRenderedContrast } from './a11y-rendered-contrast.mjs';
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
+import { waitForStoryTransitions } from './rendered-contrast-browser.mjs';
 import { fullPageStories } from './full-page-examples.mjs';
 import {
   componentPreviews,
@@ -1619,17 +1620,30 @@ async function reviewJumpMenuScrollContrast(page, issues) {
         continue;
       }
     }
-    const position = await page.$eval(
-      selector,
-      async (link, left) => {
-        const scroller = link.closest('.base-menu__scroller');
-        const original = scroller.scrollLeft;
-        scroller.scrollBy({ left, behavior: 'instant' });
-        await new Promise((resolve) => requestAnimationFrame(resolve));
-        return original;
-      },
-      bounds.delta,
-    );
+    // The menu schedules its scroll controls on the next frame. Wait for
+    // their fades before sampling the full link and after restoring the bar.
+    async function scrollBar(left, restore = false) {
+      const position = await page.$eval(
+        selector,
+        async (link, offset, absolute) => {
+          const scroller = link.closest('.base-menu__scroller');
+          const original = scroller.scrollLeft;
+          scroller.scrollTo({
+            left: absolute ? offset : original + offset,
+            behavior: 'instant',
+          });
+          await new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          );
+          return original;
+        },
+        left,
+        restore,
+      );
+      await page.evaluate(waitForStoryTransitions);
+      return position;
+    }
+    const position = await scrollBar(bounds.delta);
     try {
       if (!(await page.$eval(selector, menuLinkBounds))?.fullyRevealed)
         continue;
@@ -1641,16 +1655,7 @@ async function reviewJumpMenuScrollContrast(page, issues) {
       );
       if (passes(painted)) verified.add(issue);
     } finally {
-      await page.$eval(
-        selector,
-        async (link, left) => {
-          link
-            .closest('.base-menu__scroller')
-            .scrollTo({ left, behavior: 'instant' });
-          await new Promise((resolve) => requestAnimationFrame(resolve));
-        },
-        position,
-      );
+      await scrollBar(position, true);
     }
   }
   return issues.filter((issue) => !verified.has(issue));
@@ -2146,6 +2151,9 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
 
   // Controls can rerender or hide the story. Axe still needs its root child.
   await waitForPreview(page, signal);
+  // An open dialog or current menu link can still be fading when visible.
+  // Use the same settled frame as the painted contrast check.
+  await page.evaluate(waitForStoryTransitions);
   const { issues } = await pa11y(url.href, {
     ...options,
     browser,

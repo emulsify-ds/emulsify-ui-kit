@@ -110,7 +110,7 @@ async function waitForStoryAssets() {
   await document.fonts.ready;
 }
 
-async function waitForStoryTransitions() {
+export async function waitForStoryTransitions() {
   // A colorway or current-item change can start separate ink and surface
   // transitions. Pair both colors after the rendered state settles.
   let active;

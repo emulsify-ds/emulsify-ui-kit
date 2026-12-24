@@ -203,7 +203,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Accordion | Updated. Items open and close together or separately. A second toggle reverses the fold. | Fade without folding or rotating. Links and browser search reveal immediately. |
 | Announcement | Updated. Dismissal fades and collapses the section before removal. Emergency stays visible. | Fade at full height. Move focus immediately. |
 | Aside | Still. Supporting information has no independent state. | CTA handles optional actions. |
-| Audio Player | Animated. Play and mute controls respond to input. Seeking follows the pointer. | Keep controls still and playback direct. |
+| Audio Player | Updated. Play and mute controls respond to input. Seeking follows the pointer. | Keep the play button at its resting size in both skins. Playback stays direct. |
 | Back to Top | Updated. The link appears on scroll and its label appears on hover or focus. | Fade the label and the scroll-state reveal. The observer fallback appears immediately to avoid a flash. Jump directly to the destination. |
 | Base Navigation | Updated. Scroll controls appear at either end of a long menu. | Fade controls. Clear them immediately for keyboard focus. |
 | Breadcrumbs | Animated. Base reveals scroll controls around the current page. | Fade controls. Navigation stays direct. |

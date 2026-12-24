@@ -117,6 +117,16 @@ async function expectLinked(page, id) {
   );
 }
 
+// An opening panel can have a box while content-visibility still hides its
+// descendants. Wait until the browser can measure and hit the target.
+async function waitForContent(page, selector) {
+  await page.waitForFunction(
+    (query) => document.querySelector(query)?.checkVisibility(),
+    {},
+    selector,
+  );
+}
+
 /** Use the first line box, not a font's potentially taller glyph bounds. */
 function clearance(id) {
   const item = document.getElementById(id);
@@ -168,6 +178,7 @@ async function checkAnswer(page, name, id, { skin, width, contrast }) {
       assert.ok(await page.$(button + '[aria-expanded="false"]'), label);
       await page.keyboard.press('Space');
     }
+    await waitForContent(page, `#${id}--panel .accordion__item__panel__text`);
     const ring = await page.evaluate(clearance, id);
     assert.ok(ring.focused && ring.visible, label);
     assert.notEqual(ring.outline, 'none', label);
@@ -280,6 +291,7 @@ async function run(browser, baseUrl) {
     services,
     async (page) => {
       await page.click('.js-accordion__toggle');
+      await waitForContent(page, control(services));
       await page.click(control(services));
     },
     'reverse',

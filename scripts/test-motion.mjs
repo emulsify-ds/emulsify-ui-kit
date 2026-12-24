@@ -56,8 +56,7 @@ async function settle(page, selector) {
 // In Firefox the queued toggle can arrive on either side of the first
 // frame. Sample both in the page and read focus at the native toggle.
 function sampleMotion(query, self, toggle) {
-  const node = document.querySelector(query);
-  function animations() {
+  function animations(node) {
     if (!node) return [];
     return node
       .getAnimations({ subtree: true })
@@ -71,10 +70,31 @@ function sampleMotion(query, self, toggle) {
         duration: animation.effect.getTiming().duration,
       }));
   }
-  if (!toggle) return { running: animations() };
   const sample = { running: [] };
+  if (!toggle) {
+    // Capture short feedback in the page. By the next driver round trip
+    // only the longer shadow transition may still be running. Some actions
+    // insert the target, so look it up when the transition actually starts.
+    function onStart(event) {
+      const target = document.querySelector(query);
+      if (!target?.contains(event.target)) return;
+      const effect = animations(target).find(
+        (item) => item.property === event.propertyName,
+      );
+      if (effect) sample.running.push(effect);
+    }
+    document.addEventListener('transitionrun', onStart, true);
+    return () => {
+      document.removeEventListener('transitionrun', onStart, true);
+      // A key can press a control on keydown and switch it on keyup.
+      // Include both, preferring the state still running at the paint.
+      sample.running.unshift(...animations(document.querySelector(query)));
+      return sample;
+    };
+  }
+  const node = document.querySelector(query);
   function capture() {
-    if (!sample.running.length) sample.running = animations();
+    if (!sample.running.length) sample.running = animations(node);
   }
   node.addEventListener('beforetoggle', () => requestAnimationFrame(capture), {
     once: true,
@@ -138,15 +158,18 @@ function preview(page, baseUrl, skin, reduced) {
       ['exit', exit],
     ]) {
       await settle(page, selector);
-      const snapshot = options.toggle
-        ? await page.evaluateHandle(sampleMotion, selector, options.self, true)
-        : null;
+      const snapshot = await page.evaluateHandle(
+        sampleMotion,
+        selector,
+        options.self,
+        options.toggle,
+      );
       await action();
       await paint(page);
-      const { running, dialog } = snapshot
+      const { running, dialog } = options.toggle
         ? await snapshot.jsonValue()
-        : await page.evaluate(sampleMotion, selector, options.self);
-      await snapshot?.dispose();
+        : await snapshot.evaluate((read) => read());
+      await snapshot.dispose();
       const label = `${skin} ${reduced ? 'reduced' : 'normal'} ${options.label ?? selector} ${phase} ${JSON.stringify(running)}`;
       if (options.toggle) assert.ok(dialog, label + ' missed toggle');
       if (!expected.length) assert.equal(running.length, 0, label);
@@ -1459,26 +1482,34 @@ async function checkForms({ page, open, pair, reduced, skin }) {
   await open(fields + 'select', select);
   await page.focus(select);
   for (const opening of [true, false]) {
-    await page.keyboard.press(opening ? 'Space' : 'Escape');
-    if (skin !== 'none')
-      await page.waitForFunction(
-        (query, entering, stationary) => {
-          const field = document.querySelector(query);
-          const style = getComputedStyle(field, '::picker(select)');
-          const scaling = Number(style.scale) > 0.96 && Number(style.scale) < 1;
-          return (
-            field.matches(':open') === entering &&
-            style.overlay === 'auto' &&
-            +style.opacity > 0 &&
-            +style.opacity < 1 &&
-            (stationary ? style.scale === 'none' : scaling)
+    // Arm the frame sampler before the keypress. A reduced fade can finish
+    // before the keyup response makes it back to the driver.
+    const transition =
+      skin === 'none'
+        ? null
+        : page.waitForFunction(
+            (query, entering, stationary) => {
+              const field = document.querySelector(query);
+              const style = getComputedStyle(field, '::picker(select)');
+              const scaling =
+                Number(style.scale) > 0.96 && Number(style.scale) < 1;
+              return (
+                field.matches(':open') === entering &&
+                style.overlay === 'auto' &&
+                +style.opacity > 0 &&
+                +style.opacity < 1 &&
+                (stationary ? style.scale === 'none' : scaling)
+              );
+            },
+            { timeout: 1500 },
+            select,
+            opening,
+            reduced,
           );
-        },
-        { timeout: 1500 },
-        select,
-        opening,
-        reduced,
-      );
+    await Promise.all([
+      transition,
+      page.keyboard.press(opening ? 'Space' : 'Escape'),
+    ]);
     await page.waitForFunction(
       (query, visible) => {
         const picker = getComputedStyle(
@@ -1515,7 +1546,7 @@ async function checkForms({ page, open, pair, reduced, skin }) {
 }
 
 /** Exercise both a trigger and effects applied to its descendants. */
-async function checkFeedback({ open, page, pair, skin }) {
+async function checkFeedback({ open, page, pair, skin, reduced }) {
   const leave = () => page.mouse.move(1, 1);
   const hover = (selector) => () => page.hover(selector);
   await leave();
@@ -1535,13 +1566,22 @@ async function checkFeedback({ open, page, pair, skin }) {
       duration: skin === 'air' ? air.spatial : 200,
       easing: skin === 'air' ? 'cubic-bezier(0.4, 0, 0.2, 1)' : null,
       reduced: [],
-      check(phase, running) {
-        if (skin === 'air') {
+      async check(phase, running) {
+        if (skin === 'air' || reduced) {
+          const label = `${skin} play button changed size on ${phase}`;
           assert.ok(
             !running.some(({ property }) =>
               ['scale', 'transform'].includes(property),
             ),
-            `Air play button changed size on ${phase}`,
+            label,
+          );
+          assert.deepEqual(
+            await page.$eval(play, (button) => {
+              const { scale, transform } = getComputedStyle(button);
+              return [scale, transform];
+            }),
+            ['none', 'none'],
+            label,
           );
         }
       },
