@@ -19,6 +19,7 @@
     &::before {
       @include glass.glass(
         regular,
+        $elevation: flat,
         $paint: var(--header-background, var(--local-header-background)),
         $solid-paint: var(--header-background, var(--clr-background))
       );
@@ -44,8 +45,6 @@
     @include glass.glass-context;
 
     &::before {
-      @include glass.elevation(flat);
-
       @container scroll-state(stuck: block-start) {
         @include glass.elevation(floating);
       }
