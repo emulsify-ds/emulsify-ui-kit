@@ -19,12 +19,78 @@
   }
 }
 
+// Floating panels keep their trigger-facing edge fixed. The native picker
+// also needs overlay to stay in the top layer until the exit finishes.
+@mixin panel($kind: disclosure, $origin: top) {
+  $picker: $kind == picker;
+  $target: if(sass($picker): '::picker(select)'; else: '');
+
+  // Initial attachment hides the menu before it has ever been opened.
+  // Keep display out of transition until there is an actual exit to paint.
+  $shown: if(sass($kind == menu): ':is(:not([hidden]), [inert])'; else: '');
+  $open: if(sass($picker): ':open'; else: ':not([hidden])');
+  $closed: if(sass($picker): ':not(:open)'; else: '[hidden][inert]');
+  $effects: (opacity, scale, display);
+  @if $picker {
+    $effects: (opacity, scale, display, overlay);
+  }
+
+  &#{$shown}#{$target} {
+    @include motion.state-transition(
+      $effects,
+      $allow-discrete: true,
+      $category: structural
+    );
+
+    @if $origin == start or $origin == end {
+      @include panel-edge($origin);
+    } @else {
+      transform-origin: $origin;
+    }
+  }
+
+  &#{$open}#{$target} {
+    @include motion.state-enter;
+    @include motion.transition-start($opacity: 0, $scale: 0.96);
+  }
+
+  &#{$closed}#{$target} {
+    opacity: 0;
+
+    @include motion.motion-safe {
+      scale: 0.96;
+    }
+  }
+}
+
+// The production build rewrites :dir() to a language list. Follow dir
+// explicitly so a translation and a nested LTR section work independently.
+@mixin panel-edge($edge) {
+  $ltr: if(sass($edge == start): left; else: right);
+  $rtl: if(sass($edge == start): right; else: left);
+
+  transform-origin: top $ltr;
+
+  :where([dir='rtl' i]) & {
+    transform-origin: top $rtl;
+  }
+
+  :where([dir='rtl' i] [dir='ltr' i]) & {
+    transform-origin: top $ltr;
+  }
+}
+
 // Prepare shared values on the active control. Only a glass painter uses
 // them. A separate wash can also reach a child painter such as Video's icon.
 @mixin glass-press-values {
   :where(button, a[href]) {
     &:active {
       @include glass.held-shadows;
+    }
+
+    // A keyboard can also focus a control on a touch-first device.
+    &:active:focus-visible {
+      --local-glass-hover-top: min(100%, var(--local-glass-top-strength) + 20%);
     }
 
     @include motion.press-trigger {

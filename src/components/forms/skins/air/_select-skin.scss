@@ -3,6 +3,7 @@
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/form-field' as field;
 @use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
 
 @include skin {
   :where(.form-item__select, .form-select, .form-item select) {
@@ -17,33 +18,20 @@
     :where(.form-item__select, .form-select, .form-item select):where(
       :not([multiple], [size])
     ) {
-      &::picker(select) {
-        @include state-transition(
-          (opacity, scale, display, overlay),
-          $allow-discrete: true,
-          $category: structural
-        );
+      @include interaction.panel(
+        picker,
+        $origin: var(--local-forms-picker-origin)
+      );
 
+      &::picker(select) {
+        --local-forms-picker-origin: var(--local-forms-picker-edge, top);
         @include glass.glass(regular, always, $elevation: floating);
         @include glass.edge(var(--forms-control-border, #{glass.hairline()}));
 
-        transform-origin: top;
         padding: 0.375rem;
         border-width: var(--bw-sm);
         border-radius: var(--r-lg);
         color: var(--clr-body);
-      }
-
-      // Leave the open scale at its natural size so it cannot override the first frame.
-      &:not(:open)::picker(select) {
-        @include motion-safe {
-          scale: 0.96;
-        }
-      }
-
-      &:open::picker(select) {
-        @include state-enter;
-        @include transition-start($opacity: 0, $scale: 0.96);
       }
 
       &::picker-icon {

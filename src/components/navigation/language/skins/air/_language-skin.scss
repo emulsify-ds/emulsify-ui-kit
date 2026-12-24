@@ -62,7 +62,7 @@
     }
   }
 
-  .language[data-language-display='dropdown'] > .language__toggle {
+  .language__toggle {
     @include interaction.press-surface(control);
   }
 
@@ -121,6 +121,11 @@
     @media (forced-colors: active) {
       border-color: CanvasText;
     }
+  }
+
+  // Only the dropdown renders a root panel.
+  .language__menu-list-wrapper {
+    @include interaction.panel(menu);
   }
 
   .language[data-language-display='dropdown'] {

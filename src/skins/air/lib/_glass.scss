@@ -436,9 +436,7 @@ $surfaces: (
     --local-glass-glow-strength: 14%;
 
     // Clear controls stay on their plane. Floating controls keep their depth.
-    --local-glass-hover-top: min(100%, var(--local-glass-top-strength) + 20%);
-
-    @include -rims($surface, var(--local-glass-hover-top)) {
+    @include -rims($surface, min(100%, var(--local-glass-top-strength) + 20%)) {
       @if $elevation or $surface != clear {
         @include elevation($elevation or lifted);
       }
@@ -552,6 +550,10 @@ $surfaces: (
   $top: var(--local-glass-top-strength);
   @if list.index((regular, control, clear, floating), $surface) {
     $top: var(--local-glass-hover-top, #{$top});
+
+    @media (hover: hover) {
+      --local-glass-hover-top: min(100%, var(--local-glass-top-strength) + 20%);
+    }
   }
 
   @include -rims($surface, calc(#{$top} / 2), $rims);
