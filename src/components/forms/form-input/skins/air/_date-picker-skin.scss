@@ -117,6 +117,7 @@
     [aria-selected='true'] > & {
       @include state-enter;
       @include glass.glass(primary);
+      @include interaction.press(primary, $properties: null);
 
       border-color: var(--clr-link);
       font-weight: font-weight('primary-bold');
@@ -149,6 +150,7 @@
 
   .form-input__picker-button.form-input__picker-button--apply {
     @include glass.glass(primary);
+    @include interaction.press(primary, $properties: null);
 
     color: var(--clr-background);
 

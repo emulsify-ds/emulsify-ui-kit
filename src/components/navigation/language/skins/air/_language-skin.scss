@@ -62,6 +62,14 @@
     }
   }
 
+  .language[data-language-display='dropdown'] > .language__toggle {
+    @include interaction.press-surface(control);
+  }
+
+  .language[data-language-display='toggle'] .language__link[href]:active {
+    @include interaction.glass-press;
+  }
+
   .language[data-language-display='dropdown'] > .language__toggle,
   .language[data-language-display='toggle'] .language__link[href] {
     // The toggle and panel share a border hook. Only the toggle takes

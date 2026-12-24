@@ -117,6 +117,7 @@
   }
 
   .announcement__close > .cta {
+    @include interaction.press-surface(control);
     @include glass.glass(
       control,
       $paint: var(--cta-background-color, #{glass.paint(control)}),

@@ -120,6 +120,7 @@
       $category: feedback
     );
     @include glass.glass(control);
+    @include interaction.press-surface(control);
     @include glass.inset-control-edge;
 
     min-inline-size: max(44px, 2.75rem);

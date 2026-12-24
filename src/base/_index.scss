@@ -1,6 +1,6 @@
 @forward './utility/layers';
 @forward './breakpoints/breakpoints' show breakpoint;
-@forward './motion/motion-mixins';
+@forward './motion/motion-mixins' hide press-trigger;
 @forward './spacing/space' show space, target-size;
 @forward './typography/fluid-type';
 @forward './typography/formatted-text' show formatted-text,

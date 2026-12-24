@@ -43,6 +43,10 @@
     line-height: line-height('tight');
     color: var(--clr-heading);
 
+    &:active {
+      @include interaction.glass-press;
+    }
+
     @include interaction.highlight {
       @include glass.glass-hover(control);
     }

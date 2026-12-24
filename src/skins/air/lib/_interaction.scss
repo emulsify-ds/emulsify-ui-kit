@@ -19,13 +19,69 @@
   }
 }
 
+// Prepare shared values on the active control. Only a glass painter uses
+// them. A separate wash can also reach a child painter such as Video's icon.
+@mixin glass-press-values {
+  :where(button, a[href]) {
+    &:active {
+      @include glass.held-shadows;
+    }
+
+    @include motion.press-trigger {
+      @media screen and (forced-colors: none) {
+        $ink: color-mix(in srgb, var(--clr-body) 6%, transparent);
+
+        --local-held-factor: 0.5;
+        --local-glass-wash: inset 0 0 0 100vmax #{$ink};
+
+        @supports (color: light-dark(white, black)) {
+          --local-glass-wash: inset 0 0 0 100vmax
+            light-dark(#{$ink}, rgb(255 255 255 / 6%));
+        }
+      }
+    }
+  }
+}
+
+// A native button or link with an existing transition list. The shadow is
+// invalid without the enabled control's wash, leaving the resting glass.
+@mixin glass-press($surface: control) {
+  $depth: if(
+    sass($surface == media): var(--local-glass-shadow);
+      else: var(--local-held-control)
+  );
+  @include motion.motion-safe {
+    transition-timing-function: motion.$motion-easing;
+    transition-duration: calc(#{motion.motion-duration(feedback)} / 2);
+  }
+
+  @media screen and (forced-colors: none) {
+    --local-held-shadow:
+      var(--glass-shadow, #{$depth}), var(--local-glass-wash);
+
+    box-shadow: var(
+      --local-held-shadow,
+      var(--glass-shadow, var(--local-glass-shadow))
+    );
+  }
+  @if $surface == media {
+    @include glass.held-media;
+  }
+}
+
 // A CTA can get its surface from the component that contains it. Supply
 // the shadow on that variant. The common guard supplies the inset wash.
 @mixin press-surface($surface, $target: '') {
   &:active#{$target} {
     --local-press-shadow:
       var(--glass-shadow, var(--local-press-depth)), var(--local-press-wash);
-    @include glass.pressed($surface);
+    @if $surface == control and $target == '' {
+      --local-press-depth: var(--local-held-control);
+    } @else if $surface == clear and $target == '' {
+      --local-press-depth: var(--local-held-flat);
+    } @else {
+      @include glass.pressed($surface);
+    }
   }
 }
 
