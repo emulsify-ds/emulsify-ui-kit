@@ -41,7 +41,8 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
 
   function painted(style, pseudo) {
     return (
-      (!pseudo || !['none', 'normal'].includes(style.content)) &&
+      (!/^(::)?(before|after)$/u.test(pseudo) ||
+        !['none', 'normal'].includes(style.content)) &&
       style.display !== 'none' &&
       style.visibility === 'visible' &&
       Number(style.opacity) > 0
@@ -50,7 +51,7 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
 
   // A floating panel samples the page beneath it. Scroll controls can cover
   // different links as the strip moves. Each still owns its backdrop.
-  const independent = [
+  const panels = [
     '.header__search .search__panel',
     '.main-nav[data-menu-mode="inline"] .main-nav__item--level-0 > .main-nav__menu-list',
     '.main-nav[data-menu-mode="compact"] > .main-nav__toggle[aria-expanded="true"]:not([hidden]) + .main-nav__menu-list-wrapper',
@@ -58,10 +59,94 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
     '.offcanvas__dialog:is(:modal, :popover-open, [inert])',
     '.form-input__picker:modal',
     '.form-input__combobox-options',
+  ].join(', ');
+  const independent = [
+    panels,
     '.base-menu__scroll-control',
     '.back-to-top',
   ].join(', ');
   const owners = new Map();
+
+  function edge(style, control, media = false) {
+    const dark = style.colorScheme === 'dark';
+    const amount = control ? (dark ? 40 : 56) : dark ? 18 : 16;
+    const ink = media ? 'white' : style.getPropertyValue('--clr-body');
+    probe.style.colorScheme = style.colorScheme;
+    probe.style.color = `color-mix(in srgb, ${ink} ${more ? 76 : amount}%, transparent)`;
+    return getComputedStyle(probe).color;
+  }
+
+  function checkRole(el, pseudo, style, surface, label) {
+    const bar = el.matches('.header, .jump-menu[data-jump-menu-layout="bar"]');
+    const mark = el.matches('.process-list__marker');
+    if (
+      (bar || mark) &&
+      style.boxShadow !== 'none' &&
+      style.boxShadow
+        .split(/, (?![^()]*\))/u)
+        .some((part) => !part.endsWith(' inset'))
+    )
+      failures.push(
+        `${label} casts a resting outer shadow: ${style.boxShadow}`,
+      );
+    if (!pseudo && el.matches('.aside') && surface !== 'regular')
+      failures.push(`${label} expected regular panel glass`);
+
+    // The File button belongs to the field and keeps the field's stronger edge.
+    if (pseudo === '::file-selector-button') {
+      probe.style.color = style.getPropertyValue('--clr-border');
+      if (style.borderColor !== getComputedStyle(probe).color)
+        failures.push(`${label} expected the field border`);
+      return;
+    }
+
+    const picker = pseudo === '::picker(select)';
+    const panel = picker || (!pseudo && el.matches(panels));
+    const control =
+      surface === 'media' ||
+      ((surface === 'control' ||
+        (surface === 'primary' && el.matches('.cta'))) &&
+        el.matches('button, a[href], [role="button"]') &&
+        !el.matches(':hover, :active, :focus-visible, [aria-expanded="true"]'));
+    if (!panel && !control) return;
+    const color = edge(style, control, surface === 'media');
+    const sides = ['Top', 'Right', 'Bottom', 'Left'].filter(
+      (side) => parseFloat(style[`border${side}Width`]) > 0,
+    );
+    if (panel) {
+      const count = el.dataset.offcanvasType === 'pane' ? 1 : 4;
+      if (surface !== 'regular' || sides.length !== count)
+        failures.push(
+          `${label} expected regular glass with ${count} visible edges`,
+        );
+    } else if (!sides.length) {
+      // Borderless controls use an inset outline to preserve the hit area.
+      if (
+        style.outlineColor !== color ||
+        style.outlineStyle !== 'solid' ||
+        parseFloat(style.outlineOffset) >= 0
+      )
+        failures.push(`${label} expected an inset control edge in ${color}`);
+      return;
+    }
+    const width = style.getPropertyValue('--bw-sm').trim();
+    for (const side of sides) {
+      const border = `border${side}`;
+      const actual = style[border + 'Color'];
+      if (control && actual === 'rgba(0, 0, 0, 0)') continue;
+      if (
+        actual !== color ||
+        (panel &&
+          (style[border + 'Width'] !== width ||
+            style[border + 'Style'] !== 'solid'))
+      ) {
+        failures.push(
+          `${label} expected ${panel ? width + ' ' : ''}${color} on ${side}, got ${style[border]}`,
+        );
+        break;
+      }
+    }
+  }
 
   function checkBackdrop(el, pseudo, label) {
     if (more || skin !== 'air') failures.push(`${label} kept a backdrop`);
@@ -89,6 +174,7 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
     if (skin !== 'air' && surface)
       failures.push(`${label} leaked ${surface} glass`);
     if (!painted(style, pseudo)) return;
+    if (skin === 'air') checkRole(el, pseudo, style, surface, label);
 
     const filtered = style.backdropFilter !== 'none';
     if (filtered) checkBackdrop(el, pseudo, label);
@@ -141,6 +227,16 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
     )
       continue;
     for (const pseudo of [null, '::before', '::after']) check(el, pseudo);
+    if (el.matches('.form-item input[type="file"], input.form-file'))
+      check(el, '::file-selector-button');
+    if (skin === 'air' && el.matches('select:open')) {
+      check(el, '::picker(select)');
+      // At 1× Chrome rounds both 1px and 1.5px to 1px. Verify the token too.
+      el.style.setProperty('--bw-sm', '3px');
+      if (getComputedStyle(el, '::picker(select)').borderTopWidth !== '3px')
+        failures.push('Select picker did not follow --bw-sm');
+      el.style.removeProperty('--bw-sm');
+    }
   }
   probe.remove();
 
@@ -335,6 +431,14 @@ await checkStories(
         '.language__menu-list-wrapper',
       ),
       filters: { '.language__menu-list-wrapper': true },
+    },
+    {
+      id: 'components-forms-form-inputs--select',
+      prepare: async (page) => {
+        if (await page.$('head[data-emulsify-skin="air"]'))
+          await openPanel('select:not([multiple])', 'select:open')(page);
+      },
+      filters: { 'select:open::picker(select)': true },
     },
     {
       id: 'components-forms-form-inputs--select',
