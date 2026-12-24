@@ -37,8 +37,8 @@
     // Unlike the native select picker, the date/time picker opens a modal.
     @include glass.glass(regular, $backdrop: always, $elevation: modal);
     @include glass.glass-group;
+    @include glass.edge;
 
-    border-color: var(--clr-border);
     border-radius: var(--r-xl);
     color: var(--clr-body);
 

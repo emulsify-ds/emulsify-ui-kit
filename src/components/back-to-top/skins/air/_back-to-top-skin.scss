@@ -17,8 +17,10 @@
       $paint: var(--back-to-top-background-color, #{glass.paint(control)}),
       $solid-paint: var(--back-to-top-background-color, var(--clr-background))
     );
+    @include glass.edge(
+      var(--back-to-top-border-color, #{glass.control-edge()})
+    );
 
-    border-color: var(--back-to-top-border-color, var(--clr-border));
     border-radius: var(--back-to-top-border-radius, var(--r-md));
     color: var(--back-to-top-color, var(--clr-heading));
 
@@ -39,7 +41,10 @@
           )
       );
 
-      border-color: var(--back-to-top-border-color-hover, var(--clr-link));
+      @include glass.edge(
+        var(--back-to-top-border-color-hover, var(--clr-link))
+      );
+
       color: var(--back-to-top-color-hover, var(--clr-heading));
     }
   }

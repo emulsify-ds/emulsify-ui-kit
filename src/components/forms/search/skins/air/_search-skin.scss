@@ -49,6 +49,9 @@
         $solid-paint: var(--search-background-color-panel, var(--clr-layer))
       );
       @include glass.glass-group;
+      @include glass.edge(
+        var(--search-border-color-panel, #{glass.hairline()})
+      );
 
       border-radius: var(--r-lg);
     }

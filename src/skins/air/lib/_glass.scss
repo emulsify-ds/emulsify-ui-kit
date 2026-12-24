@@ -158,6 +158,15 @@ $surfaces: (
   );
 }
 
+// Keep the widths and sides from Structure, including a pane's single seam.
+@mixin edge($color: hairline()) {
+  border-color: $color;
+
+  @media (forced-colors: active) {
+    border-color: CanvasText;
+  }
+}
+
 // Borderless controls keep their hit area and yield to the Base focus ring.
 @mixin inset-control-edge($color: control-edge(), $offset: -1px) {
   @media screen and (forced-colors: none) {

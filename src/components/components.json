@@ -1507,7 +1507,10 @@
             "var(--back-to-top-background-color, var(--clr-background))",
             "var(--clr-layer-2)"
           ],
-          "--back-to-top-border-color": "var(--clr-border)",
+          "--back-to-top-border-color": [
+            "#{glass.control-edge()}",
+            "var(--clr-border)"
+          ],
           "--back-to-top-border-color-hover": "var(--clr-link)",
           "--back-to-top-border-radius": [
             "50%",
@@ -5717,6 +5720,7 @@
             "var(--r-sm)"
           ],
           "--forms-control-border": [
+            "#{glass.hairline()}",
             "var(--clr-border)",
             "var(--clr-link)",
             "var(--clr-secondary)",
@@ -9842,7 +9846,10 @@
             "var(--clr-background)",
             "var(--clr-layer)"
           ],
-          "--offcanvas-border-color": "var(--clr-border)",
+          "--offcanvas-border-color": [
+            "#{glass.hairline()}",
+            "var(--clr-border)"
+          ],
           "--offcanvas-border-radius": [
             "var(--r-md)",
             "var(--r-xl)"
@@ -11678,7 +11685,10 @@
             "#{glass.paint(regular)}",
             "var(--clr-layer)"
           ],
-          "--search-border-color-panel": "var(--clr-border)",
+          "--search-border-color-panel": [
+            "#{glass.hairline()}",
+            "var(--clr-border)"
+          ],
           "--search-padding-panel": "#{space(12)}"
         },
         "customPropertyLayers": {
