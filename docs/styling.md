@@ -150,6 +150,8 @@ CSS takes its timing function from the state it is moving toward. Keep the trans
 
 For a dialog or popover, use `@starting-style` for its first frame and transition `display` and `overlay` with `$allow-discrete: true` to keep it painted through the last frame. Close it immediately, return focus and make the departing content inert. Offcanvas skips the effect when the browser cannot hold the top layer or when reduced motion is on. Disclosure pairs `block-size` with discrete `content-visibility` where supported. Other browsers use the native change of state.
 
+Air’s Main and Language menus, Search panel, Select picker and Combobox list use `interaction.panel`. Each fades in and scales from 96% to full size over the structural duration (360 ms). Closing reverses the motion with the exit curve. Main starts at the top inline-start corner, Header Search at the top inline-end corner. Both mirror in RTL. The other panels start at the top center. Combobox and native Select use the bottom edge when opening upward. Select defaults to the top when the browser does not expose its placement. Reduced motion keeps only the fade. A closing menu is inert until reopened. Offcanvas and Date Picker keep their dialog motion.
+
 Run `npm run test:motion` after `npm run storybook-build` to check both directions in Chrome with normal and reduced motion. Include these cases in manual reviews too.
 
 - Open and close Offcanvas (including Gallery and the Header drawer), its backdrop, Disclosure, navigation submenus, Search, the select picker and the combobox. Check the indicator separately when the panel switches instantly.
@@ -481,7 +483,7 @@ Use `@include glass.edge` to color an existing border with the hairline. Pass a 
 
 With `prefers-contrast: more`, Air uses solid paint without a backdrop filter and keeps the outer elevation. A 1px inset ring in `--clr-border` replaces the white rims and glow without changing layout. Primary and media keep their distinct solid fills without a ring. Control edges and hairlines use 76% ink. Air and Classic strengthen muted dividers and use a 3px focus ring. Fields keep their existing border role. Check custom borders and solid paints in both variations, including [rendered edge contrast](#check-rendered-contrast).
 
-`npm run test:glass` opens the panels in both variations, checks their edges and the resting control edges, and checks that resting bars and Process List markers cast no outer shadow. It also changes `--bw-sm` on the open Select to catch a fixed picker width even when the browser rounds both widths to one pixel.
+`npm run test:glass` opens the panels in both variations, checks their edges and the resting control edges, and checks that resting bars and Process List markers cast no outer shadow. In normal and reduced motion it compares each visible glass control at rest, on hover and while held. It checks the top rim, inset wash and depth, and rejects changes in transform or scale on either the control or its painter. It also changes `--bw-sm` on the open Select to catch a fixed picker width even when the browser rounds both widths to one pixel.
 
 ### Hover and keyboard focus
 
@@ -527,14 +529,20 @@ Busy buttons skip press feedback. The label stays visible and a 1em indicator oc
 
 In a skin module, include `interaction.press` on the control. Pass `$properties` for its other feedback transitions or `null` when the component owns the complete transition list. Use `$target` for a separate painted surface, `$through` for a stretched link and `$choice: true` for a checkbox or radio and its adjacent label. Only the label named by `$label` can move. Keep the hit area still.
 
+Every Air glass control keeps its size on hover and press, including the Audio Player play button. Use the surface you see. Header’s menu trigger, for example, uses control glass even though its CTA variant is primary. A press halves the current top highlight. Clear and media controls keep their flat depth.
+
 Apply `interaction.press` once per control. When several variants share the control, pass `$variable-shadow: true`. Air’s `interaction.press-surface` lets each variant prepare its own shadow. For example, Link Group supplies the surface for a boxed link and CTA already handles activation. The mixin keeps separate media rules for pointer and touch input, motion timing and forced colors.
+
+For a native button or link with its own transition list, `interaction.glass-press` can use the guard set up by Air’s Base skin. Apply it on `:active` to the painter, which can be a child such as Video’s play icon. The guard supplies the wash only while the control is enabled and held.
 
 The following properties are private to the skin and Base mixins.
 
 | Press values | How the control uses them |
 | --- | --- |
 | `--local-press-ink`, `--local-press-wash` | Air chooses the ink for the current color scheme. Base gives the enabled, active control an inset wash. |
-| `--local-press-top`, `--local-press-rims`, `--local-press-depth` | Air dims the current top rim and combines the rims with the pressed elevation. |
+| `--local-glass-hover-top`, `--local-press-rims`, `--local-press-depth` | Air dims the current top rim and combines the rims with the pressed elevation. |
+| `--local-held-rims`, `--local-held-control`, `--local-held-flat` | Share the pressed rims and depth across buttons and links. |
+| `--local-glass-wash`, `--local-held-factor`, `--local-held-shadow` | Supply the enabled control’s ink, media rim multiplier and combined shadow. |
 | `--local-press-shadow` | The guarded rule reads the variant’s shadow including its wash, falling back to the wash alone. |
 | `--local-press-label`, `--local-press-label-time`, `--local-press-label-curve` | The plain CTA label reads its displacement, duration and easing from the control. Releasing restores the defaults. |
 
