@@ -255,23 +255,23 @@ points:
   - content: "The parent theme stays reusable and upgradable because your project code never goes into it."
 
 guides:
-  - title: Timber and Twig authoring guide
+  - label: Timber and Twig authoring guide
     url: https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/timber-and-twig-authoring.md
-  - title: ACF/Twig blocks
+  - label: ACF/Twig blocks
     url: https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/acf-twig-blocks.md
-  - title: Native Gutenberg blocks
+  - label: Native Gutenberg blocks
     url: https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/native-gutenberg-blocks.md
-  - title: Block patterns
+  - label: Block patterns
     url: https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/block-patterns.md
-  - title: Editor policy
+  - label: Editor policy
     url: https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/editor-policy.md
-  - title: Editor enhancements
+  - label: Editor enhancements
     url: https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/editor-enhancements.md
-  - title: Core block Twig rendering
+  - label: Core block Twig rendering
     url: https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/core-block-twig-rendering.md
-  - title: WP-CLI guide
+  - label: WP-CLI guide
     url: https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/wp-cli-child-theme-generation.md#bedrock-and-ddev
-  - title: 1.x to 2.x upgrade guide
+  - label: 1.x to 2.x upgrade guide
     url: https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/upgrading-1x-to-2x.md
 
 invitations:

@@ -880,11 +880,6 @@
           "dependency": ["image"]
         },
         {
-          "name": "resource-list",
-          "structure": "components",
-          "dependency": ["heading"]
-        },
-        {
           "name": "slider",
           "structure": "components",
           "dependency": ["cta", "icon"]

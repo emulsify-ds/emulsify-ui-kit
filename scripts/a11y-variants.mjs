@@ -679,9 +679,6 @@ const storyStates = {
       args: 'showMedia:!true;showOverline:!false;showPrimaryCta:!false',
     },
   ],
-  'components-resource-list--resource-list': [
-    { label: 'links only', args: 'showHeading:!false;showItemDetails:!false' },
-  ],
   'layout-grid--grid': [
     {
       label: 'focus',

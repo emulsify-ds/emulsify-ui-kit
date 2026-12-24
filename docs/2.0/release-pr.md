@@ -4,9 +4,9 @@ Emulsify UI Kit 2.0 brings one Twig component library to Drupal, WordPress and e
 
 ## What's new
 
-The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 50 components (39 stable, 11 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 20 additions.
+The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 49 components (38 stable, 11 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 19 additions.
 
-- New stable components include Aside, Detail List, Embed, Hero, Page Title, Resource List, Stats Group, Tags and Teaser.
+- New stable components include Aside, Detail List, Embed, Hero, Page Title, Stats Group, Tags and Teaser.
 - New experimental components include Back to Top, Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Process List, Section Navigation and Slider.
 
 | Area | What to try |

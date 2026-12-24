@@ -23,8 +23,7 @@ Use Social Navigation when the navigation landmark lists social profiles with te
 
 ### When not to use
 
-- Use Teaser when one destination needs a preview with a heading and supporting copy.
-- Use Resource List for downloads that need dates, formats, or file sizes.
+- Use [Teaser](./?path=/docs/components-teaser--docs) when a link needs a preview, a publication date or other details.
 - Use Main Navigation for a site's primary links with submenus.
 
 ## Anatomy & composition
