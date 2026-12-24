@@ -148,15 +148,17 @@ CSS takes its timing function from the state it is moving toward. Keep the trans
 }
 ```
 
-For a dialog or popover, use `@starting-style` for its first frame and transition `display` and `overlay` with `$allow-discrete: true` to keep it painted through the last frame. Close it immediately, return focus and make the departing content inert. Offcanvas skips the effect when the browser cannot hold the top layer or when reduced motion is on. Disclosure pairs `block-size` with discrete `content-visibility` where supported. Other browsers use the native change of state.
+For dialogs and popovers, use `@starting-style` wherever the browser supports discrete transitions. Offcanvas closes natively and returns focus immediately. A browser that supports `overlay` can keep painting the top layer through the exit. Elsewhere, the same panel stays fixed and inert until the opacity transition ends or its timeout expires. Reopening cancels cleanup. The same approach keeps menus and search results visible through their exits without keeping them in the tab order.
 
-Air’s Main and Language menus, Search panel, Select picker and Combobox list use `interaction.panel`. Each fades in and scales from 96% to full size over the structural duration (360 ms). Closing reverses the motion with the exit curve. Main starts at the top inline-start corner, Header Search at the top inline-end corner. Both mirror in RTL. The other panels start at the top center. Combobox and native Select use the bottom edge when opening upward. Select defaults to the top when the browser does not expose its placement. Reduced motion keeps only the fade. A closing menu is inert until reopened. Offcanvas and Date Picker keep their dialog motion.
+Air’s Main and Language menus, Search panel, Select picker, Combobox list and Date Picker use `interaction.panel`. They fade and scale from 96% over the structural duration (360 ms). Closing reverses the motion. Main starts at the top inline-start corner and Header Search at the top inline-end corner. Both mirror in RTL. The other panels start at the top center. Combobox and native Select use the bottom edge when opening upward where the browser exposes placement. Classic menus and the kit’s date dialog fade and slide 4 px in 333 ms. Native pickers keep platform behavior.
 
-Run `npm run test:motion` after `npm run storybook-build` to check both directions in Chrome with normal and reduced motion. Include these cases in manual reviews too.
+With reduced motion, panels and first appearances fade over the feedback duration without translation, resizing, rotation, scale or stagger. The shared `state-transition` mixin retains opacity and the visibility properties needed to finish a fade. Paired controls without opacity change paint immediately. The slide and expand helpers use a single fade. Structure only adds no skin motion.
+
+Run `npm run test:motion` against a static Storybook to check both directions in Chrome. Install Firefox with `npx puppeteer browsers install firefox` and run `env -u PUPPETEER_EXECUTABLE_PATH npm run test:motion -- --browser firefox` to repeat the Offcanvas, Hero, Announcement and Date Picker cases. Include these cases in manual reviews too.
 
 - Open and close Offcanvas (including Gallery and the Header drawer), its backdrop, Disclosure, navigation submenus, Search, the select picker and the combobox. Check the indicator separately when the panel switches instantly.
 - Reverse an Accordion toggle mid-fold. Air and Classic transition `block-size` between zero and `auto` over the structural duration. A discrete `content-visibility` transition lets the content fade out before the panel hides it. The fade starts 30% into opening and ends 30% before closing finishes. The icon turns over the spatial duration. Each bulk action starts all affected panels together.
-- Check that Tab skips a closing Accordion panel and that links and find-in-page reveal it immediately. Structure only and reduced motion skip both transitions. Without `interpolate-size: allow-keywords` and discrete transitions, the panel changes size immediately.
+- Check that Tab skips a closing Accordion panel and that links and find-in-page reveal it immediately. Structure only opens immediately. Reduced motion and browsers without intrinsic size interpolation change size immediately and fade content where discrete transitions are available.
 - Scroll both ways past Back to Top and the navigation scroll controls. Reverse Slider selections before the first scroll paints.
 - Select and clear choices, add and remove chips, and focus and blur floating labels. Check hover, keyboard focus and press feedback on links, buttons, fields, Teaser and Gallery.
 - A first render of Process List, animated Stats Group or a field error has no matching close action. Video poster dismissal and a scroll to a destination are also one-way actions.
@@ -178,19 +180,75 @@ Keep the parts of a single reveal together. Offcanvas uses structural timing for
 @include interaction-transition((color, scale), $category: (feedback, spatial));
 ```
 
-Use `$settle: true` with the spatial category for a landing such as the Tabs indicator. Air’s `--mo-easing-settle` passes the destination once by about 0.63%. Keep the regular curves for color, opacity, shadow and structural size. For paired states the resting rule controls the return. Use `state-enter` on activation for the entrance curve. Reduced motion skips movement and keeps the existing fade rules.
+Use `$settle: true` with the spatial category for a landing such as the Tabs indicator. Air’s `--mo-easing-settle` passes the destination once by about 0.63%. Keep the regular curves for color, opacity, shadow and structural size. For paired states the resting rule controls the return. Use `state-enter` on activation for the entrance curve. Reduced motion skips movement and uses feedback timing for reveals.
 
 Skins inherit the original duration and standard easing until they set a category or settle curve. In Sass, use `motion-duration(feedback)` to include the fallback. In CSS, write `var(--mo-duration-feedback, var(--mo-duration))` and `var(--mo-easing-settle, var(--mo-easing))`. The original `--mo-duration` follows structural timing in Air. The slide helpers use `--mo-distance-sm`, `--mo-distance-md` and `--mo-distance-lg` for 4, 8 and 16 px, falling back to the matching spacing steps.
 
-**Stats Group numerals.** The default `stats_group__numerals` value is `static`. For `rolling`, Air and Classic include the [Stats Group motion mixin](../src/components/stats-group/_stats-group-motion.scss). It sets `--stats-group-numerals: rolling` on the metric. Structure only and project skins that omit the setting keep the server-rendered text. Reduced motion, the WordPress editor and pages without JavaScript also show the final values immediately.
+**Stats Group numerals.** The default `stats_group__numerals` value is `static`. For `rolling`, Air and Classic include the [Stats Group motion mixin](../src/components/stats-group/_stats-group-motion.scss). It sets `--stats-group-numerals: rolling` on the metric. Structure only and project skins that omit the setting keep the server-rendered text. Reduced motion, the WordPress editor and pages without JavaScript keep the final text. If the separate entrance is enabled, reduced motion fades the items together.
 
 At 40% visibility the behavior runs once per group. Each metric starts 40 ms after the previous one, together with its optional slide. The digit strips use the entrance duration capped at 800 ms and the entrance curve, with the settle curve on the last digit. The original text keeps the metric sized and accessible while an `aria-hidden` copy moves. Check the formatted example in [Stats Group](../src/components/stats-group/stats-group.docs.js) at narrow widths and 200% zoom.
 
-**Hero entrance.** Set `hero__entrance: true` for a one-time introduction in Air or Classic. The [entrance mixin](../src/components/hero/_hero-entrance.scss) uses CSS keyframes and the entrance curve. The animation starts when the skin applies, even if the browser has already laid out the Hero. The heading rises by `--mo-distance-md` (8px). Text and actions rise and fade in after 70ms and 140ms respectively. Each rise lasts up to 400ms. Text and actions each use a single progress value for the fade and rise. Focus reveals both groups immediately and keeps them visible if focus moves on during the stagger. The media scales from 1.03 to 1 over the whole sequence (540ms in Air, 473ms in Classic). The heading and media stay visible, and the image keeps its loading priority. Leave this off on a Hero that AJAX replaces, since a new element has its own first paint.
+**Hero entrance.** Set `hero__entrance: true` for a one-time introduction in Air or Classic. The [entrance mixin](../src/components/hero/_hero-entrance.scss) uses CSS keyframes. The heading stays opaque and rises by `--mo-distance-lg` (16 px). Text and actions rise and fade after 120 and 240 ms. Each rise uses the entrance duration. Media scales from 106% to 100% over the sequence (800 ms in Air, 573 ms in Classic). Focus reveals the actions immediately. Reduced motion keeps the heading still and fades the text, actions and media together, starting the media at 60% opacity. Image loading priority stays unchanged. Leave this off on a Hero that AJAX replaces, since a new element has its own first paint.
 
 **Ambient gradient.** Set `container__ambient: true` with a gradient to let Air slowly shift the background. A linear transform alternates between −1% and 1% on each axis and −0.75° and 0.75° of rotation. Each pass lasts 30 seconds. The [Container behavior](../src/layout/container/container.js) marks visible sections with `active`. Losing that class pauses the animation at its current position. The **Pause background motion** checkbox keeps it paused even after scrolling back. Translate its label through `container__pause_label`. Without scripting the gradient stays still.
 
-Both effects default to off. Reduced motion, print, the WordPress block editor and Structure only skip both. Forced colors hide the gradient and its pause control. Classic keeps its gradient static.
+Both effects default to off. Print, the WordPress block editor and Structure only skip both. Reduced motion keeps the gradient still. Forced colors hide the gradient and its pause control. Classic keeps its gradient static.
+
+#### Component motion audit
+
+The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structure only. Its [component list](../scripts/motion-coverage.mjs) must cover every entry in the index. **Updated** marks the changes in step 149. **Animated** marks existing feedback. **Still** identifies the owner of an embedded interaction or explains why there is no animation. A fade uses feedback timing under reduced motion. Focus, selection and accessibility state always update immediately.
+
+| Component | State change | Reduced motion |
+| --- | --- | --- |
+| Accordion | Updated. Items open and close together or separately. A second toggle reverses the fold. | Fade without folding or rotating. Links and browser search reveal immediately. |
+| Announcement | Updated. Dismissal fades and collapses the section before removal. Emergency stays visible. | Fade at full height. Move focus immediately. |
+| Aside | Still. Supporting information has no independent state. | CTA handles optional actions. |
+| Audio Player | Animated. Play and mute controls respond to input. Seeking follows the pointer. | Keep controls still and playback direct. |
+| Back to Top | Updated. The link appears on scroll and its label appears on hover or focus. | Fade the label and the scroll-state reveal. The observer fallback appears immediately to avoid a flash. Jump directly to the destination. |
+| Base Navigation | Updated. Scroll controls appear at either end of a long menu. | Fade controls. Clear them immediately for keyboard focus. |
+| Breadcrumbs | Animated. Base reveals scroll controls around the current page. | Fade controls. Navigation stays direct. |
+| Callout | Still. The message has no toggle. | CTA handles actions. |
+| Banner | Still. Media and actions own their states. | Video and CTA handle feedback. |
+| Code | Updated. Toolbar controls and the copy result fade in. | Fade without movement. Announce the result immediately. |
+| CTA | Animated. Hover, focus, press, release and busy state give feedback. | Set press paint immediately and keep the busy indicator static. |
+| Detail List | Still. The labels and values are reading content. | Links keep their focus cues. |
+| Disclosure | Updated. The native disclosure folds where supported and fades elsewhere. | Fade the content and keep the indicator still. |
+| Embed | Still. The embedded provider controls playback. | Use the provider’s controls. |
+| Error Summary | Still. Validation moves focus directly to the summary or field. | Keep error links immediate. |
+| Footer | Animated. Links respond to hover and focus. | Change ink directly. |
+| Form Input | Updated. The date and time dialog, searchable options and chips enter and leave. | Fade the kit controls. Native pickers follow the platform. |
+| Forms | Updated. Choices, floating labels and validation messages show field state. | Fade errors and change selection directly. |
+| Gallery | Animated. The badge fades, the thumbnail can zoom and Offcanvas opens the viewer. | Fade the badge and viewer without zoom. |
+| Header | Animated. Offcanvas opens the drawer. Search and Main own their panels. | Fade panels. Switch layouts immediately at the breakpoint. |
+| Heading | Still. A heading has no toggle. | An optional link owns feedback. |
+| Hero | Updated. The optional first paint raises the heading, copy and actions while media settles. | Hold the heading still. Fade copy, actions and media together. |
+| Icon | Still. The owning control handles any turn or change of color. | Keep the glyph still. |
+| Image | Still. Native loading and responsive source selection need no delay. | Show the chosen source directly. |
+| Jump Menu | Animated. The active link follows reading position and Base handles overflow. | Update selection directly and fade scroll controls. |
+| Language Navigation | Updated. The dropdown scales in Air and slides in Classic. | Fade the menu without turning the indicator. |
+| Link Group | Animated. Links respond to hover, focus and press. | Use immediate paint feedback. |
+| List | Still. Ordinary list items have no state. | Links own feedback. |
+| Logo | Still. The home link navigates directly. | Show focus immediately. |
+| Main Navigation | Updated. Submenus and the compact panel scale in Air and slide in Classic. | Fade the panel. Escape returns focus immediately. |
+| Media Box | Still. The wrapper arranges an Image or Video. | Media controls own playback. |
+| Offcanvas | Updated. Panes slide from their edge and the modal scales. Both fade with the backdrop. | Fade both layers without travel or scale. |
+| Page Title | Still. Title and metadata are reading content. | CTA handles optional actions. |
+| Pager | Updated. Link ink and press feedback distinguish the page actions. | Change paint directly. |
+| Process List | Updated. The list rises once on first render. | Fade the list. |
+| Pull Quote | Still. The quotation and citation have no state. | Read immediately. |
+| Search | Updated. The search panel opens from its trigger and closes on Escape. | Fade the panel and move focus directly. |
+| Section Navigation | Updated. Nested lists open and close with their indicators. | Fade the list without turning the icon. |
+| Slider | Animated. Arrows and dots scroll to a slide. Selection follows direct scrolling. | Snap to the selected slide. |
+| Social Navigation | Updated. Linked icons respond to hover, focus and press. | Change ink and fill directly. |
+| Stats Group | Updated. The optional entrance and rolling digits start together. | Fade opted-in items together with their final numbers. |
+| Status | Updated. Dismissal fades one message. | Fade and immediately focus another dismiss button or the group. |
+| Table | Still. Overflow follows native scrolling. | Keep keyboard scrolling direct. |
+| Tabs | Updated. The incoming panel fades and Air moves the indicator. | Fade the panel without moving the indicator. |
+| Tags | Animated. Linked tags respond to input. Plain labels remain still. | Keep press feedback immediate. |
+| Teaser | Updated. The heading link changes ink and stretched cards respond to press. | Change paint directly without movement or pointer light. |
+| Text | Still. Prose has no independent state. | Links own feedback. |
+| Text with Media | Still. The wrapper has no controls of its own. | CTA and Video own feedback. |
+| Video | Updated. The poster fades when playback begins and controls change paint. | Fade the poster. Wait for a user request to play background media. |
 
 ### Surfaces and messages
 

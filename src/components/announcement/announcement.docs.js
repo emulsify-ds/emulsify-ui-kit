@@ -61,7 +61,7 @@ The Storybook example starts in Pilot Light light with a Normal notice, one prim
 
 Choose a heading level that fits the page. Pass a unique \`announcement__id\` to let the heading label the section. The tile icon is decorative. The close button appears when the behavior attaches, and its space is reserved from the first render. Its accessible name combines the dismiss label and heading, for example \`Dismiss announcement: Library hours are changing\`. The notice and its links stay available without JavaScript.
 
-Dismissal hides the entire band. Focus moves to the first available focusable element after the section, or to the last available one before it when none follows. The behavior skips hidden, inert, and disabled elements.
+Dismissal moves focus immediately to the first available focusable element after the section, or to the last available one before it when none follows. The behavior skips hidden, inert, and disabled elements. In Air and Classic the band fades and collapses. With reduced motion it only fades. Structure only hides it immediately.
 
 Place a site alert in reading order before the Header. Place page or section notices with their affected content. These notices are part of the document on load. Reserve live regions for platform feedback that changes during an interaction. A remembered notice can shift the page once as the behavior hides it during attachment. Prefer session memory for a dismissible alert at the top of the page. If storage is unavailable, the notice stays visible.
 

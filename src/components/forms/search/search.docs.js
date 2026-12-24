@@ -91,7 +91,9 @@ Use the WordPress home URL as the action and set the query parameter to s. Trans
 
 ## Theming
 
-The input uses the contextual \`--clr-field\` fill and the same Base \`form-control\` outline as Forms. The disclosed panel paints \`--clr-layer\` and its input uses \`--clr-field-2\`. Air uses regular glass for the floating Header panel, with an opaque layer fallback. The input stays solid. The disclosure fades and slides in when opened and reverses when closed. Browsers without discrete display transitions hide the panel immediately. Reduced motion keeps the fade and removes the slide.
+The input uses the contextual \`--clr-field\` fill and the same Base \`form-control\` outline as Forms. The disclosed panel paints \`--clr-layer\` and its input uses \`--clr-field-2\`. Air uses regular glass for the floating Header panel, with an opaque layer fallback. The input stays solid.
+
+The panel fades in as it opens and reverses as it closes. Air scales it from 96% at the top edge. Classic slides it 8px. A closing panel stops accepting input immediately. With reduced motion only the fade runs.
 
 Use \`--forms-control-border\`, \`--forms-background-color\`, \`--forms-border-radius\`, and \`--forms-padding\` to style the shared input border, fill, corners, and spacing.
 

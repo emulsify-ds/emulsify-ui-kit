@@ -16,7 +16,7 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 | Colorways | Try Cast Iron, Sea Salt, Blue Plate and Pilot Light in light and dark. Container layers textures and gradients over media. Unwrapped content follows System. |
 | Installation | Select a skin and colorways with `--skin` and `--colorways`. Keep the CLI lockfile so reinstalls preserve local edits. |
 | Drupal and WordPress | Deploy generated Drupal single-directory components and shared assets without `src/`. Load the built styles and behaviors in a WordPress child theme. |
-| Accessibility | Try keyboard navigation, links into nested Tabs and Accordion panels, busy button announcements, reduced motion and no-script views. |
+| Accessibility | Try keyboard navigation, links into nested Tabs and Accordion panels, busy button announcements, reduced-motion fades and no-script views. CI checks motion in Chrome and exercises Offcanvas, Hero, Announcement and Date Picker in Firefox. |
 | Docs and tooling | Explore seven full pages, component examples, Colorway Builder and Skin Settings in Storybook 11. Rebuild DTCG tokens with Style Dictionary. |
 
 ## Requirements

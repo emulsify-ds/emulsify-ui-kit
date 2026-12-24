@@ -57,9 +57,11 @@ Set \`hero__alignment\` to \`left\` (default), \`center\` or \`right\` for the c
 
 The Hero paints its background by default. Choose \`option-1\`, \`option-2\` or \`option-3\` for \`hero__gradient\` to select the dark variation. Add \`waves\`, \`blueprint\`, \`dot-grid\` or \`contour\` with \`hero__texture\` (default \`none\`). In Overlay, the texture sits over the gradient and cover media. The default \`none\` respects \`hero__show_background\`. [Compare the gradients](./?path=/story/layout-container--gradients).
 
-Set \`hero__entrance: true\` for a short introduction to the page. In Air and Classic the heading rises, the media settles from 103% to its final size, and the text and actions rise and fade in. The heading and media stay visible throughout. The default is off.
+Set \`hero__entrance: true\` for a short introduction to the page. In Air and Classic the heading rises 16px over the entrance duration. The text follows after 120 ms and the actions after 240 ms, each rising 16px and fading in. The media settles from 106% to its final size over the whole sequence. The heading and media stay visible throughout. The default is off.
 
-The entrance runs once when the Hero’s skin first applies, even on a cold page load. It does not wait for fonts or JavaScript. Moving focus into the text or actions reveals both immediately. Leave the option off if AJAX replaces the Hero, since a replacement gets a fresh entrance. Structure only, reduced motion and the WordPress block editor show the final view immediately.
+The entrance runs once when the Hero’s skin first applies, even on a cold page load. It does not wait for fonts or JavaScript. Moving focus into the text or actions reveals both immediately. Leave the option off if AJAX replaces the Hero, since a replacement gets a fresh entrance.
+
+With reduced motion the heading holds still. The text, actions and media fade in together over the feedback duration. The media starts at 60% opacity. Structure only and the WordPress block editor show the final view immediately.
 
 ## Accessibility
 
@@ -74,7 +76,7 @@ Choose the heading level from the page outline and preserve the source order of 
 - At 400% zoom, verify the heading, copy, actions, and media all fit their containers.
 - Check contrast for copy and focus indicators against the hero background in light and dark variations.
 - Enable reduced motion and verify background media remains paused until requested.
-- Reload with Hero Entrance on. Check that the heading and media stay visible and that reduced motion skips the entrance.
+- Reload with Hero Entrance on. Check that the heading and media stay visible and that only the fades run with reduced motion.
 
 ## Content guidelines
 

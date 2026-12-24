@@ -190,7 +190,7 @@ Each answer leaves room for the toggle's focus ring even before the toggle recei
 
 In Air and Classic, panels grow and fold over the structural duration. The icon turns at the spatial speed. Toggle again to reverse from the current height. Expand all and Collapse all move the affected panels together.
 
-Links and browser search reveal the full panel immediately. Reduced motion and Structure only keep toggles instant. Browsers without intrinsic size interpolation or discrete transitions switch panel height immediately.
+With reduced motion, the content fades without a fold or icon turn. Browsers that support discrete transitions but cannot interpolate the panel height also use a fade. Links and browser search reveal the full panel immediately. Structure only and browsers without discrete transitions switch panels immediately.
 
 Target \`.accordion__items\` for the item group, \`.accordion__item__heading\` for both heading states, and \`.accordion__item__heading--static\` for the heading shown without JavaScript. Disclosure buttons use \`.accordion__item__cta\`. Use \`.accordion__item__panel\` for the collapsible panel, \`.accordion__item__panel__inner\` for its layout wrapper, and \`.accordion__item__panel__text\` for the content wrapper. Bulk buttons use \`.accordion__controls__cta\`.
 

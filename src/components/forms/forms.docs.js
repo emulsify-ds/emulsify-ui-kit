@@ -174,7 +174,7 @@ Text fields, textareas, selects, and choices use the active colorway's \`--clr-f
 
 Date and time fields use the active Container palette for their surface and the controls the browser exposes to CSS. They pass the colorway's light or dark scheme to the browser, which determines the native popup's appearance. Single selects get a themed picker with padded options, group dividers, and trailing checkmarks where \`appearance: base-select\` is supported. Sized and multiple selects remain native with their own list spacing.
 
-The field fill deepens on hover. Errors have a thicker validation edge. Keyboard focus shows a solid ring immediately. Its offset eases outward when motion is allowed and reaches its final position immediately under reduced motion. Choice marks, switch thumb, tiles, picker, and range thumb follow the same preference. The stylesheet recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
+The field fill deepens on hover. Errors have a thicker validation edge. Keyboard focus shows a solid ring immediately. Its offset eases outward when motion is allowed and reaches its final position immediately under reduced motion. Choice marks, switch thumb, tiles and range thumb follow the same preference. With reduced motion, inline errors fade in without sliding and the themed picker fades without scaling. The stylesheet recognizes Drupal's \`.form-item\`, \`.description\`, and error classes.
 
 Structure keeps visible control boundaries, choice marks and field states, native pickers, and usable keyboard focus and target sizes.
 
