@@ -1,7 +1,10 @@
 /** @file Samples visible story text against the preview Chromium actually paints. */
 import { UPDATE_STORY_ARGS } from 'storybook/internal/core-events';
 import { choiceContrast } from './contrast-states.mjs';
-import { sampleInteractions } from './contrast-transitions.mjs';
+import {
+  sampleInteractions,
+  viewportTargets,
+} from './contrast-transitions.mjs';
 import { createContrastMeter } from './rendered-contrast-metrics.mjs';
 
 // Read the current node each time. A preview can remount while decoding.
@@ -130,7 +133,7 @@ export async function waitForStoryMotion() {
   } while (active.length);
 }
 
-function collectRuns(scope, includeDisabled) {
+function collectRuns(scope, includeDisabled, targets) {
   const root = document.querySelector('#storybook-root');
   const source = scope ? document.querySelector(scope) : root;
   if (!source) throw new Error('Missing contrast scope: ' + scope);
@@ -492,10 +495,9 @@ function collectRuns(scope, includeDisabled) {
     runs,
     width: innerWidth,
     height: documentBox.bottom,
-    // Offscreen captures can resize Chrome to 1px and restart submenu fades.
     // sampleInteractions scrolls these targets into view before each state.
     viewportOnly:
-      source.closest('[role=tab], [data-menu-responsive-mode]') !== null ||
+      source.closest(targets) !== null ||
       (documentBox.bottom === innerHeight && scrollX === 0),
   };
 }
@@ -751,7 +753,13 @@ async function measureFrame(
 ) {
   const { runs, width, height, viewportOnly } = await phase(
     'Reading story text',
-    () => page.evaluate(collectRuns, control ?? scope, state === 'disabled'),
+    () =>
+      page.evaluate(
+        collectRuns,
+        control ?? scope,
+        state === 'disabled',
+        viewportTargets,
+      ),
   );
   const controls = [...new Set(runs.map((run) => run.control).filter(Boolean))];
   const meter = await page.evaluateHandle(createContrastMeter);

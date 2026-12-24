@@ -271,6 +271,7 @@ async function comparePixels({ black, white, muted, clip, runs }) {
  * @param {string[]} selectors - Reported text targets.
  * @param {string|null} [filePart=null] - A native filename or button to measure.
  * @param {'clip'|'current'|'center'} [view] - Capture a document clip, keep the current viewport, or center the first target.
+ * @param {{left: number, right: number}} [inlineClip] - Visible scrollport edges in document coordinates.
  * @returns {Promise<object[]>} Coverage and ratios for each target.
  */
 export async function measureRenderedContrast(
@@ -278,6 +279,7 @@ export async function measureRenderedContrast(
   selectors,
   filePart = null,
   view = filePart ? 'center' : 'clip',
+  inlineClip,
 ) {
   const captureViewport = view !== 'clip';
   async function capture(paint, clip) {
@@ -331,6 +333,13 @@ export async function measureRenderedContrast(
       filePart,
     );
     if (!clip) return [];
+    if (inlineClip) {
+      for (const run of runs) {
+        if (run.unsupported) continue;
+        run.left = Math.max(run.left, inlineClip.left);
+        run.right = Math.min(run.right, inlineClip.right);
+      }
+    }
     const bounds = captureViewport
       ? await page.evaluate(() => ({
           x: scrollX,

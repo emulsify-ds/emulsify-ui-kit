@@ -1588,6 +1588,7 @@ async function reviewJumpMenuScrollContrast(page, issues) {
       return null;
     const ink = range.getBoundingClientRect();
     return {
+      inlineClip: { left: start + scrollX, right: end + scrollX },
       hidden: lines.every((line) => line.right <= start || line.left >= end),
       fullyRevealed: lines.every(
         (line) => line.left >= start && line.right <= end,
@@ -1605,14 +1606,15 @@ async function reviewJumpMenuScrollContrast(page, issues) {
     const { selector } = issue;
     const bounds = await page.$eval(selector, menuLinkBounds);
     if (!bounds) continue;
-    // Check any paint in the original state, then reveal clipped text in the
-    // scroller and check the entire link against the live surface.
+    // A clipped line box extends under the fading scroll button. Only its
+    // visible ink belongs to the link. Then reveal and check the whole line.
     if (!bounds.hidden) {
       const [painted] = await measureRenderedContrast(
         page,
         [selector],
         null,
         'current',
+        bounds.inlineClip,
       );
       if (!passes(painted)) continue;
       if (bounds.fullyRevealed) {

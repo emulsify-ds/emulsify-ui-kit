@@ -2,6 +2,11 @@
 
 const fractions = [0.2, 0.5, 0.8];
 
+// Offscreen captures can resize Chrome to 1px, moving a tab indicator,
+// collapsing Section or reparenting Main into the Header drawer mid-fade.
+export const viewportTargets =
+  '[role=tab], [data-menu-responsive-mode], .js-main-nav';
+
 function pauseTransitions() {
   const active = document
     .getAnimations()
@@ -55,22 +60,23 @@ export async function sampleInteractions(page, controls, phase, measure) {
     const { root } = await client.send('DOM.getDocument');
     await page.mouse.move(0, 0);
     for (const control of controls) {
-      // Chrome temporarily resizes the page for offscreen screenshots.
-      // Keep tab indicators and responsive menus in view. A capture must
-      // not slide the pill or collapse and reopen a menu during a sample.
-      await page.evaluate(async (selector) => {
-        const target = document.querySelector(selector);
-        if (!target?.closest('[role=tab], [data-menu-responsive-mode]')) return;
-        target.scrollIntoView({ block: 'center', behavior: 'instant' });
-        // Let ResizeObserver restore the wide menu before reading effects.
-        await new Promise((resolve) =>
-          requestAnimationFrame(() => requestAnimationFrame(resolve)),
-        );
-        const transitions = document
-          .getAnimations()
-          .filter((animation) => animation instanceof CSSTransition);
-        await Promise.allSettled(transitions.map((item) => item.finished));
-      }, control);
+      await page.evaluate(
+        async (selector, targets) => {
+          const target = document.querySelector(selector);
+          if (!target?.closest(targets)) return;
+          target.scrollIntoView({ block: 'center', behavior: 'instant' });
+          // Let ResizeObserver restore the wide menu before reading effects.
+          await new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          );
+          const transitions = document
+            .getAnimations()
+            .filter((animation) => animation instanceof CSSTransition);
+          await Promise.allSettled(transitions.map((item) => item.finished));
+        },
+        control,
+        viewportTargets,
+      );
       for (const state of ['hover', 'focus-visible']) {
         // CDP propagates focus-within to ancestors but misses the control
         // itself. Integrated fields use it to give the frame the only ring.
