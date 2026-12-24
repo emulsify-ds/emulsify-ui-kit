@@ -6,7 +6,7 @@
 
 @include skin {
   .aside {
-    --local-aside-background: var(--aside-background, #{glass.paint(control)});
+    --local-aside-background: var(--aside-background, #{glass.paint(regular)});
     --local-aside-background-solid: var(
       --aside-background,
       var(--clr-background)
@@ -22,7 +22,7 @@
 
     & {
       @include glass.glass(
-        control,
+        regular,
         $paint: var(--local-aside-background),
         $solid-paint: var(--local-aside-background-solid)
       );

@@ -904,7 +904,7 @@
         "dataAttributes": {},
         "customProperties": {
           "--aside-background": [
-            "#{glass.paint(control)}",
+            "#{glass.paint(regular)}",
             "var(--clr-background)",
             "var(--clr-layer)"
           ],
