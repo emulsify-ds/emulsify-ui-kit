@@ -345,3 +345,29 @@ test('shares the outside listener until the last close or unload and reattaches 
     remove.mockRestore();
   }
 });
+
+test('only opted-in top items get a mega panel with an escaped introduction', () => {
+  expect(render().querySelector('[data-menu-mega]')).toBeNull();
+  document.body.innerHTML = main.render({
+    main__submenu_layout: 'mega',
+    main__items: [
+      { ...items[0], description: 'Plan <b>today</b>' },
+      { ...items[0], id: 'short', submenu_layout: 'dropdown' },
+      { ...items[0], id: 'group', url: 'javascript:alert(1)' },
+    ],
+  });
+  const panels = document.querySelectorAll('[data-menu-mega]');
+  expect(panels).toHaveLength(2);
+  const [visit, group] = panels;
+  expect(visit.firstElementChild.querySelector('a').getAttribute('href')).toBe(
+    '/visit',
+  );
+  expect(visit.querySelector('p').textContent).toBe('Plan <b>today</b>');
+  expect(group.firstElementChild.querySelector('a')).toBeNull();
+  expect(group.firstElementChild.textContent.trim()).toBe('Visit');
+  expect(visit.querySelector(':scope > ul ul a').getAttribute('href')).toBe(
+    '/location/library',
+  );
+  expect(visit.querySelector(':scope > ul ul').hidden).toBe(false);
+  expect(document.querySelector('[role="menu"]')).toBeNull();
+});

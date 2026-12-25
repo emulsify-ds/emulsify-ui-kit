@@ -21,7 +21,7 @@ props:
     main__items:
       type: [array, object, 'null']
       title: Menu items
-      description: Primary links with title, a URL string or an empty URL, and optional child items in below.
+      description: Primary links with title, a URL string or an empty URL, and optional child items in below. A top item can supply a plain text description for its mega panel.
       examples:
         - - id: visit
             title: Plan a visit
@@ -62,6 +62,12 @@ props:
       title: Compact menu label
       description: Visible text for the compact menu toggle.
       default: Menu
+    main__submenu_layout:
+      type: [string, 'null']
+      title: Submenu layout
+      description: Layout for top-level submenus while the navigation fits inline. Set submenu_layout to dropdown on a top item to keep its short list.
+      enum: [dropdown, mega, null]
+      default: dropdown
     main__submenu_label:
       type: [string, 'null']
       title: Submenu label suffix

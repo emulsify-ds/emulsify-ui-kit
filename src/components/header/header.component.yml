@@ -16,7 +16,7 @@ props:
     header__items:
       type: [array, object, 'null']
       title: Navigation items
-      description: Nested navigation items accepted by Main Navigation.
+      description: Nested navigation items accepted by Main Navigation. A top item can supply a plain text description for its mega panel.
       examples:
         - - id: collections
             title: Collections
@@ -120,6 +120,12 @@ props:
       title: Search parameter
       description: Query parameter submitted by the built-in form.
       default: keys
+    header__submenu_layout:
+      type: [string, 'null']
+      title: Submenu layout
+      description: Layout for top-level submenus while the navigation fits inline. Set submenu_layout to dropdown on a top item to keep its short list.
+      enum: [dropdown, mega, null]
+      default: dropdown
     header__submenu_label:
       type: [string, 'null']
       title: Submenu label suffix
