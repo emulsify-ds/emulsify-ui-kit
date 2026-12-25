@@ -117,7 +117,9 @@ Load the behavior shim first, then enqueue the built Form Input script as a modu
 
 ## Theming
 
-The field inherits color roles, color scheme, and the \`--forms-background-color\`, \`--forms-border-radius\`, and \`--forms-control-border\` hooks from Forms. In Classic, the text field and combobox use the contextual \`--clr-field\` fill and the suggestions and date and time picker use \`--clr-layer\`. In Air, fields use a solid \`--clr-field-2\` fill and suggestions and pickers use regular glass. Number fields inside the time picker use \`--clr-field-2\` and read \`--forms-padding\`. Reduced motion keeps the final states, colors, and fades.
+The field inherits color roles, color scheme, and the \`--forms-background-color\`, \`--forms-border-radius\`, and \`--forms-control-border\` hooks from Forms. In Classic, the text field and combobox use the contextual \`--clr-field\` fill and the suggestions and date and time picker use \`--clr-layer\`. In Air, fields use a solid \`--clr-field-2\` fill and suggestions and pickers use regular glass. Number fields inside the time picker use \`--clr-field-2\` and read \`--forms-padding\`.
+
+The enhanced date and time picker fades in and out. Air scales it from 96% at the edge nearest its button. Classic slides it 4px. The combobox list fades and scales from 96% in both skins. With reduced motion only the fades run. Native pickers follow the browser’s settings.
 
 Without the skin, structure keeps the visible field boundary, label placement, keyboard focus, and working date picker and searchable select on opaque system-color surfaces.
 

@@ -2,6 +2,7 @@
 
 @use '../../../../../base' as *;
 @use '../../../../../skins/classic/lib/interaction';
+@use '../../date-picker-motion';
 
 @include skin {
   [data-form-input-picker-ready] {
@@ -34,6 +35,8 @@
     );
 
     @include layer-surface;
+    @include interaction.panel(dialog);
+    @include date-picker-motion.exit;
 
     border-color: var(--clr-secondary);
     border-radius: var(--r-md);

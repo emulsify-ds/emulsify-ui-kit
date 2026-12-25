@@ -20,6 +20,7 @@ Drupal.behaviors.emulsifySearch =
   (() => {
     const selector = '.js-search';
     const behaviorId = 'emulsify-search';
+    const exits = new WeakMap();
 
     /**
      * Finds search instances, including an attachment context that is a root.
@@ -49,8 +50,35 @@ Drupal.behaviors.emulsifySearch =
       }
       // A display transition can keep the form rendered after CTA closes it.
       // The initial hidden state has no exit to protect.
+      exits.delete(panel);
       if (search.dataset.searchReady) panel.inert = !event.detail.expanded;
       search.dataset.searchReady = 'true';
+      // In browsers that drop display immediately, the skin holds the
+      // hidden form open only while it is inert and fading.
+      if (
+        panel.inert &&
+        panel.getAnimations &&
+        !CSS.supports('overlay: auto')
+      ) {
+        const fade = panel.getAnimations().find(
+          /**
+           * Select the panel fade without waiting for nested controls.
+           * @param {Animation} effect - A running panel effect.
+           * @returns {boolean} Whether this is the opacity transition.
+           */
+          (effect) => effect.transitionProperty === 'opacity',
+        );
+        /** Ignore a previous fade after opening, closing again or unloading. */
+        function finish() {
+          if (exits.get(panel) !== fade) return;
+          exits.delete(panel);
+          panel.inert = false;
+        }
+        if (fade) {
+          exits.set(panel, fade);
+          fade.finished.then(finish, finish);
+        } else panel.inert = false;
+      }
       if (!event.detail.expanded) return;
       const input =
         panel.querySelector('.js-search__input') ??
@@ -92,6 +120,7 @@ Drupal.behaviors.emulsifySearch =
         for (const search of once.remove(behaviorId, searchesIn(context))) {
           search.removeEventListener('emulsify:toggle', onToggle);
           const panel = search.querySelector(':scope > .js-search__panel');
+          exits.delete(panel);
           if (panel?.inert) panel.inert = false;
           delete search.dataset.searchReady;
         }

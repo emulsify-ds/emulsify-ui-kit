@@ -125,6 +125,20 @@ function providerFor(name) {
   return from('./package.json');
 }
 
+test('starter installs can fetch the locked Core commit over HTTPS', () => {
+  const source = declared['@emulsify/core'];
+  if (!source.startsWith('git+')) return;
+
+  // npm can rewrite HTTPS to SSH on reinstall. Starters have no SSH key.
+  const { packages } = requireKit('./package-lock.json');
+  const resolved = packages['node_modules/@emulsify/core']?.resolved;
+  assert.match(
+    resolved,
+    /^git\+https:\/\/github\.com\/emulsify-ds\/emulsify-core\.git#[a-f0-9]{40}$/,
+  );
+  if (/#[a-f0-9]{40}$/.test(source)) assert.equal(resolved, source);
+});
+
 test('the kit and Core resolve the same copy of every borrowed package', () => {
   // Include Core's tools even when invoked indirectly, so an override
   // cannot silently downgrade a dependency such as glob.

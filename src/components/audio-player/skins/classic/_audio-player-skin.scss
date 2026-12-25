@@ -39,6 +39,11 @@
       @include interaction.press($properties: null);
 
       opacity: 1;
+
+      // The player shortens its transition but still enlarges the button.
+      @media (prefers-reduced-motion: reduce) {
+        transform: none;
+      }
     }
 
     .waveform-info {

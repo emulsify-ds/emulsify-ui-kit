@@ -1,7 +1,10 @@
 /** @file Samples visible story text against the preview Chromium actually paints. */
 import { UPDATE_STORY_ARGS } from 'storybook/internal/core-events';
 import { choiceContrast } from './contrast-states.mjs';
-import { sampleInteractions } from './contrast-transitions.mjs';
+import {
+  sampleInteractions,
+  viewportTargets,
+} from './contrast-transitions.mjs';
 import { createContrastMeter } from './rendered-contrast-metrics.mjs';
 
 // Read the current node each time. A preview can remount while decoding.
@@ -110,24 +113,27 @@ async function waitForStoryAssets() {
   await document.fonts.ready;
 }
 
-async function waitForStoryTransitions() {
-  // A colorway or current-item change can start separate ink and surface
-  // transitions. Pair both colors after the rendered state settles.
+export async function waitForStoryMotion() {
+  // Ink and surface transitions can finish independently. A field error
+  // also fades in with keyframes, even with reduced motion. Wait for both
+  // without waiting for scrolling or a continuously animated indicator.
   let active;
   do {
     active = document
       .getAnimations()
       .filter(
         (animation) =>
-          animation instanceof CSSTransition &&
+          (animation instanceof CSSTransition ||
+            (animation instanceof CSSAnimation &&
+              animation.timeline === document.timeline)) &&
           animation.playState === 'running' &&
           Number.isFinite(animation.effect?.getComputedTiming().endTime),
       );
-    await Promise.allSettled(active.map((transition) => transition.finished));
+    await Promise.allSettled(active.map((animation) => animation.finished));
   } while (active.length);
 }
 
-function collectRuns(scope, includeDisabled) {
+function collectRuns(scope, includeDisabled, targets) {
   const root = document.querySelector('#storybook-root');
   const source = scope ? document.querySelector(scope) : root;
   if (!source) throw new Error('Missing contrast scope: ' + scope);
@@ -489,11 +495,9 @@ function collectRuns(scope, includeDisabled) {
     runs,
     width: innerWidth,
     height: documentBox.bottom,
-    // An offscreen capture can briefly resize Chrome to 1px wide, switching
-    // Main to compact mode and replaying its submenu entrance. Keep a story
-    // that fits in its viewport there, as we do for scrolled tab indicators.
+    // sampleInteractions scrolls these targets into view before each state.
     viewportOnly:
-      source.matches('[role="tab"]') ||
+      source.closest(targets) !== null ||
       (documentBox.bottom === innerHeight && scrollX === 0),
   };
 }
@@ -694,8 +698,8 @@ export async function measurePageContrast(
     page.evaluate(waitForStoryAssets),
   );
   await phase('Waiting for CSS images to paint', waitForImages);
-  await phase('Waiting for story transitions', () =>
-    page.evaluate(waitForStoryTransitions),
+  await phase('Waiting for story motion', () =>
+    page.evaluate(waitForStoryMotion),
   );
   const rest = await measureFrame(page, phase, scenario);
   const { controls, ...result } = rest;
@@ -703,7 +707,7 @@ export async function measurePageContrast(
 
   // Keep the reduced-motion audit intact, then enable real feedback timing.
   await page.emulateMediaFeatures(contrastMedia(scenario, 'no-preference'));
-  await phase('Restoring motion', () => page.evaluate(waitForStoryTransitions));
+  await phase('Restoring motion', () => page.evaluate(waitForStoryMotion));
   const samples = [];
   await sampleInteractions(page, controls, phase, async (step) => {
     const frame = await measureFrame(page, phase, { control: step.control });
@@ -749,7 +753,13 @@ async function measureFrame(
 ) {
   const { runs, width, height, viewportOnly } = await phase(
     'Reading story text',
-    () => page.evaluate(collectRuns, control ?? scope, state === 'disabled'),
+    () =>
+      page.evaluate(
+        collectRuns,
+        control ?? scope,
+        state === 'disabled',
+        viewportTargets,
+      ),
   );
   const controls = [...new Set(runs.map((run) => run.control).filter(Boolean))];
   const meter = await page.evaluateHandle(createContrastMeter);

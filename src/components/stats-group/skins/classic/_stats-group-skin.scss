@@ -4,6 +4,9 @@
 @use '../../stats-group-motion';
 
 @include skin {
+  @include stats-group-motion.entrance(
+    var(--stats-group-duration, var(--mo-duration-entrance, var(--mo-duration)))
+  );
   @include stats-group-motion.motion;
 
   .stats-group__item {
@@ -16,23 +19,6 @@
     color: var(--clr-body);
     text-align: center;
     background: var(--stats-group-background, var(--clr-layer));
-
-    .stats-group[data-stats-group-animate='true']
-      &:is(
-        :not([data-stats-group-numerals='rolling'] *),
-        :has(.stats-group__roll)
-      ) {
-      @include slide-in(
-        'bottom',
-        8,
-        $duration: var(
-            --stats-group-duration,
-            var(--mo-duration-entrance, var(--mo-duration))
-          ),
-        $delay: var(--local-stats-group-delay, 0ms),
-        $category: entrance
-      );
-    }
   }
 
   .stats-group__metric {

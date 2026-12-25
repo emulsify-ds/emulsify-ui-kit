@@ -35,7 +35,7 @@ The link’s accessible name remains available while the label is visually hidde
 
 The link uses native fragment navigation. It scrolls smoothly on activation when motion is allowed and uses an immediate jump with reduced motion or without JavaScript. Its default label is “Back to top” and its default fragment is \`#top\`. Give that ID to a target with \`tabindex="-1"\` before the first keyboard control. Activating the link moves focus to the target, and Tab then reaches the first control.
 
-The fallback moves focus to the target if the link hides while focused. Browsers with scroll-state queries keep a focused link visible until focus leaves it. The reveal can move when the reader allows motion.
+The fallback moves focus to the target if the link hides while focused. Browsers with scroll-state queries keep a focused link visible until focus leaves it. Where the browser can also make a fading link inert, Air and Classic slide and fade the link in and out. With reduced motion only the fade runs.
 
 ### Testing checklist
 

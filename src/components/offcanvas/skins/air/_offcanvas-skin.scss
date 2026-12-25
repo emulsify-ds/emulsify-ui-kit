@@ -51,26 +51,28 @@
           --local-offcanvas-link-color: var(--clr-link-hover);
         }
       }
+    }
+  }
 
-      &::backdrop {
-        background-color: var(
-          --offcanvas-backdrop,
-          color-mix(in srgb, var(--clr-deep) 40%, transparent)
-        );
-        -webkit-backdrop-filter: blur(4px);
-        backdrop-filter: blur(4px);
+  .offcanvas {
+    @include offcanvas-motion.backdrop {
+      background-color: var(
+        --offcanvas-backdrop,
+        color-mix(in srgb, var(--clr-deep) 40%, transparent)
+      );
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
 
-        @media (prefers-contrast: more),
-          (prefers-reduced-transparency: reduce),
-          (forced-colors: active),
-          print {
-          -webkit-backdrop-filter: none;
-          backdrop-filter: none;
-        }
+      @media (prefers-contrast: more),
+        (prefers-reduced-transparency: reduce),
+        (forced-colors: active),
+        print {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
 
-        @media print {
-          background-color: transparent;
-        }
+      @media print {
+        background-color: transparent;
       }
     }
   }

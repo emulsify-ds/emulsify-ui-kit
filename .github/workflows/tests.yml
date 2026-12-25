@@ -137,6 +137,14 @@ jobs:
         env:
           EMULSIFY_TEST_HEADED: '1'
         run: xvfb-run -a npm run test:motion
+      - name: Install Puppeteer’s pinned Firefox
+        if: matrix.skin == 'default'
+        run: npx puppeteer browsers install firefox
+      - name: Check Offcanvas, Hero, Announcement and Date Picker in Firefox
+        if: matrix.skin == 'default'
+        env:
+          EMULSIFY_TEST_HEADED: '1'
+        run: env -u PUPPETEER_EXECUTABLE_PATH xvfb-run -a npm run test:motion -- --browser firefox
       - name: Check hover, focus, selection and press feedback
         if: matrix.skin == 'default'
         env:

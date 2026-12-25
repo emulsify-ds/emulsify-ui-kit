@@ -150,7 +150,7 @@
       @include -menu-sheet;
     }
 
-    &[data-menu-mode='inline'] .main-nav__item--level-0 > .main-nav__menu-list,
+    .main-nav__item > .main-nav__menu-list[id],
     &[data-menu-mode='compact'] > .base-menu__panel {
       @include interaction.panel(menu, $origin: start);
     }

@@ -14,7 +14,7 @@
 
   .pager__link {
     @include numeric;
-    @include interaction.press;
+    @include interaction.press($properties: null);
 
     padding-inline: space(4);
     border-radius: var(--pager-border-radius, var(--r-sm));
@@ -25,6 +25,16 @@
         --pager-font-weight-current,
         #{font-weight('primary-bold')}
       );
+    }
+
+    @include motion-safe {
+      transition:
+        color motion-duration(feedback) $motion-easing-exit,
+        box-shadow motion-duration(spatial) $motion-easing;
+
+      &:where(:hover, :focus-visible) {
+        transition-timing-function: $motion-easing-enter, $motion-easing;
+      }
     }
   }
 }

@@ -121,13 +121,15 @@ function placePicker(dialog, trigger) {
     leftEdge + edge,
     Math.min(inlineAnchor, rightEdge - width - edge),
   );
-  const anchor =
-    frame.bottom + height + edge <= bottomEdge
-      ? frame.bottom
-      : frame.top - height;
+  const below = frame.bottom + height + edge <= bottomEdge;
+  const anchor = below ? frame.bottom : frame.top - height;
   const top = Math.max(topEdge + edge, anchor);
   dialog.style.setProperty('--form-input-picker-left', `${left}px`);
   dialog.style.setProperty('--form-input-picker-top', `${top}px`);
+  dialog.style.setProperty(
+    '--local-form-input-picker-origin',
+    below ? 'top' : 'bottom',
+  );
 }
 
 /**
@@ -247,6 +249,60 @@ function includesSeconds(source) {
 }
 
 /**
+ * Keep a closing picker inert until its fixed exit frame has faded.
+ * Native close and focus restoration remain immediate in every browser.
+ * @param {HTMLDialogElement} dialog - The date or time picker.
+ * @param {AbortSignal} signal - Attachment lifetime of the field.
+ */
+function watchPickerExit(dialog, signal) {
+  let exit;
+  dialog.addEventListener(
+    'beforetoggle',
+    /**
+     * Reopening must allow native focus placement before the old fade ends.
+     * @param {ToggleEvent} event - The incoming dialog state.
+     */
+    (event) => {
+      exit = undefined;
+      dialog.inert = event.newState === 'closed';
+    },
+    { signal },
+  );
+  dialog.addEventListener(
+    'close',
+    /** Release the fixed box even when a transition is canceled. */
+    () => {
+      if (dialog.open || !dialog.inert) return;
+      const fade = dialog.getAnimations?.().find(
+        /**
+         * Only the dialog's own opacity controls the lifetime of the exit.
+         * @param {Animation} animation - A running picker effect.
+         * @returns {boolean} Whether this effect fades the picker.
+         */
+        (animation) => animation.transitionProperty === 'opacity',
+      );
+      exit = fade;
+      /** An interrupted exit cannot release a later one. */
+      function release() {
+        if (exit !== fade || signal.aborted) return;
+        dialog.inert = false;
+        exit = undefined;
+      }
+      if (fade) fade.finished.then(release, release);
+      else release();
+    },
+    { signal },
+  );
+  signal.addEventListener(
+    'abort',
+    /** Restore the original markup on unload. */
+    () => {
+      dialog.inert = false;
+    },
+  );
+}
+
+/**
  * Enhances date, time and datetime-local with a keyboard-operable dialog while
  * keeping the original input as the editable value and submission control.
  * @param {HTMLElement} frame - Form Input wrapper containing picker markup.
@@ -258,18 +314,24 @@ export function enhanceDatePicker(frame) {
   const source = frame.querySelector('.js-form-input__picker-source');
   const trigger = frame.querySelector('.js-form-input__picker-trigger');
   const dialog = frame.querySelector('.js-form-input__picker');
-  // Gecko keeps its native picker. Chromium and WebKit expose these distinct style hooks.
-  if (
-    !source ||
-    !trigger ||
-    typeof dialog?.showModal !== 'function' ||
-    !(
-      window.CSS?.supports(
-        'selector(input::-webkit-calendar-picker-indicator)',
-      ) || window.CSS?.supports('font: -apple-system-body')
-    )
-  )
+  if (!source || !trigger || typeof dialog?.showModal !== 'function')
     return undefined;
+  const abort = new AbortController();
+  const { signal } = abort;
+  watchPickerExit(dialog, signal);
+
+  // Gecko keeps its native picker. Chromium and WebKit expose these distinct style hooks.
+  if (!(
+    window.CSS?.supports(
+      'selector(input::-webkit-calendar-picker-indicator)',
+    ) || window.CSS?.supports('font: -apple-system-body')
+  ))
+    return (
+      /** Remove the dialog listeners without replacing the native picker. */
+      () => {
+        abort.abort();
+      }
+    );
 
   const grid = dialog.querySelector('.js-form-input__picker-grid');
   const monthHeading = dialog.querySelector('.js-form-input__picker-month');
@@ -284,8 +346,6 @@ export function enhanceDatePicker(frame) {
     dialog.querySelector('.js-form-input__picker-second'),
   ].filter(Boolean);
 
-  const abort = new AbortController();
-  const { signal } = abort;
   const locale = document.documentElement.lang || window.navigator.language;
   const options = { calendar: 'gregory', timeZone: 'UTC' };
   const months = new Intl.DateTimeFormat(locale, {

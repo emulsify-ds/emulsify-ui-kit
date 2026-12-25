@@ -13,8 +13,10 @@
     &[data-offcanvas-type='modal']:is(:modal, [inert]) {
       border-radius: var(--offcanvas-border-radius, var(--r-md));
     }
+  }
 
-    &:is(:modal, :popover-open, [inert])::backdrop {
+  .offcanvas {
+    @include offcanvas-motion.backdrop {
       background-color: var(
         --offcanvas-backdrop,
         color-mix(in srgb, var(--clr-background) 45%, transparent)

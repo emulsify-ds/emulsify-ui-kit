@@ -40,6 +40,8 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   }
 
   .teaser__heading-link {
+    @include interaction-transition(color, $category: feedback);
+
     color: inherit;
     text-decoration: none;
 

@@ -164,6 +164,8 @@ $context['footer_items'] = $menu ? $mapMenu($menu->items) : [];
 
 Base styles reset the list and hide collapsed disclosure panels and icon-only button labels. The shared \`base-menu\` and \`base-menu__*\` classes and \`js-menu\` hooks remain alongside the extender’s BEM classes. Put visual styles in the extender’s stylesheet. The opt-in scroll controls have shared styling and inherit \`--base-scroll-control-background\`, which defaults to the colorway background role. Set the hook to the row's surface color when the row sits on a different background.
 
+In Air and Classic, scroll controls fade in and out as more items come into view. When a link gains focus, the controls clear its focus ring immediately.
+
 Structure keeps the disclosure and scroll states, the scroll control targets and focus rings, and readable system surfaces for the controls and clipped links.
 
 ${componentStyling('base')}

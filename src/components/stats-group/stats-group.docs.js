@@ -54,7 +54,7 @@ Use a concise text label that conveys the meaning and units of each value. The s
 
 The trend text follows the metric in reading order. It communicates the whole change, so the arrow is decorative. The direction and wording still distinguish trends in forced colors.
 
-The final value stays available to screen readers throughout the roll. Only the decorative copy is hidden from assistive technology. Structure only, reduced motion, the WordPress editor and pages without JavaScript show the final values immediately.
+The final value stays available to screen readers throughout the roll. Only the decorative copy is hidden from assistive technology. Structure only, the WordPress editor and pages without JavaScript show the final values without rolling. With reduced motion, digits stay fixed and **Animate Numbers** fades the tiles in together.
 
 ### Testing checklist
 
@@ -112,7 +112,7 @@ Map the metric, description, and optional trend from a repeater field or pass re
 
 ## Theming
 
-Set \`--stats-group-duration\` to change the entrance animation duration. It defaults to the skin’s entrance duration (560 ms in Air and 333 ms in Classic) and respects reduced motion.
+Set \`--stats-group-duration\` to change the slide duration. It defaults to the skin’s entrance duration (560 ms in Air and 333 ms in Classic). The reduced-motion fade uses the feedback duration.
 
 The section accepts the shared Container props. Each item paints the current raised surface role. Set \`--stats-group-accent\` for the straight line across the top. Air rounds only the bottom corners. Customize the fill, metric color and spacing with \`--stats-group-background\`, \`--stats-group-metric\`, and \`--stats-group-padding\`.
 

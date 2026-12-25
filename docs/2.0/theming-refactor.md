@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [149 · Motion coverage](refinement-prompts.md#149-motion-coverage) · `2.0/149-motion-coverage` — Give every state change in Air and Classic a transition that also runs in Safari and Firefox, and a fade with reduced motion.
 - [ ] [150 · Link underlines](refinement-prompts.md#150-link-underlines) · `2.0/150-link-underlines` — Animate link underlines on hover and focus.
 - [ ] [151 · Menu closing](refinement-prompts.md#151-menu-closing) · `2.0/151-menu-closing` — Keep one Main Navigation menu open at a time, close it from outside, and open each panel under its item.
 - [ ] [152 · Mega menu](refinement-prompts.md#152-mega-menu) · `2.0/152-mega-menu` — Add a full-width menu layout that shows three levels.
@@ -371,3 +370,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [146 · Glass edges](refinement-prompts.md#146-glass-edges) · `2.0/146-glass-edges` · [#361](https://github.com/emulsify-ds/emulsify-ui-kit/pull/361) — Match glass edges and depth to each surface's role.
 - [x] [147 · Glass feedback](refinement-prompts.md#147-glass-feedback) · `2.0/147-glass-feedback` · [#362](https://github.com/emulsify-ds/emulsify-ui-kit/pull/362) — Press every glass control the same way, and open floating panels with one entrance.
 - [x] [148 · Remove Resource List](refinement-prompts.md#148-remove-resource-list) · `2.0/148-remove-resource-list` · [#363](https://github.com/emulsify-ds/emulsify-ui-kit/pull/363) — Remove Resource List and every current reference to it.
+- [x] [149 · Motion coverage](refinement-prompts.md#149-motion-coverage) · `2.0/149-motion-coverage` · [#364](https://github.com/emulsify-ds/emulsify-ui-kit/pull/364) — Pair panel entrances and exits in Air and Classic, fade with reduced motion and check component states in Chrome and Firefox.

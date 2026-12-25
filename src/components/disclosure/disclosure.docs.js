@@ -59,7 +59,7 @@ In Show More, the accessible name starts with the visible label and adds the sum
 - Search for a word in the closed body with Find in page, then load a fragment targeting an element inside it.
 - Open a second disclosure in a named group and check that the first one closes where grouping is supported.
 - At 400% zoom, check long labels, body alignment and visible focus. Check the arrow and label in both reading directions and in light, dark and forced colors.
-- Enable reduced motion and confirm the body and arrow change immediately when opening and closing.
+- Enable reduced motion and check that the body fades in and out without resizing and the arrow changes direction immediately.
 
 ## Content guidelines
 
@@ -105,9 +105,11 @@ Pass a plain map for HTML attributes. Translate fixed text with the theme's text
 
 ## Theming
 
-Air and Classic use medium-weight body text on the surrounding surface. Hover underlines the label and gives the arrow the link color. The Base focus ring surrounds the summary. The arrow turns in both directions. Browsers that support \`::details-content\`, intrinsic size interpolation and discrete transitions also animate the body opening and closing.
+Air and Classic use medium-weight body text on the surrounding surface. Hover underlines the label and gives the arrow the link color. The Base focus ring surrounds the summary. The arrow turns in both directions.
 
-Structure only keeps the native target, focus ring, label alignment and arrow directions. State changes are immediate in Structure only and with reduced motion.
+The body transition needs \`::details-content\` and discrete transitions. It folds open and closed where the browser can interpolate its height and fades elsewhere. With reduced motion the body fades and the arrow changes direction immediately.
+
+Structure only keeps the native target, focus ring, label alignment and arrow directions. State changes are immediate.
 
 ${componentStyling('disclosure')}
 

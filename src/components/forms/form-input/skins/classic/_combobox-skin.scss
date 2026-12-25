@@ -1,6 +1,7 @@
 // Classic styles Form Input Combobox.
 
 @use '../../../../../base' as *;
+@use '../../../../../base/motion/motion-mixins' as motion;
 
 @include skin {
   .form-input__combobox {
@@ -134,6 +135,7 @@
       var(--clr-primary) 17%,
       var(--clr-layer)
     );
+    @include motion.panel-exit;
 
     @include layer-surface;
 

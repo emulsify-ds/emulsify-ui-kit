@@ -145,6 +145,8 @@ Format an event timestamp in PHP with \`wp_date()\` in the event's time zone. Us
 
 Minimal inherits the containing surface. Framed paints the colorway's background inside the frame. Card raises the whole teaser one layer, and Spotlight raises the copy panel. Postcard uses the colorway's inverse roles while its outer focus ring uses the surrounding colorway's focus color.
 
+Air and Classic ease the heading link’s color on hover and keyboard focus. With reduced motion the color changes immediately and the arrow stays still.
+
 Without the skin, Teaser keeps its responsive media and copy layout, stretched links, minimum targets, and visible focus treatment.
 
 Air draws Framed, Card, and Spotlight with regular glass and Postcard with inverse glass. A stretched Spotlight uses an opaque tint when CSS Anchor Positioning is unavailable. The Profile strip and text-only Postcard use the highlight role for their glow.

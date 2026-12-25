@@ -239,7 +239,7 @@ Tabs inherit the active light or dark variation. The shared Container props set 
 
 Air uses the inverse colorway roles for the panel and the selected label. Both surfaces frost the background over textures, gradients and photos. Reduced transparency gives both a solid fill. Curved corners join them where CSS shapes are supported. The tab slides in browsers that animate scoped CSS anchors. Other browsers, including Firefox, draw the selection in place. Forced colors mark the selection with a system outline inside the separate keyboard focus ring.
 
-Air and Classic tint the label background on hover and keyboard focus. The incoming panel fades in as soon as selection changes. The previous panel leaves the layout immediately. Focusing the new panel finishes the fade. Reduced motion switches immediately.
+Air and Classic tint the label background on hover and keyboard focus. The incoming panel fades in as soon as selection changes. The previous panel leaves the layout immediately. Focusing the new panel finishes the fade. With reduced motion the panel still fades and the selection marker changes position immediately.
 
 Set \`--tabs-border-color\` on an ancestor for the panel edge in Air or the rule below the list in Classic. Use \`--tabs-border-color-selected\` for the optional raised tab edge or Classic underline. The fills use \`--tabs-background-color-selected\` and \`--tabs-background-color-hover\`. Set \`--tabs-color\` to override the label and icon color.
 

@@ -76,4 +76,21 @@
       }
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    @supports (container-type: scroll-state) and (interactivity: inert) {
+      .back-to-top:not(:focus) {
+        @include state-transition((opacity, visibility), $category: feedback);
+
+        // A fading link must leave the tab order as soon as it starts hiding.
+        interactivity: inert;
+
+        @container scroll-state(scrollable: top) {
+          @include state-enter;
+
+          interactivity: auto;
+        }
+      }
+    }
+  }
 }

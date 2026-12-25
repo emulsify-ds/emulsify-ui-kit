@@ -4,70 +4,107 @@
 @mixin -closed {
   opacity: 0;
 
-  &[data-offcanvas-type='modal'] {
-    scale: 0.98;
-  }
+  @include motion-safe {
+    &[data-offcanvas-type='modal'] {
+      scale: 0.98;
+    }
 
-  &[data-offcanvas-direction='right'] {
-    translate: 100%;
-  }
+    &[data-offcanvas-direction='right'] {
+      translate: 100%;
+    }
 
-  &[data-offcanvas-direction='left'] {
-    translate: -100%;
-  }
+    &[data-offcanvas-direction='left'] {
+      translate: -100%;
+    }
 
-  &[data-offcanvas-direction='top'] {
-    translate: 0 -100%;
-  }
+    &[data-offcanvas-direction='top'] {
+      translate: 0 -100%;
+    }
 
-  &[data-offcanvas-direction='bottom'] {
-    translate: 0 100%;
+    &[data-offcanvas-direction='bottom'] {
+      translate: 0 100%;
+    }
   }
 }
 
-// Closing stays native. Only browsers that can retain the top layer
-// need to keep rendering the inert panel and its backdrop.
+@mixin -closed-backdrop {
+  opacity: 0;
+
+  @include motion-safe {
+    backdrop-filter: blur(0);
+  }
+}
+
 @mixin popup {
-  @supports (transition-behavior: allow-discrete) and (overlay: auto) {
-    @include motion-safe {
+  @supports (transition-behavior: allow-discrete) {
+    @include state-transition(
+      (opacity, translate, scale, display, overlay),
+      $allow-discrete: true,
+      $category: structural
+    );
+
+    &[inert] {
+      @include -closed;
+
+      // Native dismissal drops the top layer immediately in these browsers.
+      // Keep Structure's fixed geometry until offcanvas.js releases inert.
+      @supports not (overlay: auto) {
+        z-index: 4;
+        display: flex;
+      }
+    }
+
+    &:is([open], :popover-open) {
+      @include state-enter;
+
+      @starting-style {
+        @include -closed;
+      }
+    }
+
+    &::backdrop {
       @include state-transition(
-        (opacity, translate, scale, display, overlay),
+        (opacity, backdrop-filter, display, overlay),
         $allow-discrete: true,
         $category: structural
       );
+    }
 
-      &[inert] {
-        @include -closed;
+    &[inert]::backdrop {
+      @include -closed-backdrop;
+    }
+
+    &:is([open], :popover-open)::backdrop {
+      @include state-enter;
+
+      @starting-style {
+        @include -closed-backdrop;
       }
+    }
+  }
+}
 
-      &:is([open], :popover-open) {
-        @include state-enter;
+// While the inert panel exits outside the top layer, paint the same scrim
+// behind it. Let pointer input pass through to the now-interactive page.
+@mixin backdrop {
+  &__dialog:is(:modal, :popover-open, [inert])::backdrop {
+    @content;
+  }
 
-        @starting-style {
-          @include -closed;
-        }
-      }
+  @supports (transition-behavior: allow-discrete) and (not (overlay: auto)) {
+    &[data-offcanvas-ready]:has(> .offcanvas__dialog[inert])::before {
+      @content;
+      @include state-transition(opacity, $category: structural);
 
-      &::backdrop {
-        @include state-transition(
-          (opacity, backdrop-filter, display, overlay),
-          $allow-discrete: true,
-          $category: structural
-        );
-      }
+      pointer-events: none;
+      content: '';
+      position: fixed;
+      z-index: 3;
+      inset: 0;
+      opacity: 0;
 
-      &[inert]::backdrop {
-        opacity: 0;
-        backdrop-filter: blur(0);
-      }
-
-      &:is([open], :popover-open)::backdrop {
-        @include state-enter;
-
-        @starting-style {
-          opacity: 0;
-          backdrop-filter: blur(0);
-        }
+      @starting-style {
+        opacity: 1;
       }
     }
   }

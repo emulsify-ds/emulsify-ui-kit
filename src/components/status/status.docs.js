@@ -53,7 +53,7 @@ Choose \`info\`, \`success\`, \`warning\`, or \`error\`. Each has a distinct ico
 
 ## Accessibility
 
-Info and success use \`role="status"\`. Warning and error use \`role="alert"\`. Use alerts for feedback that needs immediate attention. Messages are readable without JavaScript. Dismissing a message moves focus to a remaining dismiss button or to the message group wrapper.
+Info and success use \`role="status"\`. Warning and error use \`role="alert"\`. Use alerts for feedback that needs immediate attention. Messages are readable without JavaScript. Dismissing a message moves focus immediately to a remaining dismiss button or to the message group wrapper. In Air and Classic the dismissed message fades out, including with reduced motion.
 
 Use concise messages that describe what happened and give any next step. Dismiss buttons use native keyboard activation and appear after behavior attachment. A message already present when the page loads can be read in document order. A live role is useful when the application inserts or updates a message.
 

@@ -4,7 +4,13 @@
 @use '../../../../../skins/air/lib/glass';
 @use '../../../../../skins/air/lib/interaction';
 
+@use '../../../base/base-motion';
+
 @include skin {
+  .section__menu-list[id] {
+    @include base-motion.menu;
+  }
+
   .section {
     color: var(--clr-body);
   }

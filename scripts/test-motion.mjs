@@ -2,7 +2,9 @@
  * @file Check actual entry and exit transitions in the static Storybook.
  */
 import assert from 'node:assert/strict';
+import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
+import { checkOtherStates } from './motion-coverage.mjs';
 import {
   checkAmbient,
   checkColdHeroEntrance,
@@ -50,6 +52,83 @@ async function settle(page, selector) {
   );
 }
 
+// A 160ms fade can finish before a second WebDriver command arrives.
+// In Firefox the queued toggle can arrive on either side of the first
+// frame. Sample both in the page and read focus at the native toggle.
+function sampleMotion(query, self, toggle) {
+  function animations(node) {
+    if (!node) return [];
+    return node
+      .getAnimations({ subtree: true })
+      .filter(
+        (a) => a.playState === 'running' && (!self || a.effect.target === node),
+      )
+      .map((animation) => ({
+        property: animation.transitionProperty ?? animation.animationName,
+        easing: animation.effect.getTiming().easing,
+        pseudo: animation.effect.pseudoElement,
+        duration: animation.effect.getTiming().duration,
+      }));
+  }
+  const sample = { running: [] };
+  if (!toggle) {
+    // Capture short feedback in the page. By the next driver round trip
+    // only the longer shadow transition may still be running. Some actions
+    // insert the target, so look it up when the transition actually starts.
+    function onStart(event) {
+      const target = document.querySelector(query);
+      if (!target?.contains(event.target)) return;
+      const effect = animations(target).find(
+        (item) => item.property === event.propertyName,
+      );
+      if (effect) sample.running.push(effect);
+    }
+    document.addEventListener('transitionrun', onStart, true);
+    return () => {
+      document.removeEventListener('transitionrun', onStart, true);
+      // A key can press a control on keydown and switch it on keyup.
+      // Include both, preferring the state still running at the paint.
+      sample.running.unshift(...animations(document.querySelector(query)));
+      return sample;
+    };
+  }
+  const node = document.querySelector(query);
+  function capture() {
+    if (!sample.running.length) sample.running = animations(node);
+  }
+  node.addEventListener('beforetoggle', () => requestAnimationFrame(capture), {
+    once: true,
+  });
+  node.addEventListener(
+    'toggle',
+    () => {
+      capture();
+      const trigger = node.parentElement.querySelector(
+        '.js-offcanvas__trigger',
+      );
+      sample.dialog = {
+        open: node.matches(':modal,:popover-open'),
+        focus: node.contains(document.activeElement),
+        returned: trigger === document.activeElement,
+        expanded: trigger?.dataset.expandedOnReturn,
+        inert: node.inert,
+        width: node.getBoundingClientRect().width,
+        position: getComputedStyle(node).position,
+        scrim: node.parentElement
+          .getAnimations({ subtree: true })
+          .some(
+            (a) =>
+              a.effect.target === node.parentElement &&
+              a.effect.pseudoElement === '::before' &&
+              a.transitionProperty === 'opacity',
+          ),
+      };
+    },
+    { once: true },
+  );
+  return sample;
+}
+
 /** Check each property on each leg, so a child's hover can't stand in for a missing exit. */
 function preview(page, baseUrl, skin, reduced) {
   async function open(id, ready, args = '', fragment = '') {
@@ -79,35 +158,31 @@ function preview(page, baseUrl, skin, reduced) {
       ['exit', exit],
     ]) {
       await settle(page, selector);
-      await action();
-      await paint(page);
-      const running = await page.evaluate(
-        (query, self) => {
-          const node = document.querySelector(query);
-          if (!node) return [];
-          return node
-            .getAnimations({ subtree: true })
-            .filter(
-              (a) =>
-                a.playState === 'running' &&
-                (!self || a.effect.target === node),
-            )
-            .map((animation) => ({
-              property: animation.transitionProperty ?? animation.animationName,
-              easing: animation.effect.getTiming().easing,
-              pseudo: animation.effect.pseudoElement,
-              duration: animation.effect.getTiming().duration,
-            }));
-        },
+      const snapshot = await page.evaluateHandle(
+        sampleMotion,
         selector,
         options.self,
+        options.toggle,
       );
-      const label = `${skin} ${reduced ? 'reduced' : 'normal'} ${selector} ${phase} ${JSON.stringify(running)}`;
+      await action();
+      await paint(page);
+      const { running, dialog } = options.toggle
+        ? await snapshot.jsonValue()
+        : await snapshot.evaluate((read) => read());
+      await snapshot.dispose();
+      const label = `${skin} ${reduced ? 'reduced' : 'normal'} ${options.label ?? selector} ${phase} ${JSON.stringify(running)}`;
+      if (options.toggle) assert.ok(dialog, label + ' missed toggle');
       if (!expected.length) assert.equal(running.length, 0, label);
       if (reduced) {
         for (const { property } of running)
           assert.ok(
-            ['opacity', 'display', 'overlay', 'visibility'].includes(property),
+            [
+              'opacity',
+              'display',
+              'overlay',
+              'visibility',
+              'content-visibility',
+            ].includes(property),
             label,
           );
       }
@@ -132,98 +207,138 @@ function preview(page, baseUrl, skin, reduced) {
         if (phase === 'enter') durations.set(property, effect.duration);
         else assert.equal(effect.duration, durations.get(property), label);
       }
-      if (options.check) await options.check(phase, running);
+      if (options.check) await options.check(phase, running, dialog);
     }
     await settle(page, selector);
   }
   return { page, open, pair, reduced, skin };
 }
 
+// The trigger is updated before native focus return. The departing panel
+// remains painted but inert, even when the browser drops the top layer.
 async function checkOffcanvas({ page, open, pair, reduced, skin }) {
-  const animated = !reduced && skin !== 'none';
+  const animated = skin !== 'none';
   const dialog = '[data-offcanvas-ready] > .js-offcanvas__dialog';
   const opener = '.js-offcanvas__trigger';
-  for (const [story, args] of [
-    ['offcanvas', 'offcanvas__type:modal'],
-    ...['left', 'top', 'right', 'bottom'].map((edge) => [
+  const overlay = await page.evaluate(() => CSS.supports('overlay: auto'));
+  const duration =
+    skin === 'air' ? (reduced ? air.feedback : air.structural) : 333;
+  const edges = ['left', 'top', 'right', 'bottom'];
+  const views = [320, 1280].flatMap((width) => [
+    ['offcanvas', 'offcanvas__type:modal', width],
+    ...edges.map((edge) => [
       'offcanvas',
       `offcanvas__type:pane;offcanvas__direction:${edge}`,
+      width,
     ]),
-    ['gallery', ''],
-    ['header', ''],
+  ]);
+  for (const [story, args, width] of [
+    ...views,
+    ['gallery', '', 1280],
+    ['header', '', 480],
   ]) {
-    if (story === 'header') await page.setViewport({ width: 480, height: 800 });
+    await page.setViewport({ width, height: 800 });
     await open(`components-${story}--${story}`, dialog, args);
-    const type = await page.$eval(dialog, (node) => node.dataset.offcanvasType);
+    const label = `${story} ${args} ${width}px`;
+    const [type, edge] = await page.$eval(dialog, ({ dataset }) => [
+      dataset.offcanvasType,
+      dataset.offcanvasDirection,
+    ]);
+    if (story === 'offcanvas')
+      assert.equal(
+        args,
+        type === 'pane'
+          ? `offcanvas__type:pane;offcanvas__direction:${edge}`
+          : 'offcanvas__type:modal',
+        label,
+      );
     await page.focus(opener);
     await page.$eval(opener, (trigger) => {
-      trigger.addEventListener(
-        'focus',
-        () => {
-          trigger.dataset.expandedOnReturn =
-            trigger.getAttribute('aria-expanded');
-        },
-        { once: true },
-      );
+      trigger.addEventListener('focus', () => {
+        trigger.dataset.expandedOnReturn =
+          trigger.getAttribute('aria-expanded');
+      });
     });
     const toggle = () => page.keyboard.press('Enter');
-    await pair(dialog, toggle, () => page.keyboard.press('Escape'), {
-      properties: [
-        'opacity',
-        type === 'modal' ? 'scale' : 'translate',
-        'backdrop-filter',
-      ],
-      duration: skin === 'air' ? air.structural : 333,
-      self: true,
-      reduced: [],
-      async check(phase, running) {
-        if (animated && phase === 'exit') {
-          for (const property of ['overlay', 'display']) {
-            assert.ok(
-              running.some(
-                (item) => !item.pseudo && item.property === property,
-              ),
-              property,
-            );
+    const escape = () => page.keyboard.press('Escape');
+    const hidden = async () =>
+      assert.equal(
+        await page.$eval(dialog, (node) => node.getClientRects().length),
+        0,
+        label,
+      );
+    const close = () =>
+      page.$eval('.js-offcanvas__close', (button) => button.click());
+    const exits = [escape];
+    if (
+      story === 'offcanvas' &&
+      width === 1280 &&
+      (type === 'modal' || edge === 'right')
+    ) {
+      exits.push(
+        close,
+        () => page.mouse.click(2, 2),
+        () =>
+          page.$eval(dialog, (node) =>
+            node.open ? node.close() : node.hidePopover(),
+          ),
+      );
+    }
+    for (const dismiss of exits) {
+      await pair(dialog, toggle, dismiss, {
+        label: `${label} dismissal ${exits.indexOf(dismiss) + 1}`,
+        properties: ['opacity', type === 'modal' ? 'scale' : 'translate'],
+        duration,
+        self: true,
+        reduced: ['opacity'],
+        toggle: true,
+        check(phase, running, state) {
+          const entering = phase === 'enter';
+          if (animated && !entering && overlay) {
+            for (const property of ['overlay', 'display']) {
+              assert.ok(
+                running.some(
+                  (item) => !item.pseudo && item.property === property,
+                ),
+                property,
+              );
+            }
           }
-        }
-        const state = await page.$eval(dialog, (node) => ({
-          open: node.matches(':modal,:popover-open'),
-          focus: node.contains(document.activeElement),
-          returned:
-            node.parentElement.querySelector('.js-offcanvas__trigger') ===
-            document.activeElement,
-          backdrop: node
-            .getAnimations({ subtree: true })
-            .some((a) => a.effect.pseudoElement === '::backdrop'),
-          inert: node.inert,
-          width: node.getBoundingClientRect().width,
-        }));
-        const entering = phase === 'enter';
-        assert.equal(state.open, entering, story);
-        assert.equal(state.inert, !entering, story);
-        assert.ok(entering ? state.focus : state.returned, story);
-        if (!entering) {
-          assert.equal(
-            await page.$eval(
-              opener,
-              (button) => button.dataset.expandedOnReturn,
-            ),
-            'false',
-            story,
-          );
-        }
-        assert.equal(state.backdrop, animated, story);
-        assert.equal(state.width > 0, entering || animated, story);
-      },
-    });
-    assert.equal(
-      await page.$eval(dialog, (node) => node.getClientRects().length),
-      0,
-    );
+          assert.equal(state.open, entering, label);
+          assert.equal(state.inert, !entering, label);
+          assert.ok(entering ? state.focus : state.returned, label);
+          if (!entering) assert.equal(state.expanded, 'false', label);
+          // When the top layer drops immediately, the wrapper finishes the scrim fade.
+          assert.equal(state.scrim, animated && !entering && !overlay, label);
+          const backdrop = running.filter((a) => a.pseudo === '::backdrop');
+          if (animated && (entering || overlay)) {
+            for (const property of reduced
+              ? ['opacity']
+              : ['opacity', 'backdrop-filter']) {
+              const effect = backdrop.find((a) => a.property === property);
+              assert.ok(
+                effect && Math.abs(effect.duration - duration) < 1,
+                label + ' backdrop ' + property,
+              );
+              assert.equal(
+                effect.easing,
+                entering
+                  ? 'cubic-bezier(0, 0, 0.2, 1)'
+                  : 'cubic-bezier(0.4, 0, 1, 1)',
+                label,
+              );
+            }
+          } else assert.deepEqual(backdrop, [], label);
+          assert.equal(state.width > 0, entering || animated, label);
+          if (entering || animated)
+            assert.equal(state.position, 'fixed', label);
+        },
+      });
+      await hidden();
+    }
     if (story === 'offcanvas') {
       await toggle();
-      await page.keyboard.press('Escape');
+      await escape();
       await toggle();
       await paint(page);
       assert.ok(
@@ -234,15 +349,161 @@ async function checkOffcanvas({ page, open, pair, reduced, skin }) {
             node.matches(':modal,:popover-open'),
         ),
       );
-      await page.$eval('.js-offcanvas__close', (button) => button.click());
+      await close();
       await settle(page, dialog);
-      assert.equal(
-        await page.$eval(dialog, (node) => node.getClientRects().length),
-        0,
-      );
+      await hidden();
     }
   }
   await page.setViewport({ width: 1280, height: 800 });
+}
+
+async function checkDatePicker({ page, open, pair, skin, reduced }) {
+  const dialog = '.js-form-input__picker';
+  const trigger = '.js-form-input__picker-trigger';
+  const source = '.js-form-input__picker-source';
+  await open(
+    'components-forms-form-inputs--textfield',
+    dialog,
+    'inputType:date',
+  );
+  // Firefox keeps its native calendar. Exercise the rendered dialog's
+  // transitions separately without spoofing a second picker trigger.
+  if (firefox) {
+    assert.ok(await page.$eval(trigger, (button) => button.hidden));
+    await page.focus(source);
+    assert.ok(
+      await page.$eval(
+        source,
+        (field) =>
+          field.type === 'date' &&
+          !field.disabled &&
+          field === document.activeElement,
+      ),
+    );
+    console.log(
+      'Firefox native date field and hidden enhancement trigger passed',
+    );
+  } else {
+    await page.waitForSelector(trigger, { visible: true });
+    await page.focus(trigger);
+  }
+  await pair(
+    dialog,
+    firefox
+      ? () => page.$eval(dialog, (d) => d.showModal())
+      : () => page.keyboard.press('Enter'),
+    firefox
+      ? () => page.$eval(dialog, (d) => d.close())
+      : () => page.keyboard.press('Escape'),
+    {
+      self: true,
+      properties: ['opacity', skin === 'air' ? 'scale' : 'translate'],
+      reduced: ['opacity'],
+      duration:
+        skin === 'air' ? (reduced ? air.feedback : air.structural) : 333,
+      toggle: true,
+      check(phase, running, state) {
+        const entering = phase === 'enter';
+        assert.equal(state.open, entering);
+        assert.equal(state.focus, entering);
+        assert.equal(state.width > 0, entering || skin !== 'none');
+      },
+    },
+  );
+  await page.waitForFunction(
+    (q) => !document.querySelector(q).getClientRects().length,
+    {},
+    dialog,
+  );
+  assert.ok(
+    await page.$eval(
+      firefox ? source : trigger,
+      (node) => node === document.activeElement,
+    ),
+  );
+  if (firefox)
+    console.log(
+      'Firefox Date Picker dialog CSS via showModal() and close() passed',
+    );
+}
+
+/** Sample the outgoing message itself. Its CTA may have a separate press transition. */
+async function checkDismissal({ page, open, skin, reduced }, name) {
+  const button = `.js-${name}__dismiss:not([hidden])`;
+  const announcement = name === 'announcement';
+  await open(
+    `components-${name}--${name}`,
+    button,
+    `${name}__dismissible:!true`,
+  );
+  const result = await page.$eval(
+    button,
+    async (dismiss, isAnnouncement) => {
+      const box = dismiss.closest(
+        isAnnouncement ? '.js-announcement' : '.js-status__message',
+      );
+      const next = isAnnouncement
+        ? document.createElement('button')
+        : box.nextElementSibling.querySelector('.js-status__dismiss');
+      if (isAnnouncement) box.after(next);
+      dismiss.focus();
+      const before = box.getBoundingClientRect().height;
+      dismiss.click();
+      const returned = document.activeElement === next;
+      const effects = box.getAnimations();
+      // Repeated behavior attachment must not restart an in-flight exit.
+      window.Drupal.behaviors[
+        isAnnouncement ? 'emulsifyAnnouncement' : 'emulsifyStatus'
+      ].attach(box);
+      const same =
+        effects.length === box.getAnimations().length &&
+        effects.every((effect) => box.getAnimations().includes(effect));
+      const fade = effects.find((a) =>
+        a.effect.getKeyframes().some((k) => 'opacity' in k),
+      );
+      for (const effect of effects)
+        effect.currentTime = effect.effect.getTiming().duration / 2;
+      const halfway = box.getBoundingClientRect().height;
+      const opacity = Number(getComputedStyle(box).opacity);
+      await Promise.all(effects.map((a) => a.finished));
+      await new Promise((r) =>
+        requestAnimationFrame(() => requestAnimationFrame(r)),
+      );
+      return {
+        before,
+        halfway,
+        opacity,
+        returned,
+        same,
+        duration: fade?.effect.getTiming().duration,
+        count: effects.length,
+        hidden:
+          (isAnnouncement ? !box.isConnected : box.hidden && box.isConnected) &&
+          !box.getClientRects().length,
+        focused: document.activeElement === next,
+      };
+    },
+    announcement,
+  );
+  const label = `${skin} ${name} reduced=${reduced} ${JSON.stringify(result)}`;
+  assert.ok(
+    result.returned && result.focused && result.same && result.hidden,
+    label,
+  );
+  if (skin === 'none') {
+    assert.equal(result.count, 0, label);
+    assert.equal(result.halfway, 0, label);
+    return;
+  }
+  assert.equal(
+    result.duration,
+    skin === 'air' ? (reduced ? air.feedback : air.structural) : 333,
+    label,
+  );
+  assert.ok(result.opacity > 0 && result.opacity < 1, label);
+  if (announcement && !reduced)
+    assert.ok(result.halfway > 0 && result.halfway < result.before, label);
+  if (reduced) assert.equal(result.halfway, result.before, label);
 }
 
 /** A smooth scroll that has not painted yet must not undo the second selection. */
@@ -272,7 +533,6 @@ async function checkSlider({ page, open }) {
 }
 
 async function checkDisclosures({ page, open, pair, reduced, skin }) {
-  const instant = reduced || skin === 'none';
   const summary = '.disclosure__summary';
   const press = () => page.keyboard.press('Enter');
   for (const style of ['default', 'show-more']) {
@@ -296,26 +556,48 @@ async function checkDisclosures({ page, open, pair, reduced, skin }) {
           ]),
           [expanded, true],
         );
-        // Chromium omits ::details-content from getAnimations(). Sample its size mid-flight.
+        // Chromium omits ::details-content from getAnimations(). Sample the
+        // live fold or fade, then wait for it to finish before the next leg.
         await page.waitForFunction(
-          (instant, expanded) => {
+          (skin, reduced, expanded) => {
             const style = getComputedStyle(
               document.querySelector('.disclosure__details'),
               '::details-content',
             );
+            if (skin === 'none')
+              return (style.contentVisibility === 'visible') === expanded;
+            if (style.contentVisibility !== 'visible') return false;
             const full =
               document.querySelector('.disclosure__body').offsetHeight;
             const size = parseFloat(style.blockSize);
-            return instant
-              ? (style.contentVisibility === 'visible') === expanded
-              : style.contentVisibility === 'visible' &&
-                  size > 0 &&
-                  size < full;
+            return reduced
+              ? +style.opacity > 0 &&
+                  +style.opacity < 1 &&
+                  Math.abs(size - full) < 1
+              : size > 0 && size < full;
           },
           { timeout: 1500 },
-          instant,
+          skin,
+          reduced,
           expanded,
         );
+        if (skin !== 'none')
+          await page.waitForFunction(
+            (expanded) => {
+              const style = getComputedStyle(
+                document.querySelector('.disclosure__details'),
+                '::details-content',
+              );
+              if (!expanded) return style.contentVisibility === 'hidden';
+              const body = document.querySelector('.disclosure__body');
+              return (
+                +style.opacity === 1 &&
+                Math.abs(parseFloat(style.blockSize) - body.offsetHeight) < 1
+              );
+            },
+            { timeout: 1500 },
+            expanded,
+          );
       },
     });
     const reverse = style === 'default' ? click : press;
@@ -391,8 +673,8 @@ async function checkAccordion({ page, open, skin, reduced }) {
     '.js-accordion__toggle[data-once~="emulsify-accordion-toggle"]';
   const panelSelector = '.js-accordion__panel';
   await open(story, toggle);
-  const instant = reduced || skin === 'none';
-  const duration = skin === 'air' ? air.structural : 333;
+  const duration =
+    skin === 'air' ? (reduced ? air.feedback : air.structural) : 333;
   for (const opening of [true, false]) {
     const leg = await page.$eval(toggle, (button) => {
       const panel = document.getElementById(
@@ -408,12 +690,14 @@ async function checkAccordion({ page, open, skin, reduced }) {
           return [a.transitionProperty, { duration, delay, easing }];
         }),
       );
-      const size = timing.height ?? timing['block-size'];
+      const motion = timing.height ?? timing['block-size'] ?? timing.opacity;
       const samples = [];
-      if (size) {
+      if (motion) {
         for (let i = 1; i < 10; i += 1) {
-          for (const a of transitions) a.currentTime = (size.duration * i) / 10;
-          samples.push([height(), getComputedStyle(panel).contentVisibility]);
+          for (const a of transitions)
+            a.currentTime = (motion.duration * i) / 10;
+          const style = getComputedStyle(panel);
+          samples.push([height(), style.contentVisibility, +style.opacity]);
         }
         for (const a of transitions) a.finish();
       }
@@ -423,17 +707,39 @@ async function checkAccordion({ page, open, skin, reduced }) {
     const label = JSON.stringify({ skin, reduced, opening, ...leg });
     assert.equal(opening ? start : end, 0, label);
     assert.ok((opening ? end : start) > 0, label);
-    if (instant) {
+    if (skin === 'none') {
       assert.deepEqual(timing, {}, label);
       continue;
     }
-    const size = timing.height ?? timing['block-size'];
-    assert.ok(size && Math.abs(size.duration - duration) < 1, label);
+    const motion = reduced
+      ? timing.opacity
+      : (timing.height ?? timing['block-size']);
+    assert.ok(motion && Math.abs(motion.duration - duration) < 1, label);
     assert.equal(
-      size.easing,
+      motion.easing,
       opening ? 'cubic-bezier(0, 0, 0.2, 1)' : 'cubic-bezier(0.4, 0, 1, 1)',
       label,
     );
+    if (reduced) {
+      assert.deepEqual(
+        Object.keys(timing).sort(),
+        ['content-visibility', 'opacity'],
+        label,
+      );
+      let previous = opening ? 0 : 1;
+      for (const [height, visibility, opacity] of samples) {
+        assert.equal(height, opening ? end : start, label);
+        assert.equal(visibility, 'visible', label);
+        assert.ok(
+          opening
+            ? previous < opacity && opacity < 1
+            : previous > opacity && opacity > 0,
+          label,
+        );
+        previous = opacity;
+      }
+      continue;
+    }
     assert.ok(Math.abs(timing.opacity.duration - duration * 0.7) < 1, label);
     assert.ok(
       Math.abs(timing.opacity.delay - (opening ? duration * 0.3 : 0)) < 1,
@@ -453,7 +759,7 @@ async function checkAccordion({ page, open, skin, reduced }) {
   }
 
   // Interrupt the opening while the content is visible and fold from that height.
-  if (!instant) {
+  if (!reduced && skin !== 'none') {
     const heights = await page.$eval(toggle, (button) => {
       const panel = document.getElementById(
         button.getAttribute('aria-controls'),
@@ -554,19 +860,18 @@ async function checkTabPanels({ page, open, reduced, skin }) {
     );
     const label = `${skin} panel ${index} ${JSON.stringify(effects)}`;
     assert.ok(selected, label);
-    assert.equal(limit, skin === 'air' ? air.structural : 333, label);
-    assert.equal(effects.length, reduced ? 0 : 1, label);
-    if (!reduced) {
-      const [fade] = effects;
-      assert.ok(fade.opacity[0] < 1 && fade.opacity.at(-1) === 1, label);
-      assert.ok(fade.duration > 0 && fade.duration < limit, label);
-      assert.ok(
-        Math.abs(fade.duration - (skin === 'air' ? air.feedback : 166.5)) < 1,
-        label,
-      );
-      duration ??= fade.duration;
-      assert.equal(fade.duration, duration, label);
+    if (skin === 'none') {
+      assert.deepEqual(effects, [], label);
+      continue;
     }
+    assert.equal(limit, skin === 'air' ? air.structural : 333, label);
+    assert.equal(effects.length, 1, label);
+    const [fade] = effects;
+    assert.ok(fade.opacity[0] < 1 && fade.opacity.at(-1) === 1, label);
+    const expected = skin === 'air' ? air.feedback : reduced ? 333 : 166.5;
+    assert.ok(Math.abs(fade.duration - expected) < 1, label);
+    duration ??= fade.duration;
+    assert.equal(fade.duration, duration, label);
     await settle(page, widget);
   }
 }
@@ -799,7 +1104,7 @@ async function checkNavigation({ page, open, pair, reduced, skin }) {
       assert.equal(actual.hidden, !expanded, name);
       assert.ok(actual.focused, name);
       // A fading panel must stop accepting input immediately. Other closures stay instant.
-      if (!expanded && skin === 'air' && name !== 'section')
+      if (!expanded && skin !== 'none')
         assert.ok(!actual.visible || actual.inert, name);
       else assert.equal(actual.visible, expanded, name);
     };
@@ -818,11 +1123,61 @@ async function checkNavigation({ page, open, pair, reduced, skin }) {
         reduced: [],
       },
     );
+    const panel = await page.$eval(
+      selector,
+      (toggle) => '#' + CSS.escape(toggle.getAttribute('aria-controls')),
+    );
+    await pair(
+      panel,
+      () => press('Enter', true),
+      () => press('Escape', false),
+      {
+        self: true,
+        properties:
+          skin === 'air' && name === 'section'
+            ? ['opacity']
+            : ['opacity', skin === 'classic' ? 'translate' : 'scale'],
+        reduced: ['opacity'],
+        duration:
+          skin === 'air' ? (reduced ? air.feedback : air.structural) : 333,
+      },
+    );
     for (const expanded of [true, false, true, false]) {
       await page.click(selector);
       await state(expanded);
     }
   }
+
+  // Breadcrumbs starts at the current page so Next is initially hidden.
+  await open(
+    'components-navigation-breadcrumbs--breadcrumbs',
+    '.breadcrumbs[data-menu-scroll-state="start"]',
+    'breadcrumbCount:6;narrowPreview:!true',
+  );
+  const next = '.breadcrumbs [data-menu-scroll="next"]';
+  const move = async (start) => {
+    await page.$eval(
+      '.breadcrumbs .js-menu__scroller',
+      (row, start) =>
+        row.scrollTo({
+          left: start ? 0 : row.scrollWidth,
+          behavior: 'instant',
+        }),
+      start,
+    );
+    await page.waitForSelector(next + (start ? ':enabled' : ':disabled'));
+  };
+  await pair(
+    next,
+    () => move(true),
+    () => move(false),
+    {
+      self: true,
+      properties: ['opacity', 'visibility'],
+      reduced: ['opacity', 'visibility'],
+      duration: skin === 'air' ? air.feedback : 333,
+    },
+  );
 
   const link = '.js-back-to-top';
   await open('components-back-to-top--back-to-top', '.sb-back-to-top__article');
@@ -857,12 +1212,16 @@ async function checkNavigation({ page, open, pair, reduced, skin }) {
     {
       properties: skin === 'none' ? [] : ['translate', 'opacity', 'visibility'],
       self: true,
-      reduced: [],
-      async check() {
-        if (!reduced && skin !== 'none')
-          assert.equal(
-            await page.$eval(link, (el) => getComputedStyle(el).visibility),
-            'visible',
+      reduced: ['opacity', 'visibility'],
+      duration: skin === 'air' ? (reduced ? air.feedback : air.spatial) : 333,
+      async check(phase) {
+        if (skin !== 'none')
+          assert.deepEqual(
+            await page.$eval(link, (el) => {
+              const { visibility, interactivity } = getComputedStyle(el);
+              return [visibility, interactivity];
+            }),
+            ['visible', phase === 'enter' ? 'auto' : 'inert'],
           );
       },
     },
@@ -928,7 +1287,7 @@ function checkPanelFrame(
   const easing = opening
     ? 'cubic-bezier(0, 0, 0.2, 1)'
     : 'cubic-bezier(0.4, 0, 1, 1)';
-  const timing = `${air.structural / 1000}s ${easing}`;
+  const timing = `${(reduced ? air.feedback : air.structural) / 1000}s ${easing}`;
   label += ` ${JSON.stringify(sample)}`;
   assert.equal(sample.direction, dir, label);
   assert.equal(sample.open, opening, label);
@@ -1101,9 +1460,21 @@ async function checkForms({ page, open, pair, reduced, skin }) {
     label,
     'inputType:email;form_input__label_style:floating;form_input__placeholder:Email',
   );
+  // The field is the story's last tab stop. Tabbing into browser chrome
+  // can leave it as the document's active element, especially in CI.
+  await page.$eval(label, (node) => {
+    const next = document.createElement('button');
+    next.id = 'after-field';
+    node.parentElement.after(next);
+  });
   await pair(label, () => page.focus('input[type=email]'), key('Tab'), {
     properties: ['translate'],
     reduced: [],
+    async check(phase) {
+      assert.ok(
+        await focused(phase === 'enter' ? 'input[type=email]' : '#after-field'),
+      );
+    },
   });
 
   // Chrome exposes the native picker through computed styles, not getAnimations().
@@ -1111,26 +1482,34 @@ async function checkForms({ page, open, pair, reduced, skin }) {
   await open(fields + 'select', select);
   await page.focus(select);
   for (const opening of [true, false]) {
-    await page.keyboard.press(opening ? 'Space' : 'Escape');
-    if (skin !== 'none')
-      await page.waitForFunction(
-        (query, entering, stationary) => {
-          const field = document.querySelector(query);
-          const style = getComputedStyle(field, '::picker(select)');
-          const scaling = Number(style.scale) > 0.96 && Number(style.scale) < 1;
-          return (
-            field.matches(':open') === entering &&
-            style.overlay === 'auto' &&
-            +style.opacity > 0 &&
-            +style.opacity < 1 &&
-            (stationary ? style.scale === 'none' : scaling)
+    // Arm the frame sampler before the keypress. A reduced fade can finish
+    // before the keyup response makes it back to the driver.
+    const transition =
+      skin === 'none'
+        ? null
+        : page.waitForFunction(
+            (query, entering, stationary) => {
+              const field = document.querySelector(query);
+              const style = getComputedStyle(field, '::picker(select)');
+              const scaling =
+                Number(style.scale) > 0.96 && Number(style.scale) < 1;
+              return (
+                field.matches(':open') === entering &&
+                style.overlay === 'auto' &&
+                +style.opacity > 0 &&
+                +style.opacity < 1 &&
+                (stationary ? style.scale === 'none' : scaling)
+              );
+            },
+            { timeout: 1500 },
+            select,
+            opening,
+            reduced,
           );
-        },
-        { timeout: 1500 },
-        select,
-        opening,
-        reduced,
-      );
+    await Promise.all([
+      transition,
+      page.keyboard.press(opening ? 'Space' : 'Escape'),
+    ]);
     await page.waitForFunction(
       (query, visible) => {
         const picker = getComputedStyle(
@@ -1167,7 +1546,7 @@ async function checkForms({ page, open, pair, reduced, skin }) {
 }
 
 /** Exercise both a trigger and effects applied to its descendants. */
-async function checkFeedback({ open, page, pair, skin }) {
+async function checkFeedback({ open, page, pair, skin, reduced }) {
   const leave = () => page.mouse.move(1, 1);
   const hover = (selector) => () => page.hover(selector);
   await leave();
@@ -1187,13 +1566,22 @@ async function checkFeedback({ open, page, pair, skin }) {
       duration: skin === 'air' ? air.spatial : 200,
       easing: skin === 'air' ? 'cubic-bezier(0.4, 0, 0.2, 1)' : null,
       reduced: [],
-      check(phase, running) {
-        if (skin === 'air') {
+      async check(phase, running) {
+        if (skin === 'air' || reduced) {
+          const label = `${skin} play button changed size on ${phase}`;
           assert.ok(
             !running.some(({ property }) =>
               ['scale', 'transform'].includes(property),
             ),
-            `Air play button changed size on ${phase}`,
+            label,
+          );
+          assert.deepEqual(
+            await page.$eval(play, (button) => {
+              const { scale, transform } = getComputedStyle(button);
+              return [scale, transform];
+            }),
+            ['none', 'none'],
+            label,
           );
         }
       },
@@ -1315,23 +1703,61 @@ async function checkPress({ open, page, skin, reduced }) {
 }
 
 /** Fill mode keeps the Stats Group entrance inspectable even on a slow runner. */
-async function checkEntrance({ open, page, reduced, skin }) {
-  const item = '[data-stats-group-animate="true"] .stats-group__item';
-  await open(
-    'components-stats-group--stats-group',
-    item,
-    'stats_group__animate:!true',
-  );
-  const effects = await page.$eval(item, (node) =>
-    node
-      .getAnimations()
-      .map((a) => [a.animationName, a.effect.getTiming().duration]),
-  );
+async function checkFirstFrame(
+  { page, open, skin, reduced },
+  story,
+  selector,
+  args,
+  names,
+) {
+  await open(story, selector, args);
+  // Restart the first paint synchronously. A slow font load can outlast
+  // the entire feedback interval before Puppeteer sees the story.
+  const effects = await page.$eval(selector, (node) => {
+    const copy = node.cloneNode(true);
+    node.replaceWith(copy);
+    return copy.getAnimations().map((a) => {
+      const { duration, delay } = a.effect.getTiming();
+      return [a.animationName, duration, delay];
+    });
+  });
+  const expected = skin === 'none' ? [] : reduced ? ['motion-fade-in'] : names;
+  const duration =
+    skin === 'air' ? (reduced ? air.feedback : air.entrance) : 333;
   assert.deepEqual(
     effects,
-    reduced || skin === 'none'
-      ? []
-      : [['motion-slide-in-from-bottom', skin === 'air' ? air.entrance : 333]],
+    expected.map((name) => [name, duration, 0]),
+    skin + ' ' + story,
+  );
+}
+
+function checkEntrance(context) {
+  return checkFirstFrame(
+    context,
+    'components-stats-group--stats-group',
+    '[data-stats-group-animate="true"] .stats-group__item',
+    'stats_group__animate:!true',
+    ['motion-slide-in-from-bottom'],
+  );
+}
+
+function checkProcess(context) {
+  return checkFirstFrame(
+    context,
+    'components-process-list--process-list',
+    '.process-list__list',
+    '',
+    ['motion-slide-in-from-bottom'],
+  );
+}
+
+function checkFieldError(context) {
+  return checkFirstFrame(
+    context,
+    'components-forms-form-inputs--textfield',
+    '.form-item--error-message',
+    'inputType:email;form_input__error:Enter a valid email address',
+    ['motion-slide-in-from-top', 'motion-fade-in'],
   );
 }
 
@@ -1359,8 +1785,10 @@ async function checkRolling({ open, page, reduced, skin }) {
         }),
       }));
     await open(id, group, 'statsGroupFormattedMetrics:!true' + animate);
+    await settle(page, group);
     const baseline = await snapshot();
     await open(id, group, args + animate);
+    await settle(page, group);
     assert.deepEqual(await snapshot(), baseline);
     assert.deepEqual(await plain(), values);
     return;
@@ -1439,51 +1867,89 @@ async function checkRolling({ open, page, reduced, skin }) {
   await page.setViewport(viewport);
 }
 
+// Each row exercises both motion preferences in every applicable skin.
+// The cross-browser rows avoid Chromium-only APIs such as the native picker.
+const common = [
+  ['Offcanvas panes, modal, Gallery and Header drawer', checkOffcanvas],
+  ['Hero first paint', checkHeroEntrance],
+  [
+    'Announcement dismissal',
+    (context) => checkDismissal(context, 'announcement'),
+  ],
+  ['Date Picker opening and closing', checkDatePicker],
+];
+const coverage = [
+  ...common,
+  ['Accordion opening, closing and reversal', checkAccordion],
+  ['Disclosure opening and closing', checkDisclosures],
+  ['Tabs panel selection', checkTabPanels],
+  ['Tabs indicator landing', checkTabs, ['air']],
+  ['Navigation and Back to Top', checkNavigation],
+  ['Floating panel entrances and exits', checkFloatingPanels, ['air']],
+  ['Form control changes', checkForms],
+  ['Slider selection reversal', checkSlider],
+  ['Hover and keyboard focus', checkFeedback],
+  ['Press and release', checkPress],
+  ['Stats Group entrance', checkEntrance],
+  ['Ambient gradient motion', checkAmbient],
+  ['Stats Group rolling numerals', checkRolling],
+  ['Status dismissal', (context) => checkDismissal(context, 'status')],
+  ['Process List entrance', checkProcess],
+  ['Field error appearance', checkFieldError],
+  ['Other component interactions', checkOtherStates],
+];
+
+const {
+  values: { browser },
+} = parseArgs({
+  options: { browser: { type: 'string', default: 'chrome' } },
+});
+assert.ok(['chrome', 'firefox'].includes(browser), 'Choose chrome or firefox');
+const firefox = browser === 'firefox';
 const server = await startPaletteServer('.out');
 try {
-  const browser = await launch({
-    headless: process.env.EMULSIFY_TEST_HEADED !== '1',
-    defaultViewport: { width: 1280, height: 800 },
-  });
-  try {
-    const page = await browser.newPage();
-    page.setDefaultTimeout(8000);
-    await checkColdHeroEntrance(page, server.baseUrl);
-    for (const skin of ['air', 'classic', 'none']) {
-      for (const reduced of [false, true]) {
+  // Puppeteer's media emulation uses CDP. Firefox reads this OS preference
+  // at launch, so it needs a fresh profile for each setting.
+  for (const reduced of [false, true]) {
+    const instance = await launch({
+      browser,
+      headless: process.env.EMULSIFY_TEST_HEADED !== '1',
+      defaultViewport: { width: 1280, height: 800 },
+      ...(firefox && {
+        extraPrefsFirefox: { 'ui.prefersReducedMotion': Number(reduced) },
+      }),
+    });
+    try {
+      const page = await instance.newPage();
+      page.setDefaultTimeout(8000);
+      if (!firefox)
         await page.emulateMediaFeatures([
           {
             name: 'prefers-reduced-motion',
             value: reduced ? 'reduce' : 'no-preference',
           },
         ]);
+      assert.equal(
+        await page.evaluate(
+          () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+        ),
+        reduced,
+        browser,
+      );
+      if (!reduced) await checkColdHeroEntrance(page, server.baseUrl);
+      for (const skin of ['air', 'classic', 'none']) {
         const context = preview(page, server.baseUrl, skin, reduced);
-        for (const check of [
-          checkAccordion,
-          checkOffcanvas,
-          checkDisclosures,
-          ...(skin !== 'none' ? [checkTabPanels] : []),
-          ...(skin === 'air' ? [checkTabs] : []),
-          checkNavigation,
-          ...(skin === 'air' ? [checkFloatingPanels] : []),
-          checkForms,
-          checkSlider,
-          checkFeedback,
-          checkPress,
-          checkEntrance,
-          checkHeroEntrance,
-          checkAmbient,
-          checkRolling,
-        ]) {
+        for (const [name, check, skins] of firefox ? common : coverage) {
+          if (skins && !skins.includes(skin)) continue;
           await check(context);
           console.log(
-            `${skin} ${reduced ? 'reduced' : 'normal'} ${check.name} passed`,
+            `${browser} ${skin} ${reduced ? 'reduced' : 'normal'} ${name} passed`,
           );
         }
       }
+    } finally {
+      await instance.close();
     }
-  } finally {
-    await browser.close();
   }
 } finally {
   await server.close();

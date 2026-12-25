@@ -434,6 +434,7 @@ function enhanceCombobox(source) {
   const navigation = new Combobox(editor, list, {
     tabInsertsSuggestions: false,
   });
+  let exit;
   // A combobox implicitly has a listbox popup. Keep aria-controls pointing
   // directly to that list without the library's redundant popup declaration.
   editor.removeAttribute('aria-haspopup');
@@ -484,8 +485,36 @@ function enhanceCombobox(source) {
   function close() {
     navigation.stop();
     // Stop pointer selection as soon as the list starts to fade.
-    if (!list.hidden) list.inert = true;
+    if (list.hidden) return;
+    list.inert = true;
     list.hidden = true;
+    if (list.getAnimations && !CSS.supports('overlay: auto')) {
+      // Filtering replaces the options synchronously. Flush styles only
+      // when the list remains closed at the end of the update.
+      queueMicrotask(
+        /** Release the retained list after its own fade, or immediately. */
+        () => {
+          if (signal.aborted || !list.hidden) return;
+          const fade = list.getAnimations().find(
+            /**
+             * Select the exit without waiting for a child option.
+             * @param {Animation} effect - A running list effect.
+             * @returns {boolean} Whether this is the opacity transition.
+             */
+            (effect) => effect.transitionProperty === 'opacity',
+          );
+          exit = fade;
+          /** An interrupted exit must not release a later one. */
+          function finish() {
+            if (signal.aborted || exit !== fade) return;
+            list.inert = false;
+            exit = undefined;
+          }
+          if (fade) fade.finished.then(finish, finish);
+          else finish();
+        },
+      );
+    }
   }
 
   /**
@@ -792,6 +821,7 @@ function enhanceCombobox(source) {
     // Keep the previous choices visible through an empty result's exit.
     if (!suggestions.childElementCount) return;
     list.replaceChildren(suggestions);
+    exit = undefined;
     list.inert = false;
     list.hidden = false;
     positionList(frame, list);

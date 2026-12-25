@@ -4,6 +4,7 @@
 @use '../../../../../skins/air/lib/form-field' as field;
 @use '../../../../../skins/air/lib/glass';
 @use '../../../../../skins/air/lib/interaction';
+@use '../../date-picker-motion';
 
 @include skin {
   [data-form-input-picker-ready] {
@@ -34,10 +35,14 @@
   }
 
   .form-input__picker {
-    // Unlike the native select picker, the date/time picker opens a modal.
-    @include glass.glass(regular, $backdrop: always, $elevation: modal);
+    // The picker shares the combobox panel's glass but opens as a modal.
+    @include glass.elevation(modal);
     @include glass.glass-group;
-    @include glass.edge;
+    @include interaction.panel(
+      dialog,
+      var(--local-form-input-picker-origin, top)
+    );
+    @include date-picker-motion.exit;
 
     border-radius: var(--r-xl);
     color: var(--clr-body);

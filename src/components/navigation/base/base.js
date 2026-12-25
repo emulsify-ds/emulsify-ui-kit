@@ -498,6 +498,7 @@ Drupal.behaviors.emulsifyMenu = (
       // Only a panel that was open has an exit. Leave initial and
       // project-supplied inert states alone, in either attachment order.
       const opened = new Set();
+      const exits = new WeakMap();
       controller.signal.addEventListener(
         'abort',
         /** Restore panels for a later attachment or no-script rendering. */
@@ -535,7 +536,38 @@ Drupal.behaviors.emulsifyMenu = (
           }
           const { expanded, region } = event.detail;
           if (expanded && !region.inert) opened.add(region);
-          if (opened.has(region)) region.inert = !expanded;
+          if (opened.has(region)) {
+            exits.delete(region);
+            region.inert = !expanded;
+            if (
+              !expanded &&
+              region.getAnimations &&
+              !CSS.supports('overlay: auto')
+            ) {
+              const fade = region.getAnimations().find(
+                /**
+                 * Find the list's exit, excluding nested controls.
+                 *
+                 * @param {Animation} effect - An effect on the list.
+                 * @returns {boolean} Whether it fades the list.
+                 */
+                (effect) => effect.transitionProperty === 'opacity',
+              );
+
+              /** An interrupted exit must not clear a subsequent one. */
+              function finish() {
+                if (exits.get(region) !== fade) return;
+                exits.delete(region);
+                if (!controller.signal.aborted && region.hidden)
+                  region.inert = false;
+              }
+
+              if (fade) {
+                exits.set(region, fade);
+                fade.finished.then(finish, finish);
+              } else region.inert = false;
+            }
+          }
           // A hidden root toggle can reopen its panel on a wide viewport.
           if (toggle.hidden) return;
           const label = fallbackLabelFor(toggle);

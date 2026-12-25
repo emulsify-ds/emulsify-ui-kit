@@ -20,7 +20,7 @@
 }
 
 // Floating panels keep their trigger-facing edge fixed. The native picker
-// also needs overlay to stay in the top layer until the exit finishes.
+// and dialog also need overlay to stay in the top layer through the exit.
 @mixin panel($kind: disclosure, $origin: top) {
   $picker: $kind == picker;
   $target: if(sass($picker): '::picker(select)'; else: '');
@@ -31,7 +31,12 @@
   $open: if(sass($picker): ':open'; else: ':not([hidden])');
   $closed: if(sass($picker): ':not(:open)'; else: '[hidden][inert]');
   $effects: (opacity, scale, display);
-  @if $picker {
+  @if $kind == dialog {
+    $shown: ':is([open], [inert])';
+    $open: '[open]';
+    $closed: '[inert]';
+  }
+  @if $picker or $kind == dialog {
     $effects: (opacity, scale, display, overlay);
   }
 

@@ -6,6 +6,7 @@ import once from '../../../node_modules/@drupal/once/src/once.js';
 
 import { createTwigTestRenderer } from '../../helpers/twig.js';
 
+const { jest } = import.meta;
 const { loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:offcanvas');
 
@@ -219,6 +220,65 @@ test('before native focus return the surface is inert and the trigger collapsed'
   expect(dialog.inert).toBe(false);
   toggle('closed');
   expect(dialog.inert).toBe(false);
+});
+
+test('a fallback fade releases inert and cannot hide a reopened dialog', async () => {
+  const { wrapper, dialog, trigger } = render({ offcanvas__type: 'modal' });
+  mockNativeDialog(dialog);
+  behavior.attach(wrapper);
+  // Simulate the fixed exit box in a browser without overlay transitions.
+  const supports = jest.spyOn(window.CSS, 'supports').mockReturnValue(false);
+  dialog.style.display = 'flex';
+  const toggle = (newState) =>
+    dialog.dispatchEvent(
+      Object.assign(new Event('beforetoggle'), { newState }),
+    );
+  function dismiss() {
+    const fade = Promise.withResolvers();
+    dialog.getAnimations = () => [
+      {
+        transitionProperty: 'opacity',
+        finished: fade.promise,
+        effect: { getComputedTiming: () => ({ endTime: 160 }) },
+      },
+    ];
+    toggle('closed');
+    dialog.close();
+    expect(dialog.inert).toBe(true);
+    expect(document.activeElement).toBe(trigger);
+    return fade;
+  }
+
+  jest.useFakeTimers();
+  try {
+    trigger.click();
+    const first = dismiss();
+    toggle('open');
+    trigger.click();
+    const second = dismiss();
+    first.resolve();
+    await first.promise;
+    expect(dialog.inert).toBe(true);
+    second.resolve();
+    await second.promise;
+    expect(dialog.inert).toBe(false);
+
+    toggle('open');
+    trigger.click();
+    dismiss();
+    jest.advanceTimersByTime(300);
+    expect(dialog.inert).toBe(false);
+
+    toggle('open');
+    trigger.click();
+    dismiss();
+    behavior.detach(wrapper, {}, 'unload');
+    expect(jest.getTimerCount()).toBe(0);
+    expect(dialog.inert).toBe(false);
+  } finally {
+    supports.mockRestore();
+    jest.useRealTimers();
+  }
 });
 
 test('once enhances a custom-class modal and leaves Tab and Escape to the browser', () => {
