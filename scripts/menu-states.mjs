@@ -1,0 +1,260 @@
+/**
+ * @file Exercise real menu disclosures, their placement and focus across layouts.
+ */
+import assert from 'node:assert/strict';
+
+const visit = '[aria-controls$="--key-visit--submenu"]';
+const borrow = '[aria-controls$="--key-borrow--submenu"]';
+const renew = '[aria-controls$="--key-renew--submenu"]';
+const language = '.language__toggle';
+const main = '.js-main-nav [data-menu-toggle="submenu"]';
+
+async function expanded(page, selector, expected) {
+  const state = await page.$eval(selector, (button) => {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    return [button.getAttribute('aria-expanded'), panel.hidden];
+  });
+  assert.deepEqual(state, [String(expected), !expected], selector);
+}
+
+async function escape(page, selector) {
+  await page.keyboard.press('Escape');
+  await expanded(page, selector, false);
+  assert.ok(await page.$eval(selector, (el) => el.matches(':focus')), selector);
+}
+
+// Inspect the frame of the actual click. Waiting for the new panel to settle
+// could hide an outgoing panel that overlapped it for the whole entrance.
+async function replace({ page, skin, settle }, from, to) {
+  await settle();
+  const frame = await page.evaluateHandle(
+    (oldSelector, newSelector) => {
+      const panel = (selector) =>
+        document.getElementById(
+          document.querySelector(selector).getAttribute('aria-controls'),
+        );
+      const outgoing = panel(oldSelector);
+      const incoming = panel(newSelector);
+      const sample = {};
+      document.addEventListener(
+        'click',
+        () => {
+          sample.overlap = outgoing.checkVisibility({
+            opacityProperty: true,
+            visibilityProperty: true,
+          });
+          sample.entering = incoming
+            .getAnimations()
+            .some((a) => a.transitionProperty === 'opacity');
+        },
+        { once: true },
+      );
+      return sample;
+    },
+    from,
+    to,
+  );
+  await page.click(to);
+  await expanded(page, from, false);
+  await expanded(page, to, true);
+  assert.deepEqual(
+    await frame.jsonValue(),
+    {
+      overlap: false,
+      entering: skin !== 'none',
+    },
+    from + ' → ' + to,
+  );
+  await frame.dispose();
+}
+
+async function placement({ page, settle }, direction, end) {
+  await settle();
+  const result = await page.$eval(
+    borrow,
+    (button, rtl, flip) => {
+      const item = button.closest('li').getBoundingClientRect();
+      const panel = document
+        .getElementById(button.getAttribute('aria-controls'))
+        .getBoundingClientRect();
+      const edge = rtl === flip ? 'left' : 'right';
+      return {
+        wouldOverflow: rtl
+          ? item.right - panel.width < 0
+          : item.left + panel.width > document.documentElement.clientWidth,
+        aligned: Math.abs(panel[edge] - item[edge]) <= 1,
+        below: panel.top >= item.bottom && panel.top - item.bottom <= 12,
+        fits:
+          panel.left >= 0 &&
+          panel.right <= document.documentElement.clientWidth,
+      };
+    },
+    direction === 'rtl',
+    end,
+  );
+  assert.deepEqual(
+    result,
+    {
+      wouldOverflow: end,
+      aligned: true,
+      below: true,
+      fits: true,
+    },
+    direction + (end ? ' edge flip' : ' submenu placement'),
+  );
+}
+
+async function inline(ctx) {
+  const { page, open, settle } = ctx;
+  await open('navigation-main--main');
+  await page.waitForSelector('.js-main-nav[data-menu-mode="inline"]');
+  await page.$eval('.js-main-nav', (nav) => {
+    const outside = document.createElement('input');
+    outside.id = 'outside';
+    outside.type = 'checkbox';
+    outside.style.marginBlockStart = '24rem';
+    // mousedown follows pointerdown, before focus transfer can close a menu.
+    outside.onmousedown = () => {
+      outside.dataset.expanded = nav
+        .querySelector('[data-menu-toggle="submenu"]')
+        .getAttribute('aria-expanded');
+    };
+    nav.after(outside);
+  });
+  await page.click(visit);
+  await replace(ctx, visit, borrow);
+  await placement(ctx, 'ltr', false);
+  await page.focus(renew);
+  await page.keyboard.press('Space');
+  await expanded(page, renew, true);
+  await settle();
+  await page.keyboard.press('Tab');
+  assert.ok(await page.$('.main-nav__menu-list--level-2 a:focus'));
+  await escape(page, renew);
+  await expanded(page, borrow, true);
+  await escape(page, borrow);
+
+  // Tab out of the landmark. A close must not pull focus back inside.
+  await page.keyboard.press('Enter');
+  await expanded(page, borrow, true);
+  await page.focus('.main-nav__item--level-0:last-child a');
+  await page.keyboard.press('Tab');
+  await expanded(page, borrow, false);
+  assert.ok(await page.$('#outside:focus'));
+
+  await page.click(visit);
+  await settle();
+  await expanded(page, visit, true);
+  await page.click('#outside');
+  assert.ok(await page.$('#outside:focus:checked[data-expanded="false"]'));
+  await expanded(page, visit, false);
+
+  // Put Borrow at the end of the row to force a collision in each direction.
+  for (const [dir, edge] of [
+    ['ltr', true],
+    ['rtl', false],
+    ['rtl', true],
+  ]) {
+    await page.$eval(
+      borrow,
+      (button, direction, end) => {
+        document.documentElement.dir = direction;
+        const item = button.closest('li');
+        item.style.order = end ? '1' : '';
+        item.parentElement.style.justifyContent = end ? 'flex-end' : '';
+      },
+      dir,
+      edge,
+    );
+    await page.click(borrow);
+    await placement(ctx, dir, edge);
+    await page.click(borrow);
+    await settle();
+  }
+}
+
+async function header(ctx) {
+  const { page, open, settle } = ctx;
+  // Compose Header with the actual Language story. Unload before copying so
+  // the new dropdown gets its own behavior attachment and disclosure events.
+  await open('navigation-language--language', 'language__display:dropdown');
+  const markup = await page.$eval('.language', (nav) => {
+    const { emulsifyMenu, emulsifyCta } = window.Drupal.behaviors;
+    emulsifyMenu.detach(nav, {}, 'unload');
+    emulsifyCta.detach(nav, {}, 'unload');
+    return nav.outerHTML;
+  });
+  await open('header--header', 'header__show_search:!true');
+  await page.$eval(
+    '.header__search',
+    (search, dropdown) => {
+      search.insertAdjacentHTML('beforebegin', dropdown);
+      window.Drupal.attachBehaviors(search.previousElementSibling);
+    },
+    markup,
+  );
+  await page.waitForSelector('.js-main-nav[data-menu-mode="inline"]');
+  await page.click(main);
+  await replace(ctx, main, language);
+  await replace(ctx, language, '.js-search__toggle');
+  assert.ok(await page.$('.js-search__input:focus'));
+  await replace(ctx, '.js-search__toggle', main);
+  await escape(page, main);
+
+  // At 400% desktop reflow the same menu moves into Header's dialog.
+  await page.setViewport({ width: 320, height: 200 });
+  await page.waitForSelector('.js-header__nav-drawer .js-main-nav');
+  await page.click('.js-offcanvas__trigger');
+  await settle();
+  await page.click(main);
+  await expanded(page, main, true);
+  await escape(page, main);
+  assert.ok(await page.$('.js-header dialog[open]'));
+  await page.keyboard.press('Escape');
+  assert.ok(await page.$('.js-offcanvas__trigger:focus'));
+  assert.equal(await page.$('.js-header dialog[open]'), null);
+}
+
+async function touch({ page, open, settle }) {
+  await page.setViewport({ width: 1280, height: 800, hasTouch: true });
+  await open('navigation-main--main');
+  await page.tap(visit);
+  await expanded(page, visit, true);
+  await page.tap(borrow);
+  await expanded(page, visit, false);
+  await expanded(page, borrow, true);
+  await page.touchscreen.tap(8, 740);
+  await expanded(page, borrow, false);
+  await page.setViewport({ width: 320, height: 800, hasTouch: true });
+  const root = '.js-main-nav[data-menu-mode="compact"] > .js-menu__toggle';
+  await page.waitForSelector(root, { visible: true });
+  await page.tap(root);
+  await settle();
+  await page.tap(visit);
+  await settle();
+  await page.tap(borrow);
+  await expanded(page, visit, true);
+  await expanded(page, borrow, true);
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+}
+
+export async function checkMenus(ctx) {
+  const { page, skin, open } = ctx;
+  const viewport = page.viewport();
+  await inline(ctx);
+  await open('navigation-section--section');
+  const branches = '.section [data-menu-toggle="submenu"]';
+  await page.click(branches + '[aria-expanded="false"]');
+  assert.equal((await page.$$(branches + '[aria-expanded="true"]')).length, 3);
+  await header(ctx);
+  await touch(ctx);
+  await page.setViewport(viewport);
+  console.log(
+    skin,
+    'Main placement, outside dismissal, Escape, Header, touch and independent branches passed',
+  );
+}

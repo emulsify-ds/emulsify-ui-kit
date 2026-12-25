@@ -1,10 +1,11 @@
 /**
- * @file Compare Air's interaction states and check presses in both skins.
+ * @file Compare Air's interaction states, presses in both skins and menu behavior in all skins.
  */
 import assert from 'node:assert/strict';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import { contrastRatio } from '../src/util/color.js';
+import { checkMenus } from './menu-states.mjs';
 import {
   startPaletteServer,
   storybookGlobals,
@@ -343,8 +344,7 @@ async function checkEdges(page, node, card) {
 }
 
 /** Keep the preview and globals identical across each control's states. */
-async function check(page, baseUrl, scenario, control) {
-  const { story, target, args = '', selected, marker, card } = control;
+async function open(page, baseUrl, scenario, { story, args = '', target }) {
   const query = new URLSearchParams({
     id: 'components-' + story,
     viewMode: 'story',
@@ -371,6 +371,11 @@ async function check(page, baseUrl, scenario, control) {
     await settle(page);
   }
   await page.evaluate(() => document.fonts.ready);
+}
+
+async function check(page, baseUrl, scenario, control) {
+  const { story, target, args, selected, marker, card } = control;
+  await open(page, baseUrl, scenario, control);
   const node = await page.waitForSelector(target, { visible: true });
   // The only stretched card in the fixtures sits on Waves. Use a plain ground here.
   if (card)
@@ -521,6 +526,16 @@ try {
     }
   }
   assert.equal(failed, 0, `${failed} state checks failed`);
+  for (const skin of ['air', 'classic', 'none']) {
+    const scenario = { skin, colorway: values.colorway, variation: 'dark' };
+    await checkMenus({
+      page,
+      skin,
+      open: (story, args) =>
+        open(page, server.baseUrl, scenario, { story, args }),
+      settle: () => settle(page),
+    });
+  }
 } finally {
   try {
     await browser?.close();
