@@ -2351,6 +2351,7 @@
         },
         "hooks": [
           "js-menu",
+          "js-menu__columns",
           "js-menu__fallback-label",
           "js-menu__link",
           "js-menu__list",
@@ -6479,6 +6480,12 @@
         "dataAttributes": {
           "data-header-ready": [
             "true"
+          ],
+          "data-menu-layout": [
+            "mega"
+          ],
+          "data-menu-mode": [
+            "inline"
           ]
         },
         "customProperties": {
@@ -8027,6 +8034,7 @@
           "js-jump-menu",
           "js-jump-menu__list",
           "js-menu",
+          "js-menu__columns",
           "js-menu__fallback-label",
           "js-menu__link",
           "js-menu__list",
@@ -9132,6 +9140,7 @@
           "main-nav__menu-list-wrapper--level-0"
         ],
         "dataAttributes": {
+          "data-main-switch": [],
           "data-menu-collapse-on-overflow": [
             "true"
           ],
@@ -9236,6 +9245,7 @@
         "hooks": [
           "js-main-nav",
           "js-menu",
+          "js-menu__columns",
           "js-menu__fallback-label",
           "js-menu__link",
           "js-menu__list",
@@ -11757,6 +11767,7 @@
         },
         "hooks": [
           "js-menu",
+          "js-menu__columns",
           "js-menu__fallback-label",
           "js-menu__link",
           "js-menu__list",

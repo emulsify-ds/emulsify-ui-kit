@@ -1,0 +1,38 @@
+@use '../../../base' as *;
+
+// Both skins keep the panel stationary while the next set of links fades in.
+@mixin panel {
+  [data-menu-layout][data-menu-mode='inline']
+    .main-nav__item--level-0:has(> div > [aria-expanded='true']) {
+    box-shadow: inset 0 -2px var(--clr-link);
+
+    @media (forced-colors: active) {
+      outline: 2px solid Highlight;
+    }
+  }
+
+  [data-menu-mega] :is(.main-nav__overview, [role='heading']) {
+    font-size: font-size('subhead');
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-heading);
+
+    > :is(a, span) {
+      display: inline-flex;
+      align-items: center;
+      font: inherit;
+    }
+  }
+
+  .main-nav__overview > p {
+    margin: 0 space(8) space(16);
+    font-weight: normal;
+  }
+
+  .main-nav[data-menu-mode] [data-main-switch][id][data-menu-mega] {
+    transition: none;
+  }
+
+  [data-main-switch] > * {
+    animation: motion-fade-in motion-duration(feedback) $motion-easing-enter;
+  }
+}
