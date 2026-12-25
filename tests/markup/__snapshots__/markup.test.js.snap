@@ -44104,6 +44104,7 @@ exports[`Examples/Documentation Page DocumentationPage 1`] = `
                   aria-label="Main navigation"
                   class="base-menu js-main-nav js-menu main-nav"
                   data-menu-collapse-on-overflow="true"
+                  data-menu-exclusive="inline"
                   id="museum-header-navigation"
                 >
                   <button
@@ -45126,6 +45127,7 @@ exports[`Examples/Event Page EventPage 1`] = `
                   aria-label="Main navigation"
                   class="base-menu js-main-nav js-menu main-nav"
                   data-menu-collapse-on-overflow="true"
+                  data-menu-exclusive="inline"
                   id="museum-header-navigation"
                 >
                   <button
@@ -45832,6 +45834,7 @@ exports[`Examples/Home home 1`] = `
                   aria-label="Main navigation"
                   class="base-menu js-main-nav js-menu main-nav"
                   data-menu-collapse-on-overflow="true"
+                  data-menu-exclusive="inline"
                   id="example-header-navigation"
                 >
                   <button
@@ -47047,6 +47050,7 @@ exports[`Examples/Listing Page ListingPage 1`] = `
                   aria-label="Main navigation"
                   class="base-menu js-main-nav js-menu main-nav"
                   data-menu-collapse-on-overflow="true"
+                  data-menu-exclusive="inline"
                   id="museum-header-navigation"
                 >
                   <button
@@ -48083,6 +48087,7 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
                   aria-label="Main navigation"
                   class="base-menu js-main-nav js-menu main-nav"
                   data-menu-collapse-on-overflow="true"
+                  data-menu-exclusive="inline"
                   id="museum-header-navigation"
                 >
                   <button
@@ -49084,6 +49089,7 @@ exports[`Examples/News Post NewsPost 1`] = `
                   aria-label="Main navigation"
                   class="base-menu js-main-nav js-menu main-nav"
                   data-menu-collapse-on-overflow="true"
+                  data-menu-exclusive="inline"
                   id="museum-header-navigation"
                 >
                   <button
@@ -52521,6 +52527,7 @@ exports[`Examples/Search Results SearchResults 1`] = `
                   aria-label="Main navigation"
                   class="base-menu js-main-nav js-menu main-nav"
                   data-menu-collapse-on-overflow="true"
+                  data-menu-exclusive="inline"
                   id="museum-header-navigation"
                 >
                   <button
@@ -113223,6 +113230,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
             aria-label="Main navigation"
             class="base-menu js-main-nav js-menu main-nav"
             data-menu-collapse-on-overflow="true"
+            data-menu-exclusive="inline"
             id="site-header-navigation"
           >
             <button
@@ -113595,6 +113603,7 @@ exports[`src/components/header/header.component.yml base_class = renamed 1`] = `
             aria-label="Main navigation"
             class="base-menu js-main-nav js-menu main-nav"
             data-menu-collapse-on-overflow="true"
+            data-menu-exclusive="inline"
             id="site-header-navigation"
           >
             <button
@@ -113967,6 +113976,7 @@ exports[`src/components/header/header.component.yml blockname = parent 1`] = `
             aria-label="Main navigation"
             class="base-menu js-main-nav js-menu main-nav"
             data-menu-collapse-on-overflow="true"
+            data-menu-exclusive="inline"
             id="site-header-navigation"
           >
             <button
@@ -114339,6 +114349,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
             aria-label="Main navigation"
             class="base-menu js-main-nav js-menu main-nav"
             data-menu-collapse-on-overflow="true"
+            data-menu-exclusive="inline"
             id="site-header-navigation"
           >
             <button
@@ -132446,6 +132457,7 @@ exports[`src/components/navigation/language/language.component.yml language__dis
     aria-label="Languages"
     class="base-menu js-menu language"
     data-language-display="dropdown"
+    data-menu-exclusive="true"
     id="header-languages"
   >
     <button
@@ -133082,6 +133094,7 @@ exports[`src/components/navigation/main/main.component.yml CMS attributes 1`] = 
     class="base-menu contextual-region js-main-nav js-menu main-nav"
     data-cms-region="provided"
     data-menu-collapse-on-overflow="true"
+    data-menu-exclusive="inline"
     id="cms-region"
   >
     <button
@@ -133414,6 +133427,7 @@ exports[`src/components/navigation/main/main.component.yml base_class = renamed 
     aria-label="Main navigation"
     class="base-menu js-main-nav js-menu renamed"
     data-menu-collapse-on-overflow="true"
+    data-menu-exclusive="inline"
     id="main-nav"
   >
     <button
@@ -133746,6 +133760,7 @@ exports[`src/components/navigation/main/main.component.yml blockname = parent 1`
     aria-label="Main navigation"
     class="base-menu js-main-nav js-menu main-nav parent__main-nav"
     data-menu-collapse-on-overflow="true"
+    data-menu-exclusive="inline"
     id="main-nav"
   >
     <button
@@ -134078,6 +134093,7 @@ exports[`src/components/navigation/main/main.component.yml schema args 1`] = `
     aria-label="Main navigation"
     class="base-menu js-main-nav js-menu main-nav"
     data-menu-collapse-on-overflow="true"
+    data-menu-exclusive="inline"
     id="main-nav"
   >
     <button

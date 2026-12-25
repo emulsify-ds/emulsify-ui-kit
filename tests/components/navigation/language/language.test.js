@@ -190,3 +190,15 @@ test('uses the Base and CTA behaviors to open, dismiss, and return focus', () =>
   expect(panel.hidden).toBe(true);
   expect(document.activeElement).toBe(button);
 });
+
+test('only dropdowns opt in to outside dismissal', () => {
+  expect(render().hasAttribute('data-menu-exclusive')).toBe(false);
+  const menu = render({ language__display: 'dropdown' });
+  Drupal.behaviors.emulsifyCta.attach(menu);
+  Drupal.behaviors.emulsifyMenu.attach(menu);
+  const toggle = menu.querySelector('button');
+  toggle.click();
+  expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  expect(toggle.getAttribute('aria-expanded')).toBe('false');
+});

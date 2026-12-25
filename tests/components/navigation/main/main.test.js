@@ -6,6 +6,7 @@ import once from '../../../../node_modules/@drupal/once/src/once.js';
 
 import { createTwigTestRenderer } from '../../../helpers/twig.js';
 
+const { jest } = import.meta;
 const { loadTemplate } = createTwigTestRenderer();
 const main = loadTemplate('emulsify-ui-kit:main');
 
@@ -209,3 +210,138 @@ test.each([
     }
   },
 );
+
+const siblings = [
+  {
+    ...items[0],
+    below: [
+      ...items[0].below,
+      { id: 'places', title: 'Other places', below: [items[1]] },
+    ],
+  },
+  { id: 'services', title: 'Services', below: [items[1]] },
+];
+
+function setInline(menu) {
+  const root = menu.querySelector('[data-menu-toggle=root]');
+  root.hidden = true;
+  root.dispatchEvent(
+    new CustomEvent('emulsify:set-expanded', { detail: { expanded: true } }),
+  );
+  menu.dataset.menuMode = 'inline';
+}
+
+test('inline replaces siblings at each level and resets the outgoing branch', () => {
+  const menu = render(siblings);
+  const [visit, locations, places, services] = toggles(menu);
+  Drupal.behaviors.emulsifyCta.attach(menu);
+  Drupal.behaviors.emulsifyMenu.attach(menu);
+  setInline(menu);
+  visit.click();
+  locations.click();
+  places.click();
+  expect(locations.getAttribute('aria-expanded')).toBe('false');
+  expect(panelFor(locations).hidden).toBe(true);
+  expect(panelFor(places).hidden).toBe(false);
+  expect(panelFor(visit).hidden).toBe(false);
+
+  const finish = jest.fn();
+  panelFor(visit).getAnimations = () => [
+    { transitionProperty: 'opacity', finish },
+  ];
+  services.click();
+  expect(finish).toHaveBeenCalledTimes(1);
+  expect(panelFor(services).hidden).toBe(false);
+  for (const toggle of [visit, locations, places]) {
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(panelFor(toggle).hidden).toBe(true);
+  }
+});
+
+test('compact branches stay independent until inline mode resumes', async () => {
+  const menu = render(siblings);
+  menu.dataset.menuMode = 'compact';
+  const [visit, , , services] = toggles(menu);
+  Drupal.behaviors.emulsifyCta.attach(menu);
+  Drupal.behaviors.emulsifyMenu.attach(menu);
+  menu.querySelector('[data-menu-toggle=root]').click();
+  visit.click();
+  services.click();
+  const link = panelFor(services).querySelector('a');
+  link.focus();
+  document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  expect(panelFor(visit).hidden).toBe(false);
+  expect(panelFor(services).hidden).toBe(false);
+  setInline(menu);
+  await Promise.resolve();
+  expect(panelFor(visit).hidden).toBe(true);
+  expect(panelFor(services).hidden).toBe(false);
+  expect(document.activeElement).toBe(link);
+});
+
+test('a project menu without the opt-in only dismisses on a real focus change', () => {
+  const menu = render(siblings);
+  menu.removeAttribute('data-menu-exclusive');
+  Drupal.behaviors.emulsifyMenu.attach(menu);
+  Drupal.behaviors.emulsifyCta.attach(menu);
+  setInline(menu);
+  const [first, , , last] = toggles(menu);
+  first.click();
+  last.click();
+  last.focus();
+  document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  expect(panelFor(first).hidden).toBe(false);
+  expect(panelFor(last).hidden).toBe(false);
+
+  const outside = document.createElement('button');
+  document.body.append(outside);
+  outside.focus();
+  expect(panelFor(first).hidden).toBe(true);
+  expect(panelFor(last).hidden).toBe(true);
+  expect(document.activeElement).toBe(outside);
+});
+
+test('shares the outside listener until the last close or unload and reattaches once', () => {
+  const first = render();
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    main.render({ main__id: 'second', main__items: items }),
+  );
+  const second = first.nextElementSibling;
+  const [a] = toggles(first);
+  const [b] = toggles(second);
+  const { emulsifyMenu, emulsifyCta } = Drupal.behaviors;
+  const add = jest.spyOn(document, 'addEventListener');
+  const remove = jest.spyOn(document, 'removeEventListener');
+  const presses = (spy) =>
+    spy.mock.calls.filter(([type]) => type === 'pointerdown');
+  try {
+    emulsifyMenu.attach(document);
+    emulsifyCta.attach(document);
+    setInline(first);
+    setInline(second);
+    expect(presses(add)).toHaveLength(0);
+    a.click();
+    b.click();
+    expect(presses(add)).toHaveLength(1);
+    b.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    expect(panelFor(a).hidden).toBe(true);
+    expect(panelFor(b).hidden).toBe(false);
+    expect(presses(remove)).toHaveLength(0);
+    emulsifyMenu.detach(second, {}, 'unload');
+    expect(presses(remove)).toEqual(presses(add));
+    emulsifyMenu.attach(second);
+    emulsifyMenu.attach(second);
+    expect(presses(add)).toHaveLength(2);
+    b.focus();
+    const event = new Event('pointerdown', { bubbles: true, cancelable: true });
+    document.body.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(b);
+    expect(b.getAttribute('aria-expanded')).toBe('false');
+    expect(presses(remove)).toEqual(presses(add));
+  } finally {
+    add.mockRestore();
+    remove.mockRestore();
+  }
+});

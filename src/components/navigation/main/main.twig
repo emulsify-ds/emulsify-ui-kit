@@ -15,7 +15,10 @@
  # - main__attributes: Additional attributes for the navigation landmark.
  #}
 {% set main__attributes = main__attributes|default([]) %}
-{% set main__attributes = main__attributes|merge({'data-menu-collapse-on-overflow': 'true'}) %}
+{% set main__attributes = main__attributes|merge({
+  'data-menu-collapse-on-overflow': 'true',
+  'data-menu-exclusive': 'inline',
+}) %}
 {{ include('emulsify-ui-kit:base', {
   base__id: main__id|default('main-nav'),
   base__base_class: main__base_class|default('main-nav'),

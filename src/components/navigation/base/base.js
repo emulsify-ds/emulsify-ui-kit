@@ -2,6 +2,9 @@
  * @file Coordinates CTA disclosures in .js-menu navigation.
  *
  * The .js-menu__toggle hooks identify disclosures owned by this menu.
+ * data-menu-exclusive enables sibling and outside dismissal. The inline
+ * value follows data-menu-mode. Open menus share a pointerdown listener
+ * until the last one closes or unloads. A press never redirects focus.
  * Escape closes the nearest open disclosure and returns focus to its button.
  * Leaving the menu clears open panels, and closing a branch resets its
  * descendants unless data-menu-submenu-start="active-trail" keeps branch state.
@@ -28,6 +31,7 @@ Drupal.behaviors.emulsifyMenu = (
     const toggleSelector = '.js-menu__toggle';
     const behaviorId = 'emulsify-menu';
     const listeners = new WeakMap();
+    const openMenus = new WeakMap();
     const scrollUpdates = new WeakMap();
     const scrollerSelector = '.js-menu__scroller';
     const scrollButtonSelector = '.js-menu__scroll';
@@ -90,6 +94,130 @@ Drupal.behaviors.emulsifyMenu = (
           detail: { expanded },
         }),
       );
+    }
+
+    /**
+     * Inline Main and standalone dropdowns opt in. A compact menu or
+     * a menu moved into a Header drawer keeps independent disclosures.
+     *
+     * @param {HTMLElement} menu - The navigation landmark.
+     * @returns {boolean} Whether exclusivity applies in this layout.
+     */
+    function exclusive(menu) {
+      const { menuExclusive, menuMode } = menu.dataset;
+      return (
+        menuExclusive === 'true' ||
+        (menuExclusive === 'inline' && menuMode === 'inline')
+      );
+    }
+
+    /**
+     * Dismiss open branches without taking focus from the next target.
+     *
+     * @param {HTMLElement} menu - The navigation to dismiss.
+     */
+    function dismiss(menu) {
+      for (const toggle of togglesFor(menu).reverse()) {
+        if (
+          !toggle.hidden &&
+          (menu.dataset.menuSubmenuStart !== 'active-trail' ||
+            toggle.dataset.menuToggle === 'root')
+        ) {
+          requestExpanded(toggle, false);
+        }
+      }
+    }
+
+    /**
+     * Listen in capture so a target's handlers can still claim the press.
+     *
+     * @param {PointerEvent} event - A press in this document.
+     */
+    function outsidePress(event) {
+      for (const menu of openMenus.get(event.currentTarget)) {
+        if (exclusive(menu) && !event.composedPath().includes(menu))
+          dismiss(menu);
+      }
+    }
+
+    /**
+     * Share one document listener across open menus and release it on
+     * the last close, layout change or Drupal unload.
+     *
+     * @param {HTMLElement} menu - The navigation that changed.
+     * @param {boolean} open - Whether it needs outside dismissal.
+     */
+    function trackOutside(menu, open) {
+      const doc = menu.ownerDocument;
+      let menus = openMenus.get(doc);
+      if (open) {
+        if (!menus) {
+          menus = new Set();
+          openMenus.set(doc, menus);
+          doc.addEventListener('pointerdown', outsidePress, true);
+        }
+        menus.add(menu);
+      } else if (menus?.delete(menu) && !menus.size) {
+        doc.removeEventListener('pointerdown', outsidePress, true);
+        openMenus.delete(doc);
+      }
+    }
+
+    /**
+     * Exclude the permanently visible inline root and any subtree Drupal
+     * is about to remove.
+     *
+     * @param {HTMLElement} menu - The navigation that changed.
+     * @param {Element} [unloading] - Subtree being detached.
+     */
+    function syncOutside(menu, unloading) {
+      if (!menu.hasAttribute('data-menu-exclusive')) return;
+      const active =
+        exclusive(menu) &&
+        togglesFor(menu).some(
+          /**
+           * Check for a visible, expanded button that remains attached.
+           * @param {HTMLElement} toggle - An owned disclosure.
+           * @returns {boolean} Whether it needs dismissal.
+           */
+          (toggle) =>
+            !toggle.hidden &&
+            !unloading?.contains(toggle) &&
+            toggle.getAttribute('aria-expanded') === 'true',
+        );
+      trackOutside(menu, active);
+    }
+
+    /**
+     * Keep one branch per list. On return from compact mode keep the
+     * focused branch or the first one when focus is elsewhere.
+     *
+     * @param {HTMLElement} menu - The navigation that changed.
+     * @param {Element} [preferred] - Newly opened button or focused control.
+     */
+    function reconcile(menu, preferred = menu.ownerDocument.activeElement) {
+      if (!exclusive(menu)) return;
+      const branches = new Map();
+      for (const toggle of togglesFor(menu)) {
+        if (toggle.hidden || toggle.getAttribute('aria-expanded') !== 'true')
+          continue;
+        const list = toggle.closest('.js-menu__list');
+        const previous = branches.get(list);
+        if (!previous) {
+          branches.set(list, toggle);
+          continue;
+        }
+        const replace =
+          toggle === preferred || panelFor(menu, toggle)?.contains(preferred);
+        const closing = replace ? previous : toggle;
+        if (replace) branches.set(list, toggle);
+        requestExpanded(closing, false);
+        // Only the incoming panel should animate during a replacement.
+        const panel = panelFor(menu, closing);
+        for (const effect of panel?.getAnimations?.() ?? []) {
+          if (effect.transitionProperty) effect.finish();
+        }
+      }
     }
 
     /**
@@ -503,6 +631,7 @@ Drupal.behaviors.emulsifyMenu = (
         'abort',
         /** Restore panels for a later attachment or no-script rendering. */
         () => {
+          trackOutside(menu, false);
           for (const region of opened) region.inert = false;
         },
       );
@@ -568,6 +697,8 @@ Drupal.behaviors.emulsifyMenu = (
               } else region.inert = false;
             }
           }
+          if (expanded && !toggle.hidden) reconcile(menu, toggle);
+          syncOutside(menu);
           // A hidden root toggle can reopen its panel on a wide viewport.
           if (toggle.hidden) return;
           const label = fallbackLabelFor(toggle);
@@ -629,17 +760,28 @@ Drupal.behaviors.emulsifyMenu = (
         (event) => {
           if (!event.relatedTarget || menu.contains(event.relatedTarget))
             return;
-          for (const toggle of togglesFor(menu).reverse()) {
-            if (
-              !toggle.hidden &&
-              (!preserveSubmenus || toggle.dataset.menuToggle === 'root')
-            ) {
-              requestExpanded(toggle, false);
-            }
-          }
+          dismiss(menu);
         },
         options,
       );
+      // Changing layout can keep the root expanded without a CTA event.
+      if (menu.dataset.menuExclusive === 'inline') {
+        const observer = new MutationObserver(
+          /** Reconcile branches after a move into or out of compact mode. */
+          () => {
+            reconcile(menu);
+            syncOutside(menu);
+          },
+        );
+        observer.observe(menu, { attributeFilter: ['data-menu-mode'] });
+        controller.signal.addEventListener(
+          'abort',
+          /** Stop observing the layout of a detached menu. */
+          () => {
+            observer.disconnect();
+          },
+        );
+      }
       observeResponsiveMenu(menu, controller.signal);
       observeScrollMenu(menu, controller.signal);
     }
@@ -653,7 +795,11 @@ Drupal.behaviors.emulsifyMenu = (
       attach(context) {
         const menus = [...menusIn(context)];
         once(behaviorId, menus).forEach(attachListeners);
-        for (const menu of menus) scrollUpdates.get(menu)?.();
+        for (const menu of menus) {
+          reconcile(menu);
+          syncOutside(menu);
+          scrollUpdates.get(menu)?.();
+        }
       },
 
       /**
@@ -674,6 +820,7 @@ Drupal.behaviors.emulsifyMenu = (
            */
           (menu) => {
             if (context.contains(menu)) return true;
+            syncOutside(menu, context);
             scrollUpdates.get(menu)?.();
             return false;
           },

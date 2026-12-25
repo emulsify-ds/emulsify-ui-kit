@@ -6,8 +6,10 @@
  * .js-offcanvas__dialog and .js-offcanvas__trigger with the .js-main-nav
  * disclosure via its .js-menu__toggle and the emulsify:toggle and
  * emulsify:set-expanded events to preserve focus and ARIA state on layout
- * changes. Drupal.behaviors and once() give each header one observer pair and
- * an unload callback.
+ * changes. Opening a .js-search__toggle, an exclusive .js-menu disclosure
+ * (data-menu-exclusive, data-menu-mode) or the drawer dismisses other floating
+ * panels without moving focus. Drupal.behaviors and once() give each header
+ * one observer pair and an unload callback.
  */
 
 Drupal.behaviors.emulsifyHeader =
@@ -34,6 +36,57 @@ Drupal.behaviors.emulsifyHeader =
     }
 
     /**
+     * Identify the floating controls, excluding Main's root and compact tree.
+     *
+     * @param {Element} button - A disclosure button in the header.
+     * @returns {Element|null} The Search or menu that owns this panel.
+     */
+    function panelOwner(button) {
+      if (button.matches('.js-search > .js-search__toggle'))
+        return button.parentElement;
+      if (!button.matches('.js-menu__toggle')) return null;
+      const menu = button.closest('.js-menu');
+      if (menu?.dataset.menuExclusive === 'true') return menu;
+      return menu?.dataset.menuExclusive === 'inline' &&
+        menu.dataset.menuMode === 'inline' &&
+        button.dataset.menuToggle === 'submenu'
+        ? menu
+        : null;
+    }
+
+    /**
+     * Let the incoming panel enter alone. Base owns branches in the same menu.
+     *
+     * @param {Element} header - The header containing the disclosures.
+     * @param {Element} [incoming] - The opening menu or Search, absent for the drawer.
+     */
+    function closeOtherPanels(header, incoming) {
+      for (const button of header.querySelectorAll(
+        '.js-menu__toggle, .js-search__toggle',
+      )) {
+        const owner = panelOwner(button);
+        if (!owner || owner === incoming || owner.closest(selector) !== header)
+          continue;
+        if (button.getAttribute('aria-expanded') === 'true') {
+          button.dispatchEvent(
+            new CustomEvent('emulsify:set-expanded', {
+              detail: { expanded: false },
+            }),
+          );
+        }
+        // A pointer press or focus change may already have started the exit.
+        const panel = header.ownerDocument.getElementById(
+          button.getAttribute('aria-controls'),
+        );
+        if (panel?.hidden && panel.inert) {
+          for (const effect of panel.getAnimations?.() ?? []) {
+            if (effect.transitionProperty) effect.finish();
+          }
+        }
+      }
+    }
+
+    /**
      * Connects a header's responsive layout to its navigation and drawer.
      *
      * @param {HTMLElement} header - Instance containing the bar and navigation.
@@ -46,12 +99,14 @@ Drupal.behaviors.emulsifyHeader =
       const target = drawer?.querySelector('.js-header__nav-drawer');
       const dialog = drawer?.querySelector('.js-offcanvas__dialog');
       const trigger = drawer?.querySelector('.js-offcanvas__trigger');
-      // Move navigation only when the complete drawer can be enhanced.
-      if (!menu || !target || !dialog || !trigger || !window.ResizeObserver)
-        return;
-
-      const primary = menu.querySelector('.js-main-nav');
+      const primary = menu?.querySelector('.js-main-nav');
       const toggle = primary?.querySelector(':scope > .js-menu__toggle');
+      header.addEventListener('emulsify:toggle', onToggle);
+      // Search and Language can still share a header without a drawer.
+      if (!menu || !target || !dialog || !trigger || !window.ResizeObserver) {
+        cleanups.set(header, removeListeners);
+        return;
+      }
 
       /**
        * Finds navigation controls that can receive restored focus.
@@ -92,14 +147,35 @@ Drupal.behaviors.emulsifyHeader =
       }
 
       /**
-       * Keeps the drawer's root panel open when CTA attaches after Header.
+       * Coordinate floating panels and keep the drawer root open for a late CTA.
        *
        * @param {CustomEvent} event - A notification from CTA.
        */
-      function keepDrawerMenuOpen(event) {
+      function onToggle(event) {
         if (event.target === toggle && menu.parentElement === target) {
           openDrawerMenu();
+        } else if (
+          event.detail?.expanded &&
+          event.target.closest(selector) === header
+        ) {
+          const owner = panelOwner(event.target);
+          if (owner) closeOtherPanels(header, owner);
         }
+      }
+
+      /**
+       * Dismiss floating panels before the dialog takes focus.
+       *
+       * @param {ToggleEvent} event - The dialog's incoming native state.
+       */
+      function onDrawerToggle(event) {
+        if (event.newState === 'open') closeOtherPanels(header);
+      }
+
+      /** Release listeners even when only the search and language controls exist. */
+      function removeListeners() {
+        header.removeEventListener('emulsify:toggle', onToggle);
+        dialog?.removeEventListener('beforetoggle', onDrawerToggle);
       }
 
       /**
@@ -183,7 +259,7 @@ Drupal.behaviors.emulsifyHeader =
       resize.observe(header);
       const readiness = new MutationObserver(update);
       readiness.observe(drawer, { attributeFilter: ['data-offcanvas-ready'] });
-      header.addEventListener('emulsify:toggle', keepDrawerMenuOpen);
+      dialog.addEventListener('beforetoggle', onDrawerToggle);
       update();
 
       cleanups.set(
@@ -192,7 +268,7 @@ Drupal.behaviors.emulsifyHeader =
         () => {
           resize.disconnect();
           readiness.disconnect();
-          header.removeEventListener('emulsify:toggle', keepDrawerMenuOpen);
+          removeListeners();
           // Skip reattaching Main Navigation while Drupal is unloading the header.
           if (menu.parentElement === target) moveHome(false);
           drawer.setAttribute('inert', '');

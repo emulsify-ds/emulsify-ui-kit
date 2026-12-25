@@ -8,6 +8,13 @@ import { createTwigTestRenderer } from '../../helpers/twig.js';
 
 const { loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:header');
+const languages = loadTemplate('emulsify-ui-kit:language').render({
+  language__display: 'dropdown',
+  language__items: [
+    { title: 'English', langcode: 'en', current: true },
+    { title: 'Español', langcode: 'es', url: '/es' },
+  ],
+});
 
 const items = [
   {
@@ -56,6 +63,7 @@ beforeAll(async () => {
   await import('../../../src/components/cta/cta.js');
   await import('../../../src/components/navigation/base/base.js');
   await import('../../../src/components/navigation/main/main.js');
+  await import('../../../src/components/forms/search/search.js');
   await import('../../../src/components/offcanvas/offcanvas.js');
   await import('../../../src/components/header/header.js');
 });
@@ -138,6 +146,66 @@ test('passes a custom form into Search and namespaces each instance', () => {
   expect(ids).toEqual([...new Set(ids)]);
 });
 
+test('replaces floating menus and Search without stealing focus or finishing the entrance', () => {
+  const header = render({ header__branding_content: languages });
+  const main = header.querySelector('.js-main-nav');
+  Object.defineProperty(main, 'clientWidth', { value: 1200 });
+  for (const behavior of Object.values(Drupal.behaviors))
+    behavior.attach(header);
+  const submenu = main.querySelector('[data-menu-toggle="submenu"]');
+  const language = header.querySelector(
+    '[data-language-display="dropdown"] button',
+  );
+  const search = header.querySelector('.js-search__toggle');
+  const input = header.querySelector('.js-search__input');
+  const expanded = (button) => button.getAttribute('aria-expanded');
+  const panel = (button) =>
+    document.getElementById(button.getAttribute('aria-controls'));
+
+  submenu.click();
+  language.click();
+  expect(expanded(submenu)).toBe('false');
+  expect(expanded(language)).toBe('true');
+  // Tabbing to the next control starts the previous panel's exit before activation.
+  language.focus();
+  search.focus();
+  expect(expanded(language)).toBe('false');
+  const finish = import.meta.jest.fn();
+  panel(language).getAnimations = () => [
+    { transitionProperty: 'opacity', finish },
+  ];
+  search.click();
+  expect(finish).toHaveBeenCalledTimes(1);
+  expect(document.activeElement).toBe(input);
+  expect(expanded(search)).toBe('true');
+  submenu.focus();
+  submenu.click();
+  expect(expanded(search)).toBe('false');
+  expect(expanded(submenu)).toBe('true');
+  expect(document.activeElement).toBe(submenu);
+  expect(main.querySelector('.js-menu__root-panel').hidden).toBe(false);
+});
+
+test('coordinates slotted Language and Search without navigation until unload', () => {
+  const header = render({
+    header__branding_content: languages,
+    header__items: [],
+  });
+  expect(header.querySelector('.js-header__drawer')).toBeNull();
+  for (const behavior of Object.values(Drupal.behaviors))
+    behavior.attach(header);
+  const search = header.querySelector('.js-search__toggle');
+  const language = header.querySelector('.js-menu__toggle');
+  search.click();
+  language.click();
+  expect(search.getAttribute('aria-expanded')).toBe('false');
+  language.click();
+  Drupal.behaviors.emulsifyHeader.detach(header, {}, 'unload');
+  search.click();
+  language.click();
+  expect(search.getAttribute('aria-expanded')).toBe('true');
+});
+
 test('moves the same menu into the modal and restores focus across sizes', () => {
   const header = render();
   const bar = header.querySelector('.js-header__bar');
@@ -148,6 +216,9 @@ test('moves the same menu into the modal and restores focus across sizes', () =>
   const trigger = drawer.querySelector('.js-offcanvas__trigger');
   const dialog = drawer.querySelector('.js-offcanvas__dialog');
   dialog.showModal = () => {
+    dialog.dispatchEvent(
+      Object.assign(new Event('beforetoggle'), { newState: 'open' }),
+    );
     dialog.open = true;
   };
   dialog.close = () => {
@@ -177,8 +248,12 @@ test('moves the same menu into the modal and restores focus across sizes', () =>
     true,
   );
   expect(navigation.querySelector('.js-menu__root-panel').hidden).toBe(false);
+  const search = header.querySelector('.js-search__toggle');
+  search.click();
+  expect(search.getAttribute('aria-expanded')).toBe('true');
   trigger.click();
   expect(dialog.open).toBe(true);
+  expect(search.getAttribute('aria-expanded')).toBe('false');
   expect(document.activeElement).toBe(
     dialog.querySelector('.js-offcanvas__close'),
   );

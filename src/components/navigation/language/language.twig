@@ -63,7 +63,10 @@
 {% endset %}
 
 {% if rendered_items|trim %}
-  {% set language__attributes = language__attributes|merge({'data-language-display': display}) %}
+  {% set language__attributes = language__attributes|merge({
+    'data-language-display': display,
+    'data-menu-exclusive': display == 'dropdown' ? 'true' : null,
+  }) %}
   {{ include('emulsify-ui-kit:base', {
     base__id: language__attributes.id|default(language__id|default(display == 'dropdown' ? 'language-navigation' : null)),
     base__base_class: language__base_class,
