@@ -455,8 +455,8 @@ describe('link-underline()', () => {
   });
 
   it('grows a label from the start and retracts it toward the end', () => {
-    const css = compile("$effect: grow, $label: '.label', $rows: true");
-    assert.match(css, /background-repeat: no-repeat space;/u);
+    const css = compile("$effect: grow, $label: '.label'");
+    assert.match(css, /box-decoration-break: clone;/u);
     assert.match(
       css,
       /transition: background-size var\(--mo-duration-feedback/u,

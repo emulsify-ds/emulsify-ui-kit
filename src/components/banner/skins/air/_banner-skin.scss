@@ -52,8 +52,11 @@
   font-weight: font-weight('primary-bold');
   color: var(--cta-color, #{$ink});
 
-  .cta__label {
+  .cta__label,
+  .cta__text {
     text-decoration: none;
+    background-image: none;
+    animation: none;
   }
 
   @include interaction.highlight(':where(:focus-visible)', ':where(:hover)') {

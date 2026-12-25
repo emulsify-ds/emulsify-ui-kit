@@ -487,7 +487,16 @@ function buildList(list, block, targets, sections) {
     const id = targetId(target, title);
     retainTarget(target, id, sections);
     link.href = `#${encodeURIComponent(id.toWellFormed())}`;
-    link.textContent = title;
+    // Match Base's Twig links. Only the inner span fragments when a label wraps.
+    const wrapper = document.createElement('span');
+    const text = listElement(
+      document,
+      'span',
+      `${block}__link-text base-menu__link-text`,
+    );
+    text.textContent = title;
+    wrapper.append(text);
+    link.append(wrapper);
     label.append(link);
     item.append(label);
     (nested ? nestedList : items).append(item);

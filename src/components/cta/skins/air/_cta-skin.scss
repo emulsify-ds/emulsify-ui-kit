@@ -16,7 +16,7 @@
         border-color,
       ),
       $variable-shadow: true,
-      $label: '.cta__label:not(:has(*))'
+      $label: '.cta__label:not(:has(:not(.cta__text)))'
     );
 
     gap: var(--cta-gap, #{space(8)});
@@ -91,7 +91,7 @@
       }
     }
 
-    &[data-cta-variant='link'] .cta__label {
+    &:not(a)[data-cta-variant='link'] .cta__label {
       text-decoration: underline;
       text-underline-offset: 0.2em;
     }
@@ -142,7 +142,7 @@
           color: var(--cta-color-hover, var(--clr-heading));
         }
 
-        &[data-cta-variant='clean'] {
+        &:not(a)[data-cta-variant='clean'] {
           .cta__label {
             text-decoration: underline;
             text-underline-offset: 0.2em;

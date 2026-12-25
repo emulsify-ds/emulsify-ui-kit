@@ -61,10 +61,7 @@
   }
 
   .footer__link {
-    @include interaction-transition(
-      (color, text-decoration-thickness, box-shadow),
-      $category: feedback
-    );
+    @include interaction-transition((color, box-shadow), $category: feedback);
 
     border-radius: var(--r-sm);
 

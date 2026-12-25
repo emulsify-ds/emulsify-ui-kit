@@ -9,7 +9,7 @@
   @include meta.load-css('./fonts');
   @include meta.load-css('../../../base/motion/motion-keyframes');
 
-  @include link-directions;
+  @include skin-links;
 
   :root {
     color-scheme: var(--clr-scheme);
@@ -25,9 +25,5 @@
     color: var(--clr-body);
     color-scheme: var(--clr-scheme);
     background-color: var(--clr-background);
-  }
-
-  :where(a:not(.cta, [class*='__cta'])) {
-    @include plain-link;
   }
 }

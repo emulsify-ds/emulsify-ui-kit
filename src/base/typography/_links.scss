@@ -18,35 +18,16 @@
   }
 }
 
-// Inline text paints each fragment separately. A flex item has a single
-// box, so center one tile per line inside its padding. "space" centers a
-// single tile in a tall target and fits whole rows when the text wraps.
-@mixin -line($grow, $rows) {
+// Each inline fragment owns its own background, including both ends of a
+// wrapped line. Leave flex sizing, focus and the hit area on the parent.
+@mixin -line($grow) {
   $ink: linear-gradient(currentcolor, currentcolor);
 
-  @if $rows {
-    $top: min(100% - 0.08em, 50% + 0.54em);
-    $bottom: calc($top + 0.08em);
-    $ink: linear-gradient(
-      to bottom,
-      transparent $top,
-      currentcolor $top,
-      currentcolor $bottom,
-      transparent $bottom
-    );
+  --local-underline-height: 0.08em;
 
-    --local-underline-height: 1lh;
-
-    background-repeat: no-repeat space;
-    background-position-y: center;
-    background-origin: content-box;
-  } @else {
-    --local-underline-height: 0.08em;
-
-    background-repeat: no-repeat;
-    background-position-y: bottom;
-    box-decoration-break: clone;
-  }
+  background-repeat: no-repeat;
+  background-position-y: bottom;
+  box-decoration-break: clone;
 
   @if $grow {
     background-image: $ink;
@@ -67,8 +48,7 @@
   $transition: true,
   $pointer-only: false,
   $effect: sweep,
-  $label: '&',
-  $rows: false
+  $label: '&'
 ) {
   $grow: $effect == grow;
 
@@ -98,8 +78,8 @@
       }
     }
 
-    @supports (height: 1lh) and
-      ((box-decoration-break: clone) or (-webkit-box-decoration-break: clone)) {
+    @supports (box-decoration-break: clone) or
+      (-webkit-box-decoration-break: clone) {
       @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
         #{$label} {
           @if $grow and $transition {
@@ -109,7 +89,7 @@
             );
           }
 
-          @include -line($grow, $rows);
+          @include -line($grow);
 
           text-decoration-line: none;
         }
@@ -133,12 +113,9 @@
   }
 }
 
-@mixin plain-link($pointer-only: false) {
+@mixin -link-ink($pointer-only) {
   color: var(--clr-link);
   overflow-wrap: anywhere;
-
-  // stylelint-disable-next-line order/order -- Keep the base link declarations before the mixin's nested rules.
-  @include link-underline($pointer-only: $pointer-only);
 
   :where(h1, h2, h3, h4, h5, h6) & {
     overflow-wrap: inherit;
@@ -152,13 +129,74 @@
 // The build rewrites :dir() to language selectors. Inherit explicit dir
 // changes instead, including an LTR phrase inside an RTL section.
 @mixin link-directions {
-  [dir='rtl' i] {
-    --local-underline-start: 100%;
-    --local-underline-end: 0%;
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    [dir='rtl' i] {
+      --local-underline-start: 100%;
+      --local-underline-end: 0%;
+    }
+
+    [dir='ltr' i] {
+      --local-underline-start: 0%;
+      --local-underline-end: 100%;
+    }
+  }
+}
+
+@mixin plain-link($pointer-only: false) {
+  @include -link-ink($pointer-only);
+  @include link-underline($pointer-only: $pointer-only);
+}
+
+// Share the two label rules across components. An extra span in a flex
+// link lets the inner text stay inline even when the link fills its row.
+@mixin skin-links($pointer-only: false) {
+  $custom: '.base-menu__link, .teaser__heading-link, .language__link, .tags__link, .breadcrumbs__link, .footer__link, .teaser__link, .teaser__file';
+  $controls: '.social-nav__link, .logo__link, .back-to-top, .pager__link, :has(> :is(svg, img, picture):only-child)';
+
+  @include link-directions;
+
+  :where(a:not(.cta, [class*='__cta'])) {
+    &:where(:not(#{$custom}, #{$controls})) {
+      @include plain-link($pointer-only);
+    }
+
+    &:where(:is(#{$custom}, #{$controls})) {
+      @include -link-ink($pointer-only);
+    }
+
+    &:where(:is(#{$controls})) {
+      @include link-underline(false, $pointer-only);
+    }
   }
 
-  [dir='ltr' i] {
-    --local-underline-start: 0%;
-    --local-underline-end: 100%;
+  :where(
+    a.breadcrumbs__link,
+    a.footer__link,
+    a.teaser__link,
+    a.teaser__file,
+    a[href][data-cta-variant='link']
+  ) {
+    @include link-underline(
+      true,
+      $pointer-only,
+      sweep,
+      ':where(.breadcrumbs__link-text, .footer__link-text, .teaser__link-text, .cta__text)'
+    );
+
+    text-decoration: none;
+  }
+
+  :where(
+    a.base-menu__link:not([aria-current]),
+    a.teaser__heading-link:not(.teaser__heading-link--stretched),
+    a.language__link:not([data-language-display='toggle'] *),
+    a[href][data-cta-variant='clean']:not([aria-disabled='true'])
+  ) {
+    @include link-underline(
+      true,
+      $pointer-only,
+      grow,
+      ':where(.base-menu__link-text, .teaser__heading-text, .language__text, .cta__text)'
+    );
   }
 }

@@ -2022,6 +2022,7 @@
         "menu__item",
         "menu__item-label",
         "menu__link",
+        "menu__link-text",
         "menu__menu-list",
         "menu__menu-list-wrapper",
         "menu__placeholder",
@@ -2245,6 +2246,7 @@
       "elements": [
         "breadcrumbs__item",
         "breadcrumbs__link",
+        "breadcrumbs__link-text",
         "breadcrumbs__list",
         "breadcrumbs__separator"
       ],
@@ -2843,7 +2845,8 @@
       },
       "elements": [
         "cta__icon",
-        "cta__label"
+        "cta__label",
+        "cta__text"
       ],
       "events": {
         "dispatches": [
@@ -5730,6 +5733,7 @@
         "main-nav__item",
         "main-nav__item-label",
         "main-nav__link",
+        "main-nav__link-text",
         "main-nav__menu-list",
         "main-nav__menu-list-wrapper",
         "main-nav__placeholder",
@@ -8874,12 +8878,14 @@
         "teaser__heading",
         "teaser__heading-arrow",
         "teaser__heading-link",
+        "teaser__heading-text",
         "teaser__image",
         "teaser__inner",
         "teaser__labels",
         "teaser__link",
         "teaser__link-context",
         "teaser__link-icon",
+        "teaser__link-text",
         "teaser__links",
         "teaser__media",
         "teaser__meta",
@@ -11060,6 +11066,7 @@
           "footer__legal",
           "footer__link",
           "footer__link-list",
+          "footer__link-text",
           "footer__menu",
           "footer__menu-heading",
           "footer__menus",
@@ -12450,6 +12457,7 @@
           "jump-menu__item",
           "jump-menu__item-label",
           "jump-menu__link",
+          "jump-menu__link-text",
           "jump-menu__menu-list",
           "jump-menu__menu-list-wrapper",
           "jump-menu__placeholder",
@@ -12705,6 +12713,7 @@
           "language__menu-list",
           "language__menu-list-wrapper",
           "language__name",
+          "language__text",
           "language__toggle"
         ],
         "hooks": [
@@ -13157,6 +13166,7 @@
           "section__item",
           "section__item-label",
           "section__link",
+          "section__link-text",
           "section__menu-list",
           "section__menu-list-wrapper",
           "section__placeholder",

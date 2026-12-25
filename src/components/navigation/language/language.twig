@@ -55,7 +55,8 @@
         } %}
         <span {{ add_attributes(language__code_attributes) }}>{{ item.langcode|split('-')|first|upper|e }}</span>
         {% set language__name_attributes = {class: bem('name', [], language__base_class)} %}
-        <bdi {{ add_attributes(language__name_attributes) }}>{{ item.title|e }}</bdi>
+        {% set language__text_attributes = {class: bem('text', [], language__base_class)} %}
+        <bdi {{ add_attributes(language__name_attributes) }}><span {{ add_attributes(language__text_attributes) }}>{{ item.title|e }}</span></bdi>
       </{{ element }}>
     </li>
   {% endfor %}

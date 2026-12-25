@@ -58,7 +58,7 @@
 
   .jump-menu__link {
     @include interaction-transition(
-      (color, background-color, text-decoration-thickness),
+      (color, background-color),
       $category: feedback
     );
 
@@ -91,7 +91,6 @@
 
     @include interaction.highlight(':where(:focus-visible)', ':where(:hover)') {
       color: var(--clr-link-hover);
-      text-decoration: underline;
       background-color: var(--clr-layer);
     }
   }

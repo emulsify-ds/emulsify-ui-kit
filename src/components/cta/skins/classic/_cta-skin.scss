@@ -79,11 +79,11 @@
       }
     }
 
-    &[data-cta-variant='link'] .cta__label,
-    &[data-cta-variant='clean']:where(
-        a[href],
-        button:enabled:not([data-cta-busy])
-      ):is(:hover, :focus-visible)
+    &:not(a)[data-cta-variant='link'] .cta__label,
+    &[data-cta-variant='clean']:where(button:enabled:not([data-cta-busy])):is(
+        :hover,
+        :focus-visible
+      )
       .cta__label {
       text-decoration: underline;
       text-underline-offset: 0.2em;
