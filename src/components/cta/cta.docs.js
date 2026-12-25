@@ -35,6 +35,8 @@ Use phrasing markup with its own formatting in the label slot.
 
 Set \`cta__modifiers\` to \`['primary']\` for the main filled action, \`['secondary']\` for an outlined supporting action, \`['link']\` for an underlined action, or \`['clean']\` for an unfilled action with an underline on hover and keyboard focus. Use the element that matches the behavior. An anchor goes to a URL, a button performs an action, and a span provides a non-interactive label.
 
+For a destination in Air or Classic, the **Link** underline sweeps out and back. The **Clean** underline grows on hover or keyboard focus and recedes when you leave. With reduced motion it switches immediately. Primary and secondary actions keep their button styling. Try **Base → Typography → Link Underlines** to compare the two effects.
+
 Set \`cta__element: 'button'\` and pass the controlled region’s ID in \`cta__controls\` for a disclosure. By default, render the region visible in the same document. The button appears when the behavior attaches and the region starts collapsed. Set \`cta__expanded: true\` to start open. Accordion passes \`cta__attributes: { hidden: false }\` to render the toggle from first paint with \`aria-expanded\` based on \`cta__expanded\`. When opting into this markup, render the controlled region in the matching state and provide a readable fallback without JavaScript.
 
 Choose **Button** under **CTA Element** to try **Busy**. Set \`cta__busy: true\` for work already in progress when the server renders the button. Pass a translated \`cta__busy_label\` (default “Loading”). Links and spans ignore both props.

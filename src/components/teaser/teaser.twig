@@ -123,7 +123,12 @@
   {%- endif -%}
 {% endset %}
 {% set heading_content %}
-  {{- teaser__heading|e('html', null, true) -}}
+  {%- if heading_url and not stretch_heading -%}
+    {%- set teaser__heading_text_attributes = {class: bem('heading-text', [], teaser__base_class)} -%}
+    <span {{ add_attributes(teaser__heading_text_attributes) }}>{{ teaser__heading|e('html', null, true) }}</span>
+  {%- else -%}
+    {{- teaser__heading|e('html', null, true) -}}
+  {%- endif -%}
   {%- if stretch_heading -%}
     {{- include('emulsify-ui-kit:icon', {
       icon__base_class: 'heading-arrow',
@@ -172,7 +177,8 @@
                 icon__decorative: true,
               }, with_context: false) -}}
             {%- endif -%}
-            {{- link_text|e('html', null, true) -}}
+            {%- set teaser__link_text_attributes = {class: bem('link-text', [], teaser__base_class)} -%}
+            <span><span {{ add_attributes(teaser__link_text_attributes) }}>{{ link_text|e('html', null, true) }}</span></span>
             {%- if preset == 'profile' -%}
               {%- set teaser__link_context_attributes = {
                 class: bem('link-context', [], teaser__base_class, ['visually-hidden']),
@@ -281,7 +287,8 @@
                 icon__name: 'download',
                 icon__decorative: true,
               }, with_context: false) -}}
-              {{- file_label|e('html', null, true) -}}
+              {%- set teaser__link_text_attributes = {class: bem('link-text', [], teaser__base_class)} -%}
+              <span><span {{ add_attributes(teaser__link_text_attributes) }}>{{ file_label|e('html', null, true) }}</span></span>
             </a>
           {% endif %}
           {% if links|trim %}

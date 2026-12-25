@@ -77,7 +77,6 @@
       $properties: (
         color,
         background-color,
-        text-decoration-thickness,
       )
     );
 
@@ -86,7 +85,6 @@
 
     &:where(:hover, :focus-visible) {
       color: var(--clr-link-hover);
-      text-decoration: underline;
       background-color: color-mix(in srgb, var(--clr-link) 6%, transparent);
     }
   }

@@ -129,8 +129,11 @@ $stretched: ':has(.teaser__heading-link--stretched)';
 
     @include interaction.highlight {
       color: var(--clr-link);
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
+
+      &.teaser__heading-link--stretched {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
     }
   }
 
@@ -377,6 +380,12 @@ $stretched: ':has(.teaser__heading-link--stretched)';
         font-weight: font-weight('primary-bold');
         color: var(--clr-background);
         text-decoration: none;
+
+        .teaser__link-text {
+          text-decoration: none;
+          background-image: none;
+          animation: none;
+        }
 
         @include interaction.highlight {
           @include glass.glass-hover(primary);

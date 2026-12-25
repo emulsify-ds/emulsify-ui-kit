@@ -429,3 +429,49 @@ describe('Base Sass errors', () => {
     });
   }
 });
+
+describe('link-underline()', () => {
+  const compile = (options) =>
+    sass.compileString(
+      `@use 'base'; .link { @include base.link-underline(${options}); }`,
+      sassOptions,
+    ).css;
+
+  it('starts with a native line and gates the sweep on screen motion', () => {
+    const css = compile('$pointer-only: true');
+    assert.match(css, /text-decoration: underline;/u);
+    assert.match(css, /text-decoration-thickness: 0.08em;/u);
+    assert.match(css, /text-underline-offset: 0.18em;/u);
+    assert.match(css, /box-decoration-break: clone;/u);
+    assert.match(
+      css,
+      /screen and \(forced-colors: none\) and \(prefers-reduced-motion: no-preference\)/u,
+    );
+    assert.match(
+      css,
+      /:focus-visible\)\s*\{\s*animation: motion-link-sweep var\(--mo-duration-feedback/u,
+    );
+    assert.match(css, /\(hover: hover\)[^{]*\{\s*\.link:where\(:hover\)/u);
+  });
+
+  it('grows a label from the start and retracts it toward the end', () => {
+    const css = compile("$effect: grow, $label: '.label'");
+    assert.match(css, /box-decoration-break: clone;/u);
+    assert.match(
+      css,
+      /transition: background-size var\(--mo-duration-feedback/u,
+    );
+    assert.match(css, /--local-underline-end, 100%\);\s*background-size: 0%/u);
+    assert.match(
+      css,
+      /--local-underline-start, 0%\);\s*background-size: 100%/u,
+    );
+    assert.match(css, /\.link:where\(:hover, :focus-visible\) \.label/u);
+  });
+
+  it('preserves the native line on existing opt-outs', () => {
+    const css = compile('$transition: false');
+    assert.doesNotMatch(css, /background-image|animation:|transition:/u);
+    assert.match(css, /text-decoration-thickness: 0.14em;/u);
+  });
+});

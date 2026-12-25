@@ -142,6 +142,10 @@ test('discovers visible source headings, preserves their IDs and nests their lin
   expect(nav.hidden).toBe(false);
   expect(nav.dataset.jumpMenuReady).toBe('true');
   expect(observers).toHaveLength(1);
+  for (const link of links(nav)) {
+    const text = link.querySelector(':scope > span > .base-menu__link-text');
+    expect(text.textContent).toBe(link.textContent);
+  }
   expect(links(nav).map((link) => link.getAttribute('href'))).toEqual([
     '#before-an-h2',
     '#authored',

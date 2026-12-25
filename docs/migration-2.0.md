@@ -421,6 +421,8 @@ Use `state-transition` on the resting selector and `state-enter` on the active s
 
 Air and Classic now provide [press feedback](styling.md#interaction-states) on enabled controls. Remove any project `:active` transform that moves the click target. Use the skin’s `interaction.press` mixin on custom controls and keep persistent toggle styling on `[aria-pressed="true"]`. Existing markup and component options stay the same.
 
+The [link underline](styling.md#link-underlines) in Air and Classic uses a background image when motion is allowed. If a project paints its own image, apply `link-underline` to the inline label or pass `$transition: false` for a native underline. The existing positional arguments still work.
+
 #### Secondary font
 
 Source Serif 4 replaces the bundled Sentinel fonts in 2.0. The secondary stack is `'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif`. To use Sentinel under your own license, serve your font files and register their weights with `@font-face` in your theme. Override `--ff-secondary: 'Sentinel', Georgia, serif` or set `font-family.secondary` in the project overlay and rebuild tokens. Type styles emitted by `typography()` read the type custom properties with fallbacks.

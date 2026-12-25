@@ -41,7 +41,7 @@
             "reference/**",
             "skin-settings/**",
             "tokens/tokens.json",
-            "typography/typography.twig"
+            "typography/*.twig"
           ]
         },
         {

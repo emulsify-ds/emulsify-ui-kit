@@ -12,7 +12,8 @@
             class: bem('link', [], footer__base_class),
             href: url,
           } %}
-          <a {{ add_attributes(footer__link_attributes) }}>{{ title|e('html', null, true) }}</a>
+          {% set footer__link_text_attributes = {class: bem('link-text', [], footer__base_class)} %}
+          <a {{ add_attributes(footer__link_attributes) }}><span><span {{ add_attributes(footer__link_text_attributes) }}>{{ title|e('html', null, true) }}</span></span></a>
         {% else %}
           <span>{{ title|e('html', null, true) }}</span>
         {% endif %}

@@ -34,7 +34,8 @@
   <div {{ add_attributes(menu_item__label_attributes) }}>
     {% if has_destination %}
       {% set menu_item__link_attributes = menu_item__link_attributes|merge({href: item_url}) %}
-      <a {{ add_attributes(menu_item__link_attributes) }}>{{ item_label|e }}</a>
+      {% set menu_item__link_text_attributes = {class: bem('link-text', [], menu__base_class, ['base-menu__link-text'])} %}
+      <a {{ add_attributes(menu_item__link_attributes) }}><span><span {{ add_attributes(menu_item__link_text_attributes) }}>{{ item_label|e }}</span></span></a>
     {% else %}
       {% set menu_item__placeholder_attributes = {
         class: bem('placeholder', [], menu__base_class, ['base-menu__label', 'js-menu__fallback-label']),

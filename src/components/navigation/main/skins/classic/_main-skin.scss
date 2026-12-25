@@ -9,6 +9,7 @@
       @include interaction.press;
 
       color: var(--main-color-link, var(--clr-link));
+      text-decoration: none;
 
       &[aria-current='page'] {
         font-weight: font-weight('primary-bold');

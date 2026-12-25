@@ -30,6 +30,7 @@ const dedicated = [
   'stats-group',
   'status',
   'tabs',
+  'text',
 ];
 
 // Static containers delegate interactions to their children. Keep the reason
@@ -50,7 +51,6 @@ const stationary = {
   'page-title': 'Static title and metadata with optional actions.',
   'pull-quote': 'Quotation and citation.',
   table: 'Native scrolling and immediate keyboard access.',
-  text: 'Prose with standard link feedback.',
   'text-with-media': 'CTA and Video own the controls.',
 };
 

@@ -10,6 +10,7 @@
 @include skin(base) {
   @include meta.load-css('./fonts');
   @include meta.load-css('../../../base/motion/motion-keyframes');
+  @include skin-links($pointer-only: true);
 
   // A surface owns its rim recipe, including on a pseudo-element.
   @each $name in surface, rims, hover-top, top-strength, ring-strength,
@@ -57,8 +58,6 @@
   }
 
   :where(a:not(.cta, [class*='__cta'])) {
-    @include plain-link($pointer-only: true);
-
     text-underline-offset: 0.2em;
   }
 

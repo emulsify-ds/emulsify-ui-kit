@@ -121,13 +121,21 @@
   {%- if cta__icon_position == 'left' -%}{{- cta__rendered_icon -}}{%- endif -%}
   {%- set cta__label_attributes = { class: bem('label', [], cta__base_class) } -%}
   <span {{ add_attributes(cta__label_attributes) }}>
-    {%- block cta__content -%}
-      {%- if cta__content is not empty -%}
-        {{- cta__content -}}
-      {%- else -%}
-        {{- cta__text|default('')|e('html', null, true) -}}
-      {%- endif -%}
-    {%- endblock -%}
+    {%- set cta__rendered_text -%}
+      {%- block cta__content -%}
+        {%- if cta__content is not empty -%}
+          {{- cta__content -}}
+        {%- else -%}
+          {{- cta__text|default('')|e('html', null, true) -}}
+        {%- endif -%}
+      {%- endblock -%}
+    {%- endset -%}
+    {%- if cta__element == 'a' and cta__variant in ['link', 'clean'] -%}
+      {%- set cta__text_attributes = {class: bem('text', [], cta__base_class)} -%}
+      <span {{ add_attributes(cta__text_attributes) }}>{{ cta__rendered_text }}</span>
+    {%- else -%}
+      {{- cta__rendered_text -}}
+    {%- endif -%}
   </span>
   {%- if cta__icon_position == 'right' -%}{{- cta__rendered_icon -}}{%- endif -%}
   {%- if cta__opens_new_tab -%}
