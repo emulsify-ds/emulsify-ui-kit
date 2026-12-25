@@ -1156,6 +1156,7 @@ async function reviewRenderedSurfaceContrast(
     ({ code, runnerExtras }) =>
       code === 'color-contrast' && runnerExtras?.needsFurtherReview,
   );
+  if (!candidates.length && !requiredSurfaces.length) return issues;
   const scope = [
     skin === 'air' ? airPaintSurfaces : null,
     ...requiredSurfaces,
@@ -1173,7 +1174,16 @@ async function reviewRenderedSurfaceContrast(
             id && document.getElementById(id[1])
               ? `#${CSS.escape(id[1])}${id[2]}`
               : selector;
-          return document.querySelector(target)?.closest(surface)
+          const element = document.querySelector(target);
+          if (!element) return [];
+          // Axe cannot resolve the underline's gradient, even at zero width.
+          // Require a painted measurement for that text, just as for glass.
+          const underline =
+            element.closest('a[href]') &&
+            getComputedStyle(element).getPropertyValue(
+              '--local-underline-height',
+            );
+          return underline || (surface && element.closest(surface))
             ? [[selector, target]]
             : [];
         }),
@@ -2199,12 +2209,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
     );
   }
   const extraScope = paintedBackgrounds[id];
-  if (
-    id === heroStory ||
-    state?.tabsSurface ||
-    (skin !== 'none' &&
-      (skin === 'air' || requiredSurfaces.length || extraScope))
-  )
+  if (id === heroStory || state?.tabsSurface || skin !== 'none')
     findings = await reviewRenderedSurfaceContrast(
       page,
       findings,
@@ -2328,9 +2333,9 @@ try {
         motionStory,
       ].includes(id),
   );
-  if (values.settings && values.settings !== 'none') {
-    // Core opens its own pages. Run the same defaults through the tab that
-    // applied the preset, with the same Pa11y options as the variant checks.
+  if (skin !== 'none' || (values.settings && values.settings !== 'none')) {
+    // Any story can have an underlined link. Keep the page available for
+    // the painted check and apply settings in the same tab as the Axe scan.
     scans.unshift(...defaults.map((id) => ({ id })));
   } else {
     await lintReportAndExit(

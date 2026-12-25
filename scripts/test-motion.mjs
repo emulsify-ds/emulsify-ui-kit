@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
+import { checkLinkMotion } from './link-motion.mjs';
 import { checkOtherStates } from './motion-coverage.mjs';
 import {
   checkAmbient,
@@ -211,7 +212,7 @@ function preview(page, baseUrl, skin, reduced) {
     }
     await settle(page, selector);
   }
-  return { page, open, pair, reduced, skin };
+  return { page, open, pair, reduced, skin, firefox };
 }
 
 // The trigger is updated before native focus return. The departing panel
@@ -1877,6 +1878,7 @@ const common = [
     (context) => checkDismissal(context, 'announcement'),
   ],
   ['Date Picker opening and closing', checkDatePicker],
+  ['Link underlines on hover and keyboard focus', checkLinkMotion],
 ];
 const coverage = [
   ...common,

@@ -140,7 +140,7 @@ jobs:
       - name: Install Puppeteer’s pinned Firefox
         if: matrix.skin == 'default'
         run: npx puppeteer browsers install firefox
-      - name: Check Offcanvas, Hero, Announcement and Date Picker in Firefox
+      - name: Check Offcanvas, Hero, Announcement, Date Picker and link underlines in Firefox
         if: matrix.skin == 'default'
         env:
           EMULSIFY_TEST_HEADED: '1'
