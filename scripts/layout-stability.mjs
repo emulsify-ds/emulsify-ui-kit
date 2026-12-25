@@ -81,8 +81,128 @@ const checks = [
     viewport,
   })),
 );
+for (const viewport of [
+  ...viewports,
+  { width: 768, height: 768 },
+  { width: 1920, height: 1080 },
+]) {
+  // Keep the default Wide container even at 1920px. The panel must
+  // reach the viewport edges while the bar stays within its container.
+  checks.push(
+    {
+      id: 'components-navigation-main--main',
+      args: 'main__submenu_layout:mega',
+      viewport,
+    },
+    {
+      id: 'components-header--header',
+      args: 'header__submenu_layout:mega',
+      viewport,
+    },
+  );
+}
 const threshold = 0.1;
 const clsAllowlist = {};
+
+// CLS discounts recent input. Sample the following content on every frame
+// to catch a panel briefly pushing the page down while opening or closing.
+async function checkMegaMenu() {
+  const problems = new Set();
+  const nav = document.querySelector('.js-main-nav');
+  const bar = nav.closest('.js-header') ?? nav;
+  const button = nav.querySelector('[aria-controls$="--key-explore--submenu"]');
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  const inline = nav.dataset.menuMode === 'inline';
+  const after = bar.nextElementSibling ?? document.createElement('div');
+  if (!after.isConnected) bar.after(after);
+  const frame = () => new Promise(requestAnimationFrame);
+
+  async function toggle(control, top) {
+    control.click();
+    do {
+      await frame();
+      if (inline && after.getBoundingClientRect().top !== top)
+        problems.add('Mega menu moved the following content');
+    } while (
+      bar
+        .getAnimations({ subtree: true })
+        .some(
+          (a) =>
+            a.playState === 'running' &&
+            a.effect.getTiming().iterations !== Infinity,
+        )
+    );
+  }
+
+  if (!panel.hasAttribute('data-menu-mega')) return ['Missing mega menu'];
+  if (innerWidth >= 1280 && !inline) return ['Expected an inline mega menu'];
+  if (innerWidth === 320 && inline) return ['Expected compact navigation'];
+  if (!inline) {
+    const drawer = nav.closest('.js-header__nav-drawer');
+    await toggle(
+      drawer
+        ? bar.querySelector('.js-offcanvas__trigger')
+        : nav.querySelector(':scope > .js-menu__toggle'),
+    );
+  }
+  for (const dir of ['ltr', 'rtl']) {
+    document.documentElement.dir = dir;
+    await frame();
+    const top = after.getBoundingClientRect().top;
+    await toggle(button, top);
+    const rect = panel.getBoundingClientRect();
+    if (
+      !rect.height ||
+      rect.left < -1 ||
+      rect.right > document.documentElement.clientWidth + 1 ||
+      document.documentElement.scrollWidth >
+        document.documentElement.clientWidth ||
+      panel.scrollWidth > panel.clientWidth
+    )
+      problems.add(dir + ' menu hidden or overflowing');
+    if (inline) {
+      const bounds = bar.getBoundingClientRect();
+      const style = getComputedStyle(panel);
+      const viewport = document.documentElement.clientWidth;
+      if (Math.abs(rect.left) > 0.5 || Math.abs(rect.right - viewport) > 0.5)
+        problems.add(dir + ' mega menu must reach both viewport edges');
+      if (Math.abs(rect.top - bounds.bottom) > 0.5)
+        problems.add(dir + ' mega menu must meet the bottom of the bar');
+      if (style.borderRadius !== '0px')
+        problems.add(dir + ' mega menu must have square corners');
+      if (rect.bottom > innerHeight + 1)
+        problems.add(dir + ' mega menu extends below the viewport');
+      // A correctly sized panel can still sit behind Header's following Hero.
+      const link = panel.querySelector('.main-nav__overview a');
+      const intro = link.getBoundingClientRect();
+      const hit = document.elementFromPoint(
+        intro.left + intro.width / 2,
+        intro.top + intro.height / 2,
+      );
+      if (!link.contains(hit)) problems.add(dir + ' mega menu link is covered');
+      const columns = panel.querySelector('.main-nav__columns');
+      const count =
+        getComputedStyle(columns).gridTemplateColumns.split(' ').length;
+      // The grid follows the panel's content box, including when Header
+      // branding limits the space available to the trigger row.
+      const width =
+        panel.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight);
+      const expected = width >= 1280 ? 4 : width >= 1024 ? 3 : 2;
+      if (innerWidth === 1920 && (bounds.width >= viewport || expected !== 4))
+        problems.add('Expected a capped bar with a four-column mega menu');
+      if (count !== expected)
+        problems.add(
+          `${dir} mega menu has ${count} columns at ${width}px, expected ${expected}`,
+        );
+    } else if (!panel.querySelector('.js-menu__toggle')?.checkVisibility()) {
+      problems.add('Compact navigation lost its nested disclosure');
+    }
+    await toggle(button, top);
+  }
+  return [...problems];
+}
 
 // Exercise the button already mounted in the preview, including Search's
 // icon and the text-only CTA. A rerender would hide a change in geometry.
@@ -405,6 +525,10 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
     if (example) measurements.fonts = await measureFonts(page, values, issues);
     if (openers.has(id)) {
       for (const problem of await page.evaluate(checkHero, args))
+        issues.add(problem);
+    }
+    if (args?.endsWith('__submenu_layout:mega')) {
+      for (const problem of await page.evaluate(checkMegaMenu))
         issues.add(problem);
     }
     if (args === rollingStats.args) {

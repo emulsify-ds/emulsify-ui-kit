@@ -424,6 +424,8 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
           'search',
           'submenu',
           'compact',
+          'mega',
+          'header-mega',
           'status',
           'error',
           'disabled',

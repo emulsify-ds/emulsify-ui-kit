@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 const visit = '[aria-controls$="--key-visit--submenu"]';
 const borrow = '[aria-controls$="--key-borrow--submenu"]';
 const renew = '[aria-controls$="--key-renew--submenu"]';
+const explore = '[aria-controls$="--key-explore--submenu"]';
+const help = '[aria-controls$="--key-help--submenu"]';
 const language = '.language__toggle';
 const main = '.js-main-nav [data-menu-toggle="submenu"]';
 
@@ -25,10 +27,10 @@ async function escape(page, selector) {
 
 // Inspect the frame of the actual click. Waiting for the new panel to settle
 // could hide an outgoing panel that overlapped it for the whole entrance.
-async function replace({ page, skin, settle }, from, to) {
+async function replace({ page, skin, settle }, from, to, contentOnly = false) {
   await settle();
   const frame = await page.evaluateHandle(
-    (oldSelector, newSelector) => {
+    (oldSelector, newSelector, contentOnly) => {
       const panel = (selector) =>
         document.getElementById(
           document.querySelector(selector).getAttribute('aria-controls'),
@@ -36,6 +38,23 @@ async function replace({ page, skin, settle }, from, to) {
       const outgoing = panel(oldSelector);
       const incoming = panel(newSelector);
       const sample = {};
+      function movesSurface({ effect }) {
+        return effect
+          .getKeyframes()
+          .some(
+            (key) =>
+              'opacity' in key ||
+              'scale' in key ||
+              'translate' in key ||
+              'transform' in key,
+          );
+      }
+      function fadesContent({ effect }) {
+        return (
+          effect.target !== incoming &&
+          effect.getKeyframes().some((key) => 'opacity' in key)
+        );
+      }
       document.addEventListener(
         'click',
         () => {
@@ -43,9 +62,16 @@ async function replace({ page, skin, settle }, from, to) {
             opacityProperty: true,
             visibilityProperty: true,
           });
-          sample.entering = incoming
-            .getAnimations()
-            .some((a) => a.transitionProperty === 'opacity');
+          if (contentOnly) {
+            sample.surfaceMoves = incoming.getAnimations().some(movesSurface);
+            sample.entering = incoming
+              .getAnimations({ subtree: true })
+              .some(fadesContent);
+          } else {
+            sample.entering = incoming
+              .getAnimations()
+              .some((a) => a.transitionProperty === 'opacity');
+          }
         },
         { once: true },
       );
@@ -53,6 +79,7 @@ async function replace({ page, skin, settle }, from, to) {
     },
     from,
     to,
+    contentOnly,
   );
   await page.click(to);
   await expanded(page, from, false);
@@ -62,10 +89,81 @@ async function replace({ page, skin, settle }, from, to) {
     {
       overlap: false,
       entering: skin !== 'none',
+      ...(contentOnly && { surfaceMoves: false }),
     },
     from + ' → ' + to,
   );
   await frame.dispose();
+}
+
+async function mega(ctx, story, args) {
+  const { page, open, settle } = ctx;
+  await open(story, args);
+  const marker = () =>
+    page.$eval(
+      explore,
+      (button) => getComputedStyle(button.closest('li')).boxShadow,
+    );
+  const resting = await marker();
+  await page.focus(explore);
+  await page.keyboard.press('Enter');
+  await expanded(page, explore, true);
+  await settle();
+  assert.equal(
+    (await marker()) !== resting,
+    ctx.skin !== 'none',
+    'Open item marker',
+  );
+  const panel = '[data-menu-mega][id$="--key-explore--submenu"]';
+  assert.ok(await page.$(panel + ' .main-nav__overview a[href]'));
+  assert.ok(await page.$(panel + ' .main-nav__columns [role="heading"]'));
+  assert.ok(await page.$(panel + ' .main-nav__menu-list--level-2 a[href]'));
+  // Each link, including the overview and deeper descendants, is reachable
+  // in tree order without a second disclosure interrupting the tab sequence.
+  for (const link of await page.$$(panel + ' a[href]')) {
+    await page.keyboard.press('Tab');
+    assert.ok(await link.evaluate((el) => el.matches(':focus-visible')), story);
+  }
+  await escape(page, explore);
+  await settle();
+  assert.equal(await marker(), resting, 'Closed item kept the open marker');
+  await page.click(explore);
+  await replace(ctx, explore, visit, true);
+  await replace(ctx, visit, help);
+  await settle();
+  assert.ok(
+    await page.$eval(help, (button) => {
+      const panel = document.getElementById(
+        button.getAttribute('aria-controls'),
+      );
+      return (
+        !panel.hasAttribute('data-menu-mega') &&
+        panel.offsetWidth < button.closest('nav').offsetWidth
+      );
+    }),
+    'Help should remain a dropdown',
+  );
+  await escape(page, help);
+
+  // Move the same items into the compact menu or Header drawer. The two
+  // disclosure branches must remain independent and keep their child toggles.
+  const viewport = page.viewport();
+  await page.setViewport({ width: 320, height: 640 });
+  const trigger =
+    story === 'header--header'
+      ? '.js-offcanvas__trigger'
+      : '.js-main-nav[data-menu-mode="compact"] > .js-menu__toggle';
+  await page.waitForSelector(trigger, { visible: true });
+  await page.click(trigger);
+  await settle();
+  await page.click(explore);
+  await settle();
+  await page.click(visit);
+  await expanded(page, explore, true);
+  await expanded(page, visit, true);
+  await page.click(panel + ' .js-menu__toggle');
+  await expanded(page, panel + ' .js-menu__toggle', true);
+  await page.setViewport(viewport);
 }
 
 async function placement({ page, settle }, direction, end) {
@@ -246,6 +344,8 @@ export async function checkMenus(ctx) {
   const { page, skin, open } = ctx;
   const viewport = page.viewport();
   await inline(ctx);
+  await mega(ctx, 'navigation-main--main', 'main__submenu_layout:mega');
+  await mega(ctx, 'header--header', 'header__submenu_layout:mega');
   await open('navigation-section--section');
   const branches = '.section [data-menu-toggle="submenu"]';
   await page.click(branches + '[aria-expanded="false"]');
@@ -255,6 +355,6 @@ export async function checkMenus(ctx) {
   await page.setViewport(viewport);
   console.log(
     skin,
-    'Main placement, outside dismissal, Escape, Header, touch and independent branches passed',
+    'Main placement, mega menus, outside dismissal, Escape, Header, touch and independent branches passed',
   );
 }

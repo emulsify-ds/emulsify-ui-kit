@@ -1,5 +1,6 @@
 /** @file Check the visible Air glass in each built preview, including pseudo-elements. */
 import { checkStories } from './check-stories.mjs';
+import { megaMenus, openOverlay } from './contrast-overlays.mjs';
 import { tabsStory } from './storybook-cases.mjs';
 
 function inspect({ skin, variation, more }, expected = {}, filters = {}) {
@@ -449,22 +450,26 @@ async function checkPress(page, scenario, controls, failures) {
   }
 }
 
+async function settlePanel(page) {
+  await page.mouse.move(-1, -1);
+  await page.evaluate(async () => {
+    await new Promise(requestAnimationFrame);
+    await Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => Number.isFinite(a.effect.getComputedTiming().endTime))
+        .map((a) => a.finished),
+    );
+  });
+}
+
 function openPanel(trigger, panel, choice) {
   return async (page) => {
     await page.waitForSelector(trigger, { visible: true });
     await page.click(trigger);
     await page.waitForSelector(panel, { visible: true });
     if (choice) await page.click(choice);
-    await page.mouse.move(-1, -1);
-    await page.evaluate(async () => {
-      await new Promise(requestAnimationFrame);
-      await Promise.all(
-        document
-          .getAnimations()
-          .filter((a) => Number.isFinite(a.effect.getComputedTiming().endTime))
-          .map((a) => a.finished),
-      );
-    });
+    await settlePanel(page);
   };
 }
 
@@ -638,6 +643,15 @@ await checkStories(
         await openPanel(toggle, panel)(page);
       },
       filters: { '.header::before': true, [panel]: true, ...children },
+    })),
+    ...Object.entries(megaMenus).map(([overlay, { id, args, panel }]) => ({
+      id,
+      args,
+      prepare: async (page) => {
+        await openOverlay(page, { overlay });
+        await settlePanel(page);
+      },
+      filters: { [panel]: true },
     })),
     {
       id: 'components-navigation-language--language',
