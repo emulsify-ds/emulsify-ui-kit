@@ -64,6 +64,10 @@ export async function sampleInteractions(page, controls, phase, measure) {
     await client.send('CSS.enable');
     const { root } = await client.send('DOM.getDocument');
     await page.mouse.move(0, 0);
+    // A window coming to the front under the real cursor can cancel a
+    // paused exit between the background and glyph captures. Only the
+    // forced pseudo-classes should supply input during these samples.
+    await client.send('Input.setIgnoreInputEvents', { ignore: true });
     for (const control of controls) {
       await page.evaluate(
         async (selector, targets) => {
@@ -113,6 +117,10 @@ export async function sampleInteractions(page, controls, phase, measure) {
       }
     }
   } finally {
-    await client.detach();
+    try {
+      await client.send('Input.setIgnoreInputEvents', { ignore: false });
+    } finally {
+      await client.detach();
+    }
   }
 }
