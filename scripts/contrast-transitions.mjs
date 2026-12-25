@@ -7,12 +7,17 @@ const fractions = [0.2, 0.5, 0.8];
 export const viewportTargets =
   '[role=tab], [data-menu-responsive-mode], .js-main-nav';
 
+// The glyph mask compares two screenshots. A moving underline between
+// captures would make background pixels count as text.
 function pauseTransitions() {
   const active = document
     .getAnimations()
     .filter(
       (animation) =>
-        animation instanceof CSSTransition && animation.playState === 'running',
+        animation.playState === 'running' &&
+        (animation instanceof CSSTransition ||
+          (animation instanceof CSSAnimation &&
+            animation.animationName === 'motion-link-sweep')),
     );
   for (const animation of active) animation.pause();
   return active;
@@ -29,7 +34,7 @@ async function sampleDirection(page, measure, step) {
   const transitions = await page.evaluateHandle(pauseTransitions);
   try {
     const properties = await transitions.evaluate((list) =>
-      list.map((item) => item.transitionProperty),
+      list.map((item) => item.transitionProperty ?? item.animationName),
     );
     // An instant switch has the same pixels at all three offsets.
     for (const fraction of properties.length ? fractions : [null]) {

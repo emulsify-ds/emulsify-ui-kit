@@ -1572,7 +1572,12 @@ async function reviewJumpMenuScrollContrast(page, issues) {
     const scroller = link.closest(
       '.jump-menu[data-jump-menu-layout="bar"] .base-menu__scroller',
     );
-    if (!scroller || !link.matches('.jump-menu__link')) return null;
+    // Axe can report either the anchor or the inline label that paints its line.
+    if (
+      !scroller ||
+      !link.matches('.jump-menu__link, .jump-menu__link .base-menu__link-text')
+    )
+      return null;
     const frame = scroller.getBoundingClientRect();
     const clip = getComputedStyle(scroller).clipPath;
     const inset = /^inset\(([\d.]+px(?: [\d.]+px){0,3})\)$/u.exec(clip);
