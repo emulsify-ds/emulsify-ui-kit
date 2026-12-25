@@ -26,4 +26,14 @@
     color-scheme: var(--clr-scheme);
     background-color: var(--clr-background);
   }
+
+  // Inter's descenders reach the last pixel of its inline box at 16px.
+  // Grid and inline-block links already have their own target boxes.
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    :where(
+      a[href]:not(.container__link, .detail-list__link, .section__heading__link)
+    ) {
+      --local-underline-clearance: 0.08em;
+    }
+  }
 }

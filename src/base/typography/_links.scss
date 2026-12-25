@@ -25,6 +25,8 @@
 
   --local-underline-height: 0.08em;
 
+  // Inline padding clears descenders without adding to the line height.
+  padding-block-end: var(--local-underline-clearance, revert-layer);
   background-repeat: no-repeat;
   background-position-y: bottom;
   box-decoration-break: clone;
