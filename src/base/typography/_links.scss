@@ -18,20 +18,118 @@
   }
 }
 
-@mixin link-underline($transition: true, $pointer-only: false) {
-  @if $transition {
-    @include interaction-transition(
-      text-decoration-thickness,
-      $category: feedback
+// Inline text paints each fragment separately. A flex item has a single
+// box, so center one tile per line inside its padding. "space" centers a
+// single tile in a tall target and fits whole rows when the text wraps.
+@mixin -line($grow, $rows) {
+  $ink: linear-gradient(currentcolor, currentcolor);
+
+  @if $rows {
+    $top: min(100% - 0.08em, 50% + 0.54em);
+    $bottom: calc($top + 0.08em);
+    $ink: linear-gradient(
+      to bottom,
+      transparent $top,
+      currentcolor $top,
+      currentcolor $bottom,
+      transparent $bottom
     );
+
+    --local-underline-height: 1lh;
+
+    background-repeat: no-repeat space;
+    background-position-y: center;
+    background-origin: content-box;
+  } @else {
+    --local-underline-height: 0.08em;
+
+    background-repeat: no-repeat;
+    background-position-y: bottom;
+    box-decoration-break: clone;
   }
 
-  text-decoration: underline;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.18em;
+  @if $grow {
+    background-image: $ink;
+    background-position-x: var(--local-underline-end, 100%);
+    background-size: 0% var(--local-underline-height);
+  } @else {
+    background-image: $ink, $ink;
+    background-position-x:
+      var(--local-underline-end, 100%), var(--local-underline-start, 0%);
+    background-size:
+      100% var(--local-underline-height),
+      0% var(--local-underline-height);
+  }
+}
 
-  @include -highlight($pointer-only) {
-    text-decoration-thickness: 0.14em;
+// A label can paint the line while its parent owns focus and hover.
+@mixin link-underline(
+  $transition: true,
+  $pointer-only: false,
+  $effect: sweep,
+  $label: '&',
+  $rows: false
+) {
+  $grow: $effect == grow;
+
+  #{$label} {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  @if not $transition and not $grow {
+    // Tags and non-link controls keep their native treatment.
+    @include -highlight($pointer-only) {
+      text-decoration-thickness: 0.14em;
+    }
+  } @else {
+    @if $grow {
+      @media screen and (forced-colors: none) {
+        #{$label} {
+          text-decoration-line: none;
+        }
+
+        @include -highlight($pointer-only) {
+          #{$label} {
+            text-decoration-line: underline;
+          }
+        }
+      }
+    }
+
+    @supports (height: 1lh) and
+      ((box-decoration-break: clone) or (-webkit-box-decoration-break: clone)) {
+      @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+        #{$label} {
+          @if $grow and $transition {
+            @include interaction-transition(
+              background-size,
+              $category: feedback
+            );
+          }
+
+          @include -line($grow, $rows);
+
+          text-decoration-line: none;
+        }
+
+        @include -highlight($pointer-only) {
+          #{$label} {
+            @if $grow {
+              text-decoration-line: none;
+              background-position-x: var(--local-underline-start, 0%);
+              background-size: 100% var(--local-underline-height);
+            } @else {
+              animation: motion-link-sweep
+                motion-duration(feedback)
+                $motion-easing
+                both;
+            }
+          }
+        }
+      }
+    }
   }
 }
 
@@ -48,5 +146,19 @@
 
   @include -highlight($pointer-only) {
     color: var(--clr-link-hover);
+  }
+}
+
+// The build rewrites :dir() to language selectors. Inherit explicit dir
+// changes instead, including an LTR phrase inside an RTL section.
+@mixin link-directions {
+  [dir='rtl' i] {
+    --local-underline-start: 100%;
+    --local-underline-end: 0%;
+  }
+
+  [dir='ltr' i] {
+    --local-underline-start: 0%;
+    --local-underline-end: 100%;
   }
 }

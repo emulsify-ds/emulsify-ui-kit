@@ -82,3 +82,18 @@
     opacity: 1;
   }
 }
+
+// Empty the line at the inline end before drawing from the start.
+@keyframes motion-link-sweep {
+  50% {
+    background-size:
+      0% var(--local-underline-height),
+      0% var(--local-underline-height);
+  }
+
+  100% {
+    background-size:
+      0% var(--local-underline-height),
+      100% var(--local-underline-height);
+  }
+}

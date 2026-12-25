@@ -10,6 +10,7 @@
 @include skin(base) {
   @include meta.load-css('./fonts');
   @include meta.load-css('../../../base/motion/motion-keyframes');
+  @include link-directions;
 
   // A surface owns its rim recipe, including on a pseudo-element.
   @each $name in surface, rims, hover-top, top-strength, ring-strength,

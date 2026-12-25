@@ -9,6 +9,8 @@
   @include meta.load-css('./fonts');
   @include meta.load-css('../../../base/motion/motion-keyframes');
 
+  @include link-directions;
+
   :root {
     color-scheme: var(--clr-scheme);
 
