@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [151 · Menu closing](refinement-prompts.md#151-menu-closing) · `2.0/151-menu-closing` — Keep one Main Navigation menu open at a time, close it from outside, and open each panel under its item.
 - [ ] [152 · Mega menu](refinement-prompts.md#152-mega-menu) · `2.0/152-mega-menu` — Add a full-width menu layout that shows three levels.
 - [ ] [153 · Table](refinement-prompts.md#153-table) · `2.0/153-table` — Add orientation, hover, sticky heads and scroll shadows to Table.
 - [ ] [154 · Process List](refinement-prompts.md#154-process-list) · `2.0/154-process-list` — Redesign the steps and timeline, with vertical and horizontal layouts.
@@ -371,3 +370,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [148 · Remove Resource List](refinement-prompts.md#148-remove-resource-list) · `2.0/148-remove-resource-list` · [#363](https://github.com/emulsify-ds/emulsify-ui-kit/pull/363) — Remove Resource List and every current reference to it.
 - [x] [149 · Motion coverage](refinement-prompts.md#149-motion-coverage) · `2.0/149-motion-coverage` · [#364](https://github.com/emulsify-ds/emulsify-ui-kit/pull/364) — Pair panel entrances and exits in Air and Classic, fade with reduced motion and check component states in Chrome and Firefox.
 - [x] [150 · Link underlines](refinement-prompts.md#150-link-underlines) · `2.0/150-link-underlines` · [#365](https://github.com/emulsify-ds/emulsify-ui-kit/pull/365) — Sweep body link underlines and grow label underlines on hover and keyboard focus.
+- [x] [151 · Menu closing](refinement-prompts.md#151-menu-closing) · `2.0/151-menu-closing` · [#366](https://github.com/emulsify-ds/emulsify-ui-kit/pull/366) — Keep one Main Navigation menu open at a time, close it from outside, and open each panel under its item.

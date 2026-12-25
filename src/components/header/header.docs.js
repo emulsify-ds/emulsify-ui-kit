@@ -38,6 +38,8 @@ With scripting enabled, the first paint reserves a single row for the inline nav
 
 Point \`header__skip_target\` to the page's main landmark and put \`tabindex="-1"\` on that landmark so it receives focus. The skip link is visible on keyboard focus. Without JavaScript, the navigation and search form remain available inline. Escape closes the modal dialog and returns focus to Menu. [Bypass blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html) · [Modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
+Opening an inline Main submenu, a Language dropdown or Search closes the other panels in the same Header. The previous panel closes immediately while the new one enters. Opening the compact drawer also closes the floating panels. Inside the drawer, branches stay independent.
+
 Place a clear label on each navigation landmark. Native links remain in the tab order, and menu and search disclosures respond to Enter and Space. When the header is composed into a sticky layout, scroll to confirm the header leaves the focused control visible.
 
 ### Testing checklist

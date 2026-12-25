@@ -5706,6 +5706,9 @@
           "true"
         ],
         "data-menu-compact-width": [],
+        "data-menu-exclusive": [
+          "inline"
+        ],
         "data-menu-icon-only": [
           "true"
         ],
@@ -12704,6 +12707,9 @@
             "dropdown",
             "list",
             "toggle"
+          ],
+          "data-menu-exclusive": [
+            "true"
           ]
         },
         "elements": [
