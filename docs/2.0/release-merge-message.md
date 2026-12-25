@@ -9,7 +9,8 @@ Choose Air or Classic, compose sections with colorways, gradients and media, and
 in Storybook 11. Emergency actions keep their text readable as focus and hover change. Accordion
 answers stay clear of the toggle’s focus ring. The optional Hero entrance plays once on cold
 loads and keeps the heading and media visible. Air and Classic fade panels and entrances with
-reduced motion. Icons follow system colors in forced colors mode.
+reduced motion. Link underlines respond to hover and keyboard focus and stay still with reduced
+motion. Icons follow system colors in forced colors mode.
 Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. The layout check
 tracks font bytes and script coverage. Contract checks limit component CSS bytes in each skin.
 CI compares the public API across revisions and flags undeclared breaking changes.

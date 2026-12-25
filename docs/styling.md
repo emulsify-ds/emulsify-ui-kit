@@ -99,7 +99,7 @@ The global stylesheet establishes a root query container for standalone componen
 | `typography($style)` | Emit a type style through the `--ff-*`, `--fs-*`, `--fw-*`, `--lh-*`, and `--ls-*` properties with resolved fallbacks. Text transform and decoration stay literal. Set color separately with a color role. |
 | `formatted-text`, `formatted-text-structure` | Apply shared prose styles in `.text`, `.text-long`, `.ck-content`, and the scoped rich-text wrappers `.disclosure__text`, `.disclosure__excerpt`, `.offcanvas__text`, and `.process-list__text`. For split styles, use `formatted-text-structure` in structure and `formatted-text($include-structure: false)` in skin. The default call includes both. [Content area contract](prop-contracts.md#markup-props) |
 | `table-scroll`, `table-structure`, `table-styles` | Use `table-scroll` for a scroll wrapper and `table-structure` for table geometry. Both belong in structure. Use `table-styles($include-structure: false)` in skin for cells, borders, and stripes. The default `table-styles` call includes table geometry. |
-| `link-underline($transition: true)` | Apply the Base underline and its hover and focus treatment. Pass `false` when the control already owns its transitions. |
+| `link-underline($transition: true, $pointer-only: false, $effect: sweep, $label: '&')` | [Sweep or grow a line](#link-underlines) under the link or its inline label. Pass `$pointer-only: true` to require hover capability for pointer feedback. The original `link-underline(false)` keeps a native line. |
 | `grid-tracks($tracks: 12)` | Set up a one-column grid that expands at the `md` container breakpoint, with a `--grid-spacing` gutter that falls back to `space(40)`. |
 | `grid-column($span, $start: auto, $from: 'md')` | Place an item on the tracks at the selected container breakpoint. Use `$from: none` for unconditional placement. |
 | `str-replace($string, $search, $replace: '')` | Replace all occurrences of a substring. |
@@ -128,6 +128,8 @@ The global stylesheet establishes a root query container for standalone componen
 
 ### Paired motion
 
+The [link underline](#link-underlines) uses feedback timing in both directions. Run `npm run test:motion` to sample the line at a quarter, half and three quarters of its duration. The check exercises mouse and keyboard input in both writing directions, including two- and three-line text links.
+
 Transitions default to the structural duration and a zero delay. `--mo-easing` supplies the standard curve for ordinary transitions. Paired states use `--mo-easing-enter` on activation and `--mo-easing-exit` (`cubic-bezier(0.4, 0, 1, 1)`) on return. Waiting entrance states apply only when motion is allowed.
 
 CSS takes its timing function from the state it is moving toward. Keep the transition on the element when it closes so an interrupted movement can reverse from its current position. For example, the **Base → Motion** panel uses this pattern.
@@ -154,7 +156,7 @@ Air’s Main and Language menus, Search panel, Select picker, Combobox list and 
 
 With reduced motion, panels and first appearances fade over the feedback duration without translation, resizing, rotation, scale or stagger. The shared `state-transition` mixin retains opacity and the visibility properties needed to finish a fade. Paired controls without opacity change paint immediately. The slide and expand helpers use a single fade. Structure only adds no skin motion.
 
-Run `npm run test:motion` against a static Storybook to check both directions in Chrome. Install Firefox with `npx puppeteer browsers install firefox` and run `env -u PUPPETEER_EXECUTABLE_PATH npm run test:motion -- --browser firefox` to repeat the Offcanvas, Hero, Announcement and Date Picker cases. Include these cases in manual reviews too.
+Run `npm run test:motion` against a static Storybook to check both directions in Chrome. Install Firefox with `npx puppeteer browsers install firefox` and run `env -u PUPPETEER_EXECUTABLE_PATH npm run test:motion -- --browser firefox` to repeat the Offcanvas, Hero, Announcement, Date Picker and link underline cases. Include these cases in manual reviews too.
 
 - Open and close Offcanvas (including Gallery and the Header drawer), its backdrop, Disclosure, navigation submenus, Search, the select picker and the combobox. Check the indicator separately when the panel switches instantly.
 - Reverse an Accordion toggle mid-fold. Air and Classic transition `block-size` between zero and `auto` over the structural duration. A discrete `content-visibility` transition lets the content fade out before the panel hides it. The fade starts 30% into opening and ends 30% before closing finishes. The icon turns over the spatial duration. Each bulk action starts all affected panels together.
@@ -245,8 +247,8 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Table | Still. Overflow follows native scrolling. | Keep keyboard scrolling direct. |
 | Tabs | Updated. The incoming panel fades and Air moves the indicator. | Fade the panel without moving the indicator. |
 | Tags | Animated. Linked tags respond to input. Plain labels remain still. | Keep press feedback immediate. |
-| Teaser | Updated. The heading link changes ink and stretched cards respond to press. | Change paint directly without movement or pointer light. |
-| Text | Still. Prose has no independent state. | Links own feedback. |
+| Teaser | Updated. Independent heading links grow an underline. Stretched cards respond to press. | Change paint directly without movement or pointer light. |
+| Text | Animated. Inline links sweep on hover or keyboard focus. | Keep the native underline. |
 | Text with Media | Still. The wrapper has no controls of its own. | CTA and Video own feedback. |
 | Video | Updated. The poster fades when playback begins and controls change paint. | Fade the poster. Wait for a user request to play background media. |
 
@@ -543,6 +545,18 @@ With `prefers-contrast: more`, Air uses solid paint without a backdrop filter an
 
 `npm run test:glass` opens the panels in both variations, checks their edges and the resting control edges, and checks that resting bars and Process List markers cast no outer shadow. In normal and reduced motion it compares each visible glass control at rest, on hover and while held. It checks the top rim, inset wash and depth, and rejects changes in transform or scale on either the control or its painter. It also changes `--bw-sm` on the open Select to catch a fixed picker width even when the browser rounds both widths to one pixel.
 
+### Link underlines
+
+Try **Base → Typography → Link Underlines** with a pointer and with Tab. Air checks for a hover-capable pointer. Both skins respond to keyboard focus. The focus ring stays visible independently of the underline.
+
+- **Sweep** keeps body links recognizable at rest. The existing stroke contracts toward the inline end. A second stroke grows from the inline start and remains until focus or the pointer leaves. The resting stroke then takes its place. Breadcrumbs, footer links, error links, Teaser actions and link-style CTA labels use the same effect.
+- **Grow** starts without a line. The stroke grows from the inline start under navigation links, independent Teaser headings, clean CTA labels and Link Group boxes. On exit it recedes toward the inline end.
+- **Neither** applies to button-style links, icon-only targets, Tags or stretched card links. Current menu items retain their selection marks.
+
+Both effects animate `background-size` over the feedback duration. The sweep uses two gradients in one animation so each stroke gets half the time. Grow uses a reversible transition. Set `dir="rtl"` on the link or its enclosing section to reverse the edges. Cloned inline backgrounds give each line of a wrapped link its own stroke. For a flex link, set `$label` to the selector of an inline span inside the flex item. Painting on the flex item itself would draw the line across the full width of the box. Keep focus, the hit area and any press movement on the original elements.
+
+With reduced motion, underlined links keep a native line and grow links switch it immediately. Forced colors, print and browsers without the required CSS use a text decoration. Structure only leaves links to the browser.
+
 ### Hover and keyboard focus
 
 Load `src/skins/air/lib/_interaction.scss` and use `interaction.highlight` for enabled controls. It applies the same paint on keyboard focus and inside `@media (hover: hover)` for pointers. Keep the Base focus ring. Preserve the current item’s selection mark and fill when the pointer moves over it. Use the feedback duration for hover tint in both directions. A shadow shared with press feedback returns over the spatial duration.
@@ -813,6 +827,8 @@ Under **Local Font Preview**, select a WOFF2, WOFF, TTF, or OTF file for body or
 Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` stacks, and the preload markup. Serve the fonts from your theme’s `assets/fonts/` directory and use the same public URL in CSS and the preload. In Drupal, attach the CSS library after Base through `*.libraries.yml` and add preloads with an `html_head` attachment. In WordPress, enqueue the child theme CSS after Base and use the `wp_preload_resources` filter for preloads.
 
 ## Check rendered contrast
+
+When axe requests a contrast review for a link with a gradient underline, `npm run a11y` checks its text against the painted background. The same contrast thresholds apply.
 
 Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers in Components, Layout, Examples and both editors at 1280 × 800. It checks the settled preview with reduced motion first. The default matrix covers Air, Classic, both variations of every installed colorway on the default palette and two test palettes, and both System variations. It also checks the full pages and their component states in Air with Serif and Rounded on the default palette and System.
 

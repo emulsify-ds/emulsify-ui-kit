@@ -1,0 +1,53 @@
+{% import '@base/_url.twig' as urls %}
+{% set link_underlines__samples = [
+  { heading: 'Short', text: 'Typography', story: 'base-typography--typography' },
+  { heading: 'Wrapped', text: 'Explore the colors, spacing and type styles in the token reference', story: 'base-token-reference--token-reference' },
+  { heading: 'Right to left', text: 'Motion', story: 'base-motion--motion', dir: 'rtl' },
+] %}
+{% set link_underlines__grid_attributes = { class: bem('sb-token-grid'), role: 'list' } %}
+{% set link_underlines__card_attributes = { class: bem('sb-token-card') } %}
+{% set content %}
+  <h1>Link underlines</h1>
+  <p>In Air or Classic, hover over each link or press Tab to focus it. Try the same links with reduced motion or Structure only to see them without animation.</p>
+  {% for effect in ['Sweep', 'Grow'] %}
+    <h2>{{ effect }}</h2>
+    {% if effect == 'Sweep' %}
+      <p>Body links start underlined. The line shrinks toward the end of the text, then grows back from the start.</p>
+    {% else %}
+      <p>The clean CTA starts without an underline. The line grows under the label.</p>
+    {% endif %}
+    <ul {{ add_attributes(link_underlines__grid_attributes) }}>
+      {% for sample in link_underlines__samples %}
+        {% set url = './?path=/story/' ~ sample.story %}
+        {% set link_underlines__text_attributes = { dir: sample.dir|default(null) } %}
+        <li {{ add_attributes(link_underlines__card_attributes) }}>
+          <h3>{{ sample.heading }}</h3>
+          <p {{ add_attributes(link_underlines__text_attributes) }}>
+            {% if effect == 'Sweep' %}
+              {% set link_underlines__link_attributes = {
+                href: urls.is_safe(url, ['https']) == 'safe' ? url : null,
+                target: '_top',
+              } %}
+              <a {{ add_attributes(link_underlines__link_attributes) }}>{{ sample.text }}</a>
+            {% else %}
+              {{ include('emulsify-ui-kit:cta', {
+                cta__text: sample.text,
+                cta__url: url,
+                cta__modifiers: ['clean'],
+                cta__attributes: { target: '_top' },
+              }, with_context: false) }}
+            {% endif %}
+          </p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__spacing: 'none',
+  container__colorway: colorway,
+  container__colorway__variation: colorwayVariation,
+  container__inner__additional_classes: ['sb-token-story'],
+  container__content: content,
+}, with_context: false) }}

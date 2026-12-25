@@ -32110,6 +32110,182 @@ exports[`Base/Token Reference TokenReference 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Base/Typography LinkUnderlines 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <section
+      class="container js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="none"
+      data-component-style="none"
+      data-component-width="content"
+    >
+      <div
+        class="container__inner sb-token-story"
+      >
+        <h1>
+          Link underlines
+        </h1>
+        <p>
+          In Air or Classic, hover over each link or press Tab to focus it. Try the same links with reduced motion or Structure only to see them without animation.
+        </p>
+        <h2>
+          Sweep
+        </h2>
+        <p>
+          Body links start underlined. The line shrinks toward the end of the text, then grows back from the start.
+        </p>
+        <ul
+          class="sb-token-grid"
+          role="list"
+        >
+          <li
+            class="sb-token-card"
+          >
+            <h3>
+              Short
+            </h3>
+            <p>
+              <a
+                href="./?path=/story/base-typography--typography"
+                target="_top"
+              >
+                Typography
+              </a>
+            </p>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <h3>
+              Wrapped
+            </h3>
+            <p>
+              <a
+                href="./?path=/story/base-token-reference--token-reference"
+                target="_top"
+              >
+                Explore the colors, spacing and type styles in the token reference
+              </a>
+            </p>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <h3>
+              Right to left
+            </h3>
+            <p
+              dir="rtl"
+            >
+              <a
+                href="./?path=/story/base-motion--motion"
+                target="_top"
+              >
+                Motion
+              </a>
+            </p>
+          </li>
+        </ul>
+        <h2>
+          Grow
+        </h2>
+        <p>
+          The clean CTA starts without an underline. The line grows under the label.
+        </p>
+        <ul
+          class="sb-token-grid"
+          role="list"
+        >
+          <li
+            class="sb-token-card"
+          >
+            <h3>
+              Short
+            </h3>
+            <p>
+              <a
+                class="cta cta--clean"
+                data-cta-variant="clean"
+                href="./?path=/story/base-typography--typography"
+                target="_top"
+              >
+                <span
+                  class="cta__label"
+                >
+                  <span
+                    class="cta__text"
+                  >
+                    Typography
+                  </span>
+                </span>
+              </a>
+            </p>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <h3>
+              Wrapped
+            </h3>
+            <p>
+              <a
+                class="cta cta--clean"
+                data-cta-variant="clean"
+                href="./?path=/story/base-token-reference--token-reference"
+                target="_top"
+              >
+                <span
+                  class="cta__label"
+                >
+                  <span
+                    class="cta__text"
+                  >
+                    Explore the colors, spacing and type styles in the token reference
+                  </span>
+                </span>
+              </a>
+            </p>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <h3>
+              Right to left
+            </h3>
+            <p
+              dir="rtl"
+            >
+              <a
+                class="cta cta--clean"
+                data-cta-variant="clean"
+                href="./?path=/story/base-motion--motion"
+                target="_top"
+              >
+                <span
+                  class="cta__label"
+                >
+                  <span
+                    class="cta__text"
+                  >
+                    Motion
+                  </span>
+                </span>
+              </a>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Base/Typography Typography 1`] = `
 <DocumentFragment>
   <div

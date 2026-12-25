@@ -6,6 +6,7 @@ import { renderTwig } from '@emulsify/core/storybook';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
 import figma from '../../../config/configma.json' with { type: 'json' };
 import { tokenRows, withSkinValues } from '../../util/token-story.js';
+import linkUnderlines from './link-underlines.twig';
 import template from './typography.twig';
 import tokens from '../tokens/tokens.json' with { type: 'json' };
 
@@ -30,4 +31,8 @@ export const Typography = {
     })),
   },
   parameters: { design: { type: 'figma', url: figma.url + figma.typography } },
+};
+
+export const LinkUnderlines = {
+  render: renderTwig(linkUnderlines, { context: storybookContainerContext }),
 };

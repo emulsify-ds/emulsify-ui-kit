@@ -35,6 +35,8 @@ The wrapper formats headings, paragraphs, lists, and quotations from either inpu
 
 ## Variants
 
+Air and Classic underline links in a paragraph. Hover or Tab to a link to see the line sweep out and back under each line of text. With reduced motion the underline stays in place. Try **Base → Typography → Link Underlines** for wrapped and right-to-left examples.
+
 The whole-field component accepts shared container width, colorway, alignment, and spacing. Formatted tables use the same cell and caption styles as Table. Editorial figures use the caption type style. Left- and right-aligned figures sit in the flow on narrow containers. Use \`@components/text/_text.twig\` to render one paragraph, division, or span inside a composed component.
 
 ## Accessibility
