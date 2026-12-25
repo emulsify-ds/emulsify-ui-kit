@@ -6,7 +6,7 @@
     align-items: center;
     white-space: nowrap;
 
-    > .main-nav__item {
+    > li {
       flex: none;
     }
   }
@@ -18,7 +18,7 @@
       display: grid;
       gap: space(4);
 
-      .base-menu__list {
+      .base-menu__list:not(.main-nav__columns) {
         margin-inline-start: space(16);
       }
     }
@@ -69,8 +69,14 @@
     overflow-wrap: anywhere;
   }
 
-  .main-nav :where(.main-nav__columns).base-menu__list {
-    margin-inline-start: 0;
+  .main-nav__columns {
+    @include breakpoint('lg') {
+      --local-columns: 3;
+    }
+
+    @include breakpoint('xl') {
+      --local-columns: 4;
+    }
   }
 
   .main-nav__overview {
@@ -88,10 +94,6 @@
 
     .main-nav__menu-list--level-0 {
       gap: space(8);
-    }
-
-    &:is([data-menu-mode='inline'], [data-menu-measuring]) {
-      @include main-nav-inline-list;
     }
 
     &[data-menu-mode='inline'] .main-nav__menu-list--level-1 {
@@ -113,7 +115,7 @@
         container-type: inline-size;
         overflow-y: auto;
         overscroll-behavior: contain;
-        inline-size: var(--local-main-panel-width, 100%);
+        inline-size: var(--local-main-panel-width, 100vw);
         max-block-size: var(--local-main-panel-height, 100dvh);
         margin-block-start: 0;
       }
@@ -133,40 +135,34 @@
         grid-template-columns: repeat(var(--local-columns, 2), minmax(0, 1fr));
         gap: space(16);
         align-items: start;
-
-        @include breakpoint('lg') {
-          --local-columns: 3;
-        }
-
-        @include breakpoint('xl') {
-          --local-columns: 4;
-        }
       }
     }
 
-    &[data-menu-measuring] > .main-nav__menu-list-wrapper {
+    &[data-menu-measuring] > .base-menu__panel {
       position: absolute;
       display: block;
       inline-size: max-content;
       visibility: hidden;
 
-      > .main-nav__menu-list {
-        inline-size: max-content;
-      }
-
-      .main-nav__item > .main-nav__menu-list {
+      .main-nav__menu-list--level-1 {
         display: none;
       }
     }
 
     // Disclosures form a vertical list until there is room for the inline menu.
-    &:not([data-menu-mode='inline']) .main-nav__item > .main-nav__menu-list {
+    &:not([data-menu-mode='inline']) li > .main-nav__menu-list {
       padding-inline-start: space(8);
     }
   }
 
+  @media not (scripting: enabled) {
+    .main-nav:is([data-menu-mode='inline'], [data-menu-measuring]) {
+      @include main-nav-inline-list;
+    }
+  }
+
   @media (scripting: enabled) {
-    .main-nav[data-menu-collapse-on-overflow] {
+    [data-menu-collapse-on-overflow] {
       // Reserve the same row for the inline links and the compact menu button.
       min-block-size: target-size(48);
 
@@ -181,14 +177,12 @@
 
       &[data-menu-mode='compact']:not([data-menu-measuring])
         > .main-nav__toggle[hidden]
-        + .main-nav__menu-list-wrapper {
+        + .base-menu__panel {
         display: none;
       }
 
       &:not([data-menu-mode]) {
-        @include main-nav-inline-list;
-
-        &:not([data-menu-measuring]) > .main-nav__menu-list-wrapper {
+        &:not([data-menu-measuring]) > .base-menu__panel {
           overflow: clip;
           display: block;
         }
@@ -200,19 +194,15 @@
       }
 
       &:is(:not([data-menu-mode='compact']), [data-menu-measuring]) {
-        .main-nav__item--level-0
-          > .main-nav__item-label
-          > .js-menu__fallback-label:has(+ [data-menu-toggle='submenu']),
-        .main-nav__item--level-0:has(
-            > .main-nav__item-label > .main-nav__toggle[hidden]
-          )
+        @include main-nav-inline-list;
+
+        .main-nav__item--level-0 > div > .js-menu__fallback-label:has(+ button),
+        .main-nav__item--level-0:has(> div > button[hidden])
           > .main-nav__menu-list {
           display: none;
         }
 
-        .main-nav__item--level-0
-          > .main-nav__item-label
-          > .main-nav__toggle[data-menu-toggle='submenu'][hidden] {
+        .main-nav__item--level-0 > div > .main-nav__toggle[hidden] {
           display: inline-flex;
         }
       }

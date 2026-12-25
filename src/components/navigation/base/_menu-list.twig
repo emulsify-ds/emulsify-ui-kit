@@ -46,7 +46,7 @@
           {% endif %}
           {% if overview.description %}<p>{{ overview.description|e }}</p>{% endif %}
         </div>
-        {% set menu__column_attributes = {class: bem('columns', [], menu__base_class, ['base-menu__list']), role: 'list'} %}
+        {% set menu__column_attributes = {class: bem('columns', [], menu__base_class, ['base-menu__list', 'js-menu__columns']), role: 'list'} %}
         <ul {{ add_attributes(menu__column_attributes) }}>
       {% endif %}
       {% if items_content %}
