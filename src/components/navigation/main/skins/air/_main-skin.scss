@@ -155,6 +155,13 @@
       @include interaction.panel(menu, $origin: start);
     }
 
+    // Keep the edge aligned with the item fixed when the panel flips.
+    &[data-menu-mode='inline']
+      .main-nav__item--level-0
+      > .main-nav__menu-list:is(:not([hidden]), [inert]) {
+      transform-origin: top var(--local-main-panel-edge, left);
+    }
+
     .main-nav__menu-list .main-nav__menu-list .main-nav__menu-list,
     &:not([data-menu-mode='inline']) .main-nav__menu-list .main-nav__menu-list {
       border-inline-start: var(--bw-sm) solid glass.hairline();

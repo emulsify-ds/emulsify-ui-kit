@@ -6,8 +6,9 @@
  * It writes data-menu-measuring during measurement and data-menu-mode on
  * a layout change. It asks CTA to set the root panel state with
  * emulsify:set-expanded and keeps keyboard focus on a visible control.
- * The emulsify:toggle listener hides the inline root button if CTA attaches later.
- * Drupal.behaviors.emulsifyMainNav uses once() to own one observer per menu.
+ * The emulsify:toggle listener hides the inline root button if CTA attaches
+ * later and places open submenus under their item. Drupal.behaviors.emulsifyMainNav
+ * uses once() and releases resize, font and direction listeners on unload.
  */
 
 Drupal.behaviors.emulsifyMainNav = (
@@ -65,6 +66,60 @@ Drupal.behaviors.emulsifyMainNav = (
     }
 
     /**
+     * Finds only the root items' panels. Deeper lists stay in the flow.
+     * @param {HTMLElement} menu - The Main navigation instance.
+     * @returns {HTMLElement[]} First-level submenu panels.
+     */
+    function floatingPanels(menu) {
+      const list = menu.querySelector(
+        ':scope > .js-menu__root-panel > .js-menu__list',
+      );
+      const panels = [];
+      for (const item of list?.children ?? []) {
+        const panel = item.querySelector(':scope > .js-menu__list');
+        if (panel) panels.push(panel);
+      }
+      return panels;
+    }
+
+    /**
+     * Aligns each floating list to its item, flipping at the viewport edge.
+     *
+     * @param {HTMLElement} menu - The containing block for the floating lists.
+     */
+    function placePanels(menu) {
+      if (menu.dataset.menuMode !== 'inline') return;
+      const { documentElement, defaultView } = menu.ownerDocument;
+      for (const panel of floatingPanels(menu)) {
+        if (panel.hidden) continue;
+        // Measure the full panel even while its entrance scales it.
+        const width = panel.offsetWidth;
+        if (!width) continue;
+        const viewport = documentElement.clientWidth;
+        const rtl = defaultView.getComputedStyle(panel).direction === 'rtl';
+        const item = panel.parentElement.getBoundingClientRect();
+        const nav = menu.getBoundingClientRect();
+        const origin = rtl ? viewport - nav.right : nav.left;
+        const start = rtl ? viewport - item.right : item.left;
+        const end = rtl ? viewport - item.left : item.right;
+        const flip = start + width > viewport;
+        // On a narrow viewport neither alignment may fit.
+        const offset = Math.max(
+          0,
+          Math.min(flip ? end - width : start, viewport - width),
+        );
+        panel.style.setProperty(
+          '--local-main-panel-start',
+          `${offset - origin}px`,
+        );
+        panel.style.setProperty(
+          '--local-main-panel-edge',
+          flip !== rtl ? 'right' : 'left',
+        );
+      }
+    }
+
+    /**
      * Fits a menu to its container while retaining usable keyboard focus.
      *
      * @param {HTMLElement} menu - The navigation instance to measure.
@@ -82,11 +137,15 @@ Drupal.behaviors.emulsifyMainNav = (
       delete menu.dataset.menuMeasuring;
 
       const mode = needed > available ? 'compact' : 'inline';
-      if (menu.dataset.menuMode === mode) return;
+      if (menu.dataset.menuMode === mode) {
+        placePanels(menu);
+        return;
+      }
 
       const active = menu.ownerDocument.activeElement;
       menu.dataset.menuMode = mode;
       syncRootToggle(toggle, mode === 'inline');
+      placePanels(menu);
 
       // Move focus when the active control is about to leave the tab sequence.
       if (mode === 'compact' && panel.contains(active)) {
@@ -123,22 +182,23 @@ Drupal.behaviors.emulsifyMainNav = (
            */
           (menu) => {
             /**
-             * Keeps an inline root panel open when CTA attaches after Main.
+             * Keeps the inline root open and positions newly disclosed panels.
              *
              * @param {CustomEvent} event - A notification from CTA.
              */
-            const keepInlinePanelOpen = (event) => {
+            const onToggle = (event) => {
               const toggle = event.target;
               if (
                 menu.dataset.menuMode !== 'inline' ||
-                toggle.parentElement !== menu ||
+                toggle.closest('.js-menu') !== menu ||
                 !toggle.matches('.js-menu__toggle')
               ) {
                 return;
               }
-              syncRootToggle(toggle, true);
+              if (toggle.parentElement === menu) syncRootToggle(toggle, true);
+              if (event.detail.expanded) placePanels(menu);
             };
-            menu.addEventListener('emulsify:toggle', keepInlinePanelOpen);
+            menu.addEventListener('emulsify:toggle', onToggle);
             const observer = new ResizeObserver(
               /**
                * Refits navigation when its available width changes.
@@ -154,7 +214,18 @@ Drupal.behaviors.emulsifyMainNav = (
              * @returns {void}
              */
             const onFontsLoaded = () => updateMode(menu);
+            // A centered menu can move without changing its own width.
+            const win = menu.ownerDocument.defaultView;
+            /** Recheck viewport edges when the viewport or direction changes. */
+            const reposition = () => {
+              placePanels(menu);
+            };
+            const direction = new MutationObserver(reposition);
+            for (let node = menu; node; node = node.parentElement) {
+              direction.observe(node, { attributeFilter: ['dir'] });
+            }
             observer.observe(menu);
+            win.addEventListener('resize', reposition);
             fonts?.addEventListener?.('loadingdone', onFontsLoaded);
             cleanups.set(
               menu,
@@ -163,11 +234,14 @@ Drupal.behaviors.emulsifyMainNav = (
                */
               () => {
                 observer.disconnect();
+                direction.disconnect();
+                win.removeEventListener('resize', reposition);
                 fonts?.removeEventListener?.('loadingdone', onFontsLoaded);
-                menu.removeEventListener(
-                  'emulsify:toggle',
-                  keepInlinePanelOpen,
-                );
+                menu.removeEventListener('emulsify:toggle', onToggle);
+                for (const panel of floatingPanels(menu)) {
+                  panel.style.removeProperty('--local-main-panel-start');
+                  panel.style.removeProperty('--local-main-panel-edge');
+                }
               },
             );
           },

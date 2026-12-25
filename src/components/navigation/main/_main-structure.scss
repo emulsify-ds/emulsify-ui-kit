@@ -93,7 +93,7 @@
       position: absolute;
       z-index: 2;
       inset-block-start: 100%;
-      inset-inline-start: 0;
+      inset-inline-start: var(--local-main-panel-start, 0);
       box-sizing: border-box;
       inline-size: min(24rem, 100%);
       margin: space(4) 0 0;
