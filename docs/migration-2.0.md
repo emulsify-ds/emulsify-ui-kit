@@ -1302,9 +1302,10 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 ### Main Navigation
 
 - Pass `main__items` to the Navigation Main component ID. The legacy `items` alias also works. Supply a different `main__id` for each instance on a page, and set `main__label` when the page has multiple navigation landmarks. The shared menu toggle behavior is part of `navigation/base`.
-- Submenus open from separate disclosure buttons. Parent links keep their destinations, and the old repeated parent item is removed from the submenu. Escape closes the open submenu and returns focus to its button.
-- Remove any custom outside-press and sibling-closing handlers for inline Main. Its panels now align under their own items and flip at the viewport edge. Opening a branch closes its siblings, and an outside press dismisses the menu without consuming the press. Compact branches still open independently.
+- Submenus open from separate disclosure buttons. Parent links keep their destinations. The default dropdown omits the repeated parent item. Escape closes the open submenu and returns focus to its button.
+- Remove any custom outside-press and sibling-closing handlers for inline Main. Its dropdowns align under their own items and flip at the viewport edge. Opening a branch closes its siblings, and an outside press dismisses the menu without consuming the press. Compact branches still open independently.
 - Keep `data-menu-exclusive="inline"` on Main and `data-menu-exclusive="true"` on the Language dropdown if you override their templates. Header coordinates both with Search. Custom Base menus keep their behavior unless they [opt in](javascript.md#menu-disclosures).
+- To group links in a viewport-wide panel, set `main__submenu_layout: 'mega'` or `header__submenu_layout: 'mega'`. Keep the original tree of `title`, optional `url` and `below` items. The panel starts with the parent title and optional plain text `description`. Set `submenu_layout: 'dropdown'` on a top item to opt out. In Drupal, load at least three levels and expand the branches that should appear. Compact menus retain their disclosures.
 - Main switches layouts when its links exceed the available width. Keep the menu in a shrinkable wrapper in a flex header. Use `data-menu-mode` to style the `inline` and `compact` states in place of fixed-breakpoint menu styles.
 
 ### Breadcrumbs
