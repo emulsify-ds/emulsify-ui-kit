@@ -45,6 +45,10 @@ The navigation is a list of links. A parent with a destination keeps its link an
 
 With scripting enabled, a menu configured to collapse on overflow first paints its top-level items on one row with submenu controls in place. The behavior measures whether the links fit and shows the compact Menu button if needed. In Header the row keeps the same height in both states. Main Navigation requests the root panel’s state through CTA’s disclosure events when the layout changes.
 
+In the inline layout, opening a branch closes its siblings at the same level. Each floating panel starts under its own item. If the panel would cross the viewport edge, it aligns to the other end of the item. Both alignments follow the text direction.
+
+Pressing outside the inline menu or moving focus out closes its panels. The first press still activates the outside control. In the compact layout, branches open independently so earlier items stay in place under your finger.
+
 ## Accessibility
 
 Enter and Space activate the focused disclosure. Tab and Shift+Tab move through links and controls in document order. Escape closes the nearest open submenu and returns focus to its button. When scripting is disabled, links stack and child lists stay open. Disclosure buttons become operable when the behavior attaches. [WAI-ARIA Disclosure Navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
@@ -53,6 +57,7 @@ Assign a distinct navigation landmark name and unique IDs. \`aria-expanded\` rep
 
 ### Testing checklist
 
+- Open two sibling branches in turn. Check the panel position in both writing directions, then press empty page space and an outside link.
 - Use the keyboard to test Tab, Enter, Space, and Escape with the navigation inline and compact. Check focus when a focused link moves into the compact menu.
 - With a screen reader, check landmark and control names, expanded states, and the current-page link.
 - At 400% zoom, confirm all links remain reachable through the compact menu.

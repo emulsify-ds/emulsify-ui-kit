@@ -32,6 +32,14 @@ Code uses its local behavior for clipboard feedback and the optional height togg
 
 For WordPress and standalone Twig setup, see [Loading component behaviors](../README.md#load-component-behaviors-outside-drupal).
 
+### Menu disclosures
+
+Base Navigation’s `emulsifyMenu` behavior reads `data-menu-exclusive` on the `.js-menu` landmark. Main sets `inline` so the behavior applies only in `data-menu-mode="inline"`. Language sets `true` for its dropdown. Omit the attribute for independent disclosures, as Section does.
+
+Opening a branch closes its siblings through CTA’s `emulsify:set-expanded` event. Escape closes the innermost open branch and returns focus to its button. Moving focus outside the navigation dismisses the menu. Header listens for `emulsify:toggle` to coordinate Main, Language and Search in that Header.
+
+Open menus share a single document `pointerdown` listener in capture. An outside press closes them without canceling the event or moving focus. Closing the last menu, leaving inline mode or unloading the last open menu through Drupal releases the listener.
+
 ### WordPress asset directories
 
 With the kit’s named roots, Core 5 writes shared styles and scripts to `dist/base/` and `dist/layout/`. The WordPress adapter keeps component styles in `dist/css/` and scripts in `dist/js/`. Register both pairs with the parent’s [asset loader](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/docs/asset-loading.md). Leave `dist/storybook/` out of both searches.

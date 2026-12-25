@@ -53,6 +53,8 @@ The named navigation landmark contains native lists, links, and disclosure butto
 
 The scrolling row preserves the links' keyboard order. It moves a focused link clear of the edge controls and keeps a focused scroll button in place at its boundary. With JavaScript disabled, the row has a native scrollbar. Touch users can still swipe the enhanced row.
 
+For floating menus, pass \`data-menu-exclusive\` in \`base__attributes\`. Use the string \`"true"\` for a dropdown or \`inline\` to limit the behavior to \`data-menu-mode="inline"\`. Opening a branch closes its siblings. Pressing outside dismisses the menu without taking focus from the target. Leave the attribute out for independent branches.
+
 ### Testing checklist
 
 - Use the keyboard to tab through the root and submenu controls, activate them with Enter and Space, and verify focus returns to the controlling button on Escape.

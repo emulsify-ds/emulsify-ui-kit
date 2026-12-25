@@ -35,7 +35,7 @@ Base Navigation renders the named landmark and list. Supply each language as \`{
 
 Each translation link carries \`lang\` and \`hreflang\`. The current language is a span with \`lang\` and \`aria-current="true"\`. The endonym remains the accessible label. The decorative badges are hidden from assistive technology. Use \`language__label\` to name the landmark and a distinct, stable \`language__id\` for each dropdown on the page.
 
-Tab reaches the disclosure button and the visible links. Open with Enter or Space. Escape closes the dropdown and returns focus to the button. Without JavaScript the language list stays visible in the page flow.
+Tab reaches the disclosure button and the visible links. Open with Enter or Space. Escape closes the dropdown and returns focus to the button. An outside press or focus moving out of the landmark also closes it. In Header, opening the dropdown dismisses an open Main submenu or Search panel. Without JavaScript the language list stays visible in the page flow.
 
 ### Testing checklist
 
