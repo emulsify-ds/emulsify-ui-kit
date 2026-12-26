@@ -1992,6 +1992,9 @@
         "data-menu-icon-only": [
           "true"
         ],
+        "data-menu-mega": [
+          "true"
+        ],
         "data-menu-scroll": [
           "next",
           "previous"
@@ -2019,12 +2022,14 @@
         ]
       },
       "elements": [
+        "menu__columns",
         "menu__item",
         "menu__item-label",
         "menu__link",
         "menu__link-text",
         "menu__menu-list",
         "menu__menu-list-wrapper",
+        "menu__overview",
         "menu__placeholder",
         "menu__scroll-area",
         "menu__scroller",
@@ -2045,6 +2050,7 @@
       ],
       "jsHooks": [
         "js-menu",
+        "js-menu__columns",
         "js-menu__fallback-label",
         "js-menu__link",
         "js-menu__list",
@@ -3643,6 +3649,12 @@
       "dataAttributes": {
         "data-header-ready": [
           "true"
+        ],
+        "data-menu-layout": [
+          "mega"
+        ],
+        "data-menu-mode": [
+          "inline"
         ]
       },
       "elements": [
@@ -3876,6 +3888,18 @@
           ]
         },
         "header__submenu_label": {
+          "nullable": true,
+          "required": false,
+          "type": [
+            "string"
+          ]
+        },
+        "header__submenu_layout": {
+          "enum": [
+            "dropdown",
+            "mega",
+            null
+          ],
           "nullable": true,
           "required": false,
           "type": [
@@ -5702,6 +5726,7 @@
       "behavior": "emulsifyMainNav",
       "block": "main-nav",
       "dataAttributes": {
+        "data-main-switch": [],
         "data-menu-collapse-on-overflow": [
           "true"
         ],
@@ -5712,7 +5737,13 @@
         "data-menu-icon-only": [
           "true"
         ],
+        "data-menu-layout": [
+          "mega"
+        ],
         "data-menu-measuring": [
+          "true"
+        ],
+        "data-menu-mega": [
           "true"
         ],
         "data-menu-mode": [
@@ -5733,12 +5764,14 @@
         ]
       },
       "elements": [
+        "main-nav__columns",
         "main-nav__item",
         "main-nav__item-label",
         "main-nav__link",
         "main-nav__link-text",
         "main-nav__menu-list",
         "main-nav__menu-list-wrapper",
+        "main-nav__overview",
         "main-nav__placeholder",
         "main-nav__scroll-area",
         "main-nav__scroller",
@@ -5763,6 +5796,7 @@
       "jsHooks": [
         "js-main-nav",
         "js-menu",
+        "js-menu__columns",
         "js-menu__fallback-label",
         "js-menu__link",
         "js-menu__list",
@@ -5774,6 +5808,8 @@
       "modifiers": [
         "main-nav__item--active-trail",
         "main-nav__item--level-0",
+        "main-nav__menu-list--level-0",
+        "main-nav__menu-list--level-1",
         "main-nav__menu-list-wrapper--level-0"
       ],
       "props": {
@@ -5855,6 +5891,18 @@
           ]
         },
         "main__submenu_label": {
+          "nullable": true,
+          "required": false,
+          "type": [
+            "string"
+          ]
+        },
+        "main__submenu_layout": {
+          "enum": [
+            "dropdown",
+            "mega",
+            null
+          ],
           "nullable": true,
           "required": false,
           "type": [
@@ -12441,6 +12489,9 @@
           "data-menu-icon-only": [
             "true"
           ],
+          "data-menu-mega": [
+            "true"
+          ],
           "data-menu-scroll": [],
           "data-menu-scroll-start": [
             "end",
@@ -12456,6 +12507,7 @@
           ]
         },
         "elements": [
+          "jump-menu__columns",
           "jump-menu__heading",
           "jump-menu__item",
           "jump-menu__item-label",
@@ -12463,6 +12515,7 @@
           "jump-menu__link-text",
           "jump-menu__menu-list",
           "jump-menu__menu-list-wrapper",
+          "jump-menu__overview",
           "jump-menu__placeholder",
           "jump-menu__scroll-area",
           "jump-menu__scroller",
@@ -12488,6 +12541,7 @@
           "js-jump-menu",
           "js-jump-menu__list",
           "js-menu",
+          "js-menu__columns",
           "js-menu__fallback-label",
           "js-menu__link",
           "js-menu__list",
@@ -13154,6 +13208,9 @@
           "data-menu-icon-only": [
             "true"
           ],
+          "data-menu-mega": [
+            "true"
+          ],
           "data-menu-scroll": [],
           "data-menu-scroll-start": [
             "end",
@@ -13168,6 +13225,7 @@
           ]
         },
         "elements": [
+          "section__columns",
           "section__heading",
           "section__item",
           "section__item-label",
@@ -13175,6 +13233,7 @@
           "section__link-text",
           "section__menu-list",
           "section__menu-list-wrapper",
+          "section__overview",
           "section__placeholder",
           "section__scroll-area",
           "section__scroller",
@@ -13186,6 +13245,7 @@
         ],
         "jsHooks": [
           "js-menu",
+          "js-menu__columns",
           "js-menu__fallback-label",
           "js-menu__link",
           "js-menu__list",

@@ -329,3 +329,12 @@ test('enables the drawer only once both behaviors are ready', async () => {
   expect(header.dataset.headerReady).toBeUndefined();
   expect(drawer.hasAttribute('inert')).toBe(true);
 });
+
+test('forwards the optional submenu layout to Main', () => {
+  expect(render().querySelector('[data-menu-mega]')).toBeNull();
+  const header = render({ header__submenu_layout: 'mega' });
+  const overview = header.querySelector(
+    '.js-main-nav [data-menu-mega] .main-nav__overview',
+  );
+  expect(overview.querySelector('a').getAttribute('href')).toBe('/collection');
+});

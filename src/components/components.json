@@ -2273,12 +2273,14 @@
       "styling": {
         "block": "menu",
         "elements": [
+          "menu__columns",
           "menu__item",
           "menu__item-label",
           "menu__link",
           "menu__link-text",
           "menu__menu-list",
           "menu__menu-list-wrapper",
+          "menu__overview",
           "menu__placeholder",
           "menu__scroll-area",
           "menu__scroller",
@@ -2291,6 +2293,9 @@
         "dataAttributes": {
           "data-menu-compact-width": [],
           "data-menu-icon-only": [
+            "true"
+          ],
+          "data-menu-mega": [
             "true"
           ],
           "data-menu-scroll": [
@@ -2346,6 +2351,7 @@
         },
         "hooks": [
           "js-menu",
+          "js-menu__columns",
           "js-menu__fallback-label",
           "js-menu__link",
           "js-menu__list",
@@ -6245,7 +6251,7 @@
             "null"
           ],
           "title": "Navigation items",
-          "description": "Nested navigation items accepted by Main Navigation.",
+          "description": "Nested navigation items accepted by Main Navigation. A top item can supply a plain text description for its mega panel.",
           "required": false
         },
         {
@@ -6409,6 +6415,22 @@
           "description": "Text following an item title in its submenu disclosure label.",
           "required": false,
           "default": "submenu"
+        },
+        {
+          "name": "header__submenu_layout",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Submenu layout",
+          "description": "Layout for top-level submenus while the navigation fits inline. Set submenu_layout to dropdown on a top item to keep its short list.",
+          "required": false,
+          "enum": [
+            "dropdown",
+            "mega",
+            null
+          ],
+          "default": "dropdown"
         }
       ],
       "slots": [
@@ -6458,6 +6480,12 @@
         "dataAttributes": {
           "data-header-ready": [
             "true"
+          ],
+          "data-menu-layout": [
+            "mega"
+          ],
+          "data-menu-mode": [
+            "inline"
           ]
         },
         "customProperties": {
@@ -7862,6 +7890,7 @@
       "styling": {
         "block": "jump-menu",
         "elements": [
+          "jump-menu__columns",
           "jump-menu__heading",
           "jump-menu__item",
           "jump-menu__item-label",
@@ -7869,6 +7898,7 @@
           "jump-menu__link-text",
           "jump-menu__menu-list",
           "jump-menu__menu-list-wrapper",
+          "jump-menu__overview",
           "jump-menu__placeholder",
           "jump-menu__scroll-area",
           "jump-menu__scroller",
@@ -7930,6 +7960,9 @@
           ],
           "data-menu-compact-width": [],
           "data-menu-icon-only": [
+            "true"
+          ],
+          "data-menu-mega": [
             "true"
           ],
           "data-menu-scroll": [],
@@ -8001,6 +8034,7 @@
           "js-jump-menu",
           "js-jump-menu__list",
           "js-menu",
+          "js-menu__columns",
           "js-menu__fallback-label",
           "js-menu__link",
           "js-menu__list",
@@ -9013,7 +9047,7 @@
             "null"
           ],
           "title": "Menu items",
-          "description": "Primary links with title, a URL string or an empty URL, and optional child items in below.",
+          "description": "Primary links with title, a URL string or an empty URL, and optional child items in below. A top item can supply a plain text description for its mega panel.",
           "required": false
         },
         {
@@ -9049,6 +9083,22 @@
           "default": "submenu"
         },
         {
+          "name": "main__submenu_layout",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Submenu layout",
+          "description": "Layout for top-level submenus while the navigation fits inline. Set submenu_layout to dropdown on a top item to keep its short list.",
+          "required": false,
+          "enum": [
+            "dropdown",
+            "mega",
+            null
+          ],
+          "default": "dropdown"
+        },
+        {
           "name": "main__toggle_label",
           "type": [
             "string",
@@ -9069,12 +9119,14 @@
       "styling": {
         "block": "main-nav",
         "elements": [
+          "main-nav__columns",
           "main-nav__item",
           "main-nav__item-label",
           "main-nav__link",
           "main-nav__link-text",
           "main-nav__menu-list",
           "main-nav__menu-list-wrapper",
+          "main-nav__overview",
           "main-nav__placeholder",
           "main-nav__scroll-area",
           "main-nav__scroller",
@@ -9083,9 +9135,12 @@
         "modifiers": [
           "main-nav__item--active-trail",
           "main-nav__item--level-0",
+          "main-nav__menu-list--level-0",
+          "main-nav__menu-list--level-1",
           "main-nav__menu-list-wrapper--level-0"
         ],
         "dataAttributes": {
+          "data-main-switch": [],
           "data-menu-collapse-on-overflow": [
             "true"
           ],
@@ -9096,7 +9151,13 @@
           "data-menu-icon-only": [
             "true"
           ],
+          "data-menu-layout": [
+            "mega"
+          ],
           "data-menu-measuring": [
+            "true"
+          ],
+          "data-menu-mega": [
             "true"
           ],
           "data-menu-mode": [
@@ -9184,6 +9245,7 @@
         "hooks": [
           "js-main-nav",
           "js-menu",
+          "js-menu__columns",
           "js-menu__fallback-label",
           "js-menu__link",
           "js-menu__list",
@@ -11639,6 +11701,7 @@
       "styling": {
         "block": "section",
         "elements": [
+          "section__columns",
           "section__heading",
           "section__item",
           "section__item-label",
@@ -11646,6 +11709,7 @@
           "section__link-text",
           "section__menu-list",
           "section__menu-list-wrapper",
+          "section__overview",
           "section__placeholder",
           "section__scroll-area",
           "section__scroller",
@@ -11659,6 +11723,9 @@
         "dataAttributes": {
           "data-menu-compact-width": [],
           "data-menu-icon-only": [
+            "true"
+          ],
+          "data-menu-mega": [
             "true"
           ],
           "data-menu-scroll": [],
@@ -11700,6 +11767,7 @@
         },
         "hooks": [
           "js-menu",
+          "js-menu__columns",
           "js-menu__fallback-label",
           "js-menu__link",
           "js-menu__list",

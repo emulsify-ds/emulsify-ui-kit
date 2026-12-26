@@ -9,6 +9,10 @@ import {
   withStorybookContainer,
 } from '../../../util/storybookContainer.js';
 import { createContainerWidthControls } from '../../../util/storybookContainerControls.js';
+import {
+  megaItems,
+  submenuLayoutControl,
+} from '../../../util/storybookMenu.js';
 import schema from './main.component.yml';
 import docs from './main.docs.js';
 import template from './main.twig';
@@ -44,12 +48,15 @@ export default {
   },
   args: {
     ...widthControls.args,
+    main__submenu_layout: fixture.main__submenu_layout,
     longItemTitles: false,
   },
   argTypes: {
     ...widthControls.argTypes,
+    main__submenu_layout: submenuLayoutControl,
     longItemTitles: {
       name: 'Long Item Titles',
+      if: { arg: 'main__submenu_layout', eq: 'dropdown' },
       description:
         'Use longer link titles to preview how the menu responds to limited space.',
       control: 'boolean',
@@ -57,13 +64,20 @@ export default {
     },
   },
   render: renderTwig(
-    withStorybookContainer(({ longItemTitles }) =>
-      template(
+    withStorybookContainer(({ longItemTitles, main__submenu_layout }) => {
+      if (main__submenu_layout === 'mega') {
+        return template({
+          ...fixture,
+          main__submenu_layout,
+          main__items: megaItems,
+        });
+      }
+      return template(
         longItemTitles
           ? { ...fixture, main__id: 'compact-main-nav', main__items: longItems }
           : { ...fixture },
-      ),
-    ),
+      );
+    }),
     { context: storybookContainerContext },
   ),
 };

@@ -1,9 +1,12 @@
 // Classic styles Main Navigation.
 
 @use '../../../../../base' as *;
+@use '../../mega';
 @use '../../../../../skins/classic/lib/interaction';
 
 @include skin {
+  @include mega.panel;
+
   :where(.js-main-nav) {
     .base-menu__link {
       @include interaction.press;
@@ -32,26 +35,24 @@
   }
 
   .main-nav__link {
-    color: var(--main-color-link, var(--clr-link));
-
     &:where(:hover, :focus-visible) {
       color: var(--main-color-link-hover, var(--clr-link-hover));
     }
   }
 
-  .main-nav {
-    &[data-menu-mode='inline'] .main-nav__item--level-0 > .main-nav__menu-list {
-      @include layer-surface($background-color: null);
+  [data-menu-mode='inline'] .main-nav__menu-list--level-1 {
+    @include layer-surface($background-color: null);
 
-      border: var(--bw-sm) solid
-        var(--main-border-color-panel, var(--clr-border));
+    border: var(--bw-sm) solid var(--main-border-color-panel, var(--clr-border));
+    color: inherit;
+    background: var(--main-nav-panel-background, var(--clr-layer));
+
+    &:not([data-menu-mega]) {
       border-radius: var(--main-border-radius-panel, var(--r-sm));
-      color: inherit;
-      background: var(--main-nav-panel-background, var(--clr-layer));
     }
+  }
 
-    &:not([data-menu-mode='inline']) .main-nav__menu-list .main-nav__menu-list {
-      border-inline-start: var(--bw-sm) solid var(--clr-border);
-    }
+  .main-nav:not([data-menu-mode='inline']) li > .main-nav__menu-list {
+    border-inline-start: var(--bw-sm) solid var(--clr-border);
   }
 }

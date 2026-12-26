@@ -45,9 +45,21 @@ The navigation is a list of links. A parent with a destination keeps its link an
 
 With scripting enabled, a menu configured to collapse on overflow first paints its top-level items on one row with submenu controls in place. The behavior measures whether the links fit and shows the compact Menu button if needed. In Header the row keeps the same height in both states. Main Navigation requests the root panel’s state through CTA’s disclosure events when the layout changes.
 
-In the inline layout, opening a branch closes its siblings at the same level. Each floating panel starts under its own item. If the panel would cross the viewport edge, it aligns to the other end of the item. Both alignments follow the text direction.
+In the inline layout, opening a branch closes its siblings at the same level. The default dropdown starts under its own item. If the panel would cross the viewport edge, it aligns to the other end of the item. Both alignments follow the text direction.
 
 Pressing outside the inline menu or moving focus out closes its panels. The first press still activates the outside control. In the compact layout, branches open independently so earlier items stay in place under your finger.
+
+### Mega menu
+
+Choose **Mega** in **Submenu Layout** or set \`main__submenu_layout\` to \`mega\`. On sites with several groups of destinations, readers can scan all the links after opening one disclosure. The panel has square corners and spans the viewport below Main or Header. Its contents follow the page content width. The panel scrolls when space below the bar runs out.
+
+Give each item a \`title\` and an optional \`url\`. Nest children in \`below\`. A top item can also have a plain text \`description\` or use \`submenu_layout: 'dropdown'\` to keep a short list under its own button.
+
+1. The top item's title links to its page when a destination exists. Its description follows.
+2. Second-level groups use their titles as headings, linked when possible. Standalone links share a column at the first such link's position.
+3. Third-level links and deeper lists stay visible under their parent. The grid fits two, three or four columns as space increases.
+
+Try **Explore**, then **Visit**. The first panel enters and the next set of links fades in over the stationary surface. **Help** keeps its dropdown. At narrow widths the compact menu restores the original item order and nested disclosure buttons.
 
 ## Accessibility
 
@@ -57,6 +69,7 @@ Assign a distinct navigation landmark name and unique IDs. \`aria-expanded\` rep
 
 ### Testing checklist
 
+- In Mega, tab through the overview and every group. Check that Escape returns to the top disclosure and that the last link scrolls into view.
 - Open two sibling branches in turn. Check the panel position in both writing directions, then press empty page space and an outside link.
 - Use the keyboard to test Tab, Enter, Space, and Escape with the navigation inline and compact. Check focus when a focused link moves into the compact menu.
 - With a screen reader, check landmark and control names, expanded states, and the current-page link.
@@ -71,6 +84,8 @@ Choose short names that describe the destinations. Give each top-level category 
 ## Integration
 
 ### Drupal
+
+Configure the Drupal menu block to load at least three levels and expand the branches that supply children. To include deeper lists, increase the depth and preserve their \`below\` arrays in preprocess.
 
 Pass the CMS attribute map with \`main__attributes: attributes.toArray()\` and isolate the component's context with \`with_context: false\`.
 
@@ -102,9 +117,9 @@ Prepare a nested menu tree using the same plain item shape as Base Navigation. U
 
 ## Theming
 
-The menu inherits the active colorway. Inline submenu panels use the current raised surface role. Use \`--main-nav-panel-background\` to override that fill. Changing \`main__base_class\` replaces the \`main-nav\` block and its element classes. The shared \`base-menu\` and \`base-menu__*\` classes still provide the common navigation styles.
+The menu inherits the active colorway. Air uses floating panel glass. Classic uses a bordered layer. Use \`--main-nav-panel-background\` to override the fill. Mega panels keep square corners when a project sets \`--main-border-radius-panel\` for dropdowns. Changing \`main__base_class\` replaces the \`main-nav\` block and its element classes. The shared \`base-menu\` and \`base-menu__*\` classes still provide the common navigation styles.
 
-Submenus and the compact panel fade in and out. Air scales each panel from its trigger and Classic slides it 4px. With reduced motion only the fade runs.
+Submenus and the compact panel fade in and out. Air scales dropdowns from the trigger and mega panels from the top center. Classic slides panels 4px. With reduced motion only the fade runs.
 
 Structure keeps the inline and compact layouts, disclosure states, and a readable system surface behind each open inline panel.
 

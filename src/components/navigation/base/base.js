@@ -705,7 +705,9 @@ Drupal.behaviors.emulsifyMenu = (
           if (label) label.hidden = true;
           if (!expanded && !preserveSubmenus) {
             for (const child of togglesFor(menu).reverse()) {
-              if (region.contains(child)) requestExpanded(child, false);
+              // Inline mega columns have hidden buttons and permanently open lists.
+              if (!child.hidden && region.contains(child))
+                requestExpanded(child, false);
             }
           }
         },

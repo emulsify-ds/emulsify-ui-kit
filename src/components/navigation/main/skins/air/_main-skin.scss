@@ -1,6 +1,7 @@
 // Air skin for Main Navigation.
 
 @use '../../../../../base' as *;
+@use '../../mega';
 @use '../../../../../skins/air/lib/glass';
 @use '../../../../../skins/air/lib/interaction';
 
@@ -23,8 +24,11 @@
 
   padding: space(8);
   border: var(--bw-sm) solid var(--main-border-color-panel, #{glass.hairline()});
-  border-radius: var(--main-border-radius-panel, var(--r-lg));
   color: var(--clr-body);
+
+  &:not([data-menu-mega]) {
+    border-radius: var(--main-border-radius-panel, var(--r-lg));
+  }
 
   @media (forced-colors: active) {
     border-color: CanvasText;
@@ -32,6 +36,8 @@
 }
 
 @include skin {
+  @include mega.panel;
+
   :where(.js-main-nav) {
     .base-menu__link,
     .base-menu__label,
@@ -143,14 +149,14 @@
 
   .main-nav {
     // Header removes compact mode when it moves this navigation into its drawer.
-    &[data-menu-mode='inline'] .main-nav__item--level-0 > .main-nav__menu-list,
+    &[data-menu-mode='inline'] .main-nav__menu-list--level-1,
     &[data-menu-mode='compact']
       > .main-nav__toggle:not([hidden])
       + .main-nav__menu-list-wrapper:is(:not([hidden]), [inert]) {
       @include -menu-sheet;
     }
 
-    .main-nav__item > .main-nav__menu-list[id],
+    .main-nav__menu-list[id],
     &[data-menu-mode='compact'] > .base-menu__panel {
       @include interaction.panel(menu, $origin: start);
     }

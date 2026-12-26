@@ -10,6 +10,21 @@ const listbox = {
   panel: '[role="listbox"]:has([role="option"])',
 };
 const main = 'components-navigation-main--main';
+const mega = {
+  trigger:
+    '.js-main-nav[data-menu-mode="inline"] [aria-controls$="--key-explore--submenu"]',
+  panel: '.js-menu__list[data-menu-mega]:not([hidden])',
+};
+
+// Use the same open panels for painted contrast and glass checks.
+export const megaMenus = {
+  mega: { ...mega, id: main, args: 'main__submenu_layout:mega' },
+  'header-mega': {
+    ...mega,
+    id: 'components-header--header',
+    args: 'header__submenu_layout:mega',
+  },
+};
 
 const overlays = {
   pane: { ...offcanvas, panel: 'dialog:popover-open' },
@@ -55,6 +70,7 @@ const overlays = {
     trigger: '.js-main-nav[data-menu-mode="compact"] [data-menu-toggle="root"]',
     panel: '.js-menu__root-panel',
   },
+  ...megaMenus,
 };
 
 export const overlayPreviews = Object.entries(overlays).map(
@@ -81,6 +97,37 @@ export async function openOverlay(page, { overlay }) {
       visible: true,
     },
   );
+  if (Object.hasOwn(megaMenus, overlay)) {
+    // The third level must be visible without another disclosure.
+    await page.waitForSelector(
+      selector + ' .main-nav__menu-list--level-2 a[href]',
+      {
+        visible: true,
+      },
+    );
+    if (overlay === 'header-mega') {
+      await surface.evaluate(async (list) => {
+        const image = document.querySelector(
+          '#storybook-root .hero__media img',
+        );
+        if (!image) throw new Error('Missing Hero behind the mega menu.');
+        await image.decode();
+        const photo = image.getBoundingClientRect();
+        const menu = list.getBoundingClientRect();
+        if (
+          !image.checkVisibility({
+            opacityProperty: true,
+            visibilityProperty: true,
+          }) ||
+          photo.top >= menu.bottom ||
+          photo.bottom <= menu.top ||
+          photo.left >= menu.right ||
+          photo.right <= menu.left
+        )
+          throw new Error('The mega menu does not overlap the Hero image.');
+      });
+    }
+  }
   // Search focuses its input on open. Release real focus before forcing
   // hover and focus separately, otherwise both probes see the same fill.
   if (overlay === 'search') {

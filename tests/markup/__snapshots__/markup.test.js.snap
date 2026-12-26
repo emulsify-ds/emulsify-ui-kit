@@ -10619,7 +10619,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--content-width hook sets the maximum width of a standard container. container jump-menu offcanvas"
+              data-token-keywords="--content-width hook sets the maximum width of a standard container. container jump-menu main offcanvas"
             >
               <button
                 aria-label="Copy --content-width"
@@ -10643,7 +10643,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 64rem
               </code>
               <p>
-                Used by container, jump-menu, offcanvas.
+                Used by container, jump-menu, main, offcanvas.
               </p>
             </li>
             <li
@@ -11442,7 +11442,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="breakpoint.lg role sets the lg breakpoint’s minimum width. announcement header link-group slider text-with-media"
+              data-token-keywords="breakpoint.lg role sets the lg breakpoint’s minimum width. announcement header link-group main slider text-with-media"
             >
               <button
                 aria-label="Copy breakpoint.lg"
@@ -11466,12 +11466,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 64rem
               </code>
               <p>
-                Used by announcement, header, link-group, slider, text-with-media.
+                Used by announcement, header, link-group, main, slider, text-with-media.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="breakpoint.xl role sets the xl breakpoint’s minimum width. text-with-media"
+              data-token-keywords="breakpoint.xl role sets the xl breakpoint’s minimum width. main text-with-media"
             >
               <button
                 aria-label="Copy breakpoint.xl"
@@ -11495,7 +11495,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 80rem
               </code>
               <p>
-                Used by text-with-media.
+                Used by main, text-with-media.
               </p>
             </li>
             <li
@@ -12609,7 +12609,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-subhead skin sizes compact headings within a section. accordion error-summary"
+              data-token-keywords="--fs-subhead skin sizes compact headings within a section. accordion error-summary main"
             >
               <button
                 aria-label="Copy --fs-subhead"
@@ -12656,7 +12656,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, error-summary.
+                Used by accordion, error-summary, main.
               </p>
             </li>
             <li
@@ -114298,6 +114298,1148 @@ exports[`src/components/header/header.component.yml blockname = parent 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/header/header.component.yml header__submenu_layout = "dropdown" 1`] = `
+<DocumentFragment>
+  <header
+    class="header js-header"
+    id="site-header"
+  >
+    <a
+      class="cta cta--primary header__skip-link"
+      data-cta-variant="primary"
+      href="#main-content"
+    >
+      <span
+        class="cta__label"
+      >
+        Skip to main content
+      </span>
+    </a>
+    <div
+      class="header__bar js-header__bar"
+    >
+      <div
+        class="header__branding"
+      >
+        <div
+          class="logo"
+        >
+          <a
+            class="logo__link"
+            href="/"
+          >
+            <img
+              alt="Emulsify UI Kit home"
+              class="image logo__image"
+              height="60"
+              loading="eager"
+              src="/assets/images/logo-text-monochrome.svg"
+              width="175"
+            />
+          </a>
+        </div>
+      </div>
+      <div
+        class="header__navigation js-header__nav-home"
+      >
+        <div
+          class="js-header__menu"
+        >
+          <nav
+            aria-label="Main navigation"
+            class="base-menu js-main-nav js-menu main-nav"
+            data-menu-collapse-on-overflow="true"
+            data-menu-exclusive="inline"
+            id="site-header-navigation"
+          >
+            <button
+              aria-controls="site-header-navigation--panel"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+              data-cta-busy-label="Loading"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-toggle="root"
+              hidden=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+                />
+              </svg>
+              <span
+                class="cta__label"
+              >
+                Menu
+              </span>
+            </button>
+            <div
+              class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+              id="site-header-navigation--panel"
+            >
+               
+              <ul
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
+              >
+                <li
+                  class="base-menu__item main-nav__item main-nav__item--level-0"
+                >
+                  <div
+                    class="base-menu__item-label main-nav__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link main-nav__link"
+                      href="/collections"
+                    >
+                      <span>
+                        <span
+                          class="base-menu__link-text main-nav__link-text"
+                        >
+                          Collections
+                        </span>
+                      </span>
+                    </a>
+                    <button
+                      aria-controls="site-header-navigation--key-collections--submenu"
+                      aria-expanded="true"
+                      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+                      data-cta-busy-label="Loading"
+                      data-cta-close-on-escape="false"
+                      data-cta-collapse="hidden"
+                      data-cta-expanded="false"
+                      data-cta-variant="clean"
+                      data-menu-icon-only="true"
+                      data-menu-toggle="submenu"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Collections submenu
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <ul
+                    class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                    id="site-header-navigation--key-collections--submenu"
+                    role="list"
+                  >
+                    <li
+                      class="base-menu__item main-nav__item main-nav__item--level-1"
+                    >
+                      <div
+                        class="base-menu__item-label main-nav__item-label"
+                      >
+                        <a
+                          class="base-menu__link js-menu__link main-nav__link"
+                          href="/collections/archive"
+                        >
+                          <span>
+                            <span
+                              class="base-menu__link-text main-nav__link-text"
+                            >
+                              Digital archive
+                            </span>
+                          </span>
+                        </a>
+                      </div>
+                    </li>
+                  </ul>
+                </li>
+                <li
+                  class="base-menu__item main-nav__item main-nav__item--level-0"
+                >
+                  <div
+                    class="base-menu__item-label main-nav__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link main-nav__link"
+                      href="/events"
+                    >
+                      <span>
+                        <span
+                          class="base-menu__link-text main-nav__link-text"
+                        >
+                          Events
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item main-nav__item main-nav__item--level-0"
+                >
+                  <div
+                    class="base-menu__item-label main-nav__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link main-nav__link"
+                      href="/visit"
+                    >
+                      <span>
+                        <span
+                          class="base-menu__link-text main-nav__link-text"
+                        >
+                          Visit
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+      <div
+        class="header__search"
+      >
+        <div
+          class="js-search search"
+        >
+          <button
+            aria-controls="site-header-search"
+            aria-expanded="true"
+            class="cta cta--clean js-cta js-search__toggle search__toggle"
+            data-cta-busy-label="Loading"
+            data-cta-close-on-escape="true"
+            data-cta-collapse="hidden"
+            data-cta-expanded="false"
+            data-cta-variant="clean"
+            hidden=""
+            type="button"
+          >
+            <span
+              class="cta__label"
+            >
+              Search
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+              />
+            </svg>
+          </button>
+          <search
+            aria-label="Site search"
+            class="js-search__panel search__panel"
+            id="site-header-search"
+          >
+            <form
+              action="/search"
+              class="search__form"
+              method="get"
+            >
+              <label
+                class="search__field"
+              >
+                <span
+                  class="search__label visually-hidden"
+                >
+                  Search this site
+                </span>
+                <input
+                  class="js-search__input search__input"
+                  name="keys"
+                  type="search"
+                />
+              </label>
+              <button
+                class="cta search__submit"
+                data-cta-busy-label="Loading"
+                data-cta-variant="primary"
+                type="submit"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Search
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="cta__icon icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+                  />
+                </svg>
+              </button>
+            </form>
+          </search>
+        </div>
+      </div>
+      <div
+        class="header__drawer js-header__drawer js-offcanvas offcanvas"
+        hidden=""
+        inert=""
+      >
+        <button
+          aria-controls="site-header-dialog"
+          aria-expanded="false"
+          aria-haspopup="dialog"
+          class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
+          data-cta-busy-label="Loading"
+          data-cta-variant="primary"
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Menu
+          </span>
+        </button>
+        <dialog
+          aria-labelledby="site-header-dialog-heading"
+          class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
+          data-offcanvas-type="modal"
+          id="site-header-dialog"
+          open=""
+        >
+          <div
+            class="offcanvas__header"
+          >
+            <h2
+              class="offcanvas__heading"
+              id="site-header-dialog-heading"
+            >
+              Menu
+            </h2>
+            <button
+              class="cta cta--clean js-offcanvas__close offcanvas__close"
+              data-cta-busy-label="Loading"
+              data-cta-variant="clean"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Close
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="offcanvas__content"
+          >
+            <div
+              class="js-header__nav-drawer"
+            />
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </header>
+</DocumentFragment>
+`;
+
+exports[`src/components/header/header.component.yml header__submenu_layout = "mega" 1`] = `
+<DocumentFragment>
+  <header
+    class="header js-header"
+    id="site-header"
+  >
+    <a
+      class="cta cta--primary header__skip-link"
+      data-cta-variant="primary"
+      href="#main-content"
+    >
+      <span
+        class="cta__label"
+      >
+        Skip to main content
+      </span>
+    </a>
+    <div
+      class="header__bar js-header__bar"
+    >
+      <div
+        class="header__branding"
+      >
+        <div
+          class="logo"
+        >
+          <a
+            class="logo__link"
+            href="/"
+          >
+            <img
+              alt="Emulsify UI Kit home"
+              class="image logo__image"
+              height="60"
+              loading="eager"
+              src="/assets/images/logo-text-monochrome.svg"
+              width="175"
+            />
+          </a>
+        </div>
+      </div>
+      <div
+        class="header__navigation js-header__nav-home"
+      >
+        <div
+          class="js-header__menu"
+        >
+          <nav
+            aria-label="Main navigation"
+            class="base-menu js-main-nav js-menu main-nav"
+            data-menu-collapse-on-overflow="true"
+            data-menu-exclusive="inline"
+            data-menu-layout="mega"
+            id="site-header-navigation"
+          >
+            <button
+              aria-controls="site-header-navigation--panel"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+              data-cta-busy-label="Loading"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-toggle="root"
+              hidden=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+                />
+              </svg>
+              <span
+                class="cta__label"
+              >
+                Menu
+              </span>
+            </button>
+            <div
+              class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+              id="site-header-navigation--panel"
+            >
+               
+              <ul
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
+              >
+                <li
+                  class="base-menu__item main-nav__item main-nav__item--level-0"
+                >
+                  <div
+                    class="base-menu__item-label main-nav__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link main-nav__link"
+                      href="/collections"
+                    >
+                      <span>
+                        <span
+                          class="base-menu__link-text main-nav__link-text"
+                        >
+                          Collections
+                        </span>
+                      </span>
+                    </a>
+                    <button
+                      aria-controls="site-header-navigation--key-collections--submenu"
+                      aria-expanded="true"
+                      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+                      data-cta-busy-label="Loading"
+                      data-cta-close-on-escape="false"
+                      data-cta-collapse="hidden"
+                      data-cta-expanded="false"
+                      data-cta-variant="clean"
+                      data-menu-icon-only="true"
+                      data-menu-toggle="submenu"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Collections submenu
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                    data-menu-mega="true"
+                    id="site-header-navigation--key-collections--submenu"
+                  >
+                    <div
+                      class="main-nav__overview"
+                    >
+                      <a
+                        class="base-menu__link js-menu__link main-nav__link"
+                        href="/collections"
+                      >
+                        <span>
+                          <span
+                            class="base-menu__link-text main-nav__link-text"
+                          >
+                            Collections
+                          </span>
+                        </span>
+                      </a>
+                    </div>
+                    <ul
+                      class="base-menu__list js-menu__columns main-nav__columns"
+                      role="list"
+                    >
+                      <li
+                        class="base-menu__item main-nav__item main-nav__item--level-1"
+                      >
+                        <div
+                          class="base-menu__item-label main-nav__item-label"
+                        >
+                          <a
+                            class="base-menu__link js-menu__link main-nav__link"
+                            href="/collections/archive"
+                          >
+                            <span>
+                              <span
+                                class="base-menu__link-text main-nav__link-text"
+                              >
+                                Digital archive
+                              </span>
+                            </span>
+                          </a>
+                        </div>
+                      </li>
+                    </ul>
+                     
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item main-nav__item main-nav__item--level-0"
+                >
+                  <div
+                    class="base-menu__item-label main-nav__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link main-nav__link"
+                      href="/events"
+                    >
+                      <span>
+                        <span
+                          class="base-menu__link-text main-nav__link-text"
+                        >
+                          Events
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item main-nav__item main-nav__item--level-0"
+                >
+                  <div
+                    class="base-menu__item-label main-nav__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link main-nav__link"
+                      href="/visit"
+                    >
+                      <span>
+                        <span
+                          class="base-menu__link-text main-nav__link-text"
+                        >
+                          Visit
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+      <div
+        class="header__search"
+      >
+        <div
+          class="js-search search"
+        >
+          <button
+            aria-controls="site-header-search"
+            aria-expanded="true"
+            class="cta cta--clean js-cta js-search__toggle search__toggle"
+            data-cta-busy-label="Loading"
+            data-cta-close-on-escape="true"
+            data-cta-collapse="hidden"
+            data-cta-expanded="false"
+            data-cta-variant="clean"
+            hidden=""
+            type="button"
+          >
+            <span
+              class="cta__label"
+            >
+              Search
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+              />
+            </svg>
+          </button>
+          <search
+            aria-label="Site search"
+            class="js-search__panel search__panel"
+            id="site-header-search"
+          >
+            <form
+              action="/search"
+              class="search__form"
+              method="get"
+            >
+              <label
+                class="search__field"
+              >
+                <span
+                  class="search__label visually-hidden"
+                >
+                  Search this site
+                </span>
+                <input
+                  class="js-search__input search__input"
+                  name="keys"
+                  type="search"
+                />
+              </label>
+              <button
+                class="cta search__submit"
+                data-cta-busy-label="Loading"
+                data-cta-variant="primary"
+                type="submit"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Search
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="cta__icon icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+                  />
+                </svg>
+              </button>
+            </form>
+          </search>
+        </div>
+      </div>
+      <div
+        class="header__drawer js-header__drawer js-offcanvas offcanvas"
+        hidden=""
+        inert=""
+      >
+        <button
+          aria-controls="site-header-dialog"
+          aria-expanded="false"
+          aria-haspopup="dialog"
+          class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
+          data-cta-busy-label="Loading"
+          data-cta-variant="primary"
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Menu
+          </span>
+        </button>
+        <dialog
+          aria-labelledby="site-header-dialog-heading"
+          class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
+          data-offcanvas-type="modal"
+          id="site-header-dialog"
+          open=""
+        >
+          <div
+            class="offcanvas__header"
+          >
+            <h2
+              class="offcanvas__heading"
+              id="site-header-dialog-heading"
+            >
+              Menu
+            </h2>
+            <button
+              class="cta cta--clean js-offcanvas__close offcanvas__close"
+              data-cta-busy-label="Loading"
+              data-cta-variant="clean"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Close
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="offcanvas__content"
+          >
+            <div
+              class="js-header__nav-drawer"
+            />
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </header>
+</DocumentFragment>
+`;
+
+exports[`src/components/header/header.component.yml header__submenu_layout = null 1`] = `
+<DocumentFragment>
+  <header
+    class="header js-header"
+    id="site-header"
+  >
+    <a
+      class="cta cta--primary header__skip-link"
+      data-cta-variant="primary"
+      href="#main-content"
+    >
+      <span
+        class="cta__label"
+      >
+        Skip to main content
+      </span>
+    </a>
+    <div
+      class="header__bar js-header__bar"
+    >
+      <div
+        class="header__branding"
+      >
+        <div
+          class="logo"
+        >
+          <a
+            class="logo__link"
+            href="/"
+          >
+            <img
+              alt="Emulsify UI Kit home"
+              class="image logo__image"
+              height="60"
+              loading="eager"
+              src="/assets/images/logo-text-monochrome.svg"
+              width="175"
+            />
+          </a>
+        </div>
+      </div>
+      <div
+        class="header__navigation js-header__nav-home"
+      >
+        <div
+          class="js-header__menu"
+        >
+          <nav
+            aria-label="Main navigation"
+            class="base-menu js-main-nav js-menu main-nav"
+            data-menu-collapse-on-overflow="true"
+            data-menu-exclusive="inline"
+            id="site-header-navigation"
+          >
+            <button
+              aria-controls="site-header-navigation--panel"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+              data-cta-busy-label="Loading"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-toggle="root"
+              hidden=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+                />
+              </svg>
+              <span
+                class="cta__label"
+              >
+                Menu
+              </span>
+            </button>
+            <div
+              class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+              id="site-header-navigation--panel"
+            >
+               
+              <ul
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+                role="list"
+              >
+                <li
+                  class="base-menu__item main-nav__item main-nav__item--level-0"
+                >
+                  <div
+                    class="base-menu__item-label main-nav__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link main-nav__link"
+                      href="/collections"
+                    >
+                      <span>
+                        <span
+                          class="base-menu__link-text main-nav__link-text"
+                        >
+                          Collections
+                        </span>
+                      </span>
+                    </a>
+                    <button
+                      aria-controls="site-header-navigation--key-collections--submenu"
+                      aria-expanded="true"
+                      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+                      data-cta-busy-label="Loading"
+                      data-cta-close-on-escape="false"
+                      data-cta-collapse="hidden"
+                      data-cta-expanded="false"
+                      data-cta-variant="clean"
+                      data-menu-icon-only="true"
+                      data-menu-toggle="submenu"
+                      hidden=""
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Collections submenu
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <ul
+                    class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+                    id="site-header-navigation--key-collections--submenu"
+                    role="list"
+                  >
+                    <li
+                      class="base-menu__item main-nav__item main-nav__item--level-1"
+                    >
+                      <div
+                        class="base-menu__item-label main-nav__item-label"
+                      >
+                        <a
+                          class="base-menu__link js-menu__link main-nav__link"
+                          href="/collections/archive"
+                        >
+                          <span>
+                            <span
+                              class="base-menu__link-text main-nav__link-text"
+                            >
+                              Digital archive
+                            </span>
+                          </span>
+                        </a>
+                      </div>
+                    </li>
+                  </ul>
+                </li>
+                <li
+                  class="base-menu__item main-nav__item main-nav__item--level-0"
+                >
+                  <div
+                    class="base-menu__item-label main-nav__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link main-nav__link"
+                      href="/events"
+                    >
+                      <span>
+                        <span
+                          class="base-menu__link-text main-nav__link-text"
+                        >
+                          Events
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                </li>
+                <li
+                  class="base-menu__item main-nav__item main-nav__item--level-0"
+                >
+                  <div
+                    class="base-menu__item-label main-nav__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link main-nav__link"
+                      href="/visit"
+                    >
+                      <span>
+                        <span
+                          class="base-menu__link-text main-nav__link-text"
+                        >
+                          Visit
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+      <div
+        class="header__search"
+      >
+        <div
+          class="js-search search"
+        >
+          <button
+            aria-controls="site-header-search"
+            aria-expanded="true"
+            class="cta cta--clean js-cta js-search__toggle search__toggle"
+            data-cta-busy-label="Loading"
+            data-cta-close-on-escape="true"
+            data-cta-collapse="hidden"
+            data-cta-expanded="false"
+            data-cta-variant="clean"
+            hidden=""
+            type="button"
+          >
+            <span
+              class="cta__label"
+            >
+              Search
+            </span>
+            <svg
+              aria-hidden="true"
+              class="cta__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+              />
+            </svg>
+          </button>
+          <search
+            aria-label="Site search"
+            class="js-search__panel search__panel"
+            id="site-header-search"
+          >
+            <form
+              action="/search"
+              class="search__form"
+              method="get"
+            >
+              <label
+                class="search__field"
+              >
+                <span
+                  class="search__label visually-hidden"
+                >
+                  Search this site
+                </span>
+                <input
+                  class="js-search__input search__input"
+                  name="keys"
+                  type="search"
+                />
+              </label>
+              <button
+                class="cta search__submit"
+                data-cta-busy-label="Loading"
+                data-cta-variant="primary"
+                type="submit"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Search
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="cta__icon icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+                  />
+                </svg>
+              </button>
+            </form>
+          </search>
+        </div>
+      </div>
+      <div
+        class="header__drawer js-header__drawer js-offcanvas offcanvas"
+        hidden=""
+        inert=""
+      >
+        <button
+          aria-controls="site-header-dialog"
+          aria-expanded="false"
+          aria-haspopup="dialog"
+          class="cta cta--primary js-offcanvas__trigger offcanvas__trigger"
+          data-cta-busy-label="Loading"
+          data-cta-variant="primary"
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Menu
+          </span>
+        </button>
+        <dialog
+          aria-labelledby="site-header-dialog-heading"
+          class="js-offcanvas__dialog offcanvas__dialog"
+          closedby="any"
+          data-offcanvas-type="modal"
+          id="site-header-dialog"
+          open=""
+        >
+          <div
+            class="offcanvas__header"
+          >
+            <h2
+              class="offcanvas__heading"
+              id="site-header-dialog-heading"
+            >
+              Menu
+            </h2>
+            <button
+              class="cta cta--clean js-offcanvas__close offcanvas__close"
+              data-cta-busy-label="Loading"
+              data-cta-variant="clean"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Close
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="offcanvas__content"
+          >
+            <div
+              class="js-header__nav-drawer"
+            />
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </header>
+</DocumentFragment>
+`;
+
 exports[`src/components/header/header.component.yml schema args 1`] = `
 <DocumentFragment>
   <header
@@ -133759,6 +134901,1039 @@ exports[`src/components/navigation/main/main.component.yml blockname = parent 1`
   <nav
     aria-label="Main navigation"
     class="base-menu js-main-nav js-menu main-nav parent__main-nav"
+    data-menu-collapse-on-overflow="true"
+    data-menu-exclusive="inline"
+    id="main-nav"
+  >
+    <button
+      aria-controls="main-nav--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        Menu
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+      id="main-nav--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item main-nav__item main-nav__item--level-0"
+        >
+          <div
+            class="base-menu__item-label main-nav__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link main-nav__link"
+              href="/visit"
+            >
+              <span>
+                <span
+                  class="base-menu__link-text main-nav__link-text"
+                >
+                  Plan a visit
+                </span>
+              </span>
+            </a>
+            <button
+              aria-controls="main-nav--key-visit--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+              data-cta-busy-label="Loading"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+            id="main-nav--key-visit--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item main-nav__item main-nav__item--level-1"
+            >
+              <div
+                class="base-menu__item-label main-nav__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link main-nav__link"
+                  href="/visit/hours"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text main-nav__link-text"
+                    >
+                      Opening hours
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item main-nav__item main-nav__item--level-1"
+            >
+              <div
+                class="base-menu__item-label main-nav__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link main-nav__link"
+                  href="/visit/accessibility"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text main-nav__link-text"
+                    >
+                      Accessibility
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item main-nav__item main-nav__item--level-0"
+        >
+          <div
+            class="base-menu__item-label main-nav__item-label"
+          >
+            <span
+              class="base-menu__label js-menu__fallback-label main-nav__placeholder"
+            >
+              Borrow and renew
+            </span>
+            <button
+              aria-controls="main-nav--key-borrow--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+              data-cta-busy-label="Loading"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Borrow and renew
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+            id="main-nav--key-borrow--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item main-nav__item main-nav__item--level-1"
+            >
+              <div
+                class="base-menu__item-label main-nav__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link main-nav__link"
+                  href="/borrow/card"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text main-nav__link-text"
+                    >
+                      Get a library card
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item main-nav__item main-nav__item--level-1"
+            >
+              <div
+                class="base-menu__item-label main-nav__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link main-nav__link"
+                  href="/borrow/renew"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text main-nav__link-text"
+                    >
+                      Renew items
+                    </span>
+                  </span>
+                </a>
+                <button
+                  aria-controls="main-nav--key-borrow--key-renew--submenu"
+                  aria-expanded="true"
+                  class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+                  data-cta-busy-label="Loading"
+                  data-cta-close-on-escape="false"
+                  data-cta-collapse="hidden"
+                  data-cta-expanded="false"
+                  data-cta-variant="clean"
+                  data-menu-icon-only="true"
+                  data-menu-toggle="submenu"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Renew items submenu
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
+                id="main-nav--key-borrow--key-renew--submenu"
+                role="list"
+              >
+                <li
+                  class="base-menu__item main-nav__item main-nav__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label main-nav__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link main-nav__link"
+                      href="/borrow/renew/loan-periods"
+                    >
+                      <span>
+                        <span
+                          class="base-menu__link-text main-nav__link-text"
+                        >
+                          Loan periods
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item main-nav__item main-nav__item--level-0"
+        >
+          <div
+            class="base-menu__item-label main-nav__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link main-nav__link"
+              href="/programs"
+            >
+              <span>
+                <span
+                  class="base-menu__link-text main-nav__link-text"
+                >
+                  Programs and events
+                </span>
+              </span>
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item main-nav__item main-nav__item--level-0"
+        >
+          <div
+            class="base-menu__item-label main-nav__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link main-nav__link"
+              href="/about"
+            >
+              <span>
+                <span
+                  class="base-menu__link-text main-nav__link-text"
+                >
+                  About the library
+                </span>
+              </span>
+            </a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/main/main.component.yml main__submenu_layout = "dropdown" 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="Main navigation"
+    class="base-menu js-main-nav js-menu main-nav"
+    data-menu-collapse-on-overflow="true"
+    data-menu-exclusive="inline"
+    id="main-nav"
+  >
+    <button
+      aria-controls="main-nav--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        Menu
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+      id="main-nav--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item main-nav__item main-nav__item--level-0"
+        >
+          <div
+            class="base-menu__item-label main-nav__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link main-nav__link"
+              href="/visit"
+            >
+              <span>
+                <span
+                  class="base-menu__link-text main-nav__link-text"
+                >
+                  Plan a visit
+                </span>
+              </span>
+            </a>
+            <button
+              aria-controls="main-nav--key-visit--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+              data-cta-busy-label="Loading"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+            id="main-nav--key-visit--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item main-nav__item main-nav__item--level-1"
+            >
+              <div
+                class="base-menu__item-label main-nav__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link main-nav__link"
+                  href="/visit/hours"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text main-nav__link-text"
+                    >
+                      Opening hours
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item main-nav__item main-nav__item--level-1"
+            >
+              <div
+                class="base-menu__item-label main-nav__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link main-nav__link"
+                  href="/visit/accessibility"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text main-nav__link-text"
+                    >
+                      Accessibility
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item main-nav__item main-nav__item--level-0"
+        >
+          <div
+            class="base-menu__item-label main-nav__item-label"
+          >
+            <span
+              class="base-menu__label js-menu__fallback-label main-nav__placeholder"
+            >
+              Borrow and renew
+            </span>
+            <button
+              aria-controls="main-nav--key-borrow--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+              data-cta-busy-label="Loading"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Borrow and renew
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+            id="main-nav--key-borrow--submenu"
+            role="list"
+          >
+            <li
+              class="base-menu__item main-nav__item main-nav__item--level-1"
+            >
+              <div
+                class="base-menu__item-label main-nav__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link main-nav__link"
+                  href="/borrow/card"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text main-nav__link-text"
+                    >
+                      Get a library card
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item main-nav__item main-nav__item--level-1"
+            >
+              <div
+                class="base-menu__item-label main-nav__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link main-nav__link"
+                  href="/borrow/renew"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text main-nav__link-text"
+                    >
+                      Renew items
+                    </span>
+                  </span>
+                </a>
+                <button
+                  aria-controls="main-nav--key-borrow--key-renew--submenu"
+                  aria-expanded="true"
+                  class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+                  data-cta-busy-label="Loading"
+                  data-cta-close-on-escape="false"
+                  data-cta-collapse="hidden"
+                  data-cta-expanded="false"
+                  data-cta-variant="clean"
+                  data-menu-icon-only="true"
+                  data-menu-toggle="submenu"
+                  hidden=""
+                  type="button"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    Renew items submenu
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    class="cta__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <ul
+                class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
+                id="main-nav--key-borrow--key-renew--submenu"
+                role="list"
+              >
+                <li
+                  class="base-menu__item main-nav__item main-nav__item--level-2"
+                >
+                  <div
+                    class="base-menu__item-label main-nav__item-label"
+                  >
+                    <a
+                      class="base-menu__link js-menu__link main-nav__link"
+                      href="/borrow/renew/loan-periods"
+                    >
+                      <span>
+                        <span
+                          class="base-menu__link-text main-nav__link-text"
+                        >
+                          Loan periods
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li
+          class="base-menu__item main-nav__item main-nav__item--level-0"
+        >
+          <div
+            class="base-menu__item-label main-nav__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link main-nav__link"
+              href="/programs"
+            >
+              <span>
+                <span
+                  class="base-menu__link-text main-nav__link-text"
+                >
+                  Programs and events
+                </span>
+              </span>
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item main-nav__item main-nav__item--level-0"
+        >
+          <div
+            class="base-menu__item-label main-nav__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link main-nav__link"
+              href="/about"
+            >
+              <span>
+                <span
+                  class="base-menu__link-text main-nav__link-text"
+                >
+                  About the library
+                </span>
+              </span>
+            </a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/main/main.component.yml main__submenu_layout = "mega" 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="Main navigation"
+    class="base-menu js-main-nav js-menu main-nav"
+    data-menu-collapse-on-overflow="true"
+    data-menu-exclusive="inline"
+    data-menu-layout="mega"
+    id="main-nav"
+  >
+    <button
+      aria-controls="main-nav--panel"
+      aria-expanded="true"
+      class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-close-on-escape="false"
+      data-cta-collapse="hidden"
+      data-cta-expanded="false"
+      data-cta-variant="clean"
+      data-menu-toggle="root"
+      hidden=""
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+      <span
+        class="cta__label"
+      >
+        Menu
+      </span>
+    </button>
+    <div
+      class="base-menu__panel js-menu__root-panel main-nav__menu-list-wrapper main-nav__menu-list-wrapper--level-0"
+      id="main-nav--panel"
+    >
+       
+      <ul
+        class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-0"
+        role="list"
+      >
+        <li
+          class="base-menu__item main-nav__item main-nav__item--level-0"
+        >
+          <div
+            class="base-menu__item-label main-nav__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link main-nav__link"
+              href="/visit"
+            >
+              <span>
+                <span
+                  class="base-menu__link-text main-nav__link-text"
+                >
+                  Plan a visit
+                </span>
+              </span>
+            </a>
+            <button
+              aria-controls="main-nav--key-visit--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+              data-cta-busy-label="Loading"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-icon-only="true"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Plan a visit submenu
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+            data-menu-mega="true"
+            id="main-nav--key-visit--submenu"
+          >
+            <div
+              class="main-nav__overview"
+            >
+              <a
+                class="base-menu__link js-menu__link main-nav__link"
+                href="/visit"
+              >
+                <span>
+                  <span
+                    class="base-menu__link-text main-nav__link-text"
+                  >
+                    Plan a visit
+                  </span>
+                </span>
+              </a>
+            </div>
+            <ul
+              class="base-menu__list js-menu__columns main-nav__columns"
+              role="list"
+            >
+              <li
+                class="base-menu__item main-nav__item main-nav__item--level-1"
+              >
+                <div
+                  class="base-menu__item-label main-nav__item-label"
+                >
+                  <a
+                    class="base-menu__link js-menu__link main-nav__link"
+                    href="/visit/hours"
+                  >
+                    <span>
+                      <span
+                        class="base-menu__link-text main-nav__link-text"
+                      >
+                        Opening hours
+                      </span>
+                    </span>
+                  </a>
+                </div>
+              </li>
+              <li
+                class="base-menu__item main-nav__item main-nav__item--level-1"
+              >
+                <div
+                  class="base-menu__item-label main-nav__item-label"
+                >
+                  <a
+                    class="base-menu__link js-menu__link main-nav__link"
+                    href="/visit/accessibility"
+                  >
+                    <span>
+                      <span
+                        class="base-menu__link-text main-nav__link-text"
+                      >
+                        Accessibility
+                      </span>
+                    </span>
+                  </a>
+                </div>
+              </li>
+            </ul>
+             
+          </div>
+        </li>
+        <li
+          class="base-menu__item main-nav__item main-nav__item--level-0"
+        >
+          <div
+            class="base-menu__item-label main-nav__item-label"
+          >
+            <span
+              class="base-menu__label js-menu__fallback-label main-nav__placeholder"
+            >
+              Borrow and renew
+            </span>
+            <button
+              aria-controls="main-nav--key-borrow--submenu"
+              aria-expanded="true"
+              class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+              data-cta-busy-label="Loading"
+              data-cta-close-on-escape="false"
+              data-cta-collapse="hidden"
+              data-cta-expanded="false"
+              data-cta-variant="clean"
+              data-menu-toggle="submenu"
+              hidden=""
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Borrow and renew
+              </span>
+              <svg
+                aria-hidden="true"
+                class="cta__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-1"
+            data-menu-mega="true"
+            id="main-nav--key-borrow--submenu"
+          >
+            <div
+              class="main-nav__overview"
+            >
+               Borrow and renew 
+            </div>
+            <ul
+              class="base-menu__list js-menu__columns main-nav__columns"
+              role="list"
+            >
+              <li
+                class="base-menu__item main-nav__item main-nav__item--level-1"
+              >
+                <div
+                  class="base-menu__item-label main-nav__item-label"
+                >
+                  <a
+                    class="base-menu__link js-menu__link main-nav__link"
+                    href="/borrow/card"
+                  >
+                    <span>
+                      <span
+                        class="base-menu__link-text main-nav__link-text"
+                      >
+                        Get a library card
+                      </span>
+                    </span>
+                  </a>
+                </div>
+              </li>
+              <li
+                class="base-menu__item main-nav__item main-nav__item--level-1"
+              >
+                <div
+                  class="base-menu__item-label main-nav__item-label"
+                >
+                  <a
+                    class="base-menu__link js-menu__link main-nav__link"
+                    href="/borrow/renew"
+                  >
+                    <span>
+                      <span
+                        class="base-menu__link-text main-nav__link-text"
+                      >
+                        Renew items
+                      </span>
+                    </span>
+                  </a>
+                  <button
+                    aria-controls="main-nav--key-borrow--key-renew--submenu"
+                    aria-expanded="true"
+                    class="base-menu__toggle cta cta--clean js-cta js-menu__toggle main-nav__toggle"
+                    data-cta-busy-label="Loading"
+                    data-cta-close-on-escape="false"
+                    data-cta-collapse="hidden"
+                    data-cta-expanded="false"
+                    data-cta-variant="clean"
+                    data-menu-icon-only="true"
+                    data-menu-toggle="submenu"
+                    hidden=""
+                    type="button"
+                  >
+                    <span
+                      class="cta__label"
+                    >
+                      Renew items submenu
+                    </span>
+                    <svg
+                      aria-hidden="true"
+                      class="cta__icon icon"
+                      focusable="false"
+                      viewBox="0 -960 960 960"
+                    >
+                      <path
+                        d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <ul
+                  class="base-menu__list js-menu__list main-nav__menu-list main-nav__menu-list--level-2"
+                  id="main-nav--key-borrow--key-renew--submenu"
+                  role="list"
+                >
+                  <li
+                    class="base-menu__item main-nav__item main-nav__item--level-2"
+                  >
+                    <div
+                      class="base-menu__item-label main-nav__item-label"
+                    >
+                      <a
+                        class="base-menu__link js-menu__link main-nav__link"
+                        href="/borrow/renew/loan-periods"
+                      >
+                        <span>
+                          <span
+                            class="base-menu__link-text main-nav__link-text"
+                          >
+                            Loan periods
+                          </span>
+                        </span>
+                      </a>
+                    </div>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+             
+          </div>
+        </li>
+        <li
+          class="base-menu__item main-nav__item main-nav__item--level-0"
+        >
+          <div
+            class="base-menu__item-label main-nav__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link main-nav__link"
+              href="/programs"
+            >
+              <span>
+                <span
+                  class="base-menu__link-text main-nav__link-text"
+                >
+                  Programs and events
+                </span>
+              </span>
+            </a>
+          </div>
+        </li>
+        <li
+          class="base-menu__item main-nav__item main-nav__item--level-0"
+        >
+          <div
+            class="base-menu__item-label main-nav__item-label"
+          >
+            <a
+              class="base-menu__link js-menu__link main-nav__link"
+              href="/about"
+            >
+              <span>
+                <span
+                  class="base-menu__link-text main-nav__link-text"
+                >
+                  About the library
+                </span>
+              </span>
+            </a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/main/main.component.yml main__submenu_layout = null 1`] = `
+<DocumentFragment>
+  <nav
+    aria-label="Main navigation"
+    class="base-menu js-main-nav js-menu main-nav"
     data-menu-collapse-on-overflow="true"
     data-menu-exclusive="inline"
     id="main-nav"

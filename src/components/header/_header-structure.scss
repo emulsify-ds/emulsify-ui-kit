@@ -16,6 +16,11 @@
     }
   }
 
+  // Keep the open panel above the stacking context of the following Hero.
+  .header:has([data-menu-layout='mega'][data-menu-mode='inline']) {
+    z-index: 3;
+  }
+
   .header__bar {
     --header-menu-mode: compact;
 

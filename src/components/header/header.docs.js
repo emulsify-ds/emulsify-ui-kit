@@ -34,11 +34,15 @@ Supply rendered content with its own formatting in the branding, navigation, sea
 
 With scripting enabled, the first paint reserves a single row for the inline navigation from the large container breakpoint. A narrower header reserves room for the drawer’s Menu button. Search starts closed behind its button. The buttons become operable when their behaviors attach. When scripting is disabled, the links and the full search form remain inline.
 
+Set \`header__submenu_layout\` to \`mega\` to open a panel with square corners across the viewport below the bar. The default is \`dropdown\`. In the preview, choose **Mega** under **Submenu Layout** to see the panel over a Hero.
+
+Each \`header__items\` entry takes a \`title\`, optional \`url\` and nested \`below\` items. A top item can add a plain text \`description\` after its title or set \`submenu_layout: 'dropdown'\` for a short list. [Main Navigation](./?path=/docs/components-navigation-main--docs) groups the links into columns. The drawer keeps the nested disclosures in either layout.
+
 ## Accessibility
 
 Point \`header__skip_target\` to the page's main landmark and put \`tabindex="-1"\` on that landmark so it receives focus. The skip link is visible on keyboard focus. Without JavaScript, the navigation and search form remain available inline. Escape closes the modal dialog and returns focus to Menu. [Bypass blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html) · [Modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
-Opening an inline Main submenu, a Language dropdown or Search closes the other panels in the same Header. The previous panel closes immediately while the new one enters. Opening the compact drawer also closes the floating panels. Inside the drawer, branches stay independent.
+Opening an inline Main submenu, a Language dropdown or Search closes the other panels in the same Header. The previous panel closes immediately. Switching between mega panels fades just the content. Opening the compact drawer also closes the floating panels. Inside the drawer, branches stay independent.
 
 Place a clear label on each navigation landmark. Native links remain in the tab order, and menu and search disclosures respond to Enter and Space. When the header is composed into a sticky layout, scroll to confirm the header leaves the focused control visible.
 
@@ -63,6 +67,8 @@ Pass slot variables by name when including this component (\`header__branding_co
 ### Drupal
 
 In a Drupal template, pass the CMS attributes as \`header__attributes: attributes.toArray()\` and isolate the component's context.
+
+For a mega menu, set the Drupal menu block depth to at least three levels and expand its branches so the template receives their children.
 
 Supply a page-unique \`header__id\` to prefix the navigation, dialog, and search IDs. Pass a plain menu tree as \`header__items\` using the preprocess example in Navigation Base and a rendered Form API form through \`header__search_form_content\` when needed. Load the Main Navigation and shared menu toggle, Offcanvas, Search, and Header behaviors through the theme.
 

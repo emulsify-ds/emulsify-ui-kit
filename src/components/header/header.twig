@@ -3,7 +3,7 @@
  #
  # Props:
  # - header__id: Stable page-unique ID and prefix for the navigation and dialog.
- # - header__items: Nested navigation items accepted by Main Navigation.
+ # - header__items: Nested navigation items accepted by Main Navigation. A top item can supply a plain text description for its mega panel.
  # - header__nav_label: Accessible name for the primary navigation landmark.
  # - header__menu_label: Visible label for the compact menu and its dialog.
  # - header__logo: Logo data for the default branding.
@@ -14,6 +14,7 @@
  # - header__search__label: Accessible name for the Search input.
  # - header__search__action: Destination for the built-in GET form.
  # - header__search__input_name: Query parameter submitted by the built-in form.
+ # - header__submenu_layout: Layout for top-level submenus while the navigation fits inline. Set submenu_layout to dropdown on a top item to keep its short list.
  # - header__submenu_label: Text following an item title in its submenu disclosure label.
  # - header__close_label: Text on the compact menu close button.
  # - header__search__submit_label: Text on the search submit button.
@@ -66,6 +67,7 @@
   {{ include('emulsify-ui-kit:main', {
     main__id: header_id ~ '-navigation',
     main__items: header__items ?? [],
+    main__submenu_layout: header__submenu_layout|default('dropdown'),
     main__label: header__nav_label|default('Main navigation'),
     main__toggle_label: menu_label,
     main__submenu_label: header__submenu_label|default('submenu'),

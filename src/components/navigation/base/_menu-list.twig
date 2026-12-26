@@ -14,22 +14,41 @@
   {{- active ? '1' : '' -}}
 {% endmacro %}
 
-{% macro render(items, options, path, level, panel_id = null) %}
+{% macro render(items, options, path, level, panel_id = null, overview = null) %}
   {% import _self as lists %}
   {% set items_content = level == 0 ? options.items_content : null %}
   {% if items or items_content %}
     {% set used_keys = [] %}
     {% set menu__base_class = options.class %}
-    {% set menu__list_type = level == 0 ? options.element : 'ul' %}
+    {% set menu__list_type = level == 0 ? options.element : (overview ? 'div' : 'ul') %}
     {% set menu__list_attributes = level == 0 ? options.list_attributes : [] %}
     {% set classes = menu__list_attributes.class|default([]) %}
     {% set classes = classes is iterable ? classes : [classes] %}
     {% set menu__list_attributes = menu__list_attributes|merge({
       id: panel_id|default(menu__list_attributes.id|default(null)),
       class: bem('menu-list', ['level-' ~ level], menu__base_class, classes|merge(['base-menu__list', 'js-menu__list'])),
-      role: 'list',
+      role: overview ? null : 'list',
+      'data-menu-mega': overview ? 'true' : null,
     }) %}
     <{{ menu__list_type }} {{ add_attributes(menu__list_attributes) }}>
+      {% if overview %}
+        {% import '@base/_url.twig' as urls %}
+        {% set title = overview.title|default(overview.text|default('')) %}
+        {% set url = overview.url|default(overview.href|default(''))|trim %}
+        {% set menu__overview_attributes = {class: bem('overview', [], menu__base_class)} %}
+        <div {{ add_attributes(menu__overview_attributes) }}>
+          {% if url and url != '#' and urls.is_safe(url, ['https', 'http', 'mailto', 'tel']) == 'safe' %}
+            {% set menu__link_attributes = {class: bem('link', [], menu__base_class, ['base-menu__link', 'js-menu__link']), href: url} %}
+            {% set menu__text_attributes = {class: bem('link-text', [], menu__base_class, ['base-menu__link-text'])} %}
+            <a {{ add_attributes(menu__link_attributes) }}><span><span {{ add_attributes(menu__text_attributes) }}>{{ title|e }}</span></span></a>
+          {% else %}
+            {{ title|e }}
+          {% endif %}
+          {% if overview.description %}<p>{{ overview.description|e }}</p>{% endif %}
+        </div>
+        {% set menu__column_attributes = {class: bem('columns', [], menu__base_class, ['base-menu__list', 'js-menu__columns']), role: 'list'} %}
+        <ul {{ add_attributes(menu__column_attributes) }}>
+      {% endif %}
       {% if items_content %}
         {{ items_content }}
       {% else %}
@@ -43,7 +62,8 @@
           {% set levels = options.max_levels ? options.max_levels - level : null %}
           {% set submenu_expanded = submenu_id and options.start_on_trail and lists.active_path([item], levels)|trim == '1' %}
           {% set submenu %}
-            {{ lists.render(children, options, item_path, level + 1, submenu_id) }}
+            {% set mega = level == 0 and options.mega and item.submenu_layout != 'dropdown' %}
+            {{ lists.render(children, options, item_path, level + 1, submenu_id, mega ? item : null) }}
           {% endset %}
           {{ include('@components/navigation/base/_menu-item.twig', {
             menu_item: submenu_expanded ? item|merge({ in_active_trail: true }) : item,
@@ -56,6 +76,7 @@
           }, with_context: false) }}
         {% endfor %}
       {% endif %}
+      {% if overview %}</ul>{% endif %}
     </{{ menu__list_type }}>
   {% endif %}
 {% endmacro %}

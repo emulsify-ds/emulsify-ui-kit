@@ -11,7 +11,8 @@ answers stay clear of the toggle’s focus ring. The optional Hero entrance play
 loads and keeps the heading and media visible. Air and Classic fade panels and entrances with
 reduced motion. Link underlines respond to hover and keyboard focus and stay still with reduced
 motion. Icons follow system colors in forced colors mode.
-Inline Main Navigation opens each panel under its own item and closes sibling branches.
+Main and Header offer dropdowns under each item or a viewport-wide mega menu with grouped
+links. Opening an inline branch closes its siblings.
 Press outside to dismiss the menu. Compact branches stay independent.
 Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. The layout check
 tracks font bytes and script coverage. Contract checks limit component CSS bytes in each skin.
