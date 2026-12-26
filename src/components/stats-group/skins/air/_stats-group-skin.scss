@@ -1,0 +1,71 @@
+// Air skin for Stats Group.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+@use '../../stats-group-motion';
+
+@include skin {
+  @include stats-group-motion.entrance(
+    var(--stats-group-duration, var(--mo-duration-entrance, var(--mo-duration)))
+  );
+  @include stats-group-motion.motion;
+
+  .stats-group__item {
+    --local-stats-group-accent: var(--clr-highlight);
+    --local-stats-group-paint: var(
+      --stats-group-background,
+      #{glass.paint(regular)}
+    );
+    --local-stats-group-solid-paint: var(
+      --stats-group-background,
+      var(--clr-background)
+    );
+
+    @include layer-surface($background-color: null);
+    @include glass.glass(
+      regular,
+      $paint: var(--local-stats-group-paint),
+      $solid-paint: var(--local-stats-group-solid-paint),
+      $background-property: background
+    );
+
+    gap: space(8);
+    padding: var(--stats-group-padding, #{space(24)});
+    border-block-start: var(--bw-lg) solid
+      var(--stats-group-accent, var(--local-stats-group-accent));
+    border-end-start-radius: var(--r-lg);
+    border-end-end-radius: var(--r-lg);
+    color: var(--clr-body);
+    text-align: center;
+  }
+
+  .stats-group__metric {
+    @include typography('h1');
+    @include numeric;
+
+    font-weight: font-weight('primary-bold');
+    color: var(--stats-group-metric, var(--clr-heading));
+    letter-spacing: -0.03em;
+  }
+
+  .stats-group__trend {
+    --local-stats-group-trend-accent: var(--clr-body);
+
+    font-size: font-size('small');
+    color: var(--clr-body);
+
+    &[data-stats-group-trend-status='success'] {
+      @include status-accent('success', '--local-stats-group-trend-accent');
+    }
+
+    &[data-stats-group-trend-status='error'] {
+      @include status-accent('error', '--local-stats-group-trend-accent');
+    }
+  }
+
+  @media not (forced-colors: active) {
+    .stats-group__trend-icon {
+      color: var(--local-stats-group-trend-accent, var(--clr-body));
+    }
+  }
+}

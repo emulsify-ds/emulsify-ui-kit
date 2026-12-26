@@ -1,0 +1,9 @@
+@use '../../base' as *;
+
+@include structure {
+  .text,
+  .text-long,
+  .ck-content {
+    @include formatted-text-structure;
+  }
+}

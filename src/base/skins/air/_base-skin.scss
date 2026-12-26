@@ -1,0 +1,79 @@
+// Air skin for Base.
+
+@use 'sass:meta';
+@use '../../../base/typography/links' as *;
+@use '../../../base/typography/typography' as *;
+@use '../../../base/utility/layers' as *;
+@use '../../../skins/air/lib/glass';
+@use '../../../skins/air/lib/interaction';
+
+@include skin(base) {
+  @include meta.load-css('./fonts');
+  @include meta.load-css('../../../base/motion/motion-keyframes');
+  @include skin-links($pointer-only: true);
+
+  // A surface owns its rim recipe, including on a pseudo-element.
+  @each $name in surface, rims, hover-top, top-strength, ring-strength,
+    glow-strength
+  {
+    @property --local-glass-#{$name} {
+      inherits: false;
+      syntax: '*';
+    }
+  }
+
+  @include interaction.glass-press-values;
+
+  :root {
+    --local-glass-control-blur: 10px;
+    --local-glass-panel-blur: 14px;
+    --local-glass-saturation: 160%;
+
+    color-scheme: var(--clr-scheme);
+
+    @media (prefers-contrast: more) {
+      --bw-focus: 3px;
+      --local-line-opacity: 100%;
+    }
+  }
+
+  :where(:root, [data-component-colorway~='light']) {
+    @include glass.light-scheme;
+  }
+
+  // Keep the former ambient shadow name readable for one release.
+  :where(:root, [data-component-colorway]) {
+    --local-glass-ambient-shadow: var(--el-raised);
+  }
+
+  :where([data-component-colorway~='dark']) {
+    @include glass.dark-scheme;
+  }
+
+  body {
+    font-family: font-family('body');
+    color: var(--clr-body);
+    color-scheme: var(--clr-scheme);
+    background-color: var(--clr-background);
+  }
+
+  :where(a:not(.cta, [class*='__cta'])) {
+    text-underline-offset: 0.2em;
+  }
+
+  @include glass.pointer-device {
+    @each $axis in x, y {
+      @property --pointer-#{$axis} {
+        inherits: true;
+        initial-value: 50%;
+        syntax: '<percentage>';
+      }
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      @include glass.dark-scheme;
+    }
+  }
+}

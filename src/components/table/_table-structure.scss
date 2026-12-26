@@ -1,0 +1,118 @@
+@use '../../base' as *;
+
+@include structure {
+  .table__scroll {
+    @include table-scroll;
+
+    isolation: isolate;
+    container-type: inline-size;
+
+    // A scroll container captures sticky descendants even on the other axis.
+    &[data-table-fit] {
+      overflow: visible;
+    }
+
+    &[data-table-overflow][data-table-sticky='true'] {
+      scroll-padding-block-start: var(--local-table-head, 0);
+      scroll-padding-inline-start: calc(
+        var(--local-table-start, 0px) + #{space(8)}
+      );
+      max-block-size: 80svh;
+    }
+  }
+
+  :where(table).table,
+  .text-field table {
+    @include table-structure;
+
+    .table__cell--empty {
+      text-align: center;
+    }
+  }
+
+  .table__scroll > table {
+    border-spacing: 0;
+
+    // Collapsed borders scroll separately from sticky cells.
+    border-collapse: separate;
+
+    > * > tr > :is(th, td) {
+      position: relative;
+      box-sizing: border-box;
+      min-inline-size: 8rem;
+      overflow-wrap: anywhere;
+    }
+
+    > * > tr > :is(th, td):focus-within {
+      z-index: 4;
+    }
+
+    > * > tr > [data-table-numeric] {
+      @include numeric;
+
+      text-align: end;
+    }
+  }
+
+  [data-table-sticky='true'] {
+    > table > thead {
+      position: sticky;
+      z-index: 3;
+      inset-block-start: var(--local-table-top, 0);
+      color: CanvasText;
+      background-color: Canvas;
+    }
+
+    // Leave room for a readable second column even in a narrow region.
+    > table > * > tr > :is(:first-child, [data-table-select] + th) {
+      min-inline-size: min(8rem, 38cqi);
+    }
+
+    &:not([data-table-fit], [data-table-wide-head])
+      > table:has(> tbody > tr > [scope='row'])
+      > *
+      > tr
+      > th:is([scope='row'], thead th):not(
+        [data-table-select],
+        [colspan]:not([colspan='1'])
+      ):is(:first-child, [data-table-select] + th) {
+      position: sticky;
+      z-index: 2;
+      inset-inline-start: 0;
+      color: CanvasText;
+      background-color: Canvas;
+    }
+  }
+
+  .table__scroll > table > * > tr > [data-table-select]:first-child {
+    inline-size: 1%;
+    min-inline-size: 0;
+    white-space: nowrap;
+
+    input[type='checkbox'] {
+      min-inline-size: target-size(24);
+      min-block-size: target-size(24);
+    }
+  }
+
+  .table__indicator {
+    margin-inline-start: 0.25em;
+
+    // The head supplies the sort direction. Keep the glyph out of its text.
+    &::after {
+      content: '↕';
+    }
+  }
+
+  [aria-sort='ascending'] > .table__indicator::after {
+    content: '↑';
+  }
+
+  [aria-sort='descending'] > .table__indicator::after {
+    content: '↓';
+  }
+
+  [data-table-sort='none'] > .table__indicator {
+    opacity: 0.65;
+  }
+}

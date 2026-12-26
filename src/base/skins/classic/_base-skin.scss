@@ -1,0 +1,39 @@
+// Classic styles Base.
+
+@use 'sass:meta';
+@use '../../../base/typography/links' as *;
+@use '../../../base/typography/typography' as *;
+@use '../../../base/utility/layers' as *;
+
+@include skin(base) {
+  @include meta.load-css('./fonts');
+  @include meta.load-css('../../../base/motion/motion-keyframes');
+
+  @include skin-links;
+
+  :root {
+    color-scheme: var(--clr-scheme);
+
+    @media (prefers-contrast: more) {
+      --bw-focus: 3px;
+      --local-line-opacity: 100%;
+    }
+  }
+
+  body {
+    font-family: font-family('body');
+    color: var(--clr-body);
+    color-scheme: var(--clr-scheme);
+    background-color: var(--clr-background);
+  }
+
+  // Inter's descenders reach the last pixel of its inline box at 16px.
+  // Grid and inline-block links already have their own target boxes.
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    :where(
+      a[href]:not(.container__link, .detail-list__link, .section__heading__link)
+    ) {
+      --local-underline-clearance: 0.08em;
+    }
+  }
+}

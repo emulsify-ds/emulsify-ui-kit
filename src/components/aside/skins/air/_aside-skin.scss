@@ -1,0 +1,35 @@
+// Air skin for Aside.
+
+@use '../../../../base' as *;
+@use '../../../../components/detail-list/detail-list-list' as *;
+@use '../../../../skins/air/lib/glass';
+
+@include skin {
+  .aside {
+    --local-aside-background: var(--aside-background, #{glass.paint(regular)});
+    --local-aside-background-solid: var(
+      --aside-background,
+      var(--clr-background)
+    );
+    --local-aside-border-color: #{glass.hairline()};
+    @include layer-surface($background-color: null);
+
+    gap: var(--aside-gap, #{space(24)});
+    padding: var(--aside-padding, #{space(24)});
+    border: 1px solid var(--aside-border-color, var(--local-aside-border-color));
+    border-radius: var(--aside-border-radius, var(--r-lg));
+    color: var(--clr-body);
+
+    & {
+      @include glass.glass(
+        regular,
+        $paint: var(--local-aside-background),
+        $solid-paint: var(--local-aside-background-solid)
+      );
+      @include glass.glass-group;
+    }
+
+    // stylelint-disable-next-line order/order -- Keep generated descendant rules after the aside declarations.
+    @include detail-list-list-skin;
+  }
+}

@@ -1,0 +1,26 @@
+@use '../../base' as *;
+
+@include structure {
+  .callout {
+    display: flex;
+    flex-direction: column;
+
+    @include breakpoint('md') {
+      flex-flow: row wrap;
+      align-items: center;
+    }
+  }
+
+  .callout__copy {
+    display: grid;
+    flex: 1 1 55%;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .callout__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(4);
+  }
+}

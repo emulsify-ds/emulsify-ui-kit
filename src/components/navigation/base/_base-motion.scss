@@ -1,0 +1,56 @@
+@use '../../../base/motion/motion-mixins' as motion;
+
+@mixin exit {
+  .base-menu__list {
+    @include motion.panel-exit(grid);
+  }
+
+  .base-menu__panel {
+    @include motion.panel-exit;
+  }
+}
+
+// Disclosures in flow fade without resizing the hit area. Classic also
+// slides its menus. Share one duration and curve across all properties.
+@mixin menu($slide: false) {
+  $offset: 0 calc(-1 * var(--mo-distance-sm, 0.25rem));
+
+  &:is(:not([hidden]), [inert]) {
+    transition-timing-function: motion.$motion-easing-exit;
+    transition-duration: motion.motion-duration(feedback);
+    transition-property: opacity, display;
+    transition-behavior: allow-discrete;
+
+    @include motion.motion-safe {
+      @if $slide {
+        transition-property: opacity, display, translate;
+      }
+
+      transition-duration: motion.motion-duration(structural);
+    }
+  }
+
+  &:not([hidden]) {
+    @include motion.state-enter;
+
+    @starting-style {
+      opacity: 0;
+
+      @if $slide {
+        @include motion.motion-safe {
+          translate: $offset;
+        }
+      }
+    }
+  }
+
+  &[hidden][inert] {
+    opacity: 0;
+
+    @if $slide {
+      @include motion.motion-safe {
+        translate: $offset;
+      }
+    }
+  }
+}

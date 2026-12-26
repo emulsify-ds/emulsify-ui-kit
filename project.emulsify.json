@@ -17,19 +17,32 @@
     "structureImplementations": [
       {
         "name": "components",
-        "directory": "./src/components/"
+        "directory": "./src/components/",
+        "storybook": ["components.json", "components.summary.json"]
       },
       {
-        "name": "foundation",
-        "directory": "./src/foundation/"
+        "name": "base",
+        "directory": "./src/base/",
+        "storybook": [
+          "_editor-controls.twig",
+          "colorway-builder/**",
+          "elevation/elevation.twig",
+          "icons/*.twig",
+          "motion/motion.twig",
+          "reference/**",
+          "skin-settings/**",
+          "tokens/tokens.json",
+          "typography/*.twig"
+        ]
       },
       {
         "name": "layout",
         "directory": "./src/layout/"
       },
       {
-        "name": "tokens",
-        "directory": "./src/tokens/"
+        "name": "examples",
+        "directory": "./src/storybook/",
+        "storybook": true
       }
     ]
   }

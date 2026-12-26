@@ -1,0 +1,161 @@
+// Air skin for Language Navigation.
+
+@use '../../../../../base' as *;
+@use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
+
+@include skin {
+  .language__link {
+    @include interaction-transition(
+      (color, background-color, border-color),
+      $category: feedback
+    );
+
+    padding-block: space(4);
+    padding-inline: space(12);
+    border-color: var(--language-border-color, var(--clr-border));
+    border-radius: var(--language-border-radius, var(--r-md));
+    font-weight: font-weight('primary-medium');
+    color: var(--language-color, var(--clr-heading));
+    text-decoration: none;
+    background-color: var(--language-background-color, var(--clr-background));
+
+    &[href]:where(:not(.language__link--current)) {
+      @include interaction.highlight {
+        border-color: var(--language-border-color-hover, var(--clr-link));
+        color: var(--language-color-hover, var(--clr-heading));
+        background-color: var(
+          --language-background-color-hover,
+          var(--clr-layer)
+        );
+      }
+    }
+  }
+
+  .language__code {
+    padding-inline: space(4);
+    border-radius: var(--r-sm);
+    font-size: font-size('x-small');
+    font-weight: font-weight('primary-bold');
+    line-height: 1;
+    color: var(--clr-link);
+    text-align: center;
+    background-color: var(--clr-layer);
+  }
+
+  .language__link--current {
+    border-color: var(--language-border-color, var(--clr-border));
+    font-weight: font-weight('primary-bold');
+    color: var(--language-color-current, var(--clr-heading));
+    background-color: var(
+      --language-background-color-current,
+      var(--clr-layer)
+    );
+
+    .language__code {
+      background-color: var(--clr-background);
+    }
+  }
+
+  .language__toggle {
+    @include interaction.press-surface(control);
+  }
+
+  .language[data-language-display='toggle'] .language__link[href]:active {
+    @include interaction.glass-press;
+  }
+
+  .language[data-language-display='dropdown'] > .language__toggle,
+  .language[data-language-display='toggle'] .language__link[href] {
+    // The toggle and panel share a border hook. Only the toggle takes
+    // the stronger control opacity.
+    --local-glass-hairline-opacity: var(--local-glass-control-edge-opacity);
+    --local-language-background-color: #{glass.paint(control)};
+
+    @include glass.glass(
+      control,
+      $paint: var(
+          --language-background-color,
+          var(--local-language-background-color)
+        ),
+      $solid-paint: var(--language-background-color, var(--clr-background))
+    );
+
+    padding: space(8) space(12);
+    border-color: var(--language-border-color, #{glass.hairline()});
+    border-radius: var(--language-border-radius, var(--r-md));
+    font-weight: font-weight('primary-medium');
+    color: var(--language-color, var(--clr-heading));
+
+    &::after {
+      @include state-transition(rotate, $category: spatial);
+    }
+
+    &[aria-expanded='true']::after {
+      @include state-enter;
+    }
+
+    @include interaction.highlight(
+      ":is(:focus-visible, [aria-expanded='true'])"
+    ) {
+      @include state-enter;
+
+      @include glass.glass-hover(
+        control,
+        $paint: var(
+            --language-background-color-hover,
+            #{glass.paint(control, $hover: true)}
+          ),
+        $solid-paint: var(--language-background-color-hover, var(--clr-layer))
+      );
+
+      border-color: var(--language-border-color-hover, var(--clr-link));
+      color: var(--language-color-hover, var(--clr-heading));
+    }
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+    }
+  }
+
+  // Only the dropdown renders a root panel.
+  .language__menu-list-wrapper {
+    @include interaction.panel(menu);
+  }
+
+  .language[data-language-display='dropdown'] {
+    > .language__menu-list-wrapper {
+      --local-language-background-color-panel: #{glass.paint(regular)};
+
+      @include layer-surface($background-color: null);
+      @include glass.glass(
+        regular,
+        always,
+        $elevation: floating,
+        $paint: var(
+            --language-background-color-panel,
+            var(--local-language-background-color-panel)
+          ),
+        $solid-paint: var(
+            --language-background-color-panel,
+            var(--clr-background)
+          )
+      );
+      @include glass.glass-group;
+
+      padding: space(8);
+      border-color: var(--language-border-color, #{glass.hairline()});
+      border-radius: var(--r-lg);
+      color: var(--clr-body);
+
+      @media (forced-colors: active) {
+        border-color: CanvasText;
+      }
+    }
+  }
+
+  :where(.language[data-language-display='dropdown']) .language__link[href] {
+    border-color: transparent;
+    background-color: var(--language-background-color, transparent);
+  }
+}

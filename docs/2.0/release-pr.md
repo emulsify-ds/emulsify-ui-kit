@@ -1,0 +1,66 @@
+## Summary
+
+Emulsify UI Kit 2.0 brings one Twig component library to Drupal, WordPress and experimental standalone Twig projects. Choose a skin for the design and a colorway for each section. Sites upgrading from 1.x need to update their templates, tokens and build paths.
+
+## What's new
+
+The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 49 components (38 stable, 11 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 19 additions.
+
+- New stable components include Aside, Detail List, Embed, Hero, Page Title, Stats Group, Tags and Teaser.
+- New experimental components include Back to Top, Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Process List, Section Navigation and Slider.
+
+| Area | What to try |
+| --- | --- |
+| Skins | Start with Air’s glass surfaces, elevation and motion categories. Choose Classic for the familiar design or Structure only for your own skin. |
+| Type | Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. Classic uses variable Inter. Both skins serve local WOFF2 files. |
+| Colorways | Try Cast Iron, Sea Salt, Blue Plate and Pilot Light in light and dark. Container layers textures and gradients over media. Unwrapped content follows System. |
+| Installation | Select a skin and colorways with `--skin` and `--colorways`. Keep the CLI lockfile so reinstalls preserve local edits. |
+| Drupal and WordPress | Deploy generated Drupal single-directory components and shared assets without `src/`. Load the built styles and behaviors in a WordPress child theme. |
+| Navigation | Choose dropdowns or a viewport-wide mega menu in Main and Header. Open a group or press outside to dismiss it. Compact branches open independently. |
+| Table | Compare records by row or column. Sticky headers and edge shadows guide scrolling. Records shows sorting links and selected rows. |
+| Process List | Show numbered instructions or dated milestones. Fit short sequences across the page or alternate entries along a vertical timeline. |
+| Accessibility | Try keyboard navigation, links into nested Tabs and Accordion panels, busy button announcements, reduced-motion fades and no-script views. CI checks motion in Chrome and exercises Offcanvas, Hero, Announcement, Date Picker and link underlines in Firefox. |
+| Docs and tooling | Explore seven full pages, component examples, Colorway Builder and Skin Settings in Storybook 11. Rebuild DTCG tokens with Style Dictionary. |
+
+## Requirements
+
+The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsify CLI 2.6.0 or later and a compatible release of the [Drupal](https://github.com/emulsify-ds/emulsify-drupal/releases) or [WordPress](https://github.com/emulsify-ds/emulsify-wordpress/releases) starter for that platform. Until those releases are available, follow the [candidate setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/README.md#requirements).
+
+## Breaking changes
+
+- [Update the toolchain and review GPL-3.0-or-later](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#requirements). [Back up edited files before upgrading a Drupal theme](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#upgrade-an-existing-1x-drupal-project).
+- [Move Foundation to Base](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#paths-and-namespaces), [update cascade layers](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#cascade-layers) and [deploy the generated directories](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#deploy-the-drupal-build).
+- [Choose a skin](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#choose-a-skin), [move color selection to Container](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#move-color-selection-to-container) and [map old tokens to roles](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#tokens).
+- [Update container queries](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#breakpoints), [layout inputs](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#layout), [component IDs](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#component-ids) and [template props and slots](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#template-inputs).
+- [Pass safe markup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#escaping-markup-inputs), [group media inputs](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#grouped-media-props) and [update behavior selectors](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#javascript-hooks).
+- [Replace Button and Link with CTA](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#button-and-link--cta), [Card with Teaser](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#card--teaser) and [Call to Action with Callout](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#call-to-action--callout). [Update Storybook links](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#storybook).
+
+## Before merging
+
+- [x] **G2 · 131** — Keep this description and the squash message under release tests. Finalize both in R6.
+- [x] **F1 · 132** — Both Emergency actions switch ink and fill together. [Painted contrast](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/styling.md#check-rendered-contrast) checks hover and keyboard focus in both directions.
+- [x] **F2 · 133** — Accordion answers clear the toggle’s focus ring. The deep-link check covers keyboard and fragment navigation at normal and increased contrast.
+- [x] **F3 · 134** — The opt-in Hero entrance plays once on cold loads. The motion check covers 320px and 1280px, including an early layout pass.
+- [x] **F4 · 135** — Icons follow system colors. CI checks icon colors and control boundaries in light and dark forced colors and checks for newly clipped text at increased spacing in all three skins.
+- [x] **136** — Serve local variable fonts, check script coverage and budget cold font requests on each Example. [Review font changes](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#secondary-font).
+- [x] **137** — Share hover and press guards across variants and check each component’s CSS size in every skin.
+- [x] **F5 · 138** — Limit unlayered previews to the built skin and compare Canvas, Docs, direct links and both editors with standalone CSS.
+- [x] **139** — Record the [public API](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/component-contract.md#public-api-baseline) and reject undeclared breaking changes in CI.
+- [x] **140** — Clear high development-tool advisories, record the [remaining findings](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#dependency-review-after-step-140) and update CI actions.
+- [x] **144–147** — Make Air's glass consistent: rims for each tint, one backdrop per panel, edges and depth by role, press feedback and panel entrances.
+- [ ] **148–160** — Refine components from the December review: motion, links, navigation, Table, Process List, Tags, Tabs, Loading, Colorway Builder, Structure only and the agent guides.
+- [ ] **143 → 105** — Test Core’s release branch and the CLI candidate after Core C6/C7 and CLI L2/L3. Repeat the full integration matrix on the exact candidate.
+- [ ] **G3 · 141 → R1** — Require a Percy build and approve one visual review of the release candidate. Record the result in Accessibility status.
+- [ ] **G4 · 142 → R1** — Run the [screen-reader sessions planned in 142](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/refinement-prompts.md#142-accessibility-status) with VoiceOver in Safari and NVDA in Firefox. Record the results in Accessibility status.
+- [ ] **G5 · R1** — Record how Figma and Tokens Studio compare with the kit’s DTCG sources ([#280](https://github.com/emulsify-ds/emulsify-ui-kit/pull/280)). Finish the indexed upgrade guide.
+- [ ] **F6 · R4** — Correct the Drupal starter defaults and pass a deployed-page smoke test. Open both starter drafts against the candidates before publication. Verify child theme style overrides in WordPress (R5).
+- [ ] **G1 · R2–R5** — Land [Core #370](https://github.com/emulsify-ds/emulsify-core/pull/370). Once Core 5.0.0 and CLI 2.6.0 publish, verify the kit on npm (R2, R3), switch the starters (R4b, R5b), prepare the WordPress release PR (WP2) and verify both starter releases.
+- [ ] **R6** — Refresh the API baseline, reconcile the release record, archive the planning notes and verify the final candidate before merging.
+
+## Verification
+
+Read the [integration results and open findings](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#review-after-step-130) and check the [CI workflow](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/.github/workflows/tests.yml). Snapshot discovery alone does not count as visual approval.
+
+## History
+
+Earlier evidence is in this PR’s edit history and the roadmap’s [Completed work](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/theming-refactor.md#completed-work).

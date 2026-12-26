@@ -1,0 +1,20 @@
+@use '../../base' as *;
+
+@include structure {
+  :where(.icon) {
+    display: inline-block;
+    flex: none;
+    inline-size: var(--icon-size, var(--local-icon-size, 1em));
+    block-size: var(--icon-size, var(--local-icon-size, 1em));
+    vertical-align: middle;
+    fill: currentcolor;
+  }
+
+  @media (forced-colors: active) {
+    :where(.icon) {
+      // SVG can preserve a skin's own color. Keep the parent's system ink
+      // even when a later skin layer sets color on the icon itself.
+      color: inherit !important;
+    }
+  }
+}

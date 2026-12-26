@@ -1,0 +1,13 @@
+// Classic styles Table.
+
+@use '../../../../base' as *;
+@use '../../table-paint';
+
+@include skin {
+  @include table-paint.reading-aids;
+
+  :where(table).table,
+  .text-field table {
+    @include table-styles($include-structure: false);
+  }
+}

@@ -1,0 +1,6 @@
+@use '../../base' as *;
+@use 'detail-list-list' as *;
+
+@include structure {
+  @include detail-list-list-structure;
+}

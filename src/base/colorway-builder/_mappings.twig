@@ -1,0 +1,32 @@
+{# Manage draft colorways separately from the shared palette. #}
+{% import '@base/_editor-controls.twig' as ui %}
+{% set mappings %}
+  <p id="colorway-builder-mapping-help">Use a lowercase name such as woodland-green. Create starts with the installed default. Copy keeps both variations of the selected colorway, including your edits.</p>
+  {% set names %}
+    {{ ui.field('colorway-builder-edit-colorway', 'Container Colorway', {'data-colorway-builder-edit-colorway': true}, {
+      type: 'select', options: colorways,
+    }) }}
+    {{ ui.field('colorway-builder-section-name', 'New Colorway Name', {
+      'data-colorway-builder-section-name': true, spellcheck: 'false',
+      'aria-describedby': 'colorway-builder-mapping-help colorway-builder-mapping-status',
+    }) }}
+  {% endset %}
+  {{ ui.grid(names) }}
+  {% set colorway_builder__actions_attributes = { class: bem('actions', [], 'sb-colorway-builder') } %}
+  <div {{ add_attributes(colorway_builder__actions_attributes) }}>
+    {% for action in ['create', 'copy', 'rename', 'remove'] %}
+      {{ ui.action(action|capitalize, {'data-colorway-action': action}) }}
+    {% endfor %}
+  </div>
+  <p>Remap one role for this colorway and variation. Other colorways keep their mappings.</p>
+  {% set roles %}
+    {{ ui.field('colorway-builder-edit-variation', 'Container Colorway Variation', {'data-colorway-builder-edit-variation': true}, {
+      type: 'select', options: [{value: 'light', label: 'Light'}, {value: 'dark', label: 'Dark'}],
+    }) }}
+    {{ ui.field('colorway-builder-edit-role', 'Color Role', {'data-colorway-builder-edit-role': true}, {type: 'select'}) }}
+  {% endset %}
+  {{ ui.grid(roles) }}
+  {{ ui.field('colorway-builder-edit-palette', 'Palette Mapping', {'data-colorway-builder-edit-palette': true}, {type: 'select'}) }}
+  {{ ui.live({id: 'colorway-builder-mapping-status', 'data-colorway-builder-section-status': true}) }}
+{% endset %}
+{{ ui.group('Container Colorways', mappings, {'data-colorway-builder-mappings': true}) }}

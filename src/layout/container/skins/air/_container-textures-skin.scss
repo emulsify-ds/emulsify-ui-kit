@@ -1,0 +1,171 @@
+// Air skin for Container.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/backgrounds';
+@use '../../container-utils';
+
+$texture-url: '/assets/textures';
+
+@mixin -over-media($opacity) {
+  @include container-utils.gradient-over-media($opacity);
+
+  &[data-component-background-media='true'] > .container__ambient {
+    opacity: $opacity;
+  }
+}
+
+@include skin {
+  .container[data-component-gradient='option-1'] {
+    @include backgrounds.brand-gradient;
+    @include -over-media(0.68);
+  }
+
+  .container[data-component-gradient='option-2'] {
+    @include backgrounds.diagonal-gradient;
+    @include -over-media(0.62);
+  }
+
+  .container[data-component-gradient='option-3'] {
+    @include backgrounds.aurora-gradient;
+    @include -over-media(0.58);
+  }
+
+  .container[data-component-gradient] {
+    &::before,
+    > .container__inner::before {
+      --local-container-texture-color: color-mix(
+        in srgb,
+        white 14%,
+        transparent
+      );
+    }
+  }
+
+  @media screen and (forced-colors: none) and (scripting: enabled) {
+    @include motion-safe {
+      .container[data-component-ambient]:not(:where(.editor-styles-wrapper *)) {
+        isolation: isolate;
+
+        // Replace the cover's static gradient, never the contained glass panel.
+        &[data-component-background-media='true']:not(
+            [data-component-style='contained']
+          )::after {
+          content: none;
+        }
+
+        > .container__ambient,
+        > .container__pause {
+          --local-container-ambient-display: flex;
+        }
+
+        > .container__ambient {
+          background-image: inherit;
+
+          &::before {
+            content: '';
+            position: absolute;
+            inset: -6%;
+            background-image: inherit;
+            animation: container-ambient 30s linear infinite alternate paused;
+          }
+        }
+
+        > .container__pause {
+          // Keep the label readable as the gradient's brightest stop passes.
+          padding-inline: space(8);
+          border-radius: var(--r-sm);
+          font-size: font-size('caption');
+          color: var(--clr-body);
+          background-color: var(--clr-background);
+        }
+
+        &.active:not(:has(> .container__pause input:checked))
+          > .container__ambient::before {
+          animation-play-state: running;
+        }
+      }
+
+      @keyframes container-ambient {
+        from {
+          transform: translate(-1%, -1%) rotate(-0.75deg);
+        }
+
+        to {
+          transform: translate(1%, 1%) rotate(0.75deg);
+        }
+      }
+    }
+  }
+
+  @supports (mask-composite: intersect) {
+    @media screen {
+      .container[data-component-texture]:not(
+          [data-component-style='contained']
+        )::before,
+      .container[data-component-texture][data-component-style='contained']
+        > .container__inner::before {
+        pointer-events: none;
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background-color: var(
+          --container-texture-color,
+          var(--local-container-texture-color, var(--clr-texture))
+        );
+      }
+
+      // Wave tile and blueprint grid from https://github.com/emulsify-ds/emulsify-website.
+      .container[data-component-texture='waves']:not(
+          [data-component-style='contained']
+        )::before,
+      .container[data-component-texture='waves'][data-component-style='contained']
+        > .container__inner::before {
+        mask-image:
+          url('#{$texture-url}/waves.png'),
+          linear-gradient(black, 100%, transparent);
+        mask-repeat: repeat, no-repeat;
+        mask-size:
+          400px,
+          100% 100%;
+        mask-composite: intersect;
+      }
+
+      .container[data-component-texture='blueprint']:not(
+          [data-component-style='contained']
+        )::before,
+      .container[data-component-texture='blueprint'][data-component-style='contained']
+        > .container__inner::before {
+        mask-image:
+          linear-gradient(black, transparent),
+          linear-gradient(to right, black 1px, transparent 1px),
+          linear-gradient(to bottom, black 1px, transparent 1px);
+        mask-repeat: no-repeat, repeat, repeat;
+        mask-size:
+          100% 100%,
+          20px 20px,
+          20px 20px;
+        mask-composite: intersect, add;
+      }
+
+      .container[data-component-texture='dot-grid']:not(
+          [data-component-style='contained']
+        )::before,
+      .container[data-component-texture='dot-grid'][data-component-style='contained']
+        > .container__inner::before {
+        mask-image: url('#{$texture-url}/dot-grid.svg');
+      }
+
+      .container[data-component-texture='contour']:not(
+          [data-component-style='contained']
+        )::before,
+      .container[data-component-texture='contour'][data-component-style='contained']
+        > .container__inner::before {
+        mask-image: url('#{$texture-url}/contour.webp');
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: cover;
+      }
+    }
+  }
+}

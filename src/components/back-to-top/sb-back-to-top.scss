@@ -1,0 +1,35 @@
+@use '../../base' as *;
+
+.sb-back-to-top {
+  margin-inline: auto;
+
+  &__skip {
+    @include focus;
+
+    position: absolute;
+    z-index: 3;
+    inset-block-start: space(8);
+    inset-inline-start: space(8);
+    display: flex;
+    align-items: center;
+    min-block-size: target-size(24);
+    padding: space(4) space(8);
+    background-color: var(--clr-background);
+
+    &:not(:focus) {
+      @include visually-hidden;
+    }
+  }
+
+  &__article {
+    margin-block-start: space(32);
+
+    > * + * {
+      margin-block-start: space(16);
+    }
+
+    > h2 {
+      margin-block-start: space(32);
+    }
+  }
+}

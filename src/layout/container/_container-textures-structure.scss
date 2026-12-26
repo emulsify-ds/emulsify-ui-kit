@@ -1,0 +1,54 @@
+@use '../../base' as *;
+
+@include structure {
+  // A skin that moves the gradient also reveals its pause control.
+  .container__ambient {
+    // Clip only the overscan. The section's focus rings and menus stay clear.
+    pointer-events: none;
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    overflow: clip;
+    display: var(--local-container-ambient-display, none);
+  }
+
+  .container__pause {
+    cursor: pointer;
+    display: var(--local-container-ambient-display, none);
+    gap: space(8);
+    align-items: center;
+    inline-size: fit-content;
+    min-block-size: target-size(24);
+    margin-block-end: space(12);
+    margin-inline: auto 4%;
+  }
+
+  // Keep the cover (-3), gradient (-2) and texture (-1) inside this section.
+  .container[data-component-background-media='true'] {
+    isolation: isolate;
+  }
+
+  @supports (mask-composite: intersect) {
+    @media screen {
+      .container[data-component-texture]:not(
+          [data-component-style='contained']
+        ),
+      .container[data-component-texture][data-component-style='contained']
+        > .container__inner {
+        isolation: isolate;
+        position: relative;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .container[data-component-background-media='true']::after,
+    .container[data-component-texture]:not(
+        [data-component-style='contained']
+      )::before,
+    .container[data-component-texture][data-component-style='contained']
+      > .container__inner::before {
+      display: none;
+    }
+  }
+}

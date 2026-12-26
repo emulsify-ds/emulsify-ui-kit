@@ -1,0 +1,534 @@
+@use 'sass:list';
+@use 'sass:map';
+@use '../spacing/space' as *;
+
+$motion-duration: var(--mo-duration);
+$motion-easing: var(--mo-easing);
+$motion-easing-enter: var(--mo-easing-enter);
+$motion-easing-exit: var(--mo-easing-exit);
+$motion-easing-settle: var(--mo-easing-settle, var(--mo-easing));
+$motion-delay: 0ms;
+$-distances: (
+  4: sm,
+  8: md,
+  16: lg,
+);
+
+// Skins that inherit the neutral aliases use the existing duration hook.
+@function motion-duration($category: structural) {
+  @if not list.index((feedback, spatial, structural, entrance), $category) {
+    @error 'Unknown motion category "#{$category}".';
+  }
+
+  @return var(--mo-duration-#{$category}, $motion-duration);
+}
+
+$-stationary-properties: (
+  color,
+  background-color,
+  border-color,
+  border-top-color,
+  border-right-color,
+  border-bottom-color,
+  border-left-color,
+  border-block-color,
+  border-block-start-color,
+  border-block-end-color,
+  border-inline-color,
+  border-inline-start-color,
+  border-inline-end-color,
+  outline-color,
+  text-decoration,
+  text-decoration-color,
+  text-decoration-line,
+  text-decoration-style,
+  text-decoration-thickness,
+  box-shadow,
+  opacity,
+  visibility,
+  display
+);
+$-slide-positions: (
+  bottom: (
+    0 var(--motion-slide-distance),
+  ),
+  top: (
+    0 calc(var(--motion-slide-distance) * -1),
+  ),
+  left: (calc(var(--motion-slide-distance) * -1)),
+  right: var(--motion-slide-distance),
+);
+
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin -property-transition($definitions, $allow-discrete) {
+  transition: $definitions;
+
+  @if $allow-discrete {
+    // The shorthand resets transition-behavior.
+    transition-behavior: allow-discrete;
+  }
+}
+
+@mixin -transitions(
+  $properties,
+  $duration,
+  $delay,
+  $allow-discrete,
+  $easing,
+  $reduced,
+  $category,
+  $settle,
+  $paired: false
+) {
+  $transitions: ();
+  $stationary: ();
+
+  // A mixed transition can give each property its own category, in order.
+  @if list.length($category) != 1 and
+    list.length($category) != list.length($properties)
+  {
+    @error 'Use one motion category or one per property.';
+  }
+
+  @each $property in $properties {
+    $kind: $category;
+    @if list.length($category) > 1 {
+      $kind: list.nth($category, list.length($transitions) + 1);
+    }
+
+    $time: motion-duration($kind);
+    @if $duration {
+      $time: $duration;
+    }
+
+    $curve: $easing;
+
+    // A pressed surface releases at spatial speed without overshooting.
+    @if $kind == spatial and $property == box-shadow {
+      $curve: $motion-easing;
+    }
+    @if $settle and
+      $kind == spatial and
+      list.index(
+        (inset, inset-inline-start, translate, transform, scale),
+        $property
+      )
+    {
+      $curve: $motion-easing-settle;
+    }
+
+    $definition: #{$property} $time $curve $delay;
+    $transitions: list.append($transitions, $definition, comma);
+
+    @if list.index($reduced, $property) {
+      // A paired fade and the properties keeping it rendered must finish
+      // together. Preserve explicit durations and ordinary paint transitions.
+      @if $paired and not $duration {
+        $definition: #{$property} motion-duration(feedback) $curve $delay;
+      }
+
+      $stationary: list.append($stationary, $definition, comma);
+    }
+  }
+
+  @if list.length($stationary) > 0 {
+    @include -property-transition($stationary, $allow-discrete);
+  }
+
+  @if $transitions != $stationary {
+    @include motion-safe {
+      @include -property-transition($transitions, $allow-discrete);
+    }
+  }
+}
+
+// Keep the standard curve and stationary effects for ordinary transitions.
+@mixin transition(
+  $properties,
+  $duration: null,
+  $delay: $motion-delay,
+  $allow-discrete: false,
+  $category: structural,
+  $settle: false
+) {
+  @include -transitions(
+    $properties,
+    $duration,
+    $delay,
+    $allow-discrete,
+    $motion-easing,
+    $-stationary-properties,
+    $category,
+    $settle
+  );
+}
+
+// Engines without overlay transitions can drop display immediately.
+// The behavior releases inert after the exit, restoring native hiding.
+@mixin panel-exit($display: block) {
+  @supports (transition-behavior: allow-discrete) and (not (overlay: auto)) {
+    &[hidden][inert] {
+      display: $display;
+    }
+  }
+}
+
+// The after-change style sets the curve. Keep the exit on the resting rule.
+@mixin state-transition(
+  $properties,
+  $duration: null,
+  $delay: $motion-delay,
+  $allow-discrete: false,
+  $category: structural,
+  $settle: false
+) {
+  $reduced: ();
+
+  @if list.index($properties, opacity) {
+    // Keep the box rendered just long enough for its fade.
+    $reduced: (opacity, visibility, content-visibility, display, overlay);
+  }
+
+  @include -transitions(
+    $properties,
+    $duration,
+    $delay,
+    $allow-discrete,
+    $motion-easing-exit,
+    $reduced,
+    $category,
+    $settle,
+    $paired: true
+  );
+}
+
+@mixin state-enter($press: ()) {
+  transition-timing-function: $motion-easing-enter;
+
+  @if list.length($press) > 0 {
+    $curves: ();
+    @each $property in $press {
+      $curve: $motion-easing-enter;
+      @if $property == box-shadow {
+        $curve: $motion-easing;
+      }
+
+      $curves: list.append($curves, $curve, comma);
+    }
+
+    @include motion-safe {
+      transition-timing-function: $curves;
+    }
+  }
+}
+
+@mixin interaction-transition(
+  $properties,
+  $duration: null,
+  $delay: $motion-delay,
+  $category: structural,
+  $settle: false
+) {
+  @include state-transition(
+    $properties,
+    $duration,
+    $delay,
+    $category: $category,
+    $settle: $settle
+  );
+
+  &:where(:hover, :focus-visible) {
+    @include state-enter;
+  }
+}
+
+// A press adds one inset paint layer to the surface. Keep its release on
+// the standard curve even when the other hover properties use enter/exit.
+@mixin -press-transition($properties) {
+  $categories: spatial;
+  @each $property in $properties {
+    $categories: list.join(feedback, $categories);
+  }
+
+  $effects: list.append($properties, box-shadow, comma);
+  @include state-transition($effects, $category: $categories);
+  @if list.length($properties) > 0 {
+    &:where(:hover, :focus-visible) {
+      @include state-enter($press: $effects);
+    }
+  }
+}
+
+// Keep one enabled-state predicate per input mode. A stretched link and
+// its card both have to be enabled. A choice also responds to its label.
+@mixin press-trigger($through: null, $choice: false) {
+  $enabled: ":not(:disabled, [aria-disabled='true'], [readonly], [data-cta-busy])";
+  $control: ":is(a[href], button, summary, [role='tab'], input, textarea, select)#{$enabled}";
+  @if $choice {
+    $control: ":is(input[type='checkbox'], input[type='radio'])#{$enabled}";
+  }
+
+  // A native link drag can leave :active latched after pointercancel.
+  // Match the pointer or keyboard on a desktop and keep touch independent
+  // of :hover. The adjacent label also owns a choice's pointer state.
+  @each $pointer in hover, none {
+    $over: '';
+    @if $pointer == hover {
+      $over: ':where(:hover, :focus-visible)';
+    }
+
+    $active: '#{$control}:active#{$over}';
+    @if $through {
+      $active: '#{$enabled}:has(#{$through}#{$active})';
+    } @else if $choice {
+      $active: '#{$control}:is(:active#{$over}, :has(+ label:active#{$over}))';
+    }
+
+    @media (hover: #{$pointer}) {
+      &#{$active} {
+        @content;
+      }
+    }
+  }
+}
+
+// Move only a plain label. Keep the element doing the hit testing still.
+@mixin press-feedback(
+  $ink,
+  $properties: (),
+  $target: '',
+  $through: null,
+  $label: null,
+  $shadow: null,
+  $choice: false,
+  $variable-shadow: false
+) {
+  // A composite control can supply its own transition list.
+  @if $properties {
+    &#{$target} {
+      @include -press-transition($properties);
+    }
+  }
+
+  $time: calc(#{motion-duration(feedback)} / 2);
+  @if $label {
+    @include motion-safe {
+      & > #{$label} {
+        translate: var(--local-press-label, none);
+        transition: translate
+          var(--local-press-label-time, #{motion-duration(spatial)})
+          var(--local-press-label-curve, #{$motion-easing-settle});
+      }
+    }
+  }
+
+  // Keep surface values off the expensive selector. Only the guard applies
+  // them. A disabled or cancelled press can never paint the wash.
+  @include press-trigger($through, $choice) {
+    &#{$target} {
+      @include motion-safe {
+        @if $label {
+          --local-press-label: 0 1px;
+          --local-press-label-time: #{$time};
+          --local-press-label-curve: #{$motion-easing};
+        }
+
+        transition-timing-function: $motion-easing;
+        transition-duration: $time;
+      }
+
+      @media screen and (forced-colors: none) {
+        $wash: inset 0 0 0 100vmax $ink;
+        @if $shadow {
+          box-shadow: $shadow, $wash;
+        } @else if $variable-shadow {
+          --local-press-wash: #{$wash};
+
+          box-shadow: var(--local-press-shadow, var(--local-press-wash));
+        } @else {
+          box-shadow: $wash;
+        }
+        @content;
+      }
+    }
+  }
+}
+
+// Defines the optional first frame when an element starts rendering.
+@mixin transition-start($opacity: null, $translate: null, $scale: null) {
+  @if $opacity {
+    @starting-style {
+      opacity: $opacity;
+    }
+  }
+
+  @if $translate or $scale {
+    @include motion-safe {
+      @starting-style {
+        translate: $translate;
+        scale: $scale;
+      }
+    }
+  }
+}
+
+@mixin fade($duration: null, $delay: $motion-delay, $category: structural) {
+  @include transition(opacity, $duration, $delay, $category: $category);
+}
+
+@mixin animate-show(
+  $opacity: false,
+  $duration: null,
+  $delay: $motion-delay,
+  $category: structural
+) {
+  visibility: visible;
+
+  @if $opacity {
+    opacity: 1;
+    animation: motion-show
+      ($duration or motion-duration($category))
+      $motion-easing-enter
+      $delay
+      both;
+  }
+}
+
+@mixin animate-hidden(
+  $opacity: false,
+  $duration: null,
+  $delay: $motion-delay,
+  $category: structural
+) {
+  visibility: hidden;
+
+  @if $opacity {
+    opacity: 0;
+    animation: motion-hide
+      ($duration or motion-duration($category))
+      $motion-easing-exit
+      $delay
+      both;
+  }
+}
+
+// Holds an entrance at its first frame while movement is allowed.
+@mixin slide-in-start($direction: 'bottom', $distance: 16, $opacity: false) {
+  @if not map.has-key($-slide-positions, $direction) {
+    @error 'Unknown slide direction "#{$direction}". Available directions: #{map.keys($-slide-positions)}.';
+  }
+
+  @if not $distance {
+    $distance: 16;
+  }
+
+  @include motion-safe {
+    $size: map.get($-distances, $distance);
+    @if $size {
+      --motion-slide-distance: var(--mo-distance-#{$size}, #{space($distance)});
+    } @else {
+      // Existing project calls can still use any other spacing step.
+      --motion-slide-distance: #{space($distance)};
+    }
+
+    translate: map.get($-slide-positions, $direction);
+
+    @if $opacity {
+      opacity: 0;
+    }
+  }
+}
+
+// One-way entrances lose both the movement and the stagger. Backwards fill
+// releases opacity to the component as soon as the fade has finished.
+@mixin reduced-fade($name: motion-fade-in) {
+  @media (prefers-reduced-motion: reduce) {
+    animation: $name motion-duration(feedback) $motion-easing-enter backwards;
+  }
+}
+
+@mixin -entrance($name, $opacity, $duration, $delay) {
+  @include reduced-fade;
+
+  @include motion-safe {
+    $animations: $name $duration $motion-easing-enter $delay both;
+
+    @if $opacity {
+      $animations:
+        $animations,
+        motion-fade-in $duration $motion-easing-enter $delay both;
+    }
+
+    animation: $animations;
+  }
+}
+
+@mixin slide-in(
+  $direction: 'bottom',
+  $distance: 16,
+  $opacity: false,
+  $duration: null,
+  $delay: $motion-delay,
+  $category: structural
+) {
+  @include slide-in-start($direction, $distance, $opacity);
+  @include -entrance(
+    motion-slide-in-from-#{$direction},
+    $opacity,
+    $duration or motion-duration($category),
+    $delay
+  );
+}
+
+@mixin expand-in-start($scale: 0.9, $opacity: false) {
+  @include motion-safe {
+    --motion-expand-scale: #{$scale};
+
+    scale: var(--motion-expand-scale);
+
+    @if $opacity {
+      opacity: 0;
+    }
+  }
+}
+
+@mixin expand-in(
+  $scale: 0.9,
+  $opacity: false,
+  $duration: null,
+  $delay: $motion-delay,
+  $category: structural
+) {
+  @include expand-in-start($scale, $opacity);
+  @include -entrance(
+    motion-expand-in,
+    $opacity,
+    $duration or motion-duration($category),
+    $delay
+  );
+}
+
+@mixin interactive-scale(
+  $scale: 1.1,
+  $duration: null,
+  $delay: $motion-delay,
+  $category: structural
+) {
+  @include state-transition(scale, $duration, $delay, $category: $category);
+
+  @include motion-safe {
+    scale: 1;
+
+    &:hover,
+    &:focus-visible {
+      @include state-enter;
+
+      scale: $scale;
+    }
+  }
+}

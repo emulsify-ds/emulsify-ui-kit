@@ -1,0 +1,56 @@
+// Air skin for Search.
+
+@use '../../../../../base' as *;
+@use '../../../../../base/motion/motion-mixins' as motion;
+@use '../../../../../skins/air/lib/form-field' as field;
+@use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
+
+@include skin {
+  .search__panel {
+    @include motion.panel-exit;
+
+    padding: var(--search-padding-panel, #{space(12)});
+    color: var(--clr-body);
+  }
+
+  // Keep the same surface while the closed panel is painted but inert.
+  .search__toggle:not([hidden]) + .search__panel:is(:not([hidden]), [inert]) {
+    @include interaction.panel;
+    @include layer-surface(
+      var(--search-background-color-panel, var(--clr-layer))
+    );
+
+    border-color: var(--search-border-color-panel, var(--clr-border));
+    border-radius: var(--r-md);
+
+    // Only Header floats the disclosed panel over the page.
+    .header__search & {
+      @include glass.glass(
+        regular,
+        always,
+        $elevation: floating,
+        $paint: var(--search-background-color-panel, #{glass.paint(regular)}),
+        $solid-paint: var(--search-background-color-panel, var(--clr-layer))
+      );
+      @include glass.glass-group;
+      @include glass.edge(
+        var(--search-border-color-panel, #{glass.hairline()})
+      );
+
+      @include interaction.panel-edge(end);
+
+      border-radius: var(--r-lg);
+    }
+  }
+
+  .search__label {
+    font-size: font-size('label');
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-heading);
+  }
+
+  .search__input {
+    @include field.control;
+  }
+}

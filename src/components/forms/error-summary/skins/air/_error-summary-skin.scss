@@ -1,0 +1,48 @@
+// Air skin for Error Summary.
+
+@use '../../../../../base' as *;
+@use '../../../../../skins/air/lib/form-field' as field;
+
+@include skin {
+  .error-summary {
+    --local-error-summary-ink: #{field.$error-ink};
+
+    @include layer-surface(
+      var(
+        --error-summary-background,
+        color-mix(
+          in srgb,
+          var(--local-error-summary-ink) 6%,
+          var(--clr-background)
+        )
+      )
+    );
+    @include field.validation-inks;
+
+    margin-block-end: space(24);
+    padding: var(--error-summary-padding, #{space(24)});
+    border: 2px solid var(--local-error-summary-ink);
+    border-inline-start-color: var(
+      --error-summary-border-inline-start-color,
+      var(--local-error-summary-ink)
+    );
+    border-radius: var(--error-summary-border-radius, var(--r-md));
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    color: var(--clr-body);
+  }
+
+  .error-summary__icon {
+    color: var(--local-error-summary-ink);
+  }
+
+  .error-summary__heading.heading {
+    font-size: font-size('subhead');
+    font-weight: font-weight('primary-bold');
+  }
+
+  .error-summary__link:any-link {
+    font-weight: 600;
+    color: var(--local-error-summary-ink);
+  }
+}

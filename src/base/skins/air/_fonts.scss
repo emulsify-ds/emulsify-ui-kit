@@ -1,0 +1,71 @@
+@use '../../typography/webfonts';
+@use '../../typography/serif-fallback';
+
+$font-url: '/assets/fonts';
+
+/* Mona Sans */
+
+@font-face {
+  font-family: 'Mona Sans';
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('#{$font-url}/mona-sans/MonaSans-2.027-Roman.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Mona Sans';
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+  src: url('#{$font-url}/mona-sans/MonaSans-2.027-Italic.woff2') format('woff2');
+}
+
+/* Match advance widths for Air's text weights before the webfont loads. */
+
+@font-face {
+  font-family: 'Mona Sans Fallback';
+  font-weight: 200 500;
+  font-style: normal;
+  ascent-override: 104.23%;
+  descent-override: 30.6%;
+  line-gap-override: 0%;
+  size-adjust: 104.57%;
+  src: local('Arial'), local('Liberation Sans');
+}
+
+@font-face {
+  font-family: 'Mona Sans Fallback';
+  font-weight: 501 599;
+  font-style: normal;
+  ascent-override: 102.48%;
+  descent-override: 30.08%;
+  line-gap-override: 0%;
+  size-adjust: 106.37%;
+  src: local('Arial'), local('Liberation Sans');
+}
+
+@font-face {
+  font-family: 'Mona Sans Fallback';
+  font-weight: 600 900;
+  font-style: normal;
+  ascent-override: 111.63%;
+  descent-override: 32.77%;
+  line-gap-override: 0%;
+  size-adjust: 97.64%;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+}
+
+@font-face {
+  font-family: 'Mona Sans Fallback';
+  font-weight: 400;
+  font-style: italic;
+  ascent-override: 105.4%;
+  descent-override: 30.94%;
+  line-gap-override: 0%;
+  size-adjust: 103.41%;
+  src: local('Arial Italic'), local('Liberation Sans Italic');
+}
+
+@include webfonts.source-serif-4;
+@include serif-fallback.source-serif-4-fallback;

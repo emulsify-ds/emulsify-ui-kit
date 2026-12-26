@@ -1,0 +1,31 @@
+{# Shared footer for the page templates. #}
+{% set preview = './iframe.html?viewMode=story&id=' %}
+{% set footer = footer|default({
+  footer__id: 'museum-footer',
+  footer__layout: 'columns',
+  footer__text: 'Earth From Orbit Museum',
+  footer__menus: [
+    {
+      heading: 'Plan a visit',
+      items: [
+        { title: 'Locations', url: preview ~ 'examples-locations-page--locations-page' },
+        { title: 'Museum events', url: preview ~ 'examples-listing-page--listing-page' },
+      ],
+    },
+    {
+      heading: 'Explore the archive',
+      items: [
+        { title: 'Archive guide', url: preview ~ 'examples-documentation-page--documentation-page' },
+        { title: 'Search photographs', url: preview ~ 'examples-search-results--search-results' },
+      ],
+    },
+  ],
+}) %}
+
+{{ include('@layout/container/container.twig', {
+  container__width: 'full',
+  container__spacing: 'none',
+  container__colorway: colorway,
+  container__colorway__variation: 'dark',
+  container__content: include('emulsify-ui-kit:footer', footer, with_context: false),
+}, with_context: false) }}

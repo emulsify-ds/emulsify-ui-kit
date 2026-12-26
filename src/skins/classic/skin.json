@@ -1,0 +1,11 @@
+{
+  "name": "classic",
+  "label": "Classic",
+  "description": "The Emulsify UI Kit 1.x design: Inter, Source Serif 4 and the original component styles.",
+  "assets": [
+    "assets/fonts/inter",
+    "assets/fonts/source-serif-4",
+    "assets/textures"
+  ],
+  "hooks": []
+}

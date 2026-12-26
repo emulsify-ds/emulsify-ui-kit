@@ -1,0 +1,16 @@
+{
+  "border": {
+    "focus": {
+      "$value": "2px",
+      "$type": "dimension",
+      "$description": "Sets the focus outline width above the accessibility floor."
+    }
+  },
+  "focus": {
+    "offset": {
+      "$value": "0.125rem",
+      "$type": "dimension",
+      "$description": "Sets the distance between a focus outline and its control."
+    }
+  }
+}

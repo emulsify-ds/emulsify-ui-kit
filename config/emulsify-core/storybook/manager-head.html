@@ -1,0 +1,25 @@
+<style>
+  /* Match the kit's published ArgTypes group labels in Docs and Controls. */
+  #storybook-panel-root .docblock-argstable tr[title] td:first-child {
+    text-transform: uppercase;
+  }
+</style>
+<script>
+  // Storybook 11.0.5 sets aria-expanded on a disabled Select even though
+  // it never renders the listbox. Leave toolbar navigation and focus intact.
+  document.addEventListener(
+    'keydown',
+    (event) => {
+      if (
+        event.target.matches?.(
+          '[role="toolbar"] button[aria-disabled="true"][aria-label^="Container Colorway "]',
+        ) &&
+        ['Enter', ' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(event.key)
+      ) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    },
+    true,
+  );
+</script>

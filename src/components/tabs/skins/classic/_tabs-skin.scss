@@ -1,0 +1,49 @@
+// Classic styles Tabs.
+
+@use '../../../../base' as *;
+@use '../../tabs-motion';
+
+@include skin {
+  // Classic keeps its short panel fade on selection.
+  @include tabs-motion.motion($panel-duration: calc(var(--mo-duration) / 2));
+
+  .tabs__nav {
+    border-block-end-color: var(--tabs-border-color, var(--clr-border));
+  }
+
+  .tabs__tab.cta {
+    @include tabs-motion.tab-transition(
+      (background-color, border-block-end-color, box-shadow),
+      (feedback, feedback, spatial)
+    );
+
+    padding: space(8) space(12);
+    border-radius: var(--r-sm) var(--r-sm) 0 0;
+    font-weight: font-weight('primary-bold');
+    color: var(--tabs-color, var(--clr-body));
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(
+        --tabs-background-color-hover,
+        color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))
+      );
+    }
+
+    &[aria-selected='true'] {
+      @include state-enter;
+
+      background-color: var(
+        --tabs-background-color-selected,
+        color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))
+      );
+
+      @media (forced-colors: none) {
+        border-block-end-color: var(
+          --tabs-border-color-selected,
+          var(--clr-link)
+        );
+      }
+    }
+  }
+}

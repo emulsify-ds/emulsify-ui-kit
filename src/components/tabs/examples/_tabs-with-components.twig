@@ -1,0 +1,69 @@
+{# Prepare the panels before the parent slot so Twig.js keeps each body block. #}
+{% set panels %}
+  {% for item in tabs__items %}
+    {% embed '@components/tabs/_tabs-panel.twig' with {
+      tabs__id: tabs__id,
+      tabs__panel__id: item.id,
+      tabs__panel__label: item.label,
+      tabs__panel__heading_level: tabs__heading ? 3 : 2,
+      tabs__panel__selected: item.id == tabs__active,
+    } only %}
+      {% block tabs__panel__body_content %}
+        {% if tabs__panel__id == 'hours' %}
+          {% set cards %}
+            {% for day in [
+              { label: 'Weekdays', hours: '9 a.m. to 8 p.m.' },
+              { label: 'Weekends', hours: '10 a.m. to 5 p.m.' },
+            ] %}
+              {{ include('emulsify-ui-kit:teaser', {
+                teaser__heading: day.label,
+                teaser__heading_level: tabs__panel__heading_level + 1,
+                teaser__content: day.hours,
+                teaser__style: 'card',
+              }, with_context: false) }}
+            {% endfor %}
+          {% endset %}
+          {{ include('@layout/grid/grid.twig', {
+            grid__columns: 2,
+            grid__content: cards,
+          }, with_context: false) }}
+        {% elseif tabs__panel__id == 'services' %}
+          {{ include('emulsify-ui-kit:media-box', {
+            media_box__width: 'full',
+            media_box__spacing: 'none',
+            media_box__image: {
+              src: './assets/images/example/basic-camera-image.png',
+              alt: 'Film camera on a tripod',
+              caption: 'Borrow cameras and tripods at the library service desk.',
+            },
+          }, with_context: false) }}
+        {% else %}
+          {{ include('emulsify-ui-kit:accordion', {
+            accordion__id: tabs__id ~ '-access',
+            accordion__width: 'full',
+            accordion__spacing: 'none',
+            accordion__item__heading_level: tabs__panel__heading_level + 1,
+            accordion__items: [
+              { id: 'entrance', heading: 'Step-free entrance', content: 'Use the ramp on the north side.' },
+              { id: 'lift', heading: 'Elevator', content: 'The elevator is next to the service desk.' },
+            ],
+          }, with_context: false) }}
+        {% endif %}
+      {% endblock %}
+    {% endembed %}
+  {% endfor %}
+{% endset %}
+{{ include('emulsify-ui-kit:tabs', {
+  tabs__id: tabs__id,
+  tabs__items: tabs__items,
+  tabs__active: tabs__active,
+  tabs__label: tabs__label,
+  tabs__heading: tabs__heading,
+  tabs__alignment: tabs__alignment,
+  tabs__width: tabs__width,
+  tabs__colorway: tabs__colorway,
+  tabs__colorway__variation: tabs__colorway__variation,
+  tabs__show_background: tabs__show_background,
+  tabs__texture: tabs__texture,
+  tabs__panels_content: panels,
+}, with_context: false) }}

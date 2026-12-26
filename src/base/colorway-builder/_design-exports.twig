@@ -1,0 +1,10 @@
+{% import '@base/_editor-controls.twig' as ui %}
+{% set exports %}
+  <p>Both downloads include the shared palette and separate light and dark roles for each Container Colorway in this draft. In Figma, import Palette before Roles. In Tokens Studio, select W3C DTCG and import the JSON as a single file.</p>
+  {% set colorway_builder__actions_attributes = {class: bem('actions', [], 'sb-colorway-builder')} %}
+  <div {{ add_attributes(colorway_builder__actions_attributes) }}>
+    {{ ui.action('Download Figma ZIP', {'data-colorway-builder-action': 'design-figma'}) }}
+    {{ ui.action('Download Tokens Studio JSON', {'data-colorway-builder-action': 'design-studio'}) }}
+  </div>
+{% endset %}
+{{ ui.group('Design Tool Exports', exports, {'data-colorway-builder-design-exports': true}) }}

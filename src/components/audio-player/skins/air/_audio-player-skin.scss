@@ -1,0 +1,160 @@
+// Air skin for Audio Player.
+
+@use '../../../../base' as *;
+@use '../../audio-player-motion';
+@use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
+
+@include skin {
+  .audio-player {
+    // Supply themed canvas defaults while the probe stays usable without this skin.
+    --local-audio-player-waveform-color: var(
+      --audio-player-waveform-color,
+      color-mix(in srgb, var(--clr-body) 30%, transparent)
+    );
+    --local-audio-player-progress-color: var(
+      --audio-player-progress-color,
+      var(--clr-link)
+    );
+    --local-audio-player-control-color: var(--clr-background);
+    @include glass.glass(regular);
+    @include glass.glass-group;
+
+    gap: space(8);
+    padding: space(16);
+    border-radius: var(--r-lg);
+  }
+
+  // Override the library's background-detected theme with the component's roles.
+  .audio-player .audio-player__waveform.waveform-player {
+    --wfp-button-color: var(
+      --audio-player-control-color,
+      var(--local-audio-player-control-color)
+    );
+    --wfp-text-color: var(--clr-body);
+    --wfp-text-secondary-color: var(--clr-secondary);
+    --wfp-accent: var(--clr-focus);
+    --waveform-line-height: #{line-height(normal)};
+    --waveform-body-gap: #{space(8)};
+    --waveform-track-gap: #{space(12)};
+
+    @include audio-player-motion.feedback(
+      motion-duration(feedback),
+      motion-duration(spatial)
+    );
+
+    .waveform-btn {
+      --wfp-btn-size: #{target-size(48)};
+      @include interaction.press(primary, $properties: null);
+      @include glass.glass(primary);
+
+      // Keep the library's hover scale off the hit target in Air.
+      transform: none;
+      border-color: transparent;
+      border-radius: var(--r-md);
+      opacity: 1;
+
+      &:enabled {
+        @include interaction.highlight {
+          @include glass.glass-hover(primary);
+        }
+      }
+
+      &:disabled {
+        opacity: var(--op-60);
+        box-shadow: none;
+      }
+
+      // The player reduces transitions to 0.01ms. Press feedback must be instant.
+      @media (prefers-reduced-motion: reduce) {
+        transition-property: none;
+      }
+
+      @media (forced-colors: active) {
+        border-color: CanvasText;
+      }
+    }
+
+    .waveform-info {
+      gap: space(8);
+      font-size: font-size(caption);
+    }
+
+    .waveform-text,
+    .waveform-volume {
+      gap: space(2);
+    }
+
+    .waveform-artist {
+      font-size: font-size(x-small);
+    }
+
+    .waveform-time,
+    .waveform-hover-time {
+      @include numeric;
+
+      font-size: font-size(caption);
+    }
+
+    .waveform-ctrl {
+      @include interaction.press($properties: null);
+
+      padding: space(4);
+      border-radius: var(--r-sm);
+      color: var(--wfp-text-secondary-color);
+
+      &[aria-pressed='true'] {
+        color: var(--wfp-text-color);
+        background-color: color-mix(
+          in srgb,
+          var(--clr-body) 12%,
+          var(--clr-background)
+        );
+      }
+
+      @include interaction.highlight {
+        color: var(--wfp-text-color);
+      }
+
+      @include motion-safe {
+        &:focus-visible:not([aria-pressed='true']) {
+          transition-timing-function:
+            $motion-easing-enter, $motion-easing-exit, $motion-easing;
+        }
+      }
+    }
+
+    .waveform-loading {
+      background: color-mix(in srgb, var(--clr-body) 10%, transparent);
+    }
+
+    .waveform-error {
+      color: var(--clr-body);
+      background: var(--clr-background);
+    }
+
+    .waveform-error-text {
+      padding-inline: space(8);
+      font-size: font-size(caption);
+      opacity: 1;
+    }
+
+    .waveform-hover-time {
+      padding: space(2) space(8);
+      border-radius: var(--r-sm);
+      color: var(--clr-background);
+      background: var(--clr-heading);
+    }
+
+    .waveform-seek-handle {
+      background: var(--clr-background);
+      box-shadow: 0 0 0 var(--bw-sm) var(--clr-body);
+    }
+
+    @include motion-safe {
+      .waveform-hover-time {
+        transition-duration: motion-duration(feedback);
+      }
+    }
+  }
+}

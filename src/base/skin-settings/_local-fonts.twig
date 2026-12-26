@@ -1,0 +1,37 @@
+{# File bytes stay in the browser’s local specimen. #}
+{% import '@base/_editor-controls.twig' as ui %}
+{% set skin_settings_fonts__actions_attributes = {class: bem('actions', [], 'sb-colorway-builder')} %}
+{% set fonts %}
+  <p id="skin-settings-font-help">Select WOFF2, WOFF, TTF, or OTF fonts on this device. Files stay in this specimen until you clear local fonts, reset the draft, switch skins or leave the story. Only font family names and fallbacks can be applied or exported.</p>
+  <div data-skin-settings-local-fonts>
+    {% set files %}
+      {% for family in ['body', 'heading'] %}
+        {{ ui.field('skin-settings-' ~ family ~ '-font', family|capitalize ~ ' Font File', {
+          'data-font-token': '--ff-' ~ family, 'aria-describedby': 'skin-settings-font-help',
+        }, {type: 'file', name: '--ff-' ~ family, accept: '.woff2,.woff,.ttf,.otf'}) }}
+      {% endfor %}
+    {% endset %}
+    {{ ui.grid(files) }}
+    <div data-skin-settings-font-actions>
+      <div {{ add_attributes(skin_settings_fonts__actions_attributes) }}>
+        {{ ui.action('Clear Local Font Preview', {'data-font-action': 'clear'}) }}
+      </div>
+      <div data-skin-settings-font-snippets hidden>
+        {{ ui.field('skin-settings-font-css', 'Font Face and Stacks CSS', {'data-skin-settings-font-css': true}, {
+          type: 'textarea', rows: 8, readonly: true,
+        }) }}
+        {{ ui.field('skin-settings-font-preload', 'Font Preload HTML', {'data-skin-settings-font-preload': true}, {
+          type: 'textarea', rows: 3, readonly: true,
+        }) }}
+        <div {{ add_attributes(skin_settings_fonts__actions_attributes) }}>
+          {{ ui.action('Copy Font CSS', {class: ['js-copy-trigger'], 'data-copy-font-css': true}) }}
+          {{ ui.action('Copy Font Preload HTML', {class: ['js-copy-trigger'], 'data-copy-font-preload': true}) }}
+          {{ ui.action('Use These Font Stacks', {'data-font-action': 'use'}) }}
+        </div>
+        <p>Serve the fonts from your theme’s <code>assets/fonts/</code> directory. Use the same public URL in the CSS and preload. Preload only fonts needed on first paint.</p>
+      </div>
+    </div>
+    {{ ui.live({'data-skin-settings-font-status': true}) }}
+  </div>
+{% endset %}
+{{ ui.group('Local Font Preview', fonts, {'data-skin-settings-fonts': true}) }}

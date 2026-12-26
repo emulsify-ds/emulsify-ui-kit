@@ -1,0 +1,20 @@
+{
+  "motion": {
+    "duration": {
+      "$value": "0.333s",
+      "$type": "duration"
+    },
+    "easing": {
+      "$value": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "$type": "cubicBezier"
+    },
+    "easing-enter": {
+      "$value": "cubic-bezier(0, 0, 0.2, 1)",
+      "$type": "cubicBezier"
+    },
+    "easing-exit": {
+      "$value": "cubic-bezier(0.4, 0, 1, 1)",
+      "$type": "cubicBezier"
+    }
+  }
+}

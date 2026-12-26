@@ -1,0 +1,42 @@
+{#
+ # Table cell supplied by table.twig.
+ #}
+{% set cell = table_cell.content is defined ? table_cell : { content: table_cell } %}
+{% set table__cell_attributes = cell['attributes']|default([]) %}
+{% set table__cell_classes = table__cell_attributes.class|default([]) %}
+{% if table__cell_classes is not iterable %}
+  {% set table__cell_classes = [table__cell_classes] %}
+{% endif %}
+{% set header = cell.tag in ['td', 'th'] ? cell.tag == 'th' : default_scope == 'col' %}
+{% if cell.header is defined and cell.header is not null %}
+  {% set header = cell.header %}
+{% endif %}
+{% if row_label|default(false) %}
+  {% set header = true %}
+{% endif %}
+{% set tag = header ? 'th' : 'td' %}
+{% set scope = cell.scope|default(table__cell_attributes.scope|default('')) ~ '' %}
+{% set scope = scope in ['row', 'col', 'rowgroup', 'colgroup'] ? scope : default_scope %}
+{% set sort = null %}
+{% if sortable|default(false) and header %}
+  {% set direction = cell.sort|default(table__cell_attributes['aria-sort']|default('')) %}
+  {% set sort = direction in ['ascending', 'descending', 'none'] ? direction : null %}
+{% endif %}
+{% set table__cell_attributes = table__cell_attributes|merge({
+  class: bem('cell', [], table__base_class, table__cell_classes),
+  colspan: cell.colspan|default(table__cell_attributes.colspan|default(null)),
+  scope: row_label|default(false) ? 'row' : (header ? scope : null),
+  'data-table-numeric': cell.numeric ? 'true' : null,
+  'data-table-select': cell.select ? 'true' : null,
+  'data-table-sort': sort,
+  'aria-sort': sort in ['ascending', 'descending'] ? sort : null,
+}) %}
+<{{ tag }} {{ add_attributes(table__cell_attributes) }}>{{- cell.content -}}
+  {%- if sort -%}
+    {% set table__indicator_attributes = {
+      class: bem('indicator', [], table__base_class),
+      'aria-hidden': 'true',
+    } %}
+    <span {{ add_attributes(table__indicator_attributes) }}></span>
+  {%- endif -%}
+</{{ tag }}>

@@ -1,0 +1,60 @@
+// Air skin for Hero.
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+@use '../../hero-scrim';
+@use '../../hero-entrance';
+
+@include skin {
+  @include hero-entrance.entrance;
+
+  .container--hero {
+    &[data-component-background-media] {
+      @include hero-scrim.scrim(87%);
+      @include glass.glass-context;
+    }
+
+    &[data-hero-layout='split'] > .container__inner {
+      --local-hero-column-gap: var(--hero-gap, #{space(48)});
+    }
+  }
+
+  .hero {
+    color: var(--hero-color, var(--clr-body));
+  }
+
+  .hero__content {
+    gap: space(24);
+  }
+
+  .hero__heading {
+    max-inline-size: min(100%, 8.5em);
+    margin: 0;
+    font-size: clamp(font-size('hero-min'), 11cqi, font-size('hero'));
+    line-height: 1.02;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  .hero__text {
+    font-size: clamp(font-size('small'), 3.5cqi, font-size('hero-text-max'));
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .hero__actions > .cta {
+    @include glass.pointer-light;
+  }
+
+  .hero__media {
+    .video__player {
+      border-radius: 0;
+    }
+
+    .image__caption {
+      margin: 0;
+      padding: space(12);
+      color: var(--clr-body);
+      background-color: var(--clr-background);
+    }
+  }
+}

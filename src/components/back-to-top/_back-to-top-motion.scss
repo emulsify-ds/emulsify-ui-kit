@@ -1,0 +1,96 @@
+@use '../../base' as *;
+
+@mixin motion {
+  .back-to-top__label {
+    @include state-transition(opacity, $category: feedback);
+
+    .back-to-top:where(:hover, :focus):not([data-back-to-top-label-dismissed])
+      & {
+      @include state-enter;
+    }
+  }
+
+  @include motion-safe {
+    :root[data-back-to-top-smooth] {
+      scroll-behavior: smooth;
+    }
+
+    .back-to-top {
+      @supports not (
+        (container-type: scroll-state) and (interactivity: inert)
+      ) {
+        $properties: (color, background-color, border-color, box-shadow);
+        @include state-transition(
+          $properties,
+          $category: (feedback, feedback, feedback, spatial)
+        );
+
+        &:where(:hover, :focus-visible) {
+          @include state-enter($press: $properties);
+        }
+      }
+
+      // The observer fallback would fade out a visible link on first paint.
+      // Animate only when CSS knows the initial state and can block focus.
+      @supports (container-type: scroll-state) and (interactivity: inert) {
+        $reveal: var(--local-back-to-top-reveal, $motion-easing-enter);
+        $feedback: var(--local-back-to-top-feedback, $motion-easing-exit);
+
+        // Leaving hover while the link stays visible reverses only the feedback.
+        transition:
+          opacity motion-duration(spatial) $reveal,
+          visibility motion-duration(spatial) $reveal,
+          translate motion-duration(spatial) $reveal,
+          color motion-duration(feedback) $feedback,
+          background-color motion-duration(feedback) $feedback,
+          border-color motion-duration(feedback) $feedback,
+          box-shadow motion-duration(spatial) $motion-easing;
+
+        &:where(:hover, :focus-visible) {
+          --local-back-to-top-feedback: #{$motion-easing-enter};
+        }
+
+        &:not(:focus) {
+          --local-back-to-top-reveal: #{$motion-easing-exit};
+
+          translate: 0 space(8);
+        }
+
+        @container scroll-state(scrollable: top) {
+          &:not(:focus) {
+            --local-back-to-top-reveal: #{$motion-easing-enter};
+
+            translate: none;
+          }
+        }
+      }
+    }
+
+    .back-to-top__arrow {
+      @include state-transition(translate, $category: spatial);
+
+      .back-to-top:where(:hover, :focus-visible) & {
+        @include state-enter;
+
+        translate: 0 calc(-1 * space(2));
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @supports (container-type: scroll-state) and (interactivity: inert) {
+      .back-to-top:not(:focus) {
+        @include state-transition((opacity, visibility), $category: feedback);
+
+        // A fading link must leave the tab order as soon as it starts hiding.
+        interactivity: inert;
+
+        @container scroll-state(scrollable: top) {
+          @include state-enter;
+
+          interactivity: auto;
+        }
+      }
+    }
+  }
+}

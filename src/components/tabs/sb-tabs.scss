@@ -1,0 +1,25 @@
+// Keep the heading and inactive labels readable on the preview backgrounds.
+@media screen and (forced-colors: none) {
+  .sb-tabs-gradient
+    > .container__inner
+    > .container[data-component-colorway~='light'] {
+    background-color: color-mix(in srgb, Canvas 72%, transparent);
+
+    // Without a skin there is no gradient. Resolve both system colors in
+    // this light scope instead of inheriting the outer dark CanvasText.
+    :where(head[data-emulsify-skin='none'] ~ body) & {
+      color: CanvasText;
+      background-color: Canvas;
+    }
+  }
+
+  .sb-tabs-photo {
+    --sb-tabs-veil: color-mix(in srgb, Canvas 75%, transparent);
+
+    background-image:
+      linear-gradient(var(--sb-tabs-veil), var(--sb-tabs-veil)),
+      url('../../../assets/images/example/gallery/patagonia.webp');
+    background-position: center;
+    background-size: cover;
+  }
+}

@@ -1,13 +1,12 @@
 {#
-/**
- * @file
- * Theme override for a 'radios' #type form element.
- *
- * Available variables
- * - attributes: A list of HTML attributes for the wrapper element.
- * - children: The rendered radios.
- *
- * @see template_preprocess_radios()
- */
-#}
-<div{{ attributes.addClass('form-item--radio') }}>{{ children }}</div>
+ # Wraps a group of radio buttons.
+ # - radios__attributes: Plain HTML attribute map for the wrapper.
+ # - children: Rendered radio controls.
+ #}
+{% set radios__attributes = radios__attributes|default([]) %}
+{% set radios__classes = radios__attributes.class|default([]) %}
+{% if radios__classes is not iterable %}
+  {% set radios__classes = [radios__classes] %}
+{% endif %}
+{% set radios__attributes = radios__attributes|merge({class: bem('form-item--radio', [], null, radios__classes)}) %}
+<div {{ add_attributes(radios__attributes) }}>{{ children }}</div>

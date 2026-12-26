@@ -1,0 +1,88 @@
+# Storybook conventions
+
+- Use the sidebar groups Welcome, Guides, Base, Layout, Components, and Examples in that order. Place component stories under `Components/<Component>` and token stories under `Base/<Topic>`.
+- Use title case for each Storybook title segment, including MDX page titles.
+- The standalone Storybook canvas supplies a main landmark. Set `parameters.hasPageMain: true` for a full-page story that renders its own main landmark.
+- Build Base token previews from `src/base/tokens/tokens.json` and use the copy controls in `src/util/_copy-usage.twig` for token examples.
+- Write stories without JSX. Omit the story for components marked `noUi: true`. Use the `autodocs` tag and source `parameters.docs` from the sibling `.docs.js` file. Match any status tag to the component’s YAML. Put standalone MDX pages under `src/storybook/` and prefix their stylesheets with `sb-` for Storybook-only output.
+- Export one story per component or layout. Match its displayed name and ID suffix to the title’s final segment. Use the controls to show display options. Base, Teaser → Examples and the Form Inputs catalog can have multiple stories. Forms also has a Kitchen sink on backgrounds story that shows both variations together. Layout → Container has one extra story, Gradients, to compare None and Options 1–3 side by side with shared texture controls.
+- Teaser keeps its configurable story and groups content and layout examples under Teaser → Examples. Workshops and Resources share the grid partial used on News Post and expose width and column controls. Each example follows the toolbar unless the example deliberately combines several backgrounds.
+- Use `Components/Typography/Heading`, `Components/Typography/List` and `Components/Typography/Text` for the three typography stories. Typography groups them in the sidebar only. Keep their source in `src/components/heading`, `src/components/list` and `src/components/text`, with the schema group `Components`. Use the [new story and Docs IDs](migration-2.0.md#storybook) for links.
+- Under Components → Forms, use Kitchen Sink Form to preview the whole form, Form Inputs for individual controls and states, and Search for the standalone search landmark and disclosure. Form Inputs groups related native variants with an Input Type control on Textfield, Checkbox, and Radio.
+- Preview enhanced text tags in Textfield using Tags, and searchable native options and contact details in Select. Keep the native named input or select as the source of form values.
+- Use `argsFromSchema()` to seed the fixture. Use only curated strings, numbers, booleans, or `null` as story args. Use camelCase for story-only args and map them to the fixture in the render callback so they stay out of the Twig context.
+- Label visible controls and select options in title case. Add a description when the label needs context. Order groups as Appearance, Content, Behavior and include only the groups the story uses. Use `if` to hide controls that depend on another arg.
+- Pass `componentName` to `createContainerWidthControls()`. Add `<Component> Width` when the component fills its container. Use the schema’s width default where it has one. Navigation labels use the schema name. Qualify generic labels such as `Style` with the component’s name, as in `Banner Style`.
+- Choose **Container Colorway** and **Container Colorway Variation** in the toolbar. They follow Canvas and Docs across stories and skin changes. Keep all color choices out of story args and argTypes. Keep width, background, texture, alignment and spacing controls where they apply.
+- Import `storybookContainerContext` from `src/util/storybookContainer.js`. Core calls it with the args and `storyContext.globals` available before Twig renders. Use `renderTwig(withStorybookContainer(render), { context: storybookContainerContext })` for a component without a section. For a section, pass the same context to `renderTwig(render, …)` and map `colorway` and `colorwayVariation` directly to its `__colorway` and `__colorway__variation` props. Keep one real Container at each intended boundary. [Accordion](../src/components/accordion/accordion.stories.js) · [Banner](../src/components/banner/banner.stories.js) · [Pull Quote](../src/components/pull-quote/pull-quote.stories.js)
+- The installed roster sets labels, order and the initial selection. A retired name falls back to the installed default, then the first name, then System. Keep authored local selections, paired light and dark examples and forced-dark gradients. On component and layout stories, use `globals: { colorway: 'blue-plate', colorwayVariation: 'dark' }` in Percy. Link from MDX with `<a target="_top" href="./?path=/story/components-tags--tags&args=showColorAccents:!true&globals=colorway:blue-plate;colorwayVariation:dark">` to preserve the query.
+- Run `npm run test:storybook-colorways` against the static build for first paint, direct links, stale selections, refresh and toolbar switches. [Colorway checks](styling.md#check-rendered-contrast)
+- **Guides → Skin Settings** owns presets and per-skin tab previews. Link to a component with `globals=skin:air` or the selected skin slug. Apply from the page before testing Canvas or Docs. Use `npm run test:skin-settings` to check isolation, navigation and reloads. [Skin Settings](styling.md#skin-settings)
+- **Guides → Colorway Builder** uses the toolbar roster. Keep new names inside the editor until the token rebuild. Check installed selections and a custom draft in Percy and run `npm run test:colorway-builder` for preview, CSS scope and download checks. [Colorway Builder](styling.md#colorway-builder)
+- When folding stories into controls, keep existing Percy snapshot names and add a11y variant scans for the former views. The standard dark audit covers views that only changed the colorway variation.
+- The preview loads `once()` for Drupal behaviors and the copy helper for Base token stories. A native button with `class="js-copy-trigger"` and `data-usage` containing the code snippet enables copying and status feedback.
+- Reserve Examples for full pages. Home lives in `src/storybook/examples/home.twig` and the other templates in `src/storybook/examples/pages/`. Compose them from public component IDs and layout paths. The page files stay in Storybook and outside the install manifest. Show individual section states through component or layout Controls. Share args with [browser checks](../scripts/storybook-cases.mjs) and [Percy](../src/util/storybook-section-states.js) when a state needs dedicated coverage.
+- Serve preview media from the Storybook origin. Use document-relative paths such as `./assets/video/flower.mp4` and `./embed/video.html` so they resolve on project sites. Integration examples in Docs can show external URLs as code.
+- Restart Storybook after adding a component because it discovers CSS at startup.
+- Guides → Patterns documents how to combine components for notifications, disclosures, empty states, and listing pages. Keep the pattern pages in `src/storybook/guides/patterns/` and use existing story IDs for their light and dark previews.
+
+## Example colorways
+
+Full-page examples lock **Container Colorway** and **Container Colorway Variation**. **Skin** applies to the whole page. [Unlayered previews](styling.md#cascade-layers) offer only the built skin. A direct link with colorway globals leaves the page intact. Returning to a component or layout restores the viewer's selection. Banner, Container, Tags and the Teaser grids follow both controls. Gradients always render in dark.
+
+For a new full page, use `globals: pageGlobals` and spread `pageParameters` from [the shared page helper](../src/storybook/examples/pages/pages.preview.component.js) in its meta. Keep the outer Container on the installed default in light. Let matching sections inherit by omitting both inputs. Set a different section's colorway and variation on its existing Container or forwarded component props. Request background paint independently. Include a dark section and a second colorway. See [Home](../src/storybook/examples/home.twig).
+
+[Examples → Home](../src/storybook/examples/home.twig) follows [emulsify.info](https://www.emulsify.info/). Hero opens the page with its own Sea Salt gradient and waves over a full-screen photograph. The two [feature grids](../src/storybook/examples/_home-features.twig) use the same Media Box composition on a Blue Plate gradient and Sea Salt dark with dots. Between them, Cast Iron light and a blueprint texture frame 16 client logo placeholders.
+
+Text with Media pairs the Emulsify Drupal placeholder with a YouTube link on Sea Salt light. A lazy iframe can request its player as soon as the section approaches the viewport, even under a play overlay. Keep the link so scrolling the example makes no third-party requests. A Pilot Light dark Callout and a Sea Salt dark Footer close the page.
+
+[Examples → News Post](../src/storybook/examples/pages/news-post.twig) keeps the article on the page colorway. Its lead Media Box uses Sea Salt light, the Pull Quote uses Blue Plate light, and the closing Link Group uses Sea Salt dark. The Jump Menu links and the article’s H2 targets come from the same [section list](../src/storybook/examples/pages/news-post.yml), so they stay in reading order even before JavaScript runs.
+
+Add the story ID to [the full-page list](../scripts/full-page-examples.mjs). The test suite checks this list against the metas. Browser checks measure each page once per skin, palette, setting and viewport. Percy keeps the default, Classic and custom palette, plus Serif and Rounded on Home. Search Results also shows the empty state with `args=noResults:!true`. Avoid extra snapshots that vary only locked globals.
+
+## GitHub Pages and manual builds
+
+The [Pages workflow](../.github/workflows/deploy-to-gh-pages.yml) runs `npm run storybook-build` and deploys `.out/` through GitHub Actions. Percy reads the same directory with `npm run visreg-ci`.
+
+For a manual deployment to a `gh-pages` branch, `npm run storybook-deploy` builds the project and Storybook, then pushes the contents of `.out/` to that branch. This repository serves the Actions artifact. To check the manual command without pushing or contacting a remote repository, use a temporary local target.
+
+```sh
+scratch=$(mktemp -d)
+git init --bare "$scratch/target.git"
+CACHE_DIR="$scratch/cache" GIT_ALLOW_PROTOCOL=file npm run storybook-deploy -- --no-push --repo "$scratch/target.git"
+git --git-dir="$scratch/target.git" for-each-ref
+```
+
+The final command should print nothing. The local cache contains the preview commit and `.out/` stays available for Percy.
+
+## Compare Storybook builds
+
+Before upgrading Storybook or Core, save the inventory alongside the [computed style parity captures](styling.md#check-computed-style-parity). Keep the files outside the checkout. The inventory checks story and Docs IDs, sidebar order, toolbar choices, addon tabs, controls and Docs content in Chrome.
+
+```sh
+baseline=$(mktemp -d)
+npm run storybook-build
+npm run test:storybook-inventory -- --capture "$baseline/inventory.json"
+
+# Upgrade, then rebuild and compare.
+npm run storybook-build
+npm run test:storybook-inventory -- --compare "$baseline/inventory.json"
+```
+
+Both inventory commands read `.out/` by default. Add `--storybook <dir>` to either command to inspect a separate static build. For example, if the older checkout lacks the inventory script, run the capture command from the newer checkout and point it at the older build. Review any differences and test affected links and controls in Canvas and Docs.
+
+## Interface theme
+
+Core supplies the manager theme, Mona Sans, and the light Docs theme. In [theme.js](../config/emulsify-core/storybook/theme.js), export the result of `createEmulsifyTheme()` from `@emulsify/core/storybook` directly. Pass only `brandTitle`, `brandImage`, `brandUrl`, and `brandTarget`. Restart the Storybook dev server after changing the branding.
+
+Leave `parameters.docs.theme` unset so Docs follows Core. Skin and Container Colorway choices still apply to the stories embedded in Docs.
+
+The kit keeps its group labels capitalized in both Controls and Docs. The [manager head](../config/emulsify-core/storybook/manager-head.html) also prevents Storybook 11.0.5 from announcing a listbox when a keyboard user activates a locked colorway control on a full-page example.
+
+The [theme test](../tests/util/storybook-theme.test.js) checks the branding and manager contrast. Run `npm run a11y` to check rendered contrast in the sidebar, toolbar, Controls panel, search results, and Docs. Text needs 4.5:1 contrast and control boundaries and selection indicators need 3:1. Check keyboard focus in the sidebar, toolbar, and Controls panel.
+
+Use document-relative asset paths such as `./assets/` in the theme, head files, and Welcome page so the build can run from a subpath. Use stable Storybook classes, IDs, roles, and ARIA attributes for CSS overrides. Scope preview overrides to Docs.
+
+## Icons
+
+Use Google's Material Symbols for new SVGs by default. Record the source and license for each added icon in [the icon provenance file](../assets/icons/README.md). Components → Icon previews the installed SVGs through the Icon SDC in the selected theme's link color. Guides → Icon Browser helps you find artwork to add. Its Storybook-only font, names, and license live in `src/util/material-symbols/`.

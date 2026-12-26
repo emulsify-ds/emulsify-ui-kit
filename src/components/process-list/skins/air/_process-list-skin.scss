@@ -1,0 +1,29 @@
+// Air skin for Process List.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/editorial';
+@use '../../../../skins/air/lib/glass';
+@use '../../process-list-paint';
+
+@include skin {
+  @include process-list-paint.steps(
+    glass.hairline(),
+    var(--process-list-border-inline-start-color, #{glass.hairline()}),
+    var(--process-list-color-marker, var(--clr-link))
+  );
+
+  :where(.process-list__text) {
+    @include editorial.accents(var(--clr-highlight), var(--clr-layer-1));
+  }
+
+  @media screen and (forced-colors: none) {
+    [data-process-list-style='numbered'] > li > .process-list__marker {
+      border-radius: var(--r-md);
+      background-color: color-mix(
+        in srgb,
+        var(--clr-link) 8%,
+        var(--clr-background)
+      );
+    }
+  }
+}

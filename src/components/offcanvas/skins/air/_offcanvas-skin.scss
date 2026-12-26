@@ -1,0 +1,149 @@
+// Air skin for Offcanvas.
+
+@use '../../../../base' as *;
+@use '../../offcanvas-motion';
+@use '../../../../skins/air/lib/editorial';
+@use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
+
+@include skin {
+  .offcanvas__dialog {
+    @include layer-surface(var(--offcanvas-background, var(--clr-layer)));
+
+    border-color: var(--offcanvas-border-color, var(--clr-border));
+    color: var(--clr-body);
+
+    &[data-offcanvas-type='modal']:is(:modal, [inert]) {
+      border-radius: var(--offcanvas-border-radius, var(--r-xl));
+    }
+
+    &:is(:modal, :popover-open, [inert]) {
+      @include glass.glass(
+        regular,
+        always,
+        $elevation: modal,
+        $paint: var(--offcanvas-background, #{glass.paint(regular)}),
+        $solid-paint: var(--offcanvas-background, var(--clr-background))
+      );
+      @include glass.glass-group;
+
+      // The sheet can extend past a light Container onto a dark System page.
+      :where(.offcanvas__text a[href]:not(.cta, [class*='__cta'])) {
+        --local-offcanvas-link-color: var(--clr-link);
+
+        @supports (color: light-dark(white, black)) {
+          --local-offcanvas-link-ink: light-dark(
+            color-mix(
+              in srgb,
+              var(--local-offcanvas-link-color) 40%,
+              var(--clr-body)
+            ),
+            var(--local-offcanvas-link-color)
+          );
+
+          color: var(--local-offcanvas-link-ink);
+        }
+
+        @include interaction.highlight(
+          ':where(:focus-visible)',
+          ':where(:hover)'
+        ) {
+          --local-offcanvas-link-color: var(--clr-link-hover);
+        }
+      }
+    }
+  }
+
+  .offcanvas {
+    @include offcanvas-motion.backdrop {
+      background-color: var(
+        --offcanvas-backdrop,
+        color-mix(in srgb, var(--clr-deep) 40%, transparent)
+      );
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+
+      @media (prefers-contrast: more),
+        (prefers-reduced-transparency: reduce),
+        (forced-colors: active),
+        print {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+
+      @media print {
+        background-color: transparent;
+      }
+    }
+  }
+
+  .offcanvas[data-offcanvas-ready]
+    > .offcanvas__dialog:is([open], :popover-open, [inert]) {
+    @include offcanvas-motion.popup;
+
+    // Match Structure's directional seam when the build omits cascade layers.
+    &,
+    &[data-offcanvas-type='pane'][data-offcanvas-direction] {
+      @include glass.edge(var(--offcanvas-border-color, #{glass.hairline()}));
+    }
+  }
+
+  .offcanvas__header,
+  .offcanvas__content,
+  .offcanvas__suffix {
+    padding: space(24);
+  }
+
+  .gallery__offcanvas .offcanvas__dialog:is(:modal, [inert]) {
+    .offcanvas__header {
+      // Gallery has no visible heading. Reserve room for its image attribution.
+      padding-block: space(12);
+    }
+
+    .offcanvas__content {
+      // Keep the scrolling image credit inside the glass rim.
+      margin-block-end: 1px;
+    }
+  }
+
+  .offcanvas__heading {
+    @include h2;
+
+    color: var(--offcanvas-color-heading, var(--clr-heading));
+
+    .offcanvas__dialog[data-offcanvas-type='pane'] & {
+      @include h3;
+    }
+  }
+
+  .offcanvas__close {
+    @include interaction-transition(
+      (background-color, box-shadow),
+      $category: feedback
+    );
+    @include glass.glass(control);
+    @include interaction.press-surface(control);
+    @include glass.inset-control-edge;
+
+    min-inline-size: max(44px, 2.75rem);
+    min-block-size: max(44px, 2.75rem);
+    padding: space(8);
+    border-radius: var(--r-md);
+    color: var(--clr-heading);
+
+    @include interaction.highlight {
+      @include glass.glass-hover(control);
+
+      color: var(--clr-heading);
+    }
+  }
+
+  :where(.offcanvas__text) {
+    @include formatted-text($include-structure: false);
+    @include editorial.accents(var(--clr-highlight), var(--clr-layer-1));
+  }
+
+  .offcanvas__suffix {
+    border-block-start-color: var(--offcanvas-border-color, var(--clr-border));
+  }
+}

@@ -1,0 +1,17 @@
+.example {
+  color: var(--clr-body);
+  color-scheme: var(--clr-scheme);
+  background-color: var(--clr-background);
+}
+
+@media (forced-colors: active) {
+  #example-header .logo img,
+  #example-footer .logo img {
+    content: url('../../../assets/images/example/logo-text-black.svg');
+
+    // With forced colors, the browser derives this preference from Canvas.
+    @media (prefers-color-scheme: dark) {
+      content: url('../../../assets/images/logo-text-white.svg');
+    }
+  }
+}

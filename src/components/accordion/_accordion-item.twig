@@ -1,64 +1,80 @@
 {#
- # Available Variables:
- # - accordion__item__heading
- # - accordion__item__heading__level (passed down by `accordion.twig`)
- #
- # Available Blocks:
- # - accordion__item__content
+ # Renders an optional disclosure and the heading for the expanded fallback.
+ # Props:
+ # - accordion__base_class: Base class for the item and its nested elements.
+ # - accordion__id: Stable ID of the parent accordion.
+ # - accordion__item__id: ID unique among items in the accordion.
+ # - accordion__item__heading: Plain text used for both headings.
+ # - accordion__item__heading_level: Semantic heading level. The visual size is h5.
+ # - accordion__item__content: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # Slots:
+ # - accordion__item__body_content: Rendered content, such as other components; not formatted.
  #}
 
-{% set accordion__item__base_class = 'accordion-item' %}
-{% set accordion__item__attributes = accordion__item__attributes|default([]) %}
-{% set accordion__item__content__attributes = accordion__item__content__attributes|default([]) %}
-
-{% set accordion__item__attributes = accordion__item__attributes|merge({
-  'data-accordion-expanded': 'true',
-  'class': bem(accordion__item__base_class, accordion__item__modifiers, accordion__item__blockname, ['js-accordion-item']),
-}) %}
-
-{% set accordion__item__content__attributes = accordion__item__content__attributes|merge({
-  'class': bem('content', accordion__item__modifiers, accordion__item__base_class),
-}) %}
-
-{% if accordion__anchor %}
-	{% set accordion__item__attributes = accordion__item__attributes|merge({
-		'id': accordion__anchor,
-	}) %}
+{% set accordion__base_class = accordion__base_class|default('accordion') %}
+{% set item_block = accordion__base_class ~ '__item' %}
+{% set panel_block = item_block ~ '__panel' %}
+{% set id_pattern = '/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/' %}
+{% set level = accordion__item__heading_level in [2, 3, 4, 5, 6] ? accordion__item__heading_level : 2 %}
+{% set item_id = accordion__id|default('') matches id_pattern and accordion__item__id|default('') matches id_pattern ? 'accordion-' ~ accordion__id ~ '--' ~ accordion__item__id : null %}
+{% set panel_id = item_id ? item_id ~ '--panel' : null %}
+{% set accordion__item_attributes = { class: bem('item', [], accordion__base_class, ['js-accordion__item']) } %}
+{% if item_id %}
+  {% set accordion__item_attributes = accordion__item_attributes|merge({ id: item_id }) %}
 {% endif %}
 
-{% set accordion__item__cta__content %}
-  {{ accordion__item__heading }}
-  {% include "@components/icons/_icon.twig" with {
-    icon__name: 'angle-down',
-    icon__blockname: accordion__item__base_class,
-    icon__decorative: true,
-  } %}
-{% endset %}
-
-{% set accordion__item__heading__content %}
-  {% include "@components/button/button.twig" with {
-    button__content: accordion__item__cta__content,
-    button__style: 'clean',
-    button__base_class: 'toggle',
-    button__additional_classes: ['js-accordion-item__toggle'],
-    button__blockname: accordion__item__base_class,
-    button__attributes: {
-      'aria-controls': accordion__item__content__id,
-    }
-  } %}
-{% endset %}
-
-<div {{ add_attributes(accordion__item__attributes) }}>
-	{% include "@components/typography/heading/heading.twig" with {
-    heading__level: accordion__item__heading__level|default('2'),
-    heading__blockname: accordion__item__base_class,
-    heading: accordion__item__heading__content,
-  } %}
-	<div {{ add_attributes(accordion__item__content__attributes) }}>
-		{% block accordion__item__content %}
-			{% include "@components/typography/text/text.twig" with {
-        text__content: accordion__item__content,
-      } %}
-		{% endblock %}
-	</div>
+<div {{ add_attributes(accordion__item_attributes) }}>
+  {% set static_heading_markup %}
+    {{- accordion__item__heading|default('')|e('html', null, true) -}}
+  {% endset %}
+  {{ include('emulsify-ui-kit:heading', {
+    heading__level: level,
+    heading__content: static_heading_markup,
+    heading__blockname: item_block,
+    heading__modifiers: ['h5', 'static'],
+    heading__additional_classes: ['js-accordion__static-heading'],
+  }, with_context: false) }}
+  {% if panel_id %}
+    {% set toggle_markup %}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__element: 'button',
+        cta__button_type: 'button',
+        cta__text: accordion__item__heading|default(''),
+        cta__blockname: item_block,
+        cta__modifiers: ['clean'],
+        cta__icon: 'chevron-down',
+        cta__icon_position: 'right',
+        cta__additional_classes: ['js-accordion__toggle'],
+        cta__controls: panel_id,
+        cta__collapse: 'until-found',
+        cta__attributes: { hidden: false },
+      }, with_context: false) }}
+    {% endset %}
+    {{ include('emulsify-ui-kit:heading', {
+      heading__level: level,
+      heading__content: toggle_markup,
+      heading__blockname: item_block,
+      heading__modifiers: ['h5'],
+      heading__additional_classes: ['js-accordion__toggle-heading'],
+    }, with_context: false) }}
+  {% endif %}
+  {% set accordion__panel_attributes = { class: bem('panel', [], item_block, ['js-accordion__panel']) } %}
+  {% if panel_id %}
+    {% set accordion__panel_attributes = accordion__panel_attributes|merge({ id: panel_id, hidden: 'until-found' }) %}
+  {% endif %}
+  <div {{ add_attributes(accordion__panel_attributes) }}>
+    {% set accordion__panel_inner_attributes = { class: bem('inner', [], panel_block) } %}
+    <div {{ add_attributes(accordion__panel_inner_attributes) }}>
+      {% set body_markup %}
+        {%- block accordion__item__body_content -%}
+          {{- accordion__item__body_content|default(accordion__item__content) -}}
+        {%- endblock -%}
+      {% endset %}
+      {{ include('@components/text/_text.twig', {
+        text__element: 'div',
+        text__content: body_markup,
+        text__blockname: panel_block,
+      }, with_context: false) }}
+    </div>
+  </div>
 </div>

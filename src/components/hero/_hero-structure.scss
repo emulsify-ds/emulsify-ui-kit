@@ -1,0 +1,281 @@
+@use '../../base' as *;
+@use '../../layout/container/container-utils';
+
+@include structure {
+  .container--hero {
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    box-sizing: border-box;
+
+    &[data-hero-height='half'] {
+      min-block-size: 50svh;
+    }
+
+    &[data-hero-height='three-quarters'] {
+      min-block-size: 75svh;
+    }
+
+    &[data-hero-height='full'] {
+      min-block-size: calc(100svh - var(--local-hero-offset, 0px));
+
+      // Reserve a single header row until Hero measures its actual offset.
+      @media (scripting: enabled) {
+        :where(.header + main) > &:first-child {
+          --local-hero-offset: 5rem;
+        }
+      }
+    }
+
+    > .container__inner {
+      position: relative;
+      grid-area: 1 / 1 / auto / -1;
+      align-self: center;
+    }
+
+    @each $position in (top, bottom, left, right) {
+      &[data-hero-media-position='#{$position}'] {
+        --local-hero-position: #{$position};
+      }
+    }
+  }
+
+  .hero {
+    display: grid;
+    min-inline-size: 0;
+  }
+
+  .hero__content {
+    container-type: inline-size;
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 46rem;
+    overflow-wrap: anywhere;
+
+    [data-hero-alignment='center'] & {
+      justify-items: center;
+      justify-self: center;
+      text-align: center;
+    }
+
+    [data-hero-alignment='right'] & {
+      justify-items: end;
+      justify-self: end;
+      text-align: right;
+    }
+
+    .hero__text {
+      max-inline-size: 52ch;
+    }
+
+    .hero__text > :first-child {
+      margin-block-start: 0;
+    }
+
+    .hero__text > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .hero__heading {
+    max-inline-size: 100%;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(12);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+
+    > .cta[data-pointer-light] {
+      position: relative;
+    }
+
+    [data-hero-alignment='center'] & {
+      justify-content: center;
+    }
+
+    [data-hero-alignment='right'] & {
+      justify-content: end;
+    }
+  }
+
+  .hero__media {
+    min-inline-size: 0;
+
+    :is(img, picture, svg, canvas) {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    img,
+    [data-hero-background-video] .video__media {
+      object-fit: cover;
+      object-position: var(--local-hero-position, center);
+    }
+
+    [data-hero-background-video] .video__controls {
+      z-index: 2;
+      inset-block: auto space(12);
+      inset-inline: auto space(12);
+      transform: none;
+    }
+  }
+
+  .container--hero[data-component-background-media] {
+    overflow: clip;
+
+    > .container__inner {
+      z-index: 1;
+      align-self: end;
+
+      @include breakpoint('md') {
+        --local-hero-copy-width: 54%;
+
+        align-self: center;
+      }
+    }
+
+    .hero__content {
+      isolation: isolate;
+      position: relative;
+      inline-size: var(--local-hero-copy-width, 100%);
+
+      // Canvas keeps the text and focus outlines readable without a skin.
+      padding: calc(
+        max(2px, var(--bw-focus, 2px)) + var(--focus-offset, 0.125rem) + 2px
+      );
+      color: CanvasText;
+      color-scheme: var(--clr-scheme);
+      background-color: Canvas;
+    }
+
+    &[data-hero-media-type='video'] > .container__inner {
+      // Allow for the enhanced toggle and the native player before attachment.
+      margin-block-end: space(64);
+    }
+
+    > .hero__media {
+      pointer-events: none;
+      grid-area: 1 / 1 / auto / -1;
+
+      // Position the media behind Container's layers, leaving controls above.
+      > :not(.video),
+      .video__media {
+        position: absolute;
+        z-index: -3;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+
+      > .video > .video__player {
+        position: static;
+        overflow: visible;
+        aspect-ratio: auto;
+      }
+
+      .video__toggle,
+      .video__media[controls] {
+        pointer-events: auto;
+      }
+
+      @media (forced-colors: active) {
+        // Retain informative images in the reading order below the copy.
+        grid-row: 2;
+
+        &:not(:has(img[alt]:not([alt='']))) {
+          display: none;
+        }
+
+        > :is(img, picture) {
+          position: static;
+          block-size: auto;
+        }
+      }
+    }
+
+    @include breakpoint('md') {
+      &[data-hero-alignment='center'] > .container__inner {
+        --local-hero-copy-width: 70%;
+      }
+    }
+  }
+
+  // Keep the copy inside the chosen width while the other half bleeds to
+  // the viewport edge. Only the copy needs the section's vertical padding.
+  .container--hero[data-hero-layout='split']:not(
+      [data-hero-media-type='none']
+    ) {
+    padding-block: 0;
+
+    > .container__inner {
+      @include container-utils.section-spacing;
+
+      display: grid;
+      grid-template-areas: 'copy';
+
+      > .hero {
+        grid-area: copy;
+      }
+
+      @include breakpoint('md') {
+        grid-template-areas: 'copy .';
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--local-hero-column-gap, 2rem);
+      }
+    }
+
+    > .hero__media {
+      display: grid;
+      grid-area: 2 / 1 / auto / -1;
+      min-block-size: 15rem;
+
+      > .image__figure,
+      > [data-hero-background-video] {
+        display: grid;
+        grid-template-rows: minmax(15rem, 1fr) auto;
+      }
+
+      :is(img, picture) {
+        min-block-size: 0;
+      }
+
+      img {
+        // Don't let the intrinsic aspect ratio dictate the height of the row.
+        block-size: 0;
+        min-block-size: 100%;
+      }
+
+      [data-hero-background-video] .video__player {
+        aspect-ratio: auto;
+      }
+
+      > .video:not([data-hero-background-video]) {
+        align-self: center;
+      }
+
+      @include breakpoint('md') {
+        grid-area: 1 / 2;
+      }
+    }
+
+    @include breakpoint('md') {
+      &[data-hero-media-alignment='left'] {
+        > .container__inner {
+          grid-template-areas: '. copy';
+        }
+
+        > .hero__media {
+          grid-column: 1;
+        }
+      }
+    }
+  }
+}

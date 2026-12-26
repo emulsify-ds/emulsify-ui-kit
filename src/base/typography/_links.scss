@@ -1,0 +1,204 @@
+@use '../motion/motion-mixins' as *;
+
+// Air limits pointer paint to devices with hover. Other skins retain their selectors.
+@mixin -highlight($pointer-only) {
+  @if $pointer-only {
+    &:where(:focus-visible) {
+      @content;
+    }
+    @media (hover: hover) {
+      &:where(:hover) {
+        @content;
+      }
+    }
+  } @else {
+    &:where(:hover, :focus-visible) {
+      @content;
+    }
+  }
+}
+
+// Each inline fragment owns its own background, including both ends of a
+// wrapped line. Leave flex sizing, focus and the hit area on the parent.
+@mixin -line($grow) {
+  $ink: linear-gradient(currentcolor, currentcolor);
+
+  --local-underline-height: 0.08em;
+
+  // Inline padding clears descenders without adding to the line height.
+  padding-block-end: var(--local-underline-clearance, revert-layer);
+  background-repeat: no-repeat;
+  background-position-y: bottom;
+  box-decoration-break: clone;
+
+  @if $grow {
+    background-image: $ink;
+    background-position-x: var(--local-underline-end, 100%);
+    background-size: 0% var(--local-underline-height);
+  } @else {
+    background-image: $ink, $ink;
+    background-position-x:
+      var(--local-underline-end, 100%), var(--local-underline-start, 0%);
+    background-size:
+      100% var(--local-underline-height),
+      0% var(--local-underline-height);
+  }
+}
+
+// A label can paint the line while its parent owns focus and hover.
+@mixin link-underline(
+  $transition: true,
+  $pointer-only: false,
+  $effect: sweep,
+  $label: '&'
+) {
+  $grow: $effect == grow;
+
+  #{$label} {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  @if not $transition and not $grow {
+    // Tags and non-link controls keep their native treatment.
+    @include -highlight($pointer-only) {
+      text-decoration-thickness: 0.14em;
+    }
+  } @else {
+    @if $grow {
+      @media screen and (forced-colors: none) {
+        #{$label} {
+          text-decoration-line: none;
+        }
+
+        @include -highlight($pointer-only) {
+          #{$label} {
+            text-decoration-line: underline;
+          }
+        }
+      }
+    }
+
+    @supports (box-decoration-break: clone) or
+      (-webkit-box-decoration-break: clone) {
+      @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+        #{$label} {
+          @if $grow and $transition {
+            @include interaction-transition(
+              background-size,
+              $category: feedback
+            );
+          }
+
+          @include -line($grow);
+
+          text-decoration-line: none;
+        }
+
+        @include -highlight($pointer-only) {
+          #{$label} {
+            @if $grow {
+              text-decoration-line: none;
+              background-position-x: var(--local-underline-start, 0%);
+              background-size: 100% var(--local-underline-height);
+            } @else {
+              animation: motion-link-sweep
+                motion-duration(feedback)
+                $motion-easing
+                both;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@mixin -link-ink($pointer-only) {
+  color: var(--clr-link);
+  overflow-wrap: anywhere;
+
+  :where(h1, h2, h3, h4, h5, h6) & {
+    overflow-wrap: inherit;
+  }
+
+  @include -highlight($pointer-only) {
+    color: var(--clr-link-hover);
+  }
+}
+
+// The build rewrites :dir() to language selectors. Inherit explicit dir
+// changes instead, including an LTR phrase inside an RTL section.
+@mixin link-directions {
+  @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    [dir='rtl' i] {
+      --local-underline-start: 100%;
+      --local-underline-end: 0%;
+    }
+
+    [dir='ltr' i] {
+      --local-underline-start: 0%;
+      --local-underline-end: 100%;
+    }
+  }
+}
+
+@mixin plain-link($pointer-only: false) {
+  @include -link-ink($pointer-only);
+  @include link-underline($pointer-only: $pointer-only);
+}
+
+// Share the two label rules across components. An extra span in a flex
+// link lets the inner text stay inline even when the link fills its row.
+@mixin skin-links($pointer-only: false) {
+  $custom: '.base-menu__link, .teaser__heading-link, .language__link, .tags__link, .breadcrumbs__link, .footer__link, .teaser__link, .teaser__file';
+  $controls: '.social-nav__link, .logo__link, .back-to-top, .pager__link, :has(> :is(svg, img, picture):only-child)';
+
+  @include link-directions;
+
+  :where(a:not(.cta, [class*='__cta'])) {
+    &:where(:not(#{$custom}, #{$controls})) {
+      @include plain-link($pointer-only);
+    }
+
+    &:where(:is(#{$custom}, #{$controls})) {
+      @include -link-ink($pointer-only);
+    }
+
+    &:where(:is(#{$controls})) {
+      @include link-underline(false, $pointer-only);
+    }
+  }
+
+  :where(
+    a.breadcrumbs__link,
+    a.footer__link,
+    a.teaser__link,
+    a.teaser__file,
+    a[href][data-cta-variant='link']
+  ) {
+    @include link-underline(
+      true,
+      $pointer-only,
+      sweep,
+      ':where(.breadcrumbs__link-text, .footer__link-text, .teaser__link-text, .cta__text)'
+    );
+
+    text-decoration: none;
+  }
+
+  :where(
+    a.base-menu__link:not([aria-current]),
+    a.teaser__heading-link:not(.teaser__heading-link--stretched),
+    a.language__link:not([data-language-display='toggle'] *),
+    a[href][data-cta-variant='clean']:not([aria-disabled='true'])
+  ) {
+    @include link-underline(
+      true,
+      $pointer-only,
+      grow,
+      ':where(.base-menu__link-text, .teaser__heading-text, .language__text, .cta__text)'
+    );
+  }
+}

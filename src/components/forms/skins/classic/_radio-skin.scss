@@ -1,0 +1,35 @@
+// Classic styles Forms.
+
+@use '../../../../base' as *;
+
+@include skin {
+  :where(
+    .form-item input[type='radio'],
+    .form-item--radio__item input[type='radio'],
+    input.form-radio
+  ) {
+    &::before {
+      border-radius: 50%;
+    }
+
+    &::after {
+      @include state-transition(
+        (opacity, scale),
+        $category: (feedback, spatial)
+      );
+
+      border-radius: 50%;
+      background-color: var(--forms-choice-mark);
+    }
+
+    &:checked::after {
+      @include state-enter;
+    }
+
+    &:not(:checked)::after {
+      @include motion-safe {
+        scale: 0;
+      }
+    }
+  }
+}

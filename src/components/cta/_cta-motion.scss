@@ -1,0 +1,32 @@
+@use '../../base' as *;
+
+// For actions that exchange ink and fill. Keep the spatial shadow and let
+// press-feedback shorten it during a press. The label moves independently.
+@mixin paired-colors {
+  @include state-transition(box-shadow, $category: spatial);
+}
+
+@mixin busy {
+  .cta[data-cta-busy]::after {
+    content: '';
+    border: 0.125em solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+
+    @media (forced-colors: active) {
+      border-inline-end-color: ButtonFace;
+    }
+  }
+
+  @include motion-safe {
+    @keyframes cta-busy {
+      to {
+        rotate: 1turn;
+      }
+    }
+
+    .cta[data-cta-busy]::after {
+      animation: cta-busy 1s linear infinite;
+    }
+  }
+}

@@ -1,0 +1,248 @@
+// Air skin for Form Input Combobox.
+
+@use '../../../../../base' as *;
+@use '../../../../../base/motion/motion-mixins' as motion;
+@use '../../../../../skins/air/lib/form-field' as field;
+@use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
+
+@include skin {
+  .form-input__combobox {
+    padding-inline-start: 0.875rem;
+    color: var(--clr-body);
+
+    &:not(
+      :where(
+        .form-input__control--contained *,
+        .form-input__control--floating *
+      )
+    ) {
+      @include field.frame;
+
+      min-block-size: 3rem;
+
+      &:has(> input[readonly]) {
+        background-color: color-mix(
+          in srgb,
+          var(--clr-body) 5%,
+          var(--local-forms-field-fill)
+        );
+      }
+
+      &:has(> input:disabled) {
+        border-color: field.$disabled-border;
+        color: field.$disabled-ink;
+        background-color: field.$disabled-fill;
+      }
+
+      &:focus-within {
+        border-color: field.$focus-border;
+      }
+
+      &:where(:has(> input:enabled:not([readonly]))) {
+        @include interaction.highlight($focus: ':has(> input:focus-visible)') {
+          @include field.highlight;
+        }
+      }
+
+      &:has(> input[aria-invalid='true']),
+      .form-item--error & {
+        border-color: field.$error-ink;
+        border-width: 2px;
+      }
+    }
+
+    &:not([data-form-input-multiple]) {
+      &::after {
+        border-color: var(--clr-heading);
+      }
+    }
+  }
+
+  .form-input__combobox-input {
+    @include field.placeholder;
+
+    font-size: max(font-size('small'), 1em);
+  }
+
+  .form-input__combobox-value {
+    padding: 0.125rem 0.25rem;
+    border-color: var(--clr-border);
+    border-radius: var(--r-sm);
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-medium');
+    color: var(--clr-highlight-text);
+    background-color: var(--clr-background);
+
+    @supports (color: light-dark(white, black)) {
+      // Use the accessible dark highlight tint on a field's nested surface.
+      background-color: light-dark(
+        color-mix(in srgb, var(--clr-highlight) 14%, var(--clr-background)),
+        color-mix(in srgb, var(--clr-highlight) 9%, var(--clr-background))
+      );
+    }
+
+    &[data-form-input-entering],
+    &[data-form-input-removing] {
+      @include state-transition(
+        (opacity, scale),
+        $category: (feedback, spatial)
+      );
+    }
+
+    &[data-form-input-entering] {
+      @include state-enter;
+      @include transition-start($opacity: 0, $scale: 0.9);
+    }
+
+    &[data-form-input-removing] {
+      @include motion-safe {
+        scale: 0.9;
+      }
+    }
+
+    &[data-form-input-dragging] {
+      opacity: 0.65;
+    }
+  }
+
+  .form-input__combobox-handle,
+  .form-input__combobox-remove {
+    @include state-transition(background-color, $category: feedback);
+
+    border-radius: var(--r-sm);
+
+    // Dark chip ink can lose contrast against its own tint. Switch to
+    // body ink with the tint and restore the pair together on release.
+    @container style(--clr-scheme: dark) {
+      transition-property: none;
+    }
+
+    &:enabled {
+      @include interaction.highlight(
+        $focus: ':is(:focus-visible, [aria-expanded="true"])'
+      ) {
+        @include state-enter;
+
+        background-color: color-mix(in srgb, currentColor 8%, transparent);
+
+        @container style(--clr-scheme: dark) {
+          color: var(--clr-body);
+        }
+      }
+    }
+  }
+
+  .form-input__combobox-remove {
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
+  }
+
+  .form-input__combobox-move {
+    @include interaction-transition(background-color, $category: feedback);
+
+    border-color: var(--clr-border);
+    border-radius: var(--r-sm);
+    font-size: font-size('small');
+    color: var(--clr-body);
+    background-color: var(--clr-background);
+
+    &:enabled {
+      @include interaction.highlight {
+        background-color: color-mix(
+          in srgb,
+          var(--clr-body) 8%,
+          var(--clr-background)
+        );
+      }
+    }
+
+    &:disabled {
+      color: var(--clr-secondary);
+      background-color: field.$disabled-fill;
+    }
+  }
+
+  // Both Form Input popups use the same glass shell. The date/time
+  // picker raises its depth to modal in its own module.
+  .form-input__combobox-options,
+  .form-input__picker {
+    @include glass.glass(regular, $backdrop: always, $elevation: floating);
+    @include glass.edge;
+  }
+
+  .form-input__combobox-options {
+    @include interaction.panel;
+    @include motion.panel-exit;
+
+    padding: 0.375rem;
+    border-radius: var(--r-lg);
+    font-size: font-size('small');
+    color: var(--clr-body);
+
+    [data-form-input-placement='up'] > & {
+      transform-origin: bottom;
+    }
+  }
+
+  .form-input__combobox-option-heading {
+    padding: space(4) space(8);
+    font-weight: font-weight('primary-bold');
+    color: var(--clr-secondary);
+  }
+
+  .form-input__combobox-option {
+    @include state-transition(
+      (background-color, border-color),
+      $category: feedback
+    );
+
+    &:not([aria-disabled='true']) {
+      @include field.option("[aria-selected='true']");
+    }
+
+    &[aria-disabled='true'] {
+      color: var(--clr-secondary);
+    }
+
+    &[data-form-input-option-current] {
+      font-weight: font-weight('primary-bold');
+
+      &:not(:has(> .form-input__combobox-contact))::after,
+      .form-input__combobox-contact-name::after {
+        content: '';
+        rotate: 45deg;
+        display: inline-block;
+        inline-size: 0.4em;
+        block-size: 0.7em;
+        margin-inline-start: 0.75em;
+        border: solid currentcolor;
+        border-width: 0 2px 2px 0;
+      }
+    }
+  }
+
+  .form-input__combobox-contact-image {
+    border-radius: 50%;
+  }
+
+  .form-input__combobox-contact-name {
+    font-weight: font-weight('primary-bold');
+  }
+
+  .form-input__combobox-contact-description {
+    font-size: font-size('x-small');
+    color: var(--clr-secondary);
+  }
+
+  .form-input__combobox-validation {
+    border-inline-start-color: field.$error-ink;
+    font-size: font-size('caption');
+    font-weight: font-weight('primary-medium');
+    color: field.$error-ink;
+
+    &:not([hidden]) {
+      margin-block: space(4);
+    }
+  }
+}

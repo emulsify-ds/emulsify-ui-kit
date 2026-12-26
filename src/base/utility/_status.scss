@@ -1,0 +1,18 @@
+@use './safe-map-get' as *;
+
+$status-accents: (
+  'neutral': transparent,
+  'info': var(--clr-info),
+  'success': var(--clr-success),
+  'warning': var(--clr-warning),
+  'error': var(--clr-error),
+);
+
+@mixin status-accent($type, $property) {
+  #{$property}: #{safe-map-get(
+      $status-accents,
+      $type,
+      'status',
+      'status-accent'
+    )};
+}

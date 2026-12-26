@@ -1,0 +1,160 @@
+@use 'sass:map';
+@use '../spacing/space' as *;
+@use '../tokens/maps';
+
+// Keep room for labels beside icons and scroll controls in narrow columns,
+// even with a 4× spacing draft. Leave page and exported settings intact.
+$editor-insets: 12, 20, 24, 40, 48;
+
+.sb-colorway-builder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: min(space(24), 2rem);
+  max-inline-size: 88rem;
+  margin-inline: auto;
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+  overflow-wrap: anywhere;
+
+  @each $step in $editor-insets {
+    --local-editor-space-#{$step}: #{space($step)};
+  }
+
+  &__workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: min(space(24), 2rem);
+    align-items: start;
+
+    @media (min-width: 58rem) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
+  &__controls,
+  &__preview,
+  &__audit,
+  &__transfer {
+    min-inline-size: 0;
+
+    @each $step in $editor-insets {
+      --space-#{$step}: min(
+        var(--local-editor-space-#{$step}),
+        #{1.5 * map.get(maps.$spacings, $step)}
+      );
+    }
+
+    > * + :not([hidden], :empty) {
+      margin-block-start: min(space(16), 1.5rem);
+    }
+  }
+
+  &__controls
+    :is(.disclosure, .sb-colorway-builder__fallback-group)
+    + :is(.form-input, .form-item) {
+    margin-block-start: min(space(16), 1.5rem);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: min(space(12), 1rem);
+    margin-block: min(space(12), 1rem);
+  }
+
+  &__actions > *,
+  .grid__inner > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  &__fallback-group > summary {
+    cursor: pointer;
+    min-block-size: target-size(24);
+  }
+
+  // Measure the draft, not the user's system colors. These probes never paint.
+  [data-colorway-builder-probes][hidden] {
+    forced-color-adjust: none;
+  }
+
+  &__audit table {
+    overflow-wrap: normal;
+  }
+
+  &__fallback-scroll {
+    overflow: auto;
+  }
+
+  &__ramps {
+    display: grid;
+    gap: min(space(16), 1rem);
+    margin-block-end: min(space(24), 1.5rem);
+  }
+
+  &__swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+    gap: min(space(8), 0.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__swatches li {
+    display: grid;
+    align-content: start;
+    min-inline-size: 0;
+  }
+
+  &__swatches .sb-token-preview {
+    grid-row: 1;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 1.5rem;
+  }
+
+  &__specimen {
+    container-type: inline-size;
+    padding: space(12);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--r-md, 0.625rem);
+    font-family: var(--ff-body, system-ui);
+    color: var(--clr-body);
+    color-scheme: var(--clr-scheme);
+    background-color: var(--clr-background);
+  }
+
+  // Chromium's default placeholder is too dim on dark native fields.
+  :where(head[data-emulsify-skin='none'] ~ body) & [data-seed]::placeholder {
+    @media (prefers-color-scheme: dark) {
+      color: FieldText;
+      opacity: 1;
+    }
+  }
+
+  // The specimen still paints its colorway without a skin. Native link
+  // colors can disappear against that surface, especially in dark mode.
+  :where(head[data-emulsify-skin='none'] ~ body) &__specimen :where(:any-link) {
+    color: var(--clr-link);
+  }
+
+  &__specimen-inner {
+    display: grid;
+    gap: space(16);
+    max-inline-size: var(--content-width, 100%);
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+  }
+
+  &__specimen[data-preview-width='narrow'] &__specimen-inner {
+    max-inline-size: var(--content-width-narrow, 100%);
+  }
+
+  &__specimen[data-preview-width='wide'] &__specimen-inner {
+    max-inline-size: var(--content-width-wide, 100%);
+  }
+
+  &__specimen[data-preview-width='full'] &__specimen-inner {
+    max-inline-size: var(--content-width-full, 100%);
+  }
+}

@@ -1,0 +1,21 @@
+// Air skin for Table.
+
+@use '../../../../base' as *;
+@use '../../table-paint';
+@use '../../../../skins/air/lib/editorial';
+
+@include skin {
+  @include table-paint.reading-aids;
+
+  .table__scroll {
+    border-radius: var(--r-md);
+  }
+
+  :where(table).table,
+  .text-field table {
+    $header: var(--table-header-background, var(--clr-layer-1));
+
+    @include table-styles($include-structure: false);
+    @include editorial.table-colors($header);
+  }
+}

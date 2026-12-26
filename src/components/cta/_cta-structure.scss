@@ -1,0 +1,96 @@
+@use '../../base' as *;
+
+@include structure {
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: target-size(24);
+    max-inline-size: 100%;
+    min-block-size: target-size(24);
+    padding: 0;
+    border: 0 solid currentColor;
+    font: inherit;
+    color: inherit;
+    text-align: center;
+    background-color: transparent;
+
+    // stylelint-disable-next-line order/order -- Keep generated focus selectors after the CTA reset.
+    @include focus;
+
+    &:where(a[href], button:enabled) {
+      cursor: pointer;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &[data-cta-variant='primary'],
+    &[data-cta-variant='secondary'] {
+      @media (forced-colors: active) {
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+
+  .cta__label {
+    @include wrap-label;
+
+    min-inline-size: 0;
+  }
+
+  .cta__icon {
+    display: block;
+    flex: none;
+    inline-size: space(20);
+    block-size: space(20);
+    fill: currentColor;
+  }
+
+  .cta[data-cta-busy] {
+    cursor: progress;
+
+    // Keep the icon's flex slot and order, including its original gap.
+    > .cta__icon {
+      display: none;
+    }
+
+    &::after {
+      pointer-events: none;
+      content: '◌' / '';
+      display: grid;
+      flex: none;
+      place-content: center;
+      box-sizing: border-box;
+      inline-size: 1em;
+      block-size: 1em;
+      margin: calc((#{space(20)} - 1em) / 2);
+    }
+
+    &:has(> .cta__icon:first-child)::after {
+      order: -1;
+    }
+
+    // Without an icon the label still determines the intrinsic width.
+    &:not(:has(> .cta__icon)) {
+      position: relative;
+
+      > .cta__label {
+        position: relative;
+        inset-inline-end: var(--local-cta-busy-offset, 0);
+      }
+
+      &::after {
+        position: absolute;
+        inset-inline-end: var(--local-cta-busy-inset, -1.25em);
+        margin: 0;
+      }
+    }
+  }
+
+  .js-cta[hidden] {
+    display: none;
+  }
+}

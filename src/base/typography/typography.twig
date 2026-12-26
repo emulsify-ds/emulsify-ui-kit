@@ -1,0 +1,53 @@
+{% set typography__base_class = typography__base_class|default('sb-token-story') %}
+{% set content %}
+  <h1>Typography</h1>
+  <h2>Type roles</h2>
+  {% set typography__grid_attributes = { class: bem('sb-token-grid'), role: 'list' } %}
+  {% set typography__card_attributes = { class: bem('sb-token-card') } %}
+  <ul {{ add_attributes(typography__grid_attributes) }}>
+    {% for role, sample in { label: 'Email address', subhead: 'Contact information' } %}
+      {% set typography__role_attributes = { 'data-type-role': role } %}
+      <li {{ add_attributes(typography__card_attributes) }}>
+        <h3>{{ role|capitalize }}</h3>
+        <span {{ add_attributes(typography__role_attributes) }}>{{ sample }}</span>
+        {% include '../../util/_copy-usage.twig' with { usage: "font-size: font-size('" ~ role ~ "');" } only %}
+      </li>
+    {% endfor %}
+    <li {{ add_attributes(typography__card_attributes) }}>
+      <h3>Changing numbers</h3>
+      <p>Use tabular lining figures to reduce shifts as the time changes.</p>
+      {% set typography__numeric_attributes = { 'data-type-role': 'numeric' } %}
+      <span {{ add_attributes(typography__numeric_attributes) }}>11:11<br>08:08</span>
+      {% include '../../util/_copy-usage.twig' with { usage: '@include numeric;' } only %}
+    </li>
+  </ul>
+  <h2>Long words</h2>
+  <p>Set the page language so the browser can choose hyphenation points. Narrow this preview to see a German heading wrap.</p>
+  {% set typography__example_attributes = { lang: 'de', 'data-type-style': 'h2' } %}
+  <h3 {{ add_attributes(typography__example_attributes) }}>Werkstattveranstaltungen</h3>
+  <h2>Type styles</h2>
+  <ul {{ add_attributes(typography__grid_attributes) }}>
+    {% for name in styles %}
+      <li {{ add_attributes(typography__card_attributes) }}>
+        <h3>{{ name }}</h3>
+        {% set typography__sample_attributes = {
+          class: bem('', [], typography__base_class),
+          'data-type-style': name,
+        } %}
+        {% set large_sample = name|split('-')[1] in ['colossus', 'uber', 'hero', 'display'] %}
+        <p {{ add_attributes(typography__sample_attributes) }}>{{ large_sample ? 'Aa' : 'Emulsify UI Kit' }}</p>
+        {% include '../../util/_copy-usage.twig' with { usage: "@include typography('" ~ name ~ "');" } only %}
+      </li>
+    {% endfor %}
+  </ul>
+  {% include '../../util/_token-groups.twig' with { sections: sections } only %}
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__width: 'full',
+  container__spacing: 'none',
+  container__colorway: colorway,
+  container__colorway__variation: colorwayVariation,
+  container__inner__additional_classes: [typography__base_class],
+  container__content: content,
+}, with_context: false) }}

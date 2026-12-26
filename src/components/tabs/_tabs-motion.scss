@@ -1,0 +1,38 @@
+@use '../../base' as *;
+
+// CTA handles the press. Tabs only changes which properties transition.
+@mixin tab-transition($properties, $categories) {
+  @include state-transition($properties, $category: $categories);
+
+  &:where(:hover, :focus-visible) {
+    @include state-enter($press: $properties);
+  }
+}
+
+// Only the incoming panel paints. The outgoing panel leaves the layout
+// immediately so it can't intercept focus or add height during the change.
+@mixin motion($panel-duration: null) {
+  @media screen and (scripting: enabled) and (forced-colors: none) {
+    .tabs__panel[hidden='until-found' i] {
+      opacity: 0;
+    }
+
+    .tabs[data-tabs-enhanced] > .tabs__panels > .tabs__panel {
+      @include state-transition(opacity, $category: feedback);
+      @if $panel-duration {
+        @include motion-safe {
+          transition-duration: $panel-duration;
+        }
+      }
+
+      &:not([hidden]) {
+        @include state-enter;
+      }
+
+      // Never delay the focus indicator if Tab follows selection immediately.
+      &:focus-within {
+        transition-duration: 0s;
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+@use '../../../base' as *;
+
+@include structure {
+  .social-nav__menu-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(8);
+  }
+
+  .social-nav__link {
+    @include focus;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: max(#{space(40)}, #{target-size(24)});
+    max-inline-size: 100%;
+    min-block-size: max(#{space(40)}, #{target-size(24)});
+  }
+
+  .social-nav__icon {
+    display: block;
+    inline-size: space(24);
+    block-size: space(24);
+    fill: currentcolor;
+  }
+}

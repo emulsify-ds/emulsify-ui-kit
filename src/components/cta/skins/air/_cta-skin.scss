@@ -1,0 +1,154 @@
+// Air skin for CTA.
+
+@use '../../../../base' as *;
+@use '../../cta-motion';
+@use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
+
+@include skin {
+  @include cta-motion.busy;
+
+  .cta {
+    @include interaction.press(
+      $properties: (
+        color,
+        background-color,
+        border-color,
+      ),
+      $variable-shadow: true,
+      $label: '.cta__label:not(:has(:not(.cta__text)))'
+    );
+
+    gap: var(--cta-gap, #{space(8)});
+    color: var(--cta-color, var(--clr-link));
+    text-decoration: none;
+    background-color: var(--cta-background-color, transparent);
+
+    &[data-cta-variant='primary'],
+    &[data-cta-variant='secondary'] {
+      padding: var(--cta-padding, #{space(12)} #{space(24)});
+      border-color: var(
+        --cta-border-color,
+        var(--local-cta-glass-border-color, transparent)
+      );
+      border-width: var(--bw-sm);
+      border-radius: var(--cta-border-radius, var(--r-md));
+      font-size: font-size('small');
+      font-weight: font-weight('primary-bold');
+      line-height: line-height('normal');
+
+      &[data-cta-busy] {
+        --local-cta-busy-inset: 0.25em;
+      }
+    }
+
+    &[data-cta-variant='primary'] {
+      --local-cta-glass-paint: var(
+        --cta-background-color,
+        #{glass.paint(primary)}
+      );
+      --local-cta-glass-solid-paint: var(
+        --cta-background-color,
+        var(--clr-link)
+      );
+      @include glass.glass(
+        primary,
+        $paint: var(--local-cta-glass-paint),
+        $solid-paint: var(--local-cta-glass-solid-paint)
+      );
+
+      @include interaction.press-surface(primary);
+
+      color: var(--cta-color, var(--clr-background));
+
+      &[data-cta-busy] {
+        @include glass.busy-rim(primary);
+      }
+    }
+
+    &[data-cta-variant='secondary'] {
+      --local-cta-glass-paint: var(
+        --cta-background-color,
+        #{glass.paint(control)}
+      );
+      --local-cta-glass-solid-paint: var(
+        --local-cta-glass-solid-color,
+        var(--cta-background-color, var(--clr-background))
+      );
+      --local-cta-glass-border-color: #{glass.control-edge()};
+      @include glass.glass(
+        control,
+        $paint: var(--local-cta-glass-paint),
+        $solid-paint: var(--local-cta-glass-solid-paint)
+      );
+
+      @include interaction.press-surface(control);
+
+      color: var(--cta-color, var(--clr-heading));
+
+      &[data-cta-busy] {
+        @include glass.busy-rim(control);
+      }
+    }
+
+    &:not(a)[data-cta-variant='link'] .cta__label {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    &:disabled {
+      @include glass.disabled-shadow;
+
+      opacity: var(--op-60);
+    }
+
+    &:where(a[href], button:enabled):where(
+        :not([aria-disabled='true'], [aria-selected='true'])
+      ) {
+      @include interaction.highlight {
+        // Link and hover roles can coincide in a colorway.
+        color: var(
+          --cta-color-hover,
+          color-mix(in srgb, var(--clr-link-hover) 93%, var(--clr-background))
+        );
+
+        &[data-cta-variant='primary'] {
+          --local-cta-glass-hover-paint: var(
+            --cta-background-color-hover,
+            var(--clr-link)
+          );
+          @include glass.glass-hover(
+            primary,
+            $paint: var(--local-cta-glass-hover-paint),
+            $solid-paint: var(--local-cta-glass-hover-paint)
+          );
+
+          color: var(--cta-color-hover, var(--clr-background));
+        }
+
+        &[data-cta-variant='secondary'] {
+          @include glass.glass-hover(
+            control,
+            $paint: var(
+                --cta-background-color-hover,
+                #{glass.paint(control, $hover: true)}
+              ),
+            $solid-paint: var(
+                --local-cta-glass-solid-color,
+                var(--cta-background-color-hover, var(--clr-background))
+              )
+          );
+
+          color: var(--cta-color-hover, var(--clr-heading));
+        }
+
+        &:not(a)[data-cta-variant='clean'] {
+          .cta__label {
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+          }
+        }
+      }
+    }
+  }
+}

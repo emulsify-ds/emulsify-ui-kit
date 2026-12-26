@@ -1,52 +1,778 @@
 name: Tests
 on:
   pull_request:
-    types: [ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: read
 jobs:
+  public-api:
+    runs-on: ubuntu-latest
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check the baseline and declared breaks
+        run: npm run test:api -- "$BASE_SHA" "$HEAD_SHA"
+
   visual-regression:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7.0.1
         # Check whether components were changed.
         # Then below, we can only run steps if there's something to test.
-      - uses: dorny/paths-filter@v2
+      - uses: dorny/paths-filter@v4.0.3
         id: component_changes
         with:
           filters: |
             components:
-              - 'components/**'
+              - 'src/**'
+              - 'assets/**'
+              - 'config/**'
+              - 'package*.json'
+              - 'project.emulsify.json'
+              - 'system.emulsify.json'
+              - 'scripts/verify-sdc.mjs'
+              - '.nvmrc'
+              - '.github/workflows/tests.yml'
       - name: Setup Node
-        if: steps.component_changes.outputs.components == 'true'
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7.1.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
+          cache: npm
       - name: Install dependencies
-        if: steps.component_changes.outputs.components == 'true'
         run: npm ci
+      - name: Validate
+        run: npm run validate
       - name: Build storybook
         if: steps.component_changes.outputs.components == 'true'
         run: npm run storybook-build
+      - name: Verify the kit's single-directory components
+        if: steps.component_changes.outputs.components == 'true'
+        run: node scripts/verify-sdc.mjs
       - name: Run Percy Tests
         if: steps.component_changes.outputs.components == 'true'
-        run: npm run visreg-ci
+        run: |
+          if [ -z "$PERCY_TOKEN" ]; then
+            echo "::notice::PERCY_TOKEN is unavailable. Checking Storybook snapshot discovery only."
+            npm run visreg-ci -- --dry-run
+          else
+            npm run visreg-ci
+          fi
         env:
           PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
-  cli-verification:
+  a11y:
+    name: ${{ matrix.skin == 'none' && 'a11y (Structure only)' || matrix.skin == 'classic' && 'a11y (Classic)' || 'a11y' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        skin: [default, classic, none]
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7.0.1
       - name: Setup Node
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7.1.0
         with:
-          node-version: 24
-      - name: Install CLI
-        run: npm install -g @emulsify/cli
-      - name: Install starter
-        run: emulsify init "Emulsify Drupal Starter" . --platform drupal
-      - name: Install system and all components
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check Storybook accessibility
+        run: npm run a11y ${{ matrix.skin != 'default' && format('-- --skin {0}', matrix.skin) || '' }}
+  layout:
+    name: ${{ matrix.skin == 'none' && 'layout (Structure only)' || matrix.skin == 'classic' && 'layout (Classic)' || 'layout' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        skin: [default, classic, none]
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Storybook
+        run: npm run storybook-build
+      - name: Check icons and control boundaries in forced colors
+        run: npm run test:forced-colors ${{ matrix.skin != 'default' && format('-- --skin {0}', matrix.skin) || '' }}
+      - name: Check for clipping with increased text spacing
+        run: npm run test:text-spacing ${{ matrix.skin != 'default' && format('-- --skin {0}', matrix.skin) || '' }}
+      - name: Check Canvas and Docs colorways before first paint
+        if: matrix.skin == 'default'
+        run: npm run test:storybook-colorways
+      - name: Check Colorway Builder scopes and downloads
+        if: matrix.skin == 'default'
+        run: npm run test:colorway-builder
+      - name: Check Skin Settings across Canvas and Docs
+        if: matrix.skin == 'default'
+        run: npm run test:skin-settings
+      - name: Check shared links to tabs and accordion items
+        if: matrix.skin == 'default'
+        run: npm run test:deep-links
+      - name: Check entrances, exits and reduced motion in every skin
+        if: matrix.skin == 'default'
+        env:
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a npm run test:motion
+      - name: Install Puppeteer’s pinned Firefox
+        if: matrix.skin == 'default'
+        run: npx puppeteer browsers install firefox
+      - name: Check Offcanvas, Hero, Announcement, Date Picker and link underlines in Firefox
+        if: matrix.skin == 'default'
+        env:
+          EMULSIFY_TEST_HEADED: '1'
+        run: env -u PUPPETEER_EXECUTABLE_PATH xvfb-run -a npm run test:motion -- --browser firefox
+      - name: Check hover, focus, selection and press feedback
+        if: matrix.skin == 'default'
+        env:
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a npm run test:states
+      - name: Check Air glass rims, increased contrast and skin isolation
+        if: matrix.skin == 'default'
+        env:
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a npm run test:glass
+      - name: Trace pointer light and check text under the highlight
+        if: matrix.skin == 'default'
+        env:
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a npm run test:pointer-light
+      - name: Check Storybook layout stability
+        run: npm run test:layout -- ${{ matrix.skin != 'default' && format('--skin {0}', matrix.skin) || '' }} --report "$RUNNER_TEMP/layout-stability.json"
+      - name: Upload layout stability measurements
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ matrix.skin == 'none' && 'storybook-layout-stability-structure' || matrix.skin == 'classic' && 'storybook-layout-stability-classic' || 'storybook-layout-stability' }}
+          path: ${{ runner.temp }}/layout-stability.json
+          if-no-files-found: ignore
+  palettes:
+    name: palette (${{ matrix.palette }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - palette: custom
+            colorway: blue-plate
+            variation: dark
+          - palette: alternate
+            colorway: pilot-light
+            variation: light
+    env:
+      PALETTE: ${{ matrix.palette }}
+      COLORWAY: ${{ matrix.colorway }}
+      VARIATION: ${{ matrix.variation }}
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify the test palette against all colorways
+        run: npm run tokens:check -- --theme "tests/fixtures/palettes/$PALETTE.css"
+      - name: Check accessibility with the test palette
+        run: npm run a11y -- --palette "$PALETTE" --colorway "$COLORWAY"
+      - name: Check layout stability with the test palette
+        run: npm run test:layout -- --palette "$PALETTE" --colorway "$COLORWAY" --variation "$VARIATION"
+      - name: Check palette reach across installed colorways in light and dark
+        run: npm run test:palette-reach -- --palette "$PALETTE"
+  rendered-contrast:
+    name: rendered contrast (${{ matrix.profile.skin }}, ${{ matrix.profile.palette }}, ${{ matrix.profile.settings }}, ${{ matrix.group }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [pages, backgrounds, interactions]
+        profile:
+          - { skin: air, palette: default, settings: none }
+          - { skin: classic, palette: default, settings: none }
+          - { skin: none, palette: default, settings: none }
+          - { skin: air, palette: custom, settings: none }
+          - { skin: classic, palette: custom, settings: none }
+          - { skin: air, palette: alternate, settings: none }
+          - { skin: classic, palette: alternate, settings: none }
+          - { skin: air, palette: default, settings: serif }
+          - { skin: air, palette: default, settings: rounded }
+    env:
+      GROUP: ${{ matrix.group }}
+      EMULSIFY_TEST_HEADED: '1'
+      SKIN: ${{ matrix.profile.skin }}
+      PALETTE: ${{ matrix.profile.palette }}
+      SETTINGS: ${{ matrix.profile.settings }}
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Storybook
+        run: npm run storybook-build
+      - name: Check rendered contrast on pages and component states
+        run: >
+          xvfb-run -a npm run test:rendered-contrast -- --group "$GROUP"
+          --skin "$SKIN" --palette "$PALETTE" --settings "$SETTINGS"
+          --examples --report "$RUNNER_TEMP/rendered-contrast.json"
+      - name: Upload rendered contrast report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: rendered-contrast-${{ matrix.group }}-${{ matrix.profile.skin }}-${{ matrix.profile.palette }}-${{ matrix.profile.settings }}
+          path: ${{ runner.temp }}/rendered-contrast.json
+          if-no-files-found: ignore
+  cascade-compatibility:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: unlayered-kit
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - name: Checkout to a scratch directory
+        uses: actions/checkout@v7.0.1
+        with:
+          path: unlayered-kit
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: unlayered-kit/.nvmrc
+          cache: npm
+          cache-dependency-path: unlayered-kit/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Disable cascade layers
         run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const path = 'src/base/_config.scss';
+          const source = readFileSync(path, 'utf8');
+          const defaultSetting = /^\$layers:\s*true\s*!default;$/m;
+          if (!defaultSetting.test(source)) {
+            throw new Error('Missing default $layers setting in ' + path);
+          }
+          writeFileSync(path, source.replace(defaultSetting, '$layers: false !default;'));
+          NODE
+      - name: Build and verify unlayered CSS
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: |
+          check_unlayered_css() {
+            node --input-type=module - "$@" <<'NODE'
+          import { globSync, readFileSync } from 'node:fs';
+          import { parse } from 'postcss-scss';
+          const layered = [];
+          for (const directory of process.argv.slice(2)) {
+            const files = globSync(`${directory}/**/*.css`);
+            if (!files.length) throw new Error('No compiled CSS found in ' + directory);
+            for (const file of files) {
+              parse(readFileSync(file, 'utf8'), { from: file }).walkAtRules(/^layer$/i, (rule) => {
+                layered.push(`${file}:${rule.source.start.line}`);
+              });
+            }
+            console.log(`Scanned ${files.length} CSS files in ${directory}`);
+          }
+          if (layered.length) throw new Error('Unexpected @layer rules in ' + layered.join(', '));
+          NODE
+          }
+          for skin in air classic none; do
+            EMULSIFY_SKIN="$skin" npm run build
+            check_unlayered_css dist components
+            node tests/cli/verify-structure.mjs --unlayered
+            mkdir -p "$RUNNER_TEMP/reference/$skin"
+            cp dist/base/base.css dist/layout/layout.css components/heading/heading.css "$RUNNER_TEMP/reference/$skin/"
+          done
+          # Keep Air last for the Base load-order check below.
+          for skin in none classic air; do
+            EMULSIFY_SKIN="$skin" npm run storybook-build
+            check_unlayered_css dist components .out
+            node tests/cli/verify-unlayered.mjs "$skin" "$RUNNER_TEMP/reference"
+          done
+      - name: Verify Air Heading sizes with Base loaded last
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node tests/cli/verify-heading.mjs
+  cli-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cli: [current, step97]
+    env:
+      # Step R3 replaces this feat/skins-and-themes pin with the CLI release.
+      EMULSIFY_CLI_COMMIT: ec9540fa210fafda5bd4bf745a37dcf5537883d9
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Build and pack the CLI
+        run: |
+          git clone https://github.com/emulsify-ds/emulsify-cli.git "$RUNNER_TEMP/cli"
+          cd "$RUNNER_TEMP/cli"
+          revision="$EMULSIFY_CLI_COMMIT"
+          if [[ "${{ matrix.cli }}" == step97 ]]; then
+            revision=5fb8dca138763d58bf2dc362d11edc6af5f5245c
+          fi
+          git checkout --detach "$revision"
+          test "$(git rev-parse HEAD)" = "$revision"
+          npm ci
+          npm run build
+          npm pack --pack-destination "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ matrix.cli == 'step97' && 'emulsify-cli-step97' || 'emulsify-cli' }}
+          path: ${{ runner.temp }}/emulsify-cli-*.tgz
+          if-no-files-found: error
+          retention-days: 1
+  upgrade:
+    name: upgrade (Drupal, step 97)
+    needs: cli-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: emulsify-cli*
+          merge-multiple: false
+          path: ${{ runner.temp }}/packages
+      - name: Install both CLIs separately
+        run: |
+          npm install --prefix "$RUNNER_TEMP/step97" "$RUNNER_TEMP"/packages/emulsify-cli-step97/*.tgz
+          npm install --prefix "$RUNNER_TEMP/current" "$RUNNER_TEMP"/packages/emulsify-cli/*.tgz
+          echo "$RUNNER_TEMP/current/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Install step 97 with its CLI
+        run: |
+          git branch emulsify-ci-step97 04ed77140ca61a81c2f2fceebd581624ce1aed21
+          git branch emulsify-ci-system "$GITHUB_SHA"
+          old_cli="$RUNNER_TEMP/step97/node_modules/.bin/emulsify"
+          cd "$RUNNER_TEMP"
+          "$old_cli" init "Emulsify Drupal Starter" . --platform drupal --yes
           cd emulsify_drupal_starter
-          emulsify system install --repository https://github.com/emulsify-ds/compound.git --checkout ${{ github.head_ref }}
-          emulsify component install --all
+          "$old_cli" system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-step97 --all --yes
+      - name: Upgrade edited files, rebuild tokens and reinstall
+        working-directory: ${{ runner.temp }}/emulsify_drupal_starter
+        env:
+          STARTER_SKIN: air
+          STARTER_COLORWAYS: all
+        run: |
+          npm install --save-dev 'style-dictionary@^5.8.0'
+          npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
+          node "$GITHUB_WORKSPACE/tests/cli/upgrade.mjs"
+          node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+          node src/tokens/check-tokens.mjs
+  cli-verification:
+    needs: cli-build
+    name: cli-verification (${{ matrix.essentials && 'standalone essentials' || matrix.platform }}, ${{ matrix.skin }}, ${{ matrix.colorways }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: drupal
+            name: Emulsify Drupal Starter
+            directory: emulsify_drupal_starter
+            skin: air
+            colorways: all
+          - platform: drupal
+            name: Emulsify Drupal Starter
+            directory: emulsify_drupal_starter
+            skin: classic
+            colorways: all
+          - platform: drupal
+            name: Emulsify Drupal Starter
+            directory: emulsify_drupal_starter
+            skin: none
+            colorways: none
+          - platform: drupal
+            name: Emulsify Drupal Starter
+            directory: emulsify_drupal_starter
+            skin: air
+            colorways: cast-iron
+          - platform: drupal
+            name: Emulsify Drupal Starter
+            directory: emulsify_drupal_starter
+            skin: air
+            colorways: sea-salt,pilot-light
+          - platform: wordpress
+            name: Emulsify WordPress Starter
+            directory: emulsify-wordpress-starter
+            skin: air
+            colorways: all
+          - platform: none
+            name: Emulsify Standalone Starter
+            directory: emulsify-standalone-starter
+            skin: air
+            colorways: all
+          - platform: none
+            name: Emulsify Standalone Starter
+            directory: emulsify-standalone-starter
+            skin: air
+            colorways: all
+            essentials: true
+    env:
+      STARTER_PLATFORM: ${{ matrix.platform }}
+      STARTER_SKIN: ${{ matrix.skin }}
+      STARTER_COLORWAYS: ${{ matrix.colorways }}
+      STARTER_ESSENTIALS: ${{ matrix.essentials }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: emulsify-cli
+          path: ${{ runner.temp }}/emulsify-cli
+      - name: Install CLI
+        run: npm install -g "$RUNNER_TEMP"/emulsify-cli/*.tgz
+      - name: Install starter
+        run: emulsify init "$STARTER_NAME" . --platform "$STARTER_PLATFORM" --yes
+        env:
+          STARTER_NAME: ${{ matrix.name }}
+      - name: Install system and selected components
+        run: |
+          git branch emulsify-ci-system "$GITHUB_SHA"
+          cd "$STARTER_DIRECTORY"
+          flags=()
+          if [[ "$STARTER_ESSENTIALS" != true ]]; then flags+=(--all); fi
+          if [[ "$STARTER_SKIN" != air ]]; then flags+=(--skin "$STARTER_SKIN"); fi
+          if [[ "$STARTER_COLORWAYS" != all ]]; then flags+=(--colorways "$STARTER_COLORWAYS"); fi
+          emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --yes "${flags[@]}"
+        env:
+          STARTER_DIRECTORY: ${{ matrix.directory }}
+      - name: Verify installed designs, lock, indexes, IDs and packages
+        working-directory: ${{ matrix.directory }}
+        run: |
+          node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
+          node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" "$STARTER_SKIN"
+      - name: Install starter dependencies and pinned Emulsify Core
+        working-directory: ${{ matrix.directory }}
+        run: |
+          if [ ! -d node_modules ]; then
+            if [ -f package-lock.json ]; then
+              npm ci
+            else
+              npm install
+            fi
+          fi
+          core_source="$(node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const lock = JSON.parse(readFileSync(join(process.env.GITHUB_WORKSPACE, 'package-lock.json'), 'utf8'));
+          const specifier = lock.packages['node_modules/@emulsify/core']?.resolved;
+          if (!/^git\+https:\/\/github\.com\/emulsify-ds\/emulsify-core\.git#[a-f0-9]{40}$/.test(specifier)) {
+            throw new Error('Expected an HTTPS Emulsify Core git commit in the kit lockfile');
+          }
+          console.log(specifier);
+          NODE
+          )"
+          # Starters don't inherit the kit's npm 12 permission for the Core Git pin.
+          npm install --allow-git=root --no-save "@emulsify/core@$core_source" 'style-dictionary@^5.8.0'
+      - name: Rebuild installed tokens and verify the selected sources
+        working-directory: ${{ matrix.directory }}
+        run: |
+          npm pkg set \
+            'scripts.tokens:build=node ./src/tokens/build-tokens.mjs' \
+            'scripts.colorway:new=node ./scripts/emulsify-colorway.mjs new' \
+            'scripts.colorway:remove=node ./scripts/emulsify-colorway.mjs remove'
+          npm run tokens:build
+          node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+          node src/tokens/check-tokens.mjs
+      - name: Exercise local colorway commands without Cast Iron
+        if: matrix.colorways == 'sea-salt,pilot-light'
+        working-directory: ${{ matrix.directory }}
+        run: |
+          npm run colorway:new -- tide-pool --from pilot-light
+          node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+          node src/tokens/check-tokens.mjs
+          npm run colorway:remove -- tide-pool
+          node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+      - name: Add Classic and enable the documented Storybook previews
+        if: matrix.essentials
+        working-directory: ${{ matrix.directory }}
+        run: |
+          emulsify skin add classic
+          node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" air classic
+          npm run tokens:build
+          cat >> config/emulsify-core/storybook/preview.js <<'PREVIEW'
+
+          import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
+          import * as skins from 'virtual:emulsify-skins';
+
+          export const { globalTypes, initialGlobals, loaders, decorators } =
+            createStorybookTheming({ skins });
+          PREVIEW
+          # Use the starter's SVG instead of Chromium's default /favicon.ico request.
+          echo '<link rel="icon" href="./favicon.svg">' >> config/emulsify-core/storybook/preview-head.html
+      - name: Build installed starter
+        working-directory: ${{ matrix.directory }}
+        run: |
+          if [ "$STARTER_PLATFORM" = drupal ]; then
+            npm run build
+            node "$GITHUB_WORKSPACE/scripts/verify-sdc.mjs"
+            node "$GITHUB_WORKSPACE/tests/cli/verify-structure.mjs"
+            npm run storybook-build
+          else
+            if [ "$STARTER_PLATFORM" = none ]; then
+              npm run build --if-present
+            else
+              npm run build
+            fi
+            npm run storybook-build --if-present
+          fi
+      - name: Edit, apply and copy CSS in both essentials-only editors
+        if: matrix.essentials
+        working-directory: ${{ matrix.directory }}
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node --input-type=module < "$GITHUB_WORKSPACE/tests/cli/verify-editors.mjs"
+      - name: Verify Air's filter URLs in the installed CSS
+        working-directory: ${{ matrix.directory }}
+        run: node "$GITHUB_WORKSPACE/tests/cli/verify-refraction.mjs"
+      - name: Verify Structure-only CSS
+        if: matrix.skin == 'none'
+        working-directory: ${{ matrix.directory }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { globSync, readFileSync } from 'node:fs';
+          import { createRequire } from 'node:module';
+          const require = createRequire(import.meta.resolve('@emulsify/core/package.json'));
+          const { parse } = require('postcss-scss');
+          const designBlocks = [];
+          for (const directory of ['dist', 'components', '.out']) {
+            const files = globSync(`${directory}/**/*.css`);
+            if (!files.length) throw new Error('No compiled CSS found in ' + directory);
+            for (const file of files) {
+              parse(readFileSync(file, 'utf8'), { from: file }).walkAtRules(/^layer$/i, (rule) => {
+                if (rule.nodes && /(?:^|\.)(?:skin|themes|colorways)(?:\.|$)/u.test(rule.params.trim())) {
+                  designBlocks.push(`${file}:${rule.source.start.line}`);
+                }
+              });
+            }
+            console.log(`Scanned ${files.length} CSS files in ${directory}`);
+          }
+          if (designBlocks.length) throw new Error('Unexpected skin or colorway layer blocks in ' + designBlocks.join(', '));
+          NODE
+      - name: Package built Drupal starter
+        if: matrix.platform == 'drupal' && (matrix.skin == 'none' || (matrix.skin == 'air' && matrix.colorways == 'all'))
+        run: |
+          # Deploy only runtime namespaces. Never fall back to source or previews.
+          tar -czf "$RUNNER_TEMP/drupal-starter.tgz" \
+            --exclude=node_modules --exclude=.out --exclude=.git --exclude=./src \
+            --exclude=./dist/storybook --exclude=./dist/.emulsify-mirror-state.json \
+            -C emulsify_drupal_starter .
+      - name: Share built Drupal starter
+        if: matrix.platform == 'drupal' && (matrix.skin == 'none' || (matrix.skin == 'air' && matrix.colorways == 'all'))
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ matrix.skin == 'none' && 'drupal-render-starter-structure' || 'drupal-render-starter' }}
+          path: ${{ runner.temp }}/drupal-starter.tgz
+          if-no-files-found: error
+          retention-days: 1
+      - name: Switch to Classic, build and remove Classic
+        if: matrix.platform == 'drupal' && matrix.skin == 'air' && matrix.colorways == 'all'
+        working-directory: ${{ matrix.directory }}
+        run: |
+          emulsify skin add classic
+          emulsify skin use classic
+          node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" air classic
+          npm run build
+          node "$GITHUB_WORKSPACE/scripts/verify-sdc.mjs"
+          grep -r -q --include='*.css' 'fonts/inter/' dist
+          emulsify skin use air
+          emulsify skin remove classic
+          node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" air
+          test ! -e src/skins/classic
+          test ! -e assets/fonts/inter
+          test -f src/skins/air/skin.json
+          test -d assets/fonts/mona-sans
+          test -d assets/fonts/source-serif-4
+          test -f assets/textures/waves.png
+          node -e "require('node:assert/strict').equal(require('./project.emulsify.json').system.skin, 'air')"
+      - name: Verify component and system reinstalls
+        if: matrix.platform == 'drupal' && matrix.skin == 'air' && matrix.colorways == 'all'
+        working-directory: ${{ matrix.directory }}
+        run: |
+          node "$GITHUB_WORKSPACE/tests/cli/reinstall.mjs"
+          npm run tokens:build
+          node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+          node src/tokens/check-tokens.mjs
+  drupal-render:
+    name: ${{ matrix.skin == 'none' && 'drupal-render (Structure only)' || 'drupal-render' }}
+    needs: cli-verification
+    # The independent WordPress starter can require separate GitHub access.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        skin: [air, none]
+    env:
+      COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, gd, mbstring, dom
+          tools: composer:v2
+          coverage: none
+      - name: Cache Composer downloads
+        uses: actions/cache@v6.1.0
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}
+          key: ${{ runner.os }}-drupal-render-${{ hashFiles('tests/render/setup-drupal.sh') }}
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Download built Drupal starter
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: ${{ matrix.skin == 'none' && 'drupal-render-starter-structure' || 'drupal-render-starter' }}
+          path: ${{ runner.temp }}
+      - name: Install Drupal and enable strict SDC schemas
+        run: |
+          mkdir "$RUNNER_TEMP/drupal-starter"
+          tar -xzf "$RUNNER_TEMP/drupal-starter.tgz" -C "$RUNNER_TEMP/drupal-starter"
+          bash tests/render/setup-drupal.sh "$RUNNER_TEMP/drupal-site" "$RUNNER_TEMP/drupal-starter"
+      - name: Export Twig.js cases
+        run: |
+          npm ci
+          if [ "${{ matrix.skin }}" = none ]; then
+            export EMULSIFY_SYSTEM_COLORWAYS="$RUNNER_TEMP/drupal-starter/dist/base/_colorways.twig"
+          fi
+          npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
+      - name: Render components with schema validation
+        run: |
+          export DRUPAL_RENDER_CASES="$RUNNER_TEMP/render-cases.json"
+          export DRUPAL_RENDER_OUTPUT="$RUNNER_TEMP/drupal-render.json"
+          php -d zend.assertions=1 -d memory_limit=512M \
+            "$RUNNER_TEMP/drupal-site/vendor/drush/drush/drush.php" \
+            --root="$RUNNER_TEMP/drupal-site/web" \
+            php:script --script-path="$GITHUB_WORKSPACE/tests/render" drupal
+      - name: Compare with Twig.js
+        run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/drupal-render.json"
+      - name: Load pointer light from the deployed Drupal modules
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a node tests/render/pointer-light.mjs "$RUNNER_TEMP/drupal-starter" components "$RUNNER_TEMP/drupal-render.json"
+  wordpress-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Checkout the starter's parent theme release
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: emulsify-ds/emulsify-wordpress
+          ref: '2.0.0'
+          path: .render-runtime/emulsify-wordpress
+          persist-credentials: false
+      - name: Checkout WordPress URL and hook functions
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: WordPress/WordPress
+          ref: '6.9'
+          path: .render-runtime/wordpress
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            wp-includes/class-wp-hook.php
+            wp-includes/functions.php
+            wp-includes/kses.php
+            wp-includes/option.php
+            wp-includes/plugin.php
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+      - name: Cache Composer downloads
+        uses: actions/cache@v6.1.0
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}
+          key: ${{ runner.os }}-wordpress-render-${{ hashFiles('.render-runtime/emulsify-wordpress/composer.lock') }}
+      - name: Install the parent theme runtime
+        working-directory: .render-runtime/emulsify-wordpress
+        run: composer install --no-dev --no-interaction --no-progress --prefer-dist
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Export Twig.js cases
+        run: |
+          npm ci
+          npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
+      - name: Build WordPress assets and extract the documented directory filter
+        run: |
+          EMULSIFY_PLATFORM=wordpress npm run build
+          awk '/^### WordPress asset directories$/ { section=1 }
+               section && /^```php$/ { snippet=1; next }
+               snippet && /^```$/ { exit }
+               snippet' docs/javascript.md > "$RUNNER_TEMP/wp-filter.php"
+          test -s "$RUNNER_TEMP/wp-filter.php"
+      - name: Check frontend assets and render with Emulsify WordPress
+        run: |
+          php tests/render/wordpress.php \
+            "$PWD/.render-runtime/emulsify-wordpress" "$PWD/.render-runtime/wordpress" "$PWD" \
+            "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json" \
+            "$RUNNER_TEMP/wp-filter.php"
+      - name: Compare with Twig.js
+        run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"
+      - name: Load pointer light from WordPress modules
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a node tests/render/pointer-light.mjs . dist/js "$RUNNER_TEMP/wordpress-render.json"

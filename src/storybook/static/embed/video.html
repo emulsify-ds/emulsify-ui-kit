@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bee on a flower</title>
+    <style>
+      body {
+        margin: 0;
+        background: #000;
+      }
+
+      h1 {
+        position: absolute;
+        overflow: hidden;
+        inline-size: 1px;
+        block-size: 1px;
+        margin: 0;
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      video {
+        display: block;
+        inline-size: 100%;
+        block-size: 100vh;
+      }
+
+      video:focus-visible {
+        outline: 3px solid #7ce7ff;
+        outline-offset: -3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Bee on a flower</h1>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        aria-label="Bee on a flower"
+      >
+        <source src="../assets/video/flower.mp4" type="video/mp4" />
+        <source src="../assets/video/flower.webm" type="video/webm" />
+        <track
+          src="../assets/video/flower.en.vtt"
+          kind="captions"
+          srclang="en"
+          label="English"
+          default
+        />
+        Your browser does not support HTML video.
+      </video>
+    </main>
+    <script>
+      // The parent Video story adds this parameter after its Play button is activated.
+      if (new URLSearchParams(location.search).get('autoplay') === '1') {
+        document.querySelector('video').autoplay = true;
+      }
+    </script>
+  </body>
+</html>

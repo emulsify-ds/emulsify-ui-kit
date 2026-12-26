@@ -1,0 +1,84 @@
+@use '../../base' as *;
+
+// Shared by Air and Classic. Structure only keeps the native state change.
+@mixin motion {
+  @media screen and (scripting: enabled) {
+    // Scroll to the final layout for links and browser search.
+    .accordion__item[data-accordion-reveal] {
+      > .accordion__item__panel,
+      > .accordion__item__heading .accordion__item__cta .cta__icon {
+        transition-property: none;
+      }
+    }
+
+    @include motion-safe {
+      .accordion__item .accordion__item__cta {
+        .cta__icon {
+          @include state-transition(transform, $category: spatial);
+        }
+
+        &[aria-expanded='true'] .cta__icon {
+          @include state-enter;
+        }
+      }
+    }
+
+    // Keep the content searchable. The same discrete transition guards focus
+    // during a fade and during a fold in browsers that can interpolate auto.
+    @supports (transition-behavior: allow-discrete) and
+      (content-visibility: hidden) {
+      .accordion__item__panel {
+        @include state-transition(
+          (opacity, content-visibility),
+          $allow-discrete: true,
+          $category: feedback
+        );
+
+        &[hidden='until-found' i] {
+          opacity: 0;
+        }
+
+        &:not([hidden]) {
+          @include state-enter;
+        }
+
+        &:focus-within {
+          transition-property: none;
+        }
+      }
+
+      @include motion-safe {
+        @supports (interpolate-size: allow-keywords) {
+          $duration: motion-duration(structural);
+          $fade: calc($duration * 0.7);
+
+          .accordion__item__panel {
+            @include state-transition(
+              (block-size, content-visibility, opacity, overflow),
+              $allow-discrete: true,
+              $category: structural
+            );
+
+            interpolate-size: allow-keywords;
+            transition-duration: $duration, $duration, $fade, 0s;
+
+            &[hidden='until-found' i] {
+              overflow: clip;
+              block-size: 0;
+            }
+
+            &:not([hidden]) {
+              // Measure auto immediately. Release clipping once the fold finishes.
+              transition-delay: 0s, 0s, calc($duration * 0.3), $duration;
+              transition-behavior: normal, normal, normal, allow-discrete;
+            }
+          }
+
+          .accordion__item__panel__inner {
+            interpolate-size: numeric-only;
+          }
+        }
+      }
+    }
+  }
+}
