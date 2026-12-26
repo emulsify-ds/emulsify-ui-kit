@@ -15,23 +15,26 @@
     min-inline-size: 0;
   }
 
-  .tags__link {
+  .tags__link,
+  .tags__remove {
     display: inline-flex;
     align-items: center;
     min-inline-size: target-size(24);
     min-block-size: target-size(24);
-    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
 
-    &[data-tag-status] {
-      gap: space(4);
-    }
+  .tags__link {
+    gap: space(4);
+    overflow-wrap: anywhere;
+  }
+
+  .tags__remove {
+    flex: none;
+    justify-content: center;
   }
 
   .tags__icon {
-    --icon-size: #{space(16)};
-  }
-
-  .tags[data-tags-style='removable'] .tags__link {
-    gap: space(8);
+    --icon-size: 0.875rem;
   }
 }

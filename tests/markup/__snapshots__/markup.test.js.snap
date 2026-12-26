@@ -10822,7 +10822,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-16 role sets the 16 step of the spacing scale. accordion announcement audio-player back-to-top banner callout code container cta detail-list disclosure embed footer form-input forms gallery header hero jump-menu language link-group list main offcanvas page-title placeholder process-list pull-quote slider status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--space-16 role sets the 16 step of the spacing scale. accordion announcement audio-player back-to-top banner callout code container cta detail-list disclosure embed footer form-input forms gallery header hero jump-menu language link-group list main offcanvas page-title placeholder process-list pull-quote slider status table tabs teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --space-16"
@@ -10846,7 +10846,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 1rem
               </code>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, callout, code, container, cta, detail-list, disclosure, embed, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, list, main, offcanvas, page-title, placeholder, process-list, pull-quote, slider, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, callout, code, container, cta, detail-list, disclosure, embed, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, list, main, offcanvas, page-title, placeholder, process-list, pull-quote, slider, status, table, tabs, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -47484,54 +47484,60 @@ exports[`Examples/Listing Page ListingPage 1`] = `
                 <li
                   class="tags__item"
                 >
-                  <a
+                  <span
                     class="js-tags__link tags__link"
-                    href="/events?format=in-person"
                   >
-                     
-                    <span
-                      class="tags__remove-label visually-hidden"
+                    Workshop
+                    <a
+                      class="tags__remove"
+                      href="/events?format=in-person"
                     >
-                      Remove filter: 
-                    </span>
-                    Workshop 
-                    <svg
-                      aria-hidden="true"
-                      class="icon tags__icon"
-                      focusable="false"
-                      viewBox="0 -960 960 960"
-                    >
-                      <path
-                        d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
-                      />
-                    </svg>
-                  </a>
+                      <span
+                        class="tags__remove-label visually-hidden"
+                      >
+                        Remove filter: Workshop
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="icon tags__icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </a>
+                  </span>
                 </li>
                 <li
                   class="tags__item"
                 >
-                  <a
+                  <span
                     class="js-tags__link tags__link"
-                    href="/events?type=workshop"
                   >
-                     
-                    <span
-                      class="tags__remove-label visually-hidden"
+                    In person
+                    <a
+                      class="tags__remove"
+                      href="/events?type=workshop"
                     >
-                      Remove filter: 
-                    </span>
-                    In person 
-                    <svg
-                      aria-hidden="true"
-                      class="icon tags__icon"
-                      focusable="false"
-                      viewBox="0 -960 960 960"
-                    >
-                      <path
-                        d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
-                      />
-                    </svg>
-                  </a>
+                      <span
+                        class="tags__remove-label visually-hidden"
+                      >
+                        Remove filter: In person
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="icon tags__icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </a>
+                  </span>
                 </li>
               </ul>
               <div
@@ -172544,6 +172550,176 @@ exports[`src/components/tags/tags.component.yml schema args 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/tags/tags.component.yml tags__appearance = "outline" 1`] = `
+<DocumentFragment>
+  <ul
+    class="tags"
+    data-tags-appearance="outline"
+    role="list"
+  >
+     
+    <li
+      class="tags__item"
+    >
+      <span
+        class="js-tags__link tags__link"
+      >
+        Community
+      </span>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="primary"
+        href="/topics/photography"
+      >
+        Photography
+      </a>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="green"
+        href="/topics/outdoors"
+      >
+        Outdoors
+      </a>
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
+exports[`src/components/tags/tags.component.yml tags__appearance = "plain" 1`] = `
+<DocumentFragment>
+  <ul
+    class="tags"
+    data-tags-appearance="plain"
+    role="list"
+  >
+     
+    <li
+      class="tags__item"
+    >
+      <span
+        class="js-tags__link tags__link"
+      >
+        Community
+      </span>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="primary"
+        href="/topics/photography"
+      >
+        Photography
+      </a>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="green"
+        href="/topics/outdoors"
+      >
+        Outdoors
+      </a>
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
+exports[`src/components/tags/tags.component.yml tags__appearance = "soft" 1`] = `
+<DocumentFragment>
+  <ul
+    class="tags"
+    role="list"
+  >
+     
+    <li
+      class="tags__item"
+    >
+      <span
+        class="js-tags__link tags__link"
+      >
+        Community
+      </span>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="primary"
+        href="/topics/photography"
+      >
+        Photography
+      </a>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="green"
+        href="/topics/outdoors"
+      >
+        Outdoors
+      </a>
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
+exports[`src/components/tags/tags.component.yml tags__appearance = null 1`] = `
+<DocumentFragment>
+  <ul
+    class="tags"
+    role="list"
+  >
+     
+    <li
+      class="tags__item"
+    >
+      <span
+        class="js-tags__link tags__link"
+      >
+        Community
+      </span>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="primary"
+        href="/topics/photography"
+      >
+        Photography
+      </a>
+    </li>
+    <li
+      class="tags__item"
+    >
+      <a
+        class="js-tags__link tags__link"
+        data-tag-color="green"
+        href="/topics/outdoors"
+      >
+        Outdoors
+      </a>
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
 exports[`src/components/tags/tags.component.yml tags__style = "default" 1`] = `
 <DocumentFragment>
   <ul
@@ -172597,56 +172773,62 @@ exports[`src/components/tags/tags.component.yml tags__style = "removable" 1`] = 
     <li
       class="tags__item"
     >
-      <a
+      <span
         class="js-tags__link tags__link"
         data-tag-color="primary"
-        href="/topics/photography"
       >
-         
-        <span
-          class="tags__remove-label visually-hidden"
+        Photography
+        <a
+          class="tags__remove"
+          href="/topics/photography"
         >
-          Remove filter: 
-        </span>
-        Photography 
-        <svg
-          aria-hidden="true"
-          class="icon tags__icon"
-          focusable="false"
-          viewBox="0 -960 960 960"
-        >
-          <path
-            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
-          />
-        </svg>
-      </a>
+          <span
+            class="tags__remove-label visually-hidden"
+          >
+            Remove filter: Photography
+          </span>
+          <svg
+            aria-hidden="true"
+            class="icon tags__icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+            />
+          </svg>
+        </a>
+      </span>
     </li>
     <li
       class="tags__item"
     >
-      <a
+      <span
         class="js-tags__link tags__link"
         data-tag-color="green"
-        href="/topics/outdoors"
       >
-         
-        <span
-          class="tags__remove-label visually-hidden"
+        Outdoors
+        <a
+          class="tags__remove"
+          href="/topics/outdoors"
         >
-          Remove filter: 
-        </span>
-        Outdoors 
-        <svg
-          aria-hidden="true"
-          class="icon tags__icon"
-          focusable="false"
-          viewBox="0 -960 960 960"
-        >
-          <path
-            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
-          />
-        </svg>
-      </a>
+          <span
+            class="tags__remove-label visually-hidden"
+          >
+            Remove filter: Outdoors
+          </span>
+          <svg
+            aria-hidden="true"
+            class="icon tags__icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+            />
+          </svg>
+        </a>
+      </span>
     </li>
   </ul>
 </DocumentFragment>

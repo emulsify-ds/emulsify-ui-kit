@@ -52,7 +52,13 @@ test.each([
     const list = render({
       tags__items: [
         { title, status, color: 'green' },
-        { title, status, color: 'teal', url: '/status' },
+        {
+          title,
+          status,
+          color: 'teal',
+          url: '/status',
+          icon: iconName ? 'tag' : null,
+        },
       ],
     });
     const tags = [...list.querySelectorAll('.tags__link')];
@@ -76,6 +82,28 @@ test.each([
         expect(icon).toBeNull();
       }
     }
+  },
+);
+
+test.each(['soft', 'outline', 'plain', 'unknown', null])(
+  'renders %s appearance with a decorative leading icon',
+  (appearance) => {
+    const list = render({
+      tags__appearance: appearance,
+      tags__items: [
+        { title: 'Family', icon: 'tag' },
+        { title: 'News', url: '/news', icon: 'star-solid' },
+      ],
+    });
+    expect(list.dataset.tagsAppearance).toBe(
+      ['outline', 'plain'].includes(appearance) ? appearance : undefined,
+    );
+    for (const tag of list.querySelectorAll('.tags__link')) {
+      expect(
+        tag.firstElementChild.matches('svg.tags__icon[aria-hidden="true"]'),
+      ).toBe(true);
+    }
+    expect(list.querySelector('a').textContent.trim()).toBe('News');
   },
 );
 
@@ -145,7 +173,10 @@ test('renders removable filter links with a visible title and an accessible acti
   const link = list.querySelector('a');
   const prefix = link.querySelector('.visually-hidden');
   expect(link.textContent.trim()).toBe('Remove filter: Health');
-  expect(prefix.textContent.trim()).toBe('Remove filter:');
+  expect(prefix.textContent.trim()).toBe('Remove filter: Health');
+  expect(link.classList.contains('tags__remove')).toBe(true);
+  expect(link.parentElement.matches('span.tags__link')).toBe(true);
+  expect(link.previousSibling.textContent.trim()).toBe('Health');
   expect(link.getAttribute('href')).toBe('?topic=education&sort=newest');
 
   const icon = link.lastElementChild;
@@ -180,7 +211,7 @@ test('uses generated links in removable mode even when the item slot is supplied
     tags__items_content: '<li>Static item</li>',
   };
   const list = render(props);
-  expect(list.querySelector('li > a').textContent.trim()).toBe(
+  expect(list.querySelector('li > span > a').textContent.trim()).toBe(
     'Remove filter: Health',
   );
   expect(list.children).toHaveLength(1);
@@ -190,7 +221,7 @@ test('uses generated links in removable mode even when the item slot is supplied
   {% endembed %}`);
   document.body.innerHTML = composed.render(props);
   expect(document.querySelectorAll('ul > li')).toHaveLength(1);
-  expect(document.querySelector('ul > li > a').textContent.trim()).toBe(
+  expect(document.querySelector('ul > li > span > a').textContent.trim()).toBe(
     'Remove filter: Health',
   );
 });
