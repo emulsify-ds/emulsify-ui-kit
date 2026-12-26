@@ -13250,7 +13250,7 @@
             "null"
           ],
           "title": "Headers",
-          "description": "Column headers as cells or rows of cells. For vertical tables, pass one row header per body row.",
+          "description": "Column headers as cells or rows of cells. Set sort to ascending, descending or none for sortable headers. For vertical tables, pass one row header per body row.",
           "required": false
         },
         {
@@ -13315,7 +13315,7 @@
             "null"
           ],
           "title": "Rows",
-          "description": "Rows with cells and optional attributes. A cell can be text or an object with content, tag, header, scope, colspan, numeric and attributes.",
+          "description": "Rows with cells and optional attributes. A cell can be text or an object with content, tag, header, scope, colspan, numeric, select and attributes. Set select on the checkbox column in both head and body.",
           "required": false
         },
         {
@@ -13360,6 +13360,7 @@
         "block": "table",
         "elements": [
           "table__cell",
+          "table__indicator",
           "table__scroll"
         ],
         "modifiers": [
@@ -13383,6 +13384,14 @@
           "data-table-overflow": [],
           "data-table-scroll-label": [
             "Scrollable table"
+          ],
+          "data-table-select": [
+            "true"
+          ],
+          "data-table-sort": [
+            "ascending",
+            "descending",
+            "none"
           ],
           "data-table-sticky": [
             "false",

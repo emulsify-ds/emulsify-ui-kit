@@ -63,7 +63,7 @@
     }
 
     // Leave room for a readable second column even in a narrow region.
-    > table > * > tr > :is(th, td):first-child {
+    > table > * > tr > :is(:first-child, [data-table-select] + th) {
       min-inline-size: min(8rem, 38cqi);
     }
 
@@ -71,12 +71,30 @@
       > table
       > *
       > tr
-      > th[scope='row']:first-child {
+      > th[scope='row']:is(:first-child, [data-table-select] + th) {
       position: sticky;
       z-index: 2;
       inset-inline-start: 0;
       color: CanvasText;
       background-color: Canvas;
     }
+  }
+
+  .table__scroll > table > * > tr > [data-table-select]:first-child {
+    inline-size: 1%;
+    min-inline-size: 0;
+    white-space: nowrap;
+
+    input[type='checkbox'] {
+      @include target-size(24);
+    }
+  }
+
+  .table__indicator {
+    margin-inline-start: 0.25em;
+  }
+
+  [data-table-sort='none'] > .table__indicator {
+    opacity: 0.65;
   }
 }

@@ -8292,6 +8292,14 @@
         "data-table-scroll-label": [
           "Scrollable table"
         ],
+        "data-table-select": [
+          "true"
+        ],
+        "data-table-sort": [
+          "ascending",
+          "descending",
+          "none"
+        ],
         "data-table-sticky": [
           "false",
           "true"
@@ -8300,6 +8308,7 @@
       },
       "elements": [
         "table__cell",
+        "table__indicator",
         "table__scroll"
       ],
       "events": {

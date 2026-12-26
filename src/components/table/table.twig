@@ -6,8 +6,8 @@
  # - table__hover: Highlight rows, columns, both or neither. By default the highlight follows the orientation.
  # - table__sticky_heads: Keep the head row and narrow leading row headers in view while scrolling.
  # - table__caption: Brief description of the table.
- # - table__header: Column headers as cells or rows of cells. For vertical tables, pass one row header per body row.
- # - table__rows: Rows with cells and optional attributes. A cell can be text or an object with content, tag, header, scope, colspan, numeric and attributes.
+ # - table__header: Column headers as cells or rows of cells. Set sort to ascending, descending or none for sortable headers. For vertical tables, pass one row header per body row.
+ # - table__rows: Rows with cells and optional attributes. A cell can be text or an object with content, tag, header, scope, colspan, numeric, select and attributes. Set select on the checkbox column in both head and body.
  # - table__footer: Footer cells or rows with cells. Cells default to data cells.
  # - table__colgroups: Each group has optional attributes and a list of columns with attributes.
  # - table__empty: Optional message when no rows are present.
@@ -112,6 +112,7 @@
                   table_cell: cell,
                   table__base_class: table__base_class,
                   default_scope: section == 'thead' ? 'col' : 'row',
+                  sortable: section == 'thead' and not vertical,
                 }, with_context: false) }}
               {% endfor %}
             </tr>

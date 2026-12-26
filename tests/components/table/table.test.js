@@ -156,3 +156,58 @@ test.each(['both', 'rows', 'columns', 'none'])(
     expect(renderTable({ table__hover: hover }).dataset.tableHover).toBe(hover);
   },
 );
+
+test.each(['ascending', 'descending'])(
+  'marks only the %s column as sorted',
+  (sort) => {
+    const region = renderTable({
+      table__header: [
+        { content: '<a href="?sort=room">Room</a>', sort },
+        {
+          content: '<button>Seats</button>',
+          sort: 'none',
+          attributes: { 'aria-sort': 'ascending' },
+        },
+        'Cost',
+      ],
+    });
+    const [room, seats, cost] = region.querySelectorAll('th');
+    expect(region.querySelectorAll('[aria-sort]')).toHaveLength(1);
+    expect(room.getAttribute('aria-sort')).toBe(sort);
+    expect(room.querySelector('a').textContent).toBe('Room');
+    expect(room.querySelector('[aria-hidden]').textContent).toBe(
+      sort === 'ascending' ? '↑' : '↓',
+    );
+    expect(seats.dataset.tableSort).toBe('none');
+    expect(seats.querySelector('[aria-hidden]').textContent).toBe('↕');
+    expect(cost.querySelector('[aria-hidden]')).toBeNull();
+  },
+);
+
+test('respects the sort attribute and marks only the bulk checkbox column', () => {
+  const region = renderTable({
+    table__header: [
+      { content: 'Select', select: true, attributes: { class: 'select-all' } },
+      { content: 'Program', attributes: { 'aria-sort': 'descending' } },
+      { content: 'Seats', attributes: { 'aria-sort': 'none' } },
+    ],
+    table__rows: [
+      {
+        cells: [
+          { content: '<input type="checkbox">', select: true },
+          { tag: 'th', content: 'Ceramics' },
+          { content: '<input type="checkbox" checked>' },
+        ],
+      },
+    ],
+  });
+  expect(region.querySelectorAll('[aria-sort]')).toHaveLength(1);
+  expect(region.querySelector('[aria-sort]').dataset.tableSort).toBe(
+    'descending',
+  );
+  expect(
+    region.querySelector('th.select-all[data-table-select]'),
+  ).not.toBeNull();
+  expect(region.querySelectorAll('td[data-table-select]')).toHaveLength(1);
+  expect(region.querySelector('td[data-table-select] + th').scope).toBe('row');
+});
