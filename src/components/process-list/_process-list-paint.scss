@@ -1,8 +1,8 @@
 @use '../../base' as *;
 
 @mixin steps($hairline, $line, $marker) {
-  $size: var(--local-process-list-marker-size);
-  $offset: var(--local-process-list-marker-offset);
+  $size: var(--local-step-size, 3rem);
+  $offset: var(--local-step-offset, 0px);
 
   :where(.process-list__text) {
     @include formatted-text($include-structure: false);
@@ -36,12 +36,17 @@
   .process-list__item::before {
     content: '';
     position: absolute;
-    inset-block: calc($offset + $size) calc(-1 * #{space(24)} - $offset);
+    inset-block: calc($offset + $size) calc(-1.5rem - $offset);
     inset-inline: 0;
-    grid-column: marker / span 1;
+    grid-column: m / span 1;
     inline-size: var(--bw-md);
     margin-inline: auto;
     background-color: $line;
+  }
+
+  [data-process-list-style='timeline'] > li {
+    --local-step-size: 0.75rem;
+    --local-step-offset: 0.5rem;
   }
 
   .process-list__item:last-child::before {
@@ -72,7 +77,7 @@
     }
   }
 
-  @container process-columns (min-width: 0) {
+  @container steps (min-width: 0) {
     // Bridge the gap between the centered markers, in either direction.
     .process-list__item::before {
       inset-block: calc(($size - var(--bw-md)) / 2) auto;

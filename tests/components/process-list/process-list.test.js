@@ -161,12 +161,16 @@ test('shows dates before step headings while preserving timeline order', () => {
 
 test('renders authored list items as given and uses the slot in place of generated steps', () => {
   const section = render({
+    process_list__style: 'timeline',
+    process_list__alternate: true,
+    process_list__layout: 'horizontal',
     process_list__items: [{ heading: 'Generated item' }],
     process_list__items_content:
       '<li class="authored"><p>Composed item</p></li>',
   });
 
   expect(section.querySelector('ol').children).toHaveLength(1);
+  expect(Object.keys(section.querySelector('ol').dataset)).toEqual([]);
   expect(section.querySelector('ol > li.authored > p').textContent).toBe(
     'Composed item',
   );

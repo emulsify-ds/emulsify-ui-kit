@@ -48,8 +48,9 @@
   {%- endblock -%}
 {% endset %}
 
+{% set process_list_generated = composed_items|trim is empty %}
 {% set rendered_items %}
-  {% if composed_items|trim is not empty %}
+  {% if not process_list_generated %}
     {{ composed_items }}
   {% else %}
     {% set number = process_list_start %}
@@ -118,9 +119,9 @@
           class: bem('list', [], process_list__base_class),
           role: 'list',
           start: process_list_start != 1 ? process_list_start : null,
-          'data-process-list-style': process_list_style,
-          'data-process-list-layout': process_list__layout == 'horizontal' ? 'horizontal' : 'vertical',
-          'data-process-list-alternate': process_list_style == 'timeline' and process_list__alternate ? 'true' : null,
+          'data-process-list-style': process_list_generated ? process_list_style : null,
+          'data-process-list-layout': process_list_generated ? (process_list__layout == 'horizontal' ? 'horizontal' : 'vertical') : null,
+          'data-process-list-alternate': process_list_generated and process_list_style == 'timeline' and process_list__alternate ? 'true' : null,
         } %}
         <ol {{ add_attributes(process_list__list_attributes) }}>{{ rendered_items }}</ol>
       {% endif %}

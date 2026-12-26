@@ -10851,7 +10851,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-20 role sets the 20 step of the spacing scale. accordion cta detail-list footer form-input forms gallery grid hero language list process-list status tabs teaser"
+              data-token-keywords="--space-20 role sets the 20 step of the spacing scale. accordion cta detail-list footer form-input forms gallery grid hero language list status tabs teaser"
             >
               <button
                 aria-label="Copy --space-20"
@@ -10875,7 +10875,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 1.25rem
               </code>
               <p>
-                Used by accordion, cta, detail-list, footer, form-input, forms, gallery, grid, hero, language, list, process-list, status, tabs, teaser.
+                Used by accordion, cta, detail-list, footer, form-input, forms, gallery, grid, hero, language, list, status, tabs, teaser.
               </p>
             </li>
             <li
@@ -10967,7 +10967,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-48 role sets the 48 step of the spacing scale. accordion announcement back-to-top container forms hero page-title placeholder process-list tabs text-with-media"
+              data-token-keywords="--space-48 role sets the 48 step of the spacing scale. accordion announcement back-to-top container forms hero page-title placeholder tabs text-with-media"
             >
               <button
                 aria-label="Copy --space-48"
@@ -10991,7 +10991,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 3rem
               </code>
               <p>
-                Used by accordion, announcement, back-to-top, container, forms, hero, page-title, placeholder, process-list, tabs, text-with-media.
+                Used by accordion, announcement, back-to-top, container, forms, hero, page-title, placeholder, tabs, text-with-media.
               </p>
             </li>
             <li
