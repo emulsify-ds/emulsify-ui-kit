@@ -4,6 +4,7 @@
 
 import { heroStory, rollingStats, storyPreviews } from './storybook-cases.mjs';
 import { checkFontCoverage, measureFonts } from './layout-fonts.mjs';
+import { checkTableLayout } from './table-check.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -100,6 +101,19 @@ for (const viewport of [
       viewport,
     },
   );
+}
+const tableStory = 'components-table--table';
+for (const viewport of [...viewports, { width: 768, height: 768 }]) {
+  // The default horizontal preview already runs at 320 and 1280.
+  if (viewport.width === 768) checks.push({ id: tableStory, viewport });
+  if (viewport.width === 320)
+    checks.push({
+      id: tableStory,
+      args: 'tablePreview:wide;table__sticky_heads:!false',
+      viewport,
+    });
+  for (const preview of ['vertical', 'wide', 'long', 'records'])
+    checks.push({ id: tableStory, args: 'tablePreview:' + preview, viewport });
 }
 const threshold = 0.1;
 const clsAllowlist = {};
@@ -525,6 +539,10 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
     if (example) measurements.fonts = await measureFonts(page, values, issues);
     if (openers.has(id)) {
       for (const problem of await page.evaluate(checkHero, args))
+        issues.add(problem);
+    }
+    if (id === tableStory) {
+      for (const problem of await page.evaluate(checkTableLayout, args))
         issues.add(problem);
     }
     if (args?.endsWith('__submenu_layout:mega')) {

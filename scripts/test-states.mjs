@@ -6,6 +6,7 @@ import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import { contrastRatio } from '../src/util/color.js';
 import { checkMenus } from './menu-states.mjs';
+import { checkTableStates } from './table-check.mjs';
 import {
   startPaletteServer,
   storybookGlobals,
@@ -528,13 +529,16 @@ try {
   assert.equal(failed, 0, `${failed} state checks failed`);
   for (const skin of ['air', 'classic', 'none']) {
     const scenario = { skin, colorway: values.colorway, variation: 'dark' };
-    await checkMenus({
+    const context = {
+      hoverControl,
       page,
       skin,
       open: (story, args) =>
         open(page, server.baseUrl, scenario, { story, args }),
       settle: () => settle(page),
-    });
+    };
+    await checkMenus(context);
+    await checkTableStates(context);
   }
 } finally {
   try {
