@@ -54,6 +54,15 @@ Place [Back to Top](../src/components/back-to-top/back-to-top.docs.js) after lon
 
 Place [Footer](../src/components/footer/footer.docs.js) after the main landmark and outside sectioning elements so its native footer is exposed as contentinfo.
 
+## Table
+
+Each `table__rows` item has `cells` and optional `attributes`. Pass text or a cell object with `content`. Keep labels and records in reading order.
+
+- Horizontal is the default. Pass column headings in `table__header` and one row per record. Use `tag: th` or `header: true` for a row label. In a vertical table, pass a flat `table__header` list with one label per body row, then the record values across each row. The component inserts the scoped row labels. Keep `scope`, `colspan` and cell `attributes` for grouped headings.
+- `numeric: true` aligns values to the inline end and requests tabular figures. For bulk selection, mark only the checkbox column's head and body cells with `select: true`.
+- On horizontal headings, `sort` overrides `attributes['aria-sort']`. Set `ascending` or `descending` on the sorted head only. Use `none` for another sortable head and omit both keys for a static label. Supply the link or button in `content`. Sorting and bulk actions belong to the application.
+- `table__sticky_heads` defaults to true. `table__hover` defaults to null, which follows the orientation. The explicit modes are `rows`, `columns`, `both` and `none`. [Table examples and Drupal mapping](../src/components/table/table.docs.js)
+
 ## Markup props
 
 Print markup props and slots normally, with the runtime's autoescape. Component and layout templates never use `|raw` on a prop or slot. Pass a rendered field or processed text from Drupal. In WordPress, sanitize prose in PHP with `wp_kses_post()` and capture the sanitized value in an integrating Twig `{% set %}…{% endset %}` block. Emit the already sanitized value with `|raw` inside that capture so it is safe with either autoescape setting. In standalone Twig, use a site-approved HTML sanitizer before the same capture. Never mark a plain field value safe.

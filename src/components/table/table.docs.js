@@ -30,11 +30,37 @@ Use Text for a table that belongs to an editorial field. Both use the shared tab
 
 An optional caption describes the table. The head, body, and foot contain rows of column headers, row headers, and data cells.
 
-Rendered cell content keeps its own formatting within the styled table.
+Each \`table__rows\` entry has a \`cells\` array. Use text, or pass a cell with \`content\` and optional \`tag\`, \`header\`, \`scope\`, \`colspan\` and \`attributes\`. Cell content keeps its own formatting. Set \`numeric: true\` for end-aligned tabular figures.
+
+**Horizontal** puts one program in each row. **Vertical** puts one program in each column. Supply the data in reading order. In a vertical table, pass a flat list of field labels in \`table__header\` and one body row per field. Table inserts the corresponding row header at the start of each row.
+
+\`\`\`yaml
+# Horizontal
+table__header: [Program, Seats]
+table__rows:
+  - cells: [{ tag: th, content: Ballet }, { numeric: true, content: 16 }]
+  - cells: [{ tag: th, content: Choir }, { numeric: true, content: 24 }]
+
+# The same records in a vertical table
+---
+table__orientation: vertical
+table__header: [Program, Seats]
+table__rows:
+  - cells: [Ballet, Choir]
+  - cells: [{ numeric: true, content: 16 }, { numeric: true, content: 24 }]
+\`\`\`
 
 ## Variants
 
-Pass footer cells for totals and an empty message when no rows are available. Wrap wide tables in the same component so their content scrolls within the available width.
+Choose **Table Preview** in Controls. Horizontal lets you edit the orientation, number of records and number of fields. Vertical shows the transposed schedule. Wide has 14 fields and Long has 30 programs. Records shows a bulk listing with sorting links, selection checkboxes and row actions. Its layout is fixed.
+
+With \`table__hover\` unset, a pointer highlights a row in a horizontal table and a column in a vertical one. Choose \`rows\`, \`columns\`, \`both\` or \`none\` to override it. Column highlighting includes cells spanning the same columns. A focused link also highlights its row.
+
+**Sticky heads** are on by default. When the table fits across the page, its head follows the page below a sticky Header. A wide table scrolls horizontally. If it is also taller than 80% of the small viewport height, its region scrolls vertically and the head sticks inside. The leading row headers stay visible unless they exceed 40% of the scroll region. Set \`table__sticky_heads: false\` to disable sticking and the height cap. Pass footer cells for totals or \`table__empty\` for an empty result.
+
+**Records** use \`sort\` on horizontal head cells. Use \`ascending\` or \`descending\` only on the active column, \`none\` on the other sortable columns and omit it elsewhere. If omitted, the cell's own \`attributes['aria-sort']\` supplies the direction. Supply a link for a new page or a button for a scripted sort. Table displays the current order and never reorders data.
+
+Set \`select: true\` on the bulk checkbox column's head and data cells. This narrow column scrolls away before the following row header sticks. Only a checked box in a marked cell selects the row, including without JavaScript.
 
 ## Accessibility
 
@@ -45,7 +71,8 @@ Native cells and headers keep their relationships without JavaScript. The focusa
 ### Testing checklist
 
 - At an overflowing width, tab to the labelled scroll region, scroll with the keyboard, and then tab out.
-- With a screen reader, verify the caption and row and column header associations.
+- With a screen reader, check the caption and header associations in both orientations. Only the sorted column should announce a direction.
+- In Records, tab to each sorting link. Press Space on a row checkbox and verify the row highlight and selection bar.
 - At 400% zoom, check that any horizontal scrolling stays inside the table region and content is reachable.
 - Check contrast for header and cell text, separators that convey meaning, and scroll-region focus in light and dark variations.
 - Disable JavaScript and verify the table caption, header relationships, and data are still rendered.
@@ -71,6 +98,20 @@ Pass Drupal's header, rows, footer, and caption variables as \`table__header\`, 
 }, with_context: false) }}
 \`\`\`
 
+#### Sorting and bulk actions
+
+- **Core tables.** In \`#header\`, \`field\` identifies a sortable column. Keep Drupal's prepared \`content\` link and attributes on the header. Read the current direction from \`aria-sort\`, and set \`sort: 'none'\` for the other sortable columns. The URL requests the next order. [Core TableSort](https://git.drupalcode.org/project/drupal/-/blob/12.0.1/core/lib/Drupal/Core/Utility/TableSort.php)
+- **Views.** In \`views-view-table.html.twig\`, \`column.url\` identifies a sortable field. Preserve the wrapper, link, \`column.title\`, \`column.content\` and \`column.sort_indicator\`. Use \`column.attributes['aria-sort']\` for the sorted head and \`sort: 'none'\` for the remaining linked heads. Preserve header IDs and the matching \`headers\` on body cells when mapping \`row.columns\` into \`cells\`. [Views table template](https://git.drupalcode.org/project/drupal/-/blob/12.0.1/core/modules/views/templates/views-view-table.html.twig)
+- **Bulk selection.** Keep the \`select-all\` class on the header and set \`select: true\` on that cell and its matching body cells. Preserve the form checkboxes in \`td\` and the \`core/drupal.tableselect\` attachment. Drupal adds the select-all control. [Core selection behavior](https://git.drupalcode.org/project/drupal/-/blob/12.0.1/core/misc/tableselect.js)
+
+For listings that use Table, override \`tablesort-indicator.html.twig\` to keep the translated next action in the link. Table draws the visible arrow itself. Scope the override to these listings if other tables still need Drupal's graphic.
+
+\`\`\`twig
+<span class="visually-hidden">
+  {{ style == 'asc' ? 'Sort ascending'|t : 'Sort descending'|t }}
+</span>
+\`\`\`
+
 ### WordPress
 
 Map table field data to columns and rows. Supply a descriptive caption and use a list of cells for each row. [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
@@ -87,7 +128,9 @@ Map table field data to columns and rows. Supply a descriptive caption and use a
 
 The table inherits the surrounding colorway. Override \`--table-header-background\` and \`--table-stripe-background\` to change the surfaces. Set \`--table-border-color\` or \`--table-padding\` to adjust the cell borders or inset.
 
-Structure keeps the table layout, a small gap between cell contents, and keyboard scrolling for wide tables.
+For dense listings, try \`--table-padding: 0.5rem\` on the wrapper. Keep sticky surfaces opaque. Air and Classic stripe horizontal records, separate vertical records with rules and show shadows where more content is available. Forced colors use system lines and a Highlight selection bar. Text's existing scroll wrappers gain edge shadows and keep their editorial table layout.
+
+Structure only keeps native headers, scrolling, opaque sticky surfaces and sort arrows. The resize behavior enables keyboard scrolling only when needed.
 
 ${componentStyling('table')}
 
