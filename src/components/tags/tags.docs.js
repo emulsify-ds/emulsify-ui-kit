@@ -32,19 +32,27 @@ List items supplied through \`tags__items_content\` keep their own formatting.
 
 ## Variants
 
-Tags have an outline by default. Set an item's \`color\` to \`primary\`, \`dark\`, \`yellow\`, \`green\`, or \`highlight\` for a tint from the active colorway. Highlight pairs a tint of the theme's highlight role with its highlight text role. A CSS color also works as a custom tint when the Drupal behavior is attached.
+Choose an appearance with \`tags__appearance\`.
 
-Set \`tags__style: 'removable'\` to turn linked items into removal links with an × icon. For each item, supply the URL for the collection after removing that filter. Only items with valid destinations render in this style. Pass them as \`tags__items\`.
+- **Soft** (default) puts bold text on a quiet tint.
+- **Outline** draws a thin border and leaves the background clear.
+- **Plain** places a small dot before each label.
 
-Set an item’s \`status\` to \`neutral\`, \`info\`, \`success\`, \`warning\`, or \`error\`. Status takes precedence over \`color\`. A non-neutral status adds a decorative icon before the title and a matching tint. Neutral keeps the title without a tint or icon. Use the Statuses story control to preview all five.
+Set an item's \`icon\` to an Icon name such as \`tag\` to add a decorative 14px symbol. Use \`color\` to tint a soft label or a plain dot. Choose \`primary\`, \`dark\`, \`yellow\`, \`green\`, or \`highlight\`. A CSS color also works when the Tags behavior is attached.
+
+In **Tags Context**, choose **Beside a CTA** to compare a topic with an action. **Inside a Teaser** shows static labels so the summary stays free of interactive content.
+
+Set \`tags__style: 'removable'\` for applied filters. The title remains text. Only the × links to the collection with that filter removed. Supply each removal URL through \`tags__items\`. Items without a valid destination are omitted.
+
+Use \`status\` for \`neutral\`, \`info\`, \`success\`, \`warning\`, or \`error\`. Status takes precedence over \`color\`. The four non-neutral states supply a shared symbol in place of the optional icon. Always name the state in the label.
 
 ## Accessibility
 
-Tags preserve list semantics with markers hidden. Links have a visible underline and focus indicator. Static labels stay outside the tab order. Labels use colorway foreground colors, including when an accent is present.
+Tags preserve list semantics with markers hidden. Linked and static tags have no underline. In Air and Classic, hover and keyboard focus deepen the fill and a press adds a flat wash. Focus also draws a ring. Static labels stay outside the tab order.
 
 Links use their native keyboard behavior. Give each status tag a title that describes the state, such as “Payment overdue.” Its icon and tint support that label. The list, status icons, and valid links render without JavaScript. Check custom colors wherever they are configured.
 
-Removal links include the visually hidden \`tags__remove_label\` before each visible title. The English default produces names such as “Remove filter: Health.” Translate the prefix in the integration. The × icon is decorative.
+The × has its own target of at least 24 × 24 CSS pixels. Its accessible name combines the translated \`tags__remove_label\` prefix with the filter name, for example “Remove filter: Health.” The symbol is decorative.
 
 ### Testing checklist
 
@@ -87,7 +95,7 @@ Map term names and links to title and URL pairs. Pass a rendered custom list thr
 
 ## Theming
 
-The component inherits the colorway and uses its body, background, and focus roles. A status icon uses the same foreground ink as its text. For local adjustments, scope \`--tags-foreground\`, \`--tags-background\`, or \`--tags-border-color\`. Verify contrast when overriding these values.
+The component inherits the colorway’s body ink. In both skins, the bold caption and 8px inline padding fit a single line in 24px. Long labels wrap. Use \`--tags-foreground\` and \`--tags-background\` for local adjustments. The \`--tags-border-color\` hook applies to Outline. Check contrast again after overriding any color.
 
 Set \`--tags-accent\` to adjust the tint before it is mixed with the background. An individual custom color supplied in the tag data takes precedence. Without the skin, the list still wraps, retains its status and remove icons, and keeps removable links keyboard-focusable with a 24px minimum target.
 
@@ -95,7 +103,7 @@ ${componentStyling('tags')}
 
 ## Changes from 1.x
 
-Rename \`items\` to \`tags__items\`, the \`tags__items\` block to \`tags__items_content\`, and \`tags__addition_classes\` to \`tags__additional_classes\`. Use \`tags__blockname\` or \`tags__additional_classes\` in place of \`tags__base_class\`. Color values tint the background while the colorway controls the text color.
+Rename \`items\` to \`tags__items\`, the \`tags__items\` block to \`tags__items_content\`, and \`tags__addition_classes\` to \`tags__additional_classes\`. Use \`tags__base_class\` to replace the BEM block. Integrations using the earlier 2.0 markup should target \`.tags__remove\` for the removal link and choose Outline to retain the border.
 `,
   },
 };

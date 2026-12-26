@@ -304,7 +304,7 @@ Each [brand gradient](styling.md#brand-gradients) selects the dark variation of 
 
 Existing sections stay still. For a [first-paint entrance or a moving gradient](styling.md#motion-categories), opt in with `hero__entrance: true` in Air or Classic, or `container__ambient: true` on a gradient Container in Air. Load the existing `dist/layout/container/container.js` behavior for viewport tracking and translate the pause label. Leave the entrance off for Heroes replaced through AJAX.
 
-Both skins support Tags with `color: highlight`. Highlight Tags use the colorway's highlight and highlight-text roles.
+Both skins support Tags with `color: highlight`. The highlight role tints a soft label or colors a plain dot. The text uses body ink.
 
 Air uses solid fields with visible boundaries and glass for floating option lists and the date picker. Preview form controls on both backgrounds in **Kitchen sink on backgrounds**. Form Input supports `form_input__show_password_toggle: true` on password fields in either skin. The reveal button has a 44px target in Air and appears when JavaScript attaches.
 
@@ -1204,8 +1204,10 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 ### Tags
 
 - Rename `items` to `tags__items`, the `tags__items` block to `tags__items_content`, and `tags__addition_classes` to `tags__additional_classes`. Use `tags__base_class` to override the BEM block or `tags__additional_classes` to append classes.
-- Items keep `title`, `url`, and `color`. The color tints the background while text uses the active colorway foreground. Use `.tags__link` for styling linked and static labels.
-- An item’s `status` takes precedence over `color`. Neutral has no icon or tint. Info, success, warning, and error use the shared icon and accent.
+- Items keep `title`, `url`, and `color`. Add an optional `icon` by name. A status symbol takes precedence over it. Give every status a visible text label. Status takes precedence over the color accent.
+- Choose `tags__appearance: soft` (default), `outline` or `plain`. Both skins show small bold labels. The accent tints the soft fill or colors the leading dot in plain labels. Links have no underline. Hover and focus change the fill, and the focus ring remains visible.
+- If your theme uses the previous 2.0 border, set `tags__appearance: outline`. Only that appearance reads `--tags-border-color`, which now defaults to the border role. The other six hooks retain their names. Free-entry Form Input chips share the soft style.
+- Use `.tags__link` for the label surface. In the removable style this is now a span. Move link selectors and click handlers to its `.tags__remove` child. Only the × follows the URL.
 - Set `tags__style: 'removable'` for applied filters. Pass each item’s removal URL and translate `tags__remove_label` for the accessible name. Existing tags use the default style.
 
 ### Status

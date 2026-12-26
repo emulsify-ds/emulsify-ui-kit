@@ -86,6 +86,7 @@ const controls = [
 
 const pressOnly = [
   { story: 'tags--tags', target: '.tags__link[href]' },
+  { story: 'tags--tags', target: '.tags__remove', args: 'tagsStyle:removable' },
   { story: 'gallery--gallery', target: '.js-offcanvas__trigger' },
   { story: 'offcanvas--offcanvas', target: '.js-offcanvas__trigger' },
   { story: 'forms-search--search', target: '.search__submit' },
@@ -400,6 +401,30 @@ async function check(page, baseUrl, scenario, control) {
   const rest = compareHover && (await appearance(page, node, control));
   if (compareHover) await hoverControl(page, node);
   const hover = compareHover && (await appearance(page, node, control));
+  if (story === 'tags--tags') {
+    const readLabel = () =>
+      node.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          decoration: style.textDecorationLine,
+          image: style.backgroundImage,
+          shadow: style.boxShadow,
+          ink: style.color,
+          fill: style.backgroundColor,
+        };
+      });
+    const label = await readLabel();
+    assert.equal(label.decoration, 'none');
+    assert.equal(label.image, 'none');
+    assert.equal(label.shadow, 'none');
+    await hoverControl(page, node);
+    const active = await readLabel();
+    assert.notEqual(active.fill, label.fill);
+    assert.deepEqual(active, { ...label, fill: active.fill });
+    await focusControl(page, node);
+    assert.deepEqual(await readLabel(), active);
+    assert.ok((await appearance(page, node, control)).ring);
+  }
   const changed = await press(page, node, control, skin);
   const failures = changed ? [] : ['press matches hover'];
   if (marker === 'box' || marker === 'dot') {

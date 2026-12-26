@@ -387,6 +387,7 @@ function enhanceCombobox(source) {
 
   frame.id = `${source.id}--combobox`;
   frame.toggleAttribute('data-form-input-multiple', multiple);
+  frame.toggleAttribute('data-form-input-tags', tags);
   editor.id = editorId;
   editor.type = 'text';
   editor.autocomplete = 'off';

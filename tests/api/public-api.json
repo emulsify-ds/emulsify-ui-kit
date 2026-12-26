@@ -8794,6 +8794,10 @@
           "success",
           "warning"
         ],
+        "data-tags-appearance": [
+          "outline",
+          "plain"
+        ],
         "data-tags-style": [
           "removable"
         ]
@@ -8802,6 +8806,7 @@
         "tags__icon",
         "tags__item",
         "tags__link",
+        "tags__remove",
         "tags__remove-label"
       ],
       "events": {
@@ -8835,6 +8840,19 @@
             "array"
           ]
         },
+        "tags__appearance": {
+          "enum": [
+            "outline",
+            "plain",
+            "soft",
+            null
+          ],
+          "nullable": true,
+          "required": false,
+          "type": [
+            "string"
+          ]
+        },
         "tags__attributes": {
           "nullable": true,
           "required": false,
@@ -8861,6 +8879,13 @@
             "nullable": false,
             "properties": {
               "color": {
+                "nullable": true,
+                "required": false,
+                "type": [
+                  "string"
+                ]
+              },
+              "icon": {
                 "nullable": true,
                 "required": false,
                 "type": [
@@ -11583,6 +11608,7 @@
           "data-form-input-suggestions-label": [
             "Suggestions for @label"
           ],
+          "data-form-input-tags": [],
           "data-option-description": [],
           "data-option-image": [],
           "data-option-label": []

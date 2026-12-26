@@ -5538,6 +5538,7 @@
           "data-form-input-suggestions-label": [
             "Suggestions for @label"
           ],
+          "data-form-input-tags": [],
           "data-option-description": [],
           "data-option-image": [],
           "data-option-label": []
@@ -13885,6 +13886,23 @@
           "required": false
         },
         {
+          "name": "tags__appearance",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Appearance",
+          "description": "Show labels with a soft fill, an outline, or a leading dot.",
+          "required": false,
+          "enum": [
+            "soft",
+            "outline",
+            "plain",
+            null
+          ],
+          "default": "soft"
+        },
+        {
           "name": "tags__attributes",
           "type": [
             "object",
@@ -13982,6 +14000,7 @@
           "tags__icon",
           "tags__item",
           "tags__link",
+          "tags__remove",
           "tags__remove-label"
         ],
         "modifiers": [],
@@ -14002,36 +14021,22 @@
             "success",
             "warning"
           ],
+          "data-tags-appearance": [
+            "outline",
+            "plain"
+          ],
           "data-tags-style": [
             "removable"
           ]
         },
         "customProperties": {
-          "--tags-accent": [
-            "var(--clr-layer)",
-            "var(--local-tags-accent)",
-            "var(--local-tags-accent, var(--clr-background))"
-          ],
-          "--tags-background": [
-            "color-mix(in srgb, var(--tags-accent, var(--clr-layer)) 16%, var(--clr-layer))",
-            "color-mix(in srgb, var(--tags-accent, var(--local-tags-accent, var(--clr-background))) 16%, var(--clr-background))",
-            "light-dark(color-mix(in srgb, var(--tags-accent, var(--local-tags-accent)) 14%, var(--clr-background)), color-mix(in srgb, var(--tags-accent, var(--local-tags-accent)) var(--local-tags-highlight-tint-dark, 28%), var(--clr-background)))",
-            "light-dark(color-mix(in srgb, var(--tags-accent, var(--local-tags-accent)) var(--local-tags-tint-light), var(--clr-background)), color-mix(in srgb, var(--tags-accent, var(--local-tags-accent)) var(--local-tags-tint-dark), var(--clr-background)))",
-            "var(--clr-background)"
-          ],
-          "--tags-border-color": "var(--clr-link)",
-          "--tags-border-radius": [
-            "#{space(24)}",
-            "var(--r-sm)"
-          ],
-          "--tags-foreground": [
-            "var(--clr-body)",
-            "var(--clr-heading)",
-            "var(--clr-highlight-text)",
-            "var(--local-tags-color)"
-          ],
-          "--tags-gap": "#{space(8)} #{space(12)}",
-          "--tags-padding": "#{space(4)} #{space(12)}"
+          "--tags-accent": "var(--local-tags-accent, var(--clr-body))",
+          "--tags-background": "var(--local-tags-fill)",
+          "--tags-border-color": "var(--clr-border)",
+          "--tags-border-radius": "var(--r-sm)",
+          "--tags-foreground": "var(--clr-body)",
+          "--tags-gap": "#{space(8)}",
+          "--tags-padding": "0 #{space(8)}"
         },
         "customPropertyLayers": {
           "--tags-accent": "skin",

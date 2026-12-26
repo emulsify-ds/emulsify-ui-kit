@@ -243,6 +243,7 @@ test('preserves native select state and emits native events for a detailed optio
 
 test('moves tags in submission order and multiple select chips in presentation order', () => {
   const tags = mount(fixtures.tags.replace('value="HTML"', 'value="HTML,CSS"'));
+  expect(tags.editor.closest('[data-form-input-tags]')).not.toBeNull();
   const tagHandle = tags.form.querySelector('[aria-label="Reorder CSS"]');
   tagHandle.focus();
   press(tagHandle, 'ArrowLeft');
@@ -254,6 +255,7 @@ test('moves tags in submission order and multiple select chips in presentation o
   const originalOptions = [...multi.source.options];
   const handle = multi.form.querySelector('[aria-label="Reorder Boston"]');
   handle.click();
+  expect(multi.editor.closest('[data-form-input-tags]')).toBeNull();
   const move = multi.form.querySelector('.form-input__combobox-move');
   expect(document.activeElement).toBe(move);
   move.click();
