@@ -862,9 +862,26 @@ const storyStates = {
   ],
   'components-table--table': [
     {
+      label: 'vertical table',
+      args: 'tablePreview:vertical',
+      expected:
+        '.container:has([data-table-orientation="vertical"] th[scope="row"])',
+    },
+    {
       label: 'wide table',
-      args: 'wideTable:!true',
-      expected: '.container:has(.table thead th:nth-child(7))',
+      args: 'tablePreview:wide',
+      expected: '.container:has(.table thead th:nth-child(14))',
+    },
+    {
+      label: 'long table',
+      args: 'tablePreview:long',
+      expected: '.container:has(.table tbody tr:nth-child(30))',
+    },
+    {
+      label: 'records with sortable columns and row selection',
+      args: 'tablePreview:records',
+      expected:
+        '.container:has(.table th[aria-sort="ascending"] a):has(.table tbody input[type="checkbox"])',
     },
   ],
   'components-forms-form-inputs--checkbox': [
