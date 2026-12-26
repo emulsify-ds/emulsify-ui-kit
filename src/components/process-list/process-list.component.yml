@@ -76,6 +76,17 @@ props:
       description: Chooses numbered markers or a timeline with dates and dots.
       enum: [numbered, timeline, null]
       default: numbered
+    process_list__layout:
+      type: [string, 'null']
+      title: Layout
+      description: Arranges steps vertically or in equal columns when two to six items fit.
+      enum: [vertical, horizontal, null]
+      default: vertical
+    process_list__alternate:
+      type: [boolean, 'null']
+      title: Alternate timeline entries
+      description: Places successive timeline entries on opposite sides of a center line in wide vertical layouts.
+      default: false
     process_list__start:
       type: [integer, 'null']
       title: Start

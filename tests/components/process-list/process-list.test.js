@@ -54,6 +54,8 @@ test('renders numbered steps and rich text in a Container section', () => {
 
   const list = section.querySelector('ol');
   expect(list.dataset.processListStyle).toBe('numbered');
+  expect(list.dataset.processListLayout).toBe('vertical');
+  expect(list.hasAttribute('data-process-list-alternate')).toBe(false);
   expect(list.hasAttribute('start')).toBe(false);
   expect(list.getAttribute('role')).toBe('list');
   expect([...list.children].map((item) => item.tagName)).toEqual(['LI', 'LI']);
@@ -80,6 +82,51 @@ test.each([0, 7])('keeps %i as the native ordered-list start', (start) => {
     'Check your application',
   );
 });
+
+test('numbers only rendered steps and ignores alternating on numbered lists', () => {
+  const section = render({
+    process_list__layout: 'horizontal',
+    process_list__alternate: true,
+    process_list__start: 0,
+    process_list__items: [
+      { heading: 'Prepare' },
+      { heading: ' ' },
+      { heading: 'Apply' },
+    ],
+  });
+  const list = section.querySelector('ol');
+  expect(list.dataset.processListLayout).toBe('horizontal');
+  expect(list.hasAttribute('data-process-list-alternate')).toBe(false);
+  expect(
+    [...list.querySelectorAll('li > .visually-hidden')].map((number) =>
+      number.textContent.trim(),
+    ),
+  ).toEqual(['0.', '1.']);
+});
+
+test.each(['vertical', 'horizontal'])(
+  'keeps %s timeline entries in reading order when alternating',
+  (layout) => {
+    const section = render({
+      process_list__layout: layout,
+      process_list__style: 'timeline',
+      process_list__alternate: true,
+      process_list__items: [
+        { heading: 'Plant', date: 'Spring' },
+        { heading: 'Pick', date: 'Summer' },
+      ],
+    });
+    const list = section.querySelector('ol');
+    expect(list.dataset.processListLayout).toBe(layout);
+    expect(list.dataset.processListAlternate).toBe('true');
+    expect(list.querySelector('.visually-hidden')).toBeNull();
+    expect(
+      [...list.querySelectorAll('.process-list__date, .heading')].map(
+        (el) => el.textContent,
+      ),
+    ).toEqual(['Spring', 'Plant', 'Summer', 'Pick']);
+  },
+);
 
 test('shows dates before step headings while preserving timeline order', () => {
   const section = render({
@@ -114,12 +161,16 @@ test('shows dates before step headings while preserving timeline order', () => {
 
 test('renders authored list items as given and uses the slot in place of generated steps', () => {
   const section = render({
+    process_list__style: 'timeline',
+    process_list__alternate: true,
+    process_list__layout: 'horizontal',
     process_list__items: [{ heading: 'Generated item' }],
     process_list__items_content:
       '<li class="authored"><p>Composed item</p></li>',
   });
 
   expect(section.querySelector('ol').children).toHaveLength(1);
+  expect(Object.keys(section.querySelector('ol').dataset)).toEqual([]);
   expect(section.querySelector('ol > li.authored > p').textContent).toBe(
     'Composed item',
   );

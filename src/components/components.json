@@ -10599,6 +10599,17 @@
           "required": false
         },
         {
+          "name": "process_list__alternate",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Alternate timeline entries",
+          "description": "Places successive timeline entries on opposite sides of a center line in wide vertical layouts.",
+          "required": false,
+          "default": false
+        },
+        {
           "name": "process_list__attributes",
           "type": [
             "object",
@@ -10744,6 +10755,22 @@
           "required": false
         },
         {
+          "name": "process_list__layout",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Layout",
+          "description": "Arranges steps vertically or in equal columns when two to six items fit.",
+          "required": false,
+          "enum": [
+            "vertical",
+            "horizontal",
+            null
+          ],
+          "default": "vertical"
+        },
+        {
           "name": "process_list__modifiers",
           "type": [
             "array",
@@ -10878,6 +10905,13 @@
         ],
         "modifiers": [],
         "dataAttributes": {
+          "data-process-list-alternate": [
+            "true"
+          ],
+          "data-process-list-layout": [
+            "horizontal",
+            "vertical"
+          ],
           "data-process-list-style": [
             "numbered",
             "timeline"
@@ -10889,7 +10923,7 @@
             "var(--clr-border)"
           ],
           "--process-list-color-marker": [
-            "var(--clr-heading)",
+            "var(--clr-background)",
             "var(--clr-link)"
           ]
         },
@@ -10908,7 +10942,9 @@
           ]
         },
         "hooks": [],
-        "sharedClasses": []
+        "sharedClasses": [
+          "visually-hidden"
+        ]
       }
     },
     {

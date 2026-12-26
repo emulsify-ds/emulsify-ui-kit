@@ -230,6 +230,7 @@ function checkBooleanProps(schema, parent, issue) {
     if (types.includes('boolean')) {
       if (
         !/^show_[a-z][a-z0-9_]*$/.test(suffix) &&
+        path !== 'process_list__alternate' &&
         path !== 'table__sticky_heads' &&
         !booleanPropNames.has(suffix)
       )

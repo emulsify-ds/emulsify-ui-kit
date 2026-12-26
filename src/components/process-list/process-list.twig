@@ -9,6 +9,8 @@
  # - process_list__items[].content: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
  # - process_list__item__heading_level: Defaults to one level below the section heading (up to 6), or level 2 without a section heading.
  # - process_list__style: Chooses numbered markers or a timeline with dates and dots.
+ # - process_list__layout: Arranges steps vertically or in equal columns when two to six items fit.
+ # - process_list__alternate: Places successive timeline entries on opposite sides of a center line in wide vertical layouts.
  # - process_list__start: Starting number for the ordered list.
  # - process_list__base_class: Replaces the component’s own BEM classes for theme styling.
  # - process_list__blockname: Nests the component under a parent BEM block and retains its base class.
@@ -46,10 +48,12 @@
   {%- endblock -%}
 {% endset %}
 
+{% set process_list_generated = composed_items|trim is empty %}
 {% set rendered_items %}
-  {% if composed_items|trim is not empty %}
+  {% if not process_list_generated %}
     {{ composed_items }}
   {% else %}
+    {% set number = process_list_start %}
     {% for item in process_list__items|default([]) %}
       {% set item_heading = item.heading|default('')|trim %}
       {% if item_heading %}
@@ -57,7 +61,12 @@
         <li {{ add_attributes(process_list__item_attributes) }}>
           {% set process_list__marker_attributes = { class: bem('marker', [], process_list__base_class), 'aria-hidden': 'true' } %}
           <span {{ add_attributes(process_list__marker_attributes) }}></span>
-          {% if process_list_style == 'timeline' %}
+          {% if process_list_style == 'numbered' %}
+            {# Keep the ordinal accessible when CSS replaces the native marker. #}
+            {% set process_list__number_attributes = { class: bem('visually-hidden') } %}
+            <span {{ add_attributes(process_list__number_attributes) }}>{{ number }}. </span>
+            {% set number = number + 1 %}
+          {% else %}
             {% set datetime = item.datetime|default('')|trim %}
             {% set date = item.date|default('')|trim ?: datetime %}
             {% if not datetime and date matches '/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/' %}
@@ -110,7 +119,9 @@
           class: bem('list', [], process_list__base_class),
           role: 'list',
           start: process_list_start != 1 ? process_list_start : null,
-          'data-process-list-style': process_list_style,
+          'data-process-list-style': process_list_generated ? process_list_style : null,
+          'data-process-list-layout': process_list_generated ? (process_list__layout == 'horizontal' ? 'horizontal' : 'vertical') : null,
+          'data-process-list-alternate': process_list_generated and process_list_style == 'timeline' and process_list__alternate ? 'true' : null,
         } %}
         <ol {{ add_attributes(process_list__list_attributes) }}>{{ rendered_items }}</ol>
       {% endif %}

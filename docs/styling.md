@@ -236,7 +236,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Offcanvas | Updated. Panes slide from their edge and the modal scales. Both fade with the backdrop. | Fade both layers without travel or scale. |
 | Page Title | Still. Title and metadata are reading content. | CTA handles optional actions. |
 | Pager | Updated. Link ink and press feedback distinguish the page actions. | Change paint directly. |
-| Process List | Updated. The list rises once on first render. | Fade the list. |
+| Process List | Each item rises once on first render. Start items 60ms apart, with the sixth and later items starting together at 300ms. | Fade all items together. |
 | Pull Quote | Still. The quotation and citation have no state. | Read immediately. |
 | Search | Updated. The search panel opens from its trigger and closes on Escape. | Fade the panel and move focus directly. |
 | Section Navigation | Updated. Nested lists open and close with their indicators. | Fade the list without turning the icon. |
@@ -537,7 +537,7 @@ Choose the edge and [elevation](#elevation) by role. A floating control such as 
 | Floating and modal panels | `glass.hairline()` uses body ink at 16% in light and 18% in dark. Use `--bw-sm` on each exposed side, including the single seam of an Offcanvas pane. | Floating for menus, Header Search, Select and Combobox. Modal for Date Picker and Offcanvas. |
 | Bars | Header and Jump Menu keep a block-end hairline. | Flat at rest, floating while stuck. |
 | Panels and cards | Use a hairline on content surfaces. Aside uses regular panel glass with the large lens. | Raised by default. |
-| Content marks | Numbered Process List markers keep their tint and 2px ink border. | Flat, with inset rims only. |
+| Content marks | Numbered Process List markers use a link tint on a rounded square. | Flat, without glass or a shadow. |
 
 Use `@include glass.edge` to color an existing border with the hairline. Pass a border hook with the role's fallback to preserve project overrides. In forced colors the mixin uses `CanvasText`. On a borderless control such as a Social link, `@include glass.inset-control-edge` preserves the hit area and gives way to the focus ring. Closed fields and the native File button keep the stronger field border.
 

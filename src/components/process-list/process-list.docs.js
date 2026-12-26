@@ -19,14 +19,16 @@ Process List presents a sequence of steps or milestones. Each step can have its 
 ### When not to use
 
 - Use List for short items that fit on one line or a brief paragraph.
+- Use Detail List for label and value pairs, such as opening hours or contact details.
 - Use Accordion when readers need to open related sections independently.
 
-### Choose between Process List, List and Accordion
+### Choose between Process List, List, Detail List and Accordion
 
 | Need | Component |
 | --- | --- |
 | Explain a sequence with step headings or dates. | Process List |
 | Group short items in an ordered or unordered list. | [List](./?path=/docs/components-typography-list--docs) |
+| Pair terms with their values, in any order. | [Detail List](./?path=/docs/components-detail-list--docs) |
 | Let readers expand related sections with their own headings. | [Accordion](./?path=/docs/components-accordion--docs) |
 
 ## Anatomy & composition
@@ -41,18 +43,27 @@ Pass complete list items through \`process_list__items_content\` to replace the 
 
 ## Variants
 
-- **Numbered** uses consecutive numbers in circular markers. Set \`process_list__start\` when the sequence starts at a number other than 1.
+- **Numbered** pairs consecutive numbers with step headings and puts the supporting text on cards. Set \`process_list__start\` when the sequence starts at a number other than 1.
 - **Timeline** uses dots and places each date before the step heading. Pass a localized \`date\` label and an HTML-compatible \`datetime\` such as \`2027-04-15\`. Supply the items in the order readers should encounter them.
+
+### Choose a layout
+
+Keep \`process_list__layout\` at \`vertical\` for detailed instructions. On a vertical timeline the date sits above the heading. From 48rem of available width the date has its own lane and stays in view as its entry scrolls by. Set \`process_list__alternate\` to \`true\` to place entries on alternating sides of the center line from 64rem. The dates and headings stay in source order.
+
+Choose \`horizontal\` for a short sequence. Each column needs 13rem, with 1rem between columns. Two, three, four, five and six items need 27, 41, 55, 69 and 83rem respectively. The list stacks in a narrower container, in print, without subgrid support or with more than six items. A stacked timeline honors \`process_list__alternate\` when space allows.
+
+In Controls, choose **Numbered** or **Timeline**, then try **Vertical** and **Horizontal**. For an alternating timeline, choose **Wide** and turn on **Alternate Timeline Entries**. Set **Process List Count** to 2 and then 8 to compare a short row with the vertical fallback. To fit six columns, use **Full** in a wide viewport.
 
 ## Accessibility
 
-The browser exposes an ordered list with its item count. The numbered circles and timeline dots are decorative. Each step heading appears in the page outline. Set \`process_list__heading_level\` to fit the section into the page, then use \`process_list__item__heading_level\` if the steps need a different level from the default. Step headings default to one level below the section heading, up to level 6, or level 2 when the section has no heading.
+The browser exposes an ordered list with its item count. Each numbered step includes its ordinal for screen readers. The visible markers are decorative. Each step heading appears in the page outline. Set \`process_list__heading_level\` to fit the section into the page, then use \`process_list__item__heading_level\` if the steps need a different level from the default. Step headings default to one level below the section heading, up to level 6, or level 2 when the section has no heading.
 
 ### Testing checklist
 
 - With a screen reader, check that the ordered list and its length are announced and that the steps appear in the heading outline without duplicate spoken numbers.
 - With a non-default start, check the first visible number and the sequence that follows.
 - In Timeline, check that each date precedes its step heading and matches the machine-readable value.
+- Compare reading order in both writing directions, check a narrow Grid column and preview the vertical list in print.
 - At 400% zoom and in forced colors, check long headings, wrapped text, marker contrast, and visible keyboard focus on any links.
 
 ## Content guidelines
@@ -74,6 +85,8 @@ Create a step bundle with a plain-text heading, a formatted text field, and a da
   process_list__text: content.field_process_intro,
   process_list__items: process_steps,
   process_list__style: process_style,
+  process_list__layout: process_layout,
+  process_list__alternate: process_alternate,
 }, with_context: false) }}
 \`\`\`
 
@@ -108,11 +121,11 @@ foreach (get_field('process_steps') ?: [] as $row) {
 
 ## Theming
 
-Process List uses the shared Container props and the active colorway’s roles. The connector uses the border role. Rich text in the introduction and generated steps uses the same prose formatting as Text.
+Process List uses the shared Container props and the active colorway’s roles. Air uses flat tinted squares for numbers and Classic uses solid circles. Both use 12px dots for timeline dates. Override \`--process-list-color-marker\` for the numeral or dot and \`--process-list-border-inline-start-color\` for the connector. Rich text in the introduction and generated steps uses the same prose formatting as Text.
 
-Generated steps slide in briefly as a group, and marker geometry transitions when the style changes in place. With reduced motion the group fades in and markers change shape immediately.
+Generated items rise on first render, 60ms apart. The sixth and later items start together at 300ms. With reduced motion all items fade in together.
 
-Structure keeps the markers, connectors, dates, and step order readable with the skin removed.
+Structure only keeps the lanes, numbers, dates and layouts. It adds no cards, color or motion.
 
 ${componentStyling('process-list')}
 

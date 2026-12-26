@@ -1703,31 +1703,41 @@ async function checkPress({ open, page, skin, reduced }) {
   }
 }
 
-/** Fill mode keeps the Stats Group entrance inspectable even on a slow runner. */
+/** Compare each entrance on the first frame, including any stagger. */
 async function checkFirstFrame(
   { page, open, skin, reduced },
   story,
   selector,
   args,
   names,
+  { items, delays = [0] } = {},
 ) {
   await open(story, selector, args);
   // Restart the first paint synchronously. A slow font load can outlast
   // the entire feedback interval before Puppeteer sees the story.
-  const effects = await page.$eval(selector, (node) => {
-    const copy = node.cloneNode(true);
-    node.replaceWith(copy);
-    return copy.getAnimations().map((a) => {
-      const { duration, delay } = a.effect.getTiming();
-      return [a.animationName, duration, delay];
-    });
-  });
+  const effects = await page.$eval(
+    selector,
+    (node, items) => {
+      const copy = node.cloneNode(true);
+      node.replaceWith(copy);
+      const targets = items ? [...copy.querySelectorAll(items)] : [copy];
+      return targets.map((target) =>
+        target.getAnimations().map((a) => {
+          const { duration, delay } = a.effect.getTiming();
+          return [a.animationName, duration, delay];
+        }),
+      );
+    },
+    items,
+  );
   const expected = skin === 'none' ? [] : reduced ? ['motion-fade-in'] : names;
   const duration =
     skin === 'air' ? (reduced ? air.feedback : air.entrance) : 333;
   assert.deepEqual(
     effects,
-    expected.map((name) => [name, duration, 0]),
+    delays.map((delay) =>
+      expected.map((name) => [name, duration, reduced ? 0 : delay]),
+    ),
     skin + ' ' + story,
   );
 }
@@ -1747,8 +1757,12 @@ function checkProcess(context) {
     context,
     'components-process-list--process-list',
     '.process-list__list',
-    '',
+    'processListCount:8',
     ['motion-slide-in-from-bottom'],
+    {
+      items: '.process-list__item',
+      delays: [0, 60, 120, 180, 240, 300, 300, 300],
+    },
   );
 }
 
