@@ -1,124 +1,17 @@
-// Air skin for Tags.
+// Air styles Tags.
 
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/interaction';
+@use '../../tag-labels' as *;
 
 @include skin {
-  :where([data-component-colorway]):has(
-    .tags__link[data-tag-color='highlight']
-  ) {
-    --local-tags-highlight-tint-dark: 28%;
+  @include tag-labels(var(--clr-signal));
 
-    &:where(
-      [data-component-colorway~='blue-plate'][data-component-colorway~='dark']
-    ) {
-      --local-tags-highlight-tint-dark: 9%;
-    }
-  }
+  :is(a.tags__link, .tags__remove) {
+    @include interaction.press($properties: background-color);
 
-  .tags {
-    gap: var(--tags-gap, #{space(8)} #{space(12)});
-  }
-
-  .tags__link {
-    @include interaction.press($properties: text-decoration-thickness);
-
-    padding: var(--tags-padding, #{space(4)} #{space(12)});
-    border: var(--bw-sm) solid var(--tags-border-color, var(--clr-link));
-    border-radius: var(--tags-border-radius, var(--r-sm));
-    font-family: font-family('primary');
-    font-size: font-size('caption');
-    font-weight: font-weight('primary-medium');
-    line-height: line-height('normal');
-    color: var(--tags-foreground, var(--clr-body));
-    background-color: var(
-      --tags-background,
-      color-mix(
-        in srgb,
-        var(--tags-accent, var(--local-tags-accent, var(--clr-background))) 16%,
-        var(--clr-background)
-      )
-    );
-
-    &:where(
-      :not([data-tag-color], [data-tag-status], [data-tag-custom-color])
-    ) {
-      color: var(--tags-foreground, var(--clr-heading));
-      background-color: var(
-        --tags-background,
-        color-mix(
-          in srgb,
-          var(--tags-accent, var(--clr-layer)) 16%,
-          var(--clr-layer)
-        )
-      );
-    }
-
-    &[data-tag-color='primary'] {
-      --local-tags-accent: var(--clr-primary);
-    }
-
-    &[data-tag-color='dark'] {
-      --local-tags-accent: var(--clr-secondary);
-    }
-
-    &[data-tag-color='yellow'] {
-      --local-tags-accent: var(--clr-signal);
-      --local-tags-color: var(--clr-signal-text);
-      --local-tags-tint-light: 16%;
-      --local-tags-tint-dark: 24%;
-    }
-
-    &[data-tag-color='highlight'] {
-      --local-tags-accent: var(--clr-highlight);
-      --local-tags-color: var(--clr-highlight-text);
-      --local-tags-tint-light: 14%;
-      --local-tags-tint-dark: var(--local-tags-highlight-tint-dark, 28%);
-    }
-
-    &:is([data-tag-color='yellow'], [data-tag-color='highlight']) {
-      color: var(--tags-foreground, var(--local-tags-color));
-      background-color: var(--tags-background, var(--clr-background));
-
-      @supports (color: light-dark(white, black)) {
-        background-color: var(
-          --tags-background,
-          light-dark(
-            color-mix(
-              in srgb,
-              var(--tags-accent, var(--local-tags-accent))
-                var(--local-tags-tint-light),
-              var(--clr-background)
-            ),
-            color-mix(
-              in srgb,
-              var(--tags-accent, var(--local-tags-accent))
-                var(--local-tags-tint-dark),
-              var(--clr-background)
-            )
-          )
-        );
-      }
-    }
-
-    &[data-tag-color='green'] {
-      --local-tags-accent: var(--clr-success);
-    }
-
-    @each $type, $role in $status-accents {
-      &[data-tag-status='#{$type}'] {
-        @include status-accent($type, '--local-tags-accent');
-      }
-    }
-
-    &:is(a) {
-      @include link-underline($transition: false, $pointer-only: true);
-    }
-  }
-
-  .tags[data-tags-style='removable'] .tags__link {
-    @media (forced-colors: active) {
-      border-color: LinkText;
+    @include interaction.highlight {
+      @include tag-highlight;
     }
   }
 }

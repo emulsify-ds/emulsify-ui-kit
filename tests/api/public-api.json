@@ -11608,6 +11608,7 @@
           "data-form-input-suggestions-label": [
             "Suggestions for @label"
           ],
+          "data-form-input-tags": [],
           "data-option-description": [],
           "data-option-image": [],
           "data-option-label": []

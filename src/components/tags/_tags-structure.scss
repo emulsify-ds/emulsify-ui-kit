@@ -2,9 +2,10 @@
 
 @include structure {
   .tags {
+    // Leave room for the focus outline beside forced-color borders.
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    gap: 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -25,8 +26,17 @@
   }
 
   .tags__link {
-    gap: space(4);
+    gap: 0.25rem;
     overflow-wrap: anywhere;
+
+    @media (forced-colors: active) {
+      border: 1px solid currentcolor;
+    }
+  }
+
+  // The browser's active red fails contrast against a white Canvas.
+  :where(.tags a:active) {
+    color: LinkText;
   }
 
   .tags__remove {

@@ -61,7 +61,7 @@
   }
 
   @if not $transition and not $grow {
-    // Tags and non-link controls keep their native treatment.
+    // Non-link controls keep their native treatment.
     @include -highlight($pointer-only) {
       text-decoration-thickness: 0.14em;
     }
@@ -152,7 +152,7 @@
 // Share the two label rules across components. An extra span in a flex
 // link lets the inner text stay inline even when the link fills its row.
 @mixin skin-links($pointer-only: false) {
-  $custom: '.base-menu__link, .teaser__heading-link, .language__link, .tags__link, .breadcrumbs__link, .footer__link, .teaser__link, .teaser__file';
+  $custom: '.base-menu__link, .teaser__heading-link, .language__link, .tags__link, .tags__remove, .breadcrumbs__link, .footer__link, .teaser__link, .teaser__file';
   $controls: '.social-nav__link, .logo__link, .back-to-top, .pager__link, :has(> :is(svg, img, picture):only-child)';
 
   @include link-directions;
