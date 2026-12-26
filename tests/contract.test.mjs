@@ -230,6 +230,7 @@ function checkBooleanProps(schema, parent, issue) {
     if (types.includes('boolean')) {
       if (
         !/^show_[a-z][a-z0-9_]*$/.test(suffix) &&
+        path !== 'table__sticky_heads' &&
         !booleanPropNames.has(suffix)
       )
         issue(`${path} must name what true does`);

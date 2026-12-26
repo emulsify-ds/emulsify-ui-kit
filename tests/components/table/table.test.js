@@ -39,6 +39,7 @@ test('renders scoped headers, data cells, and optional footer', () => {
   expect(region.querySelector('tbody [data-room="studio"] th').scope).toBe(
     'row',
   );
+  expect(region.querySelectorAll('tbody th')).toHaveLength(1);
   expect(region.querySelector('tbody td').textContent).toBe('0');
   expect(region.querySelector('tbody td').hasAttribute('scope')).toBe(false);
   expect(region.querySelector('tfoot th').scope).toBe('row');
@@ -112,3 +113,46 @@ test('adds named keyboard scrolling only while the table overflows', async () =>
     delete globalThis.ResizeObserver;
   }
 });
+
+test('defaults to horizontal records with row hover and sticky heads', () => {
+  const region = renderTable({
+    table__header: ['Seats'],
+    table__rows: [{ cells: [{ content: 0, numeric: true }] }],
+    table__sticky_heads: null,
+  });
+
+  expect(region.dataset.tableOrientation).toBe('horizontal');
+  expect(region.dataset.tableHover).toBe('rows');
+  expect(region.dataset.tableSticky).toBe('true');
+  expect(region.querySelector('td[data-table-numeric]').textContent).toBe('0');
+});
+
+test('pairs vertical fields with scoped row headers and keeps the supplied cells', () => {
+  const region = renderTable({
+    table__orientation: 'vertical',
+    table__header: ['Room', { content: 'Seats', attributes: { id: 'seats' } }],
+    table__rows: [{ cells: ['Studio', 'Hall'] }, { cells: [12, 80] }],
+    table__footer: ['Total', 92],
+    table__sticky_heads: false,
+  });
+
+  expect(region.dataset.tableOrientation).toBe('vertical');
+  expect(region.dataset.tableHover).toBe('columns');
+  expect(region.dataset.tableSticky).toBe('false');
+  expect(region.querySelector('thead')).toBeNull();
+  const headers = region.querySelectorAll('tbody th[scope="row"]:first-child');
+  expect([...headers].map((head) => head.textContent)).toEqual([
+    'Room',
+    'Seats',
+  ]);
+  expect(headers[1].id).toBe('seats');
+  expect(region.querySelectorAll('tbody td')).toHaveLength(4);
+  expect(region.querySelectorAll('tfoot th')).toHaveLength(0);
+});
+
+test.each(['both', 'rows', 'columns', 'none'])(
+  'honors the %s hover override',
+  (hover) => {
+    expect(renderTable({ table__hover: hover }).dataset.tableHover).toBe(hover);
+  },
+);

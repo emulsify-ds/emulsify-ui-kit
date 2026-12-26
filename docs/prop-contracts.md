@@ -8,6 +8,7 @@ Name each boolean prop for what `true` does. Use one of these forms.
 - Use `show_<part>` for a part it adds or a surface it paints, such as `show_heading`, `show_caption`, or `show_background`.
 - Use an adjective for a role or state, such as `decorative`, `dismissible`, `searchable`, or `sticky`. A noun used as an adjective can name a role, as `background` does in the `hero__video` object.
 - Use a verb phrase for a behavior it enables, such as `animate`, `close_on_escape`, `open_in_new_tab`, or `collapse_submenus`.
+- Table uses `table__sticky_heads` for the sticky state of its column and row headers. It defaults to `true`.
 - Hero and Teaser use `pointer_light` for the optional pointer tracking behavior. Both default to `false`.
 - `hero__entrance` requests motion on first paint. `container__ambient` requests motion behind a section with a gradient. Both default to `false`. Translate `container__pause_label` when opting in to ambient motion.
 

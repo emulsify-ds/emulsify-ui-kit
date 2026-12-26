@@ -13249,8 +13249,8 @@
             "array",
             "null"
           ],
-          "title": "Column headers",
-          "description": "A list of cells or of rows with cells. Cells in the head default to column headers.",
+          "title": "Headers",
+          "description": "Column headers as cells or rows of cells. For vertical tables, pass one row header per body row.",
           "required": false
         },
         {
@@ -13265,6 +13265,24 @@
           "default": null
         },
         {
+          "name": "table__hover",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Hover",
+          "description": "Highlight rows, columns, both or neither. By default the highlight follows the orientation.",
+          "required": false,
+          "enum": [
+            "rows",
+            "columns",
+            "both",
+            "none",
+            null
+          ],
+          "default": null
+        },
+        {
           "name": "table__modifiers",
           "type": [
             "array",
@@ -13275,13 +13293,29 @@
           "required": false
         },
         {
+          "name": "table__orientation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Orientation",
+          "description": "Read records across rows (horizontal) or down columns (vertical).",
+          "required": false,
+          "enum": [
+            "horizontal",
+            "vertical",
+            null
+          ],
+          "default": "horizontal"
+        },
+        {
           "name": "table__rows",
           "type": [
             "array",
             "null"
           ],
           "title": "Rows",
-          "description": "Rows with cells and optional attributes. A cell can be text or an object with content, tag, header, scope, colspan, and attributes.",
+          "description": "Rows with cells and optional attributes. A cell can be text or an object with content, tag, header, scope, colspan, numeric and attributes.",
           "required": false
         },
         {
@@ -13305,6 +13339,17 @@
           "description": "Accessible name for the scroll region. Defaults to the caption when present.",
           "required": false,
           "default": null
+        },
+        {
+          "name": "table__sticky_heads",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Sticky heads",
+          "description": "Keep the head row and narrow leading row headers in view while scrolling.",
+          "required": false,
+          "default": true
         }
       ],
       "slots": [],
@@ -13321,9 +13366,29 @@
           "table__cell--empty"
         ],
         "dataAttributes": {
+          "data-table-fit": [],
+          "data-table-hover": [
+            "both",
+            "columns",
+            "none",
+            "rows"
+          ],
+          "data-table-numeric": [
+            "true"
+          ],
+          "data-table-orientation": [
+            "horizontal",
+            "vertical"
+          ],
+          "data-table-overflow": [],
           "data-table-scroll-label": [
             "Scrollable table"
-          ]
+          ],
+          "data-table-sticky": [
+            "false",
+            "true"
+          ],
+          "data-table-wide-head": []
         },
         "customProperties": {
           "--table-border-color": [

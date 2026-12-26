@@ -3,6 +3,22 @@
 @include structure {
   .table__scroll {
     @include table-scroll;
+
+    isolation: isolate;
+    container-type: inline-size;
+
+    // A scroll container captures sticky descendants even on the other axis.
+    &[data-table-fit] {
+      overflow: visible;
+    }
+
+    &[data-table-overflow][data-table-sticky='true'] {
+      scroll-padding-block-start: var(--local-table-head, 0);
+      scroll-padding-inline-start: calc(
+        var(--local-table-start, 0px) + #{space(8)}
+      );
+      max-block-size: 80svh;
+    }
   }
 
   :where(table).table,
@@ -11,6 +27,56 @@
 
     .table__cell--empty {
       text-align: center;
+    }
+  }
+
+  .table__scroll > table {
+    border-spacing: 0;
+
+    // Collapsed borders scroll separately from sticky cells.
+    border-collapse: separate;
+
+    > * > tr > :is(th, td) {
+      position: relative;
+      min-inline-size: 8rem;
+      overflow-wrap: anywhere;
+    }
+
+    > * > tr > :is(th, td):focus-within {
+      z-index: 4;
+    }
+
+    > * > tr > [data-table-numeric] {
+      @include numeric;
+
+      text-align: end;
+    }
+  }
+
+  [data-table-sticky='true'] {
+    > table > thead {
+      position: sticky;
+      z-index: 3;
+      inset-block-start: var(--local-table-top, 0);
+      color: CanvasText;
+      background-color: Canvas;
+    }
+
+    // Leave room for a readable second column even in a narrow region.
+    > table > * > tr > :is(th, td):first-child {
+      min-inline-size: min(8rem, 38cqi);
+    }
+
+    &:not([data-table-fit], [data-table-wide-head])
+      > table
+      > *
+      > tr
+      > th[scope='row']:first-child {
+      position: sticky;
+      z-index: 2;
+      inset-inline-start: 0;
+      color: CanvasText;
+      background-color: Canvas;
     }
   }
 }
