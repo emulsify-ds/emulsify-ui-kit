@@ -765,6 +765,18 @@ const storyStates = {
       args: 'processListStyle:timeline',
       expected: '.container:has(.process-list time[datetime])',
     },
+    {
+      label: 'horizontal steps starting at nine',
+      args: 'width:wide;processListLayout:horizontal;processListCount:2;processListStart:9',
+      expected:
+        '.container:has(ol[data-process-list-layout="horizontal"][start="9"] > li:nth-child(2):last-child)',
+    },
+    {
+      label: 'alternating timeline when eight steps stack',
+      args: 'width:wide;processListStyle:timeline;processListLayout:horizontal;processListAlternate:!true;processListCount:8',
+      expected:
+        '.container:has(ol[data-process-list-layout="horizontal"][data-process-list-alternate="true"] > li:nth-child(8) time[datetime])',
+    },
   ],
   'components-tags--tags': [
     {
