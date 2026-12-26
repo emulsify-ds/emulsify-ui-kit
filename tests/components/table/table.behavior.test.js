@@ -93,6 +93,7 @@ test.each([
   const { region, inset, rects, sizes } = render({ direction });
   expect(region.hasAttribute('data-table-fit')).toBe(false);
   expect(region.hasAttribute('data-table-overflow')).toBe(true);
+  expect(region.hasAttribute('data-table-rtl')).toBe(sign < 0);
   expect(region.dataset.tableEdges).toBe('end bottom');
   expect(inset('head')).toBe('44px');
   expect(inset('height')).toBe('180px');

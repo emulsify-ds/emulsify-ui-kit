@@ -9518,7 +9518,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-accent-400 palette sets the 400 step of the accent orange ramp. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group tabs tags teaser video"
+              data-token-keywords="--pal-accent-400 palette sets the 400 step of the accent orange ramp. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group table tabs tags teaser video"
             >
               <button
                 aria-label="Copy --pal-accent-400"
@@ -9542,7 +9542,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #ffca69
               </code>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, tabs, tags, teaser, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, table, tabs, tags, teaser, video.
               </p>
             </li>
             <li
@@ -10822,7 +10822,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-16 role sets the 16 step of the spacing scale. accordion announcement audio-player back-to-top banner callout code container cta detail-list disclosure embed footer form-input forms gallery header hero jump-menu language link-group list main offcanvas page-title placeholder process-list pull-quote slider status tabs tags teaser text text-with-media video"
+              data-token-keywords="--space-16 role sets the 16 step of the spacing scale. accordion announcement audio-player back-to-top banner callout code container cta detail-list disclosure embed footer form-input forms gallery header hero jump-menu language link-group list main offcanvas page-title placeholder process-list pull-quote slider status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --space-16"
@@ -10846,7 +10846,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 1rem
               </code>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, callout, code, container, cta, detail-list, disclosure, embed, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, list, main, offcanvas, page-title, placeholder, process-list, pull-quote, slider, status, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, callout, code, container, cta, detail-list, disclosure, embed, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, list, main, offcanvas, page-title, placeholder, process-list, pull-quote, slider, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -21830,7 +21830,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-link role sets the link color in the active colorway variation. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group tabs tags teaser video"
+              data-token-keywords="--clr-link role sets the link color in the active colorway variation. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group table tabs tags teaser video"
             >
               <button
                 aria-label="Copy --clr-link"
@@ -21913,7 +21913,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, tabs, tags, teaser, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, table, tabs, tags, teaser, video.
               </p>
             </li>
             <li

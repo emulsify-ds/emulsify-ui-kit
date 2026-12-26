@@ -1,0 +1,183 @@
+@use '../../base' as *;
+
+// Both skins use the same reading aids with their own color roles.
+@mixin reading-aids {
+  @include scroll-edges;
+
+  // Use the system's arrow glyphs even when a subset omits them.
+  .table__indicator {
+    font-family: system-ui;
+  }
+
+  .table__scroll {
+    --local-table-tint: color-mix(
+      in srgb,
+      var(--clr-link) 10%,
+      var(--clr-background)
+    );
+
+    // Paint each grid line only once with separate borders.
+    > table > * > tr > :is(td, th) {
+      border-block-start-width: 0;
+      border-inline-start-width: 0;
+
+      &:first-child {
+        border-inline-start-width: var(--bw-sm);
+      }
+    }
+
+    > table
+      > :is(thead, tbody:first-of-type:not(thead ~ *))
+      > tr:first-child
+      > * {
+      border-block-start-width: var(--bw-sm);
+    }
+
+    > table > thead {
+      color: var(--clr-body);
+
+      // The corner label travels with its row headers during inline scrolling.
+      > tr,
+      > tr > th {
+        color: inherit;
+        background-color: inherit;
+      }
+    }
+
+    > table > tbody > tr > th {
+      color: var(--clr-body);
+      background-color: var(--clr-background);
+    }
+
+    &:where([data-table-orientation='horizontal'])
+      > table
+      > tbody
+      > tr:where(:nth-child(even))
+      > th {
+      background-color: var(
+        --table-stripe-background,
+        color-mix(in srgb, var(--clr-primary) 6%, var(--clr-background))
+      );
+    }
+
+    &[data-table-orientation='vertical'] > table > tbody > tr {
+      background-color: transparent;
+
+      > :is(th, td) {
+        border-block-width: 0;
+      }
+    }
+
+    // A focused link always identifies its row, even with pointer hover off.
+    > table > tbody > tr:has(a:focus) > *,
+    > table > * > tr > [data-table-highlight] {
+      background-color: var(--local-table-tint);
+    }
+
+    > table > tbody > tr:has(> [data-table-select] input:checked) {
+      > * {
+        background-color: color-mix(
+          in srgb,
+          var(--clr-link) 15%,
+          var(--clr-background)
+        );
+      }
+
+      > :first-child::before {
+        pointer-events: none;
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        border-inline-start: 3px solid var(--clr-link);
+
+        @media (forced-colors: active) {
+          border-color: Highlight;
+        }
+      }
+    }
+
+    @media (hover: hover) {
+      &:is([data-table-hover='rows'], [data-table-hover='both'])
+        > table
+        > tbody
+        > tr:hover
+        > * {
+        background-color: var(--local-table-tint);
+      }
+    }
+  }
+}
+
+// The sticky overlay occupies no space. Raised cells keep focus above it.
+@mixin scroll-edges {
+  [data-table-edges] {
+    --local-table-shadow: color-mix(in srgb, var(--clr-body) 24%, transparent);
+    --local-table-front: transparent;
+    --local-table-back: transparent;
+    --local-table-bottom: transparent;
+    --local-table-fade: 0, transparent #{space(16)};
+    --local-table-left: var(--local-table-front);
+    --local-table-right: var(--local-table-back);
+
+    &[data-table-rtl] {
+      --local-table-left: var(--local-table-back);
+      --local-table-right: var(--local-table-front);
+    }
+
+    &[data-table-edges~='start'] {
+      --local-table-front: var(--local-table-shadow);
+    }
+
+    &[data-table-edges~='end'] {
+      --local-table-back: var(--local-table-shadow);
+    }
+
+    &[data-table-edges~='bottom'] {
+      --local-table-bottom: var(--local-table-shadow);
+    }
+
+    &[data-table-edges~='top'] > table > thead {
+      box-shadow: 0 8px 12px -8px var(--local-table-shadow);
+    }
+
+    &[data-table-overflow]::before {
+      pointer-events: none;
+      content: '';
+      position: sticky;
+      z-index: 1;
+      inset-block-start: 0;
+      inset-inline-start: var(--local-table-start);
+      display: block;
+      inline-size: calc(100% - var(--local-table-start));
+      block-size: var(--local-table-height);
+      margin-block-end: calc(-1 * var(--local-table-height));
+      background-image:
+        linear-gradient(
+          to right,
+          var(--local-table-left) var(--local-table-fade)
+        ),
+        linear-gradient(
+          to left,
+          var(--local-table-right) var(--local-table-fade)
+        ),
+        linear-gradient(
+          to top,
+          var(--local-table-bottom) var(--local-table-fade)
+        );
+    }
+
+    @media (forced-colors: active) {
+      --local-table-shadow: CanvasText;
+      --local-table-fade: 1px, transparent 1px;
+
+      &::before {
+        forced-color-adjust: none;
+      }
+
+      &[data-table-edges~='top'] > table > thead {
+        outline: 1px solid CanvasText;
+      }
+    }
+  }
+}

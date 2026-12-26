@@ -8274,7 +8274,9 @@
       "behavior": "emulsifyTable",
       "block": "table",
       "dataAttributes": {
+        "data-table-edges": [],
         "data-table-fit": [],
+        "data-table-highlight": [],
         "data-table-hover": [
           "both",
           "columns",
@@ -8289,6 +8291,7 @@
           "vertical"
         ],
         "data-table-overflow": [],
+        "data-table-rtl": [],
         "data-table-scroll-label": [
           "Scrollable table"
         ],

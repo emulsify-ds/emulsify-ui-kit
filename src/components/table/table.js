@@ -206,7 +206,8 @@ Drupal.behaviors.emulsifyTable = (
         const box = region.getBoundingClientRect();
         const edges = [];
         if (overflow && offset > 0) edges.push('start');
-        if (overflow && max - offset > 0.5) edges.push('end');
+        // Scroll ranges round to whole pixels even when the scrollport doesn't.
+        if (overflow && max - offset > 1) edges.push('end');
         if (
           overflow
             ? region.scrollTop > 0
@@ -217,7 +218,7 @@ Drupal.behaviors.emulsifyTable = (
         if (
           sticky &&
           overflow &&
-          region.scrollHeight - height - region.scrollTop > 0.5
+          region.scrollHeight - height - region.scrollTop > 1
         ) {
           edges.push('bottom');
         }
@@ -240,6 +241,8 @@ Drupal.behaviors.emulsifyTable = (
           }
         }
         region.toggleAttribute('data-table-wide-head', wide);
+        // Gradients have physical directions. Use the same direction as scrollLeft.
+        region.toggleAttribute('data-table-rtl', rtl);
         const state = edges.join(' ');
         if (region.dataset.tableEdges !== state)
           region.dataset.tableEdges = state;
@@ -272,6 +275,7 @@ Drupal.behaviors.emulsifyTable = (
           'data-table-fit',
           'data-table-overflow',
           'data-table-wide-head',
+          'data-table-rtl',
           'data-table-edges',
           'tabindex',
           'role',

@@ -1,9 +1,12 @@
 // Air skin for Text.
 
 @use '../../../../base' as *;
+@use '../../table-shadows';
 @use '../../../../skins/air/lib/editorial';
 
 @include skin {
+  @include table-shadows.scroll-shadows;
+
   .text,
   .text-long,
   .ck-content {

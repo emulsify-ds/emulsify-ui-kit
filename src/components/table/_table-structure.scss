@@ -38,6 +38,7 @@
 
     > * > tr > :is(th, td) {
       position: relative;
+      box-sizing: border-box;
       min-inline-size: 8rem;
       overflow-wrap: anywhere;
     }
@@ -68,10 +69,13 @@
     }
 
     &:not([data-table-fit], [data-table-wide-head])
-      > table
+      > table:has(> tbody > tr > [scope='row'])
       > *
       > tr
-      > th[scope='row']:is(:first-child, [data-table-select] + th) {
+      > th:is([scope='row'], thead th):not([data-table-select], [colspan]):is(
+        :first-child,
+        [data-table-select] + th
+      ) {
       position: sticky;
       z-index: 2;
       inset-inline-start: 0;
@@ -86,7 +90,8 @@
     white-space: nowrap;
 
     input[type='checkbox'] {
-      @include target-size(24);
+      min-inline-size: target-size(24);
+      min-block-size: target-size(24);
     }
   }
 
