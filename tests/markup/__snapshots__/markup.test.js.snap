@@ -10967,7 +10967,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-48 role sets the 48 step of the spacing scale. accordion announcement back-to-top container forms hero page-title placeholder tabs text-with-media"
+              data-token-keywords="--space-48 role sets the 48 step of the spacing scale. accordion announcement back-to-top container forms hero page-title placeholder process-list tabs text-with-media"
             >
               <button
                 aria-label="Copy --space-48"
@@ -10991,7 +10991,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 3rem
               </code>
               <p>
-                Used by accordion, announcement, back-to-top, container, forms, hero, page-title, placeholder, tabs, text-with-media.
+                Used by accordion, announcement, back-to-top, container, forms, hero, page-title, placeholder, process-list, tabs, text-with-media.
               </p>
             </li>
             <li
@@ -11222,7 +11222,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--bw-md skin sets the md border width. footer form-input forms jump-menu placeholder process-list search section slider teaser"
+              data-token-keywords="--bw-md skin sets the md border width. footer form-input forms jump-menu placeholder search section slider teaser"
             >
               <button
                 aria-label="Copy --bw-md"
@@ -11269,7 +11269,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by footer, form-input, forms, jump-menu, placeholder, process-list, search, section, slider, teaser.
+                Used by footer, form-input, forms, jump-menu, placeholder, search, section, slider, teaser.
               </p>
             </li>
             <li
@@ -11442,7 +11442,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="breakpoint.lg role sets the lg breakpoint’s minimum width. announcement header link-group main slider text-with-media"
+              data-token-keywords="breakpoint.lg role sets the lg breakpoint’s minimum width. announcement header link-group main process-list slider text-with-media"
             >
               <button
                 aria-label="Copy breakpoint.lg"
@@ -11466,7 +11466,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 64rem
               </code>
               <p>
-                Used by announcement, header, link-group, main, slider, text-with-media.
+                Used by announcement, header, link-group, main, process-list, slider, text-with-media.
               </p>
             </li>
             <li
@@ -144238,6 +144238,7 @@ exports[`src/components/process-list/process-list.component.yml CMS attributes 1
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -144249,6 +144250,11 @@ exports[`src/components/process-list/process-list.component.yml CMS attributes 1
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144278,6 +144284,11 @@ exports[`src/components/process-list/process-list.component.yml CMS attributes 1
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144302,6 +144313,11 @@ exports[`src/components/process-list/process-list.component.yml CMS attributes 1
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144355,6 +144371,7 @@ exports[`src/components/process-list/process-list.component.yml base_class = ren
         </div>
         <ol
           class="renamed__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -144366,6 +144383,11 @@ exports[`src/components/process-list/process-list.component.yml base_class = ren
               aria-hidden="true"
               class="renamed__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144395,6 +144417,11 @@ exports[`src/components/process-list/process-list.component.yml base_class = ren
               aria-hidden="true"
               class="renamed__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144419,6 +144446,11 @@ exports[`src/components/process-list/process-list.component.yml base_class = ren
               aria-hidden="true"
               class="renamed__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144472,6 +144504,7 @@ exports[`src/components/process-list/process-list.component.yml blockname = pare
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -144483,6 +144516,11 @@ exports[`src/components/process-list/process-list.component.yml blockname = pare
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144512,6 +144550,11 @@ exports[`src/components/process-list/process-list.component.yml blockname = pare
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144536,6 +144579,11 @@ exports[`src/components/process-list/process-list.component.yml blockname = pare
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144590,6 +144638,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -144601,6 +144650,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144630,6 +144684,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144654,6 +144713,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144708,6 +144772,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -144719,6 +144784,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144748,6 +144818,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144772,6 +144847,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144826,6 +144906,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -144837,6 +144918,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144866,6 +144952,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144890,6 +144981,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144944,6 +145040,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -144955,6 +145052,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -144984,6 +145086,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145008,6 +145115,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145061,6 +145173,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -145072,6 +145185,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145101,6 +145219,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145125,6 +145248,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145179,6 +145307,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -145190,6 +145319,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145219,6 +145353,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145243,6 +145382,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145297,6 +145441,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -145308,6 +145453,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145337,6 +145487,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145361,6 +145516,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145414,6 +145574,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -145425,6 +145586,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145454,6 +145620,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145478,6 +145649,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__co
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145531,6 +145707,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -145542,6 +145719,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145571,6 +145753,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145595,6 +145782,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145648,6 +145840,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -145659,6 +145852,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h4
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145688,6 +145886,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h4
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145712,6 +145915,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h4
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145765,6 +145973,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -145776,6 +145985,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h5
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145805,6 +146019,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h5
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145829,6 +146048,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h5
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145882,6 +146106,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -145893,6 +146118,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h6
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145922,6 +146152,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h6
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145946,6 +146181,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h6
               class="heading heading--h4"
               data-heading-style="h4"
@@ -145999,6 +146239,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -146010,6 +146251,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h6
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146039,6 +146285,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h6
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146063,6 +146314,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h6
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146116,6 +146372,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -146127,6 +146384,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146156,6 +146418,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146180,6 +146447,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__he
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146233,6 +146505,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -146244,6 +146517,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h2
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146273,6 +146551,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h2
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146297,6 +146580,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h2
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146350,6 +146638,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -146361,6 +146650,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146390,6 +146684,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146414,6 +146713,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146467,6 +146771,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -146478,6 +146783,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h4
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146507,6 +146817,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h4
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146531,6 +146846,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h4
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146584,6 +146904,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -146595,6 +146916,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h5
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146624,6 +146950,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h5
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146648,6 +146979,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h5
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146701,6 +147037,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -146712,6 +147049,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h6
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146741,6 +147083,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h6
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146765,6 +147112,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h6
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146818,6 +147170,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -146829,6 +147182,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146858,6 +147216,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146882,6 +147245,410 @@ exports[`src/components/process-list/process-list.component.yml process_list__it
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
+            <h3
+              class="heading heading--h4"
+              data-heading-style="h4"
+            >
+              Accept your plot
+            </h3>
+            <div
+              class="process-list__text"
+            >
+              <p>
+                Check your email for an offer and reply within seven days to reserve your plot.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/process-list/process-list.component.yml process_list__layout = "horizontal" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="process-list"
+      >
+        <h2
+          class="heading heading--h2"
+          data-heading-style="h2"
+        >
+          How to apply
+        </h2>
+        <div
+          class="process-list__text"
+        >
+          <p>
+            Follow these steps to apply for a community garden plot.
+          </p>
+        </div>
+        <ol
+          class="process-list__list"
+          data-process-list-layout="horizontal"
+          data-process-list-style="numbered"
+          role="list"
+        >
+           
+          <li
+            class="process-list__item"
+          >
+            <span
+              aria-hidden="true"
+              class="process-list__marker"
+            />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
+            <h3
+              class="heading heading--h4"
+              data-heading-style="h4"
+            >
+              Check your eligibility
+            </h3>
+            <div
+              class="process-list__text"
+            >
+              <p>
+                Check that you can meet both requirements.
+              </p>
+              <ul>
+                <li>
+                  Live within city limits.
+                </li>
+                <li>
+                  Care for a plot through the growing season.
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li
+            class="process-list__item"
+          >
+            <span
+              aria-hidden="true"
+              class="process-list__marker"
+            />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
+            <h3
+              class="heading heading--h4"
+              data-heading-style="h4"
+            >
+              Submit your application
+            </h3>
+            <div
+              class="process-list__text"
+            >
+              <p>
+                List your preferred gardens and share how we can reach you.
+              </p>
+              <p>
+                Apply by 5 p.m. on the closing date.
+              </p>
+            </div>
+          </li>
+          <li
+            class="process-list__item"
+          >
+            <span
+              aria-hidden="true"
+              class="process-list__marker"
+            />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
+            <h3
+              class="heading heading--h4"
+              data-heading-style="h4"
+            >
+              Accept your plot
+            </h3>
+            <div
+              class="process-list__text"
+            >
+              <p>
+                Check your email for an offer and reply within seven days to reserve your plot.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/process-list/process-list.component.yml process_list__layout = "vertical" 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="process-list"
+      >
+        <h2
+          class="heading heading--h2"
+          data-heading-style="h2"
+        >
+          How to apply
+        </h2>
+        <div
+          class="process-list__text"
+        >
+          <p>
+            Follow these steps to apply for a community garden plot.
+          </p>
+        </div>
+        <ol
+          class="process-list__list"
+          data-process-list-layout="vertical"
+          data-process-list-style="numbered"
+          role="list"
+        >
+           
+          <li
+            class="process-list__item"
+          >
+            <span
+              aria-hidden="true"
+              class="process-list__marker"
+            />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
+            <h3
+              class="heading heading--h4"
+              data-heading-style="h4"
+            >
+              Check your eligibility
+            </h3>
+            <div
+              class="process-list__text"
+            >
+              <p>
+                Check that you can meet both requirements.
+              </p>
+              <ul>
+                <li>
+                  Live within city limits.
+                </li>
+                <li>
+                  Care for a plot through the growing season.
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li
+            class="process-list__item"
+          >
+            <span
+              aria-hidden="true"
+              class="process-list__marker"
+            />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
+            <h3
+              class="heading heading--h4"
+              data-heading-style="h4"
+            >
+              Submit your application
+            </h3>
+            <div
+              class="process-list__text"
+            >
+              <p>
+                List your preferred gardens and share how we can reach you.
+              </p>
+              <p>
+                Apply by 5 p.m. on the closing date.
+              </p>
+            </div>
+          </li>
+          <li
+            class="process-list__item"
+          >
+            <span
+              aria-hidden="true"
+              class="process-list__marker"
+            />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
+            <h3
+              class="heading heading--h4"
+              data-heading-style="h4"
+            >
+              Accept your plot
+            </h3>
+            <div
+              class="process-list__text"
+            >
+              <p>
+                Check your email for an offer and reply within seven days to reserve your plot.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/process-list/process-list.component.yml process_list__layout = null 1`] = `
+<DocumentFragment>
+  <section
+    class="container js-container"
+    data-align-container-intro="left"
+    data-component-alignment="center"
+    data-component-layout="stacked"
+    data-component-spacing="one"
+    data-component-style="none"
+    data-component-width="content"
+  >
+    <div
+      class="container__inner"
+    >
+      <div
+        class="process-list"
+      >
+        <h2
+          class="heading heading--h2"
+          data-heading-style="h2"
+        >
+          How to apply
+        </h2>
+        <div
+          class="process-list__text"
+        >
+          <p>
+            Follow these steps to apply for a community garden plot.
+          </p>
+        </div>
+        <ol
+          class="process-list__list"
+          data-process-list-layout="vertical"
+          data-process-list-style="numbered"
+          role="list"
+        >
+           
+          <li
+            class="process-list__item"
+          >
+            <span
+              aria-hidden="true"
+              class="process-list__marker"
+            />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
+            <h3
+              class="heading heading--h4"
+              data-heading-style="h4"
+            >
+              Check your eligibility
+            </h3>
+            <div
+              class="process-list__text"
+            >
+              <p>
+                Check that you can meet both requirements.
+              </p>
+              <ul>
+                <li>
+                  Live within city limits.
+                </li>
+                <li>
+                  Care for a plot through the growing season.
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li
+            class="process-list__item"
+          >
+            <span
+              aria-hidden="true"
+              class="process-list__marker"
+            />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
+            <h3
+              class="heading heading--h4"
+              data-heading-style="h4"
+            >
+              Submit your application
+            </h3>
+            <div
+              class="process-list__text"
+            >
+              <p>
+                List your preferred gardens and share how we can reach you.
+              </p>
+              <p>
+                Apply by 5 p.m. on the closing date.
+              </p>
+            </div>
+          </li>
+          <li
+            class="process-list__item"
+          >
+            <span
+              aria-hidden="true"
+              class="process-list__marker"
+            />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146935,6 +147702,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -146946,6 +147714,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146975,6 +147748,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -146999,6 +147777,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147052,6 +147835,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -147063,6 +147847,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147092,6 +147881,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147116,6 +147910,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147169,6 +147968,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -147180,6 +147980,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147209,6 +148014,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147233,6 +148043,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147286,6 +148101,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -147297,6 +148113,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147326,6 +148147,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147350,6 +148176,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147403,6 +148234,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -147414,6 +148246,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147443,6 +148280,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147467,6 +148309,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147520,6 +148367,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -147531,6 +148379,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147560,6 +148413,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147584,6 +148442,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147637,6 +148500,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -147648,6 +148512,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147677,6 +148546,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147701,6 +148575,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147754,6 +148633,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -147765,6 +148645,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147794,6 +148679,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147818,6 +148708,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147871,6 +148766,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -147882,6 +148778,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147911,6 +148812,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147935,6 +148841,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -147988,6 +148899,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -147999,6 +148911,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148028,6 +148945,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148052,6 +148974,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148105,6 +149032,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -148116,6 +149044,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148145,6 +149078,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148169,6 +149107,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148222,6 +149165,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -148233,6 +149177,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148262,6 +149211,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148286,6 +149240,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148339,6 +149298,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -148350,6 +149310,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148379,6 +149344,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148403,6 +149373,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148456,6 +149431,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -148467,6 +149443,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148496,6 +149477,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148520,6 +149506,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148573,6 +149564,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -148584,6 +149576,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148613,6 +149610,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148637,6 +149639,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148690,6 +149697,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -148701,6 +149709,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148730,6 +149743,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148754,6 +149772,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148807,6 +149830,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -148818,6 +149842,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148847,6 +149876,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148871,6 +149905,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148924,6 +149963,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -148935,6 +149975,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148964,6 +150009,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -148988,6 +150038,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149041,6 +150096,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -149052,6 +150108,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149081,6 +150142,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149105,6 +150171,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149158,6 +150229,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -149169,6 +150241,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149198,6 +150275,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149222,6 +150304,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149275,6 +150362,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -149286,6 +150374,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149315,6 +150408,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149339,6 +150437,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149392,6 +150495,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -149403,6 +150507,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149432,6 +150541,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149456,6 +150570,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__sp
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149509,6 +150628,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__st
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -149520,6 +150640,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__st
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149549,6 +150674,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__st
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149573,6 +150703,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__st
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149626,6 +150761,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__st
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="timeline"
           role="list"
         >
@@ -149761,6 +150897,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__st
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -149772,6 +150909,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__st
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149801,6 +150943,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__st
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149825,6 +150972,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__st
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149878,6 +151030,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -149889,6 +151042,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149918,6 +151076,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149942,6 +151105,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -149995,6 +151163,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -150006,6 +151175,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150035,6 +151209,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150059,6 +151238,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150112,6 +151296,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -150123,6 +151308,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150152,6 +151342,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150176,6 +151371,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150229,6 +151429,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -150240,6 +151441,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150269,6 +151475,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150293,6 +151504,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150346,6 +151562,7 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -150357,6 +151574,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150386,6 +151608,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150410,6 +151637,11 @@ exports[`src/components/process-list/process-list.component.yml process_list__wi
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150463,6 +151695,7 @@ exports[`src/components/process-list/process-list.component.yml schema args 1`] 
         </div>
         <ol
           class="process-list__list"
+          data-process-list-layout="vertical"
           data-process-list-style="numbered"
           role="list"
         >
@@ -150474,6 +151707,11 @@ exports[`src/components/process-list/process-list.component.yml schema args 1`] 
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              1. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150503,6 +151741,11 @@ exports[`src/components/process-list/process-list.component.yml schema args 1`] 
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              2. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"
@@ -150527,6 +151770,11 @@ exports[`src/components/process-list/process-list.component.yml schema args 1`] 
               aria-hidden="true"
               class="process-list__marker"
             />
+            <span
+              class="visually-hidden"
+            >
+              3. 
+            </span>
             <h3
               class="heading heading--h4"
               data-heading-style="h4"

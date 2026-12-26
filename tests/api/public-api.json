@@ -12988,6 +12988,13 @@
       "process-list": {
         "block": "process-list",
         "dataAttributes": {
+          "data-process-list-alternate": [
+            "true"
+          ],
+          "data-process-list-layout": [
+            "horizontal",
+            "vertical"
+          ],
           "data-process-list-style": [
             "numbered",
             "timeline"
@@ -13018,6 +13025,13 @@
             "required": false,
             "type": [
               "array"
+            ]
+          },
+          "process_list__alternate": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "boolean"
             ]
           },
           "process_list__attributes": {
@@ -13167,6 +13181,18 @@
             "required": false,
             "type": [
               "array"
+            ]
+          },
+          "process_list__layout": {
+            "enum": [
+              "horizontal",
+              "vertical",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
             ]
           },
           "process_list__modifiers": {

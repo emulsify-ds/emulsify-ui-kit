@@ -1,78 +1,175 @@
 @use '../../base' as *;
 
-$marker-lane: var(--local-process-list-marker-lane, 2rem);
-$marker-size: var(--local-process-list-marker-size, #{$marker-lane});
-$marker-offset: var(--local-process-list-marker-offset, 0px);
+$marker: var(--local-process-list-marker-size);
+$offset: var(--local-process-list-marker-offset);
+$gap: 1rem;
+$track: minmax(0, 1fr);
 
 @include structure {
   .process-list {
+    container-type: inline-size;
     display: grid;
     gap: space(20);
     overflow-wrap: anywhere;
   }
 
+  // Leave authored list items in the slot alone.
   .process-list__list:has(> .process-list__item) {
+    grid-auto-columns: $track;
+    grid-auto-flow: column;
+
+    // These tracks only take effect when the count and width allow a row.
+    grid-template-rows: repeat(4, auto);
+    column-gap: $gap;
     min-inline-size: 0;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  [data-process-list-style='numbered'] {
+    --local-process-list-marker-size: #{space(48)};
+    --local-process-list-marker-offset: 0px;
+  }
+
+  [data-process-list-style='timeline'] {
+    --local-process-list-marker-size: #{space(12)};
+    --local-process-list-marker-offset: #{space(8)};
+  }
+
   .process-list__item {
+    // Grid replaces display: list-item. Continue the ol's native counter.
+    counter-increment: list-item;
     position: relative;
-    min-block-size: $marker-lane;
-    padding-inline-start: calc(#{$marker-lane} + #{space(16)});
+    display: grid;
+    grid-template-columns: [marker] $marker [body] $track;
+    column-gap: space(16);
+    align-items: start;
+    min-inline-size: 0;
 
     &:not(:last-child) {
-      min-block-size: calc(#{$marker-lane} + #{space(24)});
-      padding-block-end: space(24);
+      margin-block-end: space(24);
+    }
 
-      &::before {
-        content: '';
-        position: absolute;
-        inset-block: calc(#{$marker-offset} + #{$marker-size})
-          calc(0px - #{$marker-offset});
-        inset-inline-start: calc((#{$marker-lane} - var(--bw-md, 2px)) / 2);
-        border-inline-start: var(--bw-md, 2px) solid currentColor;
-      }
+    > .heading,
+    > .process-list__text {
+      grid-column: body;
+      min-inline-size: 0;
+    }
+
+    > .process-list__text {
+      margin-block-start: space(8);
     }
   }
 
-  .process-list__list[data-process-list-style='numbered']
+  :where([data-process-list-style='numbered'])
     > .process-list__item
     > .heading {
-    // Center against the first line even when the heading wraps.
-    padding-block-start: max(0px, calc((#{$marker-size} - 1lh) / 2));
+    padding-block-start: max(0px, calc((#{$marker} - 1lh) / 2));
   }
 
   .process-list__marker {
-    position: absolute;
-    inset-block-start: $marker-offset;
-    inset-inline-start: calc((#{$marker-lane} - #{$marker-size}) / 2);
     display: grid;
+    grid-area: 1 / marker;
     place-items: center;
+    justify-self: center;
     box-sizing: border-box;
-    inline-size: $marker-size;
-    block-size: $marker-size;
-    border: var(--bw-md, 2px) solid currentColor;
+    inline-size: $marker;
+    block-size: $marker;
+    margin-block-start: $offset;
   }
 
-  .process-list__list[data-process-list-style='numbered']
-    > .process-list__item
-    > .process-list__marker::before {
+  [data-process-list-style='numbered'] > li > .process-list__marker::before {
     content: counter(list-item);
   }
 
   .process-list__date {
-    display: block;
+    grid-column: body;
     margin-block-end: space(4);
-  }
-
-  .process-list__item > .process-list__text {
-    margin-block-start: space(8);
   }
 
   :where(.process-list__text) {
     @include formatted-text-structure;
+  }
+
+  @media screen {
+    @include breakpoint('md') {
+      :where([data-process-list-style='timeline']) > .process-list__item {
+        grid-template-columns: [date] $track [marker] $marker [body] minmax(
+            0,
+            3fr
+          );
+        grid-template-rows: auto auto;
+      }
+
+      .process-list__date {
+        position: sticky;
+        inset-block-start: space(16);
+        grid-area: 1 / date / -1;
+        justify-self: end;
+      }
+    }
+
+    @include breakpoint('lg') {
+      :where([data-process-list-alternate]) > .process-list__item {
+        grid-template-columns: [date] $track [marker] $marker [body] $track;
+
+        &:where(:nth-child(even)) {
+          grid-template-columns: [body] $track [marker] $marker [date] $track;
+
+          > .process-list__date {
+            justify-self: start;
+          }
+        }
+      }
+    }
+
+    // Only a list that fits establishes the named container. Its descendants
+    // share one set of subgrid rules for every supported item count.
+    @supports (grid-template-rows: subgrid) {
+      @each $count in 2, 3, 4, 5, 6 {
+        @container (min-width: #{13rem * $count + $gap * ($count - 1)}) {
+          [data-process-list-layout='horizontal']:has(
+            > .process-list__item:nth-child(#{$count}):last-child
+          ) {
+            container: process-columns / inline-size;
+            display: grid;
+          }
+        }
+      }
+    }
+
+    @container process-columns (min-width: 0) {
+      .process-list__item {
+        grid-row: 1 / -1;
+        grid-template-columns: [marker body] $track;
+        grid-template-rows: subgrid;
+
+        &:not(:last-child) {
+          margin-block-end: 0;
+        }
+
+        > .process-list__marker {
+          margin-block: 0 space(16);
+        }
+
+        > .process-list__date {
+          position: static;
+          grid-area: 2 / body;
+          justify-self: center;
+        }
+
+        > .heading {
+          grid-row: 3;
+          padding-block-start: 0;
+          text-align: center;
+        }
+
+        > .process-list__text {
+          grid-row: 4;
+          align-self: stretch;
+        }
+      }
+    }
   }
 }
