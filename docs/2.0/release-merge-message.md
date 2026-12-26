@@ -16,6 +16,8 @@ links. Opening an inline branch closes its siblings.
 Press outside to dismiss the menu. Compact branches stay independent.
 Table keeps headers in view and shows scroll edges, sort directions and selected rows.
 Use the vertical orientation to compare records by column.
+Process List lays out short sequences in columns and can alternate dated milestones along
+a vertical timeline.
 Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. The layout check
 tracks font bytes and script coverage. Contract checks limit component CSS bytes in each skin.
 CI compares the public API across revisions and flags undeclared breaking changes.
