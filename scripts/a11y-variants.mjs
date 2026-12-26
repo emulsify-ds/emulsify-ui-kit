@@ -783,13 +783,13 @@ const storyStates = {
       label: 'outline with icons next to a CTA',
       args: 'tagsAppearance:outline;tagsContext:cta;showIcons:!true',
       expected:
-        '.sb-tags-comparison:has(.tags[data-tags-appearance="outline"] .tags__icon) .cta',
+        '.container:has(.sb-tags-comparison .tags[data-tags-appearance="outline"] .tags__icon):has(.sb-tags-comparison .cta)',
     },
     {
       label: 'plain labels in a Teaser',
       args: 'tagsAppearance:plain;tagsContext:teaser;showColorAccents:!true',
       expected:
-        '.teaser .tags[data-tags-appearance="plain"] [data-tag-color="highlight"]',
+        '.container:has(.teaser .tags[data-tags-appearance="plain"] [data-tag-color="highlight"])',
     },
     {
       label: 'color accents',

@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [155 · Tags](refinement-prompts.md#155-tags) · `2.0/155-tags` — Restyle Tags as quiet labels that don't look like buttons.
 - [ ] [156 · Tabs](refinement-prompts.md#156-tabs) · `2.0/156-tabs` — Move the tabs into a bar above plain panels, and align the heading with them.
 - [ ] [157 · Loading](refinement-prompts.md#157-loading) · `2.0/157-loading` — Add a Loading component with three rings and a bar.
 - [ ] [158 · Colorway Builder](refinement-prompts.md#158-colorway-builder) · `2.0/158-colorway-builder` — Rebuild the guide around creating one new colorway from five seeds.
@@ -371,3 +370,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [152 · Mega menu](refinement-prompts.md#152-mega-menu) · `2.0/152-mega-menu` · [#367](https://github.com/emulsify-ds/emulsify-ui-kit/pull/367) — Group navigation links in an optional viewport-wide panel, keeping compact disclosures.
 - [x] [153 · Table](refinement-prompts.md#153-table) · `2.0/153-table` · [#368](https://github.com/emulsify-ds/emulsify-ui-kit/pull/368) — Compare records by row or column with sticky headers, scroll cues, sort indicators and selected rows.
 - [x] [154 · Process List](refinement-prompts.md#154-process-list) · `2.0/154-process-list` · [#369](https://github.com/emulsify-ds/emulsify-ui-kit/pull/369) — Show numbered steps and dated milestones vertically or in columns, with optional alternating timeline entries.
+- [x] [155 · Tags](refinement-prompts.md#155-tags) · `2.0/155-tags` · [#370](https://github.com/emulsify-ds/emulsify-ui-kit/pull/370) — Show bold labels in soft, outline and plain styles with a separate filter removal link.
