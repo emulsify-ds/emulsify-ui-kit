@@ -208,6 +208,21 @@ async function records({ page, skin, open, settle }) {
   );
   const links = await page.$$(table + ' thead th[data-table-sort] a[href]');
   assert.equal(links.length, 2);
+  const arrows = await page.$$eval(table + ' .table__indicator', (icons) =>
+    icons.map((icon) => getComputedStyle(icon, '::after').content),
+  );
+  assert.deepEqual(arrows, ['"↑"', '"↕"']);
+  const sorted = await page.$(table + ' [aria-sort]');
+  assert.equal(
+    await sorted.evaluate((cell) => {
+      const arrow = cell.querySelector('.table__indicator');
+      cell.setAttribute('aria-sort', 'descending');
+      const down = getComputedStyle(arrow, '::after').content;
+      cell.setAttribute('aria-sort', 'ascending');
+      return down;
+    }),
+    '"↓"',
+  );
   for (const link of links) {
     await page.keyboard.press('Tab');
     assert.ok(await link.evaluate((el) => el.matches(':focus-visible')));

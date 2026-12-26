@@ -1,23 +1,48 @@
-@use '../../base' as *;
 @use '../../base/typography/formatted-text' as formatted;
 
-// The two local covers scroll with the table. The shadows stay at the
-// scrollport edges, so they only show through when there is more to read.
+// An inline scroll timeline is inactive when the table fits. Inset shadows
+// leave the background behind transparent cells and captions unchanged.
 @mixin scroll-shadows {
   $table: formatted.$editorial-table;
   $figure: formatted.$editorial-figure;
-  $cover: linear-gradient(var(--clr-background), var(--clr-background));
-  $edge: color-mix(in srgb, var(--clr-body) 24%, transparent);
-  $size: space(16) 100%;
+  $edge: color-mix(in srgb, var(--clr-body) 40%, transparent);
+  $left: inset 16px 0 16px -16px $edge;
+  $right: inset -16px 0 16px -16px $edge;
 
-  :where(.text, .text-long, .ck-content) {
-    &:has(> #{$table}),
-    :where(#{$figure}, div):has(> #{$table}) {
-      background:
-        $cover left / $size local no-repeat,
-        $cover right / $size local no-repeat,
-        linear-gradient(to right, $edge, transparent) left / $size no-repeat,
-        linear-gradient(to left, $edge, transparent) right / $size no-repeat;
+  @supports (animation-timeline: scroll(self inline)) {
+    @keyframes text-table-edges {
+      0%,
+      3% {
+        box-shadow: $right;
+      }
+
+      5%,
+      95% {
+        box-shadow: $right, $left;
+      }
+
+      97%,
+      100% {
+        box-shadow:
+          inset 0 0 transparent,
+          $left;
+      }
+    }
+
+    :where(.text, .text-long, .ck-content) {
+      &:has(> #{$table}),
+      :where(#{$figure}, div):has(> #{$table}) {
+        animation: text-table-edges linear both;
+        animation-timeline: scroll(self inline);
+
+        // Keep the timeline active at the last pixel. A finished animation
+        // can retain its shadow when resizing removes the overflow.
+        animation-range-end: 101%;
+
+        &:dir(rtl) {
+          animation-direction: reverse;
+        }
+      }
     }
   }
 }

@@ -40,7 +40,7 @@ Drupal.behaviors.emulsifyTable = (
     function rowHeader(table) {
       for (const { cells } of table.rows) {
         const cell = cells[cells[0]?.hasAttribute('data-table-select') ? 1 : 0];
-        if (cell?.scope === 'row') return cell;
+        if (cell?.scope === 'row' && cell.colSpan === 1) return cell;
       }
       return null;
     }

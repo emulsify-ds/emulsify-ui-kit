@@ -175,11 +175,15 @@ test.each(['ascending', 'descending'])(
     expect(region.querySelectorAll('[aria-sort]')).toHaveLength(1);
     expect(room.getAttribute('aria-sort')).toBe(sort);
     expect(room.querySelector('a').textContent).toBe('Room');
-    expect(room.querySelector('[aria-hidden]').textContent).toBe(
-      sort === 'ascending' ? '↑' : '↓',
-    );
+    expect(room.dataset.tableSort).toBe(sort);
+    expect(
+      room.querySelector('.table__indicator').getAttribute('aria-hidden'),
+    ).toBe('true');
+    expect(room.textContent.trim()).toBe('Room');
     expect(seats.dataset.tableSort).toBe('none');
-    expect(seats.querySelector('[aria-hidden]').textContent).toBe('↕');
+    expect(
+      seats.querySelector('.table__indicator').getAttribute('aria-hidden'),
+    ).toBe('true');
     expect(cost.querySelector('[aria-hidden]')).toBeNull();
   },
 );

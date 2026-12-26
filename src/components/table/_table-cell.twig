@@ -37,6 +37,6 @@
       class: bem('indicator', [], table__base_class),
       'aria-hidden': 'true',
     } %}
-    <span {{ add_attributes(table__indicator_attributes) }}>{{ sort == 'ascending' ? '↑' : (sort == 'descending' ? '↓' : '↕') }}</span>
+    <span {{ add_attributes(table__indicator_attributes) }}></span>
   {%- endif -%}
 </{{ tag }}>

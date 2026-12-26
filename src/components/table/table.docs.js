@@ -128,7 +128,7 @@ Map table field data to columns and rows. Supply a descriptive caption and use a
 
 The table inherits the surrounding colorway. Override \`--table-header-background\` and \`--table-stripe-background\` to change the surfaces. Set \`--table-border-color\` or \`--table-padding\` to adjust the cell borders or inset.
 
-For dense listings, try \`--table-padding: 0.5rem\` on the wrapper. Keep sticky surfaces opaque. Air and Classic stripe horizontal records, separate vertical records with rules and show shadows where more content is available. Forced colors use system lines and a Highlight selection bar. Text's existing scroll wrappers gain edge shadows and keep their editorial table layout.
+For dense listings, try \`--table-padding: 0.5rem\` on the wrapper. Keep sticky surfaces opaque. Air and Classic stripe horizontal records, separate vertical records with rules and show shadows where more content is available. Forced colors use system lines and a Highlight selection bar. In Text, editorial tables keep their layout and native scrolling. Browsers with CSS scroll timelines also show inset edge shadows on overflowing tables.
 
 Structure only keeps native headers, scrolling, opaque sticky surfaces and sort arrows. The resize behavior enables keyboard scrolling only when needed.
 

@@ -1503,7 +1503,7 @@ async function reviewOffscreenCodeContrast(page, issues) {
   return issues.filter((issue) => !verified.has(issue));
 }
 
-async function reviewOffscreenSlideContrast(page, issues) {
+async function reviewOffscreenContrast(page, issues) {
   const candidates = issues.filter(
     ({ code, runnerExtras }) =>
       code === 'color-contrast' && runnerExtras?.needsFurtherReview,
@@ -1521,25 +1521,31 @@ async function reviewOffscreenSlideContrast(page, issues) {
       // Axe may sample the clip instead of the background for fully scrolled-out text.
       const offscreen = selectors.flatMap((selector) => {
         const element = document.querySelector(selector);
-        const slide = element?.closest('.slider__slide');
-        const viewport = slide?.closest('.slider__viewport');
+        const item = element?.closest('.slider__slide, .js-table__table td');
+        const viewport = item?.closest('.slider__viewport, .js-table__scroll');
         if (!viewport) return [];
         const { left, right } = viewport.getBoundingClientRect();
         const rects = textRects(element);
         return rects.length &&
           rects.every((rect) => rect.right <= left || rect.left >= right)
-          ? [{ selector, element, slide, viewport }]
+          ? [{ selector, element, item, viewport }]
           : [];
       });
       const confirmed = [];
-      for (const { selector, element, slide, viewport } of offscreen) {
+      for (const { selector, element, item, viewport } of offscreen) {
         const original = viewport.scrollLeft;
         const frame = viewport.getBoundingClientRect();
-        const bounds = slide.getBoundingClientRect();
+        const bounds = item.getBoundingClientRect();
         const rtl = getComputedStyle(viewport).direction === 'rtl';
         try {
+          // Center a cell clear of the sticky row header. Slides snap to start.
+          const center =
+            (bounds.left + bounds.right - frame.left - frame.right) / 2;
+          const start = rtl
+            ? bounds.right - frame.right
+            : bounds.left - frame.left;
           viewport.scrollBy({
-            left: rtl ? bounds.right - frame.right : bounds.left - frame.left,
+            left: item.matches('td') ? center : start,
             behavior: 'instant',
           });
           await new Promise((resolve) => requestAnimationFrame(resolve));
@@ -1551,7 +1557,7 @@ async function reviewOffscreenSlideContrast(page, issues) {
             )
           )
             continue;
-          const { passes } = await window.axe.run(slide, {
+          const { passes } = await window.axe.run(item, {
             runOnly: ['color-contrast'],
           });
           if (
@@ -2251,8 +2257,8 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   if (id === 'examples-news-post--news-post') {
     findings = await reviewOffscreenCodeContrast(page, findings);
   }
-  if (id === 'components-slider--slider') {
-    findings = await reviewOffscreenSlideContrast(page, findings);
+  if (id === 'components-slider--slider' || id === 'components-table--table') {
+    findings = await reviewOffscreenContrast(page, findings);
   }
   if (skin === 'air' && (id === jumpMenuStory || id === locationsStory)) {
     findings = await reviewJumpMenuScrollContrast(page, findings);

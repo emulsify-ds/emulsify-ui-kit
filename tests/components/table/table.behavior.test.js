@@ -120,6 +120,19 @@ test.each([
   expect(inset('start')).toBe('121px');
 });
 
+test('measures a single-column row header after a spanning label', () => {
+  const { region, table, inset } = render();
+  behavior.detach(region, {}, 'unload');
+  const body = table.tBodies[0];
+  body.rows[0].cells[1].colSpan = 1;
+  const group = body.insertRow(0);
+  group.innerHTML = '<th scope="row" colspan="4">Morning</th>';
+  group.cells[0].getBoundingClientRect = () => ({ width: 650 });
+  behavior.attach(region);
+  expect(inset('start')).toBe('160px');
+  expect(region.hasAttribute('data-table-wide-head')).toBe(false);
+});
+
 test('switches to page scrolling and accounts for a pinned header only while stuck', () => {
   const { region, header, sizes, rects, inset } = render();
   sizes.scrollWidth = sizes.clientWidth;

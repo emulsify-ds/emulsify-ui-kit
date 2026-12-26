@@ -72,10 +72,10 @@
       > table:has(> tbody > tr > [scope='row'])
       > *
       > tr
-      > th:is([scope='row'], thead th):not([data-table-select], [colspan]):is(
-        :first-child,
-        [data-table-select] + th
-      ) {
+      > th:is([scope='row'], thead th):not(
+        [data-table-select],
+        [colspan]:not([colspan='1'])
+      ):is(:first-child, [data-table-select] + th) {
       position: sticky;
       z-index: 2;
       inset-inline-start: 0;
@@ -97,6 +97,19 @@
 
   .table__indicator {
     margin-inline-start: 0.25em;
+
+    // The head supplies the sort direction. Keep the glyph out of its text.
+    &::after {
+      content: '↕';
+    }
+  }
+
+  [aria-sort='ascending'] > .table__indicator::after {
+    content: '↑';
+  }
+
+  [aria-sort='descending'] > .table__indicator::after {
+    content: '↓';
   }
 
   [data-table-sort='none'] > .table__indicator {
