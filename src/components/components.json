@@ -10923,7 +10923,7 @@
             "var(--clr-border)"
           ],
           "--process-list-color-marker": [
-            "var(--clr-heading)",
+            "var(--clr-background)",
             "var(--clr-link)"
           ]
         },

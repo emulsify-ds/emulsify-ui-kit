@@ -3,90 +3,27 @@
 @use '../../../../base' as *;
 @use '../../../../skins/air/lib/editorial';
 @use '../../../../skins/air/lib/glass';
+@use '../../process-list-paint';
 
 @include skin {
-  .process-list__list:has(> .process-list__item) {
-    --local-process-list-marker-lane: #{space(32)};
-    --local-process-list-marker-size: var(--local-process-list-marker-lane);
-    --local-process-list-marker-offset: 0px;
-
-    @include slide-in('bottom', 4, $category: entrance);
-  }
-
-  .process-list__list[data-process-list-style='timeline'] {
-    --local-process-list-marker-size: #{space(16)};
-    --local-process-list-marker-offset: #{space(4)};
-  }
-
-  .process-list__item:not(:last-child)::before {
-    @include state-transition(
-      (inset-block-start, inset-block-end),
-      $category: spatial
-    );
-
-    border-inline-start-color: var(
-      --process-list-border-inline-start-color,
-      #{glass.hairline()}
-    );
-  }
-
-  .process-list__list[data-process-list-style='numbered']
-    > .process-list__item
-    > .process-list__marker {
-    @include glass.glass(control, $elevation: flat);
-
-    border-radius: var(--r-sm);
-    color: var(--process-list-color-marker, var(--clr-heading));
-
-    @media (forced-colors: active) {
-      color: CanvasText;
-    }
-  }
-
-  .process-list__marker {
-    @include numeric;
-    @include state-transition(
-      (
-        background-color,
-        inset-block-start,
-        inset-inline-start,
-        inline-size,
-        block-size
-      ),
-      $category: (feedback, spatial, spatial, structural, structural)
-    );
-
-    border-radius: 50%;
-    font-size: font-size('small');
-    font-weight: font-weight('primary-bold');
-    line-height: 1;
-    color: var(--process-list-color-marker, var(--clr-link));
-
-    @media (forced-colors: active) {
-      color: CanvasText;
-    }
-  }
-
-  .process-list__list[data-process-list-style='timeline']
-    > .process-list__item {
-    &:not(:last-child)::before,
-    > .process-list__marker {
-      @include state-enter;
-    }
-
-    > .process-list__marker {
-      background-color: currentColor;
-    }
-  }
-
-  .process-list__date {
-    font-size: font-size('small');
-    line-height: space(24);
-    color: var(--clr-body);
-  }
+  @include process-list-paint.steps(
+    glass.hairline(),
+    var(--process-list-border-inline-start-color, #{glass.hairline()}),
+    var(--process-list-color-marker, var(--clr-link))
+  );
 
   :where(.process-list__text) {
-    @include formatted-text($include-structure: false);
     @include editorial.accents(var(--clr-highlight), var(--clr-layer-1));
+  }
+
+  @media screen and (forced-colors: none) {
+    [data-process-list-style='numbered'] > li > .process-list__marker {
+      border-radius: var(--r-md);
+      background-color: color-mix(
+        in srgb,
+        var(--clr-link) 8%,
+        var(--clr-background)
+      );
+    }
   }
 }

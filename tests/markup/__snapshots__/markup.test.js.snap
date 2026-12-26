@@ -10909,7 +10909,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-32 role sets the 32 step of the spacing scale. announcement banner base code container footer form-input forms header jump-menu language main offcanvas pager process-list slider tabs teaser text-with-media video"
+              data-token-keywords="--space-32 role sets the 32 step of the spacing scale. announcement banner base code container footer form-input forms header jump-menu language main offcanvas pager slider tabs teaser text-with-media video"
             >
               <button
                 aria-label="Copy --space-32"
@@ -10933,7 +10933,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 2rem
               </code>
               <p>
-                Used by announcement, banner, base, code, container, footer, form-input, forms, header, jump-menu, language, main, offcanvas, pager, process-list, slider, tabs, teaser, text-with-media, video.
+                Used by announcement, banner, base, code, container, footer, form-input, forms, header, jump-menu, language, main, offcanvas, pager, slider, tabs, teaser, text-with-media, video.
               </p>
             </li>
             <li
@@ -11222,7 +11222,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--bw-md skin sets the md border width. footer form-input forms jump-menu placeholder search section slider teaser"
+              data-token-keywords="--bw-md skin sets the md border width. footer form-input forms jump-menu placeholder process-list search section slider teaser"
             >
               <button
                 aria-label="Copy --bw-md"
@@ -11269,7 +11269,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by footer, form-input, forms, jump-menu, placeholder, search, section, slider, teaser.
+                Used by footer, form-input, forms, jump-menu, placeholder, process-list, search, section, slider, teaser.
               </p>
             </li>
             <li
@@ -11939,7 +11939,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-small skin sets the small font size. accordion banner code cta form-input forms hero image jump-menu main process-list pull-quote search stats-group tags teaser"
+              data-token-keywords="--fs-small skin sets the small font size. accordion banner code cta form-input forms hero image jump-menu main pull-quote search stats-group tags teaser"
             >
               <button
                 aria-label="Copy --fs-small"
@@ -11986,7 +11986,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, banner, code, cta, form-input, forms, hero, image, jump-menu, main, process-list, pull-quote, search, stats-group, tags, teaser.
+                Used by accordion, banner, code, cta, form-input, forms, hero, image, jump-menu, main, pull-quote, search, stats-group, tags, teaser.
               </p>
             </li>
             <li
@@ -14745,7 +14745,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--r-sm skin sets the sm corner radius. audio-player back-to-top code container cta error-summary footer form-input forms gallery jump-menu language link-group main pager process-list pull-quote search section slider social status tabs tags teaser video"
+              data-token-keywords="--r-sm skin sets the sm corner radius. audio-player back-to-top code container cta error-summary footer form-input forms gallery jump-menu language link-group main pager pull-quote search section slider social status tabs tags teaser video"
             >
               <button
                 aria-label="Copy --r-sm"
@@ -14792,12 +14792,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by audio-player, back-to-top, code, container, cta, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, pager, process-list, pull-quote, search, section, slider, social, status, tabs, tags, teaser, video.
+                Used by audio-player, back-to-top, code, container, cta, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, pager, pull-quote, search, section, slider, social, status, tabs, tags, teaser, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--r-md skin sets the md corner radius. announcement aside audio-player back-to-top banner base callout code cta error-summary footer form-input forms gallery jump-menu language link-group main offcanvas pager search section slider social status table teaser video"
+              data-token-keywords="--r-md skin sets the md corner radius. announcement aside audio-player back-to-top banner base callout code cta error-summary footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social status table teaser video"
             >
               <button
                 aria-label="Copy --r-md"
@@ -14844,7 +14844,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by announcement, aside, audio-player, back-to-top, banner, base, callout, code, cta, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, search, section, slider, social, status, table, teaser, video.
+                Used by announcement, aside, audio-player, back-to-top, banner, base, callout, code, cta, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, status, table, teaser, video.
               </p>
             </li>
             <li
@@ -15547,7 +15547,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing skin sets the default motion easing curve. accordion announcement audio-player back-to-top banner base code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group main offcanvas pager process-list search section slider social stats-group status tabs tags teaser video"
+              data-token-keywords="--mo-easing skin sets the default motion easing curve. accordion announcement audio-player back-to-top banner base code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group main offcanvas pager search section slider social stats-group status tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-easing"
@@ -15594,7 +15594,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, tabs, tags, teaser, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, main, offcanvas, pager, search, section, slider, social, stats-group, status, tabs, tags, teaser, video.
               </p>
             </li>
             <li
@@ -15651,7 +15651,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-exit skin sets the easing curve for exits. accordion announcement audio-player back-to-top base code container cta disclosure footer form-input forms gallery jump-menu language main offcanvas pager process-list search section social status tabs tags teaser video"
+              data-token-keywords="--mo-easing-exit skin sets the easing curve for exits. accordion announcement audio-player back-to-top base code container cta disclosure footer form-input forms gallery jump-menu language main offcanvas pager search section social status tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-easing-exit"
@@ -15698,7 +15698,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, base, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, main, offcanvas, pager, process-list, search, section, social, status, tabs, tags, teaser, video.
+                Used by accordion, announcement, audio-player, back-to-top, base, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, main, offcanvas, pager, search, section, social, status, tabs, tags, teaser, video.
               </p>
             </li>
             <li
@@ -15755,7 +15755,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-spatial skin times changes to position and scale. accordion announcement audio-player back-to-top banner base cta disclosure form-input forms gallery header language link-group main offcanvas pager process-list search section slider social tabs tags teaser"
+              data-token-keywords="--mo-duration-spatial skin times changes to position and scale. accordion announcement audio-player back-to-top banner base cta disclosure form-input forms gallery header language link-group main offcanvas pager search section slider social tabs tags teaser"
             >
               <button
                 aria-label="Copy --mo-duration-spatial"
@@ -15802,12 +15802,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, base, cta, disclosure, form-input, forms, gallery, header, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, tabs, tags, teaser.
+                Used by accordion, announcement, audio-player, back-to-top, banner, base, cta, disclosure, form-input, forms, gallery, header, language, link-group, main, offcanvas, pager, search, section, slider, social, tabs, tags, teaser.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-structural skin times panels, dialogs, menus and changes to layout. accordion announcement base disclosure form-input forms offcanvas process-list search"
+              data-token-keywords="--mo-duration-structural skin times panels, dialogs, menus and changes to layout. accordion announcement base disclosure form-input forms offcanvas search"
             >
               <button
                 aria-label="Copy --mo-duration-structural"
@@ -15854,7 +15854,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, base, disclosure, form-input, forms, offcanvas, process-list, search.
+                Used by accordion, announcement, base, disclosure, form-input, forms, offcanvas, search.
               </p>
             </li>
             <li
@@ -16119,7 +16119,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-flat skin keeps reading surfaces, fields and joined surfaces on the page plane. banner gallery header jump-menu process-list video"
+              data-token-keywords="--el-flat skin keeps reading surfaces, fields and joined surfaces on the page plane. banner gallery header jump-menu video"
             >
               <button
                 aria-label="Copy --el-flat"
@@ -16166,7 +16166,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by banner, gallery, header, jump-menu, process-list, video.
+                Used by banner, gallery, header, jump-menu, video.
               </p>
             </li>
             <li
@@ -29691,7 +29691,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <ul>
                 <li>
                   <code>
-                    var(--clr-heading)
+                    var(--clr-background)
                   </code>
                 </li>
                 <li>
