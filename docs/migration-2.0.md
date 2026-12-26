@@ -128,7 +128,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `component-search--search`, `components-search--search`, `components-search--disclosure` | `components-forms-search--search`. For the disclosure, turn on Show Toggle and turn off Show Label. |
 | `components-stats-group--dark` | `components-stats-group--stats-group` with Container Colorway Variation set to Dark |
 | `components-status--status-examples`, `components-status--dismissible` | `components-status--status` with Dismissible off or on |
-| `components-typography--tables`, `components-table--wide` | `components-table--table`. Turn on Wide Table to preview seven columns. |
+| `components-typography--tables`, `components-table--wide` | `components-table--table`. Choose Table Preview → Wide for 14 columns or set Columns to 7 in Horizontal. |
 | `components-tabs--narrow` | `components-tabs--tabs` with Tabs Width set to Narrow, Show Heading off, and Active Tab set to Access |
 | `components-tags--color-accents` | `components-tags--tags` with Show Color Accents on |
 | `components-text--text`, `components-text--docs` | `components-typography-text--text`, `components-typography-text--docs` |
@@ -1221,6 +1221,9 @@ Pass a unique `banner__id` for a stable `#section-{id}` anchor and, when a headi
 - Replace the `tables` SDC and `@components/tables/tables.twig` with the Table component ID.
 - Prefix `caption`, `header`, `rows`, `footer`, `empty`, `header_columns`, and `colgroups` with `table__`. Pass HTML attributes as `table__attributes` on the scroll wrapper. Use `table__base_class` to override the BEM block.
 - Use `tag: 'th'` for row headings. The template sets column scope in the header and row scope for other heading cells. Set `scope` explicitly for grouped headers. Use `.table__cell` for cell styling.
+- Existing data stays horizontal. For `table__orientation: vertical`, send one body row per field, with its label in the corresponding `table__header` entry. See the [Table prop contract](prop-contracts.md#table).
+- Headers now stick by default. Remove competing sticky-header scripts or set `table__sticky_heads: false`. Keep the region free of extra overflow wrappers so a fitting table can stick below a sticky Header. A wide table over 80svh scrolls inside its own region. Set `table__hover: none` to disable pointer highlighting.
+- Preserve Drupal's sorting links and current `aria-sort`. Mark other sortable headers with `sort: none` and the bulk checkbox column with `select: true`. Retain the hidden indicator text and Drupal's selection library. [Core and Views recipe](../src/components/table/table.docs.js)
 - Attach the Table behavior with Drupal once to enable named keyboard scrolling when the table overflows. Its label defaults to the caption. Set `table__scroll_label` for a distinct name when the table has no caption.
 
 ### Embed

@@ -14,6 +14,8 @@ motion. Icons follow system colors in forced colors mode.
 Main and Header offer dropdowns under each item or a viewport-wide mega menu with grouped
 links. Opening an inline branch closes its siblings.
 Press outside to dismiss the menu. Compact branches stay independent.
+Table keeps headers in view and shows scroll edges, sort directions and selected rows.
+Use the vertical orientation to compare records by column.
 Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. The layout check
 tracks font bytes and script coverage. Contract checks limit component CSS bytes in each skin.
 CI compares the public API across revisions and flags undeclared breaking changes.

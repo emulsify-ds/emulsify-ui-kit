@@ -9518,7 +9518,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-accent-400 palette sets the 400 step of the accent orange ramp. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group tabs tags teaser video"
+              data-token-keywords="--pal-accent-400 palette sets the 400 step of the accent orange ramp. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group table tabs tags teaser video"
             >
               <button
                 aria-label="Copy --pal-accent-400"
@@ -9542,7 +9542,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #ffca69
               </code>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, tabs, tags, teaser, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, table, tabs, tags, teaser, video.
               </p>
             </li>
             <li
@@ -10822,7 +10822,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-16 role sets the 16 step of the spacing scale. accordion announcement audio-player back-to-top banner callout code container cta detail-list disclosure embed footer form-input forms gallery header hero jump-menu language link-group list main offcanvas page-title placeholder process-list pull-quote slider status tabs tags teaser text text-with-media video"
+              data-token-keywords="--space-16 role sets the 16 step of the spacing scale. accordion announcement audio-player back-to-top banner callout code container cta detail-list disclosure embed footer form-input forms gallery header hero jump-menu language link-group list main offcanvas page-title placeholder process-list pull-quote slider status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --space-16"
@@ -10846,7 +10846,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 1rem
               </code>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, callout, code, container, cta, detail-list, disclosure, embed, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, list, main, offcanvas, page-title, placeholder, process-list, pull-quote, slider, status, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, callout, code, container, cta, detail-list, disclosure, embed, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, list, main, offcanvas, page-title, placeholder, process-list, pull-quote, slider, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -21830,7 +21830,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-link role sets the link color in the active colorway variation. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group tabs tags teaser video"
+              data-token-keywords="--clr-link role sets the link color in the active colorway variation. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group table tabs tags teaser video"
             >
               <button
                 aria-label="Copy --clr-link"
@@ -21913,7 +21913,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, tabs, tags, teaser, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, table, tabs, tags, teaser, video.
               </p>
             </li>
             <li
@@ -49757,7 +49757,10 @@ exports[`Examples/News Post NewsPost 1`] = `
                     </div>
                     <div
                       class="js-table__scroll table__scroll"
+                      data-table-hover="rows"
+                      data-table-orientation="horizontal"
                       data-table-scroll-label="Emulsify WordPress 1.x and 2.0"
+                      data-table-sticky="true"
                     >
                       <table
                         class="js-table__table table"
@@ -57059,7 +57062,10 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
                     </div>
                     <div
                       class="js-table__scroll table__scroll"
+                      data-table-hover="rows"
+                      data-table-orientation="horizontal"
                       data-table-scroll-label="Saturday Workshops"
+                      data-table-sticky="true"
                     >
                       <table
                         class="js-table__table table"
@@ -57780,7 +57786,10 @@ exports[`Guides/Colorway Builder ColorwayBuilder 1`] = `
             >
               <div
                 class="js-table__scroll table__scroll"
+                data-table-hover="rows"
+                data-table-orientation="horizontal"
                 data-table-scroll-label="WCAG contrast ratios by Container Colorway and Container Colorway Variation"
+                data-table-sticky="true"
               >
                 <table
                   class="js-table__table table"
@@ -62336,7 +62345,10 @@ exports[`Guides/Skin Settings SkinSettings 1`] = `
                   </div>
                   <div
                     class="js-table__scroll table__scroll"
+                    data-table-hover="rows"
+                    data-table-orientation="horizontal"
                     data-table-scroll-label="Saturday Workshops"
+                    data-table-sticky="true"
                   >
                     <table
                       class="js-table__table table"
@@ -164801,7 +164813,10 @@ exports[`src/components/table/table.component.yml CMS attributes 1`] = `
   <div
     class="contextual-region js-table__scroll table__scroll"
     data-cms-region="provided"
+    data-table-hover="rows"
+    data-table-orientation="horizontal"
     data-table-scroll-label="Community center hours"
+    data-table-sticky="true"
     id="cms-region"
   >
     <table
@@ -164879,7 +164894,10 @@ exports[`src/components/table/table.component.yml base_class = renamed 1`] = `
 <DocumentFragment>
   <div
     class="js-table__scroll renamed__scroll"
+    data-table-hover="rows"
+    data-table-orientation="horizontal"
     data-table-scroll-label="Community center hours"
+    data-table-sticky="true"
   >
     <table
       class="js-table__table renamed"
@@ -164956,7 +164974,10 @@ exports[`src/components/table/table.component.yml blockname = parent 1`] = `
 <DocumentFragment>
   <div
     class="js-table__scroll table__scroll"
+    data-table-hover="rows"
+    data-table-orientation="horizontal"
     data-table-scroll-label="Community center hours"
+    data-table-sticky="true"
   >
     <table
       class="js-table__table parent__table table"
@@ -165033,7 +165054,640 @@ exports[`src/components/table/table.component.yml schema args 1`] = `
 <DocumentFragment>
   <div
     class="js-table__scroll table__scroll"
+    data-table-hover="rows"
+    data-table-orientation="horizontal"
     data-table-scroll-label="Community center hours"
+    data-table-sticky="true"
+  >
+    <table
+      class="js-table__table table"
+    >
+      <caption>
+        Community center hours
+      </caption>
+      <thead>
+        <tr>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Room
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekdays
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekends
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Studio
+          </th>
+          <td
+            class="table__cell"
+          >
+            9 a.m. to 5 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 3 p.m.
+          </td>
+        </tr>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Workshop
+          </th>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 6 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            Closed
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/table/table.component.yml table__hover = "both" 1`] = `
+<DocumentFragment>
+  <div
+    class="js-table__scroll table__scroll"
+    data-table-hover="both"
+    data-table-orientation="horizontal"
+    data-table-scroll-label="Community center hours"
+    data-table-sticky="true"
+  >
+    <table
+      class="js-table__table table"
+    >
+      <caption>
+        Community center hours
+      </caption>
+      <thead>
+        <tr>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Room
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekdays
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekends
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Studio
+          </th>
+          <td
+            class="table__cell"
+          >
+            9 a.m. to 5 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 3 p.m.
+          </td>
+        </tr>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Workshop
+          </th>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 6 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            Closed
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/table/table.component.yml table__hover = "columns" 1`] = `
+<DocumentFragment>
+  <div
+    class="js-table__scroll table__scroll"
+    data-table-hover="columns"
+    data-table-orientation="horizontal"
+    data-table-scroll-label="Community center hours"
+    data-table-sticky="true"
+  >
+    <table
+      class="js-table__table table"
+    >
+      <caption>
+        Community center hours
+      </caption>
+      <thead>
+        <tr>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Room
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekdays
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekends
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Studio
+          </th>
+          <td
+            class="table__cell"
+          >
+            9 a.m. to 5 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 3 p.m.
+          </td>
+        </tr>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Workshop
+          </th>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 6 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            Closed
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/table/table.component.yml table__hover = "none" 1`] = `
+<DocumentFragment>
+  <div
+    class="js-table__scroll table__scroll"
+    data-table-hover="none"
+    data-table-orientation="horizontal"
+    data-table-scroll-label="Community center hours"
+    data-table-sticky="true"
+  >
+    <table
+      class="js-table__table table"
+    >
+      <caption>
+        Community center hours
+      </caption>
+      <thead>
+        <tr>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Room
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekdays
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekends
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Studio
+          </th>
+          <td
+            class="table__cell"
+          >
+            9 a.m. to 5 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 3 p.m.
+          </td>
+        </tr>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Workshop
+          </th>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 6 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            Closed
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/table/table.component.yml table__hover = "rows" 1`] = `
+<DocumentFragment>
+  <div
+    class="js-table__scroll table__scroll"
+    data-table-hover="rows"
+    data-table-orientation="horizontal"
+    data-table-scroll-label="Community center hours"
+    data-table-sticky="true"
+  >
+    <table
+      class="js-table__table table"
+    >
+      <caption>
+        Community center hours
+      </caption>
+      <thead>
+        <tr>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Room
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekdays
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekends
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Studio
+          </th>
+          <td
+            class="table__cell"
+          >
+            9 a.m. to 5 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 3 p.m.
+          </td>
+        </tr>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Workshop
+          </th>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 6 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            Closed
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/table/table.component.yml table__hover = null 1`] = `
+<DocumentFragment>
+  <div
+    class="js-table__scroll table__scroll"
+    data-table-hover="rows"
+    data-table-orientation="horizontal"
+    data-table-scroll-label="Community center hours"
+    data-table-sticky="true"
+  >
+    <table
+      class="js-table__table table"
+    >
+      <caption>
+        Community center hours
+      </caption>
+      <thead>
+        <tr>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Room
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekdays
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekends
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Studio
+          </th>
+          <td
+            class="table__cell"
+          >
+            9 a.m. to 5 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 3 p.m.
+          </td>
+        </tr>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Workshop
+          </th>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 6 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            Closed
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/table/table.component.yml table__orientation = "horizontal" 1`] = `
+<DocumentFragment>
+  <div
+    class="js-table__scroll table__scroll"
+    data-table-hover="rows"
+    data-table-orientation="horizontal"
+    data-table-scroll-label="Community center hours"
+    data-table-sticky="true"
+  >
+    <table
+      class="js-table__table table"
+    >
+      <caption>
+        Community center hours
+      </caption>
+      <thead>
+        <tr>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Room
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekdays
+          </th>
+          <th
+            class="table__cell"
+            scope="col"
+          >
+            Weekends
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Studio
+          </th>
+          <td
+            class="table__cell"
+          >
+            9 a.m. to 5 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 3 p.m.
+          </td>
+        </tr>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Workshop
+          </th>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 6 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            Closed
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/table/table.component.yml table__orientation = "vertical" 1`] = `
+<DocumentFragment>
+  <div
+    class="js-table__scroll table__scroll"
+    data-table-hover="columns"
+    data-table-orientation="vertical"
+    data-table-scroll-label="Community center hours"
+    data-table-sticky="true"
+  >
+    <table
+      class="js-table__table table"
+    >
+      <caption>
+        Community center hours
+      </caption>
+      <tbody>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Room
+          </th>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Studio
+          </th>
+          <td
+            class="table__cell"
+          >
+            9 a.m. to 5 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 3 p.m.
+          </td>
+        </tr>
+        <tr>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Weekdays
+          </th>
+          <th
+            class="table__cell"
+            scope="row"
+          >
+            Workshop
+          </th>
+          <td
+            class="table__cell"
+          >
+            10 a.m. to 6 p.m.
+          </td>
+          <td
+            class="table__cell"
+          >
+            Closed
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/table/table.component.yml table__orientation = null 1`] = `
+<DocumentFragment>
+  <div
+    class="js-table__scroll table__scroll"
+    data-table-hover="rows"
+    data-table-orientation="horizontal"
+    data-table-scroll-label="Community center hours"
+    data-table-sticky="true"
   >
     <table
       class="js-table__table table"

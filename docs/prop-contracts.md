@@ -8,6 +8,7 @@ Name each boolean prop for what `true` does. Use one of these forms.
 - Use `show_<part>` for a part it adds or a surface it paints, such as `show_heading`, `show_caption`, or `show_background`.
 - Use an adjective for a role or state, such as `decorative`, `dismissible`, `searchable`, or `sticky`. A noun used as an adjective can name a role, as `background` does in the `hero__video` object.
 - Use a verb phrase for a behavior it enables, such as `animate`, `close_on_escape`, `open_in_new_tab`, or `collapse_submenus`.
+- Table uses `table__sticky_heads` for the sticky state of its column and row headers. It defaults to `true`.
 - Hero and Teaser use `pointer_light` for the optional pointer tracking behavior. Both default to `false`.
 - `hero__entrance` requests motion on first paint. `container__ambient` requests motion behind a section with a gradient. Both default to `false`. Translate `container__pause_label` when opting in to ambient motion.
 
@@ -52,6 +53,15 @@ Use [Language Navigation](../src/components/navigation/language/language.docs.js
 Place [Back to Top](../src/components/back-to-top/back-to-top.docs.js) after long content. Provide an explicit focusable fragment target such as `id="top" tabindex="-1"` before the page’s first keyboard control. Leave space at the content end for the link. Smooth scrolling applies to ordinary activation when the reader allows motion.
 
 Place [Footer](../src/components/footer/footer.docs.js) after the main landmark and outside sectioning elements so its native footer is exposed as contentinfo.
+
+## Table
+
+Each `table__rows` item has `cells` and optional `attributes`. Pass text or a cell object with `content`. Keep labels and records in reading order.
+
+- Horizontal is the default. Pass column headings in `table__header` and one row per record. Use `tag: th` or `header: true` for a row label. In a vertical table, pass a flat `table__header` list with one label per body row, then the record values across each row. The component inserts the scoped row labels. Keep `scope`, `colspan` and cell `attributes` for grouped headings.
+- `numeric: true` aligns values to the inline end and requests tabular figures. For bulk selection, mark only the checkbox column's head and body cells with `select: true`.
+- On horizontal headings, `sort` overrides `attributes['aria-sort']`. Set `ascending` or `descending` on the sorted head only. Use `none` for another sortable head and omit both keys for a static label. Supply the link or button in `content`. Sorting and bulk actions belong to the application.
+- `table__sticky_heads` defaults to true. `table__hover` defaults to null, which follows the orientation. The explicit modes are `rows`, `columns`, `both` and `none`. [Table examples and Drupal mapping](../src/components/table/table.docs.js)
 
 ## Markup props
 

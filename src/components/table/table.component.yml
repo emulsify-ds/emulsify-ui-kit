@@ -8,6 +8,23 @@ libraryOverrides:
 props:
   type: object
   properties:
+    table__orientation:
+      type: [string, 'null']
+      enum: [horizontal, vertical, null]
+      title: Orientation
+      description: Read records across rows (horizontal) or down columns (vertical).
+      default: horizontal
+    table__hover:
+      type: [string, 'null']
+      enum: [rows, columns, both, none, null]
+      title: Hover
+      description: Highlight rows, columns, both or neither. By default the highlight follows the orientation.
+      default: null
+    table__sticky_heads:
+      type: [boolean, 'null']
+      title: Sticky heads
+      description: Keep the head row and narrow leading row headers in view while scrolling.
+      default: true
     table__caption:
       type: [string, 'null']
       title: Caption
@@ -15,8 +32,8 @@ props:
       examples: ['Community center hours']
     table__header:
       type: [array, 'null']
-      title: Column headers
-      description: A list of cells or of rows with cells. Cells in the head default to column headers.
+      title: Headers
+      description: Column headers as cells or rows of cells. Set sort to ascending, descending or none for sortable headers. For vertical tables, pass one row header per body row.
       examples:
         - - Room
           - Weekdays
@@ -24,7 +41,7 @@ props:
     table__rows:
       type: [array, 'null']
       title: Rows
-      description: Rows with cells and optional attributes. A cell can be text or an object with content, tag, header, scope, colspan, and attributes.
+      description: Rows with cells and optional attributes. A cell can be text or an object with content, tag, header, scope, colspan, numeric, select and attributes. Set select on the checkbox column in both head and body.
       examples:
         - - cells:
               - tag: th

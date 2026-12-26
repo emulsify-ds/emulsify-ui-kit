@@ -8274,12 +8274,44 @@
       "behavior": "emulsifyTable",
       "block": "table",
       "dataAttributes": {
+        "data-table-edges": [],
+        "data-table-fit": [],
+        "data-table-highlight": [],
+        "data-table-hover": [
+          "both",
+          "columns",
+          "none",
+          "rows"
+        ],
+        "data-table-numeric": [
+          "true"
+        ],
+        "data-table-orientation": [
+          "horizontal",
+          "vertical"
+        ],
+        "data-table-overflow": [],
+        "data-table-rtl": [],
         "data-table-scroll-label": [
           "Scrollable table"
-        ]
+        ],
+        "data-table-select": [
+          "true"
+        ],
+        "data-table-sort": [
+          "ascending",
+          "descending",
+          "none"
+        ],
+        "data-table-sticky": [
+          "false",
+          "true"
+        ],
+        "data-table-wide-head": []
       },
       "elements": [
         "table__cell",
+        "table__indicator",
         "table__scroll"
       ],
       "events": {
@@ -8370,11 +8402,37 @@
             "integer"
           ]
         },
+        "table__hover": {
+          "enum": [
+            "both",
+            "columns",
+            "none",
+            "rows",
+            null
+          ],
+          "nullable": true,
+          "required": false,
+          "type": [
+            "string"
+          ]
+        },
         "table__modifiers": {
           "nullable": true,
           "required": false,
           "type": [
             "array"
+          ]
+        },
+        "table__orientation": {
+          "enum": [
+            "horizontal",
+            "vertical",
+            null
+          ],
+          "nullable": true,
+          "required": false,
+          "type": [
+            "string"
           ]
         },
         "table__rows": {
@@ -8396,6 +8454,13 @@
           "required": false,
           "type": [
             "string"
+          ]
+        },
+        "table__sticky_heads": {
+          "nullable": true,
+          "required": false,
+          "type": [
+            "boolean"
           ]
         }
       },

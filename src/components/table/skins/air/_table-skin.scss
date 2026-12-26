@@ -1,9 +1,12 @@
 // Air skin for Table.
 
 @use '../../../../base' as *;
+@use '../../table-paint';
 @use '../../../../skins/air/lib/editorial';
 
 @include skin {
+  @include table-paint.reading-aids;
+
   .table__scroll {
     border-radius: var(--r-md);
   }
