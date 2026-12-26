@@ -108,6 +108,9 @@ const teaserBackgroundsStory = 'components-teaser-examples--on-backgrounds';
 const teaserProfileStory = 'components-teaser-examples--profile';
 const teaserBackgrounds = '#section-teasers-texture, #section-teasers-gradient';
 const paintedBackgrounds = {
+  // Editorial tables use local gradients for their scroll edges. Measure the
+  // painted ground beneath transparent cells and the accompanying caption.
+  'components-typography-text--text': 'figure:has(> table), div:has(> table)',
   [homeStory]: textureSurface,
   [kitchenSinkBackgroundsStory]: kitchenSinkBackgrounds,
   [teaserBackgroundsStory]: teaserBackgrounds,
