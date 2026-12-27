@@ -11,9 +11,8 @@
  * data-tabs-fragment applies scroll clearance just for the linked list.
  * An overflowing list scrolls horizontally to reveal the selection, even
  * when a fragment or a browser match selects a tab without focusing it.
- * Without scroll-state queries, data-tabs-overflow enables a scroll timeline.
- * Without either CSS feature, data-tabs-scroll-start and data-tabs-scroll-end
- * mark the edges with more tabs beyond them.
+ * data-tabs-overflow identifies a scrolling row. data-tabs-scroll-start
+ * and data-tabs-scroll-end mark edges with more tabs in either direction.
  * Drupal.behaviors.emulsifyTabs uses the emulsify-tabs once key and releases
  * listeners, resize observation, pending scrolling and markers on unload.
  */
@@ -346,41 +345,32 @@
     selectFragment();
     window.addEventListener('hashchange', selectFragment, options);
 
-    let observer;
-    if (!window.CSS?.supports?.('container-type', 'scroll-state')) {
-      const timeline = window.CSS?.supports?.(
-        'animation-timeline',
-        'scroll(self inline)',
-      );
-
-      /** Mark hidden edges, allowing for fractional offsets and overscroll. */
-      function updateEdges() {
-        const max = list.scrollWidth - list.clientWidth;
-        if (timeline) {
-          list.toggleAttribute('data-tabs-overflow', max > 0);
-          return;
-        }
-        const sign = getComputedStyle(list).direction === 'rtl' ? -1 : 1;
-        const start = Math.max(0, Math.min(max, sign * list.scrollLeft));
-        list.toggleAttribute('data-tabs-scroll-start', start > 1);
-        list.toggleAttribute('data-tabs-scroll-end', max - start > 1);
-      }
-
-      /** Reveal the selection again when a fitting row starts overflowing. */
-      function resize() {
-        const selected = tabs.find(isSelected);
-        if (selected) revealTab(selected);
-        updateEdges();
-      }
-
-      updateEdges();
-      if (!timeline) list.addEventListener('scroll', updateEdges, options);
-      if (window.ResizeObserver) {
-        observer = new window.ResizeObserver(resize);
-        observer.observe(list);
-        for (const tab of tabs) observer.observe(tab);
-      } else window.addEventListener('resize', resize, options);
+    /** Mark logical edges, allowing for fractional offsets and overscroll. */
+    function updateEdges() {
+      const max = list.scrollWidth - list.clientWidth;
+      const rtl = getComputedStyle(list).direction === 'rtl';
+      const start = rtl ? -list.scrollLeft : list.scrollLeft;
+      list.toggleAttribute('data-tabs-overflow', max > 0);
+      list.toggleAttribute('data-tabs-rtl', rtl && max > 0);
+      list.toggleAttribute('data-tabs-scroll-start', max > 0 && start > 1);
+      list.toggleAttribute('data-tabs-scroll-end', max > 0 && max - start > 1);
     }
+
+    /** Reveal the selection again when a fitting row starts overflowing. */
+    function resize() {
+      const selected = tabs.find(isSelected);
+      if (selected) revealTab(selected);
+      updateEdges();
+    }
+
+    updateEdges();
+    list.addEventListener('scroll', updateEdges, options);
+    let observer;
+    if (window.ResizeObserver) {
+      observer = new window.ResizeObserver(resize);
+      observer.observe(list);
+      for (const tab of tabs) observer.observe(tab);
+    } else window.addEventListener('resize', resize, options);
 
     list.addEventListener(
       'focusin',
@@ -455,6 +445,7 @@
         controller.abort();
         observer?.disconnect();
         list.removeAttribute('data-tabs-overflow');
+        list.removeAttribute('data-tabs-rtl');
         list.removeAttribute('data-tabs-scroll-start');
         list.removeAttribute('data-tabs-scroll-end');
         window.cancelAnimationFrame(scrollFrame);

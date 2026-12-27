@@ -80,12 +80,6 @@ props:
       contentMediaType: text/html
       x-formatting-context: block
       default: null
-    tabs__display:
-      type: [string, 'null']
-      title: Display
-      description: Horizontal tabs. Classic underlines the selected tab. Air joins a raised glass tab to its panel.
-      enum: [horizontal-plain, null]
-      default: horizontal-plain
     tabs__width:
       type: [string, 'null']
       title: Width
@@ -95,7 +89,7 @@ props:
     tabs__alignment:
       type: [string, 'null']
       title: Alignment
-      description: Align the tabs within the tab list. The heading and panels stay in place.
+      description: Align the heading, introduction and tab bar. Left follows inline start and right follows inline end.
       enum: [left, center, right, null]
       default: center
     tabs__colorway:

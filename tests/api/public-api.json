@@ -8476,9 +8476,6 @@
           "left",
           "right"
         ],
-        "data-tabs-display": [
-          "horizontal-plain"
-        ],
         "data-tabs-enhanced": [],
         "data-tabs-fragment": [],
         "data-tabs-overflow": [],
@@ -8610,17 +8607,6 @@
           "required": false,
           "type": [
             "array"
-          ]
-        },
-        "tabs__display": {
-          "enum": [
-            "horizontal-plain",
-            null
-          ],
-          "nullable": true,
-          "required": false,
-          "type": [
-            "string"
           ]
         },
         "tabs__heading": {

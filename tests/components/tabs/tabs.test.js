@@ -99,11 +99,9 @@ test('renders the APG relationships with a visible tab list and one selected pan
   expect(container.dataset.componentAlignment).toBe('center');
   expect(container.dataset.componentSpacing).toBe('half');
   expect(container.classList.contains('container--visit')).toBe(true);
-  expect(container.querySelector('.tabs').dataset.tabsDisplay).toBe(
-    'horizontal-plain',
-  );
+  expect(container.querySelector('[data-tabs-display]')).toBeNull();
   expect(list.tagName).toBe('UL');
-  expect(list.dataset.tabsAlignment).toBe('center');
+  expect(list.parentElement.dataset.tabsAlignment).toBe('center');
   expect(list.hidden).toBe(false);
   expect(
     document.getElementById(list.getAttribute('aria-labelledby')).textContent,
@@ -125,10 +123,21 @@ test('renders the APG relationships with a visible tab list and one selected pan
 });
 
 test.each(['left', 'center', 'right'])(
-  'aligns only the tab list contents to %s',
+  'aligns the heading, introduction and navigation to %s',
   (alignment) => {
-    const container = render({ tabs__alignment: alignment });
-    expect(parts(container).list.dataset.tabsAlignment).toBe(alignment);
+    const container = render({
+      tabs__alignment: alignment,
+      tabs__heading: 'Visit',
+      tabs__text: 'Plan a day at the library.',
+    });
+    const group = parts(container).list.parentElement;
+    expect(group.dataset.tabsAlignment).toBe(alignment);
+    expect(group.querySelector(':scope > .tabs__heading').textContent).toBe(
+      'Visit',
+    );
+    expect(group.querySelector(':scope > .tabs__intro').textContent).toBe(
+      'Plan a day at the library.',
+    );
     expect(container.dataset.componentAlignment).toBe('center');
   },
 );
@@ -230,8 +239,8 @@ describe('scrolling tab lists', () => {
     ['ltr', true],
     ['rtl', true],
   ])(
-    'handles %s overflow and resizing without scroll-state (timeline %s)',
-    (direction, timeline) => {
+    'handles %s overflow and resizing (ResizeObserver %s)',
+    (direction, observe) => {
       const container = render({ tabs__active: 'access' });
       const { list, tabs } = parts(container);
       const sign = direction === 'rtl' ? -1 : 1;
@@ -250,20 +259,19 @@ describe('scrolling tab lists', () => {
       list.scrollBy = ({ left }) => {
         list.scrollLeft += left;
       };
-      window.CSS = {
-        supports: (property) => timeline && property === 'animation-timeline',
-      };
-      let resize;
+      let resize = () => window.dispatchEvent(new Event('resize'));
       let disconnected = false;
-      window.ResizeObserver = class {
-        constructor(update) {
-          resize = update;
-        }
-        observe() {}
-        disconnect() {
-          disconnected = true;
-        }
-      };
+      window.ResizeObserver = observe
+        ? class {
+            constructor(update) {
+              resize = update;
+            }
+            observe() {}
+            disconnect() {
+              disconnected = true;
+            }
+          }
+        : undefined;
       const edges = () => [
         list.hasAttribute('data-tabs-scroll-start'),
         list.hasAttribute('data-tabs-scroll-end'),
@@ -275,14 +283,15 @@ describe('scrolling tab lists', () => {
 
       Drupal.behaviors.emulsifyTabs.attach(container);
       expect(list.scrollLeft).toBe(sign * 200);
-      expect(list.hasAttribute('data-tabs-overflow')).toBe(timeline);
-      expect(edges()).toEqual([!timeline, false]);
+      expect(list.hasAttribute('data-tabs-rtl')).toBe(direction === 'rtl');
+      expect(list.hasAttribute('data-tabs-overflow')).toBe(true);
+      expect(edges()).toEqual([true, false]);
       scroll(199);
-      expect(edges()).toEqual([!timeline, false]);
+      expect(edges()).toEqual([true, false]);
       scroll(100);
-      expect(edges()).toEqual([!timeline, !timeline]);
+      expect(edges()).toEqual([true, true]);
       scroll(0);
-      expect(edges()).toEqual([false, !timeline]);
+      expect(edges()).toEqual([false, true]);
       width = 500;
       resize();
       expect(list.hasAttribute('data-tabs-overflow')).toBe(false);
@@ -290,18 +299,21 @@ describe('scrolling tab lists', () => {
       width = 300;
       resize();
       expect(list.scrollLeft).toBe(sign * 200);
-      expect(list.hasAttribute('data-tabs-overflow')).toBe(timeline);
-      expect(edges()).toEqual([!timeline, false]);
+      expect(list.hasAttribute('data-tabs-rtl')).toBe(direction === 'rtl');
+      expect(list.hasAttribute('data-tabs-overflow')).toBe(true);
+      expect(edges()).toEqual([true, false]);
 
       Drupal.behaviors.emulsifyTabs.detach(container, {}, 'unload');
-      expect(disconnected).toBe(true);
+      expect(disconnected).toBe(observe);
+      window.dispatchEvent(new Event('resize'));
+      expect(list.hasAttribute('data-tabs-rtl')).toBe(false);
       scroll(100);
       expect(list.hasAttribute('data-tabs-overflow')).toBe(false);
       expect(edges()).toEqual([false, false]);
     },
   );
 
-  test('leaves overflow to CSS when the browser tracks scroll position', () => {
+  test('publishes both edges even with scroll-state support', () => {
     window.CSS = { supports: () => true };
     const container = render();
     const { list } = parts(container);
@@ -309,7 +321,11 @@ describe('scrolling tab lists', () => {
     Object.defineProperty(list, 'scrollWidth', { value: 500 });
     Drupal.behaviors.emulsifyTabs.attach(container);
     list.dispatchEvent(new Event('scroll'));
-    expect(list.hasAttribute('data-tabs-scroll-end')).toBe(false);
+    expect(list.hasAttribute('data-tabs-scroll-end')).toBe(true);
+    list.scrollLeft = 100;
+    list.dispatchEvent(new Event('scroll'));
+    expect(list.hasAttribute('data-tabs-scroll-start')).toBe(true);
+    expect(list.hasAttribute('data-tabs-scroll-end')).toBe(true);
   });
 });
 
