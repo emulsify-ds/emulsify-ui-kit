@@ -1940,7 +1940,7 @@ const coverage = [
   ['Accordion opening, closing and reversal', checkAccordion],
   ['Disclosure opening and closing', checkDisclosures],
   ['Tabs panel selection', checkTabPanels],
-  ['Tabs indicator landing', checkTabs, ['air']],
+  ['Tabs indicator landing', checkTabs, ['air', 'classic']],
   ['Navigation and Back to Top', checkNavigation],
   ['Floating panel entrances and exits', checkFloatingPanels, ['air']],
   ['Form control changes', checkForms],
