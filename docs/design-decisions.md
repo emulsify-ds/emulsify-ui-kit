@@ -84,7 +84,7 @@ Blur samples what is already behind a surface and costs GPU time as that content
 - **Contextually** blur cards, panels, Banner panels and Hero actions, contained Containers, Accordion groups, Audio Player, the Header bar, and buttons. Enable it over a texture, gradient, or media. Keep the tint, rims, and shadow on plain surfaces.
 - **Keep solid** body text, tables, code, form fields, status messages, and logos.
 
-The Tabs bar is opaque so its labels stay on a consistent surface. Panels leave the section background visible. A component placed inside a panel keeps the same colorway and glass treatment it would have elsewhere in the section.
+In Air, the scrolling Tabs bar shares one glass backdrop across its labels and selection marker. Panels leave the section background visible. A component placed inside a panel keeps the same colorway and glass treatment it would have elsewhere in the section.
 
 Use [one backdrop per glass group](styling.md#glass-groups). Controls in the panel's flow share its blur and keep their own tint, rims and depth. Floating menus and scroll controls keep their own blur because different content moves behind them.
 

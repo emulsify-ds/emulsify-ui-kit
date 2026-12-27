@@ -28,6 +28,16 @@
       var(--tabs-border-color, #{glass.hairline()}),
       var(--r-md)
     );
+
+    // One flat glass surface for the whole scroller. Sibling panels remain
+    // in the section's context, including controls over a photo or texture.
+    @include glass.glass(
+      regular,
+      $paint: glass.paint(regular, $tint: var(--clr-layer)),
+      $solid-paint: var(--clr-layer),
+      $elevation: flat
+    );
+    @include glass.glass-group;
   }
 
   .tabs__tab.cta {

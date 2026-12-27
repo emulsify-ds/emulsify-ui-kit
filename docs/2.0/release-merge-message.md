@@ -19,7 +19,7 @@ Use the vertical orientation to compare records by column.
 Process List lays out short sequences in columns and can alternate dated milestones along
 a vertical timeline. Tags use bold labels with soft, outline and plain appearances.
 Applied filters have a separate removal link. Tabs align the heading, introduction and
-scrolling bar together above plain panels.
+scrolling bar together above plain panels. Air puts glass on the bar.
 Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. The layout check
 tracks font bytes and script coverage. Contract checks limit component CSS bytes in each skin.
 CI compares the public API across revisions and flags undeclared breaking changes.

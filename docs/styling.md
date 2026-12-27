@@ -500,7 +500,7 @@ Contextual glass blurs when its nearest paint context enables blur. Textured and
 
 Use the Air mixins in Air's modules. Keep body text, tables, code, form fields, status messages, and logos free of glass. Clear glass uses white ink on all three [brand gradients](#brand-gradients).
 
-Both skins use the [shared bar, tile and accent mixins](../src/base/utility/_tab-bar.scss) and [Table’s scroll shadows](../src/base/utility/_scroll-edges.scss). Tabs keep the bar opaque and leave panel content on the section background. A panel inherits the section’s colorway and glass context. Nested Teasers and Accordions use their own surface rules over a texture, gradient or photo.
+Both skins use the [shared bar, tile and accent mixins](../src/base/utility/_tab-bar.scss) and [Table’s scroll shadows](../src/base/utility/_scroll-edges.scss). Air gives the scrolling bar one regular glass backdrop with a layer tint and flat depth. The buttons and indicator share that backdrop. Classic keeps a solid square bar. Both leave panel content on the section background. A panel inherits the section’s colorway and glass context. Nested Teasers and Accordions use their own surface rules over a texture, gradient or photo.
 
 ### Glass groups
 
@@ -538,7 +538,7 @@ Choose the edge and [elevation](#elevation) by role. A floating control such as 
 | --- | --- | --- |
 | Controls | `glass.control-edge()` uses body ink at 56% in light and 40% in dark. Media controls use white. Solid primary buttons can use a transparent border. | Raised for regular controls, floating for Back to Top, flat for media. |
 | Floating and modal panels | `glass.hairline()` uses body ink at 16% in light and 18% in dark. Use `--bw-sm` on each exposed side, including the single seam of an Offcanvas pane. | Floating for menus, Header Search, Select and Combobox. Modal for Date Picker and Offcanvas. |
-| Bars | Header and Jump Menu keep a block-end hairline. | Flat at rest, floating while stuck. |
+| Bars | Header and Jump Menu keep a block-end hairline. Tabs has a hairline around its scrolling bar. | Flat at rest, floating while stuck. |
 | Panels and cards | Use a hairline on content surfaces. Aside uses regular panel glass with the large lens. | Raised by default. |
 | Content marks | Numbered Process List markers use a link tint on a rounded square. | Flat, without glass or a shadow. |
 
@@ -641,7 +641,7 @@ Choose depth by the surface's purpose. [Base → Elevation](https://emulsify-ds.
 
 | Role | Use in Air |
 | --- | --- |
-| `--el-flat` | Keep reading surfaces, fields, tables and joined edges on the page plane. Clear and media glass keep just their rims. |
+| `--el-flat` | Keep reading surfaces, fields, tables and joined edges on the page plane. Clear and media glass and the Tabs bar keep just their rims. |
 | `--el-raised` | Resting cards, buttons and panels, including Accordion, Aside and Callout. |
 | `--el-lifted` | Hover or keyboard focus on a stretched-link Teaser, secondary CTA or Social link. |
 | `--el-floating` | Menus, suggestions, popovers, the select picker and sticky bars while stuck. |

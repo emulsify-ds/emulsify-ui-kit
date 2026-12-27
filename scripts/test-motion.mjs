@@ -1097,6 +1097,24 @@ async function checkTabs({ page, open, reduced, skin }) {
     Math.max(...bottoms) - Math.min(...bottoms) < 1,
     'Uneven tab bases',
   );
+  // Scrolling through long labels must not change the selected panel.
+  // Check both ends as well as the point where both shadows should show.
+  for (const fraction of [0, 0.5, 1]) {
+    const position = await page.$eval(
+      list,
+      (nav, part) => {
+        const max = nav.scrollWidth - nav.clientWidth;
+        nav.scrollLeft = max * part;
+        return nav.scrollLeft / max;
+      },
+      fraction,
+    );
+    await paint(page);
+    assert.ok(Math.abs(position - fraction) < 0.01, 'Tabs scroll position');
+    await checkTabEdges(page, fraction > 0, fraction < 1);
+    assert.ok(await page.$(list + ' li:last-child [aria-selected="true"]'));
+  }
+
   // Mirror the scrollport while the selected button is at the inline end.
   await page.$eval(list, (nav) => {
     nav.dir = 'rtl';

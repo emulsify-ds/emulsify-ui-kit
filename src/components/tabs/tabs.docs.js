@@ -239,7 +239,7 @@ Prepare the panels as items with stable IDs, labels, and rendered content, or fi
 
 Tabs inherit the section’s colorway. The shared Container props set its width, texture, colorway and spacing. Set \`tabs__alignment\` to \`left\`, \`center\` or \`right\` to position the heading, introduction and bar.
 
-Air puts the selected label on a tinted tile in a rounded, opaque bar. Classic keeps the bar square and leaves the tile out. A short 3px accent marks the selection in both skins. In forced colors, a system border under the selected label stays distinct from the focus ring. Panels have no fill, border or padding. A Teaser or Accordion inside a panel uses the same colors and glass settings as it would directly in the section.
+Air puts the selected label on a tinted tile in a rounded glass bar. A single backdrop on the bar blurs textures, gradients and photos. A solid layer replaces it with reduced transparency or increased contrast. Classic keeps the bar square and leaves the tile out. A short 3px accent marks the selection in both skins. In forced colors, a system border under the selected label stays distinct from the focus ring. Panels have no fill, border or padding. A Teaser or Accordion inside a panel uses the same colors and glass settings as it would directly in the section.
 
 Where the browser can animate the selection with scoped CSS anchors, the indicator slides between tabs. Otherwise it switches in place. The incoming panel fades in as the previous panel leaves the layout. Focusing the panel finishes the fade. Reduced motion keeps the fade and switches the indicator immediately.
 

@@ -114,10 +114,13 @@
 @mixin scroll-edges {
   [data-table-edges] {
     --local-table-bottom: transparent;
+    --local-table-left: var(--local-table-front);
+    --local-table-right: var(--local-table-back);
     @include edges.scroll-edges(table);
 
-    &[data-table-rtl]::before {
-      transform: scaleX(-1);
+    &[data-table-rtl] {
+      --local-table-left: var(--local-table-back);
+      --local-table-right: var(--local-table-front);
     }
 
     &[data-table-edges~='start'] {
@@ -148,7 +151,7 @@
       block-size: var(--local-table-height);
       margin-block-end: calc(-1 * var(--local-table-height));
       background-image:
-        edges.inline-shadows(table),
+        edges.inline-shadows(table, left, right),
         linear-gradient(
           to top,
           var(--local-table-bottom) var(--local-table-fade)

@@ -15,6 +15,8 @@
 
   .tabs__nav {
     @include tab-bar(var(--tabs-border-color, var(--clr-border)));
+
+    background-color: var(--clr-layer);
   }
 
   .tabs__tab.cta {

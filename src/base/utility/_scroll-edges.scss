@@ -18,15 +18,17 @@
   }
 }
 
-@function inline-shadows($name) {
+// Table maps its sticky column to physical edges. A scroller without a
+// sticky column can instead mirror the whole overlay in right-to-left text.
+@function inline-shadows($name, $left: front, $right: back) {
   @return (
     linear-gradient(
       to right,
-      var(--local-#{$name}-front) var(--local-#{$name}-fade)
+      var(--local-#{$name}-#{$left}) var(--local-#{$name}-fade)
     ),
     linear-gradient(
       to left,
-      var(--local-#{$name}-back) var(--local-#{$name}-fade)
+      var(--local-#{$name}-#{$right}) var(--local-#{$name}-fade)
     )
   );
 }

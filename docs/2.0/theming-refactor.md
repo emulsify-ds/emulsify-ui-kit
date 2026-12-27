@@ -198,7 +198,7 @@ Use glass where a surface can reveal what's behind it.
 
 - **Always** on menus and dropdowns, the select picker and combobox list, dialogs, sticky bars, floating controls, and controls over media.
 - **Contextual** on card and panel surfaces, Banner and Hero panels, Container's contained style, Accordion groups, Audio Player, the Header bar, and buttons. Blur over textures, the gradient, and media. Keep the tint, rims, and shadow on solid backgrounds.
-- **Never** on body text, tables, code, form fields, status messages, the Tabs bar and panels, or the logo.
+- **Never** on body text, tables, code, form fields, status messages, Tabs content panels, or the logo.
 
 Use 10px blur for controls and 14px for panels and cards. Set saturation to 160%.
 
@@ -211,7 +211,7 @@ Use 10px blur for controls and 14px for panels and cards. Set saturation to 160%
 | Inverse | Deep at 86% with inverse text roles | Inverse background at 90% with inverse text roles |
 | Photo | Backdrop brightened 1.7×, then background role at 76% | Backdrop darkened to 0.5×, then background role at 80% |
 
-Draw the rims as inset shadows for the tint of the surface. Media always takes the dark set. Inverse panels take the dark set in light and the light set in dark. Carry the inverse scheme’s glass values into Postcard Teasers. Tabs panels keep the surrounding section’s colorway and glass context. Use a white top highlight at `0 1px 0` and 62% in light or 28% in dark. Primary uses 42%. Use a white bottom edge at `0 -1px 0` and 10%. Draw the white outline at `0 0 0 1px` and 22% in light or 14% in dark. Draw the white inner glow at `0 0 18px` and 8% in light or 5% in dark. With increased contrast, replace the rims with one 1px inset ring in the border role. Primary and media use only their solid fills.
+Draw the rims as inset shadows for the tint of the surface. Media always takes the dark set. Inverse panels take the dark set in light and the light set in dark. Carry the inverse scheme’s glass values into Postcard Teasers. The Tabs bar uses regular glass at flat depth. Tabs panels keep the surrounding section’s colorway and glass context. Use a white top highlight at `0 1px 0` and 62% in light or 28% in dark. Primary uses 42%. Use a white bottom edge at `0 -1px 0` and 10%. Draw the white outline at `0 0 0 1px` and 22% in light or 14% in dark. Draw the white inner glow at `0 0 18px` and 8% in light or 5% in dark. With increased contrast, replace the rims with one 1px inset ring in the border role. Primary and media use only their solid fills.
 
 Use an outer black shadow at `0 1px 2px` and 8% plus `0 10px 24px -12px` and 34% in light. In dark, use those same sizes with 30% and 60%. On hover, raise the regular tint by eight percentage points and take clear glass to white 24% in light or black 40% in dark. Primary tint reaches 100% on hover and focus. Draw hairlines in the body color at 16% in light and 18% in dark. Keep buttons and controls free of gloss gradients.
 

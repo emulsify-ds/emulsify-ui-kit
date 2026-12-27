@@ -80,7 +80,9 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
   }
 
   function checkRole(el, pseudo, style, surface, label) {
-    const bar = el.matches('.header, .jump-menu[data-jump-menu-layout="bar"]');
+    const bar = el.matches(
+      '.header, .tabs__nav, .jump-menu[data-jump-menu-layout="bar"]',
+    );
     const mark = el.matches('.process-list__marker');
     if (
       (bar || mark) &&
@@ -180,9 +182,18 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
     if (skin === 'air') checkRole(el, pseudo, style, surface, label);
 
     const filtered = style.backdropFilter !== 'none';
-    // The bar, its indicator and the panels leave glass to their content.
+    // Only the scrolling bar paints glass. Neither the buttons and indicator
+    // nor the content panels should introduce another surface.
+    if (
+      skin === 'air' &&
+      !pseudo &&
+      el.matches('.tabs__nav') &&
+      surface !== 'regular'
+    )
+      failures.push(`${label} expected regular glass`);
     if (
       (surface || filtered) &&
+      (pseudo || !el.matches('.tabs__nav')) &&
       el.matches(
         '.tabs, .tabs__nav, .tabs__item, .tabs__tab, .tabs__panels, .tabs__panel',
       )
@@ -581,11 +592,12 @@ await checkStories(
       id: tabsStory,
       args: 'background:photo',
       expected: {
-        '.tabs__nav': '',
+        '.tabs__nav': 'regular',
         '.tabs__tab[aria-selected="true"]': '',
         '.tabs__panel:not([hidden]) .cta': 'primary',
       },
       filters: {
+        '.tabs__nav': true,
         '.tabs__panels': false,
         '.tabs__panel:not([hidden]) .cta': true,
       },
@@ -744,6 +756,7 @@ await checkStories(
       ['access', '.accordion__items'],
     ].map(([tab, target]) => ({
       id: tabsStory,
+      filters: { '.tabs__nav': false },
       args: `withComponents:!true;tabs__active:${tab}`,
       expected: {
         '.tabs__panels': '',
