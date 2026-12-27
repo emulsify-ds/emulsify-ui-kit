@@ -180,6 +180,14 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
     if (skin === 'air') checkRole(el, pseudo, style, surface, label);
 
     const filtered = style.backdropFilter !== 'none';
+    // The bar, its indicator and the panels leave glass to their content.
+    if (
+      (surface || filtered) &&
+      el.matches(
+        '.tabs, .tabs__nav, .tabs__item, .tabs__tab, .tabs__panels, .tabs__panel',
+      )
+    )
+      failures.push(`${label} must not paint glass`);
     if (filtered) checkBackdrop(el, pseudo, label);
     // A pseudo-element paints behind its host's children. Even on a plain
     // ground where the panel needs no blur, its controls must stay unfiltered.
@@ -215,13 +223,8 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
         });
     }
 
-    // A joined tab and disabled controls suppress the resting shadow. The
-    // contrast edge must still be present, even on these painters.
-    if (
-      !more &&
-      (el.matches(':disabled') ||
-        (pseudo && el.matches('.tabs__nav, .tabs__tab[aria-selected="true"]')))
-    ) {
+    // Disabled controls suppress the resting shadow but keep the contrast edge.
+    if (!more && el.matches(':disabled')) {
       if (shadow !== 'none')
         failures.push(`${label} expected no resting shadow`);
       return;
@@ -295,7 +298,10 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
       )
         failures.push(`${target} expected ${surface || 'no inherited marker'}`);
       if (!surface || surface === 'regular') {
-        const dark = variation === 'light';
+        // Plain tabs and their contents inherit the section. Only a Postcard
+        // switches its content to the opposite scheme.
+        const inverse = el.matches('.teaser__content');
+        const dark = variation === (inverse ? 'light' : 'dark');
         const opacity = dark ? '88%' : '66%';
         const values = {
           'top-rim-opacity': dark ? '28%' : '62%',
@@ -313,7 +319,7 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
           style.getPropertyValue('--local-glass-opacity').trim() !== opacity
         )
           failures.push(
-            `${target} expected inverse content with ${opacity} regular glass`,
+            `${target} expected ${inverse ? 'inverse' : 'section'} colors with ${opacity} regular glass`,
           );
         if (
           surface === 'regular' &&
@@ -574,9 +580,14 @@ await checkStories(
     {
       id: tabsStory,
       args: 'background:photo',
+      expected: {
+        '.tabs__nav': '',
+        '.tabs__tab[aria-selected="true"]': '',
+        '.tabs__panel:not([hidden]) .cta': 'primary',
+      },
       filters: {
-        '.tabs__panels': true,
-        '.tabs__panel:not([hidden]) .cta': false,
+        '.tabs__panels': false,
+        '.tabs__panel:not([hidden]) .cta': true,
       },
     },
     {
@@ -735,7 +746,7 @@ await checkStories(
       id: tabsStory,
       args: `withComponents:!true;tabs__active:${tab}`,
       expected: {
-        '.tabs__panels': 'inverse',
+        '.tabs__panels': '',
         '.tabs__panel:not([hidden])': '',
         [`.tabs__panel:not([hidden]) ${target}`]: 'regular',
       },
@@ -743,7 +754,7 @@ await checkStories(
     {
       id: tabsStory,
       args: 'withComponents:!true;tabs__active:hours',
-      // Exercise a second inverse painter in the same content slot.
+      // A Postcard still owns an inverse scope inside a plain panel.
       prepare: (page) =>
         page.$eval('.tabs__panel:not([hidden]) .teaser', async (card) => {
           card.dataset.teaserStyle = 'postcard';
@@ -754,7 +765,11 @@ await checkStories(
               .map((a) => a.finished),
           );
         }),
-      expected: { '.tabs__panel:not([hidden]) .teaser__inner': 'inverse' },
+      expected: {
+        '.tabs__panel:not([hidden])': '',
+        '.tabs__panel:not([hidden]) .teaser__inner': 'inverse',
+        '.tabs__panel:not([hidden]) .teaser__content': '',
+      },
     },
     ...[
       ['teaserLayout:stacked', '.teaser__inner'],

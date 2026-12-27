@@ -21,7 +21,8 @@ const air = { feedback: 160, spatial: 240, structural: 360, entrance: 560 };
 async function settleEasing(page, selector) {
   return page.$eval(selector, (node) => {
     const easing =
-      getComputedStyle(node).getPropertyValue('--mo-easing-settle');
+      getComputedStyle(node).getPropertyValue('--mo-easing-settle').trim() ||
+      getComputedStyle(node).getPropertyValue('--mo-easing');
     return new KeyframeEffect(null, [], { easing }).getTiming().easing;
   });
 }
@@ -877,26 +878,36 @@ async function checkTabPanels({ page, open, reduced, skin }) {
   }
 }
 
-/** Check both overflow edges and the selected tab’s clear gutter. */
-async function checkTabFades(page, start, end) {
+// Verify the painted gradient on the correct physical edge of the row.
+async function checkTabEdges(page, start, end) {
   const edges = await page.$eval('.js-tabs__nav', (nav) => {
-    const sticky = CSS.supports('container-type', 'scroll-state');
+    const edge = getComputedStyle(nav, '::before');
     const style = getComputedStyle(nav);
-    const fade = sticky ? getComputedStyle(nav, '::before') : style;
-    const gutter = parseFloat(style.paddingInlineStart);
+    const rtl = style.direction === 'rtl';
+    const ink = (side) => style.getPropertyValue('--local-tabs-' + side).trim();
+    const visible = nav.scrollWidth > nav.clientWidth;
     return {
-      aligned: sticky
-        ? Math.abs(parseFloat(fade.insetInlineStart) + gutter) < 1
-        : (style.maskImage !== 'none') === nav.scrollWidth > nav.clientWidth,
-      start: Boolean(fade.getPropertyValue('--local-tabs-start')),
-      end: Boolean(fade.getPropertyValue('--local-tabs-end')),
+      aligned: visible
+        ? edge.position === 'sticky' &&
+          new DOMMatrix(edge.transform === 'none' ? undefined : edge.transform)
+            .a === (rtl ? -1 : 1) &&
+          Math.abs(
+            parseFloat(edge.width) -
+              nav.clientWidth +
+              parseFloat(style.paddingLeft) +
+              parseFloat(style.paddingRight),
+          ) < 1 &&
+          (edge.backgroundImage.match(/linear-gradient/g) || []).length === 2
+        : edge.content === 'none',
+      start: visible && ink('front') !== 'transparent',
+      end: visible && ink('back') !== 'transparent',
     };
   });
   assert.deepEqual(edges, { aligned: true, start, end });
 }
 
-/** Air moves one indicator between tabs, using the same curve in either direction. */
-async function checkTabs({ page, open, reduced }) {
+/** The accent tracks the selection. Only Air paints the tile behind it. */
+async function checkTabs({ page, open, reduced, skin }) {
   const list = '.js-tabs__nav';
   await open('components-tabs--tabs', '[data-tabs-enhanced] ' + list);
   const layout = await page.$eval(list, (nav) => {
@@ -908,17 +919,28 @@ async function checkTabs({ page, open, reduced }) {
       fits: nav.scrollWidth === nav.clientWidth,
       centered:
         Math.abs(first.left - track.left - (track.right - last.right)) < 1,
-      joined: Math.abs(frame.getBoundingClientRect().top - track.bottom) < 1,
-      padded: parseFloat(getComputedStyle(frame).paddingInlineStart) >= 16,
+      separate: frame.getBoundingClientRect().top > track.bottom,
+      plain: [
+        frame,
+        frame.querySelector('[role=tabpanel]:not([hidden])'),
+      ].every((node) => {
+        const css = getComputedStyle(node);
+        return (
+          css.padding === '0px' &&
+          css.borderWidth === '0px' &&
+          css.backgroundColor === 'rgba(0, 0, 0, 0)' &&
+          css.backgroundImage === 'none'
+        );
+      }),
     };
   });
   assert.deepEqual(layout, {
     fits: true,
     centered: true,
-    joined: true,
-    padded: true,
+    separate: true,
+    plain: true,
   });
-  await checkTabFades(page, false, false);
+  await checkTabEdges(page, false, false);
   const anchors = await page.evaluate(() =>
     CSS.supports(
       '(anchor-scope: none) and (top: anchor(top)) and (not (-moz-orient: inline))',
@@ -946,11 +968,11 @@ async function checkTabs({ page, open, reduced }) {
         // Seek both edges together. Real frames can miss a small overshoot.
         const positions = [];
         if (slides.length) {
-          const pill = getComputedStyle(nav, '::after');
+          const indicator = getComputedStyle(nav, '::after');
           for (let i = 0; i <= 100; i++) {
             for (const move of moves)
               move.currentTime = (slides[0].duration * i) / 100;
-            positions.push(parseFloat(pill.left));
+            positions.push(parseFloat(indicator.left));
           }
         }
         return { slides, positions };
@@ -961,7 +983,7 @@ async function checkTabs({ page, open, reduced }) {
     assert.deepEqual(slides.map((a) => a.property).sort(), expected);
     for (const slide of slides) {
       assert.ok(
-        Math.abs(slide.duration - air.spatial) < 1,
+        Math.abs(slide.duration - (skin === 'air' ? air.spatial : 333)) < 1,
         JSON.stringify(slide),
       );
       assert.equal(slide.easing, easing);
@@ -970,7 +992,9 @@ async function checkTabs({ page, open, reduced }) {
       const distance = positions.at(-1) - positions[0];
       const progress = positions.map((x) => (x - positions[0]) / distance);
       const peak = Math.max(...progress);
-      assert.ok(peak > 1 && peak <= 1.03, `Tabs peak ${peak}`);
+      if (skin === 'air')
+        assert.ok(peak > 1 && peak <= 1.03, `Tabs peak ${peak}`);
+      else assert.equal(peak, 1);
       const turn = progress.indexOf(peak);
       for (let i = 1; i < progress.length; i++) {
         const step = progress[i] - progress[i - 1];
@@ -983,24 +1007,28 @@ async function checkTabs({ page, open, reduced }) {
     await settle(page, list);
     const painted = await page.$eval(
       list,
-      (nav, destination, anchored) => {
+      (nav, destination, anchored, tile) => {
         const tab = nav.querySelectorAll('[role="tab"]')[destination];
-        const trackPill = getComputedStyle(nav, '::after');
-        const tabPill = getComputedStyle(tab, '::before');
-        const pill = anchored ? trackPill : tabPill;
+        const trackIndicator = getComputedStyle(nav, '::after');
+        const tabIndicator = getComputedStyle(tab, '::before');
+        const indicator = anchored ? trackIndicator : tabIndicator;
         return (
           tab.ariaSelected === 'true' &&
-          pill.content !== 'none' &&
-          (anchored ? tabPill : trackPill).content === 'none' &&
-          pill.backgroundColor !== 'rgba(0, 0, 0, 0)' &&
-          pill.backgroundImage.includes('radial-gradient') &&
-          (!anchored || Math.abs(parseFloat(pill.left) - tab.offsetLeft) < 1)
+          indicator.content !== 'none' &&
+          (anchored ? tabIndicator : trackIndicator).content === 'none' &&
+          (indicator.backgroundColor !== 'rgba(0, 0, 0, 0)') === tile &&
+          indicator.backgroundImage.includes('linear-gradient') &&
+          indicator.backgroundSize.endsWith(' 3px') &&
+          indicator.backgroundPosition === '50% 100%' &&
+          (!anchored ||
+            Math.abs(parseFloat(indicator.left) - tab.offsetLeft) < 1)
         );
       },
       index,
       anchors,
+      skin === 'air',
     );
-    assert.ok(painted, `Missing raised glass on tab ${index}`);
+    assert.ok(painted, `Missing ${skin} selection mark on tab ${index}`);
   }
 
   await page.setViewport({ width: 320, height: 800 });
@@ -1052,7 +1080,7 @@ async function checkTabs({ page, open, reduced }) {
     );
     const label = `${action} ${JSON.stringify(state)}`;
     assert.ok(state.focus && state.linked && state.room >= 4, label);
-    await checkTabFades(page, index !== 0, index !== 2);
+    await checkTabEdges(page, index !== 0, index !== 2);
     if (action === 'End') assert.ok(state.clipped, label);
   }
   await page.$eval(list, (nav) => {
@@ -1069,6 +1097,19 @@ async function checkTabs({ page, open, reduced }) {
     Math.max(...bottoms) - Math.min(...bottoms) < 1,
     'Uneven tab bases',
   );
+  // Mirror the scrollport while the selected button is at the inline end.
+  await page.$eval(list, (nav) => {
+    nav.dir = 'rtl';
+    nav.querySelector('[aria-selected="true"]').focus();
+  });
+  for (const [key, start, end] of [
+    ['Home', false, true],
+    ['End', true, false],
+  ]) {
+    await page.keyboard.press(key);
+    await paint(page);
+    await checkTabEdges(page, start, end);
+  }
   await page.setViewport({ width: 1280, height: 800 });
 }
 

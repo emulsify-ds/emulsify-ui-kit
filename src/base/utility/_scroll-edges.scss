@@ -1,0 +1,32 @@
+@use '../spacing/space' as *;
+
+// Resolve the two physical gradient directions from the scroller's logical
+// edges. Keep the state local so an overflowing Table can sit inside Tabs.
+@mixin scroll-edges($name) {
+  --local-#{$name}-shadow: color-mix(in srgb, var(--clr-body) 24%, transparent);
+  --local-#{$name}-front: transparent;
+  --local-#{$name}-back: transparent;
+  --local-#{$name}-fade: 0, transparent #{space(16)};
+
+  @media (forced-colors: active) {
+    --local-#{$name}-shadow: CanvasText;
+    --local-#{$name}-fade: 1px, transparent 1px;
+
+    &::before {
+      forced-color-adjust: none;
+    }
+  }
+}
+
+@function inline-shadows($name) {
+  @return (
+    linear-gradient(
+      to right,
+      var(--local-#{$name}-front) var(--local-#{$name}-fade)
+    ),
+    linear-gradient(
+      to left,
+      var(--local-#{$name}-back) var(--local-#{$name}-fade)
+    )
+  );
+}

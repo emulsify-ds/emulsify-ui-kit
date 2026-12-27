@@ -1,4 +1,5 @@
 @use '../../base' as *;
+@use '../../base/utility/tab-bar' as bar;
 
 // CTA handles the press. Tabs only changes which properties transition.
 @mixin tab-transition($properties, $categories) {
@@ -34,5 +35,22 @@
         transition-duration: 0s;
       }
     }
+  }
+}
+@mixin overflow {
+  .tabs__nav[data-tabs-overflow] {
+    @include bar.tab-edges;
+  }
+
+  .tabs__nav[data-tabs-rtl]::before {
+    transform: scaleX(-1);
+  }
+
+  .tabs__nav[data-tabs-scroll-start] {
+    --local-tabs-front: var(--local-tabs-shadow);
+  }
+
+  .tabs__nav[data-tabs-scroll-end] {
+    --local-tabs-back: var(--local-tabs-shadow);
   }
 }

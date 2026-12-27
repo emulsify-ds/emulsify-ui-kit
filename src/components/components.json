@@ -13784,30 +13784,27 @@
           "data-tabs-enhanced": [],
           "data-tabs-fragment": [],
           "data-tabs-overflow": [],
+          "data-tabs-rtl": [],
           "data-tabs-scroll-end": [],
           "data-tabs-scroll-start": []
         },
         "customProperties": {
           "--tabs-background-color-hover": [
-            "color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))",
-            "var(--local-tabs-background-color-hover)"
+            "color-mix(in srgb, var(--clr-body) 9%, transparent)",
+            "color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))"
           ],
           "--tabs-background-color-selected": [
-            "color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))",
-            "var(--local-tabs-background-color-selected)",
-            "var(--local-tabs-surface)"
+            "color-mix(in srgb, var(--clr-link) 10%, var(--clr-layer))",
+            "color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))"
           ],
           "--tabs-border-color": [
-            "var(--clr-border)",
-            "var(--local-tabs-border-color)"
+            "#{glass.hairline()}",
+            "var(--clr-border)"
           ],
-          "--tabs-border-color-selected": [
-            "transparent",
-            "var(--clr-link)"
-          ],
+          "--tabs-border-color-selected": "var(--clr-link)",
           "--tabs-color": [
             "var(--clr-body)",
-            "var(--local-tabs-color)"
+            "var(--clr-link)"
           ]
         },
         "customPropertyLayers": {
