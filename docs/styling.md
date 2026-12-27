@@ -245,7 +245,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Stats Group | Updated. The optional entrance and rolling digits start together. | Fade opted-in items together with their final numbers. |
 | Status | Updated. Dismissal fades one message. | Fade and immediately focus another dismiss button or the group. |
 | Table | Still. Overflow follows native scrolling. | Keep keyboard scrolling direct. |
-| Tabs | Updated. The incoming panel fades and Air moves the indicator. | Fade the panel without moving the indicator. |
+| Tabs | The incoming panel fades. The selection slides where the browser can animate scoped anchors. | Keep the fade and switch the selection immediately. |
 | Tags | Linked labels and the × change fill on hover and keyboard focus. Press adds a flat wash. No tag has an underline. | Keep the focus ring and immediate press feedback. |
 | Teaser | Updated. Independent heading links grow an underline. Stretched cards respond to press. | Change paint directly without movement or pointer light. |
 | Text | Animated. Inline links sweep on hover or keyboard focus. | Keep the native underline. |
@@ -471,6 +471,7 @@ These rules also apply with the **Rounded** preset and custom radius values in [
 | Container | Keep the outer wrapper, contained panel, glass and textures square, including in Banner and Announcement. |
 | Banner | Keep Color Block copy and media square side by side and when stacked. Air rounds the floating Overlay panel. Standalone media and CTA buttons keep their own styles. |
 | Offcanvas | Keep every pane square. Use `--offcanvas-border-radius` only for the centered modal. |
+| Tabs | Air rounds the bar with the medium radius and draws a separate straight 3px accent inside the selected tile. Classic keeps the bar square and uses the accent alone. |
 | Status, Error Summary and boxed Link Group | The radius hooks round only the two corners opposite the inline-start accent. |
 
 ## Glass in Air
@@ -484,12 +485,12 @@ Load `src/skins/air/lib/_glass.scss` by a relative Sass path from an Air module.
 | `clear` | Translucent controls on the brand gradient |
 | `media` | Dark clear controls over media in either variation |
 | `primary` | Filled buttons tinted with the link role |
-| `inverse` | Postcard and Tabs panels with inverse ink |
+| `inverse` | Postcard Teaser with inverse ink |
 | `photo` | Panels over photographs with a variation-specific brightness adjustment |
 
 The tint determines the white inset rims. Light tints use a 62% top highlight, 22% ring and 8% inner glow. Dark tints use 28%, 14% and 5%. Both have a 10% bottom edge. Media always uses the dark set. Inverse panels use the opposite set. Primary keeps its 42% top highlight and takes its ring and glow from the local scheme.
 
-Base applies `glass.light-scheme` and `glass.dark-scheme` at colorway boundaries. When switching the color roles of a subtree, include `glass.inverse-scope` alongside the inverse roles, as in `.tabs__panel` and the Postcard Teaser’s `.teaser__content`. A nested card then uses the same opacity and rims as on a section of that scheme. Keep surface adjustments on the element or pseudo-element that paints the glass.
+Base applies `glass.light-scheme` and `glass.dark-scheme` at colorway boundaries. When switching the color roles of a subtree, include `glass.inverse-scope` alongside the inverse roles, as in the Postcard Teaser’s `.teaser__content`. A nested card then uses the same opacity and rims as on a section of that scheme. Keep surface adjustments on the element or pseudo-element that paints the glass.
 
 `glass.glass()` marks that painter with the private, non-inheriting `--local-glass-surface` property. Run `npm run test:glass` against a static Storybook build to compare the computed inset shadows in both variations, check increased contrast and confirm that Classic and Structure only have no Air markers or rims.
 
@@ -498,6 +499,8 @@ Media glass darkens the backdrop to 80% brightness before applying the 32% black
 Contextual glass blurs when its nearest paint context enables blur. Textured and gradient Containers, and wrappers with media behind the controls, enable it with `glass.glass-context()`. A skin that paints a solid surface resets the context with `glass.glass-context(false)`. Over plain surfaces, contextual glass retains its tint, rims, and shadow. Choose `$backdrop: always` for controls or panels over changing content, such as floating menus. Check fixed or absolute descendants before applying the filter to their ancestor. A positioned host's decorative pseudo-element can paint the glass while keeping the descendants in their original containing block. [Where to use glass](design-decisions.md#use-glass-where-it-shows-something)
 
 Use the Air mixins in Air's modules. Keep body text, tables, code, form fields, status messages, and logos free of glass. Clear glass uses white ink on all three [brand gradients](#brand-gradients).
+
+Both skins use the [shared bar, tile and accent mixins](../src/base/utility/_tab-bar.scss) and [Table’s scroll shadows](../src/base/utility/_scroll-edges.scss). Tabs keep the bar opaque and leave panel content on the section background. A panel inherits the section’s colorway and glass context. Nested Teasers and Accordions use their own surface rules over a texture, gradient or photo.
 
 ### Glass groups
 
@@ -587,7 +590,7 @@ After building Storybook, run `npm run test:pointer-light -- --trace /tmp/pointe
 | Hover | Glass catches light through tint, rim and lift. Fields tint and strengthen their edge. | Links and controls change ink, fill or underline. Linked cards can lift. |
 | Keyboard focus | Hover paint with the Base focus ring. | A Base focus ring around the control, with its component’s focus treatment. |
 | Pressed | A 6% wash of body ink in light or white in dark. The top rim dims by half and the surface drops one step. A plain CTA label moves down 1 px. | An 8% black wash keeps the current shadow and label position. |
-| Selected | The tab surface, current-page mark, check or toggle fill persists after release. | The underline, current-page mark, check or toggle fill persists after release. |
+| Selected | The tab tile and accent persist after release, as do the current-page mark, check and toggle fill. | The tab accent, current-page mark, check and toggle fill persist after release. |
 | Busy | CTA keeps its paint, dims the rim and replaces the icon with a progress indicator. | CTA keeps its paint and shows the same indicator. |
 | Disabled | Muted controls have no press feedback. | The component keeps its disabled appearance without press feedback. |
 
@@ -639,7 +642,7 @@ Choose depth by the surface's purpose. [Base → Elevation](https://emulsify-ds.
 | Role | Use in Air |
 | --- | --- |
 | `--el-flat` | Keep reading surfaces, fields, tables and joined edges on the page plane. Clear and media glass keep just their rims. |
-| `--el-raised` | Resting cards, buttons and panels, including Accordion, Aside, Callout and the Tabs panel. |
+| `--el-raised` | Resting cards, buttons and panels, including Accordion, Aside and Callout. |
 | `--el-lifted` | Hover or keyboard focus on a stretched-link Teaser, secondary CTA or Social link. |
 | `--el-floating` | Menus, suggestions, popovers, the select picker and sticky bars while stuck. |
 | `--el-modal` | Dialogs, including the date and time picker, Offcanvas panes and Gallery viewer. |

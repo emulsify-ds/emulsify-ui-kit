@@ -18,7 +18,8 @@ Table keeps headers in view and shows scroll edges, sort directions and selected
 Use the vertical orientation to compare records by column.
 Process List lays out short sequences in columns and can alternate dated milestones along
 a vertical timeline. Tags use bold labels with soft, outline and plain appearances.
-Applied filters have a separate removal link.
+Applied filters have a separate removal link. Tabs align the heading, introduction and
+scrolling bar together above plain panels.
 Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. The layout check
 tracks font bytes and script coverage. Contract checks limit component CSS bytes in each skin.
 CI compares the public API across revisions and flags undeclared breaking changes.
@@ -123,6 +124,11 @@ BREAKING CHANGE: Update Accordion selectors to accordion__items, accordion__item
 accordion__item__cta, accordion__item__panel, its inner and text elements, and
 accordion__controls__cta. Width and spacing default to content and two. Pass narrow and one for
 the previous layout. Enable bulk controls with accordion__show_controls.
+
+BREAKING CHANGE: Remove tabs__display and data-tabs-display. Target data-tabs-alignment on
+the Tabs root. The heading, introduction and bar default to center in both skins. Panels
+inherit the section colors. Use --tabs-border-color for the bar, --tabs-border-color-selected
+for the accent and --tabs-background-color-selected for the Air tile only.
 
 BREAKING CHANGE: Give Accordion and Tabs stable widget and item IDs. Opening an item or selecting
 a tab replaces the URL fragment with the item or panel ID. Replace tabs with tabs__items and
