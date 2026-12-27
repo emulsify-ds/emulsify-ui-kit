@@ -62,7 +62,7 @@ const feedback = [
   ['link-group', '.link-group__link', 'background-color'],
   ['pager', '.pager__link[href]', 'background-color', 'color'],
   ['social', '.social-nav__link', 'background-color'],
-  ['tags', '.tags__link[href]', 'text-decoration-thickness'],
+  ['tags', '.tags__link[href]', 'background-color'],
   ['teaser', '.teaser__heading-link', 'color'],
 ];
 

@@ -780,6 +780,18 @@ const storyStates = {
   ],
   'components-tags--tags': [
     {
+      label: 'outline with icons next to a CTA',
+      args: 'tagsAppearance:outline;tagsContext:cta;showIcons:!true',
+      expected:
+        '.container:has(.sb-tags-comparison .tags[data-tags-appearance="outline"] .tags__icon):has(.sb-tags-comparison .cta)',
+    },
+    {
+      label: 'plain labels in a Teaser',
+      args: 'tagsAppearance:plain;tagsContext:teaser;showColorAccents:!true',
+      expected:
+        '.container:has(.teaser .tags[data-tags-appearance="plain"] [data-tag-color="highlight"])',
+    },
+    {
       label: 'color accents',
       args: 'showColorAccents:!true',
       expected: '.container:has(.tags [data-tag-color="primary"])',

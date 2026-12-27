@@ -17,7 +17,8 @@ Press outside to dismiss the menu. Compact branches stay independent.
 Table keeps headers in view and shows scroll edges, sort directions and selected rows.
 Use the vertical orientation to compare records by column.
 Process List lays out short sequences in columns and can alternate dated milestones along
-a vertical timeline.
+a vertical timeline. Tags use bold labels with soft, outline and plain appearances.
+Applied filters have a separate removal link.
 Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. The layout check
 tracks font bytes and script coverage. Contract checks limit component CSS bytes in each skin.
 CI compares the public API across revisions and flags undeclared breaking changes.
@@ -173,6 +174,9 @@ typography(), which writes custom properties with fallbacks.
 
 BREAKING CHANGE: Move color sources to src/colorways. The emulsify.colorways layer follows
 emulsify.tokens. Update selectors for named scopes. Theme files set color roles only.
+
+BREAKING CHANGE: In themes using earlier 2.0 Tags, set tags__appearance to outline to use
+--tags-border-color. Target .tags__remove for the filter link. Its label is now separate text.
 
 BREAKING CHANGE: Split styles into structure and skin partials. Core resolves each
 `_<name>-skin.scss` slot to a module beside it in `skins/<skin>/`. Keep shared metadata, Sass

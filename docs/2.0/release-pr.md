@@ -19,6 +19,7 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 | Navigation | Choose dropdowns or a viewport-wide mega menu in Main and Header. Open a group or press outside to dismiss it. Compact branches open independently. |
 | Table | Compare records by row or column. Sticky headers and edge shadows guide scrolling. Records shows sorting links and selected rows. |
 | Process List | Show numbered instructions or dated milestones. Fit short sequences across the page or alternate entries along a vertical timeline. |
+| Tags | Compare soft, outline and plain labels beside a CTA or inside a Teaser. Use the × to remove a filter. [Update border hooks and removal links](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#tags). |
 | Accessibility | Try keyboard navigation, links into nested Tabs and Accordion panels, busy button announcements, reduced-motion fades and no-script views. CI checks motion in Chrome and exercises Offcanvas, Hero, Announcement, Date Picker and link underlines in Firefox. |
 | Docs and tooling | Explore seven full pages, component examples, Colorway Builder and Skin Settings in Storybook 11. Rebuild DTCG tokens with Style Dictionary. |
 

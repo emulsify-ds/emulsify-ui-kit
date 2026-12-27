@@ -1,0 +1,8 @@
+@use '../../base' as *;
+
+.sb-tags-comparison {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(24);
+  align-items: center;
+}

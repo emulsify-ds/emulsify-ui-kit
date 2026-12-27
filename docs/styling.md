@@ -246,7 +246,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Status | Updated. Dismissal fades one message. | Fade and immediately focus another dismiss button or the group. |
 | Table | Still. Overflow follows native scrolling. | Keep keyboard scrolling direct. |
 | Tabs | Updated. The incoming panel fades and Air moves the indicator. | Fade the panel without moving the indicator. |
-| Tags | Animated. Linked tags respond to input. Plain labels remain still. | Keep press feedback immediate. |
+| Tags | Linked labels and the × change fill on hover and keyboard focus. Press adds a flat wash. No tag has an underline. | Keep the focus ring and immediate press feedback. |
 | Teaser | Updated. Independent heading links grow an underline. Stretched cards respond to press. | Change paint directly without movement or pointer light. |
 | Text | Animated. Inline links sweep on hover or keyboard focus. | Keep the native underline. |
 | Text with Media | Still. The wrapper has no controls of its own. | CTA and Video own feedback. |

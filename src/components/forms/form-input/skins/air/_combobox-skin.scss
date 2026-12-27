@@ -5,8 +5,11 @@
 @use '../../../../../skins/air/lib/form-field' as field;
 @use '../../../../../skins/air/lib/glass';
 @use '../../../../../skins/air/lib/interaction';
+@use '../../tag-input-chips' as *;
 
 @include skin {
+  @include tag-input-chips;
+
   .form-input__combobox {
     padding-inline-start: 0.875rem;
     color: var(--clr-body);

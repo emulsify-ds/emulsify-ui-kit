@@ -2,9 +2,10 @@
 
 @include structure {
   .tags {
+    // Leave room for the focus outline beside forced-color borders.
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    gap: 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -15,23 +16,35 @@
     min-inline-size: 0;
   }
 
-  .tags__link {
+  .tags__link,
+  .tags__remove {
     display: inline-flex;
     align-items: center;
     min-inline-size: target-size(24);
     min-block-size: target-size(24);
+    text-decoration: none;
+  }
+
+  .tags__link {
+    gap: 0.25rem;
     overflow-wrap: anywhere;
 
-    &[data-tag-status] {
-      gap: space(4);
+    @media (forced-colors: active) {
+      border: 1px solid currentcolor;
     }
   }
 
-  .tags__icon {
-    --icon-size: #{space(16)};
+  // The browser's active red fails contrast against a white Canvas.
+  :where(.tags a:active) {
+    color: LinkText;
   }
 
-  .tags[data-tags-style='removable'] .tags__link {
-    gap: space(8);
+  .tags__remove {
+    flex: none;
+    justify-content: center;
+  }
+
+  .tags__icon {
+    --icon-size: 0.875rem;
   }
 }

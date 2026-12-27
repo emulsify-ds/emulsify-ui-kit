@@ -1,0 +1,37 @@
+@use '../../../base' as *;
+
+// Only the free-entry editor uses Tags styling. Searchable selects keep
+// their choice styling, even when they allow multiple selections.
+@mixin tag-input-chips {
+  [data-form-input-tags] {
+    .form-input__combobox-values {
+      gap: space(8);
+    }
+
+    .form-input__combobox-value {
+      @include typography('primary-caption-bold');
+
+      padding: 0;
+      border: 0;
+      border-radius: var(--r-sm);
+      color: var(--clr-body);
+      background-color: color-mix(
+        in srgb,
+        var(--clr-body) 8%,
+        var(--clr-background)
+      );
+
+      @media (forced-colors: active) {
+        border: 1px solid CanvasText;
+      }
+    }
+
+    :is(.form-input__combobox-handle, .form-input__combobox-remove) {
+      border-radius: var(--r-sm);
+
+      &:enabled:is(:hover, :focus-visible, [aria-expanded='true']) {
+        background-color: color-mix(in srgb, currentcolor 8%, transparent);
+      }
+    }
+  }
+}
