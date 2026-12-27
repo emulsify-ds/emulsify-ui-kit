@@ -13757,6 +13757,7 @@
         "cta",
         "heading",
         "media-box",
+        "table",
         "teaser"
       ],
       "behavior": "emulsifyTabs",

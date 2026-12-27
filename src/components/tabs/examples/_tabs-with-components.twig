@@ -5,6 +5,7 @@
       tabs__id: tabs__id,
       tabs__panel__id: item.id,
       tabs__panel__label: item.label,
+      tabs__panel__content: item.content,
       tabs__panel__heading_level: tabs__heading ? 3 : 2,
       tabs__panel__selected: item.id == tabs__active,
     } only %}
@@ -28,6 +29,14 @@
             grid__content: cards,
           }, with_context: false) }}
         {% elseif tabs__panel__id == 'services' %}
+          {{ include('emulsify-ui-kit:table', {
+            table__caption: 'Equipment loans at the service desk',
+            table__header: ['Equipment', 'Loan period', 'Renewals'],
+            table__rows: [
+              { cells: [{ tag: 'th', content: 'Camera' }, '3 days', 'None'] },
+              { cells: [{ tag: 'th', content: 'Tripod' }, '1 week', 'Once'] },
+            ],
+          }, with_context: false) }}
           {{ include('emulsify-ui-kit:media-box', {
             media_box__width: 'full',
             media_box__spacing: 'none',
@@ -37,7 +46,7 @@
               caption: 'Borrow cameras and tripods at the library service desk.',
             },
           }, with_context: false) }}
-        {% else %}
+        {% elseif tabs__panel__id == 'access' %}
           {{ include('emulsify-ui-kit:accordion', {
             accordion__id: tabs__id ~ '-access',
             accordion__width: 'full',
@@ -48,6 +57,8 @@
               { id: 'lift', heading: 'Elevator', content: 'The elevator is next to the service desk.' },
             ],
           }, with_context: false) }}
+        {% else %}
+          {{ tabs__panel__content }}
         {% endif %}
       {% endblock %}
     {% endembed %}
@@ -59,6 +70,7 @@
   tabs__active: tabs__active,
   tabs__label: tabs__label,
   tabs__heading: tabs__heading,
+  tabs__text: tabs__text,
   tabs__alignment: tabs__alignment,
   tabs__width: tabs__width,
   tabs__colorway: tabs__colorway,
