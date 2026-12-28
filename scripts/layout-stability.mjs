@@ -2,7 +2,12 @@
  * @file Measures initial layout stability and checks the built Storybook.
  */
 
-import { heroStory, rollingStats, storyPreviews } from './storybook-cases.mjs';
+import {
+  heroStory,
+  loadingStory,
+  rollingStats,
+  storyPreviews,
+} from './storybook-cases.mjs';
 import { checkFontCoverage, measureFonts } from './layout-fonts.mjs';
 import { checkTableLayout } from './table-check.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -521,6 +526,17 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
     await page.evaluate(async () => {
       await document.fonts.ready;
     });
+    // Observe live motion for the full CLS window, then measure overflow
+    // at the same frame as the Loading snapshots in Percy.
+    if (id === loadingStory) {
+      await page.$eval('.loading', (loading) => {
+        for (const animation of loading.getAnimations({ subtree: true })) {
+          if (animation.effect.getTiming().iterations !== Infinity) continue;
+          animation.pause();
+          animation.currentTime = 500;
+        }
+      });
+    }
     const localFrames = page
       .frames()
       .filter((frame) => frame.url().startsWith(`${baseUrl}/`));

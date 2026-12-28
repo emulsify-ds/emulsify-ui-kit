@@ -1,0 +1,87 @@
+@use '../../base' as *;
+
+@include structure {
+  .loading {
+    --local-loading-diameter: 32px;
+    --local-loading-thickness: 4px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+
+    &[data-loading-size='small'] {
+      --local-loading-diameter: 16px;
+      --local-loading-thickness: 2px;
+    }
+
+    &[data-loading-size='large'] {
+      --local-loading-diameter: 48px;
+      --local-loading-thickness: 8px;
+    }
+
+    &:not([data-loading-style='bar']) {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      text-align: center;
+    }
+
+    &:not([data-loading-show-label]) > .loading__label {
+      display: var(--local-loading-label, block);
+    }
+  }
+
+  // Without a skin, the name and any known progress are enough.
+  .loading__ring {
+    inline-size: var(--local-loading-ring-size, 0);
+    block-size: var(--local-loading-ring-size, 0);
+  }
+
+  .loading__percentage {
+    grid-column: 2;
+  }
+
+  .loading__message,
+  .loading__track {
+    grid-column: 1 / -1;
+  }
+
+  .loading__message:empty,
+  .loading__percentage:empty {
+    display: none;
+  }
+
+  .loading__track {
+    overflow: hidden;
+    block-size: var(--local-loading-bar-size, 0);
+
+    &[aria-valuenow] {
+      block-size: var(--local-loading-thickness);
+      outline: 1px solid currentColor;
+    }
+  }
+
+  .loading__track:not([aria-valuenow]) .loading__fill {
+    inline-size: 25%;
+    margin-inline: auto;
+  }
+
+  .loading__fill {
+    // The component supplies the measured value inline, like Code’s line limit.
+    inline-size: var(--loading-value);
+    block-size: 100%;
+    background: currentColor;
+  }
+
+  @media (forced-colors: active) {
+    .loading__ring {
+      stroke: CanvasText;
+    }
+
+    .loading__fill {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+  }
+}

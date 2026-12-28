@@ -140,7 +140,6 @@ const airPaintSurfaces = [
   'dialog.offcanvas__dialog:is(:modal, :popover-open)',
   '.accordion__items',
   '.disclosure[data-disclosure-style="default"] > .disclosure__details',
-  '.tabs__nav',
   '.tabs__panels',
   '.back-to-top',
   '.container[data-component-style="contained"] > .container__inner',
@@ -1214,6 +1213,9 @@ async function reviewRenderedSurfaceContrast(
   );
   if (!candidates.length && !requiredSurfaces.length) return issues;
   const scope = [
+    // All skins can clip labels. Axe cannot resolve Classic's background
+    // behind the accent pseudo-element, including in both editor previews.
+    '.tabs__nav',
     skin === 'air' ? airPaintSurfaces : null,
     ...requiredSurfaces,
     extraScope,
@@ -1288,6 +1290,36 @@ async function reviewRenderedSurfaceContrast(
     for (const item of await measureRenderedContrast(page, [...selections]))
       measurements.set(item.selector, item);
   }
+  // A scrolling tab bar clips the ink of labels outside its current view.
+  // Measure each missing label in view without changing the selected tab.
+  for (const [target, measured] of measurements) {
+    if (measured.complete || measured.ratios.length) continue;
+    const bar = '.tabs__nav[data-tabs-overflow]';
+    const original = await page.$eval(
+      target,
+      (label, nav) => label.closest(nav)?.scrollLeft,
+      bar,
+    );
+    if (original == null) continue;
+    try {
+      const [visible] = await measureRenderedContrast(
+        page,
+        [target],
+        null,
+        'center',
+      );
+      if (visible) measurements.set(target, visible);
+    } finally {
+      await page.$eval(
+        target,
+        (label, nav, left) =>
+          label.closest(nav).scrollTo({ left, behavior: 'instant' }),
+        bar,
+        original,
+      );
+    }
+  }
+
   const result = issues.flatMap((issue) => {
     if (!candidates.includes(issue)) return [issue];
     const measured = measurements.get(selectionByIssue.get(issue.selector));
@@ -2276,7 +2308,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
     );
   }
   const extraScope = paintedBackgrounds[id];
-  if (id === heroStory || state?.tabsSurface || skin !== 'none')
+  if (id === heroStory || id === tabsStory || skin !== 'none')
     findings = await reviewRenderedSurfaceContrast(
       page,
       findings,

@@ -24,6 +24,7 @@
   "components/image/image.css": [1175, 691, 499],
   "components/link-group/link-group.css": [20572, 1927, 817],
   "components/list/list.css": [3064, 3055, 1669],
+  "components/loading/loading.css": [3632, 3632, 1672],
   "components/logo/logo.css": [1032, 982, 947],
   "components/navigation/base/base.css": [14514, 6469, 3885],
   "components/navigation/breadcrumbs/breadcrumbs.css": [1405, 1132, 842],

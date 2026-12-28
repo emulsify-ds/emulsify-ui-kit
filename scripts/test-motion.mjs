@@ -11,7 +11,7 @@ import {
   checkColdHeroEntrance,
   checkHeroEntrance,
 } from './entrance-check.mjs';
-import { rollingStats } from './storybook-cases.mjs';
+import { loadingStory, rollingStats } from './storybook-cases.mjs';
 import { startPaletteServer, storybookGlobals } from './storybook-globals.mjs';
 
 // Pin the expected tempos independently of the CSS under test, in milliseconds.
@@ -1316,28 +1316,49 @@ async function checkNavigation({ page, open, pair, reduced, skin }) {
  */
 function panelFrame(selector, picker, opening, settled) {
   const node = document.querySelector(selector);
-  const style = getComputedStyle(node, picker ? '::picker(select)' : null);
-  const opacity = Number(style.opacity);
-  if (settled)
+  const pseudo = picker ? '::picker(select)' : null;
+  if (settled) {
+    const style = getComputedStyle(node, pseudo);
     return opening
       ? style.display !== 'none' &&
           style.visibility === 'visible' &&
-          opacity === 1 &&
+          Number(style.opacity) === 1 &&
           style.scale === 'none'
       : style.display === 'none';
-  if (opacity <= 0 || opacity >= 1) return false;
-  return {
-    open: picker ? node.matches(':open') : !node.hidden,
-    inert: node.inert || style.interactivity === 'inert',
-    direction: style.direction,
-    origin: style.transformOrigin.split(' ').map(parseFloat),
-    width: node.offsetWidth,
-    height: picker ? parseFloat(style.height) : node.offsetHeight,
-    opacity,
-    scale: style.scale,
-    translate: style.translate,
-    transition: style.transition,
-  };
+  }
+
+  // Install the browser's sampler before sending the key. Starting a driver
+  // poll concurrently can miss the entire 160 ms reduced-motion fade.
+  const frame = new Promise((resolve) => {
+    let next;
+    const timeout = setTimeout(() => {
+      cancelAnimationFrame(next);
+      resolve(null);
+    }, 1500);
+    function sample() {
+      const style = getComputedStyle(node, pseudo);
+      const opacity = Number(style.opacity);
+      if (!(opacity > 0 && opacity < 1)) {
+        next = requestAnimationFrame(sample);
+        return;
+      }
+      clearTimeout(timeout);
+      resolve({
+        open: picker ? node.matches(':open') : !node.hidden,
+        inert: node.inert || style.interactivity === 'inert',
+        direction: style.direction,
+        origin: style.transformOrigin.split(' ').map(parseFloat),
+        width: node.offsetWidth,
+        height: picker ? parseFloat(style.height) : node.offsetHeight,
+        opacity,
+        scale: style.scale,
+        translate: style.translate,
+        transition: style.transition,
+      });
+    }
+    next = requestAnimationFrame(sample);
+  });
+  return { frame };
 }
 
 function checkPanelFrame(
@@ -1390,7 +1411,7 @@ async function checkFloatingPanels({ page, open, reduced }) {
       ],
       [
         'header--header',
-        '.js-search__toggle',
+        '.js-search[data-search-ready] > .js-search__toggle:not([hidden])',
         '.js-search__panel',
         'header__show_search:!true',
         1,
@@ -1432,16 +1453,20 @@ async function checkFloatingPanels({ page, open, reduced }) {
         for (const opening of [true, false]) {
           const label = `${width}px ${dir} ${target} ${opening ? 'enter' : 'exit'}`;
           const sample = [target, !panel, opening];
-          // Start sampling before the key event to catch the first painted frames.
-          const [frame] = await Promise.all([
-            page
-              .waitForFunction(panelFrame, { timeout: 1500 }, ...sample, false)
-              .catch((error) => {
-                throw new Error(label + ' missing fade', { cause: error });
-              }),
-            page.keyboard.press(opening ? key : 'Escape'),
-          ]);
-          checkPanelFrame(await frame.jsonValue(), {
+          const observer = await page.evaluateHandle(
+            panelFrame,
+            ...sample,
+            false,
+          );
+          let frame;
+          try {
+            await page.keyboard.press(opening ? key : 'Escape');
+            frame = await observer.evaluate((watch) => watch.frame);
+          } finally {
+            await observer.dispose();
+          }
+          assert.ok(frame, label + ' missing fade');
+          checkPanelFrame(frame, {
             opening,
             picker: !panel,
             reduced,
@@ -1762,6 +1787,114 @@ async function checkPress({ open, page, skin, reduced }) {
   }
 }
 
+/** Check the indicator itself, including the properties of its reduced loop. */
+async function checkLoading({ open, page, skin, reduced }) {
+  const label = `${skin} Loading reduced=${reduced}`;
+  for (const [style, part, property, duration] of [
+    ['arc', 'loading__ring', 'rotate', 1000],
+    ['orbit', 'loading__ring', 'rotate', 1000],
+    ['dash', 'loading__ring', 'rotate', 1750],
+    ['indeterminateBar', 'loading__fill', 'transform'],
+    ['busy', '::after', 'rotate', 1000],
+  ]) {
+    const busy = style === 'busy';
+    const selector = busy ? 'button.cta[data-cta-busy]' : '.loading';
+    if (busy) {
+      await open(
+        'components-cta--cta',
+        selector,
+        'cta__element:button;busy:!true',
+      );
+      await settle(page, selector);
+    } else await open(loadingStory, selector, 'loading__style:' + style);
+    const effects = await page.$eval(selector, (root) =>
+      root.getAnimations({ subtree: true }).map(({ effect, playState }) => {
+        const { duration, iterations } = effect.getTiming();
+        const frames = effect.getKeyframes();
+        const properties = new Set(frames.flatMap(Object.keys));
+        for (const key of ['offset', 'computedOffset', 'easing', 'composite'])
+          properties.delete(key);
+        return {
+          part: effect.pseudoElement ?? effect.target.classList[0],
+          properties: [...properties],
+          fades: new Set(frames.map((frame) => frame.opacity)).size > 1,
+          looping: playState === 'running' && iterations === Infinity,
+          duration,
+        };
+      }),
+    );
+    const detail = `${label} ${style} ${JSON.stringify(effects)}`;
+    if (skin === 'none' || (busy && reduced)) {
+      assert.deepEqual(effects, [], detail);
+      continue;
+    }
+    const dash = style === 'dash' && !reduced;
+    assert.equal(effects.length, dash ? 2 : 1, detail);
+    for (const loop of effects) {
+      assert.ok(loop.looping && loop.duration > 0, detail);
+      if (reduced) assert.ok(loop.fades && loop.duration >= 2000, detail);
+      else if (duration) assert.equal(loop.duration, duration, detail);
+    }
+    assert.equal(effects[0].part, part, detail);
+    assert.deepEqual(
+      effects[0].properties,
+      [reduced ? 'opacity' : property],
+      detail,
+    );
+    if (style === 'indeterminateBar' && !reduced) {
+      const directions = await page.$eval('.loading', (root) => {
+        const fill = root.querySelector('.loading__fill');
+        root.parentElement.dir = 'rtl';
+        const rtl = getComputedStyle(fill).animationDirection;
+        root.dir = 'ltr';
+        return [rtl, getComputedStyle(fill).animationDirection];
+      });
+      assert.deepEqual(directions, ['reverse', 'normal'], detail);
+    }
+    if (dash) {
+      assert.equal(effects[1].part, 'loading__stroke', detail);
+      assert.ok(effects[1].properties.includes('strokeDasharray'), detail);
+    }
+  }
+
+  // Update the mounted bar. Rerendering the story would skip its transition.
+  const bar = '.loading__track[role="progressbar"][aria-valuenow="25"]';
+  await open(loadingStory, bar, 'loading__style:bar;loading__value:25');
+  const progress = await page.$eval(bar, (track) => {
+    const fill = track.querySelector('.loading__fill');
+    const percent = () =>
+      Math.round(
+        (100 * fill.getBoundingClientRect().width) / track.clientWidth,
+      );
+    const before = percent();
+    track.setAttribute('aria-valuenow', '75');
+    fill.style.setProperty('--loading-value', '75%');
+    const effects = track.getAnimations({ subtree: true });
+    const properties = effects.map(({ transitionProperty }) =>
+      transitionProperty === 'inline-size' ? 'width' : transitionProperty,
+    );
+    const change = effects.find((effect) => effect instanceof CSSTransition);
+    if (change) change.currentTime = change.effect.getTiming().duration / 2;
+    const midway = percent();
+    change?.finish();
+    const after = percent();
+    // A platform that writes a physical width must still control the fill.
+    fill.style.width = '40%';
+    for (const effect of fill.getAnimations()) effect.finish();
+    return { before, midway, after, inlineWidth: percent(), properties };
+  });
+  assert.equal(progress.before, 25, label);
+  assert.equal(progress.after, 75, label);
+  assert.equal(progress.inlineWidth, 40, label);
+  if (reduced || skin === 'none') {
+    assert.deepEqual(progress.properties, [], label);
+    assert.equal(progress.midway, 75, label);
+  } else {
+    assert.deepEqual(progress.properties, ['width'], label);
+    assert.ok(progress.midway > 25 && progress.midway < 75, label);
+  }
+}
+
 /** Compare each entrance on the first frame, including any stagger. */
 async function checkFirstFrame(
   { page, open, skin, reduced },
@@ -1965,6 +2098,7 @@ const coverage = [
   ['Slider selection reversal', checkSlider],
   ['Hover and keyboard focus', checkFeedback],
   ['Press and release', checkPress],
+  ['Loading indicators and busy CTA', checkLoading],
   ['Stats Group entrance', checkEntrance],
   ['Ambient gradient motion', checkAmbient],
   ['Stats Group rolling numerals', checkRolling],

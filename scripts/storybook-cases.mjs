@@ -18,6 +18,7 @@ function preview(id, { name, args }) {
 }
 
 export const heroStory = 'components-hero--hero';
+export const loadingStory = 'components-loading--loading';
 export const tabsStory = 'components-tabs--tabs';
 export const gradientComparison = 'layout-container--gradients';
 export const gradientOptions = gradientControl.options.filter(
@@ -75,6 +76,7 @@ export const rollingStats = preview('components-stats-group--stats-group', {
 // A component used by several compositions needs each distinct state once.
 export const componentPreviews = [
   ...gradientPreviews,
+  ...states.loadingExamples.map((state) => preview(loadingStory, state)),
   ...states.tabsBackgrounds.map((state) => preview(tabsStory, state)),
   highlightTags,
   emptyResults,

@@ -230,6 +230,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Language Navigation | Updated. The dropdown scales in Air and slides in Classic. | Fade the menu without turning the indicator. |
 | Link Group | Animated. Links respond to hover, focus and press. | Use immediate paint feedback. |
 | List | Still. Ordinary list items have no state. | Links own feedback. |
+| Loading | Animated. Rings turn, the dash changes length and an unknown bar travels from inline start. A known bar eases to its new width. | Pulse waiting shapes in place over 2.5 seconds. Update known progress immediately. |
 | Logo | Still. The home link navigates directly. | Show focus immediately. |
 | Main Navigation | Updated. Submenus and the compact panel scale in Air and slide in Classic. | Fade the panel. Escape returns focus immediately. |
 | Media Box | Still. The wrapper arranges an Image or Video. | Media controls own playback. |
