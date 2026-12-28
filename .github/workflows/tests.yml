@@ -644,7 +644,7 @@ jobs:
           node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
           node src/tokens/check-tokens.mjs
   drupal-render:
-    name: ${{ matrix.skin == 'none' && 'drupal-render (Structure only)' || 'drupal-render' }}
+    name: ${{ matrix.job }}
     needs: cli-verification
     # The independent WordPress starter can require separate GitHub access.
     if: ${{ !cancelled() }}
@@ -653,7 +653,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        skin: [air, none]
+        include:
+          - { job: drupal-render, skin: air, drupal: '11.4.*', php: '8.4' }
+          - { job: 'drupal-render (Structure only)', skin: none, drupal: '11.4.*', php: '8.4' }
+          - { job: 'drupal-render (Drupal 12)', skin: air, drupal: '12.0.*', php: '8.5' }
     env:
       COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
     steps:
@@ -662,7 +665,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: ${{ matrix.php }}
           extensions: pdo_sqlite, gd, mbstring, dom
           tools: composer:v2
           coverage: none
@@ -670,7 +673,7 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: ${{ env.COMPOSER_CACHE_DIR }}
-          key: ${{ runner.os }}-drupal-render-${{ hashFiles('tests/render/setup-drupal.sh') }}
+          key: ${{ runner.os }}-drupal-render-${{ matrix.php }}-${{ hashFiles('tests/render/setup-drupal.sh') }}
       - name: Setup Node
         uses: actions/setup-node@v7.1.0
         with:
@@ -685,7 +688,7 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/drupal-starter"
           tar -xzf "$RUNNER_TEMP/drupal-starter.tgz" -C "$RUNNER_TEMP/drupal-starter"
-          bash tests/render/setup-drupal.sh "$RUNNER_TEMP/drupal-site" "$RUNNER_TEMP/drupal-starter"
+          bash tests/render/setup-drupal.sh "$RUNNER_TEMP/drupal-site" "$RUNNER_TEMP/drupal-starter" "${{ matrix.drupal }}"
       - name: Export Twig.js cases
         run: |
           npm ci

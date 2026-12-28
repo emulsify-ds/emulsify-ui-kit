@@ -24,6 +24,22 @@ $theme = \Drupal::config('system.theme')->get('default');
 $library = \Drupal::service('library.discovery')->getLibraryByName($theme, 'global');
 $paths = array_column(array_merge($library['css'], $library['js']), 'data');
 $themePath = \Drupal::service('extension.list.theme')->getPath($theme);
+if (\Drupal::moduleHandler()->moduleExists('components') || !\Drupal::moduleHandler()->moduleExists('emulsify_tools')) {
+  throw new LogicException('The fixture requires Emulsify Tools alone for Twig namespaces.');
+}
+$loader = \Drupal::service('twig')->getLoader();
+foreach ([
+  '@components/cta/cta.twig' => 'components/cta/cta.twig',
+  '@layout/container/container.twig' => 'dist/layout/container/container.twig',
+  '@base/_url.twig' => 'dist/base/_url.twig',
+  '@assets/icons/check.svg' => 'assets/icons/check.svg',
+] as $name => $file) {
+  $source = $loader->getSourceContext($name);
+  if (realpath($source->getPath()) !== DRUPAL_ROOT . "/$themePath/$file") {
+    throw new LogicException("Expected $name to resolve to the deployed $file.");
+  }
+  echo "$name resolved to $themePath/$file.\n";
+}
 foreach (['dist/base/base.css', 'dist/layout/layout.css', 'dist/layout/container/container.js'] as $file) {
   $path = "$themePath/$file";
   if (!in_array($path, $paths, TRUE) || !is_file(DRUPAL_ROOT . "/$path")) {
