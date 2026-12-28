@@ -8,6 +8,7 @@ import index from '../src/components/components.json' with { type: 'json' };
 // scroll controls in Breadcrumbs, and the Header drawer uses Offcanvas.
 const dedicated = [
   'accordion',
+  'action-menu',
   'announcement',
   'audio-player',
   'back-to-top',

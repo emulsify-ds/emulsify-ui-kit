@@ -30,14 +30,16 @@ function seek(transitions, fraction) {
   }
 }
 
-async function sampleDirection(page, measure, step) {
+async function sampleDirection(page, measure, step, settled) {
   const transitions = await page.evaluateHandle(pauseTransitions);
   try {
     const properties = await transitions.evaluate((list) =>
       list.map((item) => item.transitionProperty ?? item.animationName),
     );
     // An instant switch has the same pixels at all three offsets.
-    for (const fraction of properties.length ? fractions : [null]) {
+    const offsets =
+      settled && step.direction === 'enter' ? [...fractions, 1] : fractions;
+    for (const fraction of properties.length ? offsets : [null]) {
       if (fraction !== null) await transitions.evaluate(seek, fraction);
       await measure({ ...step, fraction, properties });
     }
@@ -54,10 +56,24 @@ async function sampleDirection(page, measure, step) {
  * Force the same pseudo-classes as the style parity audit. Each target is
  * isolated so a hover cannot supply the keyboard focus paint or vice versa.
  */
-export async function sampleInteractions(page, controls, phase, measure) {
+export async function sampleInteractions(
+  page,
+  controls,
+  phase,
+  measure,
+  { press = false } = {},
+) {
   if (!controls.length) return;
   if (!(await page.evaluate(() => matchMedia('(hover: hover)').matches)))
     throw new Error('Run with a hover-capable pointer (use Xvfb on Linux).');
+  // CDP propagates focus-within to ancestors but misses the control
+  // itself. Integrated fields use it to give the frame the only ring.
+  const states = [
+    ['hover', ['hover']],
+    ['focus-visible', ['focus', 'focus-within', 'focus-visible']],
+  ];
+  // A pointer press adds an inset wash on top of the hover fill.
+  if (press) states.push(['press', ['hover', 'active']]);
   const client = await page.createCDPSession();
   try {
     await client.send('DOM.enable');
@@ -86,11 +102,7 @@ export async function sampleInteractions(page, controls, phase, measure) {
         control,
         viewportTargets,
       );
-      for (const state of ['hover', 'focus-visible']) {
-        // CDP propagates focus-within to ancestors but misses the control
-        // itself. Integrated fields use it to give the frame the only ring.
-        const active =
-          state === 'hover' ? [state] : ['focus', 'focus-within', state];
+      for (const [state, active] of states) {
         for (const direction of ['enter', 'leave']) {
           // Full-page layouts can reattach navigation nodes between captures.
           // The selector stays stable even when Chrome replaces its node ID.
@@ -105,7 +117,12 @@ export async function sampleInteractions(page, controls, phase, measure) {
               forcedPseudoClasses: direction === 'enter' ? active : [],
             });
             await phase('Sampling transitions', () =>
-              sampleDirection(page, measure, { control, state, direction }),
+              sampleDirection(
+                page,
+                measure,
+                { control, state, direction },
+                press,
+              ),
             );
           } catch (error) {
             throw new Error(

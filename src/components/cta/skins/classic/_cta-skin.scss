@@ -2,12 +2,14 @@
 
 @use '../../../../base' as *;
 @use '../../cta-motion';
+@use '../../cta-options';
 @use '../../../../skins/classic/lib/interaction';
 
 @include skin {
   @include cta-motion.busy;
 
   .cta {
+    @include cta-options.appearance;
     @include interaction.press(
       $properties: (
         color,
@@ -17,7 +19,7 @@
     );
 
     gap: var(--cta-gap, #{space(8)});
-    color: var(--cta-color, var(--clr-link));
+    color: var(--cta-color, var(--local-cta-ink, var(--clr-link)));
     text-decoration: none;
     background-color: var(--cta-background-color, transparent);
 
@@ -25,7 +27,10 @@
         :hover,
         :focus-visible
       ) {
-      color: var(--cta-color-hover, var(--clr-link-hover));
+      color: var(
+        --cta-color-hover,
+        var(--local-cta-hover-ink, var(--clr-link-hover))
+      );
     }
 
     &:disabled {
@@ -50,17 +55,23 @@
 
     &[data-cta-variant='primary'] {
       border-color: var(--cta-border-color, transparent);
-      color: var(--cta-color, var(--clr-background));
+      color: var(--cta-color, var(--local-cta-ink, var(--clr-background)));
       background-color: var(--cta-background-color, var(--clr-link));
 
       &:where(a[href], button:enabled:not([data-cta-busy])):is(
           :hover,
           :focus-visible
         ) {
-        color: var(--cta-color-hover, var(--clr-background));
+        color: var(
+          --cta-color-hover,
+          var(--local-cta-hover-ink, var(--clr-background))
+        );
         background-color: var(
           --cta-background-color-hover,
-          color-mix(in srgb, var(--clr-link), var(--clr-body))
+          var(
+            --local-cta-hover-fill,
+            color-mix(in srgb, var(--clr-link), var(--clr-body))
+          )
         );
       }
     }

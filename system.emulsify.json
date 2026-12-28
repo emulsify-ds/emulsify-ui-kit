@@ -652,6 +652,30 @@
           "description": "Icon - Copy"
         },
         {
+          "name": "icon-edit",
+          "path": "./assets/icons/edit.svg",
+          "destinationPath": "./assets/icons/edit.svg",
+          "description": "Icon - Edit"
+        },
+        {
+          "name": "icon-delete",
+          "path": "./assets/icons/delete.svg",
+          "destinationPath": "./assets/icons/delete.svg",
+          "description": "Icon - Delete"
+        },
+        {
+          "name": "icon-share",
+          "path": "./assets/icons/share.svg",
+          "destinationPath": "./assets/icons/share.svg",
+          "description": "Icon - Share"
+        },
+        {
+          "name": "icon-more",
+          "path": "./assets/icons/more.svg",
+          "destinationPath": "./assets/icons/more.svg",
+          "description": "Icon - More"
+        },
+        {
           "name": "icon-trending-down",
           "path": "./assets/icons/trending-down.svg",
           "destinationPath": "./assets/icons/trending-down.svg",
@@ -675,6 +699,11 @@
           "name": "accordion",
           "structure": "components",
           "dependency": ["cta", "heading", "text"]
+        },
+        {
+          "name": "action-menu",
+          "structure": "components",
+          "dependency": ["cta", "icon"]
         },
         {
           "name": "announcement",

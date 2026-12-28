@@ -1,0 +1,36 @@
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
+@use '../../action-menu-styles' as actions;
+
+@include skin {
+  @supports selector(:popover-open) {
+    .action-menu__list {
+      @include interaction.panel(popover);
+      @include layer-surface($background-color: null);
+      @include glass.glass(regular, always, $elevation: floating);
+      @include glass.glass-group;
+
+      padding: space(8);
+      border-color: glass.hairline();
+      border-radius: var(--r-lg);
+      color: var(--clr-body);
+
+      &[data-action-menu-above] {
+        transform-origin: bottom;
+      }
+
+      @media (forced-colors: active) {
+        border-color: CanvasText;
+      }
+    }
+  }
+
+  @include actions.rows {
+    @include interaction.press;
+
+    @include interaction.highlight {
+      @include actions.hover;
+    }
+  }
+}

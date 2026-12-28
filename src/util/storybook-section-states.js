@@ -58,6 +58,25 @@ export const tabsBackgrounds = [
   { name: 'Components/Tabs: Photo', args: { background: 'photo' } },
 ];
 
+export const actionMenuExamples = [
+  {
+    name: 'Components/Action Menu: Operations',
+    args: { actionMenuPreview: 'operations' },
+  },
+  {
+    name: 'Components/Action Menu: Icon Only',
+    args: { actionMenuPreview: 'iconOnly' },
+  },
+  {
+    name: 'Components/Action Menu: Long List',
+    args: { actionMenuPreview: 'longList' },
+  },
+  {
+    name: 'Components/Action Menu: Near Edges',
+    args: { actionMenuPreview: 'nearEdges' },
+  },
+];
+
 export const tabNavigationExamples = [
   {
     name: 'Components/Navigation/Tab Navigation: Account',

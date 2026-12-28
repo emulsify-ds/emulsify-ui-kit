@@ -1,0 +1,104 @@
+{#
+ # Groups related actions behind a button.
+ #
+ # Props:
+ # - action_menu__id: Unique ID of this action list on the page.
+ # - action_menu__items: Actions with text, optional url, icon, tone, button_type and attributes, or content containing one rendered link or button.
+ # - action_menu__label: Accessible name of the button that shows the actions.
+ # - action_menu__show_label: Show the label beside the chevron. A main action always gets an icon-only toggle.
+ # - action_menu__main_action: Optional CTA beside the toggle, with text, url, icon and attributes.
+ # - action_menu__variant: CTA style for the toggle and main action.
+ # - action_menu__size: Size of the toggle and main action.
+ # - action_menu__alignment: Align the list to the inline start (left) or inline end (right) of its button.
+ # - action_menu__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - action_menu__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - action_menu__modifiers: BEM modifiers for the component.
+ # - action_menu__additional_classes: Extra class names for the component.
+ # - action_menu__attributes: Plain map of caller attributes for the outermost element.
+ #}
+{% import '@base/_url.twig' as urls %}
+{% set action_menu__base_class = action_menu__base_class|default('action-menu') %}
+{% set action_menu__label = action_menu__label|default('Actions') %}
+{% set action_menu__variant = action_menu__variant in ['primary', 'clean'] ? action_menu__variant : 'secondary' %}
+{% set action_menu__size = action_menu__size == 'small' ? 'small' : 'default' %}
+{% set main = action_menu__main_action|default({}) %}
+{% set show_label = not main.text and action_menu__show_label is not same as(false) %}
+
+{% set actions %}
+  {% for item in action_menu__items|default([]) %}
+    {% set url = item.url|default('')|trim %}
+    {% if item.content is not empty or (item.text and (not url or urls.is_safe(url, ['http', 'https', 'mailto', 'tel']) == 'safe')) %}
+      {% set action_menu__item_attributes = {
+        class: bem('item', [], action_menu__base_class),
+        'data-action-menu-tone': item.tone == 'danger' ? 'danger' : null,
+      } %}
+      <li {{ add_attributes(action_menu__item_attributes) }}>
+        {% if item.content is not empty %}
+          {{ item.content }}
+        {% else %}
+          {% set tag = url ? 'a' : 'button' %}
+          {% set action_menu__action_attributes = item['attributes']|default({})|merge({
+            href: url ? url : null,
+            type: url ? null : (item.button_type in ['submit', 'reset'] ? item.button_type : 'button'),
+          }) %}
+          <{{ tag }} {{ add_attributes(action_menu__action_attributes) }}>
+            {% if item.icon %}
+              {{ include('emulsify-ui-kit:icon', {
+                icon__name: item.icon,
+                icon__blockname: action_menu__base_class,
+                icon__decorative: true,
+              }, with_context: false) }}
+            {% endif %}
+            {{ item.text|e('html', null, true) }}
+          </{{ tag }}>
+        {% endif %}
+      </li>
+    {% endif %}
+  {% endfor %}
+{% endset %}
+
+{% if main.text or actions|trim %}
+  {% set action_menu__attributes = action_menu__attributes|default([]) %}
+  {% set classes = action_menu__attributes.class|default([]) %}
+  {% set classes = classes is iterable ? classes : [classes] %}
+  {% set classes = action_menu__additional_classes|default([])|merge(classes)|merge(['js-action-menu'])|merge(action_menu__blockname ? [action_menu__base_class] : []) %}
+  {% set action_menu__attributes = action_menu__attributes|merge({
+    class: bem(action_menu__base_class, action_menu__modifiers|default([]), action_menu__blockname|default(''), classes),
+    'data-action-menu-alignment': action_menu__alignment == 'right' ? 'right' : 'left',
+  }) %}
+  <div {{ add_attributes(action_menu__attributes) }}>
+    {% if main.text %}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__element: main.url ? 'a' : 'button',
+        cta__text: main.text,
+        cta__url: main.url,
+        cta__icon: main.icon,
+        cta__icon_position: 'left',
+        cta__attributes: main['attributes'],
+        cta__modifiers: [action_menu__variant],
+        cta__size: action_menu__size,
+      }, with_context: false) }}
+    {% endif %}
+    {% if actions|trim %}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__element: 'button',
+        cta__text: show_label ? action_menu__label : '',
+        cta__icon: main.text or show_label ? 'chevron-down' : 'more',
+        cta__modifiers: [action_menu__variant],
+        cta__size: action_menu__size,
+        cta__additional_classes: [action_menu__base_class ~ '__toggle', 'js-action-menu__toggle'],
+        cta__attributes: {
+          'aria-label': show_label ? null : action_menu__label,
+          popovertarget: action_menu__id,
+        },
+      }, with_context: false) }}
+      {% set action_menu__list_attributes = {
+        class: bem('list', [], action_menu__base_class, ['js-action-menu__list']),
+        id: action_menu__id,
+        popover: 'auto',
+        role: 'list',
+      } %}
+      <ul {{ add_attributes(action_menu__list_attributes) }}>{{ actions }}</ul>
+    {% endif %}
+  </div>
+{% endif %}

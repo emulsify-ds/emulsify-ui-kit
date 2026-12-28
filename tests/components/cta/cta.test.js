@@ -62,6 +62,57 @@ test('keeps the root CTA class and applies the first visual modifier', () => {
   expect(action.dataset.action).toBe('details');
 });
 
+test.each(['primary', 'secondary', 'link', 'clean'])(
+  'applies tone and size independently of the %s variant',
+  (variant) => {
+    const action = renderCTA({
+      cta__modifiers: [variant],
+      cta__tone: 'danger',
+      cta__size: 'small',
+    });
+    expect(action.dataset.ctaVariant).toBe(variant);
+    expect(action.dataset.ctaTone).toBe('danger');
+    expect(action.dataset.ctaSize).toBe('small');
+  },
+);
+
+test('leaves unconfigured actions alone and ignores unknown values', () => {
+  for (const props of [{}, { cta__tone: 'success', cta__size: 'large' }]) {
+    const action = renderCTA(props);
+    expect(action.hasAttribute('data-cta-tone')).toBe(false);
+    expect(action.hasAttribute('data-cta-size')).toBe(false);
+  }
+});
+
+test('reads submit classes only when an explicit prop is absent', () => {
+  const submit = {
+    cta__element: 'button',
+    cta__button_type: 'submit',
+    cta__attributes: { class: 'form-submit button--danger button--small' },
+  };
+  const action = renderCTA(submit);
+  expect(action.classList.contains('button--danger')).toBe(true);
+  expect(action.dataset.ctaTone).toBe('danger');
+  expect(action.dataset.ctaSize).toBe('small');
+
+  const regular = renderCTA({ ...submit, cta__tone: 'default' });
+  expect(regular.hasAttribute('data-cta-tone')).toBe(false);
+  expect(regular.dataset.ctaSize).toBe('small');
+
+  const unscaled = renderCTA({
+    ...submit,
+    cta__attributes: { class: ['form-submit', 'button--danger'] },
+    cta__additional_classes: ['button--small'],
+    cta__size: 'default',
+  });
+  expect(unscaled.dataset.ctaTone).toBe('danger');
+  expect(unscaled.hasAttribute('data-cta-size')).toBe(false);
+
+  const reset = renderCTA({ ...submit, cta__button_type: 'reset' });
+  expect(reset.hasAttribute('data-cta-tone')).toBe(false);
+  expect(reset.hasAttribute('data-cta-size')).toBe(false);
+});
+
 test.each([
   ['left', 0],
   ['right', 1],

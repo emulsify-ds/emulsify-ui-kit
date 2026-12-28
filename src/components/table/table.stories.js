@@ -9,6 +9,11 @@ import {
   withStorybookContainer,
 } from '../../util/storybookContainer.js';
 import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
+import { loadStorybookIcons } from '../../util/storybookIcons.js';
+import {
+  operationActions,
+  operationIcons,
+} from '../../util/storybookOperations.js';
 import schema from './table.component.yml';
 import docs from './table.docs.js';
 import './table.js';
@@ -91,7 +96,20 @@ const schedule = programs.map((name, index) => {
 });
 
 // Only these fixed program names and IDs appear in the sample CMS markup.
-const records = {
+// A theme can install Table without the optional Action Menu preview.
+const menus = import.meta.env
+  ? import.meta.glob(
+      [
+        '../action-menu/action-menu.twig',
+        '../action-menu/action-menu.js',
+        '../cta/cta.js',
+      ],
+      { eager: true },
+    )
+  : {};
+const actionMenu = menus['../action-menu/action-menu.twig']?.default;
+
+const records = () => ({
   table__caption: 'Manage community center programs',
   table__header: [
     { select: true, content: '<span class="visually-hidden">Select</span>' },
@@ -113,15 +131,27 @@ const records = {
       },
       { tag: 'th', content: name },
       seats,
-      `<a href="/programs/${index + 1}/edit" aria-label="Edit ${name}">Edit</a>`,
+      actionMenu
+        ? actionMenu({
+            ...operationActions(name, index + 1),
+            action_menu__size: 'small',
+            action_menu__alignment: 'right',
+          })
+        : `<a href="/programs/${index + 1}/edit" aria-label="Edit ${name}">Edit</a>`,
     ],
   })),
-};
+});
 
 const editable = { arg: 'tablePreview', eq: 'horizontal' };
 
 export default {
   title: 'Components/Table',
+  loaders: [
+    ({ args }) =>
+      actionMenu && args.tablePreview === 'records'
+        ? loadStorybookIcons(operationIcons)
+        : {},
+  ],
   tags: ['autodocs'],
   parameters: {
     docs,
@@ -142,7 +172,7 @@ export default {
         table__sticky_heads,
       }) => {
         if (tablePreview === 'records')
-          return tableTwig({ ...fixture, ...records });
+          return tableTwig({ ...fixture, ...records() });
         const vertical =
           tablePreview === 'vertical' || table__orientation === 'vertical';
         const header = fields.slice(

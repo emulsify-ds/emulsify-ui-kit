@@ -27,6 +27,18 @@
       cursor: not-allowed;
     }
 
+    &[data-cta-size='small'] {
+      --local-cta-icon-size: #{space(16)};
+
+      &:is([data-cta-variant='primary'], [data-cta-variant='secondary']) {
+        min-block-size: target-size(32);
+
+        @media (pointer: coarse) {
+          min-block-size: target-size(44);
+        }
+      }
+    }
+
     &[data-cta-variant='primary'],
     &[data-cta-variant='secondary'] {
       @media (forced-colors: active) {
@@ -44,8 +56,8 @@
   .cta__icon {
     display: block;
     flex: none;
-    inline-size: space(20);
-    block-size: space(20);
+    inline-size: var(--local-cta-icon-size, #{space(20)});
+    block-size: var(--local-cta-icon-size, #{space(20)});
     fill: currentColor;
   }
 
@@ -66,7 +78,7 @@
       box-sizing: border-box;
       inline-size: 1em;
       block-size: 1em;
-      margin: calc((#{space(20)} - 1em) / 2);
+      margin: calc((var(--local-cta-icon-size, #{space(20)}) - 1em) / 2);
     }
 
     &:has(> .cta__icon:first-child)::after {

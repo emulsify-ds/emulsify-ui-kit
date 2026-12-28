@@ -709,14 +709,20 @@ export async function measurePageContrast(
   await page.emulateMediaFeatures(contrastMedia(scenario, 'no-preference'));
   await phase('Restoring motion', () => page.evaluate(waitForStoryMotion));
   const samples = [];
-  await sampleInteractions(page, controls, phase, async (step) => {
-    const frame = await measureFrame(page, phase, { control: step.control });
-    if (!frame.runs) throw new Error('No painted text for ' + step.control);
-    samples.push({ ...step, runs: frame.runs });
-    result.findings.push(
-      ...frame.findings.map((finding) => ({ ...finding, interaction: step })),
-    );
-  });
+  await sampleInteractions(
+    page,
+    controls,
+    phase,
+    async (step) => {
+      const frame = await measureFrame(page, phase, { control: step.control });
+      if (!frame.runs) throw new Error('No painted text for ' + step.control);
+      samples.push({ ...step, runs: frame.runs });
+      result.findings.push(
+        ...frame.findings.map((finding) => ({ ...finding, interaction: step })),
+      );
+    },
+    { press: scenario.state?.startsWith('danger-') },
+  );
   return { ...result, samples };
 }
 

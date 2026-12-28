@@ -72,6 +72,7 @@ Native cells and headers keep their relationships without JavaScript. The focusa
 
 - At an overflowing width, tab to the labelled scroll region, scroll with the keyboard, and then tab out.
 - With a screen reader, check the caption and header associations in both orientations. Only the sorted column should announce a direction.
+- In Records, scroll to the last column. If [Action Menu](./?path=/docs/components-action-menu--docs) is installed, open the button beside Edit. Tab through the actions and press Escape to return to that row.
 - In Records, tab to each sorting link. Press Space on a row checkbox and verify the row highlight and selection bar.
 - At 400% zoom, check that any horizontal scrolling stays inside the table region and content is reachable.
 - Check contrast for header and cell text, separators that convey meaning, and scroll-region focus in light and dark variations.

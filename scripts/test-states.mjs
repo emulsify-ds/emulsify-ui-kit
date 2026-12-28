@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import { contrastRatio } from '../src/util/color.js';
+import { checkActionMenus } from './action-menu-states.mjs';
 import { checkMenus } from './menu-states.mjs';
 import { checkTableStates } from './table-check.mjs';
 import {
@@ -15,6 +16,7 @@ import {
 
 const { values } = parseArgs({
   options: {
+    browser: { type: 'string', default: 'chrome' },
     colorway: { type: 'string', default: 'cast-iron' },
     'storybook-dir': { type: 'string', default: '.out' },
   },
@@ -514,16 +516,7 @@ async function check(page, baseUrl, scenario, control) {
   return failures.length === 0;
 }
 
-const server = await startPaletteServer(values['storybook-dir']);
-let browser;
-try {
-  browser = await launch({
-    // Headless Linux can report hover: none even with a mouse. Use CI’s Xvfb display.
-    headless: process.env.EMULSIFY_TEST_HEADED !== '1',
-    defaultViewport: { width: 1280, height: 800 },
-  });
-  const page = await browser.newPage();
-  page.setDefaultTimeout(15000);
+async function checkPaint(page, baseUrl) {
   assert.ok(
     await page.evaluate(() => matchMedia('(hover: hover)').matches),
     'Run with a hover-capable pointer',
@@ -537,8 +530,7 @@ try {
       const scenario = { skin, colorway: values.colorway, variation };
       for (const control of [...controls, ...pressOnly]) {
         try {
-          if (!(await check(page, server.baseUrl, scenario, control)))
-            failed += 1;
+          if (!(await check(page, baseUrl, scenario, control))) failed += 1;
         } catch (error) {
           console.error(
             skin,
@@ -553,23 +545,57 @@ try {
     }
   }
   assert.equal(failed, 0, `${failed} state checks failed`);
-  for (const skin of ['air', 'classic', 'none']) {
-    const scenario = { skin, colorway: values.colorway, variation: 'dark' };
-    const context = {
-      hoverControl,
-      page,
-      skin,
-      open: (story, args) =>
-        open(page, server.baseUrl, scenario, { story, args }),
-      settle: () => settle(page),
-    };
-    await checkMenus(context);
-    await checkTableStates(context);
-  }
-} finally {
+}
+
+async function run(baseUrl, coarse) {
+  const firefox = values.browser === 'firefox';
+  const viewport = { width: 1280, height: 800, hasTouch: coarse };
+  const browser = await launch({
+    browser: values.browser,
+    // Headless Linux can report hover: none even with a mouse. Use CI’s Xvfb display.
+    headless: process.env.EMULSIFY_TEST_HEADED !== '1',
+    defaultViewport: viewport,
+    // BiDi sends touch events but does not change Firefox's pointer media queries.
+    ...(firefox &&
+      coarse && {
+        extraPrefsFirefox: {
+          'ui.primaryPointerCapabilities': 1,
+          'ui.allPointerCapabilities': 1,
+        },
+      }),
+  });
   try {
-    await browser?.close();
+    const page = await browser.newPage();
+    page.setDefaultTimeout(15000);
+    if (!firefox && !coarse) await checkPaint(page, baseUrl);
+    for (const skin of ['air', 'classic', 'none']) {
+      const scenario = { skin, colorway: values.colorway, variation: 'dark' };
+      const context = {
+        hoverControl,
+        page,
+        skin,
+        open: (story, args) => open(page, baseUrl, scenario, { story, args }),
+        settle: () => settle(page),
+      };
+      if (!firefox && !coarse) {
+        await checkMenus(context);
+        await checkTableStates(context);
+      }
+      await checkActionMenus(context, coarse);
+      await page.setViewport(viewport);
+    }
   } finally {
-    await server.close();
+    await browser.close();
   }
+}
+
+assert.ok(
+  ['chrome', 'firefox'].includes(values.browser),
+  'Choose chrome or firefox',
+);
+const server = await startPaletteServer(values['storybook-dir']);
+try {
+  for (const coarse of [false, true]) await run(server.baseUrl, coarse);
+} finally {
+  await server.close();
 }

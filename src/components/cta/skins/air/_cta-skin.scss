@@ -2,6 +2,7 @@
 
 @use '../../../../base' as *;
 @use '../../cta-motion';
+@use '../../cta-options';
 @use '../../../../skins/air/lib/glass';
 @use '../../../../skins/air/lib/interaction';
 
@@ -9,6 +10,7 @@
   @include cta-motion.busy;
 
   .cta {
+    @include cta-options.appearance;
     @include interaction.press(
       $properties: (
         color,
@@ -20,7 +22,7 @@
     );
 
     gap: var(--cta-gap, #{space(8)});
-    color: var(--cta-color, var(--clr-link));
+    color: var(--cta-color, var(--local-cta-ink, var(--clr-link)));
     text-decoration: none;
     background-color: var(--cta-background-color, transparent);
 
@@ -59,7 +61,7 @@
 
       @include interaction.press-surface(primary);
 
-      color: var(--cta-color, var(--clr-background));
+      color: var(--cta-color, var(--local-cta-ink, var(--clr-background)));
 
       &[data-cta-busy] {
         @include glass.busy-rim(primary);
@@ -84,7 +86,7 @@
 
       @include interaction.press-surface(control);
 
-      color: var(--cta-color, var(--clr-heading));
+      color: var(--cta-color, var(--local-cta-ink, var(--clr-heading)));
 
       &[data-cta-busy] {
         @include glass.busy-rim(control);
@@ -109,13 +111,16 @@
         // Link and hover roles can coincide in a colorway.
         color: var(
           --cta-color-hover,
-          color-mix(in srgb, var(--clr-link-hover) 93%, var(--clr-background))
+          var(
+            --local-cta-hover-ink,
+            color-mix(in srgb, var(--clr-link-hover) 93%, var(--clr-background))
+          )
         );
 
         &[data-cta-variant='primary'] {
           --local-cta-glass-hover-paint: var(
             --cta-background-color-hover,
-            var(--clr-link)
+            var(--local-cta-hover-fill, var(--clr-link))
           );
           @include glass.glass-hover(
             primary,
@@ -123,7 +128,10 @@
             $solid-paint: var(--local-cta-glass-hover-paint)
           );
 
-          color: var(--cta-color-hover, var(--clr-background));
+          color: var(
+            --cta-color-hover,
+            var(--local-cta-hover-ink, var(--clr-background))
+          );
         }
 
         &[data-cta-variant='secondary'] {
@@ -139,7 +147,10 @@
               )
           );
 
-          color: var(--cta-color-hover, var(--clr-heading));
+          color: var(
+            --cta-color-hover,
+            var(--local-cta-hover-ink, var(--clr-heading))
+          );
         }
 
         &:not(a, :where([role='tab']))[data-cta-variant='clean'] {

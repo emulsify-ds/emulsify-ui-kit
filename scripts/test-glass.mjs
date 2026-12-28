@@ -58,6 +58,7 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
     '.header__search .search__panel',
     '.main-nav[data-menu-mode="inline"] .main-nav__item--level-0 > .main-nav__menu-list',
     '.main-nav[data-menu-mode="compact"] > .main-nav__toggle[aria-expanded="true"]:not([hidden]) + .main-nav__menu-list-wrapper',
+    '.action-menu__list:popover-open',
     '.language[data-language-display="dropdown"] > .language__menu-list-wrapper',
     '.offcanvas__dialog:is(:modal, :popover-open, [inert])',
     '.form-input__picker:modal',
@@ -676,6 +677,14 @@ await checkStories(
       },
       filters: { [panel]: true },
     })),
+    {
+      id: 'components-action-menu--action-menu',
+      prepare: openPanel(
+        '.js-action-menu__toggle',
+        '.action-menu__list:popover-open',
+      ),
+      filters: { '.action-menu__list:popover-open': true },
+    },
     {
       id: 'components-navigation-language--language',
       args: 'language__display:dropdown',

@@ -68,6 +68,18 @@ props:
       items:
         type: string
       default: [primary]
+    cta__tone:
+      type: [string, 'null']
+      title: Tone
+      description: Use danger for a destructive action.
+      enum: [default, danger, null]
+      default: default
+    cta__size:
+      type: [string, 'null']
+      title: Size
+      description: Use small for a compact label and icon, with less padding on primary and secondary actions.
+      enum: [default, small, null]
+      default: default
     cta__icon:
       type: [string, 'null']
       title: Icon

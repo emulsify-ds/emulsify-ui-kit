@@ -1,0 +1,47 @@
+@use '../../base' as *;
+
+// Tone changes the variant defaults. Project hooks still resolve first.
+@mixin appearance {
+  &[data-cta-tone='danger'] {
+    // Tint primary glass and the secondary hover wash with the error role.
+    --clr-link: var(--clr-error);
+
+    // The error fill alone lacks text contrast on dark backgrounds. Allow
+    // for the hover and press washes together on the lightest dark surface.
+    --local-cta-ink: color-mix(in srgb, var(--clr-error) 14%, var(--clr-body));
+    --local-cta-hover-ink: color-mix(
+      in srgb,
+      var(--local-cta-ink) 70%,
+      var(--clr-body)
+    );
+
+    @supports (color: light-dark(white, black)) {
+      --local-cta-ink: light-dark(
+        color-mix(in srgb, var(--clr-error) 68%, var(--clr-body)),
+        color-mix(in srgb, var(--clr-error) 14%, var(--clr-body))
+      );
+    }
+
+    &[data-cta-variant='primary'] {
+      --local-cta-ink: var(--clr-on-error);
+      --local-cta-hover-ink: var(--clr-on-error);
+      --local-cta-hover-fill: color-mix(in srgb, var(--clr-error) 90%, black);
+    }
+
+    &[data-cta-variant='secondary'] {
+      border-color: var(--cta-border-color, currentColor);
+    }
+  }
+
+  &[data-cta-size='small'][data-cta-variant] {
+    font-size: font-size('caption');
+
+    &:is([data-cta-variant='primary'], [data-cta-variant='secondary']) {
+      padding: var(--cta-padding, 0 #{space(12)});
+
+      &[data-cta-busy] {
+        --local-cta-busy-offset: 0.625em;
+      }
+    }
+  }
+}

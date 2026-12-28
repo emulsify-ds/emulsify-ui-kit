@@ -4,6 +4,11 @@ const textfield = 'components-forms-form-inputs--textfield';
 const checkbox = 'components-forms-form-inputs--checkbox';
 
 export const statePreviews = [
+  ...['primary', 'secondary', 'link', 'clean'].map((variant) => ({
+    id: 'components-cta--cta',
+    args: `ctaStyle:${variant};cta__element:button;cta__tone:danger;cta__size:small;cta__text:Delete draft`,
+    state: `danger-${variant}`,
+  })),
   { id: 'components-status--status', state: 'status' },
   {
     id: textfield,
@@ -26,6 +31,13 @@ export const statePreviews = [
 export async function prepareState(page, { state, settings }) {
   const visible = (selector) =>
     page.waitForSelector(`#storybook-root ${selector}`, { visible: true });
+  if (state.startsWith('danger-')) {
+    const variant = state.slice('danger-'.length);
+    await visible(
+      `button[data-cta-variant="${variant}"][data-cta-tone="danger"][data-cta-size="small"]`,
+    );
+    return;
+  }
   switch (state) {
     case 'status':
       for (const type of ['info', 'success', 'warning', 'error']) {

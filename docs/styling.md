@@ -203,6 +203,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Component | State change | Reduced motion |
 | --- | --- | --- |
 | Accordion | Updated. Items open and close together or separately. A second toggle reverses the fold. | Fade without folding or rotating. Links and browser search reveal immediately. |
+| Action Menu | The native popover fades in with Air’s scale or Classic’s slide. It plays the reverse where overlay transitions keep it in the top layer. | Fade only. Native dismissal is immediate without overlay support. |
 | Announcement | Updated. Dismissal fades and collapses the section before removal. Emergency stays visible. | Fade at full height. Move focus immediately. |
 | Aside | Still. Supporting information has no independent state. | CTA handles optional actions. |
 | Audio Player | Updated. Play and mute controls respond to input. Seeking follows the pointer. | Keep the play button at its resting size in both skins. Playback stays direct. |

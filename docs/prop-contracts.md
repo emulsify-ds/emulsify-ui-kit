@@ -55,6 +55,10 @@ Place [Back to Top](../src/components/back-to-top/back-to-top.docs.js) after lon
 
 Place [Footer](../src/components/footer/footer.docs.js) after the main landmark and outside sectioning elements so its native footer is exposed as contentinfo.
 
+## Action Menu
+
+Each item has plain `text`, an optional URL string in `url`, an optional `icon` and a plain `attributes` map. Without a URL it renders a button with `button_type` defaulting to `button`. Alternatively, pass one trusted link or button in `content` to keep CMS rendering. Either form accepts `tone: danger`. The optional main CTA takes `text`, `url`, `icon` and `attributes`.
+
 ## Table
 
 Each `table__rows` item has `cells` and optional `attributes`. Pass text or a cell object with `content`. Keep labels and records in reading order.
