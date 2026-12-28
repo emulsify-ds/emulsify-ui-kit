@@ -28,6 +28,8 @@ Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. The 
 tracks font bytes and script coverage. Contract checks limit component CSS bytes in each skin.
 CI compares the public API across revisions and flags undeclared breaking changes.
 Drupal projects can deploy generated components and shared assets without source files.
+Use Drupal 11.3 or later in 11.x or Drupal 12 with Emulsify 7.3 and Emulsify Tools 2.2.
+Emulsify Tools resolves all four Twig namespaces without the Components module.
 See docs/migration-2.0.md for the upgrade from 1.x.
 
 BREAKING CHANGE: Use Node.js 26.13.0 or later, @emulsify/core ^5.0.0, Emulsify CLI 2.6.0 or later

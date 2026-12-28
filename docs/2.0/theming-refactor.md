@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [163 · Drupal 12](refinement-prompts.md#163-drupal-12) · `2.0/163-drupal-12` — Run the strict render on Drupal 12 without the Components module, and run the docs' Drupal recipes.
 - [ ] [158 · Colorway Builder](refinement-prompts.md#158-colorway-builder) · `2.0/158-colorway-builder` — Rebuild the guide around creating one new colorway from five seeds.
 - [ ] [159 · Structure only](refinement-prompts.md#159-structure-only) · `2.0/159-structure-only` — Measure Structure only, remove what isn't function, and hold it with budgets.
 - [ ] [160 · Agent guides](refinement-prompts.md#160-agent-guides) · `2.0/160-agent-guides` — Write and prove agent guides for creating a skin and a colorway.
@@ -375,3 +374,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [161 · Tab Navigation](refinement-prompts.md#161-tab-navigation) · `2.0/161-tab-navigation` · [#373](https://github.com/emulsify-ds/emulsify-ui-kit/pull/373) — Add Tab Navigation, a bar of links between pages about the same thing.
 - [x] [162 · Action Menu](refinement-prompts.md#162-action-menu) · `2.0/162-action-menu` · [#374](https://github.com/emulsify-ds/emulsify-ui-kit/pull/374) — Add Action Menu, a button with a short list of actions, and a danger tone and small size for CTA.
 - [x] [162-b · Action card](refinement-prompts.md#162-b-action-card) · `2.0/162-b-action-card` · [#375](https://github.com/emulsify-ds/emulsify-ui-kit/pull/375) — Turn Action Menu's list into a card with an optional header, a line of help for each action and highlighted actions.
+- [x] [163 · Drupal 12](refinement-prompts.md#163-drupal-12) · `2.0/163-drupal-12` · [#377](https://github.com/emulsify-ds/emulsify-ui-kit/pull/377) — Run the strict render on Drupal 12 without the Components module, and run the docs' Drupal recipes.

@@ -18,6 +18,7 @@ Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for t
 
 - Node.js 26.13.0 or later. The repository selects Node 26 LTS in `.nvmrc`.
 - Emulsify Core 5.0 or later at release. For prerelease builds, use the [pinned Core draft](#use-the-emulsify-cli) and Storybook 11.1.0.
+- For Drupal, use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. [Deploy the Drupal build](docs/migration-2.0.md#deploy-the-drupal-build)
 - Browsers that support Baseline Widely available features. [Browser support policy](AGENTS.md#browser-support)
 - Emulsify CLI 2.6.0 or later at release to install this system and rewrite component IDs. For prerelease builds, [build the pinned CLI](AGENTS.md#setup-and-commands).
 
