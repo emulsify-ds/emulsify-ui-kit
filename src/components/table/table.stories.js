@@ -123,23 +123,34 @@ const records = () => ({
     },
     'Actions',
   ],
-  table__rows: schedule.slice(0, 8).map(([name, , , , seats], index) => ({
-    cells: [
-      {
-        select: true,
-        content: `<input type="checkbox" name="programs[]" value="${index + 1}" aria-label="Select ${name}">`,
-      },
-      { tag: 'th', content: name },
-      seats,
-      actionMenu
-        ? actionMenu({
-            ...operationActions(name, index + 1),
-            action_menu__size: 'small',
-            action_menu__alignment: 'right',
-          })
-        : `<a href="/programs/${index + 1}/edit" aria-label="Edit ${name}">Edit</a>`,
-    ],
-  })),
+  table__rows: schedule
+    .slice(0, 8)
+    .map(([name, day, time, , seats], index) => ({
+      cells: [
+        {
+          select: true,
+          content: `<input type="checkbox" name="programs[]" value="${index + 1}" aria-label="Select ${name}">`,
+        },
+        {
+          tag: 'th',
+          content: `<a href="/programs/${index + 1}/edit">${name}</a>`,
+        },
+        seats,
+        actionMenu
+          ? actionMenu({
+              ...operationActions(
+                name,
+                index + 1,
+                `${day} at ${time}, ${seats.content} seats`,
+              ),
+              action_menu__variant: 'clean',
+              action_menu__size: 'small',
+              action_menu__placement: 'beside',
+              action_menu__alignment: 'right',
+            })
+          : `<a href="/programs/${index + 1}/edit" aria-label="Edit ${name}">Edit</a>`,
+      ],
+    })),
 });
 
 const editable = { arg: 'tablePreview', eq: 'horizontal' };

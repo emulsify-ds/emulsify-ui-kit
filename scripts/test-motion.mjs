@@ -1494,23 +1494,93 @@ async function checkFloatingPanels({ page, open, reduced }) {
   await page.setViewport(viewport);
 }
 
+// Read layout offsets, which exclude the card's intentional scale or slide.
+// Sample in the page so even a short reduced-motion exit gets a visible frame.
+function actionMenuExit(selector, scroll) {
+  const card = document.querySelector(selector);
+  const header = card.querySelector('.action-menu__header');
+  const list = card.querySelector('.js-action-menu__list');
+  if (scroll) list.scrollTop = list.scrollHeight;
+  const box = (el) => [
+    el.offsetLeft,
+    el.offsetTop,
+    el.offsetWidth,
+    el.offsetHeight,
+  ];
+  const layout = () => ({
+    card: box(card),
+    header: box(header),
+    list: box(list),
+    scrollTop: list.scrollTop,
+  });
+  const frames = { before: layout() };
+  function sample() {
+    const opacity = Number(getComputedStyle(card).opacity);
+    if (!card.offsetHeight || opacity === 0) return;
+    if (opacity === 1) requestAnimationFrame(sample);
+    else frames.during = layout();
+  }
+  card.addEventListener('beforetoggle', () => requestAnimationFrame(sample), {
+    once: true,
+  });
+  return frames;
+}
+
 async function checkActionMenu({ page, open, pair, skin }) {
   const trigger = '.js-action-menu__toggle';
-  await open('components-action-menu--action-menu', trigger);
-  await page.focus(trigger);
-  await pair(
-    '.js-action-menu__list',
-    () => page.keyboard.press('Enter'),
-    () => page.keyboard.press('Escape'),
-    {
-      instantDismissal: await page.evaluate(
-        () => !CSS.supports('overlay: auto'),
-      ),
-      properties: ['opacity', skin === 'air' ? 'scale' : 'translate'],
-      reduced: ['opacity'],
-      self: true,
-    },
+  const card = '.js-action-menu__card';
+  const viewport = page.viewport();
+  const instantDismissal = await page.evaluate(
+    () => !CSS.supports('overlay: auto'),
   );
+  for (const [mode, args] of [
+    ['below', ''],
+    ['beside', 'actionMenuPreview:operations'],
+    ['scrolling', 'actionMenuPreview:longList'],
+    ['docked', ''],
+  ]) {
+    const docked = mode === 'docked';
+    if (docked) await page.setViewport({ width: 320, height: 640 });
+    await open('components-action-menu--action-menu', trigger, args);
+    await page.focus(trigger);
+    let frames;
+    await pair(
+      card,
+      () => page.keyboard.press('Enter'),
+      async () => {
+        if (!instantDismissal && skin !== 'none')
+          frames = await page.evaluateHandle(
+            actionMenuExit,
+            card,
+            mode === 'scrolling',
+          );
+        await page.keyboard.press('Escape');
+      },
+      {
+        label: 'Action Menu ' + mode,
+        instantDismissal,
+        properties: [
+          'opacity',
+          !docked && skin === 'air' ? 'scale' : 'translate',
+        ],
+        reduced: ['opacity'],
+        self: true,
+      },
+    );
+    if (frames) {
+      const { before, during } = await frames.jsonValue();
+      await frames.dispose();
+      if (mode === 'scrolling')
+        assert.ok(before.scrollTop > 0, 'Scroll the actions before closing');
+      assert.ok(during, `${skin} ${mode} missed the card's exit fade`);
+      assert.deepEqual(
+        during,
+        before,
+        `${skin} ${mode} card moved during exit`,
+      );
+    }
+  }
+  await page.setViewport(viewport);
 }
 
 async function checkForms({ page, open, pair, reduced, skin }) {

@@ -57,7 +57,11 @@ Place [Footer](../src/components/footer/footer.docs.js) after the main landmark 
 
 ## Action Menu
 
-Each item has plain `text`, an optional URL string in `url`, an optional `icon` and a plain `attributes` map. Without a URL it renders a button with `button_type` defaulting to `button`. Alternatively, pass one trusted link or button in `content` to keep CMS rendering. Either form accepts `tone: danger`. The optional main CTA takes `text`, `url`, `icon` and `attributes`.
+Give the card a unique `action_menu__id`. Its trigger uses `action_menu__label`. The optional `action_menu__heading`, `action_menu__description` and `action_menu__header_content` slot work independently. Pass rendered content to the slot without formatting.
+
+Each item has plain `text`, an optional `description`, a URL string in `url` for a link, an optional `icon` and a plain `attributes` map. Without a URL it renders a button with `button_type` defaulting to `button`. Alternatively, pass one trusted link or button in `content` to keep CMS rendering. That markup supplies its own accessible text and takes no separate description.
+
+Either form accepts `tone: danger` for destructive actions. The boolean `action_menu__items[].highlight` tells the template to place an action in its own band at the end, independent of tone. This item key uses the verb `highlight` because the caller explicitly requests emphasis. Ordinary items and highlighted items each keep their supplied order.
 
 ## Table
 

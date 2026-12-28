@@ -9,60 +9,78 @@ export default {
     component: `
 ## Overview
 
-Group related actions behind one button.
+Offer related actions in a card without crowding a page or a table row.
 
 ### When to use
 
-- Offer several actions for one record.
+- Group row actions or sharing options.
 
 ### When not to use
 
-- Use Select for a form value.
+- Use Select for a value or Offcanvas for a form.
 
 ## Anatomy & composition
 
-Give each list a unique \`action_menu__id\`. Its button targets that ID. Set \`action_menu__label\` to name the actions in context, such as “More actions for Spring concert”. The default is “Actions”.
+Give the card a unique \`action_menu__id\`. Name its button in context with \`action_menu__label\`, for example “Actions for Chess”. The default is “Actions”.
 
-Pass a list of \`action_menu__items\`. Each item describes one action.
+The three header parts are independent. Pass a short title in \`action_menu__heading\`, a line of context in \`action_menu__description\` and quick controls such as a read-only link and Copy button in the \`action_menu__header_content\` slot. The slot accepts rendered content without formatting. The title is a paragraph and names the group. Without a title the button’s label names the group. Omit all three parts to start with the actions on larger screens.
 
-| Key | What to pass |
+\`\`\`twig
+{% include 'emulsify-ui-kit:action-menu' with {
+  action_menu__id: 'schedule-actions',
+  action_menu__label: 'Schedule actions',
+  action_menu__heading: 'Spring schedule',
+  action_menu__description: 'Draft by Mia Chen',
+  action_menu__header_content: share_controls,
+  action_menu__items: [
+    {text: 'Preview', url: preview_url, description: 'See the draft as a visitor'},
+    {text: 'Publish', button_type: 'submit', highlight: true},
+    {content: delete_link, tone: 'danger', highlight: true},
+  ],
+} only %}
+\`\`\`
+
+| Item key | What to pass |
 | --- | --- |
-| \`text\` | Plain text, such as “Duplicate”. |
+| \`text\` | A short verb phrase. This is the accessible name. |
+| \`description\` | Optional help read after the label. |
 | \`url\` | A URL string for a link. Omit it for a button. |
 | \`button_type\` | \`button\` by default, or \`submit\` or \`reset\` for a form. |
 | \`icon\` | Optional decorative Icon name. |
-| \`attributes\` | A plain map of link or button attributes. Put a form ID in \`form\` to submit a form elsewhere on the page. |
-| \`content\` | One trusted, rendered link or button in place of the fields above. Preserve the CMS's attributes and behavior. |
-| \`tone\` | Set to \`danger\` for a destructive action, including one supplied as \`content\`. |
+| \`attributes\` | A plain map of link or button attributes. Use \`form\` for a form elsewhere on the page. |
+| \`content\` | One trusted rendered link or button instead of the keys above. Its markup supplies its own name. |
+| \`tone\` | Use \`danger\` to warn about a destructive action, including a rendered one. |
+| \`highlight\` | Set to \`true\` for a separate band at the end, with either tone and either input form. |
+
+The caller chooses which actions to highlight. Ordinary actions come first, then bands, preserving the order within each group. Danger alone changes the ink. A highlight alone uses link ink.
 
 ## Variants
 
-Choose \`secondary\` (default), \`primary\` or \`clean\` for \`action_menu__variant\` and \`default\` or \`small\` for \`action_menu__size\`. Both apply to the two CTAs in a split button.
-
-- Show the label and a chevron, or set \`action_menu__show_label: false\` to show only the more icon.
-- Pass \`action_menu__main_action\` with \`text\` and optional \`url\`, \`icon\` and \`attributes\` to keep the most common action visible. Its neighbor shows a chevron and keeps the accessible label.
-- Align the list with the button’s inline start (\`action_menu__alignment: left\`, the default) or end (\`right\`). The sides reverse in right-to-left text.
+- Choose \`secondary\` (default), \`primary\` or \`clean\` for \`action_menu__variant\`, and \`default\` or \`small\` for \`action_menu__size\`.
+- Pass \`action_menu__icon\` before the visible label or use the default trailing chevron. With \`action_menu__show_label: false\` the icon stands alone and defaults to more. Opening swaps the icon for a cross and keeps the name.
+- Choose \`action_menu__placement: below\` (default) or \`beside\`. With \`action_menu__alignment: left\` the card opens toward the inline end. Use \`right\` to open toward the inline start. Both mirror in right-to-left text.
+- Below 30rem the card docks at the bottom. It always shows a title and a Close button. Translate \`action_menu__close_label\` to name that button. A long list scrolls below the header.
 
 ## Accessibility
 
 The button opens a native popover. Tab and Shift+Tab move through ordinary links and buttons. The browser announces the expanded state, handles Escape and outside presses, and keeps the list above scroll regions. No menu roles or arrow keys are needed.
 
-Without JavaScript, the button still opens its list. Without popover support the actions stay visible and the toggle disappears. The behavior closes an open list when you Tab out. It restores focus to the trigger before a choice opens a dialog so the dialog can return focus there.
+Without JavaScript the native trigger and docked Close still work. Without popover support the actions stay visible and the toggle disappears. The behavior closes the card when Tab leaves it. Choosing a list action restores focus to the trigger before a dialog opens. A header control keeps the card open and can announce feedback such as “Copied”.
 
 ### Testing checklist
 
 - Open with Space and Enter, Tab to every action, and close with Escape. Check focus before and after a dialog.
-- Check the button name, expanded state and list length with a screen reader.
+- Check the button name, expanded state, group name, list length and label before each description with a screen reader.
 - Check both writing directions at 400% zoom. Reach every action in a long list and in a scrolled Table.
 - Verify focus and contrast in light, dark and forced colors.
 
 ## Content guidelines
 
-Use short verb phrases. Keep two equally important actions visible as separate CTAs. Use an Action Menu when one record has several less frequent actions. A Select chooses a value. Put destructive actions last and name the consequence in words. The page must ask for confirmation.
+Keep header content brief. Use two [CTAs](./?path=/docs/components-cta--docs) for two equally important actions. Use help text to explain a consequence or distinguish similar choices. Put a separate CTA beside the menu to keep a frequent action visible. Put destructive actions last and name the consequence in words. The page must ask for confirmation.
 
 ## Integration
 
-The caller supplies destinations and handlers, including copying a link. CSS anchors place the list below its button and flip it at an edge. Where anchors are missing, the behavior measures the button on open, scroll and resize. Without either, the browser centers the popover.
+The caller supplies destinations and handlers, including copying a link. CSS anchors place the card below its button or 8px beside it. A side card first grows upward, then tries the opposite side, then below or above. Where anchors are missing, the behavior measures the button on open, scroll and resize. Without either, the browser centers the popover.
 
 ### Drupal
 
@@ -74,82 +92,73 @@ Override \`dropbutton-wrapper.html.twig\` in your theme. Keep the AJAX container
 {% endif %}
 \`\`\`
 
-Use this \`links--dropbutton.html.twig\` for operation links. Replace \`emulsify-ui-kit\` with your theme’s machine name. Keep the delete operation last so it gets the danger tone. Supply \`row_label\` in preprocess to name each row’s actions.
+In \`links--dropbutton.html.twig\`, pass \`row_label\` from preprocess and replace \`emulsify-ui-kit\` with your theme’s machine name. Link the record title to the edit form to keep editing one press away.
 
 \`\`\`twig
-{% set main = null %}
 {% set items = [] %}
 {% for key, item in links %}
-  {% set link = item.link|default({}) %}
-  {% set url = link['#url']|default(null) %}
-  {% set attrs = url ? url.getOption('attributes')|default({}) : {} %}
-  {% set options = link['#options'].attributes|default({}) %}
-  {% set classes = attrs.class|default([])|merge(options.class|default([])) %}
-  {% set attrs = attrs|merge(options)|merge({class: classes}) %}
-  {% set ajax = (link['#ajax'] ?? null) is not null or 'use-ajax' in classes %}
+  {% set link = item.link ?? item.text %}
   {% set tone = key == 'delete' ? 'danger' : 'default' %}
-
-  {% if loop.length == 1 and url %}
-    {% if ajax %}
-      {{ attach_library('core/components.emulsify-ui-kit--cta') }}
-      {% set original = link['#attributes']|default({}) %}
-      {% set button = original|merge({
-        class: original.class|default([])|merge(['cta', 'cta--secondary']),
-        'data-cta-variant': 'secondary',
-        'data-cta-size': 'small',
-        'data-cta-tone': tone,
-      }) %}
-      {{ link|merge({'#attributes': button})|render }}
-    {% else %}
-      {{ include('emulsify-ui-kit:cta', {
-        cta__text: item.text ~ '',
-        cta__url: url.toString(),
-        cta__attributes: attrs,
-        cta__modifiers: ['secondary'],
-        cta__tone: tone,
-        cta__size: 'small',
-      }, with_context: false) }}
-    {% endif %}
-  {% elseif loop.first and url and not ajax %}
-    {% set main = {text: item.text ~ '', url: url.toString(), attributes: attrs} %}
+  {% if loop.length == 1 and item.link is defined %}
+    {{ attach_library('core/components.emulsify-ui-kit--cta') }}
+    {% set original = link['#attributes']|default({}) %}
+    {% set button = original|merge({
+      class: original.class|default([])|merge(['cta', 'cta--secondary']),
+      'data-cta-variant': 'secondary',
+      'data-cta-size': 'small',
+      'data-cta-tone': tone,
+    }) %}
+    {{ link|merge({'#attributes': button})|render }}
   {% else %}
-    {% set items = items|merge([{content: (item.link ?? item.text)|render, tone: tone}]) %}
+    {% set items = items|merge([{
+      content: link|render,
+      tone: tone,
+      highlight: key == 'delete',
+    }]) %}
   {% endif %}
 {% endfor %}
 {% if items %}
   {{ include('emulsify-ui-kit:action-menu', {
     action_menu__attributes: attributes.toArray(),
     action_menu__id: 'row-actions'|clean_unique_id,
-    action_menu__label: row_label|default('')
-      ? 'More actions for @row'|t({'@row': row_label}) : 'Actions'|t,
-    action_menu__main_action: main,
+    action_menu__label: 'Actions for @row'|t({'@row': row_label}),
+    action_menu__heading: row_label,
     action_menu__items: items,
+    action_menu__show_label: false,
+    action_menu__variant: 'clean',
     action_menu__size: 'small',
+    action_menu__placement: 'beside',
     action_menu__alignment: 'right',
   }, with_context: false) }}
 {% endif %}
 \`\`\`
 
-Call \`url.toString()\` in the template so [Drupal can attach the token placeholder](https://git.drupalcode.org/project/drupal/-/blob/12.0.1/core/lib/Drupal/Core/Render/MetadataBubblingUrlGenerator.php) while rendering. Keep AJAX links as Drupal render arrays so [core builds their settings](https://git.drupalcode.org/project/drupal/-/blob/12.0.1/core/lib/Drupal/Core/Render/Element/Link.php). A lone AJAX link uses the small CTA classes directly. The other menu choices pass through \`|render\` to keep the original link attributes, dialog options and attachments. Use the operation key \`delete\` for the danger tone, regardless of the translated label.
+Let Drupal render every link in its own order so [core builds the AJAX settings](https://git.drupalcode.org/project/drupal/-/blob/12.0.1/core/lib/Drupal/Core/Render/Element/Link.php) and keeps token placeholders, dialog attributes and attachments. The template marks the \`delete\` operation by key for the final band and styles a lone operation as a small CTA.
 
 ### WordPress
 
-Translate button and action names. Use the ID of the post and a unique instance suffix when the same post appears twice. Supply URLs from the theme and check access before adding each action.
+Check permissions and build the URLs in PHP. Pass the post title as plain text and supply a unique ID per instance. Point Delete at a confirmation page.
 
 \`\`\`twig
 {% include 'emulsify-ui-kit:action-menu' with {
-  action_menu__id: 'article-' ~ post.id ~ '-share',
-  action_menu__label: __('Share article', 'textdomain'),
+  action_menu__id: instance_id,
+  action_menu__label: __('Actions for %s', 'textdomain')|format(post.title),
+  action_menu__heading: post.title,
+  action_menu__show_label: false,
+  action_menu__variant: 'clean',
+  action_menu__size: 'small',
+  action_menu__placement: 'beside',
+  action_menu__alignment: 'right',
   action_menu__items: [
-    { text: __('Email', 'textdomain'), url: 'mailto:?body=' ~ post.link|url_encode, icon: 'mail' },
-    { text: __('Download', 'textdomain'), url: download_url, icon: 'download' },
+    {text: __('Edit', 'textdomain'), url: edit_url},
+    {text: __('Delete', 'textdomain'), url: confirm_url, tone: 'danger', highlight: true},
   ],
 } only %}
 \`\`\`
 
 ## Theming
 
-Air uses floating glass and a light hover tile. Classic uses a bordered layer. Both style direct links and buttons, including CMS markup. Structure only uses a plain bordered popover.
+Air uses dense floating glass for small text. The glass opacity setting still applies. Classic uses a bordered layer. Both style direct links and buttons, including CMS markup. Structure only keeps the border and hairlines without a tint.
 
 ${componentStyling('action-menu')}
 

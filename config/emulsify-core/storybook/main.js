@@ -98,7 +98,6 @@ export function extendConfig(config, { env }) {
       `${sourcePath}storybook/guides/**/*.mdx`,
       ...componentStories,
       `${sourcePath}storybook/examples/**/*.stories.@(js|jsx|ts|tsx)`,
-      `${sourcePath}storybook/examples/**/*.mdx`,
     ],
   };
 }

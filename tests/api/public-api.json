@@ -10804,10 +10804,16 @@
         "behavior": "emulsifyActionMenu",
         "block": "action-menu",
         "dataAttributes": {
-          "data-action-menu-above": [],
           "data-action-menu-alignment": [
             "left",
             "right"
+          ],
+          "data-action-menu-highlight": [
+            "true"
+          ],
+          "data-action-menu-placement": [
+            "below",
+            "beside"
           ],
           "data-action-menu-positioned": [],
           "data-action-menu-tone": [
@@ -10815,11 +10821,21 @@
           ],
           "data-cta-size": [
             "small"
+          ],
+          "data-cta-variant": [
+            "clean"
           ]
         },
         "elements": [
+          "action-menu__card",
+          "action-menu__close",
+          "action-menu__content",
+          "action-menu__description",
+          "action-menu__header",
+          "action-menu__heading",
           "action-menu__icon",
           "action-menu__item",
+          "action-menu__label",
           "action-menu__list",
           "action-menu__toggle"
         ],
@@ -10830,10 +10846,16 @@
         "hooks": [],
         "jsHooks": [
           "js-action-menu",
+          "js-action-menu__card",
           "js-action-menu__list",
           "js-action-menu__toggle"
         ],
-        "modifiers": [],
+        "modifiers": [
+          "action-menu__header--dock",
+          "action-menu__heading--fallback",
+          "action-menu__icon--closed",
+          "action-menu__icon--open"
+        ],
         "props": {
           "action_menu__additional_classes": {
             "items": {
@@ -10881,6 +10903,34 @@
               "string"
             ]
           },
+          "action_menu__close_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "action_menu__description": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "action_menu__heading": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "action_menu__icon": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
           "action_menu__id": {
             "nullable": false,
             "required": true,
@@ -10889,6 +10939,90 @@
             ]
           },
           "action_menu__items": {
+            "items": {
+              "nullable": false,
+              "properties": {
+                "attributes": {
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "object"
+                  ]
+                },
+                "button_type": {
+                  "enum": [
+                    "button",
+                    "reset",
+                    "submit",
+                    null
+                  ],
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "string"
+                  ]
+                },
+                "content": {
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "array",
+                    "object",
+                    "string"
+                  ]
+                },
+                "description": {
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "string"
+                  ]
+                },
+                "highlight": {
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "boolean"
+                  ]
+                },
+                "icon": {
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "string"
+                  ]
+                },
+                "text": {
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "string"
+                  ]
+                },
+                "tone": {
+                  "enum": [
+                    "danger",
+                    "default",
+                    null
+                  ],
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "string"
+                  ]
+                },
+                "url": {
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "string"
+                  ]
+                }
+              },
+              "type": [
+                "object"
+              ]
+            },
             "nullable": true,
             "required": false,
             "type": [
@@ -10903,13 +11037,6 @@
               "string"
             ]
           },
-          "action_menu__main_action": {
-            "nullable": true,
-            "required": false,
-            "type": [
-              "object"
-            ]
-          },
           "action_menu__modifiers": {
             "items": {
               "nullable": false,
@@ -10921,6 +11048,18 @@
             "required": false,
             "type": [
               "array"
+            ]
+          },
+          "action_menu__placement": {
+            "enum": [
+              "below",
+              "beside",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
             ]
           },
           "action_menu__show_label": {
@@ -10956,7 +11095,9 @@
             ]
           }
         },
-        "slots": []
+        "slots": [
+          "action_menu__header_content"
+        ]
       },
       "back-to-top": {
         "behavior": "emulsifyBackToTop",

@@ -203,7 +203,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Component | State change | Reduced motion |
 | --- | --- | --- |
 | Accordion | Updated. Items open and close together or separately. A second toggle reverses the fold. | Fade without folding or rotating. Links and browser search reveal immediately. |
-| Action Menu | The native popover fades in with Air’s scale or Classic’s slide. It plays the reverse where overlay transitions keep it in the top layer. | Fade only. Native dismissal is immediate without overlay support. |
+| Action Menu | The card fades in with Air’s scale from the trigger edge or Classic’s slide. Below 30rem the docked card rises 16px as it fades in. It plays the reverse where overlay transitions keep it in the top layer. | Fade only. Native dismissal is immediate without overlay support. |
 | Announcement | Updated. Dismissal fades and collapses the section before removal. Emergency stays visible. | Fade at full height. Move focus immediately. |
 | Aside | Still. Supporting information has no independent state. | CTA handles optional actions. |
 | Audio Player | Updated. Play and mute controls respond to input. Seeking follows the pointer. | Keep the play button at its resting size in both skins. Playback stays direct. |
@@ -848,7 +848,7 @@ CI splits `--examples` into three browser batches. Use `--group` to rerun one. E
 | --- | --- |
 | `pages` | Full pages, section states, CTA and Social edges, and the other component and layout previews |
 | `backgrounds` | Hero and Banner, including layered photos and textures |
-| `interactions` | Both Emergency actions, Offcanvas pane and modal, Gallery viewer, date picker, searchable select, filtered tag suggestions, Search disclosure, Main submenu and compact panel, all four Status types, form states and both editors |
+| `interactions` | Both Emergency actions, the open Action Menu card with ordinary and danger bands, Offcanvas pane and modal, Gallery viewer, date picker, searchable select, filtered tag suggestions, Search disclosure, Main submenu and compact panel, all four Status types, form states and both editors |
 
 The [overlay checks](../scripts/contrast-overlays.mjs) activate each trigger and measure inside the exposed surface. Form Input supplies the suggestions. Search itself opens a form. The [state fixtures](../scripts/contrast-states.mjs) cover error messages and read-only and disabled values. Checked and indeterminate marks must reach 3:1 against their fill. The report lists disabled values separately from threshold failures.
 

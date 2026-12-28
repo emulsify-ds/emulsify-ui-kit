@@ -5,28 +5,55 @@
 
 @include skin {
   @supports selector(:popover-open) {
-    .action-menu__list {
-      @include interaction.panel(popover);
+    .action-menu__card {
+      // Keep 72% caption ink legible over the brightest dark colorways.
+      $ground: var(--local-action-menu-ground, var(--clr-background));
+
       @include layer-surface($background-color: null);
-      @include glass.glass(regular, always, $elevation: floating);
+      @include glass.glass(
+        regular,
+        always,
+        $elevation: floating,
+        $paint: glass.paint(regular, $tint: $ground, $minimum-opacity: 94%),
+        $solid-paint: $ground
+      );
       @include glass.glass-group;
 
-      padding: space(8);
-      border-color: glass.hairline();
-      border-radius: var(--r-lg);
-      color: var(--clr-body);
-
-      &[data-action-menu-above] {
-        transform-origin: bottom;
+      @supports (color: light-dark(white, black)) {
+        --local-action-menu-ground: light-dark(
+          var(--clr-background),
+          color-mix(in srgb, var(--clr-background) 92%, black)
+        );
       }
 
-      @media (forced-colors: active) {
-        border-color: CanvasText;
+      border-color: glass.hairline();
+      border-radius: var(--r-lg);
+
+      @media (width >= 30rem) {
+        @include interaction.panel(
+          popover,
+          var(--local-action-menu-origin, top)
+        );
+      }
+    }
+
+    .action-menu__toggle[data-cta-variant='clean']:has(
+        + .action-menu__card:popover-open
+      ) {
+      @include glass.glass(control);
+      @include interaction.press-surface(control);
+      @include glass.inset-control-edge;
+
+      border-radius: var(--cta-border-radius, var(--r-md));
+      color: var(--cta-color, var(--clr-heading));
+
+      @include interaction.highlight {
+        @include glass.glass-hover(control);
       }
     }
   }
 
-  @include actions.rows {
+  @include actions.card(glass.hairline()) {
     @include interaction.press;
 
     @include interaction.highlight {

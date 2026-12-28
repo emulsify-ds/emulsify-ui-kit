@@ -39,7 +39,7 @@ Set \`cta__tone: 'danger'\` for a destructive action. Primary uses the error fil
 
 Set \`cta__size: 'small'\` for caption text and a 16px icon. Small primary and secondary actions also use 12px of inline padding and a minimum height of 32px with a mouse or 44px with a coarse pointer. Each option defaults to \`default\`. The \`--cta-*\` hooks still apply.
 
-Keep two equally important actions side by side. Use [Action Menu](./?path=/docs/components-action-menu--docs) to group several operations on one record, or Select to choose a form value.
+Keep two equally important actions side by side. For a frequent action such as Edit, place a separate CTA beside an action card or link the record title to the edit form. Use [Action Menu](./?path=/docs/components-action-menu--docs) to group several operations on one record, or Select to choose a form value.
 
 For a destination in Air or Classic, the **Link** underline sweeps out and back. The **Clean** underline grows on hover or keyboard focus and recedes when you leave. With reduced motion it switches immediately. Primary and secondary actions keep their button styling. Try **Base → Typography → Link Underlines** to compare the two effects.
 

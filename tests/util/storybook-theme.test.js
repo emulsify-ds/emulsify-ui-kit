@@ -27,7 +27,9 @@ const pairs = [
     [...managerSurfaces, 'barBg', 'buttonBg', 'booleanBg'],
     4.5,
   ],
-  ['textInverseColor', ['colorPrimary', 'colorSecondary'], 4.5],
+  ['textInverseColor', ['colorPrimary'], 4.5],
+  // Controls uses a white action label on the secondary fill.
+  ['textColor', ['colorSecondary'], 4.5],
   ['barTextColor', ['barBg'], 4.5],
   ['barHoverColor', ['barBg'], 4.5],
   ['barSelectedColor', ['barBg', 'appBg'], 4.5],
@@ -35,7 +37,8 @@ const pairs = [
   ['textColor', ['booleanSelectedBg'], 4.5],
   ['inputBorder', ['inputBg', ...managerSurfaces], 3],
   ['buttonBorder', ['buttonBg', 'barBg', 'appHoverBg'], 3],
-  ['colorSecondary', ['appBg', 'barBg'], 3],
+  // Core marks selected rows and tabs with the primary accent.
+  ['colorPrimary', ['appBg', 'barBg'], 3],
   ['booleanSelectedBg', ['booleanBg'], 3],
 ];
 

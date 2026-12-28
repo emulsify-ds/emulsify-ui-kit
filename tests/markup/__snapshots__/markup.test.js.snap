@@ -9086,7 +9086,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group loading main offcanvas pager process-list pull-quote search section slider social stats-group status tab-navigation table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion action-menu announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group loading main offcanvas pager process-list pull-quote search section slider social stats-group status tab-navigation table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-300"
@@ -9110,7 +9110,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #99d9f4
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -9518,7 +9518,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-accent-400 palette sets the 400 step of the accent orange ramp. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group loading main offcanvas pager process-list search section slider social stats-group tab-navigation table tabs teaser video"
+              data-token-keywords="--pal-accent-400 palette sets the 400 step of the accent orange ramp. accordion action-menu announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group loading main offcanvas pager process-list search section slider social stats-group tab-navigation table tabs teaser video"
             >
               <button
                 aria-label="Copy --pal-accent-400"
@@ -9542,7 +9542,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #ffca69
               </code>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, tab-navigation, table, tabs, teaser, video.
+                Used by accordion, action-menu, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, tab-navigation, table, tabs, teaser, video.
               </p>
             </li>
             <li
@@ -10022,7 +10022,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-neutral-100 palette sets the 100 step of the neutral gray ramp. accordion announcement audio-player back-to-top banner base breadcrumbs code container cta disclosure footer form-input forms header heading jump-menu language link-group main offcanvas process-list pull-quote search section slider social stats-group teaser text"
+              data-token-keywords="--pal-neutral-100 palette sets the 100 step of the neutral gray ramp. accordion action-menu announcement audio-player back-to-top banner base breadcrumbs code container cta disclosure footer form-input forms header heading jump-menu language link-group main offcanvas process-list pull-quote search section slider social stats-group teaser text"
             >
               <button
                 aria-label="Copy --pal-neutral-100"
@@ -10046,7 +10046,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #eaebec
               </code>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, base, breadcrumbs, code, container, cta, disclosure, footer, form-input, forms, header, heading, jump-menu, language, link-group, main, offcanvas, process-list, pull-quote, search, section, slider, social, stats-group, teaser, text.
+                Used by accordion, action-menu, announcement, audio-player, back-to-top, banner, base, breadcrumbs, code, container, cta, disclosure, footer, form-input, forms, header, heading, jump-menu, language, link-group, main, offcanvas, process-list, pull-quote, search, section, slider, social, stats-group, teaser, text.
               </p>
             </li>
             <li
@@ -10280,7 +10280,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-neutral-700 palette sets the 700 step of the neutral gray ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tags teaser text text-with-media video"
+              data-token-keywords="--pal-neutral-700 palette sets the 700 step of the neutral gray ramp. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-neutral-700"
@@ -10304,7 +10304,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #212c31
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tags, teaser, text, text-with-media, video.
+                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -10735,7 +10735,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-4 role sets the 4 step of the spacing scale. accordion action-menu audio-player back-to-top banner base callout code detail-list disclosure error-summary footer form-input forms jump-menu language link-group list main offcanvas pager process-list pull-quote search section slider stats-group status tab-navigation tabs tags teaser text video"
+              data-token-keywords="--space-4 role sets the 4 step of the spacing scale. accordion audio-player back-to-top banner base callout code detail-list disclosure error-summary footer form-input forms jump-menu language link-group list main offcanvas pager process-list pull-quote search section slider stats-group status tab-navigation tabs tags teaser text video"
             >
               <button
                 aria-label="Copy --space-4"
@@ -10759,7 +10759,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0.25rem
               </code>
               <p>
-                Used by accordion, action-menu, audio-player, back-to-top, banner, base, callout, code, detail-list, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, list, main, offcanvas, pager, process-list, pull-quote, search, section, slider, stats-group, status, tab-navigation, tabs, tags, teaser, text, video.
+                Used by accordion, audio-player, back-to-top, banner, base, callout, code, detail-list, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, list, main, offcanvas, pager, process-list, pull-quote, search, section, slider, stats-group, status, tab-navigation, tabs, tags, teaser, text, video.
               </p>
             </li>
             <li
@@ -10822,7 +10822,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-16 role sets the 16 step of the spacing scale. accordion announcement audio-player back-to-top banner callout code container cta detail-list disclosure embed footer form-input forms gallery header hero jump-menu language link-group list main offcanvas page-title placeholder process-list pull-quote slider status tab-navigation table tabs teaser text text-with-media video"
+              data-token-keywords="--space-16 role sets the 16 step of the spacing scale. accordion action-menu announcement audio-player back-to-top banner callout code container cta detail-list disclosure embed footer form-input forms gallery header hero jump-menu language link-group list main offcanvas page-title placeholder process-list pull-quote slider status tab-navigation table tabs teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --space-16"
@@ -10846,7 +10846,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 1rem
               </code>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, callout, code, container, cta, detail-list, disclosure, embed, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, list, main, offcanvas, page-title, placeholder, process-list, pull-quote, slider, status, tab-navigation, table, tabs, teaser, text, text-with-media, video.
+                Used by accordion, action-menu, announcement, audio-player, back-to-top, banner, callout, code, container, cta, detail-list, disclosure, embed, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, list, main, offcanvas, page-title, placeholder, process-list, pull-quote, slider, status, tab-navigation, table, tabs, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -11526,7 +11526,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--ff-primary skin sets the primary font family. accordion back-to-top banner callout container footer form-input heading page-title pull-quote tags teaser text-with-media"
+              data-token-keywords="--ff-primary skin sets the primary font family. accordion action-menu back-to-top banner callout container footer form-input heading page-title pull-quote tags teaser text-with-media"
             >
               <button
                 aria-label="Copy --ff-primary"
@@ -11573,7 +11573,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, back-to-top, banner, callout, container, footer, form-input, heading, page-title, pull-quote, tags, teaser, text-with-media.
+                Used by accordion, action-menu, back-to-top, banner, callout, container, footer, form-input, heading, page-title, pull-quote, tags, teaser, text-with-media.
               </p>
             </li>
             <li
@@ -11887,7 +11887,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-caption skin sets the caption font size. announcement audio-player back-to-top banner breadcrumbs callout container cta disclosure embed footer form-input forms image jump-menu offcanvas page-title process-list pull-quote tags teaser text text-with-media"
+              data-token-keywords="--fs-caption skin sets the caption font size. action-menu announcement audio-player back-to-top banner breadcrumbs callout container cta disclosure embed footer form-input forms image jump-menu offcanvas page-title process-list pull-quote tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --fs-caption"
@@ -11934,7 +11934,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, callout, container, cta, disclosure, embed, footer, form-input, forms, image, jump-menu, offcanvas, page-title, process-list, pull-quote, tags, teaser, text, text-with-media.
+                Used by action-menu, announcement, audio-player, back-to-top, banner, breadcrumbs, callout, container, cta, disclosure, embed, footer, form-input, forms, image, jump-menu, offcanvas, page-title, process-list, pull-quote, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -11991,7 +11991,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-body skin sets the body font size. cta"
+              data-token-keywords="--fs-body skin sets the body font size. action-menu cta"
             >
               <button
                 aria-label="Copy --fs-body"
@@ -12038,7 +12038,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by cta.
+                Used by action-menu, cta.
               </p>
             </li>
             <li
@@ -12095,7 +12095,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-h5 skin sets the h5 font size. accordion container disclosure footer forms heading offcanvas process-list text"
+              data-token-keywords="--fs-h5 skin sets the h5 font size. accordion action-menu container disclosure footer forms heading offcanvas process-list text"
             >
               <button
                 aria-label="Copy --fs-h5"
@@ -12142,7 +12142,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, container, disclosure, footer, forms, heading, offcanvas, process-list, text.
+                Used by accordion, action-menu, container, disclosure, footer, forms, heading, offcanvas, process-list, text.
               </p>
             </li>
             <li
@@ -12869,7 +12869,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fw-primary-regular skin sets the primary regular font weight. accordion forms search"
+              data-token-keywords="--fw-primary-regular skin sets the primary regular font weight. accordion action-menu forms search"
             >
               <button
                 aria-label="Copy --fw-primary-regular"
@@ -12916,12 +12916,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, forms, search.
+                Used by accordion, action-menu, forms, search.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fw-primary-bold skin sets the primary bold font weight. accordion announcement back-to-top banner breadcrumbs callout code container cta detail-list disclosure error-summary footer form-input forms heading jump-menu language link-group main offcanvas page-title pager process-list pull-quote search section stats-group status tab-navigation table tabs tags teaser text text-with-media"
+              data-token-keywords="--fw-primary-bold skin sets the primary bold font weight. accordion action-menu announcement back-to-top banner breadcrumbs callout code container cta detail-list disclosure error-summary footer form-input forms heading jump-menu language link-group main offcanvas page-title pager process-list pull-quote search section stats-group status tab-navigation table tabs tags teaser text text-with-media"
             >
               <button
                 aria-label="Copy --fw-primary-bold"
@@ -12968,7 +12968,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, heading, jump-menu, language, link-group, main, offcanvas, page-title, pager, process-list, pull-quote, search, section, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media.
+                Used by accordion, action-menu, announcement, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, heading, jump-menu, language, link-group, main, offcanvas, page-title, pager, process-list, pull-quote, search, section, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media.
               </p>
             </li>
             <li
@@ -13224,7 +13224,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--lh-tight skin sets the tight line height. code teaser"
+              data-token-keywords="--lh-tight skin sets the tight line height. action-menu code teaser"
             >
               <button
                 aria-label="Copy --lh-tight"
@@ -13271,7 +13271,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by code, teaser.
+                Used by action-menu, code, teaser.
               </p>
             </li>
             <li
@@ -13325,7 +13325,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--lh-normal skin sets the normal line height. accordion audio-player code cta disclosure footer form-input forms offcanvas placeholder process-list search tags text"
+              data-token-keywords="--lh-normal skin sets the normal line height. accordion action-menu audio-player code cta disclosure footer form-input forms offcanvas placeholder process-list search tags text"
             >
               <button
                 aria-label="Copy --lh-normal"
@@ -13372,7 +13372,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, audio-player, code, cta, disclosure, footer, form-input, forms, offcanvas, placeholder, process-list, search, tags, text.
+                Used by accordion, action-menu, audio-player, code, cta, disclosure, footer, form-input, forms, offcanvas, placeholder, process-list, search, tags, text.
               </p>
             </li>
             <li
@@ -13876,7 +13876,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--lh-h5 skin sets the line height for the primary h5 type styles."
+              data-token-keywords="--lh-h5 skin sets the line height for the primary h5 type styles. action-menu"
             >
               <button
                 aria-label="Copy --lh-h5"
@@ -13922,6 +13922,9 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by action-menu.
+              </p>
             </li>
             <li
               class="sb-token-card"
@@ -14693,7 +14696,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--ls-h5 skin sets the letter spacing for the primary h5 type styles. accordion container disclosure footer forms heading offcanvas process-list text"
+              data-token-keywords="--ls-h5 skin sets the letter spacing for the primary h5 type styles. accordion action-menu container disclosure footer forms heading offcanvas process-list text"
             >
               <button
                 aria-label="Copy --ls-h5"
@@ -14740,7 +14743,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, container, disclosure, footer, forms, heading, offcanvas, process-list, text.
+                Used by accordion, action-menu, container, disclosure, footer, forms, heading, offcanvas, process-list, text.
               </p>
             </li>
             <li
@@ -16171,7 +16174,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-raised skin sets the resting shadow for cards, panels and buttons. accordion announcement aside audio-player banner base callout code container cta form-input forms header language link-group main offcanvas pager slider social stats-group teaser text-with-media"
+              data-token-keywords="--el-raised skin sets the resting shadow for cards, panels and buttons. accordion action-menu announcement aside audio-player banner base callout code container cta form-input forms header language link-group main offcanvas pager slider social stats-group teaser text-with-media"
             >
               <button
                 aria-label="Copy --el-raised"
@@ -16218,12 +16221,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, aside, audio-player, banner, base, callout, code, container, cta, form-input, forms, header, language, link-group, main, offcanvas, pager, slider, social, stats-group, teaser, text-with-media.
+                Used by accordion, action-menu, announcement, aside, audio-player, banner, base, callout, code, container, cta, form-input, forms, header, language, link-group, main, offcanvas, pager, slider, social, stats-group, teaser, text-with-media.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--el-lifted skin raises interactive cards and controls on hover or keyboard focus. announcement back-to-top banner base code cta forms header language link-group main offcanvas slider social teaser"
+              data-token-keywords="--el-lifted skin raises interactive cards and controls on hover or keyboard focus. action-menu announcement back-to-top banner base code cta forms header language link-group main offcanvas slider social teaser"
             >
               <button
                 aria-label="Copy --el-lifted"
@@ -16270,7 +16273,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by announcement, back-to-top, banner, base, code, cta, forms, header, language, link-group, main, offcanvas, slider, social, teaser.
+                Used by action-menu, announcement, back-to-top, banner, base, code, cta, forms, header, language, link-group, main, offcanvas, slider, social, teaser.
               </p>
             </li>
             <li
@@ -17215,7 +17218,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="typography.primary-h5-bold type style combines the shared typography properties for this style."
+              data-token-keywords="typography.primary-h5-bold type style combines the shared typography properties for this style. action-menu"
             >
               <button
                 aria-label="Copy typography.primary-h5-bold"
@@ -17261,6 +17264,9 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </dd>
               </dl>
+              <p>
+                Used by action-menu.
+              </p>
             </li>
             <li
               class="sb-token-card"
@@ -20249,7 +20255,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-heading role sets the heading color in the active colorway variation. accordion announcement audio-player back-to-top banner base breadcrumbs code container cta disclosure footer form-input forms header heading jump-menu language link-group main offcanvas process-list pull-quote search section slider social stats-group teaser text"
+              data-token-keywords="--clr-heading role sets the heading color in the active colorway variation. accordion action-menu announcement audio-player back-to-top banner base breadcrumbs code container cta disclosure footer form-input forms header heading jump-menu language link-group main offcanvas process-list pull-quote search section slider social stats-group teaser text"
             >
               <button
                 aria-label="Copy --clr-heading"
@@ -20332,7 +20338,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, base, breadcrumbs, code, container, cta, disclosure, footer, form-input, forms, header, heading, jump-menu, language, link-group, main, offcanvas, process-list, pull-quote, search, section, slider, social, stats-group, teaser, text.
+                Used by accordion, action-menu, announcement, audio-player, back-to-top, banner, base, breadcrumbs, code, container, cta, disclosure, footer, form-input, forms, header, heading, jump-menu, language, link-group, main, offcanvas, process-list, pull-quote, search, section, slider, social, stats-group, teaser, text.
               </p>
             </li>
             <li
@@ -20425,7 +20431,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-background role sets the background color in the active colorway variation. announcement aside audio-player back-to-top banner base callout container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tags teaser text text-with-media video"
+              data-token-keywords="--clr-background role sets the background color in the active colorway variation. action-menu announcement aside audio-player back-to-top banner base callout container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --clr-background"
@@ -20508,7 +20514,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by announcement, aside, audio-player, back-to-top, banner, base, callout, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tags, teaser, text, text-with-media, video.
+                Used by action-menu, announcement, aside, audio-player, back-to-top, banner, base, callout, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -21833,7 +21839,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-link role sets the link color in the active colorway variation. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group loading main offcanvas pager process-list search section slider social stats-group tab-navigation table tabs teaser video"
+              data-token-keywords="--clr-link role sets the link color in the active colorway variation. accordion action-menu announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group loading main offcanvas pager process-list search section slider social stats-group tab-navigation table tabs teaser video"
             >
               <button
                 aria-label="Copy --clr-link"
@@ -21916,7 +21922,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, tab-navigation, table, tabs, teaser, video.
+                Used by accordion, action-menu, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, tab-navigation, table, tabs, teaser, video.
               </p>
             </li>
             <li
@@ -26708,7 +26714,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--cta-border-radius hook adjusts the cta border radius. announcement banner cta"
+              data-token-keywords="--cta-border-radius hook adjusts the cta border radius. action-menu announcement banner cta"
             >
               <button
                 aria-label="Copy --cta-border-radius"
@@ -26741,12 +26747,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </li>
               </ul>
               <p>
-                Used by announcement, banner, cta.
+                Used by action-menu, announcement, banner, cta.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--cta-color hook adjusts the cta color. announcement banner base cta header link-group slider teaser"
+              data-token-keywords="--cta-color hook adjusts the cta color. action-menu announcement banner base cta header link-group slider teaser"
             >
               <button
                 aria-label="Copy --cta-color"
@@ -26784,7 +26790,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </li>
               </ul>
               <p>
-                Used by announcement, banner, base, cta, header, link-group, slider, teaser.
+                Used by action-menu, announcement, banner, base, cta, header, link-group, slider, teaser.
               </p>
             </li>
             <li
@@ -72805,6 +72811,7 @@ exports[`src/components/action-menu/action-menu.component.yml CMS attributes 1`]
   <div
     class="action-menu contextual-region js-action-menu"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
     data-cms-region="provided"
     id="cms-region"
   >
@@ -72818,66 +72825,123 @@ exports[`src/components/action-menu/action-menu.component.yml CMS attributes 1`]
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
-          <svg
-            aria-hidden="true"
-            class="action-menu__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -72887,6 +72951,7 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__align
   <div
     class="action-menu js-action-menu"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
   >
     <button
       class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
@@ -72898,66 +72963,123 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__align
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
-          <svg
-            aria-hidden="true"
-            class="action-menu__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -72967,6 +73089,7 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__align
   <div
     class="action-menu js-action-menu"
     data-action-menu-alignment="right"
+    data-action-menu-placement="below"
   >
     <button
       class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
@@ -72978,66 +73101,123 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__align
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
-          <svg
-            aria-hidden="true"
-            class="action-menu__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -73047,6 +73227,7 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__align
   <div
     class="action-menu js-action-menu"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
   >
     <button
       class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
@@ -73058,66 +73239,537 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__align
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
+          <a
+            href="/articles/1/duplicate"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__placement = "below" 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+    data-action-menu-placement="below"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
+      </span>
+    </button>
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
+      id="article-actions"
+      popover="auto"
+      role="group"
+    >
+      <div
+        class="action-menu__header action-menu__header--dock"
+      >
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
+        >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
+      >
+        <li
+          class="action-menu__item"
+        >
+          <a
+            href="/articles/1/duplicate"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__placement = "beside" 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+    data-action-menu-placement="beside"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
+      </span>
+    </button>
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
+      id="article-actions"
+      popover="auto"
+      role="group"
+    >
+      <div
+        class="action-menu__header action-menu__header--dock"
+      >
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
+        >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+            />
+          </svg>
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
+      >
+        <li
+          class="action-menu__item"
+        >
+          <a
+            href="/articles/1/duplicate"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__placement = null 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+    data-action-menu-placement="below"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
+      </span>
+    </button>
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
+      id="article-actions"
+      popover="auto"
+      role="group"
+    >
+      <div
+        class="action-menu__header action-menu__header--dock"
+      >
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
+        >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+            />
+          </svg>
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
+      >
+        <li
+          class="action-menu__item"
+        >
+          <a
+            href="/articles/1/duplicate"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -73127,6 +73779,7 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__size 
   <div
     class="action-menu js-action-menu"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
   >
     <button
       class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
@@ -73138,66 +73791,123 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__size 
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
-          <svg
-            aria-hidden="true"
-            class="action-menu__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -73207,6 +73917,7 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__size 
   <div
     class="action-menu js-action-menu"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
   >
     <button
       class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
@@ -73219,66 +73930,123 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__size 
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
-          <svg
-            aria-hidden="true"
-            class="action-menu__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -73288,6 +74056,7 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__size 
   <div
     class="action-menu js-action-menu"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
   >
     <button
       class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
@@ -73299,66 +74068,123 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__size 
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
-          <svg
-            aria-hidden="true"
-            class="action-menu__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -73368,6 +74194,7 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__varia
   <div
     class="action-menu js-action-menu"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
   >
     <button
       class="action-menu__toggle cta cta--clean js-action-menu__toggle"
@@ -73379,66 +74206,123 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__varia
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
-          <svg
-            aria-hidden="true"
-            class="action-menu__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -73448,6 +74332,7 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__varia
   <div
     class="action-menu js-action-menu"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
   >
     <button
       class="action-menu__toggle cta cta--primary js-action-menu__toggle"
@@ -73459,66 +74344,123 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__varia
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
-          <svg
-            aria-hidden="true"
-            class="action-menu__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -73528,6 +74470,7 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__varia
   <div
     class="action-menu js-action-menu"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
   >
     <button
       class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
@@ -73539,66 +74482,123 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__varia
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
-          <svg
-            aria-hidden="true"
-            class="action-menu__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -73608,6 +74608,7 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__varia
   <div
     class="action-menu js-action-menu"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
   >
     <button
       class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
@@ -73619,66 +74620,123 @@ exports[`src/components/action-menu/action-menu.component.yml action_menu__varia
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
-          <svg
-            aria-hidden="true"
-            class="action-menu__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -73688,6 +74746,7 @@ exports[`src/components/action-menu/action-menu.component.yml base_class = renam
   <div
     class="js-action-menu renamed"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
   >
     <button
       class="cta cta--secondary js-action-menu__toggle renamed__toggle"
@@ -73699,66 +74758,123 @@ exports[`src/components/action-menu/action-menu.component.yml base_class = renam
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="icon renamed__icon renamed__icon--closed"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="icon renamed__icon renamed__icon--open"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="js-action-menu__list renamed__list"
+    <div
+      aria-label="Actions"
+      class="js-action-menu__card renamed__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="renamed__item"
+      <div
+        class="renamed__header renamed__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="renamed__heading renamed__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="cta cta--clean renamed__close"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="icon renamed__icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="renamed__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="js-action-menu__list renamed__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="renamed__item"
         >
-          <svg
-            aria-hidden="true"
-            class="icon renamed__icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="icon renamed__icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="renamed__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="renamed__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon renamed__icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="renamed__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -73768,6 +74884,7 @@ exports[`src/components/action-menu/action-menu.component.yml blockname = parent
   <div
     class="action-menu js-action-menu parent__action-menu"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
   >
     <button
       class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
@@ -73779,66 +74896,123 @@ exports[`src/components/action-menu/action-menu.component.yml blockname = parent
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
-          <svg
-            aria-hidden="true"
-            class="action-menu__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;
@@ -73848,6 +75022,7 @@ exports[`src/components/action-menu/action-menu.component.yml schema args 1`] = 
   <div
     class="action-menu js-action-menu"
     data-action-menu-alignment="left"
+    data-action-menu-placement="below"
   >
     <button
       class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
@@ -73859,66 +75034,123 @@ exports[`src/components/action-menu/action-menu.component.yml schema args 1`] = 
       <span
         class="cta__label"
       >
-        Actions
+         Actions 
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--closed icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          class="action-menu__icon action-menu__icon--open icon"
+          focusable="false"
+          viewBox="0 -960 960 960"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </span>
-      <svg
-        aria-hidden="true"
-        class="cta__icon icon"
-        focusable="false"
-        viewBox="0 -960 960 960"
-      >
-        <path
-          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
-        />
-      </svg>
     </button>
-    <ul
-      class="action-menu__list js-action-menu__list"
+    <div
+      aria-label="Actions"
+      class="action-menu__card js-action-menu__card"
       id="article-actions"
       popover="auto"
-      role="list"
+      role="group"
     >
-       
-      <li
-        class="action-menu__item"
+      <div
+        class="action-menu__header action-menu__header--dock"
       >
-        <a
-          href="/articles/1/duplicate"
+        <p
+          class="action-menu__heading action-menu__heading--fallback"
+          id="article-actions-heading"
         >
+          Actions
+        </p>
+        <button
+          aria-label="Close"
+          class="action-menu__close cta cta--clean"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          popovertarget="article-actions"
+          popovertargetaction="hide"
+          type="button"
+        >
+          <span
+            class="cta__label"
+          />
           <svg
             aria-hidden="true"
-            class="action-menu__icon icon"
+            class="cta__icon icon"
             focusable="false"
             viewBox="0 -960 960 960"
           >
             <path
-              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
             />
           </svg>
-           Duplicate 
-        </a>
-      </li>
-      <li
-        class="action-menu__item"
-        data-action-menu-tone="danger"
+        </button>
+      </div>
+      <ul
+        class="action-menu__list js-action-menu__list"
+        role="list"
       >
-        <a
-          href="/articles/1/delete"
+        <li
+          class="action-menu__item"
         >
-          <svg
-            aria-hidden="true"
-            class="action-menu__icon icon"
-            focusable="false"
-            viewBox="0 -960 960 960"
+          <a
+            href="/articles/1/duplicate"
           >
-            <path
-              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
-            />
-          </svg>
-           Delete 
-        </a>
-      </li>
-    </ul>
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Duplicate
+            </span>
+          </a>
+        </li>
+        <li
+          class="action-menu__item"
+          data-action-menu-highlight="true"
+          data-action-menu-tone="danger"
+        >
+          <a
+            href="/articles/1/delete"
+          >
+            <svg
+              aria-hidden="true"
+              class="action-menu__icon icon"
+              focusable="false"
+              viewBox="0 -960 960 960"
+            >
+              <path
+                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+              />
+            </svg>
+            <span
+              class="action-menu__label"
+            >
+              Delete
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </DocumentFragment>
 `;

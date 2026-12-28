@@ -230,6 +230,7 @@ function checkBooleanProps(schema, parent, issue) {
     if (types.includes('boolean')) {
       if (
         !/^show_[a-z][a-z0-9_]*$/.test(suffix) &&
+        path !== 'action_menu__items[].highlight' &&
         path !== 'process_list__alternate' &&
         path !== 'table__sticky_heads' &&
         !booleanPropNames.has(suffix)
@@ -1368,12 +1369,16 @@ test('boolean prop checks include nested properties and mixed types', () => {
   checkBooleanProps(
     {
       properties: {
+        action_menu__items: {
+          items: { properties: { highlight: { type: ['boolean', 'null'] } } },
+        },
         example__items: {
           items: {
             properties: {
               checked: { type: ['boolean', 'null'] },
               show_info: { enum: [true, null] },
               tint: { type: 'boolean' },
+              highlight: { type: 'boolean' },
               show_caption: {
                 allOf: [{ anyOf: [{ type: 'boolean' }, { type: 'string' }] }],
               },
@@ -1387,6 +1392,7 @@ test('boolean prop checks include nested properties and mixed types', () => {
   );
   assert.deepEqual(issues, [
     'example__items[].tint must name what true does',
+    'example__items[].highlight must name what true does',
     'example__items[].show_caption must not mix boolean with another non-null type',
   ]);
 });

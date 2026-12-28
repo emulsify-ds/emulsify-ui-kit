@@ -40,9 +40,9 @@ An inherited `--offcanvas-modal-width` now overrides the width preset selected w
 
 ### Storybook
 
-Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/b6b1e1d0869cd4aee7b086b2bce2752c9536fcfc/docs/migration-5x.md)
+Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/70bfd97b0582e7dd9f25d4fb6898c7978569a81d/docs/migration-5x.md)
 
-1. If you declare a Storybook addon, also declare `storybook` at Core’s exact patch to avoid a second copy from peer resolution. Match directly declared Storybook packages, including [the Docs addon](../README.md#preview-colorways-in-storybook), to Core’s exact patch (11.0.5 for the pinned draft). Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
+1. If you declare a Storybook addon, also declare `storybook` at Core’s exact patch to avoid a second copy from peer resolution. Match directly declared Storybook packages, including [the Docs addon](../README.md#preview-colorways-in-storybook), to Core’s exact patch. Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
 2. Remove `--no-open` from `storybook dev`. Set toolbar defaults in `initialGlobals` and the starting viewport in `initialGlobals.viewport.value`. Move `parameters.options.storySort` to `storySorts` in the main configuration and `parameters.componentSubtitle` to `parameters.docs.subtitle`.
 3. Check existing story links, controls and Docs in both the dev server and the static build. For browser checks with npm 12, review [Chrome setup and install script approvals](../README.md#requirements).
 
@@ -804,8 +804,11 @@ The Slider props and `slider__slides_content` slot still apply. Update custom ma
   - If you used an earlier 2.0 preview, install `assets/icons/arrow-down.svg` and check selectors that assumed the icon followed the label. Both styles now put the arrow first. Remove `--disclosure-border-color` from saved settings because the body no longer has a border. `--disclosure-color` sets the summary color and `--disclosure-color-hover` sets the arrow color on hover.
 - **Footer** is experimental in 2.0. Place it after the main landmark for site branding, grouped navigation, social links, legal information, and an optional parent organization. Use the row or columns layout and supply normalized link groups through `footer__menus`. Basic and Home now use Footer in place of their Storybook-only partial. [Footer](../src/components/footer/footer.docs.js)
 - **Section Navigation** is experimental in 2.0. Install `navigation/section` and pass a normalized tree in `section__items`. The landmark shows up to three levels, identifies the current page, and switches to a disclosure in narrow containers. The current branch starts open, and readers can expand other branches. [Section Navigation](../src/components/navigation/section/section.docs.js)
-- **Action Menu** is experimental in 2.0. Install `action-menu` for a native popover of links and
-  buttons, including row operations in a scrolling Table. Give each list a unique `action_menu__id`.
+- **Action Menu** is experimental in 2.0. Give each card a unique `action_menu__id`. The ID,
+  popover and placement now belong to `.action-menu__card`. Its `.action-menu__list` holds the
+  actions. Replace the preview’s split button with a separate CTA or link the record title to Edit.
+  Pass the title in `action_menu__heading` and use `action_menu__placement: beside` in a listing.
+  Set `highlight: true` to move an action to a final band. Danger alone changes its ink.
   See the [dropbutton recipe](../src/components/action-menu/action-menu.docs.js).
 - **Tab Navigation** is experimental in 2.0. Install `navigation/tab-navigation` to link related pages. Pass links in `tab_navigation__items` and optional `tab_navigation__secondary_items`. Use `current` for the page and `in_active_trail` for its parent. Keep Tabs for switching panels on one page. [Drupal local tasks and WordPress examples](../src/components/navigation/tab-navigation/tab-navigation.docs.js)
 - **Jump Menu** is experimental in 2.0. Install `navigation/jump-menu` to link to headings or sections and mark the current area as readers scroll. Use the default list for formatted text or set `jump_menu__layout: 'bar'` for a sticky row of short links. Use `jump_menu__targets: 'sections'` to scan section elements. Pass `jump_menu__items` for links that also work without JavaScript. [Jump Menu](../src/components/navigation/jump-menu/jump-menu.docs.js)

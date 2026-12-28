@@ -375,7 +375,7 @@
     {
       "name": "action-menu",
       "title": "Action Menu",
-      "description": "Groups related actions behind a button.",
+      "description": "Shows related actions in a card with an optional header.",
       "group": "Components",
       "status": "experimental",
       "path": "src/components/action-menu",
@@ -397,7 +397,7 @@
             "null"
           ],
           "title": "Alignment",
-          "description": "Align the list to the inline start (left) or inline end (right) of its button.",
+          "description": "Open toward the inline end (left) or inline start (right).",
           "required": false,
           "enum": [
             "left",
@@ -438,10 +438,54 @@
           "required": false
         },
         {
+          "name": "action_menu__close_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Close label",
+          "description": "Name of the close button on a docked card.",
+          "required": false,
+          "default": "Close"
+        },
+        {
+          "name": "action_menu__description",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Description",
+          "description": "Short line of context before the actions.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "action_menu__heading",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Heading",
+          "description": "Short title naming what the actions affect.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "action_menu__icon",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Icon",
+          "description": "Optional button icon before the label or on its own.",
+          "required": false,
+          "default": null
+        },
+        {
           "name": "action_menu__id",
           "type": "string",
           "title": "ID",
-          "description": "Unique ID of this action list on the page.",
+          "description": "Unique ID of this action card on the page.",
           "required": true
         },
         {
@@ -452,7 +496,7 @@
             "null"
           ],
           "title": "Actions",
-          "description": "Actions with text, optional url, icon, tone, button_type and attributes, or content containing one rendered link or button.",
+          "description": "Actions with a label and optional help, or one rendered link or button each. Highlighted actions come last.",
           "required": false
         },
         {
@@ -467,17 +511,6 @@
           "default": "Actions"
         },
         {
-          "name": "action_menu__main_action",
-          "type": [
-            "object",
-            "null"
-          ],
-          "title": "Main action",
-          "description": "Optional CTA beside the toggle, with text, url, icon and attributes.",
-          "required": false,
-          "default": null
-        },
-        {
           "name": "action_menu__modifiers",
           "type": [
             "array",
@@ -488,13 +521,29 @@
           "required": false
         },
         {
+          "name": "action_menu__placement",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Placement",
+          "description": "Open below the button or beside it where space permits.",
+          "required": false,
+          "enum": [
+            "below",
+            "beside",
+            null
+          ],
+          "default": "below"
+        },
+        {
           "name": "action_menu__show_label",
           "type": [
             "boolean",
             "null"
           ],
           "title": "Show label",
-          "description": "Show the label beside the chevron. A main action always gets an icon-only toggle.",
+          "description": "Show the label beside the button icon.",
           "required": false,
           "default": true
         },
@@ -505,7 +554,7 @@
             "null"
           ],
           "title": "CTA size",
-          "description": "Size of the toggle and main action.",
+          "description": "Size of the button.",
           "required": false,
           "enum": [
             "default",
@@ -521,7 +570,7 @@
             "null"
           ],
           "title": "CTA variant",
-          "description": "CTA style for the toggle and main action.",
+          "description": "CTA style for the button.",
           "required": false,
           "enum": [
             "secondary",
@@ -532,7 +581,13 @@
           "default": "secondary"
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "action_menu__header_content",
+          "title": "Header content",
+          "description": "Rendered content below the heading and description. Not formatted."
+        }
+      ],
       "includes": [
         "cta",
         "icon"
@@ -542,17 +597,35 @@
       "styling": {
         "block": "action-menu",
         "elements": [
+          "action-menu__card",
+          "action-menu__close",
+          "action-menu__content",
+          "action-menu__description",
+          "action-menu__header",
+          "action-menu__heading",
           "action-menu__icon",
           "action-menu__item",
+          "action-menu__label",
           "action-menu__list",
           "action-menu__toggle"
         ],
-        "modifiers": [],
+        "modifiers": [
+          "action-menu__header--dock",
+          "action-menu__heading--fallback",
+          "action-menu__icon--closed",
+          "action-menu__icon--open"
+        ],
         "dataAttributes": {
-          "data-action-menu-above": [],
           "data-action-menu-alignment": [
             "left",
             "right"
+          ],
+          "data-action-menu-highlight": [
+            "true"
+          ],
+          "data-action-menu-placement": [
+            "below",
+            "beside"
           ],
           "data-action-menu-positioned": [],
           "data-action-menu-tone": [
@@ -560,11 +633,15 @@
           ],
           "data-cta-size": [
             "small"
+          ],
+          "data-cta-variant": [
+            "clean"
           ]
         },
         "customProperties": {},
         "hooks": [
           "js-action-menu",
+          "js-action-menu__card",
           "js-action-menu__list",
           "js-action-menu__toggle"
         ],

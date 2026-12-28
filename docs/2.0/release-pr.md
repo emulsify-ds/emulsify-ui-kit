@@ -11,7 +11,7 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 
 | Area | What to try |
 | --- | --- |
-| Actions | Open the menu in a Records row. Edit stays visible beside it. Try a small CTA or a danger tone on a destructive action. |
+| Actions | Open the three-dot button in Records. The card names the program and explains each action. Delete has its own band. The program name links to Edit. To keep Edit visible elsewhere, put a separate CTA beside the button. Try the small size and danger tone. |
 | Skins | Start with Air’s glass surfaces, elevation and motion categories. Choose Classic for the familiar design or Structure only for your own skin. |
 | Type | Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. Classic uses variable Inter. Both skins serve local WOFF2 files. |
 | Colorways | Try Cast Iron, Sea Salt, Blue Plate and Pilot Light in light and dark. Container layers textures and gradients over media. Unwrapped content follows System. |
