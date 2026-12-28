@@ -1008,6 +1008,35 @@ docs/2.0/refinement-prompts.md.
 Add a Loading component with three rings and a bar.
 ```
 
+### 161 Tab Navigation
+
+```text
+Implement only 161 on 2.0/161-tab-navigation. Follow the working
+agreement in docs/2.0/refinement-prompts.md.
+
+Add Tab Navigation, a bar of links between pages about the same thing.
+```
+
+### 162 Action Menu
+
+```text
+Implement only 162 on 2.0/162-action-menu. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Add Action Menu, a button with a short list of actions, and a danger
+tone and small size for CTA.
+```
+
+### 163 Drupal 12
+
+```text
+Implement only 163 on 2.0/163-drupal-12. Follow the working agreement in
+docs/2.0/refinement-prompts.md.
+
+Run the strict render on Drupal 12 without the Components module, and
+run the docs' Drupal recipes.
+```
+
 ### 158 Colorway Builder
 
 ```text
@@ -1075,7 +1104,7 @@ and lockfile for 105. Leave npm switches to R2 and R3.
 Implement only 105 on 2.0/105-integration-recheck-143. Follow the working
 agreement in docs/2.0/refinement-prompts.md. Rerun the 97l integration
 prompt and the matrix in docs/2.0/integration-checks.md on the exact
-release-2.x candidate after 143. Cover steps 99–160.
+release-2.x candidate after 143. Cover steps 99–163.
 
 Verify the Storybook theme, inventory and full-page examples. Check the
 updated components, backgrounds, motion and deep links. Inspect installed
