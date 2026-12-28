@@ -13,6 +13,8 @@
  # - cta__collapse: Hide the controlled region or keep it available to Find in page.
  # - cta__close_on_escape: Close the controlled region on Escape and return focus to the button.
  # - cta__modifiers: BEM modifiers. The first primary, secondary, link, or clean modifier selects the visual style.
+ # - cta__tone: Use danger for a destructive action.
+ # - cta__size: Use small for a compact label and icon, with less padding on primary and secondary actions.
  # - cta__icon: Name of a decorative icon from the sprite.
  # - cta__icon_position: Position of the icon relative to the label.
  # - cta__open_in_new_tab: Opens the anchor destination in a new tab and adds an accessible announcement.
@@ -44,6 +46,12 @@
 {% set cta__extra_classes = cta__additional_classes|default([])|merge(cta__blockname ? [cta__base_class] : [])|merge(cta__classes) %}
 
 {% if cta__element == 'button' %}
+  {% if cta__button_type == 'submit' %}
+    {# Form builders can supply these classes instead of CTA props. #}
+    {% set cta__submit_classes = cta__extra_classes|join(' ')|split(' ') %}
+    {% set cta__tone = cta__tone ?? ('button--danger' in cta__submit_classes ? 'danger' : null) %}
+    {% set cta__size = cta__size ?? ('button--small' in cta__submit_classes ? 'small' : null) %}
+  {% endif %}
   {% set cta__attributes = cta__attributes|merge({
     'data-cta-busy-label': cta__busy_label|default('Loading'),
   }) %}
@@ -105,6 +113,8 @@
   target: cta__opens_new_tab ? '_blank' : (cta__element == 'a' ? cta__target : null),
   rel: cta__element == 'a' ? cta__rel|default(null) : null,
   'data-cta-variant': cta__variant|default('primary'),
+  'data-cta-tone': cta__tone == 'danger' ? 'danger' : null,
+  'data-cta-size': cta__size == 'small' ? 'small' : null,
 }) %}
 
 {% set cta__rendered_icon %}

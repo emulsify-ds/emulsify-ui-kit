@@ -17,6 +17,8 @@ import ctaTwig from './cta.twig';
 
 const {
   cta__text,
+  cta__tone,
+  cta__size,
   cta__element,
   cta__button_type,
   cta__icon_position,
@@ -81,6 +83,15 @@ export default {
           },
         },
         {
+          name: 'Components/CTA: Small Danger Button',
+          args: {
+            cta__element: 'button',
+            cta__tone: 'danger',
+            cta__size: 'small',
+            cta__text: 'Delete draft',
+          },
+        },
+        {
           name: 'Components/CTA: New Tab',
           args: {
             ctaStyle: 'link',
@@ -96,6 +107,8 @@ export default {
         ctaStyle,
         ctaIcon,
         cta__element,
+        cta__tone,
+        cta__size,
         cta__open_in_new_tab,
         cta__text,
         cta__button_type,
@@ -109,6 +122,8 @@ export default {
               ? 'Visit example.com'
               : cta__text,
           cta__element,
+          cta__tone,
+          cta__size,
           cta__button_type,
           cta__icon_position,
           cta__open_in_new_tab: opensNewTab,
@@ -123,6 +138,8 @@ export default {
   ),
   args: {
     ctaStyle: defaultModifiers[0],
+    cta__tone,
+    cta__size,
     ctaIcon: 'none',
     cta__icon_position,
     cta__text,
@@ -136,6 +153,24 @@ export default {
       name: 'CTA Style',
       control: { type: 'select', labels: styleLabels },
       options: Object.keys(styleLabels),
+      table: appearance,
+    },
+    cta__tone: {
+      name: 'Tone',
+      control: {
+        type: 'select',
+        labels: { default: 'Default', danger: 'Danger' },
+      },
+      options: ['default', 'danger'],
+      table: appearance,
+    },
+    cta__size: {
+      name: 'Size',
+      control: {
+        type: 'select',
+        labels: { default: 'Default', small: 'Small' },
+      },
+      options: ['default', 'small'],
       table: appearance,
     },
     ctaIcon: {
