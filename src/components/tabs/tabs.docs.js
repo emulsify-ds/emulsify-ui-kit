@@ -34,7 +34,7 @@ Use Offcanvas when a button should open a named dialog as a pane or modal.
 | --- | --- |
 | Expand one or a few short sections without their own headings, using native controls that work without JavaScript. | [Disclosure](./?path=/docs/components-disclosure--docs). A shared name lets one open at a time in supporting browsers. |
 | Expand related sections that each need a heading in the page outline. | [Accordion](./?path=/docs/components-accordion--docs). Offer Expand all when readers need it. |
-| Show one related panel at a time while keeping every label visible. | Tabs |
+| Switch between related panels from a single row of labels. | Tabs |
 | Open supporting content in a named pane or modal dialog. | [Offcanvas](./?path=/docs/components-offcanvas--docs) |
 
 ## Anatomy & composition
@@ -49,13 +49,15 @@ Pass introduction markup in \`tabs__text\` and panel markup in \`tabs__items[].c
 
 ## Variants
 
-The \`horizontal-plain\` display takes its selection marker from the skin. In Air the selected tab rises out of a padded glass panel. When the tabs outgrow the track, they scroll in one row. A fade marks each edge with more tabs beyond it. The selected tab scrolls into view on load and on selection. Classic underlines the selected tab and wraps the list when space is tight.
+**Tabs Alignment** moves the heading, introduction and bar together. The default is Center. Left aligns them to the inline start and Right to the inline end. These positions mirror in right-to-left text. Panels keep their content aligned to the inline start.
 
-**Tabs Alignment** centers the labels by default. Choose Left or Right to move the group within the row. The heading, introduction and panels stay in place. In right-to-left text the start and end positions mirror.
+The bar fits its labels up to the section width. When the labels need more room, the row scrolls and the selected tab comes into view. Air and Classic use the same edge shadows as Table to show where more tabs are available.
 
-Switch tabs to compare a gallery schedule built with Text with Media, a list of library services with icons, and directions built with Text. Turn on **With Components** to try a Teaser grid, Media Box and Accordion.
+Try **Show Heading** and **Show Introduction** with each alignment. **Many Tabs** increases the count from three to ten. **Long Labels** works with either set. Choose **Narrow** for **Tabs Width** to test scrolling.
 
-Use **Tabs Background** to compare Plain, Gradient and Photo. **Container Colorway Variation** changes Tabs in all three previews. A gradient uses dark roles on its outer Container. Tabs uses the toolbar variation inside it, with a light veil behind the heading and labels in light mode. The gradient and photo belong to the preview.
+The first three panels show opening hours, library services and building access. Turn on **With Components** to see a Teaser grid in Opening Hours, a Table and Media Box in Services, and an Accordion in Building Access.
+
+Use **Tabs Background** to compare Plain, Gradient and Photo. **Container Colorway Variation** changes Tabs in all three previews. A gradient uses dark roles on its outer Container. Tabs uses the toolbar variation inside it, with a light veil behind the section in light mode. The gradient and photo belong to the preview.
 
 Choose **Tabs Texture** to layer Waves, Blueprint, Dot Grid or Contour over the background. In Twig, pass \`tabs__texture\` as \`waves\`, \`blueprint\`, \`dot-grid\` or \`contour\`. It defaults to \`none\`. When the parent Container supplies a gradient or photo, set its \`container__texture\` instead so the pattern covers the whole section once.
 
@@ -71,10 +73,10 @@ Inactive panels use \`hidden="until-found"\` and leave the tab order. In support
 
 ### Testing checklist
 
-- Use the keyboard to use Tab to reach the selected tab, then check Left and Right Arrow wrapping and Home and End. Tab onwards into the current panel.
+- Press Tab to reach the selected tab. Check Left and Right Arrow wrapping and Home and End. Press Tab again to enter the current panel.
 - With a screen reader, verify the tab-list name, selected state, and the panel’s name.
-- At 400% zoom, check that Air brings the selected tab into view, Classic wraps the list and the focus ring stays visible in both directions.
-- In Air at 320px and 390px, scroll from start to end in both text directions. The fade switches sides and disappears when the row fits. In forced colors, check the selection outline and keyboard focus.
+- At 400% zoom, check that selecting a tab brings it and its focus ring fully into view.
+- At 320px and 390px, scroll the row in both text directions. In Air and Classic, check that each shadow disappears at its edge. In forced colors, verify that you can distinguish the selection from keyboard focus.
 - Check contrast for labels, selected states, and focus indicators in light and dark variations.
 - Disable JavaScript and verify every panel remains available in reading order.
 - In a browser with findable panel support, search for text in an inactive panel and verify its tab becomes selected. Use Tab to check that only the selected panel is in the tab order.
@@ -97,7 +99,7 @@ In Drupal, derive \`tabs__id\` and item IDs from stable entity identifiers. Incl
 
 Pass slot variables by name when including this component (\`tabs__panels_content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots. Panels leave their contents unformatted. Supply prose as a formatted text field or a Text component. Pass other rendered components directly. Use \`text__spacing: 'none'\` and \`text__width: 'full'\` for nested Text.
 
-Turn on **With Components** in the Tabs story to switch between a Teaser grid, a Media Box and an Accordion. Use **Active Tab** to check the initial selection.
+Use **Active Tab** in the story to set the initial selection to one of the first three panels. Follow a link to another panel to check that its fragment takes priority.
 
 For composed panels, pass one item per tab with a stable \`id\`, a \`label\` and \`content: ''\` to satisfy the schema. In \`tabs__panels_content\`, embed \`@components/tabs/_tabs-panel.twig\` once per item in the same order. The partial supplies the panel’s ID, accessible name, classes, visibility and no-script heading. It uses \`tabs__panel__content\` unless you supply \`tabs__panel__body_content\`.
 
@@ -235,21 +237,21 @@ Prepare the panels as items with stable IDs, labels, and rendered content, or fi
 
 ## Theming
 
-Tabs inherit the active light or dark variation. The shared Container props set the width, texture, colorway and spacing. Use \`tabs__alignment\` for the row of tabs.
+Tabs inherit the section’s colorway. The shared Container props set its width, texture, colorway and spacing. Set \`tabs__alignment\` to \`left\`, \`center\` or \`right\` to position the heading, introduction and bar.
 
-Air uses the inverse colorway roles for the panel and the selected label. Both surfaces frost the background over textures, gradients and photos. Reduced transparency gives both a solid fill. Curved corners join them where CSS shapes are supported. The tab slides in browsers that animate scoped CSS anchors. Other browsers, including Firefox, draw the selection in place. Forced colors mark the selection with a system outline inside the separate keyboard focus ring.
+Air puts the selected label on a tinted tile in a rounded glass bar. A single backdrop on the bar blurs textures, gradients and photos. A solid layer replaces it with reduced transparency or increased contrast. Classic keeps the bar square and leaves the tile out. A short 3px accent marks the selection in both skins. In forced colors, a system border under the selected label stays distinct from the focus ring. Panels have no fill, border or padding. A Teaser or Accordion inside a panel uses the same colors and glass settings as it would directly in the section.
 
-Air and Classic tint the label background on hover and keyboard focus. The incoming panel fades in as soon as selection changes. The previous panel leaves the layout immediately. Focusing the new panel finishes the fade. With reduced motion the panel still fades and the selection marker changes position immediately.
+Where the browser can animate the selection with scoped CSS anchors, the indicator slides between tabs. Otherwise it switches in place. The incoming panel fades in as the previous panel leaves the layout. Focusing the panel finishes the fade. Reduced motion keeps the fade and switches the indicator immediately.
 
-Set \`--tabs-border-color\` on an ancestor for the panel edge in Air or the rule below the list in Classic. Use \`--tabs-border-color-selected\` for the optional raised tab edge or Classic underline. The fills use \`--tabs-background-color-selected\` and \`--tabs-background-color-hover\`. Set \`--tabs-color\` to override the label and icon color.
+Set \`--tabs-border-color\` for the bar’s hairline and \`--tabs-border-color-selected\` for the accent. Use \`--tabs-color\` for labels and icons and \`--tabs-background-color-hover\` for hover and keyboard focus. In Air, \`--tabs-background-color-selected\` sets the tile color.
 
-Without the skin, structure keeps the wrapping tablist, 48-pixel targets, selected-tab underline, and panel visibility, including the view without JavaScript.
+Structure only keeps the scrolling row, the 48px minimum target height and the no-script view. A border in the text color marks the selected tab.
 
 ${componentStyling('tabs')}
 
 ## Changes from 1.x
 
-Pass \`tabs__items\` in place of \`tabs\`. Each item's \`tab__label\`, \`tab__content\`, and optional \`tab__icon\` become \`label\`, \`content\`, and \`icon\`. Supply stable IDs and replace the former \`tab__content\` slot with \`tabs__panels_content\`.
+Pass \`tabs__items\` in place of \`tabs\`. Each item's \`tab__label\`, \`tab__content\`, and optional \`tab__icon\` become \`label\`, \`content\`, and \`icon\`. Supply stable IDs and replace the former \`tab__content\` slot with \`tabs__panels_content\`. Remove \`tabs__display\` and selectors that depend on \`data-tabs-display\`. Use \`.tabs[data-tabs-alignment]\` for alignment overrides.
 `,
   },
 };

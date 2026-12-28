@@ -1,49 +1,38 @@
-// Classic styles Tabs.
-
+// Classic keeps a square bar and a short selection mark without a tile.
 @use '../../../../base' as *;
+@use '../../../../base/utility/tab-bar' as *;
 @use '../../tabs-motion';
 
 @include skin {
-  // Classic keeps its short panel fade on selection.
+  @include tabs-motion.overflow;
   @include tabs-motion.motion($panel-duration: calc(var(--mo-duration) / 2));
 
+  @include tab-accent(
+    '.tabs__nav',
+    '.tabs__tab[aria-selected="true"]',
+    var(--tabs-border-color-selected, var(--clr-link))
+  );
+
   .tabs__nav {
-    border-block-end-color: var(--tabs-border-color, var(--clr-border));
+    @include tab-bar(var(--tabs-border-color, var(--clr-border)));
+
+    background-color: var(--clr-layer);
   }
 
   .tabs__tab.cta {
-    @include tabs-motion.tab-transition(
-      (background-color, border-block-end-color, box-shadow),
-      (feedback, feedback, spatial)
-    );
+    @include tab-tile;
 
-    padding: space(8) space(12);
-    border-radius: var(--r-sm) var(--r-sm) 0 0;
-    font-weight: font-weight('primary-bold');
     color: var(--tabs-color, var(--clr-body));
 
-    &:hover,
-    &:focus-visible {
+    &:not([aria-selected='true']):is(:hover, :focus-visible) {
       background-color: var(
         --tabs-background-color-hover,
-        color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))
+        color-mix(in srgb, var(--clr-body) 9%, transparent)
       );
     }
 
     &[aria-selected='true'] {
-      @include state-enter;
-
-      background-color: var(
-        --tabs-background-color-selected,
-        color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))
-      );
-
-      @media (forced-colors: none) {
-        border-block-end-color: var(
-          --tabs-border-color-selected,
-          var(--clr-link)
-        );
-      }
+      color: var(--tabs-color, var(--clr-link));
     }
   }
 }

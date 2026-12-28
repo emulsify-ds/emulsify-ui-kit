@@ -1,0 +1,93 @@
+@use '../../base' as *;
+@use 'scroll-edges' as edges;
+
+// The track is a flex scroller. Its edge overlay takes up no room, and
+// leaves both the focus ring and the buttons available above it.
+@mixin tab-bar($edge, $radius: 0) {
+  scrollbar-width: none;
+  margin-block-end: space(8);
+  padding: space(4);
+  border: var(--bw-sm) solid $edge;
+  border-radius: $radius;
+}
+
+// Place the two Table gradients on the scrolling track. Keep state selectors
+// with their component so the generated styling index can describe them.
+@mixin tab-edges {
+  @include edges.scroll-edges(tabs);
+
+  &::before {
+    pointer-events: none;
+    content: '';
+    position: sticky;
+    z-index: 1;
+    inset-inline-start: 0;
+    flex: none;
+    inline-size: 100%;
+    margin-inline-end: calc(-100% - #{space(4)});
+    background-image: edges.inline-shadows(tabs);
+  }
+}
+
+@mixin tab-tile($radius: 0) {
+  padding: space(8) space(16);
+  border-radius: $radius;
+  font-weight: font-weight('primary-bold');
+
+  &:focus-visible {
+    z-index: 2;
+  }
+
+  @media (forced-colors: none) {
+    border: 0;
+  }
+}
+
+// Paint both parts on the same box. Without scoped anchors the selected
+// control owns it. An anchor-aware track slides that box between controls.
+@mixin tab-accent($track, $selected, $ink, $tile: transparent) {
+  @media screen and (forced-colors: none) {
+    #{$track}::after,
+    #{$selected}::before {
+      pointer-events: none;
+      position: absolute;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient($ink 0 0) center bottom /
+        min(50%, #{space(32)}) 3px no-repeat $tile;
+    }
+
+    #{$selected} {
+      isolation: isolate;
+
+      &::before {
+        content: '';
+        inset: 0;
+      }
+    }
+
+    // Gecko mispositions an anchored pseudo-element in a scrolling RTL row.
+    @supports (anchor-scope: none) and (top: anchor(top)) and
+      (not (-moz-orient: inline)) {
+      #{$track} {
+        anchor-scope: --tabs-selected;
+
+        &::after {
+          @include transition(inset, $category: spatial, $settle: true);
+
+          content: '';
+          inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+          position-anchor: --tabs-selected;
+        }
+      }
+
+      #{$selected} {
+        anchor-name: --tabs-selected;
+
+        &::before {
+          content: none;
+        }
+      }
+    }
+  }
+}

@@ -142,7 +142,7 @@
           color: var(--cta-color-hover, var(--clr-heading));
         }
 
-        &:not(a)[data-cta-variant='clean'] {
+        &:not(a, :where([role='tab']))[data-cta-variant='clean'] {
           .cta__label {
             text-decoration: underline;
             text-underline-offset: 0.2em;

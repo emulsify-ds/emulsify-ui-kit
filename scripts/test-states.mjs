@@ -54,6 +54,7 @@ const controls = [
   },
   {
     story: 'tabs--tabs',
+    marker: 'accent',
     target: '[role=tab][aria-selected=false]',
     selected: '[role=tab][aria-selected=true]',
     arrows: true,
@@ -126,7 +127,7 @@ async function settle(page) {
  * Sample a strip of painted fill above the label, away from text and borders.
  * Main selects with an underline, Section with a leading edge. Use the actual
  * mark for both, and the center dot or solid upper fill for checked choices.
- * A screenshot includes the Tabs pill even when another element paints it.
+ * A screenshot includes the Tabs accent even when another element paints it.
  */
 async function sample(page, node, marker) {
   const clip = await node.evaluate((el, marker) => {
@@ -134,6 +135,7 @@ async function sample(page, node, marker) {
     const offset = {
       edge: height / 2,
       underline: height - 1,
+      accent: height - 2,
       dot: height / 2,
       box: height / 2 - 6,
     };
@@ -471,10 +473,9 @@ async function check(page, baseUrl, scenario, control) {
   if (selected) {
     const current = await page.waitForSelector(selected, { visible: true });
     const active = await sample(page, current, marker);
-    const fill =
-      marker === 'edge' || marker === 'underline'
-        ? await sample(page, current)
-        : null;
+    const fill = ['edge', 'underline', 'accent'].includes(marker)
+      ? await sample(page, current)
+      : null;
     const difference = contrastRatio(active, hover.paint);
     selection = `, selected ${difference.toFixed(3)}`;
     if (!(difference >= 1.2)) failures.push('selection is indistinct');

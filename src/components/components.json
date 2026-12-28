@@ -13519,7 +13519,7 @@
             "null"
           ],
           "title": "Alignment",
-          "description": "Align the tabs within the tab list. The heading and panels stay in place.",
+          "description": "Align the heading, introduction and tab bar. Left follows inline start and right follows inline end.",
           "required": false,
           "enum": [
             "left",
@@ -13604,21 +13604,6 @@
           "description": "Additional BEM modifiers on the section container.",
           "required": false,
           "default": []
-        },
-        {
-          "name": "tabs__display",
-          "type": [
-            "string",
-            "null"
-          ],
-          "title": "Display",
-          "description": "Horizontal tabs. Classic underlines the selected tab. Air joins a raised glass tab to its panel.",
-          "required": false,
-          "enum": [
-            "horizontal-plain",
-            null
-          ],
-          "default": "horizontal-plain"
         },
         {
           "name": "tabs__heading",
@@ -13772,6 +13757,7 @@
         "cta",
         "heading",
         "media-box",
+        "table",
         "teaser"
       ],
       "behavior": "emulsifyTabs",
@@ -13796,36 +13782,24 @@
             "left",
             "right"
           ],
-          "data-tabs-display": [
-            "horizontal-plain"
-          ],
           "data-tabs-enhanced": [],
           "data-tabs-fragment": [],
           "data-tabs-overflow": [],
+          "data-tabs-rtl": [],
           "data-tabs-scroll-end": [],
           "data-tabs-scroll-start": []
         },
         "customProperties": {
-          "--tabs-background-color-hover": [
-            "color-mix(in srgb, var(--clr-link) 10%, var(--clr-background))",
-            "var(--local-tabs-background-color-hover)"
-          ],
-          "--tabs-background-color-selected": [
-            "color-mix(in srgb, var(--clr-link) 12%, var(--clr-background))",
-            "var(--local-tabs-background-color-selected)",
-            "var(--local-tabs-surface)"
-          ],
+          "--tabs-background-color-hover": "color-mix(in srgb, var(--clr-body) 9%, transparent)",
+          "--tabs-background-color-selected": "color-mix(in srgb, var(--clr-link) 10%, var(--clr-layer))",
           "--tabs-border-color": [
-            "var(--clr-border)",
-            "var(--local-tabs-border-color)"
+            "#{glass.hairline()}",
+            "var(--clr-border)"
           ],
-          "--tabs-border-color-selected": [
-            "transparent",
-            "var(--clr-link)"
-          ],
+          "--tabs-border-color-selected": "var(--clr-link)",
           "--tabs-color": [
             "var(--clr-body)",
-            "var(--local-tabs-color)"
+            "var(--clr-link)"
           ]
         },
         "customPropertyLayers": {
@@ -13841,8 +13815,7 @@
             "classic"
           ],
           "--tabs-background-color-selected": [
-            "air",
-            "classic"
+            "air"
           ],
           "--tabs-border-color": [
             "air",

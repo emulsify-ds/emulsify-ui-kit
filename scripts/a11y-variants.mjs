@@ -567,6 +567,18 @@ const storyStates = {
       label: 'narrow',
       args: 'width:narrow;showHeading:!false;tabs__active:access',
     },
+    {
+      label: 'left with table',
+      args: 'tabs__alignment:left;withComponents:!true;tabs__active:services',
+      expected:
+        ':has([data-tabs-alignment="left"]):has(.tabs__intro):has(.js-tabs__panel:not([hidden]) .js-table__table)',
+    },
+    {
+      label: 'long labels in a narrow bar',
+      args: 'tabs__alignment:right;manyTabs:!true;longLabels:!true;width:narrow',
+      expected:
+        ':has([data-tabs-alignment="right"]):has(.tabs__intro):has(.js-tabs__nav li:nth-child(10))',
+    },
     ...[
       ['hours', '.grid .teaser'],
       ['services', '.media-box img'],

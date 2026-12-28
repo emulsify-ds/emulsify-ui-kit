@@ -15,6 +15,7 @@ import textWithMedia from '../text-with-media/text-with-media.twig';
 import './tabs.js';
 import '../cta/cta.js';
 import '../accordion/accordion.js';
+import '../table/table.js';
 import withComponentsTemplate from './examples/_tabs-with-components.twig';
 import schema from './tabs.component.yml';
 import docs from './tabs.docs.js';
@@ -34,6 +35,57 @@ const tabLabels = {
   hours: 'Opening Hours',
   services: 'Services',
   access: 'Building Access',
+};
+
+const extraTabs = [
+  {
+    id: 'cards',
+    label: 'Library cards',
+    content:
+      'Bring proof of address to the front desk for a free library card.',
+  },
+  {
+    id: 'rooms',
+    label: 'Study rooms',
+    content: 'Reserve a study room at the front desk up to a week ahead.',
+  },
+  {
+    id: 'events',
+    label: 'Events',
+    content: 'Join us in the gallery for a tour at noon every Saturday.',
+  },
+  {
+    id: 'computers',
+    label: 'Computers',
+    content: 'Use your library card to sign in at any open computer.',
+  },
+  {
+    id: 'printing',
+    label: 'Printing',
+    content: 'Pick up your prints beside the service desk.',
+  },
+  {
+    id: 'parking',
+    label: 'Parking',
+    content: 'Two hours of free parking are available behind the library.',
+  },
+  {
+    id: 'returns',
+    label: 'Book returns',
+    content: 'Use the return slot by the main entrance after hours.',
+  },
+];
+const fullLabels = {
+  hours: 'Library opening hours and holiday closures',
+  services: 'Borrowing equipment and booking study rooms',
+  access: 'Accessible entrances and step-free routes',
+  cards: 'Applying for your first library card',
+  rooms: 'Reserving a quiet place to study',
+  events: 'Gallery tours and special events',
+  computers: 'Signing in at a public computer',
+  printing: 'Printing and collecting your documents',
+  parking: 'Free parking for library visitors',
+  returns: 'Returning books after the library closes',
 };
 
 function libraryItems(showHeading) {
@@ -115,6 +167,23 @@ export default {
           name: 'Components/Tabs: With components',
           args: { withComponents: true },
         },
+        {
+          name: 'Components/Tabs: Left with table',
+          args: {
+            tabs__alignment: 'left',
+            withComponents: true,
+            tabs__active: 'services',
+          },
+        },
+        {
+          name: 'Components/Tabs: Long labels',
+          args: {
+            tabs__alignment: 'right',
+            manyTabs: true,
+            longLabels: true,
+            width: 'narrow',
+          },
+        },
         ...tabsBackgrounds,
       ],
     },
@@ -127,6 +196,9 @@ export default {
       colorway,
       colorwayVariation,
       showHeading,
+      showIntroduction,
+      manyTabs,
+      longLabels,
       withComponents,
       ...args
     }) => {
@@ -134,12 +206,15 @@ export default {
       const gradient = background === 'gradient';
       const photo = background === 'photo';
       const preview = gradient || photo;
+      const items = withComponents
+        ? fixture.tabs__items
+        : libraryItems(showHeading);
       const tabs = render({
         ...fixture,
         ...args,
-        tabs__items: withComponents
-          ? fixture.tabs__items
-          : libraryItems(showHeading),
+        tabs__items: (manyTabs ? items.concat(extraTabs) : items).map((item) =>
+          longLabels ? { ...item, label: fullLabels[item.id] } : item,
+        ),
         tabs__active: Object.hasOwn(tabLabels, args.tabs__active)
           ? args.tabs__active
           : fixture.tabs__items[0].id,
@@ -149,6 +224,9 @@ export default {
         tabs__show_background: !preview,
         tabs__texture: preview ? 'none' : texture,
         tabs__heading: showHeading ? heading : null,
+        tabs__text: showIntroduction
+          ? 'Plan your visit, from opening hours to borrowing equipment.'
+          : null,
       });
       if (!preview) return tabs;
 
@@ -179,6 +257,9 @@ export default {
     tabs__texture,
     background: 'plain',
     showHeading: true,
+    showIntroduction: true,
+    manyTabs: false,
+    longLabels: false,
     withComponents: false,
     tabs__active: fixture.tabs__items[0].id,
   },
@@ -222,8 +303,25 @@ export default {
       control: 'boolean',
       table: { category: 'Content' },
     },
+    showIntroduction: {
+      name: 'Show Introduction',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    manyTabs: {
+      name: 'Many Tabs',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    longLabels: {
+      name: 'Long Labels',
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
     withComponents: {
       name: 'With Components',
+      description:
+        'Show Teaser cards, a Table with a Media Box and an Accordion in the first three panels.',
       control: 'boolean',
       table: { category: 'Content' },
     },

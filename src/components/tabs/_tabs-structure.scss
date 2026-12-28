@@ -2,9 +2,19 @@
 
 @include structure {
   .tabs {
+    --local-tabs-align: center;
+
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: space(16);
+
+    &[data-tabs-alignment='left'] {
+      --local-tabs-align: start;
+    }
+
+    &[data-tabs-alignment='right'] {
+      --local-tabs-align: end;
+    }
   }
 
   .tabs__heading,
@@ -12,28 +22,25 @@
     margin: 0;
   }
 
+  .tabs__heading,
+  .tabs__intro {
+    text-align: var(--local-tabs-align);
+    overflow-wrap: anywhere;
+  }
+
   .tabs__nav {
-    position: var(--local-tabs-position, static);
-
-    // A segmented skin can opt into a single scrolling row.
-    container-type: var(--local-tabs-container, normal);
-    overflow-x: var(--local-tabs-overflow, visible);
+    isolation: isolate;
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
     display: flex;
-    flex-wrap: var(--local-tabs-wrap, wrap);
-    gap: space(8);
+    gap: space(4);
+    justify-self: var(--local-tabs-align);
+    box-sizing: border-box;
+    max-inline-size: 100%;
     margin: 0;
-    padding: 0 0 space(8);
-    border-block-end: var(--bw-sm, 1px) solid transparent;
+    padding: 0;
     list-style: none;
-
-    // On an overflowing row, keep the first tab reachable at the start.
-    &[data-tabs-alignment='center'] {
-      justify-content: safe center;
-    }
-
-    &[data-tabs-alignment='right'] {
-      justify-content: safe end;
-    }
   }
 
   .tabs__nav[data-tabs-fragment] {
@@ -41,16 +48,18 @@
   }
 
   .tabs__item {
-    flex-shrink: var(--local-tabs-shrink, 1);
+    display: flex;
+    flex: none;
     max-inline-size: 100%;
   }
 
   .tabs__tab.cta {
-    position: var(--local-tabs-tab-position, static);
-    box-sizing: border-box;
+    // Keep keyboard focus inside the scrollport, including at either end.
+    --focus-offset: -4px;
+
+    position: relative;
     min-block-size: target-size(48);
-    border-block-end: calc(#{space(4)}) solid transparent;
-    text-align: start;
+    border-block-end: 3px solid transparent;
 
     &[aria-selected='true'] {
       border-block-end-color: currentColor;
@@ -61,6 +70,7 @@
     display: grid;
     gap: space(16);
     min-inline-size: 0;
+    text-align: start;
   }
 
   .tabs__panel {

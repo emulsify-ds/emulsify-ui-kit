@@ -904,7 +904,7 @@
         {
           "name": "tabs",
           "structure": "components",
-          "dependency": ["accordion", "cta", "heading", "media-box", "teaser"]
+          "dependency": ["accordion", "cta", "heading", "media-box", "table", "teaser"]
         },
         {
           "name": "tags",

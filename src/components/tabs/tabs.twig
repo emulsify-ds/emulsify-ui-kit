@@ -10,9 +10,8 @@
  # - tabs__heading: A visible heading that also names the tab list.
  # - tabs__heading_level: Semantic level of the section heading.
  # - tabs__text: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
- # - tabs__display: Horizontal tabs. Classic underlines the selected tab. Air joins a raised glass tab to its panel.
  # - tabs__width: Maximum width of the layout container.
- # - tabs__alignment: Align the tabs within the tab list. The heading and panels stay in place.
+ # - tabs__alignment: Align the heading, introduction and tab bar. Left follows inline start and right follows inline end.
  # - tabs__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
  # - tabs__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
  # - tabs__show_background: Paint the active colorway's background on the section.
@@ -55,7 +54,6 @@
     {% set tabs__nav_attributes = {
       class: bem('nav', [], tabs__base_class, ['js-tabs__nav']),
       role: 'tablist',
-      'data-tabs-alignment': tabs__alignment in ['left', 'right'] ? tabs__alignment : 'center',
     } %}
     {% set tabs__nav_attributes = tabs__nav_attributes|merge(heading ? {
       'aria-labelledby': heading_id,
@@ -118,7 +116,7 @@
   {% set tabs__inner_attributes = {
     class: bem(tabs__base_class, tabs__modifiers, tabs__blockname, tabs__inner_classes),
     id: valid_instance ? widget_id : null,
-    'data-tabs-display': tabs__display|default('horizontal-plain'),
+    'data-tabs-alignment': tabs__alignment in ['left', 'right'] ? tabs__alignment : 'center',
   } %}
   <div {{ add_attributes(tabs__inner_attributes) }}>
     {% if heading %}

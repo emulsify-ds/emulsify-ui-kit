@@ -129,7 +129,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `components-stats-group--dark` | `components-stats-group--stats-group` with Container Colorway Variation set to Dark |
 | `components-status--status-examples`, `components-status--dismissible` | `components-status--status` with Dismissible off or on |
 | `components-typography--tables`, `components-table--wide` | `components-table--table`. Choose Table Preview → Wide for 14 columns or set Columns to 7 in Horizontal. |
-| `components-tabs--narrow` | `components-tabs--tabs` with Tabs Width set to Narrow, Show Heading off, and Active Tab set to Access |
+| `components-tabs--narrow` | `components-tabs--tabs` with Tabs Width set to Narrow, Show Heading and Show Introduction off, and Active Tab set to Building Access |
 | `components-tags--color-accents` | `components-tags--tags` with Show Color Accents on |
 | `components-text--text`, `components-text--docs` | `components-typography-text--text`, `components-typography-text--docs` |
 | `components-typography--random`, `components-text--inline-elements`, `components-text--single-element` | `components-typography-text--text` with Text Example set to Inline Elements or Single Element |
@@ -973,7 +973,7 @@ Use the new hooks in behaviors and in custom markup that replaces part of a comp
 | Video | `.video__media` | `.js-video__media` on the native video or iframe. |
 | Video | `[data-video-toggle]` | `.js-video__toggle` for the background play and pause control. Use `.js-video__placeholder` and `.js-video__play` for the optional foreground overlay and its play button. |
 
-BEM styling classes remain available. Keep the data attributes that supply behavior values or state, including `data-accordion-bulk`, `data-menu-toggle`, `data-menu-collapse-on-overflow`, `data-table-scroll-label`, `data-tabs-display`, and `data-tag-custom-color`. Where a data attribute served only to locate an element, use the corresponding class in the table.
+BEM styling classes remain available. Keep the data attributes that supply behavior values or state, including `data-accordion-bulk`, `data-menu-toggle`, `data-menu-collapse-on-overflow`, `data-table-scroll-label`, and `data-tag-custom-color`. Where a data attribute served only to locate an element, use the corresponding class in the table.
 
 #### Behavior names and once keys
 
@@ -1280,8 +1280,11 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 - Replace the `tab__content` slot with `tabs__panels_content`. Custom panels need the `js-tabs__panel` class, an ID of `tabs-{tabs__id}:panel:{id}`, and `aria-labelledby="tabs-{tabs__id}:tab:{id}"` to match their controls. Update existing tab fragments to the new panel IDs. Pointer and keyboard selection replace the URL fragment with the selected panel ID without adding a history entry. Links to descendants also reveal their containing tabs and accordion items. If a site header is sticky, reserve its height with `scroll-padding-block-start` on the scroll container.
 - To compose panels, embed `@components/tabs/_tabs-panel.twig` once per item in `tabs__panels_content`. Put the child components in `tabs__panel__body_content`. Pass the matching IDs and mark the active item selected, falling back to the first. [Tabs and Accordion examples](twig-conventions.md#composing-tabs-and-accordion)
 - The tablist and selected panel render visible. In custom markup, give only the selected panel `tabindex="0"`. Set `hidden="until-found"` on each inactive panel and omit its `tabindex`. Update overrides that assume a hidden tablist or initially visible inactive panels. Keep each panel’s heading and load Tabs’ stylesheet to show all headings and panels when scripting is disabled.
-- Replace `container__component_width` and `tab__component_theme` inputs with `tabs__width` and the shared Tabs colorway props. Use the corrected `horizontal-plain` display name. Air joins the selected glass tab to its panel, uses inverse colors inside it and scrolls the row at narrow widths. Classic and Structure only keep the underline and wrap the list. Use `.tabs__tab` and `.tabs__panel` for component styling.
-- `tabs__alignment` positions the labels within the row. If you used an earlier 2.0 preview to move the entire widget, set `container__alignment` on an enclosing Container instead. The optional `tabs__texture` accepts the Container patterns and defaults to `none`.
+- Replace `container__component_width` and `tab__component_theme` inputs with `tabs__width` and the shared Tabs colorway props. The optional `tabs__texture` accepts the Container patterns and defaults to `none`.
+- Remove `tabs__display` and selectors that depend on `data-tabs-display`. The single layout scrolls horizontally in every skin when its labels outgrow the section. Remove overrides that assume the row wraps.
+- Move alignment selectors from `.tabs__nav[data-tabs-alignment]` to `.tabs[data-tabs-alignment]`. The heading, introduction and bar now follow `tabs__alignment` together. The default is `center` in both skins. Use `left` for inline start or `right` for inline end. Panel content stays at inline start.
+- Remove overrides for the raised tab and inverse glass panel. Air applies glass to the scrolling bar instead. Panels have no fill, border or padding and use the section’s colorway. Check nested components against that background. Set `--tabs-border-color` on the bar and `--tabs-border-color-selected` for the short selection accent. The `--tabs-background-color-selected` hook now takes a color for Air’s tile. Classic has no selected tile.
+- Use `data-tabs-scroll-start` and `data-tabs-scroll-end` on `.tabs__nav` to target the edges with more tabs. The behavior sets `data-tabs-overflow` whenever the bar can scroll and adds `data-tabs-rtl` on overflowing right-to-left rows.
 
 ### Offcanvas
 
