@@ -27,6 +27,12 @@ export const megaMenus = {
 };
 
 const overlays = {
+  'action-card': {
+    id: 'components-action-menu--action-menu',
+    args: 'actionMenuPreview:highlights',
+    trigger: '.js-action-menu__toggle',
+    panel: '.js-action-menu__card:popover-open',
+  },
   pane: { ...offcanvas, panel: 'dialog:popover-open' },
   modal: { ...offcanvas, args: 'offcanvas__type:modal', panel: 'dialog:modal' },
   gallery: {
@@ -86,6 +92,9 @@ export async function openOverlay(page, { overlay }) {
   await triggerNode.click();
   if (query) await page.keyboard.type(query);
   const selector = await triggerNode.evaluate((control) => {
+    // Native popover invokers expose expanded state without an ARIA attribute.
+    if (control.popoverTargetElement?.matches(':popover-open'))
+      return '#' + CSS.escape(control.popoverTargetElement.id);
     const id = control.getAttribute('aria-controls');
     if (!id || control.getAttribute('aria-expanded') !== 'true')
       throw new Error('The overlay trigger did not expand.');
@@ -97,6 +106,19 @@ export async function openOverlay(page, { overlay }) {
       visible: true,
     },
   );
+  if (overlay === 'action-card') {
+    const bands = await surface.$$eval(
+      '[data-action-menu-highlight] .action-menu__description',
+      (items) =>
+        items
+          .filter((item) => item.checkVisibility())
+          .map(
+            (item) => item.closest('li').dataset.actionMenuTone === 'danger',
+          ),
+    );
+    if (!bands.includes(false) || !bands.includes(true))
+      throw new Error('Missing highlighted or danger action description.');
+  }
   if (Object.hasOwn(megaMenus, overlay)) {
     // The third level must be visible without another disclosure.
     await page.waitForSelector(

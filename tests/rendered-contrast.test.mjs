@@ -415,6 +415,7 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
         variants.map((c) => c.overlay || c.state || c.story),
         [
           'components-announcement--announcement',
+          'action-card',
           'pane',
           'modal',
           'gallery',
@@ -480,7 +481,10 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
       }
     }
   }
-  const originals = cases.filter((c) => !c.bannerPhoto && !c.heroPhoto);
+  // The closed Highlights preview and its open popover share the same args.
+  const originals = cases.filter(
+    (c) => !c.bannerPhoto && !c.heroPhoto && !c.overlay,
+  );
   for (const { id, args, singleVariation } of componentPreviews) {
     const matching = originals.filter((c) => c.story === id && c.args === args);
     assert.equal(

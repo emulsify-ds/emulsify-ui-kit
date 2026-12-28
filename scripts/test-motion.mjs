@@ -1496,21 +1496,36 @@ async function checkFloatingPanels({ page, open, reduced }) {
 
 async function checkActionMenu({ page, open, pair, skin }) {
   const trigger = '.js-action-menu__toggle';
-  await open('components-action-menu--action-menu', trigger);
-  await page.focus(trigger);
-  await pair(
-    '.js-action-menu__list',
-    () => page.keyboard.press('Enter'),
-    () => page.keyboard.press('Escape'),
-    {
-      instantDismissal: await page.evaluate(
-        () => !CSS.supports('overlay: auto'),
-      ),
-      properties: ['opacity', skin === 'air' ? 'scale' : 'translate'],
-      reduced: ['opacity'],
-      self: true,
-    },
+  const viewport = page.viewport();
+  const instantDismissal = await page.evaluate(
+    () => !CSS.supports('overlay: auto'),
   );
+  for (const mode of ['below', 'beside', 'docked']) {
+    const docked = mode === 'docked';
+    if (docked) await page.setViewport({ width: 320, height: 640 });
+    await open(
+      'components-action-menu--action-menu',
+      trigger,
+      mode === 'beside' ? 'actionMenuPreview:operations' : '',
+    );
+    await page.focus(trigger);
+    await pair(
+      '.js-action-menu__card',
+      () => page.keyboard.press('Enter'),
+      () => page.keyboard.press('Escape'),
+      {
+        label: 'Action Menu ' + mode,
+        instantDismissal,
+        properties: [
+          'opacity',
+          !docked && skin === 'air' ? 'scale' : 'translate',
+        ],
+        reduced: ['opacity'],
+        self: true,
+      },
+    );
+  }
+  await page.setViewport(viewport);
 }
 
 async function checkForms({ page, open, pair, reduced, skin }) {

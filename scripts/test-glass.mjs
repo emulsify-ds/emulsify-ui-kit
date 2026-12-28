@@ -58,7 +58,7 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
     '.header__search .search__panel',
     '.main-nav[data-menu-mode="inline"] .main-nav__item--level-0 > .main-nav__menu-list',
     '.main-nav[data-menu-mode="compact"] > .main-nav__toggle[aria-expanded="true"]:not([hidden]) + .main-nav__menu-list-wrapper',
-    '.action-menu__list:popover-open',
+    '.action-menu__card:popover-open',
     '.language[data-language-display="dropdown"] > .language__menu-list-wrapper',
     '.offcanvas__dialog:is(:modal, :popover-open, [inert])',
     '.form-input__picker:modal',
@@ -120,6 +120,14 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
       (side) => parseFloat(style[`border${side}Width`]) > 0,
     );
     if (panel) {
+      if (el.matches('.action-menu__card')) {
+        const alpha = Number(
+          style.backgroundColor.match(/(?:\/ |^rgba\(.+, )([\d.]+)\)$/u)?.[1] ??
+            1,
+        );
+        if (alpha < 0.86)
+          failures.push(label + ' needs denser glass for small text');
+      }
       const count = el.dataset.offcanvasType === 'pane' ? 1 : 4;
       if (surface !== 'regular' || sides.length !== count)
         failures.push(
@@ -681,9 +689,21 @@ await checkStories(
       id: 'components-action-menu--action-menu',
       prepare: openPanel(
         '.js-action-menu__toggle',
-        '.action-menu__list:popover-open',
+        '.action-menu__card:popover-open',
       ),
-      filters: { '.action-menu__list:popover-open': true },
+      filters: {
+        '.action-menu__card:popover-open': true,
+        '.action-menu__list': false,
+      },
+    },
+    {
+      id: 'components-action-menu--action-menu',
+      args: 'actionMenuPreview:operations;action_menu__variant:clean',
+      prepare: openPanel(
+        '.js-action-menu__toggle',
+        '.action-menu__card:popover-open',
+      ),
+      expected: { '.action-menu__toggle[data-cta-variant="clean"]': 'control' },
     },
     {
       id: 'components-navigation-language--language',
