@@ -1,0 +1,167 @@
+// One placement for "below" and the final fallback when neither side fits.
+// Let long content wrap or scroll only on the roomier half of each axis.
+@mixin below {
+  inset: auto;
+  position-area: block-end span-inline-end;
+  place-self: start;
+  max-inline-size: min(
+    20rem,
+    max(50vw + anchor-size(width) / 2 - 4px, 100% - 4px)
+  );
+  max-block-size: max(50dvh - anchor-size(height) / 2 - 8px, 100% - 8px);
+  margin: 4px;
+  margin-inline-start: 0;
+}
+
+@mixin placement {
+  @supports selector(:popover-open) {
+    .action-menu__card {
+      overflow: auto;
+      overscroll-behavior: contain;
+      box-sizing: border-box;
+      inline-size: max-content;
+      min-inline-size: min(14rem, 100vw - 8px);
+      max-inline-size: min(
+        20rem,
+        var(--local-action-menu-width, calc(100vw - 8px))
+      );
+      max-block-size: var(--local-action-menu-height, calc(100dvh - 8px));
+      padding: 0;
+
+      &:popover-open {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    // The header stays put while the actions scroll. Only a header too
+    // tall to leave a single action visible can scroll the whole card.
+    .action-menu__header {
+      flex: none;
+    }
+
+    .action-menu__list {
+      overflow: auto;
+      min-block-size: 36px;
+    }
+
+    @media (width < 30rem) {
+      .action-menu__card {
+        inset: auto 0 0;
+        inline-size: 100%;
+        min-inline-size: 0;
+        max-inline-size: none;
+        max-block-size: 85dvh;
+        margin: 0;
+        padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+      }
+    }
+
+    @media (width >= 30rem) {
+      // Browsers without anchors center natively until the script measures.
+      .action-menu__card[data-action-menu-positioned] {
+        inset: var(--local-action-menu-top) auto auto
+          var(--local-action-menu-left);
+        margin: 0;
+      }
+
+      .action-menu[data-action-menu-placement='beside'] > .action-menu__card {
+        --local-action-menu-origin: left;
+
+        :where([dir='rtl' i]) & {
+          --local-action-menu-origin: right;
+        }
+      }
+
+      .action-menu[data-action-menu-placement='beside'][data-action-menu-alignment='right']
+        > .action-menu__card {
+        --local-action-menu-origin: right;
+
+        :where([dir='rtl' i]) & {
+          --local-action-menu-origin: left;
+        }
+      }
+    }
+  }
+
+  // The button is its own popover's implicit anchor, even without script.
+  @supports (position-area: block-end span-inline-end) and
+    (position-try-fallbacks: flip-block) and
+    (min-inline-size: anchor-size(width)) {
+    @position-try --action-menu-below {
+      @include below;
+    }
+
+    // Keep the bottom inside the viewport even when the button is flush
+    // with the edge. Mirroring the heading offset here can clip the card.
+    @position-try --action-menu-up {
+      inset: auto;
+      position-area: inline-end span-block-start;
+      place-self: end start;
+      max-block-size: max(50dvh + anchor-size(height) / 2 - 8px, 100% - 8px);
+      margin-block: 4px;
+      margin-inline: 8px 4px;
+    }
+
+    @media (width >= 30rem) {
+      .action-menu__card {
+        @include below;
+
+        position-try-fallbacks:
+          flip-block,
+          flip-inline,
+          flip-block flip-inline;
+      }
+
+      .action-menu[data-action-menu-alignment='right'] > .action-menu__card {
+        position-area: block-end span-inline-start;
+        justify-self: end;
+        margin-inline: 4px 0;
+      }
+
+      .action-menu[data-action-menu-placement='beside'] > .action-menu__card {
+        $axis: var(--local-action-menu-axis, 27px);
+
+        // Align the heading or first action with the center of the button.
+        // Clamp the offset at the top of the viewport.
+        inset-block-start: max(
+          anchor-size(height) / 2 - $axis,
+          100% - 100dvh + 4px
+        );
+        position-area: inline-end span-block-end;
+        position-try-fallbacks:
+          --action-menu-up,
+          flip-inline,
+          --action-menu-up flip-inline,
+          --action-menu-below,
+          --action-menu-below flip-block,
+          --action-menu-below flip-inline,
+          --action-menu-below flip-inline flip-block;
+        justify-self: start;
+        max-inline-size: min(20rem, 100% - 12px);
+        max-block-size: max(
+          50dvh + $axis - 4px,
+          min(100dvh - 8px, 100% - anchor-size(height) / 2 + $axis - 4px)
+        );
+        margin-block: 0 4px;
+        margin-inline: 8px 4px;
+      }
+
+      .action-menu[data-action-menu-placement='beside'][data-action-menu-alignment='right']
+        > .action-menu__card {
+        position-area: inline-start span-block-end;
+        position-try-fallbacks:
+          --action-menu-up flip-inline,
+          flip-inline,
+          --action-menu-up,
+          --action-menu-below flip-inline,
+          --action-menu-below flip-inline flip-block,
+          --action-menu-below,
+          --action-menu-below flip-block;
+        justify-self: end;
+        margin-inline: 4px 8px;
+      }
+    }
+  }
+}

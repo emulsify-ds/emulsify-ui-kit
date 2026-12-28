@@ -1,4 +1,5 @@
 @use '../../base' as *;
+@use 'action-menu-placement' as placement;
 
 // Hide Close and the stand-in title outside the dock, including the inline fallback.
 @mixin hide-dock {
@@ -10,6 +11,8 @@
 }
 
 @include structure {
+  @include placement.placement;
+
   .action-menu {
     display: inline-flex;
     max-inline-size: 100%;
@@ -61,12 +64,21 @@
   .action-menu__card {
     --local-action-menu-axis: 27px;
 
-    box-sizing: border-box;
-    padding: 0;
     border: var(--bw-sm, 1px) solid currentColor;
     color: CanvasText;
     overflow-wrap: anywhere;
     background-color: Canvas;
+
+    // Without a heading the first row anchors the card. Account for
+    // its 8px inset and half of the two-line, 52px target.
+    &:has(
+      > .action-menu__header--dock
+        + ul
+        > li:first-child
+        .action-menu__description
+    ) {
+      --local-action-menu-axis: 35px;
+    }
 
     @media (pointer: coarse) {
       &:has(> .action-menu__header--dock) {
@@ -147,6 +159,7 @@
         row-gap: 0;
         align-content: center;
         min-block-size: target-size(52);
+        padding-block: space(2);
 
         > .action-menu__icon {
           grid-row: 1;
