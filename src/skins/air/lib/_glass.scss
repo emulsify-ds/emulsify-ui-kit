@@ -186,10 +186,24 @@ $surfaces: (
 }
 
 // Returns complete paint for a component hook or a glass surface override.
-@function paint($surface, $hover: false, $tint: null, $mix-link: true) {
+@function paint(
+  $surface,
+  $hover: false,
+  $tint: null,
+  $mix-link: true,
+  $minimum-opacity: null
+) {
   $settings: -surface($surface);
   $tint: $tint or map.get($settings, tint);
   $opacity: map.get($settings, opacity);
+
+  // Dense cards can require a stronger ground. Project settings still win.
+  @if $minimum-opacity and $surface == regular {
+    $opacity: var(
+      --glass-opacity,
+      max(#{$minimum-opacity}, var(--local-glass-opacity, 66%))
+    );
+  }
 
   @if $hover {
     @if $mix-link and list.index((regular, control, clear), $surface) {

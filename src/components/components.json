@@ -616,7 +616,6 @@
           "action-menu__icon--open"
         ],
         "dataAttributes": {
-          "data-action-menu-above": [],
           "data-action-menu-alignment": [
             "left",
             "right"
@@ -634,6 +633,9 @@
           ],
           "data-cta-size": [
             "small"
+          ],
+          "data-cta-variant": [
+            "clean"
           ]
         },
         "customProperties": {},

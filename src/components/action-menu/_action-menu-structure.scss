@@ -195,7 +195,7 @@
   @supports not selector(:popover-open) {
     @include hide-dock;
 
-    .action-menu__toggle {
+    .action-menu > .action-menu__toggle {
       display: none;
     }
   }

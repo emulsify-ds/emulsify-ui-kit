@@ -28,6 +28,15 @@
     }
   }
 
+  @include test.it('keeps the project override above a dense panel minimum') {
+    @include test.assert-equal(
+      glass.paint(regular, $minimum-opacity: 94%),
+      string.unquote(
+        'color-mix(in srgb, var(--clr-background) var(--glass-opacity, max(94%, var(--local-glass-opacity, 66%))), transparent)'
+      )
+    );
+  }
+
   @include test.it(
     'retains a custom scroll surface when raising control opacity'
   ) {
