@@ -1,0 +1,78 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Tab Navigation
+description: Links related pages in one or two independently scrolling rows.
+group: Components/Navigation
+status: experimental
+props:
+  type: object
+  properties:
+    tab_navigation__items:
+      type: [array, object, 'null']
+      title: Page links
+      description: Base Navigation links for related pages. Mark the current page with current or the parent of the secondary row with in_active_trail.
+      examples:
+        - - title: View
+            url: /view
+          - title: Edit
+            url: /edit
+            current: true
+          - title: Revisions
+            url: /revisions
+          - title: Delete
+            url: /delete
+    tab_navigation__secondary_items:
+      type: [array, object, 'null']
+      title: Secondary links
+      description: Optional Base Navigation links for the second row. Mark this page with current.
+      default: null
+    tab_navigation__label:
+      type: [string, 'null']
+      title: Landmark label
+      description: Accessible name of the primary navigation landmark.
+      default: Page tabs
+    tab_navigation__secondary_label:
+      type: [string, 'null']
+      title: Secondary landmark label
+      description: Accessible name of the secondary navigation landmark.
+      default: Secondary page tabs
+    tab_navigation__alignment:
+      type: [string, 'null']
+      title: Alignment
+      description: Align both rows to the inline start (left), center or inline end (right).
+      enum: [left, center, right, null]
+      default: left
+    tab_navigation__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: tab-navigation
+    tab_navigation__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    tab_navigation__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    tab_navigation__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    tab_navigation__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.

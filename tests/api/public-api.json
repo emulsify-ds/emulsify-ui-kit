@@ -14061,6 +14061,163 @@
         "slots": [
           "slider__slides_content"
         ]
+      },
+      "tab-navigation": {
+        "block": "tab-navigation",
+        "dataAttributes": {
+          "data-component-background-media": [],
+          "data-menu-compact-width": [],
+          "data-menu-icon-only": [
+            "true"
+          ],
+          "data-menu-mega": [
+            "true"
+          ],
+          "data-menu-scroll": [],
+          "data-menu-scroll-start": [
+            "end",
+            "start"
+          ],
+          "data-menu-submenu-start": [
+            "active-trail"
+          ],
+          "data-menu-toggle": [
+            "root",
+            "submenu"
+          ],
+          "data-tab-navigation-alignment": [
+            "center",
+            "left",
+            "right"
+          ]
+        },
+        "elements": [
+          "tab-navigation__columns",
+          "tab-navigation__item",
+          "tab-navigation__item-label",
+          "tab-navigation__link",
+          "tab-navigation__link-text",
+          "tab-navigation__menu-list",
+          "tab-navigation__menu-list-wrapper",
+          "tab-navigation__overview",
+          "tab-navigation__placeholder",
+          "tab-navigation__scroll-area",
+          "tab-navigation__scroller",
+          "tab-navigation__toggle"
+        ],
+        "hooks": [
+          "--base-scroll-control-background"
+        ],
+        "jsHooks": [
+          "js-menu",
+          "js-menu__columns",
+          "js-menu__fallback-label",
+          "js-menu__link",
+          "js-menu__list",
+          "js-menu__root-panel",
+          "js-menu__scroll",
+          "js-menu__scroller",
+          "js-menu__toggle"
+        ],
+        "modifiers": [
+          "tab-navigation--primary",
+          "tab-navigation--secondary",
+          "tab-navigation__item--active-trail",
+          "tab-navigation__menu-list-wrapper--level-0"
+        ],
+        "props": {
+          "tab_navigation__additional_classes": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "tab_navigation__alignment": {
+            "enum": [
+              "center",
+              "left",
+              "right",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "tab_navigation__attributes": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "object"
+            ]
+          },
+          "tab_navigation__base_class": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "tab_navigation__blockname": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "tab_navigation__items": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array",
+              "object"
+            ]
+          },
+          "tab_navigation__label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "tab_navigation__modifiers": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "tab_navigation__secondary_items": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array",
+              "object"
+            ]
+          },
+          "tab_navigation__secondary_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "slots": []
       }
     },
     "layouts": {}

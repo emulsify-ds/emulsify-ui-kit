@@ -140983,6 +140983,1304 @@ exports[`src/components/navigation/social/social.component.yml schema args 1`] =
 </DocumentFragment>
 `;
 
+exports[`src/components/navigation/tab-navigation/tab-navigation.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <div
+    class="contextual-region tab-navigation"
+    data-cms-region="provided"
+    data-tab-navigation-alignment="left"
+    id="cms-region"
+  >
+    <nav
+      aria-label="Page tabs"
+      class="base-menu js-menu tab-navigation tab-navigation--primary"
+      data-menu-scroll-start="start"
+    >
+      <div
+        class="base-menu__scroll-area tab-navigation__scroll-area"
+      >
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="previous"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show previous menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+            />
+          </svg>
+        </button>
+        <div
+          class="base-menu__scroller js-menu__scroller tab-navigation__scroller"
+        >
+          <ul
+            class="base-menu__list js-menu__list tab-navigation__menu-list tab-navigation__menu-list--level-0"
+            role="list"
+          >
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/view"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      View
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  aria-current="page"
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/edit"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Edit
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/revisions"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Revisions
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/delete"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Delete
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="next"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show next menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/tab-navigation/tab-navigation.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <div
+    class="renamed"
+    data-tab-navigation-alignment="left"
+  >
+    <nav
+      aria-label="Page tabs"
+      class="base-menu js-menu renamed renamed--primary"
+      data-menu-scroll-start="start"
+    >
+      <div
+        class="base-menu__scroll-area renamed__scroll-area"
+      >
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll renamed__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="previous"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show previous menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+            />
+          </svg>
+        </button>
+        <div
+          class="base-menu__scroller js-menu__scroller renamed__scroller"
+        >
+          <ul
+            class="base-menu__list js-menu__list renamed__menu-list renamed__menu-list--level-0"
+            role="list"
+          >
+            <li
+              class="base-menu__item renamed__item renamed__item--level-0"
+            >
+              <div
+                class="base-menu__item-label renamed__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link renamed__link"
+                  href="/view"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text renamed__link-text"
+                    >
+                      View
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item renamed__item renamed__item--level-0"
+            >
+              <div
+                class="base-menu__item-label renamed__item-label"
+              >
+                <a
+                  aria-current="page"
+                  class="base-menu__link js-menu__link renamed__link"
+                  href="/edit"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text renamed__link-text"
+                    >
+                      Edit
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item renamed__item renamed__item--level-0"
+            >
+              <div
+                class="base-menu__item-label renamed__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link renamed__link"
+                  href="/revisions"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text renamed__link-text"
+                    >
+                      Revisions
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item renamed__item renamed__item--level-0"
+            >
+              <div
+                class="base-menu__item-label renamed__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link renamed__link"
+                  href="/delete"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text renamed__link-text"
+                    >
+                      Delete
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll renamed__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="next"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show next menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/tab-navigation/tab-navigation.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <div
+    class="parent__tab-navigation tab-navigation"
+    data-tab-navigation-alignment="left"
+  >
+    <nav
+      aria-label="Page tabs"
+      class="base-menu js-menu tab-navigation tab-navigation--primary"
+      data-menu-scroll-start="start"
+    >
+      <div
+        class="base-menu__scroll-area tab-navigation__scroll-area"
+      >
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="previous"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show previous menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+            />
+          </svg>
+        </button>
+        <div
+          class="base-menu__scroller js-menu__scroller tab-navigation__scroller"
+        >
+          <ul
+            class="base-menu__list js-menu__list tab-navigation__menu-list tab-navigation__menu-list--level-0"
+            role="list"
+          >
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/view"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      View
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  aria-current="page"
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/edit"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Edit
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/revisions"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Revisions
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/delete"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Delete
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="next"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show next menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/tab-navigation/tab-navigation.component.yml schema args 1`] = `
+<DocumentFragment>
+  <div
+    class="tab-navigation"
+    data-tab-navigation-alignment="left"
+  >
+    <nav
+      aria-label="Page tabs"
+      class="base-menu js-menu tab-navigation tab-navigation--primary"
+      data-menu-scroll-start="start"
+    >
+      <div
+        class="base-menu__scroll-area tab-navigation__scroll-area"
+      >
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="previous"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show previous menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+            />
+          </svg>
+        </button>
+        <div
+          class="base-menu__scroller js-menu__scroller tab-navigation__scroller"
+        >
+          <ul
+            class="base-menu__list js-menu__list tab-navigation__menu-list tab-navigation__menu-list--level-0"
+            role="list"
+          >
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/view"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      View
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  aria-current="page"
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/edit"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Edit
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/revisions"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Revisions
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/delete"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Delete
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="next"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show next menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/tab-navigation/tab-navigation.component.yml tab_navigation__alignment = "center" 1`] = `
+<DocumentFragment>
+  <div
+    class="tab-navigation"
+    data-tab-navigation-alignment="center"
+  >
+    <nav
+      aria-label="Page tabs"
+      class="base-menu js-menu tab-navigation tab-navigation--primary"
+      data-menu-scroll-start="start"
+    >
+      <div
+        class="base-menu__scroll-area tab-navigation__scroll-area"
+      >
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="previous"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show previous menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+            />
+          </svg>
+        </button>
+        <div
+          class="base-menu__scroller js-menu__scroller tab-navigation__scroller"
+        >
+          <ul
+            class="base-menu__list js-menu__list tab-navigation__menu-list tab-navigation__menu-list--level-0"
+            role="list"
+          >
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/view"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      View
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  aria-current="page"
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/edit"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Edit
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/revisions"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Revisions
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/delete"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Delete
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="next"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show next menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/tab-navigation/tab-navigation.component.yml tab_navigation__alignment = "left" 1`] = `
+<DocumentFragment>
+  <div
+    class="tab-navigation"
+    data-tab-navigation-alignment="left"
+  >
+    <nav
+      aria-label="Page tabs"
+      class="base-menu js-menu tab-navigation tab-navigation--primary"
+      data-menu-scroll-start="start"
+    >
+      <div
+        class="base-menu__scroll-area tab-navigation__scroll-area"
+      >
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="previous"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show previous menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+            />
+          </svg>
+        </button>
+        <div
+          class="base-menu__scroller js-menu__scroller tab-navigation__scroller"
+        >
+          <ul
+            class="base-menu__list js-menu__list tab-navigation__menu-list tab-navigation__menu-list--level-0"
+            role="list"
+          >
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/view"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      View
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  aria-current="page"
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/edit"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Edit
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/revisions"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Revisions
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/delete"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Delete
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="next"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show next menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/tab-navigation/tab-navigation.component.yml tab_navigation__alignment = "right" 1`] = `
+<DocumentFragment>
+  <div
+    class="tab-navigation"
+    data-tab-navigation-alignment="right"
+  >
+    <nav
+      aria-label="Page tabs"
+      class="base-menu js-menu tab-navigation tab-navigation--primary"
+      data-menu-scroll-start="start"
+    >
+      <div
+        class="base-menu__scroll-area tab-navigation__scroll-area"
+      >
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="previous"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show previous menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+            />
+          </svg>
+        </button>
+        <div
+          class="base-menu__scroller js-menu__scroller tab-navigation__scroller"
+        >
+          <ul
+            class="base-menu__list js-menu__list tab-navigation__menu-list tab-navigation__menu-list--level-0"
+            role="list"
+          >
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/view"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      View
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  aria-current="page"
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/edit"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Edit
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/revisions"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Revisions
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/delete"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Delete
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="next"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show next menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/navigation/tab-navigation/tab-navigation.component.yml tab_navigation__alignment = null 1`] = `
+<DocumentFragment>
+  <div
+    class="tab-navigation"
+    data-tab-navigation-alignment="left"
+  >
+    <nav
+      aria-label="Page tabs"
+      class="base-menu js-menu tab-navigation tab-navigation--primary"
+      data-menu-scroll-start="start"
+    >
+      <div
+        class="base-menu__scroll-area tab-navigation__scroll-area"
+      >
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="previous"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show previous menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+            />
+          </svg>
+        </button>
+        <div
+          class="base-menu__scroller js-menu__scroller tab-navigation__scroller"
+        >
+          <ul
+            class="base-menu__list js-menu__list tab-navigation__menu-list tab-navigation__menu-list--level-0"
+            role="list"
+          >
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/view"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      View
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  aria-current="page"
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/edit"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Edit
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/revisions"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Revisions
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li
+              class="base-menu__item tab-navigation__item tab-navigation__item--level-0"
+            >
+              <div
+                class="base-menu__item-label tab-navigation__item-label"
+              >
+                <a
+                  class="base-menu__link js-menu__link tab-navigation__link"
+                  href="/delete"
+                >
+                  <span>
+                    <span
+                      class="base-menu__link-text tab-navigation__link-text"
+                    >
+                      Delete
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button
+          aria-disabled="true"
+          class="base-menu__scroll-control cta cta--clean js-menu__scroll tab-navigation__scroll-control"
+          data-cta-busy-label="Loading"
+          data-cta-variant="clean"
+          data-menu-scroll="next"
+          disabled=""
+          hidden=""
+          type="button"
+        >
+          <span
+            class="cta__label"
+          >
+            Show next menu items
+          </span>
+          <svg
+            aria-hidden="true"
+            class="cta__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/components/offcanvas/offcanvas.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <div

@@ -13376,6 +13376,212 @@
       }
     },
     {
+      "name": "tab-navigation",
+      "title": "Tab Navigation",
+      "description": "Links related pages in one or two independently scrolling rows.",
+      "group": "Components/Navigation",
+      "status": "experimental",
+      "path": "src/components/navigation/tab-navigation",
+      "props": [
+        {
+          "name": "tab_navigation__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra class names for the component.",
+          "required": false
+        },
+        {
+          "name": "tab_navigation__alignment",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Alignment",
+          "description": "Align both rows to the inline start (left), center or inline end (right).",
+          "required": false,
+          "enum": [
+            "left",
+            "center",
+            "right",
+            null
+          ],
+          "default": "left"
+        },
+        {
+          "name": "tab_navigation__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the outermost element.",
+          "required": false
+        },
+        {
+          "name": "tab_navigation__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "tab-navigation"
+        },
+        {
+          "name": "tab_navigation__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "tab_navigation__items",
+          "type": [
+            "array",
+            "object",
+            "null"
+          ],
+          "title": "Page links",
+          "description": "Base Navigation links for related pages. Mark the current page with current or the parent of the secondary row with in_active_trail.",
+          "required": false
+        },
+        {
+          "name": "tab_navigation__label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Landmark label",
+          "description": "Accessible name of the primary navigation landmark.",
+          "required": false,
+          "default": "Page tabs"
+        },
+        {
+          "name": "tab_navigation__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "tab_navigation__secondary_items",
+          "type": [
+            "array",
+            "object",
+            "null"
+          ],
+          "title": "Secondary links",
+          "description": "Optional Base Navigation links for the second row. Mark this page with current.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "tab_navigation__secondary_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Secondary landmark label",
+          "description": "Accessible name of the secondary navigation landmark.",
+          "required": false,
+          "default": "Secondary page tabs"
+        }
+      ],
+      "slots": [],
+      "includes": [
+        "base"
+      ],
+      "docs": "src/components/navigation/tab-navigation/tab-navigation.docs.js",
+      "styling": {
+        "block": "tab-navigation",
+        "elements": [
+          "tab-navigation__columns",
+          "tab-navigation__item",
+          "tab-navigation__item-label",
+          "tab-navigation__link",
+          "tab-navigation__link-text",
+          "tab-navigation__menu-list",
+          "tab-navigation__menu-list-wrapper",
+          "tab-navigation__overview",
+          "tab-navigation__placeholder",
+          "tab-navigation__scroll-area",
+          "tab-navigation__scroller",
+          "tab-navigation__toggle"
+        ],
+        "modifiers": [
+          "tab-navigation--primary",
+          "tab-navigation--secondary",
+          "tab-navigation__item--active-trail",
+          "tab-navigation__menu-list-wrapper--level-0"
+        ],
+        "dataAttributes": {
+          "data-component-background-media": [],
+          "data-menu-compact-width": [],
+          "data-menu-icon-only": [
+            "true"
+          ],
+          "data-menu-mega": [
+            "true"
+          ],
+          "data-menu-scroll": [],
+          "data-menu-scroll-start": [
+            "end",
+            "start"
+          ],
+          "data-menu-submenu-start": [
+            "active-trail"
+          ],
+          "data-menu-toggle": [
+            "root",
+            "submenu"
+          ],
+          "data-tab-navigation-alignment": [
+            "center",
+            "left",
+            "right"
+          ]
+        },
+        "customProperties": {
+          "--base-scroll-control-background": "var(--clr-layer)"
+        },
+        "hooks": [
+          "js-menu",
+          "js-menu__columns",
+          "js-menu__fallback-label",
+          "js-menu__link",
+          "js-menu__list",
+          "js-menu__root-panel",
+          "js-menu__scroll",
+          "js-menu__scroller",
+          "js-menu__toggle"
+        ],
+        "sharedClasses": [
+          "base-menu",
+          "base-menu__item",
+          "base-menu__item-label",
+          "base-menu__label",
+          "base-menu__link",
+          "base-menu__link-text",
+          "base-menu__list",
+          "base-menu__panel",
+          "base-menu__scroll-area",
+          "base-menu__scroll-control",
+          "base-menu__scroller",
+          "base-menu__toggle"
+        ]
+      }
+    },
+    {
       "name": "table",
       "title": "Table",
       "description": "Native data table with header associations and keyboard scrolling when needed.",

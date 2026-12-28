@@ -315,6 +315,44 @@ test.each([
   },
 );
 
+test.each([false, true])(
+  'keeps the current page visible after fonts load until the reader scrolls (RTL %s)',
+  (rtl) => {
+    const { menu, links, scroller, move, expandContent, resize } = render({
+      rtl,
+    });
+    const current = links[4];
+    current.classList.add('js-menu__link');
+    current.setAttribute('aria-current', rtl ? 'true' : 'page');
+    attach(menu);
+    expect(Math.abs(scroller.scrollLeft)).toBe(340);
+
+    // A font swap expands the links before this one by ten pixels.
+    const rect = current.getBoundingClientRect;
+    const offset = rtl ? -10 : 10;
+    current.getBoundingClientRect = () => ({
+      left: rect().left + offset,
+      right: rect().right + offset,
+    });
+    expandContent(610);
+    flush();
+    expect(Math.abs(scroller.scrollLeft)).toBe(350);
+
+    // A wider viewport clamps scrollLeft to zero without reader input.
+    resize(800);
+    flush();
+    resize(200);
+    flush();
+    expect(Math.abs(scroller.scrollLeft)).toBe(350);
+
+    move(100);
+    flush();
+    expandContent(620);
+    flush();
+    expect(Math.abs(scroller.scrollLeft)).toBe(100);
+  },
+);
+
 test('observes a replaced list and resets the row on unload', () => {
   const { menu, scroller, list, next } = render({ start: 'end' });
   attach(menu);
