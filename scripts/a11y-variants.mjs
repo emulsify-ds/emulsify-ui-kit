@@ -1216,6 +1216,9 @@ async function reviewRenderedSurfaceContrast(
     // All skins can clip labels. Axe cannot resolve Classic's background
     // behind the accent pseudo-element, including in both editor previews.
     '.tabs__nav',
+    // The same accent is a background gradient on the current page link.
+    // Measure the ink over its actual tile or the unboxed second row.
+    '.tab-navigation__link[aria-current]',
     skin === 'air' ? airPaintSurfaces : null,
     ...requiredSurfaces,
     extraScope,
