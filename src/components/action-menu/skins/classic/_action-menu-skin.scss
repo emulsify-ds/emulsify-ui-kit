@@ -1,0 +1,30 @@
+@use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
+@use '../../action-menu-styles' as actions;
+
+@include skin {
+  .action-menu__item > :is(a, button):is(:hover, :focus-visible) {
+    @include actions.hover;
+  }
+
+  @include actions.rows {
+    @include interaction.press;
+  }
+  @supports selector(:popover-open) {
+    .action-menu__list {
+      @include interaction.panel(popover);
+      @include layer-surface(var(--clr-layer));
+
+      padding: space(8);
+      border-color: var(--clr-border);
+      border-radius: var(--r-md);
+      color: var(--clr-body);
+      box-shadow: 0 space(8) space(20)
+        color-mix(in srgb, var(--clr-body) 12%, transparent);
+
+      @media (forced-colors: active) {
+        border-color: CanvasText;
+      }
+    }
+  }
+}

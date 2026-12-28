@@ -36,7 +36,11 @@
     $open: '[open]';
     $closed: '[inert]';
   }
-  @if $picker or $kind == dialog {
+  @if $kind == popover {
+    $open: ':popover-open';
+    $closed: ':not(:popover-open)';
+  }
+  @if $picker or $kind == dialog or $kind == popover {
     $effects: (opacity, scale, display, overlay);
   }
 

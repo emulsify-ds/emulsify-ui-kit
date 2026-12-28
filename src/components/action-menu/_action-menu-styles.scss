@@ -1,0 +1,44 @@
+@use '../../base' as *;
+
+@mixin rows {
+  .action-menu__item > :is(a, button) {
+    @include interaction-transition(background-color, $category: feedback);
+
+    cursor: pointer;
+    border: 0;
+    border-radius: var(--r-sm);
+    font: inherit;
+    color: var(--clr-body);
+    text-decoration: none;
+    background: transparent;
+
+    @content;
+  }
+
+  .action-menu__item[data-action-menu-tone='danger'] > :is(a, button) {
+    // Keep error ink readable over the layer, including its hover wash.
+    --local-action-menu-error: color-mix(
+      in srgb,
+      var(--clr-error) 68%,
+      var(--clr-body)
+    );
+
+    color: var(--local-action-menu-error);
+
+    @supports (color: light-dark(white, black)) {
+      --local-action-menu-error: light-dark(
+        color-mix(in srgb, var(--clr-error) 68%, var(--clr-body)),
+        color-mix(in srgb, var(--clr-error) 35%, var(--clr-body))
+      );
+    }
+  }
+
+  .action-menu__item:not([data-action-menu-tone='danger'])
+    + .action-menu__item[data-action-menu-tone='danger'] {
+    border-block-start: var(--bw-sm) solid var(--clr-border);
+  }
+}
+
+@mixin hover {
+  background-color: color-mix(in srgb, currentColor 7%, transparent);
+}
