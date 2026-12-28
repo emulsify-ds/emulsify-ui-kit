@@ -64,8 +64,12 @@ export const actionMenuExamples = [
     args: { actionMenuPreview: 'operations' },
   },
   {
-    name: 'Components/Action Menu: Icon Only',
-    args: { actionMenuPreview: 'iconOnly' },
+    name: 'Components/Action Menu: Highlights',
+    args: { actionMenuPreview: 'highlights' },
+  },
+  {
+    name: 'Components/Action Menu: No Header',
+    args: { actionMenuPreview: 'noHeader' },
   },
   {
     name: 'Components/Action Menu: Long List',
