@@ -17,11 +17,11 @@ Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for t
 ## Requirements
 
 - Node.js 26.13.0 or later. The repository selects Node 26 LTS in `.nvmrc`.
-- Emulsify Core 5.0 or later at release. For prerelease builds, use the [pinned Core draft](#use-the-emulsify-cli) and Storybook 11.0.5.
+- Emulsify Core 5.0 or later at release. For prerelease builds, use the [pinned Core draft](#use-the-emulsify-cli) and Storybook 11.1.0.
 - Browsers that support Baseline Widely available features. [Browser support policy](AGENTS.md#browser-support)
 - Emulsify CLI 2.6.0 or later at release to install this system and rewrite component IDs. For prerelease builds, [build the pinned CLI](AGENTS.md#setup-and-commands).
 
-Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git dependencies so npm 12 can install the locked Core revision. For browser checks, install Chrome and set `PUPPETEER_EXECUTABLE_PATH` to its executable. With npm 12, each project controls which dependency install scripts can run. If you rely on Puppeteer to download Chrome, approve its installer in the project running the tests. [Core runtime setup](https://github.com/emulsify-ds/emulsify-core/blob/b6b1e1d0869cd4aee7b086b2bce2752c9536fcfc/docs/migration-5x.md#upgrade-the-runtime)
+Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git dependencies so npm 12 can install the locked Core revision. For browser checks, install Chrome and set `PUPPETEER_EXECUTABLE_PATH` to its executable. With npm 12, each project controls which dependency install scripts can run. If you rely on Puppeteer to download Chrome, approve its installer in the project running the tests. [Core runtime setup](https://github.com/emulsify-ds/emulsify-core/blob/70bfd97b0582e7dd9f25d4fb6898c7978569a81d/docs/migration-5x.md#upgrade-the-runtime)
 
 ## Get started
 
@@ -29,7 +29,7 @@ Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git depende
 
 The examples below target the 2.0 release. For a prerelease install, [build the pinned CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout.
 
-For step 128 the kit temporarily locks [Core commit `b6b1e1d`](https://github.com/emulsify-ds/emulsify-core/commit/b6b1e1d0869cd4aee7b086b2bce2752c9536fcfc) over HTTPS so Drupal can load the shared pointer light module. Return to `codex/release-5.0.0` once it includes the fix. To install that exact revision, export `KIT` to the absolute path of the kit checkout. In the starter, replace the Core install command in either example with these commands. The `--allow-git=root` flag lets npm 12 fetch this direct Git dependency for this install.
+The kit pins [Core commit `70bfd97`](https://github.com/emulsify-ds/emulsify-core/commit/70bfd97b0582e7dd9f25d4fb6898c7978569a81d) from `codex/release-5.0.0`. To install that exact revision, export `KIT` to the absolute path of the kit checkout. In the starter, replace the Core install command in either example with these commands. The `--allow-git=root` flag lets npm 12 fetch this direct Git dependency for this install.
 
 ```sh
 core=$(node -p "require(process.env.KIT + '/package-lock.json').packages['node_modules/@emulsify/core'].resolved")
@@ -238,7 +238,7 @@ window.Drupal.behaviors ??= {};
 window.once = once;
 ```
 
-To enable component Docs with the pinned Core draft, run `npm install -D -E storybook@11.0.5 @storybook/addon-docs@11.0.5`. Add `'@storybook/addon-docs'` to `configOverrides.addons` in `config/emulsify-core/storybook/main.js`. Keep the starter’s default export and any other addons. Match any Storybook packages your project declares to Core’s exact patch. [Upgrade an existing Storybook](docs/migration-2.0.md#storybook)
+To enable component Docs with the pinned Core draft, run `npm install -D -E storybook@11.1.0 @storybook/addon-docs@11.1.0`. Add `'@storybook/addon-docs'` to `configOverrides.addons` in `config/emulsify-core/storybook/main.js`. Keep the starter’s default export and any other addons. Match any Storybook packages your project declares to Core’s exact patch. [Upgrade an existing Storybook](docs/migration-2.0.md#storybook)
 
 For direct iframe previews in the Drupal starter, add `<link rel="icon" href="./favicon.svg">` to `config/emulsify-core/storybook/preview-head.html` to use the bundled icon.
 
