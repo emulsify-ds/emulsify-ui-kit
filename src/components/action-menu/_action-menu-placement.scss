@@ -18,6 +18,10 @@
     .action-menu__card {
       overflow: auto;
       overscroll-behavior: contain;
+
+      // The display transition keeps flex until the fade ends, after
+      // :popover-open stops matching. Keep the header above the list.
+      flex-direction: column;
       box-sizing: border-box;
       inline-size: max-content;
       min-inline-size: min(14rem, 100vw - 8px);
@@ -30,7 +34,6 @@
 
       &:popover-open {
         display: flex;
-        flex-direction: column;
       }
     }
 
