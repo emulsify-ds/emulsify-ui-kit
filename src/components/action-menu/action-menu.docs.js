@@ -93,12 +93,13 @@ Use this \`links--dropbutton.html.twig\` for operation links. Replace \`emulsify
     {% if ajax %}
       {{ attach_library('core/components.emulsify-ui-kit--cta') }}
       {% set original = link['#attributes']|default({}) %}
-      {{ link|merge({'#attributes': original|merge({
+      {% set button = original|merge({
         class: original.class|default([])|merge(['cta', 'cta--secondary']),
         'data-cta-variant': 'secondary',
         'data-cta-size': 'small',
         'data-cta-tone': tone,
-      }})|render }}
+      }) %}
+      {{ link|merge({'#attributes': button})|render }}
     {% else %}
       {{ include('emulsify-ui-kit:cta', {
         cta__text: item.text ~ '',
