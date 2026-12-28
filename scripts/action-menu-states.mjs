@@ -60,11 +60,11 @@ async function reveal({ page, settle }, button, coarse) {
           rows.every(
             (node) =>
               node.getBoundingClientRect().height >=
-              (node.querySelector('.action-menu__description') ? 52 : minimum),
+              (node.querySelector('.action-menu__description') ? 56 : minimum),
           ),
       };
     },
-    coarse ? 44 : 36,
+    coarse ? 48 : 40,
   );
   assert.deepEqual(result, {
     named: true,

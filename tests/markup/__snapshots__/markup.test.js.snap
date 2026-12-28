@@ -10706,7 +10706,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-2 role sets the 2 step of the spacing scale. action-menu audio-player back-to-top base disclosure form-input forms jump-menu list offcanvas process-list section table teaser text video"
+              data-token-keywords="--space-2 role sets the 2 step of the spacing scale. audio-player back-to-top base disclosure form-input forms jump-menu list offcanvas process-list section table teaser text video"
             >
               <button
                 aria-label="Copy --space-2"
@@ -10730,7 +10730,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0.125rem
               </code>
               <p>
-                Used by action-menu, audio-player, back-to-top, base, disclosure, form-input, forms, jump-menu, list, offcanvas, process-list, section, table, teaser, text, video.
+                Used by audio-player, back-to-top, base, disclosure, form-input, forms, jump-menu, list, offcanvas, process-list, section, table, teaser, text, video.
               </p>
             </li>
             <li

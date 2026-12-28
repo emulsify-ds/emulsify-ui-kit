@@ -69,21 +69,23 @@
     overflow-wrap: anywhere;
     background-color: Canvas;
 
-    // Without a heading the first row anchors the card. Account for
-    // its 8px inset and half of the two-line, 52px target.
+    // Without a header, align to the first action's center. Allow for
+    // the 1px edge, 8px list inset and half the target height.
+    &:has(> .action-menu__header--dock) {
+      --local-action-menu-axis: 29px;
+
+      @media (pointer: coarse) {
+        --local-action-menu-axis: 33px;
+      }
+    }
+
     &:has(
       > .action-menu__header--dock
         + ul
         > li:first-child
         .action-menu__description
     ) {
-      --local-action-menu-axis: 35px;
-    }
-
-    @media (pointer: coarse) {
-      &:has(> .action-menu__header--dock) {
-        --local-action-menu-axis: 31px;
-      }
+      --local-action-menu-axis: 37px;
     }
   }
 
@@ -147,8 +149,8 @@
       align-items: center;
       box-sizing: border-box;
       inline-size: 100%;
-      min-block-size: target-size(36);
-      padding: space(4) space(20);
+      min-block-size: target-size(40);
+      padding: space(8) space(20);
       text-align: start;
       overflow-wrap: anywhere;
       white-space: normal;
@@ -158,8 +160,8 @@
         grid-template-columns: auto minmax(0, 1fr);
         row-gap: 0;
         align-content: center;
-        min-block-size: target-size(52);
-        padding-block: space(2);
+        min-block-size: target-size(56);
+        padding-block: space(4);
 
         > .action-menu__icon {
           grid-row: 1;
@@ -176,7 +178,7 @@
       }
 
       @media (pointer: coarse) {
-        min-block-size: target-size(44);
+        min-block-size: target-size(48);
       }
     }
   }
