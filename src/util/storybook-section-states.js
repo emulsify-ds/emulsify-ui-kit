@@ -58,6 +58,35 @@ export const tabsBackgrounds = [
   { name: 'Components/Tabs: Photo', args: { background: 'photo' } },
 ];
 
+export const loadingExamples = [
+  {
+    name: 'Components/Loading: Orbit',
+    args: {
+      loading__style: 'orbit',
+      loading__size: 'small',
+      loading__show_label: true,
+    },
+  },
+  {
+    name: 'Components/Loading: Dash',
+    args: { loading__style: 'dash', loading__size: 'large' },
+  },
+  {
+    name: 'Components/Loading: Indeterminate Bar',
+    args: { loading__style: 'indeterminateBar' },
+  },
+  {
+    name: 'Components/Loading: Teaser Grid',
+    args: {
+      loading__style: 'bar',
+      loading__value: 42,
+      loading__show_value: true,
+      loading__message: 'Loading more workshops',
+      showTeaserGrid: true,
+    },
+  },
+];
+
 export const highlightTags = {
   name: 'Components/Tags: Color Accents',
   args: { showColorAccents: true },

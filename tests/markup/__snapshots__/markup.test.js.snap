@@ -9028,7 +9028,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-200 palette sets the 200 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner callout code container cta disclosure error-summary footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-200 palette sets the 200 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner callout code container cta disclosure error-summary footer form-input forms gallery jump-menu language link-group loading main offcanvas pager process-list pull-quote search section slider social stats-group table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-200"
@@ -9052,7 +9052,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #ccecfa
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, callout, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, callout, code, container, cta, disclosure, error-summary, footer, form-input, forms, gallery, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -9086,7 +9086,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group loading main offcanvas pager process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-300"
@@ -9110,7 +9110,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #99d9f4
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -9228,7 +9228,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-800 palette sets the 800 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-800 palette sets the 800 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group loading main offcanvas pager process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-800"
@@ -9252,7 +9252,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #005f89
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -9402,7 +9402,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-1000 palette sets the 1000 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group list logo main offcanvas page-title pager placeholder process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--pal-brand-1000 palette sets the 1000 step of the brand blue ramp. accordion announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group list loading logo main offcanvas page-title pager placeholder process-list pull-quote search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --pal-brand-1000"
@@ -9426,7 +9426,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #00202e
               </code>
               <p>
-                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, list, logo, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by accordion, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, list, loading, logo, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -9518,7 +9518,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-accent-400 palette sets the 400 step of the accent orange ramp. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group table tabs teaser video"
+              data-token-keywords="--pal-accent-400 palette sets the 400 step of the accent orange ramp. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group loading main offcanvas pager process-list search section slider social stats-group table tabs teaser video"
             >
               <button
                 aria-label="Copy --pal-accent-400"
@@ -9542,7 +9542,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #ffca69
               </code>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, table, tabs, teaser, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, table, tabs, teaser, video.
               </p>
             </li>
             <li
@@ -10764,7 +10764,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-8 role sets the 8 step of the spacing scale. announcement audio-player back-to-top banner breadcrumbs callout code container cta detail-list disclosure error-summary footer form-input forms gallery header jump-menu language list main offcanvas pager process-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
+              data-token-keywords="--space-8 role sets the 8 step of the spacing scale. announcement audio-player back-to-top banner breadcrumbs callout code container cta detail-list disclosure error-summary footer form-input forms gallery header jump-menu language list loading main offcanvas pager process-list search section slider social stats-group status table tabs tags teaser text text-with-media video"
             >
               <button
                 aria-label="Copy --space-8"
@@ -10788,7 +10788,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0.5rem
               </code>
               <p>
-                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, list, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
+                Used by announcement, audio-player, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, gallery, header, jump-menu, language, list, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, table, tabs, tags, teaser, text, text-with-media, video.
               </p>
             </li>
             <li
@@ -15495,7 +15495,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration skin sets the default motion duration. accordion announcement audio-player back-to-top banner base code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group main offcanvas pager process-list search section slider social stats-group status tabs tags teaser video"
+              data-token-keywords="--mo-duration skin sets the default motion duration. accordion announcement audio-player back-to-top banner base code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group loading main offcanvas pager process-list search section slider social stats-group status tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-duration"
@@ -15542,12 +15542,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, tabs, tags, teaser, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, tabs, tags, teaser, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing skin sets the default motion easing curve. accordion announcement audio-player back-to-top banner base code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group main offcanvas pager search section slider social stats-group status tabs tags teaser video"
+              data-token-keywords="--mo-easing skin sets the default motion easing curve. accordion announcement audio-player back-to-top banner base code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group loading main offcanvas pager search section slider social stats-group status tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-easing"
@@ -15594,7 +15594,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, main, offcanvas, pager, search, section, slider, social, stats-group, status, tabs, tags, teaser, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, loading, main, offcanvas, pager, search, section, slider, social, stats-group, status, tabs, tags, teaser, video.
               </p>
             </li>
             <li
@@ -15703,7 +15703,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-feedback skin times hover and focus changes to color, shadows and opacity. accordion announcement audio-player back-to-top banner base code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group main offcanvas pager process-list search section slider social stats-group status tabs tags teaser video"
+              data-token-keywords="--mo-duration-feedback skin times hover and focus changes to color, shadows and opacity. accordion announcement audio-player back-to-top banner base code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group loading main offcanvas pager process-list search section slider social stats-group status tabs tags teaser video"
             >
               <button
                 aria-label="Copy --mo-duration-feedback"
@@ -15750,7 +15750,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, tabs, tags, teaser, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, tabs, tags, teaser, video.
               </p>
             </li>
             <li
@@ -21833,7 +21833,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-link role sets the link color in the active colorway variation. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group main offcanvas pager process-list search section slider social stats-group table tabs teaser video"
+              data-token-keywords="--clr-link role sets the link color in the active colorway variation. accordion announcement audio-player back-to-top banner code container cta disclosure footer form-input forms gallery jump-menu language link-group loading main offcanvas pager process-list search section slider social stats-group table tabs teaser video"
             >
               <button
                 aria-label="Copy --clr-link"
@@ -21916,7 +21916,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, table, tabs, teaser, video.
+                Used by accordion, announcement, audio-player, back-to-top, banner, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, table, tabs, teaser, video.
               </p>
             </li>
             <li
@@ -126214,6 +126214,499 @@ exports[`src/components/list/list.component.yml schema args 1`] = `
        Share the meeting notes 
     </li>
   </ul>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <div
+    class="contextual-region loading"
+    data-cms-region="provided"
+    data-loading-size="medium"
+    data-loading-style="arc"
+    id="cms-region"
+  >
+    <svg
+      aria-label="Loading"
+      class="loading__ring"
+      fill="none"
+      focusable="false"
+      role="progressbar"
+      stroke="currentColor"
+      stroke-width="3"
+      viewBox="0 0 32 32"
+    >
+      <circle
+        class="loading__stroke"
+        cx="16"
+        cy="16"
+        pathLength="100"
+        r="14"
+        stroke-dasharray="25 75"
+        stroke-linecap="round"
+      />
+    </svg>
+    <div
+      aria-hidden="true"
+      class="loading__label"
+    >
+      Loading
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <div
+    class="renamed"
+    data-loading-size="medium"
+    data-loading-style="arc"
+  >
+    <svg
+      aria-label="Loading"
+      class="renamed__ring"
+      fill="none"
+      focusable="false"
+      role="progressbar"
+      stroke="currentColor"
+      stroke-width="3"
+      viewBox="0 0 32 32"
+    >
+      <circle
+        class="renamed__stroke"
+        cx="16"
+        cy="16"
+        pathLength="100"
+        r="14"
+        stroke-dasharray="25 75"
+        stroke-linecap="round"
+      />
+    </svg>
+    <div
+      aria-hidden="true"
+      class="renamed__label"
+    >
+      Loading
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <div
+    class="loading parent__loading"
+    data-loading-size="medium"
+    data-loading-style="arc"
+  >
+    <svg
+      aria-label="Loading"
+      class="loading__ring"
+      fill="none"
+      focusable="false"
+      role="progressbar"
+      stroke="currentColor"
+      stroke-width="3"
+      viewBox="0 0 32 32"
+    >
+      <circle
+        class="loading__stroke"
+        cx="16"
+        cy="16"
+        pathLength="100"
+        r="14"
+        stroke-dasharray="25 75"
+        stroke-linecap="round"
+      />
+    </svg>
+    <div
+      aria-hidden="true"
+      class="loading__label"
+    >
+      Loading
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml loading__size = "large" 1`] = `
+<DocumentFragment>
+  <div
+    class="loading"
+    data-loading-size="large"
+    data-loading-style="arc"
+  >
+    <svg
+      aria-label="Loading"
+      class="loading__ring"
+      fill="none"
+      focusable="false"
+      role="progressbar"
+      stroke="currentColor"
+      stroke-width="3"
+      viewBox="0 0 32 32"
+    >
+      <circle
+        class="loading__stroke"
+        cx="16"
+        cy="16"
+        pathLength="100"
+        r="14"
+        stroke-dasharray="25 75"
+        stroke-linecap="round"
+      />
+    </svg>
+    <div
+      aria-hidden="true"
+      class="loading__label"
+    >
+      Loading
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml loading__size = "medium" 1`] = `
+<DocumentFragment>
+  <div
+    class="loading"
+    data-loading-size="medium"
+    data-loading-style="arc"
+  >
+    <svg
+      aria-label="Loading"
+      class="loading__ring"
+      fill="none"
+      focusable="false"
+      role="progressbar"
+      stroke="currentColor"
+      stroke-width="3"
+      viewBox="0 0 32 32"
+    >
+      <circle
+        class="loading__stroke"
+        cx="16"
+        cy="16"
+        pathLength="100"
+        r="14"
+        stroke-dasharray="25 75"
+        stroke-linecap="round"
+      />
+    </svg>
+    <div
+      aria-hidden="true"
+      class="loading__label"
+    >
+      Loading
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml loading__size = "small" 1`] = `
+<DocumentFragment>
+  <div
+    class="loading"
+    data-loading-size="small"
+    data-loading-style="arc"
+  >
+    <svg
+      aria-label="Loading"
+      class="loading__ring"
+      fill="none"
+      focusable="false"
+      role="progressbar"
+      stroke="currentColor"
+      stroke-width="3"
+      viewBox="0 0 32 32"
+    >
+      <circle
+        class="loading__stroke"
+        cx="16"
+        cy="16"
+        pathLength="100"
+        r="14"
+        stroke-dasharray="25 75"
+        stroke-linecap="round"
+      />
+    </svg>
+    <div
+      aria-hidden="true"
+      class="loading__label"
+    >
+      Loading
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml loading__size = null 1`] = `
+<DocumentFragment>
+  <div
+    class="loading"
+    data-loading-size="medium"
+    data-loading-style="arc"
+  >
+    <svg
+      aria-label="Loading"
+      class="loading__ring"
+      fill="none"
+      focusable="false"
+      role="progressbar"
+      stroke="currentColor"
+      stroke-width="3"
+      viewBox="0 0 32 32"
+    >
+      <circle
+        class="loading__stroke"
+        cx="16"
+        cy="16"
+        pathLength="100"
+        r="14"
+        stroke-dasharray="25 75"
+        stroke-linecap="round"
+      />
+    </svg>
+    <div
+      aria-hidden="true"
+      class="loading__label"
+    >
+      Loading
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml loading__style = "arc" 1`] = `
+<DocumentFragment>
+  <div
+    class="loading"
+    data-loading-size="medium"
+    data-loading-style="arc"
+  >
+    <svg
+      aria-label="Loading"
+      class="loading__ring"
+      fill="none"
+      focusable="false"
+      role="progressbar"
+      stroke="currentColor"
+      stroke-width="3"
+      viewBox="0 0 32 32"
+    >
+      <circle
+        class="loading__stroke"
+        cx="16"
+        cy="16"
+        pathLength="100"
+        r="14"
+        stroke-dasharray="25 75"
+        stroke-linecap="round"
+      />
+    </svg>
+    <div
+      aria-hidden="true"
+      class="loading__label"
+    >
+      Loading
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml loading__style = "bar" 1`] = `
+<DocumentFragment>
+  <div
+    class="loading"
+    data-loading-size="medium"
+    data-loading-style="bar"
+  >
+    <div
+      class="loading__label"
+      id="loading-Loading-label"
+    >
+      Loading
+    </div>
+    <div
+      aria-hidden="true"
+      class="loading__percentage"
+    />
+    <div
+      aria-describedby="loading-Loading-message"
+      aria-labelledby="loading-Loading-label"
+      class="loading__track"
+      role="progressbar"
+    >
+      <div
+        class="loading__fill"
+      />
+    </div>
+    <div
+      class="loading__message"
+      id="loading-Loading-message"
+    />
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml loading__style = "dash" 1`] = `
+<DocumentFragment>
+  <div
+    class="loading"
+    data-loading-size="medium"
+    data-loading-style="dash"
+  >
+    <svg
+      aria-label="Loading"
+      class="loading__ring"
+      fill="none"
+      focusable="false"
+      role="progressbar"
+      stroke="currentColor"
+      stroke-width="3"
+      viewBox="0 0 32 32"
+    >
+      <circle
+        class="loading__rail"
+        cx="16"
+        cy="16"
+        r="14"
+      />
+      <circle
+        class="loading__stroke"
+        cx="16"
+        cy="16"
+        pathLength="100"
+        r="14"
+        stroke-dasharray="16 84"
+        stroke-linecap="round"
+      />
+    </svg>
+    <div
+      aria-hidden="true"
+      class="loading__label"
+    >
+      Loading
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml loading__style = "orbit" 1`] = `
+<DocumentFragment>
+  <div
+    class="loading"
+    data-loading-size="medium"
+    data-loading-style="orbit"
+  >
+    <svg
+      aria-label="Loading"
+      class="loading__ring"
+      fill="none"
+      focusable="false"
+      role="progressbar"
+      stroke="currentColor"
+      stroke-width="3"
+      viewBox="0 0 32 32"
+    >
+      <circle
+        class="loading__rail"
+        cx="16"
+        cy="16"
+        r="10"
+      />
+      <circle
+        class="loading__stroke"
+        cx="16"
+        cy="16"
+        pathLength="100"
+        r="14"
+        stroke-dasharray="16 84"
+        stroke-linecap="round"
+      />
+    </svg>
+    <div
+      aria-hidden="true"
+      class="loading__label"
+    >
+      Loading
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml loading__style = null 1`] = `
+<DocumentFragment>
+  <div
+    class="loading"
+    data-loading-size="medium"
+    data-loading-style="arc"
+  >
+    <svg
+      aria-label="Loading"
+      class="loading__ring"
+      fill="none"
+      focusable="false"
+      role="progressbar"
+      stroke="currentColor"
+      stroke-width="3"
+      viewBox="0 0 32 32"
+    >
+      <circle
+        class="loading__stroke"
+        cx="16"
+        cy="16"
+        pathLength="100"
+        r="14"
+        stroke-dasharray="25 75"
+        stroke-linecap="round"
+      />
+    </svg>
+    <div
+      aria-hidden="true"
+      class="loading__label"
+    >
+      Loading
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/loading/loading.component.yml schema args 1`] = `
+<DocumentFragment>
+  <div
+    class="loading"
+    data-loading-size="medium"
+    data-loading-style="arc"
+  >
+    <svg
+      aria-label="Loading"
+      class="loading__ring"
+      fill="none"
+      focusable="false"
+      role="progressbar"
+      stroke="currentColor"
+      stroke-width="3"
+      viewBox="0 0 32 32"
+    >
+      <circle
+        class="loading__stroke"
+        cx="16"
+        cy="16"
+        pathLength="100"
+        r="14"
+        stroke-dasharray="25 75"
+        stroke-linecap="round"
+      />
+    </svg>
+    <div
+      aria-hidden="true"
+      class="loading__label"
+    >
+      Loading
+    </div>
+  </div>
 </DocumentFragment>
 `;
 

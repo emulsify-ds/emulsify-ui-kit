@@ -11,7 +11,7 @@ import {
   checkColdHeroEntrance,
   checkHeroEntrance,
 } from './entrance-check.mjs';
-import { rollingStats } from './storybook-cases.mjs';
+import { loadingStory, rollingStats } from './storybook-cases.mjs';
 import { startPaletteServer, storybookGlobals } from './storybook-globals.mjs';
 
 // Pin the expected tempos independently of the CSS under test, in milliseconds.
@@ -1762,6 +1762,114 @@ async function checkPress({ open, page, skin, reduced }) {
   }
 }
 
+/** Check the indicator itself, including the properties of its reduced loop. */
+async function checkLoading({ open, page, skin, reduced }) {
+  const label = `${skin} Loading reduced=${reduced}`;
+  for (const [style, part, property, duration] of [
+    ['arc', 'loading__ring', 'rotate', 1000],
+    ['orbit', 'loading__ring', 'rotate', 1000],
+    ['dash', 'loading__ring', 'rotate', 1750],
+    ['indeterminateBar', 'loading__fill', 'transform'],
+    ['busy', '::after', 'rotate', 1000],
+  ]) {
+    const busy = style === 'busy';
+    const selector = busy ? 'button.cta[data-cta-busy]' : '.loading';
+    if (busy) {
+      await open(
+        'components-cta--cta',
+        selector,
+        'cta__element:button;busy:!true',
+      );
+      await settle(page, selector);
+    } else await open(loadingStory, selector, 'loading__style:' + style);
+    const effects = await page.$eval(selector, (root) =>
+      root.getAnimations({ subtree: true }).map(({ effect, playState }) => {
+        const { duration, iterations } = effect.getTiming();
+        const frames = effect.getKeyframes();
+        const properties = new Set(frames.flatMap(Object.keys));
+        for (const key of ['offset', 'computedOffset', 'easing', 'composite'])
+          properties.delete(key);
+        return {
+          part: effect.pseudoElement ?? effect.target.classList[0],
+          properties: [...properties],
+          fades: new Set(frames.map((frame) => frame.opacity)).size > 1,
+          looping: playState === 'running' && iterations === Infinity,
+          duration,
+        };
+      }),
+    );
+    const detail = `${label} ${style} ${JSON.stringify(effects)}`;
+    if (skin === 'none' || (busy && reduced)) {
+      assert.deepEqual(effects, [], detail);
+      continue;
+    }
+    const dash = style === 'dash' && !reduced;
+    assert.equal(effects.length, dash ? 2 : 1, detail);
+    for (const loop of effects) {
+      assert.ok(loop.looping && loop.duration > 0, detail);
+      if (reduced) assert.ok(loop.fades && loop.duration >= 2000, detail);
+      else if (duration) assert.equal(loop.duration, duration, detail);
+    }
+    assert.equal(effects[0].part, part, detail);
+    assert.deepEqual(
+      effects[0].properties,
+      [reduced ? 'opacity' : property],
+      detail,
+    );
+    if (style === 'indeterminateBar' && !reduced) {
+      const directions = await page.$eval('.loading', (root) => {
+        const fill = root.querySelector('.loading__fill');
+        root.parentElement.dir = 'rtl';
+        const rtl = getComputedStyle(fill).animationDirection;
+        root.dir = 'ltr';
+        return [rtl, getComputedStyle(fill).animationDirection];
+      });
+      assert.deepEqual(directions, ['reverse', 'normal'], detail);
+    }
+    if (dash) {
+      assert.equal(effects[1].part, 'loading__stroke', detail);
+      assert.ok(effects[1].properties.includes('strokeDasharray'), detail);
+    }
+  }
+
+  // Update the mounted bar. Rerendering the story would skip its transition.
+  const bar = '.loading__track[role="progressbar"][aria-valuenow="25"]';
+  await open(loadingStory, bar, 'loading__style:bar;loading__value:25');
+  const progress = await page.$eval(bar, (track) => {
+    const fill = track.querySelector('.loading__fill');
+    const percent = () =>
+      Math.round(
+        (100 * fill.getBoundingClientRect().width) / track.clientWidth,
+      );
+    const before = percent();
+    track.setAttribute('aria-valuenow', '75');
+    fill.style.setProperty('--loading-value', '75%');
+    const effects = track.getAnimations({ subtree: true });
+    const properties = effects.map(({ transitionProperty }) =>
+      transitionProperty === 'inline-size' ? 'width' : transitionProperty,
+    );
+    const change = effects.find((effect) => effect instanceof CSSTransition);
+    if (change) change.currentTime = change.effect.getTiming().duration / 2;
+    const midway = percent();
+    change?.finish();
+    const after = percent();
+    // A platform that writes a physical width must still control the fill.
+    fill.style.width = '40%';
+    for (const effect of fill.getAnimations()) effect.finish();
+    return { before, midway, after, inlineWidth: percent(), properties };
+  });
+  assert.equal(progress.before, 25, label);
+  assert.equal(progress.after, 75, label);
+  assert.equal(progress.inlineWidth, 40, label);
+  if (reduced || skin === 'none') {
+    assert.deepEqual(progress.properties, [], label);
+    assert.equal(progress.midway, 75, label);
+  } else {
+    assert.deepEqual(progress.properties, ['width'], label);
+    assert.ok(progress.midway > 25 && progress.midway < 75, label);
+  }
+}
+
 /** Compare each entrance on the first frame, including any stagger. */
 async function checkFirstFrame(
   { page, open, skin, reduced },
@@ -1965,6 +2073,7 @@ const coverage = [
   ['Slider selection reversal', checkSlider],
   ['Hover and keyboard focus', checkFeedback],
   ['Press and release', checkPress],
+  ['Loading indicators and busy CTA', checkLoading],
   ['Stats Group entrance', checkEntrance],
   ['Ambient gradient motion', checkAmbient],
   ['Stats Group rolling numerals', checkRolling],

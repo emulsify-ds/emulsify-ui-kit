@@ -21,6 +21,7 @@ const dedicated = [
   'header',
   'hero',
   'language',
+  'loading',
   'main',
   'offcanvas',
   'process-list',

@@ -63,11 +63,13 @@
   }
 
   .loading__track:not([aria-valuenow]) .loading__fill {
+    inline-size: 25%;
     margin-inline: auto;
   }
 
   .loading__fill {
-    inline-size: var(--loading-value, 25%);
+    // The component supplies the measured value inline, like Code’s line limit.
+    inline-size: var(--loading-value);
     block-size: 100%;
     background: currentColor;
   }

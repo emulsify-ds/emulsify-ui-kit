@@ -13026,9 +13026,7 @@
           "loading__stroke",
           "loading__track"
         ],
-        "hooks": [
-          "--loading-value"
-        ],
+        "hooks": [],
         "jsHooks": [],
         "modifiers": [],
         "props": {

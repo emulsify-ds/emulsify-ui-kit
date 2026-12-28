@@ -9018,12 +9018,7 @@
             "orbit"
           ]
         },
-        "customProperties": {
-          "--loading-value": "25%"
-        },
-        "customPropertyLayers": {
-          "--loading-value": "structure"
-        },
+        "customProperties": {},
         "hooks": [],
         "sharedClasses": []
       }
