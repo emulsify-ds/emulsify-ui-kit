@@ -2842,6 +2842,12 @@
           "true"
         ],
         "data-cta-previous-disabled": [],
+        "data-cta-size": [
+          "small"
+        ],
+        "data-cta-tone": [
+          "danger"
+        ],
         "data-cta-variant": [
           "clean",
           "link",
@@ -3033,7 +3039,31 @@
             "boolean"
           ]
         },
+        "cta__size": {
+          "enum": [
+            "default",
+            "small",
+            null
+          ],
+          "nullable": true,
+          "required": false,
+          "type": [
+            "string"
+          ]
+        },
         "cta__text": {
+          "nullable": true,
+          "required": false,
+          "type": [
+            "string"
+          ]
+        },
+        "cta__tone": {
+          "enum": [
+            "danger",
+            "default",
+            null
+          ],
           "nullable": true,
           "required": false,
           "type": [
@@ -10770,6 +10800,164 @@
   },
   "experimental": {
     "components": {
+      "action-menu": {
+        "behavior": "emulsifyActionMenu",
+        "block": "action-menu",
+        "dataAttributes": {
+          "data-action-menu-above": [],
+          "data-action-menu-alignment": [
+            "left",
+            "right"
+          ],
+          "data-action-menu-positioned": [],
+          "data-action-menu-tone": [
+            "danger"
+          ],
+          "data-cta-size": [
+            "small"
+          ]
+        },
+        "elements": [
+          "action-menu__icon",
+          "action-menu__item",
+          "action-menu__list",
+          "action-menu__toggle"
+        ],
+        "events": {
+          "dispatches": [],
+          "handles": []
+        },
+        "hooks": [],
+        "jsHooks": [
+          "js-action-menu",
+          "js-action-menu__list",
+          "js-action-menu__toggle"
+        ],
+        "modifiers": [],
+        "props": {
+          "action_menu__additional_classes": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "action_menu__alignment": {
+            "enum": [
+              "left",
+              "right",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "action_menu__attributes": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "object"
+            ]
+          },
+          "action_menu__base_class": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "action_menu__blockname": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "action_menu__id": {
+            "nullable": false,
+            "required": true,
+            "type": [
+              "string"
+            ]
+          },
+          "action_menu__items": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array",
+              "object"
+            ]
+          },
+          "action_menu__label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "action_menu__main_action": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "object"
+            ]
+          },
+          "action_menu__modifiers": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "action_menu__show_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "boolean"
+            ]
+          },
+          "action_menu__size": {
+            "enum": [
+              "default",
+              "small",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "action_menu__variant": {
+            "enum": [
+              "clean",
+              "primary",
+              "secondary",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "slots": []
+      },
       "back-to-top": {
         "behavior": "emulsifyBackToTop",
         "block": "back-to-top",

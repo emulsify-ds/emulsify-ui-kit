@@ -804,6 +804,9 @@ The Slider props and `slider__slides_content` slot still apply. Update custom ma
   - If you used an earlier 2.0 preview, install `assets/icons/arrow-down.svg` and check selectors that assumed the icon followed the label. Both styles now put the arrow first. Remove `--disclosure-border-color` from saved settings because the body no longer has a border. `--disclosure-color` sets the summary color and `--disclosure-color-hover` sets the arrow color on hover.
 - **Footer** is experimental in 2.0. Place it after the main landmark for site branding, grouped navigation, social links, legal information, and an optional parent organization. Use the row or columns layout and supply normalized link groups through `footer__menus`. Basic and Home now use Footer in place of their Storybook-only partial. [Footer](../src/components/footer/footer.docs.js)
 - **Section Navigation** is experimental in 2.0. Install `navigation/section` and pass a normalized tree in `section__items`. The landmark shows up to three levels, identifies the current page, and switches to a disclosure in narrow containers. The current branch starts open, and readers can expand other branches. [Section Navigation](../src/components/navigation/section/section.docs.js)
+- **Action Menu** is experimental in 2.0. Install `action-menu` for a native popover of links and
+  buttons, including row operations in a scrolling Table. Give each list a unique `action_menu__id`.
+  See the [dropbutton recipe](../src/components/action-menu/action-menu.docs.js).
 - **Tab Navigation** is experimental in 2.0. Install `navigation/tab-navigation` to link related pages. Pass links in `tab_navigation__items` and optional `tab_navigation__secondary_items`. Use `current` for the page and `in_active_trail` for its parent. Keep Tabs for switching panels on one page. [Drupal local tasks and WordPress examples](../src/components/navigation/tab-navigation/tab-navigation.docs.js)
 - **Jump Menu** is experimental in 2.0. Install `navigation/jump-menu` to link to headings or sections and mark the current area as readers scroll. Use the default list for formatted text or set `jump_menu__layout: 'bar'` for a sticky row of short links. Use `jump_menu__targets: 'sections'` to scan section elements. Pass `jump_menu__items` for links that also work without JavaScript. [Jump Menu](../src/components/navigation/jump-menu/jump-menu.docs.js)
 - **Language Navigation** is experimental in 2.0. Install `navigation/language` for a list, two-language toggle, or dropdown of links to the current page’s translations. Supply endonyms and language tags through `language__items`. Each choice shows a badge with its primary language subtag. [Language Navigation](../src/components/navigation/language/language.docs.js)
@@ -984,6 +987,7 @@ Update references on `Drupal.behaviors` and calls such as `once.remove()` in the
 | Component | Previous behavior | 2.0 behavior | Previous once key | 2.0 once key |
 | --- | --- | --- | --- | --- |
 | Accordion | `accordion` | `emulsifyAccordion` | `accordion`, `accordion-fragment`, `accordion-toggle` | `emulsify-accordion`, `emulsify-accordion-fragment`, `emulsify-accordion-toggle` |
+| Action Menu | | `emulsifyActionMenu` | | `emulsify-action-menu` |
 | CTA disclosure | | `emulsifyCta` | | `emulsify-cta-toggle` |
 | Base Navigation | `menuToggle` | `emulsifyMenu` | `emulsify-menu`, `emulsify-menu-toggle` | `emulsify-menu` |
 | Main Navigation | `mainNav` | `emulsifyMainNav` | `emulsify-main-navigation` | `emulsify-main-nav` |
@@ -999,6 +1003,10 @@ Announcement, Header, Offcanvas, Status, Table, and Video keep their behavior na
 ### Button and Link → CTA
 
 The `cta` schema name is **Call to Action**.
+
+Existing CTAs retain their variant and dimensions. Set `cta__tone: danger` for a destructive action and
+`cta__size: small` for a compact one. For Forms submit buttons, pass `button--danger` or `button--small`
+in the class list. Explicit CTA props take precedence. Continue to use `--cta-*` hooks for project overrides.
 
 Buttons can opt into `cta__busy` and a translated `cta__busy_label`. Dispatch `emulsify:set-busy` with `detail: { busy }` around requests. [CTA integration](../src/components/cta/cta.docs.js) shows how to avoid a second Drupal AJAX progress indicator and how to clear the state in WordPress.
 

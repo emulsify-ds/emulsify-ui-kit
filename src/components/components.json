@@ -373,6 +373,205 @@
       }
     },
     {
+      "name": "action-menu",
+      "title": "Action Menu",
+      "description": "Groups related actions behind a button.",
+      "group": "Components",
+      "status": "experimental",
+      "path": "src/components/action-menu",
+      "props": [
+        {
+          "name": "action_menu__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra class names for the component.",
+          "required": false
+        },
+        {
+          "name": "action_menu__alignment",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Alignment",
+          "description": "Align the list to the inline start (left) or inline end (right) of its button.",
+          "required": false,
+          "enum": [
+            "left",
+            "right",
+            null
+          ],
+          "default": "left"
+        },
+        {
+          "name": "action_menu__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the outermost element.",
+          "required": false
+        },
+        {
+          "name": "action_menu__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "action-menu"
+        },
+        {
+          "name": "action_menu__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "action_menu__id",
+          "type": "string",
+          "title": "ID",
+          "description": "Unique ID of this action list on the page.",
+          "required": true
+        },
+        {
+          "name": "action_menu__items",
+          "type": [
+            "array",
+            "object",
+            "null"
+          ],
+          "title": "Actions",
+          "description": "Actions with text, optional url, icon, tone, button_type and attributes, or content containing one rendered link or button.",
+          "required": false
+        },
+        {
+          "name": "action_menu__label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Label",
+          "description": "Accessible name of the button that shows the actions.",
+          "required": false,
+          "default": "Actions"
+        },
+        {
+          "name": "action_menu__main_action",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Main action",
+          "description": "Optional CTA beside the toggle, with text, url, icon and attributes.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "action_menu__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "action_menu__show_label",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show label",
+          "description": "Show the label beside the chevron. A main action always gets an icon-only toggle.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "action_menu__size",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "CTA size",
+          "description": "Size of the toggle and main action.",
+          "required": false,
+          "enum": [
+            "default",
+            "small",
+            null
+          ],
+          "default": "default"
+        },
+        {
+          "name": "action_menu__variant",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "CTA variant",
+          "description": "CTA style for the toggle and main action.",
+          "required": false,
+          "enum": [
+            "secondary",
+            "primary",
+            "clean",
+            null
+          ],
+          "default": "secondary"
+        }
+      ],
+      "slots": [],
+      "includes": [
+        "cta",
+        "icon"
+      ],
+      "behavior": "emulsifyActionMenu",
+      "docs": "src/components/action-menu/action-menu.docs.js",
+      "styling": {
+        "block": "action-menu",
+        "elements": [
+          "action-menu__icon",
+          "action-menu__item",
+          "action-menu__list",
+          "action-menu__toggle"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-action-menu-above": [],
+          "data-action-menu-alignment": [
+            "left",
+            "right"
+          ],
+          "data-action-menu-positioned": [],
+          "data-action-menu-tone": [
+            "danger"
+          ],
+          "data-cta-size": [
+            "small"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [
+          "js-action-menu",
+          "js-action-menu__list",
+          "js-action-menu__toggle"
+        ],
+        "sharedClasses": []
+      }
+    },
+    {
       "name": "announcement",
       "title": "Announcement",
       "description": "A full-width notice with a heading, short message, and optional actions and dismissal.",
@@ -3316,6 +3515,22 @@
           "default": false
         },
         {
+          "name": "cta__size",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Size",
+          "description": "Use small for a compact label and icon, with less padding on primary and secondary actions.",
+          "required": false,
+          "enum": [
+            "default",
+            "small",
+            null
+          ],
+          "default": "default"
+        },
+        {
           "name": "cta__text",
           "type": [
             "string",
@@ -3324,6 +3539,22 @@
           "title": "Label",
           "description": "Descriptive action text.",
           "required": false
+        },
+        {
+          "name": "cta__tone",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Tone",
+          "description": "Use danger for a destructive action.",
+          "required": false,
+          "enum": [
+            "default",
+            "danger",
+            null
+          ],
+          "default": "default"
         },
         {
           "name": "cta__url",
@@ -3379,6 +3610,12 @@
             "true"
           ],
           "data-cta-previous-disabled": [],
+          "data-cta-size": [
+            "small"
+          ],
+          "data-cta-tone": [
+            "danger"
+          ],
           "data-cta-variant": [
             "clean",
             "link",
@@ -3397,9 +3634,9 @@
           "--cta-background-color-hover": [
             "#{glass.paint(control, $hover: true)}",
             "color-mix(in srgb, var(--clr-link) 8%, var(--clr-background))",
-            "color-mix(in srgb, var(--clr-link), var(--clr-body))",
             "var(--clr-background)",
-            "var(--clr-link)"
+            "var(--local-cta-hover-fill, color-mix(in srgb, var(--clr-link), var(--clr-body)))",
+            "var(--local-cta-hover-fill, var(--clr-link))"
           ],
           "--cta-border-color": [
             "currentColor",
@@ -3411,20 +3648,21 @@
             "var(--r-sm)"
           ],
           "--cta-color": [
-            "var(--clr-background)",
-            "var(--clr-heading)",
-            "var(--clr-link)"
+            "var(--local-cta-ink, var(--clr-background))",
+            "var(--local-cta-ink, var(--clr-heading))",
+            "var(--local-cta-ink, var(--clr-link))"
           ],
           "--cta-color-hover": [
-            "color-mix(in srgb, var(--clr-link-hover) 93%, var(--clr-background))",
-            "var(--clr-background)",
-            "var(--clr-heading)",
-            "var(--clr-link-hover)"
+            "var(--local-cta-hover-ink, color-mix(in srgb, var(--clr-link-hover) 93%, var(--clr-background)))",
+            "var(--local-cta-hover-ink, var(--clr-background))",
+            "var(--local-cta-hover-ink, var(--clr-heading))",
+            "var(--local-cta-hover-ink, var(--clr-link-hover))"
           ],
           "--cta-gap": "#{space(8)}",
           "--cta-padding": [
             "#{space(12)} #{space(24)}",
-            "#{space(8)} #{space(16)}"
+            "#{space(8)} #{space(16)}",
+            "0 #{space(12)}"
           ]
         },
         "customPropertyLayers": {

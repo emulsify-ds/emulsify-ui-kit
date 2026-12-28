@@ -35,6 +35,12 @@ Use phrasing markup with its own formatting in the label slot.
 
 Set \`cta__modifiers\` to \`['primary']\` for the main filled action, \`['secondary']\` for an outlined supporting action, \`['link']\` for an underlined action, or \`['clean']\` for an unfilled action with an underline on hover and keyboard focus. Use the element that matches the behavior. An anchor goes to a URL, a button performs an action, and a span provides a non-interactive label.
 
+Set \`cta__tone: 'danger'\` for a destructive action. Primary uses the error fill. Secondary uses error ink on the label and edge. Link and Clean use error ink on the text. The ink adjusts to the background so the words remain readable. Keep the consequence in the label and ask for confirmation on the page.
+
+Set \`cta__size: 'small'\` for caption text and a 16px icon. Small primary and secondary actions also use 12px of inline padding and a minimum height of 32px with a mouse or 44px with a coarse pointer. Each option defaults to \`default\`. The \`--cta-*\` hooks still apply.
+
+Keep two equally important actions side by side. Use [Action Menu](./?path=/docs/components-action-menu--docs) to group several operations on one record, or Select to choose a form value.
+
 For a destination in Air or Classic, the **Link** underline sweeps out and back. The **Clean** underline grows on hover or keyboard focus and recedes when you leave. With reduced motion it switches immediately. Primary and secondary actions keep their button styling. Try **Base → Typography → Link Underlines** to compare the two effects.
 
 Set \`cta__element: 'button'\` and pass the controlled region’s ID in \`cta__controls\` for a disclosure. By default, render the region visible in the same document. The button appears when the behavior attaches and the region starts collapsed. Set \`cta__expanded: true\` to start open. Accordion passes \`cta__attributes: { hidden: false }\` to render the toggle from first paint with \`aria-expanded\` based on \`cta__expanded\`. When opting into this markup, render the controlled region in the matching state and provide a readable fallback without JavaScript.
@@ -65,6 +71,8 @@ Disclosure buttons use \`aria-controls\` and \`aria-expanded\`. With \`cta__clos
 Use a short label that names the action or destination, such as “View event details”. Use a primary CTA for the main next step and secondary CTAs for supporting actions. Use regular anchors in body copy.
 
 ## Integration
+
+For Forms submit buttons, add \`button--danger\` or \`button--small\` to the button’s classes. For example, set \`#attributes['class']\` to \`['button--danger', 'button--small']\` on a Drupal submit element. Explicit tone and size props take precedence.
 
 Pass slot variables by name when including this component (\`cta__content\`). Drupal themes with \`enforce_prop_schemas: true\` can use these slots.
 
