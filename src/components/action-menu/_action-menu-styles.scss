@@ -2,8 +2,7 @@
 
 // Both skins use the same information hierarchy and mobile entrance.
 @mixin card($edge) {
-  .action-menu__header,
-  .action-menu__item + .action-menu__item[data-action-menu-highlight] {
+  .action-menu__header {
     border-color: $edge;
 
     @media (forced-colors: active) {
@@ -19,7 +18,10 @@
     font-size: font-size('caption');
     font-weight: font-weight('primary-regular');
     line-height: line-height('normal');
-    color: color-mix(in srgb, var(--clr-body) 72%, transparent);
+    color: var(
+      --local-action-menu-help,
+      color-mix(in srgb, var(--clr-body) 72%, transparent)
+    );
   }
 
   .action-menu__item {
@@ -31,16 +33,30 @@
       line-height: line-height('tight');
     }
 
+    .action-menu__description {
+      @include state-transition(color, $category: feedback);
+    }
+
     &[data-action-menu-highlight] {
+      // Tint with the undiluted role, even when the text needs more contrast.
+      $accent: var(--local-action-menu-accent, var(--clr-link));
+
+      border-color: color-mix(in srgb, $accent 32%, transparent);
       color: var(--clr-link);
-      background-color: color-mix(in srgb, currentColor 6%, transparent);
+      background-color: color-mix(in srgb, $accent 12%, transparent);
 
       .action-menu__description {
         color: inherit;
       }
+
+      @media (forced-colors: active) {
+        border-color: CanvasText;
+      }
     }
 
     &[data-action-menu-tone='danger'] {
+      --local-action-menu-accent: var(--clr-error);
+
       // Keep error ink readable through the tint and hover wash together.
       color: color-mix(in srgb, var(--clr-error) 68%, var(--clr-body));
 
@@ -53,7 +69,10 @@
     }
 
     > :is(a, button) {
-      @include interaction-transition(background-color, $category: feedback);
+      @include interaction-transition(
+        (background-color, color),
+        $category: feedback
+      );
 
       cursor: pointer;
       border: 0;
@@ -67,6 +86,18 @@
       background: transparent;
 
       @content;
+    }
+
+    // Body ink can already be white. Leave room to brighten ordinary
+    // actions without dimming the link and danger colors of the bands.
+    @supports (color: light-dark(white, black)) {
+      &:where(:not([data-action-menu-highlight], [data-action-menu-tone]))
+        > :is(a, button) {
+        color: light-dark(
+          currentColor,
+          color-mix(in srgb, currentColor 92%, transparent)
+        );
+      }
     }
 
     .action-menu__label:has(+ .action-menu__description) {
@@ -113,9 +144,18 @@
   background-color: color-mix(in srgb, currentColor 4%, transparent);
 
   @supports (color: light-dark(white, black)) {
+    --local-action-menu-help: light-dark(
+      color-mix(in srgb, var(--clr-body) 72%, transparent),
+      color-mix(in srgb, var(--clr-body) 88%, transparent)
+    );
+
+    color: light-dark(
+      currentColor,
+      color-mix(in srgb, currentColor 76%, white)
+    );
     background-color: light-dark(
       color-mix(in srgb, currentColor 4%, transparent),
-      rgb(0 0 0 / 8%)
+      rgb(0 0 0 / 34%)
     );
   }
 }

@@ -82,7 +82,26 @@ async function reveal({ page, settle }, button, coarse) {
   });
 }
 
-async function keyboard({ page, open, settle }) {
+// Check the fill, label and help together in the dark preview.
+async function darkFeedback({ page, hoverControl, settle }, action) {
+  const paints = () =>
+    action.evaluate((el) => [
+      getComputedStyle(el).backgroundColor,
+      getComputedStyle(el.querySelector('.action-menu__label')).color,
+      getComputedStyle(el.querySelector('.action-menu__description')).color,
+    ]);
+  const rest = await paints();
+  await hoverControl(page, action);
+  const hover = await paints();
+  for (const [i, name] of ['background', 'label', 'description'].entries())
+    assert.notEqual(hover[i], rest[i], 'Dark hover changes the ' + name);
+  await page.mouse.move(1, 1);
+  await settle();
+  return { paints, hover };
+}
+
+async function keyboard(ctx) {
+  const { page, open, settle, skin } = ctx;
   await open(story, 'actionMenuPreview:highlights');
   // Keep the next Tab inside the document. A dialog opened by the page
   // should remember the original trigger when it takes focus.
@@ -113,10 +132,27 @@ async function keyboard({ page, open, settle }) {
   await settle();
   const actions = await page.$$(list + ' :is(a, button)');
   assert.equal(actions.length, 4);
+  let feedback;
+  if (skin !== 'none') {
+    const bands = await page.$$eval(list + ' li', (items) =>
+      items.map((item) => getComputedStyle(item).backgroundColor),
+    );
+    assert.equal(
+      new Set(bands).size,
+      3,
+      'Distinct ordinary, Publish and Delete fills',
+    );
+    if (await page.evaluate(() => matchMedia('(hover: hover)').matches))
+      feedback = await darkFeedback(ctx, actions[0]);
+  }
   const labels = [];
   for (const item of actions) {
     await page.keyboard.press('Tab');
     assert.ok(await item.evaluate((el) => el.matches(':focus-visible')));
+    if (feedback && item === actions[0]) {
+      await settle();
+      assert.deepEqual(await feedback.paints(), feedback.hover);
+    }
     labels.push(
       await item.evaluate((el) => {
         const label = document.getElementById(
