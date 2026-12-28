@@ -10735,7 +10735,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--space-4 role sets the 4 step of the spacing scale. accordion action-menu audio-player back-to-top banner base callout code detail-list disclosure error-summary footer form-input forms jump-menu language link-group list main offcanvas pager process-list pull-quote search section slider stats-group status tab-navigation tabs tags teaser text video"
+              data-token-keywords="--space-4 role sets the 4 step of the spacing scale. accordion audio-player back-to-top banner base callout code detail-list disclosure error-summary footer form-input forms jump-menu language link-group list main offcanvas pager process-list pull-quote search section slider stats-group status tab-navigation tabs tags teaser text video"
             >
               <button
                 aria-label="Copy --space-4"
@@ -10759,7 +10759,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 0.25rem
               </code>
               <p>
-                Used by accordion, action-menu, audio-player, back-to-top, banner, base, callout, code, detail-list, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, list, main, offcanvas, pager, process-list, pull-quote, search, section, slider, stats-group, status, tab-navigation, tabs, tags, teaser, text, video.
+                Used by accordion, audio-player, back-to-top, banner, base, callout, code, detail-list, disclosure, error-summary, footer, form-input, forms, jump-menu, language, link-group, list, main, offcanvas, pager, process-list, pull-quote, search, section, slider, stats-group, status, tab-navigation, tabs, tags, teaser, text, video.
               </p>
             </li>
             <li
@@ -13224,7 +13224,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--lh-tight skin sets the tight line height. code teaser"
+              data-token-keywords="--lh-tight skin sets the tight line height. action-menu code teaser"
             >
               <button
                 aria-label="Copy --lh-tight"
@@ -13271,7 +13271,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by code, teaser.
+                Used by action-menu, code, teaser.
               </p>
             </li>
             <li

@@ -25,6 +25,12 @@
   .action-menu__item {
     color: var(--clr-body);
 
+    // Keep a label and its help together inside the row's block padding.
+    .action-menu__label,
+    .action-menu__description {
+      line-height: line-height('tight');
+    }
+
     &[data-action-menu-highlight] {
       color: var(--clr-link);
       background-color: color-mix(in srgb, currentColor 6%, transparent);

@@ -19,7 +19,7 @@ async function reveal({ page, settle }, button, coarse) {
   await page.waitForSelector(visible);
   await settle();
   const result = await button.evaluate(
-    (button, minimum) => {
+    (button, { single, described, padding }) => {
       const card = button.popoverTargetElement;
       const box = card.getBoundingClientRect();
       const actions = card.querySelector('ul[role="list"]');
@@ -59,12 +59,16 @@ async function reveal({ page, settle }, button, coarse) {
           rows.length > 0 &&
           rows.every(
             (node) =>
+              parseFloat(getComputedStyle(node).paddingBlockStart) >= padding &&
+              parseFloat(getComputedStyle(node).paddingBlockEnd) >= padding &&
               node.getBoundingClientRect().height >=
-              (node.querySelector('.action-menu__description') ? 56 : minimum),
+                (node.querySelector('.action-menu__description')
+                  ? described
+                  : single),
           ),
       };
     },
-    coarse ? 48 : 40,
+    { single: 48, described: 64, padding: 12 },
   );
   assert.deepEqual(result, {
     named: true,
@@ -384,6 +388,8 @@ async function records(ctx, coarse, fallback) {
       );
       if (fallback || width === 320)
         assert.ok(range > 0, 'Expected a scrolling Table');
+      // Wait for the new direction and scroll offset to paint before tapping.
+      await settle();
       await reveal(ctx, button, coarse);
       const choices = await page.$$eval(list + ' :is(a, button)', (items) =>
         items.map((item) => {
