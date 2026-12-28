@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [157 · Loading](refinement-prompts.md#157-loading) · `2.0/157-loading` — Add a Loading component with three rings and a bar.
 - [ ] [158 · Colorway Builder](refinement-prompts.md#158-colorway-builder) · `2.0/158-colorway-builder` — Rebuild the guide around creating one new colorway from five seeds.
 - [ ] [159 · Structure only](refinement-prompts.md#159-structure-only) · `2.0/159-structure-only` — Measure Structure only, remove what isn't function, and hold it with budgets.
 - [ ] [160 · Agent guides](refinement-prompts.md#160-agent-guides) · `2.0/160-agent-guides` — Write and prove agent guides for creating a skin and a colorway.
@@ -371,3 +370,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [154 · Process List](refinement-prompts.md#154-process-list) · `2.0/154-process-list` · [#369](https://github.com/emulsify-ds/emulsify-ui-kit/pull/369) — Show numbered steps and dated milestones vertically or in columns, with optional alternating timeline entries.
 - [x] [155 · Tags](refinement-prompts.md#155-tags) · `2.0/155-tags` · [#370](https://github.com/emulsify-ds/emulsify-ui-kit/pull/370) — Show bold labels in soft, outline and plain styles with a separate filter removal link.
 - [x] [156 · Tabs](refinement-prompts.md#156-tabs) · `2.0/156-tabs` · [#371](https://github.com/emulsify-ds/emulsify-ui-kit/pull/371) — Align the heading, introduction and scrolling tab bar above plain panels.
+- [x] [157 · Loading](refinement-prompts.md#157-loading) · `2.0/157-loading` · [#372](https://github.com/emulsify-ds/emulsify-ui-kit/pull/372) — Add a Loading component with three rings and a bar.

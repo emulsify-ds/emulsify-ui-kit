@@ -788,6 +788,7 @@ The Slider props and `slider__slides_content` slot still apply. Update custom ma
 
 ### New components
 
+- **Loading** is experimental in 2.0. Use a ring or bar for a pending task. Pass `loading__value` for known progress. Existing busy CTAs need no changes. [Loading and Drupal progress bars](../src/components/loading/loading.docs.js)
 - **Hero** (stable) presents a page introduction with optional media and up to two calls to action. [Hero props](#hero)
 - **Teaser** (stable) presents a single linked item in a grid or list, including a card style. [Card migration](#card--teaser)
 - **Detail List** (stable) groups labels and values in a description list, with optional decorative icons. Pass facts in `detail_list__items` and follow-up content in `detail_list__suffix_content`. Use the shared container props for the section.

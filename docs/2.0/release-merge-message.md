@@ -1,9 +1,9 @@
 feat!: release emulsify ui kit 2.0
 
-Emulsify UI Kit now ships 49 components (38 stable, 11 experimental) and 3 layouts, with 19
+Emulsify UI Kit now ships 50 components (38 stable, 12 experimental) and 3 layouts, with 20
 additions since 1.11.0. New stable components include Aside, Detail List, Embed, Hero, Page Title,
 Stats Group, Tags and Teaser. New experimental components include Back to Top, Disclosure,
-Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Process List,
+Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List,
 Section Navigation and Slider.
 Choose Air or Classic, compose sections with colorways, gradients and media, and preview changes
 in Storybook 11. Emergency actions keep their text readable as focus and hover change. Accordion
