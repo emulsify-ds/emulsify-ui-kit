@@ -1288,6 +1288,36 @@ async function reviewRenderedSurfaceContrast(
     for (const item of await measureRenderedContrast(page, [...selections]))
       measurements.set(item.selector, item);
   }
+  // A scrolling tab bar clips the ink of labels outside its current view.
+  // Measure each missing label in view without changing the selected tab.
+  for (const [target, measured] of measurements) {
+    if (measured.complete || measured.ratios.length) continue;
+    const bar = '.tabs__nav[data-tabs-overflow]';
+    const original = await page.$eval(
+      target,
+      (label, nav) => label.closest(nav)?.scrollLeft,
+      bar,
+    );
+    if (original == null) continue;
+    try {
+      const [visible] = await measureRenderedContrast(
+        page,
+        [target],
+        null,
+        'center',
+      );
+      if (visible) measurements.set(target, visible);
+    } finally {
+      await page.$eval(
+        target,
+        (label, nav, left) =>
+          label.closest(nav).scrollTo({ left, behavior: 'instant' }),
+        bar,
+        original,
+      );
+    }
+  }
+
   const result = issues.flatMap((issue) => {
     if (!candidates.includes(issue)) return [issue];
     const measured = measurements.get(selectionByIssue.get(issue.selector));
