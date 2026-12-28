@@ -1,0 +1,97 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Action Menu
+description: Groups related actions behind a button.
+group: Components
+status: experimental
+libraryOverrides:
+  dependencies: [core/drupal, core/once]
+props:
+  type: object
+  required: [action_menu__id]
+  properties:
+    action_menu__id:
+      type: string
+      title: ID
+      description: Unique ID of this action list on the page.
+      pattern: '^\S+$'
+      examples: ['article-actions']
+    action_menu__items:
+      type: [array, object, 'null']
+      title: Actions
+      description: Actions with text, optional url, icon, tone, button_type and attributes, or content containing one rendered link or button.
+      examples:
+        - - text: Duplicate
+            url: /articles/1/duplicate
+            icon: copy
+          - text: Delete
+            url: /articles/1/delete
+            icon: delete
+            tone: danger
+    action_menu__label:
+      type: [string, 'null']
+      title: Label
+      description: Accessible name of the button that shows the actions.
+      default: Actions
+    action_menu__show_label:
+      type: [boolean, 'null']
+      title: Show label
+      description: Show the label beside the chevron. A main action always gets an icon-only toggle.
+      default: true
+    action_menu__main_action:
+      type: [object, 'null']
+      title: Main action
+      description: Optional CTA beside the toggle, with text, url, icon and attributes.
+      default: null
+    action_menu__variant:
+      type: [string, 'null']
+      title: CTA variant
+      description: CTA style for the toggle and main action.
+      enum: [secondary, primary, clean, null]
+      default: secondary
+    action_menu__size:
+      type: [string, 'null']
+      title: CTA size
+      description: Size of the toggle and main action.
+      enum: [default, small, null]
+      default: default
+    action_menu__alignment:
+      type: [string, 'null']
+      title: Alignment
+      description: Align the list to the inline start (left) or inline end (right) of its button.
+      enum: [left, right, null]
+      default: left
+    action_menu__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: action-menu
+    action_menu__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    action_menu__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    action_menu__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    action_menu__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.

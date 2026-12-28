@@ -701,6 +701,11 @@
           "dependency": ["cta", "heading", "text"]
         },
         {
+          "name": "action-menu",
+          "structure": "components",
+          "dependency": ["cta", "icon"]
+        },
+        {
           "name": "announcement",
           "structure": "components",
           "dependency": ["cta", "icon", "heading"]

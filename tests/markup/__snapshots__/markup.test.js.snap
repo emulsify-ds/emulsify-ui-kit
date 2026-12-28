@@ -72795,6 +72795,1129 @@ exports[`src/components/accordion/accordion.component.yml schema args 1`] = `
 </DocumentFragment>
 `;
 
+exports[`src/components/action-menu/action-menu.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu contextual-region js-action-menu"
+    data-action-menu-alignment="left"
+    data-cms-region="provided"
+    id="cms-region"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__alignment = "left" 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__alignment = "right" 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="right"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__alignment = null 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__size = "default" 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__size = "small" 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-size="small"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__size = null 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__variant = "clean" 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+  >
+    <button
+      class="action-menu__toggle cta cta--clean js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="clean"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__variant = "primary" 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+  >
+    <button
+      class="action-menu__toggle cta cta--primary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="primary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__variant = "secondary" 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml action_menu__variant = null 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <div
+    class="js-action-menu renamed"
+    data-action-menu-alignment="left"
+  >
+    <button
+      class="cta cta--secondary js-action-menu__toggle renamed__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="js-action-menu__list renamed__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="renamed__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="icon renamed__icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="renamed__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="icon renamed__icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu parent__action-menu"
+    data-action-menu-alignment="left"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/action-menu/action-menu.component.yml schema args 1`] = `
+<DocumentFragment>
+  <div
+    class="action-menu js-action-menu"
+    data-action-menu-alignment="left"
+  >
+    <button
+      class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+      data-cta-busy-label="Loading"
+      data-cta-variant="secondary"
+      popovertarget="article-actions"
+      type="button"
+    >
+      <span
+        class="cta__label"
+      >
+        Actions
+      </span>
+      <svg
+        aria-hidden="true"
+        class="cta__icon icon"
+        focusable="false"
+        viewBox="0 -960 960 960"
+      >
+        <path
+          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+        />
+      </svg>
+    </button>
+    <ul
+      class="action-menu__list js-action-menu__list"
+      id="article-actions"
+      popover="auto"
+      role="list"
+    >
+       
+      <li
+        class="action-menu__item"
+      >
+        <a
+          href="/articles/1/duplicate"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"
+            />
+          </svg>
+           Duplicate 
+        </a>
+      </li>
+      <li
+        class="action-menu__item"
+        data-action-menu-tone="danger"
+      >
+        <a
+          href="/articles/1/delete"
+        >
+          <svg
+            aria-hidden="true"
+            class="action-menu__icon icon"
+            focusable="false"
+            viewBox="0 -960 960 960"
+          >
+            <path
+              d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+            />
+          </svg>
+           Delete 
+        </a>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`src/components/announcement/announcement.component.yml CMS attributes 1`] = `
 <DocumentFragment>
   <section
@@ -87974,6 +89097,164 @@ exports[`src/components/cta/cta.component.yml cta__icon_position = "right" 1`] =
 `;
 
 exports[`src/components/cta/cta.component.yml cta__icon_position = null 1`] = `
+<DocumentFragment>
+  <a
+    class="cta cta--primary"
+    data-cta-variant="primary"
+    href="/events"
+  >
+    <span
+      class="cta__label"
+    >
+      View event details
+    </span>
+    <svg
+      aria-hidden="true"
+      class="cta__icon icon"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+      />
+    </svg>
+  </a>
+</DocumentFragment>
+`;
+
+exports[`src/components/cta/cta.component.yml cta__size = "default" 1`] = `
+<DocumentFragment>
+  <a
+    class="cta cta--primary"
+    data-cta-variant="primary"
+    href="/events"
+  >
+    <span
+      class="cta__label"
+    >
+      View event details
+    </span>
+    <svg
+      aria-hidden="true"
+      class="cta__icon icon"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+      />
+    </svg>
+  </a>
+</DocumentFragment>
+`;
+
+exports[`src/components/cta/cta.component.yml cta__size = "small" 1`] = `
+<DocumentFragment>
+  <a
+    class="cta cta--primary"
+    data-cta-size="small"
+    data-cta-variant="primary"
+    href="/events"
+  >
+    <span
+      class="cta__label"
+    >
+      View event details
+    </span>
+    <svg
+      aria-hidden="true"
+      class="cta__icon icon"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+      />
+    </svg>
+  </a>
+</DocumentFragment>
+`;
+
+exports[`src/components/cta/cta.component.yml cta__size = null 1`] = `
+<DocumentFragment>
+  <a
+    class="cta cta--primary"
+    data-cta-variant="primary"
+    href="/events"
+  >
+    <span
+      class="cta__label"
+    >
+      View event details
+    </span>
+    <svg
+      aria-hidden="true"
+      class="cta__icon icon"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+      />
+    </svg>
+  </a>
+</DocumentFragment>
+`;
+
+exports[`src/components/cta/cta.component.yml cta__tone = "danger" 1`] = `
+<DocumentFragment>
+  <a
+    class="cta cta--primary"
+    data-cta-tone="danger"
+    data-cta-variant="primary"
+    href="/events"
+  >
+    <span
+      class="cta__label"
+    >
+      View event details
+    </span>
+    <svg
+      aria-hidden="true"
+      class="cta__icon icon"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+      />
+    </svg>
+  </a>
+</DocumentFragment>
+`;
+
+exports[`src/components/cta/cta.component.yml cta__tone = "default" 1`] = `
+<DocumentFragment>
+  <a
+    class="cta cta--primary"
+    data-cta-variant="primary"
+    href="/events"
+  >
+    <span
+      class="cta__label"
+    >
+      View event details
+    </span>
+    <svg
+      aria-hidden="true"
+      class="cta__icon icon"
+      focusable="false"
+      viewBox="0 -960 960 960"
+    >
+      <path
+        d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+      />
+    </svg>
+  </a>
+</DocumentFragment>
+`;
+
+exports[`src/components/cta/cta.component.yml cta__tone = null 1`] = `
 <DocumentFragment>
   <a
     class="cta cta--primary"
