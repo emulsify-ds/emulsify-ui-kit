@@ -102,6 +102,7 @@ async function collect(directory) {
     browser = await launch({ defaultViewport: { width: 1650, height: 1120 } });
     const entries = {};
     const first = queue[0].id;
+    const entryCount = queue.length;
     let sidebar;
     async function worker() {
       // Keep Storybook's sidebar state independent across concurrent sessions.
@@ -111,13 +112,16 @@ async function collect(directory) {
         const entry = queue.shift();
         entries[entry.id] = await visit(page, server.baseUrl, entry);
         if (entry.id === first) {
-          // Fit the expanded tree in the viewport, including virtualized rows.
+          // Storybook 11.1 counts only expanded rows. Reserve space for the
+          // indexed stories and Docs so the last groups mount during expansion.
           const viewport = page.viewport();
           const rows = await page.$eval('#storybook-explorer-tree', (tree) =>
             Number(tree.querySelector('[role=treegrid]')?.ariaRowCount),
           );
-          if (rows)
-            await page.setViewport({ ...viewport, height: rows * 48 + 300 });
+          if (rows) {
+            const height = (rows + entryCount) * 48 + 300;
+            await page.setViewport({ ...viewport, height });
+          }
           sidebar = await page.evaluate(sidebarTree);
           if (rows) await page.setViewport(viewport);
         }

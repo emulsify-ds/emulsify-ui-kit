@@ -40,9 +40,9 @@ An inherited `--offcanvas-modal-width` now overrides the width preset selected w
 
 ### Storybook
 
-Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/b6b1e1d0869cd4aee7b086b2bce2752c9536fcfc/docs/migration-5x.md)
+Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/70bfd97b0582e7dd9f25d4fb6898c7978569a81d/docs/migration-5x.md)
 
-1. If you declare a Storybook addon, also declare `storybook` at Core’s exact patch to avoid a second copy from peer resolution. Match directly declared Storybook packages, including [the Docs addon](../README.md#preview-colorways-in-storybook), to Core’s exact patch (11.0.5 for the pinned draft). Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
+1. If you declare a Storybook addon, also declare `storybook` at Core’s exact patch to avoid a second copy from peer resolution. Match directly declared Storybook packages, including [the Docs addon](../README.md#preview-colorways-in-storybook), to Core’s exact patch. Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
 2. Remove `--no-open` from `storybook dev`. Set toolbar defaults in `initialGlobals` and the starting viewport in `initialGlobals.viewport.value`. Move `parameters.options.storySort` to `storySorts` in the main configuration and `parameters.componentSubtitle` to `parameters.docs.subtitle`.
 3. Check existing story links, controls and Docs in both the dev server and the static build. For browser checks with npm 12, review [Chrome setup and install script approvals](../README.md#requirements).
 

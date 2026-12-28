@@ -15,7 +15,7 @@
     "postbuild": "rm -f dist/.emulsify-mirror-state.json",
     "components:index": "node scripts/components-index.mjs",
     "coverage": "npm run test && open-cli .coverage/lcov-report/index.html",
-    "develop": "npm run ensure-dist && concurrently --raw --no-shell npm:vite npm:storybook",
+    "develop": "npm run -s ensure-dist && concurrently --raw \"npm run -s vite\" \"npm run -s storybook\"",
     "ensure-dist": "rm -rf components dist && mkdir -p dist",
     "fonts:sync": "node scripts/sync-fonts.mjs && prettier --config ./config/emulsify-core/prettierrc.config.json --write src/base/typography/_webfonts.scss",
     "format": "npm run lint-fix && npm run prettier-fix",
@@ -96,7 +96,7 @@
   },
   "dependencies": {
     "@arraypress/waveform-player": "2.1.0",
-    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#b6b1e1d0869cd4aee7b086b2bce2752c9536fcfc",
+    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#70bfd97b0582e7dd9f25d4fb6898c7978569a81d",
     "@github/combobox-nav": "^3.0.2"
   },
   "devDependencies": {
@@ -114,7 +114,7 @@
     "@semantic-release/git": "^12.0.0",
     "@semantic-release/github": "^13.0.2",
     "@semantic-release/release-notes-generator": "^15.0.1",
-    "@storybook/addon-docs": "11.0.5",
+    "@storybook/addon-docs": "11.1.0",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "conventional-changelog-conventionalcommits": "^10.4.1",
@@ -127,8 +127,7 @@
     "react": "19.3.1",
     "sass-true": "^10.1.0",
     "semantic-release": "^26.0.3",
-    "semver": "^7",
-    "storybook": "11.0.5",
+    "storybook": "11.1.0",
     "style-dictionary": "^5.8.0",
     "stylelint-config-clean-order": "10.0.0"
   },
