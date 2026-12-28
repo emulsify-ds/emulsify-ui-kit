@@ -1,0 +1,7 @@
+{{ include('emulsify-ui-kit:tab-navigation', {
+  tab_navigation__attributes: attributes.toArray(),
+  tab_navigation__items: page_tabs,
+  tab_navigation__secondary_items: secondary_page_tabs,
+  tab_navigation__label: 'Page tabs'|t,
+  tab_navigation__secondary_label: 'Secondary page tabs'|t,
+}, with_context: false) }}

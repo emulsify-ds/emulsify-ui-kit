@@ -19,7 +19,8 @@ test -d "$starter/components"
 test ! -L "$starter/components"
 test ! -e "$starter/src"
 test ! -e "$starter/dist/storybook"
-guide="$(cd "$(dirname "$0")/../.." && pwd)/docs/migration-2.0.md"
+scripts=$(cd "$(dirname "$0")" && pwd)
+guide="$scripts/../../docs/migration-2.0.md"
 
 composer create-project --no-interaction --no-progress --no-install \
   drupal/recommended-project "$site" "$version"
@@ -64,6 +65,7 @@ awk '/^### Deploy the Drupal build$/ { section=1 }
      library && /^```$/ { exit }
      library' "$guide" > "$theme_path/$theme.libraries.yml"
 test -s "$theme_path/$theme.libraries.yml"
+bash "$scripts/install-recipes.sh" "$theme_path"
 
 vendor/bin/drush site:install minimal --yes --quiet \
   --db-url='sqlite://default/files/.ht.sqlite' \

@@ -95,9 +95,12 @@ Use this in \`progress-bar.html.twig\` for batch pages. Replace the component pr
 }, with_context: false) }}
 \`\`\`
 
-For Ajax progress, attach the component’s stylesheet on pages using the override. Load this script once after \`core/drupal.progress\`. Keep core’s class names so \`progress.js\` can write the inline width and replace the three text fields. Its update needs a matching ARIA value on the track.
+For Ajax progress, attach the component’s stylesheet and load \`js/progress.js\` once after \`core/drupal.progress\`. Keep core’s class names so its script can set the inline width and replace the three text fields. The override keeps the track’s ARIA value in sync.
+
+When the theme replaces all progress bars, set \`misc/components/progress.module.css\` to \`false\` under \`libraries-override → core/drupal.progress → css → component\` in the theme’s info file. That stylesheet gives even a 0% fill a minimum width of 3%.
 
 \`\`\`js
+/** @file Show Drupal Ajax progress with Loading. */
 (function (Drupal) {
   Drupal.theme.progressBar = function (id) {
     const key = Drupal.checkPlain(id);
@@ -116,8 +119,14 @@ For Ajax progress, attach the component’s stylesheet on pages using the overri
   };
 
   const update = Drupal.ProgressBar.prototype.setProgress;
-  Drupal.ProgressBar.prototype.setProgress = function (percent, message, label) {
-    const track = (this.element[0] || this.element).querySelector('.loading__track');
+  Drupal.ProgressBar.prototype.setProgress = function (
+    percent,
+    message,
+    label,
+  ) {
+    const track = (this.element[0] || this.element).querySelector(
+      '.loading__track',
+    );
     if (track && percent >= 0 && percent <= 100) {
       track.setAttribute('aria-valuemin', '0');
       track.setAttribute('aria-valuemax', '100');

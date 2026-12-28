@@ -1,0 +1,11 @@
+{% set attributes = attributes|default(create_attribute()) %}
+{% set attributes = attributes.setAttribute('data-drupal-progress', 'true') %}
+{{ include('emulsify-ui-kit:loading', {
+  loading__attributes: attributes.toArray(),
+  loading__style: 'bar',
+  loading__show_label: true,
+  loading__label: label|default('Loading'|t)|striptags,
+  loading__value: percent is defined and percent is not null ? percent + 0 : null,
+  loading__show_value: true,
+  loading__message: message|default('')|striptags,
+}, with_context: false) }}

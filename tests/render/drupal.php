@@ -135,6 +135,7 @@ try {
   if ($errors) {
     throw new RuntimeException('Drupal component rendering failed.');
   }
+  require __DIR__ . '/recipes.php';
   if (file_put_contents($outputPath, json_encode($results, JSON_THROW_ON_ERROR)) === FALSE) {
     throw new RuntimeException("Unable to write $outputPath.");
   }

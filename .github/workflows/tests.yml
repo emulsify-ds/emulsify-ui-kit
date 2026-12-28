@@ -706,6 +706,13 @@ jobs:
             php:script --script-path="$GITHUB_WORKSPACE/tests/render" drupal
       - name: Compare with Twig.js
         run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/drupal-render.json"
+      - name: Exercise core progress.js with the deployed Loading recipe
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+          EMULSIFY_TEST_HEADED: '1'
+        run: |
+          theme=$(node -p "require(process.env.RUNNER_TEMP + '/drupal-starter/project.emulsify.json').project.machineName")
+          xvfb-run -a node tests/render/progress.mjs "$RUNNER_TEMP/drupal-site/web" "$theme"
       - name: Load pointer light from the deployed Drupal modules
         env:
           PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome

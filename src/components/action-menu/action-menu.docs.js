@@ -92,7 +92,7 @@ Override \`dropbutton-wrapper.html.twig\` in your theme. Keep the AJAX container
 {% endif %}
 \`\`\`
 
-In \`links--dropbutton.html.twig\`, pass \`row_label\` from preprocess and replace \`emulsify-ui-kit\` with your theme’s machine name. Link the record title to the edit form to keep editing one press away.
+In \`links--dropbutton.html.twig\`, replace \`emulsify-ui-kit\` with your theme’s machine name in both the component and library IDs. Set \`#heading\` on the operations render array to the record’s plain-text name or supply \`row_label\` in preprocess. Link the record title to the edit form to keep editing one press away.
 
 \`\`\`twig
 {% set items = [] %}
@@ -118,10 +118,11 @@ In \`links--dropbutton.html.twig\`, pass \`row_label\` from preprocess and repla
   {% endif %}
 {% endfor %}
 {% if items %}
+  {% set row_label = row_label|default(heading.text|default('')) %}
   {{ include('emulsify-ui-kit:action-menu', {
     action_menu__attributes: attributes.toArray(),
     action_menu__id: 'row-actions'|clean_unique_id,
-    action_menu__label: 'Actions for @row'|t({'@row': row_label}),
+    action_menu__label: row_label ? 'Actions for @row'|t({'@row': row_label}) : 'Actions'|t,
     action_menu__heading: row_label,
     action_menu__items: items,
     action_menu__show_label: false,
