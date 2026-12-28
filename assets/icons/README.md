@@ -23,7 +23,9 @@ The interface artwork comes from Google's [Material Symbols Outlined SVGs at com
 | `clock.svg` | `schedule` | Outlined |
 | `close.svg` | `cancel` | Outlined |
 | `copy.svg` | `content_copy` | Outlined |
+| `delete.svg` | `delete` | Outlined (downloaded December 28, 2026) |
 | `download.svg` | `download` | Outlined |
+| `edit.svg` | `edit` | Outlined (downloaded December 28, 2026) |
 | `language.svg` | `language` | Outlined |
 | `link.svg` | `link` | Outlined |
 | `location.svg` | `location_on` | Outlined |
@@ -31,10 +33,12 @@ The interface artwork comes from Google's [Material Symbols Outlined SVGs at com
 | `mail.svg` | `mail` | Outlined |
 | `menu.svg` | `menu` | Outlined |
 | `menu-close.svg` | `close` | Outlined |
+| `more.svg` | `more_horiz` | Outlined (downloaded December 28, 2026) |
 | `open-in-full.svg` | `open_in_full` | Outlined |
 | `pause.svg` | `pause` | Outlined, fill 1 |
 | `play.svg` | `play_arrow` | Outlined, fill 1 |
 | `search.svg` | `search` | Outlined |
+| `share.svg` | `share` | Outlined (downloaded December 28, 2026) |
 | `star-solid.svg` | `star` | Outlined, fill 1 |
 | `tag.svg` | `tag` | Outlined |
 | `trending-down.svg` | `trending_down` | Outlined |
