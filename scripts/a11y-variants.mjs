@@ -140,7 +140,6 @@ const airPaintSurfaces = [
   'dialog.offcanvas__dialog:is(:modal, :popover-open)',
   '.accordion__items',
   '.disclosure[data-disclosure-style="default"] > .disclosure__details',
-  '.tabs__nav',
   '.tabs__panels',
   '.back-to-top',
   '.container[data-component-style="contained"] > .container__inner',
@@ -1214,6 +1213,9 @@ async function reviewRenderedSurfaceContrast(
   );
   if (!candidates.length && !requiredSurfaces.length) return issues;
   const scope = [
+    // All skins can clip labels. Axe cannot resolve Classic's background
+    // behind the accent pseudo-element, including in both editor previews.
+    '.tabs__nav',
     skin === 'air' ? airPaintSurfaces : null,
     ...requiredSurfaces,
     extraScope,
@@ -2306,7 +2308,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
     );
   }
   const extraScope = paintedBackgrounds[id];
-  if (id === heroStory || state?.tabsSurface || skin !== 'none')
+  if (id === heroStory || id === tabsStory || skin !== 'none')
     findings = await reviewRenderedSurfaceContrast(
       page,
       findings,
