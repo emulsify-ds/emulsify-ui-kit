@@ -1,0 +1,116 @@
+@use '../../base' as *;
+
+// Both skins share the geometry and loop timings. Ink comes from the section.
+@mixin indicator {
+  .loading {
+    --local-loading-label: none;
+    --local-loading-bar-size: var(--local-loading-thickness);
+    --local-loading-ring-size: var(--local-loading-diameter);
+
+    gap: space(8);
+  }
+
+  .loading__percentage {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .loading__rail {
+    opacity: 0.18;
+  }
+
+  .loading__track {
+    border-radius: var(--local-loading-thickness);
+    background-color: color-mix(in srgb, currentColor 16%, transparent);
+
+    &[aria-valuenow] {
+      outline: none;
+    }
+  }
+
+  .loading__fill {
+    border-radius: inherit;
+  }
+
+  .loading__track[aria-valuenow] .loading__fill {
+    @include transition(inline-size);
+  }
+
+  @include motion-safe {
+    @keyframes loading-turn {
+      to {
+        rotate: 1turn;
+      }
+    }
+
+    .loading__ring {
+      animation: loading-turn 1s linear infinite;
+    }
+
+    @keyframes loading-dash {
+      0%,
+      100% {
+        stroke-dasharray: 8 92;
+      }
+
+      50% {
+        stroke-dasharray: 65 35;
+      }
+    }
+
+    [data-loading-style='dash'] {
+      .loading__ring {
+        animation-duration: 1.75s;
+      }
+
+      .loading__stroke {
+        animation: loading-dash 1.75s ease-in-out infinite;
+      }
+    }
+
+    // Start and finish just outside the clip. The segment is a quarter of the track.
+    @keyframes loading-travel {
+      from {
+        transform: translateX(-250%);
+      }
+
+      to {
+        transform: translateX(250%);
+      }
+    }
+
+    .loading__track:not([aria-valuenow]) .loading__fill {
+      animation: loading-travel 1.5s linear infinite;
+
+      &:dir(rtl) {
+        animation-direction: reverse;
+      }
+    }
+  }
+
+  @media (forced-colors: none) {
+    .loading__ring,
+    .loading__track {
+      color: var(--clr-link);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @keyframes loading-pulse {
+      50% {
+        opacity: 0.7;
+      }
+    }
+
+    .loading__ring,
+    .loading__track:not([aria-valuenow]) .loading__fill {
+      animation: loading-pulse 2.5s ease-in-out infinite;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .loading__track,
+    .loading__track[aria-valuenow] {
+      outline: 1px solid CanvasText;
+    }
+  }
+}
