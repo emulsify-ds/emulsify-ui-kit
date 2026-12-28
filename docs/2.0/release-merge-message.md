@@ -5,7 +5,9 @@ additions since 1.11.0. New stable components include Aside, Detail List, Embed,
 Stats Group, Tags and Teaser. New experimental components include Action Menu, Back to Top, Disclosure,
 Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List,
 Section Navigation, Slider and Tab Navigation.
-Action Menu groups links and buttons in a native popover. CTA adds a danger tone and small size.
+Action Menu opens a card with optional context, help and highlighted actions. Records links the
+program name to Edit. A separate Edit CTA can sit beside the trigger.
+CTA adds a danger tone and a small size.
 Choose Air or Classic, compose sections with colorways, gradients and media, and preview changes
 in Storybook 11. Emergency actions keep their text readable as focus and hover change. Accordion
 answers stay clear of the toggle’s focus ring. The optional Hero entrance plays once on cold
