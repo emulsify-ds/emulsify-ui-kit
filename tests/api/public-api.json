@@ -12998,6 +12998,152 @@
         },
         "slots": []
       },
+      "loading": {
+        "block": "loading",
+        "dataAttributes": {
+          "data-loading-show-label": [
+            "true"
+          ],
+          "data-loading-size": [
+            "large",
+            "medium",
+            "small"
+          ],
+          "data-loading-style": [
+            "arc",
+            "bar",
+            "dash",
+            "orbit"
+          ]
+        },
+        "elements": [
+          "loading__fill",
+          "loading__label",
+          "loading__message",
+          "loading__percentage",
+          "loading__rail",
+          "loading__ring",
+          "loading__stroke",
+          "loading__track"
+        ],
+        "hooks": [
+          "--loading-value"
+        ],
+        "jsHooks": [],
+        "modifiers": [],
+        "props": {
+          "loading__additional_classes": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "loading__attributes": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "object"
+            ]
+          },
+          "loading__base_class": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "loading__blockname": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "loading__label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "loading__message": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "loading__modifiers": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "loading__show_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "boolean"
+            ]
+          },
+          "loading__show_value": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "boolean"
+            ]
+          },
+          "loading__size": {
+            "enum": [
+              "large",
+              "medium",
+              "small",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "loading__style": {
+            "enum": [
+              "arc",
+              "bar",
+              "dash",
+              "orbit",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "loading__value": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "number"
+            ]
+          }
+        },
+        "slots": []
+      },
       "process-list": {
         "block": "process-list",
         "dataAttributes": {

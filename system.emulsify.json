@@ -805,6 +805,11 @@
           "dependency": ["icon"]
         },
         {
+          "name": "loading",
+          "structure": "components",
+          "dependency": []
+        },
+        {
           "name": "logo",
           "structure": "components",
           "dependency": ["image"]
