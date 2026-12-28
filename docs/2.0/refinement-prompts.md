@@ -1027,6 +1027,16 @@ Add Action Menu, a button with a short list of actions, and a danger
 tone and small size for CTA.
 ```
 
+### 162-b Action card
+
+```text
+Implement only 162-b on 2.0/162-b-action-card. Follow the working
+agreement in docs/2.0/refinement-prompts.md.
+
+Turn Action Menu's list into a card with an optional header, a line of
+help for each action and highlighted actions.
+```
+
 ### 163 Drupal 12
 
 ```text
