@@ -77,6 +77,9 @@ export const rollingStats = preview('components-stats-group--stats-group', {
 export const componentPreviews = [
   ...gradientPreviews,
   ...states.loadingExamples.map((state) => preview(loadingStory, state)),
+  ...states.tabNavigationExamples.map((state) =>
+    preview('components-navigation-tab-navigation--tab-navigation', state),
+  ),
   ...states.tabsBackgrounds.map((state) => preview(tabsStory, state)),
   highlightTags,
   emptyResults,

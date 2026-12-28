@@ -340,6 +340,43 @@ async function touch({ page, open, settle }) {
   );
 }
 
+// Page links keep native keyboard navigation. Even on first paint, the
+// current destination must clear both overlaid scroll controls.
+async function pageLinks({ page, open, settle }) {
+  const story = 'navigation-tab-navigation--tab-navigation';
+  await page.setViewport({ width: 320, height: 200 });
+  for (const direction of ['ltr', 'rtl']) {
+    const { identifier } = await page.evaluateOnNewDocument((dir) => {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.documentElement.dir = dir;
+      });
+    }, direction);
+    try {
+      await open(story, 'tabNavigationPreview:manyLinks');
+      await page.waitForSelector(
+        `.tab-navigation__scroll-area[data-menu-scroll-direction="${direction}"]`,
+      );
+      await settle();
+      const visible = await page.$eval('.tab-navigation--primary', (row) => {
+        const links = [...row.querySelectorAll('a')];
+        const current = row.querySelector('[aria-current="page"]');
+        const { left, right, top, height } = current.getBoundingClientRect();
+        return (
+          links.length === 6 &&
+          new Set(links.map((link) => link.closest('li').offsetTop)).size ===
+            1 &&
+          [left + 2, right - 2].every((x) =>
+            current.contains(document.elementFromPoint(x, top + height / 2)),
+          )
+        );
+      });
+      assert.ok(visible, `Current page visible at 320px in ${direction}`);
+    } finally {
+      await page.removeScriptToEvaluateOnNewDocument(identifier);
+    }
+  }
+}
+
 export async function checkMenus(ctx) {
   const { page, skin, open } = ctx;
   const viewport = page.viewport();
@@ -351,10 +388,11 @@ export async function checkMenus(ctx) {
   await page.click(branches + '[aria-expanded="false"]');
   assert.equal((await page.$$(branches + '[aria-expanded="true"]')).length, 3);
   await header(ctx);
+  await pageLinks(ctx);
   await touch(ctx);
   await page.setViewport(viewport);
   console.log(
     skin,
-    'Main placement, mega menus, outside dismissal, Escape, Header, touch and independent branches passed',
+    'Main placement, mega menus, outside dismissal, Escape, Header, page links, touch and independent branches passed',
   );
 }
