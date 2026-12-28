@@ -4,10 +4,10 @@ Emulsify UI Kit 2.0 brings one Twig component library to Drupal, WordPress and e
 
 ## What's new
 
-The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 50 components (38 stable, 12 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 20 additions.
+The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 51 components (38 stable, 13 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 21 additions.
 
 - New stable components include Aside, Detail List, Embed, Hero, Page Title, Stats Group, Tags and Teaser.
-- New experimental components include Back to Top, Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List, Section Navigation and Slider.
+- New experimental components include Back to Top, Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List, Section Navigation, Slider and Tab Navigation.
 
 | Area | What to try |
 | --- | --- |
@@ -16,7 +16,7 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 | Colorways | Try Cast Iron, Sea Salt, Blue Plate and Pilot Light in light and dark. Container layers textures and gradients over media. Unwrapped content follows System. |
 | Installation | Select a skin and colorways with `--skin` and `--colorways`. Keep the CLI lockfile so reinstalls preserve local edits. |
 | Drupal and WordPress | Deploy generated Drupal single-directory components and shared assets without `src/`. Load the built styles and behaviors in a WordPress child theme. |
-| Navigation | Choose dropdowns or a viewport-wide mega menu in Main and Header. Open a group or press outside to dismiss it. Compact branches open independently. |
+| Navigation | Choose dropdowns or a viewport-wide mega menu in Main and Header. Open a group or press outside to dismiss it. Compact branches open independently. Use Tab Navigation for one or two rows of links between related pages. |
 | Table | Compare records by row or column. Sticky headers and edge shadows guide scrolling. Records shows sorting links and selected rows. |
 | Process List | Show numbered instructions or dated milestones. Fit short sequences across the page or alternate entries along a vertical timeline. |
 | Tags | Compare soft, outline and plain labels beside a CTA or inside a Teaser. Use the × to remove a filter. [Update border hooks and removal links](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#tags). |

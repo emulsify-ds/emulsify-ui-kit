@@ -11,6 +11,8 @@ export default {
 
 Section Navigation helps readers move between pages within one part of a site. It shows up to three levels, opens the current branch, and lets readers expand other branches as needed.
 
+For a single set of related pages, see the [navigation comparison in Tab Navigation](./?path=/docs/components-navigation-tab-navigation--docs).
+
 ### When to use
 
 - Give readers a way to move between related documentation, service, or department pages.

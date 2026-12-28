@@ -11,6 +11,8 @@ export default {
 
 Jump Menu gives readers an “On this page” list of links to headings or sections on the current page. Readers can follow a link to jump directly to its destination. The menu marks the section in view while they scroll.
 
+For links to other pages about the same subject, see the [navigation comparison in Tab Navigation](./?path=/docs/components-navigation-tab-navigation--docs).
+
 ### When to use
 
 - Give readers a list of headings on a long article or help page.

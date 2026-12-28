@@ -15,6 +15,8 @@ Use Disclosure for one or a few short sections without their own headings.
 Use Accordion when several heading buttons should independently expand their panels.
 Use Offcanvas when a button should open a named dialog as a pane or modal.
 
+For views with their own URLs, see the [navigation comparison in Tab Navigation](./?path=/docs/components-navigation-tab-navigation--docs).
+
 ### When to use
 
 - Let readers switch between related views, such as daily and weekly schedules.
