@@ -1,0 +1,53 @@
+@use '../../../../../base' as *;
+@use '../../../../../base/utility/tab-bar' as bar;
+@use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
+@use '../../tab-navigation-styles' as navigation;
+
+@include skin {
+  @include navigation.links(var(--r-sm));
+
+  .container[data-component-background-media] .tab-navigation--primary {
+    @include glass.glass-context;
+  }
+
+  .tab-navigation--primary {
+    --base-scroll-control-background: var(--clr-layer);
+    --local-tab-navigation-tile: color-mix(
+      in srgb,
+      var(--clr-link) 10%,
+      var(--clr-layer)
+    );
+
+    @include bar.tab-bar(glass.hairline(), var(--r-md), $gap: null);
+    @include glass.glass(
+      regular,
+      $paint: glass.paint(regular, $tint: var(--clr-layer)),
+      $solid-paint: var(--clr-layer),
+      $elevation: flat
+    );
+    @include glass.glass-group;
+  }
+
+  .tab-navigation__link {
+    @include interaction.press(
+      $properties: (
+        color,
+        background-color,
+      )
+    );
+
+    &:not([aria-current]) {
+      @include interaction.highlight {
+        @include navigation.highlight;
+      }
+    }
+  }
+
+  // Match the radius inherited by the indicator on Tabs’ moving track.
+  @include bar.anchored-tabs {
+    .tab-navigation__link:is([aria-current='page'], [aria-current='true']) {
+      border-radius: var(--r-md);
+    }
+  }
+}

@@ -3,9 +3,9 @@
 
 // The track is a flex scroller. Its edge overlay takes up no room, and
 // leaves both the focus ring and the buttons available above it.
-@mixin tab-bar($edge, $radius: 0) {
+@mixin tab-bar($edge, $radius: 0, $gap: space(8)) {
   scrollbar-width: none;
-  margin-block-end: space(8);
+  margin-block-end: $gap;
   padding: space(4);
   border: var(--bw-sm) solid $edge;
   border-radius: $radius;
@@ -43,18 +43,32 @@
   }
 }
 
+// Page links own a static mark. Tabs moves the same paint between buttons.
+@mixin tab-mark($ink, $tile: transparent) {
+  background: linear-gradient($ink 0 0) center bottom / min(50%, #{space(32)})
+    3px no-repeat $tile;
+}
+
+// Gecko mispositions an anchored pseudo-element in a scrolling RTL row.
+@mixin anchored-tabs {
+  @supports (anchor-scope: none) and (top: anchor(top)) and
+    (not (-moz-orient: inline)) {
+    @content;
+  }
+}
+
 // Paint both parts on the same box. Without scoped anchors the selected
 // control owns it. An anchor-aware track slides that box between controls.
 @mixin tab-accent($track, $selected, $ink, $tile: transparent) {
   @media screen and (forced-colors: none) {
     #{$track}::after,
     #{$selected}::before {
+      @include tab-mark($ink, $tile);
+
       pointer-events: none;
       position: absolute;
       z-index: -1;
       border-radius: inherit;
-      background: linear-gradient($ink 0 0) center bottom /
-        min(50%, #{space(32)}) 3px no-repeat $tile;
     }
 
     #{$selected} {
@@ -66,9 +80,7 @@
       }
     }
 
-    // Gecko mispositions an anchored pseudo-element in a scrolling RTL row.
-    @supports (anchor-scope: none) and (top: anchor(top)) and
-      (not (-moz-orient: inline)) {
+    @include anchored-tabs {
       #{$track} {
         anchor-scope: --tabs-selected;
 

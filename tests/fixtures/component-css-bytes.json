@@ -34,6 +34,7 @@
   "components/navigation/pager/pager.css": [8728, 3092, 963],
   "components/navigation/section/section.css": [10261, 8760, 2463],
   "components/navigation/social/social.css": [11252, 2863, 960],
+  "components/navigation/tab-navigation/tab-navigation.css": [9543, 5049, 1428],
   "components/offcanvas/offcanvas.css": [31715, 21608, 8417],
   "components/page-title/page-title.css": [2873, 2229, 1330],
   "components/process-list/process-list.css": [18820, 15092, 6637],

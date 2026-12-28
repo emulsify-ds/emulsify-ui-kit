@@ -81,7 +81,7 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
 
   function checkRole(el, pseudo, style, surface, label) {
     const bar = el.matches(
-      '.header, .tabs__nav, .jump-menu[data-jump-menu-layout="bar"]',
+      '.header, .tabs__nav, .tab-navigation--primary, .jump-menu[data-jump-menu-layout="bar"]',
     );
     const mark = el.matches('.process-list__marker');
     if (

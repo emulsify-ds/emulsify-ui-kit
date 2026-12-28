@@ -1,0 +1,48 @@
+@use '../../../base' as *;
+@use '../../../base/utility/tab-bar' as bar;
+
+@mixin links($radius: 0) {
+  .tab-navigation__link {
+    @include bar.tab-tile($radius);
+
+    color: var(--clr-body);
+    text-align: center;
+    text-decoration: none;
+
+    &:is([aria-current='page'], [aria-current='true']) {
+      color: var(--clr-link);
+
+      @media screen and (forced-colors: none) {
+        @include bar.tab-mark(
+          currentColor,
+          var(--local-tab-navigation-tile, transparent)
+        );
+      }
+    }
+  }
+
+  // The tile replaces Base Navigation’s growing line, including its
+  // native underline when reduced motion or forced colors are active.
+  .tab-navigation__link-text {
+    padding-block-end: 0;
+    text-decoration: none;
+    background-image: none;
+    transition: none;
+  }
+
+  .tab-navigation--secondary .tab-navigation__link {
+    padding-inline: space(12);
+    border-radius: 0;
+    font-size: font-size('small');
+  }
+}
+
+@mixin highlight {
+  .tab-navigation--primary & {
+    background-color: color-mix(in srgb, var(--clr-body) 9%, transparent);
+  }
+
+  .tab-navigation--secondary & {
+    color: var(--clr-link-hover);
+  }
+}

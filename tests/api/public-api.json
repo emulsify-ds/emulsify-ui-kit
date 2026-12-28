@@ -14105,9 +14105,7 @@
           "tab-navigation__scroller",
           "tab-navigation__toggle"
         ],
-        "hooks": [
-          "--base-scroll-control-background"
-        ],
+        "hooks": [],
         "jsHooks": [
           "js-menu",
           "js-menu__columns",

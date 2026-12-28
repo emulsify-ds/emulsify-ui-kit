@@ -13551,9 +13551,7 @@
             "right"
           ]
         },
-        "customProperties": {
-          "--base-scroll-control-background": "var(--clr-layer)"
-        },
+        "customProperties": {},
         "hooks": [
           "js-menu",
           "js-menu__columns",
