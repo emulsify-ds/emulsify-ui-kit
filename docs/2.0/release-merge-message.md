@@ -1,10 +1,10 @@
 feat!: release emulsify ui kit 2.0
 
-Emulsify UI Kit now ships 50 components (38 stable, 12 experimental) and 3 layouts, with 20
+Emulsify UI Kit now ships 51 components (38 stable, 13 experimental) and 3 layouts, with 21
 additions since 1.11.0. New stable components include Aside, Detail List, Embed, Hero, Page Title,
 Stats Group, Tags and Teaser. New experimental components include Back to Top, Disclosure,
 Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List,
-Section Navigation and Slider.
+Section Navigation, Slider and Tab Navigation.
 Choose Air or Classic, compose sections with colorways, gradients and media, and preview changes
 in Storybook 11. Emergency actions keep their text readable as focus and hover change. Accordion
 answers stay clear of the toggle’s focus ring. The optional Hero entrance plays once on cold
@@ -20,6 +20,7 @@ Process List lays out short sequences in columns and can alternate dated milesto
 a vertical timeline. Tags use bold labels with soft, outline and plain appearances.
 Applied filters have a separate removal link. Tabs align the heading, introduction and
 scrolling bar together above plain panels. Air puts glass on the bar.
+Tab Navigation uses the same bar to link related pages, with an optional second row.
 Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. The layout check
 tracks font bytes and script coverage. Contract checks limit component CSS bytes in each skin.
 CI compares the public API across revisions and flags undeclared breaking changes.

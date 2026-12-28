@@ -4,10 +4,10 @@ Emulsify UI Kit 2.0 brings one Twig component library to Drupal, WordPress and e
 
 ## What's new
 
-The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 50 components (38 stable, 12 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 20 additions.
+The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 51 components (38 stable, 13 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 21 additions.
 
 - New stable components include Aside, Detail List, Embed, Hero, Page Title, Stats Group, Tags and Teaser.
-- New experimental components include Back to Top, Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List, Section Navigation and Slider.
+- New experimental components include Back to Top, Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List, Section Navigation, Slider and Tab Navigation.
 
 | Area | What to try |
 | --- | --- |
@@ -16,7 +16,7 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 | Colorways | Try Cast Iron, Sea Salt, Blue Plate and Pilot Light in light and dark. Container layers textures and gradients over media. Unwrapped content follows System. |
 | Installation | Select a skin and colorways with `--skin` and `--colorways`. Keep the CLI lockfile so reinstalls preserve local edits. |
 | Drupal and WordPress | Deploy generated Drupal single-directory components and shared assets without `src/`. Load the built styles and behaviors in a WordPress child theme. |
-| Navigation | Choose dropdowns or a viewport-wide mega menu in Main and Header. Open a group or press outside to dismiss it. Compact branches open independently. |
+| Navigation | Choose dropdowns or a viewport-wide mega menu in Main and Header. Open a group or press outside to dismiss it. Compact branches open independently. Use Tab Navigation for one or two rows of links between related pages. |
 | Table | Compare records by row or column. Sticky headers and edge shadows guide scrolling. Records shows sorting links and selected rows. |
 | Process List | Show numbered instructions or dated milestones. Fit short sequences across the page or alternate entries along a vertical timeline. |
 | Tags | Compare soft, outline and plain labels beside a CTA or inside a Teaser. Use the × to remove a filter. [Update border hooks and removal links](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#tags). |
@@ -51,6 +51,7 @@ The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsi
 - [x] **140** — Clear high development-tool advisories, record the [remaining findings](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#dependency-review-after-step-140) and update CI actions.
 - [x] **144–147** — Make Air's glass consistent: rims for each tint, one backdrop per panel, edges and depth by role, press feedback and panel entrances.
 - [ ] **148–160** — Refine components from the December review: motion, links, navigation, Table, Process List, Tags, Tabs, Loading, Colorway Builder, Structure only and the agent guides.
+- [ ] **161–163** — Add Tab Navigation and Action Menu, and run the strict render and the docs' Drupal recipes on Drupal 12.
 - [ ] **143 → 105** — Test Core’s release branch and the CLI candidate after Core C6/C7 and CLI L2/L3. Repeat the full integration matrix on the exact candidate.
 - [ ] **G3 · 141 → R1** — Require a Percy build and approve one visual review of the release candidate. Record the result in Accessibility status.
 - [ ] **G4 · 142 → R1** — Run the [screen-reader sessions planned in 142](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/refinement-prompts.md#142-accessibility-status) with VoiceOver in Safari and NVDA in Firefox. Record the results in Accessibility status.

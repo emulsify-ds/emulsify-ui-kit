@@ -865,6 +865,11 @@
           "dependency": ["icon", "navigation/base"]
         },
         {
+          "name": "navigation/tab-navigation",
+          "structure": "components",
+          "dependency": ["navigation/base"]
+        },
+        {
           "name": "offcanvas",
           "structure": "components",
           "dependency": ["cta"]

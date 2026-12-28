@@ -357,6 +357,7 @@ Drupal.behaviors.emulsifyMenu = (
       let frame = null;
       let revealTarget;
       let previousMax;
+      let initialPosition;
 
       /**
        * Coalesces scroll, resize, and focus events into one update.
@@ -477,6 +478,14 @@ Drupal.behaviors.emulsifyMenu = (
           bounds = measure();
         }
         const startAtEnd = menu.dataset.menuScrollStart === 'end';
+        // A late font swap can put the current link behind a scroll button.
+        // Follow it across resizes only until the reader scrolls or focuses.
+        const followCurrent =
+          !startAtEnd &&
+          !revealTarget &&
+          (initial ||
+            (initialPosition !== undefined &&
+              bounds.position === Math.min(initialPosition, bounds.max)));
         // A font or layout change can extend the row after its first measure.
         // Stay at the trailing edge only if the reader is still there.
         const stillAtEnd =
@@ -486,8 +495,8 @@ Drupal.behaviors.emulsifyMenu = (
         if (startAtEnd && (initial || stillAtEnd)) {
           scroll(bounds, bounds.max - bounds.position, 'instant');
           bounds = measure();
-        } else if (initial) {
-          revealTarget ??= [...list.querySelectorAll('.js-menu__link')].find(
+        } else if (followCurrent && bounds.max !== previousMax) {
+          revealTarget = [...list.querySelectorAll('.js-menu__link')].find(
             /**
              * Recovers a selected link set before this behavior attached.
              * @param {HTMLElement} link - Link in the scroll row.
@@ -510,6 +519,7 @@ Drupal.behaviors.emulsifyMenu = (
           bounds = measure();
         }
         revealTarget = null;
+        initialPosition = followCurrent ? bounds.position : undefined;
         previousMax = bounds.max;
 
         const { hasPrevious, hasNext } = bounds;

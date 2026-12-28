@@ -1,0 +1,58 @@
+{#
+ # Links related pages in one or two independently scrolling rows.
+ #
+ # Props:
+ # - tab_navigation__items: Base Navigation links for related pages. Mark the current page with current or the parent of the secondary row with in_active_trail.
+ # - tab_navigation__secondary_items: Optional Base Navigation links for the second row. Mark this page with current.
+ # - tab_navigation__label: Accessible name of the primary navigation landmark.
+ # - tab_navigation__secondary_label: Accessible name of the secondary navigation landmark.
+ # - tab_navigation__alignment: Align both rows to the inline start (left), center or inline end (right).
+ # - tab_navigation__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - tab_navigation__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - tab_navigation__modifiers: BEM modifiers for the component.
+ # - tab_navigation__additional_classes: Extra class names for the component.
+ # - tab_navigation__attributes: Plain map of caller attributes for the outermost element.
+ #}
+{% import '@base/_url.twig' as urls %}
+{% set tab_navigation__base_class = tab_navigation__base_class|default('tab-navigation') %}
+{% set rows = {
+  primary: {items: tab_navigation__items, label: tab_navigation__label|default('Page tabs')},
+  secondary: {items: tab_navigation__secondary_items, label: tab_navigation__secondary_label|default('Secondary page tabs')},
+} %}
+{% set navigation %}
+  {% for row, options in rows %}
+    {% set links = [] %}
+    {% for item in options.items|default([]) %}
+      {% set url = item.url|default(item.href|default(''))|trim %}
+      {% set title = item.title|default(item.text|default(''))|trim %}
+      {% if title and urls.is_safe(url, ['https', 'http', 'mailto', 'tel']) == 'safe' %}
+        {% if item.in_active_trail %}
+          {# Base gives a current page precedence over its trail. #}
+          {% set item = item|merge({link_attributes: item.link_attributes|default([])|merge({'aria-current': 'true'})}) %}
+        {% endif %}
+        {% set links = links|merge([item]) %}
+      {% endif %}
+    {% endfor %}
+    {% if links %}
+      {{ include('emulsify-ui-kit:base', {
+        base__base_class: tab_navigation__base_class,
+        base__modifiers: [row],
+        base__label: options.label,
+        base__items: links,
+        base__max_levels: 1,
+        base__scroll_overflow: true,
+      }, with_context: false) }}
+    {% endif %}
+  {% endfor %}
+{% endset %}
+{% if navigation|trim %}
+  {% set tab_navigation__attributes = tab_navigation__attributes|default([]) %}
+  {% set classes = tab_navigation__attributes.class|default([]) %}
+  {% set classes = classes is iterable ? classes : [classes] %}
+  {% set classes = tab_navigation__additional_classes|default([])|merge(classes)|merge(tab_navigation__blockname ? [tab_navigation__base_class] : []) %}
+  {% set tab_navigation__attributes = tab_navigation__attributes|merge({
+    class: bem(tab_navigation__base_class, tab_navigation__modifiers|default([]), tab_navigation__blockname|default(''), classes),
+    'data-tab-navigation-alignment': tab_navigation__alignment in ['center', 'right'] ? tab_navigation__alignment : 'left',
+  }) %}
+  <div {{ add_attributes(tab_navigation__attributes) }}>{{ navigation }}</div>
+{% endif %}

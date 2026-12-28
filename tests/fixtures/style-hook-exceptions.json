@@ -46,6 +46,9 @@
     "--forms-control-border": "Established boundary color hook for Forms and the shared form control mixins."
   },
   "childHooks": {
+    "tab-navigation": {
+      "--base-scroll-control-background": "base"
+    },
     "jump-menu": {
       "--base-scroll-control-background": "base"
     }

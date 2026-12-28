@@ -63,6 +63,11 @@ const feedback = [
   ['link-group', '.link-group__link', 'background-color'],
   ['pager', '.pager__link[href]', 'background-color', 'color'],
   ['social', '.social-nav__link', 'background-color'],
+  [
+    'tab-navigation',
+    '.tab-navigation__link:not([aria-current])',
+    'background-color',
+  ],
   ['tags', '.tags__link[href]', 'background-color'],
   ['teaser', '.teaser__heading-link', 'color'],
 ];
@@ -136,7 +141,12 @@ export async function checkOtherStates(context) {
   const leave = () => page.mouse.move(1, 1);
   await leave();
   for (const [name, selector, air, classic = air] of feedback) {
-    const navigation = ['jump-menu', 'pager', 'social'].includes(name);
+    const navigation = [
+      'jump-menu',
+      'pager',
+      'social',
+      'tab-navigation',
+    ].includes(name);
     const prefix = navigation ? 'components-navigation-' : 'components-';
     await open(`${prefix}${name}--${name}`, selector);
     await pair(selector, () => page.hover(selector), leave, {

@@ -58,6 +58,25 @@ export const tabsBackgrounds = [
   { name: 'Components/Tabs: Photo', args: { background: 'photo' } },
 ];
 
+export const tabNavigationExamples = [
+  {
+    name: 'Components/Navigation/Tab Navigation: Account',
+    args: { tabNavigationPreview: 'account' },
+  },
+  {
+    name: 'Components/Navigation/Tab Navigation: Second Row',
+    args: { tabNavigationPreview: 'secondRow' },
+  },
+  {
+    name: 'Components/Navigation/Tab Navigation: Many Links',
+    args: { tabNavigationPreview: 'manyLinks' },
+  },
+  {
+    name: 'Components/Navigation/Tab Navigation: Beside Tabs',
+    args: { tabNavigationPreview: 'besideTabs' },
+  },
+];
+
 export const loadingExamples = [
   {
     name: 'Components/Loading: Orbit',

@@ -1,0 +1,56 @@
+@use '../../../base' as *;
+
+@include structure {
+  .tab-navigation[data-tab-navigation-alignment] {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: space(8);
+    justify-items: start;
+    min-inline-size: 0;
+
+    &[data-tab-navigation-alignment='center'] {
+      justify-items: center;
+    }
+
+    &[data-tab-navigation-alignment='right'] {
+      justify-items: end;
+    }
+
+    > .tab-navigation {
+      box-sizing: border-box;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+  }
+
+  // Size each row to its links. Base's per-item width limit now measures
+  // the group, so a long label can still wrap between the scroll buttons.
+  .tab-navigation .tab-navigation__scroller {
+    container-type: normal;
+  }
+
+  .tab-navigation__menu-list {
+    gap: space(4);
+  }
+
+  .tab-navigation__link {
+    --focus-offset: -4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: target-size(24);
+    min-block-size: target-size(48);
+    border-block-end: 3px solid transparent;
+
+    &:is([aria-current='page'], [aria-current='true']) {
+      border-block-end-color: currentColor;
+
+      @media (forced-colors: active) {
+        border-block-end-color: Highlight;
+      }
+    }
+  }
+}

@@ -245,6 +245,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Social Navigation | Updated. Linked icons respond to hover, focus and press. | Change ink and fill directly. |
 | Stats Group | Updated. The optional entrance and rolling digits start together. | Fade opted-in items together with their final numbers. |
 | Status | Updated. Dismissal fades one message. | Fade and immediately focus another dismiss button or the group. |
+| Tab Navigation | The primary hover tile fades. The current marker stays on its link. Base handles each row’s scroll controls. | Change the tile immediately and fade the scroll controls. |
 | Table | Still. Overflow follows native scrolling. | Keep keyboard scrolling direct. |
 | Tabs | The incoming panel fades. The selection slides where the browser can animate scoped anchors. | Keep the fade and switch the selection immediately. |
 | Tags | Linked labels and the × change fill on hover and keyboard focus. Press adds a flat wash. No tag has an underline. | Keep the focus ring and immediate press feedback. |
@@ -554,7 +555,7 @@ With `prefers-contrast: more`, Air uses solid paint without a backdrop filter an
 Try **Base → Typography → Link Underlines** with a pointer and with Tab. Air checks for a hover-capable pointer. Both skins respond to keyboard focus. The focus ring stays visible independently of the underline.
 
 - **Sweep** keeps body links recognizable at rest. The existing stroke contracts toward the inline end. A second stroke grows from the inline start and remains until focus or the pointer leaves. The resting stroke then takes its place. Breadcrumbs, footer links, error links, Teaser actions and link-style CTA labels use the same effect.
-- **Grow** starts without a line. The stroke grows from the inline start under navigation links, independent Teaser headings, clean CTA labels and Link Group boxes. On exit it recedes toward the inline end.
+- **Grow** starts without a line. Tab Navigation uses its tile and accent instead. The stroke grows from the inline start under other navigation links, independent Teaser headings, clean CTA labels and Link Group boxes. On exit it recedes toward the inline end.
 - **Neither** applies to button-style links, icon-only targets, Tags or stretched card links. Current menu items retain their selection marks.
 
 Both effects animate `background-size` over the feedback duration. The sweep uses two gradients in one animation so each stroke gets half the time. Grow uses a reversible transition. Set `dir="rtl"` on the link or its enclosing section to reverse the edges. Cloned inline backgrounds give each line of a wrapped link its own stroke. Classic gives inline strokes 0.08em of clearance below Inter’s descenders. The clearance leaves line height and wrapping unchanged. Links in their own grid or inline-block boxes already have room for the stroke. For a flex link, set `$label` to the selector of an inline span inside the flex item. Painting on the flex item itself would draw the line across the full width of the box. Keep focus, the hit area and any press movement on the original elements.
