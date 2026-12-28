@@ -145,6 +145,11 @@ jobs:
         env:
           EMULSIFY_TEST_HEADED: '1'
         run: env -u PUPPETEER_EXECUTABLE_PATH xvfb-run -a npm run test:motion -- --browser firefox
+      - name: Check Action Menu with a mouse, keyboard and touch in Firefox
+        if: matrix.skin == 'default'
+        env:
+          EMULSIFY_TEST_HEADED: '1'
+        run: env -u PUPPETEER_EXECUTABLE_PATH xvfb-run -a npm run test:states -- --browser firefox
       - name: Check hover, focus, selection and press feedback
         if: matrix.skin == 'default'
         env:

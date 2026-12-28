@@ -188,6 +188,17 @@ function preview(page, baseUrl, skin, reduced) {
             label,
           );
       }
+      // A native popover leaves the top layer immediately in engines
+      // without overlay transitions. Do not hold it open with script.
+      if (phase === 'exit' && options.instantDismissal) {
+        assert.equal(running.length, 0, label);
+        assert.equal(
+          await page.$eval(selector, (list) => list.matches(':popover-open')),
+          false,
+          label,
+        );
+        continue;
+      }
       for (const property of expected) {
         const effect = running.find(
           (item) =>
@@ -1483,6 +1494,25 @@ async function checkFloatingPanels({ page, open, reduced }) {
   await page.setViewport(viewport);
 }
 
+async function checkActionMenu({ page, open, pair, skin }) {
+  const trigger = '.js-action-menu__toggle';
+  await open('components-action-menu--action-menu', trigger);
+  await page.focus(trigger);
+  await pair(
+    '.js-action-menu__list',
+    () => page.keyboard.press('Enter'),
+    () => page.keyboard.press('Escape'),
+    {
+      instantDismissal: await page.evaluate(
+        () => !CSS.supports('overlay: auto'),
+      ),
+      properties: ['opacity', skin === 'air' ? 'scale' : 'translate'],
+      reduced: ['opacity'],
+      self: true,
+    },
+  );
+}
+
 async function checkForms({ page, open, pair, reduced, skin }) {
   const fields = 'components-forms-form-inputs--';
   const key = (name) => () => page.keyboard.press(name);
@@ -2077,6 +2107,7 @@ async function checkRolling({ open, page, reduced, skin }) {
 // Each row exercises both motion preferences in every applicable skin.
 // The cross-browser rows avoid Chromium-only APIs such as the native picker.
 const common = [
+  ['Action Menu', checkActionMenu],
   ['Offcanvas panes, modal, Gallery and Header drawer', checkOffcanvas],
   ['Hero first paint', checkHeroEntrance],
   [
