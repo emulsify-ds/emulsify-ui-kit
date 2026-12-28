@@ -15,7 +15,7 @@
     "postbuild": "rm -f dist/.emulsify-mirror-state.json",
     "components:index": "node scripts/components-index.mjs",
     "coverage": "npm run test && open-cli .coverage/lcov-report/index.html",
-    "develop": "npm run ensure-dist && concurrently --raw --no-shell npm:vite npm:storybook",
+    "develop": "npm run -s ensure-dist && concurrently --raw \"npm run -s vite\" \"npm run -s storybook\"",
     "ensure-dist": "rm -rf components dist && mkdir -p dist",
     "fonts:sync": "node scripts/sync-fonts.mjs && prettier --config ./config/emulsify-core/prettierrc.config.json --write src/base/typography/_webfonts.scss",
     "format": "npm run lint-fix && npm run prettier-fix",
