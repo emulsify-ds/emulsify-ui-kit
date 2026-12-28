@@ -1316,28 +1316,49 @@ async function checkNavigation({ page, open, pair, reduced, skin }) {
  */
 function panelFrame(selector, picker, opening, settled) {
   const node = document.querySelector(selector);
-  const style = getComputedStyle(node, picker ? '::picker(select)' : null);
-  const opacity = Number(style.opacity);
-  if (settled)
+  const pseudo = picker ? '::picker(select)' : null;
+  if (settled) {
+    const style = getComputedStyle(node, pseudo);
     return opening
       ? style.display !== 'none' &&
           style.visibility === 'visible' &&
-          opacity === 1 &&
+          Number(style.opacity) === 1 &&
           style.scale === 'none'
       : style.display === 'none';
-  if (opacity <= 0 || opacity >= 1) return false;
-  return {
-    open: picker ? node.matches(':open') : !node.hidden,
-    inert: node.inert || style.interactivity === 'inert',
-    direction: style.direction,
-    origin: style.transformOrigin.split(' ').map(parseFloat),
-    width: node.offsetWidth,
-    height: picker ? parseFloat(style.height) : node.offsetHeight,
-    opacity,
-    scale: style.scale,
-    translate: style.translate,
-    transition: style.transition,
-  };
+  }
+
+  // Install the browser's sampler before sending the key. Starting a driver
+  // poll concurrently can miss the entire 160 ms reduced-motion fade.
+  const frame = new Promise((resolve) => {
+    let next;
+    const timeout = setTimeout(() => {
+      cancelAnimationFrame(next);
+      resolve(null);
+    }, 1500);
+    function sample() {
+      const style = getComputedStyle(node, pseudo);
+      const opacity = Number(style.opacity);
+      if (!(opacity > 0 && opacity < 1)) {
+        next = requestAnimationFrame(sample);
+        return;
+      }
+      clearTimeout(timeout);
+      resolve({
+        open: picker ? node.matches(':open') : !node.hidden,
+        inert: node.inert || style.interactivity === 'inert',
+        direction: style.direction,
+        origin: style.transformOrigin.split(' ').map(parseFloat),
+        width: node.offsetWidth,
+        height: picker ? parseFloat(style.height) : node.offsetHeight,
+        opacity,
+        scale: style.scale,
+        translate: style.translate,
+        transition: style.transition,
+      });
+    }
+    next = requestAnimationFrame(sample);
+  });
+  return { frame };
 }
 
 function checkPanelFrame(
@@ -1390,7 +1411,7 @@ async function checkFloatingPanels({ page, open, reduced }) {
       ],
       [
         'header--header',
-        '.js-search__toggle',
+        '.js-search[data-search-ready] > .js-search__toggle:not([hidden])',
         '.js-search__panel',
         'header__show_search:!true',
         1,
@@ -1432,16 +1453,20 @@ async function checkFloatingPanels({ page, open, reduced }) {
         for (const opening of [true, false]) {
           const label = `${width}px ${dir} ${target} ${opening ? 'enter' : 'exit'}`;
           const sample = [target, !panel, opening];
-          // Start sampling before the key event to catch the first painted frames.
-          const [frame] = await Promise.all([
-            page
-              .waitForFunction(panelFrame, { timeout: 1500 }, ...sample, false)
-              .catch((error) => {
-                throw new Error(label + ' missing fade', { cause: error });
-              }),
-            page.keyboard.press(opening ? key : 'Escape'),
-          ]);
-          checkPanelFrame(await frame.jsonValue(), {
+          const observer = await page.evaluateHandle(
+            panelFrame,
+            ...sample,
+            false,
+          );
+          let frame;
+          try {
+            await page.keyboard.press(opening ? key : 'Escape');
+            frame = await observer.evaluate((watch) => watch.frame);
+          } finally {
+            await observer.dispose();
+          }
+          assert.ok(frame, label + ' missing fade');
+          checkPanelFrame(frame, {
             opening,
             picker: !panel,
             reduced,
