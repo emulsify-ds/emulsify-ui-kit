@@ -33,8 +33,9 @@
   }
 
   .tooltip[data-tooltip-type='rich'] > .tooltip__panel {
-    min-inline-size: min(16rem, 100vw - 16px);
-    max-inline-size: min(20rem, 100vw - 16px);
+    // The fixed containing block excludes a visible scrollbar. 100vw does not.
+    min-inline-size: min(16rem, var(--local-tooltip-span, 100%) - 16px);
+    max-inline-size: min(20rem, 100% - 16px);
   }
 
   .tooltip__heading {
@@ -99,6 +100,10 @@
         [data-tooltip-placement='end']
       )
       > .tooltip__panel {
+      // Keep the minimum when the candidate area is narrow so the browser
+      // tries the opposite side before it moves the explanation above.
+      --local-tooltip-span: 100vw;
+
       position-area: inline-start;
       position-try-fallbacks:
         flip-inline,
