@@ -374,7 +374,7 @@ for checkout, the version commit, tags, and the GitHub release; it falls back to
 
 ## License
 
-Emulsify UI Kit is licensed under GPL-3.0-or-later. [License text](LICENSE)
+Emulsify UI Kit is free software. You can redistribute it and change it under the terms of the GNU General Public License, version 2 or, at your option, any later version. [GPL-2.0-or-later](LICENSE)
 
 The kit distributes unmodified variable WOFF2 files under the SIL Open Font License 1.1. Air uses GitHub’s [Mona Sans](assets/fonts/mona-sans/OFL.txt). Classic uses [Inter](assets/fonts/inter/OFL.txt) and both skins use [Source Serif 4](assets/fonts/source-serif-4/OFL.txt) from Google Fonts via Fontsource. See the [font inventory and update instructions](assets/fonts/README.md) for versions, checksums and reserved names.
 

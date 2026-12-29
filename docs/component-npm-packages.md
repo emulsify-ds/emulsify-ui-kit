@@ -1,6 +1,8 @@
 # Component npm packages
 
-Start with native HTML and CSS, a Drupal core library, or a small local behavior. When a package earns its place, check its maintenance, ESM support, bundle size, and compatibility with GPL-3.0-or-later, the kit's license. Review its install scripts because npm can run them on install. Check that the component still meets the accessibility baseline and keeps its content available without JavaScript.
+Start with native HTML and CSS, a Drupal core library, or a small local behavior. When a package earns its place, check its maintenance, ESM support and bundle size. Review its install scripts because npm can run them on install. Check that the component still meets the accessibility baseline and keeps its content available without JavaScript.
+
+The kit uses [GPL-2.0-or-later](../LICENSE). Only bundle code whose license lets people use the kit under GPL version 2. Examples include MIT, ISC, BSD-2-Clause and BSD-3-Clause. [Apache-2.0 code requires GPL version 3](https://www.apache.org/licenses/GPL-compatibility.html) when combined with GPL code, so leave it out of component bundles. Keep each package’s copyright and license notice with the code.
 
 ## How installation works
 

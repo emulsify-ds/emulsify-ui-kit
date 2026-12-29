@@ -10,7 +10,7 @@ The CLI rewrites component IDs to the project's machine name and installs `@arra
 
 To rebuild tokens in an installed theme, add `style-dictionary` as a development dependency. [Theme token setup](../README.md#rebuild-tokens-in-an-installed-theme)
 
-Emulsify UI Kit 2.0 is distributed under GPL-3.0-or-later. [License text](../LICENSE)
+Emulsify UI Kit 2.0 is distributed under GPL-2.0-or-later. [License text](../LICENSE)
 
 ## Paths and namespaces
 
