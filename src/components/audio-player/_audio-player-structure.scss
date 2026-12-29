@@ -22,14 +22,16 @@
  * SOFTWARE.
  */
 
-@use 'sass:meta';
 @use '../../base' as *;
+@use 'waveform';
 
 @include structure {
-  @include meta.load-css('@arraypress/waveform-player/styles.css');
-
   .audio-player {
+    // Distinguish the played part of the canvas with the user's system color.
+    --local-audio-player-progress-color: Highlight;
+
     display: grid;
+    gap: space(4);
   }
 
   .audio-player__waveform,
@@ -38,9 +40,18 @@
     min-inline-size: 0;
   }
 
-  .audio-player__waveform,
-  .audio-player__player,
-  .audio-player__transcript {
+  :is(
+    .audio-player__waveform,
+    .audio-player__player,
+    .audio-player__transcript
+  ),
+  .audio-player__waveform
+    :is(
+      .waveform-btn,
+      .waveform-container,
+      .waveform-ctrl,
+      .waveform-volume-slider
+    ) {
     @include focus;
   }
 
@@ -52,22 +63,102 @@
     min-block-size: target-size(24);
   }
 
-  .audio-player .audio-player__waveform.waveform-player {
-    // Keep the package's controls readable on the unskinned page.
-    --wfp-button-color: CanvasText;
-    --wfp-text-color: CanvasText;
-    --wfp-text-secondary-color: CanvasText;
-    --wfp-accent: CanvasText;
+  // Only lay out the controls the behavior enables. Air and Classic add the
+  // package's own stylesheet, including its theme and motion.
+  :where(.audio-player__waveform) {
+    @include waveform.dimensions;
 
-    .waveform-btn,
-    .waveform-container,
-    .waveform-ctrl,
-    .waveform-volume-slider {
-      @include focus;
+    .waveform-body {
+      // Leave room for the seek slider's focus ring above the recording title.
+      display: flex;
+      flex-direction: column;
+      gap: space(4);
+    }
+
+    .waveform-track,
+    .waveform-info {
+      display: flex;
+      gap: space(8);
+      align-items: center;
     }
 
     .waveform-btn {
       --wfp-btn-size: #{space(40)};
+
+      flex-shrink: 0;
+      width: var(--wfp-btn-size);
+      height: var(--wfp-btn-size);
+      padding: 0;
+
+      > span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      svg {
+        fill: currentcolor;
+      }
+    }
+
+    .waveform-surface,
+    .waveform-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .waveform-surface,
+    .waveform-container {
+      position: relative;
+    }
+
+    canvas {
+      touch-action: pan-y;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .waveform-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .waveform-mute[aria-pressed='false'] .waveform-icon-muted,
+    .waveform-mute[aria-pressed='true'] .waveform-icon-volume {
+      display: none;
+    }
+
+    .waveform-error {
+      position: absolute;
+      inset: 0;
+    }
+
+    .waveform-error,
+    .waveform-hover-time {
+      color: CanvasText;
+      background: Canvas;
+    }
+
+    .waveform-hover-time,
+    .waveform-seek-handle {
+      pointer-events: none;
+      position: absolute;
+      opacity: 0;
+    }
+
+    .waveform-hover-time {
+      transform: translateX(-50%);
+    }
+
+    .waveform-seek-handle {
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: CanvasText;
+
+      &.is-visible {
+        opacity: 1;
+      }
     }
 
     .waveform-info {
@@ -76,9 +167,7 @@
 
     .waveform-title,
     .waveform-artist {
-      overflow: visible;
       overflow-wrap: anywhere;
-      white-space: normal;
     }
 
     .waveform-ctrl {
@@ -87,22 +176,7 @@
     }
 
     .waveform-volume-slider {
-      inline-size: space(64);
       min-block-size: target-size(24);
-    }
-
-    .waveform-error {
-      color: CanvasText;
-      background: Canvas;
-    }
-
-    .waveform-hover-time {
-      bottom: calc(100% + space(4));
-    }
-
-    .waveform-seek-handle {
-      width: space(12);
-      height: space(12);
     }
   }
 }
