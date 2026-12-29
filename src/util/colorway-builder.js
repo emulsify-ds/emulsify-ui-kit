@@ -1,421 +1,374 @@
 /**
- * @file Drives the Storybook Colorway Builder's controls, specimen, and contrast matrix.
+ * @file Create one independent Container Colorway and preview its two variations.
  */
 
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
-import { contrastRatio } from './color.js';
-import { contrastPairs, contrastRoles } from './contrast-rules.js';
-import {
-  selectSpecimenColorway,
-  themingSpecimenContext,
-} from './storybook-theming-specimen.js';
-import {
-  initColorwayEditor,
-  paintColorway,
-  syncColorwayContrast,
-} from './storybook-colorway-builder-editor.js';
+import { contrastRatio, parseColor, toHex } from './color.js';
+import { contrastPairs } from './contrast-rules.js';
 import {
   colorwayLabel,
-  resolvedColorways,
-} from './colorway-builder-mappings.js';
+  createColorway,
+  defaultSeeds,
+  isColorwayName,
+  roleRamps,
+} from './colorway-recipe.js';
 import {
-  buildColorwayDeclarations,
-  normalizeColorwaySettings,
-  rampFamilies,
-  rampToken,
-  colorwayBuilderDefaults,
-  colorwayBuilderRamp,
-} from './colorway-builder-state.js';
+  applyPreview,
+  clearPreview,
+  readPreview,
+  roleProperties,
+} from './colorway-preview.js';
+import {
+  exportDraft,
+  importDraft,
+} from './storybook-colorway-builder-transfer.js';
 
-const defaults = colorwayBuilderDefaults(tokens);
-const controllers = new WeakMap();
-
-/**
- * Render metadata for one editable token.
- *
- * @param {string} name - Custom property.
- * @param {string} label - Visible field label.
- * @returns {object} Twig values for an editable input.
- */
-function tokenField(name, label) {
-  return {
-    name,
-    label,
-    id: `colorway-builder-${name.slice(2)}`,
-    value: defaults[name]?.startsWith('#{') ? '' : defaults[name],
-  };
+const variations = ['light', 'dark'];
+const families = Object.keys(defaultSeeds);
+const help = {
+  primary: 'Links, focus rings and borders.',
+  secondary: 'Secondary accents and controls.',
+  accent: 'Badges and signal text.',
+  neutral: 'Text, layers and form fields.',
+  support: 'Highlights and deep surfaces.',
+};
+const palette = {};
+for (const { name, tier, value } of tokens.reference) {
+  if (tier === 'palette') palette[name] = value;
 }
 
 /**
- * Build the form and contrast table's initial data for Twig.
- *
- * @param {object} selection - Installed colorway and variation from Storybook.
- * @param {string} [selection.colorway] - Installed Container Colorway.
- * @param {string} [selection.colorwayVariation] - Light or dark.
- * @returns {object} Colorway Builder story context.
+ * Provide all editor fields through the kit's shared Twig controls.
+ * @returns {object} Seed, role, step and matrix labels.
  */
-export function colorwayBuilderContext({ colorway, colorwayVariation } = {}) {
-  const palettes = [];
-  for (const family of rampFamilies) {
-    const steps = Object.keys(colorwayBuilderRamp(defaults, family));
-    if (steps.length === 0) continue;
-    const fields = [];
-    for (const step of steps) {
-      fields.push(
-        tokenField(
-          `--pal-${family}-${step}`,
-          `${colorwayLabel(family)} ${step}`,
-        ),
-      );
-    }
-    const mid = steps[Math.floor(steps.length / 2)];
-    palettes.push({
+export function colorwayBuilderContext() {
+  const { ramps } = createColorway({ name: 'preview', palette });
+  const seeds = [];
+  for (const family of families)
+    seeds.push({
       family,
       label: colorwayLabel(family),
-      suggestedSeed: defaults[`--pal-${family}-${mid}`],
-      fields,
+      help: help[family],
+      value: defaultSeeds[family],
     });
-  }
-  const status = [];
-  for (const name of Object.keys(defaults)) {
-    if (!rampToken.test(name))
-      status.push(tokenField(name, colorwayLabel(name.slice(6))));
-  }
+  const roles = [];
+  for (const [value, family] of Object.entries(roleRamps))
+    roles.push({
+      value,
+      label: colorwayLabel(value) + ' · ' + colorwayLabel(family),
+    });
+  const steps = [{ value: '', label: 'Automatic' }];
+  for (const value of Object.keys(ramps.primary))
+    steps.push({ value, label: value });
   const pairs = [];
-  for (const [foreground, surface, , foregroundVariation] of contrastPairs) {
-    const qualifier = foregroundVariation
-      ? colorwayLabel(foregroundVariation) + ' '
-      : '';
+  for (const [ink, surface, , mode] of contrastPairs) {
+    const qualifier = mode ? colorwayLabel(mode) + ' ' : '';
     pairs.push(
-      qualifier + colorwayLabel(foreground) + ' on ' + colorwayLabel(surface),
+      qualifier + colorwayLabel(ink) + ' on ' + colorwayLabel(surface),
     );
   }
-  return {
-    ...themingSpecimenContext(colorway),
-    colorway,
-    colorwayVariation,
-    palettes,
-    status,
-    colorway_names: Object.keys(tokens.colorways).join(' '),
-    pairs,
-    roles: contrastRoles,
-  };
+  return { variations, seeds, roles, steps, pairs };
 }
 
 /**
- * Read the complete palette, including colors without an editor control.
- *
- * @param {HTMLElement} root - Builder for the active iframe.
- * @returns {object} Palette defaults for the specimen and contrast probes.
+ * Check the raw draft values before allowing a preview or download.
+ * @param {HTMLInputElement} field - Input that owns the issue.
+ * @param {string} message - Empty to clear the issue.
  */
-function previewDefaults(root) {
-  const values = { ...defaults };
-  const style = root.ownerDocument.defaultView.getComputedStyle(root);
-  // Keep the specimen available when the preview has removed the colorways layer.
-  for (const { name, tier, value } of tokens.reference) {
-    if (tier === 'palette' && !Object.hasOwn(values, name)) {
-      values[name] = style.getPropertyValue(name).trim() || String(value);
+function validate(field, message) {
+  field.setCustomValidity(message);
+  if (message) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
+}
+
+/**
+ * Use the actual recipe colors even under forced colors.
+ * @param {Element} root - Builder in this Canvas.
+ * @param {object} draft - Current recipe result.
+ */
+function paint(root, draft) {
+  const { roles, adjustments } = draft;
+  for (const variation of variations) {
+    const specimen = root.querySelector(
+      '[data-colorway-builder-specimen="' + variation + '"]',
+    );
+    const scope = specimen.closest('[data-component-colorway]');
+    for (const [property, value] of Object.entries(
+      roleProperties(roles, variation),
+    ))
+      scope.style.setProperty(property, value);
+  }
+  const rows = root.querySelectorAll('[data-colorway-builder-matrix-row]');
+  for (const [
+    index,
+    [ink, surface, minimum, mode],
+  ] of contrastPairs.entries()) {
+    const cells = rows[index].querySelectorAll(
+      '[data-colorway-builder-result]',
+    );
+    for (const [column, variation] of variations.entries()) {
+      const ratio = contrastRatio(
+        roles[mode ?? variation][ink],
+        roles[variation][surface],
+      );
+      cells[column].textContent =
+        ratio.toFixed(2) + ':1' + (ratio >= minimum ? '' : ' · Fail');
     }
   }
-  return values;
-}
-
-/**
- * Calculate every matrix result using the browser's resolved role colors.
- *
- * @param {HTMLElement} root - Colorway Builder root.
- * @returns {number} Count of failing pairs across all colorway variations.
- */
-function updateContrast(root) {
-  const { defaultView } = root.ownerDocument;
-  const groups = root.querySelectorAll('[data-colorway-builder-probe-scheme]');
-  const matrix = root.querySelectorAll('[data-colorway-builder-result]');
-  const palettes = new Map();
-  for (const probe of groups) {
-    const colors = {};
-    for (const sample of probe.querySelectorAll(
-      '[data-colorway-builder-probe]',
-    )) {
-      colors[sample.dataset.colorwayBuilderProbe] =
-        defaultView.getComputedStyle(sample).color;
-    }
-    palettes.set(probe.dataset.colorwayBuilderProbeScheme, colors);
+  const list = root.querySelector('[data-adjustments]');
+  list.hidden = !adjustments.length;
+  list.replaceChildren();
+  for (const { variation, role, from, to } of adjustments) {
+    const item = root.ownerDocument.createElement('li');
+    item.textContent = `${colorwayLabel(variation)} ${colorwayLabel(role)} adjusted from ${from} to ${to}.`;
+    list.append(item);
   }
-
-  let failures = 0;
-  for (const [column, [scope, colors]] of [...palettes].entries()) {
-    const [colorway] = scope.split(' ');
-    for (const [
-      row,
-      [foreground, surface, minimum, foregroundVariation],
-    ] of contrastPairs.entries()) {
-      const cell = matrix[row * groups.length + column];
-      const ink = foregroundVariation
-        ? palettes.get(colorway + ' ' + foregroundVariation)
-        : colors;
-      let label = 'Unavailable';
-      let passed = false;
-      try {
-        const ratio = contrastRatio(ink?.[foreground], colors[surface]);
-        label = `${ratio.toFixed(2)}:1`;
-        passed = ratio >= minimum;
-      } catch {
-        // Report unsupported or non-opaque role colors as a review failure.
-      }
-      cell.textContent = passed ? label : `${label} · Fail`;
-      cell.dataset.fail = String(!passed);
-      if (!passed) failures += 1;
-    }
-  }
-  return failures;
 }
 
 /**
- * Set useful native field errors while preserving the previous preview.
- *
- * @param {HTMLInputElement} input - Field containing an uncommitted value.
- * @param {string} [message=''] - Error from normalization.
+ * Connect one live guide. Percy and accessibility fixtures never overwrite a saved draft.
+ * @param {Element} canvas - Current Storybook canvas.
+ * @param {object} options - Optional fixture arguments.
+ * @param {string} [options.draft] - Use sample settings instead of local storage.
+ * @param {string} [options.panel] - Disclosure to open for a snapshot.
  */
-function markInvalid(input, message = '') {
-  input.setCustomValidity(message);
-  if (message) input.setAttribute('aria-invalid', 'true');
-  else input.removeAttribute('aria-invalid');
-}
-
-/**
- * Initialize the builder once for each Storybook canvas.
- *
- * @param {HTMLElement} canvas - Storybook canvas element.
- * @param {object} [options] - Initial draft and state integration.
- * @param {object} [options.initialSettings] - Initial workspace settings.
- * @param {Function} [options.onChange] - Receives normalized settings after a valid edit.
- * @returns {object|undefined} State access, replacement, and derived declarations.
- */
-export function initColorwayBuilder(
-  canvas,
-  { initialSettings = {}, onChange } = {},
-) {
+export function initColorwayBuilder(canvas, { draft: fixture, panel } = {}) {
   const root = canvas.querySelector('.js-colorway-builder');
-  if (!root) return undefined;
-  const initialized = controllers.get(root);
-  if (initialized) return initialized;
+  if (!root || root.hasAttribute('data-ready')) return;
+  const view = root.ownerDocument.defaultView;
+  const get = root.querySelector.bind(root);
+  const name = get('#colorway-builder-name');
+  const label = get('#colorway-builder-label');
+  const role = get('#colorway-builder-role');
+  const fields = {};
+  for (const family of families)
+    fields[family] = {
+      text: get(`[data-seed="${family}"]`),
+      picker: get(`[data-picker="${family}"]`),
+      note: get(`[data-seed-note="${family}"]`),
+    };
+  const status = get('[data-colorway-builder-draft-status]');
+  const preview = get('[data-colorway-builder-preview-status]');
+  const transfer = get('[data-colorway-builder-transfer-status]');
+  const file = get('[data-colorway-builder-file]');
+  const directory = view.location.pathname.replace(/[^/]*$/u, '');
+  const key = 'emulsify:colorway-builder:' + directory;
+  let overrides;
+  let draft;
+  let valid;
 
-  const form = root.querySelector('[data-colorway-builder-controls]');
-  const reset = root.querySelector('[data-colorway-action="reset"]');
-  const draftName = root.querySelector('#colorway-builder-name');
-  const exactSeed = root.querySelector('#colorway-builder-exact-seed');
-  const colorway = root.querySelector('#colorway-builder-colorway');
-  const variation = root.querySelector('#colorway-builder-variation');
-  const previewWidth = root.querySelector('#colorway-builder-preview-width');
-  const stage = root.querySelector('[data-colorway-builder-stage]');
-  const swatches = stage.querySelectorAll('[data-swatch-value]');
-  const specimen = root.querySelector('[data-colorway-builder-specimen]');
-  const notice = root.querySelector('[data-colorway-builder-input-status]');
-  const status = root.querySelector('[data-colorway-builder-contrast-status]');
-  const seedInputs = form.querySelectorAll('[data-seed]');
-  const tokenInputs = form.querySelectorAll('[data-token]');
-  const base = previewDefaults(root);
-  const changed = new Set();
-  let settings = normalizeColorwaySettings(initialSettings, tokens);
-  let declarations = buildColorwayDeclarations(settings, tokens);
-  let frame;
-  let lastFailureCount;
-  const syncColorwayEditor = initColorwayEditor(
-    root,
-    tokens,
-    getSettings,
-    setSettings,
-    renderPreview,
+  /** Show each variation's selected step, the requested override and the resulting color. */
+  function updateSteps() {
+    const family = roleRamps[role.value];
+    const notes = [];
+    for (const mode of variations) {
+      const field = get(`[data-step="${mode}"]`);
+      field.value = overrides[mode]?.[role.value] ?? '';
+      for (const option of field.options) {
+        if (option.value)
+          option.textContent =
+            option.value + ' · ' + draft.ramps[family][option.value];
+      }
+      const actual = draft.steps[mode][role.value];
+      const changed = field.value && field.value !== String(actual);
+      notes.push(
+        colorwayLabel(mode) +
+          (changed ? ' adjusted to ' : ' uses ') +
+          actual +
+          ' (' +
+          draft.roles[mode][role.value] +
+          ').',
+      );
+    }
+    get('[data-tuning-note]').textContent = notes.join(' ');
+  }
+
+  /** Keep edits separate from the applied snapshot.
+   * @param {boolean} [save] - Save changes made by the user.
+   */
+  function refresh(save = true) {
+    const slug = name.value;
+    let error = '';
+    if (!isColorwayName(slug))
+      error =
+        'Choose a non-reserved name with lowercase letters, numbers and hyphens. Start with a letter.';
+    else if (Object.hasOwn(tokens.colorways, slug))
+      error = 'That colorway is already installed. Choose a new name.';
+    validate(name, error);
+    label.textContent = !slug
+      ? 'Use lowercase letters, numbers and hyphens. Start with a letter.'
+      : error || 'Toolbar label · ' + colorwayLabel(slug);
+    get('[data-filename]').textContent = error
+      ? 'your-name.tokens.json'
+      : slug + '.tokens.json';
+    const seeds = {};
+    for (const family of families) {
+      const field = fields[family].text;
+      try {
+        seeds[family] = toHex(parseColor(field.value));
+        fields[family].picker.value = seeds[family];
+        validate(field, '');
+      } catch {
+        validate(field, 'Enter a color such as #007fb6.');
+        seeds[family] = fields[family].picker.value;
+      }
+    }
+    draft = createColorway({
+      name: error ? 'preview' : slug,
+      seeds,
+      overrides,
+      palette,
+    });
+    let colorsValid = true;
+    for (const [family, { text, note }] of Object.entries(fields)) {
+      let count = 0;
+      for (const change of draft.adjustments)
+        if (change.family === family) count += 1;
+      const message =
+        text.validationMessage ||
+        (count
+          ? `Adjusted ${count} ${count === 1 ? 'step' : 'steps'} for contrast.`
+          : 'Pass');
+      if (note.textContent !== message) note.textContent = message;
+      if (!text.validity.valid) colorsValid = false;
+    }
+    valid = !error && colorsValid;
+    paint(root, draft);
+    updateSteps();
+    if (save && !fixture && colorsValid) {
+      try {
+        view.localStorage.setItem(
+          key,
+          JSON.stringify({ version: 2, name: slug, seeds, overrides }),
+        );
+      } catch {
+        status.textContent =
+          'Your browser could not save this draft. Download it before leaving.';
+      }
+    }
+  }
+
+  /** Load an imported or saved draft without affecting the applied colorway.
+   * @param {object} [settings] - Name, seeds, step overrides and optional import notice.
+   * @param {boolean} [save] - Only write on an explicit edit.
+   */
+  function load(settings = {}, save = true) {
+    const {
+      name: slug = '',
+      seeds = defaultSeeds,
+      overrides: changes = {},
+      notice = '',
+    } = settings;
+    name.value = slug;
+    overrides = changes;
+    for (const family of families) fields[family].text.value = seeds[family];
+    status.textContent = notice;
+    refresh(save);
+  }
+
+  const controls = get('[data-colorway-builder-controls]');
+  controls.addEventListener(
+    'submit',
+    /** Stop native submission.
+     * @param {Event} event - Editor submit event.
+     */ (event) => {
+      event.preventDefault();
+    },
+  );
+  controls.addEventListener(
+    'input',
+    /** Update the edited seed or role.
+     * @param {Event} event - Change within the editor.
+     */ (event) => {
+      const { target } = event;
+      const { picker: family, step: mode } = target.dataset;
+      if (family) fields[family].text.value = target.value;
+      if (mode) {
+        overrides[mode] ??= {};
+        if (target.value) overrides[mode][role.value] = target.value;
+        else delete overrides[mode][role.value];
+      }
+      transfer.textContent = '';
+      refresh();
+    },
+  );
+  file.addEventListener(
+    'change',
+    /** Accept the same file again after a reset. */ async () => {
+      const selected = file.files[0];
+      if (!selected) return;
+      try {
+        const imported = importDraft(await selected.text());
+        load(imported);
+        status.textContent =
+          'Opened ' + selected.name + '. ' + (imported.notice || '');
+      } catch (error) {
+        status.textContent = 'Could not open this colorway. ' + error.message;
+      } finally {
+        file.value = '';
+      }
+    },
+  );
+  root.addEventListener(
+    'click',
+    /** Route actions through their own status regions.
+     * @param {MouseEvent} event - Activated builder control.
+     */ (event) => {
+      const action = event.target.closest('[data-colorway-builder-action]')
+        ?.dataset.colorwayBuilderAction;
+      if (!action) return;
+      const feedback = action.startsWith('download-') ? transfer : preview;
+      try {
+        if (action === 'reset') {
+          if (!view.confirm('Discard your draft and start over?')) return;
+          load();
+          name.focus();
+          status.textContent = 'Draft reset.';
+        } else if (action === 'clear') {
+          clearPreview();
+          preview.textContent = 'Preview removed. Your draft is saved.';
+        } else if (!valid) {
+          const invalid = get('[data-colorway-builder-controls] input:invalid');
+          feedback.textContent = invalid.validationMessage;
+          invalid.focus();
+        } else if (action === 'apply') {
+          applyPreview({ name: draft.name, roles: draft.roles });
+          preview.textContent = draft.label + ' applied to this tab.';
+        } else {
+          const filename = exportDraft(draft, action.slice('download-'.length));
+          transfer.textContent = 'Downloaded ' + filename + '.';
+        }
+      } catch (error) {
+        feedback.textContent = error.message;
+      }
+    },
   );
 
-  /**
-   * Update local CSS and coalesce repeated contrast checks into the next frame.
-   */
-  function renderPreview() {
-    const resolved = resolvedColorways(settings, tokens);
-    const { roleValues } = resolved;
-    for (const token of changed) stage.style.removeProperty(token);
-    changed.clear();
-    for (const [token, value] of Object.entries({
-      ...base,
-      ...declarations,
-    })) {
-      if (!value) continue;
-      stage.style.setProperty(token, value);
-      changed.add(token);
-    }
-    for (const swatch of swatches) {
-      const name = swatch.dataset.swatchValue;
-      const value = declarations[name] ?? base[name];
-      if (swatch.textContent !== value) swatch.textContent = value;
-    }
-    // Draft names only become selectable after a rebuild. Preview their
-    // local role edits on the installed colorway they were copied from.
-    const source =
-      settings.colorways?.[colorway.selectedIndex]?.source ?? colorway.value;
-    const scope = selectSpecimenColorway(specimen, source, variation.value);
-    specimen.dataset.previewWidth = previewWidth.value;
-    paintColorway(scope, roleValues[colorway.value], variation.value);
-    syncColorwayContrast(root, resolved, tokens);
-    // Commit and announce the audit only after browser style resolution.
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(
-      /** Recompute the matrix and publish the new failure count. */
-      () => {
-        const failures = updateContrast(root);
-        if (lastFailureCount !== failures) {
-          status.textContent = failures
-            ? `${failures} contrast ${failures === 1 ? 'pair needs' : 'pairs need'} attention.`
-            : 'All contrast pairs pass.';
-          lastFailureCount = failures;
-        }
-        root.dataset.ready = '';
-      },
+  if (fixture) {
+    load(
+      fixture === 'custom'
+        ? { name: 'orchard', seeds: { ...defaultSeeds, primary: '#42743f' } }
+        : {},
     );
-  }
-
-  /**
-   * Reflect imported or selected settings across the full form.
-   */
-  function syncControls() {
-    draftName.value = settings.name;
-    exactSeed.checked = settings.exactSeed;
-    for (const input of seedInputs)
-      input.value = settings.seeds[input.dataset.seed] ?? '';
-    for (const input of tokenInputs) {
-      const token = input.dataset.token;
-      const inheritsRamp = rampToken.test(token);
-      input.value =
-        settings.overrides[token] ?? (inheritsRamp ? '' : (base[token] ?? ''));
+    if (['tuning', 'contrast', 'exports'].includes(panel)) {
+      const group = get('[data-colorway-builder-' + panel + ']');
+      const details =
+        group.closest('details') ?? group.querySelector('details');
+      details.open = true;
     }
-    for (const input of [...seedInputs, ...tokenInputs, draftName])
-      markInvalid(input);
-    notice.textContent = '';
-    syncColorwayEditor();
-  }
-
-  /**
-   * Replace the settings and update the exposed builder state.
-   *
-   * @param {object} next - Settings from the editor or an import.
-   */
-  function setSettings(next) {
-    const valid = normalizeColorwaySettings(next, tokens);
-    const nextDeclarations = buildColorwayDeclarations(valid, tokens);
-    settings = valid;
-    declarations = nextDeclarations;
-    syncControls();
-    syncPaletteHints();
-    renderPreview();
-    onChange?.(settings);
-  }
-
-  /**
-   * Read validated settings from the builder.
-   *
-   * @returns {object} Detached state suitable for persistence and export.
-   */
-  function getSettings() {
-    return structuredClone(settings);
-  }
-
-  /**
-   * Provide the complete delta consumed by CSS and overlay exports.
-   *
-   * @returns {object} Changed CSS declarations.
-   */
-  function getDeclarations() {
-    return { ...declarations };
-  }
-
-  /**
-   * Update the placeholder on palette overrides after seed edits.
-   */
-  function syncPaletteHints() {
-    const generated = buildColorwayDeclarations(
-      { ...settings, overrides: {} },
-      tokens,
-    );
-    for (const input of tokenInputs) {
-      const token = input.dataset.token;
-      if (rampToken.test(token)) {
-        input.placeholder = generated[token] ?? base[token];
-      }
-    }
-  }
-
-  /**
-   * Commit one valid control edit without disturbing focus or cursor position.
-   *
-   * @param {Event} event - Native input event from a labeled builder control.
-   */
-  function applyInput({ target }) {
-    const { value, dataset } = target;
-    const next = getSettings();
-    if (dataset.seed) {
-      if (value.trim()) next.seeds[dataset.seed] = value;
-      else delete next.seeds[dataset.seed];
-      const prefix = `--pal-${dataset.seed}-`;
-      for (const token of Object.keys(next.overrides)) {
-        if (token.startsWith(prefix)) delete next.overrides[token];
-      }
-    } else if (dataset.token) {
-      if (value.trim()) next.overrides[dataset.token] = value;
-      else delete next.overrides[dataset.token];
-    } else if (target === draftName) {
-      next.name = value;
-    } else if (target === exactSeed) {
-      next.exactSeed = target.checked;
-    } else {
-      return;
-    }
+  } else {
     try {
-      const valid = normalizeColorwaySettings(next, tokens);
-      declarations = buildColorwayDeclarations(valid, tokens);
-      settings = valid;
+      const saved =
+        view.localStorage.getItem(key) ??
+        view.localStorage.getItem('emulsify:theme-builder:' + directory);
+      load(saved ? importDraft(saved) : {}, false);
     } catch (error) {
-      markInvalid(target, error.message);
-      notice.textContent = error.message;
-      return;
+      load({ notice: 'Could not restore your draft. ' + error.message }, false);
     }
-    markInvalid(target);
-    notice.textContent = '';
-    if (dataset.seed) {
-      for (const input of tokenInputs) {
-        if (input.dataset.token.startsWith(`--pal-${dataset.seed}-`))
-          input.value = '';
-      }
-    }
-    syncPaletteHints();
-    renderPreview();
-    onChange?.(settings);
+    const active = readPreview();
+    if (active)
+      preview.textContent =
+        colorwayLabel(active.name) + ' applied to this tab.';
   }
-
-  /** Restore the installed mappings without changing the applied snapshot. */
-  function resetDraft() {
-    setSettings({});
-    notice.textContent =
-      'Draft reset to installed values. Clear Preview to end an applied preview.';
-  }
-
-  /**
-   * Keep native form submission inside the preview editor.
-   *
-   * @param {Event} event - Local builder form submission.
-   */
-  function stopSubmit(event) {
-    event.preventDefault();
-  }
-
-  form.addEventListener('input', applyInput);
-  form.addEventListener('submit', stopSubmit);
-  reset.addEventListener('click', resetDraft);
-  previewWidth.addEventListener('change', renderPreview);
-
-  syncControls();
-  syncPaletteHints();
-  renderPreview();
-  const controller = { getSettings, setSettings, getDeclarations };
-  controllers.set(root, controller);
-  return controller;
+  root.dataset.ready = '';
 }

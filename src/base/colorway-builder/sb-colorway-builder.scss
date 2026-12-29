@@ -72,45 +72,8 @@ $editor-insets: 12, 20, 24, 40, 48;
     min-block-size: target-size(24);
   }
 
-  // Measure the draft, not the user's system colors. These probes never paint.
-  [data-colorway-builder-probes][hidden] {
-    forced-color-adjust: none;
-  }
-
-  &__audit table {
-    overflow-wrap: normal;
-  }
-
   &__fallback-scroll {
     overflow: auto;
-  }
-
-  &__ramps {
-    display: grid;
-    gap: min(space(16), 1rem);
-    margin-block-end: min(space(24), 1.5rem);
-  }
-
-  &__swatches {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
-    gap: min(space(8), 0.75rem);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  &__swatches li {
-    display: grid;
-    align-content: start;
-    min-inline-size: 0;
-  }
-
-  &__swatches .sb-token-preview {
-    grid-row: 1;
-    box-sizing: border-box;
-    inline-size: 100%;
-    block-size: 1.5rem;
   }
 
   &__specimen {
@@ -156,5 +119,88 @@ $editor-insets: 12, 20, 24, 40, 48;
 
   &__specimen[data-preview-width='full'] &__specimen-inner {
     max-inline-size: var(--content-width-full, 100%);
+  }
+}
+
+// Leave Skin Settings' shared specimen and two-column workspace intact.
+.sb-colorway-builder--create {
+  max-inline-size: 76rem;
+
+  > section > :is(h2, p, pre),
+  .sb-colorway-builder__controls :is(h1, h2, p) {
+    margin-block: 0;
+  }
+
+  > section {
+    min-inline-size: 0;
+    padding-block-start: space(24);
+    border-block-start: 1px solid var(--clr-border);
+
+    > * + * {
+      margin-block-start: space(16);
+    }
+  }
+
+  .sb-colorway-builder__name,
+  .sb-colorway-builder__views,
+  .sb-colorway-builder__seeds {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: min(space(16), 1rem);
+
+    > * {
+      min-inline-size: 0;
+    }
+  }
+
+  .sb-colorway-builder__name {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    align-items: center;
+
+    :is(.form-item, .form-input) {
+      margin-block: 0;
+    }
+  }
+
+  .sb-colorway-builder__views {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  }
+
+  .sb-colorway-builder__seed {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: space(8);
+    padding: min(space(12), 1rem);
+    border: 1px solid color-mix(in srgb, var(--clr-body) 22%, transparent);
+    border-radius: var(--r-md);
+
+    input[type='color'] {
+      cursor: pointer;
+      inline-size: 100%;
+      min-block-size: 3rem;
+    }
+
+    :is(.form-item, .form-input) {
+      margin-block: 0;
+    }
+
+    p {
+      font-size: 0.875rem;
+    }
+
+    [data-seed-note] {
+      font-weight: 600;
+    }
+  }
+
+  .sb-colorway-builder__actions {
+    align-items: center;
+  }
+
+  pre {
+    padding: space(16);
+    border-radius: var(--r-md);
+    white-space: pre-wrap;
+    background-color: var(--clr-layer-1);
   }
 }
