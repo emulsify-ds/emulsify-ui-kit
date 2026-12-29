@@ -45,13 +45,20 @@ function beside(skin, slot) {
   return join('src', dirname(slot), 'skins', basename(skin), basename(slot));
 }
 
-function fixture(t, { legacy = false } = {}) {
+function isolatedProject(t) {
   const root = mkdtempSync(join(tmpdir(), 'emulsify-skin-test-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const path of [projectFile, script, 'src/tokens', 'src/util']) {
+    cpSync(join(source, path), join(root, path), { recursive: true });
+  }
+  symlinkSync(join(source, 'node_modules'), join(root, 'node_modules'));
+  return root;
+}
+
+function fixture(t, { legacy = false } = {}) {
+  const root = isolatedProject(t);
   for (const path of [
-    projectFile,
     index,
-    script,
     `src/${skinTokens}`,
     'src/base/_config.scss',
     'src/base/utility/_layers.scss',
@@ -60,15 +67,9 @@ function fixture(t, { legacy = false } = {}) {
     mkdirSync(dirname(destination), { recursive: true });
     copyFileSync(join(source, path), destination);
   }
-  for (const path of [
-    'src/tokens',
-    'src/util',
-    'src/colorways',
-    join(classic, 'tokens'),
-  ]) {
+  for (const path of ['src/colorways', join(classic, 'tokens')]) {
     cpSync(join(source, path), join(root, path), { recursive: true });
   }
-  symlinkSync(join(source, 'node_modules'), join(root, 'node_modules'));
   writeJson(root, settings, { default: 'classic' });
   writeJson(root, join(classic, 'skin.json'), {
     name: 'classic',
@@ -127,6 +128,40 @@ function run(root, args, { status = 0, skin = '', file = script } = {}) {
 const exists = (root, path) => existsSync(join(root, path));
 const read = (root, path) => readFileSync(join(root, path), 'utf8');
 const readJson = (root, path) => JSON.parse(read(root, path));
+
+test('the Orchard guide example builds from Structure only', (t) => {
+  const root = isolatedProject(t);
+  const example = join(source, 'tests/fixtures/orchard');
+  const src = join(root, 'src');
+  for (const path of ['base', 'components/cta', 'components/heading']) {
+    cpSync(join(source, 'src', path), join(src, path), {
+      recursive: true,
+      filter: (file) => basename(file) !== 'skins',
+    });
+  }
+  cpSync(join(example, 'src'), src, { recursive: true });
+  run(root, ['use', 'orchard']);
+  run(root, [], { file: 'src/tokens/build-tokens.mjs' });
+  assert.match(run(root, ['check']), /Checked 1 skin package/u);
+
+  const compile = (entry) =>
+    compileString(`@use '${entry}';`, {
+      loadPaths: [src],
+      importers: [createSkinImporter({ projectDir: root, skin: 'orchard' })],
+    }).css;
+  const baseCss = compile('base/base');
+  assert.match(baseCss, /--r-md: 1rem;/u);
+  assert.match(baseCss, /body \{\s+font-family: var\(--ff-body,/u);
+  assert.match(
+    compile('components/cta/cta'),
+    /border-radius: var\(--cta-border-radius, var\(--r-md\)\);/u,
+  );
+  const heading = compile('components/heading/heading');
+  assert.equal(
+    heading.slice(heading.lastIndexOf('@media all')),
+    read(example, 'heading.css').trim(),
+  );
+});
 
 test('lists skins, inheritance and the source that chose the active one', (t) => {
   const root = fixture(t);

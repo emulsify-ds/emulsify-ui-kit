@@ -1,20 +1,31 @@
 /**
- * @file Checks local guide links and the size of the root agent guidance.
+ * @file Checks guide links, executable examples and agent guidance.
  */
 
 import assert from 'node:assert/strict';
-import { globSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import {
+  cpSync,
+  rmSync,
+  globSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+} from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { test } from 'node:test';
 import { marked } from 'marked';
+
+import { roleRamps, roleSteps } from '../src/util/colorway-recipe.js';
+import { colorwayFixture } from './util/colorway-fixture.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const agents = resolve(root, 'AGENTS.md');
 const markdownPath = /\.(?:md|mdx|markdown)$/i;
 
-function existsWithExactCase(target) {
-  let directory = root;
-  for (const part of relative(root, target).split(sep).filter(Boolean)) {
+function existsWithExactCase(target, base = root) {
+  let directory = base;
+  for (const part of relative(base, target).split(sep).filter(Boolean)) {
     if (
       !statSync(directory).isDirectory() ||
       !readdirSync(directory).includes(part)
@@ -128,3 +139,136 @@ for (const component of [
     assert.deepEqual(examples, sources);
   });
 }
+
+const guides = ['skin', 'colorway'].map((name) =>
+  resolve(root, 'docs/agents', `create-a-${name}.md`),
+);
+const read = (path) => readFileSync(resolve(root, path), 'utf8');
+const orchard = 'tests/fixtures/orchard';
+
+test('the skin guide quotes the tested Orchard files and the real slot', () => {
+  const examples = marked
+    .lexer(read(guides[0]))
+    .filter(({ type, lang }) => type === 'code' && lang !== 'sh')
+    .map(({ text }) => text);
+  assert.deepEqual(
+    examples,
+    [
+      `${orchard}/src/skins/orchard/tokens/shape.tokens.json`,
+      `${orchard}/src/base/skins/orchard/_base-skin.scss`,
+      'src/components/heading/_heading-skin.scss',
+      `${orchard}/src/components/heading/skins/orchard/_heading-skin.scss`,
+      `${orchard}/heading.css`,
+    ].map((file) => read(file).trimEnd()),
+  );
+});
+
+test('agent guides use the current token contract and colorway recipe', () => {
+  const contract = JSON.parse(read('src/tokens/skin.tokens.json'));
+  const [skin, colorway] = guides.map(read);
+  const table = marked.lexer(skin).find(({ type }) => type === 'table');
+  for (const [key, type] of table.rows) {
+    const [group, leaf] = key.tokens[0].text.split('.');
+    assert.equal(contract[group]?.[leaf]?.$type, type.text, key.text);
+  }
+  for (const [role, steps] of Object.entries(roleSteps)) {
+    const row = colorway
+      .split('\n')
+      .find((line) => line.toLowerCase().startsWith(`| ${roleRamps[role]} |`));
+    assert.ok(
+      row
+        ?.split('|')[2]
+        .trim()
+        .split(', ')
+        .includes(`${role} ${steps.join('/')}`),
+      role,
+    );
+  }
+});
+
+test('the agent walkthroughs use real commands, scripts and project paths', (t) => {
+  const { scripts, devDependencies } = JSON.parse(read('package.json'));
+  const setup = new Set([
+    'nvm use',
+    `nvm use ${read('.nvmrc').trim()}`,
+    'npm ci',
+    'npm pkg get scripts',
+    `npm install -D 'style-dictionary@${devDependencies['style-dictionary']}'`,
+  ]);
+  const project = colorwayFixture({ system: true });
+  t.after(() => rmSync(project, { recursive: true, force: true }));
+  for (const file of [
+    'project.emulsify.json',
+    'scripts/emulsify-skin.mjs',
+    'src/components',
+  ]) {
+    cpSync(resolve(root, file), resolve(project, file), {
+      recursive: true,
+      filter: (path) => !path.endsWith('/skins'),
+    });
+  }
+  for (const path of ['src/base/skins', 'src/layout/container/skins']) {
+    rmSync(resolve(project, path), { recursive: true, force: true });
+  }
+  const paths = new Set();
+  for (const file of guides) {
+    const installed = new Set(['build', 'a11y']);
+    const document = read(file);
+    assert.ok(Buffer.byteLength(document) < 12000, file);
+    assert.ok(read(agents).includes(`](${relative(root, file)})`));
+    marked.walkTokens(marked.lexer(document), ({ type, lang, text }) => {
+      if (type === 'codespan' && /^(src\/|package\.json$)/.test(text))
+        paths.add(text);
+      if (type !== 'code' || lang !== 'sh') return;
+      // Exercise project CLIs directly, never pass documentation to a shell.
+      for (const line of text.split('\n')) {
+        if (setup.has(line)) continue;
+        const entry = /^npm pkg set 'scripts\.([\w:-]+)=(.+)'$/.exec(line);
+        if (entry) {
+          installed.add(entry[1]);
+          assert.equal(entry[2], scripts[entry[1]], line);
+          assert.ok(
+            existsWithExactCase(
+              resolve(project, entry[2].split(' ')[1]),
+              project,
+            ),
+            line,
+          );
+          continue;
+        }
+        const run = /^npm run ([\w:-]+)(?: -- (.+))?$/.exec(line);
+        assert.ok(run && Object.hasOwn(scripts, run[1]), line);
+        assert.ok(installed.has(run[1]), line);
+        // CI runs the full asset and browser checks separately.
+        if (['build', 'a11y'].includes(run[1])) {
+          assert.equal(run[2], undefined);
+          continue;
+        }
+        const [, script, ...command] = scripts[run[1]].split(' ');
+        const args = run[2]?.replaceAll("'", '').split(' ') ?? [];
+        if (args.includes('--extends')) {
+          // Only the inheritance example requires an installed parent.
+          for (const path of [
+            'src/skins/classic',
+            'src/components/cta/skins/classic',
+            'assets',
+          ]) {
+            cpSync(resolve(root, path), resolve(project, path), {
+              recursive: true,
+            });
+          }
+        }
+        execFileSync(process.execPath, [script, ...command, ...args], {
+          cwd: project,
+        });
+      }
+    });
+  }
+  for (const path of paths) {
+    assert.ok(
+      existsWithExactCase(resolve(project, path), project) ||
+        existsWithExactCase(resolve(root, orchard, path)),
+      path,
+    );
+  }
+});

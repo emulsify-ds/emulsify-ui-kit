@@ -4,6 +4,7 @@
 
 import assert from 'node:assert/strict';
 import {
+  globSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -16,6 +17,7 @@ import { test } from 'node:test';
 
 import {
   componentIndexPath,
+  componentMapPath,
   componentSummaryPath,
   generateComponentIndexes,
 } from '../scripts/components-index.mjs';
@@ -59,6 +61,60 @@ test('the component index matches the source', () => {
     read(componentIndexPath) === generated[componentIndexPath],
     'Run npm run components:index to refresh the component index.',
   );
+});
+
+test('the skin author’s map covers the current component and layout sources', () => {
+  const map = read(componentMapPath);
+  assert.ok(
+    map === generated[componentMapPath],
+    'Run npm run components:index to refresh the component map.',
+  );
+  const sections = new Map(
+    map
+      .split(/^## /m)
+      .slice(1)
+      .map((section) => [section.split('\n')[0], section]),
+  );
+  const entries = [...components, ...layouts];
+  assert.deepEqual(
+    [...sections.keys()],
+    entries.map(({ name }) => name),
+  );
+  for (const { name, path, internal, styling } of entries) {
+    const section = sections.get(name);
+    assert.ok(section.includes(`(../../${path})`), path);
+    assert.match(
+      section,
+      internal ? /Stories that include this component/ : /Story IDs/,
+      name,
+    );
+    for (const hook of [
+      styling.block,
+      ...styling.elements,
+      ...styling.modifiers,
+      ...styling.hooks,
+    ])
+      assert.ok(section.includes(`\`.${hook}\``), hook);
+    for (const property of [
+      ...Object.keys(styling.customProperties),
+      ...Object.keys(styling.dataAttributes),
+    ])
+      assert.ok(section.includes(`\`${property}\``), property);
+  }
+  for (const file of globSync(
+    'src/{components,layout}/**/_*-{skin,structure}.scss',
+    { cwd: root },
+  )) {
+    const path = file.replaceAll('\\', '/');
+    assert.ok(map.includes(`(../../${path})`), path);
+  }
+  assert.match(sections.get('base'), /components-navigation-main--main/);
+  assert.match(sections.get('media-box'), /No Sass of its own/);
+  assert.match(
+    sections.get('form-input'),
+    /components-forms-form-inputs--textarea/,
+  );
+  assert.doesNotMatch(sections.get('forms'), /components-forms-form-inputs--/);
 });
 
 test('the compact index matches the full index and the published usage guidance', () => {
@@ -146,6 +202,10 @@ const root = document.querySelector('.js-fixture');
 root.style.setProperty('--fixture-height', '24px');
 root.dataset.fixtureState = 'closed';
 `,
+    [`${directory}/fixture.stories.js`]: `
+export default { title: 'Fixtures/Grouped Items' };
+export const WrappedLinks = { name: 'Shorter label' };
+`,
     [`${directory}/fixture.scss`]: `
 .fixture {
   --fixture-inset: 1rem;
@@ -191,6 +251,15 @@ Set \\\`--fixture-inset\\\` on the root to change the inset.
     writeFileSync(resolve(fixtureRoot, path), source);
 
   const fixtureIndexes = generateComponentIndexes(fixtureRoot);
+  assert.match(
+    fixtureIndexes[componentMapPath],
+    /fixtures-grouped-items--wrapped-links/,
+  );
+  assert.ok(
+    fixtureIndexes[componentMapPath].includes(
+      '`data-fixture-state` (`closed`, `open`)',
+    ),
+  );
   const { components: fixture } = JSON.parse(
     fixtureIndexes[componentIndexPath],
   );

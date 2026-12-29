@@ -1,0 +1,8 @@
+{
+  "radius": {
+    "md": {
+      "$value": "1rem",
+      "$type": "dimension"
+    }
+  }
+}

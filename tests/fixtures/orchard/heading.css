@@ -1,0 +1,7 @@
+@media all {
+  @layer emulsify.components.skin {
+    :where(.heading) {
+      color: var(--heading-color, var(--clr-heading));
+    }
+  }
+}

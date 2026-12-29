@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [160 · Agent guides](refinement-prompts.md#160-agent-guides) · `2.0/160-agent-guides` — Write and prove agent guides for creating a skin and a colorway.
 - [ ] [141 · Visual review gate](refinement-prompts.md#141-visual-review-gate) · `2.0/141-visual-review` — Require a Percy build for the release PR.
 - [ ] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` — Publish what has been verified, and script the screen-reader sessions.
 - [ ] [143 · Release candidates](refinement-prompts.md#143-release-candidates) · `2.0/143-release-candidates` — Follow Core's release branch and the CLI candidate, so the recheck tests what will publish.
@@ -375,3 +374,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [163 · Drupal 12](refinement-prompts.md#163-drupal-12) · `2.0/163-drupal-12` · [#377](https://github.com/emulsify-ds/emulsify-ui-kit/pull/377) — Run the strict render on Drupal 12 without the Components module, and run the docs' Drupal recipes.
 - [x] [158 · Colorway Builder](refinement-prompts.md#158-colorway-builder) · `2.0/158-colorway-builder` · [#378](https://github.com/emulsify-ds/emulsify-ui-kit/pull/378) — Rebuild the guide around creating one new colorway from five seeds.
 - [x] [159 · Structure only](refinement-prompts.md#159-structure-only) · `2.0/159-structure-only` · [#379](https://github.com/emulsify-ds/emulsify-ui-kit/pull/379) — [Measure Structure only](159/README.md), move decoration to skins and set CSS budgets.
+- [x] [160 · Agent guides](refinement-prompts.md#160-agent-guides) · `2.0/160-agent-guides` · [#380](https://github.com/emulsify-ds/emulsify-ui-kit/pull/380) — [Prove the skin and colorway guides](160/README.md) in two Structure only installs.

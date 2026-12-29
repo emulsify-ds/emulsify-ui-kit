@@ -243,13 +243,15 @@ window.once = once;
 
 To enable component Docs with the pinned Core draft, run `npm install -D -E storybook@11.1.0 @storybook/addon-docs@11.1.0`. Add `'@storybook/addon-docs'` to `configOverrides.addons` in `config/emulsify-core/storybook/main.js`. Keep the starter’s default export and any other addons. Match any Storybook packages your project declares to Core’s exact patch. [Upgrade an existing Storybook](docs/migration-2.0.md#storybook)
 
-For direct iframe previews in the Drupal starter, add `<link rel="icon" href="./favicon.svg">` to `config/emulsify-core/storybook/preview-head.html` to use the bundled icon.
+When auditing the Embed story in a starter, [serve its sample frames](docs/2.0/160/README.md#make-the-embed-story-testable) alongside Core’s asset directories. For direct iframe previews in the Drupal starter, add `<link rel="icon" href="./favicon.svg">` to `config/emulsify-core/storybook/preview-head.html` to use the bundled icon.
 
 Merge these annotations with any globals and decorators you already export. In **Guides → Colorway Builder**, name a new colorway and choose five seeds. Check both variations, then choose **Apply to Storybook** to try the snapshot in this tab. **Remove Preview** restores the installed choices. Choose **Download**, save `<name>.tokens.json` in `src/colorways/`, run `npm run tokens:build` and restart Storybook. Edit installed mappings in their own files.
 
 Open **Guides → Skin Settings** and choose a skin. Try **Serif**, **Rounded** or your own edits in the specimen. Choose **Apply to Storybook** to preview that snapshot in Canvas and Docs across every colorway in this tab. Switch skins in the toolbar to compare them. **Clear preview** removes only the selected skin's override and keeps the draft. [Colorway Builder](docs/styling.md#colorway-builder) · [Skin Settings](docs/styling.md#skin-settings)
 
 ### Start with structure only
+
+[Create a skin](docs/agents/create-a-skin.md) · [Create a colorway](docs/agents/create-a-colorway.md) · [Component map](docs/agents/component-map.md)
 
 For a fresh project, pass `--skin none --colorways none` at install. For an existing install, `emulsify skin use none` turns off the skin while retaining installed packages. To switch from Air to Classic, run `emulsify skin add classic` and `emulsify skin use classic`. Restart the dev build and Storybook. Preview **Structure only** in Storybook's Skin toolbar.
 
