@@ -97,6 +97,16 @@ export function extendConfig(base, { env }) {
               : path;
           };
           return {
+            // Core serves source media at /assets in Storybook. The
+            // preview-only output directory is not part of that URL.
+            experimental: {
+              renderBuiltUrl(file) {
+                if (file.startsWith('storybook/assets/')) {
+                  return file.slice('storybook'.length);
+                }
+                return undefined;
+              },
+            },
             define: {
               'import.meta.env.KIT_NO_POINTER_LIGHT': !light,
               // These entries also run as classic scripts without a bundler.
