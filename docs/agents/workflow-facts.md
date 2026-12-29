@@ -13,3 +13,5 @@ Honor the user's explicit stop conditions. Stop and ask when repository instruct
 Temporary Markdown-only workflow check.
 
 A second push should replace the running check.
+
+Validate the revised workflow base.
