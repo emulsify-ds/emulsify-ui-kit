@@ -28,10 +28,9 @@ async function settle() {
     }
     if (media instanceof HTMLVideoElement) {
       media.controls = false;
-      for (const track of media.querySelectorAll('track[default]')) {
-        while (track.track.mode === 'showing' && track.readyState < 2)
-          await new Promise((resolve) => requestAnimationFrame(resolve));
-      }
+      // Native cues reflow when Chromium hides the seek bar. Keep the video
+      // image and the kit's own controls and captions, without player UI.
+      for (const track of media.textTracks) track.mode = 'hidden';
     }
   }
   await Promise.all(
@@ -44,6 +43,8 @@ async function settle() {
   await document.fonts.ready;
   for (const animation of document.getAnimations()) {
     if (animation.effect?.getComputedTiming().endTime === Infinity) {
+      animation.pause();
+      await animation.ready;
       animation.playbackRate = 0;
       animation.currentTime = 500;
     } else animation.finish();
@@ -53,7 +54,39 @@ async function settle() {
   );
 }
 
-async function capture(page, url, shot) {
+// Core loads Twig source() SVGs as JS chunks and renders again as they
+// arrive. Wait for the new DOM before interacting, including late fonts,
+// CSS backgrounds and masks. Streaming video can keep a request open.
+function watchAssets(page) {
+  const pending = new Map();
+  const complete = (request) => {
+    pending.get(request)?.resolve();
+    pending.delete(request);
+  };
+  page.on('request', (request) => {
+    if (
+      ['script', 'stylesheet', 'image', 'font', 'fetch'].includes(
+        request.resourceType(),
+      )
+    )
+      pending.set(request, Promise.withResolvers());
+  });
+  page.on('requestfinished', complete);
+  page.on('requestfailed', complete);
+  return async () => {
+    do {
+      await Promise.all([...pending.values()].map(({ promise }) => promise));
+      await page.evaluate(async () => {
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+        await document.fonts.ready;
+      });
+    } while (pending.size);
+  };
+}
+
+async function capture(page, url, shot, ready) {
   const deadline = Date.now() + 40_000;
   await page.goto(url, { timeout: 40_000 });
   if (shot.viewMode !== 'docs')
@@ -69,6 +102,7 @@ async function capture(page, url, shot) {
       .locator(shot.waitForSelector)
       .first()
       .waitFor({ state: 'attached' });
+  await ready();
   // Twig resolves the gallery's source() calls asynchronously, one SVG at a time.
   if (shot.id === 'components-icon--icon') {
     await page.waitForFunction(() => {
@@ -77,8 +111,19 @@ async function capture(page, url, shot) {
     });
   }
   if (shot.prepare) {
-    await page.evaluate(() => document.fonts.ready);
     await prepareState(page, shot.prepare);
+    await page.mouse.move(0, 0);
+    await ready();
+    await page.evaluate(async () => {
+      const finite = document
+        .getAnimations()
+        .filter(
+          (a) =>
+            a.playState === 'running' &&
+            Number.isFinite(a.effect?.getComputedTiming().endTime),
+        );
+      await Promise.allSettled(finite.map((a) => a.finished));
+    });
   }
   // The local Embed preview loads its own video in a lazy frame.
   await page.evaluate(() => {
@@ -96,6 +141,7 @@ async function capture(page, url, shot) {
   await Promise.all(page.frames().map((frame) => frame.evaluate(settle)));
   if (Date.now() >= deadline)
     throw new Error('Preview did not settle in 40 seconds');
+  await ready();
   const options = {
     style: 'video::-webkit-media-controls {display:none !important}',
     type: 'png',
@@ -125,11 +171,12 @@ for (const shot of plan) {
     });
     await page.emulateMedia({ colorScheme: shot.variation });
     page.setDefaultTimeout(40_000);
+    const ready = watchAssets(page);
     const file = info.snapshotPath(shot.file);
     if (shot.base && !existsSync(file))
-      writeFileSync(file, await capture(page, shot.base, shot));
+      writeFileSync(file, await capture(page, shot.base, shot, ready));
     if (!shot.head && !shot.status) return;
-    const actual = shot.head && (await capture(page, shot.head, shot));
+    const actual = shot.head && (await capture(page, shot.head, shot, ready));
     if (shot.status) {
       await info.attach(shot.status + '.png', {
         body: actual || readFileSync(file),
