@@ -1,355 +1,159 @@
 /**
- * @file Checks Colorway Builder transfers, storage and the tab preview.
+ * @file Check portable drafts, legacy recovery, and malformed imports.
  */
 
-import tokens from '../base/tokens/tokens.json' with { type: 'json' };
+import { createColorway, defaultSeeds } from './colorway-recipe.js';
+import { exportBuilderCss } from './storybook-colorway-file.js';
 import {
-  exportBuilderCss,
-  exportBuilderOverlay,
-  importBuilderColorway,
-  readBuilderSettings,
-  readColorwayPreview,
-  saveBuilderSettings,
-  setColorwayPreview,
-} from './storybook-colorway-file.js';
-import { createStorybookTheming } from './storybook-theming.js';
-import { normalizeColorwaySettings } from './colorway-builder-state.js';
-import { editableColorways } from './colorway-builder-mappings.js';
+  exportDraft,
+  importDraft,
+} from './storybook-colorway-builder-transfer.js';
 
 const settings = {
-  name: 'River $&',
-  seeds: { brand: '#224488' },
-  overrides: { '--pal-brand-800': '#224488' },
+  name: 'canal',
+  seeds: { ...defaultSeeds, primary: '#123abc' },
+  overrides: { dark: { body: '100' }, light: { focus: '950' } },
 };
+const draft = createColorway(settings);
+const css = exportBuilderCss(draft);
 
-const skins = {
-  activeSkin: 'classic',
-  skins: [{ name: 'classic', label: 'Classic' }],
-};
-
-test('exports and restores only the builder’s colour settings', () => {
-  const expected = normalizeColorwaySettings(settings, tokens);
-  const css = exportBuilderCss(settings, tokens, '2.0.0');
-  const json = exportBuilderOverlay(settings, tokens);
-  expect(css).toContain('/* Emulsify theme: River $& (UI Kit 2.0.0) */');
-  for (const token of [
-    '--content-width',
-    '--ff-heading',
-    '--mo-duration',
-    '--mo-easing',
-    '--r-md',
-    '--space-section',
-    'spacingScale',
+test('a saved draft, a colorway file and CSS restore the same editable inputs', () => {
+  for (const source of [
+    JSON.stringify({ version: 2, ...settings }),
+    JSON.stringify(draft.file),
+    css,
   ]) {
-    expect(css).not.toContain(token);
-    expect(json).not.toContain(token);
+    expect(importDraft(source)).toEqual(settings);
   }
-  const overlay = JSON.parse(json);
-  expect(Object.keys(overlay)).toEqual(['palette', '$extensions']);
-  expect(importBuilderColorway(css, tokens)).toEqual(expected);
-  expect(importBuilderColorway(json, tokens)).toEqual(expected);
-});
-
-test('restores only color from a draft saved before Skin Settings', () => {
-  const sameOrigin = { pathname: '/storybook/iframe.html' };
-  const metadata = JSON.stringify({
-    version: 1,
-    ...settings,
-    spacingScale: 1.25,
-    overrides: { ...settings.overrides, '--content-width': '56rem' },
-    hooks: { root: { '--cta-background-color': 'var(--clr-link)' } },
-  });
-  const saved = { getItem: () => metadata };
-  const view = {
-    location: sameOrigin,
-    localStorage: saved,
-    sessionStorage: saved,
-  };
-  const expected = normalizeColorwaySettings(settings, tokens);
-  const notices = [];
-  expect(
-    readBuilderSettings(view, tokens, (message) => notices.push(message)),
-  ).toEqual(expected);
-  expect(notices.join(' ')).toContain('Skin Settings');
-  expect(readColorwayPreview(view, tokens)).toEqual(expected);
-});
-
-test('recovers saved palette values without relying on a retired sample registration', () => {
-  const overlay = JSON.parse(exportBuilderOverlay(settings, tokens));
-  const metadata = overlay.$extensions['org.emulsify'].builder;
-  metadata.preset = 'retired';
-  const expected = normalizeColorwaySettings(settings, tokens);
-  const notices = [];
-  expect(
-    importBuilderColorway(JSON.stringify(overlay), tokens, (message) =>
-      notices.push(message),
-    ),
-  ).toEqual(expected);
-  expect(notices.join(' ')).toContain('custom draft');
-  delete metadata.preset;
-  metadata.spacingScale = 1;
-  metadata.hooks = { root: { '--cta-color': 'var(--clr-heading)' } };
-  expect(
-    importBuilderColorway(JSON.stringify(overlay), tokens, (message) =>
-      notices.push(message),
-    ),
-  ).toEqual(expected);
-  expect(notices.join(' ')).toContain('Skin Settings');
-  metadata.overrides['--unknown'] = 'bad';
-  expect(() => importBuilderColorway(JSON.stringify(overlay), tokens)).toThrow(
-    'Unknown Colorway Builder token',
+  const unfinished = { ...settings, name: '' };
+  expect(importDraft(JSON.stringify({ version: 2, ...unfinished }))).toEqual(
+    unfinished,
   );
+  expect(css).toContain('/* Emulsify theme: canal (UI Kit ');
+  expect(css).not.toContain(':root');
+  expect(css).not.toContain('--pal-');
+  expect(css).not.toContain('--ff-');
 });
 
-test('exports role edits in CSS and reserves colorway roster changes for the overlay', () => {
-  const colorways = editableColorways({}, tokens);
-  colorways[0].light = {
-    focus: '--pal-brand-950',
-    'highlight-text': '--pal-support-700',
+test('all four downloads use filenames that match their formats', async () => {
+  const { createObjectURL, revokeObjectURL } = window.URL;
+  const { click } = window.HTMLAnchorElement.prototype;
+  const files = [];
+  window.URL.createObjectURL = () => 'blob:test';
+  window.URL.revokeObjectURL = () => {};
+  window.HTMLAnchorElement.prototype.click = function () {
+    files.push(this.download);
   };
-  const edited = {
-    name: 'Woodland',
-    seeds: { support: '#b0466e' },
-    overrides: { '--pal-support-700': '#773049' },
-    colorways,
-  };
-  const css = exportBuilderCss(edited, tokens, '2.0.0');
-  for (const mode of ['light', 'dark']) {
-    expect(css).toContain(
-      `[data-component-colorway~="${tokens.defaultColorway}"][data-component-colorway~="${mode}"]`,
-    );
+  try {
+    for (const format of ['tokens', 'css', 'figma', 'studio']) {
+      expect(exportDraft(draft, format)).toBe(files.at(-1));
+    }
+    expect(files).toEqual([
+      'canal.tokens.json',
+      'canal.css',
+      'figma-variables.zip',
+      'tokens-studio.json',
+    ]);
+    expect(() => exportDraft(draft, 'unknown')).toThrow('format');
+  } finally {
+    await new Promise((resolve) => window.setTimeout(resolve, 0));
+    window.URL.createObjectURL = createObjectURL;
+    window.URL.revokeObjectURL = revokeObjectURL;
+    window.HTMLAnchorElement.prototype.click = click;
   }
-  expect(css).toContain('--clr-focus: var(--pal-brand-950);');
-  expect(css).toContain('--clr-inverse-focus: var(--pal-brand-950);');
-  expect(css).toContain('--pal-support-700: #773049;');
-  expect(css).toContain('--clr-highlight-text: var(--pal-support-700);');
-  expect(css).toContain(
-    '--clr-inverse-highlight-text: var(--pal-support-700);',
-  );
-  expect(importBuilderColorway(css, tokens).colorways).toEqual(colorways);
+});
 
-  colorways[0].name = 'woodland';
-  expect(() => exportBuilderCss(edited, tokens, '2.0.0')).toThrow(
-    'Export the token overlay',
-  );
-  const overlay = exportBuilderOverlay(edited, tokens);
-  expect(JSON.parse(overlay).colorways.woodland.light.focus.$value).toBe(
-    '{palette.brand.950}',
-  );
-  const legacy = JSON.parse(overlay);
-  const extension = legacy.$extensions['org.emulsify'];
-  for (const group of [legacy, extension]) {
-    group.themes = group.colorways;
-    delete group.colorways;
+const legacy = {
+  name: 'River Bank',
+  version: 1,
+  seeds: { brand: '#245', support: '#123456' },
+  overrides: {
+    '--pal-accent-300': '#0f0',
+    '--pal-accent-600': '#abc',
+    '--pal-error': '#123',
+  },
+  colorways: [
+    { source: 'sea-salt', name: 'sea-salt' },
+    {
+      source: 'sea-salt',
+      name: 'night-sky',
+      light: { link: '--pal-brand-800', secondary: '--pal-accent-600' },
+    },
+  ],
+};
+test('the previous draft converts one new mapping, the brand seed and nearest palette edit', () => {
+  const overlay = { $extensions: { 'org.emulsify': { builder: legacy } } };
+  for (const saved of [legacy, overlay]) {
+    const restored = importDraft(JSON.stringify(saved));
+    expect(restored).toEqual({
+      name: 'night-sky',
+      seeds: {
+        ...defaultSeeds,
+        primary: '#224455',
+        accent: '#aabbcc',
+        support: '#123456',
+        secondary: '#aabbcc',
+      },
+      overrides: { light: { link: '800' } },
+      notice: expect.stringContaining('Converted'),
+    });
+    expect(createColorway(restored).name).toBe('night-sky');
   }
-  extension.defaultTheme = extension.defaultColorway;
-  delete extension.defaultColorway;
-  extension.builder.sectionThemes = extension.builder.colorways;
-  delete extension.builder.colorways;
-  expect(
-    importBuilderColorway(JSON.stringify(legacy), tokens).colorways,
-  ).toEqual(colorways);
-  legacy.themes.woodland.light.focus.$value = '{palette.white}';
-  expect(() => importBuilderColorway(JSON.stringify(legacy), tokens)).toThrow(
-    'declarations differ',
-  );
-  const definitions = JSON.parse(overlay);
-  expect(definitions.palette.support['700'].$value).toBe('#773049');
-  expect(definitions.colorways.woodland.light['highlight-text'].$value).toBe(
-    '{palette.support.700}',
-  );
-  expect(importBuilderColorway(overlay, tokens).colorways).toEqual(colorways);
-  expect(
-    exportBuilderCss(edited, tokens, '2.0.0', { preview: true }),
-  ).not.toContain('[data-component-colorway~="woodland"]');
 });
 
-test('converts a legacy selector and metadata only when they describe the same mappings', () => {
-  const colorways = editableColorways({}, tokens);
-  colorways[1].dark = { body: '--pal-neutral-200' };
-  const draft = { name: 'Studio', colorways };
-  const css = exportBuilderCss(draft, tokens, '2.0.0');
-  const legacy = css
-    .replaceAll('data-component-colorway', 'data-component-theme')
-    .replace('emulsify-colorway-builder:', 'emulsify-theme-builder:')
-    .replace('"colorways":', '"sectionThemes":');
-  const notices = [];
-  const migrated = importBuilderColorway(legacy, tokens, (message) =>
-    notices.push(message),
-  );
-  expect(notices.join(' ')).toContain('legacy CSS');
-  expect(exportBuilderCss(migrated, tokens, '2.0.0')).toBe(css);
-  expect(css).toContain('emulsify-colorway-builder:');
-  expect(css).not.toContain('data-component-theme');
-  expect(css).not.toContain('cast-iron"]');
-  expect(() =>
-    importBuilderColorway(
-      legacy.replace('var(--pal-neutral-200)', 'var(--pal-white)'),
-      tokens,
-    ),
-  ).toThrow('declarations differ');
-  expect(() =>
-    importBuilderColorway(
-      legacy.replace('data-component-theme', 'data-component-colorway'),
-      tokens,
-    ),
-  ).toThrow('Unsupported theme selector');
-  expect(() =>
-    importBuilderColorway(
-      legacy.replace('"sectionThemes":', '"colorways":[],"sectionThemes":'),
-      tokens,
-    ),
-  ).toThrow('Keep only colorways');
-  expect(() =>
-    importBuilderColorway(
-      css.replace('--clr-body:', '--clr-body: white; --clr-body:'),
-      tokens,
-    ),
-  ).toThrow('Duplicate declaration');
-});
-
-test('loads a legacy draft and tab preview, while clearing only the preview across reloads', () => {
-  const directory = '/legacy/';
-  const key = 'emulsify:theme-builder:' + directory;
-  const current = 'emulsify:colorway-builder:' + directory;
-  const sectionThemes = editableColorways({}, tokens);
-  sectionThemes[1].dark = { body: '--pal-neutral-200' };
-  const saved = JSON.stringify({ version: 1, ...settings, sectionThemes });
-  const view = {
-    location: { pathname: directory + 'iframe.html' },
-    Event,
-    dispatchEvent: () => {},
-    localStorage: window.localStorage,
-    sessionStorage: window.sessionStorage,
+test('early theme-builder CSS restores colors only', () => {
+  const { colorways, ...metadata } = legacy;
+  const saved = {
+    ...metadata,
+    sectionThemes: colorways.slice(0, 1),
+    spacingScale: 1.2,
+    overrides: { '--space-16': '2rem', '--pal-brand-600': '#ffffff' },
   };
-  view.localStorage.setItem(key, saved);
-  view.sessionStorage.setItem(key + ':preview', saved);
-  const expected = normalizeColorwaySettings(
-    { ...settings, colorways: sectionThemes },
-    tokens,
+  const restored = importDraft(
+    [
+      '/* Emulsify theme: River Bank (UI Kit 2.0.0) */',
+      '/* emulsify-theme-builder: ' + JSON.stringify(saved) + ' */',
+      ':root { --pal-brand-600: #ffffff; }',
+    ].join('\n'),
   );
-  const notices = [];
-  expect(
-    readBuilderSettings(view, tokens, (message) => notices.push(message)),
-  ).toEqual(expected);
-  expect(notices.join(' ')).toContain('custom draft');
-  expect(readColorwayPreview(view, tokens)).toEqual(expected);
-  setColorwayPreview(view, undefined, tokens);
-  expect(readColorwayPreview({ ...view }, tokens)).toBeUndefined();
-  expect(readBuilderSettings({ ...view }, tokens)).toEqual(expected);
-  saveBuilderSettings(view, settings, tokens);
-  expect(readBuilderSettings({ ...view }, tokens)).toEqual(
-    normalizeColorwaySettings(settings, tokens),
-  );
-  view.localStorage.removeItem(key);
-  view.localStorage.removeItem(current);
+  expect(restored.name).toBe('river-bank');
+  expect(restored.seeds.primary).toBe('#224455');
+  expect(restored.overrides).toEqual({});
+  expect(restored).not.toHaveProperty('spacingScale');
 });
 
 test.each([
-  ['{', /Import a valid file/],
+  ['{', /Invalid JSON/],
+  ['{}', /Choose a colorway/],
+  [css + css, /Choose a CSS/],
   [
-    JSON.stringify({ version: 1, preset: 'retired' }),
-    /retired.*actual palette values/,
+    css.replace('--clr-body:', '--clr-body: red; --clr-body:'),
+    /Duplicate declaration/,
   ],
+  [css.replace(/--clr-body: [^;]+;/u, '--clr-body: red;'), /CSS differs/],
+  [JSON.stringify({ ...draft.file, dark: {} }), /colors differ/],
+  [JSON.stringify({ version: 1, preset: 'retired' }), /presets are retired/],
+  [JSON.stringify({ ...legacy, sectionThemes: [] }), /Keep only colorways/],
   [
-    JSON.stringify({
-      version: 1,
-      sectionThemes: [{ name: 'custom', source: 'absent' }],
-    }),
-    /absent.*rebuild/,
-  ],
-  [
-    JSON.stringify({ version: 1, overrides: { '--pal-invalid': 'red' } }),
+    JSON.stringify({ ...legacy, overrides: { '--ff-body': 'serif' } }),
     /Unknown Colorway Builder token/,
   ],
   [
-    JSON.stringify({ version: 1, unknown: true }),
-    /Unknown Colorway Builder setting/,
+    JSON.stringify({
+      ...settings,
+      version: 2,
+      overrides: { dark: { background: '12345' } },
+    }),
+    /valid step/,
   ],
-])(
-  'ignores an invalid saved draft and preview with recovery instructions (%s)',
-  (input, expected) => {
-    const storage = { getItem: () => input };
-    const view = {
-      location: window.location,
-      localStorage: storage,
-      sessionStorage: storage,
-    };
-    const warnings = [];
-    const report = (message) => warnings.push(message);
-    expect(readBuilderSettings(view, tokens, report)).toBeUndefined();
-    expect(readColorwayPreview(view, tokens, report)).toBeUndefined();
-    expect(warnings).toHaveLength(2);
-    for (const message of warnings) expect(message).toMatch(expected);
-  },
-);
-
-test('rejects unsafe settings and edited declarations before import', () => {
-  expect(() => importBuilderColorway('{', tokens)).toThrow('Invalid JSON');
-  const css = exportBuilderCss(settings, tokens, '2.0.0');
-  expect(() =>
-    importBuilderColorway(
-      css.replace(/(--pal-brand-\d+: )#[\da-f]{6}/u, '$1#010203'),
-      tokens,
-    ),
-  ).toThrow('The theme declarations differ from the saved builder settings.');
-  const overlay = JSON.parse(exportBuilderOverlay(settings, tokens));
-  overlay.$extensions['org.emulsify'].builder.overrides['--ff-heading'] =
-    'url(https://example.invalid/font)';
-  expect(() => importBuilderColorway(JSON.stringify(overlay), tokens)).toThrow(
-    'Unknown Colorway Builder token --ff-heading.',
-  );
-});
-
-test('keeps the draft in memory when storage is unavailable', () => {
-  const view = new EventTarget();
-  Object.assign(view, {
-    Event,
-    location: { pathname: '/storybook/iframe.html' },
-  });
-  Object.defineProperty(view, 'localStorage', {
-    /** Simulates storage disabled by the preview host. */
-    get() {
-      throw new Error('Storage disabled');
-    },
-  });
-  expect(readBuilderSettings(view, tokens)).toBeUndefined();
-  saveBuilderSettings(view, settings, tokens);
-  expect(readBuilderSettings(view, tokens)).toEqual(
-    normalizeColorwaySettings(settings, tokens),
-  );
-});
-
-test('applies a tab snapshot across stories and clears it without resetting the draft', () => {
-  const {
-    decorators: [decorate],
-  } = createStorybookTheming({ skins });
-  const context = { globals: { colorway: 'sea-salt', skin: 'classic' } };
-  /** Returns a fixture without additional preview markup. @returns {null} Empty story. */
-  const story = () => null;
-  const reopenedPreview = {
-    location: window.location,
-    sessionStorage: window.sessionStorage,
-  };
-
-  decorate(story, context);
-  setColorwayPreview(window, settings, tokens);
-  expect(readColorwayPreview(reopenedPreview, tokens)).toEqual(
-    normalizeColorwaySettings(settings, tokens),
-  );
-  const edited = { ...settings, overrides: { '--pal-brand-800': '#335599' } };
-  saveBuilderSettings(window, edited, tokens);
-  decorate(story, context);
-  expect(
-    document.head.querySelector('[data-emulsify-colorway-preview]').textContent,
-  ).toContain('--pal-brand-800: #224488');
-
-  setColorwayPreview(window, undefined, tokens);
-  expect(readColorwayPreview(reopenedPreview, tokens)).toBeUndefined();
-  expect(readBuilderSettings(window, tokens)).toEqual(
-    normalizeColorwaySettings(edited, tokens),
-  );
-  expect(
-    document.head.querySelector('[data-emulsify-colorway-preview]'),
-  ).toBeNull();
+  [
+    JSON.stringify({
+      ...settings,
+      version: 2,
+      seeds: { ...defaultSeeds, primary: 'url(x)' },
+    }),
+    /opaque CSS color/,
+  ],
+])('rejects mismatched or unreadable settings (%#)', (source, expected) => {
+  expect(() => importDraft(source)).toThrow(expected);
 });

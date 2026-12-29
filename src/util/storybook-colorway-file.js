@@ -1,381 +1,247 @@
 /**
- * @file Exports Colorway Builder settings and restores them across previews.
+ * @file Opens portable colorways and recovers colors from earlier Builder drafts.
  */
 
-import { normalizeColorwayOverlay } from '../tokens/colorway-input.mjs';
+import tokens from '../base/tokens/tokens.json' with { type: 'json' };
+import summary from '../components/components.summary.json' with { type: 'json' };
+import { parseColor, toHex } from './color.js';
+import { roleProperties } from './colorway-preview.js';
 import {
-  buildColorwayDeclarations,
-  normalizeColorwaySettings,
-} from './colorway-builder-state.js';
-import {
-  parseThemeFile,
-  writeThemeFile,
-  writeThemeRules,
-} from './theme-file.js';
-import {
-  hasColorwayTopologyChange,
-  colorwayCss,
-  colorwayOverlay,
-} from './colorway-builder-mappings.js';
+  createColorway,
+  defaultSeeds,
+  isColorwayName,
+  roleRamps,
+} from './colorway-recipe.js';
+import { parseThemeFile, writeThemeFile } from './theme-file.js';
 
-const builderVersion = 1;
-const draftSettings = new WeakMap();
-const appliedSettings = new WeakMap();
-export const customColorwayChange = 'emulsify:custom-colorway-change';
+const variations = ['light', 'dark'];
+const shared = {};
+for (const { name, value, tier } of tokens.reference) {
+  if (tier === 'palette') shared[name] = value;
+}
 
 /**
- * Writes the builder's CSS delta in the portable theme file format.
- * @param {object} settings - Builder control values.
- * @param {object} tokens - Generated Base tokens.
- * @param {string} version - Installed UI Kit version.
- * @param {object} [options] - CSS export mode.
- * @param {boolean} [options.preview] - Preview compatible settings on installed colorways.
- * @returns {string} Exported theme CSS or ephemeral preview rules.
+ * Include the prospective name for theme validation before token installation.
+ * @param {string} name - Exported colorway slug.
+ * @returns {object} Allowed role tokens and selectors.
  */
-export function exportBuilderCss(
-  settings,
-  tokens,
-  version,
-  { preview = false } = {},
-) {
-  const canonical = normalizeColorwaySettings(settings, tokens);
-  const themes = colorwayCss(canonical, tokens);
-  const root = buildColorwayDeclarations(canonical, tokens);
-  if (preview) return writeThemeRules({ root, themes });
-  if (hasColorwayTopologyChange(canonical, tokens)) {
-    throw new Error(
-      'Export the token overlay and rebuild to apply added, renamed, or removed Container Colorways.',
-    );
-  }
+function reference(name) {
+  return { reference: tokens.reference, colorways: { [name]: {} } };
+}
+
+/**
+ * Export only this colorway's two role scopes. Palette overrides on the root
+ * would change the installed colorways that share those steps.
+ * @param {object} draft - Resolved colorway and portable source.
+ * @returns {string} Project CSS with editable seed settings.
+ */
+export function exportBuilderCss(draft) {
+  const { name, roles, file } = draft;
+  const styles = {};
+  for (const mode of variations) styles[mode] = roleProperties(roles, mode);
   const css = writeThemeFile(
-    { name: canonical.name, version, root, themes },
-    tokens,
+    { name, version: summary.version, themes: { [name]: styles } },
+    reference(name),
   );
-  // The comment can contain a literal slash in a string without closing early.
-  const metadata = JSON.stringify({
-    version: builderVersion,
-    ...canonical,
-  }).replaceAll('*/', '*\\u002f');
-  const end = css.indexOf('\n');
-  return `${css.slice(0, end)}\n/* emulsify-colorway-builder: ${metadata} */${css.slice(end)}`;
+  const metadata = { version: 2, ...file.$extensions['org.emulsify'] };
+  const comment =
+    '/* emulsify-colorway-builder: ' + JSON.stringify(metadata) + ' */';
+  return css.replace(':root {\n}', comment);
 }
 
 /**
- * Writes the same builder delta as an installed theme's DTCG overlay.
- * @param {object} settings - Builder control values.
- * @param {object} tokens - Generated Base tokens.
- * @returns {string} Project overlay with serialized builder settings.
+ * Convert the first new or edited mapping in an old multi-colorway draft.
+ * Only opaque seed colors and recognized role steps can cross into the recipe.
+ * @param {object} saved - Legacy version 1 settings.
+ * @returns {object} One draft, with a notice about the conversion.
  */
-export function exportBuilderOverlay(settings, tokens) {
-  const canonical = normalizeColorwaySettings(settings, tokens);
-  const declarations = buildColorwayDeclarations(canonical, tokens);
-  const overlay = {};
-  for (const [name, value] of Object.entries(declarations).sort()) {
-    const [key, step] = name.slice('--pal-'.length).split(/-(?=\d+$)/u);
-    const palette = (overlay.palette ??= {});
-    const group = step ? (palette[key] ??= {}) : palette;
-    group[step ?? key] = { $value: value, $type: 'color' };
-  }
-  const mappings = canonical.colorways && colorwayOverlay(canonical, tokens);
-  if (mappings && Object.keys(mappings.colorways).length) {
-    overlay.colorways = mappings.colorways;
-  }
-  overlay.$extensions = {
-    'org.emulsify': {
-      ...(mappings && {
-        colorways: mappings.colorwayNames,
-        defaultColorway: mappings.defaultColorway,
-      }),
-      builder: { version: builderVersion, ...canonical },
-    },
-  };
-  return `${JSON.stringify(overlay, null, 2)}\n`;
-}
-
-/**
- * Convert the Builder's own metadata in the parsed input. Leave the exported
- * declarations intact so even a migrated overlay must match the saved edits.
- * @param {object} metadata - Newly parsed builder settings and format version.
- * @param {object} tokens - Generated Base tokens.
- * @param {Function} [onNotice] - Report a converted draft.
- * @returns {object} Validated builder settings.
- */
-function readMetadata(metadata, tokens, onNotice) {
-  if (metadata?.version !== builderVersion) {
+function convertLegacy(saved) {
+  if (saved.colorways && saved.sectionThemes)
     throw new Error(
-      'Choose a CSS file or token overlay exported by Colorway Builder with version 1 settings.',
+      'Found both sectionThemes and colorways. Keep only colorways.',
     );
+  if (
+    saved.preset &&
+    !Object.keys(saved.seeds ?? {}).length &&
+    !Object.keys(saved.overrides ?? {}).length
+  )
+    throw new Error(
+      'Palette presets are retired. Choose a file that contains your saved colors.',
+    );
+  const palette = { ...shared };
+  const rows = saved.colorways ?? saved.sectionThemes ?? [];
+  if (!Array.isArray(rows)) throw new Error('Invalid saved colorways.');
+  let selected;
+  for (const row of rows) {
+    if (!isColorwayName(row?.name))
+      throw new Error('Invalid saved colorway name.');
+    if (row.name !== row.source) {
+      selected = row;
+      break;
+    }
+    if (row.light || row.dark) selected ??= row;
   }
-  const legacy = Object.hasOwn(metadata, 'sectionThemes');
-  const preset = Object.hasOwn(metadata, 'preset');
-  const skin = Object.hasOwn(metadata, 'spacingScale');
-  if (skin) {
-    // Early drafts stored settings that have since moved to Skin Settings.
-    // Keep unknown tokens for validation rather than silently dropping them.
-    for (const { name } of tokens.reference) {
-      if (!name.startsWith('--pal-') && !name.startsWith('--clr-')) {
-        delete metadata.overrides?.[name];
+
+  const title = selected?.name ?? saved.name ?? '';
+  if (typeof title !== 'string') throw new Error('Invalid draft name.');
+  let name = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/gu, '-')
+    .replace(/^-|-$/gu, '');
+  if (!isColorwayName(name)) name = 'custom-colorway';
+  if (Object.hasOwn(tokens.colorways, name)) name += '-copy';
+
+  const seeds = { ...defaultSeeds };
+  for (const [family, seed] of Object.entries(saved.seeds ?? {})) {
+    const key = family === 'brand' ? 'primary' : family;
+    if (!Object.hasOwn(seeds, key))
+      throw new Error('Unknown color seed ' + key + '.');
+    seeds[key] = toHex(parseColor(seed));
+  }
+  // With individual step edits but no seed, use the edit nearest the middle.
+  const distance = {};
+  for (const [token, color] of Object.entries(saved.overrides ?? {})) {
+    if (saved.spacingScale !== undefined && !token.startsWith('--pal-'))
+      continue;
+    const match = /^--pal-(brand|accent|support|neutral)-(\d+)$/u.exec(token);
+    if (!match) {
+      if (/^--pal-(success|info|warning|error|error-dark)$/u.test(token))
+        continue;
+      throw new Error('Unknown Colorway Builder token ' + token + '.');
+    }
+    const value = toHex(parseColor(color));
+    palette[token] = value;
+    const [, family, step] = match;
+    const diff = Math.abs(Number(step) - 500);
+    if (!saved.seeds?.[family] && (distance[family] ?? Infinity) > diff) {
+      seeds[family === 'brand' ? 'primary' : family] = value;
+      distance[family] = diff;
+    }
+  }
+
+  const overrides = {};
+  const { ramps } = createColorway({ name, seeds });
+  for (const variation of variations) {
+    for (const [role, token] of Object.entries(selected?.[variation] ?? {})) {
+      if (!Object.hasOwn(roleRamps, role)) continue;
+      const family = roleRamps[role];
+      const match = /^--pal-(brand|accent|support|neutral)-(\d+)$/u.exec(token);
+      if (!match) continue;
+      const [, source, step] = match;
+      if (family === 'secondary' && palette[token])
+        seeds.secondary = palette[token];
+      if (
+        (source === 'brand' ? 'primary' : source) === family &&
+        Object.hasOwn(ramps[family], step)
+      ) {
+        (overrides[variation] ??= {})[role] = step;
       }
     }
-    delete metadata.spacingScale;
-    delete metadata.hooks;
   }
-  if (legacy) {
-    if (Object.hasOwn(metadata, 'colorways')) {
-      throw new Error(
-        'Found both sectionThemes and colorways. Keep only colorways.',
-      );
-    }
-    metadata.colorways = metadata.sectionThemes;
-    delete metadata.sectionThemes;
-  }
-  if (preset) {
-    if (
-      !Object.keys(metadata.seeds ?? {}).length &&
-      !Object.keys(metadata.overrides ?? {}).length
-    ) {
-      throw new Error(
-        'Palette presets are retired. Choose an installed Container Colorway or import the actual palette values.',
-      );
-    }
-    delete metadata.preset;
-  }
-  const settings = { ...metadata };
-  delete settings.version;
-  const draft = normalizeColorwaySettings(settings, tokens);
-  if (skin) {
-    onNotice?.(
-      'Restored the color settings only. Recreate type, spacing and hook edits in Skin Settings.',
-    );
-  } else if (preset) {
-    onNotice?.(
-      'Palette presets are retired. Your saved colors are available as a custom draft.',
-    );
-  } else if (legacy) {
-    onNotice?.('Converted section themes to Container Colorways.');
-  }
-  return draft;
+  return {
+    name,
+    seeds,
+    overrides,
+    notice:
+      'Converted the previous draft into one colorway. Check the seeds and both previews. Only compatible role choices carry over.',
+  };
 }
 
 /**
- * Read an overlay or CSS comment as JSON with a recovery hint for invalid input.
- * @param {string} text - JSON text from the imported file.
- * @returns {object} Parsed input for subsequent validation.
+ * Compare the supplied structure rather than object key order.
+ * @param {*} actual - Parsed data from the input.
+ * @param {*} expected - Output reconstructed from settings.
+ * @returns {boolean} Whether the input matches its saved settings.
  */
-function parseExport(text) {
-  try {
-    return JSON.parse(text);
-  } catch {
-    throw new Error(
-      'Invalid JSON. Paste the complete CSS or DTCG file exported by Colorway Builder.',
-    );
+function matches(actual, expected) {
+  if (actual === expected) return true;
+  if (
+    !actual ||
+    !expected ||
+    typeof expected !== 'object' ||
+    typeof actual !== 'object'
+  )
+    return false;
+  if (Array.isArray(actual) !== Array.isArray(expected)) return false;
+  const keys = Object.keys(expected);
+  if (keys.length !== Object.keys(actual).length) return false;
+  for (const key of keys) {
+    if (!Object.hasOwn(actual, key) || !matches(actual[key], expected[key]))
+      return false;
   }
+  return true;
 }
 
 /**
- * Serializes the document independently of object property order.
- * @param {object} value - Parsed theme declarations or overlay.
- * @returns {string} Comparison representation.
+ * Read settings without executing CSS, trusting imported references or
+ * applying a project's old shared palette to other installed colorways.
+ * @param {string} text - JSON token file, exported CSS or serialized local draft.
+ * @returns {object} Editable name, normalized seeds, fine-tunes and any conversion notice.
  */
-function comparable(value) {
-  return JSON.stringify(
-    value,
-    /**
-     * Orders nested object properties while preserving array order.
-     * @param {string} key - Name of the current property.
-     * @param {*} item - Value of the current property.
-     * @returns {*} Canonical form of the value.
-     */
-    (key, item) =>
-      item && typeof item === 'object' && !Array.isArray(item)
-        ? Object.fromEntries(Object.entries(item).sort())
-        : item,
-  );
-}
-
-/**
- * Imports the settings from an exported CSS theme or DTCG overlay.
- * @param {string} text - Theme file contents.
- * @param {object} tokens - Generated Base tokens.
- * @param {Function} [onNotice] - Report migration details after a successful import.
- * @returns {object} Validated builder settings.
- */
-export function importBuilderColorway(text, tokens, onNotice) {
+export function importDraft(text) {
   const source = text.trim();
-  const notices = new Set();
-  const report = notices.add.bind(notices);
-  let settings;
-  let actual;
-  let expected;
-  if (source.startsWith('{')) {
-    actual = normalizeColorwayOverlay(parseExport(source), report);
-    settings = readMetadata(
-      actual.$extensions?.['org.emulsify']?.builder,
-      tokens,
-      report,
-    );
-    expected = JSON.parse(exportBuilderOverlay(settings, tokens));
-  } else {
-    actual = parseThemeFile(source, tokens, { builder: true });
+  const css = source.startsWith('/*');
+  let data = source;
+  if (css) {
     const comments = [
       ...source.matchAll(
-        /^\/\* emulsify-(theme|colorway)-builder: (\{.+\}) \*\/$/gmu,
+        /^\/\* emulsify-(?:theme|colorway)-builder: (\{.+\}) \*\/$/gmu,
       ),
     ];
-    if (comments.length !== 1) {
-      throw new Error(
-        'Import a CSS export with one Colorway Builder settings comment.',
-      );
-    }
-    const [, editor, json] = comments[0];
-    if (editor === 'theme' || source.includes('[data-component-theme~=')) {
-      report(
-        'Converted a legacy CSS export. Download a fresh file for current Container selectors.',
-      );
-    }
-    settings = readMetadata(parseExport(json), tokens, report);
-    expected = parseThemeFile(
-      exportBuilderCss(settings, tokens, actual.version),
-      tokens,
-    );
+    if (comments.length !== 1)
+      throw new Error('Choose a CSS file exported by Colorway Builder.');
+    data = comments[0][1];
   }
-  if (comparable(actual) !== comparable(expected)) {
+  let input;
+  try {
+    input = JSON.parse(data);
+  } catch {
     throw new Error(
-      'The theme declarations differ from the saved builder settings. Import an unedited color export with the same installed palette and colorways. Move non-color values to Skin Settings.',
+      'Invalid JSON. Choose a file exported by Colorway Builder.',
     );
   }
-  if (notices.size) onNotice?.([...notices].join(' '));
-  return settings;
-}
-
-/**
- * Keeps different Storybooks on the same origin from sharing a builder draft.
- * @param {Window} view - Storybook preview window.
- * @param {boolean} [legacy] - Use the storage namespace before the Builder rename.
- * @returns {string} Local storage key for the preview directory.
- */
-function storageKey(view, legacy = false) {
-  const directory = view.location.pathname.replace(/[^/]*$/u, '');
-  return `emulsify:${legacy ? 'theme-builder' : 'colorway-builder'}:${directory}`;
-}
-
-/**
- * Validate stored data against the current install before a draft or preview
- * can affect a story. Storage access can fail even when the data is valid.
- * @param {Window} view - Storybook preview window.
- * @param {object} tokens - Generated Base tokens.
- * @param {boolean} preview - Read the tab snapshot instead of the draft.
- * @param {Function} [onNotice] - Report invalid data or a migration.
- * @returns {object|undefined} Validated draft or preview, if available.
- */
-function readStoredMetadata(view, tokens, preview, onNotice) {
-  const memory = preview ? appliedSettings : draftSettings;
-  let value;
-  let legacy;
-  if (!memory.has(view)) {
-    try {
-      const storage = preview ? view.sessionStorage : view.localStorage;
-      const suffix = preview ? ':preview' : '';
-      value = storage.getItem(storageKey(view) + suffix);
-      if (value == null) {
-        value = storage.getItem(storageKey(view, true) + suffix);
-        legacy = true;
-      }
-      if (value == null) return undefined;
-    } catch {
-      return undefined;
-    }
+  const extension = input?.$extensions?.['org.emulsify'];
+  const settings = extension?.builder ?? extension ?? input;
+  if (settings?.version === 1) {
+    if (css) parseThemeFile(source, tokens, { builder: true });
+    return convertLegacy(settings);
   }
-  try {
-    if (memory.has(view)) {
-      const current = memory.get(view);
-      return current && normalizeColorwaySettings(current, tokens);
-    }
-    const metadata = JSON.parse(value);
-    const skin = metadata?.spacingScale !== undefined;
-    const saved = readMetadata(
-      metadata,
-      tokens,
-      legacy && !skin ? undefined : onNotice,
-    );
-    if (legacy && !skin) {
-      onNotice?.(
-        `Restored your custom ${preview ? 'preview' : 'draft'}. Use installed Container Colorways instead of retired presets.`,
+  const { name, seeds, overrides } = settings ?? {};
+  if (
+    (!extension && settings?.version !== 2) ||
+    typeof name !== 'string' ||
+    !seeds ||
+    !overrides ||
+    typeof overrides !== 'object' ||
+    Array.isArray(overrides)
+  ) {
+    throw new Error('Choose a colorway exported by Colorway Builder.');
+  }
+
+  // Local drafts may have an unfinished name. An installable file must not.
+  const draft = createColorway({
+    name: !css && !extension && !isColorwayName(name) ? 'preview' : name,
+    seeds,
+    overrides,
+    palette: shared,
+  });
+  if (css) {
+    const theme = parseThemeFile(source, reference(name), { builder: true });
+    if (
+      theme.name !== name ||
+      Object.keys(theme.root).length ||
+      !matches(theme.themes[name], {
+        light: roleProperties(draft.roles, 'light'),
+        dark: roleProperties(draft.roles, 'dark'),
+      })
+    )
+      throw new Error(
+        'The CSS differs from its saved settings. Open the original export.',
       );
-    }
-    return saved;
-  } catch (error) {
-    onNotice?.(
-      `Cannot restore the saved ${preview ? 'preview' : 'draft'}. ${error.message} Import a valid file or start a new draft.`,
+  } else if (extension && !matches(input, draft.file)) {
+    throw new Error(
+      'The colors differ from the saved settings. Open the original export.',
     );
-    return undefined;
   }
-}
-
-/**
- * Reads the preview's current builder draft, including with storage disabled.
- * @param {Window} view - Storybook preview window.
- * @param {object} tokens - Generated Base tokens.
- * @param {Function} [onNotice] - Report invalid data or a migration.
- * @returns {object|undefined} Last valid builder settings, if set.
- */
-export function readBuilderSettings(view, tokens, onNotice) {
-  return readStoredMetadata(view, tokens, false, onNotice);
-}
-
-/**
- * Save the draft independently of the preview applied to the current tab.
- * @param {Window} view - Storybook preview window.
- * @param {object} settings - Builder control values.
- * @param {object} tokens - Generated Base tokens.
- */
-export function saveBuilderSettings(view, settings, tokens) {
-  const canonical = normalizeColorwaySettings(settings, tokens);
-  draftSettings.set(view, canonical);
-  try {
-    view.localStorage.setItem(
-      storageKey(view),
-      JSON.stringify({ version: builderVersion, ...canonical }),
-    );
-  } catch {
-    // Keep the draft available in the current preview even without storage.
-  }
-  view.dispatchEvent(new view.Event(customColorwayChange));
-}
-
-/**
- * Read the colorway edits explicitly applied to this Storybook tab.
- * @param {Window} view - Storybook preview window.
- * @param {object} tokens - Generated Base tokens.
- * @param {Function} [onNotice] - Report invalid data or a migration.
- * @returns {object|undefined} Applied settings, if any.
- */
-export function readColorwayPreview(view, tokens, onNotice) {
-  return readStoredMetadata(view, tokens, true, onNotice);
-}
-
-/**
- * Applies or clears a snapshot for this tab without changing the saved draft.
- * @param {Window} view - Storybook preview window.
- * @param {object|undefined} settings - Builder settings, or undefined to clear.
- * @param {object} tokens - Generated Base tokens.
- */
-export function setColorwayPreview(view, settings, tokens) {
-  const applied = settings && normalizeColorwaySettings(settings, tokens);
-  const key = `${storageKey(view)}:preview`;
-  appliedSettings.set(view, applied);
-  try {
-    if (applied) {
-      view.sessionStorage.setItem(
-        key,
-        JSON.stringify({ version: builderVersion, ...applied }),
-      );
-    } else {
-      view.sessionStorage.removeItem(key);
-      view.sessionStorage.removeItem(`${storageKey(view, true)}:preview`);
-    }
-  } catch {
-    // The current preview window can still apply and clear the snapshot.
-  }
-  view.dispatchEvent(new view.Event(customColorwayChange));
+  return { ...draft.file.$extensions['org.emulsify'], name };
 }
