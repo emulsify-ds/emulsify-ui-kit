@@ -2,19 +2,19 @@
 
 ## What the starter gets
 
-The baseline was `d4b2472d`. Build the kit with `EMULSIFY_SKIN=none npm run build`. In a clean Drupal starter, use the [CI install](../../../.github/workflows/tests.yml) with `--all --skin none --colorways none`, rebuild the tokens and run `npm run build`. The comparison uses CLI `ec9540fa`, Core `70bfd97b` and Node 26.15.1. The after measurements used `6061b621`. Later changes to the build flag, metadata and preview globs left the bare CSS and JS totals unchanged.
+The baseline was `d4b2472d`. Build the kit with `EMULSIFY_SKIN=none npm run build`. In a clean Drupal starter, use the [CI install](../../../.github/workflows/tests.yml) with `--all --skin none --colorways none`, rebuild the tokens and run `npm run build`. The comparison uses CLI `ec9540fa`, Core `70bfd97b` and Node 26.15.1. The after measurements used `5ae69878`. Rebuilding with `74c04b28` changed only Core’s two build records. Repeated builds from Structure only to Air, Classic and back to Structure only restored the applicable Drupal dependencies each time.
 
 Bytes are raw with each file gzipped separately in parentheses. Source counts include `src/` and `assets/` after token generation. Runtime counts cover `components/` and `dist/` excluding `dist/storybook/`. A page attaches only the components it uses.
 
 | Files | Kit before | Starter before | Kit after | Starter after |
 | --- | ---: | ---: | ---: | ---: |
-| Source | 11,346,228 (8,109,462) | 8,531,379 (5,874,886) | 11,350,538 (8,111,114) | 8,534,588 (5,876,298) |
-| Skin source | 342,662 (106,070) | 0 (0) | 343,803 (106,312) | 0 (0) |
+| Source | 11,346,228 (8,109,462) | 8,531,379 (5,874,886) | 11,349,663 (8,111,046) | 8,533,622 (5,876,217) |
+| Skin source | 342,662 (106,070) | 0 (0) | 343,878 (106,322) | 0 (0) |
 | Colorway source | 40,212 (4,351) | 0 (0) | 40,212 (4,351) | 0 (0) |
 | Base CSS | 24,657 (3,425) | 6,789 (1,807) | 24,657 (3,425) | 6,789 (1,807) |
-| Layout CSS | 54,877 (2,990) | 54,877 (2,990) | 19,881 (2,348) | 19,881 (2,348) |
-| Component CSS | 224,673 (47,464) | 224,673 (47,464) | 206,239 (45,386) | 206,239 (45,386) |
-| All runtime CSS | 304,207 (53,879) | 286,339 (52,261) | 250,777 (51,159) | 232,909 (49,541) |
+| Layout CSS | 54,877 (2,990) | 54,877 (2,990) | 28,038 (2,197) | 28,038 (2,197) |
+| Component CSS | 224,673 (47,464) | 224,673 (47,464) | 207,648 (45,392) | 207,648 (45,392) |
+| All runtime CSS | 304,207 (53,879) | 286,339 (52,261) | 260,343 (51,014) | 242,475 (49,396) |
 | All runtime JS | 176,530 (63,639) | 175,391 (62,877) | 168,966 (59,916) | 168,966 (59,916) |
 | Fonts | 0 (0) | 0 (0) | 0 (0) | 0 (0) |
 | Built assets including shared chunks | 215,907 (183,991) | 4,858,011 (4,631,643) | 25,777 (4,313) | 70,852 (25,779) |
@@ -23,7 +23,7 @@ The starter initially had 658 files under `src/` against 869 in the checkout. It
 
 ## What changed
 
-- The Drupal install saves 53,430 CSS bytes (18.7%). Layout saves 34,996 by counting the last Grid row once per width. Hero saves 9,856 by sharing the spacing calculation with Container. Keep explicit focus tracks and gaps so incomplete rows, hidden items and nested layouts work.
+- The Drupal install saves 43,864 CSS bytes (15.3%). Layout saves 26,839 by sharing the final Grid row calculation across alignments. Hero saves 8,513 by grouping spacing selectors with the same result. Keep explicit focus tracks and gaps so incomplete rows, hidden items and nested layouts work.
 - The waveform package now paints only in the skins. Structure keeps playback, seek, a System highlight for progress and native audio. The player script still accounts for 67,136 bytes on a page that uses Audio Player.
 - Skins now own the Action Menu motion origin, Disclosure fold, radio scale, range fill direction, ring diameter and Teaser glow direction. Keep the arrow direction, busy state, measured progress, sticky cells and Canvas backings needed to read text over media.
 - Structure skips smooth scrolling and rolling numbers. Only Air and skins based on it bundle pointer light. Hero still measures its height. Container’s visibility classes, Slider’s manual controls and optional playback remain functional. The starter now preserves the same Form Input license as the checkout.
@@ -32,9 +32,21 @@ The starter initially had 658 files under `src/` against 869 in the checkout. It
 
 ## Browser checks
 
-Chrome 159 loaded 67 component previews and the Home and Event pages at 320 and 1280 CSS pixels, each in light and dark. For the script-free run, capture the initial Twig markup before behavior attachment, load it with the starter’s 53 runtime stylesheets and disable scripting in Chrome. Check that the document fits, Tab reaches visible controls, focused elements take pointer hits and Chrome exposes names for interactive roles. This checks browser semantics. Screen reader speech and a physical 400% zoom session remain manual checks.
+Chrome 159 loaded 67 component previews and the Home and Event pages at 320 and 1280 CSS pixels, each in light and dark. For the script-free run, capture the initial Twig markup before behavior attachment, load it with the starter’s 53 runtime stylesheets and disable scripting in Chrome. Check that the document fits, Tab reaches visible controls, focused elements take pointer hits and Chrome exposes names for interactive roles. All 552 cases passed. Chrome exposed 3,524 named controls. The 2,902 keyboard samples had no hidden or obstructed stops. This checks browser semantics. Screen reader speech and a physical 400% zoom session remain manual checks.
 
 The [state checks](../../../scripts/test-states.mjs) exercise playback, keyboard seeking and transcript access in both schemes alongside navigation, Action Menu and Table. The accessibility scan waits for the enhanced seek control. The native fallback must remain usable when the enhancement never starts.
+
+The Air and Classic comparisons each matched all 298 cases, including custom properties. The inventory matched all 165 entries and 237 sidebar items. Separate Chrome comparisons covered 1,984 Grid combinations and 528 spacing cases per skin.
+
+The Structure only comparison recorded 9,192 changes to computed values, including inherited and pseudo-element values.
+
+| Component | Differences | Reason |
+| --- | ---: | --- |
+| Audio Player | 8,746 | Removing the vendor styles restores native type, sizing and control defaults. The kit supplies the transport layout, waveform, range and targets. |
+| Teaser | 348 | Explicit writing directions on fields in Action Menu and the two Kitchen Sink Form stories no longer set two unused glow properties. The arrow still follows the writing direction. |
+| Loading | 48 | The ring diameter is only used by skins. Structure shows the label and known progress. |
+| Forms | 42 | The radio indicator uses native state without a scale on its pseudo-element. |
+| Header | 8 | A focused skip link needs a Canvas backing over the logo in Header and the seven Examples. The 66 extra CSS bytes preserve legibility. |
 
 ## Component review
 
@@ -62,9 +74,9 @@ The table counts each component’s own installed files, excluding shared chunks
 | form-input | 19,567 | 26,978 | 19,567 | 28,117 | Label and hint placement, field affordances, selectable options, picker and reveal controls | Works |
 | forms | 33,949 | 2,565 | 33,653 | 2,565 | Control groups, target sizes, native states, field and validation visibility | Fixed · Range direction and radio scale |
 | gallery | 1,641 | — | 1,641 | — | Media dimensions, expand control and full-size view | Works |
-| header | 2,184 | 3,241 | 2,184 | 3,241 | Sticky positioning, trigger targets and compact drawer | Works |
+| header | 2,184 | 3,241 | 2,250 | 3,241 | Sticky positioning, trigger targets and compact drawer | Fixed · Backing for the focused skip link |
 | heading | 407 | — | 407 | — | Long heading wrapping | Works |
-| hero | 18,335 | 1,368 | 8,479 | 760 | Media placement, full height, content width, spacing and action flow | Fixed · Pointer light and spacing |
+| hero | 18,335 | 1,368 | 9,822 | 760 | Media placement, full height, content width, spacing and action flow | Fixed · Pointer light and spacing |
 | icon | 481 | — | 481 | — | SVG sizing and inherited stroke or fill | Works |
 | image | 453 | — | 453 | — | Intrinsic fit and responsive size | Works |
 | jump-menu | 7,960 | 9,564 | 7,960 | 9,564 | Anchor list, sticky offsets, current destination and overflow | Works |

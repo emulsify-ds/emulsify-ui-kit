@@ -253,7 +253,7 @@ Open **Guides → Skin Settings** and choose a skin. Try **Serif**, **Rounded** 
 
 For a fresh project, pass `--skin none --colorways none` at install. For an existing install, `emulsify skin use none` turns off the skin while retaining installed packages. To switch from Air to Classic, run `emulsify skin add classic` and `emulsify skin use classic`. Restart the dev build and Storybook. Preview **Structure only** in Storybook's Skin toolbar.
 
-[Rebuild the installed tokens](#rebuild-tokens-in-an-installed-theme), then run `npm run build`. With all 52 components, the [measured Drupal install](docs/2.0/159/README.md) built 232,909 bytes of CSS (49,541 gzipped) and 168,966 bytes of JavaScript (59,916 gzipped) across the whole kit. A page loads its components and the shared entries. System colors, focus, layout, scrolling and native fallbacks work without a skin. The build includes no webfonts, textures or skin effects.
+[Rebuild the installed tokens](#rebuild-tokens-in-an-installed-theme), then run `npm run build`. With all 52 components, the [measured Drupal install](docs/2.0/159/README.md) built 242,475 bytes of CSS (49,396 gzipped) and 168,966 bytes of JavaScript (59,916 gzipped) across the whole kit. A page loads its components and the shared entries. System colors, focus, layout, scrolling and native fallbacks work without a skin. The build includes no webfonts, textures or skin effects.
 
 Start with one page. Check its reading order, keyboard focus and narrow layout, then add a skin and set type and color roles before styling individual components. Install colorways separately if you want a named palette.
 
