@@ -522,6 +522,7 @@ function writeScaffold(componentPath, section, behavior) {
     const replaced = [];
     try {
       for (const index of indexes) {
+        mkdirSync(dirname(index.path), { recursive: true });
         renameSync(index.pending, index.path);
         replaced.push(index);
       }

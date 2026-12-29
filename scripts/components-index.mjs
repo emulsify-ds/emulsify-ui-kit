@@ -2,10 +2,11 @@
  * @file Generates the component and layout index from source files.
  */
 
-import { globSync, readFileSync, writeFileSync } from 'node:fs';
+import { globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import { basename, dirname, join as joinPosix } from 'node:path/posix';
 import { load as parseYaml } from 'js-yaml';
+import { loadCsf } from 'storybook/internal/csf-tools';
 
 import { behaviorRegistrations } from '../tests/markup-contract.mjs';
 import {
@@ -14,6 +15,7 @@ import {
   parseJavaScript,
 } from '../tests/npm-package-imports.mjs';
 import { twigIncludeReferences } from '../tests/twig-portability.mjs';
+import { formatComponentMap } from './component-map.mjs';
 import { extractComponentStyling } from './component-styling.mjs';
 
 const componentRoot = 'src/components';
@@ -22,6 +24,7 @@ const schemaSuffix = '.component.yml';
 const kitIdPrefix = 'emulsify-ui-kit:';
 export const componentIndexPath = `${componentRoot}/components.json`;
 export const componentSummaryPath = `${componentRoot}/components.summary.json`;
+export const componentMapPath = 'docs/agents/component-map.md';
 
 function findComponent(path, components) {
   for (
@@ -156,6 +159,7 @@ export function generateComponentIndexes(root = process.cwd()) {
       templates: [],
       styles: [],
       scripts: [],
+      storyIds: [],
       docs: '',
     });
   }
@@ -174,6 +178,13 @@ export function generateComponentIndexes(root = process.cwd()) {
     const isExample = file.includes('/examples/');
     if (file === component.docs) {
       styling.docs = read(file);
+    } else if (file.endsWith('.stories.js')) {
+      // Read IDs without running the stories or requiring a Storybook build.
+      const { stories } = loadCsf(read(file), {
+        fileName: file,
+        makeTitle: (title) => title,
+      }).parse();
+      styling.storyIds.push(...stories.map(({ id }) => id));
     } else if (file.endsWith('.twig')) {
       const source = read(file);
       if (!isExample) styling.templates.push(source);
@@ -192,6 +203,7 @@ export function generateComponentIndexes(root = process.cwd()) {
     } else if (file.endsWith('.scss')) {
       if (!isExample && !basename(file).startsWith('sb-')) {
         styling.styles.push({
+          file,
           source: read(file),
           layer: /-(structure|skin)\.scss$/.exec(file)?.[1],
         });
@@ -237,6 +249,7 @@ export function generateComponentIndexes(root = process.cwd()) {
       if (component) {
         const source = read(file);
         stylingSources.get(component.path).styles.push({
+          file,
           source,
           layer: 'skin',
           skin,
@@ -308,11 +321,16 @@ export function generateComponentIndexes(root = process.cwd()) {
       components: data.components.map(summarize),
       layouts: data.layouts.map(summarize),
     }),
+    [componentMapPath]: formatComponentMap(
+      [...data.components, ...data.layouts],
+      stylingSources,
+    ),
   };
 }
 
 if (import.meta.main) {
   for (const [path, content] of Object.entries(generateComponentIndexes())) {
+    mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, content);
     console.log(`Generated ${path}`);
   }
