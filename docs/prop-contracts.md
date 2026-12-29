@@ -55,6 +55,14 @@ Place [Back to Top](../src/components/back-to-top/back-to-top.docs.js) after lon
 
 Place [Footer](../src/components/footer/footer.docs.js) after the main landmark and outside sectioning elements so its native footer is exposed as contentinfo.
 
+## Tooltip
+
+Use a page-unique `tooltip__id` for the popover. Set `tooltip__placement` to `above` (default), `below`, `start` or `end`. Start and end follow the writing direction.
+
+- `tooltip__type: plain` (default) pairs a single button or link in `tooltip__trigger_content` with a short, unformatted `tooltip__text`. Name the control independently. Matching text adds no second announcement.
+- `tooltip__type: rich` accepts an optional `tooltip__heading`, rendered `tooltip__content` and up to two `tooltip__actions`. Each takes `text`, optional `attributes` and a URL string in `url` or a `button_type` (default `button`). The caller formats both slots.
+- Name the built-in info button with `tooltip__label` (default “More information”). For a custom rich trigger, pass a button named the same way with `popovertarget` set to the popover ID. The heading names the group when present.
+
 ## Action Menu
 
 Give the card a unique `action_menu__id`. Its trigger uses `action_menu__label`. The optional `action_menu__heading`, `action_menu__description` and `action_menu__header_content` slot work independently. Pass rendered content to the slot without formatting.

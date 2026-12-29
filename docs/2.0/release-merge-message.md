@@ -1,12 +1,13 @@
 feat!: release emulsify ui kit 2.0
 
-Emulsify UI Kit now ships 52 components (38 stable, 14 experimental) and 3 layouts, with 22
+Emulsify UI Kit now ships 53 components (38 stable, 15 experimental) and 3 layouts, with 23
 additions since 1.11.0. New stable components include Aside, Detail List, Embed, Hero, Page Title,
 Stats Group, Tags and Teaser. New experimental components include Action Menu, Back to Top, Disclosure,
 Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List,
-Section Navigation, Slider and Tab Navigation.
+Section Navigation, Slider, Tab Navigation and Tooltip.
 Action Menu opens a card with optional context, help and highlighted actions. Records links the
 program name to Edit. A separate Edit CTA can sit beside the trigger.
+Tooltip names icon buttons and offers optional explanations with up to two actions.
 CTA adds a danger tone and a small size.
 Choose Air or Classic, compose sections with colorways, gradients and media, and preview changes
 in Storybook 11. Colorway Builder turns five seeds into a new colorway. Preview it in this tab

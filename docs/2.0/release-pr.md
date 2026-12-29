@@ -4,13 +4,14 @@ Emulsify UI Kit 2.0 brings one Twig component library to Drupal, WordPress and e
 
 ## What's new
 
-The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 52 components (38 stable, 14 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 22 additions.
+The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 53 components (38 stable, 15 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 23 additions.
 
 - New stable components include Aside, Detail List, Embed, Hero, Page Title, Stats Group, Tags and Teaser.
-- New experimental components include Action Menu, Back to Top, Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List, Section Navigation, Slider and Tab Navigation.
+- New experimental components include Action Menu, Back to Top, Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List, Section Navigation, Slider, Tab Navigation and Tooltip.
 
 | Area | What to try |
 | --- | --- |
+| Tooltip | Focus the icon-only Action Menu button for its name. Try the rich info button for an explanation and two actions. |
 | Actions | Open the three-dot button in Records. The card names the program and explains each action. Delete has its own band. The program name links to Edit. To keep Edit visible elsewhere, put a separate CTA beside the button. Try the small size and danger tone. |
 | Skins | Start with Air’s glass surfaces, elevation and motion categories. Choose Classic for the familiar design or [Structure only](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/159/README.md) for layout, System states and accessible controls without skin assets. Use the agent guides to [create a skin](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/agents/create-a-skin.md) and [create a colorway](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/agents/create-a-colorway.md). |
 | Type | Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. Classic uses variable Inter. Both skins serve local WOFF2 files. |

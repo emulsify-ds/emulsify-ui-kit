@@ -814,6 +814,9 @@ The Slider props and `slider__slides_content` slot still apply. Update custom ma
   - If you used an earlier 2.0 preview, install `assets/icons/arrow-down.svg` and check selectors that assumed the icon followed the label. Both styles now put the arrow first. Remove `--disclosure-border-color` from saved settings because the body no longer has a border. `--disclosure-color` sets the summary color and `--disclosure-color-hover` sets the arrow color on hover.
 - **Footer** is experimental in 2.0. Place it after the main landmark for site branding, grouped navigation, social links, legal information, and an optional parent organization. Use the row or columns layout and supply normalized link groups through `footer__menus`. Basic and Home now use Footer in place of their Storybook-only partial. [Footer](../src/components/footer/footer.docs.js)
 - **Section Navigation** is experimental in 2.0. Install `navigation/section` and pass a normalized tree in `section__items`. The landmark shows up to three levels, identifies the current page, and switches to a disclosure in narrow containers. The current branch starts open, and readers can expand other branches. [Section Navigation](../src/components/navigation/section/section.docs.js)
+- **Tooltip** is experimental in 2.0. Give each panel a unique `tooltip__id`. Use a plain
+  hint for a named control or a rich explanation for optional details. The icon-only Action
+  Menu button uses the plain hint when available. See [Tooltip](../src/components/tooltip/tooltip.docs.js).
 - **Action Menu** is experimental in 2.0. Give each card a unique `action_menu__id`. The ID,
   popover and placement now belong to `.action-menu__card`. Its `.action-menu__list` holds the
   actions. Replace the preview’s split button with a separate CTA or link the record title to Edit.
@@ -1000,6 +1003,7 @@ Update references on `Drupal.behaviors` and calls such as `once.remove()` in the
 | Component | Previous behavior | 2.0 behavior | Previous once key | 2.0 once key |
 | --- | --- | --- | --- | --- |
 | Accordion | `accordion` | `emulsifyAccordion` | `accordion`, `accordion-fragment`, `accordion-toggle` | `emulsify-accordion`, `emulsify-accordion-fragment`, `emulsify-accordion-toggle` |
+| Tooltip | | `emulsifyTooltip` | | `emulsify-tooltip` |
 | Action Menu | | `emulsifyActionMenu` | | `emulsify-action-menu` |
 | CTA disclosure | | `emulsifyCta` | | `emulsify-cta-toggle` |
 | Base Navigation | `menuToggle` | `emulsifyMenu` | `emulsify-menu`, `emulsify-menu-toggle` | `emulsify-menu` |
