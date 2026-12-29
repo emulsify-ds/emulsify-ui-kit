@@ -33,13 +33,13 @@ Use **Container Colorway** and **Container Colorway Variation** in the Storybook
 
 Compare the highlight color on the **Family** tag in <a href="./?path=/story/components-tags--tags&args=showColorAccents:!true&globals=colorway:blue-plate;colorwayVariation:dark" target="_top">Blue Plate dark</a> and <a href="./?path=/story/components-tags--tags&args=showColorAccents:!true&globals=colorway:sea-salt;colorwayVariation:light" target="_top">Sea Salt light</a>.
 
-Full pages such as <a href="./?path=/story/examples-home--home" target="_top">Home</a> lock both colorway controls. The page frame uses the installed default in light, and individual sections set their own colors. **Skin** still restyles the whole page. Return to a component or layout story to resume your previous colorway and variation.
+Full pages such as <a href="./?path=/story/examples-home--home" target="_top">Home</a> lock both colorway controls unless a draft preview is active. The page frame uses the installed default in light, and individual sections set their own colors. **Skin** still restyles the whole page. Return to a component or layout story to resume your previous colorway and variation.
 
 ## Colorway Builder
 
-Open <a target="_top" href="./?path=/story/guides-colorway-builder--colorway-builder">Guides → Colorway Builder</a>. Under **Container Colorways**, choose a **Container Colorway** and **Container Colorway Variation** to remap a role locally. Use **Shared Palette** to change a step everywhere it is used. Check the contrast matrix for both variations.
+Open <a target="_top" href="./?path=/story/guides-colorway-builder--colorway-builder">Guides → Colorway Builder</a>. Name a new colorway, set five colors and compare the light and dark previews. Open **Contrast Details** to review any adjusted steps.
 
-Choose **Apply to Storybook** to try your edits on installed colorways in this tab. **Clear Preview** restores installed colors and keeps your draft. Import a saved CSS or DTCG export to continue. New names stay in the editor until you save the overlay to `src/tokens/brand.tokens.json`, run `npm run tokens:build` and rebuild Storybook. Use **Skin Settings** for type, shape, spacing, motion, fonts and hooks.
+**Apply to Storybook** adds a preview to the toolbar in this tab. **Remove Preview** restores the installed choices. **Download** saves a file for `src/colorways/`. Run `npm run tokens:build` and restart Storybook. Use **Open a Colorway** to resume a saved draft. Edit an installed colorway in its own file. Use **Skin Settings** for type, shape, spacing, motion, fonts and hooks.
 
 Run `npm run tokens:check -- --theme <file>` before loading a palette and its role remaps in a project. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
 

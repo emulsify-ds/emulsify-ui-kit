@@ -164,12 +164,12 @@ Colorway CSS can override the project's shared palette and target individual Con
 | --- | --- |
 | Preview toolbar | Choose **Skin**, **Container Colorway** and **Container Colorway Variation**. Preserve Storybook's own tools. Remove Brand, Settings and Lens. |
 | Canvas and Docs | Change preview defaults from the toolbar. Pass values to the Container the story already renders, or use one real preview Container. Keep deliberate mixed examples, comparison pairs and gradients intact. Remove duplicate color and variation controls from stories, including Container's. |
-| Colorway Builder | Start with the installed Container choices, edit light and dark roles, inspect contrast, preview a draft and import or export it. Keep palette-wide changes explicit. Project-created colorways become available after the token rebuild. |
+| Colorway Builder | Create a new colorway from five seeds, compare both variations, test a snapshot in this tab and download its own token file. Edit installed mappings in their source files. |
 | Skin Settings | Edit and test a draft, then **Apply to Storybook** or **Clear preview** here. Apply the validated settings across Canvas and Docs for that skin and every colorway. Preserve the draft on clear. |
 
 Use the kit's Twig components for both editors, including controls added after initial render. Reuse Container, Grid, Forms, Form Input, CTA, Disclosure, Heading, Text, Table and Status. Keep editor-specific orchestration in JavaScript.
 
-- Base Colors and Colorway Builder share a Storybook swatch with a visible name and value. Keep text input for colors the native picker cannot represent.
+- Give each Colorway Builder seed a named picker and a text field showing the hex value.
 - Use `form_input__control_attributes` for native field hooks and extra description IDs. Use `status__live` for copy, filter, import and apply feedback. Field errors still belong beside the corresponding input.
 
 Prefer composition when the current components cover the need. For each remaining gap, propose the smallest reusable variation or component with its consumers, inputs, accessibility behavior and tests before adding it.
@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [158 · Colorway Builder](refinement-prompts.md#158-colorway-builder) · `2.0/158-colorway-builder` — Rebuild the guide around creating one new colorway from five seeds.
 - [ ] [159 · Structure only](refinement-prompts.md#159-structure-only) · `2.0/159-structure-only` — Measure Structure only, remove what isn't function, and hold it with budgets.
 - [ ] [160 · Agent guides](refinement-prompts.md#160-agent-guides) · `2.0/160-agent-guides` — Write and prove agent guides for creating a skin and a colorway.
 - [ ] [141 · Visual review gate](refinement-prompts.md#141-visual-review-gate) · `2.0/141-visual-review` — Require a Percy build for the release PR.
@@ -375,3 +374,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [162 · Action Menu](refinement-prompts.md#162-action-menu) · `2.0/162-action-menu` · [#374](https://github.com/emulsify-ds/emulsify-ui-kit/pull/374) — Add Action Menu, a button with a short list of actions, and a danger tone and small size for CTA.
 - [x] [162-b · Action card](refinement-prompts.md#162-b-action-card) · `2.0/162-b-action-card` · [#375](https://github.com/emulsify-ds/emulsify-ui-kit/pull/375) — Turn Action Menu's list into a card with an optional header, a line of help for each action and highlighted actions.
 - [x] [163 · Drupal 12](refinement-prompts.md#163-drupal-12) · `2.0/163-drupal-12` · [#377](https://github.com/emulsify-ds/emulsify-ui-kit/pull/377) — Run the strict render on Drupal 12 without the Components module, and run the docs' Drupal recipes.
+- [x] [158 · Colorway Builder](refinement-prompts.md#158-colorway-builder) · `2.0/158-colorway-builder` · [#378](https://github.com/emulsify-ds/emulsify-ui-kit/pull/378) — Rebuild the guide around creating one new colorway from five seeds.

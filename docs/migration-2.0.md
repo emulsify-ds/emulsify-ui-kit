@@ -292,7 +292,7 @@ The color sources build into `emulsify.colorways`, after `emulsify.tokens` and b
 
 The support ramp and six roles are available to every skin. Existing custom colorways can keep their original 19 roles. The token build derives highlight and highlight-text from link, signal from primary, signal-text from heading, deep from dark background, and deep-highlight from dark layer-2. Override those six roles when a colorway needs different colors. [Air color roles](styling.md#air-color-roles)
 
-Update bookmarks from `guides-theme-builder--theme-builder` to `guides-colorway-builder--colorway-builder`. [Colorway Builder](styling.md#colorway-builder) now starts from installed Container Colorways. The sample brand presets and their files have been retired. Open a saved draft or import an earlier Builder export to recover its colors. The editor converts `sectionThemes` and legacy `data-component-theme` selectors, then checks the result against installed names and palette steps. If a source has been removed, reinstall it before importing. Download a fresh export before loading it in a project.
+Update bookmarks from `guides-theme-builder--theme-builder` to `guides-colorway-builder--colorway-builder`. [Colorway Builder](styling.md#colorway-builder) creates one new name from five seeds. Set up the [toolbar addon](../README.md#preview-colorways-in-storybook) for tab-local previews. Use **Open a Colorway** with an earlier Builder CSS or JSON export. Conversion takes one new or edited mapping and the compatible settings. Check the resulting colors and choose an unused slug before downloading. Old presets are retired.
 
 Theme files and Colorway Builder exports carry color only. Keep palette overrides on the root and color role remaps on named Container Colorway variations. Move type, shape, spacing, motion, opacity, and hook CSS overrides into a skin settings file. [Theme file format](styling.md#theme-files) · [Skin settings file format](styling.md#skin-settings-files)
 
@@ -391,7 +391,7 @@ See [Move color selection to Container](#move-color-selection-to-container) for 
 | Blue Plate | `blue-plate` | `#99d9f4` | `#005f89` |
 | Pilot Light | `pilot-light` | `#fff6e6` | `#00202e` |
 
-Each DTCG colorway source contains light and dark role groups. Manage installed names and the default with the colorway scripts and `colorways.json`, or use the project overlay to select, add, or rename colorways. The build checks the role sets and regenerates the colorway enums and Twig defaults. After 2.0, update Figma and Tokens Studio from the repository's DTCG files. [Token tiers and overlay format](styling.md#token-tiers)
+Save the Builder download at `src/colorways/<name>.tokens.json`. Keep its five local ramps and its settings metadata together. Rebuild the tokens and restart Storybook. Edit installed roles in the corresponding file and shared steps in `src/colorways/palette.tokens.json`. Each DTCG colorway source contains light and dark role groups. Manage installed names and the default with the colorway scripts and `colorways.json`, or use the project overlay to select, add, or rename colorways. The build checks the role sets and regenerates the colorway enums and Twig defaults. After 2.0, update Figma and Tokens Studio from the repository's DTCG files. [Token tiers and overlay format](styling.md#token-tiers)
 
 ### Raised surfaces and fields
 

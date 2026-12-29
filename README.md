@@ -210,12 +210,14 @@ Add `src/tokens/brand.tokens.json` for project color and foundation overrides. P
 
 Base installs **Guides → Colorway Builder** and **Guides → Skin Settings**. The kit requires Emulsify Core 5.0 or later. Add Skin, Container Colorway and Container Colorway Variation in `config/emulsify-core/storybook/preview.js`. Storybook reads the colorway labels, order and default from the generated tokens. With no installed names, the toolbar offers System.
 
+For live draft choices, copy the kit’s [colorway-toolbar directory](config/emulsify-core/storybook/colorway-toolbar) into `config/emulsify-core/storybook/` alongside `main.js`. Keep its two files together. In `main.js`, import `fileURLToPath` from `node:url` and append `fileURLToPath(new URL('./colorway-toolbar/', import.meta.url))` to the existing `addons` array. The kit already includes this addon. Set `colorwayToolbar: true` in `preview.js` when using it. Without the addon, omit that option to keep Storybook’s built-in installed choices.
+
 ```js
 import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
 import * as skins from 'virtual:emulsify-skins';
 import { createElement } from 'react';
 
-const theming = createStorybookTheming({ skins });
+const theming = createStorybookTheming({ skins, colorwayToolbar: true });
 export const { globalTypes, initialGlobals, loaders } = theming;
 export const decorators = [
   ...theming.decorators,
@@ -243,7 +245,7 @@ To enable component Docs with the pinned Core draft, run `npm install -D -E stor
 
 For direct iframe previews in the Drupal starter, add `<link rel="icon" href="./favicon.svg">` to `config/emulsify-core/storybook/preview-head.html` to use the bundled icon.
 
-Merge these annotations with any globals and decorators you already export. In Colorway Builder, remap a role for one Container Colorway or edit the shared palette. Use **Apply to Storybook** to try a draft in the current tab and **Clear Preview** to restore the installed palette.
+Merge these annotations with any globals and decorators you already export. In **Guides → Colorway Builder**, name a new colorway and choose five seeds. Check both variations, then choose **Apply to Storybook** to try the snapshot in this tab. **Remove Preview** restores the installed choices. Choose **Download**, save `<name>.tokens.json` in `src/colorways/`, run `npm run tokens:build` and restart Storybook. Edit installed mappings in their own files.
 
 Open **Guides → Skin Settings** and choose a skin. Try **Serif**, **Rounded** or your own edits in the specimen. Choose **Apply to Storybook** to preview that snapshot in Canvas and Docs across every colorway in this tab. Switch skins in the toolbar to compare them. **Clear preview** removes only the selected skin's override and keeps the draft. [Colorway Builder](docs/styling.md#colorway-builder) · [Skin Settings](docs/styling.md#skin-settings)
 
