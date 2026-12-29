@@ -1,5 +1,12 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 <style>
+  /* The preparation screen can otherwise fetch both Nunito and the build
+     skin’s font before the requested skin has loaded. */
+  head:not([data-emulsify-skin]) ~ body:not(.sb-show-main),
+  body > :is(.sb-preparing-story, .sb-preparing-docs) {
+    font-family: system-ui;
+  }
+
   /* Keep the Stories heading used by Storybook 10's multi-story Docs. */
   .sbdocs h2#stories {
     text-transform: uppercase;
