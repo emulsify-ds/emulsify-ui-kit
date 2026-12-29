@@ -61,6 +61,8 @@ test('Structure only rejects motion, decorative paint and skin assets', () => {
     'a{transition:opacity 1s}',
     'a{animation-name:enter}',
     'a{box-shadow:0 0 1px}',
+    'a{background:#abc}',
+    'a{color:var(--clr-primary)}',
     'a{background:url(texture.svg)}',
     '@font-face{font-family:test}',
     ':root{--pal-brand-500:red}',

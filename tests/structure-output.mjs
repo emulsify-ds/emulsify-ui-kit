@@ -27,6 +27,18 @@ function checkSheet(file, source, systemOnly) {
       where,
     );
     assert.doesNotMatch(value, /(?:gradient|drop-shadow)\(/iu, where);
+    // Installed palettes may define tokens. Unstyled controls still use
+    // system colors, inherited ink or a reset (0 0 is a minified background).
+    if (
+      !prop.startsWith('--') &&
+      /^(?:background|color|fill|stroke|.+-color)$/u.test(prop)
+    ) {
+      assert.match(
+        value,
+        /^(?:inherit|currentcolor|transparent|#0000|0 0|none|canvas(?:text)?|button(?:face|text)|field(?:text)?|linktext|graytext|highlight(?:text)?)$/iu,
+        where,
+      );
+    }
     if (prop === 'scroll-behavior') assert.notEqual(value, 'smooth', where);
     // Normalize keeps code fixed-width and lets form controls inherit text.
     if (prop === 'font-family') {
