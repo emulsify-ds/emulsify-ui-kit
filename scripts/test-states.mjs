@@ -1,5 +1,5 @@
 /**
- * @file Compare Air's interaction states, presses in both skins and menu behavior in all skins.
+ * @file Check skin interaction states, unstyled playback and shared navigation.
  */
 import assert from 'node:assert/strict';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
@@ -17,10 +17,16 @@ import {
 const { values } = parseArgs({
   options: {
     browser: { type: 'string', default: 'chrome' },
+    skin: { type: 'string' },
     colorway: { type: 'string', default: 'cast-iron' },
     'storybook-dir': { type: 'string', default: '.out' },
   },
 });
+
+const skins = ['air', 'classic', 'none'].filter(
+  (name) => values.skin === undefined || values.skin === name,
+);
+assert.ok(skins.length, 'Choose air, classic or none');
 
 const controls = [
   ...['primary', 'secondary', 'link', 'clean'].map((style) => ({
@@ -516,6 +522,53 @@ async function check(page, baseUrl, scenario, control) {
   return failures.length === 0;
 }
 
+/** Exercise the enhanced player without the package stylesheet. */
+async function checkWaveform(page, baseUrl) {
+  for (const variation of ['light', 'dark']) {
+    await page.emulateMediaFeatures([
+      { name: 'prefers-color-scheme', value: variation },
+    ]);
+    await open(
+      page,
+      baseUrl,
+      { skin: 'none', colorway: 'system', variation },
+      {
+        story: 'audio-player--audio-player',
+        args: 'audio_player__waveform_style:seekbar;showTranscriptLink:!true',
+      },
+    );
+    await page.waitForSelector('[data-audio-player-state="ready"]');
+    const play = await page.waitForSelector('aria/Play[role="button"]');
+    const seek = await page.waitForSelector('aria/Seek[role="slider"]');
+    for (const node of [play, seek]) {
+      const { width, height } = await node.boundingBox();
+      assert.ok(width >= 24 && height >= 24, 'Audio control target too small');
+    }
+    await play.click();
+    await page.waitForSelector('aria/Pause[role="button"]');
+    await page.waitForFunction(
+      (slider) => Number(slider.ariaValueNow) > 0,
+      {},
+      seek,
+    );
+    await page.keyboard.press('Tab');
+    const focus = await appearance(page, seek, {});
+    assert.ok(focus.focus && focus.ring, 'Missing seek focus ring');
+    await page.keyboard.press('Space');
+    await page.waitForSelector('aria/Play[role="button"]');
+    // Home seeks back to the beginning even on a host without byte ranges.
+    await page.keyboard.press('Home');
+    await page.waitForFunction(
+      (slider) => slider.ariaValueNow === '0',
+      {},
+      seek,
+    );
+    await page.keyboard.press('Tab');
+    assert.ok(await page.$('.audio-player__transcript:focus-visible'));
+    console.log(`none ${variation} playback, seek and transcript passed`);
+  }
+}
+
 async function checkPaint(page, baseUrl) {
   assert.ok(
     await page.evaluate(() => matchMedia('(hover: hover)').matches),
@@ -526,7 +579,8 @@ async function checkPaint(page, baseUrl) {
     await page.emulateMediaFeatures([
       { name: 'prefers-color-scheme', value: variation },
     ]);
-    for (const skin of ['air', 'classic']) {
+    for (const skin of skins) {
+      if (skin === 'none') continue;
       const scenario = { skin, colorway: values.colorway, variation };
       for (const control of [...controls, ...pressOnly]) {
         try {
@@ -567,8 +621,11 @@ async function run(baseUrl, coarse) {
   try {
     const page = await browser.newPage();
     page.setDefaultTimeout(15000);
-    if (!firefox && !coarse) await checkPaint(page, baseUrl);
-    for (const skin of ['air', 'classic', 'none']) {
+    if (!firefox && !coarse) {
+      if (values.skin !== 'none') await checkPaint(page, baseUrl);
+      if (skins.includes('none')) await checkWaveform(page, baseUrl);
+    }
+    for (const skin of skins) {
       const scenario = { skin, colorway: values.colorway, variation: 'dark' };
       const context = {
         hoverControl,

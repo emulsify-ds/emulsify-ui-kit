@@ -3,9 +3,10 @@
  * root. A valid Sass entry can still be omitted or bundled into another file.
  */
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, relative, resolve } from 'node:path';
+import { checkStructureOutput } from '../structure-output.mjs';
 import index from '../../src/components/components.json' with { type: 'json' };
 
 // CI installs dependencies in the starter, not in the checkout with this test.
@@ -93,3 +94,26 @@ structure('dist/base/base.css', 'base')(
 console.log(
   `Verified Structure in ${count} component stylesheets, Base and layout.`,
 );
+
+if (
+  process.env.STARTER_SKIN === 'none' &&
+  process.env.STARTER_COLORWAYS === 'none'
+) {
+  const files = new Map();
+  for (const path of globSync(['components/**/*', 'dist/**/*'], {
+    withFileTypes: true,
+  })) {
+    if (!path.isFile()) continue;
+    const file = relative('.', join(path.parentPath, path.name)).replaceAll(
+      '\\',
+      '/',
+    );
+    const key = file.replace(/^dist\//u, '');
+    files.set(
+      key,
+      /\.(?:css|js|gitkeep)$/u.test(file) ? readFileSync(file, 'utf8') : '',
+    );
+  }
+  checkStructureOutput(files, true);
+  console.log('Verified System-only size, paint and script budgets.');
+}

@@ -427,6 +427,7 @@ const storyStates = {
     {
       label: 'with transcript',
       args: 'showTranscriptLink:!true',
+      ready: '[data-audio-player-state="ready"] [role="slider"][aria-label]',
       expected:
         '.container:has(.audio-player__transcript[href="#chime-transcript"])',
     },
