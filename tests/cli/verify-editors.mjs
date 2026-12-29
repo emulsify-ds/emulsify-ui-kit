@@ -24,8 +24,26 @@ const seed = '#223344';
 const builderAction = (action) =>
   `.cta[data-colorway-builder-action="${action}"]`;
 
+/** Wait for expanded Disclosure content before focusing a field or action.
+ * Essentials installs can use either Disclosure or the native fallback.
+ */
+async function focusVisible(page, selector) {
+  await page.waitForFunction(
+    (target) =>
+      document.querySelector(target)?.checkVisibility({
+        visibilityProperty: true,
+        opacityProperty: true,
+      }),
+    {},
+    selector,
+  );
+  await page.focus(selector);
+}
+
 /** Read the actual CSS download before the isolated browser context closes. */
 async function downloadCss(page) {
+  await page.click('[data-colorway-builder-exports] summary');
+  await focusVisible(page, builderAction('download-css'));
   const downloadPath = await mkdtemp(join(tmpdir(), 'essentials-colorway-'));
   const cdp = await page.createCDPSession();
   const done = Promise.withResolvers();
@@ -43,8 +61,6 @@ async function downloadCss(page) {
     cdp.on('Browser.downloadProgress', ({ state }) => {
       if (state !== 'inProgress') done.resolve(state);
     });
-    await page.click('[data-colorway-builder-exports] summary');
-    await page.focus(builderAction('download-css'));
     await page.keyboard.press('Enter');
     assert.equal(await done.promise, 'completed');
     return await readFile(join(downloadPath, name + '.css'), 'utf8');
@@ -137,15 +153,17 @@ async function checkEditors(context, skin) {
     assert.ok(await page.$('[data-skin-settings-transfer][hidden]'));
   } else {
     const { editor, hook, token, value } = settings;
-    await page.$eval(`[data-${hook}="${token}"]`, (input) => {
+    const field = `[data-${hook}="${token}"]`;
+    await page.$eval(field, (input) => {
       // Disclosure is optional. Open the nested native groups in this install.
       let group = input.closest('details');
       while (group) {
         group.open = true;
         group = group.parentElement.closest('details');
       }
-      input.select();
     });
+    await focusVisible(page, field);
+    await page.$eval(field, (input) => input.select());
     await page.keyboard.type(value);
     await page.click(`.cta[data-${editor}-action="apply"]`);
     await page.click(`.cta[data-${editor}-action="copy-css"]`);
