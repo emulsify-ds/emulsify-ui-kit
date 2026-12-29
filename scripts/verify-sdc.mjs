@@ -10,8 +10,29 @@ import {
   readdirSync,
   readFileSync,
 } from 'node:fs';
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 import { basename, join, matchesGlob, sep } from 'node:path';
 
+// Resolve Core in the installed starter. Small projects without optional
+// behaviors need only the ordinary file checks.
+const source = 'src/components';
+const optional = ['teaser', 'stats-group'].some((id) =>
+  existsSync(join(source, id, id + '.js')),
+);
+const omitted = new Set();
+if (optional) {
+  const project = createRequire(join(process.cwd(), 'package.json'));
+  const { resolveActiveSkin, listSkins } = await import(
+    pathToFileURL(project.resolve('@emulsify/core/skins'))
+  );
+  const { name } = resolveActiveSkin();
+  const parents = new Map(listSkins().map((skin) => [skin.name, skin.extends]));
+  let owner = name;
+  while (parents.get(owner)) owner = parents.get(owner);
+  if (owner !== 'air') omitted.add('teaser/teaser.js');
+  if (name === 'none') omitted.add('stats-group/stats-group.js');
+}
 const { variant } = JSON.parse(readFileSync('project.emulsify.json', 'utf8'));
 const roots = new Map(
   variant.structureImplementations.map(({ name, storybook }) => [
@@ -30,7 +51,6 @@ function storybookOnly(root, path) {
   );
 }
 
-const source = 'src/components';
 const suffix = '.component.yml';
 const pattern = `**/*${suffix}`;
 const schemas = globSync(pattern, { cwd: source }).sort();
@@ -56,6 +76,19 @@ for (const schema of schemas) {
   requireFile(`${entry}.twig`);
   for (const extension of ['css', 'js']) {
     const output = `${entry}.${extension}`;
+    if (omitted.has(output)) {
+      assert.ok(
+        !existsSync(join('components', output)),
+        'Unexpected ' + output,
+      );
+      assert.ok(
+        !readFileSync(join('components', schema), 'utf8').includes(
+          basename(output),
+        ),
+        'Unexpected library override for ' + output,
+      );
+      continue;
+    }
     if (
       existsSync(join(source, output)) ||
       (extension === 'css' && existsSync(join(source, `${entry}.scss`)))
@@ -118,7 +151,10 @@ for (const directory of ['dist', 'components']) {
     if (root === 'storybook') {
       if (!lstatSync(output).isFile()) continue;
       assert.ok(
-        roots.has(parts[0]) && /\.(css|js)(\.map)?$/u.test(file),
+        (roots.has(parts[0]) && /\.(css|js)(\.map)?$/u.test(file)) ||
+          /^assets\/images\/(?:example\/.*\.(?:webp|svg)|logo-text-white\.svg)$/u.test(
+            parts.join('/'),
+          ),
         `Unexpected Storybook output: ${output}`,
       );
       continue;

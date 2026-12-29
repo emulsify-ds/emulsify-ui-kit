@@ -556,9 +556,10 @@ Drupal.behaviors.emulsifyMenu = (
           }
           distance = 0;
         }
-        const motion = win.matchMedia(
-          '(prefers-reduced-motion: reduce)',
-        ).matches;
+        const motion =
+          import.meta.env?.KIT_STRUCTURE_ONLY ||
+          document.head.dataset.emulsifySkin === 'none' ||
+          win.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!forward) previousMax = undefined;
         scroll(
           bounds,

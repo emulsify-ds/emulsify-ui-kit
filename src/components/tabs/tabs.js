@@ -315,11 +315,13 @@
           list.setAttribute('data-tabs-fragment', '');
           list.scrollIntoView({
             block: 'start',
-            behavior: window.matchMedia(
-              '(prefers-reduced-motion: no-preference)',
-            ).matches
-              ? 'smooth'
-              : 'instant',
+            behavior:
+              !import.meta.env?.KIT_STRUCTURE_ONLY &&
+              document.head.dataset.emulsifySkin !== 'none' &&
+              window.matchMedia('(prefers-reduced-motion: no-preference)')
+                .matches
+                ? 'smooth'
+                : 'instant',
           });
           list.removeAttribute('data-tabs-fragment');
         },

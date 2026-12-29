@@ -1,10 +1,11 @@
 /** @file Exercise the deployed modules on the PHP renderers' actual HTML. */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { launch } from 'puppeteer';
 
 const [root, entries, results] = process.argv.slice(2);
+const bare = process.env.EMULSIFY_SKIN === 'none';
 const cases = JSON.parse(readFileSync(results, 'utf8'));
 const theme = 'https://example.test/themes/child/';
 const browser = await launch({
@@ -17,6 +18,14 @@ try {
     // component already loaded the same module successfully.
     const page = await browser.newPage();
     const entry = `${entries}/${component}/${component}.js`;
+    if (bare && component === 'teaser') {
+      assert.ok(
+        !existsSync(join(root, entry)),
+        'Unexpected pointer-only entry',
+      );
+      await page.close();
+      continue;
+    }
     const scripts = [];
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -61,6 +70,13 @@ try {
     await attach('schema args');
     const before = scripts.length;
     await attach('pointer light');
+    if (bare) {
+      assert.deepEqual(scripts, [entry], 'Only Hero sizing should run');
+      await page.hover('[data-pointer-light]');
+      assert.equal(await page.$('[data-pointer-lit]'), null);
+      await page.close();
+      continue;
+    }
     assert.equal(
       scripts.length,
       before + 1,
@@ -87,8 +103,12 @@ try {
     assert.deepEqual(errors, []);
     await page.close();
   }
-  assert.equal(chunks.size, 1, 'Expected one shared pointer light chunk');
-  console.log(`Loaded ${[...chunks]} from both ${entries} entries on opt-in.`);
+  assert.equal(chunks.size, bare ? 0 : 1, 'Unexpected pointer light chunks');
+  console.log(
+    bare
+      ? 'No pointer light in Structure only.'
+      : `Loaded ${[...chunks]} from both ${entries} entries on opt-in.`,
+  );
 } finally {
   await browser.close();
 }

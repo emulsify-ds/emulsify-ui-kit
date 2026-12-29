@@ -50,7 +50,14 @@
         },
         {
           "name": "assets",
-          "directory": "./assets/"
+          "directory": "./assets/",
+          "storybook": [
+            "images/example/**",
+            "images/logo-text-white.svg",
+            "audio/ball.*",
+            "audio/waveform-demo.mp3",
+            "video/flower.*"
+          ]
         }
       ],
       "directories": [
@@ -201,6 +208,12 @@
         "rebuild": "npm run tokens:build"
       },
       "files": [
+        {
+          "name": "kit-build",
+          "path": "./config/emulsify-core/vite/plugins.js",
+          "destinationPath": "./config/emulsify-core/vite/plugins.js",
+          "description": "Keep preview media and skin-specific scripts out of builds that do not need them."
+        },
         {
           "name": "emulsify-skin",
           "path": "./scripts/emulsify-skin.mjs",

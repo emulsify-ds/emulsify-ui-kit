@@ -28,6 +28,8 @@ if (Drupal?.behaviors && once) {
      * @param {Element|Document|DocumentFragment} context - Updated subtree.
      */
     attach(context = document) {
+      if (['none', 'classic'].includes(document.head.dataset.emulsifySkin))
+        return;
       for (const card of cardsIn(context)) {
         if (
           !card.hasAttribute('data-pointer-light') ||
