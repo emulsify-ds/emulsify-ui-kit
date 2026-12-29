@@ -1,0 +1,186 @@
+name: Install and verify the selected starter
+description: Install and verify the selected starter
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/pack-cli
+    - name: Install CLI
+      shell: bash
+      run: npm install -g "$RUNNER_TEMP"/packages/current/*.tgz
+    - name: Install starter
+      shell: bash
+      run: emulsify init "$STARTER_NAME" . --platform "$STARTER_PLATFORM" --yes
+    - name: Install system and selected components
+      shell: bash
+      run: |
+        git branch emulsify-ci-system "$GITHUB_SHA"
+        cd "$STARTER_DIRECTORY"
+        flags=()
+        if [[ "$STARTER_ESSENTIALS" != true ]]; then flags+=(--all); fi
+        if [[ "$STARTER_SKIN" != air ]]; then flags+=(--skin "$STARTER_SKIN"); fi
+        if [[ "$STARTER_COLORWAYS" != all ]]; then flags+=(--colorways "$STARTER_COLORWAYS"); fi
+        emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --yes "${flags[@]}"
+    - name: Verify installed designs, lock, indexes, IDs and packages
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: |
+        node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
+        node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" "$STARTER_SKIN"
+    - name: Install starter dependencies and pinned Emulsify Core
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: |
+        if [ ! -d node_modules ]; then
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+        fi
+        core_source="$(node --input-type=module <<'NODE'
+        import { readFileSync } from 'node:fs';
+        import { join } from 'node:path';
+        const lock = JSON.parse(readFileSync(join(process.env.GITHUB_WORKSPACE, 'package-lock.json'), 'utf8'));
+        const specifier = lock.packages['node_modules/@emulsify/core']?.resolved;
+        if (!/^git\+https:\/\/github\.com\/emulsify-ds\/emulsify-core\.git#[a-f0-9]{40}$/.test(specifier)) {
+          throw new Error('Expected an HTTPS Emulsify Core git commit in the kit lockfile');
+        }
+        console.log(specifier);
+        NODE
+        )"
+        # Starters don't inherit the kit's npm 12 permission for the Core Git pin.
+        npm install --allow-git=root --no-save "@emulsify/core@$core_source" 'style-dictionary@^5.8.0'
+    - name: Rebuild installed tokens and verify the selected sources
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: |
+        npm pkg set \
+          'scripts.tokens:build=node ./src/tokens/build-tokens.mjs' \
+          'scripts.colorway:new=node ./scripts/emulsify-colorway.mjs new' \
+          'scripts.colorway:remove=node ./scripts/emulsify-colorway.mjs remove'
+        npm run tokens:build
+        node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+        node src/tokens/check-tokens.mjs
+    - name: Exercise local colorway commands without Cast Iron
+      if: env.STARTER_COLORWAYS == 'sea-salt,pilot-light'
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: |
+        npm run colorway:new -- tide-pool --from pilot-light
+        node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+        node src/tokens/check-tokens.mjs
+        npm run colorway:remove -- tide-pool
+        node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+    - name: Add Classic and enable the documented Storybook previews
+      if: env.STARTER_ESSENTIALS == 'true'
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: |
+        emulsify skin add classic
+        node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" air classic
+        npm run tokens:build
+        cat >> config/emulsify-core/storybook/preview.js <<'PREVIEW'
+
+        import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
+        import * as skins from 'virtual:emulsify-skins';
+
+        export const { globalTypes, initialGlobals, loaders, decorators } =
+          createStorybookTheming({ skins });
+        PREVIEW
+        # Use the starter's SVG instead of Chromium's default /favicon.ico request.
+        echo '<link rel="icon" href="./favicon.svg">' >> config/emulsify-core/storybook/preview-head.html
+    - name: Build installed starter
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: |
+        if [ "$STARTER_PLATFORM" = drupal ]; then
+          npm run build
+          node "$GITHUB_WORKSPACE/scripts/verify-sdc.mjs"
+          node "$GITHUB_WORKSPACE/tests/cli/verify-structure.mjs"
+          npm run storybook-build
+        else
+          if [ "$STARTER_PLATFORM" = none ]; then
+            npm run build --if-present
+          else
+            npm run build
+          fi
+          npm run storybook-build --if-present
+        fi
+    - name: Edit, apply and export CSS in both essentials-only editors
+      if: env.STARTER_ESSENTIALS == 'true'
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      env:
+        PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+      shell: bash
+      run: node --input-type=module < "$GITHUB_WORKSPACE/tests/cli/verify-editors.mjs"
+    - name: Verify Air's filter URLs in the installed CSS
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: node "$GITHUB_WORKSPACE/tests/cli/verify-refraction.mjs"
+    - name: Verify Structure-only CSS
+      if: env.STARTER_SKIN == 'none'
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: |
+        node --input-type=module <<'NODE'
+        import { globSync, readFileSync } from 'node:fs';
+        import { createRequire } from 'node:module';
+        const require = createRequire(import.meta.resolve('@emulsify/core/package.json'));
+        const { parse } = require('postcss-scss');
+        const designBlocks = [];
+        for (const directory of ['dist', 'components', '.out']) {
+          const files = globSync(`${directory}/**/*.css`);
+          if (!files.length) throw new Error('No compiled CSS found in ' + directory);
+          for (const file of files) {
+            parse(readFileSync(file, 'utf8'), { from: file }).walkAtRules(/^layer$/i, (rule) => {
+              if (rule.nodes && /(?:^|\.)(?:skin|themes|colorways)(?:\.|$)/u.test(rule.params.trim())) {
+                designBlocks.push(`${file}:${rule.source.start.line}`);
+              }
+            });
+          }
+          console.log(`Scanned ${files.length} CSS files in ${directory}`);
+        }
+        if (designBlocks.length) throw new Error('Unexpected skin or colorway layer blocks in ' + designBlocks.join(', '));
+        NODE
+    - name: Package built Drupal starter
+      if: env.STARTER_PLATFORM == 'drupal' && (env.STARTER_SKIN == 'none' || (env.STARTER_SKIN == 'air' && env.STARTER_COLORWAYS == 'all'))
+      shell: bash
+      run: |
+        # Deploy only runtime namespaces. Never fall back to source or previews.
+        tar -czf "$RUNNER_TEMP/drupal-starter.tgz" \
+          --exclude=node_modules --exclude=.out --exclude=.git --exclude=./src \
+          --exclude=./assets/images/example --exclude=./assets/images/logo-text-white.svg \
+          --exclude='./assets/audio/ball.*' --exclude=./assets/audio/waveform-demo.mp3 \
+          --exclude='./assets/video/flower.*' \
+          --exclude=./dist/storybook --exclude=./dist/.emulsify-mirror-state.json \
+          -C emulsify_drupal_starter .
+    - name: Switch to Classic, build and remove Classic
+      if: env.STARTER_PLATFORM == 'drupal' && env.STARTER_SKIN == 'air' && env.STARTER_COLORWAYS == 'all'
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: |
+        emulsify skin add classic
+        emulsify skin use classic
+        node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" air classic
+        npm run build
+        node "$GITHUB_WORKSPACE/scripts/verify-sdc.mjs"
+        grep -r -q --include='*.css' 'fonts/inter/' dist
+        emulsify skin use air
+        emulsify skin remove classic
+        node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" air
+        test ! -e src/skins/classic
+        test ! -e assets/fonts/inter
+        test -f src/skins/air/skin.json
+        test -d assets/fonts/mona-sans
+        test -d assets/fonts/source-serif-4
+        test -f assets/textures/waves.png
+        node -e "require('node:assert/strict').equal(require('./project.emulsify.json').system.skin, 'air')"
+    - name: Verify component and system reinstalls
+      if: env.STARTER_PLATFORM == 'drupal' && env.STARTER_SKIN == 'air' && env.STARTER_COLORWAYS == 'all'
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: |
+        node "$GITHUB_WORKSPACE/tests/cli/reinstall.mjs"
+        npm run tokens:build
+        node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+        node src/tokens/check-tokens.mjs

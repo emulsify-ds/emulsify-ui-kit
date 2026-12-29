@@ -1,0 +1,17 @@
+name: Layout
+description: Check layout and attach the measurements
+inputs:
+  skin:
+    description: Skin to measure
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: npm run test:layout -- --skin ${{ inputs.skin }} --report "$RUNNER_TEMP/layout-stability.json"
+    - if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: ${{ inputs.skin == 'none' && 'storybook-layout-stability-structure' || inputs.skin == 'classic' && 'storybook-layout-stability-classic' || 'storybook-layout-stability' }}
+        path: ${{ runner.temp }}/layout-stability.json
+        if-no-files-found: ignore

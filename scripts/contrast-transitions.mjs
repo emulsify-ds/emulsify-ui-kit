@@ -1,6 +1,10 @@
 /** @file Seek native CSS transitions without clicking links or dismissing popovers. */
 
-const fractions = [0.2, 0.5, 0.8];
+// Each control already has a settled rest measurement before interaction.
+export function sampleOffsets(direction, properties) {
+  if (!properties.length) return [null];
+  return direction === 'enter' ? [0.5, 1] : [0.5];
+}
 
 // Offscreen captures can resize Chrome to 1px, moving a tab indicator,
 // collapsing Section or reparenting Main into the Header drawer mid-fade.
@@ -30,21 +34,18 @@ function seek(transitions, fraction) {
   }
 }
 
-async function sampleDirection(page, measure, step, settled) {
+async function sampleDirection(page, measure, step) {
   const transitions = await page.evaluateHandle(pauseTransitions);
   try {
     const properties = await transitions.evaluate((list) =>
       list.map((item) => item.transitionProperty ?? item.animationName),
     );
-    // An instant switch has the same pixels at all three offsets.
-    const offsets =
-      settled && step.direction === 'enter' ? [...fractions, 1] : fractions;
-    for (const fraction of properties.length ? offsets : [null]) {
+    for (const fraction of sampleOffsets(step.direction, properties)) {
       if (fraction !== null) await transitions.evaluate(seek, fraction);
       await measure({ ...step, fraction, properties });
     }
   } finally {
-    // Start the other direction at its actual endpoint, never at 80%.
+    // Start the other direction at its actual endpoint.
     await transitions.evaluate((list) => {
       for (const animation of list) animation.finish();
     });
@@ -117,12 +118,7 @@ export async function sampleInteractions(
               forcedPseudoClasses: direction === 'enter' ? active : [],
             });
             await phase('Sampling transitions', () =>
-              sampleDirection(
-                page,
-                measure,
-                { control, state, direction },
-                press,
-              ),
+              sampleDirection(page, measure, { control, state, direction }),
             );
           } catch (error) {
             throw new Error(

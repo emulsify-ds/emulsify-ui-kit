@@ -6,6 +6,7 @@ import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { checkShard } from './check-shard.mjs';
 import { resolveActiveSkin } from '@emulsify/core/skins';
 import pa11y from 'pa11y';
 import { launch } from 'puppeteer';
@@ -15,7 +16,12 @@ import { checkColorwayScope } from './a11y-colorway-scope.mjs';
 import { reviewFormControlContrast } from './a11y-form-control-contrast.mjs';
 import { measureRenderedContrast } from './a11y-rendered-contrast.mjs';
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
-import { waitForStoryMotion } from './rendered-contrast-browser.mjs';
+import {
+  trackPreviewImages,
+  waitForStoryMotion,
+  waitForStoryPaint,
+} from './rendered-contrast-browser.mjs';
+import { reportRecheck } from './report-recheck.mjs';
 import { fullPageStories } from './full-page-examples.mjs';
 import {
   componentPreviews,
@@ -48,12 +54,14 @@ const { values } = parseArgs({
   options: {
     'storybook-dir': { type: 'string' },
     skin: { type: 'string' },
+    shard: { type: 'string' },
     colorway: { type: 'string' },
     variation: { type: 'string' },
     palette: { type: 'string' },
     settings: { type: 'string' },
   },
 });
+const shard = checkShard(values.shard);
 const buildDir = resolveStorybookBuildDir(values['storybook-dir']);
 const skin = values.skin ?? resolveActiveSkin().name;
 
@@ -1168,7 +1176,7 @@ for (const id of Object.keys(storyStates)) {
   }
 }
 
-const scans = [
+const variants = [
   { id: kitchenSinkStory },
   { id: teaserResourcesStory },
   ...measuredDefaults.map((id) => ({ id })),
@@ -2120,6 +2128,7 @@ async function waitForPreview(page, signal, visible = false) {
 }
 
 async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
+  const waitForImages = trackPreviewImages(page);
   const selection = {
     ...values,
     colorway: state?.colorway ?? values.colorway,
@@ -2268,7 +2277,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   await waitForPreview(page, signal);
   // An open dialog or current menu link can still be fading when visible.
   // Use the same settled frame as the painted contrast check.
-  await page.evaluate(waitForStoryMotion);
+  await waitForStoryPaint(page, waitForImages);
   const { issues } = await pa11y(url.href, {
     ...options,
     browser,
@@ -2451,8 +2460,8 @@ try {
   if (skin !== 'none' || (values.settings && values.settings !== 'none')) {
     // Any story can have an underlined link. Keep the page available for
     // the painted check and apply settings in the same tab as the Axe scan.
-    scans.unshift(...defaults.map((id) => ({ id })));
-  } else {
+    variants.unshift(...defaults.map((id) => ({ id })));
+  } else if (shard.first) {
     await lintReportAndExit(
       // Core appends the story ID to its iframe URL as a query string.
       defaults.map((id) => `${id}&globals=${encodeURIComponent(globals)}`),
@@ -2463,10 +2472,13 @@ try {
   browser = await launch({
     ...(options.chromeLaunchConfig ?? pa11y.defaults.chromeLaunchConfig),
   });
-  await checkColorwayScope(browser, server.baseUrl, { ...values, skin });
-  if (!(await auditStorybookInterface(browser, server.baseUrl, values))) {
-    process.exitCode = 1;
+  if (shard.first) {
+    await checkColorwayScope(browser, server.baseUrl, { ...values, skin });
+    if (!(await auditStorybookInterface(browser, server.baseUrl, values))) {
+      process.exitCode = 1;
+    }
   }
+  const scans = shard.select(variants);
   const results = new Array(scans.length);
   // Each Kitchen Sink background scan captures both full-length forms.
   // Run them on one worker to avoid concurrent large captures timing out.
@@ -2498,7 +2510,10 @@ try {
             return auditAttempt(browser, server.baseUrl, scan);
           },
         );
-        if (retried && issues.length === 0) passedOnRetry += 1;
+        if (retried && issues.length === 0) {
+          passedOnRetry += 1;
+          reportRecheck(`${label} passed on the second audit attempt.`);
+        }
         results[index] = issues.map(
           ({ code, selector, message }) =>
             `${label} | ${code} | ${selector} | ${message}`,
@@ -2520,7 +2535,7 @@ try {
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
   const passed = scans.length - failed - passedOnRetry;
   console.log(
-    `Accessibility variants: ${oppositeStories.length} ${opposite} stories, ${fullPageStories.length} full pages, ${textured} textured previews, ${opened} opened states, and the default textured Banner. ${passed} passed, ${passedOnRetry} passed on retry, ${failed} failed in ${seconds}s.`,
+    `Accessibility variants: ${scans.length} scans including ${textured} textured previews and ${opened} opened states. ${passed} passed, ${passedOnRetry} passed on retry, ${failed} failed in ${seconds}s.`,
   );
   if (failed) process.exitCode = 1;
 } finally {

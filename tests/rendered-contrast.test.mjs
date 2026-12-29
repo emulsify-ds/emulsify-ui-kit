@@ -1,4 +1,6 @@
 /** @file Exercises the rendered contrast meter without a browser. */
+import { sampleOffsets } from '../scripts/contrast-transitions.mjs';
+import { checkShard } from '../scripts/check-shard.mjs';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { readFile } from 'node:fs/promises';
@@ -23,10 +25,12 @@ import { storybookGlobals } from '../scripts/storybook-globals.mjs';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import { parseThemeFile } from '../src/util/theme-file.js';
 import {
+  confirmLowContrast,
   contrastMedia,
   setContrastPhoto,
   trackPreviewImages,
 } from '../scripts/rendered-contrast-browser.mjs';
+import { openOverlay } from '../scripts/contrast-overlays.mjs';
 import { createContrastMeter } from '../scripts/rendered-contrast-metrics.mjs';
 
 const { clip, edgeContrast, percentile, ratio, sample } = createContrastMeter();
@@ -212,12 +216,12 @@ test('contrast covers every selected Container mapping, both variations and Syst
   ];
   const colorways = ['sea-salt', 'studio'];
   const cases = contrastCases(stories, colorways, {});
-  for (const skin of ['air', 'classic']) {
+  for (const skin of ['air', 'classic', 'none']) {
     for (const { id } of stories) {
       const views = cases.filter(
         (c) => c.skin === skin && c.story === id && c.settings === 'none',
       );
-      assert.equal(views.length, (colorways.length * 3 + 1) * 2);
+      assert.equal(views.length, (colorways.length + 1) * 2);
       for (const variation of ['light', 'dark']) {
         const visible = views.filter((c) => c.variation === variation);
         assert.deepEqual(
@@ -229,25 +233,13 @@ test('contrast covers every selected Container mapping, both variations and Syst
             visible
               .filter((c) => c.colorway === colorway)
               .map((c) => c.palette),
-            ['default', 'custom', 'alternate'],
+            ['default'],
           );
         }
       }
     }
   }
-  for (const settings of ['serif', 'rounded']) {
-    const styled = cases.filter((c) => c.settings === settings);
-    assert.equal(styled.length, (colorways.length + 1) * 2);
-    assert.ok(
-      styled.every(
-        (c) =>
-          c.story === highlightTags.id &&
-          c.args === highlightTags.args &&
-          c.skin === 'air' &&
-          c.palette === 'default',
-      ),
-    );
-  }
+  assert.ok(cases.every(({ settings }) => settings === 'none'));
   assert.deepEqual(
     paletteCases([], {}),
     ['light', 'dark'].map((variation) => ({
@@ -258,7 +250,14 @@ test('contrast covers every selected Container mapping, both variations and Syst
   );
 });
 
-test('contrast checks each full page once per skin, palette and setting', () => {
+test('sample moving states at halfway and settled, and instant changes once', () => {
+  assert.deepEqual(sampleOffsets('enter', ['color']), [0.5, 1]);
+  assert.deepEqual(sampleOffsets('leave', ['color']), [0.5]);
+  assert.deepEqual(sampleOffsets('enter', []), [null]);
+  assert.deepEqual(sampleOffsets('leave', []), [null]);
+});
+
+test('contrast checks each full page once per skin by default', () => {
   const stories = fullPageStories.map((id) => ({ id, title: 'Examples/Page' }));
   const cases = contrastCases(stories, Object.keys(tokens.colorways), {});
   for (const id of fullPageStories) {
@@ -267,13 +266,8 @@ test('contrast checks each full page once per skin, palette and setting', () => 
       previews.map(({ skin, palette, settings }) => [skin, palette, settings]),
       [
         ['air', 'default', 'none'],
-        ['air', 'default', 'serif'],
-        ['air', 'default', 'rounded'],
-        ['air', 'custom', 'none'],
-        ['air', 'alternate', 'none'],
         ['classic', 'default', 'none'],
-        ['classic', 'custom', 'none'],
-        ['classic', 'alternate', 'none'],
+        ['none', 'default', 'none'],
       ],
     );
   }
@@ -392,7 +386,7 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
   const previews = contrastPreviews(stories).filter(({ example }) => example);
   const cases = contrastCases(previews, ['cast-iron'], {
     skin: 'air',
-    settings: 'serif',
+    settings: 'none',
     colorway: 'cast-iron',
   });
   assert.deepEqual(
@@ -626,4 +620,84 @@ test('palette reach retains the section, Banner and Container cases for every gr
       for (const args of expected) assert.ok(controls.has(args), args);
     }
   }
+});
+
+test('confirms only suspect ink once and retains other findings', async (t) => {
+  t.mock.property(process, 'env', {});
+  const log = t.mock.method(console, 'warn', () => {});
+  const page = { url: () => 'http://localhost/iframe.html?id=home' };
+  const runs = [1, 1.08, 1.1, 1.2, 3, null].map((ratio, index) => ({
+    ratio,
+    selector: 'footer',
+    text: String(index),
+    minimum: 4.5,
+  }));
+  const read = t.mock.fn(async () => [
+    { ...runs[0], ratio: 7 },
+    { ...runs[1], ratio: 1.01 },
+    { ...runs[2], text: 'different text', ratio: 7 },
+    ...runs.slice(3).map((run) => ({ ...run, ratio: 7 })),
+  ]);
+  await confirmLowContrast(page, runs, read);
+  await confirmLowContrast(page, runs.slice(3), read);
+  assert.equal(read.mock.callCount(), 1);
+  assert.deepEqual(
+    runs.map(({ ratio }) => ratio),
+    [7, 1.01, 1.1, 1.2, 3, null],
+  );
+  assert.match(log.mock.calls[0].arguments[0], /passed on second measurement/u);
+  assert.match(log.mock.calls[1].arguments[0], /failed on second measurement/u);
+});
+
+test('reacquires a detached trigger without retrying other click failures', async (t) => {
+  t.mock.property(process, 'env', {});
+  const log = t.mock.method(console, 'warn', () => {});
+  const replacement = { click: t.mock.fn() };
+  const detached = {
+    click: () => {
+      throw new Error('Node is detached from document');
+    },
+  };
+  const targets = [detached, replacement];
+  const page = {
+    waitForSelector: async () => targets.shift(),
+    $eval: async () => '#menu',
+  };
+  assert.equal(await openOverlay(page, { overlay: 'compact' }), '#menu');
+  assert.equal(replacement.click.mock.callCount(), 1);
+  assert.match(log.mock.calls[0].arguments[0], /trigger was replaced/u);
+  targets.push({
+    click: () => {
+      throw new Error('unexpected');
+    },
+  });
+  await assert.rejects(
+    openOverlay(page, { overlay: 'compact' }),
+    /unexpected/u,
+  );
+});
+
+test('browser shards partition the final scans including duplicates and extra states', () => {
+  const checks = Array.from({ length: 37 }, (_, id) => ({ id: id % 6 }));
+  assert.deepEqual(checkShard().select(checks), checks);
+  for (const count of [2, 4]) {
+    const parts = Array.from({ length: count }, (_, i) =>
+      checkShard(`${i + 1}/${count}`),
+    );
+    assert.equal(parts.filter((part) => part.first).length, 1);
+    const all = parts.flatMap((part) => part.select(checks));
+    assert.equal(all.length, checks.length);
+    assert.deepEqual(new Set(all), new Set(checks));
+  }
+  for (const invalid of [
+    '0/2',
+    '2/1',
+    '-1/2',
+    '3',
+    '1.5/2',
+    '1/0',
+    '1/2/3',
+    '1/38',
+  ])
+    assert.throws(() => checkShard(invalid).select(checks), /shard/u);
 });

@@ -6,6 +6,7 @@ import {
   viewportTargets,
 } from './contrast-transitions.mjs';
 import { createContrastMeter } from './rendered-contrast-metrics.mjs';
+import { reportRecheck } from './report-recheck.mjs';
 
 // Read the current node each time. A preview can remount while decoding.
 function photoReady({ selector, src, failed, heroTexture }, root = document) {
@@ -117,20 +118,62 @@ export async function waitForStoryMotion() {
   // Ink and surface transitions can finish independently. A field error
   // also fades in with keyframes, even with reduced motion. Wait for both
   // without waiting for scrolling or a continuously animated indicator.
-  let active;
-  do {
-    active = document
+  // Give resize and scroll handlers a paint to start any follow-on fades.
+  for (;;) {
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
+    const active = document
       .getAnimations()
       .filter(
         (animation) =>
-          (animation instanceof CSSTransition ||
-            (animation instanceof CSSAnimation &&
-              animation.timeline === document.timeline)) &&
+          animation.timeline === document.timeline &&
           animation.playState === 'running' &&
           Number.isFinite(animation.effect?.getComputedTiming().endTime),
       );
+    if (!active.length) return;
     await Promise.allSettled(active.map((animation) => animation.finished));
-  } while (active.length);
+  }
+}
+
+/** Both Axe reviews and the contrast audit need the same painted preview. */
+export async function waitForStoryPaint(
+  page,
+  waitForImages,
+  phase = (_label, run) => run(),
+) {
+  await phase('Waiting for images and fonts', () =>
+    page.evaluate(waitForStoryAssets),
+  );
+  await phase('Waiting for CSS images to paint', waitForImages);
+  await phase('Waiting for story motion', () =>
+    page.evaluate(waitForStoryMotion),
+  );
+}
+
+/** A stale backdrop can read as its own ink. Confirm those runs once, in place. */
+export async function confirmLowContrast(page, runs, recapture) {
+  const suspects = runs.filter(
+    ({ ratio }) => Number.isFinite(ratio) && ratio < 1.2,
+  );
+  if (!suspects.length) return;
+  const second = await recapture();
+  const story = new URL(page.url()).searchParams.get('id');
+  for (const run of suspects) {
+    const check = second[runs.indexOf(run)];
+    if (
+      check?.selector !== run.selector ||
+      check.text !== run.text ||
+      check.minimum !== run.minimum ||
+      !Number.isFinite(check.ratio)
+    )
+      continue;
+    const outcome = check.ratio >= run.minimum ? 'passed' : 'failed';
+    reportRecheck(
+      `${story} ${run.selector} “${run.text}” ${outcome} on second measurement (${run.ratio.toFixed(2)}:1 → ${check.ratio.toFixed(2)}:1).`,
+    );
+    run.ratio = check.ratio;
+  }
 }
 
 function collectRuns(scope, includeDisabled, targets) {
@@ -694,13 +737,7 @@ export async function measurePageContrast(
   waitForImages = () => {},
   scenario = {},
 ) {
-  await phase('Waiting for images and fonts', () =>
-    page.evaluate(waitForStoryAssets),
-  );
-  await phase('Waiting for CSS images to paint', waitForImages);
-  await phase('Waiting for story motion', () =>
-    page.evaluate(waitForStoryMotion),
-  );
+  await waitForStoryPaint(page, waitForImages, phase);
   const rest = await measureFrame(page, phase, scenario);
   const { controls, ...result } = rest;
   if (!controls.length) return result;
@@ -752,7 +789,24 @@ function textClip(runs, width) {
   };
 }
 
-async function measureFrame(
+async function measureFrame(page, phase, options) {
+  const { textRuns, ...frame } = await captureFrame(page, phase, options);
+  await confirmLowContrast(page, textRuns, async () => {
+    // A transition under test is paused at the same fraction for both reads.
+    await phase('Waiting for the next paint', () =>
+      page.evaluate(waitForStoryMotion),
+    );
+    return (await captureFrame(page, phase, options)).textRuns;
+  });
+  frame.findings.push(
+    ...textRuns.filter(
+      ({ ratio, minimum }) => !Number.isFinite(ratio) || ratio < minimum,
+    ),
+  );
+  return frame;
+}
+
+async function captureFrame(
   page,
   phase,
   { control, scope, state, edge, moreContrast = false },
@@ -797,7 +851,7 @@ async function measureFrame(
           confirmCandidates(page, candidates, background, meter, viewportOnly),
         )
       : [];
-    const findings = [];
+    const textRuns = [];
     const disabled = [];
     let candidate = 0;
     for (const [index, { selector, text, minimum, reason }] of runs.entries()) {
@@ -813,8 +867,7 @@ async function measureFrame(
         disabled.push({ selector, text, ratio });
         continue;
       }
-      if (ratio !== null && ratio >= minimum) continue;
-      findings.push({
+      textRuns.push({
         selector,
         text,
         minimum,
@@ -824,7 +877,7 @@ async function measureFrame(
           (ratio === null ? 'Could not locate painted glyphs' : undefined),
       });
     }
-    const result = { controls, runs: runs.length, findings };
+    const result = { controls, runs: runs.length, findings: [], textRuns };
     if (state === 'disabled') {
       if (!disabled.length) throw new Error('No disabled field text measured');
       result.disabled = disabled;
@@ -840,7 +893,7 @@ async function measureFrame(
       );
     }
     for (const sample of result.edges ?? result.marks ?? []) {
-      if (sample.ratio < sample.minimum) findings.push(sample);
+      if (sample.ratio < sample.minimum) result.findings.push(sample);
     }
     return result;
   } finally {

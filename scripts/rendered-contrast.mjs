@@ -6,6 +6,7 @@ import { gradientComparison, gradientPreview } from './storybook-cases.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { checkShard } from './check-shard.mjs';
 import { launch } from 'puppeteer';
 import {
   contrastMedia,
@@ -28,7 +29,7 @@ import {
 } from './palette-matrix.mjs';
 
 const usage =
-  'Usage: npm run test:rendered-contrast -- [--skin air|classic|none] [--colorway <name|system>] [--variation light|dark] [--palette default|custom|alternate] [--settings none|serif|rounded] [--examples] [--group pages|backgrounds|interactions] [--stories <regex>] [--report <file>] [--storybook-dir <dir>]';
+  'Usage: npm run test:rendered-contrast -- [--skin air|classic|none] [--colorway <name|system>] [--variation light|dark] [--palette default|custom|alternate] [--settings none|serif|rounded] [--examples] [--group pages|backgrounds|interactions] [--stories <regex>] [--shard i/n] [--report <file>] [--storybook-dir <dir>]';
 const groups = new Set(['Components', 'Layout', 'Examples']);
 const viewport = { width: 1280, height: 800 };
 const timeout = 30_000;
@@ -386,6 +387,7 @@ async function run() {
   const { values } = parseArgs({
     options: {
       skin: { type: 'string' },
+      shard: { type: 'string' },
       palette: { type: 'string' },
       colorway: { type: 'string' },
       variation: { type: 'string' },
@@ -431,7 +433,9 @@ async function run() {
     if (entries[id]?.type !== 'story')
       throw new Error('Missing Storybook preview: ' + id);
   }
-  const cases = contrastCases(stories, Object.keys(tokens.colorways), values);
+  const cases = checkShard(values.shard).select(
+    contrastCases(stories, Object.keys(tokens.colorways), values),
+  );
   const allow = await readAllowlist(new Set(allStories.map(({ id }) => id)));
 
   const server = await startPaletteServer(

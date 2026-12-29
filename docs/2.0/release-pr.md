@@ -27,7 +27,7 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 
 ## Requirements
 
-The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsify CLI 2.6.0 or later and a compatible release of the [Drupal](https://github.com/emulsify-ds/emulsify-drupal/releases) or [WordPress](https://github.com/emulsify-ds/emulsify-wordpress/releases) starter for that platform. Until those releases are available, follow the [candidate setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/README.md#requirements).
+The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsify CLI 2.6.0 or later. The [Drupal](https://github.com/emulsify-ds/emulsify-drupal/releases) and [WordPress](https://github.com/emulsify-ds/emulsify-wordpress/releases) starters release after Core 5.0.0, CLI 2.6.0 and kit 2.0.0. Neither blocks publication. Until the starters release, follow the [candidate setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/README.md#requirements).
 
 Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. Emulsify Tools resolves the kit’s Twig namespaces. The Components module is optional on Drupal 11.
 
@@ -55,17 +55,21 @@ Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Em
 - [x] **144–147** — Make Air's glass consistent: rims for each tint, one backdrop per panel, edges and depth by role, press feedback and panel entrances.
 - [x] **148–160** — Refine components from the December review: motion, links, navigation, Table, Process List, Tags, Tabs, Loading, Colorway Builder, Structure only and the agent guides.
 - [x] **161–163** — Add Tab Navigation and Action Menu, and run the strict render and the docs' Drupal recipes on Drupal 12.
+- [ ] **164–169** — Split CI checks, compare screenshots, review licensing, add Tooltip, build skins and document patterns.
 - [ ] **143 → 105** — Test Core’s release branch and the CLI candidate after Core C6/C7 and CLI L2/L3. Repeat the full integration matrix on the exact candidate.
-- [ ] **G3 · 141 → R1** — Require a Percy build and approve one visual review of the release candidate. Record the result in Accessibility status.
+- [ ] **G3 · 165 → R1** — Compare Playwright screenshots against the base branch and approve one visual review of the release candidate. Record the result in Accessibility status.
 - [ ] **G4 · 142 → R1** — Run the [screen-reader sessions planned in 142](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/refinement-prompts.md#142-accessibility-status) with VoiceOver in Safari and NVDA in Firefox. Record the results in Accessibility status.
 - [ ] **G5 · R1** — Record how Figma and Tokens Studio compare with the kit’s DTCG sources ([#280](https://github.com/emulsify-ds/emulsify-ui-kit/pull/280)). Finish the indexed upgrade guide.
-- [ ] **F6 · R4** — Correct the Drupal starter defaults and pass a deployed-page smoke test. Open both starter drafts against the candidates before publication. Verify child theme style overrides in WordPress (R5).
-- [ ] **G1 · R2–R5** — Land [Core #370](https://github.com/emulsify-ds/emulsify-core/pull/370). Once Core 5.0.0 and CLI 2.6.0 publish, verify the kit on npm (R2, R3), switch the starters (R4b, R5b), prepare the WordPress release PR (WP2) and verify both starter releases.
+- [ ] **G1 · R2–R3** — Land [Core #370](https://github.com/emulsify-ds/emulsify-core/pull/370). Once Core 5.0.0 and CLI 2.6.0 publish, verify the kit with both npm releases. Both starters follow kit 2.0.0.
 - [ ] **R6** — Refresh the API baseline, reconcile the release record, archive the planning notes and verify the final candidate before merging.
+
+## After 2.0: the starters
+
+- [ ] **F6 · R4 and R5** — After kit 2.0.0 publishes, correct the Drupal starter defaults, smoke-test a deployed page, verify WordPress child theme overrides and prepare WP2. Verify each starter with the published packages.
 
 ## Verification
 
-Read the [integration results and open findings](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#review-after-step-130) and check the [CI workflow](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/.github/workflows/tests.yml). Snapshot discovery alone does not count as visual approval.
+Read the [integration results and open findings](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#review-after-step-130) and follow the [guide to PR and full tests](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/testing.md). Snapshot discovery alone does not count as visual approval.
 
 ## History
 

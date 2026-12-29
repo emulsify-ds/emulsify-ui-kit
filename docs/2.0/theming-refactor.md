@@ -252,25 +252,34 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [141 · Visual review gate](refinement-prompts.md#141-visual-review-gate) · `2.0/141-visual-review` — Require a Percy build for the release PR.
+- [ ] [165 · Visual tests](refinement-prompts.md#165-visual-tests) · `2.0/165-visual-tests` — Compare Storybook's pictures with the base branch in Playwright, and remove Percy.
+- [ ] [166 · License](refinement-prompts.md#166-license) · `2.0/166-license` — License the kit under GPL-2.0-or-later, and list every third-party file.
+- [ ] [167 · Tooltip](refinement-prompts.md#167-tooltip) · `2.0/167-tooltip` — Add an experimental Tooltip, with a plain and a rich type.
+- [ ] [168 · Skin Builder](refinement-prompts.md#168-skin-builder) · `2.0/168-skin-builder` — Turn Skin Settings into a builder that starts from Air or Classic and downloads a new skin.
+- [ ] [169 · Patterns](refinement-prompts.md#169-patterns) · `2.0/169-patterns` — Add patterns for actions, forms, loading and navigation, and a quick way to choose on every page.
 - [ ] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` — Publish what has been verified, and script the screen-reader sessions.
 - [ ] [143 · Release candidates](refinement-prompts.md#143-release-candidates) · `2.0/143-release-candidates` — Follow Core's release branch and the CLI candidate, so the recheck tests what will publish.
 - [ ] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck-143` — Rerun the checks on the candidate after 143.
 
 ### Postponed release work
 
-Nothing publishes until after 1 January 2027. Core 5.0.0 and CLI 2.6.0 publish first. The kit and both starters then switch to them, and the kit releases 2.0.0 in mid-January.
+Nothing publishes until after 1 January 2027. Core 5.0.0 and CLI 2.6.0 publish first. The kit then switches to them and releases 2.0.0 in mid-January. Both starters follow the kit.
 
-Keep all six steps required for 2.0. Resume only when refinement is complete and the release push is explicitly resumed. Keep migration notes and usage docs current in each active step.
+R1, R2, R3 and R6 are required for 2.0. Neither starter blocks the kit. Resume only when refinement is complete and the release push is explicitly resumed. Keep migration notes and usage docs current in each active step.
 
 Release steps use the R prefix, so new refinement steps can take any free number. Earlier PRs call R1, R2 and R3 steps 99, 99a and 99b, and R6 step 100.
 
 - [ ] [R1 · Docs](refinement-prompts.md#r1-docs) · `2.0/r1-docs` — Reconcile final guides, starter instructions and migration coverage.
 - [ ] [R2 · Published Core](refinement-prompts.md#r2-published-core) · `2.0/r2-core-release` — Pin Emulsify Core 5.0 from npm once published.
 - [ ] [R3 · Published CLI](refinement-prompts.md#r3-published-cli) · `2.0/r3-cli-release` — Adopt published Emulsify CLI 2.6.0 with colorway support and declare the minimum.
+- [ ] [R6 · Release](refinement-prompts.md#r6-release) · `2.0/r6-release` — Complete the release review for [PR #190](https://github.com/emulsify-ds/emulsify-ui-kit/pull/190) after the published dependencies are verified.
+
+### After 2.0: the starters
+
+Release the starters after Core 5.0.0, CLI 2.6.0 and kit 2.0.0.
+
 - [ ] [R4 · Drupal starter](refinement-prompts.md#r4-drupal-starter) · emulsify-drupal — Layer the parent theme's global CSS and allow Emulsify Core 5.0.
 - [ ] [R5 · WordPress starter](refinement-prompts.md#r5-wordpress-starter) · emulsify-wordpress — Let child themes layer global styles and allow Emulsify Core 5.0.
-- [ ] [R6 · Release](refinement-prompts.md#r6-release) · `2.0/r6-release` — Complete the release review for [PR #190](https://github.com/emulsify-ds/emulsify-ui-kit/pull/190) after the published dependencies and both starters are verified.
 
 ### Completed work
 
@@ -375,3 +384,4 @@ Release steps use the R prefix, so new refinement steps can take any free number
 - [x] [158 · Colorway Builder](refinement-prompts.md#158-colorway-builder) · `2.0/158-colorway-builder` · [#378](https://github.com/emulsify-ds/emulsify-ui-kit/pull/378) — Rebuild the guide around creating one new colorway from five seeds.
 - [x] [159 · Structure only](refinement-prompts.md#159-structure-only) · `2.0/159-structure-only` · [#379](https://github.com/emulsify-ds/emulsify-ui-kit/pull/379) — [Measure Structure only](159/README.md), move decoration to skins and set CSS budgets.
 - [x] [160 · Agent guides](refinement-prompts.md#160-agent-guides) · `2.0/160-agent-guides` · [#380](https://github.com/emulsify-ds/emulsify-ui-kit/pull/380) — [Prove the skin and colorway guides](160/README.md) in two Structure only installs.
+- [x] [164 · Faster checks](refinement-prompts.md#164-faster-checks) · `2.0/164-faster-checks` · [#382](https://github.com/emulsify-ds/emulsify-ui-kit/pull/382) — Split [pull request and full tests](164/README.md) and check the timing fixes on one build.

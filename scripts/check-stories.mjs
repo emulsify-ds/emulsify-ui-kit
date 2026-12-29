@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { checkShard } from './check-shard.mjs';
 import { launch } from 'puppeteer';
 import { startPaletteServer, storybookGlobals } from './storybook-globals.mjs';
 
@@ -10,6 +11,7 @@ export async function checkStories(scenarios, check, extra = []) {
     options: {
       'storybook-dir': { type: 'string', default: '.out' },
       skin: { type: 'string' },
+      shard: { type: 'string' },
     },
   });
   if (
@@ -28,6 +30,7 @@ export async function checkStories(scenarios, check, extra = []) {
   if (!stories.length)
     throw new Error('No preview stories in the Storybook index.');
 
+  const selected = checkShard(values.shard).select([...stories, ...extra]);
   const server = await startPaletteServer(dir);
   let browser;
   const failures = [];
@@ -53,7 +56,7 @@ export async function checkStories(scenarios, check, extra = []) {
         ...features,
       ]);
       const totals = {};
-      for (const story of [...stories, ...extra]) {
+      for (const story of selected) {
         const { id, args, prepare } = story;
         const query = new URLSearchParams({
           id,
@@ -87,10 +90,7 @@ export async function checkStories(scenarios, check, extra = []) {
           throw new Error(`${name} ${id}`, { cause: error });
         }
       }
-      console.log(
-        `${name}: ${stories.length} stories, ${extra.length} additional states`,
-        totals,
-      );
+      console.log(`${name}: ${selected.length} previews`, totals);
     }
   } finally {
     await browser?.close();

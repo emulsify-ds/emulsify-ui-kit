@@ -1,6 +1,10 @@
 /**
  * @file Measures contrast on the painted backgrounds under gradient and glass text.
  */
+import {
+  confirmLowContrast,
+  waitForStoryMotion,
+} from './rendered-contrast-browser.mjs';
 
 /**
  * Finds the text runs used by the audit and prepares to hide only their ink.
@@ -257,6 +261,7 @@ async function comparePixels({ black, white, muted, clip, runs }) {
     if (!Number.isFinite(lowest)) result.complete = false;
     else
       result.ratios.push({
+        selector: run.selector,
         text: run.text,
         ratio: lowest,
         minimum: run.minimum,
@@ -281,23 +286,34 @@ export async function measureRenderedContrast(
   view = filePart ? 'center' : 'clip',
   inlineClip,
 ) {
+  const read = () =>
+    captureMeasurements(page, selectors, filePart, view, inlineClip);
+  const measurements = await read();
+  const runs = (results) => results.flatMap(({ ratios }) => ratios);
+  await confirmLowContrast(page, runs(measurements), async () =>
+    runs(await read()),
+  );
+  return measurements;
+}
+
+async function captureMeasurements(
+  page,
+  selectors,
+  filePart,
+  view,
+  inlineClip,
+) {
   const captureViewport = view !== 'clip';
   async function capture(paint, clip) {
-    await page.evaluate(
-      async (color, settle) => {
-        document.documentElement.setAttribute(
-          'data-emulsify-contrast-paint',
-          color,
-        );
-        if (settle) {
-          await new Promise((resolve) =>
-            requestAnimationFrame(() => requestAnimationFrame(resolve)),
-          );
-        }
-      },
-      paint,
-      captureViewport,
-    );
+    await page.evaluate(async (color) => {
+      document.documentElement.setAttribute(
+        'data-emulsify-contrast-paint',
+        color,
+      );
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
+    }, paint);
     return page.screenshot(
       captureViewport
         ? { encoding: 'base64' }
@@ -327,6 +343,8 @@ export async function measureRenderedContrast(
     });
   }
   try {
+    // Centering a target or restoring the scroll position can start a fade.
+    await page.evaluate(waitForStoryMotion);
     const { runs, clip } = await page.evaluate(
       prepareMeasurements,
       selectors,

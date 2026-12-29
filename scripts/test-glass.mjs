@@ -287,6 +287,18 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
   // Require specific painters in the regression stories. A missing marker,
   // hidden fixture or ignored story argument must not silently pass.
   if (skin === 'air') {
+    // The lower glass rim once clipped the Gallery credit with Rounded.
+    const gallery = document.querySelector('.gallery__offcanvas dialog:modal');
+    if (gallery) {
+      const content = gallery.querySelector('.offcanvas__content');
+      const inside =
+        gallery.getBoundingClientRect().bottom -
+        parseFloat(getComputedStyle(gallery).borderBottomWidth);
+      if (!content || inside - content.getBoundingClientRect().bottom < 1)
+        failures.push(
+          'Gallery credit scrollport must clear the lower glass rim',
+        );
+    }
     for (const target of Object.keys({ ...expected, ...filters })) {
       const [selector, pseudo] = target.split('::');
       const el = document.querySelector(selector);
