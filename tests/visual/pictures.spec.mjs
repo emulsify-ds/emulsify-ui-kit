@@ -102,6 +102,15 @@ async function capture(page, url, shot, ready) {
       .locator(shot.waitForSelector)
       .first()
       .waitFor({ state: 'attached' });
+  if (shot.id === 'guides-theming--docs') {
+    // Docs replaces two empty placeholders above the example with lazily
+    // highlighted code blocks. Both must occupy space before we crop.
+    await page
+      .locator(shot.scope)
+      .locator('xpath=preceding::pre')
+      .nth(1)
+      .waitFor({ state: 'visible' });
+  }
   await ready();
   // Twig resolves the gallery's source() calls asynchronously, one SVG at a time.
   if (shot.id === 'components-icon--icon') {
@@ -149,7 +158,18 @@ async function capture(page, url, shot, ready) {
     caret: 'hide',
     timeout: Math.max(1, deadline - Date.now()),
   };
-  if (shot.parts > 1) {
+  if (shot.scope) {
+    // Clip the example in document coordinates without scrolling Docs.
+    options.clip = await page.locator(shot.scope).evaluate((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return {
+        x: Math.round(x + window.scrollX),
+        y: Math.round(y + window.scrollY),
+        width: Math.ceil(width),
+        height: Math.ceil(height),
+      };
+    });
+  } else if (shot.parts > 1) {
     const total = await page.evaluate(
       () => document.documentElement.scrollHeight,
     );
@@ -157,9 +177,7 @@ async function capture(page, url, shot, ready) {
     const height = Math.floor((total * (shot.part + 1)) / shot.parts) - y;
     options.clip = { x: 0, y, width: shot.width, height };
   }
-  return shot.scope
-    ? page.locator(shot.scope).screenshot(options)
-    : page.screenshot({ ...options, fullPage: true });
+  return page.screenshot({ ...options, fullPage: true });
 }
 
 const plan = JSON.parse(readFileSync('.visual/plan.json'));
