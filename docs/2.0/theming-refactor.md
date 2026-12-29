@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [166 · License](refinement-prompts.md#166-license) · `2.0/166-license` — License the kit under GPL-2.0-or-later, and list every third-party file.
 - [ ] [167 · Tooltip](refinement-prompts.md#167-tooltip) · `2.0/167-tooltip` — Add an experimental Tooltip, with a plain and a rich type.
 - [ ] [168 · Skin Builder](refinement-prompts.md#168-skin-builder) · `2.0/168-skin-builder` — Turn Skin Settings into a builder that starts from Air or Classic and downloads a new skin.
 - [ ] [169 · Patterns](refinement-prompts.md#169-patterns) · `2.0/169-patterns` — Add patterns for actions, forms, loading and navigation, and a quick way to choose on every page.
@@ -385,3 +384,4 @@ Release the starters after Core 5.0.0, CLI 2.6.0 and kit 2.0.0.
 - [x] [160 · Agent guides](refinement-prompts.md#160-agent-guides) · `2.0/160-agent-guides` · [#380](https://github.com/emulsify-ds/emulsify-ui-kit/pull/380) — [Prove the skin and colorway guides](160/README.md) in two Structure only installs.
 - [x] [164 · Faster checks](refinement-prompts.md#164-faster-checks) · `2.0/164-faster-checks` · [#382](https://github.com/emulsify-ds/emulsify-ui-kit/pull/382) — Split [pull request and full tests](164/README.md) and check the timing fixes on one build.
 - [x] [165 · Visual tests](refinement-prompts.md#165-visual-tests) · `2.0/165-visual-tests` · [#383](https://github.com/emulsify-ds/emulsify-ui-kit/pull/383) — Compare [Storybook pictures](../testing.md#review-visual-changes) with the base in Playwright and publish a gallery.
+- [x] [166 · License](refinement-prompts.md#166-license) · `2.0/166-license` · [#385](https://github.com/emulsify-ds/emulsify-ui-kit/pull/385) — License the kit under GPL-2.0-or-later and [list third-party files and notices](../../README.md#license).
