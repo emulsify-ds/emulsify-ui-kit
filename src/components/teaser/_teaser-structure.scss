@@ -17,14 +17,10 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
   // The Storybook CSS build lowers :dir() to language selectors.
   :where([dir='rtl' i]) {
     --local-teaser-inline-sign: -1;
-    --local-teaser-inline-start: right;
-    --local-teaser-inline-end: left;
   }
 
   :where([dir='ltr' i]) {
     --local-teaser-inline-sign: 1;
-    --local-teaser-inline-start: left;
-    --local-teaser-inline-end: right;
   }
 
   .teaser {

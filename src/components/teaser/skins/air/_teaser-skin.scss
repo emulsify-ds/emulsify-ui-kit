@@ -100,6 +100,14 @@ $stretched: ':has(.teaser__heading-link--stretched)';
 }
 
 @include skin {
+  :where([dir='rtl' i]) {
+    --local-teaser-inline-start: right;
+  }
+
+  :where([dir='ltr' i]) {
+    --local-teaser-inline-start: left;
+  }
+
   .slider__slide > .teaser {
     padding-inline: 0;
   }
