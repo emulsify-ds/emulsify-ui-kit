@@ -193,6 +193,19 @@ $editor-insets: 12, 20, 24, 40, 48;
     }
   }
 
+  // A single draft has just two numeric columns. Keep both ratios next
+  // to the role names, clear of Table's sticky column and scroll shadows.
+  [data-colorway-builder-contrast] :is(th, td) {
+    --table-padding: 0.375rem;
+
+    min-inline-size: 0;
+    font-size: 0.875rem;
+  }
+
+  [data-colorway-builder-result] {
+    white-space: nowrap;
+  }
+
   .sb-colorway-builder__actions {
     align-items: center;
   }
