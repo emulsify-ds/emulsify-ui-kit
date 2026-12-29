@@ -153,7 +153,12 @@ async function touch({ page, open }) {
 }
 
 async function geometry({ page, settle }, button, fallback) {
-  await page.waitForSelector(visible);
+  // A previous panel can still be visible as the browser dispatches a tap.
+  await page.waitForFunction(
+    (control) => control.popoverTargetElement.matches(':popover-open'),
+    {},
+    button,
+  );
   await settle();
   const result = await button.evaluate((control) => {
     const el = control.popoverTargetElement;
@@ -204,8 +209,16 @@ async function placement(ctx, coarse) {
     const load = () => open(story, 'tooltipPreview:' + preview);
     if (coarse) await withoutAnchors(page, load, '.tooltip__panel');
     else await load();
-    const buttons = await page.$$(trigger);
-    assert.equal(buttons.length, preview === 'nearEdges' ? 4 : 1);
+    const controls = await page.$$(trigger);
+    assert.equal(controls.length, preview === 'nearEdges' ? 4 : 1);
+    // At 320px a side panel can cover the other button on its edge.
+    // Cross the viewport vertically on each handoff to keep the next
+    // button reachable without dismissing the previous panel first.
+    const [topLeft, topRight, bottomLeft, bottomRight] = controls;
+    const buttons =
+      preview === 'nearEdges'
+        ? [topLeft, bottomLeft, topRight, bottomRight]
+        : controls;
     for (const dir of ['ltr', 'rtl']) {
       await page.evaluate((direction) => {
         document.documentElement.dir = direction;

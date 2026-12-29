@@ -233,6 +233,8 @@ import { canPreview } from '../../util/popover.js';
 
     /** Keeps only one tooltip visible, skipping motion on a quick handoff. */
     function open() {
+      // A native activation can reopen the panel during its leave delay.
+      view.clearTimeout(timer);
       const instant =
         active || (previous !== panel && Date.now() - closedAt < 300);
       if (active) {
@@ -359,7 +361,7 @@ import { canPreview } from '../../util/popover.js';
       )
         return;
       view.clearTimeout(timer);
-      timer = view.setTimeout(close, 200);
+      if (visible) timer = view.setTimeout(close, 200);
     }
 
     for (const node of [control, panel]) {

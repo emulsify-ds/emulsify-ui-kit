@@ -328,6 +328,31 @@ test('pressing a hovered rich disclosure pins it until dismissal', () => {
   expect(control.getAttribute('aria-expanded')).toBe('false');
 });
 
+test('leaving a dismissed control does not close its next activation', () => {
+  const { control, panel } = tooltip({ rich: true });
+  control.focus();
+  panel.showPopover();
+  escape(control);
+  control.blur();
+  jest.advanceTimersByTime(150);
+  control.focus();
+  panel.showPopover();
+  jest.advanceTimersByTime(250);
+  expect(visible.has(panel)).toBe(true);
+  expect(control.getAttribute('aria-expanded')).toBe('true');
+});
+
+test('a native reopening cancels a pending hover dismissal', () => {
+  const { control, panel } = tooltip({ rich: true });
+  pointer(control, 'enter');
+  jest.advanceTimersByTime(500);
+  pointer(control, 'leave');
+  panel.hidePopover();
+  panel.showPopover();
+  jest.advanceTimersByTime(250);
+  expect(visible.has(panel)).toBe(true);
+});
+
 test('hover leaves unrelated auto popovers open', () => {
   const { control, panel } = tooltip({ rich: true });
   const card = document.createElement('div');
