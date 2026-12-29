@@ -31561,6 +31561,11 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <ul>
                 <li>
                   <code>
+                    calc(var(--r-lg) + 2px)
+                  </code>
+                </li>
+                <li>
+                  <code>
                     var(--r-lg)
                   </code>
                 </li>
