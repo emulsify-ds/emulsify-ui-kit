@@ -68,7 +68,7 @@ Supply a descriptive title and credit the artist when known. Use a link label th
 
 ## Integration
 
-Emulsify CLI 2.6.0 or later installs \`@arraypress/waveform-player\` at exactly \`2.1.0\` with this component. Build the consuming theme to bundle the player and its CSS. A cross-origin recording needs CORS headers for the library to draw its waveform from the audio. Without those headers, the library can display a placeholder shape.
+Emulsify CLI 2.6.0 or later installs \`@arraypress/waveform-player\` at exactly \`2.1.0\` with this component. Build the consuming theme to bundle the player and the styles for its active skin. A cross-origin recording needs CORS headers for the library to draw its waveform from the audio. Without those headers, the library can display a placeholder shape.
 
 ### Drupal
 
@@ -107,7 +107,7 @@ Pass a media-library URL and the URL of an accessible transcript. Build the them
 
 ### Standalone Twig
 
-Load the behavior shim before the component scripts. Resolve the waveform player's module import with a bundler or import map and load the library stylesheet with the component styles. Without the enhanced assets, listeners get the native player. [Standalone Twig requirements](https://github.com/emulsify-ds/emulsify-ui-kit#standalone-twig)
+Load the behavior shim before the component scripts. Resolve the waveform player's module import with a bundler or import map and load the compiled component stylesheet. Without the enhanced assets, listeners get the native player. [Standalone Twig requirements](https://github.com/emulsify-ds/emulsify-ui-kit#standalone-twig)
 
 ## Theming
 
@@ -119,7 +119,7 @@ Set the hooks on the player to override its color defaults.
 
 The info row uses \`--clr-body\` for the title and \`--clr-secondary\` for the artist and time. The tooltip pairs \`--clr-background\` text with \`--clr-heading\`. Focus uses \`--clr-focus\`. The native controls follow the browser's appearance, and the transcript link inherits the colorway's link styles.
 
-Without the skin, structure keeps the vendor stylesheet, waveform and playback controls, keyboard focus, and native audio fallback.
+Structure only keeps the waveform, playback controls, seek handle, keyboard focus and native audio fallback. The played portion uses the System highlight. Air and Classic load the vendor stylesheet in their skin layers.
 
 ${componentStyling('audio-player')}
 

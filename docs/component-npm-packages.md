@@ -59,10 +59,14 @@ Use the same exact version in the root `package.json`. The waveform package has 
 import WaveformPlayer from '@arraypress/waveform-player/no-autoinit';
 ```
 
-`audio-player.scss` includes the package stylesheet in the component's CSS.
+Air and Classic include the package CSS through [Audio Player’s shared skin mixin](../src/components/audio-player/_waveform.scss). Structure only supplies the control layout and System states.
 
 ```scss
-@use '@arraypress/waveform-player/styles.css';
+@use 'sass:meta';
+
+@mixin theme {
+  @include meta.load-css('@arraypress/waveform-player/styles.css');
+}
 ```
 
 The behavior initializes through the static `js-audio-player` hook and restores the native player on unload or if initialization throws. The component's Integration section explains the dependency, asset build, and platform behavior. [Audio Player documentation](../src/components/audio-player/audio-player.docs.js)
@@ -83,7 +87,7 @@ Drupal SDC builds put the compiled entry beside its Twig and YAML in `components
 
 Two entries importing the same package can produce a shared ES module. [Drupal’s automatic SDC attachment](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Theme%21ComponentPluginManager.php/function/ComponentPluginManager%3A%3AlibraryFromDefinition/11.x) uses classic script attributes, so it cannot execute static imports by default. Limit each runtime package and each runtime module in `src/util/` to one importing component directory.
 
-The only exception is `import('../../util/pointer-light.js')` in `hero.js` and `teaser.js`. Both entries load as modules and request the shared chunk in `dist/assets/` only when their own markup opts in. Keep both SDCs' `libraryOverrides.js` module attributes and the WordPress module loader. The [deployment check](../tests/render/pointer-light.mjs) loads each built entry with its Drupal and WordPress markup and verifies the shared request on opt-in.
+The only exception is `import('../../util/pointer-light.js')` in `hero.js` and `teaser.js`. In Air and skins that extend it, both entries load as modules and request the shared chunk in `dist/assets/` only when their own markup opts in. Keep both SDCs' `libraryOverrides.js` module attributes and the WordPress module loader. The [deployment check](../tests/render/pointer-light.mjs) loads each built entry with its Drupal and WordPress markup and verifies the shared request on opt-in.
 
 When a bundle hoists package code to the top level, load it as a module to isolate scope. Follow Form Input's `libraryOverrides.js` example and keep `core/drupal` and `core/once` as dependencies. In WordPress, enqueue the module after the behavior shim is available.
 

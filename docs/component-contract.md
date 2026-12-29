@@ -15,6 +15,14 @@
 
 Link each alternative in the [reuse index](design-decisions.md#reuse-index). In each linked component's Overview, name an alternative and explain when its markup or interaction fits better.
 
+## What belongs in Structure only
+
+Keep the layout and positioning needed to read and operate the component. Preserve visibility, scrolling, minimum targets, focus rings, meaningful icons, state indicators and accessibility fallbacks. Check the native or expanded view without scripts. For example, the audio player needs a seek handle, a visible played range and a focus indicator. The link to the transcript must stay reachable.
+
+Use System roles for legibility and feedback. Keep readable browser defaults and the Normalize resets. Put the type scale, decoration, shadows, radii, textures and motion in the skins. This includes transitions from packages, decorative script entries and properties used only to paint an effect. A control must still communicate its state with all of those removed.
+
+Check the [component review](2.0/159/README.md) and [build limits](styling.md#splitting-a-component). Test new interactive paths with `npm run test:states -- --skin none` and `npm run a11y -- --skin none`. Compare keyboard and pointer operation, names and states, and the no-script view in both schemes.
+
 ## Component status
 
 The existing components stay `stable`. New components ship as `experimental`, which is the scaffold default. Promote a component to `stable` in a minor release after it has been used in a project, and record the promotion in the component’s docs.

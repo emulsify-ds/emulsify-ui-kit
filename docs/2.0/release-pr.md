@@ -12,11 +12,11 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 | Area | What to try |
 | --- | --- |
 | Actions | Open the three-dot button in Records. The card names the program and explains each action. Delete has its own band. The program name links to Edit. To keep Edit visible elsewhere, put a separate CTA beside the button. Try the small size and danger tone. |
-| Skins | Start with Air’s glass surfaces, elevation and motion categories. Choose Classic for the familiar design or Structure only for your own skin. |
+| Skins | Start with Air’s glass surfaces, elevation and motion categories. Choose Classic for the familiar design or [Structure only](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/159/README.md) for layout, System states and accessible controls without skin assets. |
 | Type | Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. Classic uses variable Inter. Both skins serve local WOFF2 files. |
 | Colorways | Try Cast Iron, Sea Salt, Blue Plate and Pilot Light in light and dark. Container layers textures and gradients over media. Unwrapped content follows System. |
 | Installation | Select a skin and colorways with `--skin` and `--colorways`. Keep the CLI lockfile so reinstalls preserve local edits. |
-| Drupal and WordPress | Deploy generated Drupal single-directory components and shared assets without `src/`. Load the built styles and behaviors in a WordPress child theme. |
+| Drupal and WordPress | Deploy generated Drupal single-directory components and shared assets without `src/`. Load the built styles and behaviors in a WordPress child theme. Keep preview media out of both deployments. |
 | Navigation | Choose dropdowns or a viewport-wide mega menu in Main and Header. Open a group or press outside to dismiss it. Compact branches open independently. Use Tab Navigation for one or two rows of links between related pages. |
 | Table | Compare records by row or column. Sticky headers and edge shadows guide scrolling. Records shows sorting links and selected rows. |
 | Process List | Show numbered instructions or dated milestones. Fit short sequences across the page or alternate entries along a vertical timeline. |
