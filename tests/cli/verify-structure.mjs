@@ -3,6 +3,7 @@
  * root. A valid Sass entry can still be omitted or bundled into another file.
  */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, relative, resolve } from 'node:path';
@@ -115,5 +116,17 @@ if (
     );
   }
   checkStructureOutput(files, true);
+  // Core only replaces generated files that still match its ownership record.
+  const owned = JSON.parse(
+    readFileSync('components/.emulsify-sdc-copies.json', 'utf8'),
+  ).files;
+  for (const name of ['teaser', 'stats-group']) {
+    const file = name + '/' + name + '.component.yml';
+    const bytes = readFileSync(join('components', file));
+    assert.ok(
+      owned[file]?.includes(createHash('sha256').update(bytes).digest('hex')),
+      'A skin switch must be able to restore ' + file,
+    );
+  }
   console.log('Verified System-only size, paint and script budgets.');
 }

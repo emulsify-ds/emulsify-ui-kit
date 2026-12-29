@@ -9,13 +9,8 @@ import { listSkins, resolveActiveSkin } from '@emulsify/core/skins';
 
 // Keep the source SDC intact for the next skin switch. Drupal attaches a
 // script named explicitly in libraryOverrides even if the entry is absent.
-function omitScript(projectDir, component) {
-  const file = join(
-    projectDir,
-    'components',
-    component,
-    component + '.component.yml',
-  );
+function omitScript(projectDir, dir, component) {
+  const file = join(dir, 'components', component, component + '.component.yml');
   if (!existsSync(file)) return;
   const project = createRequire(join(projectDir, 'package.json'));
   const yaml = createRequire(project.resolve('@emulsify/core/package.json'))(
@@ -50,6 +45,25 @@ export function extendConfig(base, { env }) {
   const light = owner === 'air';
   const assets = base.build.rollupOptions.output.assetFileNames;
   const omitted = new Set();
+  if (!light && env.platform === 'drupal' && env.SDC) {
+    // Update the staged schema after the Twig copy, before Core records
+    // ownership. A later build can then restore it when switching skins.
+    const mirror = base.plugins.findIndex(
+      (plugin) => plugin?.name === 'emulsify-mirror-components-to-root',
+    );
+    if (mirror < 0) throw new Error('Missing Drupal SDC mirror plugin.');
+    base.plugins.splice(mirror, 0, {
+      name: 'emulsify-kit-sdc-dependencies',
+      apply: 'build',
+      enforce: 'post',
+      writeBundle: {
+        sequential: true,
+        handler({ dir }) {
+          for (const id of omitted) omitScript(projectDir, dir, id);
+        },
+      },
+    });
+  }
   return {
     plugins: [
       {
@@ -94,9 +108,6 @@ export function extendConfig(base, { env }) {
           order: 'post',
           sequential: true,
           handler({ dir }) {
-            if (env.platform === 'drupal' && env.SDC) {
-              for (const id of omitted) omitScript(projectDir, id);
-            }
             // Keep opt-in presets out of Core's automatic dist CSS loader.
             for (const path of [
               'examples/settings/serif.css',
