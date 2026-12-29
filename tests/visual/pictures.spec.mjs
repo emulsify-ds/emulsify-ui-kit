@@ -3,14 +3,15 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { prepareState } from './states.mjs';
 
+// Pseudo-element transitions such as the editor's ::details-content
+// can outlive the element animations returned by getAnimations().
+const still = {
+  content:
+    '*,*::before,*::after,::backdrop,details::details-content { transition: none !important }',
+};
+
 // Runs inside each frame. Keep poster art and freeze auto-playing backgrounds at the same frame.
 async function settle() {
-  // Pseudo-element transitions such as the editor's ::details-content
-  // can outlive the element animations returned by getAnimations().
-  const style = document.createElement('style');
-  style.textContent =
-    '*,*::before,*::after,::backdrop,details::details-content { transition: none !important }';
-  document.head.append(style);
   for (const media of document.querySelectorAll('video,audio')) {
     const freeze =
       media instanceof HTMLVideoElement &&
@@ -120,19 +121,12 @@ async function capture(page, url, shot, ready) {
     });
   }
   if (shot.prepare) {
+    // Apply the final state from the first frame. A scaled dialog can
+    // otherwise retain a fractional text offset after its entrance ends.
+    await page.addStyleTag(still);
     await prepareState(page, shot.prepare);
     await page.mouse.move(0, 0);
     await ready();
-    await page.evaluate(async () => {
-      const finite = document
-        .getAnimations()
-        .filter(
-          (a) =>
-            a.playState === 'running' &&
-            Number.isFinite(a.effect?.getComputedTiming().endTime),
-        );
-      await Promise.allSettled(finite.map((a) => a.finished));
-    });
   }
   // The local Embed preview loads its own video in a lazy frame.
   await page.evaluate(() => {
@@ -147,7 +141,13 @@ async function capture(page, url, shot, ready) {
           frame.contentDocument.readyState === 'complete'),
     ),
   );
-  await Promise.all(page.frames().map((frame) => frame.evaluate(settle)));
+  await Promise.all(
+    page.frames().map(async (frame) => {
+      if (!shot.prepare || frame !== page.mainFrame())
+        await frame.addStyleTag(still);
+      await frame.evaluate(settle);
+    }),
+  );
   if (Date.now() >= deadline)
     throw new Error('Preview did not settle in 40 seconds');
   await ready();
