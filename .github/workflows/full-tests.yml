@@ -3,6 +3,7 @@ on:
   push:
     branches: [release-2.x, main]
   pull_request:
+    # A push cancels the old request. Only adding the label requests a new run.
     types: [labeled, synchronize]
   workflow_dispatch:
 permissions:
@@ -13,10 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.label.name == 'full-tests' ||
-      (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'full-tests'))
+    if: github.event_name != 'pull_request' || github.event.label.name == 'full-tests'
     name: ${{ matrix.check }}
     runs-on: ubuntu-latest
     strategy:
@@ -87,6 +85,10 @@ jobs:
         uses: ./.github/actions/unlayered
       - if: matrix.group || matrix.layout || matrix.palette
         run: npm run storybook-build
+      - if: matrix.layout
+        run: npm run test:forced-colors -- --skin ${{ matrix.skin }}
+      - if: matrix.layout
+        run: npm run test:text-spacing -- --skin ${{ matrix.skin }}
       - if: matrix.layout
         uses: ./.github/actions/layout
         with:

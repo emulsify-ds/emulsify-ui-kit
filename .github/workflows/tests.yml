@@ -91,6 +91,7 @@ jobs:
           - { check: a11y (Classic 2/2), audit: '--skin classic --shard 2/2' }
           - { check: a11y (Structure only), audit: '--skin none' }
           - { check: layout (Air), layout: true }
+          - { check: forced colors and text spacing (Air), preferences: true }
           - { check: states, headed: 'test:states' }
           - { check: motion, headed: 'test:motion' }
           - { check: glass (1/2), headed: 'test:glass -- --shard 1/2' }
@@ -113,6 +114,10 @@ jobs:
         env:
           EMULSIFY_TEST_HEADED: '1'
         run: xvfb-run -a npm run ${{ matrix.headed }}
+      - if: matrix.preferences
+        run: npm run test:forced-colors -- --skin air
+      - if: matrix.preferences
+        run: npm run test:text-spacing -- --skin air
       - if: matrix.layout
         uses: ./.github/actions/layout
         with:

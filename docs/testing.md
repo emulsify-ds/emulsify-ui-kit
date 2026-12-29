@@ -37,7 +37,7 @@ To reproduce Firefox locally, run `npx puppeteer browsers install firefox`, then
 
 [Tests](../.github/workflows/tests.yml) runs on pull requests. A newer push cancels the previous run. Only **validate** and the final **Checks passed** result run for Markdown changes outside `src/`. The PR from this repository’s `release-2.x` to `main` uses the source branch’s Full tests.
 
-[Full tests](../.github/workflows/full-tests.yml) runs on pushes to `release-2.x` and `main` with four concurrent jobs per run. A later push to the same branch replaces the old run. Adding **full-tests** to a PR or pushing again while labeled runs up to twelve jobs at once. Once the workflow reaches the default branch, it can also be started manually. **Full tests passed** reports the combined result.
+[Full tests](../.github/workflows/full-tests.yml) runs on pushes to `release-2.x` and `main` with four concurrent jobs per run. A later push to the same branch replaces the old run. Adding **full-tests** requests up to twelve jobs at once for the current PR commit. A push cancels an older request. If you need another full run after a fix, remove and reapply the label once the new commit is ready. Once the workflow reaches the default branch, it can also be started manually. **Full tests passed** reports the combined result.
 
 [Step 164 timings](2.0/164/README.md) list every job, including setup and queue time. The following times are rounded estimates for individual checks on hosted runners. Jobs in the same workflow can overlap.
 
@@ -50,8 +50,8 @@ To reproduce Firefox locally, run `npx puppeteer browsers install firefox`, then
 | `test:sass` | Sass assertions and invalid input cases compile or fail as expected. | validate | seconds |
 | `a11y` | Axe and painted checks cover default and interactive stories, variations, full pages, scope, manager and Docs. | PR, two shards each in Air and Classic, one Structure only | 5–10 min per job |
 | `test:layout` | CLS, console, media requests, overflow, font coverage and cold font bytes meet the limits. | PR in Air, Full in Classic and Structure only | 5–10 min |
-| `test:forced-colors` | Icons, boundaries and focus survive both forced color schemes. | Same as layout | 1 min |
-| `test:text-spacing` | Increasing text spacing introduces no clipping. | Same as layout | 1 min |
+| `test:forced-colors` | Icons, boundaries and focus survive both forced color schemes. | Separate PR job in Air, with layout in Full | 1–2 min |
+| `test:text-spacing` | Increasing text spacing introduces no clipping. | Separate PR job in Air, with layout in Full | 1–2 min |
 | `test:states` | Hover, press, keyboard selection, menu and table interactions work. | PR, Chrome and Firefox | 3–10 min |
 | `test:motion` | Paired entrances, exits, reduced motion and still fallbacks behave correctly. | PR, Chrome and Firefox | 3–8 min |
 | `test:glass` | Air surfaces, controls, backdrop groups and fallbacks work without leaking into other skins. | PR, two shards | 4–7 min each |

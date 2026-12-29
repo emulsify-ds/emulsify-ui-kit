@@ -14,6 +14,12 @@ The first successful comparison ran alongside the [previous 53-job workflow](htt
 
 The [Markdown-only trial](https://github.com/emulsify-ds/emulsify-ui-kit/pull/381) used a temporary branch off the new workflow. A second push [cancelled the first](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52577856853). The [final run](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52581140254) ran validate for 2:13 and Checks passed for 0:02. The browser and starter jobs skipped. The draft closed without merging.
 
+### Follow-up measurement
+
+On [the next push](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52588451197) the PR result took 22:08. The label was still present and the [full run](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52588451082) restarted at the same time. That left fewer runners for PR jobs. [Air layout](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52588451197/job/162725659825) started after 10:01 and took 11:42, including 2:58 for forced colors and text spacing.
+
+The final workflow puts those two checks in their own Air job. A push cancels an outstanding full run. A new label request starts the deeper checks for that commit. The [PR](https://github.com/emulsify-ds/emulsify-ui-kit/pull/382) records the final timings.
+
 ## [Pull request checks](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52581087809)
 
 17 jobs on `815ac2fb` took **35:00** from trigger to result and 91:19 of runner time.

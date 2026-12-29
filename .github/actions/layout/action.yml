@@ -1,5 +1,5 @@
 name: Layout
-description: Check forced colors, increased spacing and layout, then attach the measurements
+description: Check layout and attach the measurements
 inputs:
   skin:
     description: Skin to measure
@@ -7,10 +7,6 @@ inputs:
 runs:
   using: composite
   steps:
-    - shell: bash
-      run: npm run test:forced-colors -- --skin ${{ inputs.skin }}
-    - shell: bash
-      run: npm run test:text-spacing -- --skin ${{ inputs.skin }}
     - shell: bash
       run: npm run test:layout -- --skin ${{ inputs.skin }} --report "$RUNNER_TEMP/layout-stability.json"
     - if: ${{ !cancelled() }}
