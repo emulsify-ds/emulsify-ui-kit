@@ -1362,6 +1362,7 @@ function panelFrame(selector, picker, opening, settled) {
         width: node.offsetWidth,
         height: picker ? parseFloat(style.height) : node.offsetHeight,
         opacity,
+        overlay: style.overlay,
         scale: style.scale,
         translate: style.translate,
         transition: style.transition,
@@ -1370,6 +1371,19 @@ function panelFrame(selector, picker, opening, settled) {
     next = requestAnimationFrame(sample);
   });
   return { frame };
+}
+
+/** Arm the frame sampler in the page before the driver can send the key. */
+async function pressAndSample(page, key, label, ...sample) {
+  const observer = await page.evaluateHandle(panelFrame, ...sample, false);
+  try {
+    await page.keyboard.press(key);
+    const frame = await observer.evaluate((watch) => watch.frame);
+    assert.ok(frame, label + ' missing fade');
+    return frame;
+  } finally {
+    await observer.dispose();
+  }
 }
 
 function checkPanelFrame(
@@ -1464,19 +1478,12 @@ async function checkFloatingPanels({ page, open, reduced }) {
         for (const opening of [true, false]) {
           const label = `${width}px ${dir} ${target} ${opening ? 'enter' : 'exit'}`;
           const sample = [target, !panel, opening];
-          const observer = await page.evaluateHandle(
-            panelFrame,
+          const frame = await pressAndSample(
+            page,
+            opening ? key : 'Escape',
+            label,
             ...sample,
-            false,
           );
-          let frame;
-          try {
-            await page.keyboard.press(opening ? key : 'Escape');
-            frame = await observer.evaluate((watch) => watch.frame);
-          } finally {
-            await observer.dispose();
-          }
-          assert.ok(frame, label + ' missing fade');
           checkPanelFrame(frame, {
             opening,
             picker: !panel,
@@ -1666,35 +1673,27 @@ async function checkForms({ page, open, pair, reduced, skin }) {
   const select = '.form-item__select';
   await open(fields + 'select', select);
   await page.focus(select);
+  await paint(page);
   for (const opening of [true, false]) {
-    // Arm the frame sampler before the keypress. A reduced fade can finish
-    // before the keyup response makes it back to the driver.
-    const transition =
-      skin === 'none'
-        ? null
-        : page.waitForFunction(
-            (query, entering, stationary) => {
-              const field = document.querySelector(query);
-              const style = getComputedStyle(field, '::picker(select)');
-              const scaling =
-                Number(style.scale) > 0.96 && Number(style.scale) < 1;
-              return (
-                field.matches(':open') === entering &&
-                style.overlay === 'auto' &&
-                +style.opacity > 0 &&
-                +style.opacity < 1 &&
-                (stationary ? style.scale === 'none' : scaling)
-              );
-            },
-            { timeout: 1500 },
-            select,
-            opening,
-            reduced,
-          );
-    await Promise.all([
-      transition,
-      page.keyboard.press(opening ? 'Space' : 'Escape'),
-    ]);
+    const keyName = opening ? 'Space' : 'Escape';
+    if (skin === 'none') await page.keyboard.press(keyName);
+    else {
+      const label = `${skin} picker ${opening ? 'enter' : 'exit'}`;
+      const frame = await pressAndSample(
+        page,
+        keyName,
+        label,
+        select,
+        true,
+        opening,
+      );
+      assert.equal(frame.open, opening, label);
+      assert.equal(frame.overlay, 'auto', label);
+      assert.ok(frame.opacity > 0 && frame.opacity < 1, label);
+      if (reduced) assert.equal(frame.scale, 'none', label);
+      else
+        assert.ok(Number(frame.scale) > 0.96 && Number(frame.scale) < 1, label);
+    }
     await page.waitForFunction(
       (query, visible) => {
         const picker = getComputedStyle(

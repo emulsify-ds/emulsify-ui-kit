@@ -658,7 +658,7 @@ Edit `src/skins/<skin>/tokens/elevation.tokens.json` and run `npm run tokens:bui
 
 | Tier | Use |
 | --- | --- |
-| Palette | Set the brand, accent, neutral, or support steps, white and black, and the status colors. Palette properties begin with `--pal-` and are declared on `:root`. |
+| Palette | The shared palette supplies brand, accent, neutral and support steps, white and black, and status colors. A colorway can also own primary, secondary, accent, neutral and support ramps. Palette properties begin with `--pal-` and are declared on `:root`. |
 | Roles | Map each purpose to a color in the current colorway with `--clr-*`. Light and dark role mappings reference the palette for their normal and inverse roles. Texture tints stay literal because their translucent colors have no palette step. |
 | Foundation | Share spacing and section rhythm, breakpoints, content widths, and focus ring measurements across skins and colorways. |
 | Skin | Set typography, radii, border widths, opacity, motion, and elevation for each skin. [Skin token contract](#skin-tokens) |
@@ -670,7 +670,7 @@ Set `--pal-brand-800` on `:root` to replace that step wherever a normal or inver
 
 The DTCG sources in `src/colorways/` hold the palette and light and dark colorway variations. Base's foundation sources and the neutral skin contract live in `src/tokens/`. Style Dictionary resolves their references. Run `npm run tokens:build` to regenerate the Base Sass maps and CSS, each skin's token module, `tokens.json`, the schema colorway enums, and `src/base/_colorways.twig`.
 
-Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply the original light and dark roles when adding a colorway. You can define the six [Air color roles](#air-color-roles) or use the derived defaults. Use `$extensions["org.emulsify"].colorways` to select the ordered colorway names and `defaultColorway` to choose one of them. Colorway names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, `default`, `all`, `none`, `system`, and `palette` are reserved. Remove a name from the list to omit the colorway from the build. Pass a variation alone to Container to use the configured default.
+Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's sources can be applied independently. Override an existing token by its path and supply the original light and dark roles when adding a colorway. You can define the six [Air color roles](#air-color-roles) or use the derived defaults. Use `$extensions["org.emulsify"].colorways` to select the ordered colorway names and `defaultColorway` to choose one of them. Colorway names are lowercase slugs. The names `light`, `dark`, `standard`, `inverse`, `default`, `all`, `none`, `system`, `palette` and `constructor` are reserved. Remove a name from the list to omit the colorway from the build. Pass a variation alone to Container to use the configured default.
 
 ```json
 {
@@ -701,6 +701,14 @@ Base supplies System colors and their inverse roles in `emulsify.tokens`, before
 The **Container Colorway** toolbar lists installed names in order, or System when there are none. **Container Colorway Variation** selects light or dark independently of **Skin**, including Structure only. Browser checks can also exercise System in a full installation with `--colorway system`. This hides the named colorway layer in the preview. Run `npm run test:layout -- --colorway system --variation dark` to check its dark appearance.
 
 To author colorways locally or work without the CLI, run `npm run colorway:new -- <name> [--from <colorway>]` to copy the role mapping from an installed colorway. Omitting `--from` uses the default. If needed, the command generates a starter palette from the Colorway Builder's default seeds. Run `npm run colorway:remove -- <names…>` to remove selected colorways. Omitting the names removes all installed colorways and the palette, leaving System. Both commands rebuild the tokens and component colorway metadata. Add `--dry-run` to see the planned changes. [Scripts for an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+
+A standalone colorway stores five ramps under `ramps` in its own file. A role can reference a step such as `{ramps.primary.700}`. The build qualifies it by filename (for example, `--pal-local-night-sky-primary-700`) and emits just the referenced steps after applying the project overlay. Status roles still use the shared palette. If the project has only System, the first standalone file uses the kit’s default status colors. The four bundled files keep their shared references.
+
+To generate a standalone file from the command line, pass five hex colors in primary, secondary, accent, neutral and support order. This uses the same contrast adjustments as the editor. Choose either `--seeds` or `--from`.
+
+```sh
+npm run colorway:new -- night-sky --seeds '#007fb6,#426391,#ffa705,#3e525b,#ae259e'
+```
 
 ### Air color roles
 
@@ -740,23 +748,19 @@ Use `?path=/story/components-tags--tags&args=showColorAccents:!true&globals=colo
 
 ## Colorway Builder
 
-**Guides → Colorway Builder** opens with the installed choices and toolbar selection. **Container Colorway** and **Container Colorway Variation** stay in sync between the editor and the component preview. With only System installed, run `npm run colorway:new -- studio` and rebuild Storybook to begin.
+Open **Guides → Colorway Builder** to create one new colorway. To edit an installed one, change its `light` and `dark` mappings in `src/colorways/<name>.tokens.json`. Edit `src/colorways/palette.tokens.json` only for changes that should reach every mapping that references a shared step.
 
-Both editors use the active skin’s fields, buttons and feedback. Groups use native details when Disclosure is absent. If Form Input is unavailable, the editors use the installed Forms elements. Skin Settings previews its draft locally. Colorway Builder also picks up applied skin settings. At very large spacing factors, its columns limit the space around controls and icons to keep labels readable. This leaves the saved settings and site CSS unchanged.
+1. Enter a name such as `night-sky`. The editor checks the slug and shows the toolbar label **Night Sky**. Choose a name that is free in this project.
+2. Set **Primary**, **Secondary**, **Accent**, **Neutral** and **Support** with the picker or hex field. The defaults give you a working starting point. Check the note beside each seed. The recipe keeps the seed and moves a role to the nearest passing step when necessary, including for text over textures. **Contrast Details** shows the ratios in both variations. To request another step for a role, open **Fine-tune Roles**. The same checks apply to your choices.
+3. Compare the light and dark previews as you edit. Try the Accordion and form fields. The preview uses the current skin and the components installed in the project.
+4. Choose **Apply to Storybook**. **Container Colorway** adds **Night Sky (preview)** in this tab. Switch variations on components, in Docs or on a full page. Only an active draft overrides the page’s own colors. Gradients stay dark. Choosing an installed name restores the page’s original selections and locks. The preview survives reloads in this tab. Apply again to pick up later edits, or choose **Remove Preview** to take it off the toolbar and keep editing.
+5. Choose **Download** and save `night-sky.tokens.json` in `src/colorways/`. Stop Storybook, run `npm run tokens:build` and restart it with `npm run storybook`. Run `npm run tokens:check` to verify the project’s colors. If your project overlay selects a subset, add the new name to that list.
 
-- For a change to one colorway, open **Container Colorways**. Choose a variation, a color role and a palette step. For example, changing Sea Salt's light heading also updates its dark inverse heading. Other colorways keep their headings. Choose **Source Mapping** to undo a remap.
-- For a change across colorways, open **Shared Palette**. Edit brand, accent, neutral or support ramps, individual steps and status colors. Each ramp uses the installed lightness and relative chroma curve with your seed's hue and reduces chroma to fit sRGB. You can keep the nearest step at the exact seed color.
-- Enter a new lowercase name to **Create** from the installed default or **Copy** the selection with both variations and their edits. **Rename** and **Remove** affect the draft. Keep at least one colorway. **Reset Draft** returns to installed values.
+The browser saves your draft locally when storage is available. **Start Over** asks before clearing it. **Open a Colorway** reads the downloaded token file or CSS with the editor’s metadata. It can recover one colorway from an earlier Builder draft or export. Review the recovered seeds and role choices before you apply them. [Migrate existing drafts](migration-2.0.md#move-color-selection-to-container)
 
-Under **Component Preview**, each swatch shows the step name and current value. Open **Contrast Matrix** to compare light and dark ratios. When the table is wider than the editor, focus its scroll region and use the arrow keys. The ratios measure your draft even when forced colors are active.
+Under **Other Formats**, use **Download CSS** for the named variations once that name is installed. The CSS leaves other names alone. [Configure the Storybook toolbar](../README.md#preview-colorways-in-storybook)
 
-**Apply to Storybook** saves a snapshot of the shared palette and remaps for installed names in this tab. Browse the stories or reload the page. Apply again to pick up later edits. **Clear Preview** restores installed values and keeps the draft. Closing the tab ends the preview. The editor stores your draft locally when storage is available. [Configure the Storybook toolbar](../README.md#preview-colorways-in-storybook)
-
-Copy or download CSS for installed colorways. For new names, renames or removals, save or merge the DTCG overlay into `src/tokens/brand.tokens.json`, run `npm run tokens:build` and rebuild Storybook. This updates Container, the toolbar and the schemas. Until then, new names appear only in the editor and its exports. [Build tokens with a project overlay](#build-tokens-with-a-project-overlay)
-
-Under **Import a Draft**, choose an exported CSS or JSON file or paste its contents. Keep the Builder metadata with the declarations. The importer converts older selectors and saved mappings and reports any unavailable names. [Migrate existing drafts](migration-2.0.md#move-color-selection-to-container)
-
-Run `npm run test:colorway-builder` against a static build to check scope isolation in the specimen, a separate story and downloaded CSS, as well as imports and design downloads.
+Run `npm run test:colorway-builder` on a static build to exercise the editor and toolbar, rebuild the downloaded file in a temporary project and compare both variations with the preview, Heading, CTA and Home.
 
 ### Design tool exports
 

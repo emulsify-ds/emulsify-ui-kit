@@ -566,7 +566,7 @@ jobs:
             fi
             npm run storybook-build --if-present
           fi
-      - name: Edit, apply and copy CSS in both essentials-only editors
+      - name: Edit, apply and export CSS in both essentials-only editors
         if: matrix.essentials
         working-directory: ${{ matrix.directory }}
         env:

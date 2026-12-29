@@ -1,5 +1,12 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 <style>
+  /* Storybook adds sb-show-main before the selected skin is ready. Keep
+     the preparation screen on system fonts until the skin takes over. */
+  head:not([data-emulsify-skin]) ~ body,
+  body > :is(.sb-preparing-story, .sb-preparing-docs) {
+    font-family: system-ui;
+  }
+
   /* Keep the Stories heading used by Storybook 10's multi-story Docs. */
   .sbdocs h2#stories {
     text-transform: uppercase;

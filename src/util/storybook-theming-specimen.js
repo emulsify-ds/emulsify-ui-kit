@@ -75,6 +75,7 @@ export async function loadThemingSpecimen() {
       'chevron-down',
       'chevron-left',
       'chevron-right',
+      'circle-check',
       'circle-exclamation',
       'circle-info',
       'mail',

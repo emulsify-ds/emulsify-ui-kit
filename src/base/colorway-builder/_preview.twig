@@ -1,0 +1,53 @@
+{% import '@base/_editor-controls.twig' as ui %}
+{% set prefix = 'colorway-builder-' ~ variation %}
+{% set preview__attributes = {
+  class: bem('specimen', [], 'sb-colorway-builder'),
+  'data-colorway-builder-specimen': variation,
+} %}
+{% set specimen %}
+  <section {{ add_attributes(preview__attributes) }} aria-labelledby="{{ prefix }}-heading">
+    {% set preview__inner_attributes = {class: bem('specimen-inner', [], 'sb-colorway-builder')} %}
+    <div {{ add_attributes(preview__inner_attributes) }}>
+      {{ ui.heading(variation|capitalize, 3, prefix ~ '-heading') }}
+      {% set hero -%}
+        {{ include('emulsify-ui-kit:hero', {
+          hero__heading: 'Open Studio', hero__heading_level: 4,
+          hero__text: 'Spend a Saturday with local artists.',
+          hero__media_type: 'none', hero__height: 'auto', hero__spacing: 'none', hero__width: 'full',
+          hero__ctas: [{content: 'Sign Up', url: '#' ~ prefix ~ '-email'}, {content: 'See Classes', url: '#' ~ prefix ~ '-classes'}],
+        }, {with_context: false, ignore_missing: true}) }}
+      {%- endset %}
+      {% if hero is empty %}
+        {{ ui.heading('Open Studio', 4, prefix ~ '-title') }}
+        {{ include('emulsify-ui-kit:cta', {
+          cta__text: 'Sign Up', cta__url: '#' ~ prefix ~ '-email', cta__modifiers: ['primary'],
+        }, {with_context: false, ignore_missing: true}) }}
+      {% else %}{{ hero }}{% endif %}
+      <div id="{{ prefix }}-classes">
+        {{ include('emulsify-ui-kit:teaser', {
+          teaser__heading: 'Make a Cup', teaser__heading_level: 4, teaser__show_media: false,
+          teaser__content: 'Learn to throw, trim and glaze your first piece.',
+          teaser__url: '#' ~ prefix ~ '-email', teaser__style: 'card', teaser__id: prefix,
+        }, {with_context: false, ignore_missing: true}) }}
+      </div>
+      {{ include('emulsify-ui-kit:tags', {
+        tags__items: [{title: 'Ceramics'}, {title: 'Beginner'}],
+      }, {with_context: false, ignore_missing: true}) }}
+      {{ include('emulsify-ui-kit:accordion', {
+        accordion__id: prefix ~ '-accordion', accordion__spacing: 'none', accordion__width: 'full',
+        accordion__heading: 'Plan Your Visit', accordion__heading_level: 4,
+        accordion__items: [{id: 'hours', heading: 'When is the studio open?', content: 'Visit on Saturdays from 10 a.m. to 4 p.m.'}],
+      }, {with_context: false, ignore_missing: true}) }}
+      {{ ui.field(prefix ~ '-email', 'Email Address', {}, {type: 'email', placeholder: 'name@example.com'}) }}
+      {{ include('emulsify-ui-kit:status', {
+        status__landmark_label: variation|capitalize ~ ' preview messages',
+        status__messages: {success: ['Your place is reserved.']},
+      }, {with_context: false, ignore_missing: true}) }}
+    </div>
+  </section>
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__width: 'full', container__spacing: 'none',
+  container__colorway__variation: variation,
+  container__content: specimen,
+}, with_context: false) }}

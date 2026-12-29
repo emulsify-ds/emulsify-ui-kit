@@ -322,10 +322,10 @@ const storyStates = {
       ...colorwayBuilderReady,
       colorway,
       variations: ['light', 'dark'],
-      args: 'panel:mappings;draft:installed',
+      args: 'panel:tuning;draft:default',
       label: `colorway builder with ${colorway}`,
     })),
-    ...['mappings', 'exports'].map((panel) => ({
+    ...['tuning', 'contrast', 'exports'].map((panel) => ({
       ...colorwayBuilderReady,
       args: `panel:${panel};draft:custom`,
       viewport: { width: 320, height: 800 },
@@ -2290,6 +2290,13 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   // text above the SVG in Structure only, even on the system surface.
   if (id === heroStory && !state?.gradientSurface)
     requiredSurfaces.push('.container--hero');
+  // As on the Hero story, axe can report overlapping boxes even with no
+  // media. Require actual painted contrast for both specimen headings.
+  if (id === colorwayBuilderStory)
+    requiredSurfaces.push(
+      '[data-colorway-builder-specimen="light"] .hero__heading',
+      '[data-colorway-builder-specimen="dark"] .hero__heading',
+    );
   if (id === gradientComparison)
     requiredSurfaces.push(...gradientOptions.map(gradientSurface));
   // Axe cannot resolve the Waves mask. Measure the heading and all five
@@ -2311,7 +2318,12 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
     );
   }
   const extraScope = paintedBackgrounds[id];
-  if (id === heroStory || id === tabsStory || skin !== 'none')
+  if (
+    id === heroStory ||
+    id === tabsStory ||
+    id === colorwayBuilderStory ||
+    skin !== 'none'
+  )
     findings = await reviewRenderedSurfaceContrast(
       page,
       findings,

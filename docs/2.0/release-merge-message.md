@@ -9,7 +9,9 @@ Action Menu opens a card with optional context, help and highlighted actions. Re
 program name to Edit. A separate Edit CTA can sit beside the trigger.
 CTA adds a danger tone and a small size.
 Choose Air or Classic, compose sections with colorways, gradients and media, and preview changes
-in Storybook 11. Emergency actions keep their text readable as focus and hover change. Accordion
+in Storybook 11. Colorway Builder turns five seeds into a new colorway. Preview it in this tab
+and download its token file for src/colorways.
+Emergency actions keep their text readable as focus and hover change. Accordion
 answers stay clear of the toggle’s focus ring. The optional Hero entrance plays once on cold
 loads and keeps the heading and media visible. Air and Classic fade panels and entrances with
 reduced motion. Link underlines respond to hover and keyboard focus and stay still with reduced

@@ -13,6 +13,8 @@ import {
   checkEditorFields,
   openGroup,
 } from './editor-checks.mjs';
+import { buildColorway } from '../tests/util/colorway-fixture.mjs';
+import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import { installedColorways } from '../src/util/storybook-colorways.js';
 
 const { values } = parseArgs({
@@ -23,36 +25,9 @@ const { values } = parseArgs({
 });
 const { skin } = values;
 const builder = 'guides-colorway-builder--colorway-builder';
-const edit = (name) => `[data-colorway-builder-edit-${name}]`;
 const action = (name) => `[data-colorway-builder-action="${name}"]`;
 const applied = 'head style[data-emulsify-colorway-preview]';
 const downloadPath = await mkdtemp(join(tmpdir(), 'colorway-builder-'));
-
-/** Inspect both the inherited tokens and the text the skin painted. */
-function inspectHeading(heading) {
-  const scope = heading.closest('.js-container');
-  if (scope.parentElement.closest('.js-container'))
-    throw new Error('Duplicate preview Container');
-  const css = getComputedStyle(heading);
-  // Normalize equivalent Sass and inline colors, including texture alpha.
-  const ctx = new OffscreenCanvas(1, 1).getContext('2d');
-  function normalized(value) {
-    if (!CSS.supports('color', value)) return value;
-    ctx.fillStyle = value;
-    return ctx.fillStyle;
-  }
-  const tokens = {};
-  for (const key of css) {
-    if (/^--(?:clr|pal)-/u.test(key))
-      tokens[key] = normalized(css.getPropertyValue(key).trim());
-  }
-  if (
-    document.head.dataset.emulsifySkin !== 'none' &&
-    normalized(css.color) !== tokens['--clr-heading']
-  )
-    throw new Error('Heading did not paint its role');
-  return { selection: scope.dataset.componentColorway, tokens };
-}
 
 /** Chrome can create an empty placeholder before writing the actual file. */
 async function downloadLinks(page) {
@@ -86,9 +61,103 @@ async function downloadLinks(page) {
   };
 }
 
+/** Compare every ordinary and inverse role with the actual build, not another
+ * call to the editor's recipe. Chrome normalizes equivalent color syntaxes. */
+async function checkRoles(frame, selector, expected, variation) {
+  const other = variation === 'light' ? 'dark' : 'light';
+  const colors = {};
+  for (const [role, value] of Object.entries(expected[variation])) {
+    colors['--clr-' + role] = value;
+    colors['--clr-inverse-' + role] = expected[other][role];
+  }
+  const differences = await frame.$eval(
+    selector,
+    (node, wanted) => {
+      const css = getComputedStyle(node);
+      const issues = [];
+      const ctx = new OffscreenCanvas(1, 1).getContext('2d');
+      function normalize(value) {
+        if (!CSS.supports('color', value)) return value;
+        ctx.fillStyle = value;
+        return ctx.fillStyle;
+      }
+      for (const [role, value] of Object.entries(wanted)) {
+        const actual = css.getPropertyValue(role).trim();
+        if (normalize(actual) !== normalize(value))
+          issues.push({ role, actual, value });
+      }
+      return issues;
+    },
+    colors,
+  );
+  assert.deepEqual(differences, [], selector + ' ' + variation);
+}
+
+/** Replace the existing value using keyboard input and normal input events. */
+async function enter(page, selector, text) {
+  await page.$eval(selector, (field) => field.select());
+  await page.keyboard.type(text);
+}
+
+const nameField = '#colorway-builder-name';
+const name = 'autumn-library';
+const sample = (mode) => '[data-colorway-builder-specimen="' + mode + '"]';
+const modes = ['light', 'dark'];
+
+/** Check the manager too. A direct iframe cannot prove that the addon updated
+ * the roster or unlocked the two global controls on a full page. */
+async function checkToolbar(page, baseUrl, expected) {
+  const picker = 'button[name=colorway]';
+  const variation = 'button[name=colorwayVariation]';
+  const preview =
+    picker + '[aria-label="Container Colorway Autumn Library (preview)"]';
+  async function visit(id) {
+    await page.goto(baseUrl + '/?path=/story/' + id + '&globals=skin:' + skin);
+    await page.waitForSelector(picker);
+    return page.waitForFrame((frame) => frame.url().includes('/iframe.html?'));
+  }
+  const guide = await visit(builder);
+  await guide.waitForSelector('.js-colorway-builder[data-ready]');
+  await guide.click(action('apply'));
+  await page.waitForSelector(preview);
+  await page.click(picker);
+  await page.waitForSelector('#colorway-opt-' + name);
+  await page.keyboard.press('Escape');
+  const home = await visit('examples-home--home');
+  await page.waitForSelector(preview + '[aria-disabled="false"]');
+  await page.click(variation);
+  await page.waitForSelector('#colorwayVariation-opt-dark');
+  await page.keyboard.press('End');
+  await page.keyboard.press('Enter');
+  const section = '.js-container[data-component-colorway]';
+  await home.waitForFunction(
+    (selector) =>
+      getComputedStyle(document.querySelector(selector) ?? document.body)
+        .getPropertyValue('--clr-scheme')
+        .trim() === 'dark',
+    {},
+    section,
+  );
+  await checkRoles(home, section, expected, 'dark');
+  await page.click(picker);
+  await page.waitForSelector('#colorway-opt-' + name);
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector(picker + '[aria-disabled="true"]');
+  await page.waitForSelector(variation + '[aria-disabled="true"]');
+  await home.waitForSelector(applied, { hidden: true });
+  const back = await visit(builder);
+  await back.waitForSelector('.js-colorway-builder[data-ready]');
+  await back.click(action('clear'));
+  await page.click(picker);
+  await page.waitForSelector(
+    '#colorway-opt-' + installedColorways.selected.value,
+  );
+  await page.waitForSelector('#colorway-opt-' + name, { hidden: true });
+  await page.keyboard.press('Escape');
+}
+
 async function exercise(page, baseUrl) {
-  const { selected, items } = installedColorways;
-  const names = items.map(({ value }) => value);
   const open = async (id, colorway, variation) => {
     const globals = storybookGlobals({ skin, colorway, variation });
     await page.goto(
@@ -96,247 +165,171 @@ async function exercise(page, baseUrl) {
     );
     await page.waitForSelector(`head[data-emulsify-skin="${skin}"]`);
     await page.waitForSelector(
-      id === builder
-        ? '.js-colorway-builder[data-ready]'
-        : '#storybook-root .heading',
+      id === builder ? '.js-colorway-builder[data-ready]' : '.js-container',
     );
   };
   await open(builder);
-  if (selected.value === 'system') {
-    assert.match(
-      await page.$eval('.js-colorway-builder', (node) => node.textContent),
-      /colorway:new/u,
-    );
-    return;
-  }
   await checkEditorFields(page);
-  // Forced colors must not replace the draft colors used to compute ratios.
+  const broken = await page.$$eval(
+    '.js-colorway-builder a[href^="#"]',
+    (links) =>
+      links
+        .filter((a) => !document.getElementById(a.hash.slice(1)))
+        .map((a) => a.hash),
+  );
+  assert.deepEqual(broken, []);
   const ratios = () =>
     page.$$eval('[data-colorway-builder-result]', (cells) =>
-      cells.map((cell) => cell.textContent),
+      cells.map((c) => c.textContent),
     );
-  const installedRatios = await ratios();
-  assert.ok(installedRatios.length);
+  const initial = await ratios();
+  assert.ok(initial.length && initial.every((value) => value.endsWith(':1')));
   const media = await page.createCDPSession();
   await media.send('Emulation.setEmulatedMedia', {
     features: [{ name: 'forced-colors', value: 'active' }],
   });
   await open(builder);
-  assert.deepEqual(await ratios(), installedRatios);
+  assert.deepEqual(await ratios(), initial);
   await media.send('Emulation.setEmulatedMedia', { features: [] });
   await media.detach();
-  await open(builder);
-  const colorway = '#colorway-builder-colorway';
-  const variation = '#colorway-builder-variation';
-  const palette = edit('palette');
-  const subject =
-    names.find((name) => name !== selected.value) ?? selected.value;
-  const specimen = '[data-colorway-builder-specimen] h3';
-  const links = await page.$$eval(
-    '.js-colorway-builder a[href^="#"]',
-    (nodes) =>
-      nodes
-        .filter((link) => !document.getElementById(link.hash.slice(1)))
-        .map((link) => link.hash),
+
+  for (const invalid of [
+    'Not a slug',
+    'system',
+    installedColorways.selected.value,
+  ]) {
+    await enter(page, nameField, invalid);
+    assert.equal(await page.$eval(nameField, (el) => el.ariaInvalid), 'true');
+    await page.click(action('apply'));
+    assert.equal(await page.$(applied), null);
+  }
+  await enter(page, nameField, name);
+  assert.match(
+    await page.$eval('#colorway-builder-label', (el) => el.textContent),
+    /Autumn Library/,
   );
-  assert.deepEqual(links, [], 'Specimen links have targets');
-  for (const picker of [colorway, edit('colorway')]) {
-    assert.deepEqual(
-      await page.$$eval(picker + ' option', (opts) => opts.map((o) => o.value)),
-      names,
-    );
+  const seeds = {
+    primary: '#005456',
+    secondary: '#5a445f',
+    accent: '#bf4914',
+    neutral: '#413521',
+    support: '#2b735e',
+  };
+  await enter(page, '[data-seed=primary]', 'invalid');
+  assert.equal(
+    await page.$eval('[data-seed=primary]', (el) => el.ariaInvalid),
+    'true',
+  );
+  for (const [family, value] of Object.entries(seeds)) {
+    await enter(page, `[data-seed="${family}"]`, value);
     assert.equal(
-      await page.$eval(picker, (node) => node.value),
-      selected.value,
+      await page.$eval(`[data-picker="${family}"]`, (el) => el.value),
+      value,
     );
   }
+  await openGroup(page, '[data-colorway-builder-tuning]');
+  await page.select('#colorway-builder-role', 'heading');
+  await page.select('[data-step=light]', '0');
+  assert.match(
+    await page.$eval('[data-tuning-note]', (el) => el.textContent),
+    /adjusted/,
+  );
+  assert.ok((await ratios()).every((value) => value.endsWith(':1')));
+  await page.select('[data-step=light]', '950');
+  assert.equal(await page.$(applied), null);
+  await checkEditorAction(
+    page,
+    action('apply'),
+    '[data-colorway-builder-preview-status]',
+    /Autumn Library/,
+  );
+  await page.waitForSelector(applied);
+  const download = await downloadLinks(page);
+  const tokenFile = name + '.tokens.json';
+  const source = JSON.parse(await download('download-tokens', tokenFile));
+  assert.deepEqual(source.$extensions['org.emulsify'].seeds, seeds);
+  assert.match(
+    await page.$eval(
+      '[data-colorway-builder-transfer-status]',
+      (el) => el.textContent,
+    ),
+    /Downloaded/,
+  );
+  await openGroup(page, '[data-colorway-builder-exports]');
+  const css = (await download('download-css', name + '.css')).toString();
+  const figma = await download('download-figma', 'figma-variables.zip');
+  const studio = await download('download-studio', 'tokens-studio.json');
+  assert.equal(figma.readUInt32LE(), 0x04034b50);
+  assert.equal(JSON.parse(studio).$themes.length, 2);
 
-  async function mapHeading(value) {
-    await page.select(edit('colorway'), subject);
-    await page.select(edit('variation'), 'light');
-    await page.select(edit('role'), 'heading');
-    await page.select(palette, value);
-    assert.equal(await page.$eval(colorway, (node) => node.value), subject);
-    assert.equal(await page.$eval(variation, (node) => node.value), 'light');
+  const installed = buildColorway(name, source, { theme: css });
+  const expected = installed.colorways[name];
+  for (const mode of modes)
+    await checkRoles(page, sample(mode), expected, mode);
+  for (const [slug, original] of Object.entries(tokens.colorways)) {
+    assert.deepEqual(installed.colorways[slug], original);
   }
-
-  /** Compare the same real Heading in each installed scope, including inverse roles. */
-  async function capture(inBuilder, css) {
-    const result = {};
-    for (const name of names) {
-      for (const mode of ['light', 'dark']) {
-        if (inBuilder) {
-          await page.select(colorway, name);
-          await page.select(variation, mode);
-        } else {
-          await open('components-typography-heading--heading', name, mode);
-          if (css) await page.addStyleTag({ content: css });
-        }
-        const { selection, tokens } = await page.$eval(
-          inBuilder ? specimen : '#storybook-root .heading',
-          inspectHeading,
-        );
-        assert.equal(selection, `${name} ${mode}`);
-        result[selection] = tokens;
+  // Continue editing without changing the applied snapshot.
+  await enter(page, '[data-seed=neutral]', '#333388');
+  for (const id of [
+    'components-typography-heading--heading',
+    'components-cta--cta',
+    'examples-home--home',
+  ]) {
+    for (const mode of modes) {
+      await open(id, undefined, mode);
+      await page.waitForSelector(applied);
+      const selector = '.js-container[data-component-colorway]';
+      await checkRoles(page, selector, expected, mode);
+      if (id === 'examples-home--home') {
+        await checkRoles(page, '[data-component-gradient]', expected, 'dark');
       }
     }
-    return result;
   }
-  const original = await capture(true);
-  const changed = structuredClone(original);
-  const light = changed[subject + ' light'];
-  const step =
-    light['--clr-heading'] === light['--pal-support-900']
-      ? '--pal-brand-900'
-      : '--pal-support-900';
-  assert.ok(light[step]);
-  assert.notEqual(light[step], light['--clr-heading']);
-  light['--clr-heading'] = light[step];
-  changed[subject + ' dark']['--clr-inverse-heading'] = light[step];
-  await page.$eval('#colorway-builder-name', (node) => node.select());
-  await page.keyboard.type('Autumn Library');
-  await openGroup(page, '[data-colorway-builder-mappings]');
-  await mapHeading(step);
-  assert.deepEqual(await capture(true), changed, 'Specimen isolates the edit');
-  assert.equal(
-    await page.$(applied),
-    null,
-    'Editing alone does not apply a draft',
-  );
-
-  await openGroup(page, '[data-colorway-builder-design-exports]');
-  const download = await downloadLinks(page);
-  const css = (await download('download-css', 'autumn-library.css')).toString();
-  const overlay = await download('download-tokens', 'brand.tokens.json');
-  const figma = await download('design-figma', 'figma-variables.zip');
-  const studio = await download('design-studio', 'tokens-studio.json');
-  const mapping = JSON.parse(overlay).colorways;
-  assert.deepEqual(Object.keys(mapping), [subject]);
-  assert.equal(
-    mapping[subject].light.heading.$value,
-    '{palette.' + step.slice(6).replace('-', '.') + '}',
-  );
-  assert.equal(figma.readUInt32LE(), 0x04034b50);
-  assert.equal(JSON.parse(studio).$themes.length, names.length * 2);
-
-  await page.focus(action('apply'));
-  await page.keyboard.press('Enter');
-  await page.waitForSelector(applied);
-  assert.deepEqual(await capture(false), changed, 'Applied story preview');
+  const heading = 'components-typography-heading--heading';
+  for (const [slug, original] of Object.entries(tokens.colorways)) {
+    for (const mode of modes) {
+      await open(heading, slug, mode);
+      await checkRoles(page, '.heading', original, mode);
+      assert.equal(await page.$(applied), null);
+    }
+  }
   await open(builder);
-  await page.click(action('clear'));
-  assert.equal(await page.$(applied), null);
-  assert.deepEqual(
-    await capture(true),
-    changed,
-    'Clearing preserves the draft',
-  );
-  assert.deepEqual(
-    await capture(false),
-    original,
-    'Clearing restores installed colors',
-  );
-  assert.deepEqual(await capture(false, css), changed, 'Downloaded CSS alone');
-
-  await open(builder);
-  await mapHeading('');
-  assert.deepEqual(await capture(true), original, 'Restore source mapping');
-  const file = await page.$('[data-colorway-builder-file]');
-  await file.uploadFile(join(downloadPath, 'brand.tokens.json'));
-  await page.waitForFunction(
-    (selector) =>
-      document.querySelector(selector).textContent.includes('Imported'),
-    {},
-    '[data-colorway-builder-transfer-status]',
-  );
-  assert.deepEqual(await capture(true), changed, 'Overlay file import');
-
-  // Reset the edited role before testing a paste of the downloaded CSS.
-  await mapHeading('');
-  assert.deepEqual(await capture(true), original);
-  await openGroup(page, '[data-colorway-builder-import]');
-  await page.$eval(
-    '[data-colorway-builder-paste]',
-    (field, text) => {
-      field.value = text;
-    },
-    css,
+  assert.equal(
+    await page.$eval('[data-seed=neutral]', (el) => el.value),
+    '#333388',
   );
   await checkEditorAction(
     page,
-    action('import'),
-    '[data-colorway-builder-transfer-status]',
-    /Imported Autumn Library/u,
+    action('clear'),
+    '[data-colorway-builder-preview-status]',
+    /removed/,
   );
-  assert.deepEqual(await capture(true), changed, 'Pasted CSS import');
-
-  // A new name stays in the editor until the project rebuilds its token files.
-  await openGroup(page, '[data-colorway-builder-mappings]');
-  const roster = async (operation, name) => {
-    if (name) await page.type('[data-colorway-builder-section-name]', name);
-    const button = `[data-colorway-action="${operation}"]`;
-    if (operation === 'create') {
-      await checkEditorAction(
-        page,
-        button,
-        '[data-colorway-builder-section-status]',
-        /Created Builder New/u,
-      );
-      const totals = await page.evaluate(() => {
-        const columns = document.querySelector(
-          '[data-colorway-builder-matrix-header]',
-        ).cells.length;
-        const rows = document.querySelectorAll(
-          '[data-colorway-builder-matrix-row]',
-        );
-        return [
-          columns,
-          [...rows].every((row) => row.cells.length === columns),
-        ];
-      });
-      assert.deepEqual(totals, [(names.length + 1) * 2 + 1, true]);
-    } else await page.click(button);
-    if (name)
-      assert.equal(await page.$eval(colorway, (node) => node.value), name);
-  };
-  await page.select(colorway, subject);
-  await page.select(variation, 'light');
-  await roster('copy', 'builder-copy');
-  await roster('rename', 'builder-draft');
-  const copy = await page.$eval(specimen, inspectHeading);
-  assert.deepEqual(copy.tokens, light, 'A copy retains remapped roles');
-  assert.equal(
-    await page.$eval(action('download-css'), (node) => node.disabled),
-    true,
-  );
-  await page.click(action('apply'));
-  const snapshot = await page.$eval(applied, (node) => node.textContent);
-  assert.doesNotMatch(snapshot, /builder-(copy|draft)/u);
-  await roster('remove');
-  assert.equal(await page.$(colorway + ' option[value="builder-draft"]'), null);
-  await roster('create', 'builder-new');
-  const created = await page.$eval(specimen, inspectHeading);
-  assert.deepEqual(created.tokens, original[selected.value + ' light']);
-
-  // Palette edits reach all scopes, but never mutate an applied snapshot.
-  const field = `[data-token="${step}"]`;
-  await openGroup(page, `details:not([open]):has(${field})`);
-  const swatch = `[data-swatch-value="${step}"]`;
-  const initial = await page.$eval(swatch, (node) => node.textContent);
-  await page.type(field, '#223344');
-  assert.equal(await page.$eval(swatch, (node) => node.textContent), '#223344');
-  for (const tokens of Object.values(await capture(true))) {
-    assert.equal(tokens[step], '#223344');
+  assert.equal(await page.$(applied), null);
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.click(action('reset'));
+  assert.equal(await page.$eval(nameField, (el) => el.value), '');
+  for (const filename of [tokenFile, name + '.css']) {
+    await (
+      await page.$('[data-colorway-builder-file]')
+    ).uploadFile(join(downloadPath, filename));
+    await page.waitForFunction(
+      (file) =>
+        document
+          .querySelector('[data-colorway-builder-draft-status]')
+          .textContent.includes('Opened ' + file),
+      {},
+      filename,
+    );
+    for (const mode of modes)
+      await checkRoles(page, sample(mode), expected, mode);
   }
-  await roster('reset');
-  assert.equal(await page.$eval(swatch, (node) => node.textContent), initial);
-  assert.deepEqual(await capture(true), original);
-  assert.equal(await page.$eval(applied, (node) => node.textContent), snapshot);
-  assert.deepEqual(
-    await capture(false),
-    changed,
-    'Only installed names receive preview styles',
-  );
+  await open(heading);
+  assert.equal(await page.$(applied), null);
+  const current = installedColorways.selected.value;
+  if (current !== 'system')
+    await checkRoles(page, '.heading', tokens.colorways[current], 'light');
+  await checkToolbar(page, baseUrl, expected);
 }
 
 const server = await startPaletteServer(values['storybook-dir']);

@@ -27,7 +27,6 @@ import {
 } from '../src/tokens/read-colorway-sources.mjs';
 import { readTokenSource } from '../src/tokens/read-token-source.mjs';
 import { writeColorwayMetadata } from '../src/tokens/colorway-metadata.mjs';
-import { exportBuilderOverlay } from '../src/util/storybook-colorway-file.js';
 import { normalizeOverlayHooks } from '../src/util/overlay-hook-values.js';
 
 const root = resolve(import.meta.dirname, '..');
@@ -332,22 +331,26 @@ test('the brand overlay reports unknown tokens, missing roles and an invalid def
   );
 });
 
-test('a Colorway Builder overlay compiles renamed and added section colorways into the Twig and schema names', async (t) => {
+test('a legacy Builder overlay compiles renamed and added colorways into the Twig and schema names', async (t) => {
   const project = await mkdtemp(join(tmpdir(), 'emulsify-builder-overlay-'));
   t.after(() => rm(project, { recursive: true, force: true }));
   const base = readJson(join(root, 'src/base/tokens/tokens.json'));
-  const settings = {
-    colorways: [
-      { name: 'forge', source: 'cast-iron' },
-      {
-        name: 'grove',
-        source: 'blue-plate',
-        light: { body: '--pal-brand-1000' },
-      },
-    ],
-  };
+  const forge = readJson(join(root, 'src/colorways/cast-iron.tokens.json'));
+  const grove = readJson(join(root, 'src/colorways/blue-plate.tokens.json'));
+  grove.light.body.$value = '{palette.brand.1000}';
   const overlay = join(project, 'brand.tokens.json');
-  await writeFile(overlay, exportBuilderOverlay(settings, base));
+  await writeFile(
+    overlay,
+    JSON.stringify({
+      colorways: { forge, grove },
+      $extensions: {
+        'org.emulsify': {
+          colorways: ['forge', 'grove'],
+          defaultColorway: 'forge',
+        },
+      },
+    }),
+  );
   const { tokens, colorwayNames, defaultColorway } = await readTokenSource(
     undefined,
     { overlay },

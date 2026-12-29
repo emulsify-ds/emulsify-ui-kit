@@ -3,18 +3,17 @@
  */
 
 import components from '../components/components.json' with { type: 'json' };
-import summary from '../components/components.summary.json' with { type: 'json' };
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import {
   readAppliedSettings,
   skinSettingsChange,
 } from './skin-settings-file.js';
 import {
-  customColorwayChange,
-  exportBuilderCss,
-  readColorwayPreview,
-} from './storybook-colorway-file.js';
-
+  initialColorway,
+  previewChange,
+  readPreview,
+  paintPreview,
+} from './storybook-colorway-preview.js';
 import { installedColorways } from './storybook-colorways.js';
 
 const removedRules = [];
@@ -158,6 +157,7 @@ function setPreviewLayers(nextHideSkin, nextHideColorways) {
  * Creates preview annotations for installed skins and colorways.
  *
  * @param {object} [options] - Installed skin configuration.
+ * @param {boolean} [options.colorwayToolbar] - Use the live colorway addon instead of the static controls.
  * @param {boolean} [options.unlayered] - Only the built skin can render.
  * @param {object} [options.skins] - Core's virtual skin module.
  * @param {string} [options.skins.activeSkin] - Skin baked into the preview's stylesheets.
@@ -168,6 +168,7 @@ function setPreviewLayers(nextHideSkin, nextHideColorways) {
 export function createStorybookTheming({
   skins: { activeSkin = 'none', skins = [], loadSkinStyles } = {},
   unlayered = false,
+  colorwayToolbar = false,
 } = {}) {
   const skinItems = [];
   const skinNames = new Set();
@@ -184,6 +185,8 @@ export function createStorybookTheming({
   let toolbarSkin;
   let guideSkin;
   let storyId;
+  let stopPreview;
+  let pageVariation;
 
   /**
    * Loads the selected skin or its applied Serif heading face before paint.
@@ -269,28 +272,18 @@ export function createStorybookTheming({
     }
   }
 
-  /** Keep the editor’s explicit tab preview independent of toolbar choices. */
-  function applyColorwayPreview() {
-    const current = document.head.querySelector(
-      'style[data-emulsify-colorway-preview]',
-    );
-    const preview = !useSystem && readColorwayPreview(window, tokens);
-    if (!preview) {
-      current?.remove();
-      return;
-    }
-    const css = exportBuilderCss(preview, tokens, summary.version, {
-      preview: true,
-    });
-    if (current?.textContent === css) return;
-    const style = current ?? document.createElement('style');
-    style.dataset.emulsifyColorwayPreview = '';
-    style.textContent = css;
-    if (!current)
-      document.head.insertBefore(
-        style,
-        document.head.querySelector(settingsStyle),
-      );
+  /**
+   * Paint an applied snapshot only while the viewer has selected it.
+   * @param {object|null} preview - Applied preview, or null for an installed choice.
+   */
+  function applyColorwayPreview(preview) {
+    stopPreview?.();
+    stopPreview = preview && paintPreview(preview, pageVariation);
+  }
+
+  /** A direct iframe has no manager to broadcast global changes. */
+  function onPreviewChange() {
+    applyColorwayPreview(readPreview());
   }
 
   /** Keep the editor's specimen isolated from the snapshot used by other stories. */
@@ -358,30 +351,34 @@ export function createStorybookTheming({
       colorway: {
         name: 'Container Colorway',
         description: 'Container Colorway',
-        toolbar: {
-          icon: 'circlehollow',
-          title: installedColorways.selected.title,
-          dynamicTitle: true,
-          items: installedColorways.items,
-        },
+        toolbar: colorwayToolbar
+          ? undefined
+          : {
+              icon: 'circlehollow',
+              title: installedColorways.selected.title,
+              dynamicTitle: true,
+              items: installedColorways.items,
+            },
       },
       colorwayVariation: {
         name: 'Container Colorway Variation',
         description: 'Container Colorway Variation',
-        toolbar: {
-          icon: 'contrast',
-          title: 'Light',
-          dynamicTitle: true,
-          items: [
-            { value: 'light', title: 'Light' },
-            { value: 'dark', title: 'Dark' },
-          ],
-        },
+        toolbar: colorwayToolbar
+          ? undefined
+          : {
+              icon: 'contrast',
+              title: 'Light',
+              dynamicTitle: true,
+              items: [
+                { value: 'light', title: 'Light' },
+                { value: 'dark', title: 'Dark' },
+              ],
+            },
       },
     },
     initialGlobals: {
       skin: activeSkin,
-      colorway: installedColorways.selected.value,
+      colorway: initialColorway(),
       colorwayVariation: 'light',
     },
     loaders: [preloadSkin],
@@ -395,28 +392,40 @@ export function createStorybookTheming({
        * @param {object} context.globals - Storybook preview globals.
        * @param {string} context.globals.colorway - The requested colorway.
        * @param {string} context.globals.skin - The selected skin.
+       * @param {object} [context.userGlobals] - Viewer selection before full-page overrides.
+       * @param {object} [context.storyGlobals] - Fixed globals on full-page examples.
        * @param {object} [context.loaded] - Values from Storybook loaders.
        * @returns {React.ReactElement} The wrapped story.
        */
-      (Story, { id, globals: { colorway, skin }, loaded }) => {
+      (Story, { id, globals, userGlobals = globals, storyGlobals, loaded }) => {
+        const { colorway, skin } = globals;
         if (useSystem === undefined) {
-          window.addEventListener(customColorwayChange, applyColorwayPreview);
+          window.addEventListener(previewChange, onPreviewChange);
           window.addEventListener(skinSettingsChange, applySettings);
           window.addEventListener(
             'emulsify:skin-settings-skin-change',
             applyGuideSkin,
           );
         }
+        const snapshot = readPreview();
+        const active =
+          snapshot?.name === userGlobals.colorway ? snapshot : null;
+        pageVariation = storyGlobals?.colorway
+          ? userGlobals.colorwayVariation === 'dark'
+            ? 'dark'
+            : 'light'
+          : undefined;
         useSystem =
-          colorway === 'system' ||
-          installedColorways.selected.value === 'system';
+          !active &&
+          (colorway === 'system' ||
+            installedColorways.selected.value === 'system');
         const nextToolbarSkin = skinNames.has(skin) ? skin : activeSkin;
         if (storyId !== id || toolbarSkin !== nextToolbarSkin)
           guideSkin = undefined;
         toolbarSkin = nextToolbarSkin;
         storyId = id;
         applyPreviewSkin(loaded?.emulsifySkin);
-        applyColorwayPreview();
+        applyColorwayPreview(active);
         applySettings();
         return Story();
       },

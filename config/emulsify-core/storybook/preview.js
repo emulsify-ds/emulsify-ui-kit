@@ -54,7 +54,11 @@ function ComponentDocsPage() {
 const unlayered = Boolean(
   document.head.querySelector('[data-emulsify-unlayered]'),
 );
-const theming = createStorybookTheming({ skins, unlayered });
+const theming = createStorybookTheming({
+  skins,
+  unlayered,
+  colorwayToolbar: true,
+});
 export const { globalTypes, initialGlobals, loaders } = theming;
 
 export const decorators = [

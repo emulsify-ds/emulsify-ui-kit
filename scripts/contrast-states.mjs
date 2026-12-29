@@ -21,7 +21,7 @@ export const statePreviews = [
   { id: checkbox, state: 'indeterminate' },
   {
     id: 'guides-colorway-builder--colorway-builder',
-    args: 'draft:installed',
+    args: 'draft:default',
     state: 'colorway-builder',
   },
   { id: 'guides-skin-settings--skin-settings', state: 'skin-settings' },
@@ -74,7 +74,7 @@ export async function prepareState(page, { state, settings }) {
     }
     case 'colorway-builder':
       await visible('.js-colorway-builder[data-ready] #colorway-builder-name');
-      await visible('#colorway-builder-specimen h3');
+      await visible('[data-colorway-builder-specimen=light] h3');
       break;
     case 'skin-settings':
       await visible('.js-skin-settings[data-ready] [data-skin-settings-skin]');

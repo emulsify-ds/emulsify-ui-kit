@@ -3,10 +3,8 @@
  */
 
 import { parseColor, toHex } from './color.js';
-import {
-  colorwayLabel,
-  colorwayVariations,
-} from './colorway-builder-mappings.js';
+import { colorwayLabel } from './colorway-recipe.js';
+import { roleProperties } from './colorway-preview.js';
 import { writeStoredZip } from './zip-store.js';
 
 const figmaReadme = `# Import these variables into Figma
@@ -23,16 +21,6 @@ Figma uses the left-most mode as the default.
 
 https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables/
 `;
-
-/**
- * Keep token prefixes visible to make imported names easy to match to CSS.
- *
- * @param {string} name - CSS custom property name.
- * @returns {string} Design token name.
- */
-function designName(name) {
-  return name.slice(2);
-}
 
 /**
  * Preserve alpha from CSS textures while using the builder's sRGB conversions.
@@ -95,90 +83,51 @@ function designColor(value, figma) {
 }
 
 /**
- * Store a token with a valid importer type and its reference description.
- *
- * @param {string} type - Design token type.
- * @param {*} value - Value compatible with the selected importer.
- * @param {string} description - Token reference description.
- * @returns {object} DTCG-style token.
+ * Build aliases from the source references. Different steps can resolve to
+ * the same color, so looking up a step by its hex value loses information.
+ * @param {object} draft - Resolved recipe and its portable source.
+ * @param {boolean} figma - Use Figma's object and alias format.
+ * @returns {object} Only the palette steps used by the two role modes.
  */
-function designToken(type, value, description) {
-  return { $type: type, $value: value, $description: description };
-}
-
-/**
- * Collect the shared palette and each independently resolved color role mode.
- *
- * @param {object} tokens - Kit reference metadata and default colorway.
- * @param {object} resolved - Effective root values, modes and palette aliases.
- * @param {object} resolved.root - Effective values keyed by custom property.
- * @param {object} resolved.colorways - Effective values keyed by colorway and variation.
- * @param {object} resolved.paletteAliases - Role-to-palette references keyed by colorway and variation.
- * @param {string} [resolved.defaultColorway] - Active default colorway in an edited roster.
- * @param {boolean} figma - Whether to use Figma's value and alias dialect.
- * @returns {object} Palette tokens and named role modes.
- */
-function collectTokens(tokens, resolved, figma) {
-  const {
-    root,
-    colorways,
-    paletteAliases,
-    defaultColorway = tokens.defaultColorway,
-  } = resolved;
+function collectTokens(draft, figma) {
+  const { name, label, roles, file } = draft;
   const palette = {};
-  const roles = [];
-  for (const { name, tier, value, description } of tokens.reference) {
-    if (
-      tier === 'role' &&
-      name.startsWith('--clr-') &&
-      !name.endsWith('-scheme')
-    ) {
-      roles.push({ name, description });
-    } else if (tier === 'palette') {
-      palette[designName(name)] = designToken(
-        'color',
-        designColor(root[name] ?? value, figma),
-        description,
-      );
-    }
-  }
-
-  const names = Object.keys(colorways);
-  if (names.includes(defaultColorway)) {
-    names.splice(names.indexOf(defaultColorway), 1);
-    names.unshift(defaultColorway);
-  }
   const modes = [];
-  for (const colorway of names) {
-    const label = colorwayLabel(colorway, tokens);
-    for (const variation of colorwayVariations) {
-      const values = colorways[colorway][variation];
-      const definitions = {};
-      for (const { name, description } of roles) {
-        const value = values[name];
-        const alias = paletteAliases?.[colorway]?.[variation]?.[name];
-        const target = alias ? designName(alias) : undefined;
-        const variable = designToken(
-          'color',
-          target && !figma ? `{${target}}` : designColor(value, figma),
-          description,
-        );
-        if (target && figma) {
-          variable.$extensions = {
+  for (const variation of ['light', 'dark']) {
+    const definitions = {};
+    const sources = roleProperties(file, variation);
+    for (const [property, color] of Object.entries(
+      roleProperties(roles, variation),
+    )) {
+      const source = sources[property];
+      const definition = {
+        $type: 'color',
+        $value: designColor(color, figma),
+        $description: source.$description,
+      };
+      const ref = /^\{(ramps|palette)\.([a-z0-9.-]+)\}$/u.exec(source.$value);
+      if (ref) {
+        const prefix = ref[1] === 'ramps' ? 'pal-local-' + name + '-' : 'pal-';
+        const target = prefix + ref[2].replaceAll('.', '-');
+        palette[target] = { $type: 'color', $value: definition.$value };
+        if (figma) {
+          definition.$extensions = {
             'com.figma.aliasData': {
               targetVariableSetName: 'Palette',
               targetVariableName: target,
             },
           };
+        } else {
+          definition.$value = '{' + target + '}';
         }
-        definitions[designName(name)] = variable;
       }
-      modes.push({
-        id: `${colorway}-${variation}`,
-        name: `${label} ${colorwayLabel(variation)}`,
-        tokens: definitions,
-      });
+      definitions[property.slice(2)] = definition;
     }
+    modes.push({
+      id: name + '-' + variation,
+      name: label + ' ' + colorwayLabel(variation),
+      tokens: definitions,
+    });
   }
   return { palette, modes };
 }
@@ -196,20 +145,17 @@ function json(value) {
 /**
  * Export one native Figma Variables import file per collection and mode.
  *
- * @param {object} tokens - Generated kit token reference.
- * @param {object} resolved - Effective root values, modes and palette aliases.
+ * @param {object} draft - The recipe for this colorway.
  * @returns {Uint8Array} Store-only ZIP with JSON and an import guide.
  */
-export function exportFigmaVariables(tokens, resolved) {
-  const { palette, modes } = collectTokens(tokens, resolved, true);
+export function exportFigmaVariables(draft) {
+  const { palette, modes } = collectTokens(draft, true);
   const files = {
     'README.md': figmaReadme,
     'Palette/Default.json': json(palette),
   };
-  if (modes.length) {
-    files['README.md'] +=
-      `\nSet ${modes[0].name} as the default Roles mode to match the kit.\n`;
-  }
+  files['README.md'] +=
+    '\nSet ' + modes[0].name + ' as the default Roles mode to match the kit.\n';
   for (const mode of modes) {
     files[`Roles/${mode.id}.json`] = json(mode.tokens);
   }
@@ -219,12 +165,11 @@ export function exportFigmaVariables(tokens, resolved) {
 /**
  * Export one Tokens Studio file with the palette and every role mode.
  *
- * @param {object} tokens - Generated kit token reference.
- * @param {object} resolved - Effective root values, modes and palette aliases.
+ * @param {object} draft - The recipe for this colorway.
  * @returns {string} Plugin-compatible JSON in the W3C token format.
  */
-export function exportTokensStudio(tokens, resolved) {
-  const { palette, modes } = collectTokens(tokens, resolved, false);
+export function exportTokensStudio(draft) {
+  const { palette, modes } = collectTokens(draft, false);
   const sets = { palette };
   const selections = [];
   for (const mode of modes) {
