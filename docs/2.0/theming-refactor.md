@@ -252,7 +252,7 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [159 · Structure only](refinement-prompts.md#159-structure-only) · `2.0/159-structure-only` — Measure Structure only, remove what isn't function, and hold it with budgets.
+- [ ] [159 · Structure only](refinement-prompts.md#159-structure-only) · `2.0/159-structure-only` — [Measure Structure only](159/README.md), remove what isn't function, and hold it with budgets.
 - [ ] [160 · Agent guides](refinement-prompts.md#160-agent-guides) · `2.0/160-agent-guides` — Write and prove agent guides for creating a skin and a colorway.
 - [ ] [141 · Visual review gate](refinement-prompts.md#141-visual-review-gate) · `2.0/141-visual-review` — Require a Percy build for the release PR.
 - [ ] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` — Publish what has been verified, and script the screen-reader sessions.
