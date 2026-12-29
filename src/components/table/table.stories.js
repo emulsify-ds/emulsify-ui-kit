@@ -102,6 +102,7 @@ const menus = import.meta.env
       [
         '../action-menu/action-menu.twig',
         '../action-menu/action-menu.js',
+        '../tooltip/tooltip.js',
         '../cta/cta.js',
       ],
       { eager: true },

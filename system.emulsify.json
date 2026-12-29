@@ -720,7 +720,7 @@
         {
           "name": "action-menu",
           "structure": "components",
-          "dependency": ["cta", "icon"]
+          "dependency": ["cta", "icon", "tooltip"]
         },
         {
           "name": "announcement",

@@ -590,7 +590,8 @@
       ],
       "includes": [
         "cta",
-        "icon"
+        "icon",
+        "tooltip"
       ],
       "behavior": "emulsifyActionMenu",
       "docs": "src/components/action-menu/action-menu.docs.js",

@@ -44,7 +44,7 @@
       display: none;
     }
 
-    &:has(+ .action-menu__card:popover-open) {
+    .action-menu:has(> .action-menu__card:popover-open) & {
       .action-menu__icon--open {
         display: block;
       }
@@ -188,7 +188,7 @@
   @supports not selector(:popover-open) {
     @include hide-dock;
 
-    .action-menu > .action-menu__toggle {
+    .action-menu .action-menu__toggle {
       display: none;
     }
   }

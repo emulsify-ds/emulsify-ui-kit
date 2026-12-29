@@ -73,17 +73,33 @@
       {% if show_label %}{{ action_menu__label|e('html', null, true) }}{% endif %}
       {% if not action_menu__icon %}{{ icons }}{% endif %}
     {% endset %}
-    {{ include('emulsify-ui-kit:cta', {
-      cta__element: 'button',
-      cta__content: toggle_content,
-      cta__modifiers: [action_menu__variant],
-      cta__size: action_menu__size,
-      cta__additional_classes: [action_menu__base_class ~ '__toggle', 'js-action-menu__toggle'],
-      cta__attributes: {
-        'aria-label': show_label ? null : action_menu__label,
-        popovertarget: action_menu__id,
-      },
-    }, with_context: false) }}
+    {% set button -%}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__element: 'button',
+        cta__content: toggle_content,
+        cta__modifiers: [action_menu__variant],
+        cta__size: action_menu__size,
+        cta__additional_classes: [action_menu__base_class ~ '__toggle', 'js-action-menu__toggle'],
+        cta__attributes: {
+          'aria-label': show_label ? null : action_menu__label,
+          popovertarget: action_menu__id,
+        },
+      }, with_context: false) }}
+    {%- endset %}
+    {% if show_label %}
+      {{ button }}
+    {% else %}
+      {# Positional with_context=false, ignore_missing=true for Twig.js and Drupal. #}
+      {% set hint -%}
+        {{ include('emulsify-ui-kit:tooltip', {
+          tooltip__id: action_menu__id ~ '-hint',
+          tooltip__trigger_content: button,
+          tooltip__text: action_menu__label,
+          tooltip__placement: 'start',
+        }, false, true) }}
+      {%- endset %}
+      {{ hint is empty ? button : hint }}
+    {% endif %}
 
     {% set action_menu__card_attributes = {
       class: bem('card', [], action_menu__base_class, ['js-action-menu__card']),
