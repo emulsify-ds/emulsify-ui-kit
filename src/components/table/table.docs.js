@@ -86,18 +86,48 @@ Use short labels and put units in headers when they apply to an entire column. U
 
 ### Drupal
 
-In a Drupal template, pass the CMS attributes as \`table__attributes: attributes.toArray()\` and isolate the component's context.
-
-Pass Drupal's header, rows, footer, and caption variables as \`table__header\`, \`table__rows\`, \`table__footer\`, and \`table__caption\`. Rows keep their \`cells\` arrays. The scroll wrapper receives \`table__attributes\`. Add \`table__scroll_label\` when a caption does not identify the scroll region. Convert attribute objects on rows, cells, and column groups to plain arrays in preprocess, and render CMS content before assigning it to a cell.
+Use \`table--tableselect.html.twig\` for a bulk form built with \`#type: tableselect\`. Replace the component prefix with your theme’s machine name. Drupal has already turned each sortable heading into a link with an \`order\` query parameter. Render the links and checkboxes in the template so their attachments stay with the form. Match the checkbox column by position because Drupal may key the headers by name.
 
 \`\`\`twig
+{% set table_headers = [] %}
+{% set select_column = null %}
+{% for cell in header %}
+  {% set attrs = cell.attributes.toArray() %}
+  {% set select = cell.attributes.hasClass('select-all') %}
+  {% if select %}
+    {% set select_column = loop.index0 %}
+  {% endif %}
+  {% set table_headers = table_headers|merge([{
+    tag: cell.tag,
+    attributes: attrs,
+    content: cell.content|render,
+    select: select,
+    sort: attrs['aria-sort'] ?? (cell.content.url.options.query.order is defined ? 'none' : null),
+  }]) %}
+{% endfor %}
+{% set table_rows = [] %}
+{% for row in rows %}
+  {% set cells = [] %}
+  {% for cell in row.cells %}
+    {% set cells = cells|merge([{
+      tag: cell.tag,
+      attributes: cell.attributes.toArray(),
+      content: cell.content|render,
+      select: loop.index0 is same as(select_column),
+    }]) %}
+  {% endfor %}
+  {% set table_rows = table_rows|merge([{ attributes: row.attributes.toArray(), cells: cells }]) %}
+{% endfor %}
 {{ include('emulsify-ui-kit:table', {
   table__attributes: attributes.toArray(),
   table__header: table_headers,
   table__rows: table_rows,
-  table__caption: 'Opening hours'|t,
+  table__caption: caption|default('')|striptags,
+  table__empty: empty|render,
 }, with_context: false) }}
 \`\`\`
+
+The scroll wrapper receives \`table__attributes\`. Add \`table__scroll_label\` when a caption does not identify the scroll region. For tables with footers, convert the footer like the body and pass it as \`table__footer\`. Convert attributes on column groups and their columns to plain arrays too.
 
 #### Sorting and bulk actions
 

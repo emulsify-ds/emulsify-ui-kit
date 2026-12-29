@@ -29,6 +29,8 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 
 The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsify CLI 2.6.0 or later and a compatible release of the [Drupal](https://github.com/emulsify-ds/emulsify-drupal/releases) or [WordPress](https://github.com/emulsify-ds/emulsify-wordpress/releases) starter for that platform. Until those releases are available, follow the [candidate setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/README.md#requirements).
 
+Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. Emulsify Tools resolves the kit’s Twig namespaces. The Components module is optional on Drupal 11.
+
 ## Breaking changes
 
 - [Update the toolchain and review GPL-3.0-or-later](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#requirements). [Back up edited files before upgrading a Drupal theme](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#upgrade-an-existing-1x-drupal-project).
@@ -52,7 +54,7 @@ The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsi
 - [x] **140** — Clear high development-tool advisories, record the [remaining findings](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#dependency-review-after-step-140) and update CI actions.
 - [x] **144–147** — Make Air's glass consistent: rims for each tint, one backdrop per panel, edges and depth by role, press feedback and panel entrances.
 - [ ] **148–160** — Refine components from the December review: motion, links, navigation, Table, Process List, Tags, Tabs, Loading, Colorway Builder, Structure only and the agent guides.
-- [ ] **161–163** — Add Tab Navigation and Action Menu, and run the strict render and the docs' Drupal recipes on Drupal 12.
+- [x] **161–163** — Add Tab Navigation and Action Menu, and run the strict render and the docs' Drupal recipes on Drupal 12.
 - [ ] **143 → 105** — Test Core’s release branch and the CLI candidate after Core C6/C7 and CLI L2/L3. Repeat the full integration matrix on the exact candidate.
 - [ ] **G3 · 141 → R1** — Require a Percy build and approve one visual review of the release candidate. Record the result in Accessibility status.
 - [ ] **G4 · 142 → R1** — Run the [screen-reader sessions planned in 142](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/refinement-prompts.md#142-accessibility-status) with VoiceOver in Safari and NVDA in Firefox. Record the results in Accessibility status.

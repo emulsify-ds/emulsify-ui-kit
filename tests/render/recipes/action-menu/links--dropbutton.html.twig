@@ -1,0 +1,37 @@
+{% set items = [] %}
+{% for key, item in links %}
+  {% set link = item.link ?? item.text %}
+  {% set tone = key == 'delete' ? 'danger' : 'default' %}
+  {% if loop.length == 1 and item.link is defined %}
+    {{ attach_library('core/components.emulsify-ui-kit--cta') }}
+    {% set original = link['#attributes']|default({}) %}
+    {% set button = original|merge({
+      class: original.class|default([])|merge(['cta', 'cta--secondary']),
+      'data-cta-variant': 'secondary',
+      'data-cta-size': 'small',
+      'data-cta-tone': tone,
+    }) %}
+    {{ link|merge({'#attributes': button})|render }}
+  {% else %}
+    {% set items = items|merge([{
+      content: link|render,
+      tone: tone,
+      highlight: key == 'delete',
+    }]) %}
+  {% endif %}
+{% endfor %}
+{% if items %}
+  {% set row_label = row_label|default(heading.text|default('')) %}
+  {{ include('emulsify-ui-kit:action-menu', {
+    action_menu__attributes: attributes.toArray(),
+    action_menu__id: 'row-actions'|clean_unique_id,
+    action_menu__label: row_label ? 'Actions for @row'|t({'@row': row_label}) : 'Actions'|t,
+    action_menu__heading: row_label,
+    action_menu__items: items,
+    action_menu__show_label: false,
+    action_menu__variant: 'clean',
+    action_menu__size: 'small',
+    action_menu__placement: 'beside',
+    action_menu__alignment: 'right',
+  }, with_context: false) }}
+{% endif %}

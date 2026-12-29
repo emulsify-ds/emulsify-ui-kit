@@ -4,6 +4,8 @@
 
 Use Node.js 26.13.0 or later for local builds, containers, CI and Storybook hosting. The 2.0 release requires Emulsify Core 5.0 or later and Emulsify CLI 2.6.0 or later. For prerelease builds, [install the pinned CLI and Core revision](../README.md#use-the-emulsify-cli). Check the HTTPS commit in `package-lock.json` to identify it.
 
+For Drupal, use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. See [Deploy the Drupal build](#deploy-the-drupal-build) for the theme configuration.
+
 The CLI rewrites component IDs to the project's machine name and installs `@arraypress/waveform-player` at `2.1.0` with Audio Player. If you copy source by hand, install `@arraypress/waveform-player@2.1.0` in your theme before building. [Component npm package guide](component-npm-packages.md)
 
 To rebuild tokens in an installed theme, add `style-dictionary` as a development dependency. [Theme token setup](../README.md#rebuild-tokens-in-an-installed-theme)
@@ -174,7 +176,11 @@ For a prerelease Git install, compare the Core commit in the theme’s lockfile 
 
 ### Deploy the Drupal build
 
-Enable the Components and Emulsify Tools modules. Set `platform` to `drupal` and `singleDirectoryComponents` to `true` in the `project` object of `project.emulsify.json`. Keep the structure roots. The CLI uses them to place components in `src/components/`.
+Enable Emulsify Tools. Its Twig loader reads the theme’s `components.namespaces` settings for all four namespaces below. Drupal 11 sites that use the Components module for their own namespaces can keep it.
+
+Set `platform` to `drupal` and `singleDirectoryComponents` to `true` in the `project` object of `project.emulsify.json`. Keep the structure roots. The CLI uses them to place components in `src/components/`.
+
+Drupal 11.5 and 12 validate prop names as Twig identifiers and reject a `Url` object where the schema expects a string. In preprocess, pass `$url->toString()` to the prop. Keep the original render array when passing a complete link as rendered content.
 
 Treat the theme’s top-level `components/` as generated output. Before the first build, preserve any hand-written components in source control and move their sources into the configured source tree. Retire any post-build assembly step. If `components` is an old symbolic link, verify its target and remove only the link.
 
@@ -215,7 +221,7 @@ global:
 
 For layered builds, load Drupal Normalize and the parent defaults in [the platform layer](styling.md#platform-defaults). For example, replace the original stylesheets in `core/normalize` and `emulsify/global` with layered copies through the child theme’s `libraries-override`. Preserve the [kit layer order](styling.md#cascade-layers) and resolve relative URLs from the deployed files. Loading Normalize again outside that layer can hide Accordion panels when scripting is off.
 
-For Drupal 11.4 and Emulsify 7.3, start each replacement file with the layer order, then wrap the corresponding stylesheet in `@layer emulsify.platform { … }`. Add these overrides to `<theme>.info.yml` for a layered build. Include the files in your theme deployment. Check the library keys against the installed versions when updating Drupal or the parent theme.
+Drupal 11.4 and 12.0 use the same Normalize path. With Emulsify 7.3, copy `core/assets/vendor/normalize-css/normalize.css` and the parent theme’s `dist/css/theme/global.css` to `platform/normalize.css` and `platform/parent.css` in the child theme. Start each replacement file with the layer order, then wrap the corresponding stylesheet in `@layer emulsify.platform { … }`. Add these overrides to `<theme>.info.yml` for a layered build. Include the files in your theme deployment. Check the library keys against the installed versions when updating Drupal or the parent theme.
 
 ```yaml
 libraries-override:
@@ -229,7 +235,7 @@ libraries-override:
         dist/css/theme/global.css: platform/parent.css
 ```
 
-Rebuild Drupal caches. Check a real page with aggregation off. Verify that the global files, logo and component assets load. Use stable Accordion and item IDs. Open an item with Enter, load its fragment in a fresh window and check that the answer opens in view. Tab to the trigger, close it with Space and check that the path and query remain. Disable scripting and reload to verify that all answers remain visible.
+Rebuild Drupal caches. Check a real page with CSS and JavaScript aggregation off, then repeat with both on. Verify that the global files, logo and component assets load. Use stable Accordion and item IDs. Open an item with Enter, load its fragment in a fresh window and check that the answer opens in view. Tab to the trigger, close it with Space and check that the path and query remain. Disable scripting and reload to verify that all answers remain visible.
 
 ### Reinstall the kit
 

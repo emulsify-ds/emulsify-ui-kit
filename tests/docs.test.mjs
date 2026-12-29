@@ -95,3 +95,36 @@ test('AGENTS.md fits the 15 KB budget', () => {
     `AGENTS.md is ${bytes} bytes. Keep it under 15,000 bytes.`,
   );
 });
+
+for (const component of [
+  'table',
+  'loading',
+  'navigation/tab-navigation',
+  'action-menu',
+]) {
+  const name = component.split('/').at(-1);
+  test(`${name} documents the Drupal recipe installed by the render fixture`, async () => {
+    const { default: docs } = await import(
+      `../src/components/${component}/${name}.docs.js`
+    );
+    const section = docs.description.component
+      .split('### Drupal')[1]
+      .split('### WordPress')[0];
+    const examples = marked
+      .lexer(section)
+      .filter(({ type }) => type === 'code')
+      .map(({ text }) => text.trim())
+      .sort();
+    const dir = resolve(root, 'tests/render/recipes', name);
+    const sources = readdirSync(dir)
+      .filter((file) => file !== 'check.php')
+      .map((file) =>
+        readFileSync(resolve(dir, file), 'utf8')
+          .replace(/^<\?php\s+/u, '')
+          .trim(),
+      )
+      .sort();
+    assert.ok(sources.length);
+    assert.deepEqual(examples, sources);
+  });
+}
