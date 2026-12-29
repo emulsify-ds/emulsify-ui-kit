@@ -26,6 +26,7 @@ runs:
     - name: Upgrade edited files, rebuild tokens and reinstall
       working-directory: ${{ runner.temp }}/emulsify_drupal_starter
       env:
+        STARTER_PLATFORM: drupal
         STARTER_SKIN: air
         STARTER_COLORWAYS: all
       shell: bash
