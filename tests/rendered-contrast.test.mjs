@@ -1,4 +1,5 @@
 /** @file Exercises the rendered contrast meter without a browser. */
+import { checkShard } from '../scripts/check-shard.mjs';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { readFile } from 'node:fs/promises';
@@ -626,4 +627,29 @@ test('palette reach retains the section, Banner and Container cases for every gr
       for (const args of expected) assert.ok(controls.has(args), args);
     }
   }
+});
+
+test('browser shards partition the final scans including duplicates and extra states', () => {
+  const checks = Array.from({ length: 37 }, (_, id) => ({ id: id % 6 }));
+  assert.deepEqual(checkShard().select(checks), checks);
+  for (const count of [2, 4]) {
+    const parts = Array.from({ length: count }, (_, i) =>
+      checkShard(`${i + 1}/${count}`),
+    );
+    assert.equal(parts.filter((part) => part.first).length, 1);
+    const all = parts.flatMap((part) => part.select(checks));
+    assert.equal(all.length, checks.length);
+    assert.deepEqual(new Set(all), new Set(checks));
+  }
+  for (const invalid of [
+    '0/2',
+    '2/1',
+    '-1/2',
+    '3',
+    '1.5/2',
+    '1/0',
+    '1/2/3',
+    '1/38',
+  ])
+    assert.throws(() => checkShard(invalid).select(checks), /shard/u);
 });

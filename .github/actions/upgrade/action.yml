@@ -1,0 +1,37 @@
+name: Upgrade the edited step 97 starter
+description: Upgrade the edited step 97 starter
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/pack-cli
+    - uses: ./.github/actions/pack-cli
+      with:
+        version: step97
+    - name: Install both CLIs separately
+      shell: bash
+      run: |
+        npm install --prefix "$RUNNER_TEMP/step97" "$RUNNER_TEMP"/packages/step97/*.tgz
+        npm install --prefix "$RUNNER_TEMP/current" "$RUNNER_TEMP"/packages/current/*.tgz
+        echo "$RUNNER_TEMP/current/node_modules/.bin" >> "$GITHUB_PATH"
+    - name: Install step 97 with its CLI
+      shell: bash
+      run: |
+        git branch emulsify-ci-step97 04ed77140ca61a81c2f2fceebd581624ce1aed21
+        git branch emulsify-ci-system "$GITHUB_SHA"
+        old_cli="$RUNNER_TEMP/step97/node_modules/.bin/emulsify"
+        cd "$RUNNER_TEMP"
+        "$old_cli" init "Emulsify Drupal Starter" . --platform drupal --yes
+        cd emulsify_drupal_starter
+        "$old_cli" system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-step97 --all --yes
+    - name: Upgrade edited files, rebuild tokens and reinstall
+      working-directory: ${{ runner.temp }}/emulsify_drupal_starter
+      env:
+        STARTER_SKIN: air
+        STARTER_COLORWAYS: all
+      shell: bash
+      run: |
+        npm install --save-dev 'style-dictionary@^5.8.0'
+        npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
+        node "$GITHUB_WORKSPACE/tests/cli/upgrade.mjs"
+        node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
+        node src/tokens/check-tokens.mjs

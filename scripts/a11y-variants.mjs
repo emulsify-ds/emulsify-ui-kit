@@ -6,6 +6,7 @@ import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { checkShard } from './check-shard.mjs';
 import { resolveActiveSkin } from '@emulsify/core/skins';
 import pa11y from 'pa11y';
 import { launch } from 'puppeteer';
@@ -48,12 +49,14 @@ const { values } = parseArgs({
   options: {
     'storybook-dir': { type: 'string' },
     skin: { type: 'string' },
+    shard: { type: 'string' },
     colorway: { type: 'string' },
     variation: { type: 'string' },
     palette: { type: 'string' },
     settings: { type: 'string' },
   },
 });
+const shard = checkShard(values.shard);
 const buildDir = resolveStorybookBuildDir(values['storybook-dir']);
 const skin = values.skin ?? resolveActiveSkin().name;
 
@@ -1168,7 +1171,7 @@ for (const id of Object.keys(storyStates)) {
   }
 }
 
-const scans = [
+const variants = [
   { id: kitchenSinkStory },
   { id: teaserResourcesStory },
   ...measuredDefaults.map((id) => ({ id })),
@@ -2451,8 +2454,8 @@ try {
   if (skin !== 'none' || (values.settings && values.settings !== 'none')) {
     // Any story can have an underlined link. Keep the page available for
     // the painted check and apply settings in the same tab as the Axe scan.
-    scans.unshift(...defaults.map((id) => ({ id })));
-  } else {
+    variants.unshift(...defaults.map((id) => ({ id })));
+  } else if (shard.first) {
     await lintReportAndExit(
       // Core appends the story ID to its iframe URL as a query string.
       defaults.map((id) => `${id}&globals=${encodeURIComponent(globals)}`),
@@ -2463,10 +2466,13 @@ try {
   browser = await launch({
     ...(options.chromeLaunchConfig ?? pa11y.defaults.chromeLaunchConfig),
   });
-  await checkColorwayScope(browser, server.baseUrl, { ...values, skin });
-  if (!(await auditStorybookInterface(browser, server.baseUrl, values))) {
-    process.exitCode = 1;
+  if (shard.first) {
+    await checkColorwayScope(browser, server.baseUrl, { ...values, skin });
+    if (!(await auditStorybookInterface(browser, server.baseUrl, values))) {
+      process.exitCode = 1;
+    }
   }
+  const scans = shard.select(variants);
   const results = new Array(scans.length);
   // Each Kitchen Sink background scan captures both full-length forms.
   // Run them on one worker to avoid concurrent large captures timing out.
@@ -2520,7 +2526,7 @@ try {
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
   const passed = scans.length - failed - passedOnRetry;
   console.log(
-    `Accessibility variants: ${oppositeStories.length} ${opposite} stories, ${fullPageStories.length} full pages, ${textured} textured previews, ${opened} opened states, and the default textured Banner. ${passed} passed, ${passedOnRetry} passed on retry, ${failed} failed in ${seconds}s.`,
+    `Accessibility variants: ${scans.length} scans including ${textured} textured previews and ${opened} opened states. ${passed} passed, ${passedOnRetry} passed on retry, ${failed} failed in ${seconds}s.`,
   );
   if (failed) process.exitCode = 1;
 } finally {

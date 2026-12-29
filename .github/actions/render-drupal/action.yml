@@ -1,0 +1,66 @@
+name: Check the deployed starter against Twig.js
+description: Check the deployed starter against Twig.js
+inputs:
+  drupal:
+    description: Drupal version constraint
+    required: true
+  php:
+    description: PHP version
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ inputs.php }}
+        extensions: pdo_sqlite, gd, mbstring, dom
+        tools: composer:v2
+        coverage: none
+    - name: Cache Composer downloads
+      uses: actions/cache@v6.1.0
+      with:
+        path: ${{ env.COMPOSER_CACHE_DIR }}
+        key: ${{ runner.os }}-drupal-render-${{ inputs.php }}-${{ hashFiles('tests/render/setup-drupal.sh') }}
+    - name: Install Drupal and enable strict SDC schemas
+      shell: bash
+      run: |
+        mkdir "$RUNNER_TEMP/drupal-starter"
+        tar -xzf "$RUNNER_TEMP/drupal-starter.tgz" -C "$RUNNER_TEMP/drupal-starter"
+        bash tests/render/setup-drupal.sh "$RUNNER_TEMP/drupal-site" "$RUNNER_TEMP/drupal-starter" "${{ inputs.drupal }}"
+    - name: Export Twig.js cases
+      shell: bash
+      run: |
+        npm ci
+        if [ "${{ env.STARTER_SKIN }}" = none ]; then
+          export EMULSIFY_SYSTEM_COLORWAYS="$RUNNER_TEMP/drupal-starter/dist/base/_colorways.twig"
+        fi
+        npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
+    - name: Render components with schema validation
+      shell: bash
+      run: |
+        export DRUPAL_RENDER_CASES="$RUNNER_TEMP/render-cases.json"
+        export EMULSIFY_SKIN="${{ env.STARTER_SKIN }}"
+        export DRUPAL_RENDER_OUTPUT="$RUNNER_TEMP/drupal-render.json"
+        php -d zend.assertions=1 -d memory_limit=512M \
+          "$RUNNER_TEMP/drupal-site/vendor/drush/drush/drush.php" \
+          --root="$RUNNER_TEMP/drupal-site/web" \
+          php:script --script-path="$GITHUB_WORKSPACE/tests/render" drupal
+    - name: Compare with Twig.js
+      shell: bash
+      run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/drupal-render.json"
+    - name: Exercise core progress.js with the deployed Loading recipe
+      env:
+        PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        EMULSIFY_TEST_HEADED: '1'
+      shell: bash
+      run: |
+        theme=$(node -p "require(process.env.RUNNER_TEMP + '/drupal-starter/project.emulsify.json').project.machineName")
+        xvfb-run -a node tests/render/progress.mjs "$RUNNER_TEMP/drupal-site/web" "$theme"
+    - name: Check pointer light availability in the deployed Drupal modules
+      env:
+        EMULSIFY_SKIN: ${{ env.STARTER_SKIN }}
+        PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        EMULSIFY_TEST_HEADED: '1'
+      shell: bash
+      run: xvfb-run -a node tests/render/pointer-light.mjs "$RUNNER_TEMP/drupal-starter" components "$RUNNER_TEMP/drupal-render.json"

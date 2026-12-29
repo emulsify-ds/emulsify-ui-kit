@@ -1,0 +1,28 @@
+name: Build a pinned Emulsify CLI package
+description: Build a pinned Emulsify CLI package
+inputs:
+  version:
+    description: CLI revision (current or step97)
+    default: current
+runs:
+  using: composite
+  steps:
+    - name: Build and pack the CLI
+      env:
+        # Step R3 replaces this feat/skins-and-themes pin with the CLI release.
+        EMULSIFY_CLI_COMMIT: ec9540fa210fafda5bd4bf745a37dcf5537883d9
+        VERSION: ${{ inputs.version }}
+      shell: bash
+      run: |
+        revision="$EMULSIFY_CLI_COMMIT"
+        if [[ "$VERSION" == step97 ]]; then
+          revision=5fb8dca138763d58bf2dc362d11edc6af5f5245c
+        fi
+        git clone https://github.com/emulsify-ds/emulsify-cli.git "$RUNNER_TEMP/cli-$VERSION"
+        cd "$RUNNER_TEMP/cli-$VERSION"
+        git checkout --detach "$revision"
+        test "$(git rev-parse HEAD)" = "$revision"
+        npm ci
+        npm run build
+        mkdir -p "$RUNNER_TEMP/packages/$VERSION"
+        npm pack --pack-destination "$RUNNER_TEMP/packages/$VERSION"
