@@ -212,6 +212,8 @@ async function placement(ctx, coarse) {
       }, dir);
       if (preview === 'tableHeader') {
         const moved = await page.$eval('.js-table__scroll', (region) => {
+          if (!region.querySelector('tbody td'))
+            throw new Error('Expected data cells beneath the Table headers');
           region.scrollLeft =
             (document.dir === 'rtl' ? -1 : 1) * region.scrollWidth;
           return Math.abs(region.scrollLeft);
@@ -220,6 +222,18 @@ async function placement(ctx, coarse) {
       }
       await settle();
       for (const button of buttons) {
+        // A touch must hit the trigger after the scroller and any outgoing
+        // popover have painted, including when Firefox flips direction.
+        await page.waitForFunction(
+          (control) => {
+            const { x, y, width, height } = control.getBoundingClientRect();
+            return control.contains(
+              document.elementFromPoint(x + width / 2, y + height / 2),
+            );
+          },
+          {},
+          button,
+        );
         await press(button);
         await geometry(ctx, button, coarse);
       }

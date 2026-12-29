@@ -43,7 +43,7 @@ function schedule(help) {
     return table({
       table__caption: 'Spring programs',
       table__header: header,
-      table__rows: rows,
+      table__rows: rows.map((cells) => ({ cells })),
     });
   return `<div style="overflow:auto"><table><caption>Spring programs</caption>
     <thead><tr>${header.map((label) => `<th scope="col">${label}</th>`).join('')}</tr></thead>
