@@ -3,12 +3,63 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { prepareState } from './states.mjs';
 
+// Runs inside each frame. Keep poster art and freeze auto-playing backgrounds at the same frame.
+async function settle() {
+  // Pseudo-element transitions such as the editor's ::details-content
+  // can outlive the element animations returned by getAnimations().
+  const style = document.createElement('style');
+  style.textContent =
+    '*,*::before,*::after,::backdrop,details::details-content { transition: none !important }';
+  document.head.append(style);
+  for (const media of document.querySelectorAll('video,audio')) {
+    const freeze =
+      media instanceof HTMLVideoElement &&
+      (!media.poster || media.closest('[data-video-autoplay="true"]'));
+    media.pause();
+    if (
+      freeze &&
+      (media.currentSrc || media.src || media.querySelector('source'))
+    ) {
+      media.preload = 'auto';
+      media.currentTime = 0.1;
+      while (!media.error && (media.seeking || media.readyState < 2))
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      media.pause();
+    }
+    if (media instanceof HTMLVideoElement) {
+      media.controls = false;
+      for (const track of media.querySelectorAll('track[default]')) {
+        while (track.track.mode === 'showing' && track.readyState < 2)
+          await new Promise((resolve) => requestAnimationFrame(resolve));
+      }
+    }
+  }
+  await Promise.all(
+    Array.from(document.images, async (image) => {
+      image.loading = 'eager';
+      await image.decode().catch(() => {}); // Broken requests have a separate layout check.
+    }),
+  );
+  document.documentElement.getBoundingClientRect();
+  await document.fonts.ready;
+  for (const animation of document.getAnimations()) {
+    if (animation.effect?.getComputedTiming().endTime === Infinity) {
+      animation.playbackRate = 0;
+      animation.currentTime = 500;
+    } else animation.finish();
+  }
+  await new Promise((resolve) =>
+    requestAnimationFrame(() => requestAnimationFrame(resolve)),
+  );
+}
+
 async function capture(page, url, shot) {
   const deadline = Date.now() + 40_000;
   await page.goto(url, { timeout: 40_000 });
-  await page
-    .locator('head[data-emulsify-skin="' + shot.skin + '"]')
-    .waitFor({ state: 'attached' });
+  if (shot.viewMode !== 'docs')
+    await page
+      .locator('head[data-emulsify-skin="' + shot.skin + '"]')
+      .waitFor({ state: 'attached' });
   await page
     .locator(shot.scope || 'body.sb-show-main #storybook-root > *')
     .first()
@@ -18,36 +69,48 @@ async function capture(page, url, shot) {
       .locator(shot.waitForSelector)
       .first()
       .waitFor({ state: 'attached' });
-  if (shot.prepare) await prepareState(page, shot.prepare);
-  // Suppress native buffering progress without covering the poster or kit controls.
-  await page.addStyleTag({
-    content: 'video::-webkit-media-controls {display:none !important}',
+  // Twig resolves the gallery's source() calls asynchronously, one SVG at a time.
+  if (shot.id === 'components-icon--icon') {
+    await page.waitForFunction(() => {
+      const cells = [...document.querySelectorAll('.sb-icon-table__preview')];
+      return cells.length && cells.every((cell) => cell.querySelector('svg'));
+    });
+  }
+  if (shot.prepare) {
+    await page.evaluate(() => document.fonts.ready);
+    await prepareState(page, shot.prepare);
+  }
+  // The local Embed preview loads its own video in a lazy frame.
+  await page.evaluate(() => {
+    for (const frame of document.querySelectorAll('iframe[loading=lazy]'))
+      frame.loading = 'eager';
   });
-  await page.evaluate(async () => {
-    for (const media of document.querySelectorAll('video,audio')) media.pause();
-    await Promise.all(
-      Array.from(document.images, async (image) => {
-        image.loading = 'eager';
-        await image.decode().catch(() => {}); // Broken requests have a separate layout check.
-      }),
-    );
-    await document.fonts.ready;
-    for (const animation of document.getAnimations()) {
-      if (animation.effect?.getComputedTiming().endTime === Infinity) {
-        animation.pause();
-        animation.currentTime = 0;
-      } else animation.finish();
-    }
-    await new Promise((resolve) =>
-      requestAnimationFrame(() => requestAnimationFrame(resolve)),
-    );
-  });
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll('iframe[src]')).every(
+      (frame) =>
+        !frame.contentDocument ||
+        (frame.contentDocument.URL !== 'about:blank' &&
+          frame.contentDocument.readyState === 'complete'),
+    ),
+  );
+  await Promise.all(page.frames().map((frame) => frame.evaluate(settle)));
+  if (Date.now() >= deadline)
+    throw new Error('Preview did not settle in 40 seconds');
   const options = {
+    style: 'video::-webkit-media-controls {display:none !important}',
     type: 'png',
     animations: 'disabled',
     caret: 'hide',
     timeout: Math.max(1, deadline - Date.now()),
   };
+  if (shot.parts > 1) {
+    const total = await page.evaluate(
+      () => document.documentElement.scrollHeight,
+    );
+    const y = Math.floor((total * shot.part) / shot.parts);
+    const height = Math.floor((total * (shot.part + 1)) / shot.parts) - y;
+    options.clip = { x: 0, y, width: shot.width, height };
+  }
   return shot.scope
     ? page.locator(shot.scope).screenshot(options)
     : page.screenshot({ ...options, fullPage: true });

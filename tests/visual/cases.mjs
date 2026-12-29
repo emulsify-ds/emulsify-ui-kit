@@ -1,7 +1,7 @@
 /** @file Both sides use the current branch's case list and browser settings. */
 import { createHash } from 'node:crypto';
 import { fullPageStories } from '../../scripts/full-page-examples.mjs';
-import { componentPreviews } from '../../scripts/storybook-cases.mjs';
+import { visualPreviews } from '../../scripts/storybook-cases.mjs';
 
 export function hash(value) {
   return createHash('sha256').update(value).digest('hex');
@@ -18,30 +18,37 @@ const profiles = [
 
 export function pictures(index) {
   const stories = Object.values(index.entries).filter(
-    ({ type }) => type === 'story',
+    ({ type, id }) => type === 'story' || id === 'guides-theming--docs',
   );
-  const previews = [
-    ...stories.map(({ id }) => ({ id })),
-    ...componentPreviews.filter(({ id }) => index.entries[id]),
-  ];
-  return previews.flatMap((preview) => {
+  return visualPreviews(stories).flatMap((preview) => {
     const defaults = fullPageStories.includes(preview.id)
       ? profiles.slice(0, 3)
       : profiles;
-    return (preview.profiles ?? defaults).map((profile) => {
+    return (preview.profiles ?? defaults).flatMap((profile) => {
       const [skin, variation, size] = profile.split('-');
       const width = Number(size);
-      const { id, label = preview.args || 'Default' } = preview;
-      const title = [id, label, skin, variation, width + 'px'].join(' · ');
-      return {
-        ...preview,
-        label,
-        skin,
-        variation,
-        width,
-        title,
-        file: hash(title) + '.png',
-      };
+      const { id, label: name = preview.args || 'Default' } = preview;
+      // Chromium cannot encode the 154,000px mobile reference in one PNG.
+      const parts =
+        id === 'base-token-reference--token-reference' && width === 390 ? 4 : 1;
+      return Array.from({ length: parts }, (_, part) => {
+        const label =
+          parts === 1
+            ? name
+            : name + ' (part ' + (part + 1) + '/' + parts + ')';
+        const title = [id, label, skin, variation, width + 'px'].join(' · ');
+        return {
+          ...preview,
+          part,
+          parts,
+          label,
+          skin,
+          variation,
+          width,
+          title,
+          file: hash(title) + '.png',
+        };
+      });
     });
   });
 }
@@ -63,5 +70,9 @@ export function select(head, base, grep, shard) {
   }
   return shots
     .filter(({ title }) => match.test(title))
-    .filter((_, i) => i % Number(count) === Number(part) - 1);
+    .filter(
+      (_, i) =>
+        (i + Math.floor(i / profiles.length)) % Number(count) ===
+        Number(part) - 1,
+    );
 }

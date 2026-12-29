@@ -107,9 +107,11 @@ async function main() {
       select(head),
       ...[
         'pictures.spec.mjs',
+        'cases.mjs',
+        '../../scripts/storybook-globals.mjs',
         'states.mjs',
         'playwright.config.mjs',
-        '../../tests/fixtures/palettes/custom.css',
+        '../fixtures/palettes/custom.css',
       ].map((file) => hash(readFileSync(new URL(file, import.meta.url)))),
     ]),
   );
@@ -123,11 +125,12 @@ async function main() {
       ['rev-parse', '--verify', '--end-of-options', values.base + '^{commit}'],
       { encoding: 'utf8' },
     ).trim();
-  const base = values.shard
-    ? '.visual/base'
-    : values.gallery
-      ? '.visual/current'
-      : '.visual/bases/' + sha + '-' + key;
+  const base =
+    values.shard && process.env.CI
+      ? '.visual/base'
+      : values.gallery
+        ? '.visual/current'
+        : '.visual/bases/' + sha + '-' + key;
   if (values.gallery) rmSync(base, { recursive: true, force: true });
   mkdirSync(join(base, 'pictures'), { recursive: true });
   const index = join(base, 'index.json');
