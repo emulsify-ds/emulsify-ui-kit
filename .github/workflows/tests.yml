@@ -239,8 +239,9 @@ jobs:
     steps:
       - name: Require every selected job
         env:
-          JOBS: ${{ toJSON(needs) }}
+          VALIDATE: ${{ needs.validate.result }}
+          EXPECTED: ${{ needs.validate.outputs.docs == 'true' && 'skipped' || 'success' }}
+          RESULTS: ${{ toJSON(needs) }}
         run: |
-          jq -e '.validate.result == "success" and
-            (if .validate.outputs.docs == "true" then "skipped" else "success" end) as $expected |
-            all(del(.validate)[]; .result == $expected)' <<< "$JOBS"
+          test "$VALIDATE" = success
+          jq -e --arg expected "$EXPECTED" 'all(del(.validate)[]; .result == $expected)' <<< "$RESULTS"
