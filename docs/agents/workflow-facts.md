@@ -11,3 +11,5 @@ Honor the user's explicit stop conditions. Stop and ask when repository instruct
 - Work from source when a generated asset or index disagrees with it. Find the regeneration command under [Setup and commands](../../AGENTS.md#setup-and-commands) and verify the regenerated result.
 
 Temporary Markdown-only workflow check.
+
+A second push should replace the running check.
