@@ -15256,6 +15256,7 @@
             "#{space(8)}"
           ],
           "--teaser-radius": [
+            "calc(var(--r-lg) + 2px)",
             "var(--r-lg)",
             "var(--r-md)",
             "var(--r-sm)"

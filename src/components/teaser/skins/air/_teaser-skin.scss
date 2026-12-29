@@ -115,7 +115,7 @@ $stretched: ':has(.teaser__heading-link--stretched)';
   }
 
   .teaser {
-    --local-teaser-radius: var(--teaser-radius, var(--r-lg));
+    --local-teaser-radius: var(--teaser-radius, calc(var(--r-lg) + 2px));
     @include glass.pointer-light;
 
     color: var(--teaser-color, var(--clr-body));
