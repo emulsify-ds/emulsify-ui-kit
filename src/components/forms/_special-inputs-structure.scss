@@ -59,10 +59,6 @@
       }
     }
 
-    &:dir(rtl) {
-      --forms-range-direction: to left;
-    }
-
     &::-moz-range-track {
       @include range-track;
     }

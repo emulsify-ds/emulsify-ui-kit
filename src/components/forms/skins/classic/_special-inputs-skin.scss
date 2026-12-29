@@ -37,6 +37,10 @@
   :where(.form-item input[type='range'], input.form-range) {
     font-size: max(font-size('small'), 1em);
 
+    &:dir(rtl) {
+      --forms-range-direction: to left;
+    }
+
     &::-webkit-slider-runnable-track {
       --forms-range-fill: var(--clr-link);
 

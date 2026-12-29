@@ -32,6 +32,8 @@
 
     &:checked::after {
       @include state-enter;
+
+      scale: 1;
     }
 
     &:not(:checked)::after {

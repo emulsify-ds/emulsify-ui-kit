@@ -66,20 +66,4 @@ $summary-gap: 0.5em;
   :where(.disclosure__text, .disclosure__excerpt) {
     @include formatted-text-structure;
   }
-
-  @supports selector(details::details-content) and
-    (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
-    @include motion-safe {
-      .disclosure__details {
-        &::details-content {
-          overflow: clip;
-          block-size: 0;
-        }
-
-        &[open]::details-content {
-          block-size: auto;
-        }
-      }
-    }
-  }
 }
