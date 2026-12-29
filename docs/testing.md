@@ -1,6 +1,6 @@
 # Testing the UI Kit
 
-Start with `nvm use` and `npm ci`. Run `npm run validate` for every change. Use the rows that apply to choose additional checks. For browser checks set `PUPPETEER_EXECUTABLE_PATH` to Chrome. On headless Linux use `EMULSIFY_TEST_HEADED=1 xvfb-run -a` before commands that exercise a pointer.
+Start with `nvm use` and `npm ci`. Run `npm run validate` for every change. Use the rows that apply to choose additional checks. For Puppeteer checks set `PUPPETEER_EXECUTABLE_PATH` to Chrome. On headless Linux use `EMULSIFY_TEST_HEADED=1 xvfb-run -a` before commands that exercise a pointer.
 
 ## Before pushing
 
@@ -8,9 +8,9 @@ Start with `nvm use` and `npm ci`. Run `npm run validate` for every change. Use 
 | --- | --- |
 | Markdown outside `src/` | `npm run validate` |
 | Component, story, guide or component docs in `src/` | `npm run validate`, `npm run a11y` and the affected checks below in one skin. Check the rendered result, including keyboard use, visible focus, names, reflow at 320px and the no-script view. CI covers the other skins. |
-| Markup, CSS or layout | Capture [parity](styling.md#check-computed-style-parity) before editing, then compare the same cases. Run `test:layout`, `test:forced-colors` and `test:text-spacing`. For paint changes, include `test:rendered-contrast` for the affected stories. |
+| Markup, CSS or layout | Check the [visual report](#review-visual-changes). Run `test:layout`, `test:forced-colors` and `test:text-spacing`. For paint changes, include `test:rendered-contrast` for the affected stories. |
 | Interactions, glass or motion | Run `test:states`, `test:glass`, `test:pointer-light`, `test:motion` or `test:deep-links` as applicable. Check reduced preferences and touch. |
-| Tokens, colorways, skins or Storybook | Build tokens, check contrast and run the relevant editor and toolbar checks. Compare inventory for changed controls, stories or Docs. |
+| Tokens, colorways, skins or Storybook | Build tokens, check contrast and run the relevant editor and toolbar checks. For Core or Storybook upgrades, capture and compare both inventory and style parity. |
 | Install, dependency or CI | Run `npm run validate`, build Storybook, run the checks you changed and exercise the affected install or workflow. |
 | Release record or publishing | Run `npm run validate`. Use `npm run test:release` for a quicker check while editing. |
 
@@ -18,7 +18,7 @@ Run `npm run tokens:build` and `npm run components:index` before pushing. Commit
 
 ## Run one check
 
-`npm run a11y` builds Storybook and verifies sidebar order itself. Other browser commands use the static `.out/` directory. Build once after source changes, then run just the command you need. For example, these commands check one skin, one group of stories and a single story respectively.
+`npm run a11y` builds Storybook and verifies sidebar order itself. The visual commands also build Storybook. Other browser commands use the static `.out/` directory. Build once after source changes, then run just the command you need. For example, these commands check one skin, one group of stories and a single story respectively.
 
 ```sh
 npm run storybook-build
@@ -33,9 +33,33 @@ A shard is one part of an ordered set of checks. For example, `--shard 1/2` take
 
 To reproduce Firefox locally, run `npx puppeteer browsers install firefox`, then `env -u PUPPETEER_EXECUTABLE_PATH npm run test:motion -- --browser firefox` or the same command with `test:states`. The Firefox selections exercise shared overlays, entrances, link underlines and Action Menu.
 
+## Review visual changes
+
+[Visual changes](../.github/workflows/visual.yml) compares each pull request with its base. Open the **Merge visual report** summary to see every new, removed or changed picture by story, skin, variation and width. Download the linked report, extract it, then run `npx playwright show-report <extracted-directory>`. Search by story or skin and choose a difference to see the base, proposed picture, diff and slider. New and removed pictures have a single attachment.
+
+If the differences are intentional, the reviewer adds **visual-approved**. This updates **Visual changes** using the completed report for that head and base. It does no capture. Remove the label to withdraw approval. A new push needs a new review. Before the workflow reaches the default branch, GitHub may leave the old label visible on forks. Remove it before approving the new report. A failed capture, missing report or expired artifact needs a successful comparison first.
+
+### Compare locally
+
+```sh
+git fetch origin
+npm run test:visual -- --grep teaser
+npm run test:visual -- --base origin/release-2.x
+npx playwright show-report .visual/report
+npm run visual:gallery
+```
+
+The visual commands build Storybook and use Playwright’s pinned Chromium. The first run downloads it if needed. On a fresh Linux host install its system libraries with `npx playwright install --with-deps chromium`. Use a trusted base ref since its install and build scripts run in a temporary Git worktree. The default is `origin/release-2.x`. Use `--grep` with a case-insensitive regular expression for the story ID, state or profile. A local comparison exits nonzero for differences. The gallery shows the working tree alone. Open `.visual/gallery/index.html` and choose a component, then select a picture for full size.
+
+The branch supplies the cases for both builds. Each runner compares PNGs from the same platform. Full tests prepares the base cache and uploads **storybook-gallery** after a merge. CI keys each of three shards by commit, Playwright version, platform, capture settings and cases. On a miss the shard builds the base and captures it first. Local bases live under the ignored `.visual/bases/`. No screenshots belong in Git.
+
+At 1280px the check covers Air and Classic in light and dark and Structure only in light. It adds Air light at 390px. Full pages lock their colors, so each has one desktop picture per skin, plus an explicit custom palette preview. [Additional cases](../scripts/storybook-cases.mjs) select specific controls, palettes and open panels. The mobile Token Reference uses four adjoining PNGs. Captures wait for fonts and decoded images, finish finite animations, freeze loops at 500ms, pause media, hide the caret and suppress native video controls. Photos stay visible. The comparison allows up to 20 differing pixels at a threshold of 0.1.
+
+Keep checking accessible names, roles, focus, motion, contrast ratios and layout shifts separately. For Core and Storybook upgrades also capture [computed style parity](styling.md#check-computed-style-parity) and the [Storybook inventory](storybook-conventions.md#compare-storybook-builds) before upgrading, then compare afterwards. Other changes use the visual report for before and after evidence.
+
 ## Where checks run
 
-[Tests](../.github/workflows/tests.yml) runs on pull requests. A newer push cancels the previous run. Only **validate** and the final **Checks passed** result run for Markdown changes outside `src/`. The PR from this repository’s `release-2.x` to `main` uses the source branch’s Full tests.
+[Tests](../.github/workflows/tests.yml) runs on pull requests. A newer push cancels the previous run. For Markdown changes outside `src/`, Tests runs only **validate** and **Checks passed**. The separate [visual workflow](#review-visual-changes) also runs on these PRs. The PR from this repository’s `release-2.x` to `main` uses the source branch’s Full tests.
 
 [Full tests](../.github/workflows/full-tests.yml) runs on pushes to `release-2.x` and `main` with four concurrent jobs per run. A later push to the same branch replaces the old run. Adding **full-tests** requests up to twelve jobs at once for the current PR commit. A push cancels an older request. If you need another full run after a fix, remove and reapply the label once the new commit is ready. Once the workflow reaches the default branch, it can also be started manually. **Full tests passed** reports the combined result.
 
@@ -63,6 +87,8 @@ To reproduce Firefox locally, run `npx puppeteer browsers install firefox`, then
 | `test:rendered-contrast` | Actual text and control edges pass at rest, through interaction midpoints and when settled. | Full, three skins with the installed palette and no settings | See [group times](2.0/164/README.md) |
 | `test:palette-reach` | Both test palettes reach every installed mapping in light and dark. | Full | See [palette times](2.0/164/README.md) |
 | `test:render-cases` and `test:compare-render` | Export Twig.js cases and compare deployed PHP output, including strict Drupal schemas. | PR for Drupal 11.4 Air and WordPress, Full for Drupal 11.4 Structure only and Drupal 12 Air | 2–5 min with setup |
+| `test:visual` | The base and PR match or the reviewer approved the differences. | PR, three shards | Target 6 min cached, 12 min cold |
+| `visual:gallery` | All snapshots are available side by side. | Full and local | One capture per picture |
 | `test:parity` | Computed styles and geometry match a saved build. | Local, [capture and compare](styling.md#check-computed-style-parity) | Depends on selection |
 | `test:storybook-inventory` | The sidebar, Controls and Docs match a saved build. | Local, [capture and compare](storybook-conventions.md#compare-storybook-builds) | Depends on build |
 

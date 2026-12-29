@@ -57,6 +57,8 @@ The final command should print nothing. The local cache contains the preview com
 
 ## Compare Storybook builds
 
+For everyday changes, use the [visual comparison](testing.md#review-visual-changes). Put extra visual states in `visualPreviews()` in [storybook-cases.mjs](../scripts/storybook-cases.mjs), including the public control arguments and any readiness selector. Use [prepareState](../tests/visual/states.mjs) when a picture requires an interaction. Keep visual-only states separate from the contrast matrix.
+
 Before upgrading Storybook or Core, save the inventory alongside the [computed style parity captures](styling.md#check-computed-style-parity). Keep the files outside the checkout. The inventory checks story and Docs IDs, sidebar order, toolbar choices, addon tabs, controls and Docs content in Chrome.
 
 ```sh

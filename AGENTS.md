@@ -31,6 +31,8 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run build` | Build Drupal SDCs in `components/` and shared files in `dist/{base,layout,assets}/`. [Deploy without source](docs/migration-2.0.md#deploy-the-drupal-build). |
 | `npm run storybook` | Start the Storybook development server on port 6006. |
 | `npm run storybook-build` | Build Drupal assets and export static Storybook to `.out/`. |
+| `npm run test:visual -- --grep teaser` | [Compare pictures with the base](docs/testing.md#review-visual-changes). Omit the filter for all stories. |
+| `npm run visual:gallery` | Build an offline gallery with the skins side by side. |
 | `npm run test:storybook-inventory` | [Compare stories and Docs across builds](docs/storybook-conventions.md#compare-storybook-builds). |
 | `npm run lint` | Run ESLint and Stylelint. |
 | `npm test` | Run the Jest suite with coverage. |
@@ -61,7 +63,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run tokens:check` | Check colorway contrast and validate CSS skin settings with `--settings <file>`. [Theme files](docs/styling.md#theme-files) · [Skin settings files](docs/styling.md#skin-settings-files) |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
-Use the [testing guide](docs/testing.md) to choose local checks, read CI results and rerun a failed job. Add `full-tests` once when a PR changes skins, colors, motion or installs and is ready.
+Review Visual changes for each PR. Save inventory and computed style captures for Core and Storybook upgrades. Use the [testing guide](docs/testing.md) to choose local checks, read CI results and rerun a failed job. Add `full-tests` once when a PR changes skins, colors, motion or installs and is ready.
 
 ## Directory map
 

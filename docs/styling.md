@@ -877,7 +877,7 @@ Run `npm run test:palette-reach` to check that both test palettes replace the or
 
 ## Check computed style parity
 
-Build Storybook and capture a baseline before changing styles. Save captures outside the repository. Rebuild after the change, then compare against that baseline. Use the same Chromium version and installed fonts for both runs.
+Use the [visual comparison](testing.md#review-visual-changes) for everyday changes. For a Core or Storybook upgrade, build Storybook and capture a baseline alongside the [inventory](storybook-conventions.md#compare-storybook-builds) before upgrading. Save captures outside the repository. Rebuild after the change, then compare against that baseline. Use the same Chromium version and installed fonts for both runs.
 
 ```sh
 parity_dir=$(mktemp -d)
