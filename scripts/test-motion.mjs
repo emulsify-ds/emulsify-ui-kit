@@ -54,10 +54,42 @@ async function settle(page, selector) {
   );
 }
 
+// Listen from navigation, before even a cached Gallery thumbnail can load.
+// Keep the transition object, since filter can finish before scale and drop
+// out of getAnimations() while the driver is still sending the hover.
+function watchTransitions() {
+  const starts = [];
+  document.addEventListener(
+    'transitionrun',
+    (event) => {
+      const animation =
+        event.animation ??
+        event.target
+          .getAnimations({ subtree: true })
+          .find(
+            (a) =>
+              a.effect.target === event.target &&
+              a.transitionProperty === event.propertyName,
+          );
+      if (animation) starts.push(animation);
+    },
+    true,
+  );
+  window.takeTransitions = () => starts.splice(0);
+}
+
 // A 160ms fade can finish before a second WebDriver command arrives.
 // In Firefox the queued toggle can arrive on either side of the first
 // frame. Sample both in the page and read focus at the native toggle.
 function sampleMotion(query, self, toggle) {
+  function describe(animation) {
+    return {
+      property: animation.transitionProperty ?? animation.animationName,
+      easing: animation.effect.getTiming().easing,
+      pseudo: animation.effect.pseudoElement,
+      duration: animation.effect.getTiming().duration,
+    };
+  }
   function animations(node) {
     if (!node) return [];
     return node
@@ -65,32 +97,23 @@ function sampleMotion(query, self, toggle) {
       .filter(
         (a) => a.playState === 'running' && (!self || a.effect.target === node),
       )
-      .map((animation) => ({
-        property: animation.transitionProperty ?? animation.animationName,
-        easing: animation.effect.getTiming().easing,
-        pseudo: animation.effect.pseudoElement,
-        duration: animation.effect.getTiming().duration,
-      }));
+      .map(describe);
   }
   const sample = { running: [] };
   if (!toggle) {
-    // Capture short feedback in the page. By the next driver round trip
-    // only the longer shadow transition may still be running. Some actions
-    // insert the target, so look it up when the transition actually starts.
-    function onStart(event) {
-      const target = document.querySelector(query);
-      if (!target?.contains(event.target)) return;
-      const effect = animations(target).find(
-        (item) => item.property === event.propertyName,
-      );
-      if (effect) sample.running.push(effect);
-    }
-    document.addEventListener('transitionrun', onStart, true);
+    // Ignore transitions from loading the preview or an earlier action.
+    window.takeTransitions();
+    const before = document.querySelector(query);
     return () => {
-      document.removeEventListener('transitionrun', onStart, true);
+      const node = document.querySelector(query) ?? before;
       // A key can press a control on keydown and switch it on keyup.
       // Include both, preferring the state still running at the paint.
-      sample.running.unshift(...animations(document.querySelector(query)));
+      sample.running = animations(node);
+      for (const transition of window.takeTransitions()) {
+        const { target } = transition.effect;
+        if (self ? target === node : node?.contains(target))
+          sample.running.push(describe(transition));
+      }
       return sample;
     };
   }
@@ -589,7 +612,7 @@ async function checkDisclosures({ page, open, pair, reduced, skin }) {
                   Math.abs(size - full) < 1
               : size > 0 && size < full;
           },
-          { timeout: 1500 },
+          {},
           skin,
           reduced,
           expanded,
@@ -608,7 +631,7 @@ async function checkDisclosures({ page, open, pair, reduced, skin }) {
                 Math.abs(parseFloat(style.blockSize) - body.offsetHeight) < 1
               );
             },
-            { timeout: 1500 },
+            {},
             expanded,
           );
       },
@@ -1340,37 +1363,30 @@ function panelFrame(selector, picker, opening, settled) {
 
   // Install the browser's sampler before sending the key. Starting a driver
   // poll concurrently can miss the entire 160 ms reduced-motion fade.
-  const frame = new Promise((resolve) => {
-    let next;
-    const timeout = setTimeout(() => {
-      cancelAnimationFrame(next);
-      resolve(null);
-    }, 1500);
-    function sample() {
-      const style = getComputedStyle(node, pseudo);
-      const opacity = Number(style.opacity);
-      if (!(opacity > 0 && opacity < 1)) {
-        next = requestAnimationFrame(sample);
-        return;
-      }
-      clearTimeout(timeout);
-      resolve({
-        open: picker ? node.matches(':open') : !node.hidden,
-        inert: node.inert || style.interactivity === 'inert',
-        direction: style.direction,
-        origin: style.transformOrigin.split(' ').map(parseFloat),
-        width: node.offsetWidth,
-        height: picker ? parseFloat(style.height) : node.offsetHeight,
-        opacity,
-        overlay: style.overlay,
-        scale: style.scale,
-        translate: style.translate,
-        transition: style.transition,
-      });
+  const watch = {};
+  function sample() {
+    const style = getComputedStyle(node, pseudo);
+    const opacity = Number(style.opacity);
+    if (!(opacity > 0 && opacity < 1)) {
+      watch.next = requestAnimationFrame(sample);
+      return;
     }
-    next = requestAnimationFrame(sample);
-  });
-  return { frame };
+    watch.frame = {
+      open: picker ? node.matches(':open') : !node.hidden,
+      inert: node.inert || style.interactivity === 'inert',
+      direction: style.direction,
+      origin: style.transformOrigin.split(' ').map(parseFloat),
+      width: node.offsetWidth,
+      height: picker ? parseFloat(style.height) : node.offsetHeight,
+      opacity,
+      overlay: style.overlay,
+      scale: style.scale,
+      translate: style.translate,
+      transition: style.transition,
+    };
+  }
+  watch.next = requestAnimationFrame(sample);
+  return watch;
 }
 
 /** Arm the frame sampler in the page before the driver can send the key. */
@@ -1378,7 +1394,13 @@ async function pressAndSample(page, key, label, ...sample) {
   const observer = await page.evaluateHandle(panelFrame, ...sample, false);
   try {
     await page.keyboard.press(key);
-    const frame = await observer.evaluate((watch) => watch.frame);
+    // Read the recorded intermediate frame when the actual effect ends.
+    // A missing fade still fails, even if the final style is correct.
+    await page.waitForFunction(panelFrame, {}, ...sample, true);
+    const frame = await observer.evaluate((watch) => {
+      cancelAnimationFrame(watch.next);
+      return watch.frame;
+    });
     assert.ok(frame, label + ' missing fade');
     return frame;
   } finally {
@@ -1493,7 +1515,6 @@ async function checkFloatingPanels({ page, open, reduced }) {
             up,
             label,
           });
-          await page.waitForFunction(panelFrame, {}, ...sample, true);
         }
       }
     }
@@ -1780,6 +1801,7 @@ async function checkFeedback({ open, page, pair, skin, reduced }) {
   });
 
   await open('components-gallery--gallery', '.gallery__thumbnail img');
+  await page.$eval('.gallery__thumbnail img', (image) => image.decode());
   await pair(
     '.gallery__thumbnail img',
     hover('.js-offcanvas__trigger'),
@@ -2231,6 +2253,7 @@ try {
     try {
       const page = await instance.newPage();
       page.setDefaultTimeout(8000);
+      await page.evaluateOnNewDocument(watchTransitions);
       if (!firefox)
         await page.emulateMediaFeatures([
           {

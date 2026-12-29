@@ -7,6 +7,7 @@ import { launch } from 'puppeteer';
 import { contrastRatio } from '../src/util/color.js';
 import { checkActionMenus } from './action-menu-states.mjs';
 import { checkMenus } from './menu-states.mjs';
+import { reportRecheck } from './report-recheck.mjs';
 import { checkTableStates } from './table-check.mjs';
 import {
   startPaletteServer,
@@ -225,6 +226,13 @@ async function hoverControl(page, node) {
     await node.hover();
     await settle(page);
     assert.ok(await hovered(), 'Pointer missed the control');
+    const { searchParams } = new URL(page.url());
+    const target = await node.evaluate(
+      (el) => el.id || el.classList[0] || el.localName,
+    );
+    reportRecheck(
+      `${searchParams.get('id')} (${searchParams.get('globals')}) reached ${target} on the second hover.`,
+    );
   }
 }
 

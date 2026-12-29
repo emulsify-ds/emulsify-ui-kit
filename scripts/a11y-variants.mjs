@@ -16,7 +16,12 @@ import { checkColorwayScope } from './a11y-colorway-scope.mjs';
 import { reviewFormControlContrast } from './a11y-form-control-contrast.mjs';
 import { measureRenderedContrast } from './a11y-rendered-contrast.mjs';
 import { auditStorybookInterface } from './a11y-storybook-interface.mjs';
-import { waitForStoryMotion } from './rendered-contrast-browser.mjs';
+import {
+  trackPreviewImages,
+  waitForStoryMotion,
+  waitForStoryPaint,
+} from './rendered-contrast-browser.mjs';
+import { reportRecheck } from './report-recheck.mjs';
 import { fullPageStories } from './full-page-examples.mjs';
 import {
   componentPreviews,
@@ -2123,6 +2128,7 @@ async function waitForPreview(page, signal, visible = false) {
 }
 
 async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
+  const waitForImages = trackPreviewImages(page);
   const selection = {
     ...values,
     colorway: state?.colorway ?? values.colorway,
@@ -2271,7 +2277,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   await waitForPreview(page, signal);
   // An open dialog or current menu link can still be fading when visible.
   // Use the same settled frame as the painted contrast check.
-  await page.evaluate(waitForStoryMotion);
+  await waitForStoryPaint(page, waitForImages);
   const { issues } = await pa11y(url.href, {
     ...options,
     browser,
@@ -2504,7 +2510,10 @@ try {
             return auditAttempt(browser, server.baseUrl, scan);
           },
         );
-        if (retried && issues.length === 0) passedOnRetry += 1;
+        if (retried && issues.length === 0) {
+          passedOnRetry += 1;
+          reportRecheck(`${label} passed on the second audit attempt.`);
+        }
         results[index] = issues.map(
           ({ code, selector, message }) =>
             `${label} | ${code} | ${selector} | ${message}`,

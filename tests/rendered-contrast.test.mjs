@@ -25,10 +25,12 @@ import { storybookGlobals } from '../scripts/storybook-globals.mjs';
 import tokens from '../src/base/tokens/tokens.json' with { type: 'json' };
 import { parseThemeFile } from '../src/util/theme-file.js';
 import {
+  confirmLowContrast,
   contrastMedia,
   setContrastPhoto,
   trackPreviewImages,
 } from '../scripts/rendered-contrast-browser.mjs';
+import { openOverlay } from '../scripts/contrast-overlays.mjs';
 import { createContrastMeter } from '../scripts/rendered-contrast-metrics.mjs';
 
 const { clip, edgeContrast, percentile, ratio, sample } = createContrastMeter();
@@ -618,6 +620,61 @@ test('palette reach retains the section, Banner and Container cases for every gr
       for (const args of expected) assert.ok(controls.has(args), args);
     }
   }
+});
+
+test('confirms only suspect ink once and retains other findings', async (t) => {
+  t.mock.property(process, 'env', {});
+  const log = t.mock.method(console, 'warn', () => {});
+  const page = { url: () => 'http://localhost/iframe.html?id=home' };
+  const runs = [1, 1.08, 1.1, 1.2, 3, null].map((ratio, index) => ({
+    ratio,
+    selector: 'footer',
+    text: String(index),
+    minimum: 4.5,
+  }));
+  const read = t.mock.fn(async () => [
+    { ...runs[0], ratio: 7 },
+    { ...runs[1], ratio: 1.01 },
+    { ...runs[2], text: 'different text', ratio: 7 },
+    ...runs.slice(3).map((run) => ({ ...run, ratio: 7 })),
+  ]);
+  await confirmLowContrast(page, runs, read);
+  await confirmLowContrast(page, runs.slice(3), read);
+  assert.equal(read.mock.callCount(), 1);
+  assert.deepEqual(
+    runs.map(({ ratio }) => ratio),
+    [7, 1.01, 1.1, 1.2, 3, null],
+  );
+  assert.match(log.mock.calls[0].arguments[0], /passed on second measurement/u);
+  assert.match(log.mock.calls[1].arguments[0], /failed on second measurement/u);
+});
+
+test('reacquires a detached trigger without retrying other click failures', async (t) => {
+  t.mock.property(process, 'env', {});
+  const log = t.mock.method(console, 'warn', () => {});
+  const replacement = { click: t.mock.fn() };
+  const detached = {
+    click: () => {
+      throw new Error('Node is detached from document');
+    },
+  };
+  const targets = [detached, replacement];
+  const page = {
+    waitForSelector: async () => targets.shift(),
+    $eval: async () => '#menu',
+  };
+  assert.equal(await openOverlay(page, { overlay: 'compact' }), '#menu');
+  assert.equal(replacement.click.mock.callCount(), 1);
+  assert.match(log.mock.calls[0].arguments[0], /trigger was replaced/u);
+  targets.push({
+    click: () => {
+      throw new Error('unexpected');
+    },
+  });
+  await assert.rejects(
+    openOverlay(page, { overlay: 'compact' }),
+    /unexpected/u,
+  );
 });
 
 test('browser shards partition the final scans including duplicates and extra states', () => {

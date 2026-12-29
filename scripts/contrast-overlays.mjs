@@ -1,4 +1,5 @@
 /** @file Open the kit's overlay previews before sampling their painted text. */
+import { reportRecheck } from './report-recheck.mjs';
 
 const offcanvas = {
   id: 'components-offcanvas--offcanvas',
@@ -86,12 +87,23 @@ export const overlayPreviews = Object.entries(overlays).map(
 /** Scope text sampling to the opened surface, excluding content obscured behind it. */
 export async function openOverlay(page, { overlay }) {
   const { trigger, panel, query } = overlays[overlay];
-  const triggerNode = await page.waitForSelector('#storybook-root ' + trigger, {
-    visible: true,
-  });
-  await triggerNode.click();
+  const target = '#storybook-root ' + trigger;
+  const findTrigger = () => page.waitForSelector(target, { visible: true });
+  const triggerNode = await findTrigger();
+  try {
+    await triggerNode.click();
+  } catch (error) {
+    // A responsive preview can replace the control between lookup and
+    // Puppeteer's pre-click connectedness check. Never replay a sent click.
+    if (error.message !== 'Node is detached from document') throw error;
+    const replacement = await findTrigger();
+    await replacement.click();
+    reportRecheck(
+      `${overlay} needed a second click attempt after the trigger was replaced.`,
+    );
+  }
   if (query) await page.keyboard.type(query);
-  const selector = await triggerNode.evaluate((control) => {
+  const selector = await page.$eval(target, (control) => {
     // Native popover invokers expose expanded state without an ARIA attribute.
     if (control.popoverTargetElement?.matches(':popover-open'))
       return '#' + CSS.escape(control.popoverTargetElement.id);

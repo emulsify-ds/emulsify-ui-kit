@@ -1,4 +1,4 @@
-/** Divide the final ordered checks, including every variant, across CI jobs. */
+/** @file Divide the final ordered checks, including every variant, across CI jobs. */
 export function checkShard(value = '1/1') {
   const [index, count] = value.split('/').map(Number);
   if (
