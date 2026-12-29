@@ -1,0 +1,10 @@
+@use '../../../base' as *;
+
+@include skin(base) {
+  body {
+    font-family: font-family('body');
+    color: var(--clr-body);
+    color-scheme: var(--clr-scheme);
+    background-color: var(--clr-background);
+  }
+}
