@@ -51,6 +51,25 @@
         @include glass.glass-hover(control);
       }
     }
+
+    @media (width >= 30rem) {
+      .action-menu[data-action-menu-placement='beside'] > .action-menu__card {
+        --local-action-menu-origin: left;
+
+        :where([dir='rtl' i]) & {
+          --local-action-menu-origin: right;
+        }
+      }
+
+      .action-menu[data-action-menu-placement='beside'][data-action-menu-alignment='right']
+        > .action-menu__card {
+        --local-action-menu-origin: right;
+
+        :where([dir='rtl' i]) & {
+          --local-action-menu-origin: left;
+        }
+      }
+    }
   }
 
   @include actions.card(glass.hairline()) {

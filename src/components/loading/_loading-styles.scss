@@ -6,9 +6,17 @@
   .loading {
     --local-loading-label: none;
     --local-loading-bar-size: var(--local-loading-thickness);
-    --local-loading-ring-size: var(--local-loading-diameter);
+    --local-loading-ring-size: 32px;
 
     gap: space(8);
+
+    &[data-loading-size='small'] {
+      --local-loading-ring-size: 16px;
+    }
+
+    &[data-loading-size='large'] {
+      --local-loading-ring-size: 48px;
+    }
   }
 
   .loading__percentage {

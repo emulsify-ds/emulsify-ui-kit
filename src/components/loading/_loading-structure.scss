@@ -2,7 +2,6 @@
 
 @include structure {
   .loading {
-    --local-loading-diameter: 32px;
     --local-loading-thickness: 4px;
 
     display: grid;
@@ -12,12 +11,10 @@
     overflow-wrap: anywhere;
 
     &[data-loading-size='small'] {
-      --local-loading-diameter: 16px;
       --local-loading-thickness: 2px;
     }
 
     &[data-loading-size='large'] {
-      --local-loading-diameter: 48px;
       --local-loading-thickness: 8px;
     }
 
