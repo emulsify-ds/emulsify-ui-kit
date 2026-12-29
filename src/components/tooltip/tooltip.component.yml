@@ -1,0 +1,120 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Tooltip
+description: Names a control or explains it in a small popover.
+group: Components
+status: experimental
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once
+props:
+  type: object
+  required: [tooltip__id]
+  properties:
+    tooltip__id:
+      type: string
+      title: ID
+      description: Unique ID of the popover on this page.
+      pattern: '^\S+$'
+      examples: [opening-hours]
+    tooltip__type:
+      type: [string, 'null']
+      title: Type
+      description: Show a short plain label or a rich explanation.
+      enum: [plain, rich, null]
+      default: plain
+      examples: [rich]
+    tooltip__placement:
+      type: [string, 'null']
+      title: Placement
+      description: Preferred side of the control. Start and end follow the writing direction.
+      enum: [above, below, start, end, null]
+      default: above
+    tooltip__text:
+      type: [string, 'null']
+      title: Text
+      description: One short line of plain text for the control.
+      examples: [Download schedule]
+    tooltip__label:
+      type: [string, 'null']
+      title: Label
+      description: Name of the info button and of a rich group without a heading.
+      default: More information
+    tooltip__heading:
+      type: [string, 'null']
+      title: Heading
+      description: Optional title for a rich tooltip.
+      default: null
+      examples: [Opening hours]
+    tooltip__actions:
+      type: [array, 'null']
+      title: Actions
+      description: Up to two links or buttons after the explanation.
+      maxItems: 2
+      default: null
+      examples:
+        - - text: View schedule
+            url: /schedule
+      items:
+        type: object
+        required: [text]
+        properties:
+          text:
+            type: string
+            title: Label
+            description: Short verb phrase naming the action.
+          url:
+            type: [string, 'null']
+            title: Destination
+            description: URL for a link. Omit it for a button.
+          button_type:
+            type: [string, 'null']
+            title: Button type
+            description: Native type for a button.
+            enum: [button, submit, reset, null]
+          attributes:
+            type: [object, 'null']
+            title: Attributes
+            description: Plain map of attributes for the link or button.
+    tooltip__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: tooltip
+    tooltip__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    tooltip__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    tooltip__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    tooltip__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.
+slots:
+  tooltip__trigger_content:
+    title: Trigger
+    description: One rendered button or, for plain text, a link. Not formatted.
+  tooltip__content:
+    title: Explanation
+    description: Short rendered explanation for a rich tooltip. Not formatted.

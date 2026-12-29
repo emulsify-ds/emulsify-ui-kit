@@ -985,6 +985,11 @@
           "dependency": ["cta", "heading", "image", "text", "video"]
         },
         {
+          "name": "tooltip",
+          "structure": "components",
+          "dependency": ["cta"]
+        },
+        {
           "name": "video",
           "structure": "components",
           "required": true,

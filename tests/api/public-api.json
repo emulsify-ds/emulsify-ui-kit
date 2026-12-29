@@ -14545,6 +14545,204 @@
           }
         },
         "slots": []
+      },
+      "tooltip": {
+        "behavior": "emulsifyTooltip",
+        "block": "tooltip",
+        "dataAttributes": {
+          "data-tooltip-instant": [],
+          "data-tooltip-measuring": [],
+          "data-tooltip-placement": [
+            "above",
+            "below",
+            "end",
+            "start"
+          ],
+          "data-tooltip-positioned": [],
+          "data-tooltip-side": [
+            "above",
+            "below",
+            "left",
+            "right"
+          ],
+          "data-tooltip-type": [
+            "plain",
+            "rich"
+          ]
+        },
+        "elements": [
+          "tooltip__actions",
+          "tooltip__content",
+          "tooltip__heading",
+          "tooltip__panel",
+          "tooltip__trigger"
+        ],
+        "events": {
+          "dispatches": [],
+          "handles": []
+        },
+        "hooks": [],
+        "jsHooks": [
+          "js-tooltip",
+          "js-tooltip__panel"
+        ],
+        "modifiers": [],
+        "props": {
+          "tooltip__actions": {
+            "items": {
+              "nullable": false,
+              "properties": {
+                "attributes": {
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "object"
+                  ]
+                },
+                "button_type": {
+                  "enum": [
+                    "button",
+                    "reset",
+                    "submit",
+                    null
+                  ],
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "string"
+                  ]
+                },
+                "text": {
+                  "nullable": false,
+                  "required": true,
+                  "type": [
+                    "string"
+                  ]
+                },
+                "url": {
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "string"
+                  ]
+                }
+              },
+              "type": [
+                "object"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "tooltip__additional_classes": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "tooltip__attributes": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "object"
+            ]
+          },
+          "tooltip__base_class": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "tooltip__blockname": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "tooltip__heading": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "tooltip__id": {
+            "nullable": false,
+            "required": true,
+            "type": [
+              "string"
+            ]
+          },
+          "tooltip__label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "tooltip__modifiers": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "tooltip__placement": {
+            "enum": [
+              "above",
+              "below",
+              "end",
+              "start",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "tooltip__text": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "tooltip__type": {
+            "enum": [
+              "plain",
+              "rich",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "slots": [
+          "tooltip__content",
+          "tooltip__trigger_content"
+        ]
       }
     },
     "layouts": {}
