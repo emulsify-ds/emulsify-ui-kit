@@ -21,7 +21,7 @@ export const statePreviews = [
   { id: checkbox, state: 'indeterminate' },
   {
     id: 'guides-colorway-builder--colorway-builder',
-    args: 'draft:installed',
+    args: 'draft:default',
     state: 'colorway-builder',
   },
   { id: 'guides-skin-settings--skin-settings', state: 'skin-settings' },
