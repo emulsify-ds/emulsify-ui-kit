@@ -11,20 +11,26 @@ $container-spacings: (
 );
 
 @mixin section-spacing {
-  @include spacing.section-padding;
+  --local-section-factor: 1;
+  --local-section-top: var(--local-section-factor);
+  --local-section-bottom: var(--local-section-factor);
 
+  @include spacing.section-padding-top(var(--local-section-top));
+  @include spacing.section-padding-bottom(var(--local-section-bottom));
+
+  // Match the preset and its two edge variants, then reset the opposite edge.
   @each $spacing, $multiplier in $container-spacings {
-    &[data-component-spacing='#{$spacing}'] {
-      @include spacing.section-padding($multiplier);
+    &[data-component-spacing|='#{$spacing}'] {
+      --local-section-factor: #{$multiplier};
     }
+  }
 
-    &[data-component-spacing='#{$spacing}-top'] {
-      @include spacing.section-padding-top($multiplier);
-    }
+  &[data-component-spacing$='-top'] {
+    --local-section-bottom: 1;
+  }
 
-    &[data-component-spacing='#{$spacing}-bottom'] {
-      @include spacing.section-padding-bottom($multiplier);
-    }
+  &[data-component-spacing$='-bottom'] {
+    --local-section-top: 1;
   }
 }
 
