@@ -1075,15 +1075,62 @@ in docs/2.0/refinement-prompts.md.
 Write and prove agent guides for creating a skin and a colorway.
 ```
 
-### 141 Visual review gate
+### 164 Faster checks
 
 ```text
-Implement only 141 on 2.0/141-visual-review. Follow the working agreement
+Implement only 164 on 2.0/164-faster-checks. Follow the working
+agreement in docs/2.0/refinement-prompts.md.
+
+Give a pull request its result in about 15 minutes, and run the deeper
+checks after each merge or on a label.
+```
+
+### 165 Visual tests
+
+```text
+Implement only 165 on 2.0/165-visual-tests. Follow the working agreement
 in docs/2.0/refinement-prompts.md.
 
-Require a Percy build on the release PR. Verify that snapshot discovery
-alone cannot satisfy the gate. Leave the single candidate review to the
-release reviewer.
+Compare Storybook's pictures with the base branch in Playwright, and
+remove Percy.
+```
+
+### 166 License
+
+```text
+Implement only 166 on 2.0/166-license. Follow the working agreement in
+docs/2.0/refinement-prompts.md.
+
+License the kit under GPL-2.0-or-later, and list every third-party file.
+```
+
+### 167 Tooltip
+
+```text
+Implement only 167 on 2.0/167-tooltip. Follow the working agreement in
+docs/2.0/refinement-prompts.md.
+
+Add an experimental Tooltip, with a plain and a rich type.
+```
+
+### 168 Skin Builder
+
+```text
+Implement only 168 on 2.0/168-skin-builder. Follow the working agreement
+in docs/2.0/refinement-prompts.md.
+
+Turn Skin Settings into a builder that starts from Air or Classic and
+downloads a new skin.
+```
+
+### 169 Patterns
+
+```text
+Implement only 169 on 2.0/169-patterns. Follow the working agreement in
+docs/2.0/refinement-prompts.md.
+
+Add patterns for actions, forms, loading and navigation, and a quick way
+to choose on every page.
 ```
 
 ### 142 Accessibility status
@@ -1114,7 +1161,7 @@ and lockfile for 105. Leave npm switches to R2 and R3.
 Implement only 105 on 2.0/105-integration-recheck-143. Follow the working
 agreement in docs/2.0/refinement-prompts.md. Rerun the 97l integration
 prompt and the matrix in docs/2.0/integration-checks.md on the exact
-release-2.x candidate after 143. Cover steps 99–163.
+release-2.x candidate after 143. Cover steps 99–169.
 
 Verify the Storybook theme, inventory and full-page examples. Check the
 updated components, backgrounds, motion and deep links. Inspect installed
@@ -1126,7 +1173,7 @@ revisions, results, visual differences and open reviews separately from
 
 ## Postponed prompts
 
-Keep these for the release phase. Resume only after 105 and an explicit decision to resume. Start the R4 and R5 starter drafts before publication, in parallel with kit preparation. Finish their published-package checks after R3. The other blocks each prepare one kit change. Publication and merging require separate authorization.
+Keep these for the release phase. Resume only after 105 and an explicit decision to resume. The kit releases after Core 5.0.0 and CLI 2.6.0. [The starters](#after-20-the-starters) follow the kit. Publication and merging require separate authorization.
 
 ### R1 Docs
 
@@ -1134,17 +1181,18 @@ Keep these for the release phase. Resume only after 105 and an explicit decision
 After release work resumes, implement only R1 on 2.0/r1-docs. Follow the
 working agreement in docs/2.0/refinement-prompts.md. Reconcile README,
 AGENTS, installation and migration guides, design decisions, Storybook,
-component docs, CLI examples and Drupal and WordPress starter instructions
-with the verified result of 105. Cover Structure, colorway scope, custom
-palettes, Air defaults, settings, keyboard checks and fallbacks. Test each
-documented workflow from a clean install. Record release review items and
-the changes R4 and R5 must make in the starters. Keep dependency switches
-in R2 and R3.
+component docs, CLI examples and Drupal and WordPress starter
+instructions with the verified result of 105. Cover Structure, colorway
+scope, custom palettes, Air defaults, settings, keyboard checks and
+fallbacks. Test each documented workflow from a clean install. Record
+release review items and the changes R4 and R5 must make in the
+starters. Keep dependency switches in R2 and R3. R4 and R5 follow kit
+2.0.0 and do not block R1.
 
 Give the migration guide an ordered upgrade path and a breaking-change
-index. Record the screen-reader sessions and the candidate's Percy review
-in Accessibility status. Document the Figma file's state against the kit's
-DTCG sources and any remaining Tokens Studio sync work.
+index. Record the screen-reader sessions and the candidate's visual
+review in Accessibility status. Document the Figma file's state against
+the kit's DTCG sources and any remaining Tokens Studio sync work.
 ```
 
 ### R2 Published Core
@@ -1153,61 +1201,84 @@ DTCG sources and any remaining Tokens Studio sync work.
 After R1, implement only R2 on 2.0/r2-core-release. Follow the working
 agreement in docs/2.0/refinement-prompts.md. Verify that the published
 @emulsify/core 5.0 release includes every required change from
-codex/release-5.0.0 (emulsify-ds/emulsify-core#352). If unavailable, report
-the exact outstanding dependency and retain the tested pin. Once available,
-switch the kit and starter checks from Git to npm. Remove the temporary
-allow-git setting and starter install flag. Point the audit and
-audit:twig-stories links in package.json back to the released Core docs.
-Reconcile Node, Storybook, CI and the lockfile. Verify clean installs, builds,
-lint, live skin switching, strict renders and the full integration checks
-from 105. Remove the temporary Core pin instructions from README.md and
-AGENTS.md. Do not publish Core.
+codex/release-5.0.0 (emulsify-ds/emulsify-core#352). If unavailable,
+report the exact outstanding dependency and retain the tested pin. Once
+available, switch the kit and starter checks from Git to npm. Remove the
+temporary allow-git setting and starter install flag. Point the audit
+and audit:twig-stories links in package.json back to the released Core
+docs. Reconcile Node, Storybook, CI and the lockfile. Verify clean
+installs, builds, lint, live skin switching, strict renders and the full
+integration checks from 105. Remove the temporary Core pin instructions
+from README.md and AGENTS.md. Do not publish Core. The starters follow
+kit 2.0.0.
 ```
 
 ### R3 Published CLI
 
 ```text
 After R2, implement only R3 on 2.0/r3-cli-release. Follow the working
-agreement in docs/2.0/refinement-prompts.md. Verify published Emulsify CLI
-2.6.0 supports 97b's colorway commands and upgrade behavior. If it does not,
-report the gap and keep the existing pin and minimum unchanged. Once verified,
-replace CI's packed branch build with the published package, set
-minimumCliVersion to the verified minimum, and align starter instructions.
-Repeat the install matrix, edited-file migrations and reinstall checks
-against published Core and CLI. Remove the CLI pin and scratch build
-commands from AGENTS.md. Do not publish the CLI.
+agreement in docs/2.0/refinement-prompts.md. Verify published Emulsify
+CLI 2.6.0 supports 97b's colorway commands and upgrade behavior. If it
+does not, report the gap and keep the existing pin and minimum
+unchanged. Once verified, replace CI's packed branch build with the
+published package, set minimumCliVersion to the verified minimum, and
+align starter instructions. Repeat the install matrix, edited-file
+migrations and reinstall checks against published Core and CLI. Remove
+the CLI pin and scratch build commands from AGENTS.md. Do not publish
+the CLI. Both starters follow kit 2.0.0.
 ```
+
+### R6 Release
+
+```text
+After R1–R3 are verified, prepare only R6 on 2.0/r6-release. Follow the
+working agreement in docs/2.0/refinement-prompts.md. Review the current
+state of https://github.com/emulsify-ds/emulsify-ui-kit/pull/190.
+Reconcile the step history, outstanding reviews, visual evidence,
+migration notes, dependency and starter versions, token handoff and
+proposed release merge message. Identify which earlier Percy cases have
+replacements, and preserve unresolved manual checks. R4, R5 and WP2
+follow the kit release. Finalize the release description and squash
+message. Refresh the reviewed API baseline and move docs/2.0 to
+docs/history/2.0. Update links and release tests for the new paths. Run
+the release suite and final 97l matrix on the exact candidate. Return
+the proposed PR update, release notes and a go/no-go recommendation with
+evidence. Leave merge, tags and publication to the release owner.
+```
+
+## After 2.0: the starters
+
+Start R4 and R5 once Core 5.0.0, CLI 2.6.0 and the kit 2.0.0 are published. Neither starter blocks those releases.
 
 ### R4 Drupal starter
 
 ```text
 Prepare R4 in emulsify-ds/emulsify-drupal as a draft PR on a topic
-branch from the branch its contributor guide names for new work. Follow its
-guidance and, where it applies, the working agreement in the kit's
-docs/2.0/refinement-prompts.md. First read the Cascade layers and Platform
-defaults notes in the kit's docs/styling.md.
+branch from the branch its contributor guide names for new work. Follow
+its guidance and, where it applies, the working agreement in the kit's
+docs/2.0/refinement-prompts.md. First read the Cascade layers and
+Platform defaults notes in the kit's docs/styling.md.
 
-Move the parent theme's global CSS into @layer emulsify.platform, so layered
-component libraries and unlayered theme CSS both beat it. On a site with
-core and contrib CSS and no component library, check that its 24px targets
-still apply, or report what overrides them. Document core and contrib
-conflicts, such as Normalize, with the kit's libraries-override or layered
-import recipe. Document how a generated theme loads a component library's
-global CSS and the kit's theme and skin settings files, with commented-out
-Whisk examples that keep the starter library-neutral.
+Move the parent theme's global CSS into @layer emulsify.platform, so
+layered component libraries and unlayered theme CSS both beat it. On a
+site with core and contrib CSS and no component library, check that its
+24px targets still apply, or report what overrides them. Document core
+and contrib conflicts, such as Normalize, with the kit's
+libraries-override or layered import recipe. Document how a generated
+theme loads a component library's global CSS and the kit's theme and
+skin settings files, with commented-out Whisk examples that keep the
+starter library-neutral.
 
-Start before Core 5.0.0 and CLI 2.6.0 publish. Use Core's release branch
-and the CLI candidate from 143. Correct the recheck's starter defaults
-for the global library, logo, Twig namespaces and tools. Smoke-test a
+Use the published Core, CLI and kit. Correct the starter defaults for
+the global library, logo, Twig namespaces and tools. Smoke-test a
 deployed page without src/. Check its assets, keyboard operation and
 no-script Accordion answers with the starter's actual CSS.
 
-After R3, switch to published packages in R4b. In separate commits,
-allow published @emulsify/core 5.0 and the Node and Storybook versions
-it requires. Generate a theme, install the kit with the published CLI,
-and run the starter's lint, docs and generated-theme checks. Report what
-the starter release must include before R6 and whether it is a major
-release. Leave merges, releases and publication to the starter's
+In separate commits, allow published @emulsify/core 5.0 and the Node and
+Storybook versions it requires. Generate a theme, install the kit with
+the published CLI, and run the starter's lint, docs and generated-theme
+checks. Report what the starter release must include and whether it is a
+major release. Leave merges, releases and publication to the starter's
 maintainers.
 ```
 
@@ -1215,45 +1286,25 @@ maintainers.
 
 ```text
 Prepare R5 in emulsify-ds/emulsify-wordpress as a draft PR on a topic
-branch from the branch its contributor guide names for new work. Follow its
-guidance and, where it applies, the working agreement in the kit's
-docs/2.0/refinement-prompts.md. First read the Cascade layers and Platform
-defaults notes in the kit's docs/styling.md.
+branch from the branch its contributor guide names for new work. Follow
+its guidance and, where it applies, the working agreement in the kit's
+docs/2.0/refinement-prompts.md. First read the Cascade layers and
+Platform defaults notes in the kit's docs/styling.md.
 
 Let a child theme stop the parent's theme.json element and layout styles
-from overriding a layered component library. Use the smallest supported way
-in the WordPress versions the theme targets, such as printing those rules
-in @layer emulsify.platform or removing them through the child's
-theme.json. Make it an opt-in, keep today's output for sites that don't opt
-in, and add a smoke test of the global styles with and without it. Document
-the opt-in, and how a child theme loads a component library's global CSS
-and the kit's theme and skin settings files.
+from overriding a layered component library. Use the smallest supported
+way in the WordPress versions the theme targets, such as printing those
+rules in @layer emulsify.platform or removing them through the child's
+theme.json. Make it an opt-in, keep today's output for sites that don't
+opt in, and add a smoke test of the global styles with and without it.
+Document the opt-in, and how a child theme loads a component library's
+global CSS and the kit's theme and skin settings files.
 
-Start before Core 5.0.0 and CLI 2.6.0 publish. Use Core's release branch
-and the CLI candidate from 143. After R3, switch to published packages
-in R5b. In separate commits, allow published @emulsify/core 5.0 and the Node
-and Storybook versions it requires. Generate a child theme, install the kit
-with the published CLI, and run the starter's lint, PR, docs and
-generated-theme checks. Report what the starter release must include before
-R6 and whether it is a major release. Prepare the WordPress starter's
-release PR in WP2. Leave merges, releases and publication to the
-starter's maintainers.
-```
-
-### R6 Release
-
-```text
-After R1–R5 are verified, prepare only R6 on 2.0/r6-release. Follow the
-working agreement in docs/2.0/refinement-prompts.md. Review the current
-state of https://github.com/emulsify-ds/emulsify-ui-kit/pull/190. Reconcile
-the step history, outstanding reviews, visual evidence, migration notes,
-dependency and starter versions, token handoff and proposed release merge
-message. Identify which earlier Percy cases have replacements, and preserve
-unresolved manual checks. Verify R4b, R5b and WP2. Finalize the release
-description and squash message. Refresh the reviewed API baseline and
-move docs/2.0 to docs/history/2.0. Update links and release tests for
-the new paths. Run the release suite and final 97l matrix on the
-exact candidate. Return the proposed PR update, release notes and a go/no-go
-recommendation with evidence. Leave merge, tags and publication to the
-release owner.
+Use the published Core, CLI and kit. In separate commits, allow
+@emulsify/core 5.0 and the Node and Storybook versions it requires.
+Generate a child theme, install the kit with the published CLI, and run
+the starter's lint, PR, docs and generated-theme checks. Report what the
+starter release must include and whether it is a major release. Prepare
+the WordPress starter's release PR in WP2. Leave merges, releases and
+publication to the starter's maintainers.
 ```

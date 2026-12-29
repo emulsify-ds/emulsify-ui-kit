@@ -38,7 +38,8 @@ Emulsify Tools resolves all four Twig namespaces without the Components module.
 See docs/migration-2.0.md for the upgrade from 1.x.
 
 BREAKING CHANGE: Use Node.js 26.13.0 or later, @emulsify/core ^5.0.0, Emulsify CLI 2.6.0 or later
-and the matching Drupal or WordPress starter release. Review the kit’s GPL-3.0-or-later license.
+and a compatible starter for your platform. Drupal and WordPress starter releases follow kit 2.0.0.
+Review the kit’s GPL-3.0-or-later license.
 
 BREAKING CHANGE: Back up 1.x customizations before reinstalling. Install the skin and colorways
 with --skin and --colorways, check system.skin in project.emulsify.json and port local edits. Keep
