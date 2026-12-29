@@ -3,7 +3,6 @@
  */
 import { renderTwig } from '@emulsify/core/storybook';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { actionMenuExamples } from '../../util/storybook-section-states.js';
 import {
   storybookContainerContext,
   withStorybookContainer,
@@ -216,7 +215,7 @@ export default {
         'mail',
       ]),
   ],
-  parameters: { docs, percy: { additionalSnapshots: actionMenuExamples } },
+  parameters: { docs },
   render: renderTwig(withStorybookContainer(render), {
     context: storybookContainerContext,
   }),

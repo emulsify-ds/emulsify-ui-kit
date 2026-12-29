@@ -45,31 +45,7 @@ const mediaImage = {
 export default {
   title: 'Components/Page Title',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Page Title: With Breadcrumbs',
-          args: {
-            showBreadcrumbs: true,
-            showOverline: false,
-            showSubheading: false,
-            showPrimaryCta: false,
-          },
-        },
-        {
-          name: 'Components/Page Title: With Media',
-          args: {
-            showMedia: true,
-            showOverline: false,
-            showPrimaryCta: false,
-          },
-          globals: { colorwayVariation: 'dark' },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({
       width,

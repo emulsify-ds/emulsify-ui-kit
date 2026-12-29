@@ -19,18 +19,7 @@ const fixture = argsFromSchema(schema.props);
 export default {
   title: 'Components/Detail List',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      name: 'Components/Detail List: Default',
-      additionalSnapshots: [
-        {
-          name: 'Components/Detail List: Dark',
-          globals: { colorwayVariation: 'dark' },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({ width, colorway, colorwayVariation }) =>
       template({

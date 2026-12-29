@@ -224,26 +224,6 @@ export default {
     docs,
     hasPageMain: true,
     controls: { exclude: ['barAtMiddle'] },
-    percy: {
-      waitForSelector: '.js-jump-menu [aria-current="true"]',
-      additionalSnapshots: [
-        {
-          name: 'Components/Navigation/Jump Menu: Bar',
-          args: { jump_menu__layout: 'bar', jump_menu__targets: 'sections' },
-        },
-        {
-          name: 'Components/Navigation/Jump Menu: Narrow Bar',
-          args: {
-            jump_menu__layout: 'bar',
-            generateFromHeadings: true,
-            barAtMiddle: true,
-          },
-          widths: [320],
-          responsiveSnapshotCapture: true,
-          waitForSelector: '.jump-menu[data-menu-scroll-state="both"]',
-        },
-      ],
-    },
   },
   args: {
     ...widthControls.args,

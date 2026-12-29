@@ -527,7 +527,7 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
       await document.fonts.ready;
     });
     // Observe live motion for the full CLS window, then measure overflow
-    // at the same frame as the Loading snapshots in Percy.
+    // at the same frame as the Loading snapshots.
     if (id === loadingStory) {
       await page.$eval('.loading', (loading) => {
         for (const animation of loading.getAnimations({ subtree: true })) {

@@ -47,17 +47,7 @@ const appearance = { category: 'Appearance' };
 export default {
   title: 'Components/Offcanvas',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Offcanvas: Modal',
-          args: { offcanvas__type: 'modal' },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   args: {
     ...widthControls.args,
     offcanvas__type,

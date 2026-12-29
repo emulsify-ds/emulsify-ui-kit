@@ -172,7 +172,7 @@ export function contrastCases(stories, colorways, values) {
           photos.map((heroPhoto) => ({ ...preview, heroPhoto, heroTexture })),
         ),
       ];
-    // Banner's original Percy cases still check both toolbar choices.
+    // Banner's gradient cases already check both toolbar choices.
     // Exercise the additional photos once per colorway and setting.
     if (
       controls?.banner__style !== 'overlay' ||

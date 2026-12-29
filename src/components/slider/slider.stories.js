@@ -28,7 +28,6 @@ const {
 const appearance = { category: 'Appearance' };
 const content = { category: 'Content' };
 const behavior = { category: 'Behavior' };
-const ready = '[data-slider-ready]';
 // Optional examples are available when their components are installed.
 const slideComponents = import.meta.env
   ? import.meta.glob(
@@ -202,34 +201,7 @@ const contentFixtures = {
 export default {
   title: 'Components/Slider',
   tags: ['autodocs', 'experimental'],
-  parameters: {
-    docs,
-    percy: {
-      waitForSelector: ready,
-      additionalSnapshots: [
-        ...(teaserTemplate
-          ? [
-              {
-                name: 'Components/Slider: Teasers',
-                args: { slideContent: 'teasers' },
-              },
-            ]
-          : []),
-        {
-          name: 'Components/Slider: Active State Pager',
-          args: { slider__pager: 'active-state' },
-          waitForSelector: `${ready} .js-slider__dot[aria-current="true"]`,
-        },
-        {
-          name: 'Components/Slider: Current Total Pager',
-          args: {
-            slider__controls: 'stacked',
-            slider__pager: 'current-total',
-          },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({
       width,

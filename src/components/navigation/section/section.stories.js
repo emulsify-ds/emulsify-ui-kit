@@ -23,20 +23,7 @@ const fixture = argsFromSchema(schema.props);
 export default {
   title: 'Components/Navigation/Section',
   tags: ['autodocs', 'experimental'],
-  parameters: {
-    docs,
-    percy: {
-      responsiveSnapshotCapture: true,
-      waitForSelector: '.section[data-menu-responsive-mode]',
-      additionalSnapshots: [
-        {
-          name: 'Components/Navigation/Section: Narrow',
-          args: { width: 'narrow' },
-          widths: [320],
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   args: widthControls.args,
   argTypes: widthControls.argTypes,
   render: renderTwig(

@@ -3,7 +3,7 @@
  */
 
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import {
   cpSync,
   rmSync,
@@ -115,6 +115,30 @@ test('the testing guide covers every test script and a11y', () => {
     checks.filter((name) => !documented.has(name)),
     [],
   );
+});
+
+test('the retired visual service stays out of the repository', () => {
+  const name = 'percy';
+  const options = { cwd: root, encoding: 'utf8' };
+  const files = execFileSync(
+    'git',
+    ['ls-files', '-z', '--', ':(icase)*' + name + '*'],
+    options,
+  );
+  for (const file of files.split('\0').filter(Boolean)) {
+    assert.equal(
+      statSync(resolve(root, file), { throwIfNoEntry: false }),
+      undefined,
+      file,
+    );
+  }
+  const result = spawnSync(
+    'git',
+    ['grep', '-Iil', name, '--', '.', ':!tests/docs.test.mjs'],
+    options,
+  );
+  // git grep exits 1 for no matches. Treat execution errors as failures too.
+  assert.equal(result.status, 1, result.stderr || result.stdout);
 });
 
 test('AGENTS.md fits the 15 KB budget', () => {

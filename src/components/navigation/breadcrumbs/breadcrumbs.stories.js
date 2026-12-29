@@ -31,18 +31,6 @@ export default {
   parameters: {
     docs,
     controls: { exclude: ['narrowPreview'] },
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Navigation/Breadcrumbs: Narrow',
-          args: { breadcrumbCount: longTrail.length, narrowPreview: true },
-          widths: [320],
-          responsiveSnapshotCapture: true,
-          waitForSelector:
-            '.breadcrumbs[data-menu-scroll-state="start"] .js-menu__scroll[data-menu-scroll="previous"]:not([hidden])',
-        },
-      ],
-    },
   },
   render: renderTwig(
     withStorybookContainer(

@@ -97,12 +97,7 @@ const galleryItems = photos.map(
 export default {
   title: 'Components/Gallery',
   tags: ['autodocs', 'experimental'],
-  parameters: {
-    docs,
-    percy: {
-      waitForSelector: '.js-gallery [data-offcanvas-ready]',
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({
       width,

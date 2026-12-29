@@ -46,61 +46,7 @@ export default {
   title: 'Components/CTA',
   tags: ['autodocs'],
   loaders: [() => loadStorybookIcons(['arrow-left', 'arrow-right'])],
-  parameters: {
-    docs,
-    percy: {
-      name: 'Components/CTA: Primary',
-      additionalSnapshots: [
-        {
-          name: 'Components/CTA: Secondary',
-          args: {
-            ctaStyle: 'secondary',
-            ctaIcon: 'arrow-left',
-            cta__icon_position: 'left',
-            cta__text: 'Back to overview',
-          },
-        },
-        {
-          name: 'Components/CTA: Link',
-          args: {
-            ctaStyle: 'link',
-            ctaIcon: 'arrow-right',
-            cta__text: 'Explore the library',
-          },
-        },
-        {
-          name: 'Components/CTA: Clean',
-          args: {
-            ctaStyle: 'clean',
-            cta__text: 'Read more about the library',
-          },
-        },
-        {
-          name: 'Components/CTA: Button',
-          args: {
-            cta__element: 'button',
-            cta__text: 'Preview selection',
-          },
-        },
-        {
-          name: 'Components/CTA: Small Danger Button',
-          args: {
-            cta__element: 'button',
-            cta__tone: 'danger',
-            cta__size: 'small',
-            cta__text: 'Delete draft',
-          },
-        },
-        {
-          name: 'Components/CTA: New Tab',
-          args: {
-            ctaStyle: 'link',
-            cta__open_in_new_tab: true,
-          },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     withStorybookContainer(
       ({

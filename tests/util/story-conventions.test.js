@@ -7,7 +7,6 @@ import { dirname, resolve } from 'node:path';
 import { load as parseYaml } from 'js-yaml';
 import { storyNameFromExport, toId } from 'storybook/internal/csf';
 import { fullPageStories } from '../../scripts/full-page-examples.mjs';
-import { emptyResults } from '../../src/util/storybook-section-states.js';
 import {
   expectNoColorwayControls,
   mockStoryModules,
@@ -176,19 +175,6 @@ test('Examples holds only full pages, locking colorways and keeping Skin availab
           colorwayVariation: 'light',
         });
         expect(globals).toEqual(meta.globals);
-        const { additionalSnapshots } = meta.parameters.percy;
-        const search = id === 'examples-search-results--search-results';
-        if (search) expect(additionalSnapshots.at(-1)).toEqual(emptyResults);
-        const shots = search
-          ? additionalSnapshots.slice(0, -1)
-          : additionalSnapshots;
-        expect(shots.map(({ suffix }) => suffix)).toEqual([
-          ' (Custom palette)',
-          ' (Classic)',
-          ...(id === 'examples-home--home' ? [' (Serif)', ' (Rounded)'] : []),
-        ]);
-        expect(shots[0].percyCSS).toContain('--pal-');
-        expect(shots[1].globals).toEqual({ skin: 'classic' });
       } else {
         expect(globals).not.toHaveProperty('colorway');
         expect(globals).not.toHaveProperty('colorwayVariation');
@@ -199,19 +185,10 @@ test('Examples holds only full pages, locking colorways and keeping Skin availab
   expect(pages.sort()).toEqual([...fullPageStories].sort());
 });
 
-test('Teaser examples include both adjustable grids and their Percy baselines', async () => {
+test('Teaser examples include both adjustable grids', async () => {
   const { Workshops, Resources } = await import(
     resolve(root, teaserExamplesFile)
   );
-  expect(Workshops.parameters.percy.name).toBe(
-    'Examples/Teaser grid: Workshops',
-  );
-  expect(Resources.parameters.percy).toEqual({
-    name: 'Examples/Teaser grid: Resources',
-    additionalSnapshots: [
-      { suffix: ' (Dark)', globals: { colorwayVariation: 'dark' } },
-    ],
-  });
   for (const [story, columns, style, images] of [
     [Workshops, 3, 'card', 1],
     [Resources, 2, 'postcard', 0],
@@ -230,25 +207,6 @@ test('Teaser examples include both adjustable grids and their Percy baselines', 
     expect(grid.querySelectorAll('[data-teaser-media]')).toHaveLength(images);
   }
 });
-
-test.each(['Serif', 'Rounded'])(
-  'Home uses the %s preset only for its individual Percy snapshot',
-  async (preset) => {
-    const { default: meta } =
-      await import('../../src/storybook/examples/home.stories.js');
-    const { additionalSnapshots } = meta.parameters.percy;
-    const suffix = ` (${preset})`;
-    const css = readFileSync(
-      resolve(root, 'src/storybook/settings', preset.toLowerCase() + '.css'),
-      'utf8',
-    );
-    expect(additionalSnapshots.find((item) => item.suffix === suffix)).toEqual({
-      suffix,
-      percyCSS: css,
-    });
-    expect(meta.parameters.percy.percyCSS).toBeUndefined();
-  },
-);
 
 test('Home composes the Emulsify sections in their own colorways', async () => {
   const { default: meta } =

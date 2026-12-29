@@ -33,15 +33,10 @@ jobs:
         run: |
           git diff --no-renames --name-only -z "$BASE...$HEAD" > "$RUNNER_TEMP/paths"
           docs=true
-          visual=false
           while IFS= read -r -d '' path; do
             if [[ "$path" == src/* || "$path" != *.md ]]; then docs=false; fi
-            case "$path" in
-              src/*|assets/*|config/*|package*.json|project.emulsify.json|system.emulsify.json|scripts/verify-sdc.mjs|.nvmrc|.github/workflows/tests.yml) visual=true ;;
-            esac
           done < "$RUNNER_TEMP/paths"
           echo "docs=$docs" >> "$GITHUB_OUTPUT"
-          echo "visual=$visual" >> "$GITHUB_OUTPUT"
       - run: npm ci
       - name: Check generated files
         run: |
@@ -64,17 +59,6 @@ jobs:
       - run: npm run storybook-build
       - run: node scripts/storybook-order.mjs
       - run: node scripts/verify-sdc.mjs
-      - name: Check Percy snapshots until step 165
-        if: steps.scope.outputs.docs == 'false' && steps.scope.outputs.visual == 'true'
-        env:
-          PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
-        run: |
-          if [[ -z "$PERCY_TOKEN" ]]; then
-            echo "::notice::PERCY_TOKEN is unavailable. Checking Storybook snapshot discovery only."
-            npm run visreg-ci -- --dry-run
-          else
-            npm run visreg-ci
-          fi
 
   browser:
     needs: validate

@@ -35,18 +35,6 @@ export default {
   parameters: {
     docs,
     layout: 'fullscreen',
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Layout/Grid: Focus',
-          args: {
-            grid__type: 'focus',
-            grid__column_focus: 2,
-            grid__alignment: 'center',
-          },
-        },
-      ],
-    },
   },
   render: renderTwig(
     withStorybookContainer(

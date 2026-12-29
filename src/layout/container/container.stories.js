@@ -9,7 +9,6 @@ import {
   createContainerWidthControls,
   gradientControl,
 } from '../../util/storybookContainerControls.js';
-import { containerGradients } from '../../util/storybook-section-states.js';
 import docs from './container.docs.js';
 import schema from './container.yml';
 import containerTwig from './container.twig';
@@ -89,7 +88,6 @@ export default {
 };
 
 export const Container = {
-  parameters: { percy: { additionalSnapshots: containerGradients } },
   loaders: [
     async ({ args }) => {
       // Only the moving background needs the viewport behavior in this preview.

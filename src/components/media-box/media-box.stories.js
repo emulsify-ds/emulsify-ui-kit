@@ -50,22 +50,7 @@ const videoFixture = {
 export default {
   title: 'Components/Media Box',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      args: { width: 'narrow' },
-      additionalSnapshots: [
-        {
-          name: 'Components/Media Box: Video',
-          args: {
-            media_box__type: 'video',
-            width: 'narrow',
-          },
-          globals: { colorwayVariation: 'dark' },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({ width, colorway, colorwayVariation, ...args }) =>
       template({

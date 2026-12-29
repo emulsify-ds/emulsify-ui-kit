@@ -191,7 +191,6 @@ const textfieldControls = [
   'form_input__readonly',
 ];
 const multipleControls = ['form_input__required', 'form_input__multiple'];
-const baseline = 'Components/Forms/Form Input';
 
 export default {
   title: 'Components/Forms/Form Inputs',
@@ -206,7 +205,6 @@ function preview(
     label = fixture.form_input__label,
     controls = ['form_input__required'],
     loaders,
-    percy,
   } = {},
 ) {
   const argTypes = Object.fromEntries(
@@ -224,7 +222,6 @@ function preview(
 
   return {
     loaders,
-    parameters: percy ? { percy } : {},
     args: {
       ...(labels && { inputType: defaultType }),
       ...width.args,
@@ -297,54 +294,16 @@ export const Textfield = preview(fixture.form_input__type, {
   label: null,
   controls: [...textfieldControls, 'form_input__show_password_toggle'],
   loaders: [loadFormInputIcons],
-  percy: {
-    name: `${baseline}: Form Input`,
-    additionalSnapshots: [
-      {
-        name: `${baseline}: Tags`,
-        args: { inputType: 'tags' },
-        waitForSelector: '.js-form-input__editor',
-      },
-      {
-        name: `${baseline}: Error`,
-        args: {
-          inputType: 'email',
-          form_input__label: 'Email address',
-          form_input__error: 'Enter a complete email address',
-        },
-      },
-    ],
-  },
 });
 
 export const Checkbox = preview('checkbox', {
   labels: checkboxTypes,
   label: 'Enable reminders',
-  percy: {
-    additionalSnapshots: [
-      {
-        name: `${baseline}: Checkboxes`,
-        args: { inputType: 'checkboxes', form_input__label: 'Preferred times' },
-      },
-      {
-        name: `${baseline}: Switch`,
-        args: { inputType: 'switch' },
-      },
-    ],
-  },
 });
 
 export const Radio = preview('radios', {
   labels: radioTypes,
   label: 'Preferred time',
-  percy: {
-    additionalSnapshots: [
-      {
-        name: `${baseline}: Radio Tiles`,
-        args: { inputType: 'radio-tiles' },
-      },
-    ],
-  },
 });
 
 export const Textarea = preview('textarea', {
@@ -360,32 +319,11 @@ export const Select = preview('select', {
     'form_input__searchable',
     'contactOptions',
   ],
-  percy: {
-    name: `${baseline}: Select`,
-    additionalSnapshots: [
-      {
-        name: `${baseline}: Searchable Select`,
-        args: { form_input__searchable: true },
-        waitForSelector: '.js-form-input__editor',
-      },
-      {
-        name: `${baseline}: Searchable Multiple Select`,
-        args: { form_input__searchable: true, form_input__multiple: true },
-        waitForSelector: '.js-form-input__editor',
-      },
-      {
-        name: `${baseline}: Contact Options`,
-        args: { form_input__searchable: true, contactOptions: true },
-        waitForSelector: '.js-form-input__editor',
-      },
-    ],
-  },
 });
 
 export const Range = preview('range', {
   label: 'Zoom level',
   controls: [],
-  percy: { name: `${baseline}: Range` },
 });
 
 export const Color = preview('color', { label: 'Accent color', controls: [] });
@@ -393,5 +331,4 @@ export const Color = preview('color', { label: 'Accent color', controls: [] });
 export const File = preview('file', {
   label: 'Reference image',
   controls: multipleControls,
-  percy: { name: `${baseline}: File` },
 });

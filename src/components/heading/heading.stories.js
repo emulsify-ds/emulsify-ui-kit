@@ -31,29 +31,7 @@ const content = { category: 'Content' };
 export default {
   title: 'Components/Typography/Heading',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Typography/Heading: Display',
-          args: {
-            headingSize: 'display',
-            heading__content: 'Explore the library',
-            heading__level: 2,
-          },
-        },
-        {
-          name: 'Components/Typography/Heading: Linked',
-          args: {
-            linkHeading: true,
-            heading__content: 'Browse components',
-            heading__level: 2,
-          },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     withStorybookContainer(
       ({ headingSize, linkHeading, heading__content, heading__level }) =>

@@ -1,8 +1,0 @@
-version: 2
-storybook:
-  docs:
-    mdx:
-      rules:
-        - match: guides-theming--docs
-          capture: true
-          scope: .sb-layers

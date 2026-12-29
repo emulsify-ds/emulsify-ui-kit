@@ -35,10 +35,6 @@ export default {
         'grid',
       ],
     ),
-    percy: {
-      ...pageParameters.percy,
-      waitForSelector: '.js-jump-menu[data-jump-menu-ready="true"]',
-    },
   },
   loaders: [
     () =>

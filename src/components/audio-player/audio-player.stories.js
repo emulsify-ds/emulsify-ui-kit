@@ -25,25 +25,11 @@ const {
 } = argsFromSchema(schema.props);
 const appearance = { category: 'Appearance' };
 const transcriptId = 'chime-transcript';
-const percy = {
-  waitForSelector:
-    '[data-audio-player-state="ready"], .audio-player:not(.js-audio-player) audio',
-  additionalSnapshots: [
-    {
-      name: 'Components/Audio Player: With Transcript',
-      args: { showTranscriptLink: true },
-    },
-    {
-      name: 'Components/Audio Player: No JavaScript',
-      args: { enhanceWithJavaScript: false },
-    },
-  ],
-};
 
 export default {
   title: 'Components/Audio Player',
   tags: ['autodocs'],
-  parameters: { docs, percy },
+  parameters: { docs },
   render: renderTwig(
     withStorybookContainer(
       ({

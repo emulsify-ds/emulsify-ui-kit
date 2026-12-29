@@ -26,18 +26,7 @@ export default {
   title: 'Components/Forms/Search',
   tags: ['autodocs'],
   loaders: [() => loadStorybookIcons(['search'])],
-  parameters: {
-    docs,
-    percy: {
-      name: 'Components/Search: Search',
-      additionalSnapshots: [
-        {
-          name: 'Components/Search: Disclosure',
-          args: { search__show_toggle: true, search__show_label: false },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   args: {
     ...widthControls.args,
     search__show_label,

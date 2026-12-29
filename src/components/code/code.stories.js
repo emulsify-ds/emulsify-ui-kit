@@ -40,18 +40,7 @@ export default {
     ),
     { context: storybookContainerContext },
   ),
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Code: Without Copy',
-          args: { code__show_copy_button: false },
-        },
-        { name: 'Components/Code: Height Limit', args: { code__max_lines: 3 } },
-      ],
-    },
-  },
+  parameters: { docs },
   argTypes: {
     ...width.argTypes,
     code__content: {

@@ -18,17 +18,7 @@ const styleLabels = { default: 'Default', header: 'Header' };
 export default {
   title: 'Components/Logo',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Logo: Linked',
-          args: { logoStyle: 'header', linkToHome: true },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     withStorybookContainer(({ logoStyle, linkToHome }) =>
       template({

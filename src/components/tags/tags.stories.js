@@ -11,7 +11,6 @@ import {
 import schema from './tags.component.yml';
 import docs from './tags.docs.js';
 import './tags.js';
-import { highlightTags } from '../../util/storybook-section-states.js';
 import tagsTwig from './tags.twig';
 
 const fixture = argsFromSchema(schema.props);
@@ -51,38 +50,7 @@ const removableItems = [
 export default {
   title: 'Components/Tags',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        highlightTags,
-        {
-          name: 'Components/Tags: Beside a CTA',
-          args: { tagsContext: 'cta' },
-        },
-        {
-          name: 'Components/Tags: Inside a Teaser',
-          args: {
-            tagsContext: 'teaser',
-            tagsAppearance: 'plain',
-            showIcons: true,
-          },
-        },
-        {
-          name: 'Components/Tags: Statuses',
-          args: { showStatuses: true },
-        },
-        {
-          name: 'Components/Tags: Removable',
-          args: {
-            tagsStyle: 'removable',
-            showColorAccents: false,
-            showStatuses: false,
-          },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     withStorybookContainer(
       ({

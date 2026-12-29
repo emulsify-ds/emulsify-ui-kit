@@ -5,7 +5,6 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import grid from '../../layout/grid/grid.twig';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { loadingExamples } from '../../util/storybook-section-states.js';
 import {
   storybookContainerContext,
   withStorybookContainer,
@@ -84,16 +83,7 @@ function workshopGrid(indicator) {
 export default {
   title: 'Components/Loading',
   tags: ['autodocs', 'experimental'],
-  parameters: {
-    docs,
-    percy: {
-      percyCSS: `.loading :is(.loading__ring, .loading__stroke, .loading__fill) {
-        animation-play-state: paused !important;
-        animation-delay: -0.5s !important;
-      }`,
-      additionalSnapshots: loadingExamples,
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     withStorybookContainer((args) => {
       const style = args.loading__style;

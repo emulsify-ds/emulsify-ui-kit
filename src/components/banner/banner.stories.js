@@ -13,7 +13,6 @@ import {
 import '../video/video.js';
 import schema from './banner.component.yml';
 import docs from './banner.docs.js';
-import { bannerGradients } from '../../util/storybook-section-states.js';
 import template from './banner.twig';
 
 const { properties } = schema.props;
@@ -40,18 +39,7 @@ const content = { category: 'Content' };
 export default {
   title: 'Components/Banner',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        ...bannerGradients,
-        {
-          suffix: ' (Sea Salt Dark)',
-          globals: { colorway: 'sea-salt', colorwayVariation: 'dark' },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({
       width,

@@ -57,7 +57,7 @@ Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Em
 - [x] **161–163** — Add Tab Navigation and Action Menu, and run the strict render and the docs' Drupal recipes on Drupal 12.
 - [ ] **164–169** — Split CI checks, compare screenshots, review licensing, add Tooltip, build skins and document patterns.
 - [ ] **143 → 105** — Test Core’s release branch and the CLI candidate after Core C6/C7 and CLI L2/L3. Repeat the full integration matrix on the exact candidate.
-- [ ] **G3 · 165 → R1** — Compare Playwright screenshots against the base branch and approve one visual review of the release candidate. Record the result in Accessibility status.
+- [ ] **G3 · 165 → R1** — Review the release candidate’s **storybook-gallery** artifact from Full tests and record approval. Use [Visual changes](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/testing.md#review-visual-changes) to review individual pull requests. Record the result in Accessibility status.
 - [ ] **G4 · 142 → R1** — Run the [screen-reader sessions planned in 142](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/refinement-prompts.md#142-accessibility-status) with VoiceOver in Safari and NVDA in Firefox. Record the results in Accessibility status.
 - [ ] **G5 · R1** — Record how Figma and Tokens Studio compare with the kit’s DTCG sources ([#280](https://github.com/emulsify-ds/emulsify-ui-kit/pull/280)). Finish the indexed upgrade guide.
 - [ ] **G1 · R2–R3** — Land [Core #370](https://github.com/emulsify-ds/emulsify-core/pull/370). Once Core 5.0.0 and CLI 2.6.0 publish, verify the kit with both npm releases. Both starters follow kit 2.0.0.

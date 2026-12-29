@@ -35,17 +35,7 @@ const mapFixture = {
 export default {
   title: 'Components/Embed',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Embed: Map',
-          args: { embedSource: 'map', embed__ratio: '4-3' },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({ width, colorway, colorwayVariation, embedSource, ...args }) =>
       template({

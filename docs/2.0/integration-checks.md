@@ -41,7 +41,7 @@ Run `npm run storybook-build` first. Use a fresh baseline directory or preserve 
 | `npm run test:parity -- --skin classic --compare ~/parity/105-classic.json.gz` | Classic, 290 variations, zero differences or exceptions |
 | `npm run test:parity -- --skin none --compare ~/parity/105-structure.json.gz` | Structure only, 290 variations, zero differences or exceptions |
 | `npm run test:storybook-inventory -- --compare ~/parity/105-inventory.json.gz` | 160 entries and 229 sidebar records matched |
-| `npm run visreg-ci -- --dry-run` with the token unset | 217 different names. [Complete snapshot list](#percy-discovery) |
+| Visual snapshot discovery with the token unset | 217 different names. [Complete snapshot list](#visual-snapshot-discovery) |
 
 For the reduced state run point `PUPPETEER_EXECUTABLE_PATH` at an executable shell wrapper that runs `exec "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --force-prefers-reduced-motion "$@"`. Confirm `matchMedia('(prefers-reduced-motion: reduce)').matches` under both emulated color schemes. The motion suite switches the preference itself.
 
@@ -54,9 +54,9 @@ For the reduced state run point `PUPPETEER_EXECUTABLE_PATH` at an executable she
 | [First custom palette run](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50847634244/job/156935954002) reported 1.00 for three social links on Home. 682 of 683 variants passed | `49e98501` brings the footer links into the viewport before sampling. Eight local repetitions measured 9.45–9.59. Three deliberately low-contrast cases still failed. A capture retaining the text reproduced 1.00, but the original screenshot was unavailable |
 | In reduced motion, the Air audio control inherited a 0.01 ms transition in both variations | `4598da6f` turns off the transition property. Instant feedback passed in both variations |
 | System failed one of 491 variants. The gradient pause label reached only 3.60 on desktop | `85c2f7e3` gives the Air label an opaque background and updates the Token Reference snapshot. System reached 18.73. In 120 focused previews the minimum was 7.00. Test all options at 1280px and Option 1 at 320px across default, custom and alternate palettes, five colorways and both requested variations. Tab and Space paused and resumed the animation |
-| Percy dropped the emergency copy and invalid email message in discovery | `6b6614eb` removes trailing periods only in those two snapshot arguments. The repeat kept the same 217 names with no omitted arguments. Both built previews showed the messages and the field reported `aria-invalid="true"` |
+| The snapshot service dropped the emergency copy and invalid email message in discovery | `6b6614eb` removes trailing periods only in those two snapshot arguments. The repeat kept the same 217 names with no omitted arguments. Both built previews showed the messages and the field reported `aria-invalid="true"` |
 
-The raw comparisons used no allowlist. The Air probe emulates reduced motion. A separate assertion on every reported row found only `transition-property` on `components-audio-player--audio-player`’s `.waveform-btn`, from `color, background-color, box-shadow, transform` to `none`. Four were at rest, light and dark at both 1280×800 and 320×640. Four were at 1280×800 light with hover and focus-visible on the player and on the button. The default Container has ambient motion off. The opt-in pause label and the two Percy-only inputs were checked separately.
+The raw comparisons used no allowlist. The Air probe emulates reduced motion. A separate assertion on every reported row found only `transition-property` on `components-audio-player--audio-player`’s `.waveform-btn`, from `color, background-color, box-shadow, transform` to `none`. Four were at rest, light and dark at both 1280×800 and 320×640. Four were at 1280×800 light with hover and focus-visible on the player and on the button. The default Container has ambient motion off. The opt-in pause label and the two snapshot-only inputs were checked separately.
 
 ### Local accessibility and layout
 
@@ -115,9 +115,9 @@ In a disposable checkout use the `cascade-compatibility` job’s change to `src/
 | `npm run storybook-build` in Air | No layers in 18 shared, 49 component and three Storybook stylesheets |
 | `node tests/cli/verify-heading.mjs` | H1, H4 and Display passed with Base loaded last |
 
-### Percy discovery
+### Visual snapshot discovery
 
-The dry run found **217 distinct names** with no duplicates. All 216 names from [#336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) remain. Only `Base/Elevation: Elevation` is new. The inventory accounts for all 91 stories (73 default names and 18 overrides), 125 additional snapshots and one scoped Theming Docs capture. CI found the same 217 names. The Percy token was unavailable, so there was no uploaded build or queue of unreviewed snapshots. Visual review remains open.
+The dry run found **217 distinct names** with no duplicates. All 216 names from [#336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) remain. Only `Base/Elevation: Elevation` is new. The inventory accounts for all 91 stories (73 default names and 18 overrides), 125 additional snapshots and one scoped Theming Docs capture. CI found the same 217 names. The upload token was unavailable, so there was no uploaded build or queue of unreviewed snapshots. Visual review remains open.
 
 The Emergency snapshot hides both actions. Use the separate interaction checks for focus, busy states and motion.
 
@@ -249,7 +249,7 @@ Use the [workflow](../../.github/workflows/tests.yml) for the commands and matri
 | [layout (Classic)](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50852731622/job/156953734622) | 331 layout checks |
 | [layout (Structure only)](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50852731622/job/156953734646) | 331 layout checks |
 | [cascade-compatibility](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50852731622/job/156953735016) | Three unlayered builds, Storybook and reversed load order |
-| [visual-regression](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50852731622/job/156953734476) | Validation, Storybook, single-directory and output checks, Percy discovery |
+| [visual-regression](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50852731622/job/156953734476) | Validation, Storybook, single-directory and output checks, visual snapshot discovery |
 | [rendered contrast (air, alternate, none)](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50852731622/job/156953734807) | 708 previews, 5,353 text runs, no findings |
 | [rendered contrast (air, custom, none)](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50852731622/job/156953734619) | 708 previews, 5,353 text runs, no findings |
 | [rendered contrast (air, default, none)](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50852731622/job/156953734893) | 883 previews, 6,542 text runs, no findings |
@@ -328,7 +328,7 @@ Repeat [97l’s searches and scaffolds](#terminology-scopes-and-hooks) in a disp
 
 - All 227 snapshot colorway owners had `js-container` and all eight named pairs appeared. Only Container emitted the scope.
 - Walk declarations in the two builds’ 49 component stylesheets plus Base and layout. All 216 owner/property pairs resolved in the expected layers per skin. All 205 indexed hooks plus Base focus and five Air hooks had readers. Of 629 custom properties read, 211 were public, 184 tokens, 158 private locals and 64 internally set. The other 12 include the runtime pointer coordinates and vendor `--wfp-element-height`. Stats Group writes its local delay in JavaScript. The new Container use of `--r-sm` raised the Token Reference component link total from 2,939 to 2,940.
-- Match the index’s 136 JavaScript class pairs to source and compiled selectors. Of 112 names, 105 had direct bundle matches. The others were three Accordion style/test targets, three Drupal form hooks and the Gallery interaction and Percy target.
+- Match the index’s 136 JavaScript class pairs to source and compiled selectors. Of 112 names, 105 had direct bundle matches. The others were three Accordion style/test targets, three Drupal form hooks and the Gallery interaction and snapshot target.
 
 Compare [the 97k roster](air-coverage.md) against the compact index. Base and guides remain. Removing Summary Box leaves 13 navigation, 11 interaction, nine section, ten content and seven media components plus three layouts. The automated checks cover the roster. The following visual samples still need reviewer approval.
 
@@ -376,13 +376,13 @@ new lock. Runtime dependencies and the repository audit policy are unchanged.
 
 ### Development tools
 
-- Percy CLI stays at 1.33.2. Its client and SDK utilities use
+- The visual snapshot CLI stayed at 1.33.2. Its client and SDK utilities use
   `pac-proxy-agent@7.2.0`. The old `get-uri@6.0.5` required basic-ftp 5.
   Pinning get-uri 8.0.2 under that proxy allows basic-ftp 6.2.6. The current
   audit also caught [Axios](https://github.com/advisories/GHSA-6746-99mh-37fc)
-  in `@percy/storybook`. Override only its 1.20.0 pin to 1.23.0. Remove
-  each override when Percy resolves a patched version itself.
-  After `npm run storybook-build`, `npx percy storybook .out --dry-run`
+  in the Storybook snapshot integration. The override changed its
+  Axios pin from 1.20.0 to 1.23.0. Step 165 removed both overrides with
+  the snapshot packages. After `npm run storybook-build`, the dry run
   found the same 217 snapshots before and after. No local upload token was set.
 - The npm publisher brought a second npm with tar and promzard. The kit
   publishes on GitHub. Its explicit `@semantic-release/exec` prepare step
@@ -415,10 +415,10 @@ earlier row. Braces mark alternative dependencies.
 | `@jest/core → jest-config → babel-jest → @jest/transform` | Moderate |
 | `jest-config → jest-circus → jest-runtime → @jest/globals → @jest/expect → jest-snapshot` | Moderate |
 | `@jest/core → jest-resolve-dependencies → jest-snapshot` | Moderate |
-| `@percy/cli → @percy/cli-command → @percy/core` | Low |
-| `@percy/cli → @percy/cli-{app, build, config, doctor, exec, snapshot, upload} → @percy/cli-command` | Low |
-| `@percy/storybook → @percy/cli-command → @percy/core` | Low |
-| `@percy/core → fast-xml-parser` | Moderate for the parser |
+| `snapshot/cli → snapshot/cli-command → snapshot/core` | Low |
+| `snapshot/cli → snapshot/cli-{app, build, config, doctor, exec, snapshot, upload} → snapshot/cli-command` | Low |
+| `snapshot/storybook → snapshot/cli-command → snapshot/core` | Low |
+| `snapshot/core → fast-xml-parser` | Moderate for the parser |
 
 - **Core, 21 moderate.** Twig 2.0.0 and 3.0.0 and Jest's coverage tools reach
   `minimatch@10.2.6` ([glob expansion](https://github.com/advisories/GHSA-g3hv-75wg-m249)
@@ -426,12 +426,12 @@ earlier row. Braces mark alternative dependencies.
   installs these even with `--omit=dev`. The kit uses project templates and
   coverage globs at build and test time. These tools stay out of the deployed
   assets. npm offers no compatible fix on this Core pin. Recheck with C6.
-- **Percy, 11 low and one moderate.** `fast-xml-parser@4.5.7` has two CPU
+- **Visual snapshots, 11 low and one moderate.** `fast-xml-parser@4.5.7` has two CPU
   consumption advisories for [stop nodes](https://github.com/advisories/GHSA-474x-hrwr-fgx4)
   and [attribute validation](https://github.com/advisories/GHSA-7cfw-w2rf-f3jc).
-  Percy processes the project's own Storybook build in CI. Keep that input
-  trusted. A patched 5.x parser is outside Percy's 4.x range. Recheck when
-  Percy supports it.
+  The snapshot CLI processed only the project's own Storybook build
+  in CI. A patched 5.x parser was outside its 4.x range. Step 165 removed
+  these dependencies, shown as `snapshot/` in the table.
 
 # 105 integration recheck
 
@@ -480,7 +480,7 @@ npm run test:storybook-inventory -- --capture ~/parity/105-inventory.json.gz
 | `npm run test:parity` | Air, Classic and Structure only | 290 cases each. All matched before the fix. Afterward Classic and Structure still matched. Air reported 24 gradient changes [explained below](#air-gradient-correction) |
 | `npm run test:storybook-inventory` | 90 stories, 69 Docs pages and 228 sidebar items, including toolbar, panels and Controls | Exact match |
 | Core manager check | [Run C5 against the kit](#manager-and-installed-previews) | Mobile timing issue. All assertions pass after waiting for the panel to close |
-| `env -u PERCY_TOKEN npm run visreg-ci -- --dry-run` | Record each `Snapshot found` line. [Full list in #336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) | 216 distinct names. 11 Base, 154 Components, 34 Examples, 12 Guides and 5 Layout |
+| Snapshot dry run with the token unset | Record each `Snapshot found` line. [Full list in #336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) | 216 distinct names. 11 Base, 154 Components, 34 Examples, 12 Guides and 5 Layout |
 | `npm run tokens:check -- --theme tests/fixtures/palettes/<palette>.css` then `npm run test:palette-reach -- --palette <palette>` | Repeat for custom and alternate across the installed colorways and both variations | Each palette passed 344 token checks and 896 previews with 50 replacements |
 | [Cascade compatibility](../../.github/actions/unlayered/action.yml) | Set `$layers: false` in a disposable copy of `src/base/_config.scss`. For each of air, classic and none run `EMULSIFY_SKIN=<skin> npm run build`, scan CSS and run `node tests/cli/verify-structure.mjs --unlayered` | 17 dist and 49 component stylesheets per skin. No layer directives. Air’s unlayered Storybook build also passed the scan on three preview stylesheets |
 | `node tests/cli/verify-heading.mjs` | Layered and unlayered Air with Base last | H1, H4 and Display measured 48, 26 and 64px with zero margins. Jump Menu and Section retained 12px gaps |
@@ -535,11 +535,11 @@ The [matrix](../../scripts/palette-matrix.mjs) exercises Options 1–3 on Contai
 
 ## GitHub Actions on the recheck
 
-The [first Tests run](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50630552487) passed all 32 jobs on `bbbbe765`. It skipped Percy and missed the System-only contrast regression found locally. The table records [the run on the corrected candidate](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50633046955) at `4ff20109`. [Create tokens](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50633046870) passed. The Classic job retried two execution errors in fresh pages. Both passed. Rerun the named jobs in [Tests](../../.github/workflows/tests.yml). Each row below passed.
+The [first Tests run](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50630552487) passed all 32 jobs on `bbbbe765`. It skipped visual snapshots and missed the System-only contrast regression found locally. The table records [the run on the corrected candidate](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50633046955) at `4ff20109`. [Create tokens](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/50633046870) passed. The Classic job retried two execution errors in fresh pages. Both passed. Rerun the named jobs in [Tests](../../.github/workflows/tests.yml). Each row below passed.
 
 | Job | Coverage and evidence |
 | --- | --- |
-| `visual-regression` | Validation, build, kit SDC and output checks. Percy discovered 216 snapshots with the token unavailable |
+| `visual-regression` | Validation, build, kit SDC and output checks. The dry run found 216 snapshots with the token unavailable |
 | `a11y` × 3 | Air, Classic and Structure only, including open states, scope, manager and Docs |
 | `layout` × 3 | 317 checks per skin, including Hero. The default job also exercised colorways, editors, motion and links |
 | `palette` × 2 | Both token overlays, accessibility, layout and 896 palette-reach cases each |
@@ -618,7 +618,7 @@ In the step-97 Drupal upgrade with the original preview, static and dev Storyboo
 
 ## Coverage and visual review
 
-Repeat the [97l searches and scaffolds](#terminology-scopes-and-hooks) in a disposable checkout, including generated assets and the static build. Review URLs separately from Percy names. The three scaffolds produced 31 files. The 159 entries had no stale toolbar choice. Retained terms serve migration, import, historical tests, external formats, platform themes or filter IDs as in [the earlier exceptions](#retained-names). Eleven historical Examples names preserve Percy comparisons for states now exercised elsewhere. The sidebar lists only the seven full pages.
+Repeat the [97l searches and scaffolds](#terminology-scopes-and-hooks) in a disposable checkout, including generated assets and the static build. Review URLs separately from snapshot names. The three scaffolds produced 31 files. The 159 entries had no stale toolbar choice. Retained terms serve migration, import, historical tests, external formats, platform themes or filter IDs as in [the earlier exceptions](#retained-names). Eleven historical Examples names preserve snapshot comparisons for states now exercised elsewhere. The sidebar lists only the seven full pages.
 
 All 223 snapshot owners of `data-component-colorway` had `js-container`. All eight named pairs occurred. Only [Container](../../src/layout/container/container.twig) writes the attribute. Walk declarations with PostCSS in each skin’s 49 component stylesheets, Base and layout. Include nested `var()` fallbacks and check owners against [the index](../../src/components/components.json) and the layer names.
 
@@ -626,7 +626,7 @@ All 223 snapshot owners of `data-component-colorway` had `js-container`. All eig
 | --- | --- |
 | Hook ownership | 216 owner and property pairs checked per build. All expected layers matched. The two builds read 205 distinct component and layout hooks, Base focus and four Air glass hooks |
 | CSS readers | 602 distinct names. 166 tokens, 210 public hooks, 152 private locals, 64 internal assignments, nine runtime values and one vendor read (`--wfp-element-height`) |
-| JavaScript classes | 108 distinct hooks, 132 owner pairs. 100 direct compiled matches. Four Accordion CSS and test targets, three Drupal Form API hooks and the Gallery interaction and Percy target account for the rest |
+| JavaScript classes | 108 distinct hooks, 132 owner pairs. 100 direct compiled matches. Four Accordion CSS and test targets, three Drupal Form API hooks and the Gallery interaction and snapshot target account for the rest |
 
 Compare the [97k roster](air-coverage.md) with the compact index. The only retired component is Summary Box. That leaves Base, 13 navigation, 11 interaction, nine section, ten content and seven media entries, plus three layouts. The automated runs cover the current index. These were the separate visual and interaction samples.
 
@@ -639,7 +639,7 @@ Compare the [97k roster](air-coverage.md) with the compact index. The only retir
 | Teaser on Backgrounds | Apply Serif at 320px and delay the font by 180ms. Air and Classic painted two lines with zero CLS. Blocking the download reported the request and left readable Georgia. Warm, cold and delayed returns from Structure only to Air went straight to Serif |
 | Form Input → Select | Enable searchable contact options in System light. Collections archivist measured 15.73 across 104 desktop samples and 11.39–11.51 at 320px. Synthetic gray reproduced 12.58. Bad ink and background controls still failed at 2.49 and 3.12 |
 
-Percy found the same 216 names locally and in CI on the corrected build. CI used discovery only because `PERCY_TOKEN` was unavailable. There is no uploaded build or list of unreviewed changes. Visual approval and a live screen-reader check of announcements remain with the reviewer.
+Snapshot discovery found the same 216 names locally and in CI on the corrected build. CI used discovery only because the upload token was unavailable. There is no uploaded build or list of unreviewed changes. Visual approval and a live screen-reader check of announcements remain with the reviewer.
 
 ## 105 follow-ups
 
@@ -684,7 +684,7 @@ Run `nvm use` and `npm ci` before building. Create `~/parity` for the archives. 
 | Command | Scope | Local result |
 | --- | --- | --- |
 | `npm run storybook-build` | Drupal assets and static Storybook, before and after fixes | Passed |
-| `npm run visreg-ci -- --dry-run` | Percy discovery with the token unset | 276 snapshots found. No upload |
+| Snapshot dry run | Discover visual snapshots with the token unset | 276 snapshots found. No upload |
 | `npm run test:parity -- --capture ~/parity/97l-air.json.gz` | Air | 376 cases |
 | `npm run test:parity -- --skin classic --capture ~/parity/97l-classic.json.gz` | Classic | 376 cases |
 | `npm run test:parity -- --skin none --capture ~/parity/97l-structure.json.gz` | Structure only | 376 cases |
@@ -780,7 +780,7 @@ All 32 Tests jobs and Create tokens passed. [The first visual-regression attempt
 | [rendered contrast (classic, custom, none)](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/49654428680/job/152935743700) | 216 Examples previews | Passed |
 | [rendered contrast (classic, default, none)](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/49654428680/job/152935743765) | 270 Examples previews | Passed |
 | [upgrade (Drupal, step 97)](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/49654428680/job/152936164835) | 775 managed files, two edits, one new mapping, one restoration, tokens and a repeat install | Passed |
-| [visual-regression](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/49654428680/job/152952547984) | Validate, build Storybook and discover Percy snapshots | Passed dry run |
+| [visual-regression](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/49654428680/job/152952547984) | Validate, build Storybook and discover visual snapshots | Passed dry run |
 | [wordpress-render](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/49654428680/job/152935743875) | Parent 2.0.0 with WordPress 6.9 functions, 1,217 cases | Passed |
 
 ## Install and upgrade evidence
@@ -869,7 +869,7 @@ rg -n 'data-component-colorway|dataset\.componentColorway|__colorway:' src -g '*
 | Container ownership | Check all snapshot elements with `data-component-colorway`, then inspect the Twig and JS that supply names | All 205 owners are `js-container` elements. All eight named pairs occur. Only [Container](../../src/layout/container/container.twig) emits the attribute |
 | Hook ownership | Regenerate both indexes and tokens. Compare `styling.customProperties`, layers and skin readers with compiled `var()` calls for each entry and skin | 52 entries per build. 221 owner pairs, 210 distinct component and layout hooks, Base focus and four Air glass hooks. All 215 read |
 | Hook readers | Compare compiled uses against the token reference, skin declarations, local declarations and runtime writers | 588 names. 162 tokens, 215 public hooks, 136 private locals, 65 internal assignments, nine runtime values and one vendor variable |
-| JS classes | Trace indexed `js-` classes through behaviors, Twig, tests and Percy | 107 classes. Gallery supplies a snapshot and test target. Drupal supplies or consumes the Form API classes |
+| JS classes | Trace indexed `js-` classes through behaviors, Twig, tests and visual snapshots | 107 classes. Gallery supplies a snapshot and test target. Drupal supplies or consumes the Form API classes |
 
 The indexer previously inspected one Sass mixin and skipped arguments of others. It missed `--stats-group-duration` and nine Air attributions across Back to Top, Gallery, Header, Language, Main, Social and Video. [Index tests](../../tests/components-index.test.mjs) now cover mixin arguments. Inspect the defined fallbacks on Token Reference after running `npm run test:contract`. Use the Sass importer and layer walk in [the split-style checks](../../tests/split-styles.test.mjs) to compare each component entry with its indexed readers. Layout shares `src/layout/layout.scss`. Check remaining values against the skin manifests and Base tokens before classifying private values. The vendor read is `--wfp-element-height`.
 
@@ -912,7 +912,7 @@ Reconcile the [Air coverage table](air-coverage.md) with [the index](../../src/c
 
 For the contact option in Form Input → Select, enable searchable contact options, open the suggestions and inspect “Collections archivist” on System light. An initial 4.17:1 result did not recur in 104 samples. Changing the glass backdrop between the black and white diagnostic frames reproduced a false failure by including a pixel from the adjacent label. The fix stabilizes only those two text masks. With the same muted backdrop the controlled sample measured 12.58:1. Setting the label to `#888` or its background to `#666` still failed at 2.49:1 and 3.12:1 respectively. The 4.5:1 threshold is unchanged.
 
-**Review still needed.** Percy discovered 276 snapshots in dry-run mode because `PERCY_TOKEN` was unavailable. There is no uploaded build or unreviewed change list. Review the Air Footer tint, Serif heading, unlayered Heading sizes, nested List markers, installed Code and Stats Group icons, and Token Reference values. Check live announcements with a screen reader. Automated accessibility checks and keyboard inspection do not verify spoken output.
+**Review still needed.** The dry run found 276 snapshots because the upload token was unavailable. There is no uploaded build or unreviewed change list. Review the Air Footer tint, Serif heading, unlayered Heading sizes, nested List markers, installed Code and Stats Group icons, and Token Reference values. Check live announcements with a screen reader. Automated accessibility checks and keyboard inspection do not verify spoken output.
 
 ## Proposed follow-ups
 
@@ -928,7 +928,7 @@ The temporary Drupal fixture also reported three Composer advisories in `compose
 
 On 15 December 2026, [kit revision `2b6a5ae`](https://github.com/emulsify-ds/emulsify-ui-kit/commit/2b6a5ae51793ca522cc91ab7c1f05db54c2bb248) supplied the [Storybook 10 baseline](../storybook-conventions.md#compare-storybook-builds). Step 99 used Node 26.15.0 and npm 11.21.3 to build Storybook 11.0.5 with the matching Docs addon. Step 99 pinned the Core 5 draft on `codex/release-5.0.0` at [`2ae42bfad03342a155762ac03c3f0e4b96b9ea8e`](https://github.com/emulsify-ds/emulsify-core/commit/2ae42bfad03342a155762ac03c3f0e4b96b9ea8e) over HTTPS. That revision reported 4.6.0. The CLI pin remained `b33bc55`.
 
-All 376 computed-style cases matched per skin for Air, Classic and Structure only. Percy discovered the same 276 snapshot names. The rendered inventories matched on all 108 stories and 81 Docs pages for Controls, tabs, enabled tools, kit choices and Docs blocks. Two changes in Storybook itself trigger an exact comparison failure. The built-in Vision filter offers different simulations, and Teaser has a component icon because it contains direct stories alongside Examples. All 263 sidebar rows kept their names, IDs, parents and order. The raw index also drops the internal `play-fn` tag from Jump Menu Docs. Keep these differences visible when comparing across the major version boundary.
+All 376 computed-style cases matched per skin for Air, Classic and Structure only. The dry run found the same 276 snapshot names. The rendered inventories matched on all 108 stories and 81 Docs pages for Controls, tabs, enabled tools, kit choices and Docs blocks. Two changes in Storybook itself trigger an exact comparison failure. The built-in Vision filter offers different simulations, and Teaser has a component icon because it contains direct stories alongside Examples. All 263 sidebar rows kept their names, IDs, parents and order. The raw index also drops the internal `play-fn` tag from Jump Menu Docs. Keep these differences visible when comparing across the major version boundary.
 
 The Drupal and WordPress starters still select Node 24 and Core 4. Neither declares a conflicting Storybook version. Their `glob` overrides worked with the draft. npm 12.2.3 rejected the kit and WordPress starter Git installs with `EALLOWGIT`. The kit sets `allow-git=root` in its own `.npmrc`, and CI passes [the same setting](../../README.md#use-the-emulsify-cli) to the starter install. Remove both in R2 and switch the two audit links in `package.json` from the [draft guide](https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md) to the release guide. R4 and R5 still need to update the starter defaults, CI and generated projects for Node ≥26.13.0 and the published Core 5 release.
 

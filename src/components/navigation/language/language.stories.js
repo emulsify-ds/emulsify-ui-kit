@@ -22,23 +22,7 @@ const storyId = 'components-navigation-language--language';
 export default {
   title: 'Components/Navigation/Language',
   tags: ['autodocs', 'experimental'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Navigation/Language: Toggle',
-          args: { language__display: 'toggle' },
-        },
-        {
-          name: 'Components/Navigation/Language: Dropdown',
-          args: { language__display: 'dropdown' },
-          waitForSelector:
-            '.language__toggle[aria-expanded="false"]:not([hidden])',
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     withStorybookContainer(
       ({

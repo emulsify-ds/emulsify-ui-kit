@@ -33,28 +33,7 @@ const canDismiss = { arg: 'announcement__type', neq: 'emergency' };
 export default {
   title: 'Components/Announcement',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        { suffix: ' (Pilot Light)', globals: { colorway: 'pilot-light' } },
-        {
-          name: 'Components/Announcement: Important',
-          args: { announcement__type: 'important' },
-        },
-        {
-          name: 'Components/Announcement: Emergency',
-          args: {
-            announcement__type: 'emergency',
-            announcement__heading: 'Leave the library now',
-            announcement__content:
-              'Use the nearest marked exit and follow instructions from staff',
-            showPrimaryCta: false,
-          },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({
       width,

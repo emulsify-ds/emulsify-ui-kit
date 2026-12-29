@@ -873,11 +873,11 @@ npm run test:rendered-contrast -- --skin air --colorway sea-salt --examples --re
 
 Use `--skin`, `--colorway`, `--variation` or a `--stories` regular expression to narrow the check. For local diagnosis only, select a test palette with `--palette` or a preset with `--settings`. Use `--storybook-dir` to check an existing build outside `.out`. Pair the rendered audit with `npm run a11y` for semantics, interactive variants, and targeted checks for overlapping text.
 
-Run `npm run test:palette-reach` to check that both test palettes replace the original ramp colors in each light and dark mapping. The browser tests serve a private copy of the iframe with the fixture CSS already in the head. The public toolbar and static build stay unchanged. Use `--palette custom` or `--palette alternate` with the audit, layout, parity and reach scripts to isolate one fixture. Percy applies the custom CSS in its own snapshots.
+Run `npm run test:palette-reach` to check that both test palettes replace the original ramp colors in each light and dark mapping. The browser tests serve a private copy of the iframe with the fixture CSS already in the head. The public toolbar and static build stay unchanged. Use `--palette custom` or `--palette alternate` with the audit, layout, parity and reach scripts to isolate one fixture.
 
 ## Check computed style parity
 
-Build Storybook and capture a baseline before changing styles. Save captures outside the repository. Rebuild after the change, then compare against that baseline. Use the same Chromium version and installed fonts for both runs.
+Use the [visual comparison](testing.md#review-visual-changes) for everyday changes. For a Core or Storybook upgrade, build Storybook and capture a baseline alongside the [inventory](storybook-conventions.md#compare-storybook-builds) before upgrading. Save captures outside the repository. Rebuild after the change, then compare against that baseline. Use the same Chromium version and installed fonts for both runs.
 
 ```sh
 parity_dir=$(mktemp -d)

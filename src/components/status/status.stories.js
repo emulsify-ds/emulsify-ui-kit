@@ -26,18 +26,7 @@ const dismissibleMessages = {
 export default {
   title: 'Components/Status',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      name: 'Components/Status: Status Examples',
-      additionalSnapshots: [
-        {
-          name: 'Components/Status: Dismissible',
-          args: { status__dismissible: true },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   args: {
     ...widthControls.args,
     status__live,

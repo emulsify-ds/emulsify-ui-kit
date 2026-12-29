@@ -1,12 +1,12 @@
 /**
- * @file Component and page args shared by Percy and the browser checks.
+ * @file Component and page args for browser checks and visual snapshots.
  * Keep the existing snapshot names so reviews retain their comparison history.
  */
 
 /**
  * Return a Banner snapshot with both actions on the selected ground.
  *
- * @param {string} name - Existing Percy snapshot label.
+ * @param {string} name - Snapshot label.
  * @param {string} style - Banner style.
  * @param {string} [texture] - Background texture.
  * @returns {object} The snapshot name and Controls.

@@ -80,52 +80,7 @@ export default {
         ? loadStorybookIcons(['arrow-right'])
         : {},
   ],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        { name: 'Components/Teaser: Card', args: { teaserStyle: 'card' } },
-        {
-          name: 'Components/Teaser: Inline',
-          args: {
-            width: 'wide',
-            teaserLayout: 'inline',
-            teaserStyle: 'spotlight',
-            teaserMediaAlignment: 'left',
-            teaserMediaShape: 'square',
-          },
-        },
-        {
-          name: 'Components/Teaser: Without Media',
-          args: {
-            teaserExample: 'workspace',
-            teaserStyle: 'framed',
-            teaserShowMedia: false,
-            showMetadata: false,
-            showActions: false,
-          },
-        },
-        // The default, Card, and Inline snapshots already cover Minimal
-        // stacked, Card stacked, and Spotlight inline, respectively.
-        ...['framed', 'postcard', 'spotlight'].map((style) => ({
-          name: `Components/Teaser: ${styleLabels[style]} Stacked`,
-          args: { teaserStyle: style, teaserLayout: 'stacked' },
-        })),
-        ...['minimal', 'framed', 'card', 'postcard'].map((style) => ({
-          name: `Components/Teaser: ${styleLabels[style]} Inline`,
-          args: {
-            width: 'wide',
-            teaserStyle: style,
-            teaserLayout: 'inline',
-          },
-        })),
-      ].map((snapshot) => ({
-        ...snapshot,
-        // Percy reuses the preview and merges new args into the previous state.
-        args: { ...previewArgs, ...snapshot.args },
-      })),
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     withStorybookContainer(
       ({

@@ -164,14 +164,7 @@ export default {
         : {},
   ],
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        { name: 'Components/Table: Wide', args: { tablePreview: 'wide' } },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     withStorybookContainer(
       ({

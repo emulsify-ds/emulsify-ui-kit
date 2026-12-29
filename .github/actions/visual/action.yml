@@ -1,0 +1,58 @@
+name: Storybook pictures
+description: Cache one shard of the base pictures or make it for the next PR
+inputs:
+  base:
+    description: Exact commit whose pictures to store
+    required: true
+  shard:
+    description: Shard number, from 1 to 3
+    required: true
+  gallery:
+    description: Capture the current build for the gallery and future comparisons
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Identify the Playwright version and cases
+      id: cases
+      shell: bash
+      env:
+        SHARD: ${{ inputs.shard }}
+      run: |
+        key=$(node tests/visual/run.mjs --key --shard "$SHARD/3")
+        test -n "$key"
+        echo "key=$key" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v6.1.0
+      id: pictures
+      with:
+        key: visual-v1-${{ inputs.base }}-${{ inputs.shard }}-${{ steps.cases.outputs.key }}
+        path: .visual/base
+    - if: inputs.gallery != 'true' || steps.pictures.outputs.cache-hit != 'true'
+      shell: bash
+      run: npx playwright install --with-deps chromium
+    - name: Capture the gallery shard
+      if: inputs.gallery == 'true' && steps.pictures.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        SHARD: ${{ inputs.shard }}
+      run: npm run visual:gallery -- --shard "$SHARD/3"
+    - name: Compare the pull request with its base
+      if: inputs.gallery != 'true'
+      shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+        SHARD: ${{ inputs.shard }}
+      run: |
+        npm run test:visual -- --base "$BASE" --shard "$SHARD/3"
+        mkdir "$RUNNER_TEMP/comparison"
+        mv blob-report/*.zip "$RUNNER_TEMP/comparison/shard-$SHARD.zip"
+        cp .visual/results.json "$RUNNER_TEMP/comparison/shard-$SHARD.json"
+    - uses: actions/upload-artifact@v7.0.2
+      with:
+        name: ${{ inputs.gallery == 'true' && 'gallery' || 'comparison' }}-shard-${{ inputs.shard }}
+        path: ${{ inputs.gallery == 'true' && '.visual/base' || format('{0}/comparison', runner.temp) }}
+        include-hidden-files: ${{ inputs.gallery == 'true' }}
+        if-no-files-found: error
+        compression-level: 0
+        retention-days: 2
+        overwrite: true

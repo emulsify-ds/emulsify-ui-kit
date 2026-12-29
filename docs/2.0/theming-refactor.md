@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [165 · Visual tests](refinement-prompts.md#165-visual-tests) · `2.0/165-visual-tests` — Compare Storybook's pictures with the base branch in Playwright, and remove Percy.
 - [ ] [166 · License](refinement-prompts.md#166-license) · `2.0/166-license` — License the kit under GPL-2.0-or-later, and list every third-party file.
 - [ ] [167 · Tooltip](refinement-prompts.md#167-tooltip) · `2.0/167-tooltip` — Add an experimental Tooltip, with a plain and a rich type.
 - [ ] [168 · Skin Builder](refinement-prompts.md#168-skin-builder) · `2.0/168-skin-builder` — Turn Skin Settings into a builder that starts from Air or Classic and downloads a new skin.
@@ -385,3 +384,4 @@ Release the starters after Core 5.0.0, CLI 2.6.0 and kit 2.0.0.
 - [x] [159 · Structure only](refinement-prompts.md#159-structure-only) · `2.0/159-structure-only` · [#379](https://github.com/emulsify-ds/emulsify-ui-kit/pull/379) — [Measure Structure only](159/README.md), move decoration to skins and set CSS budgets.
 - [x] [160 · Agent guides](refinement-prompts.md#160-agent-guides) · `2.0/160-agent-guides` · [#380](https://github.com/emulsify-ds/emulsify-ui-kit/pull/380) — [Prove the skin and colorway guides](160/README.md) in two Structure only installs.
 - [x] [164 · Faster checks](refinement-prompts.md#164-faster-checks) · `2.0/164-faster-checks` · [#382](https://github.com/emulsify-ds/emulsify-ui-kit/pull/382) — Split [pull request and full tests](164/README.md) and check the timing fixes on one build.
+- [x] [165 · Visual tests](refinement-prompts.md#165-visual-tests) · `2.0/165-visual-tests` · [#383](https://github.com/emulsify-ds/emulsify-ui-kit/pull/383) — Compare [Storybook pictures](../testing.md#review-visual-changes) with the base in Playwright and publish a gallery.

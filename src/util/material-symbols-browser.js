@@ -42,7 +42,6 @@ function loadPreviewFont(document) {
       font-weight: 400;
       font-display: block;
     }`;
-    // Keeping the rule in the document lets Percy include it in a snapshot.
     document.head.append(style);
   }
 
