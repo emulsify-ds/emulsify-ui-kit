@@ -39,7 +39,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run test:sass` | Check Sass assertions and compilation errors. |
 | `npm run validate` | Run lint, skin, contract, API, release, Sass, token contrast and Jest checks. |
 | `npm run inspect:components` | Inspect components with Emulsify Core. |
-| `npm run components:index` | Regenerate the full and compact component indexes. |
+| `npm run components:index` | Regenerate both indexes and the [component map](docs/agents/component-map.md). |
 | `npm run a11y` | Build Storybook, verify the sidebar order, and audit stories, light and dark variants, and contrast in the manager and Docs. |
 | `npm run test:motion` | Check paired and reduced motion. |
 | `npm run test:states` | Check hover, selection, focus and press. |

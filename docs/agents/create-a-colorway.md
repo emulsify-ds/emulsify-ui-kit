@@ -41,7 +41,7 @@ npm run tokens:build
 npm run tokens:check
 ```
 
-On a bare theme `No named colorways are installed. Use the browser audit for System.` is expected **only before adding a name**.
+Rebuild before trusting the generated list of names. On a bare theme `No named colorways are installed. Use the browser audit for System.` is expected **only before adding a name**.
 
 ## 3. Create a standalone file
 
@@ -65,7 +65,7 @@ Review the `Would create` lines before writing. Expect `Created src/colorways/ni
 
 ## 4. Read and adjust the recipe
 
-The file contains local `ramps` plus `light` and `dark` role maps. Each role points to a step, for example `{ramps.primary.700}`. Lower steps are lighter. The following pairs are the usual light/dark steps **before** contrast adjustments.
+Open `src/colorways/night-sky.tokens.json`. It contains local `ramps` plus `light` and `dark` role maps. Each role points to a step, for example `{ramps.primary.700}`. Lower steps are lighter. The following pairs are the usual light/dark steps **before** contrast adjustments.
 
 | Seed | Roles and steps | Where to look |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ The file contains local `ramps` plus `light` and `dark` role maps. Each role poi
 
 The recipe moves a failing role to a nearby passing step and reports the variation, role, old and new steps. Save the adjustments with your results. Status colors use shared values. For a local change, edit the role reference in the named file and recheck both variations. A change to the shared palette can affect other colorways. Only referenced local steps enter the build.
 
-If you need a particular order or default, use the [installed colorway settings](../styling.md#installed-colorways-and-the-system-fallback). Keep System at the root. Set the named colorway and variation through a Container or the section props that forward to it. Only Container emits `data-component-colorway`. Use `var(--clr-link)` and other roles in skin modules so components respond to the nearest section. [Scopes](../styling.md#container-colorways) · [Token tiers](../styling.md#token-tiers)
+To customize the order or default, create or edit [the roster file](../../src/colorways/colorways.json) at that same path in your theme with `colorways` (an array of slugs) and `defaultColorway` (one of the slugs). See the [installed colorway settings](../styling.md#installed-colorways-and-the-system-fallback). Keep System at the root. Set the named colorway and variation through a Container or the section props that forward to it. Only Container emits `data-component-colorway`. Use `var(--clr-link)` and other roles in skin modules so components respond to the nearest section. [Scopes](../styling.md#container-colorways) · [Token tiers](../styling.md#token-tiers)
 
 ## 5. Prove it works
 

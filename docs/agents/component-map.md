@@ -118,6 +118,7 @@ Base Navigation · [`src/components/navigation/base`](../../src/components/navig
 - **Structure** [`_base-structure.scss`](../../src/components/navigation/base/_base-structure.scss)
 - **Modules for `air`** [`_base-skin.scss`](../../src/components/navigation/base/skins/air/_base-skin.scss)
 - **Modules for `classic`** [`_base-skin.scss`](../../src/components/navigation/base/skins/classic/_base-skin.scss)
+- Navigation callers can change the block name. Use `.base-menu` and its shared elements for styles across menus.
 - **Block** `.menu`
 - **Elements** `.menu__columns`, `.menu__item`, `.menu__item-label`, `.menu__link`, `.menu__link-text`, `.menu__menu-list`, `.menu__menu-list-wrapper`, `.menu__overview`, `.menu__placeholder`, `.menu__scroll-area`, `.menu__scroller`, `.menu__toggle`
 - **Modifiers** `.menu__item--active-trail`, `.menu__menu-list-wrapper--level-0`

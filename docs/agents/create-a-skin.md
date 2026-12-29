@@ -1,10 +1,10 @@
 # Create a skin
 
-A skin gives Structure only its typography, surfaces and interaction cues. A [colorway](create-a-colorway.md) supplies colors independently. Start with one working page and finish by checking every installed component against the [component map](component-map.md). All paths start at the theme or kit root.
+A skin supplies typography, surfaces and interaction cues. A [colorway](create-a-colorway.md) supplies colors. Work from the theme or kit root. Check installed components against the [map](component-map.md).
 
 ## 1. Agree on the brief
 
-Ask for reference designs, brand fonts, weights, licenses for self-hosting and fallback fonts. Agree on priority components, content examples, light and dark appearances and any motion restrictions. Ask which skins must keep working. Use system fonts until files and rights are available. Record the scope so an unstyled component is a deliberate decision.
+Ask for reference designs, brand fonts, weights, web licenses and fallbacks. Use system fonts until rights are clear. Agree on priority components, example content, light and dark designs, motion limits and existing skins to preserve.
 
 ## 2. Verify the project
 
@@ -15,7 +15,7 @@ nvm use
 npm ci
 ```
 
-In an **installed theme**, start with the [Structure only install](../../README.md#start-with-structure-only), a working Core build and the [Storybook preview setup](../../README.md#preview-colorways-in-storybook) including the main landmark and behavior setup. Check for Node 26.13 or later on the 26 line, a lockfile and the scripts in `package.json`.
+In an **installed theme**, start with the [Structure only install](../../README.md#start-with-structure-only), a working Core build and the [Storybook preview setup](../../README.md#preview-colorways-in-storybook) including the main landmark, behaviors and [Embed preview files](../2.0/160/README.md#make-the-embed-story-testable). Check for Node 26.13 or later on the 26 line, a lockfile and the scripts in `package.json`.
 
 ```sh
 nvm use 26
@@ -46,7 +46,7 @@ npm run skin:check
 npm run build
 ```
 
-Rebuilding first removes stale generated colorway choices. Look for `Active skin: none` on a bare install, a count of checked packages and slots, and a successful build. Check which components are present in `src/components/components.summary.json` and on disk. Use the map to find their exact slot names, hooks, selectors and stories. A partial install can have fewer modules than the kit.
+Rebuilding first removes stale generated colorway choices. Look for `Active skin: none` on a bare install, a count of checked packages and slots, and Vite’s `✓ built in` line. Check `src/components/components.summary.json` against local files. Use the map for slots, hooks, selectors and stories.
 
 ## 3. Choose a starting point
 
@@ -65,7 +65,7 @@ npm run skin:clear -- --base cta heading teaser header forms form-input --skin o
 npm run skin:clear -- --base cta heading teaser header forms form-input --skin orchard
 ```
 
-Alternatively, when an installed skin already matches most of the brief, inherit it. Use Air for glass and depth or Classic for traditional solid surfaces. For a new child of Classic, use this sequence. For Air replace `classic` with `air`. Keep that parent installed. Use `orchard-child` as the directory name in the following steps.
+To inherit an installed design, choose Classic for solid surfaces or substitute `air` for glass and depth. Keep the parent installed and use `orchard-child` as the directory name below.
 
 ```sh
 npm run skin:new -- orchard-child --label Orchard --extends classic
@@ -73,7 +73,7 @@ npm run skin:override -- cta --skin orchard-child
 npm run skin:use -- orchard-child
 ```
 
-Override copies the inherited module for editing. A local module replaces the whole parent module for its slot. Missing modules fall through to the parent, empty modules suppress it. Check relative imports after copying. [Resolution, ownership and removal](../styling.md#skins)
+Override copies the inherited module for editing. A local module replaces the whole parent module for its slot. Missing modules fall through to the parent, empty modules suppress it. Check copied imports. [Resolution, ownership and removal](../styling.md#skins)
 
 ## 4. Set tokens before painting
 
@@ -92,15 +92,17 @@ Start with the [neutral contract](../../src/tokens/skin.tokens.json). Keep its n
 
 | Token | Type | What changes when consumed |
 | --- | --- | --- |
-| `font-family.primary` | fontFamily | Default body and heading family |
-| `font-family.secondary` | fontFamily | Body role styles |
-| `font-size.h2` | dimension | Level two display size |
+| `font-family.primary` | fontFamily | Default for both body and headings |
+| `font-family.secondary` | fontFamily | Body role styles such as body-xl, separate from page text |
+| `font-family.body` | fontFamily | Page text via `--ff-body` |
+| `font-family.heading` | fontFamily | Heading face via `--ff-heading` |
+| `font-size.h2` | dimension | Level two size via `--fs-h2` |
 | `radius.md` | dimension | Corners using `--r-md` |
 | `border.sm` | dimension | Thin borders using `--bw-sm` |
-| `motion.duration-feedback` | duration | Hover and focus timing |
-| `elevation.raised` | shadow | Resting depth for raised surfaces |
+| `motion.duration-feedback` | duration | Hover timing via `--mo-duration-feedback` |
+| `elevation.raised` | shadow | Resting shadow via `--el-raised` |
 
-Use CSS values such as `1.75rem`, `160ms` and `none`. Keep project color choices in colorways. Run the token build after each change. Inspect the generated values and keep edits in the token source. A token has a visible effect only when a rule consumes it. [Skin tokens](../styling.md#skin-tokens) · [Type roles](../styling.md#type-roles)
+For sans text and serif headings keep primary at `system-ui, sans-serif` and set heading to `Georgia, serif`. Apply `font-family: var(--ff-heading)` in Heading. Use CSS values such as `1.75rem`, `160ms` and `none`. Keep project color choices in colorways. Run the token build after each change. Inspect the generated values and keep edits in the token source. A token has a visible effect only when a rule consumes it. [Skin tokens](../styling.md#skin-tokens) · [Type roles](../styling.md#type-roles)
 
 ```sh
 npm run tokens:build
@@ -111,9 +113,10 @@ npm run tokens:build
 1. Shared Base sets the page font, ink, background, native color scheme and default links. Keep body links recognizable and maintain the focus ring. Use `@include skin(base)` here.
 2. CTA sets the button variants. Try link ink on background or background ink on link and check the actual pairs. Preserve busy, disabled and icon-only affordances.
 3. Heading establishes the hierarchy. Apply heading tokens to the size selectors, respecting semantic levels.
-4. Teaser combines typography, links and surfaces. Test image, card and inverse cases. Keep content and overlay links usable.
+4. Teaser combines typography, links and surfaces. Test image, card and inverse cases. Allow a gap such as 0.5rem between metadata labels and values. Keep content and overlay links usable.
 5. Header brings navigation into the page. Check open menus, keyboard focus and sticky states.
-6. Forms covers shared field styling. Check Form Input separately, including validation messages and disabled fields.
+6. Forms has several slots. Check Form Input separately. Give the whole form a solid background role and body ink, including labels, legends and validation messages over gradients. Use body ink for error text where the error color fails contrast. Pair an error-colored edge with explicit wording. Guard text styles by type. Keep inline padding for icons. Let floating and contained wrappers own field paint, with transparent inner inputs. Type into the fields and check label clearance.
+   - For four readable rows on `select[multiple]:not([size])`, use border-box on the select **and its options**. With a 1px edge and 0.5rem padding, try `min-block-size: calc(1rem + 2px + 4 * 2rem + 3 * 0.25rem)`. Give options 2rem minimum height, zero margin, `padding: 0 0.5rem` and 0.25rem between siblings. Keep explicit sizes. Verify selected and unselected text contrast with and without focus, even if axe reports overlap. Never ignore the finding.
 7. Walk the remaining installed slots in the map. Track each as styled, inherited or intentionally structural. Include layouts and nested components.
 
 For example, start `src/base/skins/orchard/_base-skin.scss` with the fixture’s page defaults.
@@ -168,7 +171,7 @@ Import Base relative to each module. Add one more parent directory for a nested 
 
 ## 7. Exercise states
 
-Use each component’s story and a composed page in light and dark. At 320 and 1280 CSS pixels, try keyboard, pointer and touch, with and without scripts.
+Use the map’s story IDs and a composed page. For example, append `&globals=skin:orchard;colorway:night-sky;colorwayVariation:dark` to the story URL with your installed names. Test light too. At 320 and 1280 CSS pixels, try keyboard, pointer and touch, with and without scripts.
 
 - Check hover only on hover-capable devices. Tab and Shift+Tab through visible focus rings. Check press and release without resizing.
 - Check selected, current, expanded, busy, disabled, read-only and error states where applicable. Keep a non-color cue for selection and errors. Verify names, state announcements and focus return.
@@ -201,5 +204,6 @@ npm run a11y
 - [ ] The expected slug is active and `Checked … skin package(s) against … slot(s).` appears.
 - [ ] Tokens build cleanly. Check the colorway guide for the expected contrast result.
 - [ ] The build exits zero and the active styles appear in the browser. Check at least one computed token, hook and state per priority component.
-- [ ] Accessibility reports a nonzero number of stories, all clean, no findings or execution failures. Check for blank previews. Audit the actual project page too.
+- [ ] Check the starter’s `Accessibility summary` for a positive count, all clean, zero findings and zero execution failures. Check the project page too.
+- [ ] The kit’s variant audit expects bundled Tags tints and texture masks. For a custom skin use the starter audit. Run the kit suite with its bundled skins, reporting any failures.
 - [ ] Record the tested scopes, any inherited defaults and any remaining manual checks. Review the diff for unrelated changes before handing off.

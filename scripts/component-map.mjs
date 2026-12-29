@@ -45,6 +45,11 @@ export function formatComponentMap(entries, sources) {
       );
     }
 
+    if (name === 'base') {
+      lines.push(
+        '- Navigation callers can change the block name. Use `.base-menu` and its shared elements for styles across menus.',
+      );
+    }
     row('Block', [selector(styling.block)]);
     row('Elements', styling.elements.map(selector));
     row('Modifiers', styling.modifiers.map(selector));

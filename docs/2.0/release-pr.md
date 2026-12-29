@@ -12,7 +12,7 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 | Area | What to try |
 | --- | --- |
 | Actions | Open the three-dot button in Records. The card names the program and explains each action. Delete has its own band. The program name links to Edit. To keep Edit visible elsewhere, put a separate CTA beside the button. Try the small size and danger tone. |
-| Skins | Start with Air’s glass surfaces, elevation and motion categories. Choose Classic for the familiar design or [Structure only](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/159/README.md) for layout, System states and accessible controls without skin assets. |
+| Skins | Start with Air’s glass surfaces, elevation and motion categories. Choose Classic for the familiar design or [Structure only](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/159/README.md) for layout, System states and accessible controls without skin assets. Use the agent guides to [create a skin](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/agents/create-a-skin.md) and [create a colorway](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/agents/create-a-colorway.md). |
 | Type | Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. Classic uses variable Inter. Both skins serve local WOFF2 files. |
 | Colorways | Try Cast Iron, Sea Salt, Blue Plate and Pilot Light in light and dark. Container layers textures and gradients over media. Unwrapped content follows System. |
 | Installation | Select a skin and colorways with `--skin` and `--colorways`. Keep the CLI lockfile so reinstalls preserve local edits. |
@@ -53,7 +53,7 @@ Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Em
 - [x] **139** — Record the [public API](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/component-contract.md#public-api-baseline) and reject undeclared breaking changes in CI.
 - [x] **140** — Clear high development-tool advisories, record the [remaining findings](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#dependency-review-after-step-140) and update CI actions.
 - [x] **144–147** — Make Air's glass consistent: rims for each tint, one backdrop per panel, edges and depth by role, press feedback and panel entrances.
-- [ ] **148–160** — Refine components from the December review: motion, links, navigation, Table, Process List, Tags, Tabs, Loading, Colorway Builder, Structure only and the agent guides.
+- [x] **148–160** — Refine components from the December review: motion, links, navigation, Table, Process List, Tags, Tabs, Loading, Colorway Builder, Structure only and the agent guides.
 - [x] **161–163** — Add Tab Navigation and Action Menu, and run the strict render and the docs' Drupal recipes on Drupal 12.
 - [ ] **143 → 105** — Test Core’s release branch and the CLI candidate after Core C6/C7 and CLI L2/L3. Repeat the full integration matrix on the exact candidate.
 - [ ] **G3 · 141 → R1** — Require a Percy build and approve one visual review of the release candidate. Record the result in Accessibility status.

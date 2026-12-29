@@ -44,3 +44,4 @@ jobs:
             src/layout/*/*.yml
             src/components/components.json
             src/components/components.summary.json
+            docs/agents/component-map.md
