@@ -116,3 +116,8 @@ dist
 
 # Jest
 .coverage
+
+# Playwright comparisons and local base pictures
+.visual/
+/blob-report/
+/playwright-report/
