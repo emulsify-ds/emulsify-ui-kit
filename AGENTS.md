@@ -61,7 +61,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run tokens:check` | Check colorway contrast and validate CSS skin settings with `--settings <file>`. [Theme files](docs/styling.md#theme-files) · [Skin settings files](docs/styling.md#skin-settings-files) |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
-[CI](.github/workflows/tests.yml) validates the kit and checks WCAG 2.2 and layout in all skins. Drupal builds cover Air and Classic with all colorways, Air with Cast Iron alone or Sea Salt and Pilot Light, and Structure only with System colors. CI builds WordPress and standalone starters and exercises both editors in a standalone essentials install. It upgrades an edited step-97 Drupal install with both pinned CLIs, rebuilds tokens and checks a second install byte for byte. After a Drupal build, `node scripts/verify-sdc.mjs` checks SDCs and output paths. `node tests/cli/verify-structure.mjs` checks component, Base and layout CSS. CI also checks unlayered CSS in all three skins, skin switches, asset removal and reinstalls. It compares Twig.js with Drupal (strict schemas, Air and Structure only, no `src/`) and WordPress, checking the documented asset paths. Percy runs for relevant changes when configured. GitHub Pages runs `npm run storybook-build`, Create tokens runs `npm run tokens:build` and Release runs `npm run test:release`.
+[CI](.github/workflows/tests.yml) validates the kit and checks WCAG 2.2 and layout in all skins. Drupal builds cover Air and Classic with all colorways, Air with Cast Iron alone or Sea Salt and Pilot Light, and Structure only with System colors. CI checks WordPress and standalone builds, both editors and repeatable Drupal upgrades. After a Drupal build, `node scripts/verify-sdc.mjs` checks SDCs and output paths. `node tests/cli/verify-structure.mjs` checks component, Base and layout CSS. CI also checks unlayered CSS in all three skins, skin switches, asset removal and reinstalls. It compares Twig.js with Drupal (strict schemas, Air and Structure only, no `src/`) and WordPress, checking the documented asset paths. Percy runs for relevant changes when configured. GitHub Pages runs `npm run storybook-build`, Create tokens runs `npm run tokens:build` and Release runs `npm run test:release`.
 
 ## Directory map
 
@@ -93,6 +93,7 @@ Component changes span the source, schema, docs, stories, and install manifest. 
 
 ## Context pointers
 
+- Theming. [Create a skin](docs/agents/create-a-skin.md) or [create a colorway](docs/agents/create-a-colorway.md).
 - Twig. Read the [Twig conventions](docs/twig-conventions.md) before changing a template or wiring a component into a theme.
 - Props and slots. Read the [shared prop contracts](docs/prop-contracts.md) before defining inputs, rendering markup, or composing components.
 - JavaScript. Read the [JavaScript documentation](docs/javascript.md) before editing behavior files, runtime helpers, or asset attachments.
