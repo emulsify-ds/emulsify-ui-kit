@@ -12,10 +12,10 @@ At release, install the kit with Emulsify CLI 2.6.0 or later. [Installation comm
 
 Until R2, pin Core’s `codex/release-5.0.0` head by SHA. After installing Core, run `npm run audit -- --fix` to align Storybook and Docs, then `npm install`. Verify the HTTPS lock SHA.
 
-Until R3, CI packs the CLI pinned by `EMULSIFY_CLI_COMMIT` in `.github/workflows/tests.yml`. Update the pin deliberately. The CLI reports the previous version, so leave `minimumCliVersion` unset until the npm release. To use the CI build in this shell, run these commands after `nvm use`.
+Until R3, CI packs the CLI pinned by `EMULSIFY_CLI_COMMIT` in `.github/actions/pack-cli/action.yml`. Update the pin deliberately. The CLI reports the previous version, so leave `minimumCliVersion` unset until the npm release. To use the CI build in this shell, run these commands after `nvm use`.
 
 ```sh
-pin=$(awk '/^ +EMULSIFY_CLI_COMMIT:/{print $2}' .github/workflows/tests.yml)
+pin=$(awk '/^ +EMULSIFY_CLI_COMMIT:/{print $2}' .github/actions/pack-cli/action.yml)
 scratch=$(mktemp -d)
 git clone https://github.com/emulsify-ds/emulsify-cli.git "$scratch/cli"
 (cd "$scratch/cli" && git checkout --detach "$pin" && npm ci && npm run build && npm pack --pack-destination "$scratch")
@@ -47,7 +47,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run test:text-spacing` | Detect clipping at WCAG 1.4.12 spacing. |
 | `npm run test:layout` | Check CLS, console, requests, overflow, font coverage and bytes. |
 | `npm run fonts:sync` | [Sync WOFF2 faces](assets/fonts/README.md). |
-| `npm run test:rendered-contrast` | [Check text and form contrast](docs/styling.md#check-rendered-contrast) across skins, colorways and palettes. |
+| `npm run test:rendered-contrast` | [Check text and form contrast](docs/styling.md#check-rendered-contrast) across skins and colorways. |
 | `npm run test:palette-reach` | Verify both test palettes in each colorway and variation. |
 | `npm run test:skin-settings` | Check page-applied snapshots, drafts, skin isolation and component links in Canvas and Docs. [Skin Settings](docs/styling.md#skin-settings) |
 | `npm run test:colorway-builder` | Check draft previews and rebuild the download. [Colorway Builder](docs/styling.md#colorway-builder) |
@@ -61,7 +61,7 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run tokens:check` | Check colorway contrast and validate CSS skin settings with `--settings <file>`. [Theme files](docs/styling.md#theme-files) · [Skin settings files](docs/styling.md#skin-settings-files) |
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
-[CI](.github/workflows/tests.yml) validates the kit and checks WCAG 2.2 and layout in all skins. Drupal builds cover Air and Classic with all colorways, Air with Cast Iron alone or Sea Salt and Pilot Light, and Structure only with System colors. CI checks WordPress and standalone builds, both editors and repeatable Drupal upgrades. After a Drupal build, `node scripts/verify-sdc.mjs` checks SDCs and output paths. `node tests/cli/verify-structure.mjs` checks component, Base and layout CSS. CI also checks unlayered CSS in all three skins, skin switches, asset removal and reinstalls. It compares Twig.js with Drupal (strict schemas, Air and Structure only, no `src/`) and WordPress, checking the documented asset paths. Percy runs for relevant changes when configured. GitHub Pages runs `npm run storybook-build`, Create tokens runs `npm run tokens:build` and Release runs `npm run test:release`.
+Use the [testing guide](docs/testing.md) to choose local checks, read CI results and rerun a failed job. Add `full-tests` once when a PR changes skins, colors, motion or installs and is ready.
 
 ## Directory map
 

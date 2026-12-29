@@ -99,6 +99,24 @@ test('guide links resolve with matching case', () => {
   assert.equal(issues.length, 0, issues.join('\n'));
 });
 
+test('the testing guide covers every test script and a11y', () => {
+  const { scripts } = JSON.parse(
+    readFileSync(resolve(root, 'package.json'), 'utf8'),
+  );
+  const guide = readFileSync(resolve(root, 'docs/testing.md'), 'utf8');
+  const documented = new Set();
+  marked.walkTokens(marked.lexer(guide), (token) => {
+    if (token.type === 'codespan') documented.add(token.text);
+  });
+  const checks = Object.keys(scripts).filter(
+    (name) => name === 'a11y' || name.startsWith('test:'),
+  );
+  assert.deepEqual(
+    checks.filter((name) => !documented.has(name)),
+    [],
+  );
+});
+
 test('AGENTS.md fits the 15 KB budget', () => {
   const bytes = statSync(agents).size;
   assert.ok(

@@ -69,7 +69,7 @@ Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Em
 
 ## Verification
 
-Read the [integration results and open findings](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#review-after-step-130) and check the [CI workflow](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/.github/workflows/tests.yml). Snapshot discovery alone does not count as visual approval.
+Read the [integration results and open findings](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#review-after-step-130) and follow the [guide to PR and full tests](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/testing.md). Snapshot discovery alone does not count as visual approval.
 
 ## History
 

@@ -334,7 +334,7 @@ With layers enabled, choose **Structure only** from Storybook's **Skin** toolbar
 
 With `$layers: false`, the **Skin** toolbar and **Skin Settings** offer only the built skin. Storybook cannot remove skin rules from unlayered CSS. A link requesting another skin opens with the built skin, and importing settings for another skin prompts you to rebuild. **System** still uses the browser's colors. **Colorway Builder** keeps its own draft colors in the specimen.
 
-Restart Storybook after changing the switch or skin. For a static **Structure only** preview, run `EMULSIFY_SKIN=none npm run storybook-build`. Use `air` or `classic` for the other builds. The [cascade compatibility job](../.github/workflows/tests.yml) compares each preview with separately built CSS in [the unlayered preview check](../tests/cli/verify-unlayered.mjs). After an unlayered Air build, run `node tests/cli/verify-heading.mjs` to verify that H1 sizes and margins survive loading Base last.
+Restart Storybook after changing the switch or skin. For a static **Structure only** preview, run `EMULSIFY_SKIN=none npm run storybook-build`. Use `air` or `classic` for the other builds. The [cascade compatibility job](../.github/workflows/full-tests.yml) compares each preview with separately built CSS in [the unlayered preview check](../tests/cli/verify-unlayered.mjs). After an unlayered Air build, run `node tests/cli/verify-heading.mjs` to verify that H1 sizes and margins survive loading Base last.
 
 ### Platform defaults
 
@@ -842,13 +842,13 @@ Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` st
 
 When axe requests a contrast review for a link with a gradient underline, `npm run a11y` checks its text against the painted background. The same contrast thresholds apply.
 
-Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers in Components, Layout, Examples and both editors at 1280 × 800. It checks the settled preview with reduced motion first. The default matrix covers Air, Classic, both variations of every installed colorway on the default palette and two test palettes, and both System variations. It also checks the full pages and their component states in Air with Serif and Rounded on the default palette and System.
+Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers in Components, Layout, Examples and both editors at 1280 × 800. It checks the settled preview with reduced motion first. The default matrix covers Air, Classic and Structure only, both variations of every installed colorway on the default palette, and both System variations. It uses no settings preset.
 
 Full-page examples already contain multiple selections. The contrast and palette checks run them once per skin, palette and setting, even when filtering by colorway. Parity captures each full page once per viewport and also compares that rendering to any older dark baseline.
 
 Use `--examples` to run the CI contrast selection. It includes the full pages, Search Results with no matches, and the [component and layout previews](../scripts/storybook-cases.mjs) that exercise individual sections. For example, it checks all three gradients on Container, both Banner styles and the six other sections, as well as Tags with color accents. A `--stories '^examples-'` filter selects only full pages.
 
-CI splits `--examples` into three browser batches. Use `--group` to rerun one. Each runs on Air and Classic with the default, custom and alternate palettes, Air with Serif and Rounded, and Structure only with the default palette. System uses the default palette run and emulates the matching light or dark browser preference.
+[Full tests](testing.md#where-checks-run) splits `--examples` into three browser batches per skin. Use `--group` to rerun one. For Air pages and interactions, add `--shard 1/4` through `--shard 4/4` to repeat one part. System emulates the matching light or dark browser preference.
 
 | Group | What the browser measures |
 | --- | --- |
@@ -858,20 +858,20 @@ CI splits `--examples` into three browser batches. Use `--group` to rerun one. E
 
 The [overlay checks](../scripts/contrast-overlays.mjs) activate each trigger and measure inside the exposed surface. Form Input supplies the suggestions. Search itself opens a form. The [state fixtures](../scripts/contrast-states.mjs) cover error messages and read-only and disabled values. Checked and indeterminate marks must reach 3:1 against their fill. The report lists disabled values separately from threshold failures.
 
-**Transition samples.** For each enabled control with visible text, the browser restores normal motion and forces hover and keyboard focus (`:focus`, `:focus-within` and `:focus-visible`) separately. On entry and exit it pauses running CSS transitions from `document.getAnimations()` and sets each `currentTime` to its delay plus 20%, 50% and 80% of its duration. It finishes each direction before reversing. Instant switches need one sample. The same text thresholds apply to every frame. Failures identify the control, state, direction and offset. On Linux, use `EMULSIFY_TEST_HEADED=1 xvfb-run -a npm run test:rendered-contrast -- --examples --group interactions` for a hover-capable pointer.
+**Transition samples.** For each enabled control with visible text, the browser restores normal motion and forces hover and keyboard focus (`:focus`, `:focus-within` and `:focus-visible`) separately. Danger CTAs also exercise press. On entry and exit it pauses running CSS transitions from `document.getAnimations()` and sets each `currentTime` to its delay plus 50% of its duration. It also measures the settled interaction before reversing. The rest measurement covers the other endpoint. Instant switches need one sample. The same text thresholds apply to every frame. Failures identify the control, state, direction and offset. On Linux, use `EMULSIFY_TEST_HEADED=1 xvfb-run -a npm run test:rendered-contrast -- --examples --group interactions` for a hover-capable pointer.
 
 Keep running [accessibility variants](../scripts/a11y-variants.mjs) for semantics, focus and keyboard behavior. They also exercise Status dismissal, floating and contained field labels, switches and choice groups, time and datetime pickers, multi-select chips, native Select and the Kitchen Sink validation flow with Error Summary focus.
 
 The CI selection also measures secondary CTA edges in both skins and Social link edges in Air. Classic Social links have no border. At the midpoint of each side, the check compares the outermost pixel inside the control with its immediate neighbour outside, including any shadow. The lowest ratio must reach 2:1 on plain grounds and 3:1 with `prefers-contrast: more`. To run just these previews, add `--examples --stories '^components-(cta--cta|navigation-social--social)$'`.
 
-The audit waits for fonts, images including CSS textures and video posters, and finite transitions. It records text colour and opacity, hides the ink, and samples the actual background pixels under each text run. When a text rectangle includes pixels below the threshold, the audit confirms where the glyphs paint before calculating the fifth percentile. This keeps borders and line spacing out of the measurement. Ordinary text requires 4.5:1 and large text requires 3:1. Disabled controls are exempt. An approved exemption needs an exact story ID, a selector, and a reason in `tests/fixtures/rendered-contrast-allow.json`. The report keeps failures and exemptions visible.
+The audit waits for fonts, images including CSS textures and video posters, and finite transitions. It records text colour and opacity, hides the ink, and samples the actual background pixels under each text run. A reading below 1.2:1 gets one more measurement of the same text after paint. The log and job summary include the result. When a text rectangle includes pixels below the threshold, the audit confirms where the glyphs paint before calculating the fifth percentile. This keeps borders and line spacing out of the measurement. Ordinary text requires 4.5:1 and large text requires 3:1. Disabled controls are exempt. An approved exemption needs an exact story ID, a selector, and a reason in `tests/fixtures/rendered-contrast-allow.json`. The report keeps failures and exemptions visible.
 
 ```sh
 npm run storybook-build
-npm run test:rendered-contrast -- --skin air --colorway sea-salt --palette custom --settings none --examples --report /tmp/air-custom-contrast.json
+npm run test:rendered-contrast -- --skin air --colorway sea-salt --examples --report /tmp/air-contrast.json
 ```
 
-Use `--skin`, `--colorway`, `--variation`, `--palette`, `--settings`, or a `--stories` regular expression to narrow the check. Use `--storybook-dir` to check an existing build outside `.out`. Pair the rendered audit with `npm run a11y` for semantics, interactive variants, and targeted checks for overlapping text.
+Use `--skin`, `--colorway`, `--variation` or a `--stories` regular expression to narrow the check. For local diagnosis only, select a test palette with `--palette` or a preset with `--settings`. Use `--storybook-dir` to check an existing build outside `.out`. Pair the rendered audit with `npm run a11y` for semantics, interactive variants, and targeted checks for overlapping text.
 
 Run `npm run test:palette-reach` to check that both test palettes replace the original ramp colors in each light and dark mapping. The browser tests serve a private copy of the iframe with the fixture CSS already in the head. The public toolbar and static build stay unchanged. Use `--palette custom` or `--palette alternate` with the audit, layout, parity and reach scripts to isolate one fixture. Percy applies the custom CSS in its own snapshots.
 

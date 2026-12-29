@@ -11,7 +11,7 @@ Start from a clean checkout of `11ff357c39aacca0c68f2352d49c51ea2df548b7`. Use `
 | Input | Revision |
 | --- | --- |
 | Core | HTTPS lock `b6b1e1d0869cd4aee7b086b2bce2752c9536fcfc` from [Core #370](https://github.com/emulsify-ds/emulsify-core/pull/370). Storybook and Docs 11.0.5 |
-| Current CLI | `EMULSIFY_CLI_COMMIT` in [Tests](../../.github/workflows/tests.yml), `ec9540fa210fafda5bd4bf745a37dcf5537883d9` |
+| Current CLI | `EMULSIFY_CLI_COMMIT` in [pack-cli](../../.github/actions/pack-cli/action.yml), `ec9540fa210fafda5bd4bf745a37dcf5537883d9` |
 | Step 97 | Kit `04ed77140ca61a81c2f2fceebd581624ce1aed21` and CLI `5fb8dca138763d58bf2dc362d11edc6af5f5245c` |
 | Legacy | Kit 1.11.0 at `76185e3bd867fa8451c78bbcc54bfe3268a95883` and npm `@emulsify/cli@2.5.1` |
 | Starters at init | Drupal `a98b9e535fa57c829733de5cd4d83918bd409c84`, WordPress `dd5ab64d8b38b474bceaa130b1badce61ee3d21b`, standalone `3ed870f3b1a667f635fbf9ac92812da85bc60eab` |
@@ -75,7 +75,7 @@ Run both `npm run a11y` and `npm run test:layout` for each row. For a flag set a
 
 ### Painted contrast and palette reach
 
-Run the [rendered contrast matrix](../../.github/workflows/tests.yml) after building Storybook. Use `npm run test:rendered-contrast -- --skin <skin> --palette <palette> --settings <settings> --examples --report <file>`. The CI selector includes all seven pages and targeted component states, extending 97l’s Examples filter.
+Run the [rendered contrast matrix](../../.github/workflows/full-tests.yml) after building Storybook. Use `npm run test:rendered-contrast -- --skin <skin> --palette <palette> --settings <settings> --examples --report <file>`. The CI selector includes all seven pages and targeted component states, extending 97l’s Examples filter.
 
 | Skin | Palette | Settings | Previews | Text runs | Previews with edge checks | Findings / allowed |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -285,7 +285,7 @@ LCP samples in ms, in pair order, were 481.147, 427.646, 423.760, 427.776, 420.4
 
 ## Replaying installation and migration
 
-Use the CLI prefixes above with [the upgrade job](../../.github/workflows/tests.yml) and [its assertions](../../tests/cli/upgrade.mjs). Repeat locally in each starter. Run the legacy path separately with the [1.x guide](../migration-2.0.md#upgrade-an-existing-1x-drupal-project). Keep both lockfiles between candidate installs.
+Use the CLI prefixes above with [the upgrade job](../../.github/actions/upgrade/action.yml) and [its assertions](../../tests/cli/upgrade.mjs). Repeat locally in each starter. Run the legacy path separately with the [1.x guide](../migration-2.0.md#upgrade-an-existing-1x-drupal-project). Keep both lockfiles between candidate installs.
 
 | Local rehearsal | Managed paths | Token checks | Stories / Docs | Result |
 | --- | --- | --- | --- | --- |
@@ -482,7 +482,7 @@ npm run test:storybook-inventory -- --capture ~/parity/105-inventory.json.gz
 | Core manager check | [Run C5 against the kit](#manager-and-installed-previews) | Mobile timing issue. All assertions pass after waiting for the panel to close |
 | `env -u PERCY_TOKEN npm run visreg-ci -- --dry-run` | Record each `Snapshot found` line. [Full list in #336](https://github.com/emulsify-ds/emulsify-ui-kit/pull/336) | 216 distinct names. 11 Base, 154 Components, 34 Examples, 12 Guides and 5 Layout |
 | `npm run tokens:check -- --theme tests/fixtures/palettes/<palette>.css` then `npm run test:palette-reach -- --palette <palette>` | Repeat for custom and alternate across the installed colorways and both variations | Each palette passed 344 token checks and 896 previews with 50 replacements |
-| [Cascade compatibility](../../.github/workflows/tests.yml) | Set `$layers: false` in a disposable copy of `src/base/_config.scss`. For each of air, classic and none run `EMULSIFY_SKIN=<skin> npm run build`, scan CSS and run `node tests/cli/verify-structure.mjs --unlayered` | 17 dist and 49 component stylesheets per skin. No layer directives. Air’s unlayered Storybook build also passed the scan on three preview stylesheets |
+| [Cascade compatibility](../../.github/actions/unlayered/action.yml) | Set `$layers: false` in a disposable copy of `src/base/_config.scss`. For each of air, classic and none run `EMULSIFY_SKIN=<skin> npm run build`, scan CSS and run `node tests/cli/verify-structure.mjs --unlayered` | 17 dist and 49 component stylesheets per skin. No layer directives. Air’s unlayered Storybook build also passed the scan on three preview stylesheets |
 | `node tests/cli/verify-heading.mjs` | Layered and unlayered Air with Base last | H1, H4 and Display measured 48, 26 and 64px with zero margins. Jump Menu and Section retained 12px gaps |
 
 ### Accessibility and layout
@@ -561,7 +561,7 @@ The [first Tests run](https://github.com/emulsify-ds/emulsify-ui-kit/actions/run
 
 The local upgrades from 1.11.0 and step 97 targeted `a587ed65`. CI repeated the step-97 Drupal upgrade at `4ff20109`. The local deployment also ran again at that revision.
 
-Use a local clone named `emulsify-ui-kit`. Point `GITHUB_WORKSPACE` at it, `emulsify-ci-step97` at the step-97 SHA and `emulsify-ci-system` at the candidate, as in [the upgrade job](../../.github/workflows/tests.yml). Verify hashes **before** rebuilding generated tokens.
+Use a local clone named `emulsify-ui-kit`. Point `GITHUB_WORKSPACE` at it, `emulsify-ci-step97` at the step-97 SHA and `emulsify-ci-system` at the candidate, as in [the upgrade job](../../.github/actions/upgrade/action.yml). Verify hashes **before** rebuilding generated tokens.
 
 | Local check | Reproduction | Result |
 | --- | --- | --- |
