@@ -11,6 +11,8 @@ CTA adds a danger tone and a small size.
 Choose Air or Classic, compose sections with colorways, gradients and media, and preview changes
 in Storybook 11. Colorway Builder turns five seeds into a new colorway. Preview it in this tab
 and download its token file for src/colorways.
+Structure only keeps layout, System states and keyboard focus. A bare install omits skin scripts,
+fonts and textures. Keep the kit’s Vite extension and exclude preview media from deployment.
 Emergency actions keep their text readable as focus and hover change. Accordion
 answers stay clear of the toggle’s focus ring. The optional Hero entrance plays once on cold
 loads and keeps the heading and media visible. Air and Classic fade panels and entrances with

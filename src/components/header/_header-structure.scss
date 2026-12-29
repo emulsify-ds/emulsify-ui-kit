@@ -96,6 +96,12 @@
     inset-block-start: space(8);
     inset-inline-start: space(8);
 
+    // The link appears over the logo, even without a skin.
+    &:focus {
+      color: CanvasText;
+      background-color: Canvas;
+    }
+
     &:not(:focus) {
       @include visually-hidden;
     }

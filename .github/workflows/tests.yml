@@ -605,6 +605,9 @@ jobs:
           # Deploy only runtime namespaces. Never fall back to source or previews.
           tar -czf "$RUNNER_TEMP/drupal-starter.tgz" \
             --exclude=node_modules --exclude=.out --exclude=.git --exclude=./src \
+            --exclude=./assets/images/example --exclude=./assets/images/logo-text-white.svg \
+            --exclude='./assets/audio/ball.*' --exclude=./assets/audio/waveform-demo.mp3 \
+            --exclude='./assets/video/flower.*' \
             --exclude=./dist/storybook --exclude=./dist/.emulsify-mirror-state.json \
             -C emulsify_drupal_starter .
       - name: Share built Drupal starter
@@ -699,6 +702,7 @@ jobs:
       - name: Render components with schema validation
         run: |
           export DRUPAL_RENDER_CASES="$RUNNER_TEMP/render-cases.json"
+          export EMULSIFY_SKIN="${{ matrix.skin }}"
           export DRUPAL_RENDER_OUTPUT="$RUNNER_TEMP/drupal-render.json"
           php -d zend.assertions=1 -d memory_limit=512M \
             "$RUNNER_TEMP/drupal-site/vendor/drush/drush/drush.php" \
@@ -713,8 +717,9 @@ jobs:
         run: |
           theme=$(node -p "require(process.env.RUNNER_TEMP + '/drupal-starter/project.emulsify.json').project.machineName")
           xvfb-run -a node tests/render/progress.mjs "$RUNNER_TEMP/drupal-site/web" "$theme"
-      - name: Load pointer light from the deployed Drupal modules
+      - name: Check pointer light availability in the deployed Drupal modules
         env:
+          EMULSIFY_SKIN: ${{ matrix.skin }}
           PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
           EMULSIFY_TEST_HEADED: '1'
         run: xvfb-run -a node tests/render/pointer-light.mjs "$RUNNER_TEMP/drupal-starter" components "$RUNNER_TEMP/drupal-render.json"

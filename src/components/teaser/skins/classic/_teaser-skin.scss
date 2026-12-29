@@ -21,6 +21,16 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
 }
 
 @include skin {
+  :where([dir='rtl' i]) {
+    --local-teaser-inline-start: right;
+    --local-teaser-inline-end: left;
+  }
+
+  :where([dir='ltr' i]) {
+    --local-teaser-inline-start: left;
+    --local-teaser-inline-end: right;
+  }
+
   .slider__slide > .teaser {
     padding-inline: 0;
   }

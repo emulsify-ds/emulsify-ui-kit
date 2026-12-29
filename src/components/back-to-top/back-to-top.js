@@ -150,7 +150,11 @@
       }
     }
 
-    link.addEventListener('click', enableSmoothJump, options);
+    if (
+      typeof __EMULSIFY_STRUCTURE_ONLY__ === 'undefined' &&
+      document.head.dataset.emulsifySkin !== 'none'
+    )
+      link.addEventListener('click', enableSmoothJump, options);
     link.addEventListener('pointerenter', updateHover, options);
     link.addEventListener('pointerleave', updateHover, options);
     link.addEventListener('focus', resetLabel, options);

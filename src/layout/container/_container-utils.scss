@@ -13,18 +13,22 @@ $container-spacings: (
 @mixin section-spacing {
   @include spacing.section-padding;
 
+  // Match the preset and both edge variants, then restore normal padding
+  // on the opposite edge. The default already covers all forms of "one".
   @each $spacing, $multiplier in $container-spacings {
-    &[data-component-spacing='#{$spacing}'] {
-      @include spacing.section-padding($multiplier);
+    @if $multiplier != 1 {
+      &[data-component-spacing|='#{$spacing}'] {
+        @include spacing.section-padding($multiplier);
+      }
     }
+  }
 
-    &[data-component-spacing='#{$spacing}-top'] {
-      @include spacing.section-padding-top($multiplier);
-    }
+  &[data-component-spacing$='-top'] {
+    @include spacing.section-padding-bottom;
+  }
 
-    &[data-component-spacing='#{$spacing}-bottom'] {
-      @include spacing.section-padding-bottom($multiplier);
-    }
+  &[data-component-spacing$='-bottom'] {
+    @include spacing.section-padding-top;
   }
 }
 

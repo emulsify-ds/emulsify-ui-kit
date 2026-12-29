@@ -283,6 +283,20 @@ async function header(ctx) {
     return nav.outerHTML;
   });
   await open('header--header', 'header__show_search:!true');
+  if (ctx.skin === 'none') {
+    await page.keyboard.press('Tab');
+    assert.ok(
+      await page.$eval('.header__skip-link', (link) => {
+        const style = getComputedStyle(link);
+        return (
+          link.matches(':focus-visible') &&
+          style.backgroundColor.startsWith('rgb(') &&
+          style.color !== style.backgroundColor
+        );
+      }),
+      'The focused skip link needs an opaque backing above the logo',
+    );
+  }
   await page.$eval(
     '.header__search',
     (search, dropdown) => {

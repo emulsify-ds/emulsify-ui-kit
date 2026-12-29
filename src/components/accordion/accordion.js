@@ -322,10 +322,12 @@ Drupal.behaviors.emulsifyAccordion =
             return;
           item.scrollIntoView({
             block: 'start',
-            behavior: win.matchMedia('(prefers-reduced-motion: no-preference)')
-              .matches
-              ? 'smooth'
-              : 'instant',
+            behavior:
+              typeof __EMULSIFY_STRUCTURE_ONLY__ === 'undefined' &&
+              document.head.dataset.emulsifySkin !== 'none' &&
+              win.matchMedia('(prefers-reduced-motion: no-preference)').matches
+                ? 'smooth'
+                : 'instant',
           });
         },
       );

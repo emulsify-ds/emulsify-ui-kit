@@ -3,8 +3,11 @@
 @use '../../../../base' as *;
 @use '../../../../skins/classic/lib/interaction';
 @use '../../audio-player-motion';
+@use '../../waveform';
 
 @include skin {
+  @include waveform.theme;
+
   .audio-player {
     // Supply themed canvas defaults while the probe stays usable without this skin.
     --local-audio-player-waveform-color: var(

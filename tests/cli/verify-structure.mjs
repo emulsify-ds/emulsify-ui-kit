@@ -3,9 +3,11 @@
  * root. A valid Sass entry can still be omitted or bundled into another file.
  */
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, relative, resolve } from 'node:path';
+import { checkStructureOutput } from '../structure-output.mjs';
 import index from '../../src/components/components.json' with { type: 'json' };
 
 // CI installs dependencies in the starter, not in the checkout with this test.
@@ -93,3 +95,38 @@ structure('dist/base/base.css', 'base')(
 console.log(
   `Verified Structure in ${count} component stylesheets, Base and layout.`,
 );
+
+if (
+  process.env.STARTER_SKIN === 'none' &&
+  process.env.STARTER_COLORWAYS === 'none'
+) {
+  const files = new Map();
+  for (const path of globSync(['components/**/*', 'dist/**/*'], {
+    withFileTypes: true,
+  })) {
+    if (!path.isFile()) continue;
+    const file = relative('.', join(path.parentPath, path.name)).replaceAll(
+      '\\',
+      '/',
+    );
+    const key = file.replace(/^dist\//u, '');
+    files.set(
+      key,
+      /\.(?:css|js|gitkeep)$/u.test(file) ? readFileSync(file, 'utf8') : '',
+    );
+  }
+  checkStructureOutput(files, true);
+  // Core only replaces generated files that still match its ownership record.
+  const owned = JSON.parse(
+    readFileSync('components/.emulsify-sdc-copies.json', 'utf8'),
+  ).files;
+  for (const name of ['teaser', 'stats-group']) {
+    const file = name + '/' + name + '.component.yml';
+    const bytes = readFileSync(join('components', file));
+    assert.ok(
+      owned[file]?.includes(createHash('sha256').update(bytes).digest('hex')),
+      'A skin switch must be able to restore ' + file,
+    );
+  }
+  console.log('Verified System-only size, paint and script budgets.');
+}

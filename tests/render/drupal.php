@@ -55,6 +55,12 @@ foreach (['hero', 'teaser'] as $name) {
   $id = $components["$theme:$name"]->getLibraryName();
   $library = \Drupal::service('library.discovery')->getLibraryByName(...explode('/', $id));
   $path = "$themePath/components/$name/$name.js";
+  if ($name === 'teaser' && getenv('EMULSIFY_SKIN') === 'none') {
+    if (!empty($library['js']) || is_file(DRUPAL_ROOT . '/' . $path)) {
+      throw new LogicException("Unexpected Teaser script without a skin.");
+    }
+    continue;
+  }
   $script = $library['js'][0] ?? [];
   if (($script['attributes']['type'] ?? '') !== 'module' ||
     realpath(DRUPAL_ROOT . '/' . $script['data']) !== DRUPAL_ROOT . "/$path") {

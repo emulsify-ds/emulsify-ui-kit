@@ -23,8 +23,7 @@
 }
 
 @mixin section-padding($multiplier: 1) {
-  @include section-padding-top($multiplier);
-  @include section-padding-bottom($multiplier);
+  @include -responsive-section-space(padding-block, $multiplier);
 }
 
 @mixin margin-gap-top($multiplier: 1) {

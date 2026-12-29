@@ -74,6 +74,11 @@
       for (const hero of once(key, heroesIn(context))) {
         if (hero.dataset.heroHeight === 'full') fitBelowHeader(hero);
       }
+      if (
+        import.meta.env?.KIT_NO_POINTER_LIGHT ||
+        ['none', 'classic'].includes(document.head.dataset.emulsifySkin)
+      )
+        return;
       for (const action of actionsIn(context)) {
         if (
           !action.hasAttribute('data-pointer-light') ||
@@ -110,14 +115,15 @@
      */
     detach(context, settings, trigger) {
       if (trigger !== 'unload') return;
-      for (const action of once.remove(pointerKey, actionsIn(context))) {
-        controllers.get(action)?.abort();
-        controllers.delete(action);
-      }
       for (const hero of once.remove(key, heroesIn(context))) {
         observers.get(hero)?.disconnect();
         observers.delete(hero);
         hero.style.removeProperty('--local-hero-offset');
+      }
+      if (import.meta.env?.KIT_NO_POINTER_LIGHT) return;
+      for (const action of once.remove(pointerKey, actionsIn(context))) {
+        controllers.get(action)?.abort();
+        controllers.delete(action);
       }
     },
   };

@@ -37,7 +37,11 @@ $grid-spacings: (
   four: calc(4 * #{space(40)}),
 );
 $grid-items: ':not(:empty, [hidden])';
-$grid-row-items: ':not(:empty, [hidden], :nth-last-child(1 of #{$grid-items}))';
+
+// Exclude the last visible item from both focus and row counts only when
+// it has its own row. The same selectors then cover all four alignments.
+$separate-last: ':not([data-grid-last-item-alignment="none"]) > .grid__inner > :nth-last-child(1 of #{$grid-items})';
+$grid-row-items: ':not(:empty, [hidden], #{$separate-last})';
 
 @function grid-focus-tracks($columns, $focus) {
   $tracks: ();
@@ -59,25 +63,21 @@ $grid-row-items: ':not(:empty, [hidden], :nth-last-child(1 of #{$grid-items}))';
 
 // Shift the incomplete row as a group. Its unused space is the unused track
 // weights plus unused gaps. A focus track contributes one extra weight.
-@mixin grid-final-row($columns, $items) {
-  > :nth-child(n of #{$items}):nth-last-child(n of #{$items}) {
+@mixin grid-final-row($columns) {
+  > :nth-last-child(n of #{$grid-row-items}) {
     translate: none;
   }
 
   @each $remainder in $grid-positions {
     @if $remainder < $columns {
-      $row-selectors: ();
       $row-gaps: $remainder - 1;
 
-      @each $position in $grid-positions {
-        @if $position <= $remainder {
-          $from-end: $remainder - $position + 1;
-          $selector: ':nth-child(#{$columns}n + #{$position} of #{$items}):nth-last-child(#{$from-end} of #{$items})';
-          $row-selectors: list.append($row-selectors, $selector, comma);
-        }
-      }
+      // The final occupied column tells us how many items to count back.
+      $column: ':nth-child(#{$columns}n + #{$remainder} of #{$grid-items})';
+      $last: ':nth-last-child(1 of #{$grid-row-items})';
 
-      > :is(#{$row-selectors}) {
+      &:where(:has(> #{$column}#{$last}))
+        > :nth-last-child(-n + #{$remainder} of #{$grid-row-items}) {
         --grid-row-weight: calc(
           #{$remainder} + clamp(0, #{$remainder + 1} - var(--grid-focus), 1)
         );
@@ -168,36 +168,26 @@ $grid-row-items: ':not(:empty, [hidden], :nth-last-child(1 of #{$grid-items}))';
           grid-template-columns: repeat($columns, minmax(0, 1fr));
         }
 
-        @each $last-alignment,
-          $items in (none: $grid-items, separate: $grid-row-items)
-        {
-          $last-state: "[data-grid-last-item-alignment='none']";
+        .grid:where(#{$column-selectors}):where(
+            [data-grid-alignment='center'],
+            [data-grid-alignment='right']
+          )
+          > .grid__inner {
+          @include grid-final-row($columns);
+        }
 
-          @if $last-alignment == separate {
-            $last-state: ":is([data-grid-last-item-alignment='left'], [data-grid-last-item-alignment='center'], [data-grid-last-item-alignment='right'])";
-          }
+        @each $position in $grid-positions {
+          @if $position <= $columns {
+            .grid:where(
+                [data-grid-type='focus'][data-grid-columns='#{$columns}'][data-grid-column-focus='#{$position}']
+              )
+              > .grid__inner:where(
+                :has(> :nth-child(#{$position} of #{$grid-row-items}))
+              ) {
+              --grid-focus: #{$position};
+              --grid-focus-weight: 1;
 
-          .grid:where(#{$column-selectors}):where(#{$last-state}):where(
-              [data-grid-alignment='center'],
-              [data-grid-alignment='right']
-            )
-            > .grid__inner {
-            @include grid-final-row($columns, $items);
-          }
-
-          @each $position in $grid-positions {
-            @if $position <= $columns {
-              .grid:where(#{$last-state}):where(
-                  [data-grid-type='focus'][data-grid-columns='#{$columns}'][data-grid-column-focus='#{$position}']
-                )
-                > .grid__inner:where(
-                  :has(> :nth-child(#{$position} of #{$items}))
-                ) {
-                --grid-focus: #{$position};
-                --grid-focus-weight: 1;
-
-                grid-template-columns: grid-focus-tracks($columns, $position);
-              }
+              grid-template-columns: grid-focus-tracks($columns, $position);
             }
           }
         }

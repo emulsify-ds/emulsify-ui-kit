@@ -1,0 +1,35 @@
+@use 'sass:meta';
+@use '../../base' as *;
+
+// The vendor CSS supplies fixed pixel sizes in the skin layer. Repeat the
+// structural dimensions there so the controls still follow the spacing scale.
+@mixin dimensions {
+  .waveform-hover-time {
+    bottom: calc(100% + space(4));
+  }
+
+  .waveform-seek-handle {
+    width: space(12);
+    height: space(12);
+  }
+
+  .waveform-volume-slider {
+    inline-size: space(64);
+  }
+}
+
+// Keep the vendor theme in the skins, with wrapped titles and room for focus.
+@mixin theme {
+  @include meta.load-css('@arraypress/waveform-player/styles.css');
+  @include dimensions;
+
+  .waveform-title,
+  .waveform-artist {
+    overflow: visible;
+    white-space: normal;
+  }
+
+  :is(.waveform-player, .waveform-ctrl, .waveform-btn):focus-visible {
+    outline-offset: var(--focus-offset, 0.125rem);
+  }
+}

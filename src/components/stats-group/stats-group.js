@@ -129,6 +129,7 @@ if (Drupal?.behaviors && once) {
      * @param {Element|Document|DocumentFragment} context - Updated subtree.
      */
     attach(context = document) {
+      if (document.head.dataset.emulsifySkin === 'none') return;
       if (!window.IntersectionObserver || !Element.prototype.getAnimations)
         return;
       for (const group of groupsIn(context)) {
