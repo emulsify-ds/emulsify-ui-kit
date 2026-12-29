@@ -1,4 +1,5 @@
 /** @file Exercises the rendered contrast meter without a browser. */
+import { sampleOffsets } from '../scripts/contrast-transitions.mjs';
 import { checkShard } from '../scripts/check-shard.mjs';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
@@ -213,12 +214,12 @@ test('contrast covers every selected Container mapping, both variations and Syst
   ];
   const colorways = ['sea-salt', 'studio'];
   const cases = contrastCases(stories, colorways, {});
-  for (const skin of ['air', 'classic']) {
+  for (const skin of ['air', 'classic', 'none']) {
     for (const { id } of stories) {
       const views = cases.filter(
         (c) => c.skin === skin && c.story === id && c.settings === 'none',
       );
-      assert.equal(views.length, (colorways.length * 3 + 1) * 2);
+      assert.equal(views.length, (colorways.length + 1) * 2);
       for (const variation of ['light', 'dark']) {
         const visible = views.filter((c) => c.variation === variation);
         assert.deepEqual(
@@ -230,25 +231,13 @@ test('contrast covers every selected Container mapping, both variations and Syst
             visible
               .filter((c) => c.colorway === colorway)
               .map((c) => c.palette),
-            ['default', 'custom', 'alternate'],
+            ['default'],
           );
         }
       }
     }
   }
-  for (const settings of ['serif', 'rounded']) {
-    const styled = cases.filter((c) => c.settings === settings);
-    assert.equal(styled.length, (colorways.length + 1) * 2);
-    assert.ok(
-      styled.every(
-        (c) =>
-          c.story === highlightTags.id &&
-          c.args === highlightTags.args &&
-          c.skin === 'air' &&
-          c.palette === 'default',
-      ),
-    );
-  }
+  assert.ok(cases.every(({ settings }) => settings === 'none'));
   assert.deepEqual(
     paletteCases([], {}),
     ['light', 'dark'].map((variation) => ({
@@ -259,7 +248,14 @@ test('contrast covers every selected Container mapping, both variations and Syst
   );
 });
 
-test('contrast checks each full page once per skin, palette and setting', () => {
+test('sample moving states at halfway and settled, and instant changes once', () => {
+  assert.deepEqual(sampleOffsets('enter', ['color']), [0.5, 1]);
+  assert.deepEqual(sampleOffsets('leave', ['color']), [0.5]);
+  assert.deepEqual(sampleOffsets('enter', []), [null]);
+  assert.deepEqual(sampleOffsets('leave', []), [null]);
+});
+
+test('contrast checks each full page once per skin by default', () => {
   const stories = fullPageStories.map((id) => ({ id, title: 'Examples/Page' }));
   const cases = contrastCases(stories, Object.keys(tokens.colorways), {});
   for (const id of fullPageStories) {
@@ -268,13 +264,8 @@ test('contrast checks each full page once per skin, palette and setting', () => 
       previews.map(({ skin, palette, settings }) => [skin, palette, settings]),
       [
         ['air', 'default', 'none'],
-        ['air', 'default', 'serif'],
-        ['air', 'default', 'rounded'],
-        ['air', 'custom', 'none'],
-        ['air', 'alternate', 'none'],
         ['classic', 'default', 'none'],
-        ['classic', 'custom', 'none'],
-        ['classic', 'alternate', 'none'],
+        ['none', 'default', 'none'],
       ],
     );
   }
@@ -393,7 +384,7 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
   const previews = contrastPreviews(stories).filter(({ example }) => example);
   const cases = contrastCases(previews, ['cast-iron'], {
     skin: 'air',
-    settings: 'serif',
+    settings: 'none',
     colorway: 'cast-iron',
   });
   assert.deepEqual(
