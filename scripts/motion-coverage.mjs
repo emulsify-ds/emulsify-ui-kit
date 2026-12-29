@@ -33,6 +33,7 @@ const dedicated = [
   'status',
   'tabs',
   'text',
+  'tooltip',
 ];
 
 // Static containers delegate interactions to their children. Keep the reason

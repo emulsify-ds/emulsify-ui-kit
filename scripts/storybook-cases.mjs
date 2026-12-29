@@ -20,6 +20,7 @@ function preview(id, { name, args }) {
 export const heroStory = 'components-hero--hero';
 export const loadingStory = 'components-loading--loading';
 export const tabsStory = 'components-tabs--tabs';
+export const tooltipStory = 'components-tooltip--tooltip';
 export const gradientComparison = 'layout-container--gradients';
 export const gradientOptions = gradientControl.options.filter(
   (option) => option !== 'none',
@@ -84,6 +85,10 @@ export const componentPreviews = [
     preview('components-navigation-tab-navigation--tab-navigation', state),
   ),
   ...states.tabsBackgrounds.map((state) => preview(tabsStory, state)),
+  // The first Tooltip example is already the story's default.
+  ...states.tooltipExamples
+    .slice(1)
+    .map((state) => preview(tooltipStory, state)),
   highlightTags,
   emptyResults,
   preview('components-accordion--accordion', {
@@ -174,6 +179,7 @@ const exampleDefaults = new Set([
   gradientComparison,
   heroStory,
   tabsStory,
+  tooltipStory,
   'components-teaser-examples--resources',
   'components-teaser-examples--workshops',
   'components-forms-kitchen-sink-form--kitchen-sink-form',
@@ -619,6 +625,20 @@ const visualCases = [
     ...['minimal', 'framed', 'card', 'postcard'].map((style) => [
       style + ' inline',
       { width: 'wide', teaserStyle: style, teaserLayout: 'inline' },
+    ]),
+  ),
+  ...pictures(
+    tooltipStory,
+    ...states.tooltipExamples.map(({ name, args }, index) => [
+      name + ' open',
+      index ? args : {},
+      {
+        prepare: 'tooltip',
+        // Compare both types in every skin, scheme and viewport.
+        profiles: ['iconButton', 'withActions'].includes(args.tooltipPreview)
+          ? undefined
+          : desktop,
+      },
     ]),
   ),
   ...pictures(

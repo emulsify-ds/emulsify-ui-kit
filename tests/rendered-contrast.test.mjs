@@ -410,6 +410,8 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
         [
           'components-announcement--announcement',
           'action-card',
+          'tooltip-plain',
+          'tooltip-rich',
           'pane',
           'modal',
           'gallery',

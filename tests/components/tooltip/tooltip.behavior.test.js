@@ -255,6 +255,21 @@ test('keeps the hint readable when native light dismissal precedes touch release
   expect(visible.size).toBe(0);
 });
 
+test('prevents synthetic mouse dismissal after a hold but keeps ordinary taps', () => {
+  const { control, panel } = tooltip();
+  for (const delay of [100, 500]) {
+    pointer(control, 'down', 'touch');
+    jest.advanceTimersByTime(delay);
+    pointer(control, 'up', 'touch');
+    const end = new Event('touchend', { cancelable: true });
+    control.dispatchEvent(end);
+    expect(end.defaultPrevented).toBe(delay === 500);
+  }
+  expect(visible.has(panel)).toBe(true);
+  expect(panel.showPopover).toHaveBeenCalledTimes(1);
+  expect(panel.hidePopover).not.toHaveBeenCalled();
+});
+
 test('does not reopen the name while a sibling popover is returning focus', () => {
   const { control, panel, root } = tooltip();
   behavior.detach(root, {}, 'unload');

@@ -89,7 +89,7 @@
     {% if show_label %}
       {{ button }}
     {% else %}
-      {# Positional with_context=false, ignore_missing=true for Twig.js and Drupal. #}
+      {# Twig.js needs positional flags for with_context=false and ignore_missing=true. #}
       {% set hint -%}
         {{ include('emulsify-ui-kit:tooltip', {
           tooltip__id: action_menu__id ~ '-hint',

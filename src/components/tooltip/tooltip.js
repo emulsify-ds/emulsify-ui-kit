@@ -499,6 +499,19 @@ import { canPreview } from '../../util/popover.js';
         },
         { signal },
       );
+      control.addEventListener(
+        'touchend',
+        /**
+         * Chrome can light-dismiss the hint just before a synthesized click.
+         * Suppress that mouse sequence only after a successful button hold.
+         *
+         * @param {TouchEvent} event - Release that would activate the control.
+         */
+        (event) => {
+          if (held && event.cancelable) event.preventDefault();
+        },
+        { signal, passive: false },
+      );
       root.addEventListener(
         'click',
         /**

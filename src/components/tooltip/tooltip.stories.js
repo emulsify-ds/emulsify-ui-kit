@@ -75,7 +75,8 @@ function corners() {
 function render({ tooltipPreview, tooltip__placement }) {
   const props = { tooltip__id: fixture.tooltip__id, tooltip__placement };
   const rich = { ...props, tooltip__type: 'rich' };
-  if (tooltipPreview === 'nearEdges') return corners();
+  if (tooltipPreview === 'nearEdges')
+    return `<div style="min-block-size:100dvh">${corners()}</div>`;
   if (tooltipPreview === 'tableHeader')
     return schedule(
       tooltip({
