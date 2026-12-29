@@ -49,7 +49,6 @@ async function measure(button) {
     hook: value('--cta-color'),
     ink: color(css.color),
     heading: color(value('--clr-heading')),
-    support: color(value('--pal-support-900')),
   };
 }
 
@@ -371,17 +370,16 @@ async function checkEditors(page) {
   await page.click(action('apply'));
   await expectState(page, true);
   await open(page, builder);
-  await openGroup(page, '[data-colorway-builder-mappings]');
-  await page.select('[data-colorway-builder-edit-role]', 'heading');
-  await page.select(
-    '[data-colorway-builder-edit-palette]',
-    '--pal-support-900',
+  await page.type('#colorway-builder-name', 'studio-draft');
+  const draft = await page.$eval(
+    '[data-colorway-builder-specimen=light] ' + cta,
+    measure,
   );
   await page.click(colorAction('apply'));
   const canvas = '#storybook-root ' + cta;
   await open(page, 'components-cta--cta');
   const both = await expectPaint(page, canvas, 'rounded');
-  assert.equal(both.heading, both.support);
+  assert.equal(both.heading, draft.heading);
   await open(page, builder);
   await page.click(colorAction('clear'));
   await open(page, 'components-cta--cta');
@@ -420,9 +418,9 @@ async function checkNarrowBuilder(page) {
   await expectState(page, true);
   await page.setViewport({ width: 320, height: 800 });
   await open(page, builder);
-  const mappings = '[data-colorway-builder-mappings]';
-  await openGroup(page, mappings);
-  const size = await page.$eval(mappings + ' summary', (summary) => {
+  const tuning = '[data-colorway-builder-tuning]';
+  await openGroup(page, tuning);
+  const size = await page.$eval(tuning + ' summary', (summary) => {
     const root = document.documentElement;
     return {
       spacing: getComputedStyle(root).getPropertyValue('--space-8').trim(),

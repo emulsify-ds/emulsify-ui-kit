@@ -1,17 +1,125 @@
 /**
- * @file Applies a Storybook-only name to real Container scopes.
+ * @file Shares a tab's applied colorway with Storybook, separate from the draft.
  */
+
+import { isColorwayName } from './colorway-recipe.js';
+import { installedColorways } from './storybook-colorways.js';
 
 import { roleProperties } from './colorway-preview.js';
 
+export const previewChange = 'emulsify:colorway-preview';
+let fallback;
+
 /**
- * The installed Twig macro deliberately rejects unknown names. Keep it that
- * way in published templates and apply the preview to Canvas and Docs only.
+ * Isolate Storybooks hosted at different paths on the same origin.
+ * @returns {string} Session storage key.
+ */
+function storageKey() {
+  return previewChange + ':' + location.pathname.replace(/[^/]*$/u, '');
+}
+
+/**
+ * Only use a snapshot if the name is still free and its CSS is safe to print.
+ * @param {object} preview - Parsed snapshot.
+ * @returns {boolean} Whether to offer the preview.
+ */
+function valid(preview) {
+  if (!isColorwayName(preview?.name)) return false;
+  for (const item of installedColorways.items)
+    if (preview.name === item.value) return false;
+  for (const mode of ['light', 'dark']) {
+    const values = preview.roles?.[mode];
+    if (!values?.body || !values['layer-1'] || !values['field-1']) return false;
+    for (const [role, color] of Object.entries(values)) {
+      if (!/^[a-z][a-z0-9-]*$/u.test(role) || typeof color !== 'string')
+        return false;
+      if (
+        !/^#[\da-f]{6}$/iu.test(color) &&
+        !(role === 'texture' && /^rgb\([\d.% /]+\)$/u.test(color))
+      )
+        return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Resolve the current tab's applied colorway, ignoring retired or corrupt data.
+ * @returns {object|null} The snapshot, or null without a preview.
+ */
+export function readPreview() {
+  try {
+    const value = fallback ?? window.sessionStorage.getItem(storageKey());
+    const preview = JSON.parse(value);
+    if (valid(preview)) return preview;
+  } catch {
+    // Storage can be disabled or contain a stale file.
+  }
+  return null;
+}
+
+/**
+ * Persist the snapshot independently of the editor draft.
+ * @param {object|null} preview - A snapshot, or null to clear it.
+ */
+function storePreview(preview) {
+  const value = JSON.stringify(preview);
+  try {
+    if (preview) window.sessionStorage.setItem(storageKey(), value);
+    else window.sessionStorage.removeItem(storageKey());
+    fallback = undefined;
+  } catch {
+    fallback = value;
+  }
+}
+
+/**
+ * Remember explicit choices, including the installed default. Storybook omits
+ * the default from the URL, so otherwise a reload could reselect a draft.
+ * @param {string} name - Choice made in the manager.
+ */
+export function rememberSelection(name) {
+  const preview = readPreview();
+  if (!preview) return;
+  storePreview({ ...preview, selection: name });
+}
+
+/**
+ * Restore only choices still present in this install or the tab's preview.
+ * @returns {string} Fallback when a URL does not override the selection.
+ */
+export function initialColorway() {
+  const preview = readPreview();
+  if (!preview) return installedColorways.selected.value;
+  for (const item of installedColorways.items)
+    if (preview.selection === item.value) return item.value;
+  return preview.name;
+}
+
+/**
+ * Register and select this colorway in the current Storybook tab.
+ * @param {object} preview - A new slug and its resolved light and dark roles.
+ */
+export function applyPreview(preview) {
+  if (!valid(preview)) throw new Error('Choose a new name and valid colors.');
+  storePreview({ name: preview.name, roles: preview.roles });
+  window.dispatchEvent(new Event(previewChange));
+}
+
+/** Stop offering this tab's preview without touching its draft. */
+export function clearPreview() {
+  storePreview(null);
+  window.dispatchEvent(new Event(previewChange));
+}
+
+/**
+ * Override the roles on existing Container scopes. Container alone owns the
+ * scope attributes. New sections and late Docs mounts match the same rules.
  * @param {object} preview - Validated name and roles for both schemes.
  * @param {string} preview.name - The registered slug.
  * @param {object} preview.roles - The two sets of color values.
  * @param {string} [pageVariation] - Override locked example pages only.
- * @returns {Function} Stop watching and restore any still-mounted Containers.
+ * @returns {Function} Remove the temporary rules.
  */
 export function paintPreview({ name, roles }, pageVariation) {
   const style = document.createElement('style');
@@ -21,10 +129,26 @@ export function paintPreview({ name, roles }, pageVariation) {
     style,
     document.head.querySelector('style[data-emulsify-settings]'),
   );
-  for (const variation of ['light', 'dark']) {
-    const selector = `[data-component-colorway="${name} ${variation}"]`;
+  const scope =
+    '[data-component-colorway]:not(.js-skin-settings, .js-colorway-builder, .js-skin-settings *, .js-colorway-builder *)';
+  // Preserve locally chosen variations on ordinary stories. A locked page
+  // follows the preview variation everywhere except its always-dark gradients.
+  const filters = {
+    light: '[data-component-colorway~="light"]',
+    dark: '[data-component-colorway~="dark"]',
+  };
+  if (pageVariation === 'light') {
+    filters.light = ':not([data-component-gradient])';
+    filters.dark = '[data-component-gradient]';
+  } else if (pageVariation === 'dark') {
+    delete filters.light;
+    filters.dark = '';
+  }
+  for (const [variation, filter] of Object.entries(filters)) {
+    const selector = scope + filter;
     const index = style.sheet.insertRule(selector + ' {}');
     const rule = style.sheet.cssRules[index].style;
+    rule.setProperty('color-scheme', variation);
     rule.setProperty('--clr-scheme', variation);
     rule.setProperty(
       '--clr-inverse-scheme',
@@ -34,37 +158,8 @@ export function paintPreview({ name, roles }, pageVariation) {
       rule.setProperty(key, value);
   }
 
-  const originals = new WeakMap();
-  const scope = '[data-component-colorway]';
-
-  /** Keep gradients dark and leave the two editors' own specimens alone. */
-  function apply() {
-    for (const node of document.querySelectorAll(scope)) {
-      if (
-        originals.has(node) ||
-        node.closest('.js-colorway-builder, .js-skin-settings')
-      )
-        continue;
-      const original = node.dataset.componentColorway;
-      originals.set(node, original);
-      const variation = node.hasAttribute('data-component-gradient')
-        ? 'dark'
-        : (pageVariation ?? original.split(' ').at(-1));
-      node.dataset.componentColorway = name + ' ' + variation;
-    }
-  }
-
-  // Twig can replace the story after a control change, or add sections later.
-  const observer = new MutationObserver(apply);
-  observer.observe(document.body, { childList: true, subtree: true });
-  apply();
-
   /** Restore the story's own selections on a toolbar switch or removal. */
   return () => {
-    observer.disconnect();
-    for (const node of document.querySelectorAll(scope))
-      if (originals.has(node))
-        node.dataset.componentColorway = originals.get(node);
     style.remove();
     document.head.removeAttribute('data-emulsify-colorway-preview');
   };

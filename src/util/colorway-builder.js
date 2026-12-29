@@ -16,8 +16,8 @@ import {
   applyPreview,
   clearPreview,
   readPreview,
-  roleProperties,
-} from './colorway-preview.js';
+} from './storybook-colorway-preview.js';
+import { roleProperties } from './colorway-preview.js';
 import {
   exportDraft,
   importDraft,

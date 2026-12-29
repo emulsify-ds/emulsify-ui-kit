@@ -3,13 +3,13 @@
  */
 
 import { addons } from 'storybook/preview-api';
-import { colorwayLabel } from '../colorway-recipe.js';
+import { colorwayLabel } from '../../../../src/util/colorway-recipe.js';
 import {
   previewChange,
   readPreview,
   rememberSelection,
-} from '../colorway-preview.js';
-import { installedColorways } from '../storybook-colorways.js';
+} from '../../../../src/util/storybook-colorway-preview.js';
+import { installedColorways } from '../../../../src/util/storybook-colorways.js';
 
 const channel = addons.getChannel();
 

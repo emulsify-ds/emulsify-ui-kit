@@ -322,10 +322,10 @@ const storyStates = {
       ...colorwayBuilderReady,
       colorway,
       variations: ['light', 'dark'],
-      args: 'panel:mappings;draft:installed',
+      args: 'panel:tuning;draft:default',
       label: `colorway builder with ${colorway}`,
     })),
-    ...['mappings', 'exports'].map((panel) => ({
+    ...['tuning', 'contrast', 'exports'].map((panel) => ({
       ...colorwayBuilderReady,
       args: `panel:${panel};draft:custom`,
       viewport: { width: 320, height: 800 },

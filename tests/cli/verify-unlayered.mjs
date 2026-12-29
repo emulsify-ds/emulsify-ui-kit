@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { launch } from 'puppeteer';
 import { startPaletteServer } from '../../scripts/storybook-globals.mjs';
+import { createColorway } from '../../src/util/colorway-recipe.js';
 import { installedColorways } from '../../src/util/storybook-colorways.js';
 
 const [, , built, references] = process.argv;
@@ -37,7 +38,7 @@ async function reference(page, skin) {
   }
   const system = await page.$eval(selector, measure);
   assert.equal(system.body, 'CanvasText');
-  // Colorway Builder owns an inline draft for the first installed colorway.
+  // Check a named colorway separately from the independent Builder recipe.
   await page.$eval(
     'main',
     (scope, name) => {
@@ -104,7 +105,10 @@ try {
     assert.deepEqual(
       actual,
       surface === 'colorway-builder'
-        ? expected[skin].named
+        ? {
+            ...expected[skin].named,
+            body: createColorway({ name: 'preview' }).roles.light.body,
+          }
         : expected[skin].system,
       surface + ' must match standalone ' + skin,
     );

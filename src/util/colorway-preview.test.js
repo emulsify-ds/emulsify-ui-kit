@@ -8,8 +8,8 @@ import {
   initialColorway,
   readPreview,
   rememberSelection,
-  roleProperties,
-} from './colorway-preview.js';
+} from './storybook-colorway-preview.js';
+import { roleProperties } from './colorway-preview.js';
 import { installedColorways } from './storybook-colorways.js';
 import { createStorybookTheming } from './storybook-theming.js';
 
@@ -103,17 +103,20 @@ test('a locked page follows the active preview, then restores every authored sco
     <section class="js-colorway-builder" data-component-colorway="light"></section>
   `;
   render(name, 'light');
-  expect(sections()).toEqual([
-    name + ' light',
-    name + ' dark',
-    ...original.slice(2),
-  ]);
+  expect(sections()).toEqual(original);
+  const selectors = () =>
+    Array.from(
+      document.querySelector('style[data-emulsify-colorway-preview]').sheet
+        .cssRules,
+      (rule) => rule.selectorText,
+    );
+  const [dark, light] = selectors();
+  expect(document.querySelector(light)).toBe(document.body.children[0]);
+  expect(document.querySelector(dark)).toBe(document.body.children[1]);
+  expect(document.querySelectorAll(light)).toHaveLength(1);
   render(name, 'dark');
-  expect(sections()).toEqual([
-    name + ' dark',
-    name + ' dark',
-    ...original.slice(2),
-  ]);
+  expect(sections()).toEqual(original);
+  expect(document.querySelectorAll(selectors()[0])).toHaveLength(2);
   const sheet = document.querySelector(
     'style[data-emulsify-colorway-preview]',
   ).sheet;
@@ -124,7 +127,7 @@ test('a locked page follows the active preview, then restores every authored sco
   late.dataset.componentColorway = 'light';
   document.body.append(late);
   await Promise.resolve();
-  expect(late.dataset.componentColorway).toBe(name + ' dark');
+  expect(late.matches(selectors()[0])).toBe(true);
   render(items[1].value, 'dark');
   expect(sections()).toEqual([...original, 'light']);
   expect(document.head.dataset.emulsifyColorwayPreview).toBeUndefined();

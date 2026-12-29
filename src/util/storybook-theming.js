@@ -12,8 +12,8 @@ import {
   initialColorway,
   previewChange,
   readPreview,
-} from './colorway-preview.js';
-import { paintPreview } from './storybook-colorway-preview.js';
+  paintPreview,
+} from './storybook-colorway-preview.js';
 import { installedColorways } from './storybook-colorways.js';
 
 const removedRules = [];

@@ -16,9 +16,7 @@ function componentFolder({ title, importPath }) {
 export default {
   addons: [
     '@storybook/addon-docs',
-    fileURLToPath(
-      new URL('../../../src/util/storybook-colorway-toolbar/', import.meta.url),
-    ),
+    fileURLToPath(new URL('./colorway-toolbar/', import.meta.url)),
   ],
   storySorts: [
     (a, b) => {
