@@ -27,18 +27,6 @@ export default {
   parameters: {
     docs,
     hasPageMain: true,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Footer: Columns',
-          args: { footer__layout: 'columns' },
-        },
-        {
-          name: 'Components/Footer: Columns with Identifier',
-          args: { footer__layout: 'columns', showIdentifier: true },
-        },
-      ],
-    },
   },
   render: renderTwig(
     withStorybookContainer(

@@ -470,17 +470,7 @@ function renderKitchenSinkOnBackgrounds({ colorway, width, showErrorSummary }) {
 export default {
   title: 'Components/Forms/Kitchen Sink Form',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Forms/Kitchen Sink Form: Error Summary',
-          args: { showErrorSummary: true },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(withStorybookContainer(renderKitchenSink), {
     context: storybookContainerContext,
   }),
@@ -506,7 +496,4 @@ export const KitchenSinkOnBackgrounds = {
     context: storybookContainerContext,
   }),
   args: { showErrorSummary: true },
-  parameters: {
-    percy: { additionalSnapshots: [] },
-  },
 };

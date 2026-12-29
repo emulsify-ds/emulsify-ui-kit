@@ -8,7 +8,9 @@ import { fileURLToPath } from 'node:url';
 
 import { renderTwig } from '@emulsify/core/storybook';
 import { load } from 'js-yaml';
+import { toId } from 'storybook/internal/csf';
 
+import { componentPreviews } from '../../scripts/storybook-cases.mjs';
 import { argsFromSchema } from '../../src/util/argsFromSchema.js';
 import {
   bannerGradients,
@@ -690,7 +692,10 @@ mockStoryModules(templates);
 function renderState(meta, state, colorwayVariation = 'light') {
   const args = fresh({ ...meta.args, ...state.args });
   expectNoColorwayControls(args, meta.argTypes);
-  expect(meta.parameters.percy.additionalSnapshots).toContainEqual(state);
+  const id = toId(meta.title, meta.title.split('/').at(-1));
+  expect(componentPreviews).toContainEqual(
+    expect.objectContaining({ id, controls: state.args }),
+  );
   const globals = { colorway: 'sea-salt', colorwayVariation, ...meta.globals };
   return normalize(
     renderToStaticMarkup(meta.render(args, { viewMode: 'docs', globals })),

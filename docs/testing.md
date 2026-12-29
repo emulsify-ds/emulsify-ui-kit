@@ -68,7 +68,7 @@ To reproduce Firefox locally, run `npx puppeteer browsers install firefox`, then
 
 The [starter checks](../.github/actions/install-starter/action.yml) pack the pinned CLI. The PR builds the Drupal starter with Air and all colorways, switches skins, removes unused assets and reinstalls. Full tests adds Classic, Structure only with System, individual and paired colorways, WordPress, standalone Twig and both editors in an essentials install. It upgrades an edited step 97 project and checks unlayered builds in all skins. `node scripts/verify-sdc.mjs` checks output paths and `node tests/cli/verify-structure.mjs` checks the built CSS.
 
-Percy checks relevant changes when configured. Without a token it verifies snapshot discovery. Pages builds Storybook, Release checks versioning, and Create tokens runs only on manual dispatch.
+Pages builds Storybook, Release checks versioning, and Create tokens runs only on manual dispatch.
 
 ## When a check fails
 

@@ -21,13 +21,11 @@ export default {
 /**
  * Creates a preview with no content or style controls.
  *
- * @param {string} snapshotName - Name used for the Percy snapshot.
  * @param {object} props - Fixed example content.
  * @returns {object} The example story.
  */
-function example(snapshotName, props) {
+function example(props) {
   return {
-    parameters: { percy: { name: `Components/Teaser: ${snapshotName}` } },
     render: renderTwig(
       withStorybookContainer(() => teaserTwig(props), {
         componentWidth: 'narrow',
@@ -37,7 +35,7 @@ function example(snapshotName, props) {
   };
 }
 
-export const Event = example('Event', {
+export const Event = example({
   teaser__preset: 'event',
   teaser__style: 'minimal',
   teaser__layout: 'inline',
@@ -64,8 +62,7 @@ export const Event = example('Event', {
   },
 });
 
-// Keep the Percy baseline for the renamed Publication story.
-export const NewsPost = example('Publication', {
+export const NewsPost = example({
   teaser__style: 'postcard',
   teaser__layout: 'stacked',
   teaser__media__shape: 'landscape',
@@ -83,7 +80,7 @@ export const NewsPost = example('Publication', {
   },
 });
 
-export const Profile = example('Profile', {
+export const Profile = example({
   teaser__preset: 'profile',
   teaser__style: 'card',
   teaser__heading: 'Eara Mclusky',
@@ -108,8 +105,7 @@ export const Profile = example('Profile', {
   ],
 });
 
-// Keep the Percy baseline for the renamed Result story.
-export const SearchResult = example('Result', {
+export const SearchResult = example({
   teaser__preset: 'result',
   teaser__style: 'minimal',
   teaser__layout: 'inline',
@@ -133,7 +129,7 @@ export const SearchResult = example('Result', {
   ],
 });
 
-export const Resource = example('Resource', {
+export const Resource = example({
   teaser__style: 'framed',
   teaser__layout: 'stacked',
   teaser__media__shape: 'portrait',
@@ -419,11 +415,7 @@ const gridStory = {
 
 export const Workshops = {
   ...gridStory,
-  // Keep the existing Percy baselines for the renamed sidebar group.
-  parameters: {
-    ...gridParameters,
-    percy: { name: 'Examples/Teaser grid: Workshops' },
-  },
+  parameters: gridParameters,
   args: {
     ...widthControls.args,
     columns: 3,
@@ -473,15 +465,7 @@ export const Workshops = {
 
 export const Resources = {
   ...gridStory,
-  parameters: {
-    ...gridParameters,
-    percy: {
-      name: 'Examples/Teaser grid: Resources',
-      additionalSnapshots: [
-        { suffix: ' (Dark)', globals: { colorwayVariation: 'dark' } },
-      ],
-    },
-  },
+  parameters: gridParameters,
   args: {
     ...widthControls.args,
     columns: 2,

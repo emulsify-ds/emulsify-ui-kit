@@ -41,23 +41,7 @@ const exampleTrends = [
 export default {
   title: 'Components/Stats Group',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      args: { width: 'wide' },
-      additionalSnapshots: [
-        {
-          name: 'Components/Stats Group: Dark',
-          args: { width: 'wide' },
-          globals: { colorwayVariation: 'dark' },
-        },
-        {
-          name: 'Components/Stats Group: Trends',
-          args: { statsGroupTrends: true, width: 'wide' },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({
       width,

@@ -42,11 +42,6 @@ export default {
     docs,
     layout: 'fullscreen',
     hasPageMain: true,
-    percy: {
-      additionalSnapshots: [
-        { name: 'Components/Header: Compact', args: { width: 'narrow' } },
-      ],
-    },
   },
   args: {
     ...widthControls.args,

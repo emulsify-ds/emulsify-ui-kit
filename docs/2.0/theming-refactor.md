@@ -252,7 +252,7 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [165 · Visual tests](refinement-prompts.md#165-visual-tests) · `2.0/165-visual-tests` — Compare Storybook's pictures with the base branch in Playwright, and remove Percy.
+- [ ] [165 · Visual tests](refinement-prompts.md#165-visual-tests) · `2.0/165-visual-tests` — Compare Storybook's pictures with the base branch in Playwright and remove the old snapshot service.
 - [ ] [166 · License](refinement-prompts.md#166-license) · `2.0/166-license` — License the kit under GPL-2.0-or-later, and list every third-party file.
 - [ ] [167 · Tooltip](refinement-prompts.md#167-tooltip) · `2.0/167-tooltip` — Add an experimental Tooltip, with a plain and a rich type.
 - [ ] [168 · Skin Builder](refinement-prompts.md#168-skin-builder) · `2.0/168-skin-builder` — Turn Skin Settings into a builder that starts from Air or Classic and downloads a new skin.

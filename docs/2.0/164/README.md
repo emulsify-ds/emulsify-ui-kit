@@ -138,5 +138,5 @@ The final workflow puts those two checks in their own Air job. A push cancels an
 | [rendered contrast (none, default, none, interactions)](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52549377096/job/162587393425) | 40:53 | 5:35 | Full · Structure interactions |
 | [rendered contrast (none, default, none, pages)](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52549377096/job/162587393240) | 33:20 | 11:06 | Full · Structure pages |
 | [upgrade (Drupal, step 97)](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52549377096/job/162589014624) | 50:00 | 1:14 | Full · upgrade (Drupal step 97) |
-| [visual-regression](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52549377096/job/162587392336) | 1:10 | 2:17 | PR · validate, including conditional Percy until step 165 |
+| [visual-regression](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52549377096/job/162587392336) | 1:10 | 2:17 | PR · validate, including conditional visual snapshots until step 165 |
 | [wordpress-render](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52549377096/job/162587393822) | 38:58 | 1:24 | PR · wordpress-render |

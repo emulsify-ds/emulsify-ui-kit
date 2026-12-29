@@ -14,7 +14,4 @@ export default {
 
 export const IconBrowser = {
   play: ({ canvasElement }) => initMaterialSymbolsBrowser(canvasElement),
-  parameters: {
-    percy: { waitForSelector: '.js-material-symbols-browser[data-ready]' },
-  },
 };

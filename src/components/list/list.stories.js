@@ -53,26 +53,7 @@ const iconItems = [
 export default {
   title: 'Components/Typography/List',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      name: 'Components/Typography/List: Unordered',
-      additionalSnapshots: [
-        {
-          name: 'Components/Typography/List: Ordered',
-          args: { list__type: 'ol' },
-        },
-        {
-          name: 'Components/Typography/List: Inline',
-          args: { listStyle: 'inline' },
-        },
-        {
-          name: 'Components/Typography/List: Icons',
-          args: { list__icon: 'check', list__icon_status: 'success' },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     withStorybookContainer(
       ({ listStyle, list__type, list__icon, list__icon_status }) => {

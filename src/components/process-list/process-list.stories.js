@@ -56,30 +56,7 @@ const steps = [
 export default {
   title: 'Components/Process List',
   tags: ['autodocs', 'experimental'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Process List: Timeline',
-          args: { processListStyle: 'timeline' },
-        },
-        {
-          name: 'Components/Process List: Horizontal',
-          args: { width: 'wide', processListLayout: 'horizontal' },
-        },
-        {
-          name: 'Components/Process List: Alternating Timeline',
-          args: {
-            width: 'wide',
-            processListStyle: 'timeline',
-            processListAlternate: true,
-            processListCount: 4,
-          },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({
       width,

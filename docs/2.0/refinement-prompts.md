@@ -175,10 +175,10 @@ width, background, texture, alignment and spacing. Migrate guide links and
 handle stale globals without selecting nonexistent entries.
 
 Remove Basil and Plum from the preview registration. Replace toolbar-driven
-CI and Percy cases now with installed colorways and a test-only custom
+CI and snapshot cases with installed colorways and a test-only custom
 overlay. Keep Builder-specific preset fixtures until 97f.
 Update AGENTS.md, Storybook conventions, scripts/storybook-globals.mjs,
-a11y variants, layout, parity, rendered contrast, palette reach, Percy and
+a11y variants, layout, parity, rendered contrast, palette reach, snapshots and
 CI together. Replace checks based on old args with assertions about what
 painted. Exercise Canvas and Docs, direct URLs, refresh, switching stories
 and switching skins. Verify no duplicate wrappers, no first-paint flash,
@@ -195,7 +195,7 @@ Rename Theme Builder to Colorway Builder, including the guide, sidebar,
 story IDs and links, source paths, helpers, data hooks, accessible labels,
 generated snippets, tests and exports. Use Container Colorway and Container
 Colorway Variation consistently. Remove Basil and Plum from Builder presets,
-shipped assets and examples. Update Builder-specific tests and Percy cases
+shipped assets and examples. Update Builder-specific tests and snapshots
 to cover installed choices and custom drafts.
 
 Initialize from the same installed list as Container. Preserve create, copy,
@@ -498,7 +498,7 @@ agreement in docs/2.0/refinement-prompts.md. Keep full-page layouts under
 Examples. Move section and component previews to the stories for the
 components they demonstrate.
 
-Update links and story IDs. Compare the inventory, Percy snapshots and
+Update links and story IDs. Compare the inventory, visual snapshots and
 accessibility checks to verify that each preview still has coverage. Check
 that only full pages lock the colorway controls.
 ```
@@ -1092,8 +1092,8 @@ checks after each merge or on a label.
 Implement only 165 on 2.0/165-visual-tests. Follow the working agreement
 in docs/2.0/refinement-prompts.md.
 
-Compare Storybook's pictures with the base branch in Playwright, and
-remove Percy.
+Compare Storybook's pictures with the base branch in Playwright and
+remove the old snapshot service.
 ```
 
 ### 166 License
@@ -1237,7 +1237,7 @@ working agreement in docs/2.0/refinement-prompts.md. Review the current
 state of https://github.com/emulsify-ds/emulsify-ui-kit/pull/190.
 Reconcile the step history, outstanding reviews, visual evidence,
 migration notes, dependency and starter versions, token handoff and
-proposed release merge message. Identify which earlier Percy cases have
+proposed release merge message. Identify which earlier snapshots have
 replacements, and preserve unresolved manual checks. R4, R5 and WP2
 follow the kit release. Finalize the release description and squash
 message. Refresh the reviewed API baseline and move docs/2.0 to

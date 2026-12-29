@@ -27,30 +27,7 @@ const content = { category: 'Content' };
 export default {
   title: 'Components/Navigation/Pager',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      name: 'Components/Navigation/Pager: Basic',
-      additionalSnapshots: [
-        {
-          name: 'Components/Navigation/Pager: With Next',
-          args: { showNext: true },
-        },
-        {
-          name: 'Components/Navigation/Pager: With Previous',
-          args: { showPrevious: true },
-        },
-        {
-          name: 'Components/Navigation/Pager: With Both',
-          args: { showPrevious: true, showNext: true },
-        },
-        {
-          name: 'Components/Navigation/Pager: With First And Last',
-          args: { showPrevious: true, showNext: true, showFirstAndLast: true },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   args: {
     showPrevious: false,
     showNext: false,

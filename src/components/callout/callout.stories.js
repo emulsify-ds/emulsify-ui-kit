@@ -27,17 +27,7 @@ const {
 export default {
   title: 'Components/Callout',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Callout: Single Action',
-          args: { showSecondaryCta: false },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({
       width,

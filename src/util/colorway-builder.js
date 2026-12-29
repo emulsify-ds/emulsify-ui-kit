@@ -126,7 +126,7 @@ function paint(root, draft) {
 }
 
 /**
- * Connect one live guide. Percy and accessibility fixtures never overwrite a saved draft.
+ * Connect one live guide. Browser fixtures never overwrite a saved draft.
  * @param {Element} canvas - Current Storybook canvas.
  * @param {object} options - Optional fixture arguments.
  * @param {string} [options.draft] - Use sample settings instead of local storage.

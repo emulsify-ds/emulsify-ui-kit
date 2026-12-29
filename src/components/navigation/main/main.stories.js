@@ -35,17 +35,7 @@ const longItems = [
 export default {
   title: 'Components/Navigation/Main',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Navigation/Main: Compact',
-          args: { width: 'narrow', longItemTitles: true },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   args: {
     ...widthControls.args,
     main__submenu_layout: fixture.main__submenu_layout,

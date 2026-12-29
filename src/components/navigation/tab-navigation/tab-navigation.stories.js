@@ -5,7 +5,6 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import grid from '../../../layout/grid/grid.twig';
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
-import { tabNavigationExamples } from '../../../util/storybook-section-states.js';
 import {
   storybookContainerContext,
   withStorybookContainer,
@@ -165,14 +164,7 @@ export default {
   title: 'Components/Navigation/Tab Navigation',
   tags: ['autodocs', 'experimental'],
   loaders: [() => loadStorybookIcons(['chevron-left', 'chevron-right'])],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: tabNavigationExamples.filter(
-        ({ args }) => previews[args.tabNavigationPreview],
-      ),
-    },
-  },
+  parameters: { docs },
   render: renderTwig(withStorybookContainer(render), {
     context: storybookContainerContext,
   }),

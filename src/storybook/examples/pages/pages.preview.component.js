@@ -9,7 +9,6 @@ import '../../../components/offcanvas/offcanvas.js';
 import '../../../components/header/header.js';
 import { loadStorybookIcons } from '../../../util/storybookIcons.js';
 import { installedColorways } from '../../../util/storybook-colorways.js';
-import custom from '../../../../tests/fixtures/palettes/custom.css?raw';
 
 // Storybook disables just these two toolbar items for the duration of the page.
 export const pageGlobals = {
@@ -18,12 +17,6 @@ export const pageGlobals = {
 };
 
 export const pageParameters = {
-  percy: {
-    additionalSnapshots: [
-      { suffix: ' (Custom palette)', percyCSS: custom },
-      { suffix: ' (Classic)', globals: { skin: 'classic' } },
-    ],
-  },
   layout: 'fullscreen',
   hasPageMain: true,
   controls: { disable: true },

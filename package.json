@@ -72,8 +72,6 @@
     "twatch": "jest --no-coverage --watch --verbose",
     "validate": "npm run lint && npm run skin:check && npm run test:contract && npm run test:api && npm run test:release && npm run test:sass && npm run tokens:check && npm test",
     "version": "npm run components:index",
-    "visreg": "percy storybook http://localhost:6006",
-    "visreg-ci": "percy storybook .out",
     "vite": "vite build --watch --config node_modules/@emulsify/core/config/vite/vite.config.js"
   },
   "repository": {
@@ -108,8 +106,6 @@
     "@drupal/once": "1.0.1",
     "@fontsource-variable/inter": "5.3.2",
     "@fontsource-variable/source-serif-4": "5.3.2",
-    "@percy/cli": "^1.33.2",
-    "@percy/storybook": "^10.0.4",
     "@playwright/test": "1.66.1",
     "@semantic-release/commit-analyzer": "^14.0.0",
     "@semantic-release/core": "^1.0.0",
@@ -136,12 +132,6 @@
   },
   "overrides": {
     "glob@<14.0.6": "^15.0.3",
-    "pac-proxy-agent@7": {
-      "get-uri": "8.0.2"
-    },
-    "@percy/storybook": {
-      "axios@1.20.0": "1.23.0"
-    },
     "semantic-release": {
       "@semantic-release/npm@14": "npm:@semantic-release/exec@^8.0.1"
     }

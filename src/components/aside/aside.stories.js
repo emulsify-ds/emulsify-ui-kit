@@ -35,23 +35,7 @@ const embeddedItems = [
 export default {
   title: 'Components/Aside',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      name: 'Components/Aside: Default',
-      additionalSnapshots: [
-        {
-          name: 'Components/Aside: Split Actions',
-          args: { aside__ctas_placement: 'split' },
-          globals: { colorwayVariation: 'dark' },
-        },
-        {
-          name: 'Components/Aside: Embedded',
-          args: { aside__element: 'div', showLabel: false, showActions: false },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     withStorybookContainer(
       ({ showLabel, showActions, aside__element, aside__ctas_placement }) =>

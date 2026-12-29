@@ -19,16 +19,6 @@ export default {
 
 export const ColorwayBuilder = {
   args: { draft: null, panel: null },
-  parameters: {
-    percy: {
-      waitForSelector: '.js-colorway-builder[data-ready]',
-      args: { draft: 'default' },
-      additionalSnapshots: ['tuning', 'contrast', 'exports'].map((panel) => ({
-        suffix: ' (' + panel + ')',
-        args: { panel, draft: 'custom' },
-      })),
-    },
-  },
   play: ({ canvasElement, args }) => {
     window.Drupal?.attachBehaviors(canvasElement);
     initColorwayBuilder(canvasElement, args);

@@ -87,40 +87,7 @@ export default {
   tags: ['autodocs'],
   // A late SVG source would replace the Hero and replay its first frame.
   loaders: [() => loadStorybookIcons(['arrow-right'])],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Hero: Background Video',
-          args: {
-            hero__media_type: 'video',
-            hero__height: 'three-quarters',
-            hero__media_alignment: 'left',
-            videoBackground: true,
-            showSecondaryCta: false,
-          },
-          globals: { colorwayVariation: 'dark' },
-        },
-        {
-          name: 'Components/Hero: Illustration',
-          args: { hero__media_type: 'illustration' },
-        },
-        {
-          name: 'Components/Hero: Split',
-          args: { hero__layout: 'split', hero__media_alignment: 'right' },
-        },
-        {
-          name: 'Components/Hero: Auto',
-          args: { hero__height: 'auto' },
-        },
-        {
-          name: 'Components/Hero: Copy Only',
-          args: { hero__media_type: 'none', width: 'narrow' },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({
       width,

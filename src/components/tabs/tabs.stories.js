@@ -5,7 +5,6 @@
 import { renderTwig } from '@emulsify/core/storybook';
 import container from '../../layout/container/container.twig';
 import { argsFromSchema } from '../../util/argsFromSchema.js';
-import { tabsBackgrounds } from '../../util/storybook-section-states.js';
 import { storybookContainerContext } from '../../util/storybookContainer.js';
 import { createContainerWidthControls } from '../../util/storybookContainerControls.js';
 import { loadStorybookIcons } from '../../util/storybookIcons.js';
@@ -155,39 +154,7 @@ export default {
   title: 'Components/Tabs',
   tags: ['autodocs'],
   loaders: [() => loadStorybookIcons(['calendar', 'search', 'circle-info'])],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Tabs: Narrow',
-          args: { width: 'narrow', showHeading: false, tabs__active: 'access' },
-        },
-        {
-          name: 'Components/Tabs: With components',
-          args: { withComponents: true },
-        },
-        {
-          name: 'Components/Tabs: Left with table',
-          args: {
-            tabs__alignment: 'left',
-            withComponents: true,
-            tabs__active: 'services',
-          },
-        },
-        {
-          name: 'Components/Tabs: Long labels',
-          args: {
-            tabs__alignment: 'right',
-            manyTabs: true,
-            longLabels: true,
-            width: 'narrow',
-          },
-        },
-        ...tabsBackgrounds,
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({
       width,

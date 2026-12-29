@@ -36,21 +36,7 @@ export default {
   title: 'Components/Disclosure',
   tags: ['autodocs', 'experimental'],
   loaders: [() => loadStorybookIcons(['arrow-down'])],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Disclosure: Open',
-          args: { disclosure__open: true },
-        },
-        {
-          name: 'Components/Disclosure: Show More',
-          args: { disclosure__style: 'show-more' },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     withStorybookContainer((args) => {
       const props = {

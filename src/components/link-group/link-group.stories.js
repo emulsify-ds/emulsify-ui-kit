@@ -20,17 +20,7 @@ const { link_group__display, link_group__alignment, ...fixture } =
 export default {
   title: 'Components/Link Group',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Link Group: Boxes',
-          args: { link_group__display: 'boxes', width: 'wide' },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({ width, colorway, colorwayVariation, ...args }) =>
       template({

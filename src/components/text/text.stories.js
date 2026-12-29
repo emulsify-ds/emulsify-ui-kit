@@ -65,25 +65,7 @@ const formattedExamples = {
 export default {
   title: 'Components/Typography/Text',
   tags: ['autodocs'],
-  parameters: {
-    docs,
-    percy: {
-      additionalSnapshots: [
-        {
-          name: 'Components/Typography/Text: Tables and Figures',
-          args: { textExample: 'tables' },
-        },
-        {
-          name: 'Components/Typography/Text: Inline Elements',
-          args: { textExample: 'inline' },
-        },
-        {
-          name: 'Components/Typography/Text: Single Element',
-          args: { textExample: 'single' },
-        },
-      ],
-    },
-  },
+  parameters: { docs },
   render: renderTwig(
     ({ width, colorway, colorwayVariation, text__alignment, textExample }) => {
       if (textExample === 'single') {

@@ -15,13 +15,13 @@
 - Pass `componentName` to `createContainerWidthControls()`. Add `<Component> Width` when the component fills its container. Use the schema’s width default where it has one. Navigation labels use the schema name. Qualify generic labels such as `Style` with the component’s name, as in `Banner Style`.
 - Choose **Container Colorway** and **Container Colorway Variation** in the toolbar. They follow Canvas and Docs across stories and skin changes. Keep all color choices out of story args and argTypes. Keep width, background, texture, alignment and spacing controls where they apply.
 - Import `storybookContainerContext` from `src/util/storybookContainer.js`. Core calls it with the args and `storyContext.globals` available before Twig renders. Use `renderTwig(withStorybookContainer(render), { context: storybookContainerContext })` for a component without a section. For a section, pass the same context to `renderTwig(render, …)` and map `colorway` and `colorwayVariation` directly to its `__colorway` and `__colorway__variation` props. Keep one real Container at each intended boundary. [Accordion](../src/components/accordion/accordion.stories.js) · [Banner](../src/components/banner/banner.stories.js) · [Pull Quote](../src/components/pull-quote/pull-quote.stories.js)
-- The installed roster sets labels, order and the initial selection. A retired name falls back to the installed default, then the first name, then System. Keep authored local selections, paired light and dark examples and forced-dark gradients. On component and layout stories, use `globals: { colorway: 'blue-plate', colorwayVariation: 'dark' }` in Percy. Link from MDX with `<a target="_top" href="./?path=/story/components-tags--tags&args=showColorAccents:!true&globals=colorway:blue-plate;colorwayVariation:dark">` to preserve the query.
+- The installed roster sets labels, order and the initial selection. A retired name falls back to the installed default, then the first name, then System. Keep authored local selections, paired light and dark examples and forced-dark gradients. Link from MDX with `<a target="_top" href="./?path=/story/components-tags--tags&args=showColorAccents:!true&globals=colorway:blue-plate;colorwayVariation:dark">` to preserve the query.
 - Run `npm run test:storybook-colorways` against the static build for first paint, direct links, stale selections, refresh and toolbar switches. [Colorway checks](styling.md#check-rendered-contrast)
 - **Guides → Skin Settings** owns presets and per-skin tab previews. Link to a component with `globals=skin:air` or the selected skin slug. Apply from the page before testing Canvas or Docs. Use `npm run test:skin-settings` to check isolation, navigation and reloads. [Skin Settings](styling.md#skin-settings)
-- **Guides → Colorway Builder** adds a single tab-scoped preview through the kit toolbar addon. Keep installed choices intact. Check the default and custom draft in Percy and run `npm run test:colorway-builder` to compare the download and its preview. [Colorway Builder](styling.md#colorway-builder)
-- When folding stories into controls, keep existing Percy snapshot names and add a11y variant scans for the former views. The standard dark audit covers views that only changed the colorway variation.
+- **Guides → Colorway Builder** adds a single tab-scoped preview through the kit toolbar addon. Keep installed choices intact. Check the default and custom draft previews. Run `npm run test:colorway-builder` to compare the download and its preview. [Colorway Builder](styling.md#colorway-builder)
+- When folding stories into controls, keep the existing snapshot cases and add a11y variant scans for the former views. The standard dark audit covers views that only changed the colorway variation.
 - The preview loads `once()` for Drupal behaviors and the copy helper for Base token stories. A native button with `class="js-copy-trigger"` and `data-usage` containing the code snippet enables copying and status feedback.
-- Reserve Examples for full pages. Home lives in `src/storybook/examples/home.twig` and the other templates in `src/storybook/examples/pages/`. Compose them from public component IDs and layout paths. The page files stay in Storybook and outside the install manifest. Show individual section states through component or layout Controls. Share args with [browser checks](../scripts/storybook-cases.mjs) and [Percy](../src/util/storybook-section-states.js) when a state needs dedicated coverage.
+- Reserve Examples for full pages. Home lives in `src/storybook/examples/home.twig` and the other templates in `src/storybook/examples/pages/`. Compose them from public component IDs and layout paths. The page files stay in Storybook and outside the install manifest. Show individual section states through component or layout Controls. Share [section args](../src/util/storybook-section-states.js) with [browser checks](../scripts/storybook-cases.mjs) when a state needs dedicated coverage.
 - Serve preview media from the Storybook origin. Use document-relative paths such as `./assets/video/flower.mp4` and `./embed/video.html` so they resolve on project sites. Integration examples in Docs can show external URLs as code.
 - Restart Storybook after adding a component because it discovers CSS at startup.
 - Guides → Patterns documents how to combine components for notifications, disclosures, empty states, and listing pages. Keep the pattern pages in `src/storybook/guides/patterns/` and use existing story IDs for their light and dark previews.
@@ -38,11 +38,11 @@ Text with Media pairs the Emulsify Drupal placeholder with a YouTube link on Sea
 
 [Examples → News Post](../src/storybook/examples/pages/news-post.twig) keeps the article on the page colorway. Its lead Media Box uses Sea Salt light, the Pull Quote uses Blue Plate light, and the closing Link Group uses Sea Salt dark. The Jump Menu links and the article’s H2 targets come from the same [section list](../src/storybook/examples/pages/news-post.yml), so they stay in reading order even before JavaScript runs.
 
-Add the story ID to [the full-page list](../scripts/full-page-examples.mjs). The test suite checks this list against the metas. Browser checks measure each page once per skin, palette, setting and viewport. Percy keeps the default, Classic and custom palette, plus Serif and Rounded on Home. Search Results also shows the empty state with `args=noResults:!true`. Avoid extra snapshots that vary only locked globals.
+Add the story ID to [the full-page list](../scripts/full-page-examples.mjs). The test suite checks this list against the metas. Browser checks measure each page once per skin, palette, setting and viewport. Search Results also shows the empty state with `args=noResults:!true`. Avoid extra snapshots that vary only locked globals.
 
 ## GitHub Pages and manual builds
 
-The [Pages workflow](../.github/workflows/deploy-to-gh-pages.yml) runs `npm run storybook-build` and deploys `.out/` through GitHub Actions. Percy reads the same directory with `npm run visreg-ci`.
+The [Pages workflow](../.github/workflows/deploy-to-gh-pages.yml) runs `npm run storybook-build` and deploys `.out/` through GitHub Actions.
 
 For a manual deployment to a `gh-pages` branch, `npm run storybook-deploy` builds the project and Storybook, then pushes the contents of `.out/` to that branch. This repository serves the Actions artifact. To check the manual command without pushing or contacting a remote repository, use a temporary local target.
 
@@ -53,7 +53,7 @@ CACHE_DIR="$scratch/cache" GIT_ALLOW_PROTOCOL=file npm run storybook-deploy -- -
 git --git-dir="$scratch/target.git" for-each-ref
 ```
 
-The final command should print nothing. The local cache contains the preview commit and `.out/` stays available for Percy.
+The final command should print nothing. The local cache contains the preview commit and `.out/` stays available for local checks.
 
 ## Compare Storybook builds
 
