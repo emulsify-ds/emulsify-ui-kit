@@ -16,6 +16,8 @@ const reservedColorwayNames = [
   'none',
   'all',
   'system',
+  // Style Dictionary drops this key while constructing token groups.
+  'constructor',
 ];
 
 /** Checks the shared syntax and reserved names for a section colorway slug. */
@@ -70,7 +72,10 @@ function mergeTokens(source, patch, path, complete = false) {
 
 /** Accept new roles on old sources, and let new colorways derive omitted roles. */
 function mergeColorwayTokens(source, patch, path, complete) {
-  const base = { ...source };
+  // A new name inherits only the default colorway's role contract.
+  const base = complete
+    ? { light: source.light, dark: source.dark }
+    : { ...source };
   for (const variation of ['light', 'dark']) {
     if (!isGroup(base[variation])) continue;
 

@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 import StyleDictionary from 'style-dictionary';
+import { colorwayLabel } from '../util/colorway-recipe.js';
 import { normalizeOverlayHooks } from '../util/overlay-hook-values.js';
 import { writeThemeRules } from '../util/theme-file.js';
 import { readSkinTokens } from './read-skin-tokens.mjs';
@@ -154,10 +155,7 @@ const colorways = Object.fromEntries(
   colorwayNames.map((colorway) => [
     colorway,
     {
-      label: colorway
-        .split('-')
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' '),
+      label: colorwayLabel(colorway),
       light: colorwayValues(colorway, 'light'),
       dark: colorwayValues(colorway, 'dark'),
     },

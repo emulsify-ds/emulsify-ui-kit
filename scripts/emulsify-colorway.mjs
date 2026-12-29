@@ -17,7 +17,12 @@ import {
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { isColorwayName } from '../src/tokens/brand-overlay.mjs';
+import {
+  createColorway,
+  defaultPalette,
+  defaultSeeds,
+  isColorwayName,
+} from '../src/util/colorway-recipe.js';
 import {
   colorwayDirectory,
   readColorwaySources,
@@ -31,28 +36,24 @@ const directory = resolve(fileURLToPath(sourceURL));
 const paletteFile = join(directory, 'palette.tokens.json');
 const buildScript = join(src, 'tokens/build-tokens.mjs');
 const usage =
-  'Usage: node scripts/emulsify-colorway.mjs new <name> [--from <colorway>] [--dry-run]\n' +
+  'Usage: node scripts/emulsify-colorway.mjs new <name> [--from <colorway> | --seeds <primary,secondary,accent,neutral,support>] [--dry-run]\n' +
   '       node scripts/emulsify-colorway.mjs remove [names…] [--dry-run]';
 
 const ramps = {
-  // Achromatic references encode the step lightnesses for the builder ramp.
+  // Achromatic references encode the step lightnesses for the shared starter palette.
   brand: {
-    seed: '#007fb6',
     steps: '100 175 200 225 300 400 500 600 700 800 850 875 885 900 950 1000',
     tones: 'f2 e9 e6 e1 ce b8 a4 94 76 58 52 4a 43 3a 2c 1c',
   },
   accent: {
-    seed: '#ffa705',
     steps: '100 200 300 400 500 600 700 800 900 1000',
     tones: 'f7 ef e1 d3 c7 bc 97 71 4b 25',
   },
   neutral: {
-    seed: '#3e525b',
     steps: '75 100 125 200 300 400 500 550 575 600 700 800 900 1000',
     tones: 'f1 eb e5 d6 ae 85 5d 4e 41 34 2a 20 15 0a',
   },
   support: {
-    seed: '#ae259e',
     steps: '100 200 300 400 500 600 700 800 900 1000',
     tones: 'ee dd bd 9e 82 6c 56 40 2a 14',
   },
@@ -64,7 +65,8 @@ function color(value, description) {
 
 function starterPalette() {
   const palette = {};
-  for (const [family, { steps, tones, seed }] of Object.entries(ramps)) {
+  for (const [family, { steps, tones }] of Object.entries(ramps)) {
+    const seed = defaultSeeds[family === 'brand' ? 'primary' : family];
     const grays = tones.split(' ');
     const reference = Object.fromEntries(
       steps.split(' ').map((step, i) => [step, `#${grays[i].repeat(3)}`]),
@@ -76,61 +78,24 @@ function starterPalette() {
       ]),
     );
   }
-  for (const [name, value] of Object.entries({
-    white: '#ffffff',
-    black: '#000000',
-    success: '#337b32',
-    info: '#16bdde',
-    warning: '#f6c40f',
-    error: '#bd1919',
-    'error-dark': '#d80f0f',
-  })) {
+  for (const [name, value] of Object.entries(defaultPalette)) {
     palette[name] = color(value, `Sets the ${name} palette color.`);
   }
   return { palette };
 }
 
-// Palette paths for the light and dark variations of the first colorway.
-const starterRoles = {
-  body: ['neutral.900', 'white'],
-  heading: ['neutral.700', 'neutral.100'],
-  background: ['white', 'neutral.700'],
-  'layer-1': ['neutral.75', 'neutral.600'],
-  'layer-2': ['neutral.125', 'neutral.575'],
-  'field-1': ['neutral.100', 'neutral.600'],
-  'field-2': ['white', 'neutral.550'],
-  border: ['neutral.500', 'neutral.300'],
-  primary: ['brand.600', 'brand.400'],
-  secondary: ['neutral.600', 'neutral.200'],
-  link: ['brand.800', 'brand.300'],
-  'link-hover': ['brand.1000', 'brand.100'],
-  focus: ['brand.900', 'brand.400'],
-  success: ['success', 'success'],
-  info: ['info', 'info'],
-  warning: ['warning', 'warning'],
-  error: ['error', 'error-dark'],
-  'on-error': ['white', 'white'],
-};
-
-function roleDescription(role) {
-  return `Sets the ${role.replaceAll('-', ' ')} role color.`;
-}
-
-function starterColorway() {
-  const colorway = {};
-  for (const [index, variation] of ['light', 'dark'].entries()) {
-    colorway[variation] = Object.fromEntries(
-      Object.entries(starterRoles).map(([role, paths]) => [
-        role,
-        color(`{palette.${paths[index]}}`, roleDescription(role)),
-      ]),
-    );
-    colorway[variation].texture = color(
-      'transparent',
-      roleDescription('texture'),
+function parseSeeds(list) {
+  const values = list.split(',');
+  const families = Object.keys(defaultSeeds);
+  if (
+    values.length !== families.length ||
+    values.some((value) => !/^#(?:[a-f\d]{3}|[a-f\d]{6})$/iu.test(value.trim()))
+  ) {
+    throw new Error(
+      'Pass five comma-separated hex colors to --seeds: primary, secondary, accent, neutral, support.',
     );
   }
-  return colorway;
+  return Object.fromEntries(families.map((key, i) => [key, values[i].trim()]));
 }
 
 function colorwayPath(name) {
@@ -151,12 +116,13 @@ function existingPath(path, type) {
   return stat;
 }
 
-function addColorway(name, from, { colorways, defaultColorway }) {
+function addColorway(name, { from, seeds }, { colorways, defaultColorway }) {
   const path = colorwayPath(name);
   if (existingPath(path, 'isFile')) {
     throw new Error(`Colorway "${name}" already exists.`);
   }
-  const sourceName = from ?? defaultColorway;
+  const sourceName =
+    seeds === undefined ? (from ?? defaultColorway) : undefined;
   if (
     (from !== undefined || sourceName) &&
     !Object.hasOwn(colorways, sourceName)
@@ -168,11 +134,26 @@ function addColorway(name, from, { colorways, defaultColorway }) {
   if (!existingPath(paletteFile, 'isFile')) {
     writes.push({ path: paletteFile, data: starterPalette() });
   }
-  const source = sourceName ? colorways[sourceName] : starterColorway();
-  const data = structuredClone(source);
-  for (const variant of ['light', 'dark']) {
-    for (const [role, token] of Object.entries(data[variant]))
-      token.$description = roleDescription(role);
+  let data;
+  if (sourceName) {
+    data = structuredClone(colorways[sourceName]);
+    const settings = data.$extensions?.['org.emulsify'];
+    if (settings?.name === sourceName) settings.name = name;
+    for (const variant of ['light', 'dark']) {
+      for (const [role, token] of Object.entries(data[variant]))
+        token.$description = `Sets the ${role.replaceAll('-', ' ')} role color.`;
+    }
+  } else {
+    const result = createColorway({
+      name,
+      seeds: seeds === undefined ? defaultSeeds : parseSeeds(seeds),
+    });
+    data = result.file;
+    for (const { variation, role, from, to } of result.adjustments) {
+      console.log(
+        `Adjusted ${variation} ${role} from ${from} to ${to} for contrast.`,
+      );
+    }
   }
   writes.push({ path, data });
   return writes;
@@ -238,13 +219,14 @@ function apply(changes) {
 
 async function run() {
   const {
-    values: { 'dry-run': dryRun, from, help },
+    values: { 'dry-run': dryRun, from, seeds, help },
     positionals: [command, ...names],
   } = parseArgs({
     allowPositionals: true,
     options: {
       'dry-run': { type: 'boolean' },
       from: { type: 'string' },
+      seeds: { type: 'string' },
       help: { type: 'boolean' },
     },
   });
@@ -254,7 +236,8 @@ async function run() {
   }
   if (
     (command === 'new' && names.length !== 1) ||
-    (command === 'remove' && from !== undefined) ||
+    (from !== undefined && seeds !== undefined) ||
+    (command === 'remove' && (from !== undefined || seeds !== undefined)) ||
     !['new', 'remove'].includes(command)
   )
     throw new Error(usage);
@@ -264,7 +247,7 @@ async function run() {
   const sources = await readColorwaySources(sourceURL);
   const changes =
     command === 'new'
-      ? addColorway(names[0], from, sources)
+      ? addColorway(names[0], { from, seeds }, sources)
       : removeColorways(names, sources);
   if (!changes.length) {
     console.log('No colorways or palette to remove.');

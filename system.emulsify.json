@@ -211,7 +211,7 @@
           "name": "emulsify-colorway",
           "path": "./scripts/emulsify-colorway.mjs",
           "destinationPath": "./scripts/emulsify-colorway.mjs",
-          "description": "Adds and removes colorways and rebuilds the tokens."
+          "description": "Creates colorways from five seeds or an installed mapping, removes colorways and rebuilds the tokens."
         },
         {
           "name": "components-index",
