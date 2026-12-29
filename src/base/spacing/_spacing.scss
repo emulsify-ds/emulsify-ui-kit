@@ -1,3 +1,4 @@
+@use 'sass:math';
 @use '../breakpoints/breakpoints' as *;
 @use './space' as *;
 
@@ -5,7 +6,7 @@
   $section-space: var(--space-section, #{space(32)});
 
   & {
-    #{$property}: calc(#{$section-space} * $multiplier / 1.25);
+    #{$property}: calc(#{$section-space} * #{math.div($multiplier, 1.25)});
   }
 
   @include breakpoint('md') {
@@ -22,8 +23,7 @@
 }
 
 @mixin section-padding($multiplier: 1) {
-  @include section-padding-top($multiplier);
-  @include section-padding-bottom($multiplier);
+  @include -responsive-section-space(padding-block, $multiplier);
 }
 
 @mixin margin-gap-top($multiplier: 1) {

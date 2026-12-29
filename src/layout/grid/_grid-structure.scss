@@ -37,63 +37,61 @@ $grid-spacings: (
   four: calc(4 * #{space(40)}),
 );
 $grid-items: ':not(:empty, [hidden])';
-$grid-row-items: ':not(:empty, [hidden], :nth-last-child(1 of #{$grid-items}))';
 
-@function grid-focus-tracks($columns) {
+// Exclude the last visible item from both focus and row counts only when
+// it has its own row. The same selectors then cover all four alignments.
+$separate-last: ':not([data-grid-last-item-alignment="none"]) > .grid__inner > :nth-last-child(1 of #{$grid-items})';
+$grid-row-items: ':not(:empty, [hidden], #{$separate-last})';
+
+@function grid-focus-tracks($columns, $focus) {
   $tracks: ();
 
   @each $position in $grid-positions {
     @if $position <= $columns {
-      $track: minmax(0, var(--local-grid-track-#{$position}));
-      $tracks: list.append($tracks, $track, space);
+      $width: 1fr;
+
+      @if $position == $focus {
+        $width: 2fr;
+      }
+
+      $tracks: list.append($tracks, minmax(0, $width), space);
     }
   }
 
   @return $tracks;
 }
 
-// Count visible items in the last row once. A separately aligned last item
-// leaves one fewer in that row, even when it would have filled the row.
-// A full row or an empty one needs no shift.
+// Shift the incomplete row as a group. Its unused space is the unused track
+// weights plus unused gaps. A focus track contributes one extra weight.
 @mixin grid-final-row($columns) {
-  > * {
-    --local-grid-row: initial;
-    --local-grid-before-last: initial;
+  > :nth-last-child(n of #{$grid-row-items}) {
+    translate: none;
   }
 
-  @each $length in $grid-positions {
-    @if $length <= $columns {
-      $column: ':nth-child(#{$columns}n + #{$length} of #{$grid-items})';
-      $last: ':nth-last-child(1 of #{$grid-items})';
+  @each $remainder in $grid-positions {
+    @if $remainder < $columns {
+      $row-gaps: $remainder - 1;
+
+      // The final occupied column tells us how many items to count back.
+      $column: ':nth-child(#{$columns}n + #{$remainder} of #{$grid-items})';
+      $last: ':nth-last-child(1 of #{$grid-row-items})';
 
       &:where(:has(> #{$column}#{$last}))
-        > :where(:nth-last-child(-n + #{$length} of #{$grid-items})) {
-        @if $length < $columns {
-          --local-grid-row: #{$length};
-        }
+        > :nth-last-child(-n + #{$remainder} of #{$grid-row-items}) {
+        --grid-row-weight: calc(
+          #{$remainder} + clamp(0, #{$remainder + 1} - var(--grid-focus), 1)
+        );
+        --grid-row-space: calc(
+          var(--grid-track) *
+            var(--grid-row-weight) +
+            var(--grid-gap) *
+            #{$row-gaps}
+        );
 
-        @if $length > 1 {
-          --local-grid-before-last: #{$length - 1};
-        }
+        translate: calc((100cqi - var(--grid-row-space)) * var(--grid-align)) 0;
       }
     }
   }
-}
-
-// Shift the incomplete row as a group. Count the focus track twice if
-// occupied. An unset length falls back to no translation.
-@mixin grid-align-row($length) {
-  --grid-row-weight: calc(
-    #{$length} + clamp(0, #{$length} + 1 - var(--grid-focus), 1)
-  );
-  --grid-row-space: calc(
-    var(--grid-track) * var(--grid-row-weight) + var(--grid-gap) *
-      (#{$length} - 1)
-  );
-  --local-grid-shift: calc((100cqi - var(--grid-row-space)) * var(--grid-align))
-    0;
-
-  translate: var(--local-grid-shift, none);
 }
 
 @include structure {
@@ -121,14 +119,6 @@ $grid-row-items: ':not(:empty, [hidden], :nth-last-child(1 of #{$grid-items}))';
   .grid__inner {
     --grid-focus: 7;
     --grid-focus-weight: 0;
-    --local-grid-focus: 7;
-    --local-grid-weight: 0;
-    --local-grid-template: initial;
-    --local-grid-focus-tracks: initial;
-
-    @each $position in $grid-positions {
-      --local-grid-track-#{$position}: 1fr;
-    }
 
     container-type: inline-size;
     display: grid;
@@ -156,47 +146,6 @@ $grid-row-items: ':not(:empty, [hidden], :nth-last-child(1 of #{$grid-items}))';
     }
   }
 
-  // A focus track needs an item at that position and, when the last
-  // item has its own row, at least one more item after it.
-  @each $position in $grid-positions {
-    .grid:where(
-      [data-grid-type='focus'][data-grid-column-focus='#{$position}']
-    ) {
-      &:where([data-grid-last-item-alignment='none'])
-        > .grid__inner:where(
-          :has(> :nth-child(#{$position} of #{$grid-items}))
-        ),
-      &:where(:not([data-grid-last-item-alignment='none']))
-        > .grid__inner:where(
-          :has(> :nth-child(#{$position + 1} of #{$grid-items}))
-        ) {
-        --local-grid-focus: #{$position};
-        --local-grid-weight: 1;
-        --local-grid-template: var(--local-grid-focus-tracks);
-        --local-grid-track-#{$position}: 2fr;
-      }
-    }
-  }
-
-  @include breakpoint('md') {
-    .grid:where(
-        [data-grid-alignment='center'],
-        [data-grid-alignment='right']
-      ):where(:not([data-grid-columns='1'])) {
-      &:where([data-grid-last-item-alignment='none'])
-        > .grid__inner
-        > #{$grid-items} {
-        @include grid-align-row(var(--local-grid-row));
-      }
-
-      &:where(:not([data-grid-last-item-alignment='none']))
-        > .grid__inner
-        > #{$grid-row-items} {
-        @include grid-align-row(var(--local-grid-before-last));
-      }
-    }
-  }
-
   @each $step, $limits in $grid-columns {
     @include breakpoint($step) {
       @each $columns, $ceilings in $limits {
@@ -215,20 +164,32 @@ $grid-row-items: ':not(:empty, [hidden], :nth-last-child(1 of #{$grid-items}))';
             (100cqi - var(--grid-gap) * #{$columns - 1}) /
               (#{$columns} + var(--grid-focus-weight))
           );
-          @include grid-final-row($columns);
 
-          grid-template-columns: var(
-            --local-grid-template,
-            repeat($columns, minmax(0, 1fr))
-          );
+          grid-template-columns: repeat($columns, minmax(0, 1fr));
         }
 
-        // Only widen a track once this grid reaches its column ceiling.
-        .grid:where([data-grid-type='focus'][data-grid-columns='#{$columns}'])
+        .grid:where(#{$column-selectors}):where(
+            [data-grid-alignment='center'],
+            [data-grid-alignment='right']
+          )
           > .grid__inner {
-          --grid-focus: var(--local-grid-focus);
-          --grid-focus-weight: var(--local-grid-weight);
-          --local-grid-focus-tracks: #{grid-focus-tracks($columns)};
+          @include grid-final-row($columns);
+        }
+
+        @each $position in $grid-positions {
+          @if $position <= $columns {
+            .grid:where(
+                [data-grid-type='focus'][data-grid-columns='#{$columns}'][data-grid-column-focus='#{$position}']
+              )
+              > .grid__inner:where(
+                :has(> :nth-child(#{$position} of #{$grid-row-items}))
+              ) {
+              --grid-focus: #{$position};
+              --grid-focus-weight: 1;
+
+              grid-template-columns: grid-focus-tracks($columns, $position);
+            }
+          }
         }
       }
     }

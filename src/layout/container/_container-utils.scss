@@ -11,26 +11,24 @@ $container-spacings: (
 );
 
 @mixin section-spacing {
-  --local-section-factor: 1;
-  --local-section-top: var(--local-section-factor);
-  --local-section-bottom: var(--local-section-factor);
+  @include spacing.section-padding;
 
-  @include spacing.section-padding-top(var(--local-section-top));
-  @include spacing.section-padding-bottom(var(--local-section-bottom));
-
-  // Match the preset and its two edge variants, then reset the opposite edge.
+  // Match the preset and both edge variants, then restore normal padding
+  // on the opposite edge. The default already covers all forms of "one".
   @each $spacing, $multiplier in $container-spacings {
-    &[data-component-spacing|='#{$spacing}'] {
-      --local-section-factor: #{$multiplier};
+    @if $multiplier != 1 {
+      &[data-component-spacing|='#{$spacing}'] {
+        @include spacing.section-padding($multiplier);
+      }
     }
   }
 
   &[data-component-spacing$='-top'] {
-    --local-section-bottom: 1;
+    @include spacing.section-padding-bottom;
   }
 
   &[data-component-spacing$='-bottom'] {
-    --local-section-top: 1;
+    @include spacing.section-padding-top;
   }
 }
 
