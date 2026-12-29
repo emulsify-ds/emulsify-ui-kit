@@ -15,3 +15,5 @@ Temporary Markdown-only workflow check.
 A second push should replace the running check.
 
 Validate the revised workflow base.
+
+Verify the summary for intentionally skipped jobs.
