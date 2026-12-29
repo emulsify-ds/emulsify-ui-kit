@@ -99,6 +99,31 @@ test('guide links resolve with matching case', () => {
   assert.equal(issues.length, 0, issues.join('\n'));
 });
 
+test('the kit declares GPL version 2 or later and ships the version 2 text', () => {
+  const read = (path) => readFileSync(resolve(root, path), 'utf8');
+  const spdx = 'GPL-2.0-or-later';
+  assert.equal(JSON.parse(read('package.json')).license, spdx);
+  assert.equal(
+    JSON.parse(read('package-lock.json')).packages[''].license,
+    spdx,
+  );
+
+  const statement = read('README.md')
+    .split(/^## License\s*$/m)[1]
+    ?.trimStart()
+    .split(/\r?\n\r?\n/)[0];
+  assert.ok(statement, 'README.md needs a License section');
+  assert.match(
+    statement,
+    /GNU General Public License, version 2 or, at your option, any later version/,
+  );
+  assert.ok(statement.includes(`[${spdx}](LICENSE)`));
+  assert.match(
+    read('LICENSE'),
+    /^\s*GNU GENERAL PUBLIC LICENSE\s+Version 2, June 1991\s*\r?\n/,
+  );
+});
+
 test('the testing guide covers every test script and a11y', () => {
   const { scripts } = JSON.parse(
     readFileSync(resolve(root, 'package.json'), 'utf8'),

@@ -10,4 +10,4 @@ MDN publishes both formats under CC0 1.0 Universal. The downloaded files match t
 
 The Hero story uses [the opening frame](../images/example/flower-poster.jpg) of the CC0 MP4 as its poster. The 960 × 540 JPEG was extracted on 2026-12-18 and retains the same CC0 license.
 
-The English captions use the kit's GPL-3.0-or-later license. The manifest installs both video files beside their captions in `assets/video/`. [Kit license](../../LICENSE)
+The English captions use the kit's GPL-2.0-or-later license. The manifest installs both video files beside their captions in `assets/video/`. [Kit license](../../LICENSE)

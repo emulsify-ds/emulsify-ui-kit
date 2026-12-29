@@ -374,11 +374,39 @@ for checkout, the version commit, tags, and the GitHub release; it falls back to
 
 ## License
 
-Emulsify UI Kit is licensed under GPL-3.0-or-later. [License text](LICENSE)
+Emulsify UI Kit is free software. You can redistribute it and change it under the terms of the GNU General Public License, version 2 or, at your option, any later version. [GPL-2.0-or-later](LICENSE)
 
-The kit distributes unmodified variable WOFF2 files under the SIL Open Font License 1.1. Air uses GitHub’s [Mona Sans](assets/fonts/mona-sans/OFL.txt). Classic uses [Inter](assets/fonts/inter/OFL.txt) and both skins use [Source Serif 4](assets/fonts/source-serif-4/OFL.txt) from Google Fonts via Fontsource. See the [font inventory and update instructions](assets/fonts/README.md) for versions, checksums and reserved names.
+### Third-party files and notices
 
-WaveformPlayer is distributed under the MIT License. Audio Player's built stylesheet includes its copyright and license notice. [WaveformPlayer license](https://github.com/WaveformPlayer/waveform-player/blob/main/LICENSE)
+Third-party files keep their own terms. To reuse an icon, find its filename in the [icon inventory](assets/icons/README.md). For example, `edit.svg` uses the Material Symbols notice, while `facebook.svg` needs the Font Awesome credit. The linked inventories give the source of each file. **Unverified** means the original source or permission to reuse the file still needs confirmation.
+
+| Files | Source | License or status | Notice |
+| --- | --- | --- | --- |
+| 40 interface SVGs in `assets/icons/` and the [two password icons](src/components/forms/form-input/_password-reveal.twig) | Google [Material Symbols Outlined](assets/icons/README.md#interface-icons) | Apache-2.0 | [Material Symbols license](assets/icons/LICENSE-Material-Symbols.txt). The kit removes sizing attributes from the standalone SVGs. |
+| `facebook.svg`, `instagram.svg`, `linkedin.svg` and `x.svg` in `assets/icons/` | [Font Awesome Free](assets/icons/README.md#brand-icons) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Credit Fonticons, Inc. and note the normalized SVG wrappers. Trademarks belong to their owners. |
+| `outlined-400.woff2` and `outlined.codepoints` in `src/util/material-symbols/` | [Google’s Material Symbols catalogue](src/util/material-symbols/README.md) | Apache-2.0 | [Catalogue license](src/util/material-symbols/LICENSE) |
+| Air’s two Mona Sans WOFF2 files | [GitHub, v2.0.27](assets/fonts/README.md#mona-sans) | OFL-1.1 | [Mona Sans Project Authors](assets/fonts/mona-sans/OFL.txt). Reserved name “Mona”. |
+| Classic’s seven Inter WOFF2 files | [Google Fonts via Fontsource](assets/fonts/README.md#inter) | OFL-1.1 | [Inter Project Authors](assets/fonts/inter/OFL.txt) |
+| Six Source Serif 4 WOFF2 files in both skins | [Google Fonts via Fontsource](assets/fonts/README.md#source-serif-4) | OFL-1.1 | [Adobe](assets/fonts/source-serif-4/OFL.txt). Reserved name “Source”. |
+| Audio Player’s WaveformPlayer JS and CSS | [@arraypress/waveform-player 2.1.0](https://www.npmjs.com/package/@arraypress/waveform-player/v/2.1.0) | MIT | [ArrayPress Limited, 2025–2026](src/components/audio-player/_audio-player-structure.scss). The built stylesheet carries the notice. |
+| Form Input’s combobox navigation JS | [@github/combobox-nav 3.0.2](https://www.npmjs.com/package/@github/combobox-nav/v/3.0.2) | MIT | [GitHub, 2018](src/components/forms/form-input/combobox-nav.LICENSE.txt) |
+| React in Storybook’s [Welcome cover](src/storybook/welcome/welcome-cover.js) | [React](https://www.npmjs.com/package/react) | MIT | [Meta Platforms, Inc. and affiliates](https://github.com/react/react/blob/main/LICENSE) |
+| Twig.js in the Storybook Welcome bundle | [Twig.js](https://www.npmjs.com/package/twig) | BSD-2-Clause | [John Roepke and the Twig.js contributors](https://github.com/twigjs/twig.js/blob/master/LICENSE) |
+| [Base reset](src/base/utility/_normalize-reset.scss) | [normalize.css 8.0.1](https://github.com/necolas/normalize.css/tree/8.0.1) | MIT | [Nicolas Gallagher and Jonathan Neal](src/base/normalize.LICENSE.md) |
+| [Base rem conversion helpers](src/base/utility/_rem-calc.scss) | Adapted from [Foundation for Sites](https://github.com/foundation/foundation-sites/blob/v6.9.0/scss/util/_unit.scss) | MIT | [ZURB, Inc., upstream notice](https://github.com/foundation/foundation-sites/blob/v6.9.0/LICENSE). The original revision is unrecorded. |
+| [Color conversion matrices](src/util/color.js) | [sRGB to Oklab and back](https://bottosson.github.io/posts/oklab/#converting-from-linear-srgb-to-oklab) | Public domain or MIT | Björn Ottosson, January 2021 revision |
+| Eight Gallery photos and their thumbnails in `assets/images/example/gallery/` | [NASA astronaut photographs and frame IDs](assets/images/example/gallery/README.md) | [Public domain](https://science.nasa.gov/earth/earth-observatory/human-spaceflight-factsheet/) | [Credit the Earth Science and Remote Sensing Unit, NASA Johnson Space Center](https://eol.jsc.nasa.gov/FAQ/). Resized, with a crop for Mount St. Helens. |
+| `assets/video/flower.mp4`, `flower.webm` and `assets/images/example/flower-poster.jpg` | [MDN Interactive Examples](assets/video/README.md) | [CC0-1.0](https://github.com/mdn/interactive-examples/blob/main/LICENSE) | The poster comes from the first frame of the MP4. |
+| `assets/audio/ball.mp3` and `ball.ogg` | The [original credit](https://github.com/emulsify-ds/emulsify-ui-kit/blob/aea667f190584cb72b7790d50c09acb4933d6016/src/components/components/audio-player/audio-player.yml#L1) names marini24 | Unverified | “CC 3.0” omits the license variant. [Ball 2](https://freesound.org/people/marini24/sounds/98715/) matches the author and duration, but the credit gives no recording ID. |
+| `hero.jpg`, `watch-Image.png`, `watch-Image-1.png`, `watch-Image-2.png` and `celebrating-Image-1.png` through `celebrating-Image-4.png` in `assets/images/example/` | [Example images added in #90](https://github.com/emulsify-ds/emulsify-ui-kit/pull/90) | Unverified | Original sources and licenses unknown. |
+| `assets/images/example/basic-camera-image.png` | [Example added in #123](https://github.com/emulsify-ds/emulsify-ui-kit/pull/123) | Unverified | Original source and license unknown. |
+| `announcement-icon--dark.svg` and `announcement-icon--light.svg` in `assets/images/example/` | [Announcement artwork](https://github.com/emulsify-ds/emulsify-ui-kit/commit/df1ad0a1) | Unverified | Neither star has a creator or license credit. |
+| `assets/textures/contour.webp` | [Grain texture added in #226](https://github.com/emulsify-ds/emulsify-ui-kit/pull/226) | Unverified | Original source and license unknown. |
+| `assets/textures/waves.png` and the Container blueprint grid | [Emulsify website](https://github.com/emulsify-ds/emulsify-website/blob/3ced9852654373242a29007502b6b6d1745fce6c/public/images/wave.png) | Unverified | The [skin credits the website](src/layout/container/skins/air/_container-textures-skin.scss). No reuse terms found. |
+| `4K-CI-style badge.svg` and `4k-logo-light-bkg.svg` in `assets/images/` | [Four Kitchens badge](https://github.com/emulsify-ds/emulsify-ui-kit/commit/77dbf735) and [logo](https://github.com/emulsify-ds/emulsify-ui-kit/commit/34d73484) | Unverified | No separate artwork license found. |
+| `logo.png`, `logo.svg`, `logo-text.svg`, `logo-text-monochrome.svg`, `logo-text-white.svg` and `example/logo-text-black.svg` in `assets/images/` | [Emulsify branding](https://www.emulsify.info/) | Unverified | Emulsify is a Four Kitchens trademark. No separate artwork license found. |
+
+The kit supplies its own [waveform demo](assets/audio/waveform-demo.mp3), [English captions](assets/video/flower.en.vtt), [dot grid](assets/textures/dot-grid.svg) and [Air refraction filters](assets/air/refraction.svg).
 
 ### Contributors
 
