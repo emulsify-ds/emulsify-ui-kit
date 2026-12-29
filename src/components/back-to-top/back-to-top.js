@@ -151,7 +151,7 @@
     }
 
     if (
-      !import.meta.env?.KIT_STRUCTURE_ONLY &&
+      typeof __EMULSIFY_STRUCTURE_ONLY__ === 'undefined' &&
       document.head.dataset.emulsifySkin !== 'none'
     )
       link.addEventListener('click', enableSmoothJump, options);

@@ -27,7 +27,11 @@
         {
           "name": "components",
           "directory": "./src/components/",
-          "storybook": ["components.json", "components.summary.json"]
+          "storybook": [
+            "components.json",
+            "components.summary.json",
+            "**/examples/**"
+          ]
         },
         {
           "name": "base",

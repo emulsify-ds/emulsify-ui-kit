@@ -316,7 +316,7 @@
           list.scrollIntoView({
             block: 'start',
             behavior:
-              !import.meta.env?.KIT_STRUCTURE_ONLY &&
+              typeof __EMULSIFY_STRUCTURE_ONLY__ === 'undefined' &&
               document.head.dataset.emulsifySkin !== 'none' &&
               window.matchMedia('(prefers-reduced-motion: no-preference)')
                 .matches
