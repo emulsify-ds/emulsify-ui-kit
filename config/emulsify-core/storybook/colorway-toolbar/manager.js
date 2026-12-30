@@ -13,6 +13,19 @@ import { addons, types, useChannel, useGlobals } from 'storybook/manager-api';
 import { styled } from 'storybook/theming/emotion';
 
 const id = 'emulsify/colorways';
+const builders = new Set([
+  'guides-colorway-builder--colorway-builder',
+  'guides-skin-builder--skin-builder',
+]);
+
+// The builders supply their own controls. Leave the viewer's layout alone
+// everywhere else, including the story they visit on leaving the builder.
+addons.setConfig({
+  layoutCustomisations: {
+    showPanel: ({ storyId }, visible) => !builders.has(storyId) && visible,
+  },
+});
+
 const variations = [
   { value: 'light', title: 'Light' },
   { value: 'dark', title: 'Dark' },

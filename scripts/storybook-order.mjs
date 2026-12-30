@@ -20,3 +20,15 @@ const expected = [
 
 assert.deepEqual(actual, expected, 'Storybook sidebar roots are out of order');
 console.log(`Storybook sidebar order verified (${actual.join(', ')})`);
+
+const tools = [
+  'Guides/Colorway Builder',
+  'Guides/Skin Builder',
+  'Guides/Icon Browser',
+];
+const titles = Object.values(entries).map(({ title }) => title);
+assert.deepEqual(
+  [...new Set(titles.filter((title) => tools.includes(title)))],
+  tools,
+  'Order the two builders before Icon Browser',
+);
