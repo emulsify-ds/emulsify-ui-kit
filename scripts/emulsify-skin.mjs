@@ -26,6 +26,8 @@ import {
   sep,
 } from 'node:path';
 import { parseArgs } from 'node:util';
+import { readSkinTokens } from '../src/tokens/read-skin-tokens.mjs';
+import { exportSkinTokens, validateSkinFile } from '../src/util/skin-file.js';
 import { skinPackageRules } from '../src/util/skin-settings-file.js';
 
 const root = realpathSync(new URL('../', import.meta.url));
@@ -38,6 +40,7 @@ const tokenSlot = 'base/tokens-skin';
 const usage = `Usage: node scripts/emulsify-skin.mjs <command>
   list
   new <name> [--extends <skin> | --copy <skin>] [--label <text>]
+  new --from <name>.skin.json
   use <name|none>
   override <component…> [--base] [--skin <name>]
   clear <component…> [--base] [--skin <name>]
@@ -465,6 +468,52 @@ function copySkin(source, target, label, slots) {
   return [...copies].map(([path, contents]) => write(path, contents));
 }
 
+async function downloadOptions(path, context) {
+  let data;
+  try {
+    data = JSON.parse(readFileSync(path, 'utf8'));
+  } catch (error) {
+    throw new Error(`Cannot read ${path}. ${error.message}`);
+  }
+  const {
+    name,
+    label,
+    extends: parent,
+    tokens,
+    settings,
+  } = validateSkinFile(data, context);
+  const reference = context.tokens.reference.filter(
+    (token) => token.tier === 'skin',
+  );
+  // A DTCG alias such as Classic's radius.xl follows radius.lg at build time.
+  // In the preview the two CSS properties are independent. Preserve the old
+  // value of an untouched alias unless the built CSS uses a live var() too.
+  const { resolved } = await readSkinTokens();
+  const source = resolved.get(parent);
+  const changed = new Set(
+    reference
+      .filter((token) => Object.hasOwn(tokens, token.name))
+      .map((token) => `{${token.path.join('.')}}`),
+  );
+  const overrides = { ...tokens };
+  for (const {
+    name: property,
+    path: [group, key],
+    value,
+  } of reference) {
+    if (group === 'motion' || property === '--ff-body-role') continue;
+    if (changed.has(source[group][key].$value))
+      overrides[property] ??= String(value[parent]);
+  }
+  return {
+    name,
+    label,
+    extends: parent,
+    settings,
+    tokenFile: exportSkinTokens(overrides, reference),
+  };
+}
+
 function addSkin(directory, skins, name, options, buildTokens, slots, dryRun) {
   assertName(name);
   const target = resolveInside(directory, name);
@@ -482,7 +531,7 @@ function addSkin(directory, skins, name, options, buildTokens, slots, dryRun) {
     extends: inheritedParent,
     assets,
     hooks,
-    settings,
+    settings: copiedSettings,
   } = copy ? inherited.data : {};
   const data = {
     name,
@@ -491,7 +540,7 @@ function addSkin(directory, skins, name, options, buildTokens, slots, dryRun) {
     extends: parent ?? inheritedParent,
     assets: assets ?? [],
     hooks: hooks ?? [],
-    settings,
+    settings: options.settings ?? copiedSettings,
   };
   const folders = new Set(slots.map((slot) => beside(slot, name)));
   // The token build refreshes every installed skin, including the parent.
@@ -508,18 +557,41 @@ function addSkin(directory, skins, name, options, buildTokens, slots, dryRun) {
       mkdirSync(join(target, 'tokens'), { recursive: true }),
     ),
     write(join(target, 'skin.json'), json(data)),
+    ...(options.tokenFile
+      ? [write(join(target, 'tokens', 'skin.tokens.json'), options.tokenFile)]
+      : []),
     ...(copy ? copySkin(inherited, target, label, slots) : []),
   ];
-  if (dryRun) return showChanges(plan, true);
-  try {
-    showChanges(plan, false);
+  if (dryRun) {
+    showChanges(plan, true);
+    if (options.tokenFile) {
+      if (tokens)
+        console.log(
+          `Would generate ${relative(root, join(beside(tokens, name), '_tokens-skin.scss'))}.`,
+        );
+      console.log('Would run tokens:build and skin:check.');
+    }
+    return;
+  }
+  const build = () =>
     execFileSync(process.execPath, [buildTokens], {
       cwd: root,
       stdio: 'inherit',
     });
+  let built = false;
+  try {
+    showChanges(plan, false);
+    build();
+    built = true;
+    if (options.tokenFile)
+      execFileSync(process.execPath, [import.meta.filename, 'check'], {
+        cwd: root,
+        stdio: 'inherit',
+      });
   } catch (error) {
     for (const path of [target, ...folders])
       rmSync(path, { recursive: true, force: true });
+    if (built) build();
     throw error;
   }
 }
@@ -705,7 +777,7 @@ function checkSkins(skins, structure, buildTokens) {
   );
 }
 
-function run() {
+async function run() {
   const {
     values: { help, 'dry-run': dryRun, ...options },
     positionals: [command, ...names],
@@ -715,6 +787,7 @@ function run() {
       help: { type: 'boolean' },
       'dry-run': { type: 'boolean' },
       extends: { type: 'string' },
+      from: { type: 'string' },
       copy: { type: 'string' },
       label: { type: 'string' },
       skin: { type: 'string' },
@@ -727,7 +800,7 @@ function run() {
     throw new Error(removalHelp);
   const flags = {
     list: [],
-    new: ['extends', 'copy', 'label'],
+    new: ['extends', 'copy', 'label', 'from'],
     use: [],
     override: ['skin', 'base'],
     clear: ['skin', 'base'],
@@ -738,7 +811,11 @@ function run() {
     !Object.hasOwn(flags, command) ||
     Object.keys(options).some((flag) => !flags[command].includes(flag)) ||
     (['list', 'check'].includes(command) && (names.length || dryRun)) ||
-    (['new', 'use'].includes(command) && names.length !== 1) ||
+    (command === 'use' && names.length !== 1) ||
+    (command === 'new' &&
+      (options.from === undefined
+        ? names.length !== 1
+        : names.length || Object.keys(options).length !== 1)) ||
     (['override', 'clear'].includes(command) &&
       !names.length &&
       !options.base) ||
@@ -770,17 +847,26 @@ function run() {
       }
       return;
     }
-    case 'new':
+    case 'new': {
+      const structure = structurePaths(config, sourceRoot);
+      const skin =
+        options.from === undefined
+          ? options
+          : await downloadOptions(
+              options.from,
+              skinContext(skins, structure, buildTokens),
+            );
       addSkin(
         directory,
         skins,
-        names[0],
-        options,
+        skin.name ?? names[0],
+        skin,
         buildTokens,
-        installedSlots(structurePaths(config, sourceRoot), skins),
+        installedSlots(structure, skins),
         dryRun,
       );
       return;
+    }
     case 'use': {
       const [name] = names;
       skinChain(skins, name);
@@ -845,7 +931,7 @@ function run() {
 }
 
 try {
-  run();
+  await run();
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
