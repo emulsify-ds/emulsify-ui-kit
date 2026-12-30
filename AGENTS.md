@@ -8,7 +8,7 @@ Emulsify UI Kit ships Twig, Storybook and Drupal SDCs. Build with Emulsify Core 
 
 From the kit root, run `nvm use` to select Node 26 LTS from `.nvmrc` (minimum 26.13.0), then `npm ci`. For browser tests set `PUPPETEER_EXECUTABLE_PATH` to the Chrome executable. [npm 12 setup](README.md#requirements)
 
-At release, install the kit with Emulsify CLI 2.6.0 or later. [Installation commands](README.md#use-the-emulsify-cli)
+At release use CLI 2.6.0 or later. [Install in today’s starters](README.md#start-from-todays-starters)
 
 Until R2 and R3, the kit pins Core’s `codex/release-5.0.0` head by HTTPS commit and CI builds the CLI candidate at `EMULSIFY_CLI_COMMIT` in [pack-cli](.github/actions/pack-cli/action.yml). After updating Core, run `npm run audit -- --fix` to align Storybook and Docs, then `npm install`. Verify the HTTPS commit in both package files. See the [candidate revisions, checks and open findings](docs/2.0/integration-checks.md#integration-after-step-143). The CLI reports the previous version, so leave `minimumCliVersion` unset until R3.
 
@@ -23,7 +23,7 @@ npm install --prefix "$scratch/prefix" "$scratch"/emulsify-cli-*.tgz
 export PATH="$scratch/prefix/node_modules/.bin:$PATH"
 ```
 
-The CLI installs Air and all colorways by default. Use `--skin classic`, `--colorways cast-iron`, or `--skin none --colorways none` at install. Run `npm run tokens:build` in the starter after configuring the [installed project scripts](README.md#rebuild-tokens-in-an-installed-theme). Keep `emulsify.lock.json` across reinstalls.
+Air and all colorways are the defaults. [Choose a skin and colorways](README.md#use-the-emulsify-cli), configure the [project scripts](README.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build`. Keep `emulsify.lock.json`.
 
 | Command | Use |
 | --- | --- |
@@ -86,7 +86,7 @@ Review Visual changes for each PR. Save inventory and computed style captures fo
 
 Edit source. Regenerate `components/`, `dist/` and `.out/` through the build.
 
-In an installed theme, read `src/components/components.summary.json` to choose a component or layout. Look up only its entry in `src/components/components.json` for its props, slots, styling API, and docs. For example, run `jq '.components[] | select(.name == "teaser")' src/components/components.json`. Check that the component is installed locally. Form its ID as `<theme machine name>:<name>`.
+In a theme, choose from `src/components/components.summary.json` and read the matching entry in `src/components/components.json` for props, slots, styling and docs. Check it is installed. Use `<theme machine name>:<name>`. [Example](README.md#use-installed-components)
 
 ## Component contract
 
@@ -119,9 +119,9 @@ Meet WCAG 2.2 AA and follow the WAI-ARIA Authoring Practices for interactive pat
 - With scripting enabled, use HTML and CSS to paint the state the behavior will set. Attach listeners and update state without moving the layout. Where CSS targets an unattached state, select it by the behavior’s data attribute, such as `data-offcanvas-ready` or `data-menu-mode`. Accordion and Tabs render their initial interactive state in HTML and use `@media (scripting: none)` to show all panels under their headings. Controls that paint early stay inert until their scripts load.
 - Build Storybook and run `npm run test:layout` to check first paint at 1280 and 320 CSS pixels. Keep CLS at or below 0.1. Record the component and removal step for a known CLS exception.
 - Use the Testing checklist under Accessibility in each component's Docs tab. Check keyboard operation, screen-reader names and states, reflow at 400% zoom, and contrast in light and dark.
-- `npm run a11y` checks full pages, dark component and layout stories, section states through Controls and interactions in light and dark, and every colorway in both variations for textured Container and Banner, the Kitchen Sink Form and Teaser background previews, and Announcement's Important and Emergency types. It also measures text on Banner's gradient panels in every colorway and checks nested scopes and native controls. It retries a variant scan once in a fresh browser page after an execution error or timeout. A completed scan with findings fails immediately. Use `storybookContainerContext` with `renderTwig` for the Container Colorway and Container Colorway Variation globals. Keep colors out of story args. Examples holds only full pages. Lock both globals there with `pageGlobals` except during an active draft preview. Test via `--colorway <slug>` or `--colorway system`, `--variation light` or `dark`, and `--palette custom` or `alternate`. Test interactions and Drupal integrations manually too.
+- [Audit coverage](docs/testing.md#what-the-accessibility-audit-covers) includes colorway and interaction checks. Test keyboard behavior and the deployed integration by hand. [Storybook conventions](docs/storybook-conventions.md) cover colorway globals and full-page locks.
 
-Use `npm run test:layout -- --report <file>` to save per-story measurements and the elements that moved. The layout job attaches the same report to its workflow run.
+Save per-story measurements with `npm run test:layout -- --report <file>` or download the CI report.
 
 When changing Air navigation or page chrome, check opened menus and sheets with the keyboard and measure any contrast reviews against the browser-painted surface. Verify that sticky glass leaves the scroll controls, anchor positions, and destination focus visible.
 

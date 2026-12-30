@@ -362,7 +362,7 @@ The contract checks slot paths, entry order, layer wrappers, kit skin completene
 
 `npm run test:contract` builds the production stylesheets in memory. The [component CSS budgets](../tests/fixtures/component-css-bytes.json) list maximum minified bytes before compression in Air, Classic and Structure only, in that order. The initial skin limits allow 10% growth. The Structure only column and its [Base, Layout and total limits](../tests/fixtures/structure-css-bytes.json) allow 3% over the [reviewed production files](2.0/159/README.md). The repository has all installed colorways. The bare Drupal starter has a separate Base and total limit because it has only System roles. Check for repeated state selectors before raising a limit. Review new and removed sheets alongside their budget entries.
 
-Capture parity against the untouched build before splitting. Compare again after rebuilding, including hover and focus-visible. When moving a rule changes which declaration wins, restore the original result. Verify a structure-only build in a disposable copy. Run `npm run validate` and exercise `npm run a11y` and `npm run test:layout` in both skin modes. [Parity workflow](#check-computed-style-parity)
+For a split, run `npm run validate`, `npm run a11y` and the [affected checks](testing.md#before-pushing) in one skin. Review the [visual comparison](testing.md#review-visual-changes), exercise hover and keyboard focus, and try the Structure only build in a disposable copy. Restore any styles lost to a change in cascade order. Capture [computed style parity](#check-computed-style-parity) for Core and Storybook upgrades.
 
 The [Structure only contract](component-contract.md#what-belongs-in-structure-only) applies to the checkout and the installed theme. CI checks the emitted files for motion, shadows, radii, gradients, fonts, textures and skin scripts. Normalize keeps monospace code and inherited form text. Language uses inline SVG masks for state and disclosure icons. The starter keeps an empty font-directory placeholder.
 
@@ -370,7 +370,7 @@ The [Structure only contract](component-contract.md#what-belongs-in-structure-on
 
 Air is the default. It uses Mona Sans for headings and body type, Source Serif 4 for Pull Quote, and its own radius scale and glass surfaces. Classic pairs Inter with Source Serif 4 and Container textures. Each skin's `skin.json` lists the assets it owns. Each kit skin has a module for every slot. Project skins can supply only the modules they change and inherit the rest.
 
-Emulsify CLI 2.6.0 installs Air by default. Pass `--skin classic` to `emulsify system install` for the 1.x design or `--skin none` to omit skin packages and assets. Combine it with `--colorways none` for structure only. [Install choices and token setup](../README.md#use-the-emulsify-cli)
+The CLI installs Air by default. Use 2.6.0 or later at release and the [pinned build](../README.md#use-the-emulsify-cli) for prerelease tests. Pass `--skin classic` to `emulsify system install` for the 1.x design or `--skin none` to omit skin packages and assets. Combine it with `--colorways none` for structure only. [Install choices and token setup](../README.md#use-the-emulsify-cli)
 
 To switch a default install to Classic, first install its package and assets.
 
@@ -378,9 +378,10 @@ To switch a default install to Classic, first install its package and assets.
 emulsify skin list
 emulsify skin add classic
 emulsify skin use classic
+npm run tokens:build
 ```
 
-Restart the development build and Storybook after changing `system.skin`. Use `emulsify skin use none` to disable the skin while keeping its files. To remove Classic, switch back with `emulsify skin use air`, then run `emulsify skin remove classic`. The CLI keeps shared assets and refuses to delete edited files, an active skin or a skin another installed skin extends.
+Restart the development build and Storybook after changing `system.skin`. Use `emulsify skin use none` to disable the skin while keeping its files. To remove Classic, switch back with `emulsify skin use air`, then run `emulsify skin remove classic`. After any CLI skin addition or removal, rebuild tokens to refresh the generated list. The CLI keeps shared assets and refuses to delete edited files, an active skin or a skin another installed skin extends.
 
 ### Find a skin module
 
@@ -413,12 +414,12 @@ For authors and projects without the CLI, the kit includes local scripts for ins
 | `npm run skin:use studio` | Select Studio in project configuration and restart the dev build and Storybook. Use `none` for Structure only. |
 | `npm run skin:override -- cta --skin studio` | Copy the inherited CTA modules into `src/components/cta/skins/studio/` for editing. |
 | `npm run skin:clear -- cta --skin studio` | Write empty modules that leave CTA unstyled in Studio. |
-| `npm run skin:remove -- studio` | Delete an inactive package with no descendants, its modules beside slots and its unshared asset folders. |
+| `npm run skin:remove -- studio` | Delete an inactive package with no descendants, its modules beside slots and its unshared asset folders. Run `npm run tokens:build` afterwards. |
 | `npm run skin:check` | Check metadata, parents, assets, unmatched modules, duplicate locations and skin folders without packages. |
 
 Without `--skin`, override and clear edit the active package. Use the name found in the component index. For example, `base` selects Navigation Base and `--base` selects the shared Base stylesheet. Use `--dry-run` with commands that write or remove files. [Installed-theme scripts](../README.md#start-with-structure-only)
 
-In a [layered build](#cascade-layers), the Storybook **Skin** toolbar shows installed packages by label and offers **Structure only**. It defaults to the configured skin, and `?globals=skin:studio` opens a story with Studio. Browser checks accept the same skin names through `--skin`. Add the installed theme's toolbar using Core's `virtual:emulsify-skins` module. [Preview setup](../README.md#preview-colorways-in-storybook)
+In a [layered build](#cascade-layers), the Storybook **Skin** toolbar shows installed packages by label and offers **Structure only**. It defaults to the configured skin, and `?globals=skin:studio` opens a story with Studio. The kit’s checks cover Air, Classic and Structure only. For custom skins, select the skin in the project and run the [installed theme checks](agents/create-a-skin.md). Add the installed theme's toolbar using Core's `virtual:emulsify-skins` module. [Preview setup](../README.md#preview-colorways-in-storybook)
 
 ### Skin tokens
 
@@ -870,7 +871,7 @@ When axe requests a contrast review for a link with a gradient underline, `npm r
 
 Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers in Components, Layout, Examples and both editors at 1280 × 800. It checks the settled preview with reduced motion first. The default matrix covers Air, Classic and Structure only, both variations of every installed colorway on the default palette, and both System variations.
 
-Full-page examples already contain multiple selections. The contrast and palette checks run them once per skin, palette and setting, even when filtering by colorway. Parity captures each full page once per viewport and also compares that rendering to any older dark baseline.
+Full-page examples already contain multiple selections. The contrast and palette checks run them once per skin and palette, even when filtering by colorway. Parity captures each full page once per viewport and also compares that rendering to any older dark baseline.
 
 Use `--examples` to run the CI contrast selection. It includes the full pages, Search Results with no matches, and the [component and layout previews](../scripts/storybook-cases.mjs) that exercise individual sections. For example, it checks all three gradients on Container, both Banner styles and the six other sections, as well as Tags with color accents. A `--stories '^examples-'` filter selects only full pages.
 

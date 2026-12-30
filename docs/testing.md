@@ -33,6 +33,12 @@ A shard is one part of an ordered set of checks. For example, `--shard 1/2` take
 
 To reproduce Firefox locally, run `npx puppeteer browsers install firefox`, then `env -u PUPPETEER_EXECUTABLE_PATH npm run test:motion -- --browser firefox` or the same command with `test:states`. The Firefox selections exercise shared overlays, entrances, link underlines and Action Menu.
 
+### What the accessibility audit covers
+
+`npm run a11y` checks full pages, dark component and layout stories and interactive states. Its variants cover the textured Container and Banner, Kitchen Sink form, Teaser backgrounds and Important and Emergency announcements across colorways in light and dark. It measures text over gradients, nested color scopes and native controls. Filter with `--colorway <slug>` or `--colorway system`, `--variation light` or `--variation dark`. For local palette investigations use `--palette custom` or `--palette alternate`.
+
+A variant that times out or cannot execute gets one fresh page. The summary counts recoveries. A completed scan with findings fails immediately. Use the component’s Testing checklist for keyboard and listening checks on a real page.
+
 ## Review visual changes
 
 [Visual changes](../.github/workflows/visual.yml) compares each pull request with its base. Open the **Merge visual report** summary to see every new, removed or changed picture by story, skin, variation and width. Download the linked report, extract it, then run `npx playwright show-report <extracted-directory>`. Search by story or skin and choose a difference to see the base, proposed picture, diff and slider. New and removed pictures have a single attachment.

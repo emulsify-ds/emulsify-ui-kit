@@ -7,7 +7,7 @@ Build Drupal themes with Single Directory Components, a shared token system, and
 Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for the original Inter design, or use Structure only as the foundation for your own skin. [Skin selection and authoring](docs/styling.md#skins)
 
 - [Storybook](https://emulsify-ds.github.io/emulsify-ui-kit/)
-- [Figma UI Kit](https://www.figma.com/community/file/1141071510618977331)
+- [Figma Community kit for 1.x](https://www.figma.com/community/file/1141071510618977331)
 - [Contributor setup](AGENTS.md)
 - [Component contract](docs/component-contract.md)
 - [Design decisions](docs/design-decisions.md)
@@ -30,12 +30,14 @@ Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git depende
 
 The examples below target the 2.0 release. Until R2 and R3, the kit pins [Core `447c6f3`](https://github.com/emulsify-ds/emulsify-core/commit/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff) from `codex/release-5.0.0` and CI builds [CLI `595facd`](https://github.com/emulsify-ds/emulsify-cli/commit/595facd5b138279a69f8179e8fdb337375efec6b). For a prerelease install, [build the same CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout.
 
-To install the same Core revision, export `KIT` to the absolute path of the kit checkout. In the starter, replace the Core install command in either example with these commands. The `--allow-git=root` flag lets npm 12 fetch this direct Git dependency for this install.
+To install the same Core revision, export `KIT` to the absolute path of the kit checkout. In the starter, replace the Core install command below with these commands. The `--allow-git=root` flag lets npm 12 fetch this direct Git dependency for this install.
 
 ```sh
 core=$(node -p "require(process.env.KIT + '/package-lock.json').packages['node_modules/@emulsify/core'].resolved")
 npm install --allow-git=root "@emulsify/core@$core"
 ```
+
+After the last npm install, check `package.json` and the root entry and Core `resolved` URL in `package-lock.json` against `$core`. npm 11 can turn the HTTPS URL into a GitHub shorthand or an SSH URL. Restore the full `git+https` URL with the pinned commit in those fields if needed, then run `npm ci --allow-git=root` and check that the lock stays unchanged.
 
 Choose the design when running `emulsify system install`. The `--all` flag selects components. Skin and colorway choices are independent.
 
@@ -48,45 +50,139 @@ Choose the design when running `emulsify system install`. The `--all` flag selec
 
 Use `--colorways cast-iron,sea-salt` for a subset, `--colorways all` for every colorway, or `--colorways none` for System colors. Run the token build after installation and after changing colorways. It regenerates the CSS tokens, schema choices and Twig defaults from the installed files.
 
-For Drupal, start in the directory where you want to create the project.
+### Start from today's starters
+
+Use these steps with the current [Drupal, WordPress and standalone starters](docs/2.0/integration-checks.md#published-starters-and-upgrades). They still target Node 24 and Core 4. The next starter releases will take care of this setup. For an existing theme, [upgrade in order](docs/migration-2.0.md#upgrade-in-order) before installing over edited files.
+
+#### 1. Create one project
+
+Select Node 26.13.0 or later. For the release, run `npm install -g @emulsify/cli@2.6.0`. For a candidate build use the [pinned CLI and Core](#use-the-emulsify-cli) instead. Run **one** pair of commands in the destination directory.
+
+| Project | Initialize | Enter the new directory |
+| --- | --- | --- |
+| Drupal, under `themes/custom/` | `emulsify init "Emulsify Drupal Starter" . --platform drupal --yes` | `cd emulsify_drupal_starter` |
+| WordPress, under `wp-content/themes/` | `emulsify init "Emulsify WordPress Starter" . --platform wordpress --yes` | `cd emulsify-wordpress-starter` |
+| Standalone Twig, experimental | `emulsify init "Emulsify Standalone Starter" . --platform none --yes` | `cd emulsify-standalone-starter` |
+
+#### 2. Install the kit and replace the build tools
+
+Set `node-version` to 26 wherever CI selects Node, including `.github/workflows/contributors.yml` and `semantic-release.yml` in Drupal and standalone. For the release, run the commands below in the project root. To test before publication, replace `2.0.0` with `release-2.x` and substitute the pinned Core command above for the Core install.
 
 ```sh
-npm install -g @emulsify/cli@2.6.0
-emulsify init "Emulsify Drupal Starter" . --platform drupal --yes
-cd emulsify_drupal_starter
+printf '26\n' > .nvmrc
+npm pkg set 'engines.node=>=26.13.0'
 emulsify system install \
   --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
   --checkout 2.0.0 --all --yes
 npm install '@emulsify/core@^5.0.0'
 npm install -D 'style-dictionary@^5.8.0'
-npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
-npm run tokens:build
-npm run build
+npm install -D -E @drupal/once@1.0.1 storybook@11.1.0 @storybook/addon-docs@11.1.0
+npm pkg delete scripts.tokens:transform scripts.style-dictionary:build
 ```
 
-The Drupal build writes Single Directory Components to `components/`, shared templates and libraries to `dist/base/` and `dist/layout/`, and compiled assets to `dist/assets/`. Deploy those directories with the theme and its `assets/` namespace. Leave `src/` and `dist/storybook/` on the build machine. Before enabling the theme, [configure the Twig namespaces and shared libraries](docs/migration-2.0.md#deploy-the-drupal-build). Check the installed page with and without JavaScript.
+The CLI installs the components' npm dependencies. Match Storybook and Docs to the exact Storybook patch in the installed Core. Merge the [token and colorway scripts](#rebuild-tokens-in-an-installed-theme) into `package.json`, replacing the old `tokens:build`. Add the [skin scripts](#start-with-structure-only) for local skin authoring.
 
-Pin a release tag to install the same version across environments. Commit `emulsify.lock.json` with `project.emulsify.json` so reinstalls can preserve edits and restore missing files. [Reinstalling the kit](docs/migration-2.0.md#reinstall-the-kit)
+#### 3. Enable Storybook and build
 
-For WordPress, install the Emulsify parent theme and initialize a child theme under `wp-content/themes/`. [Emulsify WordPress](https://github.com/emulsify-ds/emulsify-wordpress)
+In `config/emulsify-core/storybook/`, add the [theming and behavior snippets](#preview-colorways-in-storybook) to `preview.js`. WordPress and standalone also need the [attachment decorator](#attach-preview-behaviors-outside-drupal). For the installed choices, use `createStorybookTheming({ skins })`. To apply drafts, copy the toolbar directory and enable the addon as described below. The static build can succeed without Docs or a working keyboard preview, so check both.
+
+Register Docs in `main.js`. With the toolbar installed, replace the empty `configOverrides` declaration with this block. Keep `export default configOverrides`. For installed choices alone keep the import and use `addons: ['@storybook/addon-docs']`.
+
+```js
+import { fileURLToPath } from 'node:url';
+
+const configOverrides = {
+  addons: [
+    '@storybook/addon-docs',
+    fileURLToPath(new URL('./colorway-toolbar/', import.meta.url)),
+  ],
+};
+```
+
+Copy [Embed’s two HTML files](src/storybook/static/embed) into `config/emulsify-core/storybook/embed/`. Add this function to `main.js` in Drupal and WordPress. In standalone, **replace** the existing `extendConfig` function. Its filter drops the asset directories, so Teaser and Hero images and Embed video fail to load.
+
+```js
+export function extendConfig(config) {
+  return {
+    ...config,
+    staticDirs: [
+      ...(config.staticDirs ?? []),
+      { from: fileURLToPath(new URL('./embed/', import.meta.url)), to: '/embed' },
+    ],
+  };
+}
+```
+
+Add `<link rel="icon" href="./favicon.svg">` to `preview-head.html` in the same directory. This prevents a missing favicon request on direct iframe visits. For accessibility scans, [load axe inside both frames](docs/2.0/160/README.md#make-the-embed-story-testable).
 
 ```sh
-npm install -g @emulsify/cli@2.6.0
-emulsify init "Emulsify WordPress Starter" . --platform wordpress --yes
-cd emulsify-wordpress-starter
-emulsify system install \
-  --repository https://github.com/emulsify-ds/emulsify-ui-kit.git \
-  --checkout 2.0.0 --all --yes
-npm install '@emulsify/core@^5.0.0'
-npm install -D 'style-dictionary@^5.8.0'
-npm pkg set 'scripts.tokens:build=node ./src/tokens/build-tokens.mjs'
 npm run tokens:build
+npm run tokens:check
 npm run build
+npm run storybook-build
 ```
 
-Activate the generated child theme. The system manifest supplies the Twig namespaces for components, layout, Base, and assets such as inline SVG icons.
+Run `npm run storybook` and try Accordion in Canvas and Docs. Keep `project.emulsify.json`, `emulsify.lock.json` and `package-lock.json` together. The CLI uses its lock to preserve edits and restore missing files on a [reinstall](docs/migration-2.0.md#reinstall-the-kit).
 
-With the Emulsify WordPress 2.0.0 parent theme, register the Navigation and Forms directories as component roots in the child theme's `functions.php`. Its loader resolves short IDs such as `my_theme:main`, `my_theme:form-input`, and `my_theme:search` against the registered roots.
+#### 4. Wire the project to its platform
+
+**Drupal.** Enable Emulsify Tools 2.2 with Emulsify 7.3. Keep `project.platform` set to `drupal` and `project.singleDirectoryComponents` set to `true` in `project.emulsify.json`. In `emulsify_drupal_starter.info.yml` replace the missing logo path, add the built Twig paths and keep the existing `emulsify_drupal_starter/global` attachment.
+
+```yaml
+logo: assets/images/logo-text.svg
+components:
+  namespaces:
+    components: [components]
+    layout: [dist/layout]
+    base: [dist/base]
+    assets: [assets]
+```
+
+Replace the version-only entry in `emulsify_drupal_starter.libraries.yml`. Drupal needs assets in the library.
+
+```yaml
+global:
+  version: VERSION
+  css:
+    base:
+      dist/base/base.css: {}
+    layout:
+      dist/layout/layout.css: {}
+  js:
+    dist/layout/container/container.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+```
+
+With the default layered build, unlayered Normalize can hide Accordion answers when JavaScript is off. Copy `core/assets/vendor/normalize-css/normalize.css` and the Emulsify parent’s `dist/css/theme/global.css` into the child theme as `platform/normalize.css` and `platform/parent.css`. Begin each file with this order, then put its CSS inside the block. Adjust relative URLs to the new location.
+
+```css
+@layer emulsify.platform, emulsify.tokens, emulsify.colorways, emulsify.base.structure,
+  emulsify.base.skin, emulsify.components.structure, emulsify.components.skin, emulsify.utilities;
+@layer emulsify.platform {
+  /* Contents of the corresponding stylesheet */
+}
+```
+
+Add these overrides to the child’s `.info.yml` so Drupal loads each file once.
+
+```yaml
+libraries-override:
+  core/normalize:
+    css:
+      base:
+        assets/vendor/normalize-css/normalize.css: platform/normalize.css
+  emulsify/global:
+    css:
+      theme:
+        dist/css/theme/global.css: platform/parent.css
+```
+
+Deploy the theme with `components/`, `dist/base/`, `dist/layout/`, `dist/assets/`, `assets/` and `platform/`. Keep the built paths and the icons. Exclude `src/`, `dist/storybook/` and [sample media](docs/migration-2.0.md#deploy-the-drupal-build). Rebuild caches and try a real page with aggregation on and off.
+
+**WordPress.** Install the [Emulsify WordPress 2.0.0 parent](https://github.com/emulsify-ds/emulsify-wordpress) with Timber 2.x and activate the child. In the child’s `functions.php` register the two nested component roots so short IDs resolve. Add the [behavior shim, asset directories and Timber options](#wordpress) below to the same file. Keep the Twig sources and assets, and load the built entries as modules.
+
 
 ```php
 add_filter('emulsify_theme_project_component_roots', static function (array $roots): array {
@@ -95,6 +191,12 @@ add_filter('emulsify_theme_project_component_roots', static function (array $roo
     return $roots;
 });
 ```
+
+**Standalone Twig.** Supply the [Twig loader and helpers](#standalone-twig) and load [the shim and module scripts](#on-a-standalone-page) in order. Ordinary deferred entries for Container and Form Input can overwrite each other's bindings and prevent the controls from responding.
+
+**Check your page.** Load a section with a heading, a link, an image and an Accordion. Check the network requests for missing files. Tab to a trigger and press Enter, then Space. Follow a link to an item, check visible focus, and reload without JavaScript to confirm the answers are readable. Repeat at 320px.
+
+### Use installed components
 
 The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the project's machine name, such as `'my_theme:cta'`. Use the installed ID in your own templates.
 
@@ -121,8 +223,8 @@ Standalone Twig support is experimental in 2.0. Initialize the project with `emu
 
 - Twig 3 and a loader with the `components`, `layout`, `base`, and `assets` namespaces pointing to `src/components`, `src/layout`, `src/base`, and `assets`, respectively.
 - Resolution of `<machine-name>:<name>` to `<name>.twig` beside `<name>.component.yml`, including nested component directories. For example, `my_theme:main` resolves to `src/components/navigation/main/main.twig`.
-- An Emulsify Core-compatible `bem()` that builds the base class or `block__element`, appends `--modifier` classes and caller-supplied extras, and returns attributes that can be passed as the `class` value to `add_attributes()`. Core normalizes and deduplicates the resulting class tokens. [Core's BEM helper](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/twig/functions/bem.js)
-- An Emulsify Core-compatible `add_attributes()` that merges class values and serializes validated attribute names with escaped values. Core omits `null` attributes and empty class lists. For other attributes, `''` and `[]` serialize as empty quoted values. Return the resulting attribute markup as safe HTML so Twig does not escape it a second time. [Core's attribute helper](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/twig/functions/add-attributes.js) · [Attribute serialization](https://github.com/emulsify-ds/emulsify-core/blob/v4.5.2/src/extensions/shared/attributes.js)
+- An Emulsify Core-compatible `bem()` that builds the base class or `block__element`, appends `--modifier` classes and caller-supplied extras, and returns attributes that can be passed as the `class` value to `add_attributes()`. Core normalizes and deduplicates the resulting class tokens. [Core's BEM helper](https://github.com/emulsify-ds/emulsify-core/blob/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff/src/extensions/twig/functions/bem.js)
+- An Emulsify Core-compatible `add_attributes()` that merges class values and serializes validated attribute names with escaped values. Core omits `null` attributes and empty class lists. For other attributes, `''` and `[]` serialize as empty quoted values. Return the resulting attribute markup as safe HTML so Twig does not escape it a second time. [Core's attribute helper](https://github.com/emulsify-ds/emulsify-core/blob/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff/src/extensions/twig/functions/add-attributes.js) · [Attribute serialization](https://github.com/emulsify-ds/emulsify-core/blob/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff/src/extensions/shared/attributes.js)
 - The kit's behavior shim in the head before any built component or layout scripts. [Loading component behaviors](#load-component-behaviors-outside-drupal)
 
 ### Load component behaviors outside Drupal
@@ -145,7 +247,33 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 }, 5 );
 ```
 
-[Register the WordPress asset directories](docs/javascript.md#wordpress-asset-directories) in the same file so the parent discovers those files and the shared Base and Layout libraries.
+In the same file, [register the asset directories](docs/javascript.md#wordpress-asset-directories) so the parent discovers both pairs of directories. Keep `dist/storybook/` out of the search.
+
+```php
+add_filter(
+  'emulsify_theme_asset_directories',
+  static function ( array $directories, string $directory ): array {
+    $paths = match ( $directory ) {
+      'dist/global' => array( '/dist/base', '/dist/layout' ),
+      'dist/components' => array( '/dist/css', '/dist/js' ),
+      default => array(),
+    };
+
+    foreach ( $paths as $path ) {
+      $directories[] = array(
+        'path' => get_stylesheet_directory() . $path,
+        'uri' => get_stylesheet_directory_uri() . $path,
+        'source' => 'child',
+        'priority' => 0,
+      );
+    }
+
+    return $directories;
+  },
+  10,
+  2
+);
+```
 
 With the Emulsify WordPress 2.0.0 parent and Timber 2.x, add this filter so Timber reads the helpers' Twig options. This preserves Twig autoescaping and lets the helpers emit their already escaped attribute markup. [Parent theme's Twig registration](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/includes/Runtime/Twig.php)
 
@@ -182,9 +310,11 @@ This will make your own copy of the repo and push the code to Netlify, where you
 
 ## Connecting components with Figma
 
-First, get your own copy of the [Emulsify UI kit](https://www.figma.com/community/file/1141071510618977331) from the Figma community.
+The [Figma Community file is the 1.x kit](https://www.figma.com/community/file/1141071510618977331). Use it for older projects until the design files are synced.
 
-The kit's Design Tokens Community Group (DTCG) files are the source of truth. Color lives in `src/colorways/`. Foundation tokens and the skin token contract live in `src/tokens/`. Each skin supplies its own values under `src/skins/<skin>/tokens/`. After 2.0, Figma and Tokens Studio will be updated from those files.
+For 2.0, use the Design Tokens Community Group (DTCG) sources in this repository. Colorways live in `src/colorways/`, foundation tokens and the skin contract in `src/tokens/`, and each skin’s values in `src/skins/<skin>/tokens/`. The [builder exports](docs/styling.md#colorway-builder) provide a starting point for importing values. Updating the shared Figma file and checking the Tokens Studio mappings, light and dark modes and component frames against these sources remain separate work.
+
+## Theme the project
 
 ### Choose colors for a section
 
@@ -235,9 +365,9 @@ export const decorators = [
 ];
 ```
 
-The last decorator gives a standalone Canvas story a main landmark. Set `parameters.hasPageMain` to `true` on stories that render their own `<main>`. If your project already supplies this landmark, keep just one wrapper. Docs pages manage their own landmarks.
+The last decorator gives a standalone Canvas story a main landmark. Set `parameters.hasPageMain` to `true` on stories that render their own `<main>`. If your project supplies this landmark, keep just one wrapper. Docs pages manage their own landmarks.
 
-For interactive stories, run `npm install -D -E @drupal/once@1.0.1` in the project. A Storybook iframe runs outside Drupal. Reserve its behavior registry before a direct story import and let Core attach the behaviors. Add these lines to the same preview file if your project does not already provide them.
+For interactive stories, run `npm install -D -E @drupal/once@1.0.1` in the project. A Storybook iframe runs outside Drupal. Reserve its behavior registry before a direct story import. Core attaches the behaviors automatically for Drupal. Add these lines to the same preview file if your project does not already provide them.
 
 ```js
 import once from '../../../node_modules/@drupal/once/src/once.js';
@@ -248,9 +378,29 @@ window.Drupal.behaviors ??= {};
 window.once = once;
 ```
 
+#### Attach preview behaviors outside Drupal
+
+For **WordPress and standalone only**, add this after the two snippets in `preview.js`. Core skips Drupal attachment on these platforms. The kit’s shim supplies the registry and attachment methods. Storybook’s effect runs after rendering, including when Controls replace the markup.
+
+```js
+import { useEffect } from 'storybook/preview-api';
+import '../../../src/util/behaviors.js';
+
+decorators.push((Story, { args }) => {
+  useEffect(() => {
+    window.Drupal.attachBehaviors();
+  }, [args]);
+  return Story();
+});
+```
+
+Open Accordion directly, change its heading in Controls, switch stories and return. Enter and Space should work each time and on its Docs page. This preview setup is separate from [loading scripts on the site](#load-component-behaviors-outside-drupal).
+
+#### Enable Docs and preview changes
+
 To enable component Docs with the pinned Core draft, run `npm install -D -E storybook@11.1.0 @storybook/addon-docs@11.1.0`. Add `'@storybook/addon-docs'` to `configOverrides.addons` in `config/emulsify-core/storybook/main.js`. Keep the starter’s default export and any other addons. Match any Storybook packages your project declares to Core’s exact patch. [Upgrade an existing Storybook](docs/migration-2.0.md#storybook)
 
-When auditing the Embed story in a starter, [serve its sample frames](docs/2.0/160/README.md#make-the-embed-story-testable) alongside Core’s asset directories. For direct iframe previews in the Drupal starter, add `<link rel="icon" href="./favicon.svg">` to `config/emulsify-core/storybook/preview-head.html` to use the bundled icon.
+Keep Core’s static directories when adding the [starter’s Embed frames and favicon](#3-enable-storybook-and-build).
 
 Merge these annotations with any globals and decorators you already export. In **Guides → Colorway Builder**, name a new colorway and choose five seeds. Check both variations, then choose **Apply to Storybook** to try the snapshot in this tab. **Remove Preview** restores the installed choices. Choose **Download**, save `<name>.tokens.json` in `src/colorways/`, run `npm run tokens:build` and restart Storybook. Edit installed mappings in their own files.
 
@@ -269,9 +419,9 @@ The first command creates `src/skins/harbor/`, builds its tokens and checks the 
 
 [Create a skin](docs/agents/create-a-skin.md) · [Create a colorway](docs/agents/create-a-colorway.md) · [Component map](docs/agents/component-map.md)
 
-For a fresh project, pass `--skin none --colorways none` at install. For an existing install, `emulsify skin use none` turns off the skin while retaining installed packages. To switch from Air to Classic, run `emulsify skin add classic` and `emulsify skin use classic`. Restart the dev build and Storybook. Preview **Structure only** in Storybook's Skin toolbar.
+For a fresh project, pass `--skin none --colorways none` at install. For an existing install, `emulsify skin use none` turns off the skin while retaining installed packages. To switch from Air to Classic, run `emulsify skin add classic` and `emulsify skin use classic`. Run `npm run tokens:build` after adding or removing a skin. Restart the dev build and Storybook. Preview **Structure only** in Storybook's Skin toolbar.
 
-[Rebuild the installed tokens](#rebuild-tokens-in-an-installed-theme), then run `npm run build`. With all 52 components, the [measured Drupal install](docs/2.0/159/README.md) built 242,475 bytes of CSS (49,396 gzipped) and 168,966 bytes of JavaScript (59,916 gzipped) across the whole kit. A page loads its components and the shared entries. System colors, focus, layout, scrolling and native fallbacks work without a skin. The build includes no webfonts, textures or skin effects.
+[Rebuild the installed tokens](#rebuild-tokens-in-an-installed-theme), then run `npm run build`. With all 53 components, the [candidate Drupal install](docs/2.0/integration-checks.md#published-starters-and-upgrades) built 244,804 bytes of CSS (50,193 gzipped) and 175,479 bytes of JavaScript (62,438 gzipped) across the whole kit. A page loads its components and the shared entries. System colors, focus, layout, scrolling and native fallbacks work without a skin. The build includes no webfonts, textures or skin effects.
 
 Start with one page. Check its reading order, keyboard focus and narrow layout, then add a skin and set type and color roles before styling individual components. Install colorways separately if you want a named palette.
 
@@ -337,21 +487,17 @@ Use the 2.0 token tables to look up current names and map 1.x tokens. Browse the
 
 ### Connecting a component's story to the corresponding Figma frame
 
-1. In Figma, select the frame to share and activate the Share button (in the upper right hand corner).
-2. In the share modal make sure that "Link to selected frame" is checked and activate "Copy link".
-3. Open `config/configma.json` and confirm the following:
-4. Using this example: `https://www.figma.com/file/[FIGMA_FILE_ID]/[FIGMA_FILE_NAME]?node-id=[NODE_ID]`
-5. Confirm that `url` has the correct `FIGMA_FILE_ID` and `FIGMA_FILE_NAME`.
-6. Add your component name to the file as a key with the `NODE_ID` being the value.
-7. Import `configma.json` into your story.
-8. In the parameters of your story, include `figma.$KEY` as shown below.
+Use a frame you have checked against the component. A design link can still point to a 1.x example.
+
+1. In Figma, select the frame, choose **Share**, enable **Link to selected frame** and copy the link.
+2. Check that `url` in `config/configma.json` points to the intended file and ends in `?node-id=`. Add a key for the frame with the encoded node ID from the link. Check existing links before changing a shared URL.
+3. Import the mapping and set the story’s design parameter. [Spacing](src/base/spacing/spacing.stories.js) uses this pattern.
 
 ```js
-Spacing.parameters = {
-  design: {
-    type: 'figma',
-    url: figma.url + figma.spacing,
-  },
+import figma from '../../../config/configma.json' with { type: 'json' };
+
+export const Spacing = {
+  parameters: { design: { type: 'figma', url: figma.url + figma.spacing } },
 };
 ```
 

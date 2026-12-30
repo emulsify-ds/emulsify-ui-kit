@@ -6,9 +6,9 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 Update local builds and CI to Node.js 26.13.0 or later. The 2.0 release requires Emulsify CLI 2.6.0 or later and Emulsify Core 5.0 or later. For prerelease builds, use the [pinned CLI and Core revision](https://github.com/emulsify-ds/emulsify-ui-kit#use-the-emulsify-cli). Align your Storybook packages, including Docs, with Core’s exact patch.
 
-Review the migration guide before upgrading a theme. It maps tokens, layout values, component names, and inputs from 1.x. [2.0 migration guide](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/migration-2.0.md)
+[Upgrade in order](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/migration-2.0.md#upgrade-in-order) includes a [breaking-change index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/migration-2.0.md#breaking-change-index). Save edited files before detaching. A 1.x install without a file lock needs the old kit sources moved aside. [Start from today's starters](https://github.com/emulsify-ds/emulsify-ui-kit#start-from-todays-starters) covers the extra project setup.
 
-- Install with `--skin classic` to keep the 1.x look. To switch after a default install, run `emulsify skin add classic` and `emulsify skin use classic`. Restart the build and Storybook.
+- Install with `--skin classic` to keep the 1.x look. To switch after a default install, run `emulsify skin add classic` and `emulsify skin use classic`. Rebuild tokens after changing the installed skins. Restart the build and Storybook.
 - Use `emulsify colorway list`, `emulsify colorway add` and `emulsify colorway remove` to manage the palette and colorways. Run `npm run tokens:build` after changes.
 - Keep `emulsify.lock.json` with `project.emulsify.json`, even when detaching the system. Reinstalls preserve edited files and restore missing ones.
 - Move shared source imports from `src/foundation` to `src/base` and Twig paths from `@foundation` to `@base`. Load the Base stylesheet and replace the former token names with the new roles and spacing API.

@@ -250,17 +250,17 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 ### Active refinement
 
-No active steps remain. Review the [integration findings and proposed follow-ups](integration-checks.md#open-findings-after-step-143). R1, R2, R3 and R6 come next once release work is explicitly resumed.
+No active steps remain. Review the [integration findings and proposed follow-ups](integration-checks.md#open-findings-after-step-143). R1 documents the candidate. R2 and R3 follow the upstream releases, then R6 completes the release review.
 
 ### Postponed release work
 
 Nothing publishes until after 1 January 2027. Core 5.0.0 and CLI 2.6.0 publish first. The kit then switches to them and releases 2.0.0 in mid-January. Both starters follow the kit.
 
-R1, R2, R3 and R6 are required for 2.0. Neither starter blocks the kit. Resume only when refinement is complete and the release push is explicitly resumed. Keep migration notes and usage docs current in each active step.
+R1, R2, R3 and R6 are required for 2.0. Neither starter blocks the kit. Keep the [picture and screen-reader reviews](release-pr.md#before-merging) open for the maintainer. Keep migration notes and usage docs current in each active step.
 
 Release steps use the R prefix, so new refinement steps can take any free number. Earlier PRs call R1, R2 and R3 steps 99, 99a and 99b, and R6 step 100.
 
-- [ ] [R1 · Docs](refinement-prompts.md#r1-docs) · `2.0/r1-docs` — Reconcile final guides, starter instructions and migration coverage.
+- [x] [R1 · Docs](refinement-prompts.md#r1-docs) · `2.0/r1-docs` · [#392](https://github.com/emulsify-ds/emulsify-ui-kit/pull/392) — [Rehearse the starter installs](integration-checks.md#r1-guide-rehearsal), index the [upgrade from 1.x](../migration-2.0.md#upgrade-in-order) and record pending reviews.
 - [ ] [R2 · Published Core](refinement-prompts.md#r2-published-core) · `2.0/r2-core-release` — Pin Emulsify Core 5.0 from npm once published.
 - [ ] [R3 · Published CLI](refinement-prompts.md#r3-published-cli) · `2.0/r3-cli-release` — Adopt published Emulsify CLI 2.6.0 with colorway support and declare the minimum.
 - [ ] [R6 · Release](refinement-prompts.md#r6-release) · `2.0/r6-release` — Complete the release review for [PR #190](https://github.com/emulsify-ds/emulsify-ui-kit/pull/190) after the published dependencies are verified.

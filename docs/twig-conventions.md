@@ -1,14 +1,14 @@
 # Twig conventions
 
 - Use Twig 3 core filters, functions, and tags, plus `bem()` and `add_attributes()`. Keep CMS filters, functions, object methods, render-array keys, and CMS terminology out of component Twig, including comments.
-- Pass plain maps, lists, and scalar values from the integration. [Wiring](#wiring) covers caller attributes and [the markup contract](prop-contracts.md#markup-props) covers rendered inputs. Pass links as URL strings and text. An empty item URL renders unlinked text.
+- Pass plain maps, lists, and scalar values from the integration. [Wiring](#wiring) covers caller attributes and [the markup contract](prop-contracts.md#markup-props) covers rendered inputs. Pass links as URL strings and text. A navigation item with an empty URL can render unlinked text. An Action Menu item or a rich Tooltip action with text and no URL renders a button.
 - Import `@base/_url.twig` to check each `href` or `src` the template sets. Pass the schemes that field accepts to `is_safe()`. The macro returns a marker. Keep the original URL when it passes, use `null` when it fails, and let `add_attributes()` escape it. Integrations supply safe values in caller-owned attribute maps and URL candidate lists.
 - Give translatable UI strings `<block>__<thing>_label` props or `<block>__<thing>_text` for visible copy. Repeat the English default in the schema and in Twig's `default` filter. Forward labels into partials from their parent. Translate labels before passing them to the component.
 - Prefix props with the block name in `snake_case`.
 - A main template reads its declared props and slots, local variables, macro arguments, and Twig's special variables `loop`, `_self`, and `_context`. Map CMS variables to the declared inputs in the integrating template.
 - Express variants with data attributes and keep the markup structure consistent across variants.
 - Derive IDs from a stable prop. Avoid `random()`.
-- Include a component's main template as `'emulsify-ui-kit:<name>'`. Take the name from the component's schema basename, for example `'emulsify-ui-kit:main'` for `navigation/main`. Emulsify CLI 2.6.0 or later rewrites quoted IDs to the installed project's machine name.
+- Include a component's main template as `'emulsify-ui-kit:<name>'`. Take the name from the component's schema basename, for example `'emulsify-ui-kit:main'` for `navigation/main`. The [CLI](../README.md#use-the-emulsify-cli) (2.6.0 or later at release) rewrites quoted IDs to the installed project's machine name.
 - Keep `@layout/…` paths for layout primitives, `@components/…` paths for partials, and their existing paths for Storybook-only templates. Keep `with_context: false` on include calls and `only` on include tags.
 - Name slots `<block>__<thing>_content` and keep their names distinct from props. A component's main template defines blocks for its declared slots. Each slot block prints its own slot variable and can supply fallback markup. Capture child content with `set` and pass it to `include()` as a named slot variable. Integrators and Storybook templates can also override a slot block with `embed`.
 

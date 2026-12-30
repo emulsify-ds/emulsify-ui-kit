@@ -48,7 +48,7 @@ Text with Media pairs the Emulsify Drupal placeholder with a YouTube link on Sea
 
 [Examples → News Post](../src/storybook/examples/pages/news-post.twig) keeps the article on the page colorway. Its lead Media Box uses Sea Salt light, the Pull Quote uses Blue Plate light, and the closing Link Group uses Sea Salt dark. The Jump Menu links and the article’s H2 targets come from the same [section list](../src/storybook/examples/pages/news-post.yml), so they stay in reading order even before JavaScript runs.
 
-Add the story ID to [the full-page list](../scripts/full-page-examples.mjs). The test suite checks this list against the metas. Browser checks measure each page once per skin, palette, setting and viewport. Search Results also shows the empty state with `args=noResults:!true`. Avoid extra snapshots that vary only locked globals.
+Add the story ID to [the full-page list](../scripts/full-page-examples.mjs). The test suite checks this list against the metas. Browser checks measure each page once per skin, palette and viewport. Search Results also shows the empty state with `args=noResults:!true`. Avoid extra snapshots that vary only locked globals.
 
 ## GitHub Pages and manual builds
 
@@ -64,6 +64,10 @@ git --git-dir="$scratch/target.git" for-each-ref
 ```
 
 The final command should print nothing. The local cache contains the preview commit and `.out/` stays available for local checks.
+
+## Verify installed previews
+
+In [current starters](../README.md#start-from-todays-starters), register Docs, keep Core’s static asset directories and merge the preview annotations. WordPress and standalone need the [attachment decorator](../README.md#attach-preview-behaviors-outside-drupal). Check that the Hero image loads and that Accordion responds to Enter and Space on a direct visit, after a Controls change and in Docs.
 
 ## Compare Storybook builds
 
@@ -89,7 +93,7 @@ Core supplies the manager theme, Mona Sans, and the light Docs theme. In [theme.
 
 Leave `parameters.docs.theme` unset so Docs follows Core. Skin and Container Colorway choices still apply to the stories embedded in Docs.
 
-The kit keeps its group labels capitalized in both Controls and Docs. The [manager head](../config/emulsify-core/storybook/manager-head.html) also prevents Storybook 11.0.5 from announcing a listbox when a keyboard user activates a locked colorway control on a full-page example.
+The [manager head](../config/emulsify-core/storybook/manager-head.html) preserves capitalization in Controls to match the group labels in Docs.
 
 The [theme test](../tests/util/storybook-theme.test.js) checks the branding and manager contrast. Run `npm run a11y` to check rendered contrast in the sidebar, toolbar, Controls panel, search results, and Docs. Text needs 4.5:1 contrast and control boundaries and selection indicators need 3:1. Check keyboard focus in the sidebar, toolbar, and Controls panel.
 
