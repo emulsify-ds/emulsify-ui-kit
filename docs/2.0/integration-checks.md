@@ -1,6 +1,6 @@
 # 143 Release candidates
 
-[Step 143](https://github.com/emulsify-ds/emulsify-ui-kit/pull/390) started from `9c0642f65e07713a58a5acbc0afca6da8b05c5bd` after step 142. For [step 105](refinement-prompts.md#105-integration-recheck), start from the merge on `release-2.x` and record its SHA. Run `nvm use`, `npm ci` and `npm ls @emulsify/core storybook @storybook/addon-docs --depth=0`. Compare the lockfile with `shasum -a 256 package-lock.json`. Step 143 used Node 26.15.1 and npm 11.21.3.
+[Step 143](https://github.com/emulsify-ds/emulsify-ui-kit/pull/390) started from `9c0642f65e07713a58a5acbc0afca6da8b05c5bd` after step 142. The [step 105 recheck](#integration-after-step-143) used the merge on `release-2.x`. Run `nvm use`, `npm ci` and `npm ls @emulsify/core storybook @storybook/addon-docs --depth=0`. Compare the lockfile with `shasum -a 256 package-lock.json`. Step 143 used Node 26.15.1 and npm 11.21.3.
 
 | Input | Tested revision |
 | --- | --- |
@@ -15,7 +15,227 @@ Use the updated inventory checker for both builds. The original checker waited f
 
 The Air starter at kit revision `0d874780` passed 1,309 strict renders and all four recipes on Drupal 11.4.15 and PHP 8.4.28. The Hero and Teaser reflective light cases matched Twig.js directly. In Chrome, both loaded the same module on demand. The light followed the pointer on the opted-in Hero action and the linked Teaser, then cleared on exit.
 
-Recheck dependency advisories in 105. On 29 December 2026, `npm audit` reported the same 21 moderate findings in the kit before and after the pin. The temporary Drupal starter reported 48 npm findings (44 moderate and 4 high). On the separate Drupal 11.4.15 test site, `composer audit --no-dev` reported 15 advisories across `egulias/email-validator`, `guzzlehttp/guzzle`, `masterminds/html5` and `twig/twig`.
+See the [new audit results](#dependency-review-on-this-candidate). On 29 December 2026, `npm audit` reported the same 21 moderate findings in the kit before and after the pin. The temporary Drupal starter reported 48 npm findings (44 moderate and 4 high). On the separate Drupal 11.4.15 test site, `composer audit --no-dev` reported 15 advisories across `egulias/email-validator`, `guzzlehttp/guzzle`, `masterminds/html5` and `twig/twig`.
+
+# Integration after step 143
+
+[Step 105](https://github.com/emulsify-ds/emulsify-ui-kit/pull/391) rechecked steps 99–169 on [39bcaa5f](https://github.com/emulsify-ds/emulsify-ui-kit/commit/39bcaa5f77c10b41e7b1636e24a92d3ee2da63ee), the merge of #390. The [step 130 results](#integration-after-step-130) below describe a different build. This pass found **one Header regression**, a gap in the standalone script instructions and stale upgrade advice. The dependency reviews and the three human reviews remain open.
+
+## Reproduce this candidate
+
+Use a clean checkout of `39bcaa5f77c10b41e7b1636e24a92d3ee2da63ee`. Follow the [step 143 inputs](#143-release-candidates) above. The lock digest and both pins matched. We used Node 26.15.1, npm 11.21.3 and Chrome 159.0.8154.113 on macOS. The [code fix](https://github.com/emulsify-ds/emulsify-ui-kit/commit/e5d1a84a04b8862e2cc137ecfee78f96bd39f2b1) changes only the Header behavior and its tests. Use that revision for the corrected build. Initial checks, the deployment and the starter trials used the merge. The corrected build repeated the interaction, visual, motion, inventory and style checks. Keep baseline, repaired build and starter output in separate directories.
+
+- Run `nvm use`, `npm ci`, `npm ls --all`, then [the checks](../testing.md). Set `PUPPETEER_EXECUTABLE_PATH` to Chrome and unset it for Firefox. Use the pinned Playwright Chromium for pictures.
+- Build and pack CLI `595facd` (L2–L4) and `5fb8dca` separately using [pack-cli](../../.github/actions/pack-cli/action.yml). Use a third prefix for npm `@emulsify/cli@2.5.1`. All three print 2.5.1. Select the executable by prefix.
+- Core `447c6f3` (C6–C8), Storybook and Docs 11.1.0 matched the lock. The kit, Core and the candidate CLI each declare `GPL-2.0-or-later` with GNU GPL version 2 text. The kit’s license matched `origin/main` byte for byte. Core’s Storybook 11 audit reported no errors and the eight shared Pattern renderer warnings described above.
+
+## Findings and fixes
+
+| Reproduction | Result |
+| --- | --- |
+| In Header, enable Search and the mega layout. Open Search with no menu open. | The input received focus, then Search closed and focus fell back to the page. Header closed the hidden disclosures that keep the mega columns exposed. Main immediately reopened them, which dismissed Search. Header now excludes those columns from panel coordination. The new Jest case failed before the fix and all 14 Header tests passed after it. The browser check opens Search, checks focus, then uses Escape. |
+| Reinstall over a 1.11.0 tree without a CLI file lock. Compare with a backup and a clean install. | The direct reinstall left 95 stale paths. The [migration guide](../migration-2.0.md#upgrade-an-existing-1x-drupal-project) covers the backup, readiness audit and clean replacement. The candidate CLI accepts the Storybook globs. The starter still needs the correct logo path. |
+| Load Container and Form Input on the same standalone page as ordinary deferred scripts. | Their generated bindings collided. Attachment stopped at `once ID must be a string`. Load the shim first, then use [module scripts](../../README.md#on-a-standalone-page). WordPress already registers these as modules. |
+
+## Candidate matrix
+
+| Check | Result |
+| --- | --- |
+| `npm run validate`, including skin, contract, API, release, Sass, token and Jest checks | Passed. Three lint warnings, no errors. The corrected build passed 4,407 Jest tests in 108 suites with 1,434 snapshots. CSS budgets passed in each skin. |
+| `tokens:build` and `components:index` | Two consecutive runs produced no tracked differences. Checked the manifest, both indexes and the skin author map. |
+| `build`, `storybook-build`, `scripts/verify-sdc.mjs`, `tests/cli/verify-structure.mjs`, `scripts/storybook-order.mjs` | 53 components, 52 component stylesheets plus Base and layout. Checked generated paths and the sidebar order. |
+| `test:parity` and `test:storybook-inventory` | Identical on either side of the Header change. Air, Classic and Structure only each matched 302 variations with zero allowed or unexpected differences. All 179 inventory entries and 244 sidebar items matched. |
+| `test:visual` and `visual:gallery` | All 1,204 comparisons passed locally on the original and corrected builds. The corrected gallery rendered all 1,204 again. |
+| `test:states` | Chrome passed normally and with reduced motion. In all three skins, Main, Header and mega layouts passed placement, dismissal and focus checks. Tab Navigation’s rows kept the current page visible at 320px in both directions. Action Menu and Tooltip passed pointer, keyboard and touch emulation in Chrome and Firefox, including the scrolled Table and 320px dock. |
+| `test:motion` | Chrome and Firefox passed ordinary and reduced motion across the skins, including link underlines, Loading, busy CTA and panel reversals. Each browser saw the Hero entrance on all six cold starts at each width. Chrome’s first run timed out on Disclosure under load. The complete rerun passed with the original timeout. |
+| `test:deep-links` | Nested panels, fragments, reload, Back and Forward passed. Accordion answers cleared the ring across skins, widths and contrast modes. |
+| `test:glass` and `test:pointer-light -- --trace <file>` | The glass check passed 116 previews per combination, including increased contrast. Across 12 cards, the pointer-light trace recorded 732 tasks, the longest 9.317ms, and zero layouts. All 24 lit previews passed. |
+| `test:forced-colors` and `test:text-spacing` | All three skins passed. Forced colors exercised 81 previews per scheme. Text spacing covered 79 at 1280px and 79 at 390px. |
+| `test:storybook-colorways`, `test:colorway-builder` and `test:skin-builder` | All passed. We also built the downloads in the starter trials below. |
+| `node scripts/test-patterns.mjs <directory>` | All eight choice tables, links and hidden composition stories passed. |
+| Unlayered builds and previews | The [cascade job](../../.github/actions/unlayered/action.yml) passed separately for Air, Classic and none. Each had 20 shared and 52 component sheets plus five Storybook sheets, no layer rules. The selected build survived direct URLs, Canvas, Docs and both builders. Base loaded last still gave Air heading sizes 48, 26 and 64px for H1, H4 and Display. |
+| WordPress PHP against Twig.js | With WordPress 6.9, Emulsify WordPress 2.0.0 and Twig PHP 3.28.0, the documented filter resolved built assets. All 1,309 exported cases passed `test:compare-render`. |
+| Drupal, installs, upgrades, dependency checks | See the platform results and open findings below. |
+
+### Accessibility and layout
+
+Use `npm run a11y` for Air. For each additional profile run `node scripts/a11y-variants.mjs` against the static Storybook and pass the same flags to `npm run test:layout --` with a separate `--report` file. The CLS columns show the largest observed scores. The test uses a 0.1 ceiling.
+
+| Flags | Accessibility scans | Layout checks | CLS at 1280px | CLS at 320px |
+| --- | ---: | ---: | ---: | ---: |
+| Default Air | 825 | 441 | 0.04178 | 0.03119 |
+| `--skin classic` | 815 | 441 | 0.03316 | 0.02238 |
+| `--skin none` | 729 | 441 | 0.03848 | 0.02526 |
+| `--colorway system` | 633 | 441 | 0.03584 | 0.03119 |
+| `--palette custom --colorway blue-plate --variation dark` | 825 | 441 | 0.03584 | 0.03119 |
+| `--palette alternate --colorway pilot-light --variation light` | 825 | 441 | 0.03584 | 0.03119 |
+
+Structure only also passed 83 default story scans through Core. The layout checks include cold font bytes and script coverage, console and request failures, and reflow. Table’s scrolling, sticky heads and edge cues passed at 320, 768 and 1280px. State checks covered spans, the sorted header and selection. The first Air runs under simultaneous builds had ten layout timeouts at 15 seconds and ten audit timeouts at 60 seconds. After staggering the suites, the full Air reruns passed at the original limits. All six final runs passed on the first measurement of every variant. The highest cold font totals on Examples were 259,612 bytes for Air, 170,728 for Classic and zero for Structure only.
+
+### Painted contrast
+
+Run `npm run test:rendered-contrast -- --examples --skin <skin> --palette <palette> --report <file>`. Across all seven local runs there were 8,349 previews, 67,225 text runs and no findings or exemptions. The midpoint column counts 50% samples on entry and exit. The check also measures settled paint. Structure only has no animated transitions. For the default palette, the 15 merged-candidate CI reports covered 4,029 previews and 31,609 text runs with zero failures or exemptions.
+
+| Skin | Palette | Previews | Text runs | Previews with edges | Midpoint samples | Failed / exempt |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Air | default | 1,353 | 11,053 | 40 | 16,684 | 0 / 0 |
+| Air | custom | 1,084 | 8,960 | 32 | 13,553 | 0 / 0 |
+| Air | alternate | 1,084 | 8,960 | 32 | 13,554 | 0 / 0 |
+| Classic | default | 1,343 | 10,913 | 20 | 15,916 | 0 / 0 |
+| Classic | custom | 1,076 | 8,848 | 16 | 12,840 | 0 / 0 |
+| Classic | alternate | 1,076 | 8,848 | 16 | 12,825 | 0 / 0 |
+| Structure only | default | 1,333 | 9,643 | 0 | 0 | 0 / 0 |
+
+`tokens:check -- --theme` passed 344 checks per test palette. Run `npm run test:palette-reach -- --palette custom` and repeat with `alternate`. Each replaced 50 palette colors and passed 1,072 story variations with zero failures and zero allowed matches.
+
+**Changes to the 130 matrix.** Step 164 retired the outer transition samples and removed extra palettes from routine painted checks. We reran both extra palettes locally and kept the 50% and settled states. Step 168 removed the Serif and Rounded presets and the browser `--settings` flag. Their exact rows and the old preset font-delay trial no longer apply. We exercised both Skin Builder parents, the installed downloads and the supported settings-file format instead. Step 165 replaced snapshot discovery with the full visual comparison. Resource List left the kit in 148.
+
+### Review in the browser
+
+- In Home, News Post and Event Page, compare Air and Classic at 320×640 and 1280×800. Both requested variations keep the examples’ authored section colors. The 24 views had no page overflow, duplicate IDs or broken images. The narrow News Post comparison table scrolled inside its region. We checked the end of the article separately by scrolling to the footer.
+- In Emergency Announcement, enable the secondary action. Tab through both actions and pause transitions halfway. The ink and fill switched together in both skins and variations at both widths. The outline was 2px. All eight cold split Hero previews with the entrance enabled started and finished the heading animation once.
+- In Safari 27.2, focus the described Save button, dismiss the tooltip, open and dismiss the rich About opening hours disclosure and toggle Accordion. In both skins the text link ran `motion-link-sweep` on keyboard focus. The Loading arc and traveling bar repeated. These are desktop interaction and animation observations. Touch coverage comes from browser emulation.
+- The pinned Core manager passed 41 style assertions, axe, search, keyboard focus, target size and hover versus selection on desktop and mobile. The narrow navigation menu accepted a tap 52ms into panel close.
+- Across all skins, six CTA and Search busy trials preserved the focus, name, dimensions and query through duplicate requests, blocked activation and re-enabled the control. Orca 43.1 with Firefox ESR 153.9 on Debian 12 said “Loading” once per button per round. After page readiness the harness focused and activated each button, set busy twice and cleared after six seconds. Enter and Space during the second round added no activation or speech.
+- Stats Group kept its values in the accessibility tree in all 12 width, motion and skin combinations. The numbers held their positions and no-script values. Filtering 511 Token Reference entries by `stats-group-duration` found one. Disclosure exclusivity and Tabs with Teasers, Table and Accordion worked across skins.
+- In six Banner video cases, playback started only with ordinary motion. Space and pointer activation toggled it. In 12 Air gradient cases the pause label measured 18.73:1 on System and 14.29:1 on Cast Iron. Blue Plate dark Footer’s About link on Waves had a 2px focus ring at both widths. Sampled contrast was at least 4.54:1 in Air, 4.84:1 in Classic and 7.84:1 in Structure only.
+- At 320px in both forced color schemes, Tab reached both Emergency actions with 2px rings in every skin. Inserting the five strict-render variants of Section and Jump Menu into their previews at both widths preserved H2–H6 semantics. Air and Classic kept the 21px H5 appearance.
+- Alternate five cold Home loads per build with only the Hero entrance changed. Use Lighthouse 13.9.1 desktop, provided throttling and a 1350×940 viewport. The first medians were 732.967ms off and 728.922ms on. One run with the entrance enabled named the enclosing section as the largest contentful paint instead of its image. With fewer checks competing, all ten identified the same eager high-priority image. The repeat medians were 672.480ms off and 695.961ms on, a 23.481ms difference within 50ms. The ranges overlapped.
+
+### Glass and depth
+
+Recount [the step 145 cases](https://github.com/emulsify-ds/emulsify-ui-kit/pull/360) in Chrome at 1280×860. Count visible elements and generated layers whose computed `backdrop-filter` is active. Both variations gave the same totals.
+
+| Air sample | Backdrops per view |
+| --- | ---: |
+| Home | 13 |
+| Kitchen Sink on Backgrounds | 2 |
+| Banner overlay with two actions, Color Block with image, Color Block with Waves | 1 each |
+| Tabs on a photo, with the bar and the panel’s CTA owning separate filters | 2 |
+| Gallery dialog, Offcanvas pane, Offcanvas modal, date and time picker with a selection | 1 each |
+| Sticky Header over Home’s Hero, scrolled, then with Search, then with a submenu | 3, 4 and 4 after the fix |
+
+All 90 Elevation samples matched the expected presence of shadows. On each surface, only Air’s four raised roles cast shadows. Flat, Classic and Structure only had none.
+
+### Names, scopes and hooks
+
+Repeat [the 97l search](#terminology-scopes-and-hooks) including ignored build output. The three scaffolds produced 31 files in a disposable checkout. None of the 179 story and Docs IDs used a retired name. Legacy paths in the manifest move previous installs. Imports and fixtures recognize old themes, the saved draft key, lens properties and Banner radius. Migration examples, historical records and upstream Storybook bundles still contain those terms.
+
+All 231 snapshot colorway owners were Containers. All eight named light and dark combinations appeared. Only Container writes the attribute in Twig. In the Air build, all 202 indexed property names had CSS readers. Of 155 JavaScript hook entries, 119 were distinct. The seven hooks without direct bundle matches were three Accordion style or test targets, three Drupal form hooks and Gallery’s story target. All 208 public hooks had readers and all 213 ownership pairs matched their layers. All 53 components and three layouts appear in [Air coverage](air-coverage.md).
+
+## Published starters and upgrades
+
+For R1, start at the public defaults observed on 29 December 2026. The candidate CLI initialized [Drupal a98b9e5](https://github.com/emulsify-ds/emulsify-drupal-starter/commit/a98b9e535fa57c829733de5cd4d83918bd409c84), [WordPress dd5ab64](https://github.com/emulsify-ds/emulsify-wordpress-starter/commit/dd5ab64d8b38b474bceaa130b1badce61ee3d21b) and [standalone 3ed870f](https://github.com/emulsify-ds/emulsify-starter/commit/3ed870f3b1a667f635fbf9ac92812da85bc60eab). Use a local mirror named `emulsify-ui-kit` at the candidate revision.
+
+1. Select Node 26.13 or later. Change the starter’s `.nvmrc`, engine and CI from Node 24, including both Drupal workflows. Replace Core 4 (Drupal `^4.0.0`, WordPress `^4.4.0`, standalone `^4.0.1`) with the candidate and install Style Dictionary 5.8 or later. Check the HTTPS lock. npm 11.21.3 wrote an SSH URL in a trial. In a scratch copy we restored the HTTPS `resolved` value and ran `npm ci --allow-git=root`. The lock stayed byte-identical even though `npm ls` displayed SSH.
+2. Replace obsolete token scripts with [the project scripts](../../README.md#rebuild-tokens-in-an-installed-theme). Include skin scripts for skin authoring. Run `tokens:build`, `tokens:check`, `build` and `storybook-build`.
+3. For interactive previews, add `@drupal/once`, both preview annotations and the toolbar addon for draft previews. Match Storybook and its Docs addon to Core’s patch release and register the addon. The generated starters omitted Docs.
+4. Apply the Drupal settings below, or keep the WordPress Twig roots, registration, filters and behavior shim. Supply the standalone loader and load component entries as modules.
+
+| Fresh install | Locked paths | Skin modules | Token checks | Stories / Docs |
+| --- | ---: | ---: | ---: | ---: |
+| Drupal Air | 855 | 71 | 344 | 88 / 55 |
+| Drupal Classic | 854 | 71 | 344 | 88 / 55 |
+| Drupal Air, Cast Iron | 852 | 71 | 86 | 85 / 55 |
+| Drupal Air, Sea Salt and Pilot Light | 853 | 71 | 172 | 86 / 55 |
+| Drupal Structure only, System | 753 | 0 | 0 | 84 / 55 |
+| WordPress Air | 855 | 71 | 344 | 88 / 55 |
+| Standalone Air | 845 | 71 | 344 | 88 / 55 |
+| Standalone essentials | 522 | 36 | 344 | 54 / 21 |
+
+Each full install rewrote 156 Twig includes. All five Drupal builds found 53 SDCs and 52 component sheets. Air had 44 refraction references, Classic had none. Adding Classic to Air gave 142 modules. Removing Classic preserved shared assets. Reinstalls restored CTA and Sea Salt, kept four edits and Project Sky and passed 430 token checks. Adding Tide Pool to the two-colorway install raised 172 checks to 258. Removing it restored both names.
+
+**Structure only (159).** Install with `--all --skin none --colorways none`. The 54 stylesheets totaled 244,804 bytes against 249,750 (50,193 gzipped individually). Base used 6,893 of 6,993 bytes and layout used 27,928 of 28,880. The 25 scripts totaled 175,479 bytes (62,438 gzipped). The paint, asset and skin-script checks passed. No skin or colorway layers appeared.
+
+### Migration rehearsals
+
+- **Drupal 1.11.0.** The untouched historical tag still lacks its listed Twitter icon. Use [the disposable cache workaround](#1110-drupal-rehearsal). The backup had one edited file among 238. After the direct-install control above, detach, set the old tree aside and install cleanly. Verify 855 hashes before moving `data-project-faq` to `accordion__inner_attributes`. Core 4.6.1 reported six warnings. On Core 5, seven unused Inter paths in the source mixin remained. All eight emitted Air font URLs resolved. Both builds, 344 token checks, 53 SDCs and 88 stories plus 55 Docs passed. A repeat kept all 2,280 files byte-identical outside Git and dependencies. At 320px in development and static Storybook, Accordion passed pointer, Enter, Space, fragment navigation, reload, bulk actions and Docs activation.
+- **From step 97.** Start with CLI `5fb8dca` and move to `595facd` in Drupal and WordPress. Both moved 67 modules, kept three edits and unmanaged Project Sky, restored two missing files and passed the repeated install. WordPress went from 764 to 855 lock entries with 511 replacements and 134 deletions. Check the three `storybook` lists under components, Base and assets. The CLI accepted them without warnings.
+- **WordPress child.** After the upgrade, 430 token checks and both builds passed (89 stories, 55 Docs, 43 Air refraction references). The readiness audit flagged seven inactive Inter paths and two builder shim references. A partial WordPress runtime with the published parent loaded all five selected entries as modules. A light Sea Salt Container and a dark Project Sky Accordion, image and field passed at both widths with and without scripting. All 132 responses returned 200. No outside requests, duplicate IDs or overflow.
+- **Standalone.** The step 97 upgrade went from 754 to 845 entries and moved 67 modules. The ten overlapping icons stayed outside the lock. Those files and two extra starter icons kept their digests. A repeat made no changes. Adding Tide Pool brought the total to 516 passing checks. Its 25 roles matched Pilot Light in each variation. The upgraded preview built 90 stories and 55 Docs. The two-width runtime test gave 132 successful responses with modules. Switching the entries back to deferred scripts reproduced the collision.
+
+### The two author guides and downloads
+
+Run the commands in [Create a skin](../agents/create-a-skin.md) and [Create a colorway](../agents/create-a-colorway.md) in a fresh Structure only Drupal theme, including dry runs. With the documented preview setup and the step 160 test harness, the starting skin check found zero packages and 70 slots.
+
+1. Create Orchard from scratch. Clear Base and the six named component groups and supply the 16 module files. Create Night Sky from five seeds. The light secondary step moved from 700 to 800. The first axe run could not determine four heading backgrounds on the scratch form’s edge. An 8px inset in Orchard fixed those findings.
+2. Copy and remove Near Night. Install the actual Autumn Library download. Rebuild and compare its ordinary and inverse roles with a separate System-only build. Night Sky stayed unchanged. All 172 token checks, 86/86 stories and 48 browser samples passed across six stories, two schemes, two colorways and both widths.
+3. In a scratch checkout with both parents, import Harbor from Air, then create a Classic child and override CTA. The two builds passed skin checks against 70 slots and 344 token checks each. After removing children, explicitly rebuild tokens to clear old names in generated `tokens.json`.
+4. In the upgraded theme, export Orchard Grove at 320px. All 104 roles in the built file matched the preview. All 430 checks passed. The [installed editors check](../../tests/cli/verify-editors.mjs) on standalone essentials at 320px downloaded Harbor from both Air and Classic, ran `skin:new -- --from` and selected and built each result. The radius stayed 18px and the content width stayed 800px after Base and layout loaded. Preview choices survived a reload. The Colorway Builder download matched both schemes across all three skins.
+
+## Deploy the built theme
+
+Use [the fixture](../../tests/render/setup-drupal.sh) with separate SQLite projects and [the three Drupal configuration snippets](../migration-2.0.md#deploy-the-drupal-build). The starter’s global library has just a version and its logo points to a missing file. Register the built global assets, choose `assets/images/logo-text.svg`, map the four Twig roots and layer Normalize and the parent defaults. Enable strict prop checks. Both sites used Emulsify 7.3.1 and Emulsify Tools 2.2.2 without Components.
+
+| Drupal | PHP | Drush | Skin | Matching deployed files | Strict cases | Recipes |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| 11.4.15 | 8.4.28 | 13.8.1 | Air | 370/370 | 1,309/1,309 | 4/4 |
+| 12.0.1 | 8.5.5 | 14.x-dev `880c900` | Air | 370/370 | 1,309/1,309 | 4/4 |
+| 11.4.15 | 8.4.28 | 13.8.1 | Structure only | 338/338 | 1,309/1,309 | 4/4 |
+
+- Compare SHA-256 digests at the built paths. Air had 224 files in `components/`, 81 in `dist/` and 65 in `assets/`. Structure only had 222, 65 and 51. No source tree, preview output, symlink or post-build rearrangement was needed.
+- Each site discovered 53 components, rejected the missing required prop and resolved all four namespaces. Both Air renders were identical. Of 1,309 comparisons with Twig.js, 733 matched directly, five differed in expected escaping, 558 in inter-tag space and 13 in boundary space. Table, Loading, Tab Navigation and Action Menu passed with Drupal’s own arrays. Chrome verified core progress updates on all three and the opt-in Hero and Teaser pointer light import and detach on Air.
+- Publish two Air pages. On **Visit the library**, follow the link to `#accordion-visits--fees`, load both fragments directly, collapse and reopen with Space and Enter, preserve the query and try the bulk controls. On **Explore workshops**, Tab through both split Hero actions, pause and resume the Container with Space, focus Teaser and try both reflective surfaces. Check reduced motion and repeat without scripting. Use one Logo with intrinsic dimensions. A duplicate unsized test logo caused a 0.108 layout shift.
+
+| Air at 320×640 and 1280×800 | Cases | HTTP 200 | Asset requests | Direct build hashes matched |
+| --- | ---: | ---: | ---: | ---: |
+| 11.4.15, aggregation off | 14 | 422 | 408 | 240 |
+| 11.4.15, aggregation on | 14 | 180 | 166 | 94 |
+| 11.4.15, cold Hero | 12 | 384 | 372 | 228 |
+| 12.0.1, aggregation off | 14 | 416 | 402 | 234 |
+| 12.0.1, aggregation on | 14 | 210 | 196 | 90 |
+| 12.0.1, cold Hero | 12 | 384 | 372 | 228 |
+| **Total** | **80** | **1,996** | **1,916** | **1,114** |
+
+All requests succeeded. With aggregation enabled the pages requested Drupal’s bundles. Without scripting they requested no JS and showed both answers. No console errors, duplicate IDs or horizontal overflow. Three clear raster rows separated the 2px focus ring from the first answer glyph in 24/24 checks (133). The Hero heading entered in 24/24 fresh contexts, six per width per site (134). Content stayed visible. Total layout shift stayed under 0.020 in each final run.
+
+### Dependency review on this candidate
+
+Run `composer audit --no-dev` on each fresh lock **before** the browser checks. Both returned 15 advisories (five high, six medium and four low). Only in these disposable sites, run `composer update --no-dev --with-dependencies egulias/email-validator guzzlehttp/guzzle twig/twig`. This took EmailValidator from 4.0.5 to 4.0.7, Twig from 3.31.1 to 3.32.1 and Guzzle from 7.19.0 to 7.19.2 on Drupal 11 or 8.8.0 to 8.9.1 on Drupal 12.
+
+Both repeat audits still failed. The two `drupal/core-recommended` versions constrained `masterminds/html5` to `~2.12.0`. Composer could not move off 2.12.0. Eight findings remained (one high, five medium and two low). The separate Structure only fixture reproduced that result on the audited 11.4 lock. No dependency overrides ship in the kit.
+
+| `npm audit` in each project | All dependencies | `--omit=dev` |
+| --- | --- | --- |
+| Kit | 21 moderate | 21 moderate |
+| Drupal starter | 44 moderate, 4 high | 22 moderate |
+| WordPress starter | 24 moderate | 22 moderate |
+| Standalone full, fresh and upgraded | 39 moderate, 14 high, 3 critical | 23 moderate, 4 high, 1 critical |
+| Standalone essentials | 41 moderate, 14 high, 3 critical | 23 moderate, 3 high, 1 critical |
+
+These count affected package paths reported by npm. Both kit runs traced back to three `minimatch` advisories. The Drupal development paths included `init-package-json`, `npm`, `promzard` and `tar`. The standalone starter’s existing lock already contained the affected versions of `cross-spawn`, `handlebars` and `tar`. Its remaining critical path ran through Core, ESLint and `cross-spawn` even with development dependencies omitted. Audit the projects separately before reuse.
+
+## GitHub Actions and review after step 143
+
+| Commit | Workflow | From run creation to result |
+| --- | --- | ---: |
+| `39bcaa5f` | [Full tests after the merge](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52685517527) | 58m 27s |
+| `e5d1a84a` | [PR tests](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52692591510) | 13m 09s |
+| `e5d1a84a` | [Visual changes](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52692591599) | 8m 20s |
+
+The first push with the Header fix passed all 18 PR jobs. The [report](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52692591599/artifacts/18216674527) matched 1,204/1,204 pictures without skips or retries. The change affects the interaction after activating Search. See [#391 checks](https://github.com/emulsify-ds/emulsify-ui-kit/pull/391/checks) for the final run including this record. For G3, download the [candidate gallery](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52685517527/artifacts/18216981304) and open `index.html` alongside its pictures. If the artifact expires, run `npm run visual:gallery` at the recorded revision.
+
+### Open findings after step 143
+
+| Earlier proposal | Status and evidence |
+| --- | --- |
+| Unlayered previews | **Addressed (138).** Rebuild to change skins. Each isolated build showed only its selected skin in the toolbar, both builders and Docs. |
+| Deployed starter | **Changed.** Both versions passed with the guide’s configuration. The public starter still needs those edits. Strict comparisons alone would miss a missing global library or a no-script answer hidden by Normalize. |
+| Painted contrast | **Addressed (132, 164).** Settled and midpoint checks cover both directions. Overlays, fields, Status, System, backgrounds and builders join the pages. Emergency actions now switch paired colors together. Retired profiles are identified above. |
+| Accordion clearance and first Hero entrance | **Addressed (133–134).** The deployed focus and cold-load measurements above replace the two failures from 130. |
+| Core and CLI handoffs | **Changed (143).** The manager received a tap 52ms into panel close. Deployed imports and reinstalls with Storybook globs passed at the pinned revisions. Published-package checks still belong to R2 and R3. |
+| Dependencies | **Still open.** Step 140 updated the actions and toolchain. The audit results above still need a release decision on the kit, starters and Drupal locks. |
+
+### Proposed follow-ups
+
+1. **Refresh and audit dependency locks.** Recheck the three `minimatch` advisories with published Core in R2. In separate starter changes, refresh the starter locks and rerun both audits, especially the standalone production tree. Repeat both Composer audits on compatible patched Drupal versions before reusing the fixtures. Record remaining affected paths and the release decision.
+2. **Exercise the documented starter on deployed pages.** In R1, turn the manual setup above into the indexed install path. In the starter work after 2.0, configure the defaults and automate the two deployed pages, including no-script fragments, global styles, dynamic chunks and both aggregation modes. Cover standalone module loading with a multi-component page. The deferred-script control reproduced the failure three times.
+
+### Recommendation
+
+**Ready for the three human reviews and R1 when authorized.** The 1.x and step 97 upgrades, deployed builds, fixed Search behavior and unchanged pictures support starting those reviews. The [Status data](../../src/storybook/guides/accessibility-status.json) covers 42 interactive components (28 stable, 14 experimental). It records two VoiceOver verifications for searchable form controls, zero NVDA, 33 keyboard, 21 forced colors, 17 zoom and zero touch. Browser emulation and Orca do not fill those cells.
+
+The three human reviews previously called H5–H7 are tracked as G3–G5 in [Before merging](release-pr.md#before-merging). Leave gallery approval, the [two screen-reader sessions](screen-reader-sessions.md) and the Figma and Tokens Studio comparison with the reviewer. Resume R1 only by explicit decision. Keep publication on hold for the dependency review, the npm handoffs and final release checks.
 
 # Integration after step 130
 

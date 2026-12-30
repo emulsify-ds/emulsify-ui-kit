@@ -186,6 +186,33 @@ test('replaces floating menus and Search without stealing focus or finishing the
   expect(main.querySelector('.js-menu__root-panel').hidden).toBe(false);
 });
 
+test('keeps Search open while inline mega menu columns stay exposed', () => {
+  const header = render({
+    header__submenu_layout: 'mega',
+    header__items: [
+      {
+        title: 'Collection',
+        below: [{ title: 'Books', below: [{ title: 'New', url: '/new' }] }],
+      },
+    ],
+  });
+  const main = header.querySelector('.js-main-nav');
+  Object.defineProperty(main, 'clientWidth', { value: 1200 });
+  for (const behavior of Object.values(Drupal.behaviors))
+    behavior.attach(header);
+  const column = main.querySelector('.js-menu__columns .js-menu__toggle');
+  const search = header.querySelector('.js-search__toggle');
+  expect(column.hidden).toBe(true);
+  search.click();
+  expect(search.getAttribute('aria-expanded')).toBe('true');
+  expect(document.activeElement).toBe(
+    header.querySelector('.js-search__input'),
+  );
+  expect(column.getAttribute('aria-expanded')).toBe('true');
+  main.querySelector('[data-menu-toggle="submenu"]').click();
+  expect(search.getAttribute('aria-expanded')).toBe('false');
+});
+
 test('coordinates slotted Language and Search without navigation until unload', () => {
   const header = render({
     header__branding_content: languages,

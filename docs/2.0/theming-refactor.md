@@ -250,9 +250,7 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 ### Active refinement
 
-R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
-
-- [ ] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck-143` — Rerun the checks on the candidate after 143.
+No active steps remain. Review the [integration findings and proposed follow-ups](integration-checks.md#open-findings-after-step-143). R1, R2, R3 and R6 come next once release work is explicitly resumed.
 
 ### Postponed release work
 
@@ -385,3 +383,4 @@ Release the starters after Core 5.0.0, CLI 2.6.0 and kit 2.0.0.
 - [x] [169 · Patterns](refinement-prompts.md#169-patterns) · `2.0/169-patterns` · [#388](https://github.com/emulsify-ds/emulsify-ui-kit/pull/388) — Compare choices and try live examples in eight [Patterns guides](../storybook-conventions.md#patterns).
 - [x] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` · [#389](https://github.com/emulsify-ds/emulsify-ui-kit/pull/389) — Publish the evidence and limitations in Accessibility and script the [screen-reader sessions](screen-reader-sessions.md).
 - [x] [143 · Release candidates](refinement-prompts.md#143-release-candidates) · `2.0/143-release-candidates` · [#390](https://github.com/emulsify-ds/emulsify-ui-kit/pull/390) — Pin Core and the CLI and record the [inputs for step 105](integration-checks.md#143-release-candidates).
+- [x] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck-143` · [#391](https://github.com/emulsify-ds/emulsify-ui-kit/pull/391) — [Recheck the candidate](integration-checks.md#integration-after-step-143) after steps 131–169.

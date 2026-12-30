@@ -47,9 +47,12 @@ Drupal.behaviors.emulsifyHeader =
       if (!button.matches('.js-menu__toggle')) return null;
       const menu = button.closest('.js-menu');
       if (menu?.dataset.menuExclusive === 'true') return menu;
+      // Main keeps the hidden toggles inside mega columns expanded so their
+      // links stay visible. Closing one would reopen it and dismiss Search.
       return menu?.dataset.menuExclusive === 'inline' &&
         menu.dataset.menuMode === 'inline' &&
-        button.dataset.menuToggle === 'submenu'
+        button.dataset.menuToggle === 'submenu' &&
+        !button.closest('.js-menu__columns')
         ? menu
         : null;
     }

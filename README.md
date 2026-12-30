@@ -165,10 +165,13 @@ add_filter( 'timber/twig/functions', static function ( array $functions ): array
 
 #### On a standalone page
 
-Serve the shim and place its script tag in the head before any component script tags. Use the URL where your project serves the file.
+Load the shim first as a regular script in the head. Load the generated scripts as modules so their local names stay separate. This example loads Container, Forms and Form Input. Use the URLs from your build and include only the components on the page.
 
 ```html
 <script src="/src/util/behaviors.js"></script>
+<script type="module" src="/dist/layout/container/container.js"></script>
+<script type="module" src="/dist/js/forms/forms.js"></script>
+<script type="module" src="/dist/js/forms/form-input/form-input.js"></script>
 ```
 
 ### Deploy to Netlify
