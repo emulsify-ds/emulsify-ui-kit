@@ -110,6 +110,32 @@ test('linked sizes, gaps and times use editor units and preserve their proportio
   });
 });
 
+test.each([
+  ['air', 'classic'],
+  ['classic', 'air'],
+])(
+  'only offers fonts loaded by %s and reports unavailable faces on switch',
+  (skin, other) => {
+    const active = fields(skin).get('--ff-primary');
+    const next = fields(other).get('--ff-primary');
+    const fonts = active.options.map((option) => option.value);
+    expect(fonts).toContain(active.start);
+    expect(fonts).not.toContain(next.start);
+    expect(
+      switchParent(
+        {
+          '--ff-secondary': active.start,
+          '--ff-heading': 'Georgia, serif',
+        },
+        other,
+      ),
+    ).toEqual({
+      dropped: ['Accent Font'],
+      retained: { '--ff-heading': 'Georgia, serif' },
+    });
+  },
+);
+
 test('switching parent identifies every lost setting, including component-specific hooks', () => {
   const air = fields('air', 'dark');
   expect(air.get('--glass-opacity')).toMatchObject({ start: 88, unit: '%' });

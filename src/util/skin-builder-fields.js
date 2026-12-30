@@ -521,8 +521,14 @@ export function switchParent(values, skin) {
   }
   const dropped = [];
   const retained = {};
+  const otherFont = initial('--ff-primary', skin === 'air' ? 'classic' : 'air');
   for (const [name, value] of Object.entries(values)) {
-    if (!available.has(name)) dropped.push(primary.get(name) ?? title(name));
+    const missingFont =
+      types.get(name) === 'fontFamily' &&
+      value === otherFont &&
+      value !== initial('--ff-primary', skin);
+    if (!available.has(name) || missingFont)
+      dropped.push(primary.get(name) ?? title(name));
     else if (value !== initial(name, skin)) retained[name] = value;
   }
   return { dropped, retained };
@@ -545,10 +551,11 @@ function usage(name) {
 }
 
 /**
- * Offer fonts supplied by installed skins and common system stacks.
+ * Only the active parent loads its font faces in Storybook and the build.
+ * @param {string} skin - Starting skin.
  * @returns {Array} Label and CSS stack for each option.
  */
-function fonts() {
+function fonts(skin) {
   const values = new Set([
     'Georgia, serif',
     'system-ui, sans-serif',
@@ -556,11 +563,8 @@ function fonts() {
     'Verdana, sans-serif',
     'monospace',
   ]);
-  for (const skin of ['air', 'classic']) {
-    if (!tokens.skins[skin]) continue;
-    for (const name of ['--ff-primary', '--ff-secondary'])
-      values.add(initial(name, skin));
-  }
+  for (const name of ['--ff-primary', '--ff-secondary'])
+    values.add(initial(name, skin));
   const options = [];
   for (const value of values) {
     options.push({ value, label: value.split(',')[0].replace(/['"]/gu, '') });
@@ -600,7 +604,8 @@ function field(skin, variation, config, advanced = false) {
   if (type === 'color') return { ...base, start: '', options: roleOptions };
   const value =
     initial(name, skin, variation) || hookDefault(reference.get(name), skin);
-  if (type === 'fontFamily') return { ...base, start: value, options: fonts() };
+  if (type === 'fontFamily')
+    return { ...base, start: value, options: fonts(skin) };
   const start = display(name, value, skin);
   if (!Number.isFinite(start)) return { ...base, start: value };
   const unit = unitFor(name, value);

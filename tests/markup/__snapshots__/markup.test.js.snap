@@ -56238,11 +56238,6 @@ exports[`Guides/Skin Builder SkinBuilder 1`] = `
                     >
                       Source Serif 4
                     </option>
-                    <option
-                      value="Inter, 'Inter Fallback', system-ui, sans-serif"
-                    >
-                      Inter
-                    </option>
                   </select>
                 </div>
               </div>
@@ -56326,11 +56321,6 @@ exports[`Guides/Skin Builder SkinBuilder 1`] = `
                     >
                       Source Serif 4
                     </option>
-                    <option
-                      value="Inter, 'Inter Fallback', system-ui, sans-serif"
-                    >
-                      Inter
-                    </option>
                   </select>
                 </div>
               </div>
@@ -56413,11 +56403,6 @@ exports[`Guides/Skin Builder SkinBuilder 1`] = `
                       value="'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif"
                     >
                       Source Serif 4
-                    </option>
-                    <option
-                      value="Inter, 'Inter Fallback', system-ui, sans-serif"
-                    >
-                      Inter
                     </option>
                   </select>
                 </div>
