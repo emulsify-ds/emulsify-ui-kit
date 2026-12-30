@@ -1,7 +1,9 @@
 .sbdocs-content :is(.sb-status-key, .sb-a11y-matrix) {
   overflow: auto;
   color: CanvasText;
-  background: Canvas;
+
+  // Match Storybook's light Docs theme even when the canvas prefers dark.
+  color-scheme: light;
 
   &:focus-visible,
   a:focus-visible {
