@@ -1172,6 +1172,18 @@ revisions, results, visual differences and open reviews separately from
 97l and the rechecks after 119 and 130. Keep R1–R6 postponed.
 ```
 
+### 170 Skin Builder in development
+
+```text
+Implement only 170 on 2.0/170-skin-builder-dev. Follow the working
+agreement in docs/2.0/refinement-prompts.md.
+
+Open Skin Builder with its installed photos in the Storybook dev server.
+Keep the bundled photos in standalone builds. Check every indexed file
+and both builders in development on pull requests. Record the finding
+after the step 105 recheck and leave static asset routing to Core.
+```
+
 ## Postponed prompts
 
 Keep these for the release phase. Resume only after 105 and an explicit decision to resume. The kit releases after Core 5.0.0 and CLI 2.6.0. [The starters](#after-20-the-starters) follow the kit. Publication and merging require separate authorization.
