@@ -30,6 +30,7 @@ Air and all colorways are the defaults. [Choose a skin and colorways](README.md#
 | `npm run develop` | Start the asset watcher and Storybook together. |
 | `npm run build` | Build Drupal SDCs in `components/` and shared files in `dist/{base,layout,assets}/`. [Deploy without source](docs/migration-2.0.md#deploy-the-drupal-build). |
 | `npm run storybook` | Start the Storybook development server on port 6006. |
+| `npm run test:storybook-dev` | Import every story file and open both builders in the dev server. |
 | `npm run storybook-build` | Build Drupal assets and export static Storybook to `.out/`. |
 | `npm run test:visual -- --grep teaser` | [Compare pictures with the base](docs/testing.md#review-visual-changes). Omit the filter for all stories. |
 | `npm run visual:gallery` | Build an offline gallery with the skins side by side. |

@@ -18,7 +18,7 @@ Run `npm run tokens:build` and `npm run components:index` before pushing. Commit
 
 ## Run one check
 
-`npm run a11y` builds Storybook and verifies sidebar order itself. The visual commands also build Storybook. Other browser commands use the static `.out/` directory. Build once after source changes, then run just the command you need. For example, these commands check one skin, one group of stories and a single story respectively.
+`npm run a11y` builds Storybook and verifies sidebar order itself. The visual commands also build Storybook. `npm run test:storybook-dev` starts and stops its own dev server on a free port. Other browser commands use the static `.out/` directory. Build once after source changes, then run just the command you need. For example, these commands check one skin, one group of stories and a single story respectively.
 
 ```sh
 npm run storybook-build
@@ -89,6 +89,7 @@ Keep checking accessible names, roles, focus, motion, contrast ratios and layout
 | `test:storybook-colorways` | Canvas and Docs first paint, globals, URLs and skin switching agree. | PR | under 1 min |
 | `test:colorway-builder` | A draft previews across stories and its download rebuilds with matching roles. | PR | under 1 min |
 | `test:skin-builder` | Start from Air and Classic, edit a draft, preview it across Storybook and download it. | PR | under 1 min |
+| `test:storybook-dev` | Every indexed file imports through Vite. Both builders open without console or request errors and their images decode. | PR | under 1 min |
 | `test:deep-links` | Copied URLs reveal nested Tabs and Accordion destinations and preserve history. | PR | under 1 min |
 | `test:rendered-contrast` | Actual text and control edges pass at rest, through interaction midpoints and when settled. | Full, three skins with the installed palette | See [group times](2.0/164/README.md) |
 | `test:palette-reach` | Both test palettes reach every installed mapping in light and dark. | Full | See [palette times](2.0/164/README.md) |
