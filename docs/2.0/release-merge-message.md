@@ -13,8 +13,8 @@ Choose Air or Classic, compose sections with colorways, gradients and media, and
 in Storybook 11. Colorway Builder turns five seeds into a new colorway. Preview it in this tab
 and download its token file for src/colorways. Skin Builder starts from Air or Classic.
 Download the changes as a .skin.json file and install it with skin:new --from and skin:use.
-Fresh installs omit Icon Browser, Skin Builder and Colorway Builder. Choose --extras tools
-during installation or add one later with emulsify extra add followed by its name.
+Choose --extras tools for Icon Browser and both builders or --extras guides for eight
+Patterns pages, Theming and Placement. Add one later with emulsify extra add and its name.
 CI imports every story file and checks both builders on the Storybook dev server.
 CI checks asset URLs under /emulsify-ui-kit/. Only the default branch publishes to GitHub Pages.
 Eight Patterns guides compare components and show them working together in live examples.

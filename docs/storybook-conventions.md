@@ -31,11 +31,15 @@
 
 The kit previews all three [Storybook tools](../README.md#choose-storybook-tools). In an installed project, run `emulsify extra add tools` for all three or `emulsify extra add skin-builder` for one. Restart Storybook.
 
+For an installed project, [choose a guide by install name](../README.md#choose-storybook-guides) or run `emulsify extra add guides` for all eight Patterns pages, Theming and Placement. [Enable Storybook and build](../README.md#3-enable-storybook-and-build). Core discovers MDX in the `examples` root with Docs enabled. A build can succeed even if live examples lack the behavior shim or WordPress and standalone lack the attachment decorator.
+
 1. Add the story or MDX page, templates, styles, helpers and tests. Use an `sb-` stylesheet for optional styles so Base builds without the tool.
-2. In [system.emulsify.json](../system.emulsify.json), add an item to the variant’s `extras.items`. Set `name`, `label`, `description` and `group`. Use `tools` or declare a new group in `extras.groups`. List the item’s `files` and `directories`, including files nested under shared folders. List required components in `dependency`. Declare shared files in every extra that uses them. For example, both builders list `src/base/utility/sb-builder-controls.scss` so their button rows keep their spacing when installed separately.
+2. In [system.emulsify.json](../system.emulsify.json), add an item to the variant’s `extras.items`. Set `name`, `label`, `description` and `group`. Use `tools`, `guides` or declare a new group in `extras.groups`. List the item’s `files` and `directories`, including files nested under shared folders. List required components in `dependency`. Declare shared files in every extra that uses them. For example, both builders list `src/base/utility/sb-builder-controls.scss` so their button rows keep their spacing when installed separately.
 3. Run `npm run test:contract`. Every declared path must exist. Shared code must work without extras. Each extra may require only its own files, shared code and the components it declares. Use `import.meta.glob` or Twig’s `ignore_missing` for optional previews.
 
-For a library based on the kit, copy the tool’s files, manifest entry and group, plus the components it needs and their dependencies. Replace the `emulsify-ui-kit:` prefix in component IDs with the library’s name, for example `my-library:cta`. Check a fresh install with and without the tool.
+List each guide’s MDX and styles explicitly. A pattern also needs its story, Twig template, both shared pattern modules and both shared stylesheets. Declare `src/storybook/guides/GuideLinks.component.js` for pages that use `GuideLinks`, including those that use it through `PatternCanvas`. It checks local links against `./index.json` and leaves “(not installed)” in place of missing destinations. An unreadable index leaves links intact.
+
+For a library based on the kit, copy the tool’s or guide’s files, manifest entry and group, plus the components it needs and their dependencies. Replace the `emulsify-ui-kit:` prefix in component IDs with the library’s name, for example `my-library:cta`. Keep the `examples` root marked `"storybook": true` for guides. Check a fresh install with and without the extra.
 
 ## Patterns
 

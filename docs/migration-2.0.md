@@ -96,7 +96,7 @@ A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differi
 
 1. Save the project, including any untracked customizations. Compare your installed files with the original 1.x tag to identify local edits. Reinstalling 1.11.0 from scratch can fail because its manifest lists a missing `assets/icons/twitter.svg`. Update the project’s Node version in `.nvmrc`, CI and the `engines.node` field of `package.json` if present, then select Node 26 locally. If you have Core 4.6, [run the Storybook readiness audit](#storybook) while the old files are still in place. Keep `project.emulsify.json` and run `emulsify system detach --yes` in the project root with the new CLI.
 2. Move the old kit files outside the project. For 1.11.0 these are the installed components under `src/components/`, `src/foundation/`, `src/layout/`, `src/tokens/`, `src/util/`, the kit icons under `assets/icons/`, `config/configma.json` and `config/sd.config.json`. Keep project-owned files separate. Check the old tag’s `system.emulsify.json` for the exact paths.
-3. Install into the existing project. These release commands select Air, all colorways and every component. Add `--extras tools` to `emulsify system install` for all three [Storybook tools](../README.md#choose-storybook-tools). For prerelease testing, use the [pinned CLI, kit branch and Core revision](../README.md#use-the-emulsify-cli).
+3. Install into the existing project. These release commands select Air, all colorways and every component. Use `--extras tools` for the three [Storybook tools](../README.md#choose-storybook-tools), `--extras guides` for the ten [Storybook guides](../README.md#choose-storybook-guides) or `--extras all` for both groups. For prerelease testing, use the [pinned CLI, kit branch and Core revision](../README.md#use-the-emulsify-cli).
 
    ```sh
    emulsify system install \
@@ -188,7 +188,7 @@ Commit `emulsify.lock.json` alongside `project.emulsify.json`. The lock records 
 
 **Upgrading from step 97.** Keep the same system repository and change its checkout to the target revision. After installing, check `variant.structureImplementations` in `project.emulsify.json` against the system variant. Check that the `components`, `base` and `assets` roots retain their `storybook` lists so preview files stay out of deployed output. The candidate CLI recognizes these keys. Review the [relocated Sass imports](#move-skin-modules-beside-their-slots) and [colorway files](#migrate-color-sources-and-skin-settings) before rebuilding. Replace the old theme scripts with the [colorway and token scripts](../README.md#rebuild-tokens-in-an-installed-theme), then run the build and deployment checks above.
 
-Omit `--extras` to keep the tools tracked in `emulsify.lock.json`. For a step 97 upgrade, run `emulsify extra list` and check that Icon Browser, Skin Builder and Colorway Builder are still installed. Use `emulsify extra remove tools` if you no longer need them.
+Omit `--extras` to keep the tools and guides tracked in `emulsify.lock.json`. For a step 97 upgrade, run `emulsify extra list` and check that Icon Browser, Skin Builder and Colorway Builder are still installed. Use `emulsify extra remove tools` if you no longer need them.
 
 A reinstall updates unchanged files, restores missing ones and reports edited files with the cached copies to compare. It keeps the last installed hash for edits. A pre-existing file without a lock entry is protected unless it matches the incoming file. Preview a component reinstall with `emulsify component install cta --force --dry-run`. Even with `--force`, the CLI keeps local edits. Use `--discard-changes` only when you intend to replace those files.
 
@@ -1371,7 +1371,7 @@ Supply one `page_title__heading` for the page's h1. Pass a rendered navigation t
 
 ## Storybook
 
-Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff/docs/migration-5x.md)
+Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff/docs/migration-5x.md)
 
 1. If you declare a Storybook addon, also declare `storybook` at Core’s exact patch to avoid a second copy from peer resolution. Match directly declared Storybook packages, including [the Docs addon](../README.md#preview-colorways-in-storybook), to Core’s exact patch. Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
 2. Remove `--no-open` from `storybook dev`. Set toolbar defaults in `initialGlobals` and the starting viewport in `initialGlobals.viewport.value`. Move `parameters.options.storySort` to `storySorts` in the main configuration and `parameters.componentSubtitle` to `parameters.docs.subtitle`.
@@ -1390,6 +1390,8 @@ Repository Jest suites that use Twig or other test tools now live under `tests/c
 Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map the width control and colorway globals to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](storybook-conventions.md)
 
 Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Mark that root with `"storybook": true`. Example scripts and styles build under `dist/storybook/examples/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
+
+To bring a guide into a theme, run `emulsify extra add actions-guide` or choose another [guide by install name](../README.md#choose-storybook-guides). Follow [Enable Storybook and build](../README.md#3-enable-storybook-and-build). Core discovers the MDX when Docs is enabled. A theme without guides can leave `src/storybook/` absent. Keep `dist/storybook/` out of the deployed theme.
 
 Guides → Patterns adds Actions, Forms, Loading and Progress, and Navigation alongside Disclosures, Empty States, Listing Pages and Notifications. Existing guide links still work. Each guide starts with a choice table and includes a live example. Examples contains only full pages. Use the Integration section in each component’s Docs for copyable Twig. Use Listing Page and Search Results for [listings](../src/storybook/guides/patterns/ListingPages.mdx). See [News Post](../src/storybook/examples/pages/news-post.twig) for a long article with a lead Media Box, a Jump Menu and copyable code samples.
 
