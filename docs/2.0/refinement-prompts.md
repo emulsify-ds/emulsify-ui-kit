@@ -1184,6 +1184,19 @@ and both builders in development on pull requests. Record the finding
 after the step 105 recheck and leave static asset routing to Core.
 ```
 
+### 171 GitHub Pages
+
+```text
+Implement only 171 on 2.0/171-github-pages. Follow the working
+agreement in docs/2.0/refinement-prompts.md.
+
+Publish Storybook only through the GitHub Pages workflow. Fix the
+Header example logo and check layout under /emulsify-ui-kit/. Remove
+the unused deployment script and package. Run the workflow on the
+feature branch and verify that it uploads the build, skips deployment
+and leaves the live site unchanged.
+```
+
 ## Postponed prompts
 
 Keep these for the release phase. Resume only after 105 and an explicit decision to resume. The kit releases after Core 5.0.0 and CLI 2.6.0. [The starters](#after-20-the-starters) follow the kit. Publication and merging require separate authorization.
