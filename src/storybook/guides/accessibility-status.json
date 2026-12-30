@@ -1,4 +1,8 @@
 {
+  "releaseReview": {
+    "pictures": "The candidate picture review is pending.",
+    "speech": "The release sessions with VoiceOver and Safari on macOS and NVDA and Firefox on Windows are pending."
+  },
   "columns": {
     "voiceOver": "VoiceOver with Safari on macOS",
     "nvda": "NVDA with Firefox on Windows",
@@ -287,6 +291,10 @@
     {
       "pr": 348,
       "text": "Call to Action and Search. Orca 43.1 with Firefox ESR on Linux spoke “Loading” once per busy button in each of two runs, including repeated presses."
+    },
+    {
+      "pr": 391,
+      "text": "The integration recheck reproduced the busy announcement with Orca 43.1 and Firefox ESR 153.9 on Debian 12. Repeated key presses added no speech."
     },
     {
       "pr": 373,

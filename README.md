@@ -7,7 +7,7 @@ Build Drupal themes with Single Directory Components, a shared token system, and
 Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for the original Inter design, or use Structure only as the foundation for your own skin. [Skin selection and authoring](docs/styling.md#skins)
 
 - [Storybook](https://emulsify-ds.github.io/emulsify-ui-kit/)
-- [Figma UI Kit](https://www.figma.com/community/file/1141071510618977331)
+- [Figma Community kit for 1.x](https://www.figma.com/community/file/1141071510618977331)
 - [Contributor setup](AGENTS.md)
 - [Component contract](docs/component-contract.md)
 - [Design decisions](docs/design-decisions.md)
@@ -310,9 +310,9 @@ This will make your own copy of the repo and push the code to Netlify, where you
 
 ## Connecting components with Figma
 
-First, get your own copy of the [Emulsify UI kit](https://www.figma.com/community/file/1141071510618977331) from the Figma community.
+The [Figma Community file is the 1.x kit](https://www.figma.com/community/file/1141071510618977331). Use it for older projects until the design files are synced.
 
-The kit's Design Tokens Community Group (DTCG) files are the source of truth. Color lives in `src/colorways/`. Foundation tokens and the skin token contract live in `src/tokens/`. Each skin supplies its own values under `src/skins/<skin>/tokens/`. After 2.0, Figma and Tokens Studio will be updated from those files.
+For 2.0, use the Design Tokens Community Group (DTCG) sources in this repository. Colorways live in `src/colorways/`, foundation tokens and the skin contract in `src/tokens/`, and each skin’s values in `src/skins/<skin>/tokens/`. The [builder exports](docs/styling.md#colorway-builder) provide a starting point for importing values. Updating the shared Figma file and checking the Tokens Studio mappings, light and dark modes and component frames against these sources remain separate work.
 
 ## Theme the project
 
@@ -487,21 +487,17 @@ Use the 2.0 token tables to look up current names and map 1.x tokens. Browse the
 
 ### Connecting a component's story to the corresponding Figma frame
 
-1. In Figma, select the frame to share and activate the Share button (in the upper right hand corner).
-2. In the share modal make sure that "Link to selected frame" is checked and activate "Copy link".
-3. Open `config/configma.json` and confirm the following:
-4. Using this example: `https://www.figma.com/file/[FIGMA_FILE_ID]/[FIGMA_FILE_NAME]?node-id=[NODE_ID]`
-5. Confirm that `url` has the correct `FIGMA_FILE_ID` and `FIGMA_FILE_NAME`.
-6. Add your component name to the file as a key with the `NODE_ID` being the value.
-7. Import `configma.json` into your story.
-8. In the parameters of your story, include `figma.$KEY` as shown below.
+Use a frame you have checked against the component. A design link can still point to a 1.x example.
+
+1. In Figma, select the frame, choose **Share**, enable **Link to selected frame** and copy the link.
+2. Check that `url` in `config/configma.json` points to the intended file and ends in `?node-id=`. Add a key for the frame with the encoded node ID from the link. Check existing links before changing a shared URL.
+3. Import the mapping and set the story’s design parameter. [Spacing](src/base/spacing/spacing.stories.js) uses this pattern.
 
 ```js
-Spacing.parameters = {
-  design: {
-    type: 'figma',
-    url: figma.url + figma.spacing,
-  },
+import figma from '../../../config/configma.json' with { type: 'json' };
+
+export const Spacing = {
+  parameters: { design: { type: 'figma', url: figma.url + figma.spacing } },
 };
 ```
 
