@@ -10,9 +10,9 @@ From the kit root, run `nvm use` to select Node 26 LTS from `.nvmrc` (minimum 26
 
 At release, install the kit with Emulsify CLI 2.6.0 or later. [Installation commands](README.md#use-the-emulsify-cli)
 
-Until R2, pin Core’s `codex/release-5.0.0` head by SHA. After installing Core, run `npm run audit -- --fix` to align Storybook and Docs, then `npm install`. Verify the HTTPS lock SHA.
+Until R2 and R3, the kit pins Core’s `codex/release-5.0.0` head by HTTPS commit and CI builds the CLI candidate at `EMULSIFY_CLI_COMMIT` in [pack-cli](.github/actions/pack-cli/action.yml). After updating Core, run `npm run audit -- --fix` to align Storybook and Docs, then `npm install`. Verify the HTTPS commit in both package files. The CLI reports the previous version, so leave `minimumCliVersion` unset until R3.
 
-Until R3, CI packs the CLI pinned by `EMULSIFY_CLI_COMMIT` in `.github/actions/pack-cli/action.yml`. Update the pin deliberately. The CLI reports the previous version, so leave `minimumCliVersion` unset until the npm release. To use the CI build in this shell, run these commands after `nvm use`.
+To use the CI build in this shell, run these commands after `nvm use`.
 
 ```sh
 pin=$(awk '/^ +EMULSIFY_CLI_COMMIT:/{print $2}' .github/actions/pack-cli/action.yml)

@@ -1,3 +1,22 @@
+# 143 Release candidates
+
+[Step 143](https://github.com/emulsify-ds/emulsify-ui-kit/pull/390) started from `9c0642f65e07713a58a5acbc0afca6da8b05c5bd` after step 142. For [step 105](refinement-prompts.md#105-integration-recheck), start from the merge on `release-2.x` and record its SHA. Run `nvm use`, `npm ci` and `npm ls @emulsify/core storybook @storybook/addon-docs --depth=0`. Compare the lockfile with `shasum -a 256 package-lock.json`. Step 143 used Node 26.15.1 and npm 11.21.3.
+
+| Input | Tested revision |
+| --- | --- |
+| Core | [`447c6f34899fcf1c78d295b4ca0e52e47d2b8dff`](https://github.com/emulsify-ds/emulsify-core/commit/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff) over HTTPS from `codex/release-5.0.0`, including C6–C8. Storybook and Docs both use 11.1.0. |
+| Kit lockfile | [package-lock.json](../../package-lock.json) SHA-256 `3558aa26b3e14ac572fdfb4fc0f6978c308cfa904a219b00b5e34b40b29bf4eb` |
+| CLI | [`595facd5b138279a69f8179e8fdb337375efec6b`](https://github.com/emulsify-ds/emulsify-cli/commit/595facd5b138279a69f8179e8fdb337375efec6b) from `feat/skins-and-themes`, including L2–L4. Use the [CI build](../../AGENTS.md#setup-and-commands) because the package still reports 2.5.1. |
+| Upgrade from step 97 | Keep `5fb8dca138763d58bf2dc362d11edc6af5f5245c` as the starting CLI in [pack-cli](../../.github/actions/pack-cli/action.yml). |
+
+Core’s `npm run audit -- --fix` applied no changes. Before and after the update, `npx --no-install emulsify-audit --storybook-11 --json` reported zero errors and eight warnings. It inspects one story file at a time. All eight Pattern stories call [renderPattern](../../src/storybook/guides/patterns/renderPattern.component.js), which calls `renderTwig` for them.
+
+Use the updated inventory checker for both builds. The original checker waited for a selected sidebar row on the eight `!dev` stories. The checker now verifies their frame IDs and checks that they stay out of the sidebar. It still records their toolbar and addon data.
+
+The Air starter at kit revision `0d874780` passed 1,309 strict renders and all four recipes on Drupal 11.4.15 and PHP 8.4.28. The Hero and Teaser reflective light cases matched Twig.js directly. In Chrome, both loaded the same module on demand. The light followed the pointer on the opted-in Hero action and the linked Teaser, then cleared on exit.
+
+Recheck dependency advisories in 105. On 29 December 2026, `npm audit` reported the same 21 moderate findings in the kit before and after the pin. The temporary Drupal starter reported 48 npm findings (44 moderate and 4 high). On the separate Drupal 11.4.15 test site, `composer audit --no-dev` reported 15 advisories across `egulias/email-validator`, `guzzlehttp/guzzle`, `masterminds/html5` and `twig/twig`.
+
 # Integration after step 130
 
 On 21 December 2026, [#348](https://github.com/emulsify-ds/emulsify-ui-kit/pull/348) rechecked `release-2.x` at [11ff357c](https://github.com/emulsify-ds/emulsify-ui-kit/commit/11ff357c39aacca0c68f2352d49c51ea2df548b7) after #347. The candidate includes the opt-in features in steps 128–130. The [previous 105](#105-integration-recheck) and [97l](#97l-integration-checks) below describe earlier candidates.

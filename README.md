@@ -17,20 +17,20 @@ Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for t
 ## Requirements
 
 - Node.js 26.13.0 or later. The repository selects Node 26 LTS in `.nvmrc`.
-- Emulsify Core 5.0 or later at release. For prerelease builds, use the [pinned Core draft](#use-the-emulsify-cli) and Storybook 11.1.0.
+- Emulsify Core 5.0 or later at release. For prerelease builds, use the [pinned Core candidate](#use-the-emulsify-cli) and Storybook 11.1.0.
 - For Drupal, use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. [Deploy the Drupal build](docs/migration-2.0.md#deploy-the-drupal-build)
 - Browsers that support Baseline Widely available features. [Browser support policy](AGENTS.md#browser-support)
 - Emulsify CLI 2.6.0 or later at release to install this system and rewrite component IDs. For prerelease builds, [build the pinned CLI](AGENTS.md#setup-and-commands).
 
-Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git dependencies so npm 12 can install the locked Core revision. For browser checks, install Chrome and set `PUPPETEER_EXECUTABLE_PATH` to its executable. With npm 12, each project controls which dependency install scripts can run. If you rely on Puppeteer to download Chrome, approve its installer in the project running the tests. [Core runtime setup](https://github.com/emulsify-ds/emulsify-core/blob/70bfd97b0582e7dd9f25d4fb6898c7978569a81d/docs/migration-5x.md#upgrade-the-runtime)
+Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git dependencies so npm 12 can install the locked Core revision. For browser checks, install Chrome and set `PUPPETEER_EXECUTABLE_PATH` to its executable. With npm 12, each project controls which dependency install scripts can run. If you rely on Puppeteer to download Chrome, approve its installer in the project running the tests. [Core runtime setup](https://github.com/emulsify-ds/emulsify-core/blob/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff/docs/migration-5x.md#upgrade-the-runtime)
 
 ## Get started
 
 ### Use the Emulsify CLI
 
-The examples below target the 2.0 release. For a prerelease install, [build the pinned CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout.
+The examples below target the 2.0 release. Until R2 and R3, the kit pins [Core `447c6f3`](https://github.com/emulsify-ds/emulsify-core/commit/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff) from `codex/release-5.0.0` and CI builds [CLI `595facd`](https://github.com/emulsify-ds/emulsify-cli/commit/595facd5b138279a69f8179e8fdb337375efec6b). For a prerelease install, [build the same CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout.
 
-The kit pins [Core commit `70bfd97`](https://github.com/emulsify-ds/emulsify-core/commit/70bfd97b0582e7dd9f25d4fb6898c7978569a81d) from `codex/release-5.0.0`. To install that exact revision, export `KIT` to the absolute path of the kit checkout. In the starter, replace the Core install command in either example with these commands. The `--allow-git=root` flag lets npm 12 fetch this direct Git dependency for this install.
+To install the same Core revision, export `KIT` to the absolute path of the kit checkout. In the starter, replace the Core install command in either example with these commands. The `--allow-git=root` flag lets npm 12 fetch this direct Git dependency for this install.
 
 ```sh
 core=$(node -p "require(process.env.KIT + '/package-lock.json').packages['node_modules/@emulsify/core'].resolved")
