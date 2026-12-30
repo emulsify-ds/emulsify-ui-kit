@@ -18,6 +18,10 @@
     {
       "name": "assets",
       "description": "Twig namespace for bundled icons and other assets."
+    },
+    {
+      "name": "examples",
+      "description": "Optional Storybook guides and their examples."
     }
   ],
   "variants": [
@@ -62,6 +66,11 @@
             "audio/waveform-demo.mp3",
             "video/flower.*"
           ]
+        },
+        {
+          "name": "examples",
+          "directory": "./src/storybook/",
+          "storybook": true
         }
       ],
       "directories": [
@@ -216,6 +225,11 @@
           {
             "name": "tools",
             "label": "Tools"
+          },
+          {
+            "name": "guides",
+            "label": "Guides",
+            "setup": "Enable Storybook and build: https://github.com/emulsify-ds/emulsify-ui-kit#3-enable-storybook-and-build"
           }
         ],
         "items": [
@@ -280,6 +294,165 @@
               { "path": "src/util/storybook-theming-specimen.js" },
               { "path": "src/util/zip-store.js" },
               { "path": "src/util/zip-store.test.js" }
+            ]
+          },
+          {
+            "name": "actions-guide",
+            "group": "guides",
+            "label": "Actions",
+            "description": "Choose actions for a record, including save, delete and undo.",
+            "dependency": ["action-menu", "cta", "detail-list", "heading", "status", "tooltip"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/Actions.mdx" },
+              { "path": "src/storybook/guides/patterns/actions.stories.js" },
+              { "path": "src/storybook/guides/patterns/actions.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "disclosures-guide",
+            "group": "guides",
+            "label": "Disclosures",
+            "description": "Choose how to reveal details, help and actions.",
+            "dependency": ["cta", "disclosure", "forms", "forms/form-input", "heading", "tooltip"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/Disclosures.mdx" },
+              { "path": "src/storybook/guides/patterns/disclosures.stories.js" },
+              { "path": "src/storybook/guides/patterns/disclosures.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "empty-states-guide",
+            "group": "guides",
+            "label": "Empty States",
+            "description": "Help people get started or recover when there are no results.",
+            "dependency": ["cta", "heading", "table"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/EmptyStates.mdx" },
+              { "path": "src/storybook/guides/patterns/empty-states.stories.js" },
+              { "path": "src/storybook/guides/patterns/empty-states.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "forms-guide",
+            "group": "guides",
+            "label": "Forms",
+            "description": "Group fields, explain requirements and show how to correct errors.",
+            "dependency": ["cta", "forms", "forms/error-summary", "forms/form-input", "status"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/Forms.mdx" },
+              { "path": "src/storybook/guides/patterns/forms.stories.js" },
+              { "path": "src/storybook/guides/patterns/forms.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "listing-pages-guide",
+            "group": "guides",
+            "label": "Listing Pages",
+            "description": "Combine sorting, selection and actions in a list of records.",
+            "dependency": ["action-menu", "cta", "heading", "status", "table", "tooltip"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/ListingPages.mdx" },
+              { "path": "src/storybook/guides/patterns/listing-pages.stories.js" },
+              { "path": "src/storybook/guides/patterns/listing-pages.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "loading-and-progress-guide",
+            "group": "guides",
+            "label": "Loading and Progress",
+            "description": "Show a wait, report progress and help people recover after failure.",
+            "dependency": ["cta", "loading", "status"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/LoadingAndProgress.mdx" },
+              { "path": "src/storybook/guides/patterns/loading-and-progress.stories.js" },
+              { "path": "src/storybook/guides/patterns/loading-and-progress.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "navigation-guide",
+            "group": "guides",
+            "label": "Navigation",
+            "description": "Choose navigation for a site, section, record or page.",
+            "dependency": ["heading", "navigation/base", "navigation/jump-menu", "text"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/Navigation.mdx" },
+              { "path": "src/storybook/guides/patterns/navigation.stories.js" },
+              { "path": "src/storybook/guides/patterns/navigation.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "notifications-guide",
+            "group": "guides",
+            "label": "Notifications",
+            "description": "Choose how to announce a change or report an error.",
+            "dependency": ["announcement", "cta", "status"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/Notifications.mdx" },
+              { "path": "src/storybook/guides/patterns/notifications.stories.js" },
+              { "path": "src/storybook/guides/patterns/notifications.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "theming-guide",
+            "group": "guides",
+            "label": "Theming",
+            "description": "Preview colorways, skins and layers in Storybook.",
+            "dependency": ["forms/form-input", "offcanvas", "teaser"],
+            "files": [
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/Theming.mdx" },
+              { "path": "src/storybook/guides/layers-preview.twig" },
+              { "path": "src/storybook/guides/sb-layers.scss" }
+            ]
+          },
+          {
+            "name": "placement-guide",
+            "group": "guides",
+            "label": "Placement",
+            "description": "Position content on a twelve-track grid with the Base mixins.",
+            "files": [
+              { "path": "src/storybook/guides/Placement.mdx" },
+              { "path": "src/storybook/guides/sb-placement.scss" }
             ]
           }
         ]

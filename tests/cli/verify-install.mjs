@@ -12,7 +12,7 @@ import {
   readdirSync,
   statSync,
 } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { verifyExtras } from './extra-files.mjs';
 
 const {
@@ -61,7 +61,6 @@ const { selected: selectedExtras, installed: extraFiles } = verifyExtras(
   lock,
   extras,
 );
-for (const path of extraFiles) files.add(path);
 // Motion, the Icon gallery and non-Drupal behaviors work without tools.
 for (const path of [
   'src/base/_editor-controls.twig',
@@ -142,8 +141,15 @@ console.log(
 );
 
 const { machineName } = project;
+const hasGuides = selectedExtras.some(({ group }) => group === 'guides');
 const roots = [
-  ...installed.structureImplementations.map(({ directory }) => directory),
+  ...installed.structureImplementations
+    // The Storybook-only root is declared even when no guide creates it.
+    .filter(
+      ({ name, directory }) =>
+        name !== 'examples' || hasGuides || existsSync(directory),
+    )
+    .map(({ directory }) => directory),
   ...[...variant.directories, ...variant.files].map(
     ({ destinationPath }) => destinationPath,
   ),
@@ -154,7 +160,12 @@ for (const file of roots.flatMap((path) => {
     .filter((entry) => entry.isFile())
     .map(({ parentPath, name }) => join(parentPath, name));
 }))
-  files.add(file);
+  files.add(relative('.', file));
+// Repository pages such as Welcome and Examples never belong to an install.
+const storybookFiles = (paths) =>
+  new Set([...paths].filter((path) => path.startsWith('src/storybook/')));
+assert.deepEqual(storybookFiles(files), storybookFiles(extraFiles));
+for (const path of extraFiles) files.add(path);
 const include =
   /(?:\{%-?\s*(?:include|embed)\s+|\binclude\s*\(\s*)(['"])([\w-]+):([\w-]+)\1/g;
 let rewritten = 0;
