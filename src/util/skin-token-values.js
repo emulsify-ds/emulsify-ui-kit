@@ -51,7 +51,7 @@ export function shadowLayers(value) {
 }
 
 /**
- * Convert DTCG shadow objects to the same CSS used by Skin Settings.
+ * Convert DTCG shadow objects to the same CSS used by Skin Builder.
  * @param {*} value - A CSS literal, DTCG shadow or array of shadows.
  * @returns {string|undefined} CSS shadow list or an invalid value.
  */

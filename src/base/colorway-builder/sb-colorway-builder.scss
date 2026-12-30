@@ -19,21 +19,7 @@ $editor-insets: 12, 20, 24, 40, 48;
     --local-editor-space-#{$step}: #{space($step)};
   }
 
-  &__workspace {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: min(space(24), 2rem);
-    align-items: start;
-
-    @media (min-width: 58rem) {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    }
-  }
-
-  &__controls,
-  &__preview,
-  &__audit,
-  &__transfer {
+  &__controls {
     min-inline-size: 0;
 
     @each $step in $editor-insets {
@@ -106,21 +92,8 @@ $editor-insets: 12, 20, 24, 40, 48;
     margin-inline: auto;
     overflow-wrap: anywhere;
   }
-
-  &__specimen[data-preview-width='narrow'] &__specimen-inner {
-    max-inline-size: var(--content-width-narrow, 100%);
-  }
-
-  &__specimen[data-preview-width='wide'] &__specimen-inner {
-    max-inline-size: var(--content-width-wide, 100%);
-  }
-
-  &__specimen[data-preview-width='full'] &__specimen-inner {
-    max-inline-size: var(--content-width-full, 100%);
-  }
 }
 
-// Leave Skin Settings' shared specimen and two-column workspace intact.
 .sb-colorway-builder--create {
   max-inline-size: 76rem;
 

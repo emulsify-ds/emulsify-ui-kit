@@ -41,22 +41,22 @@ function fontSnippets(name) {
 /**
  * Enables file preview and optional draft stack edits through native controls.
  * @param {HTMLElement} canvas - Storybook preview canvas.
- * @param {object} builder - Skin Settings controller for draft settings.
+ * @param {object} builder - Skin Builder controller for draft settings.
  * @returns {Function|undefined} Clear local files and snippets on reset or a skin switch.
  */
-export function initSkinSettingsFonts(canvas, builder) {
-  const panel = canvas.querySelector('[data-skin-settings-local-fonts]');
+export function initSkinBuilderFonts(canvas, builder) {
+  const panel = canvas.querySelector('[data-skin-builder-local-fonts]');
   if (!panel || panel.hasAttribute('data-fonts-ready')) return;
   panel.setAttribute('data-fonts-ready', '');
-  const specimen = canvas.querySelector('[data-colorway-builder-specimen]');
+  const specimen = canvas.querySelector('[data-skin-builder-specimen]');
   const { ownerDocument } = panel;
   const view = ownerDocument.defaultView;
   const inputs = [...panel.querySelectorAll('input[type="file"]')];
-  const actions = panel.querySelector('[data-skin-settings-font-actions]');
-  const status = panel.querySelector('[data-skin-settings-font-status]');
-  const snippets = panel.querySelector('[data-skin-settings-font-snippets]');
-  const css = panel.querySelector('[data-skin-settings-font-css]');
-  const preload = panel.querySelector('[data-skin-settings-font-preload]');
+  const actions = panel.querySelector('[data-skin-builder-font-actions]');
+  const status = panel.querySelector('[data-skin-builder-font-status]');
+  const snippets = panel.querySelector('[data-skin-builder-font-snippets]');
+  const css = panel.querySelector('[data-skin-builder-font-css]');
+  const preload = panel.querySelector('[data-skin-builder-font-preload]');
   const loaded = new Map();
 
   const observer = new view.MutationObserver(

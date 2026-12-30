@@ -2,7 +2,7 @@
  * @file Checks the local font specimen, generated snippets, and draft updates.
  */
 
-import { initSkinSettingsFonts } from './skin-settings-fonts.js';
+import { initSkinBuilderFonts } from './skin-builder-fonts.js';
 
 const { jest } = import.meta;
 const bytes = new ArrayBuffer(12);
@@ -42,16 +42,16 @@ let builder;
 beforeEach(() => {
   document.body.innerHTML = `
     <main>
-      <div data-colorway-builder-specimen></div>
-      <div data-skin-settings-local-fonts>
+      <div data-skin-builder-specimen></div>
+      <div data-skin-builder-local-fonts>
         <input type="file" data-font-token="--ff-body">
         <input type="file" data-font-token="--ff-heading">
-        <p data-skin-settings-font-status></p>
-        <div data-skin-settings-font-actions>
+        <p data-skin-builder-font-status></p>
+        <div data-skin-builder-font-actions>
           <button data-font-action="clear">Clear Local Font Preview</button>
-          <div data-skin-settings-font-snippets hidden>
-            <textarea data-skin-settings-font-css></textarea>
-            <textarea data-skin-settings-font-preload></textarea>
+          <div data-skin-builder-font-snippets hidden>
+            <textarea data-skin-builder-font-css></textarea>
+            <textarea data-skin-builder-font-preload></textarea>
             <button data-copy-font-css>Copy Font CSS</button>
             <button data-copy-font-preload>Copy Font Preload HTML</button>
             <button data-font-action="use">Use These Font Stacks</button>
@@ -78,7 +78,7 @@ beforeEach(() => {
     getSettings: jest.fn().mockReturnValue(saved),
     setSettings: jest.fn(),
   };
-  initSkinSettingsFonts(canvas, builder);
+  initSkinBuilderFonts(canvas, builder);
 });
 
 test('reads font bytes locally, generates install snippets, and saves only the selected family stacks', async () => {
@@ -101,7 +101,7 @@ test('reads font bytes locally, generates install snippets, and saves only the s
   );
   expect(addFont).toHaveBeenCalledTimes(2);
 
-  const specimen = canvas.querySelector('[data-colorway-builder-specimen]');
+  const specimen = canvas.querySelector('[data-skin-builder-specimen]');
   expect(specimen.style.getPropertyValue('--ff-body')).toContain(
     'Emulsify body Font Preview',
   );
@@ -109,13 +109,13 @@ test('reads font bytes locally, generates install snippets, and saves only the s
     'Emulsify heading Font Preview',
   );
   expect(document.body.style.getPropertyValue('--ff-body')).toBe('');
-  expect(
-    canvas.querySelector('[data-skin-settings-font-snippets]').hidden,
-  ).toBe(false);
+  expect(canvas.querySelector('[data-skin-builder-font-snippets]').hidden).toBe(
+    false,
+  );
 
-  const css = canvas.querySelector('[data-skin-settings-font-css]').value;
+  const css = canvas.querySelector('[data-skin-builder-font-css]').value;
   const preload = canvas.querySelector(
-    '[data-skin-settings-font-preload]',
+    '[data-skin-builder-font-preload]',
   ).value;
   expect(css).toContain('font-display: swap;');
   expect(css).toContain(
@@ -153,9 +153,9 @@ test('reads font bytes locally, generates install snippets, and saves only the s
   expect(deleteFont).toHaveBeenCalledTimes(2);
   expect(specimen.style.getPropertyValue('--ff-body')).toBe('');
   expect(specimen.style.getPropertyValue('--ff-heading')).toBe('');
-  expect(
-    canvas.querySelector('[data-skin-settings-font-snippets]').hidden,
-  ).toBe(true);
+  expect(canvas.querySelector('[data-skin-builder-font-snippets]').hidden).toBe(
+    true,
+  );
   expect(builder.setSettings).toHaveBeenCalledTimes(1);
 });
 
@@ -163,7 +163,7 @@ test('rejects invalid files, ignores superseded choices, and removes the preview
   const [body, heading] = canvas.querySelectorAll('[type="file"]');
   const unknown = choose(body, 'Not a font.svg');
   expect(unknown.arrayBuffer).not.toHaveBeenCalled();
-  const status = canvas.querySelector('[data-skin-settings-font-status]');
+  const status = canvas.querySelector('[data-skin-builder-font-status]');
   expect(status.textContent).toContain('Choose a WOFF2');
 
   loadFont.mockRejectedValueOnce(new Error('Invalid font bytes'));
@@ -177,7 +177,7 @@ test('rejects invalid files, ignores superseded choices, and removes the preview
   expect(status.textContent).toContain('Current is ready');
   expect(addFont).toHaveBeenCalledTimes(1);
   expect(
-    canvas.querySelector('[data-skin-settings-font-css]').value,
+    canvas.querySelector('[data-skin-builder-font-css]').value,
   ).not.toContain('Earlier');
   expect(createFont).toHaveBeenCalledTimes(2);
 

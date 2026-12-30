@@ -204,26 +204,42 @@
   {% else %}{{ matrix }}{% endif %}
 {% endmacro %}
 
+{# A visible value and a broad adjustment share a name, help and reset. #}
+{% macro setting(setting) %}
+  {% import _self as ui %}
+  {% set id = setting.id %}
+  {% set attrs = {'aria-describedby': id ~ '-help', 'data-edit': setting.name} %}
+  <div data-setting="{{ setting.name }}">
+    {% if setting.advanced %}<code>{{ setting.name }}</code>{% endif %}
+    {% if setting.numeric %}
+      <div data-number>
+        {{ ui.field(id, setting.label, attrs, {type: 'number', step: 'any'}) }}
+        {% if setting.unit %}<span id="{{ id }}-unit">{{ setting.unit }}</span>{% endif %}
+      </div>
+      <div data-slider>
+        {{ ui.field(id ~ '-slider', setting.label ~ ' slider', attrs, {
+          type: 'range', min: setting.min, max: setting.max, step: setting.step,
+        }) }}
+      </div>
+    {% elseif setting.options %}
+      {{ ui.field(id, setting.label, attrs, {type: 'select', options: setting.options}) }}
+    {% else %}
+      {{ ui.field(id, setting.label, attrs|merge({spellcheck: 'false'})) }}
+    {% endif %}
+    <div data-setting-note>
+      <span id="{{ setting.id }}-help">{{ setting.help|e }}</span>
+      <button data-reset="{{ setting.name }}" type="button" hidden></button>
+    </div>
+    <span data-setting-error role="alert"></span>
+  </div>
+{% endmacro %}
+
 {# JavaScript renders these fragments through the same macros as the pages. #}
 {% if editor_part %}
   {% import _self as ui %}
   {% if editor_part == 'live' %}
     {{ ui.live(attrs) }}
-  {% elseif editor_part == 'tokens' %}
-    {% for group in groups %}
-      {% set fields %}
-        {% for field in group.fields %}
-          {{ ui.field(field.id, field.label, {'data-skin-token': field.name, spellcheck: 'false'}, field) }}
-        {% endfor %}
-      {% endset %}
-      {% set row = ui.grid(fields) %}
-      {% if group.title %}
-        {{ include('@components/forms/_fieldset.twig', {
-          legend: {title: group.title|e}, children: row,
-        }, with_context: false) }}
-      {% else %}{{ row }}{% endif %}
-    {% endfor %}
-  {% elseif editor_part == 'hook' %}
-    {{ ui.field(field.id, field.name, {'data-hook-name': field.name, spellcheck: 'false'}, field) }}
+  {% elseif editor_part == 'settings' %}
+    {% for field in fields %}{{ ui.setting(field) }}{% endfor %}
   {% endif %}
 {% endif %}

@@ -4,12 +4,23 @@
 
 import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import {
-  applySkinSettings,
-  clearSkinSettings,
-  writeSkinSettingsFile,
-  writeSkinSettingsDraft,
-} from './skin-settings-file.js';
+  applySkinPreview,
+  clearSkinPreview,
+  readSkinPreview,
+  initialSkin,
+  selectSkin,
+  rememberSkinSelection,
+} from './storybook-skin-preview.js';
 import { createStorybookTheming } from './storybook-theming.js';
+
+const preview = {
+  name: 'harbor',
+  label: 'Harbor',
+  extends: 'classic',
+  version: '2.0.0',
+  tokens: { '--ff-heading': '"Source Serif 4", Georgia, serif' },
+  settings: { '--content-width': '65rem' },
+};
 
 test('only the three kit appearance controls are registered, even with stale options', () => {
   const { globalTypes, initialGlobals } = createStorybookTheming({
@@ -141,12 +152,10 @@ test('hides, observes, and restores colorway and skin layers in their original o
     expect(layers(late)).toEqual([foundation, colorways, skin]);
 
     decorate(story, {
-      id: 'guides-skin-settings--skin-settings',
+      id: 'guides-skin-builder--skin-builder',
       globals: { skin: 'classic' },
     });
-    window.dispatchEvent(
-      new CustomEvent('emulsify:skin-settings-skin-change', { detail: 'none' }),
-    );
+    selectSkin('none');
     expect(layers(initial)).toEqual([foundation, colorways]);
     decorate(story, {
       id: 'components-cta--cta',
@@ -155,18 +164,10 @@ test('hides, observes, and restores colorway and skin layers in their original o
     expect(layers(initial)).toEqual([foundation, colorways, skin]);
 
     // Preload the registered face without painting the default skin.
-    const serif = writeSkinSettingsFile(
-      {
-        skin: 'classic',
-        version: '2.0.0',
-        root: { '--ff-heading': '"Source Serif 4", Georgia, serif' },
-      },
-      { tokens },
-    );
+    applySkinPreview(preview);
     select('cast-iron', 'none');
-    applySkinSettings(window, serif, { tokens });
     expect(layers(initial)).toEqual([foundation, colorways]);
-    expect(await preload({ globals: { skin: 'classic' } })).toEqual({});
+    expect(await preload({ globals: { skin: preview.name } })).toEqual({});
     expect(layers(initial)).toEqual([foundation, colorways]);
     expect(fonts.sheet.cssRules[0]).toBe(fontLayer);
     expect(fontLayer.cssRules).toHaveLength(1);
@@ -190,7 +191,7 @@ test('hides, observes, and restores colorway and skin layers in their original o
     );
     expect(pending).toHaveLength(3);
   } finally {
-    clearSkinSettings(window, 'classic');
+    clearSkinPreview();
     select('cast-iron', 'classic');
     fonts.remove();
     initial.remove();
@@ -198,55 +199,78 @@ test('hides, observes, and restores colorway and skin layers in their original o
   }
 });
 
-test('only explicit page snapshots style stories, never stale globals or the editor', () => {
+test('only a selected preview styles other stories and never the builder', () => {
+  const skins = {
+    activeSkin: 'classic',
+    skins: [{ name: 'classic', label: 'Classic' }],
+  };
   const {
     globalTypes,
     initialGlobals,
     decorators: [decorate],
-  } = createStorybookTheming({
-    skins: {
-      activeSkin: 'classic',
-      skins: [{ name: 'classic', label: 'Classic' }],
-    },
-  });
-  const select = (colorway, settings, id = 'components-cta--cta') =>
-    decorate(() => 'preview', {
-      id,
-      globals: { colorway, settings, skin: 'classic' },
-    });
+  } = createStorybookTheming({ skins });
+  const select = (skin, id = 'components-cta--cta') =>
+    decorate(() => 'preview', { id, globals: { colorway: 'sea-salt', skin } });
   const stylesheet = () =>
-    document.head.querySelector('style[data-emulsify-settings]');
-  const css = (skin, radius) =>
-    writeSkinSettingsFile(
-      { skin, version: '2.0.0', root: { '--r-md': radius } },
-      { tokens },
-    );
+    document.head.querySelector('style[data-emulsify-skin-preview]');
   expect(globalTypes).not.toHaveProperty('settings');
   expect(initialGlobals).not.toHaveProperty('settings');
-  const applied = css('classic', '1rem');
-  const edited = css('classic', '2rem');
+  const draft = { ...preview, settings: { ...preview.settings } };
   try {
-    select('sea-salt', 'serif');
+    select(preview.name);
     expect(stylesheet()).toBeNull();
-    writeSkinSettingsDraft(window, applied, { tokens });
-    select('blue-plate', 'custom');
-    expect(stylesheet()).toBeNull();
-    applySkinSettings(window, applied, { tokens });
-    expect(stylesheet().textContent).toBe(applied);
+    applySkinPreview(draft);
+    expect(stylesheet().textContent).toContain('--content-width: 65rem');
     expect(document.head.lastElementChild).toBe(stylesheet());
-    writeSkinSettingsDraft(window, edited, { tokens });
-    select('cast-iron', 'rounded');
-    expect(stylesheet().textContent).toBe(applied);
-    select('sea-salt', 'none', 'guides-skin-settings--skin-settings');
+    draft.settings['--content-width'] = '45rem';
+    select(preview.name);
+    expect(readSkinPreview()).toEqual(preview);
+    expect(stylesheet().textContent).toContain('--content-width: 65rem');
+    expect(createStorybookTheming({ skins }).initialGlobals.skin).toBe(
+      preview.name,
+    );
+    select(preview.name, 'guides-skin-builder--skin-builder');
     expect(stylesheet()).toBeNull();
-    select('pilot-light');
-    expect(stylesheet().textContent).toBe(applied);
-    clearSkinSettings(window, 'classic');
+    select('classic');
     expect(stylesheet()).toBeNull();
-    expect(document.head.hasAttribute('data-emulsify-settings')).toBe(false);
+    rememberSkinSelection('classic');
+    expect(createStorybookTheming({ skins }).initialGlobals.skin).toBe(
+      'classic',
+    );
+    select(preview.name);
+    expect(stylesheet().textContent).toContain('--content-width: 65rem');
+    clearSkinPreview();
+    expect(stylesheet()).toBeNull();
+    expect(document.head.hasAttribute('data-emulsify-skin-preview')).toBe(
+      false,
+    );
+    expect(readSkinPreview()).toBeNull();
   } finally {
-    window.localStorage.clear();
     window.sessionStorage.clear();
+  }
+});
+
+test('restored files must pass the same checks as downloads and have an installed parent', () => {
+  try {
+    const key = 'emulsify:skin-preview:/';
+    for (const file of [
+      { ...preview, name: 'air' },
+      { ...preview, settings: { '--content-width': 'foo; color:red;' } },
+    ]) {
+      expect(() => applySkinPreview(file)).toThrow();
+      window.sessionStorage.setItem(
+        key,
+        JSON.stringify({ file, selection: file.name }),
+      );
+      expect(readSkinPreview()).toBeNull();
+    }
+    window.sessionStorage.setItem(key, 'not JSON');
+    expect(readSkinPreview()).toBeNull();
+    applySkinPreview(preview);
+    expect(initialSkin('air', new Set(['air']))).toBe('air');
+    expect(initialSkin('classic', new Set(['classic']))).toBe(preview.name);
+  } finally {
+    clearSkinPreview();
   }
 });
 
@@ -256,17 +280,9 @@ test('waits for Serif only on stories using the applied heading face', async () 
   } = createStorybookTheming({
     skins: { activeSkin: 'air', skins: [{ name: 'air', label: 'Air' }] },
   });
-  const css = writeSkinSettingsFile(
-    {
-      skin: 'air',
-      version: '2.0.0',
-      root: { '--ff-heading': '"Source Serif 4", Georgia, serif' },
-    },
-    { tokens },
-  );
   const story = {
     id: 'components-teaser-examples--on-backgrounds',
-    globals: { skin: 'air' },
+    globals: { skin: preview.name },
   };
   let requests = 0;
   const original = Object.getOwnPropertyDescriptor(document, 'fonts');
@@ -301,10 +317,9 @@ test('waits for Serif only on stories using the applied heading face', async () 
     ],
   });
   try {
-    writeSkinSettingsDraft(window, css, { tokens });
     await preload(story);
-    applySkinSettings(window, css, { tokens });
-    await preload({ ...story, id: 'guides-skin-settings--skin-settings' });
+    applySkinPreview({ ...preview, extends: 'air' });
+    await preload({ ...story, id: 'guides-skin-builder--skin-builder' });
     await preload({ ...story, globals: { skin: 'none' } });
     expect(requests).toBe(0);
     let ready = false;
@@ -321,6 +336,7 @@ test('waits for Serif only on stories using the applied heading face', async () 
     expect(await preload(story)).toEqual({});
     expect(requests).toBe(2);
   } finally {
+    clearSkinPreview();
     document.head.removeAttribute('data-emulsify-skin');
     if (original) Object.defineProperty(document, 'fonts', original);
     else delete document.fonts;
@@ -343,20 +359,12 @@ test('a canceled Serif preview cannot apply its late stylesheet', async () => {
       loadSkinStyles: () => promise,
     },
   });
-  const css = writeSkinSettingsFile(
-    {
-      skin: 'classic',
-      version: '2.0.0',
-      root: { '--ff-heading': '"Source Serif 4", Georgia, serif' },
-    },
-    { tokens },
-  );
   const controller = new AbortController();
   try {
-    applySkinSettings(window, css, { tokens });
+    applySkinPreview(preview);
     const loading = preload({
       id: 'components-typography-heading--heading',
-      globals: { skin: 'classic' },
+      globals: { skin: preview.name },
       abortSignal: controller.signal,
     });
     controller.abort();
@@ -366,7 +374,7 @@ test('a canceled Serif preview cannot apply its late stylesheet', async () => {
     expect(document.head.dataset.emulsifySkin).toBe('air');
     expect(document.head.querySelector('style[data-emulsify-skin]')).toBeNull();
   } finally {
-    clearSkinSettings(window, 'classic');
+    clearSkinPreview();
     document.head.removeAttribute('data-emulsify-skin');
     document.head.querySelector('style[data-emulsify-skin]')?.remove();
     window.localStorage.clear();
@@ -374,7 +382,7 @@ test('a canceled Serif preview cannot apply its late stylesheet', async () => {
   }
 });
 
-test('unlayered previews ignore unavailable URL and Skin Settings choices', async () => {
+test('unlayered previews ignore unavailable URL and Skin Builder choices', async () => {
   const {
     loaders: [preload],
     decorators: [decorate],
@@ -389,7 +397,7 @@ test('unlayered previews ignore unavailable URL and Skin Settings choices', asyn
     },
   });
   const story = {
-    id: 'guides-skin-settings--skin-settings',
+    id: 'guides-skin-builder--skin-builder',
     globals: { skin: 'classic', colorway: 'system' },
   };
   try {
@@ -397,9 +405,7 @@ test('unlayered previews ignore unavailable URL and Skin Settings choices', asyn
     decorate(() => 'preview', story);
     expect(document.head.dataset.emulsifySkin).toBe('air');
     expect(document.head.hasAttribute('data-emulsify-system')).toBe(true);
-    window.dispatchEvent(
-      new CustomEvent('emulsify:skin-settings-skin-change', { detail: 'none' }),
-    );
+    selectSkin('none');
     expect(document.head.dataset.emulsifySkin).toBe('air');
     story.globals.colorway = tokens.defaultColorway;
     decorate(() => 'preview', story);
