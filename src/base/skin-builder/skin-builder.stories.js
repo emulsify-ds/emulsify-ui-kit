@@ -8,13 +8,14 @@ import {
 import { initSkinPreview, loadSkinPreview } from './preview.js';
 import template from './skin-builder.twig';
 
-// Some starters omit the source assets directory from Storybook's static
-// files. Let Vite bundle just the installed photos, leaving missing ones out.
+// Storybook serves /assets before Vite in development, so an eager import
+// gets an image instead of a module. Only load the bundled URLs in a build:
+// the standalone starter's build has no other copy of these photos.
 const gallery = '../../../assets/images/example/gallery/';
 const photos = import.meta.env
   ? import.meta.glob(
       '../../../assets/images/example/gallery/{aurora,amazon-river-thumb,patagonia-thumb,namib-dunes-thumb}.webp',
-      { query: '?url', import: 'default', eager: true },
+      { query: '?url', import: 'default' },
     )
   : null;
 const previewPhotos = {};
@@ -24,9 +25,8 @@ for (const name of [
   'patagonia-thumb',
   'namib-dunes-thumb',
 ]) {
-  previewPhotos[name] = photos
-    ? photos[gallery + name + '.webp']
-    : './assets/images/example/gallery/' + name + '.webp';
+  if (!photos || gallery + name + '.webp' in photos)
+    previewPhotos[name] = './assets/images/example/gallery/' + name + '.webp';
 }
 
 export default {
@@ -35,6 +35,13 @@ export default {
   loaders: [
     async () => {
       await loadSkinPreview();
+      if (!import.meta.env.DEV) {
+        await Promise.all(
+          Object.keys(previewPhotos).map(async (name) => {
+            previewPhotos[name] = await photos[gallery + name + '.webp']();
+          }),
+        );
+      }
       // Core reattaches behaviors after a toolbar change, including when
       // Storybook reuses the current story without replaying it.
       window.Drupal.behaviors.skinBuilder = {
