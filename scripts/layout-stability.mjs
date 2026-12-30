@@ -38,6 +38,9 @@ const { values } = parseArgs({
 });
 const globals = storybookGlobals(values);
 
+// GitHub Pages serves Storybook in a project folder. Test there so a
+// root-relative asset URL fails here before it reaches the public site.
+const pagesBase = '/emulsify-ui-kit/';
 const buildDir = values['storybook-dir'];
 const { entries } = JSON.parse(
   await readFile(join(buildDir, 'index.json'), 'utf8'),
@@ -499,7 +502,7 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
     await page.setRequestInterception(true);
     if (args === rollingStats.args)
       await page.evaluateOnNewDocument(watchRollingStats);
-    const url = new URL('/iframe.html', baseUrl);
+    const url = new URL(pagesBase + 'iframe.html', baseUrl);
     url.search = new URLSearchParams({
       id,
       viewMode: 'story',
@@ -653,6 +656,7 @@ const server = await startPaletteServer(
     const vite = await preview({
       configFile: false,
       appType: 'mpa',
+      base: pagesBase,
       build: { outDir },
       preview: {
         host: '127.0.0.1',

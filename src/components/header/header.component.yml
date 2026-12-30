@@ -79,7 +79,7 @@ props:
           minimum: 1
           default: null
       examples:
-        - src: /assets/images/logo-text-monochrome.svg
+        - src: assets/images/logo-text-monochrome.svg
           alt: Emulsify UI Kit home
           url: /
           width: 175

@@ -302,11 +302,9 @@ Load the shim first as a regular script in the head. Load the generated scripts 
 <script type="module" src="/dist/js/forms/form-input/form-input.js"></script>
 ```
 
-### Deploy to Netlify
+### Publish your own copy on GitHub Pages
 
-This will make your own copy of the repo and push the code to Netlify, where you can review the UI kit.
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/emulsify-ds/emulsify-ui-kit)
+Fork this repository. In your fork, go to **Settings → Pages** and choose **GitHub Actions** as the source. Open the **Actions** tab and enable workflows. Select **Deploy Emulsify site to Pages** and run it on the default branch.
 
 ## Connecting components with Figma
 
