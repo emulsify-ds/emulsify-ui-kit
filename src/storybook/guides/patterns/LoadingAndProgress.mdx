@@ -1,0 +1,75 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import PatternCanvas from './PatternCanvas.component.js';
+
+<Meta title="Guides/Patterns/Loading and Progress" />
+
+<main className="sb-pattern-guide">
+
+# Loading and Progress
+
+Help people tell whether a task is still running, how much work remains and what to do if it fails.
+
+## Choose at a Glance
+
+<table aria-label="Choose at a Glance">
+  <thead>
+    <tr>
+      <th scope="col">You Want To</th>
+      <th scope="col">Use</th>
+      <th scope="col">Not For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Prevent a second submission</th>
+      <td>A busy <a href="./?path=/docs/components-cta--docs" target="_top">CTA</a></td>
+      <td>Blocking the whole page</td>
+    </tr>
+    <tr>
+      <th scope="row">Refresh one area</th>
+      <td>A named <a href="./?path=/docs/components-loading--docs" target="_top">Loading</a> ring beside it</td>
+      <td>A response that takes less than a second</td>
+    </tr>
+    <tr>
+      <th scope="row">Show how much work remains</th>
+      <td>A <a href="./?path=/docs/components-loading--docs" target="_top">Loading</a> bar with a percentage</td>
+      <td>A job with no known total</td>
+    </tr>
+    <tr>
+      <th scope="row">Report success or failure</th>
+      <td>A live <a href="./?path=/docs/components-status--docs" target="_top">Status</a></td>
+      <td>Reading out every percentage change</td>
+    </tr>
+  </tbody>
+</table>
+
+## Keep the Wait Local
+
+For a quick response, show the result directly. Wait about a second before showing a progress indicator to avoid a flash. If a second click could duplicate an order, make the button busy immediately. The kit has no skeleton screens. Use Loading beside the changing region and keep the rest of the page available.
+
+## Build a One-Minute Report
+
+A report that takes a minute can show how many workshops it has processed. Calculate the percentage from completed workshops and the known total. If that total is missing, use a ring with a label such as “Counting registrations”. In this shortened example, choose **Resume report** to watch the count change, then build it again.
+
+<PatternCanvas storyId="guides-patterns-examples-loading-and-progress--loading-and-progress" title="Resume a workshop attendance report" />
+
+## Announce the Result
+
+The busy CTA announces the start and keeps focus. Put `aria-busy="true"` on the region being updated and an empty live Status outside it. Keep the progress bar’s accessible value in step with its visible percentage. Clear the busy states on success or failure, then update Status so people hear the outcome once.
+
+## Offer a Way Back
+
+If the report stops, keep the chosen dates and explain what to try next. For example, “We couldn’t reach the registration service. Try again in a minute.” Leave the message beside the retry button. The kit has no toast. See <a href="./?path=/docs/guides-patterns-notifications--docs" target="_top">Notifications</a> for messages that need attention.
+
+## Check Before You Ship
+
+- Try a quick response and a slow one. Check that the page stays usable.
+- Press the start button twice and confirm that only one job runs.
+- Compare the spoken and visible percentage. Check that focus stays on the button.
+- Interrupt a job and retry it without reentering the details.
+
+## Drupal and WordPress
+
+In Drupal, follow the <a href="./?path=/docs/components-loading--docs" target="_top">Loading</a> recipe to keep the accessible value in sync with core’s progress updates. In WordPress, pass a translated label from the theme and update the bar when the server reports progress.
+
+</main>

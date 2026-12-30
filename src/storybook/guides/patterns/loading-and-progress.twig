@@ -1,0 +1,24 @@
+{% set report__attributes = { class: ['sb-pattern-example'] } %}
+{% set report__row_attributes = { class: ['sb-pattern-example__row'] } %}
+{% set report__result_attributes = { id: 'attendance-results', 'aria-busy': 'false' } %}
+<div {{ add_attributes(report__attributes) }}>
+  {{ include('emulsify-ui-kit:loading', {
+    loading__attributes: { id: 'attendance-progress' },
+    loading__style: 'bar',
+    loading__label: 'Workshop attendance report',
+    loading__show_label: true,
+    loading__value: 40,
+    loading__show_value: true,
+    loading__message: 'Paused after 2 of 5 workshops.',
+  }, with_context: false) }}
+  <div {{ add_attributes(report__row_attributes) }}>
+    {{ include('emulsify-ui-kit:cta', {
+      cta__element: 'button',
+      cta__text: 'Resume report',
+      cta__busy_label: 'Counting registrations',
+      cta__modifiers: ['primary'],
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:status', { status__live: true }, with_context: false) }}
+  </div>
+  <div {{ add_attributes(report__result_attributes) }}></div>
+</div>

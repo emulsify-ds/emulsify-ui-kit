@@ -56381,6 +56381,287 @@ exports[`Guides/Patterns/Examples/Actions Actions 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Guides/Patterns/Examples/Forms Forms 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="half"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <form
+          aria-label="Contact details"
+          class="forms sb-pattern-example"
+          novalidate=""
+        >
+          <section
+            aria-labelledby="contact-errors-heading"
+            class="error-summary js-error-summary"
+            data-error-summary-focus="false"
+            id="contact-errors"
+            tabindex="-1"
+          >
+            <div
+              class="error-summary__header"
+            >
+              <svg
+                aria-hidden="true"
+                class="error-summary__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                />
+              </svg>
+              <h2
+                class="error-summary__heading error-summary__heading--h3 heading"
+                data-heading-style="h3"
+                id="contact-errors-heading"
+              >
+                There is a problem
+              </h2>
+            </div>
+            <ul
+              class="error-summary__list"
+            >
+              <li>
+                <a
+                  class="error-summary__link js-error-summary__link"
+                  href="#contact-email"
+                >
+                  Enter an email address like alex@example.org.
+                </a>
+              </li>
+            </ul>
+          </section>
+          <div
+            class="form-input"
+          >
+            <div
+              class="form-item form-type-text js-form-item js-form-type-text"
+            >
+              <label
+                class="form-item__label"
+                for="contact-name"
+              >
+                Name
+              </label>
+              <input
+                autocomplete="name"
+                class="form-item__textfield"
+                id="contact-name"
+                name="contact-name"
+                type="text"
+                value="Alex Chen"
+              />
+            </div>
+          </div>
+          <div
+            class="form-input"
+          >
+            <div
+              class="form-item form-item--error form-type-email js-form-item js-form-type-email"
+            >
+              <label
+                class="form-item__label form-required js-form-required"
+                for="contact-email"
+              >
+                Email address 
+                <span
+                  class="forms__required"
+                >
+                  (required)
+                </span>
+              </label>
+              <div
+                class="form-input__control"
+              >
+                <input
+                  aria-describedby="contact-email--description contact-email--error"
+                  aria-invalid="true"
+                  autocomplete="email"
+                  class="form-item__textfield"
+                  id="contact-email"
+                  name="contact-email"
+                  required=""
+                  type="email"
+                  value="alex"
+                />
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                  />
+                </svg>
+              </div>
+              <div
+                class="form-item--error-message"
+                id="contact-email--error"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                  />
+                </svg>
+                <div>
+                  Enter an email address like alex@example.org.
+                </div>
+              </div>
+              <div
+                class="description form-item__description"
+                id="contact-email--description"
+              >
+                 We’ll send your application receipt here. 
+              </div>
+            </div>
+          </div>
+          <div
+            class="sb-pattern-example__row"
+          >
+            <button
+              class="cta cta--primary"
+              data-cta-busy-label="Loading"
+              data-cta-variant="primary"
+              type="submit"
+            >
+              <span
+                class="cta__label"
+              >
+                Check details
+              </span>
+            </button>
+            <div
+              aria-atomic="true"
+              aria-live="polite"
+              class="js-status status"
+              data-status-live="true"
+              role="status"
+            />
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Guides/Patterns/Examples/Loading and Progress LoadingAndProgress 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="half"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="sb-pattern-example"
+        >
+          <div
+            class="loading"
+            data-loading-show-label="true"
+            data-loading-size="medium"
+            data-loading-style="bar"
+            id="attendance-progress"
+          >
+            <div
+              class="loading__label"
+              id="attendance-progress-label"
+            >
+              Workshop attendance report
+            </div>
+            <div
+              aria-hidden="true"
+              class="loading__percentage"
+            >
+              40%
+            </div>
+            <div
+              aria-describedby="attendance-progress-message"
+              aria-labelledby="attendance-progress-label"
+              aria-valuemax="100"
+              aria-valuemin="0"
+              aria-valuenow="40"
+              class="loading__track"
+              role="progressbar"
+            >
+              <div
+                class="loading__fill"
+                style="--loading-value: 40%"
+              />
+            </div>
+            <div
+              class="loading__message"
+              id="attendance-progress-message"
+            >
+              Paused after 2 of 5 workshops.
+            </div>
+          </div>
+          <div
+            class="sb-pattern-example__row"
+          >
+            <button
+              class="cta cta--primary"
+              data-cta-busy-label="Counting registrations"
+              data-cta-variant="primary"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Resume report
+              </span>
+            </button>
+            <div
+              aria-atomic="true"
+              aria-live="polite"
+              class="js-status status"
+              data-status-live="true"
+              role="status"
+            />
+          </div>
+          <div
+            aria-busy="false"
+            id="attendance-results"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Guides/Patterns/Examples/Navigation Navigation 1`] = `
 <DocumentFragment>
   <div

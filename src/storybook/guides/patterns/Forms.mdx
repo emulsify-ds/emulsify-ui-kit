@@ -1,0 +1,90 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import PatternCanvas from './PatternCanvas.component.js';
+
+<Meta title="Guides/Patterns/Forms" />
+
+<main className="sb-pattern-guide">
+
+# Forms
+
+Help people give the answers you need and fix mistakes without losing their work.
+
+## Choose at a Glance
+
+<table aria-label="Choose at a Glance">
+  <thead>
+    <tr>
+      <th scope="col">You Want To</th>
+      <th scope="col">Use</th>
+      <th scope="col">Not For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Submit related answers together</th>
+      <td><a href="./?path=/docs/components-forms-kitchen-sink-form--docs" target="_top">Forms</a> with a submit <a href="./?path=/docs/components-cta--docs" target="_top">CTA</a></td>
+      <td>Searching a site</td>
+    </tr>
+    <tr>
+      <th scope="row">Ask one question</th>
+      <td><a href="./?path=/docs/components-forms-form-inputs--docs" target="_top">Form Input</a></td>
+      <td>Explaining a whole process</td>
+    </tr>
+    <tr>
+      <th scope="row">Find content by keyword</th>
+      <td><a href="./?path=/docs/components-forms-search--docs" target="_top">Search</a></td>
+      <td>Filtering choices in one field</td>
+    </tr>
+    <tr>
+      <th scope="row">Explain an optional term</th>
+      <td><a href="./?path=/docs/components-tooltip--docs" target="_top">Tooltip</a> on an info button</td>
+      <td>Errors or required instructions</td>
+    </tr>
+    <tr>
+      <th scope="row">Show an example on request</th>
+      <td><a href="./?path=/docs/components-disclosure--docs" target="_top">Disclosure</a></td>
+      <td>A rule everyone needs</td>
+    </tr>
+    <tr>
+      <th scope="row">Point to mistakes after submission</th>
+      <td><a href="./?path=/docs/components-forms-error-summary--docs" target="_top">Error Summary</a> with inline errors</td>
+      <td>A network failure</td>
+    </tr>
+    <tr>
+      <th scope="row">Outline a long application</th>
+      <td><a href="./?path=/docs/components-process-list--docs" target="_top">Process List</a></td>
+      <td>Saving answers between steps</td>
+    </tr>
+  </tbody>
+</table>
+
+## Match the Field to the Answer
+
+Use a text field for a name, an email field for an address and a textarea for a longer answer. For one choice, show radios if the options fit or a searchable select for a long list. Use checkboxes when several answers can apply. Group related choices in a fieldset with the question as its legend.
+
+## Keep Instructions Visible
+
+Label each field, mark required fields in text and set `required`. Put a format or file size limit in the field’s help text so people can see it as they type. Save Tooltip for an optional definition and Disclosure for longer help such as a sample application.
+
+## Split an Application Into Three Parts
+
+Start with a numbered Process List so applicants can gather what they need. Use its step names as the form headings. Ask for contact details first, collect supporting documents second, then show the answers for review. Label the second form “Step 2 of 3” and save answers between steps so people can go back and edit. Reserve **Submit application** for the final step.
+
+## Help People Fix a Mistake
+
+After a failed submission, focus Error Summary above the fields. Link each message to the field and repeat the same correction beside it. Keep the other answers. In this example, follow the error link, enter `alex@example.org` and choose **Check details**. A live <a href="./?path=/docs/components-status--docs" target="_top">Status</a> confirms the check. The example sends nothing.
+
+<PatternCanvas storyId="guides-patterns-examples-forms--forms" title="Check contact details and correct an email address" />
+
+## Check Before You Ship
+
+- Tab through the fields in reading order and submit with the keyboard.
+- Check that a screen reader announces the label, required state, help and error.
+- Follow each summary link and confirm that focus lands on the right control.
+- Go back a step and check that earlier answers are still there.
+
+## Drupal and WordPress
+
+In Drupal, keep Form API’s rendered fields and hidden values. Map validation errors to the control IDs that appear in the page. In WordPress, keep the form plugin’s validation and render one summary. If you build your own form, validate on the server and return the submitted values with the errors.
+
+</main>
