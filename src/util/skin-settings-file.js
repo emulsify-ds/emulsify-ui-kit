@@ -63,7 +63,7 @@ function publicHookName(name) {
  * @param {object} [context.components] - Component and layout index.
  * @returns {Map<string, string|null>} Names mapped to their required type, if any.
  */
-function allowedProperties({ tokens, components }) {
+export function allowedProperties({ tokens, components }) {
   const names = new Map();
   for (const { name, tier, type } of tokens.reference) {
     if (property.test(name) && (tier === 'skin' || densityToken.test(name)))
@@ -221,6 +221,32 @@ export function parseSkinSettingsFile(
       'The skin settings header requires a skin slug, UI Kit version, and settings object.',
     );
 
+  const { root, notice } = readRules(
+    source.slice(match[0].length),
+    { tokens, components },
+    metadata.settings.overrides,
+    migrate,
+  );
+  return {
+    skin: metadata.skin,
+    version: metadata.version,
+    settings: metadata.settings,
+    root,
+    ...(notice && { notice }),
+  };
+}
+
+/**
+ * Validate the declarations shared by portable CSS and generated skin modules.
+ * @param {string} source - Root rule and any local hook rule.
+ * @param {object} context - Installed token and component indexes.
+ * @param {object} context.tokens - Token reference and installed skins.
+ * @param {object} [context.components] - Component and layout index.
+ * @param {object} [overrides] - Stored controls from a portable file.
+ * @param {boolean} [migrate] - Whether a legacy import can drop retired hooks.
+ * @returns {object} Valid declarations and any migration notice.
+ */
+function readRules(source, { tokens, components }, overrides, migrate) {
   const names = allowedProperties({ tokens, components });
   const roles = new Set();
   for (const { name, tier } of tokens.reference) {
@@ -231,7 +257,7 @@ export function parseSkinSettingsFile(
     )
       roles.add(name);
   }
-  const rules = readCustomPropertyBlocks(source.slice(match[0].length), true);
+  const rules = readCustomPropertyBlocks(source, true);
   if (rules.length === 0)
     throw new Error('The skin settings file requires a :root rule.');
   const root = {};
@@ -249,7 +275,7 @@ export function parseSkinSettingsFile(
       root[name] = value;
     }
   }
-  const notice = retireHooks(root, metadata.settings.overrides, migrate);
+  const notice = retireHooks(root, overrides, migrate);
   for (const [name, value] of Object.entries(root)) {
     if (!names.has(name)) {
       throw new Error(
@@ -279,13 +305,43 @@ export function parseSkinSettingsFile(
         'Container hooks must repeat exactly the role-based declarations from :root.',
       );
   }
-  return {
-    skin: metadata.skin,
-    version: metadata.version,
-    settings: metadata.settings,
-    root,
-    ...(notice && { notice }),
-  };
+  return { root, notice };
+}
+
+/**
+ * Write role-dependent properties again where a Container selects its colors.
+ * @param {object} root - Custom properties from the skin or a portable file.
+ * @returns {string} Stylesheet without metadata or a surrounding layer.
+ */
+function writeRules(root) {
+  const rules = [writeCustomPropertyRule(':root', root)];
+  const local = localHooks(root);
+  if (Object.keys(local).length)
+    rules.push(writeCustomPropertyRule(localScope, local));
+  return rules.join('\n\n');
+}
+
+/**
+ * Validate skin.json settings before embedding them in generated Sass.
+ * @param {object} settings - Spacing, widths, and public hooks.
+ * @param {object} context - Installed token and component indexes.
+ * @returns {string} Rules to emit after the skin's token definitions.
+ */
+export function skinPackageRules(settings, context) {
+  if (!isRecord(settings))
+    throw new Error('Skin settings must be a custom property map.');
+  if (!Object.keys(settings).length) return '';
+  const css = writeRules(settings);
+  if (css.includes('#{'))
+    throw new Error('Skin settings cannot contain Sass interpolation.');
+  readRules(css, context);
+  for (const { name, tier } of context.tokens.reference) {
+    if (tier === 'skin' && Object.hasOwn(settings, name))
+      throw new Error(
+        `Put ${name} in the skin's token files instead of settings.`,
+      );
+  }
+  return css;
 }
 
 /**
@@ -307,11 +363,7 @@ export function writeSkinSettingsFile(
     version: kitVersion,
     settings,
   }).replaceAll('*/', '*\\u002f');
-  const rules = [writeCustomPropertyRule(':root', root)];
-  const local = localHooks(root);
-  if (Object.keys(local).length)
-    rules.push(writeCustomPropertyRule(localScope, local));
-  const css = `/* emulsify-skin-settings: ${json} */\n\n${rules.join('\n\n')}\n`;
+  const css = `/* emulsify-skin-settings: ${json} */\n\n${writeRules(root)}\n`;
   parseSkinSettingsFile(css, context);
   return css;
 }

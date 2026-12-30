@@ -14,6 +14,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
+import { tmpdir } from 'node:os';
 import {
   basename,
   dirname,
@@ -25,6 +26,7 @@ import {
   sep,
 } from 'node:path';
 import { parseArgs } from 'node:util';
+import { skinPackageRules } from '../src/util/skin-settings-file.js';
 
 const root = realpathSync(new URL('../', import.meta.url));
 const projectFile = join(root, 'project.emulsify.json');
@@ -480,6 +482,7 @@ function addSkin(directory, skins, name, options, buildTokens, slots, dryRun) {
     extends: inheritedParent,
     assets,
     hooks,
+    settings,
   } = copy ? inherited.data : {};
   const data = {
     name,
@@ -488,6 +491,7 @@ function addSkin(directory, skins, name, options, buildTokens, slots, dryRun) {
     extends: parent ?? inheritedParent,
     assets: assets ?? [],
     hooks: hooks ?? [],
+    settings,
   };
   const folders = new Set(slots.map((slot) => beside(slot, name)));
   // The token build refreshes every installed skin, including the parent.
@@ -625,10 +629,48 @@ function removeSkin(name, skins, active, configured, structure) {
   return [...assets, ...skin.sources].map(remove);
 }
 
-function checkSkins(skins, structure) {
+function skinContext(skins, structure, buildTokens) {
+  const index = join(structure.base, 'tokens', 'tokens.json');
+  let tokens;
+  if (checked(index, 'isFile')) {
+    tokens = readJson(index);
+  } else {
+    // A new install may have no generated files yet. Even a dry run should
+    // validate the file without writing to the working tree.
+    const temp = mkdtempSync(join(tmpdir(), 'emulsify-skin-'));
+    try {
+      execFileSync(process.execPath, [buildTokens, '--out', temp], {
+        cwd: root,
+      });
+      tokens = JSON.parse(readFileSync(join(temp, 'tokens.json'), 'utf8'));
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  }
+  tokens.skins = Object.fromEntries(
+    [...skins].map(([name, skin]) => [name, skin.data]),
+  );
+  return {
+    tokens,
+    components: readJson(join(structure.components, 'components.json'), true),
+  };
+}
+
+function checkSkins(skins, structure, buildTokens) {
   const slots = installedSlots(structure, skins);
+  let context;
   for (const skin of skins.values()) {
     skinChain(skins, skin.data.name);
+    if (skin.data.settings !== undefined) {
+      context ??= skinContext(skins, structure, buildTokens);
+      try {
+        skinPackageRules(skin.data.settings, context);
+      } catch (error) {
+        throw new Error(
+          `Invalid settings in ${skin.data.name}/skin.json. ${error.message}`,
+        );
+      }
+    }
     for (const path of assetPaths(skin)) {
       if (!checked(path, 'isDirectory'))
         throw new Error(
@@ -708,6 +750,7 @@ function run() {
   const config = readJson(projectFile);
   const src = join(root, 'src');
   const sourceRoot = checked(src, 'isDirectory') ? src : root;
+  const buildTokens = join(sourceRoot, 'tokens', 'build-tokens.mjs');
   const directory = join(sourceRoot, 'skins');
   const settingsFile = join(directory, 'skins.json');
   const settings = readJson(settingsFile, true);
@@ -733,7 +776,7 @@ function run() {
         skins,
         names[0],
         options,
-        join(sourceRoot, 'tokens', 'build-tokens.mjs'),
+        buildTokens,
         installedSlots(structurePaths(config, sourceRoot), skins),
         dryRun,
       );
@@ -794,7 +837,7 @@ function run() {
     }
     case 'check':
       skinChain(skins, active.name);
-      checkSkins(skins, structurePaths(config, sourceRoot));
+      checkSkins(skins, structurePaths(config, sourceRoot), buildTokens);
       return;
     default:
       throw new Error(usage);

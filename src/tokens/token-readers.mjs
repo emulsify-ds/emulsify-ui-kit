@@ -176,16 +176,17 @@ function styleReferences(source, typography, mixins, seen = new Set()) {
   return names;
 }
 
-export async function readPublicTokenHooks(project, entries) {
+export async function readComponentIndex(project) {
   const path = new URL('src/components/components.json', project);
-  let index;
   try {
-    index = JSON.parse(await readFile(path, 'utf8'));
+    return JSON.parse(await readFile(path, 'utf8'));
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
-    return [];
+    return {};
   }
+}
 
+export function publicTokenHooks(index, entries) {
   const existing = new Set(entries.map(({ name }) => name));
   const hooks = new Map();
   for (const { name: component, styling } of [

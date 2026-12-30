@@ -809,6 +809,76 @@ test('only a moving press label reads the settle curve', (t) => {
   }
 });
 
+test('skin settings inherit, stay in the skin layer and rebind local color roles', (t) => {
+  const root = fixture(t);
+  const parent = join(classic, 'skin.json');
+  const settings = {
+    '--space-16': '1.25rem',
+    '--space-section': '3rem',
+    '--cta-background-color': 'var(--clr-link)',
+  };
+  writeJson(root, parent, { ...readJson(root, parent), settings });
+  run(root, ['new', 'demo', '--extends', 'classic']);
+  const child = join(demo, 'skin.json');
+  const changes = {
+    '--content-width': '80rem',
+    '--space-section': '4rem',
+    '--cta-background-color': 'var(--clr-highlight)',
+  };
+  writeJson(root, child, { ...readJson(root, child), settings: changes });
+  run(root, [], { file: 'src/tokens/build-tokens.mjs' });
+  run(root, ['check']);
+  const built = readJson(root, 'src/base/tokens/tokens.json');
+  assert.deepEqual(built.skins.classic.settings, settings);
+  assert.deepEqual(built.skins.demo.settings, { ...settings, ...changes });
+  const compile = (skin) =>
+    compileString("@use 'base/tokens-skin';", {
+      loadPaths: [join(root, 'src')],
+      importers: [createSkinImporter({ projectDir: root, skin })],
+    }).css;
+  const css = compile('demo');
+  assert.match(
+    css,
+    /@layer emulsify\.base\.skin \{[\s\S]+--r-md: .+;[\s\S]+--content-width: 80rem;/u,
+  );
+  assert.match(css, /--space-16: 1\.25rem;/u);
+  assert.match(css, /--space-section: 4rem;/u);
+  assert.match(
+    css,
+    /:where\(\[data-component-colorway\]\) \{\s*--cta-background-color: var\(--clr-highlight\);\s*\}/u,
+  );
+  assert.equal(css.match(/--cta-background-color:/gu).length, 2);
+  assert.doesNotMatch(compile('classic'), /--content-width:|--clr-highlight/u);
+  assert.doesNotMatch(compile('none'), /--space-section:/u);
+  run(root, ['new', 'copy', '--copy', 'demo']);
+  assert.deepEqual(
+    readJson(root, 'src/skins/copy/skin.json').settings,
+    changes,
+  );
+});
+
+test('skin:check and the build reject invalid settings before writing CSS', (t) => {
+  const root = fixture(t);
+  const file = 'src/tokens/build-tokens.mjs';
+  const path = join(classic, 'skin.json');
+  const metadata = readJson(root, path);
+  run(root, [], { file });
+  const css = read(root, beside(classic, skinTokens));
+  for (const settings of [
+    [],
+    { '--unknown': '2rem' },
+    { '--cta-background-color': '#123456' },
+    { '--space-16': '1rem; --clr-link: red' },
+    { '--space-16': '"#{2px + 1px}"' },
+    { '--r-md': '1rem' },
+  ]) {
+    writeJson(root, path, { ...metadata, settings });
+    assert.match(run(root, ['check'], { status: 1 }), /classic\/skin\.json/u);
+    assert.match(run(root, [], { file, status: 1 }), /classic\/skin\.json/u);
+    assert.equal(read(root, beside(classic, skinTokens)), css);
+  }
+});
+
 test('a child overrides one skin token without changing the inherited tokens', (t) => {
   const root = fixture(t);
   const build = 'src/tokens/build-tokens.mjs';
