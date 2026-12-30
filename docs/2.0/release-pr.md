@@ -58,11 +58,11 @@ Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Em
 - [x] **148–160** — Refine components from the December review: motion, links, navigation, Table, Process List, Tags, Tabs, Loading, Colorway Builder, Structure only and the agent guides.
 - [x] **161–163** — Add Tab Navigation and Action Menu, and run the strict render and the docs' Drupal recipes on Drupal 12.
 - [x] **164–169** — Split CI checks, compare screenshots, review licensing, add Tooltip, build skins and document patterns.
-- [ ] **143 → 105** — Test Core’s release branch and the CLI candidate after Core C6/C7 and CLI L2/L3. Repeat the full integration matrix on the exact candidate.
+- [ ] **143 → 105** — Step 143 pinned [Core `447c6f3`](https://github.com/emulsify-ds/emulsify-core/commit/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff) and [CLI `595facd`](https://github.com/emulsify-ds/emulsify-cli/commit/595facd5b138279a69f8179e8fdb337375efec6b). In 105, repeat the full integration matrix on the merged candidate using the [recorded inputs](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#143-release-candidates).
 - [ ] **G3 · 165 → R1** — Review the release candidate’s **storybook-gallery** artifact from Full tests and record approval. Use [Visual changes](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/testing.md#review-visual-changes) to review individual pull requests. Record the result in Accessibility status.
 - [ ] **G4 · 142 → R1** — Run the [screen-reader sessions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/screen-reader-sessions.md) with VoiceOver in Safari on macOS and NVDA in Firefox on Windows. Record the results in Accessibility status.
 - [ ] **G5 · R1** — Record how Figma and Tokens Studio compare with the kit’s DTCG sources ([#280](https://github.com/emulsify-ds/emulsify-ui-kit/pull/280)). Finish the indexed upgrade guide.
-- [ ] **G1 · R2–R3** — Land [Core #370](https://github.com/emulsify-ds/emulsify-core/pull/370). Once Core 5.0.0 and CLI 2.6.0 publish, verify the kit with both npm releases. Both starters follow kit 2.0.0.
+- [ ] **G1 · R2–R3** — Once Core 5.0.0 and CLI 2.6.0 publish, verify the kit with both npm releases. Both starters follow kit 2.0.0.
 - [ ] **R6** — Refresh the API baseline, reconcile the release record, archive the planning notes and verify the final candidate before merging.
 
 ## After 2.0: the starters

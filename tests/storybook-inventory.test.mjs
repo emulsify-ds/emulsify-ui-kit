@@ -1,7 +1,10 @@
 /** @file Checks Storybook inventory comparisons without launching a browser. */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compareInventories } from '../scripts/storybook-inventory.mjs';
+import {
+  checkSidebar,
+  compareInventories,
+} from '../scripts/storybook-inventory.mjs';
 
 const story = 'components-accordion--accordion';
 const docs = 'components-accordion--docs';
@@ -64,6 +67,23 @@ const before = {
     },
   },
 };
+
+test('checks visible and hidden stories against the expanded sidebar', () => {
+  const entries = [
+    { id: docs },
+    { id: story, tags: ['dev', 'test'] },
+    { id: added, tags: ['test'] },
+  ];
+  checkSidebar(entries, before.sidebar);
+  assert.throws(
+    () => checkSidebar(entries, [{ id: docs }]),
+    /Missing sidebar item/,
+  );
+  assert.throws(
+    () => checkSidebar(entries, [...before.sidebar, { id: added }]),
+    /Unexpected sidebar item/,
+  );
+});
 
 test('ignores object key order at every depth', () => {
   const after = structuredClone(before);

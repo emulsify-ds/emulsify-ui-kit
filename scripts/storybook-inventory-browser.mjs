@@ -36,7 +36,7 @@ export async function sidebarTree() {
   });
 }
 
-export function previewReady({ id, type }) {
+export function previewReady({ id, type, tags }) {
   const frame = document.querySelector(
     '#storybook-preview-iframe',
   )?.contentDocument;
@@ -46,7 +46,11 @@ export function previewReady({ id, type }) {
       frame.querySelector('.sb-errordisplay')?.innerText || 'Preview error',
     );
   }
-  if (
+  // A !dev story opens by URL with the usual toolbar and addon panels, but
+  // has no sidebar row to select. Check the rendered frame's identity instead.
+  if (tags && !tags.includes('dev')) {
+    if (new URL(frame.URL).searchParams.get('id') !== id) return false;
+  } else if (
     document.querySelector('#storybook-explorer-tree [data-selected=true]')
       ?.dataset.itemId !== id
   )
