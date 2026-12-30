@@ -22,7 +22,7 @@ nvm use 26
 npm pkg get scripts
 ```
 
-Add missing entries and replace a legacy starter `tokens:build` that calls `tokens:transform` and `style-dictionary:build`. Preserve equivalent project wrappers. The two token commands are shared with the colorway guide.
+Add missing entries and replace a legacy starter `tokens:build` that calls `tokens:transform` and `style-dictionary:build`. Preserve equivalent project wrappers.
 
 ```sh
 npm install -D 'style-dictionary@^5.8.0'
@@ -50,7 +50,7 @@ Rebuild tokens after adding or removing skins or colorways. Look for `Active ski
 
 ## 3. Choose a starting point
 
-With a [Skin Builder](../styling.md#skin-builder) file and its parent installed, run `npm run skin:new -- --from harbor.skin.json`, then `npm run skin:use -- harbor`. Edit spacing, widths and hooks in `skin.json` under `settings`.
+To design in Storybook, run `emulsify extra add skin-builder` in the theme and restart Storybook. With a [Skin Builder](../styling.md#skin-builder) file and its parent installed, run `npm run skin:new -- --from harbor.skin.json`, then `npm run skin:use -- harbor`. Edit spacing, widths and hooks in `skin.json` under `settings`.
 
 Replace `orchard` and `Orchard` throughout with a unique lowercase slug and a human label. For a distinct design or a bare install, create a fresh skin. This creates `src/skins/orchard/skin.json` and an empty tokens directory, then rebuilds the token modules.
 

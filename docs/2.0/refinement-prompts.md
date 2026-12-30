@@ -1197,6 +1197,105 @@ feature branch and verify that it uploads the build, skips deployment
 and leaves the live site unchanged.
 ```
 
+### 172 Optional Storybook tools
+
+```text
+Implement only 172 on 2.0/172-optional-tools. Follow the working agreement
+in docs/2.0/refinement-prompts.md. Confirm that 171 is merged here, and
+that L5 and L6 are merged into the CLI's feat/skins-and-themes. Then move
+EMULSIFY_CLI_COMMIT to that CLI revision.
+
+GOAL
+
+Install Icon Browser, Skin Builder and Colorway Builder only when a
+project picks them. Today every project gets all three with src/base and
+src/util. Leave the files where they are and keep the story IDs. The CLI
+leaves a file out of a folder copy when an extra declares it.
+
+MANIFEST
+
+Add `extras` to system.emulsify.json with a `tools` group and these items.
+The CLI's docs/systems.md describes the format.
+
+icon-browser needs cta, forms, heading and list
+  src/base/icons/icons.stories.js
+  src/base/icons/material-symbols.twig
+  src/base/icons/sb-material-symbols.scss
+  src/util/material-symbols-browser.js
+  src/util/material-symbols/
+
+skin-builder needs forms
+  src/base/skin-builder/
+  src/util/skin-builder.js
+  src/util/skin-builder-design-exports.js and its test
+  src/util/skin-builder-fields.js and its test
+  src/util/skin-builder-fonts.js and its test
+  the shared helpers
+
+colorway-builder needs forms
+  src/base/colorway-builder/
+  src/util/colorway-builder.js
+  src/util/colorway-builder-design-exports.js and its test
+  src/util/storybook-colorway-builder-transfer.js
+  src/util/storybook-colorway-file.js and its test
+  the shared helpers
+
+Both builders declare the shared helpers
+  src/util/storybook-download.js
+  src/util/storybook-theming-specimen.js
+  src/util/zip-store.js and its test
+
+Three files look like part of a tool, but every project needs them
+  src/base/icons/icons.twig, for the Icon component's story
+  src/base/_editor-controls.twig, for Base's Motion story and
+    src/util/storybook-editor-controls.js
+  src/util/behaviors.js, for WordPress and standalone sites
+
+Rename src/base/icons/_material-symbols.scss to sb-material-symbols.scss
+and remove its @use from sb-icons.scss. Otherwise Sass fails in a project
+without the Icon Browser.
+
+CONTRACT TEST
+
+Add a test that reads the manifest and follows imports in JavaScript, MDX,
+Twig and Sass. It protects projects each time someone adds an extra. Fail
+when:
+
+- a file that every project gets imports a file that an extra declares
+- an extra imports a file that isn't its own, isn't in every project, and
+  isn't in a component from its `dependency` list
+- a declared path doesn't exist
+
+Allow optional references, such as import.meta.glob and includes with
+ignore_missing.
+
+CI
+
+- Add STARTER_EXTRAS to the install-starter action, empty by default.
+- In verify-install.mjs, check that each selected extra is installed and
+  owned, and that no file from an unselected extra is present.
+- Give the standalone essentials job `tools`, because verify-editors.mjs
+  opens both builders. Give another install job `icon-browser` alone.
+- In a job with every component installed, run `emulsify extra add tools`
+  and `emulsify extra remove tools`. The lock must match its earlier
+  contents.
+- In upgrade.mjs, check that the step 97 project still has all three tools.
+
+DOCS
+
+- Say how to add a tool wherever the docs assume Base installed it. Check
+  README, the Theming guide, docs/styling.md, both agent guides and the
+  migration guide. Update the `base` description in the manifest.
+- Add --extras to the README's install table.
+- In docs/storybook-conventions.md, add "Add a tool or guide". A new one
+  needs its files, a manifest entry and a passing contract test. For a
+  library built from the kit, explain how to bring a tool along: copy its
+  files, its entry and the components it needs, then change the
+  emulsify-ui-kit: prefix to the library's name.
+- Add this step to the roadmap and this prompt to refinement-prompts.md.
+  Add extras to what R3 verifies in the published CLI.
+```
+
 ## Postponed prompts
 
 Keep these for the release phase. Resume only after 105 and an explicit decision to resume. The kit releases after Core 5.0.0 and CLI 2.6.0. [The starters](#after-20-the-starters) follow the kit. Publication and merging require separate authorization.
@@ -1244,7 +1343,10 @@ kit 2.0.0.
 ```text
 After R2, implement only R3 on 2.0/r3-cli-release. Follow the working
 agreement in docs/2.0/refinement-prompts.md. Verify published Emulsify
-CLI 2.6.0 supports 97b's colorway commands and upgrade behavior. If it
+CLI 2.6.0 supports 97b's colorway commands and upgrade behavior. Check
+172's extras with no selection, one tool and the tools group. Verify
+extra list, add and remove, shared file ownership, exact lock restoration
+on a full install and retention of all three tools on upgrade. If it
 does not, report the gap and keep the existing pin and minimum
 unchanged. Once verified, replace CI's packed branch build with the
 published package, set minimumCliVersion to the verified minimum, and

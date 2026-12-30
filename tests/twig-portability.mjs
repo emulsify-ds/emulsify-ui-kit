@@ -120,10 +120,34 @@ function attributeKey(tokens, firstArgument) {
   return undefined;
 }
 
-function* includeTargets(source) {
+// Limit the options to this call. An optional nested include doesn't make
+// the template that contains it optional.
+function ignoresMissing(tokens, start) {
+  let depth = 0;
+  let argument = 1;
+  for (let i = start; i < tokens.length; i += 1) {
+    if (['(', '{', '['].includes(tokens[i])) depth += 1;
+    if ([')', '}', ']'].includes(tokens[i])) depth -= 1;
+    if (!depth) break;
+    if (depth === 1 && tokens[i] === ',') argument += 1;
+    // Twig's named argument or the kit's third-argument options map.
+    if (
+      (depth === 1 || (depth === 2 && argument === 3)) &&
+      tokens[i] === 'ignore_missing' &&
+      [':', '='].includes(tokens[i + 1]) &&
+      tokens[i + 2] === 'true'
+    )
+      return true;
+  }
+  return false;
+}
+
+function* includeTargets(source, requiredOnly = false) {
   for (const { tag, tokens } of twigExpressions(source)) {
     if (tag === 'include' || tag === 'embed') {
       const [target, next] = tokens;
+      if (requiredOnly && next === 'ignore' && tokens[2] === 'missing')
+        continue;
       const end = tokens.length === 2 && ['-', '~'].includes(next);
       yield {
         kind: tag,
@@ -138,6 +162,7 @@ function* includeTargets(source) {
         token === 'include' &&
         tokens[index + 1] === '(' &&
         tokens[index - 1] !== '.' &&
+        !(requiredOnly && ignoresMissing(tokens, index + 1)) &&
         !(tag === 'macro' && index === 0)
       ) {
         yield {
@@ -156,8 +181,8 @@ function literalReference(target) {
   return quote === '"' && reference.includes('#{') ? undefined : reference;
 }
 
-export function* twigIncludeReferences(source) {
-  for (const { target } of includeTargets(source)) {
+export function* twigIncludeReferences(source, { requiredOnly = false } = {}) {
+  for (const { target } of includeTargets(source, requiredOnly)) {
     const reference = literalReference(target);
     if (reference) yield reference;
   }

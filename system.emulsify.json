@@ -69,7 +69,7 @@
           "name": "base",
           "path": "./src/base",
           "destinationPath": "./src/base",
-          "description": "Shared Sass functions, mixins, base styles, and the Storybook Colorway Builder and Skin Builder guides."
+          "description": "Shared Sass functions, mixins, base styles and Storybook examples. Choose optional tools separately."
         },
         {
           "name": "layout",
@@ -210,6 +210,79 @@
           }
         ],
         "rebuild": "npm run tokens:build"
+      },
+      "extras": {
+        "groups": [
+          {
+            "name": "tools",
+            "label": "Tools"
+          }
+        ],
+        "items": [
+          {
+            "name": "icon-browser",
+            "group": "tools",
+            "label": "Icon Browser",
+            "description": "Find a Material Symbol, open its SVG and copy the Twig include.",
+            "dependency": ["cta", "forms", "heading", "list"],
+            "directories": [
+              { "path": "src/util/material-symbols" }
+            ],
+            "files": [
+              { "path": "src/base/icons/icons.stories.js" },
+              { "path": "src/base/icons/material-symbols.twig" },
+              { "path": "src/base/icons/sb-material-symbols.scss" },
+              { "path": "src/util/material-symbols-browser.js" }
+            ]
+          },
+          {
+            "name": "skin-builder",
+            "group": "tools",
+            "label": "Skin Builder",
+            "description": "Preview and download a skin based on Air or Classic.",
+            "dependency": ["forms"],
+            "directories": [
+              { "path": "src/base/skin-builder" }
+            ],
+            "files": [
+              { "path": "src/base/utility/sb-builder-controls.scss" },
+              { "path": "src/util/skin-builder.js" },
+              { "path": "src/util/skin-builder-design-exports.js" },
+              { "path": "src/util/skin-builder-design-exports.test.js" },
+              { "path": "src/util/skin-builder-fields.js" },
+              { "path": "src/util/skin-builder-fields.test.js" },
+              { "path": "src/util/skin-builder-fonts.js" },
+              { "path": "src/util/skin-builder-fonts.test.js" },
+              { "path": "src/util/storybook-download.js" },
+              { "path": "src/util/storybook-theming-specimen.js" },
+              { "path": "src/util/zip-store.js" },
+              { "path": "src/util/zip-store.test.js" }
+            ]
+          },
+          {
+            "name": "colorway-builder",
+            "group": "tools",
+            "label": "Colorway Builder",
+            "description": "Create, test and download a colorway from five colors.",
+            "dependency": ["forms"],
+            "directories": [
+              { "path": "src/base/colorway-builder" }
+            ],
+            "files": [
+              { "path": "src/base/utility/sb-builder-controls.scss" },
+              { "path": "src/util/colorway-builder.js" },
+              { "path": "src/util/colorway-builder-design-exports.js" },
+              { "path": "src/util/colorway-builder-design-exports.test.js" },
+              { "path": "src/util/storybook-colorway-builder-transfer.js" },
+              { "path": "src/util/storybook-colorway-file.js" },
+              { "path": "src/util/storybook-colorway-file.test.js" },
+              { "path": "src/util/storybook-download.js" },
+              { "path": "src/util/storybook-theming-specimen.js" },
+              { "path": "src/util/zip-store.js" },
+              { "path": "src/util/zip-store.test.js" }
+            ]
+          }
+        ]
       },
       "files": [
         {

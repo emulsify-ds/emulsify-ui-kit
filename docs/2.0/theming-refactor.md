@@ -160,6 +160,8 @@ Colorway CSS can override the project's shared palette and target individual Con
 
 ### Storybook and the editors
 
+The kit previews all three [Storybook tools](../../README.md#choose-storybook-tools). In a theme, choose `--extras tools` during installation or run `emulsify extra add` with one or more tool names. The toolbar, Motion story and installed icon gallery work without the tools.
+
 | Surface | What the person using it can do |
 | --- | --- |
 | Preview toolbar | Choose **Skin**, **Container Colorway** and **Container Colorway Variation**. Preserve Storybook's own tools. Remove Brand, Settings and Lens. |
@@ -262,7 +264,7 @@ Release steps use the R prefix, so new refinement steps can take any free number
 
 - [x] [R1 · Docs](refinement-prompts.md#r1-docs) · `2.0/r1-docs` · [#392](https://github.com/emulsify-ds/emulsify-ui-kit/pull/392) — [Rehearse the starter installs](integration-checks.md#r1-guide-rehearsal), index the [upgrade from 1.x](../migration-2.0.md#upgrade-in-order) and record pending reviews.
 - [ ] [R2 · Published Core](refinement-prompts.md#r2-published-core) · `2.0/r2-core-release` — Pin Emulsify Core 5.0 from npm once published.
-- [ ] [R3 · Published CLI](refinement-prompts.md#r3-published-cli) · `2.0/r3-cli-release` — Adopt published Emulsify CLI 2.6.0 with colorway support and declare the minimum.
+- [ ] [R3 · Published CLI](refinement-prompts.md#r3-published-cli) · `2.0/r3-cli-release` — Verify colorways, extras and upgrades with published Emulsify CLI 2.6.0 and declare the minimum.
 - [ ] [R6 · Release](refinement-prompts.md#r6-release) · `2.0/r6-release` — Complete the release review for [PR #190](https://github.com/emulsify-ds/emulsify-ui-kit/pull/190) after the published dependencies are verified.
 
 ### After 2.0: the starters
@@ -386,3 +388,4 @@ Release the starters after Core 5.0.0, CLI 2.6.0 and kit 2.0.0.
 - [x] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck-143` · [#391](https://github.com/emulsify-ds/emulsify-ui-kit/pull/391) — [Recheck the candidate](integration-checks.md#integration-after-step-143) after steps 131–169.
 - [x] [170 · Skin Builder in development](refinement-prompts.md#170-skin-builder-in-development) · `2.0/170-skin-builder-dev` · [#393](https://github.com/emulsify-ds/emulsify-ui-kit/pull/393) — [Fix the photo imports](integration-checks.md#findings-and-fixes) and check every story file on the dev server.
 - [x] [171 · GitHub Pages](refinement-prompts.md#171-github-pages) · `2.0/171-github-pages` · [#394](https://github.com/emulsify-ds/emulsify-ui-kit/pull/394) — [Publish Storybook on GitHub Pages](../storybook-conventions.md#github-pages) and check asset URLs under the project folder.
+- [x] [172 · Optional Storybook tools](refinement-prompts.md#172-optional-storybook-tools) · `2.0/172-optional-tools` · [#395](https://github.com/emulsify-ds/emulsify-ui-kit/pull/395) — [Choose tools individually](../../README.md#choose-storybook-tools), verify their imports and ownership, and preserve existing installs.

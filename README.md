@@ -28,7 +28,7 @@ Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git depende
 
 ### Use the Emulsify CLI
 
-The examples below target the 2.0 release. Until R2 and R3, the kit pins [Core `447c6f3`](https://github.com/emulsify-ds/emulsify-core/commit/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff) from `codex/release-5.0.0` and CI builds [CLI `595facd`](https://github.com/emulsify-ds/emulsify-cli/commit/595facd5b138279a69f8179e8fdb337375efec6b). For a prerelease install, [build the same CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout.
+The examples below target the 2.0 release. Until R2 and R3, the kit pins [Core `447c6f3`](https://github.com/emulsify-ds/emulsify-core/commit/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff) from `codex/release-5.0.0` and CI builds [CLI `ddbb317`](https://github.com/emulsify-ds/emulsify-cli/commit/ddbb317b66d418dba5e25f40b8127c53babf17ef). For a prerelease install, [build the same CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout.
 
 To install the same Core revision, export `KIT` to the absolute path of the kit checkout. In the starter, replace the Core install command below with these commands. The `--allow-git=root` flag lets npm 12 fetch this direct Git dependency for this install.
 
@@ -39,16 +39,26 @@ npm install --allow-git=root "@emulsify/core@$core"
 
 After the last npm install, check `package.json` and the root entry and Core `resolved` URL in `package-lock.json` against `$core`. npm 11 can turn the HTTPS URL into a GitHub shorthand or an SSH URL. Restore the full `git+https` URL with the pinned commit in those fields if needed, then run `npm ci --allow-git=root` and check that the lock stays unchanged.
 
-Choose the design when running `emulsify system install`. The `--all` flag selects components. Skin and colorway choices are independent.
+Choose the design and Storybook tools when running `emulsify system install`. The `--all` flag selects every component. Tool, skin and colorway choices are independent.
 
 | Install flags | Result |
 | --- | --- |
-| No design flags | Air and all four colorways |
+| First install with no flags below | Air, all four colorways and no optional tools |
 | `--skin classic` | Classic with Inter and all four colorways |
 | `--skin none --colorways none` | Structure only, using System colors with no bundled fonts or textures |
 | `--colorways cast-iron` | Air with only Cast Iron |
+| `--extras tools` | Icon Browser, Skin Builder and Colorway Builder |
+| `--extras icon-browser` | Icon Browser alone |
+| `--extras skin-builder,colorway-builder` | Both builders |
+| `--extras none` | No tools, even on reinstall |
 
 Use `--colorways cast-iron,sea-salt` for a subset, `--colorways all` for every colorway, or `--colorways none` for System colors. Run the token build after installation and after changing colorways. It regenerates the CSS tokens, schema choices and Twig defaults from the installed files.
+
+#### Choose Storybook tools
+
+The kit’s own Storybook shows all three tools under **Guides**. In an installed project, run `emulsify extra list` to see your choices. Add one tool with `emulsify extra add icon-browser`, both builders with `emulsify extra add colorway-builder skin-builder` or all three with `emulsify extra add tools`. Restart Storybook after a change.
+
+The CLI installs missing component dependencies and remembers the selection in `emulsify.lock.json`. Run `emulsify extra remove icon-browser` to remove one tool or `emulsify extra remove tools` to remove all three. Components stay installed. Shared files stay while another tool needs them.
 
 ### Start from today's starters
 
@@ -343,7 +353,7 @@ Add `src/tokens/brand.tokens.json` for project color and foundation overrides. P
 
 ### Preview colorways in Storybook
 
-Base installs **Guides → Colorway Builder** and **Guides → Skin Builder**. The kit requires Emulsify Core 5.0 or later. Add Skin, Container Colorway and Container Colorway Variation in `config/emulsify-core/storybook/preview.js`. Storybook reads the colorway labels, order and default from the generated tokens. With no installed names, the toolbar offers System.
+The toolbar works with or without the [optional Storybook tools](#choose-storybook-tools). Add Skin, Container Colorway and Container Colorway Variation in `config/emulsify-core/storybook/preview.js`. Storybook reads the colorway labels, order and default from the generated tokens. With no installed names, the toolbar offers System.
 
 For live draft choices, copy the kit’s [colorway-toolbar directory](config/emulsify-core/storybook/colorway-toolbar) into `config/emulsify-core/storybook/` alongside `main.js`. Keep its two files together. In `main.js`, import `fileURLToPath` from `node:url` and append `fileURLToPath(new URL('./colorway-toolbar/', import.meta.url))` to the existing `addons` array. The kit already includes this addon. Set `colorwayToolbar: true` in `preview.js` when using it. Without the addon, omit that option to keep Storybook’s built-in installed choices.
 
@@ -400,7 +410,9 @@ To enable component Docs with the pinned Core draft, run `npm install -D -E stor
 
 Keep Core’s static directories when adding the [starter’s Embed frames and favicon](#3-enable-storybook-and-build).
 
-Merge these annotations with any globals and decorators you already export. In **Guides → Colorway Builder**, name a new colorway and choose five seeds. Check both variations, then choose **Apply to Storybook** to try the snapshot in this tab. **Remove Preview** restores the installed choices. Choose **Download**, save `<name>.tokens.json` in `src/colorways/`, run `npm run tokens:build` and restart Storybook. Edit installed mappings in their own files.
+Merge these annotations with any globals and decorators you already export. To try both builders, run `emulsify extra add colorway-builder skin-builder` in the project root and restart Storybook.
+
+In **Guides → Colorway Builder**, name a new colorway and choose five seeds. Check both variations, then choose **Apply to Storybook** to try the snapshot in this tab. **Remove Preview** restores the installed choices. Choose **Download**, save `<name>.tokens.json` in `src/colorways/`, run `npm run tokens:build` and restart Storybook. Edit installed mappings in their own files.
 
 Open **Guides → Skin Builder**, start from Air or Classic and name your new skin, for example Harbor. Try a different heading font, corner size and spacing in the live preview. Choose **Apply to Storybook** to try Harbor on other pages in this tab. Use the toolbar to compare skins and colorways. **Remove Preview** keeps your draft.
 

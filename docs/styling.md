@@ -769,6 +769,8 @@ Use `?path=/story/components-tags--tags&args=showColorAccents:!true&globals=colo
 
 ## Colorway Builder
 
+In an installed theme, run `emulsify extra add colorway-builder` and restart Storybook. The kit’s own Storybook includes both [optional builders](../README.md#choose-storybook-tools).
+
 Open **Guides → Colorway Builder** to create one new colorway. To edit an installed one, change its `light` and `dark` mappings in `src/colorways/<name>.tokens.json`. Edit `src/colorways/palette.tokens.json` only for changes that should reach every mapping that references a shared step.
 
 1. Enter a name such as `night-sky`. The editor checks the slug and shows the toolbar label **Night Sky**. Choose a name that is free in this project.
@@ -812,6 +814,8 @@ Color hooks accept a role such as `var(--clr-link)` or a `color-mix()` that comb
 Run `npm run tokens:check -- --settings ./studio-settings.css` to validate the file. Load it alongside the compiled CSS for its starting skin. Use this format when the site cannot rebuild its assets.
 
 ## Skin Builder
+
+In an installed theme, run `emulsify extra add skin-builder` and restart Storybook. Install Air or Classic first if you started from [Structure only](../README.md#start-with-structure-only).
 
 Open **Guides → Skin Builder**. Choose Air or Classic under **Start From** and give the new skin a name. For example, Harbor uses the folder `src/skins/harbor/`. Choose a name you have not installed. Switching parents in the builder or toolbar keeps shared edits, lists anything dropped and offers **Undo**. If you see a prompt to choose a skin, select an installed Air or Classic in the **Skin** toolbar. [Install and preview setup](../README.md#preview-colorways-in-storybook)
 

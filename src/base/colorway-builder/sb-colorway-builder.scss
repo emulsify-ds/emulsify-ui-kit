@@ -40,22 +40,9 @@ $editor-insets: 12, 20, 24, 40, 48;
     margin-block-start: min(space(16), 1.5rem);
   }
 
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: min(space(12), 1rem);
-    margin-block: min(space(12), 1rem);
-  }
-
-  &__actions > *,
   .grid__inner > * {
     min-inline-size: 0;
     max-inline-size: 100%;
-  }
-
-  &__fallback-group > summary {
-    cursor: pointer;
-    min-block-size: target-size(24);
   }
 
   &__fallback-scroll {

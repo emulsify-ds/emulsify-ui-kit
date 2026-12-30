@@ -94,6 +94,16 @@ Open a colorway variation to compare a Teaser card, a text field, and an Offcanv
   />
 </Unstyled>
 
+## Install Storybook tools in your theme
+
+The kit’s own Storybook includes all three tools. In an installed theme, run the command for each tool you want from the project root.
+
+- **Colorway Builder** — `emulsify extra add colorway-builder`
+- **Skin Builder** — `emulsify extra add skin-builder`
+- **Icon Browser** — `emulsify extra add icon-browser`
+
+To add all three at once, run `emulsify extra add tools`. Restart Storybook and open **Guides**. Use `emulsify extra list` to check which tools are installed.
+
 ## Add a named colorway
 
 Run `npm run colorway:new -- studio` to start a colorway with the default role mappings. Edit its light and dark roles in `src/colorways/studio.tokens.json`. Set `colorways` and `defaultColorway` in `src/colorways/colorways.json`, then run `npm run tokens:build` to regenerate the selectors, Storybook choices, and schema enums. A project overlay can also add colorways and choose the default through `$extensions["org.emulsify"]`.

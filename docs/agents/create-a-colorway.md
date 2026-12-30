@@ -58,6 +58,8 @@ Review the `Would create` lines before writing. Expect `Created src/colorways/ni
 
 ### With a person in Storybook
 
+In an installed theme, run `emulsify extra add colorway-builder` and restart Storybook. The kit already includes the tool.
+
 1. Open **Guides → Colorway Builder**. Enter the slug and confirm its display label.
 2. Enter the five seeds. Review the adjustment notes, side-by-side previews and **Contrast Details**. Use **Fine-tune** to adjust individual roles if necessary.
 3. With the [toolbar addon](../../README.md#preview-colorways-in-storybook), choose **Apply to Storybook**. Try both variations in a component and a full page. **Remove Preview** restores installed choices. A saved draft or preview is local to the browser.

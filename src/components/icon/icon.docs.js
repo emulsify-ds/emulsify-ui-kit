@@ -48,7 +48,7 @@ Use familiar symbols and add visible text when a symbol may have more than one m
 
 ### Add a Material Symbol
 
-1. Search the Icon Browser under Guides.
+1. In an installed theme, run \`emulsify extra add icon-browser\` and restart Storybook. Search for the symbol under **Guides → Icon Browser**.
 2. Select **Open SVG** for the symbol you want.
 3. Save the artwork in \`assets/icons/\` with a kebab-case filename, such as \`arrow-forward.svg\`. Record its source and license in \`assets/icons/README.md\`.
 4. Use the row's copy button for the Twig include, or pass the filename without \`.svg\` as \`icon__name\`.

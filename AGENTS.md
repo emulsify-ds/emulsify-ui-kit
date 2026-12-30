@@ -23,7 +23,7 @@ npm install --prefix "$scratch/prefix" "$scratch"/emulsify-cli-*.tgz
 export PATH="$scratch/prefix/node_modules/.bin:$PATH"
 ```
 
-Air and all colorways are the defaults. [Choose a skin and colorways](README.md#use-the-emulsify-cli), configure the [project scripts](README.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build`. Keep `emulsify.lock.json`.
+Air and all colorways are the defaults. Fresh installs omit Icon Browser, Skin Builder and Colorway Builder. Choose [Storybook tools](README.md#choose-storybook-tools) with `--extras tools` or add one later with `emulsify extra add skin-builder`. [Choose a skin and colorways](README.md#use-the-emulsify-cli), configure the [project scripts](README.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build`. Keep `emulsify.lock.json`.
 
 | Command | Use |
 | --- | --- |
@@ -72,7 +72,7 @@ Review Visual changes for each PR. Save inventory and computed style captures fo
 | Path | Purpose |
 | --- | --- |
 | `src/components/` | Component source, metadata, templates, styles, scripts, docs, stories, and the full and compact component indexes. |
-| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Storybook editors live in `colorway-builder/` and `skin-builder/`. The Twig namespace is `@base`. Reuse `@base/_editor-controls.twig` for initial and dynamic editor controls. |
+| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. Declare [optional tools](docs/storybook-conventions.md#add-a-tool-or-guide) and their shared files in the system manifest. The Twig namespace is `@base`. Reuse `@base/_editor-controls.twig` for initial and dynamic editor controls. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | DTCG foundation sources, the neutral skin contract in `skin.tokens.json`, overlay loading, and the token build and checks. |
 | `src/colorways/` | The DTCG palette, named color role mappings, and their order and default. |

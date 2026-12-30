@@ -53,9 +53,9 @@ jobs:
           - { check: install (Drupal Classic), platform: drupal, skin: classic }
           - { check: install (Drupal Cast Iron), platform: drupal, colorways: cast-iron }
           - { check: install (Drupal two colorways), platform: drupal, colorways: 'sea-salt,pilot-light' }
-          - { check: install (WordPress), platform: wordpress }
+          - { check: install (WordPress), platform: wordpress, extras: icon-browser }
           - { check: install (standalone), platform: none }
-          - { check: install (standalone essentials), platform: none, essentials: true }
+          - { check: install (standalone essentials), platform: none, essentials: true, extras: tools }
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
       PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
@@ -66,6 +66,7 @@ jobs:
       STARTER_SKIN: ${{ matrix.skin || 'air' }}
       STARTER_COLORWAYS: ${{ matrix.colorways || 'all' }}
       STARTER_ESSENTIALS: ${{ matrix.essentials && 'true' || 'false' }}
+      STARTER_EXTRAS: ${{ matrix.extras || '' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
