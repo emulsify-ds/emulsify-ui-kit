@@ -39,7 +39,8 @@ CI compares the public API across revisions and flags undeclared breaking change
 Drupal projects can deploy generated components and shared assets without source files.
 Use Drupal 11.3 or later in 11.x or Drupal 12 with Emulsify 7.3 and Emulsify Tools 2.2.
 Emulsify Tools resolves all four Twig namespaces without the Components module.
-See docs/migration-2.0.md for the upgrade from 1.x.
+Follow Upgrade in order and the breaking-change index in docs/migration-2.0.md for 1.x.
+See Start from today's starters in README.md for Drupal, WordPress and standalone setup.
 
 BREAKING CHANGE: Use Node.js 26.13.0 or later, @emulsify/core ^5.0.0, Emulsify CLI 2.6.0 or later
 and a compatible starter for your platform. Drupal and WordPress starter releases follow kit 2.0.0.

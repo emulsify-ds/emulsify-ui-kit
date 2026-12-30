@@ -29,11 +29,13 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 
 ## Requirements
 
-The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsify CLI 2.6.0 or later. The [Drupal](https://github.com/emulsify-ds/emulsify-drupal/releases) and [WordPress](https://github.com/emulsify-ds/emulsify-wordpress/releases) starters release after Core 5.0.0, CLI 2.6.0 and kit 2.0.0. Neither blocks publication. Until the starters release, follow the [candidate setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/README.md#requirements).
+The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsify CLI 2.6.0 or later. The [Drupal](https://github.com/emulsify-ds/emulsify-drupal/releases) and [WordPress](https://github.com/emulsify-ds/emulsify-wordpress/releases) starters release after Core 5.0.0, CLI 2.6.0 and kit 2.0.0. Neither blocks publication. For Drupal, WordPress and standalone projects, [start from today's starters](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/README.md#start-from-todays-starters).
 
 Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. Emulsify Tools resolves the kit’s Twig namespaces. The Components module is optional on Drupal 11.
 
 ## Breaking changes
+
+[Upgrade in order](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#upgrade-in-order) or look up a specific change in the [index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#breaking-change-index).
 
 - [Update the toolchain and review GPL-2.0-or-later](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#requirements). [Back up edited files before upgrading a Drupal theme](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#upgrade-an-existing-1x-drupal-project).
 - [Move Foundation to Base](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#paths-and-namespaces), [update cascade layers](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#cascade-layers) and [deploy the generated directories](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#deploy-the-drupal-build).
@@ -67,11 +69,11 @@ Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Em
 
 ## After 2.0: the starters
 
-- [ ] **F6 · R4 and R5** — After kit 2.0.0 publishes, correct the Drupal starter defaults, smoke-test a deployed page, verify WordPress child theme overrides and prepare WP2. Verify each starter with the published packages.
+- [ ] **F6 · R4 and R5** — After kit 2.0.0, update both starters to Node 26, Core 5 and the current token and Storybook setup. For Drupal, fix the logo, shared libraries, Twig paths and layered defaults. Test a deployed page without source. For WordPress, register nested roots, asset directories, the behavior shim and Timber options. Verify child overrides and prepare WP2. Test both with published packages.
 
 ## Verification
 
-Read the [integration results and open findings](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#integration-after-step-143) and follow the [guide to PR and full tests](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/testing.md). Snapshot discovery alone does not count as visual approval.
+Read the [starter and upgrade rehearsal](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#r1-guide-rehearsal), [integration results and open findings](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/integration-checks.md#integration-after-step-143) and follow the [guide to PR and full tests](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/testing.md). Snapshot discovery alone does not count as visual approval.
 
 ## History
 

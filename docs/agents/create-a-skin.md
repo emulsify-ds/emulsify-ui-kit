@@ -46,7 +46,7 @@ npm run skin:check
 npm run build
 ```
 
-Rebuilding first removes stale generated colorway choices. Look for `Active skin: none` on a bare install, a count of checked packages and slots, and Vite’s `✓ built in` line. Check `src/components/components.summary.json` against local files. Use the map for slots, hooks, selectors and stories.
+Rebuild tokens after adding or removing skins or colorways. Look for `Active skin: none` on a bare install, a count of checked packages and slots, and Vite’s `✓ built in` line. Check `src/components/components.summary.json` against local files. Use the map for slots, hooks, selectors and stories.
 
 ## 3. Choose a starting point
 
@@ -117,7 +117,7 @@ npm run tokens:build
 3. Heading establishes the hierarchy. Apply heading tokens to the size selectors, respecting semantic levels.
 4. Teaser combines typography, links and surfaces. Test image, card and inverse cases. Allow a gap such as 0.5rem between metadata labels and values. Keep content and overlay links usable.
 5. Header brings navigation into the page. Check open menus, keyboard focus and sticky states.
-6. Forms has several slots. Check Form Input separately. Give the whole form a solid background role and body ink, including labels, legends and validation messages over gradients. Use body ink for error text where the error color fails contrast. Pair an error-colored edge with explicit wording. Guard text styles by type. Keep inline padding for icons. Let floating and contained wrappers own field paint, with transparent inner inputs. Type into the fields and check label clearance.
+6. Check Forms and Form Input separately. Give the whole form solid paint and body ink. Try `padding: space(8)` on `.forms` to keep headings over that surface on gradients. Use body ink for error text where the error color fails contrast. Pair an error-colored edge with explicit wording. Guard text styles by type. Keep inline padding for icons. Let floating and contained wrappers own field paint, with transparent inner inputs. Type into the fields and check label clearance.
    - For four readable rows on `select[multiple]:not([size])`, use border-box on the select **and its options**. With a 1px edge and 0.5rem padding, try `min-block-size: calc(1rem + 2px + 4 * 2rem + 3 * 0.25rem)`. Give options 2rem minimum height, zero margin, `padding: 0 0.5rem` and 0.25rem between siblings. Keep explicit sizes. Verify selected and unselected text contrast with and without focus, even if axe reports overlap. Never ignore the finding.
 7. Walk the remaining installed slots in the map. Track each as styled, inherited or intentionally structural. Include layouts and nested components.
 

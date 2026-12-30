@@ -36,6 +36,8 @@ Work on a branch in a copy of the theme. Keep the original site available for co
 
 Use Node.js 26.13.0 or later for local builds, containers, CI and Storybook hosting. The 2.0 release requires Emulsify Core 5.0 or later and Emulsify CLI 2.6.0 or later. For prerelease builds, [install the pinned CLI and Core revision](../README.md#use-the-emulsify-cli). Check Core’s HTTPS commit in `package-lock.json` and the CLI revision in [pack-cli](../.github/actions/pack-cli/action.yml).
 
+[Start from today's starters](../README.md#start-from-todays-starters) lists the extra build and platform settings for Drupal, WordPress and standalone projects. When upgrading in place, keep your existing project and use its name in the examples.
+
 For Drupal, use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. See [Deploy the Drupal build](#deploy-the-drupal-build) for the theme configuration.
 
 The CLI rewrites component IDs to the project's machine name and installs `@arraypress/waveform-player` at `2.1.0` with Audio Player. If you copy source by hand, install `@arraypress/waveform-player@2.1.0` in your theme before building. [Component npm package guide](component-npm-packages.md)
@@ -78,7 +80,7 @@ An inherited `--offcanvas-modal-width` now overrides the width preset selected w
 
 For a custom design, [create a skin](agents/create-a-skin.md) and [create a colorway](agents/create-a-colorway.md). Use the [component map](agents/component-map.md) for the kit revision you installed.
 
-Air is the default skin for builds and Storybook. It uses Mona Sans, glass surfaces, and violet and gold accents from the colorway roles. To keep the 1.x design with Inter, install with `--skin classic`. After a default install, run `emulsify skin add classic` followed by `emulsify skin use classic`. Restart the development build and Storybook. In layered builds, pick **Classic** in the **Skin** toolbar to compare installed skins. With [unlayered CSS](styling.md#cascade-layers), rebuild Storybook for each skin.
+Air is the default skin for builds and Storybook. It uses Mona Sans, glass surfaces, and violet and gold accents from the colorway roles. To keep the 1.x design with Inter, install with `--skin classic`. After a default install, run `emulsify skin add classic` followed by `emulsify skin use classic`. Run `npm run tokens:build` after adding or removing skins. Restart the development build and Storybook. In layered builds, pick **Classic** in the **Skin** toolbar to compare installed skins. With [unlayered CSS](styling.md#cascade-layers), rebuild Storybook for each skin.
 
 The CLI records `system.skin` in `project.emulsify.json`. Use `emulsify skin list` to see available and installed skins, `emulsify skin use none` to disable the design, and `emulsify skin remove classic` to remove an inactive, unmodified Classic and its unshared assets.
 
@@ -478,7 +480,7 @@ Replace includes and embeds of component main templates with quoted IDs. In the 
 
 Keep paths for layout primitives, partials such as `@components/forms/_input.twig`, and Storybook-only templates. Keep the context isolated with `with_context: false` or `only`. Drupal now validates props on nested component IDs. Supply each required prop with the type declared in the schema.
 
-With the Emulsify WordPress 2.0.0 parent theme, register `src/components/navigation` and `src/components/forms` as component roots so short IDs such as `'my_theme:main'`, `'my_theme:form-input'`, and `'my_theme:search'` resolve. [WordPress setup](../README.md#use-the-emulsify-cli)
+With the Emulsify WordPress 2.0.0 parent theme, register `src/components/navigation` and `src/components/forms` as component roots so short IDs such as `'my_theme:main'`, `'my_theme:form-input'`, and `'my_theme:search'` resolve. [WordPress setup](../README.md#start-from-todays-starters)
 
 ### Template inputs
 
@@ -1370,6 +1372,10 @@ Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook
 1. If you declare a Storybook addon, also declare `storybook` at Core’s exact patch to avoid a second copy from peer resolution. Match directly declared Storybook packages, including [the Docs addon](../README.md#preview-colorways-in-storybook), to Core’s exact patch. Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
 2. Remove `--no-open` from `storybook dev`. Set toolbar defaults in `initialGlobals` and the starting viewport in `initialGlobals.viewport.value`. Move `parameters.options.storySort` to `storySorts` in the main configuration and `parameters.componentSubtitle` to `parameters.docs.subtitle`.
 3. Check existing story links, controls and Docs in both the dev server and the static build. For browser checks with npm 12, review [Chrome setup and install script approvals](../README.md#requirements).
+
+For WordPress and standalone stories, [attach behaviors after each preview render](../README.md#attach-preview-behaviors-outside-drupal). Check Accordion by keyboard on initial load, after changing a control and in Docs.
+
+For the standalone starter, replace the `extendConfig` filter that removes Core’s asset directories. A successful export can still leave photos and videos missing. [Starter preview configuration](../README.md#3-enable-storybook-and-build)
 
 If you use Core’s Jest environment, set `testEnvironment` to `@emulsify/core/jest-environment-jsdom`. Core now supplies jsdom 31. Point test discovery and coverage at source files and exclude generated `components/`.
 

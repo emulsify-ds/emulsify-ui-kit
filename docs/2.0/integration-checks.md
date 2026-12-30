@@ -17,6 +17,23 @@ The Air starter at kit revision `0d874780` passed 1,309 strict renders and all f
 
 See the [new audit results](#dependency-review-on-this-candidate). On 29 December 2026, `npm audit` reported the same 21 moderate findings in the kit before and after the pin. The temporary Drupal starter reported 48 npm findings (44 moderate and 4 high). On the separate Drupal 11.4.15 test site, `composer audit --no-dev` reported 15 advisories across `egulias/email-validator`, `guzzlehttp/guzzle`, `masterminds/html5` and `twig/twig`.
 
+# R1 guide rehearsal
+
+On 30 December 2026 we followed [Start from today's starters](../../README.md#start-from-todays-starters) and [Upgrade in order](../migration-2.0.md#upgrade-in-order) with kit [4e4ab2dc](https://github.com/emulsify-ds/emulsify-ui-kit/commit/4e4ab2dc10e8eb73b66af593ccc52fa700456275). The [starter revisions](#published-starters-and-upgrades) still matched the public defaults. We substituted the candidate checkout, CLI `595facd5` and Core `447c6f34` for the release packages. Node 26.15.1, npm 11.21.3, Storybook and Docs 11.1.0 were common to all three. Each fresh Air build produced 88 stories and 55 Docs pages.
+
+| Path | Result |
+| --- | --- |
+| Drupal 11.4.15 | The new theme and the upgraded theme each passed 28 page checks at 320 and 1280px, including aggregation on and off, no-script answers, keyboard activation, direct links and reduced motion. The two runs returned 603 and 608 successful responses. Deployed files matched the builds without `src/`. |
+| From 1.11.0 | Recreating the old project required the [missing icon workaround](#1110-drupal-rehearsal) in a temporary cache. We backed up a local Accordion change, moved the old sources aside and ported its attribute. A clean checkout rebuilt the upgraded theme. The page retained the edit. |
+| WordPress | The 2.0.0 parent’s Twig and asset loaders ran in a partial WordPress runtime. Nested inputs resolved and the scripts loaded as modules. The sample page passed with and without scripting at both widths. |
+| Standalone | A test loader supplied Twig helpers and project IDs. The behavior shim and module scripts worked together at both widths with and without scripting. The project still owns the loader. |
+| Starter Storybook | Standalone’s original static directory filter broke image and video requests. Keeping Core’s directories fixed them. In WordPress and standalone, the shim alone left Accordion inert. The [preview decorator](../../README.md#attach-preview-behaviors-outside-drupal) restored Enter and Space on first load, after a Controls change, on return from Teaser and in Docs. |
+| Structure only and the two author guides | The System install had 753 managed paths and no skin packages. Orchard and Night Sky passed 85 story checks. Adding the Colorway Builder download gave 86 passing stories, 172 contrast checks and 48 matching scope samples. The Air and Classic Skin Builder downloads matched all 21 and 20 changed values respectively. |
+
+Core's Storybook readiness audit returned no errors. The Air builds warned about seven Inter paths in an inactive mixin. The two non-Drupal projects also warned about the builders' behavior references. Test the actual controls and emitted assets. In a prerelease install, recheck the HTTPS pin after the last dependency change. npm 11 rewrote it to SSH during this rehearsal.
+
+These runs cover the candidates. R2 and R3 cover published packages. The [dependency review](#dependency-review-on-this-candidate) and the [release reviews](release-pr.md#before-merging) remain separate.
+
 # Integration after step 143
 
 [Step 105](https://github.com/emulsify-ds/emulsify-ui-kit/pull/391) rechecked steps 99–169 on [39bcaa5f](https://github.com/emulsify-ds/emulsify-ui-kit/commit/39bcaa5f77c10b41e7b1636e24a92d3ee2da63ee), the merge of #390. The [step 130 results](#integration-after-step-130) below describe a different build. This pass found **one Header regression**, a gap in the standalone script instructions and stale upgrade advice. The dependency reviews and the three human reviews remain open.

@@ -30,7 +30,7 @@ Use [Error Summary](../src/components/forms/error-summary/error-summary.docs.js)
 
 Code uses its local behavior for clipboard feedback and the optional height toggle. Pass `code__label` to name the preformatted region, and use `code__attributes` for attributes on the outer wrapper. Load the behavior on HTTPS or localhost to enable clipboard writes.
 
-For WordPress and standalone Twig setup, see [Loading component behaviors](../README.md#load-component-behaviors-outside-drupal).
+In WordPress and standalone Twig, load the [behavior shim](../README.md#load-component-behaviors-outside-drupal) before the site's component modules. For Storybook on those platforms, add the [preview decorator](../README.md#attach-preview-behaviors-outside-drupal) too. It attaches controls again after Storybook replaces their markup.
 
 ### Menu disclosures
 
