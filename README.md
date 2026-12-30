@@ -22,13 +22,13 @@ Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for t
 - Browsers that support Baseline Widely available features. [Browser support policy](AGENTS.md#browser-support)
 - Emulsify CLI 2.6.0 or later at release to install this system and rewrite component IDs. For prerelease builds, [build the pinned CLI](AGENTS.md#setup-and-commands).
 
-Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git dependencies so npm 12 can install the locked Core revision. For browser checks, install Chrome and set `PUPPETEER_EXECUTABLE_PATH` to its executable. With npm 12, each project controls which dependency install scripts can run. If you rely on Puppeteer to download Chrome, approve its installer in the project running the tests. [Core runtime setup](https://github.com/emulsify-ds/emulsify-core/blob/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff/docs/migration-5x.md#upgrade-the-runtime)
+Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git dependencies so npm 12 can install the locked Core revision. For browser checks, install Chrome and set `PUPPETEER_EXECUTABLE_PATH` to its executable. With npm 12, each project controls which dependency install scripts can run. If you rely on Puppeteer to download Chrome, approve its installer in the project running the tests. [Core runtime setup](https://github.com/emulsify-ds/emulsify-core/blob/4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff/docs/migration-5x.md#upgrade-the-runtime)
 
 ## Get started
 
 ### Use the Emulsify CLI
 
-The examples below target the 2.0 release. Until R2 and R3, the kit pins [Core `447c6f3`](https://github.com/emulsify-ds/emulsify-core/commit/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff) from `codex/release-5.0.0` and CI builds [CLI `ddbb317`](https://github.com/emulsify-ds/emulsify-cli/commit/ddbb317b66d418dba5e25f40b8127c53babf17ef). For a prerelease install, [build the same CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout.
+The examples below target the 2.0 release. Until R2 and R3, the kit pins [Core `4b79a96`](https://github.com/emulsify-ds/emulsify-core/commit/4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff) from `codex/release-5.0.0` and CI builds [CLI `ddbb317`](https://github.com/emulsify-ds/emulsify-cli/commit/ddbb317b66d418dba5e25f40b8127c53babf17ef). For a prerelease install, [build the same CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout.
 
 To install the same Core revision, export `KIT` to the absolute path of the kit checkout. In the starter, replace the Core install command below with these commands. The `--allow-git=root` flag lets npm 12 fetch this direct Git dependency for this install.
 
@@ -39,18 +39,21 @@ npm install --allow-git=root "@emulsify/core@$core"
 
 After the last npm install, check `package.json` and the root entry and Core `resolved` URL in `package-lock.json` against `$core`. npm 11 can turn the HTTPS URL into a GitHub shorthand or an SSH URL. Restore the full `git+https` URL with the pinned commit in those fields if needed, then run `npm ci --allow-git=root` and check that the lock stays unchanged.
 
-Choose the design and Storybook tools when running `emulsify system install`. The `--all` flag selects every component. Tool, skin and colorway choices are independent.
+Choose the design, tools and guides when running `emulsify system install`. The `--all` flag selects every component. Choose Storybook extras separately.
 
 | Install flags | Result |
 | --- | --- |
-| First install with no flags below | Air, all four colorways and no optional tools |
+| First install with no flags below | Air, all four colorways and no optional tools or guides |
 | `--skin classic` | Classic with Inter and all four colorways |
 | `--skin none --colorways none` | Structure only, using System colors with no bundled fonts or textures |
 | `--colorways cast-iron` | Air with only Cast Iron |
 | `--extras tools` | Icon Browser, Skin Builder and Colorway Builder |
 | `--extras icon-browser` | Icon Browser alone |
 | `--extras skin-builder,colorway-builder` | Both builders |
-| `--extras none` | No tools, even on reinstall |
+| `--extras guides` | All ten [Storybook guides](#choose-storybook-guides) |
+| `--extras actions-guide,navigation-guide` | Two Patterns pages and their live examples |
+| `--extras all` | All three tools and all ten guides |
+| `--extras none` | No tools or guides, even on reinstall |
 
 Use `--colorways cast-iron,sea-salt` for a subset, `--colorways all` for every colorway, or `--colorways none` for System colors. Run the token build after installation and after changing colorways. It regenerates the CSS tokens, schema choices and Twig defaults from the installed files.
 
@@ -59,6 +62,27 @@ Use `--colorways cast-iron,sea-salt` for a subset, `--colorways all` for every c
 The kit’s own Storybook shows all three tools under **Guides**. In an installed project, run `emulsify extra list` to see your choices. Add one tool with `emulsify extra add icon-browser`, both builders with `emulsify extra add colorway-builder skin-builder` or all three with `emulsify extra add tools`. Restart Storybook after a change.
 
 The CLI installs missing component dependencies and remembers the selection in `emulsify.lock.json`. Run `emulsify extra remove icon-browser` to remove one tool or `emulsify extra remove tools` to remove all three. Components stay installed. Shared files stay while another tool needs them.
+
+#### Choose Storybook guides
+
+Add `--extras navigation-guide` at install or run `emulsify extra add navigation-guide` in an existing project. Use `emulsify extra add guides` for all ten. The CLI adds the components each guide uses. It leaves out components the guide only mentions. Links to missing pages read “(not installed)”.
+
+| Storybook page | Install name |
+| --- | --- |
+| Guides → Patterns → Actions | `actions-guide` |
+| Guides → Patterns → Disclosures | `disclosures-guide` |
+| Guides → Patterns → Empty States | `empty-states-guide` |
+| Guides → Patterns → Forms | `forms-guide` |
+| Guides → Patterns → Listing Pages | `listing-pages-guide` |
+| Guides → Patterns → Loading and Progress | `loading-and-progress-guide` |
+| Guides → Patterns → Navigation | `navigation-guide` |
+| Guides → Patterns → Notifications | `notifications-guide` |
+| Guides → Theming | `theming-guide` |
+| Base → Placement | `placement-guide` |
+
+[Enable Storybook and build](#3-enable-storybook-and-build), then restart Storybook. Docs discovers the pages under `src/storybook/guides/`. The live examples need the behavior setup, including the attachment decorator outside Drupal. In Actions, press **Save draft** and check that the button shows its busy state.
+
+Remove a guide with `emulsify extra remove navigation-guide`. Other guides keep their shared files. Welcome, Examples and the kit’s own project documentation stay in the public Storybook.
 
 ### Start from today's starters
 
@@ -233,8 +257,8 @@ Standalone Twig support is experimental in 2.0. Initialize the project with `emu
 
 - Twig 3 and a loader with the `components`, `layout`, `base`, and `assets` namespaces pointing to `src/components`, `src/layout`, `src/base`, and `assets`, respectively.
 - Resolution of `<machine-name>:<name>` to `<name>.twig` beside `<name>.component.yml`, including nested component directories. For example, `my_theme:main` resolves to `src/components/navigation/main/main.twig`.
-- An Emulsify Core-compatible `bem()` that builds the base class or `block__element`, appends `--modifier` classes and caller-supplied extras, and returns attributes that can be passed as the `class` value to `add_attributes()`. Core normalizes and deduplicates the resulting class tokens. [Core's BEM helper](https://github.com/emulsify-ds/emulsify-core/blob/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff/src/extensions/twig/functions/bem.js)
-- An Emulsify Core-compatible `add_attributes()` that merges class values and serializes validated attribute names with escaped values. Core omits `null` attributes and empty class lists. For other attributes, `''` and `[]` serialize as empty quoted values. Return the resulting attribute markup as safe HTML so Twig does not escape it a second time. [Core's attribute helper](https://github.com/emulsify-ds/emulsify-core/blob/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff/src/extensions/twig/functions/add-attributes.js) · [Attribute serialization](https://github.com/emulsify-ds/emulsify-core/blob/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff/src/extensions/shared/attributes.js)
+- An Emulsify Core-compatible `bem()` that builds the base class or `block__element`, appends `--modifier` classes and caller-supplied extras, and returns attributes that can be passed as the `class` value to `add_attributes()`. Core normalizes and deduplicates the resulting class tokens. [Core's BEM helper](https://github.com/emulsify-ds/emulsify-core/blob/4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff/src/extensions/twig/functions/bem.js)
+- An Emulsify Core-compatible `add_attributes()` that merges class values and serializes validated attribute names with escaped values. Core omits `null` attributes and empty class lists. For other attributes, `''` and `[]` serialize as empty quoted values. Return the resulting attribute markup as safe HTML so Twig does not escape it a second time. [Core's attribute helper](https://github.com/emulsify-ds/emulsify-core/blob/4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff/src/extensions/twig/functions/add-attributes.js) · [Attribute serialization](https://github.com/emulsify-ds/emulsify-core/blob/4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff/src/extensions/shared/attributes.js)
 - The kit's behavior shim in the head before any built component or layout scripts. [Loading component behaviors](#load-component-behaviors-outside-drupal)
 
 ### Load component behaviors outside Drupal

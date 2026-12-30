@@ -5,6 +5,7 @@
 import { createElement, useContext, useEffect, useRef, useState } from 'react';
 import { DocsContext } from '@storybook/addon-docs/blocks';
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events';
+import GuideLinks from '../GuideLinks.component.js';
 import './sb-pattern-canvas.scss';
 
 /**
@@ -58,6 +59,7 @@ export default function PatternCanvas({ storyId, title, args }) {
   return createElement(
     'div',
     { className: 'sb-pattern-canvas' },
+    createElement(GuideLinks),
     createElement('iframe', {
       src,
       title,

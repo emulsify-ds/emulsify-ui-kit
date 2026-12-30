@@ -1296,6 +1296,96 @@ DOCS
   Add extras to what R3 verifies in the published CLI.
 ```
 
+### 173 Installable Storybook guides
+
+```text
+Implement only 173 on 2.0/173-installable-guides. Follow the working
+agreement in docs/2.0/refinement-prompts.md. Confirm that 172 is merged
+and that Core's codex/release-5.0.0 includes C9. Follow the Core prompt in
+that file to pin the Core revision.
+
+GOAL
+
+Let a project install any of ten guides. None installs today, because the
+manifest doesn't include src/storybook.
+
+MANIFEST
+
+Add the `examples` structure and the root that project.emulsify.json uses.
+
+  { "name": "examples", "directory": "./src/storybook/", "storybook": true }
+
+Add a `guides` group. Point its `setup` line at "Enable Storybook and
+build" in the README. Add these items with the components they need.
+
+  actions-guide               action-menu, cta, detail-list, heading,
+                              status, tooltip
+  disclosures-guide           cta, disclosure, forms, forms/form-input,
+                              heading, tooltip
+  empty-states-guide          cta, heading, table
+  forms-guide                 cta, forms, forms/error-summary,
+                              forms/form-input, status
+  listing-pages-guide         action-menu, cta, heading, status, table,
+                              tooltip
+  loading-and-progress-guide  cta, loading, status
+  navigation-guide            heading, navigation/base,
+                              navigation/jump-menu, text
+  notifications-guide         announcement, cta, status
+  theming-guide               forms/form-input, offcanvas, teaser
+  placement-guide             none
+
+The first eight are the Patterns pages. Each declares its own .mdx,
+.stories.js and .twig files, plus the four files they share:
+PatternCanvas.component.js, renderPattern.component.js,
+sb-pattern-canvas.scss and sb-pattern-example.css. theming-guide declares
+Theming.mdx, layers-preview.twig and sb-layers.scss. placement-guide
+declares Placement.mdx and sb-placement.scss.
+
+The component lists hold what each guide renders or imports. One missing
+import fails a project's whole Storybook build, so make sure the contract
+test from 172 covers the guides.
+
+Leave the other pages out of the manifest. Getting Started, Contributing,
+Migrating to 2.0 and Accessibility describe this repository. Welcome and
+Examples belong to its public Storybook.
+
+LINKS TO MISSING PAGES
+
+A project can install a guide without every component that the guide
+compares. The Navigation guide links to 14 component pages. In an
+essentials install, 8 of them don't exist.
+
+In Patterns and Theming, check each Storybook link against ./index.json.
+If its page isn't there, remove the href, add "(not installed)" and style
+it as plain text. Storybook Docs underlines a link even without an href.
+If the index can't be read, leave the links alone. Nothing should change
+in the kit's own Storybook.
+
+CHECKS
+
+A passing build doesn't prove that a guide works. In trials, every build
+passed, yet most live examples were blank without the README's behavior
+shim. In a standalone project they also ignored clicks until its
+attachment decorator was added.
+
+- In CI, set up one standalone starter as the README describes and install
+  every extra. Open each tool and guide and fail on console errors. In the
+  Actions example, press Save draft and check that it becomes busy.
+- Install each guide on its own with essentials, and build Storybook.
+- In a Drupal starter with a guide, check that components/ and dist/ have
+  no files from it outside dist/storybook/.
+- verify-install.mjs reads every structure root. Let it skip
+  src/storybook when no guide is installed.
+- Run emulsify-audit with a guide and without one.
+- Compare the Storybook inventory before and after. It should match.
+
+DOCS
+
+Update the README, the migration guide and docs/storybook-conventions.md.
+List the guides and their install names. Add this step to the roadmap and
+this prompt to refinement-prompts.md.
+```
+
 ## Postponed prompts
 
 Keep these for the release phase. Resume only after 105 and an explicit decision to resume. The kit releases after Core 5.0.0 and CLI 2.6.0. [The starters](#after-20-the-starters) follow the kit. Publication and merging require separate authorization.

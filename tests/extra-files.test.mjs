@@ -2,7 +2,7 @@
  * @file Check that each optional install has its own complete set of imports.
  */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, normalize, relative } from 'node:path';
 import test from 'node:test';
 import { manifestFiles } from './cli/extra-files.mjs';
@@ -162,7 +162,7 @@ test('general files and each extra can be installed independently', () => {
 test('imports cannot make a tool mandatory or require another tool or component', () => {
   // Simulate edits without changing any kit files. Include a guide in the
   // general copy to exercise MDX alongside the installed source formats.
-  const guide = 'src/storybook/guides/Theming.mdx';
+  const guide = 'src/storybook/guides/GettingStarted.mdx';
   const variant = structuredClone(manifest.variants[0]);
   variant.files.push({ path: guide });
   const edits = {
@@ -184,6 +184,63 @@ test('imports cannot make a tool mandatory or require another tool or component'
     guide + ' requires optional file src/util/colorway-builder.js',
     'src/util/behaviors.js requires optional file src/util/skin-builder.js',
   ]);
+});
+
+test('only the documented guides install, each with its own example', () => {
+  const directory = 'src/storybook/guides/';
+  const pages = new Set([
+    ...globSync(directory + 'patterns/*.mdx', { cwd: root }),
+    directory + 'Theming.mdx',
+    directory + 'Placement.mdx',
+  ]);
+  const readme = read('README.md');
+  const { extras, structureImplementations } = manifest.variants[0];
+  const project = JSON.parse(read('project.emulsify.json'));
+  const examples = ({ name }) => name === 'examples';
+  assert.deepEqual(
+    structureImplementations.find(examples),
+    project.variant.structureImplementations.find(examples),
+  );
+  for (const item of extras.items.filter(({ group }) => group === 'guides')) {
+    const files = [...filesOf(item)];
+    const docs = files.filter((path) => path.endsWith('.mdx'));
+    assert.equal(docs.length, 1, item.name);
+    assert.ok(pages.delete(docs[0]), docs[0]);
+    assert.ok(readme.includes('| `' + item.name + '` |'), item.name);
+    if (docs[0].includes('/patterns/')) {
+      const story = item.name.replace(/-guide$/u, '.stories.js');
+      assert.ok(files.includes(directory + 'patterns/' + story), story);
+    }
+  }
+  assert.deepEqual([...pages], []);
+});
+
+test('a guide must own its shared canvas and declare its example dependencies', () => {
+  const variant = structuredClone(manifest.variants[0]);
+  const guide = variant.extras.items.find(
+    ({ name }) => name === 'actions-guide',
+  );
+  const directory = 'src/storybook/guides/patterns/';
+  const canvas = directory + 'PatternCanvas.component.js';
+  guide.files = guide.files.filter(({ path }) => path !== canvas);
+  guide.dependency = guide.dependency.filter((name) => name !== 'tooltip');
+
+  const issues = checkExtras(variant);
+  assert.ok(
+    issues.includes(
+      'actions-guide: ' +
+        directory +
+        'Actions.mdx requires undeclared ' +
+        canvas,
+    ),
+  );
+  assert.ok(
+    issues.includes(
+      'actions-guide: ' +
+        directory +
+        'actions.stories.js requires undeclared src/components/tooltip/tooltip.js',
+    ),
+  );
 });
 
 test('optional globs and includes leave adjacent required imports visible', () => {

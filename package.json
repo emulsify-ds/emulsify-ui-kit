@@ -96,7 +96,7 @@
   },
   "dependencies": {
     "@arraypress/waveform-player": "2.1.0",
-    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#447c6f34899fcf1c78d295b4ca0e52e47d2b8dff",
+    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff",
     "@github/combobox-nav": "^3.0.2"
   },
   "devDependencies": {
