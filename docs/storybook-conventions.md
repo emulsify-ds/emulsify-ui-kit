@@ -51,20 +51,13 @@ Text with Media pairs the Emulsify Drupal placeholder with a YouTube link on Sea
 
 Add the story ID to [the full-page list](../scripts/full-page-examples.mjs). The test suite checks this list against the metas. Browser checks measure each page once per skin, palette and viewport. Search Results also shows the empty state with `args=noResults:!true`. Avoid extra snapshots that vary only locked globals.
 
-## GitHub Pages and manual builds
+## GitHub Pages
 
-The [Pages workflow](../.github/workflows/deploy-to-gh-pages.yml) runs `npm run storybook-build` and deploys `.out/` through GitHub Actions.
+The [Pages workflow](../.github/workflows/deploy-to-gh-pages.yml) runs `npm run storybook-build` on pushes to `main` and uploads `.out/` as an artifact. Only the default branch publishes to [GitHub Pages](https://emulsify-ds.github.io/emulsify-ui-kit/).
 
-For a manual deployment to a `gh-pages` branch, `npm run storybook-deploy` builds the project and Storybook, then pushes the contents of `.out/` to that branch. This repository serves the Actions artifact. To check the manual command without pushing or contacting a remote repository, use a temporary local target.
+The site lives under `/emulsify-ui-kit/`. Use document-relative URLs such as `assets/images/logo-text-monochrome.svg` in stories and examples. A leading slash sends the browser to the domain root, outside the kit’s folder. `npm run test:layout` serves the build under the same path and fails on broken requests.
 
-```sh
-scratch=$(mktemp -d)
-git init --bare "$scratch/target.git"
-CACHE_DIR="$scratch/cache" GIT_ALLOW_PROTOCOL=file npm run storybook-deploy -- --no-push --repo "$scratch/target.git"
-git --git-dir="$scratch/target.git" for-each-ref
-```
-
-The final command should print nothing. The local cache contains the preview commit and `.out/` stays available for local checks.
+To check a branch, open **Actions → Deploy Emulsify site to Pages → Run workflow**, select the branch and run the workflow. On a feature branch, the build uploads its artifact and the deploy job is skipped. Use the [visual report](testing.md#review-visual-changes) to review a pull request.
 
 ## Verify installed previews
 
