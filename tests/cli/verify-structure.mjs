@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join, relative, resolve } from 'node:path';
+import { basename, join, relative, resolve } from 'node:path';
 import { checkStructureOutput } from '../structure-output.mjs';
 import index from '../../src/components/components.json' with { type: 'json' };
 
@@ -95,6 +95,32 @@ structure('dist/base/base.css', 'base')(
 console.log(
   `Verified Structure in ${count} component stylesheets, Base and layout.`,
 );
+
+// Drupal must never deploy a guide, even if Core compiles or flattens its files.
+const guides = globSync('src/storybook/guides/**/*', { withFileTypes: true })
+  .filter((file) => file.isFile())
+  .map(({ name }) => name);
+if (guides.length) {
+  const names = new Set(
+    guides.flatMap((name) => [name, name.replace(/\.scss$/u, '.css')]),
+  );
+  const runtime = globSync(['components/**/*', 'dist/**/*'], {
+    exclude: ['dist/storybook/**'],
+  });
+  assert.deepEqual(
+    runtime.filter((file) => {
+      if (!names.has(basename(file, '.map'))) return false;
+      // The Forms component and its example are both called forms.twig.
+      const source = join('src', file);
+      return (
+        !existsSync(source) || !readFileSync(file).equals(readFileSync(source))
+      );
+    }),
+    [],
+    'Guide files outside dist/storybook/',
+  );
+  console.log(`Verified ${guides.length} guide files stay out of Drupal.`);
+}
 
 if (
   process.env.STARTER_SKIN === 'none' &&

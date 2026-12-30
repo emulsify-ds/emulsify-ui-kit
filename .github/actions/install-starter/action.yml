@@ -10,6 +10,14 @@ runs:
     - name: Install starter
       shell: bash
       run: emulsify init "$STARTER_NAME" . --platform "$STARTER_PLATFORM" --yes
+    - name: Keep a clean standalone starter for individual guide installs
+      if: env.STARTER_ESSENTIALS == 'true'
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: |
+        printf '26\n' > .nvmrc
+        npm pkg set 'engines.node=>=26.13.0'
+        tar --exclude=node_modules -cf "$RUNNER_TEMP/starter.tar" .
     - name: Install system and selected components
       shell: bash
       run: |
@@ -60,8 +68,14 @@ runs:
         console.log(specifier);
         NODE
         )"
+        packages=("@emulsify/core@$core_source" 'style-dictionary@^5.8.0')
+        if [[ "$STARTER_ESSENTIALS" == true ]]; then
+          version=$(node -p "require(process.env.GITHUB_WORKSPACE + '/package.json').devDependencies.storybook")
+          packages+=('@drupal/once@1.0.1' "storybook@$version" "@storybook/addon-docs@$version")
+          npm pkg delete scripts.tokens:transform scripts.style-dictionary:build
+        fi
         # Starters don't inherit the kit's npm 12 permission for the Core Git pin.
-        npm install --allow-git=root --no-save "@emulsify/core@$core_source" 'style-dictionary@^5.8.0'
+        npm install --allow-git=root --no-save "${packages[@]}"
     - name: Rebuild installed tokens and verify the selected sources
       working-directory: ${{ env.STARTER_DIRECTORY }}
       shell: bash
@@ -93,16 +107,12 @@ runs:
         emulsify skin add classic
         node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" air classic
         npm run tokens:build
-        cat >> config/emulsify-core/storybook/preview.js <<'PREVIEW'
-
-        import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
-        import * as skins from 'virtual:emulsify-skins';
-
-        export const { globalTypes, initialGlobals, loaders, decorators } =
-          createStorybookTheming({ skins });
-        PREVIEW
-        # Use the starter's SVG instead of Chromium's default /favicon.ico request.
-        echo '<link rel="icon" href="./favicon.svg">' >> config/emulsify-core/storybook/preview-head.html
+        node "$GITHUB_WORKSPACE/tests/cli/setup-storybook.mjs"
+    - name: Audit standalone installs with and without guides
+      if: env.STARTER_PLATFORM == 'none'
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: node_modules/.bin/emulsify-audit --fail-on error
     - name: Build installed starter
       working-directory: ${{ env.STARTER_DIRECTORY }}
       shell: bash
@@ -120,6 +130,16 @@ runs:
           fi
           npm run storybook-build --if-present
         fi
+    - name: Open all tools and guides and exercise the Actions example
+      if: env.STARTER_ESSENTIALS == 'true'
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: node --input-type=module < "$GITHUB_WORKSPACE/tests/cli/verify-guides.mjs"
+    - name: Build each guide separately with essentials
+      if: env.STARTER_ESSENTIALS == 'true'
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: bash "$GITHUB_WORKSPACE/tests/cli/build-guides.sh"
     - name: Edit, apply and export CSS in both essentials-only editors
       if: env.STARTER_ESSENTIALS == 'true'
       working-directory: ${{ env.STARTER_DIRECTORY }}
