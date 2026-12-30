@@ -342,6 +342,61 @@ test('the agent walkthroughs use real commands, scripts and project paths', (t) 
   }
 });
 
+// Native controls and navigation or dialog wrappers may have no behavior.
+function interactive({ name, behavior, includes, path }) {
+  return (
+    behavior ||
+    includes.some((part) => ['base', 'offcanvas'].includes(part)) ||
+    /<(?:a|audio|button|details|dialog|form|iframe|input|select|textarea|video)\b/u.test(
+      read(path + '/' + name + '.twig'),
+    )
+  );
+}
+
+test('accessibility status covers controls and links each result to evidence', () => {
+  const { components } = JSON.parse(read('src/components/components.json'));
+  const status = JSON.parse(
+    read('src/storybook/guides/accessibility-status.json'),
+  );
+  const methods = [
+    'voiceOver',
+    'nvda',
+    'keyboard',
+    'forcedColors',
+    'zoom',
+    'touch',
+  ];
+  assert.deepEqual(Object.keys(status.columns), methods);
+  // Image and Detail List link from partials. Loading reports progress.
+  const names = components
+    .filter(
+      (component) =>
+        interactive(component) ||
+        ['image', 'detail-list', 'loading'].includes(component.name),
+    )
+    .map(({ name }) => name);
+  assert.deepEqual(Object.keys(status.components).sort(), names.sort());
+  for (const [component, results] of Object.entries(status.components)) {
+    for (const [method, pr] of Object.entries(results)) {
+      const cell = component + ' ' + method;
+      assert.ok(methods.includes(method), cell);
+      assert.ok(Number.isInteger(pr) && pr > 0, cell);
+      const report = status.evidence[pr];
+      assert.ok(report?.scope.trim(), cell);
+      assert.equal(
+        new Date(report.date).toISOString().slice(0, 10),
+        report.date,
+        cell,
+      );
+    }
+  }
+  const { scripts } = JSON.parse(read('package.json'));
+  for (const { command } of status.checks) {
+    assert.ok(Object.hasOwn(scripts, command), command);
+    assert.ok(read('docs/testing.md').includes(command), command);
+  }
+});
+
 test('patterns link to real components and stories and cover interactive choices', () => {
   const folder = 'src/storybook/guides/patterns';
   const { components, layouts } = JSON.parse(
@@ -425,8 +480,7 @@ test('patterns link to real components and stories and cover interactive choices
   }
   assert.deepEqual(linked, examples, 'Link every composition from a pattern');
 
-  // Behaviors also include decorative effects. Native controls and wrappers
-  // of Base Navigation and Offcanvas may have no behavior file of their own.
+  // Behaviors also include decorative effects.
   const exceptions = {
     'audio-player':
       'Playback and transcript choices belong to a media pattern.',
@@ -442,13 +496,7 @@ test('patterns link to real components and stories and cover interactive choices
     video: 'Playback, captions and transcripts belong to a media pattern.',
   };
   const missing = components.filter(
-    ({ name, behavior, includes, path }) =>
-      !covered.has(name) &&
-      (behavior ||
-        includes.some((part) => ['base', 'offcanvas'].includes(part)) ||
-        /<(?:a|audio|button|details|dialog|form|iframe|input|select|textarea|video)\b/u.test(
-          read(path + '/' + name + '.twig'),
-        )),
+    (component) => !covered.has(component.name) && interactive(component),
   );
   for (const reason of Object.values(exceptions)) assert.ok(reason.trim());
   assert.deepEqual(
