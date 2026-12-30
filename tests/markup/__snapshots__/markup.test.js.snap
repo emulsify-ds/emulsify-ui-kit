@@ -116522,7 +116522,7 @@ exports[`src/components/header/header.component.yml CMS attributes 1`] = `
               class="image logo__image"
               height="60"
               loading="eager"
-              src="/assets/images/logo-text-monochrome.svg"
+              src="assets/images/logo-text-monochrome.svg"
               width="175"
             />
           </a>
@@ -116895,7 +116895,7 @@ exports[`src/components/header/header.component.yml base_class = renamed 1`] = `
               class="image logo__image"
               height="60"
               loading="eager"
-              src="/assets/images/logo-text-monochrome.svg"
+              src="assets/images/logo-text-monochrome.svg"
               width="175"
             />
           </a>
@@ -117268,7 +117268,7 @@ exports[`src/components/header/header.component.yml blockname = parent 1`] = `
               class="image logo__image"
               height="60"
               loading="eager"
-              src="/assets/images/logo-text-monochrome.svg"
+              src="assets/images/logo-text-monochrome.svg"
               width="175"
             />
           </a>
@@ -117641,7 +117641,7 @@ exports[`src/components/header/header.component.yml header__submenu_layout = "dr
               class="image logo__image"
               height="60"
               loading="eager"
-              src="/assets/images/logo-text-monochrome.svg"
+              src="assets/images/logo-text-monochrome.svg"
               width="175"
             />
           </a>
@@ -118014,7 +118014,7 @@ exports[`src/components/header/header.component.yml header__submenu_layout = "me
               class="image logo__image"
               height="60"
               loading="eager"
-              src="/assets/images/logo-text-monochrome.svg"
+              src="assets/images/logo-text-monochrome.svg"
               width="175"
             />
           </a>
@@ -118410,7 +118410,7 @@ exports[`src/components/header/header.component.yml header__submenu_layout = nul
               class="image logo__image"
               height="60"
               loading="eager"
-              src="/assets/images/logo-text-monochrome.svg"
+              src="assets/images/logo-text-monochrome.svg"
               width="175"
             />
           </a>
@@ -118783,7 +118783,7 @@ exports[`src/components/header/header.component.yml schema args 1`] = `
               class="image logo__image"
               height="60"
               loading="eager"
-              src="/assets/images/logo-text-monochrome.svg"
+              src="assets/images/logo-text-monochrome.svg"
               width="175"
             />
           </a>
