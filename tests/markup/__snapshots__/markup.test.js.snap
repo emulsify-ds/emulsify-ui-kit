@@ -56048,6 +56048,1864 @@ exports[`Guides/Icon Browser IconBrowser 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Guides/Patterns/Examples/Actions Actions 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="half"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="sb-pattern-example"
+        >
+          <div
+            id="concert-draft"
+          >
+            <div
+              class="sb-pattern-example__row"
+            >
+              <h1
+                class="heading heading--h3"
+                data-heading-style="h3"
+              >
+                Spring concert
+              </h1>
+              <button
+                class="cta cta--primary"
+                data-cta-busy-label="Saving draft"
+                data-cta-variant="primary"
+                id="concert-save"
+                type="button"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Save draft
+                </span>
+              </button>
+              <div
+                class="action-menu js-action-menu"
+                data-action-menu-alignment="left"
+                data-action-menu-placement="below"
+              >
+                <div
+                  class="js-tooltip tooltip"
+                  data-tooltip-placement="start"
+                  data-tooltip-type="plain"
+                >
+                  <button
+                    aria-label="Actions for Spring concert"
+                    class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+                    data-cta-busy-label="Loading"
+                    data-cta-variant="secondary"
+                    popovertarget="concert-actions"
+                    type="button"
+                  >
+                    <span
+                      class="cta__label"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="action-menu__icon action-menu__icon--closed icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"
+                        />
+                      </svg>
+                      <svg
+                        aria-hidden="true"
+                        class="action-menu__icon action-menu__icon--open icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </span>
+                  </button>
+                  <div
+                    class="js-tooltip__panel tooltip__panel"
+                    id="concert-actions-hint"
+                    popover="hint"
+                  >
+                     Actions for Spring concert 
+                  </div>
+                </div>
+                <div
+                  aria-labelledby="concert-actions-heading"
+                  class="action-menu__card js-action-menu__card"
+                  id="concert-actions"
+                  popover="auto"
+                  role="group"
+                >
+                  <div
+                    class="action-menu__header"
+                  >
+                    <p
+                      class="action-menu__heading"
+                      id="concert-actions-heading"
+                    >
+                      Spring concert
+                    </p>
+                    <button
+                      aria-label="Close"
+                      class="action-menu__close cta cta--clean"
+                      data-cta-busy-label="Loading"
+                      data-cta-variant="clean"
+                      popovertarget="concert-actions"
+                      popovertargetaction="hide"
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      />
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <ul
+                    class="action-menu__list js-action-menu__list"
+                    role="list"
+                  >
+                    <li
+                      class="action-menu__item"
+                    >
+                      <button
+                        id="concert-ready"
+                        type="button"
+                      >
+                        <span
+                          class="action-menu__label"
+                        >
+                          Mark ready for review
+                        </span>
+                      </button>
+                    </li>
+                    <li
+                      class="action-menu__item"
+                    >
+                      <button
+                        id="concert-changes"
+                        type="button"
+                      >
+                        <span
+                          class="action-menu__label"
+                        >
+                          Request changes
+                        </span>
+                      </button>
+                    </li>
+                    <li
+                      class="action-menu__item"
+                      data-action-menu-highlight="true"
+                      data-action-menu-tone="danger"
+                    >
+                      <button
+                        id="concert-delete"
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="action-menu__icon icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+                          />
+                        </svg>
+                        <span
+                          class="action-menu__label"
+                        >
+                          Delete draft
+                        </span>
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <section
+              class="container js-container"
+              data-align-container-intro="left"
+              data-component-alignment="center"
+              data-component-layout="stacked"
+              data-component-spacing="half"
+              data-component-style="none"
+              data-component-width="full"
+            >
+              <div
+                class="container__inner"
+              >
+                <div
+                  class="detail-list"
+                >
+                  <dl
+                    class="detail-list__list"
+                  >
+                     
+                    <div
+                      class="detail-list__item"
+                    >
+                      <dt
+                        class="detail-list__label"
+                      >
+                        <span
+                          class="detail-list__label-text"
+                        >
+                          Date
+                        </span>
+                      </dt>
+                      <dd
+                        class="detail-list__value"
+                      >
+                        Saturday, May 16
+                      </dd>
+                    </div>
+                    <div
+                      class="detail-list__item"
+                    >
+                      <dt
+                        class="detail-list__label"
+                      >
+                        <span
+                          class="detail-list__label-text"
+                        >
+                          Time
+                        </span>
+                      </dt>
+                      <dd
+                        class="detail-list__value"
+                      >
+                        Doors at 6 pm
+                      </dd>
+                      <dd
+                        class="detail-list__value"
+                      >
+                        Music at 7 pm
+                      </dd>
+                    </div>
+                    <div
+                      class="detail-list__item"
+                    >
+                      <dt
+                        class="detail-list__label"
+                      >
+                        <span
+                          class="detail-list__label-text"
+                        >
+                          Venue
+                        </span>
+                      </dt>
+                      <dd
+                        class="detail-list__value"
+                      >
+                        Riverside Hall
+                      </dd>
+                    </div>
+                    <div
+                      class="detail-list__item"
+                    >
+                      <dt
+                        class="detail-list__label"
+                      >
+                        <span
+                          class="detail-list__label-text"
+                        >
+                          Admission
+                        </span>
+                      </dt>
+                      <dd
+                        class="detail-list__value"
+                      >
+                        Free with a reservation
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div
+            aria-atomic="true"
+            aria-live="polite"
+            class="js-status status"
+            data-status-live="true"
+            id="concert-result"
+            role="status"
+          />
+          <div
+            hidden="hidden"
+            id="concert-undo"
+          >
+            <button
+              class="cta cta--secondary"
+              data-cta-busy-label="Loading"
+              data-cta-variant="secondary"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Undo delete
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Guides/Patterns/Examples/Disclosures Disclosures 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="half"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="sb-pattern-example"
+        >
+          <div
+            class="sb-pattern-example__row"
+          >
+            <h1
+              class="heading heading--h4"
+              data-heading-style="h4"
+            >
+              Pick up a library hold
+            </h1>
+            <div
+              class="js-tooltip tooltip"
+              data-tooltip-placement="below"
+              data-tooltip-type="rich"
+            >
+              <button
+                aria-label="About library holds"
+                class="cta cta--clean tooltip__trigger"
+                data-cta-busy-label="Loading"
+                data-cta-size="small"
+                data-cta-variant="clean"
+                popovertarget="pickup-help"
+                type="button"
+              >
+                <span
+                  class="cta__label"
+                />
+                <svg
+                  aria-hidden="true"
+                  class="cta__icon icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                  />
+                </svg>
+              </button>
+              <div
+                aria-label="About library holds"
+                class="js-tooltip__panel tooltip__panel"
+                id="pickup-help"
+                popover="auto"
+                role="group"
+              >
+                <div
+                  class="tooltip__content"
+                >
+                  The library sets aside each book for seven days after it arrives.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="form-input"
+          >
+            <div
+              class="form-item form-type-text js-form-item js-form-type-text"
+            >
+              <label
+                class="form-item__label form-required js-form-required"
+                for="hold-code"
+              >
+                Pickup code 
+                <span
+                  class="forms__required"
+                >
+                  (required)
+                </span>
+              </label>
+              <input
+                aria-describedby="hold-code--description"
+                class="form-item__textfield"
+                id="hold-code"
+                inputmode="numeric"
+                maxlength="6"
+                name="hold-code"
+                required=""
+                type="text"
+              />
+              <div
+                class="description form-item__description"
+                id="hold-code--description"
+              >
+                 Enter all six digits, including any leading zeros. 
+              </div>
+            </div>
+          </div>
+          <div
+            class="disclosure"
+            data-disclosure-style="default"
+          >
+            <details
+              class="disclosure__details"
+            >
+              <summary
+                class="disclosure__summary"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="disclosure__icon icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"
+                  />
+                </svg>
+                <span>
+                  Where to find your pickup code
+                </span>
+              </summary>
+              <div
+                class="disclosure__body"
+              >
+                <div
+                  class="disclosure__text"
+                >
+                  Open the email titled “Your book is ready”. Look under the name of your pickup location.
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Guides/Patterns/Examples/Empty States EmptyStates 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="half"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="sb-pattern-example"
+        >
+          <h1
+            class="heading heading--h4"
+            data-heading-style="h4"
+          >
+            My events
+          </h1>
+          <div
+            class="js-table__scroll table__scroll"
+            data-table-hover="rows"
+            data-table-orientation="horizontal"
+            data-table-scroll-label="Your upcoming reservations"
+            data-table-sticky="true"
+          >
+            <table
+              class="js-table__table table"
+            >
+              <caption>
+                Your upcoming reservations
+              </caption>
+              <thead>
+                <tr>
+                  <th
+                    class="table__cell"
+                    scope="col"
+                  >
+                    Event
+                  </th>
+                  <th
+                    class="table__cell"
+                    scope="col"
+                  >
+                    Date
+                  </th>
+                  <th
+                    class="table__cell"
+                    scope="col"
+                  >
+                    Location
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    class="table__cell table__cell--empty"
+                    colspan="3"
+                  >
+                    No reservations yet. When you book an event, its details will appear here.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div
+            class="sb-pattern-example__row"
+          >
+            <a
+              class="cta"
+              data-cta-variant="primary"
+              href="./?path=/story/examples-listing-page--listing-page"
+              target="_top"
+            >
+              <span
+                class="cta__label"
+              >
+                Browse events
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Guides/Patterns/Examples/Forms Forms 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="half"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <form
+          aria-label="Contact details"
+          class="forms sb-pattern-example"
+          novalidate=""
+        >
+          <section
+            aria-labelledby="contact-errors-heading"
+            class="error-summary js-error-summary"
+            data-error-summary-focus="false"
+            id="contact-errors"
+            tabindex="-1"
+          >
+            <div
+              class="error-summary__header"
+            >
+              <svg
+                aria-hidden="true"
+                class="error-summary__icon icon"
+                focusable="false"
+                viewBox="0 -960 960 960"
+              >
+                <path
+                  d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                />
+              </svg>
+              <h2
+                class="error-summary__heading error-summary__heading--h3 heading"
+                data-heading-style="h3"
+                id="contact-errors-heading"
+              >
+                There is a problem
+              </h2>
+            </div>
+            <ul
+              class="error-summary__list"
+            >
+              <li>
+                <a
+                  class="error-summary__link js-error-summary__link"
+                  href="#contact-email"
+                >
+                  Enter an email address like alex@example.org.
+                </a>
+              </li>
+            </ul>
+          </section>
+          <div
+            class="form-input"
+          >
+            <div
+              class="form-item form-type-text js-form-item js-form-type-text"
+            >
+              <label
+                class="form-item__label"
+                for="contact-name"
+              >
+                Name
+              </label>
+              <input
+                autocomplete="name"
+                class="form-item__textfield"
+                id="contact-name"
+                name="contact-name"
+                type="text"
+                value="Alex Chen"
+              />
+            </div>
+          </div>
+          <div
+            class="form-input"
+          >
+            <div
+              class="form-item form-item--error form-type-email js-form-item js-form-type-email"
+            >
+              <label
+                class="form-item__label form-required js-form-required"
+                for="contact-email"
+              >
+                Email address 
+                <span
+                  class="forms__required"
+                >
+                  (required)
+                </span>
+              </label>
+              <div
+                class="form-input__control"
+              >
+                <input
+                  aria-describedby="contact-email--description contact-email--error"
+                  aria-invalid="true"
+                  autocomplete="email"
+                  class="form-item__textfield"
+                  id="contact-email"
+                  name="contact-email"
+                  required=""
+                  type="email"
+                  value="alex"
+                />
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+                  />
+                </svg>
+              </div>
+              <div
+                class="form-item--error-message"
+                id="contact-email--error"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                  />
+                </svg>
+                <div>
+                  Enter an email address like alex@example.org.
+                </div>
+              </div>
+              <div
+                class="description form-item__description"
+                id="contact-email--description"
+              >
+                 We’ll send your application receipt here. 
+              </div>
+            </div>
+          </div>
+          <div
+            class="sb-pattern-example__row"
+          >
+            <button
+              class="cta cta--primary"
+              data-cta-busy-label="Loading"
+              data-cta-variant="primary"
+              type="submit"
+            >
+              <span
+                class="cta__label"
+              >
+                Check details
+              </span>
+            </button>
+            <div
+              aria-atomic="true"
+              aria-live="polite"
+              class="js-status status"
+              data-status-live="true"
+              role="status"
+            />
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Guides/Patterns/Examples/Listing Pages ListingPages 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="half"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="sb-pattern-example"
+        >
+          <h1
+            class="heading heading--h4"
+            data-heading-style="h4"
+          >
+            Spring programs
+          </h1>
+          <div
+            class="js-table__scroll table__scroll"
+            data-table-hover="rows"
+            data-table-orientation="horizontal"
+            data-table-scroll-label="Publication status by program"
+            data-table-sticky="true"
+          >
+            <table
+              class="js-table__table table"
+            >
+              <caption>
+                Publication status by program
+              </caption>
+              <thead>
+                <tr>
+                  <th
+                    class="table__cell"
+                    data-table-select="true"
+                    scope="col"
+                  >
+                    Select
+                  </th>
+                  <th
+                    aria-sort="ascending"
+                    class="table__cell"
+                    data-table-sort="ascending"
+                    scope="col"
+                  >
+                    <button
+                      class="cta cta--clean"
+                      data-cta-busy-label="Loading"
+                      data-cta-size="small"
+                      data-cta-variant="clean"
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Program
+                      </span>
+                    </button>
+                    <span
+                      aria-hidden="true"
+                      class="table__indicator"
+                    />
+                  </th>
+                  <th
+                    class="table__cell"
+                    scope="col"
+                  >
+                    Status
+                  </th>
+                  <th
+                    class="table__cell"
+                    scope="col"
+                  >
+                    Actions
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    class="table__cell"
+                    data-table-select="true"
+                  >
+                     
+                    <input
+                      aria-label="Select Art lab"
+                      type="checkbox"
+                    />
+                  </td>
+                  <th
+                    class="table__cell"
+                    scope="row"
+                  >
+                    Art lab
+                  </th>
+                  <td
+                    class="table__cell"
+                    data-publication="true"
+                  >
+                    Published
+                  </td>
+                  <td
+                    class="table__cell"
+                  >
+                    <div
+                      class="action-menu js-action-menu"
+                      data-action-menu-alignment="right"
+                      data-action-menu-placement="beside"
+                    >
+                      <div
+                        class="js-tooltip tooltip"
+                        data-tooltip-placement="start"
+                        data-tooltip-type="plain"
+                      >
+                        <button
+                          aria-label="Actions for Art lab"
+                          class="action-menu__toggle cta cta--clean js-action-menu__toggle"
+                          data-cta-busy-label="Loading"
+                          data-cta-size="small"
+                          data-cta-variant="clean"
+                          popovertarget="program-actions-1"
+                          type="button"
+                        >
+                          <span
+                            class="cta__label"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="action-menu__icon action-menu__icon--closed icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"
+                              />
+                            </svg>
+                            <svg
+                              aria-hidden="true"
+                              class="action-menu__icon action-menu__icon--open icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                              />
+                            </svg>
+                          </span>
+                        </button>
+                        <div
+                          class="js-tooltip__panel tooltip__panel"
+                          id="program-actions-1-hint"
+                          popover="hint"
+                        >
+                           Actions for Art lab 
+                        </div>
+                      </div>
+                      <div
+                        aria-labelledby="program-actions-1-heading"
+                        class="action-menu__card js-action-menu__card"
+                        id="program-actions-1"
+                        popover="auto"
+                        role="group"
+                      >
+                        <div
+                          class="action-menu__header"
+                        >
+                          <p
+                            class="action-menu__heading"
+                            id="program-actions-1-heading"
+                          >
+                            Art lab
+                          </p>
+                          <button
+                            aria-label="Close"
+                            class="action-menu__close cta cta--clean"
+                            data-cta-busy-label="Loading"
+                            data-cta-variant="clean"
+                            popovertarget="program-actions-1"
+                            popovertargetaction="hide"
+                            type="button"
+                          >
+                            <span
+                              class="cta__label"
+                            />
+                            <svg
+                              aria-hidden="true"
+                              class="cta__icon icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                        <ul
+                          class="action-menu__list js-action-menu__list"
+                          role="list"
+                        >
+                          <li
+                            class="action-menu__item"
+                          >
+                            <button
+                              data-state="Published"
+                              type="button"
+                            >
+                              <span
+                                class="action-menu__label"
+                              >
+                                Publish
+                              </span>
+                            </button>
+                          </li>
+                          <li
+                            class="action-menu__item"
+                          >
+                            <button
+                              data-state="Draft"
+                              type="button"
+                            >
+                              <span
+                                class="action-menu__label"
+                              >
+                                Return to draft
+                              </span>
+                            </button>
+                          </li>
+                          <li
+                            class="action-menu__item"
+                          >
+                            <button
+                              data-state="Archived"
+                              type="button"
+                            >
+                              <span
+                                class="action-menu__label"
+                              >
+                                Archive
+                              </span>
+                            </button>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    class="table__cell"
+                    data-table-select="true"
+                  >
+                     
+                    <input
+                      aria-label="Select Chess"
+                      type="checkbox"
+                    />
+                  </td>
+                  <th
+                    class="table__cell"
+                    scope="row"
+                  >
+                    Chess
+                  </th>
+                  <td
+                    class="table__cell"
+                    data-publication="true"
+                  >
+                    Draft
+                  </td>
+                  <td
+                    class="table__cell"
+                  >
+                    <div
+                      class="action-menu js-action-menu"
+                      data-action-menu-alignment="right"
+                      data-action-menu-placement="beside"
+                    >
+                      <div
+                        class="js-tooltip tooltip"
+                        data-tooltip-placement="start"
+                        data-tooltip-type="plain"
+                      >
+                        <button
+                          aria-label="Actions for Chess"
+                          class="action-menu__toggle cta cta--clean js-action-menu__toggle"
+                          data-cta-busy-label="Loading"
+                          data-cta-size="small"
+                          data-cta-variant="clean"
+                          popovertarget="program-actions-2"
+                          type="button"
+                        >
+                          <span
+                            class="cta__label"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="action-menu__icon action-menu__icon--closed icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"
+                              />
+                            </svg>
+                            <svg
+                              aria-hidden="true"
+                              class="action-menu__icon action-menu__icon--open icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                              />
+                            </svg>
+                          </span>
+                        </button>
+                        <div
+                          class="js-tooltip__panel tooltip__panel"
+                          id="program-actions-2-hint"
+                          popover="hint"
+                        >
+                           Actions for Chess 
+                        </div>
+                      </div>
+                      <div
+                        aria-labelledby="program-actions-2-heading"
+                        class="action-menu__card js-action-menu__card"
+                        id="program-actions-2"
+                        popover="auto"
+                        role="group"
+                      >
+                        <div
+                          class="action-menu__header"
+                        >
+                          <p
+                            class="action-menu__heading"
+                            id="program-actions-2-heading"
+                          >
+                            Chess
+                          </p>
+                          <button
+                            aria-label="Close"
+                            class="action-menu__close cta cta--clean"
+                            data-cta-busy-label="Loading"
+                            data-cta-variant="clean"
+                            popovertarget="program-actions-2"
+                            popovertargetaction="hide"
+                            type="button"
+                          >
+                            <span
+                              class="cta__label"
+                            />
+                            <svg
+                              aria-hidden="true"
+                              class="cta__icon icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                        <ul
+                          class="action-menu__list js-action-menu__list"
+                          role="list"
+                        >
+                          <li
+                            class="action-menu__item"
+                          >
+                            <button
+                              data-state="Published"
+                              type="button"
+                            >
+                              <span
+                                class="action-menu__label"
+                              >
+                                Publish
+                              </span>
+                            </button>
+                          </li>
+                          <li
+                            class="action-menu__item"
+                          >
+                            <button
+                              data-state="Draft"
+                              type="button"
+                            >
+                              <span
+                                class="action-menu__label"
+                              >
+                                Return to draft
+                              </span>
+                            </button>
+                          </li>
+                          <li
+                            class="action-menu__item"
+                          >
+                            <button
+                              data-state="Archived"
+                              type="button"
+                            >
+                              <span
+                                class="action-menu__label"
+                              >
+                                Archive
+                              </span>
+                            </button>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td
+                    class="table__cell"
+                    data-table-select="true"
+                  >
+                     
+                    <input
+                      aria-label="Select Drama"
+                      type="checkbox"
+                    />
+                  </td>
+                  <th
+                    class="table__cell"
+                    scope="row"
+                  >
+                    Drama
+                  </th>
+                  <td
+                    class="table__cell"
+                    data-publication="true"
+                  >
+                    Draft
+                  </td>
+                  <td
+                    class="table__cell"
+                  >
+                    <div
+                      class="action-menu js-action-menu"
+                      data-action-menu-alignment="right"
+                      data-action-menu-placement="beside"
+                    >
+                      <div
+                        class="js-tooltip tooltip"
+                        data-tooltip-placement="start"
+                        data-tooltip-type="plain"
+                      >
+                        <button
+                          aria-label="Actions for Drama"
+                          class="action-menu__toggle cta cta--clean js-action-menu__toggle"
+                          data-cta-busy-label="Loading"
+                          data-cta-size="small"
+                          data-cta-variant="clean"
+                          popovertarget="program-actions-3"
+                          type="button"
+                        >
+                          <span
+                            class="cta__label"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="action-menu__icon action-menu__icon--closed icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"
+                              />
+                            </svg>
+                            <svg
+                              aria-hidden="true"
+                              class="action-menu__icon action-menu__icon--open icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                              />
+                            </svg>
+                          </span>
+                        </button>
+                        <div
+                          class="js-tooltip__panel tooltip__panel"
+                          id="program-actions-3-hint"
+                          popover="hint"
+                        >
+                           Actions for Drama 
+                        </div>
+                      </div>
+                      <div
+                        aria-labelledby="program-actions-3-heading"
+                        class="action-menu__card js-action-menu__card"
+                        id="program-actions-3"
+                        popover="auto"
+                        role="group"
+                      >
+                        <div
+                          class="action-menu__header"
+                        >
+                          <p
+                            class="action-menu__heading"
+                            id="program-actions-3-heading"
+                          >
+                            Drama
+                          </p>
+                          <button
+                            aria-label="Close"
+                            class="action-menu__close cta cta--clean"
+                            data-cta-busy-label="Loading"
+                            data-cta-variant="clean"
+                            popovertarget="program-actions-3"
+                            popovertargetaction="hide"
+                            type="button"
+                          >
+                            <span
+                              class="cta__label"
+                            />
+                            <svg
+                              aria-hidden="true"
+                              class="cta__icon icon"
+                              focusable="false"
+                              viewBox="0 -960 960 960"
+                            >
+                              <path
+                                d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                        <ul
+                          class="action-menu__list js-action-menu__list"
+                          role="list"
+                        >
+                          <li
+                            class="action-menu__item"
+                          >
+                            <button
+                              data-state="Published"
+                              type="button"
+                            >
+                              <span
+                                class="action-menu__label"
+                              >
+                                Publish
+                              </span>
+                            </button>
+                          </li>
+                          <li
+                            class="action-menu__item"
+                          >
+                            <button
+                              data-state="Draft"
+                              type="button"
+                            >
+                              <span
+                                class="action-menu__label"
+                              >
+                                Return to draft
+                              </span>
+                            </button>
+                          </li>
+                          <li
+                            class="action-menu__item"
+                          >
+                            <button
+                              data-state="Archived"
+                              type="button"
+                            >
+                              <span
+                                class="action-menu__label"
+                              >
+                                Archive
+                              </span>
+                            </button>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div
+            class="sb-pattern-example__row"
+          >
+            <button
+              class="cta"
+              data-cta-busy-label="Loading"
+              data-cta-variant="primary"
+              data-publish="true"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Publish selected
+              </span>
+            </button>
+            <div
+              aria-atomic="true"
+              aria-live="polite"
+              class="js-status status"
+              data-status-live="true"
+              id="publication-result"
+              role="status"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Guides/Patterns/Examples/Loading and Progress LoadingAndProgress 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="half"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="sb-pattern-example"
+        >
+          <div
+            class="loading"
+            data-loading-show-label="true"
+            data-loading-size="medium"
+            data-loading-style="bar"
+            id="attendance-progress"
+          >
+            <div
+              class="loading__label"
+              id="attendance-progress-label"
+            >
+              Workshop attendance report
+            </div>
+            <div
+              aria-hidden="true"
+              class="loading__percentage"
+            >
+              40%
+            </div>
+            <div
+              aria-describedby="attendance-progress-message"
+              aria-labelledby="attendance-progress-label"
+              aria-valuemax="100"
+              aria-valuemin="0"
+              aria-valuenow="40"
+              class="loading__track"
+              role="progressbar"
+            >
+              <div
+                class="loading__fill"
+                style="--loading-value: 40%"
+              />
+            </div>
+            <div
+              class="loading__message"
+              id="attendance-progress-message"
+            >
+              Paused after 2 of 5 workshops.
+            </div>
+          </div>
+          <div
+            class="sb-pattern-example__row"
+          >
+            <button
+              class="cta cta--primary"
+              data-cta-busy-label="Counting registrations"
+              data-cta-variant="primary"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Resume report
+              </span>
+            </button>
+            <div
+              aria-atomic="true"
+              aria-live="polite"
+              class="js-status status"
+              data-status-live="true"
+              role="status"
+            />
+          </div>
+          <div
+            aria-busy="false"
+            id="attendance-results"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Guides/Patterns/Examples/Navigation Navigation 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="half"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="sb-pattern-example"
+        >
+          <h1
+            class="heading heading--h3"
+            data-heading-style="h3"
+          >
+            Plan your museum visit
+          </h1>
+          <nav
+            aria-labelledby="visit-menu--heading"
+            class="base-menu js-jump-menu js-menu jump-menu"
+            data-jump-menu-base-class="jump-menu"
+            data-jump-menu-layout="bar"
+            data-jump-menu-levels="h2"
+            data-jump-menu-min-items="2"
+            data-jump-menu-source="#visit-guide"
+            data-jump-menu-sticky="true"
+            data-jump-menu-targets="headings"
+            data-jump-menu-width="full"
+            data-menu-scroll-start="start"
+            id="visit-menu"
+          >
+            <h2
+              class="heading jump-menu__heading jump-menu__heading--h5"
+              data-heading-style="h5"
+              id="visit-menu--heading"
+            >
+              On this page
+            </h2>
+            <div
+              class="base-menu__scroll-area jump-menu__scroll-area"
+            >
+              <button
+                aria-disabled="true"
+                class="base-menu__scroll-control cta cta--clean js-menu__scroll jump-menu__scroll-control"
+                data-cta-busy-label="Loading"
+                data-cta-variant="clean"
+                data-menu-scroll="previous"
+                disabled=""
+                hidden=""
+                type="button"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Show previous menu items
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="cta__icon icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+                  />
+                </svg>
+              </button>
+              <div
+                class="base-menu__scroller js-menu__scroller jump-menu__scroller"
+              >
+                <ul
+                  class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
+                  role="list"
+                >
+                  <li
+                    class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                  >
+                    <div
+                      class="base-menu__item-label jump-menu__item-label"
+                    >
+                      <a
+                        class="base-menu__link js-menu__link jump-menu__link"
+                        href="#opening-hours"
+                      >
+                        <span>
+                          <span
+                            class="base-menu__link-text jump-menu__link-text"
+                          >
+                            Opening hours
+                          </span>
+                        </span>
+                      </a>
+                    </div>
+                  </li>
+                  <li
+                    class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                  >
+                    <div
+                      class="base-menu__item-label jump-menu__item-label"
+                    >
+                      <a
+                        class="base-menu__link js-menu__link jump-menu__link"
+                        href="#admission"
+                      >
+                        <span>
+                          <span
+                            class="base-menu__link-text jump-menu__link-text"
+                          >
+                            Admission
+                          </span>
+                        </span>
+                      </a>
+                    </div>
+                  </li>
+                  <li
+                    class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                  >
+                    <div
+                      class="base-menu__item-label jump-menu__item-label"
+                    >
+                      <a
+                        class="base-menu__link js-menu__link jump-menu__link"
+                        href="#getting-here"
+                      >
+                        <span>
+                          <span
+                            class="base-menu__link-text jump-menu__link-text"
+                          >
+                            Getting here
+                          </span>
+                        </span>
+                      </a>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-disabled="true"
+                class="base-menu__scroll-control cta cta--clean js-menu__scroll jump-menu__scroll-control"
+                data-cta-busy-label="Loading"
+                data-cta-variant="clean"
+                data-menu-scroll="next"
+                disabled=""
+                hidden=""
+                type="button"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Show next menu items
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="cta__icon icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </nav>
+          <div
+            class="container js-container"
+            data-align-container-intro="left"
+            data-component-alignment="center"
+            data-component-layout="stacked"
+            data-component-spacing="none"
+            data-component-style="none"
+            data-component-width="full"
+            id="visit-guide"
+          >
+            <div
+              class="container__inner"
+            >
+              <div
+                class="text"
+              >
+                 
+                <h2
+                  id="opening-hours"
+                  tabindex="-1"
+                >
+                  Opening hours
+                </h2>
+                <p>
+                  The museum opens at 10 am Tuesday through Sunday. The last entry is at 4 pm. The galleries close at 5 pm, but the courtyard stays open until sunset.
+                </p>
+                <h2
+                  id="admission"
+                  tabindex="-1"
+                >
+                  Admission
+                </h2>
+                <p>
+                  The permanent collection is free. Pick up a timed ticket for the special exhibition at the welcome desk. Members can go straight to the gallery.
+                </p>
+                <h2
+                  id="getting-here"
+                  tabindex="-1"
+                >
+                  Getting here
+                </h2>
+                <p>
+                  Take the number 8 bus to Museum Square. Follow the path through the courtyard for step-free access. Bike racks are beside the garden gate.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Guides/Patterns/Examples/Notifications Notifications 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="half"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="sb-pattern-example"
+        >
+          <section
+            aria-labelledby="announcement-heading-pool-maintenance"
+            class="container container--announcement container--with-bg js-announcement js-container"
+            data-align-container-intro="left"
+            data-announcement-type="important"
+            data-component-alignment="center"
+            data-component-bg="true"
+            data-component-layout="stacked"
+            data-component-spacing="half"
+            data-component-style="none"
+            data-component-width="full"
+            id="section-pool-maintenance"
+          >
+            <div
+              class="container__inner"
+            >
+              <div
+                class="announcement"
+              >
+                <div
+                  class="announcement__icon-tile"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="announcement__icon icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="announcement__text"
+                >
+                  <p
+                    class="announcement__type-label"
+                  >
+                    Important
+                  </p>
+                  <h2
+                    class="announcement__heading announcement__heading--h4 heading"
+                    data-heading-style="h4"
+                    id="announcement-heading-pool-maintenance"
+                  >
+                    Pool closed on Friday
+                  </h2>
+                  <p
+                    class="announcement__content"
+                  >
+                    Crews will repair the pool deck. Saturday lessons will run as scheduled.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div
+            aria-label="Status messages"
+            class="js-status status"
+            role="group"
+            tabindex="-1"
+          >
+             
+            <div
+              class="js-status__message status__message"
+              data-status-type="success"
+            >
+              <div
+                class="status__content"
+                role="status"
+              >
+                <p
+                  class="status__label"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="icon status__icon"
+                    focusable="false"
+                    viewBox="0 -960 960 960"
+                  >
+                    <path
+                      d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+                    />
+                  </svg>
+                   Success 
+                </p>
+                <div>
+                  You booked a place in Saturday’s swimming lesson at 10 am.
+                </div>
+              </div>
+              <button
+                class="cta cta--clean js-status__dismiss status__dismiss"
+                data-cta-busy-label="Loading"
+                data-cta-variant="clean"
+                hidden="hidden"
+                type="button"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Dismiss
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Guides/Skin Builder SkinBuilder 1`] = `
 <DocumentFragment>
   <div

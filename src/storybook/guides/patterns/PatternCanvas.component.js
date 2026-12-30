@@ -2,7 +2,7 @@
  * @file Embeds a story with the appearance selected in the Docs toolbar.
  */
 
-import { createElement, useContext, useEffect, useState } from 'react';
+import { createElement, useContext, useEffect, useRef, useState } from 'react';
 import { DocsContext } from '@storybook/addon-docs/blocks';
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events';
 import './sb-pattern-canvas.scss';
@@ -13,11 +13,10 @@ import './sb-pattern-canvas.scss';
  * @param {object} props - Preview settings.
  * @param {string} props.storyId - Storybook's indexed story ID.
  * @param {string} props.title - Accessible name of the example.
- * @param {number} props.height - Height of the preview in CSS pixels.
  * @param {string} [props.args] - Optional Storybook URL args.
  * @returns {React.Element} The live story.
  */
-export default function PatternCanvas({ storyId, title, height, args }) {
+export default function PatternCanvas({ storyId, title, args }) {
   const { channel } = useContext(DocsContext);
   // Unattached MDX has no primary story. Storybook publishes the active
   // globals before rendering the page and again on toolbar changes.
@@ -39,14 +38,37 @@ export default function PatternCanvas({ storyId, title, height, args }) {
       .join(';'),
   });
 
+  const src = `./iframe.html?${query}`;
+  const observer = useRef();
+  useEffect(() => () => observer.current?.disconnect(), []);
+
+  function followStory({ currentTarget: frame }) {
+    observer.current?.disconnect();
+    // The document is at least as tall as its viewport. Watch the fullscreen
+    // story root instead so the frame can also shrink when a panel closes.
+    const root = frame.contentDocument?.getElementById('storybook-root');
+    if (!root) return;
+    observer.current = new ResizeObserver(() => {
+      const height = Math.ceil(root.getBoundingClientRect().height);
+      frame.height = Math.max(120, Math.min(720, height));
+    });
+    observer.current.observe(root);
+  }
+
   return createElement(
     'div',
     { className: 'sb-pattern-canvas' },
     createElement('iframe', {
-      src: `./iframe.html?${query}`,
+      src,
       title,
-      height,
+      height: 120,
       loading: 'lazy',
+      onLoad: followStory,
     }),
+    createElement(
+      'a',
+      { href: src, target: '_blank', rel: 'noopener' },
+      `Open story in a new tab — ${title}`,
+    ),
   );
 }

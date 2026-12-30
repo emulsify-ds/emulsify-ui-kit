@@ -1,0 +1,50 @@
+{# Render the menu and the matching heading IDs from one source. #}
+{% set sections = [
+  {
+    id: 'opening-hours',
+    title: 'Opening hours',
+    body: 'The museum opens at 10 am Tuesday through Sunday. The last entry is at 4 pm. The galleries close at 5 pm, but the courtyard stays open until sunset.',
+  },
+  {
+    id: 'admission',
+    title: 'Admission',
+    body: 'The permanent collection is free. Pick up a timed ticket for the special exhibition at the welcome desk. Members can go straight to the gallery.',
+  },
+  {
+    id: 'getting-here',
+    title: 'Getting here',
+    body: 'Take the number 8 bus to Museum Square. Follow the path through the courtyard for step-free access. Bike racks are beside the garden gate.',
+  },
+] %}
+{% set links = [] %}
+{% for section in sections %}
+  {% set links = links|merge([{ title: section.title, url: '#' ~ section.id }]) %}
+{% endfor %}
+{% set navigation__attributes = { class: ['sb-pattern-example'] } %}
+<div {{ add_attributes(navigation__attributes) }}>
+  {{ include('emulsify-ui-kit:heading', {
+    heading__content: 'Plan your museum visit',
+    heading__level: 1,
+    heading__modifiers: ['h3'],
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:jump-menu', {
+    jump_menu__id: 'visit-menu',
+    jump_menu__layout: 'bar',
+    jump_menu__width: 'full',
+    jump_menu__source: '#visit-guide',
+    jump_menu__items: links,
+  }, with_context: false) }}
+  {% set article %}
+    {% for section in sections %}
+      {% set navigation__heading_attributes = { id: section.id, tabindex: '-1' } %}
+      <h2 {{ add_attributes(navigation__heading_attributes) }}>{{ section.title|e }}</h2>
+      <p>{{ section.body|e }}</p>
+    {% endfor %}
+  {% endset %}
+  {{ include('emulsify-ui-kit:text', {
+    text__attributes: { id: 'visit-guide' },
+    text__formatted_content: article,
+    text__width: 'full',
+    text__spacing: 'none',
+  }, with_context: false) }}
+</div>

@@ -113,6 +113,14 @@ jobs:
       - if: matrix.firefox
         run: env -u PUPPETEER_EXECUTABLE_PATH EMULSIFY_TEST_HEADED=1 xvfb-run -a npm run test:states -- --browser firefox
       - if: matrix.storybook
+        run: node scripts/test-patterns.mjs "$RUNNER_TEMP/patterns"
+      - if: matrix.storybook
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pattern-tables
+          path: ${{ runner.temp }}/patterns
+          if-no-files-found: error
+      - if: matrix.storybook
         run: npm run test:storybook-colorways
       - if: matrix.storybook
         run: npm run test:colorway-builder

@@ -107,7 +107,11 @@ The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the projec
 
 In an installed theme, use `src/components/components.summary.json` to choose a component or layout. Then read its entry in `src/components/components.json` for props, slots, styling, and docs. For example, run `jq '.components[] | select(.name == "teaser")' src/components/components.json`. Both indexes list the full kit. Check the theme's source to see which entries are installed. [Published summary](https://emulsify-ds.github.io/emulsify-ui-kit/components.summary.json) · [Full component index](https://emulsify-ds.github.io/emulsify-ui-kit/components.json)
 
-In Storybook, browse Components and its Forms and Navigation subgroups, or find Container, Grid, and Placeholder under Layout. Guides → Patterns shows how the pieces work together. [Getting Started](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-getting-started--docs)
+In Storybook, browse Components and its Forms and Navigation subgroups, or find Container, Grid, and Placeholder under Layout. [Getting Started](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-getting-started--docs)
+
+Start with **Guides → Patterns** to choose components for a task. Each page compares the options, shows them working together and ends with checks and CMS notes.
+
+[Actions](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-patterns-actions--docs) · [Disclosures](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-patterns-disclosures--docs) · [Empty States](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-patterns-empty-states--docs) · [Forms](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-patterns-forms--docs) · [Listing Pages](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-patterns-listing-pages--docs) · [Loading and Progress](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-patterns-loading-and-progress--docs) · [Navigation](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-patterns-navigation--docs) · [Notifications](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-patterns-notifications--docs)
 
 Emulsify CLI installs the npm packages a component declares. Audio Player uses `@arraypress/waveform-player` for its waveform and keeps native audio controls available without JavaScript. [Component npm package guide](docs/component-npm-packages.md)
 

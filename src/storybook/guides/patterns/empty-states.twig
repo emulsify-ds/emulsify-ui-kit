@@ -1,0 +1,22 @@
+{% set empty_states__attributes = { class: ['sb-pattern-example'] } %}
+<div {{ add_attributes(empty_states__attributes) }}>
+  {{ include('emulsify-ui-kit:heading', {
+    heading__level: 1,
+    heading__modifiers: ['h4'],
+    heading__content: 'My events',
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:table', {
+    table__caption: 'Your upcoming reservations',
+    table__header: ['Event', 'Date', 'Location'],
+    table__rows: [],
+    table__empty: 'No reservations yet. When you book an event, its details will appear here.',
+  }, with_context: false) }}
+  {% set empty_states__row_attributes = { class: ['sb-pattern-example__row'] } %}
+  <div {{ add_attributes(empty_states__row_attributes) }}>
+    {{ include('emulsify-ui-kit:cta', {
+      cta__text: 'Browse events',
+      cta__url: './?path=/story/examples-listing-page--listing-page',
+      cta__attributes: { target: '_top' },
+    }, with_context: false) }}
+  </div>
+</div>

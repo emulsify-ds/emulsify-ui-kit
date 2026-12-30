@@ -7,22 +7,75 @@ import PatternCanvas from './PatternCanvas.component.js';
 
 # Empty States
 
-Explain why an area is empty and give readers a way forward. Put the message where the results, events, or saved items would appear. [Carbon empty states guidance](https://carbondesignsystem.com/building-blocks/core/patterns/empty-states/)
+Explain why a collection is empty and offer one useful next step where its contents would appear.
 
-## Choose the message and action
+## Choose at a Glance
 
-- **No search results.** Use a heading such as “No results for ‘wetlands’.” Suggest a shorter search term or offer **Clear filters** when filters are applied. Keep the search field available so people can edit their query.
-- **No upcoming events.** Say “No upcoming events” and offer **Browse past events** if an archive is available. A clear explanation is enough when there is nowhere useful to go.
-- **First use.** Say what this space will hold. For “No saved articles yet,” explain how to save an article and offer **Browse articles** so readers can find one to save.
+<table aria-label="Choose at a Glance">
+  <thead>
+    <tr>
+      <th scope="col">You Want To</th>
+      <th scope="col">Use</th>
+      <th scope="col">Not For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Explain what belongs here on first use</th>
+      <td><a href="./?path=/docs/components-typography-heading--docs" target="_top">Heading</a> and <a href="./?path=/docs/components-typography-text--docs" target="_top">Text</a></td>
+      <td>A request still in progress</td>
+    </tr>
+    <tr>
+      <th scope="row">Help someone get started</th>
+      <td>One primary <a href="./?path=/docs/components-cta--docs" target="_top">CTA</a></td>
+      <td>An action they cannot take</td>
+    </tr>
+    <tr>
+      <th scope="row">Revise a query with no matches</th>
+      <td><a href="./?path=/docs/components-forms-search--docs" target="_top">Search</a> with the original term</td>
+      <td>A failed search request</td>
+    </tr>
+    <tr>
+      <th scope="row">Explain why there are no rows</th>
+      <td><a href="./?path=/docs/components-table--docs" target="_top">Table</a> with an empty message</td>
+      <td>Filling the table with blank rows</td>
+    </tr>
+    <tr>
+      <th scope="row">Show that results are on the way</th>
+      <td><a href="./?path=/docs/components-loading--docs" target="_top">Loading</a></td>
+      <td>A confirmed count of zero</td>
+    </tr>
+    <tr>
+      <th scope="row">Explain a failed request</th>
+      <td><a href="./?path=/docs/components-status--docs" target="_top">Status</a> with a way to retry</td>
+      <td>A successful search with no matches</td>
+    </tr>
+  </tbody>
+</table>
 
-Use a short Heading and enough Text to explain the next step. Offer one primary CTA for the most useful action. Add a secondary CTA only when it leads somewhere useful. Use the pattern after data has loaded successfully. For feedback when loading fails, see <a href="./?path=/docs/guides-patterns-notifications--docs" target="_top">Notifications</a>.
+## Tell First Use From No Matches
 
-## Empty results example
+On first use, say what will appear and how to add the first item. If there are no upcoming events, link to past events only if readers can use that archive. A clear explanation is enough when there is nothing to do.
 
-<a href="./?path=/story/examples-search-results--search-results&args=noResults:!true" target="_top">Search Results with no matches</a> keeps the search field available. Heading and Text explain the empty list. Two CTAs lead to museum events and the archive guide.
+## Keep the Search Editable
 
-<PatternCanvas storyId="examples-search-results--search-results" args="noResults:!true" title="Empty results example" height={800} />
+Repeat the query in the heading, such as “No results for ‘wetlands’.” Suggest a shorter term or offer **Clear filters**. Keep the original search and filters in reach so readers can change one thing at a time. See <a href="./?path=/docs/guides-patterns-listing-pages--docs" target="_top">Listing Pages</a> for preserving the rest of the query.
 
-<a href="./?path=/docs/components-typography-heading--docs" target="_top">Heading</a> · <a href="./?path=/docs/components-typography-text--docs" target="_top">Text</a> · <a href="./?path=/docs/components-cta--docs" target="_top">CTA</a>
+## Show an Empty Table
+
+Keep the column headers when they help people understand what the table will hold. Put the explanation in `table__empty`, which spans the columns. **Browse events** opens the event listing so someone can find a first event to book.
+
+<PatternCanvas storyId="guides-patterns-examples-empty-states--empty-states" title="First visit to an empty reservations table" />
+
+## Check Before You Ship
+
+- Test first use, a search with no matches and a failed request separately.
+- Check that the empty message appears only after a successful response.
+- Make sure a screen reader can find the explanation and the next step.
+- Hide pagination and bulk actions when there are no records.
+
+## Drupal and WordPress
+
+In Drupal Views, configure **No results behavior** and leave the exposed form available. In WordPress, use the empty branch of the main loop in the search or archive template. Preserve the search term and show an action only when the visitor can use it.
 
 </main>

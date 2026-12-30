@@ -1,0 +1,105 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import PatternCanvas from './PatternCanvas.component.js';
+
+<Meta title="Guides/Patterns/Navigation" />
+
+<main className="sb-pattern-guide">
+
+# Navigation
+
+Help readers find their way around a site, between related pages or within one long page.
+
+## Choose at a Glance
+
+<table aria-label="Choose at a Glance">
+  <thead>
+    <tr>
+      <th scope="col">You Want To</th>
+      <th scope="col">Use</th>
+      <th scope="col">Not For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Reach the main areas of the site</th>
+      <td><a href="./?path=/docs/components-navigation-main--docs" target="_top">Main Navigation</a>, with a mega menu for grouped links</td>
+      <td>Every page in a section</td>
+    </tr>
+    <tr>
+      <th scope="row">Browse a section</th>
+      <td><a href="./?path=/docs/components-navigation-section--docs" target="_top">Section Navigation</a></td>
+      <td>Headings on this page</td>
+    </tr>
+    <tr>
+      <th scope="row">View, edit or review one record</th>
+      <td><a href="./?path=/docs/components-navigation-tab-navigation--docs" target="_top">Tab Navigation</a></td>
+      <td>Panels already on this page</td>
+    </tr>
+    <tr>
+      <th scope="row">Switch between panels here</th>
+      <td><a href="./?path=/docs/components-tabs--docs" target="_top">Tabs</a></td>
+      <td>Loading a different page</td>
+    </tr>
+    <tr>
+      <th scope="row">Jump to a heading on this page</th>
+      <td><a href="./?path=/docs/components-navigation-jump-menu--docs" target="_top">Jump Menu</a></td>
+      <td>A tree of child pages</td>
+    </tr>
+    <tr>
+      <th scope="row">See where you are and go up a level</th>
+      <td><a href="./?path=/docs/components-navigation-breadcrumbs--docs" target="_top">Breadcrumbs</a></td>
+      <td>Browsing sibling pages</td>
+    </tr>
+    <tr>
+      <th scope="row">Reach more results</th>
+      <td><a href="./?path=/docs/components-navigation-pager--docs" target="_top">Pager</a></td>
+      <td>Moving up the site hierarchy</td>
+    </tr>
+    <tr>
+      <th scope="row">Read this page in another language</th>
+      <td><a href="./?path=/docs/components-navigation-language--docs" target="_top">Language Navigation</a></td>
+      <td>Changing region or currency</td>
+    </tr>
+    <tr>
+      <th scope="row">Find related resources</th>
+      <td><a href="./?path=/docs/components-link-group--docs" target="_top">Link Group</a></td>
+      <td>A nested menu</td>
+    </tr>
+    <tr>
+      <th scope="row">Find the organization’s profiles</th>
+      <td><a href="./?path=/docs/components-navigation-social--docs" target="_top">Social Navigation</a> in <a href="./?path=/docs/components-footer--docs" target="_top">Footer</a></td>
+      <td>Sharing the current page</td>
+    </tr>
+  </tbody>
+</table>
+
+## Give Each Menu a Job
+
+Keep Main Navigation in <a href="./?path=/docs/components-header--docs" target="_top">Header</a>. Use a mega menu when readers need to scan groups of links together. On a museum site, Breadcrumbs might lead back to **Visit**, Section Navigation to nearby pages such as **Tickets**, and a Jump Menu to **Getting here** on this page. Give each landmark a distinct name and omit menus that repeat the same choices.
+
+## Choose Links or Panels
+
+Give **View**, **Edit** and **Revisions** their own URLs and connect them with Tab Navigation. Readers can open a link in another tab or share it. For two schedules already on the page, use Tabs. Arrow keys move through the tabs and the selected panel appears below.
+
+## Keep Destinations on a Phone
+
+When space runs out, Main Navigation switches to a compact menu with nested buttons. Readers can still reach every link in a mega menu. Tab Navigation and the Jump Menu bar scroll horizontally. Use the Jump Menu list for longer labels. On a long page, offer <a href="./?path=/docs/components-back-to-top--docs" target="_top">Back to Top</a> after the last section.
+
+## Try a Visit Guide
+
+Choose **Getting here** to move focus to that heading. The Jump Menu and the headings in <a href="./?path=/docs/components-typography-text--docs" target="_top">Text</a> use the same list of sections so their labels and order stay together.
+
+<PatternCanvas storyId="guides-patterns-examples-navigation--navigation" title="Jump to a section of the museum visit guide" />
+
+## Check Before You Ship
+
+- Can readers distinguish every navigation landmark by name?
+- Does each current link match the page or section in view?
+- Can you reach the last link by keyboard at phone width?
+- After a jump, is the heading visible below any sticky bar?
+
+## Drupal and WordPress
+
+In Drupal, use the menu tree for site links and local tasks for Tab Navigation. In WordPress, map the assigned menu to site links and build record links from the actions available to the current user. Preserve the current page and its parent trail in both systems.
+
+</main>

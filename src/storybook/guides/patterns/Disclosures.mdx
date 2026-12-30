@@ -7,57 +7,76 @@ import PatternCanvas from './PatternCanvas.component.js';
 
 # Disclosures
 
-Let readers open optional content when they need it. Keep required instructions, safety information, and the next step of a task visible in the main page flow.
+Let people open optional details while keeping everything they need to finish the task in view.
 
-## Reveal short, optional details
+## Choose at a Glance
 
-Use Disclosure for a short aside such as “Where to find your reference number.” A plain label with a leading arrow fits beside the field it explains. The arrow points toward the end of the line when closed and down when open. The answer lines up under the label.
+<table aria-label="Choose at a Glance">
+  <thead>
+    <tr>
+      <th scope="col">You Want To</th>
+      <th scope="col">Use</th>
+      <th scope="col">Not For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Reveal a short answer in place</th>
+      <td><a href="./?path=/docs/components-disclosure--docs" target="_top">Disclosure</a></td>
+      <td>Required instructions</td>
+    </tr>
+    <tr>
+      <th scope="row">Expand several topics with headings</th>
+      <td><a href="./?path=/docs/components-accordion--docs" target="_top">Accordion</a></td>
+      <td>A sequence to follow in order</td>
+    </tr>
+    <tr>
+      <th scope="row">Switch between related views</th>
+      <td><a href="./?path=/docs/components-tabs--docs" target="_top">Tabs</a></td>
+      <td>Comparing two panels side by side</td>
+    </tr>
+    <tr>
+      <th scope="row">Explain a control in a few words</th>
+      <td><a href="./?path=/docs/components-tooltip--docs" target="_top">Tooltip</a></td>
+      <td>Help people need to keep open</td>
+    </tr>
+    <tr>
+      <th scope="row">Offer actions on a record</th>
+      <td><a href="./?path=/docs/components-action-menu--docs" target="_top">Action Menu</a></td>
+      <td>Reading a longer explanation</td>
+    </tr>
+    <tr>
+      <th scope="row">Open a task in a named dialog</th>
+      <td><a href="./?path=/docs/components-offcanvas--docs" target="_top">Offcanvas</a></td>
+      <td>A short aside in the page</td>
+    </tr>
+  </tbody>
+</table>
 
-The native `<summary>` opens and closes `<details>` without JavaScript. For an excerpt, choose Show More. Its arrow points down to reveal the rest and up to collapse it. To let readers open one disclosure at a time, give the group a shared `disclosure__name`. Where grouping is unsupported, each item opens independently. <a href="./?path=/docs/components-disclosure--docs" target="_top">Disclosure</a> · [HTML details element](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element)
+## Keep the Answer Close
 
-<PatternCanvas storyId="components-disclosure--disclosure" title="Native disclosure" height={180} />
+Label a Disclosure with the question it answers. People can keep the answer open while they type. Use Show More after an excerpt. For several questions with headings, use Accordion and offer **Expand all** if readers may need to scan every answer. Choose Tabs when seeing one panel at a time makes sense, such as opening hours by location.
 
-## Give each expandable section a heading
+## Decide What Can Cover the Page
 
-Choose Accordion for related topics that need their own headings in the page outline. Each row has a heading with a button that controls its panel. Readers can open multiple panels. Offer Expand all and Collapse all when people may need to scan the whole set. Without JavaScript, the headings and panels stay visible. <a href="./?path=/docs/components-accordion--docs" target="_top">Accordion</a> · [WAI-ARIA Accordion Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
+A Tooltip gives a hint that can disappear when focus moves. An Action Menu opens a list of things to do, then closes after a choice. Use an Offcanvas pane for a longer task such as setting filters. Choose a modal when people need to make a decision before returning to the page.
 
-<PatternCanvas storyId="components-accordion--accordion" title="Accordion with expandable headings" height={450} args="accordion__show_controls:true" />
+## Help Someone Find a Pickup Code
 
-## Switch between related views
+The <a href="./?path=/docs/components-forms-form-inputs--docs" target="_top">Form Input</a> keeps the six-digit rule visible. Open the Disclosure for directions to the code, or press the information button beside the title for an optional explanation of library holds.
 
-Use Tabs for related views that make sense independently, such as opening hours for different locations. The labels stay visible while one panel is selected. After tabbing into the tab list, use Left and Right Arrow to move between views. Keep instructions that readers must follow in order together in the page flow. <a href="./?path=/docs/components-tabs--docs" target="_top">Tabs</a> · [WAI-ARIA Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
+<PatternCanvas storyId="guides-patterns-examples-disclosures--disclosures" title="Find a library pickup code with optional help" />
 
-<PatternCanvas storyId="components-tabs--tabs" title="Tabs for related views" height={330} />
+## Check Before You Ship
 
-## Open a named dialog
+- Finish the task without opening any optional help.
+- Open and close each control with the keyboard and check its announced state.
+- Try Find in page and a direct link to a collapsed answer.
+- Disable JavaScript and confirm the answers are still available.
+- Press Escape in a dialog and check that focus returns to its button.
 
-Use Offcanvas for a task or detail that belongs in a named dialog. Choose a pane when the reader can keep using the page. Choose a modal when the reader must attend to the dialog before returning to the page. Give the trigger a label that describes what opens and check that focus returns to it on close. <a href="./?path=/docs/components-offcanvas--docs" target="_top">Offcanvas</a> · [WAI-ARIA Modal Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+## Drupal and WordPress
 
-<PatternCanvas storyId="components-offcanvas--offcanvas" title="Offcanvas dialog trigger" height={430} args="offcanvas__type:modal" />
-
-## Place prose and components in the right area
-
-- **Disclosure** formats trusted prose in `disclosure__content` and the Show More excerpt in `disclosure__excerpt`. Pass rendered components through `disclosure__body_content`.
-- **Accordion** leaves panel content unformatted. Pass rendered content in each item's `content` or use `accordion__items_content` with the item partial's body slot.
-- **Tabs** leaves panel content unformatted. Pass rendered content in each item's `content`, or provide complete panels through `tabs__panels_content`.
-- **Offcanvas** formats trusted prose in `offcanvas__content`. The rendered body and footer slots keep the supplied content's styles.
-
-Rendered slots leave styling to their contents. Use Text for prose within an unformatted panel or slot. Set `text__spacing: 'none'` and `text__width: 'full'` for nested Text. <a href="./?path=/docs/components-typography-text--docs" target="_top">Text</a>
-
-## Reveal navigation and filters where readers need them
-
-- **Section Navigation** uses disclosure buttons for branches and offers one compact control on narrow layouts. The current branch starts open, and the links stay available without JavaScript. <a href="./?path=/docs/components-navigation-section--docs" target="_top">Section Navigation</a>
-- **Language Navigation** uses a disclosure in its Dropdown display. It opens the list of translations, and Escape closes it and returns focus to the button. Its Toggle display links directly to the other language when two translations are available. <a href="./?path=/docs/components-navigation-language--docs" target="_top">Language Navigation</a>
-- **Listing pages** can wrap filter controls in a Disclosure labeled “Filters”. Start it open so people can see the fields and Apply button. <a href="./?path=/docs/examples-listing-page--docs" target="_top">Listing Page example</a> · <a href="./?path=/docs/guides-patterns-listing-pages--docs" target="_top">Listing Pages pattern</a>
-
-## Connect a CTA toggle to its region
-
-For a button-driven disclosure, pass `cta__element: 'button'` and the region's ID in `cta__controls`. The default markup shows the region until the behavior reveals the button and applies `cta__expanded` (closed by default). Accordion renders the toggle and its collapsed panel state in HTML and uses CSS to show every panel when scripting is disabled. Set `cta__close_on_escape: true` to close on Escape and return focus to the button.
-
-When coordinating another behavior, listen for the button's bubbling `emulsify:toggle` event with `detail: { expanded, region }`. CTA sends it on attachment and after each state change. To request a change, dispatch `emulsify:set-expanded` on the button with `detail: { expanded }` using a boolean. Let CTA update the button and region together. <a href="./?path=/docs/components-cta--docs" target="_top">CTA integration contract</a> · [WAI-ARIA Disclosure Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/)
-
-## Check Find in page and direct links
-
-Supporting browsers can reveal a match in a collapsed native `<details>`. Accordion and Tabs use `hidden="until-found"` and handle `beforematch` to synchronize their controls when a match opens a panel. For a custom CTA disclosure, opt in with `cta__collapse: 'until-found'`. Test browser search and a direct fragment link. Where automatic reveal is unavailable, people can open the panel with its control. <a href="./?path=/docs/guides-accessibility--docs" target="_top">Accessibility testing guide</a> · [HTML Find in page behavior](https://html.spec.whatwg.org/multipage/interaction.html#interaction-with-details-and-hidden=until-found)
+In Drupal, pass rendered help fields to Disclosure so formatters and cache metadata survive. In WordPress, sanitize rich text with `wp_kses_post()` before passing it to the template. In both, pass composed components through `disclosure__body_content` so they keep their own formatting. Give each fragment target a stable, unique ID.
 
 </main>
