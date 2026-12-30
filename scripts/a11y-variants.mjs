@@ -227,6 +227,7 @@ const colorwayBuilderReady = {
   ready: '.js-colorway-builder[data-ready]',
 };
 const skinBuilderStory = 'guides-skin-builder--skin-builder';
+const skinSpecimen = '[data-skin-builder-specimen]';
 const skinBuilderReady = {
   variations: [null],
   ready:
@@ -1267,6 +1268,26 @@ async function reviewRenderedSurfaceContrast(
   // footer can omit off-screen glass fills. Center each action row or
   // standalone CTA before capturing its ink and backdrop.
   const measurements = new Map();
+  if (extraScope === skinSpecimen) {
+    // The specimen scrolls independently of the settings. A document clip
+    // cannot reveal a tab or a footer link below its scrollport.
+    for (const target of selections) {
+      const inside = await page.$eval(
+        target,
+        (node, scope) => Boolean(node.closest(scope)),
+        skinSpecimen,
+      );
+      if (!inside) continue;
+      selections.delete(target);
+      const [painted] = await measureRenderedContrast(
+        page,
+        [target],
+        null,
+        'center',
+      );
+      if (painted) measurements.set(target, painted);
+    }
+  }
   if (
     extraScope === kitchenSinkBackgrounds ||
     (skin === 'air' && extraScope === textureSurface)
@@ -2309,7 +2330,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   if (id === elevationStory)
     requiredSurfaces.push('[data-component-texture="waves"] > .sb-elevation');
   if (id === homeStory) requiredSurfaces.push(...homeGradients);
-  // With Serif, Axe reports bgOverlap for the split Hero's photo credit.
+  // Axe can report bgOverlap for the split Hero's photo credit.
   // Require a complete measurement even when Axe can resolve the background.
   if (id === locationsStory)
     requiredSurfaces.push('.container--hero .image__credit');
@@ -2322,7 +2343,8 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
       kitchenSinkBackgrounds,
     );
   }
-  const extraScope = paintedBackgrounds[id];
+  const extraScope =
+    id === skinBuilderStory ? skinSpecimen : paintedBackgrounds[id];
   if (
     id === heroStory ||
     id === tabsStory ||

@@ -117,7 +117,7 @@ jobs:
       - if: matrix.storybook
         run: npm run test:colorway-builder
       - if: matrix.storybook
-        run: npm run test:skin-settings
+        run: npm run test:skin-builder
       - if: matrix.storybook
         run: npm run test:deep-links
 

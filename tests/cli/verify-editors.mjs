@@ -3,9 +3,17 @@
  * Run via stdin from the starter root to resolve Core and Puppeteer there.
  */
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import {
+  cp,
+  mkdtemp,
+  readFile,
+  rm,
+  symlink,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { launch } from 'puppeteer';
 
 const core = import.meta.resolve('@emulsify/core/package.json');
@@ -13,12 +21,13 @@ const { startStorybookServer } = await import(
   new URL('./scripts/a11y.js', core)
 );
 const server = await startStorybookServer('.out');
-const settings = {
-  editor: 'skin-settings',
-  hook: 'skin-token',
-  token: '--r-md',
-  value: '1.125rem',
-};
+const skinName = 'harbor';
+const fileName = skinName + '.skin.json';
+const settings = [
+  { token: '--r-md', pixels: '18', value: '1.125rem' },
+  { token: '--content-width', pixels: '800', value: '50rem' },
+];
+const skinAction = (action) => `[data-skin-builder-action="${action}"]`;
 const name = 'orchard-grove';
 const seed = '#223344';
 const builderAction = (action) =>
@@ -40,15 +49,14 @@ async function focusVisible(page, selector) {
   await page.focus(selector);
 }
 
-/** Read the actual CSS download before the isolated browser context closes. */
-async function downloadCss(page) {
-  await page.click('[data-colorway-builder-exports] summary');
-  await focusVisible(page, builderAction('download-css'));
-  const downloadPath = await mkdtemp(join(tmpdir(), 'essentials-colorway-'));
+/** Read the actual download before the isolated browser context closes. */
+async function download(page, action, filename) {
+  await focusVisible(page, action);
+  const downloadPath = await mkdtemp(join(tmpdir(), 'essentials-download-'));
   const cdp = await page.createCDPSession();
   const done = Promise.withResolvers();
   const timeout = setTimeout(
-    () => done.reject(new Error('No CSS download')),
+    () => done.reject(new Error('No download of ' + filename)),
     10000,
   );
   try {
@@ -63,11 +71,60 @@ async function downloadCss(page) {
     });
     await page.keyboard.press('Enter');
     assert.equal(await done.promise, 'completed');
-    return await readFile(join(downloadPath, name + '.css'), 'utf8');
+    return await readFile(join(downloadPath, filename), 'utf8');
   } finally {
     clearTimeout(timeout);
     await cdp.detach();
     await rm(downloadPath, { recursive: true, force: true });
+  }
+}
+
+/** Install the download without changing the starter used by later checks. */
+async function buildSkin(source, parent, context) {
+  const file = JSON.parse(source);
+  assert.equal(file.name, skinName);
+  assert.equal(file.extends, parent);
+  assert.deepEqual(file.tokens, { '--r-md': '1.125rem' });
+  assert.deepEqual(file.settings, { '--content-width': '50rem' });
+
+  const cwd = await mkdtemp(join(tmpdir(), 'essentials-skin-'));
+  try {
+    for (const path of [
+      'assets',
+      'config',
+      'scripts',
+      'src',
+      'project.emulsify.json',
+      'package.json',
+    ]) {
+      await cp(path, join(cwd, path), { recursive: true });
+    }
+    await symlink(resolve('node_modules'), join(cwd, 'node_modules'));
+    await writeFile(join(cwd, fileName), source);
+    const run = (...args) =>
+      execFileSync('npm', ['run', ...args], { cwd, stdio: 'inherit' });
+    run('skin:new', '--', '--from', fileName);
+    run('skin:use', '--', skinName);
+    run('build');
+    const css = await readFile(join(cwd, 'dist/base/base.css'), 'utf8');
+    // Load layout after Base, just as a theme does. Finding a declaration
+    // in Base alone misses a width that Container subsequently overrides.
+    const layout = await readFile(join(cwd, 'dist/layout/layout.css'), 'utf8');
+    const built = await context.newPage();
+    await built.setContent(`<style>${css}</style><style>${layout}</style>`);
+    for (const { token, value } of settings) {
+      const actual = await built.evaluate(
+        (key) =>
+          getComputedStyle(document.documentElement)
+            .getPropertyValue(key)
+            .trim(),
+        token,
+      );
+      assert.equal(actual, value, `Built ${parent} child’s ${token}`);
+    }
+    await built.close();
+  } finally {
+    await rm(cwd, { recursive: true, force: true });
   }
 }
 
@@ -129,15 +186,9 @@ async function checkEditors(context, skin) {
     if (response.status() >= 400)
       errors.push(response.status() + ' ' + response.url());
   });
-  await context.setPermission(
-    server.baseUrl,
-    { permission: { name: 'clipboard-read' }, state: 'granted' },
-    { permission: { name: 'clipboard-write' }, state: 'granted' },
-  );
-
-  async function open(editor) {
+  async function open(editor, selection = skin) {
     await page.goto(
-      `${server.baseUrl}/iframe.html?viewMode=story&id=guides-${editor}--${editor}&globals=skin:${skin}`,
+      `${server.baseUrl}/iframe.html?viewMode=story&id=guides-${editor}--${editor}&globals=skin:${selection}`,
     );
     await page.waitForSelector(`head[data-emulsify-skin="${skin}"]`);
     await page.waitForSelector(`.js-${editor}[data-ready]`);
@@ -147,40 +198,51 @@ async function checkEditors(context, skin) {
     assert.equal(new Set(ids).size, ids.length, `Unique IDs in ${editor}`);
   }
 
-  await open(settings.editor);
+  await open('skin-builder');
   if (skin === 'none') {
-    assert.ok(await page.$('[data-skin-settings-action="apply"]:disabled'));
-    assert.ok(await page.$('[data-skin-settings-transfer][hidden]'));
+    assert.ok(await page.$('[data-skin-builder-unavailable]'));
+    assert.equal(await page.$('[data-skin-builder-controls]'), null);
   } else {
-    const { editor, hook, token, value } = settings;
-    const field = `[data-${hook}="${token}"]`;
-    await page.$eval(field, (input) => {
-      // Disclosure is optional. Open the nested native groups in this install.
-      let group = input.closest('details');
-      while (group) {
-        group.open = true;
-        group = group.parentElement.closest('details');
-      }
-    });
-    await focusVisible(page, field);
-    await page.$eval(field, (input) => input.select());
-    await page.keyboard.type(value);
-    await page.click(`.cta[data-${editor}-action="apply"]`);
-    await page.click(`.cta[data-${editor}-action="copy-css"]`);
-    await page.waitForFunction(() =>
-      document
-        .querySelector('#storybook-copy-status')
-        ?.textContent.includes('Copied'),
+    await page.type('#skin-builder-name', skinName);
+    for (const { token, pixels, value } of settings) {
+      const field = `[data-setting="${token}"] input[type="number"]`;
+      await focusVisible(page, field);
+      await page.$eval(field, (input) => input.select());
+      await page.keyboard.type(pixels);
+      await page.keyboard.press('Tab');
+      const actual = await page.$eval(
+        '[data-skin-builder-specimen]',
+        (node, key) => getComputedStyle(node).getPropertyValue(key).trim(),
+        token,
+      );
+      assert.equal(actual, value, `Preview of ${token}`);
+    }
+    await focusVisible(page, skinAction('apply'));
+    await page.keyboard.press('Enter');
+    const source = await download(page, skinAction('download'), fileName);
+    await focusVisible(page, '[data-skin-builder-exports] summary');
+    await page.keyboard.press('Enter');
+    const css = await download(
+      page,
+      skinAction('download-css'),
+      skinName + '.css',
     );
-    const css = await page.evaluate(() => navigator.clipboard.readText());
-    assert.ok(
-      css.includes(`${token}: ${value};`),
-      `Missing ${token} in copied CSS`,
-    );
+    for (const { token, value } of settings) {
+      assert.ok(
+        css.includes(`${token}: ${value};`),
+        `Missing ${token} in downloaded CSS`,
+      );
+    }
+    await buildSkin(source, skin, context);
     assert.deepEqual(errors, []);
   }
 
-  await open('colorway-builder');
+  await open('colorway-builder', skin === 'none' ? skin : skinName);
+  if (skin !== 'none') {
+    await page.waitForSelector(
+      `head[data-emulsify-skin-preview="${skinName}"]`,
+    );
+  }
   const highlight = () =>
     page.$eval('[data-colorway-builder-specimen="light"]', (node) =>
       getComputedStyle(node).getPropertyValue('--clr-highlight'),
@@ -192,10 +254,15 @@ async function checkEditors(context, skin) {
   assert.notEqual(await highlight(), before);
   await page.click(builderAction('apply'));
   await page.waitForSelector(`head[data-emulsify-colorway-preview="${name}"]`);
-  const css = await downloadCss(page);
+  await page.click('[data-colorway-builder-exports] summary');
+  const css = await download(
+    page,
+    builderAction('download-css'),
+    name + '.css',
+  );
   await checkRoles(page, css);
 
-  // Skin Settings shows its draft, so check both saved previews in the Builder.
+  // The Skin Builder shows its draft. Test both applied previews here.
   await page.reload();
   await page.waitForSelector('.js-colorway-builder[data-ready]');
   assert.equal(
@@ -204,15 +271,16 @@ async function checkEditors(context, skin) {
   );
   await checkRoles(page, css);
   if (skin !== 'none') {
-    const { token, value } = settings;
-    const applied = await page.evaluate(
-      (name) =>
-        getComputedStyle(document.documentElement)
-          .getPropertyValue(name)
-          .trim(),
-      token,
-    );
-    assert.equal(applied, value, `Applied ${token} after reload`);
+    for (const { token, value } of settings) {
+      const applied = await page.evaluate(
+        (key) =>
+          getComputedStyle(document.documentElement)
+            .getPropertyValue(key)
+            .trim(),
+        token,
+      );
+      assert.equal(applied, value, `Applied ${token} after reload`);
+    }
   }
   assert.deepEqual(errors, []);
   console.log(

@@ -55,6 +55,8 @@ runs:
       shell: bash
       run: |
         npm pkg set \
+          'scripts.skin:new=node ./scripts/emulsify-skin.mjs new' \
+          'scripts.skin:use=node ./scripts/emulsify-skin.mjs use' \
           'scripts.tokens:build=node ./src/tokens/build-tokens.mjs' \
           'scripts.colorway:new=node ./scripts/emulsify-colorway.mjs new' \
           'scripts.colorway:remove=node ./scripts/emulsify-colorway.mjs remove'
