@@ -206,6 +206,17 @@ async function controls(page, parent) {
   await page.keyboard.press('Enter');
   assert.equal(await page.$eval(range, (el) => el.ariaValueText), '10 px');
   assert.equal(await page.$eval(reset, (el) => el.hidden), true);
+  const paragraph = '#skin-preview-page .text p';
+  await enter(page, field('--fs-body'), '24');
+  assert.equal(
+    await page.$eval(paragraph, (el) => getComputedStyle(el).fontSize),
+    '24px',
+  );
+  await page.click('[data-reset="--fs-body"]');
+  assert.equal(
+    await page.$eval(paragraph, (el) => getComputedStyle(el).fontSize),
+    '18px',
+  );
   await page.select(field('--ff-heading'), 'Georgia, serif');
   await enter(page, field('--r-md'), '16');
   await enter(page, field('--space-16'), '14');

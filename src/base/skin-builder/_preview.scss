@@ -7,9 +7,14 @@
 .sb-skin-preview {
   isolation: isolate;
   font-family: var(--ff-body, system-ui);
-  font-size: var(--fs-body, 1rem);
   color: var(--clr-body);
   overflow-wrap: anywhere;
+
+  // Sample Text Size on the paragraph. Keep the page's inherited size
+  // for components whose dimensions are relative to their parent.
+  .text {
+    font-size: var(--fs-body, 1rem);
+  }
 
   &__jumps {
     position: sticky;
