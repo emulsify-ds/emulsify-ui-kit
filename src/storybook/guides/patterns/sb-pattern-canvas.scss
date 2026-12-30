@@ -3,14 +3,20 @@
   white-space: normal;
 }
 
+.sb-pattern-guide table {
+  table-layout: fixed;
+  inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
 .sb-pattern-canvas {
   margin-block: 1rem 1.5rem;
 
   iframe {
     display: block;
-    box-sizing: border-box;
     inline-size: 100%;
-    margin-block-start: 0.5rem;
-    border: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
+    margin-block-end: 0.5rem;
+    border: 0;
+    outline: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
   }
 }

@@ -116,6 +116,7 @@ export function extendConfig(config, { env }) {
       // first and discover example pages after the component stories.
       `${sourcePath}storybook/welcome/Welcome.mdx`,
       `${sourcePath}storybook/guides/**/*.mdx`,
+      `${sourcePath}storybook/guides/patterns/*.stories.js`,
       ...componentStories,
       `${sourcePath}storybook/examples/**/*.stories.@(js|jsx|ts|tsx)`,
     ],
