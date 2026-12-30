@@ -5,7 +5,7 @@ import '../../../components/cta/cta.js';
 import '../../../components/forms/forms.js';
 import '../../../components/forms/form-input/form-input.js';
 import '../../../components/tooltip/tooltip.js';
-import { renderPattern } from './renderPattern.js';
+import { renderPattern } from './renderPattern.component.js';
 import template from './disclosures.twig';
 
 export default {

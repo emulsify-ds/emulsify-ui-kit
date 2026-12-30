@@ -2,7 +2,7 @@
  * @file Simulates saving, reviewing and restoring a draft in this preview.
  */
 
-import { renderPattern } from './renderPattern.js';
+import { renderPattern } from './renderPattern.component.js';
 import { loadStorybookIcons } from '../../../util/storybookIcons.js';
 import '../../../components/cta/cta.js';
 import '../../../components/action-menu/action-menu.js';

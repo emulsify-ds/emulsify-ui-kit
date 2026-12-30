@@ -5,7 +5,7 @@ import '../../../components/action-menu/action-menu.js';
 import '../../../components/cta/cta.js';
 import '../../../components/table/table.js';
 import '../../../components/tooltip/tooltip.js';
-import { renderPattern } from './renderPattern.js';
+import { renderPattern } from './renderPattern.component.js';
 import template from './listing-pages.twig';
 
 export default {

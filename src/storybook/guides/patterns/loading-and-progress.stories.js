@@ -2,7 +2,7 @@
  * @file Simulates report progress after the reader resumes a paused job.
  */
 
-import { renderPattern } from './renderPattern.js';
+import { renderPattern } from './renderPattern.component.js';
 import '../../../components/cta/cta.js';
 import template from './loading-and-progress.twig';
 

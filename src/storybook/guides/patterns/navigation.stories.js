@@ -2,7 +2,7 @@
  * @file Pairs a Jump Menu with matching headings in a museum guide.
  */
 
-import { renderPattern } from './renderPattern.js';
+import { renderPattern } from './renderPattern.component.js';
 import { loadStorybookIcons } from '../../../util/storybookIcons.js';
 import '../../../components/navigation/base/base.js';
 import '../../../components/navigation/jump-menu/jump-menu.js';

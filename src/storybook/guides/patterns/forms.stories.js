@@ -2,7 +2,7 @@
  * @file Demonstrates a returned form with one correctable error.
  */
 
-import { renderPattern } from './renderPattern.js';
+import { renderPattern } from './renderPattern.component.js';
 import '../../../components/forms/error-summary/error-summary.js';
 import { loadFormInputIcons } from '../../../util/storybookFormInputIcons.js';
 import template from './forms.twig';

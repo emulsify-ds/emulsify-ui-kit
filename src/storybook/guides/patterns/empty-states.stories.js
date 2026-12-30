@@ -1,7 +1,7 @@
 /** @file Leads readers from an empty reservations table to the event listing. */
 
 import '../../../components/table/table.js';
-import { renderPattern } from './renderPattern.js';
+import { renderPattern } from './renderPattern.component.js';
 import template from './empty-states.twig';
 
 export default {

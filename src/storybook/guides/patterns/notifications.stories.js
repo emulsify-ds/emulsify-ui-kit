@@ -4,7 +4,7 @@ import { loadStorybookIcons } from '../../../util/storybookIcons.js';
 import '../../../components/announcement/announcement.js';
 import '../../../components/cta/cta.js';
 import '../../../components/status/status.js';
-import { renderPattern } from './renderPattern.js';
+import { renderPattern } from './renderPattern.component.js';
 import template from './notifications.twig';
 
 export default {
