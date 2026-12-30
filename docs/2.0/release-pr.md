@@ -24,6 +24,7 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 | Tags | Compare soft, outline and plain labels beside a CTA or inside a Teaser. Use the × to remove a filter. [Update border hooks and removal links](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#tags). |
 | Tabs | Align the heading, introduction and scrolling bar together. Air puts glass on the bar. Panels use the section’s colors. [Remove the display prop and update selectors](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#tabs). |
 | Accessibility | Try keyboard navigation, links into nested Tabs and Accordion panels, busy button announcements, reduced-motion fades and no-script views. CI checks motion in Chrome and exercises Offcanvas, Hero, Announcement, Date Picker and link underlines in Firefox. |
+| Patterns | Choose components in eight guides. Try deleting and restoring a draft, correcting a form, resuming a report and sorting records. Each guide includes a decision table, checks and Drupal and WordPress notes. |
 | Docs and tooling | Explore seven full pages and component examples in Storybook 11. Start from Air or Classic in Skin Builder, preview a named skin and download its .skin.json file. Create a colorway from five seeds, preview it across stories and download its token file. Rebuild DTCG tokens with Style Dictionary. |
 
 ## Requirements
@@ -56,7 +57,7 @@ Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Em
 - [x] **144–147** — Make Air's glass consistent: rims for each tint, one backdrop per panel, edges and depth by role, press feedback and panel entrances.
 - [x] **148–160** — Refine components from the December review: motion, links, navigation, Table, Process List, Tags, Tabs, Loading, Colorway Builder, Structure only and the agent guides.
 - [x] **161–163** — Add Tab Navigation and Action Menu, and run the strict render and the docs' Drupal recipes on Drupal 12.
-- [ ] **164–169** — Split CI checks, compare screenshots, review licensing, add Tooltip, build skins and document patterns.
+- [x] **164–169** — Split CI checks, compare screenshots, review licensing, add Tooltip, build skins and document patterns.
 - [ ] **143 → 105** — Test Core’s release branch and the CLI candidate after Core C6/C7 and CLI L2/L3. Repeat the full integration matrix on the exact candidate.
 - [ ] **G3 · 165 → R1** — Review the release candidate’s **storybook-gallery** artifact from Full tests and record approval. Use [Visual changes](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/testing.md#review-visual-changes) to review individual pull requests. Record the result in Accessibility status.
 - [ ] **G4 · 142 → R1** — Run the [screen-reader sessions planned in 142](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/refinement-prompts.md#142-accessibility-status) with VoiceOver in Safari and NVDA in Firefox. Record the results in Accessibility status.

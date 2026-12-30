@@ -25,7 +25,16 @@
 - Reserve Examples for full pages. Home lives in `src/storybook/examples/home.twig` and the other templates in `src/storybook/examples/pages/`. Compose them from public component IDs and layout paths. The page files stay in Storybook and outside the install manifest. Show individual section states through component or layout Controls. Share [section args](../src/util/storybook-section-states.js) with [browser checks](../scripts/storybook-cases.mjs) when a state needs dedicated coverage.
 - Serve preview media from the Storybook origin. Use document-relative paths such as `./assets/video/flower.mp4` and `./embed/video.html` so they resolve on project sites. Integration examples in Docs can show external URLs as code.
 - Restart Storybook after adding a component because it discovers CSS at startup.
-- Guides → Patterns documents how to combine components for notifications, disclosures, empty states, and listing pages. Keep the pattern pages in `src/storybook/guides/patterns/` and use existing story IDs for their light and dark previews.
+
+## Patterns
+
+Guides → Patterns covers Actions, Disclosures, Empty States, Forms, Listing Pages, Loading and Progress, Navigation and Notifications. See the [reuse index](design-decisions.md#reuse-index) when choosing components.
+
+In `src/storybook/guides/patterns/`, start each MDX page with the need in one sentence and **Choose at a Glance**. Use an HTML table with **You Want To**, **Use** and **Not For**. Link each choice to its Docs. Keep sections to about 80 words each. Include a working example, then **Check Before You Ship** with three to six checks. Put **Drupal and WordPress** last.
+
+Pair the page with a `.stories.js` file and a matching `.twig` template. Compose public components with `renderPattern`. Use `Guides/Patterns/Examples/<Title>` and `tags: ['!dev']` so the example stays in accessibility and visual checks while the sidebar shows only the guide. Use `PatternCanvas` with the indexed `storyId` and a descriptive `title`. It follows the toolbar, links to the standalone story and sizes the frame to the content between 120 and 720px. Taller stories scroll inside it.
+
+After a Storybook build, run `node scripts/test-patterns.mjs` to check the tables, links and previews. Pass a directory to save the table screenshots. The Storybook and deep links job uploads them as `pattern-tables`. The docs test checks names and interactive coverage against the component index. Give each exception a reason in `tests/docs.test.mjs`.
 
 ## Example colorways
 
