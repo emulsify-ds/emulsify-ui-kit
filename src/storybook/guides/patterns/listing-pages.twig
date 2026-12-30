@@ -1,0 +1,68 @@
+{% set listing_pages__attributes = { class: ['sb-pattern-example'] } %}
+<div {{ add_attributes(listing_pages__attributes) }}>
+  {{ include('emulsify-ui-kit:heading', {
+    heading__level: 1,
+    heading__modifiers: ['h4'],
+    heading__content: 'Spring programs',
+  }, with_context: false) }}
+  {% set rows = [] %}
+  {% for name in ['Art lab', 'Chess', 'Drama'] %}
+    {% set select %}
+      {% set listing_pages__checkbox_attributes = { type: 'checkbox', 'aria-label': 'Select ' ~ name } %}
+      <input {{ add_attributes(listing_pages__checkbox_attributes) }}>
+    {% endset %}
+    {% set actions %}
+      {{ include('emulsify-ui-kit:action-menu', {
+        action_menu__id: 'program-actions-' ~ loop.index,
+        action_menu__heading: name,
+        action_menu__label: 'Actions for ' ~ name,
+        action_menu__show_label: false,
+        action_menu__placement: 'beside',
+        action_menu__alignment: 'right',
+        action_menu__variant: 'clean',
+        action_menu__size: 'small',
+        action_menu__items: [
+          { text: 'Publish', 'attributes': { 'data-state': 'Published' } },
+          { text: 'Return to draft', 'attributes': { 'data-state': 'Draft' } },
+          { text: 'Archive', 'attributes': { 'data-state': 'Archived' } },
+        ],
+      }, with_context: false) }}
+    {% endset %}
+    {% set rows = rows|merge([{ cells: [
+      { select: true, content: select },
+      { tag: 'th', content: name },
+      { content: loop.first ? 'Published' : 'Draft', 'attributes': { 'data-publication': 'true' } },
+      actions,
+    ] }]) %}
+  {% endfor %}
+  {% set sort %}
+    {{ include('emulsify-ui-kit:cta', {
+      cta__element: 'button',
+      cta__text: 'Program',
+      cta__modifiers: ['clean'],
+      cta__size: 'small',
+    }, with_context: false) }}
+  {% endset %}
+  {{ include('emulsify-ui-kit:table', {
+    table__caption: 'Publication status by program',
+    table__header: [
+      { select: true, content: 'Select' },
+      { sort: 'ascending', content: sort },
+      'Status',
+      'Actions',
+    ],
+    table__rows: rows,
+  }, with_context: false) }}
+  {% set listing_pages__row_attributes = { class: ['sb-pattern-example__row'] } %}
+  <div {{ add_attributes(listing_pages__row_attributes) }}>
+    {{ include('emulsify-ui-kit:cta', {
+      cta__element: 'button',
+      cta__text: 'Publish selected',
+      cta__attributes: { 'data-publish': 'true' },
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:status', {
+      status__live: true,
+      status__attributes: { id: 'publication-result' },
+    }, with_context: false) }}
+  </div>
+</div>

@@ -1,0 +1,16 @@
+{% set notifications__attributes = { class: ['sb-pattern-example'] } %}
+<div {{ add_attributes(notifications__attributes) }}>
+  {{ include('emulsify-ui-kit:announcement', {
+    announcement__id: 'pool-maintenance',
+    announcement__type: 'important',
+    announcement__heading: 'Pool closed on Friday',
+    announcement__heading_level: 2,
+    announcement__content: 'Crews will repair the pool deck. Saturday lessons will run as scheduled.',
+    announcement__width: 'full',
+    announcement__spacing: 'half',
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:status', {
+    status__messages: { success: ['You booked a place in Saturday’s swimming lesson at 10 am.'] },
+    status__dismissible: true,
+  }, with_context: false) }}
+</div>

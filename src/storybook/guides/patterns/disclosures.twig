@@ -1,0 +1,30 @@
+{% set disclosures__attributes = { class: ['sb-pattern-example'] } %}
+<div {{ add_attributes(disclosures__attributes) }}>
+  {% set disclosures__row_attributes = { class: ['sb-pattern-example__row'] } %}
+  <div {{ add_attributes(disclosures__row_attributes) }}>
+    {{ include('emulsify-ui-kit:heading', {
+      heading__level: 1,
+      heading__modifiers: ['h4'],
+      heading__content: 'Pick up a library hold',
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:tooltip', {
+      tooltip__id: 'pickup-help',
+      tooltip__type: 'rich',
+      tooltip__label: 'About library holds',
+      tooltip__placement: 'below',
+      tooltip__content: 'The library sets aside each book for seven days after it arrives.',
+    }, with_context: false) }}
+  </div>
+  {{ include('emulsify-ui-kit:form-input', {
+    form_input__type: 'text',
+    form_input__name: 'hold-code',
+    form_input__label: 'Pickup code',
+    form_input__help: 'Enter all six digits, including any leading zeros.',
+    form_input__required: true,
+    form_input__control_attributes: { inputmode: 'numeric', maxlength: 6 },
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:disclosure', {
+    disclosure__summary: 'Where to find your pickup code',
+    disclosure__content: 'Open the email titled “Your book is ready”. Look under the name of your pickup location.',
+  }, with_context: false) }}
+</div>
