@@ -96,7 +96,7 @@ A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differi
 
 1. Save the project, including any untracked customizations. Compare your installed files with the original 1.x tag to identify local edits. Reinstalling 1.11.0 from scratch can fail because its manifest lists a missing `assets/icons/twitter.svg`. Update the project’s Node version in `.nvmrc`, CI and the `engines.node` field of `package.json` if present, then select Node 26 locally. If you have Core 4.6, [run the Storybook readiness audit](#storybook) while the old files are still in place. Keep `project.emulsify.json` and run `emulsify system detach --yes` in the project root with the new CLI.
 2. Move the old kit files outside the project. For 1.11.0 these are the installed components under `src/components/`, `src/foundation/`, `src/layout/`, `src/tokens/`, `src/util/`, the kit icons under `assets/icons/`, `config/configma.json` and `config/sd.config.json`. Keep project-owned files separate. Check the old tag’s `system.emulsify.json` for the exact paths.
-3. Install into the existing project. These release commands select Air and all colorways. For prerelease testing, use the [pinned CLI, kit branch and Core revision](../README.md#use-the-emulsify-cli).
+3. Install into the existing project. These release commands select Air, all colorways and every component. Add `--extras tools` to `emulsify system install` for all three [Storybook tools](../README.md#choose-storybook-tools). For prerelease testing, use the [pinned CLI, kit branch and Core revision](../README.md#use-the-emulsify-cli).
 
    ```sh
    emulsify system install \
@@ -188,6 +188,8 @@ Commit `emulsify.lock.json` alongside `project.emulsify.json`. The lock records 
 
 **Upgrading from step 97.** Keep the same system repository and change its checkout to the target revision. After installing, check `variant.structureImplementations` in `project.emulsify.json` against the system variant. Check that the `components`, `base` and `assets` roots retain their `storybook` lists so preview files stay out of deployed output. The candidate CLI recognizes these keys. Review the [relocated Sass imports](#move-skin-modules-beside-their-slots) and [colorway files](#migrate-color-sources-and-skin-settings) before rebuilding. Replace the old theme scripts with the [colorway and token scripts](../README.md#rebuild-tokens-in-an-installed-theme), then run the build and deployment checks above.
 
+Omit `--extras` to keep the tools tracked in `emulsify.lock.json`. For a step 97 upgrade, run `emulsify extra list` and check that Icon Browser, Skin Builder and Colorway Builder are still installed. Use `emulsify extra remove tools` if you no longer need them.
+
 A reinstall updates unchanged files, restores missing ones and reports edited files with the cached copies to compare. It keeps the last installed hash for edits. A pre-existing file without a lock entry is protected unless it matches the incoming file. Preview a component reinstall with `emulsify component install cta --force --dry-run`. Even with `--force`, the CLI keeps local edits. Use `--discard-changes` only when you intend to replace those files.
 
 To keep a 2.0 preview’s Summary Box as your own component, save its complete source and skin modules before reinstalling. The CLI removes unchanged files and leaves edited and untracked files in place. Delete unwanted leftovers and rebuild from a clean output directory to clear any stale Drupal component.
@@ -236,6 +238,8 @@ Replace `--brand none` with `--colorway system` in browser checks. For custom pa
 The color sources build into `emulsify.colorways`, after `emulsify.tokens` and before `emulsify.base.structure`. Replace `emulsify.themes` in any layer order statement copied into project stylesheets. With no named colorway installed, System supplies light and dark roles from CSS system colors.
 
 The support ramp and six roles are available to every skin. Existing custom colorways can keep their original 19 roles. The token build derives highlight and highlight-text from link, signal from primary, signal-text from heading, deep from dark background, and deep-highlight from dark layer-2. Override those six roles when a colorway needs different colors. [Air color roles](styling.md#air-color-roles)
+
+For the optional builders, run `emulsify extra add colorway-builder skin-builder` and restart Storybook. You can pass either name on its own.
 
 Update bookmarks from `guides-theme-builder--theme-builder` to `guides-colorway-builder--colorway-builder`. [Colorway Builder](styling.md#colorway-builder) creates one new name from five seeds. Set up the [toolbar addon](../README.md#preview-colorways-in-storybook) for tab-local previews. Use **Open a Colorway** with an earlier Builder CSS or JSON export. Conversion takes one new or edited mapping and the compatible settings. Check the resulting colors and choose an unused slug before downloading. Old presets are retired.
 
@@ -1442,7 +1446,7 @@ Update bookmarks, embeds, and other links to renamed Storybook entries. Use labe
 | `components-heading--heading`, `components-heading--docs` | `components-typography-heading--heading`, `components-typography-heading--docs` |
 | `components-typography--headings`, `components-heading--display`, `components-heading--linked` | `components-typography-heading--heading`. Choose Display for Heading Size or turn on Link Heading. |
 | `components-hero--background-video`, `components-hero--copy-only` | `components-hero--hero` with Media Type set to Video and Background Video on, or Media Type set to None |
-| `components-media-icons--icons`, `components-icons--icons`, `base-icons--library` | `components-icon--icon` lists the kit's SVGs. `guides-icon-browser--icon-browser` searches Google's Material Symbols. |
+| `components-media-icons--icons`, `components-icons--icons`, `base-icons--library` | `components-icon--icon` lists the kit's SVGs. Run `emulsify extra add icon-browser` and restart Storybook to search Google’s Material Symbols at `guides-icon-browser--icon-browser`. |
 | `components-icon--meaningful`, `components-icon--decorative` | `components-icon--icon`. See `components-icon--docs` for meaningful and decorative use. |
 | `components-media-image--image`, `components-image--figure`, `components-image--decorative` | `components-image--image`. Use Show Caption and Show Copyright for the figure. The Image docs and render tests cover decorative images. |
 | `components-link-group--boxes` | `components-link-group--link-group` with Link Group Display set to Boxes |

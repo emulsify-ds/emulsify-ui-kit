@@ -123,7 +123,7 @@ function fileKind(file) {
   return 'runtime';
 }
 
-function resolvesLocalSass(url, file, root, directive) {
+function resolveLocalSass(url, file, root, directive) {
   const target = resolve(root, dirname(file), url);
   const extension = extname(url);
   const extensions = ['.scss', '.sass', '.css'];
@@ -133,7 +133,7 @@ function resolvesLocalSass(url, file, root, directive) {
         ...extensions.map((suffix) => `${target}${suffix}`),
         ...extensions.map((suffix) => join(target, `index${suffix}`)),
       ];
-  return candidates.some((candidate) => {
+  for (const candidate of candidates) {
     const paths = [
       candidate,
       join(dirname(candidate), `_${basename(candidate)}`),
@@ -143,10 +143,12 @@ function resolvesLocalSass(url, file, root, directive) {
         ...paths.map((path) => path.replace(/(\.s[ac]ss)$/, '.import$1')),
       );
     }
-    return paths.some((path) =>
+    const resolved = paths.find((path) =>
       statSync(path, { throwIfNoEntry: false })?.isFile(),
     );
-  });
+    if (resolved) return resolved;
+  }
+  return undefined;
 }
 
 function classifyImport(
@@ -166,14 +168,17 @@ function classifyImport(
   if (!explicitPackage && path.startsWith('node:')) {
     return { ...fact, type: 'builtin', name: path.replace(/^node:/, '') };
   }
+  if (directive && !explicitPackage) {
+    const resolved = resolveLocalSass(path, file, root, directive);
+    if (resolved) return { ...fact, type: 'local', resolved };
+  }
   if (
     !explicitPackage &&
     (/^(?:\.{1,2}(?:\/|$)|\/(?!\/)|sass:)/.test(path) ||
       (!directive && path === 'virtual:emulsify-twig-asset-sources') ||
       (directive === 'forward' && path.startsWith('emulsify-skin:')) ||
       aliases.some((alias) => path === alias || path.startsWith(`${alias}/`)) ||
-      (directive &&
-        (path.includes('*') || resolvesLocalSass(path, file, root, directive))))
+      (directive && path.includes('*')))
   ) {
     return { ...fact, type: 'local' };
   }

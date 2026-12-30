@@ -74,7 +74,7 @@ Keep checking accessible names, roles, focus, motion, contrast ratios and layout
 | Script or job | What a pass proves | Where | Typical time |
 | --- | --- | --- | --- |
 | `validate` | Lint, skin metadata, contracts, API, release, Sass, token contrast and Jest all pass. CI also checks generated files, both test themes, Storybook order and the built SDCs. | PR | 2–3 min |
-| `test:contract` | Component and package contracts, guide links, scaffolds, generated map and byte budgets hold. | validate | 1 min |
+| `test:contract` | Check component and package contracts, optional tool imports, guide links, scaffolds, the generated map and byte budgets. | validate | 1 min |
 | `test:api` | The manifest matches source. CI compares base to head and checks declarations in PR commits. | validate | seconds |
 | `test:release` | Release notes, versioning and the proposed squash agree. | validate and Release | seconds |
 | `test:sass` | Sass assertions and invalid input cases compile or fail as expected. | validate | seconds |
@@ -99,7 +99,9 @@ Keep checking accessible names, roles, focus, motion, contrast ratios and layout
 | `test:parity` | Computed styles and geometry match a saved build. | Local, [capture and compare](styling.md#check-computed-style-parity) | Depends on selection |
 | `test:storybook-inventory` | The sidebar, Controls and Docs match a saved build. | Local, [capture and compare](storybook-conventions.md#compare-storybook-builds) | Depends on build |
 
-The [starter checks](../.github/actions/install-starter/action.yml) pack the pinned CLI. The PR builds the Drupal starter with Air and all colorways, switches skins, removes unused assets and reinstalls. Full tests adds Classic, Structure only with System, individual and paired colorways, WordPress, standalone Twig and both editors in an essentials install. The [editor check](../tests/cli/verify-editors.mjs) installs a real Skin Builder download from each parent and checks its compiled CSS. Full tests also upgrades an edited step 97 project and checks unlayered builds in all skins. `node scripts/verify-sdc.mjs` checks output paths and `node tests/cli/verify-structure.mjs` checks the built CSS.
+The [starter checks](../.github/actions/install-starter/action.yml) pack the pinned CLI. The PR builds the Drupal starter with Air and all colorways, switches skins, removes unused assets and reinstalls. Full tests adds Classic, Structure only with System, individual and paired colorways, WordPress with Icon Browser alone and standalone Twig. Standalone essentials selects `--extras tools`. The full standalone install starts without extras and checks that adding and removing `tools` restores the exact lockfile. Every install checks file ownership and excludes unselected tools.
+
+The [editor check](../tests/cli/verify-editors.mjs) installs a real Skin Builder download from each parent and checks its compiled CSS. Full tests also verifies that an edited step 97 project keeps all three tools on upgrade, and checks unlayered builds in all skins. `node scripts/verify-sdc.mjs` checks output paths and `node tests/cli/verify-structure.mjs` checks the built CSS.
 
 Pages builds Storybook, Release checks versioning, and Create tokens runs only on manual dispatch.
 

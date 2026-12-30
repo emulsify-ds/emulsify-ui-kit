@@ -14,6 +14,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
+import { verifyExtras } from './extra-files.mjs';
 
 const kit = process.env.GITHUB_WORKSPACE;
 const cli = (...args) => execFileSync('emulsify', args, { stdio: 'inherit' });
@@ -87,6 +88,12 @@ assert.equal(system.repository, kit);
 assert.equal(system.checkout, 'emulsify-ci-system');
 assert.equal(after.repository, system.repository);
 assert.equal(after.checkout, system.checkout);
+// Existing installations keep the three tools they got with Base and util.
+const { variants } = json(join(kit, 'system.emulsify.json'));
+const variant = variants.find(({ platform }) =>
+  platform.split('||').some((name) => name.trim() === project.platform),
+);
+verifyExtras(kit, variant, after, 'icon-browser,skin-builder,colorway-builder');
 for (const [path, contents] of edits) {
   const target =
     path === legacySkin

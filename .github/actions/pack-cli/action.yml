@@ -10,7 +10,7 @@ runs:
     - name: Build and pack the CLI
       env:
         # Step R3 replaces this feat/skins-and-themes pin with the CLI release.
-        EMULSIFY_CLI_COMMIT: 595facd5b138279a69f8179e8fdb337375efec6b
+        EMULSIFY_CLI_COMMIT: ddbb317b66d418dba5e25f40b8127c53babf17ef
         VERSION: ${{ inputs.version }}
       shell: bash
       run: |

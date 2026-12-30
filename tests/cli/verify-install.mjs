@@ -13,12 +13,14 @@ import {
   statSync,
 } from 'node:fs';
 import { join } from 'node:path';
+import { verifyExtras } from './extra-files.mjs';
 
 const {
   GITHUB_WORKSPACE: kit,
   STARTER_PLATFORM: platform,
   STARTER_SKIN: skin,
   STARTER_COLORWAYS: selection,
+  STARTER_EXTRAS: extras = '',
 } = process.env;
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const manifest = json(join(kit, 'system.emulsify.json'));
@@ -51,6 +53,26 @@ function verifySource(path) {
 }
 for (const filename of ['components.json', 'components.summary.json']) {
   verifySource(join('src', 'components', filename));
+}
+
+const { selected: selectedExtras, installed: extraFiles } = verifyExtras(
+  kit,
+  variant,
+  lock,
+  extras,
+);
+for (const path of extraFiles) files.add(path);
+// Motion, the Icon gallery and non-Drupal behaviors work without tools.
+for (const path of [
+  'src/base/_editor-controls.twig',
+  'src/base/icons/icons.twig',
+  'src/util/behaviors.js',
+]) {
+  assert.deepEqual(
+    lock.files[path]?.owners,
+    ['directory:' + path.split('/')[1]],
+    path,
+  );
 }
 
 const selected = variant.skins.items.filter(({ name }) => name === skin);
@@ -169,6 +191,9 @@ if (process.env.STARTER_ESSENTIALS === 'true') {
   const selected = new Set(
     components.filter(({ required }) => required).map(({ name }) => name),
   );
+  for (const item of selectedExtras) {
+    for (const name of item.dependency ?? []) selected.add(name);
+  }
   // Visit transitive dependencies too. Forms also ships its nested directories
   // under its own owner, so check the selected scope against the CLI lock.
   for (const name of selected) {

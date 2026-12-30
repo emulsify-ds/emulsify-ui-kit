@@ -27,6 +27,16 @@
 - Link to files in `assets/` by document-relative URL. Never import them directly into a story. The dev server answers `/assets` requests before Vite, so an import that works in a build can receive an image where the browser expects JavaScript. A lazy `import.meta.glob` can list installed files. Only resolve its bundled URLs in a build loader when a starter omits the static files. Run `npm run test:storybook-dev` to check imports and both builders.
 - Restart Storybook after adding a component because it discovers CSS at startup.
 
+## Add a tool or guide
+
+The kit previews all three [Storybook tools](../README.md#choose-storybook-tools). In an installed project, run `emulsify extra add tools` for all three or `emulsify extra add skin-builder` for one. Restart Storybook.
+
+1. Add the story or MDX page, templates, styles, helpers and tests. Use an `sb-` stylesheet for optional styles so Base builds without the tool.
+2. In [system.emulsify.json](../system.emulsify.json), add an item to the variant’s `extras.items`. Set `name`, `label`, `description` and `group`. Use `tools` or declare a new group in `extras.groups`. List the item’s `files` and `directories`, including files nested under shared folders. List required components in `dependency`. Declare shared files in every extra that uses them. For example, both builders list `src/base/utility/sb-builder-controls.scss` so their button rows keep their spacing when installed separately.
+3. Run `npm run test:contract`. Every declared path must exist. Shared code must work without extras. Each extra may require only its own files, shared code and the components it declares. Use `import.meta.glob` or Twig’s `ignore_missing` for optional previews.
+
+For a library based on the kit, copy the tool’s files, manifest entry and group, plus the components it needs and their dependencies. Replace the `emulsify-ui-kit:` prefix in component IDs with the library’s name, for example `my-library:cta`. Check a fresh install with and without the tool.
+
 ## Patterns
 
 Guides → Patterns covers Actions, Disclosures, Empty States, Forms, Listing Pages, Loading and Progress, Navigation and Notifications. See the [reuse index](design-decisions.md#reuse-index) when choosing components.
@@ -95,4 +105,4 @@ Use document-relative asset paths such as `./assets/` in the theme, head files, 
 
 ## Icons
 
-Use Google's Material Symbols for new SVGs by default. Record the source and license for each added icon in [the icon provenance file](../assets/icons/README.md). Components → Icon previews the installed SVGs through the Icon SDC in the selected theme's link color. Guides → Icon Browser helps you find artwork to add. Its Storybook-only font, names, and license live in `src/util/material-symbols/`.
+Use Google's Material Symbols for new SVGs by default. Record the source and license for each added icon in [the icon provenance file](../assets/icons/README.md). Components → Icon previews the installed SVGs through the Icon SDC in the selected theme's link color. To search for new artwork in an installed project, run `emulsify extra add icon-browser`, restart Storybook and open Guides → Icon Browser. Its Storybook-only font, names, and license live in `src/util/material-symbols/`.
