@@ -298,11 +298,11 @@ The support ramp and six roles are available to every skin. Existing custom colo
 
 Update bookmarks from `guides-theme-builder--theme-builder` to `guides-colorway-builder--colorway-builder`. [Colorway Builder](styling.md#colorway-builder) creates one new name from five seeds. Set up the [toolbar addon](../README.md#preview-colorways-in-storybook) for tab-local previews. Use **Open a Colorway** with an earlier Builder CSS or JSON export. Conversion takes one new or edited mapping and the compatible settings. Check the resulting colors and choose an unused slug before downloading. Old presets are retired.
 
-Theme files and Colorway Builder exports carry color only. Keep palette overrides on the root and color role remaps on named Container Colorway variations. Move type, shape, spacing, motion, opacity, and hook CSS overrides into a skin settings file. [Theme file format](styling.md#theme-files) · [Skin settings file format](styling.md#skin-settings-files)
+Theme files and Colorway Builder exports carry color only. Keep palette overrides on the root and color role remaps on named Container Colorway variations. For a site that cannot rebuild, put other overrides in a separate skin settings stylesheet. [Theme file format](styling.md#theme-files) · [Skin settings file format](styling.md#skin-settings-files)
 
-Type, shape, motion, and opacity tokens belong to the skin. Their names, neutral fallbacks, and shared type style definitions are in `src/tokens/skin.tokens.json`. Move existing skin token values from `src/tokens/brand.tokens.json` to `src/skins/<skin>/tokens/*.tokens.json`, keeping their DTCG paths and types. Spacing, breakpoints, content widths, and focus ring measurements remain foundation tokens. Run `npm run tokens:build` to regenerate every skin's token module. Use **Guides → Skin Settings** to carry adjustments between a skin and a settings file. [Skin token overrides](styling.md#skin-tokens) · [Skin Settings](styling.md#skin-settings)
+Type, shape, motion, opacity and elevation tokens belong to the skin. Their names, neutral fallbacks, and shared type style definitions are in `src/tokens/skin.tokens.json`. Move existing skin token values from `src/tokens/brand.tokens.json` to `src/skins/<skin>/tokens/*.tokens.json`, keeping their DTCG paths and types. Spacing, breakpoints, content widths and focus ring measurements remain foundation tokens. A skin can override spacing and content widths and set component hooks through the `settings` map in `skin.json`. A child's entries override its parent's by property. Run `npm run tokens:build` to regenerate every skin's token module. [Skin token overrides](styling.md#skin-tokens)
 
-Remove the `settings` option from `createStorybookTheming` and the raw preset imports from `preview.js`. Remove `settings:custom`, `settings:serif` and similar entries from Storybook globals and bookmarks. Old links still open but no longer select a preset. Open **Guides → Skin Settings**, choose the skin, load a preset or import your CSS and choose **Apply to Storybook**. Previously saved edits reopen as a draft for their original skin. Re-export older CSS to resolve color hooks at each Container. **Clear preview** keeps the draft and other skins’ snapshots. [Preview setup](../README.md#preview-colorways-in-storybook)
+To start from Air or Classic, open **Guides → Skin Builder** and download a new skin. Save the file at the project root. For example, run `npm run skin:new -- --from harbor.skin.json`, then `npm run skin:use -- harbor`. Keep the parent installed and restart the development build and Storybook. [Skin Builder](styling.md#skin-builder) · [Preview setup](../README.md#preview-colorways-in-storybook)
 
 If a typography override relied on `--lh-normal`, `--lh-tight`, or `--ls-0` to change a primary heading or display style, set that style's own `--lh-*` or `--ls-*` token. Semantic h1–h5 styles take their leading from `--lh-heading-h1` through `--lh-heading-h5`. Classic keeps its existing leading and tracking values.
 
@@ -324,7 +324,7 @@ In Air, navigation dropdowns, Offcanvas panels, and the sticky Jump Menu bar use
 
 Air now applies [edge refraction](styling.md#automatic-edge-refraction) automatically. Update the Air assets and rebuild the CSS. Remove any old inline filter SVG, Drupal template include or WordPress `wp_body_open` snippet. Remove the `lens` option from `createStorybookTheming` and the global from saved links. The toolbar no longer has a Lens switch.
 
-Remove `--glass-lens` and `--glass-lens-large` from project CSS. Skin Settings drops the former built-in fragment references when reading an old draft or import and reports the conversion. Re-export the settings before running `tokens:check -- --settings`. The checker rejects retired hooks and asset URLs. Blur, tint, saturation and shadow remain adjustable.
+Remove `--glass-lens` and `--glass-lens-large` from project CSS. The settings checker rejects retired hooks and asset URLs. Blur, tint, saturation and shadow remain adjustable.
 
 Air strengthens small control edges. If you override a border or a glass tint, check the [edge contrast targets](styling.md#control-edges-and-increased-contrast) on light and dark grounds. Supply an opaque fallback for custom glass paint. Air and Classic widen focus rings to 3px when the visitor requests more contrast.
 
@@ -338,7 +338,7 @@ Air now uses [five elevation roles](styling.md#elevation). For projects using a 
 - Keep `--offcanvas-border-radius` only for centered modals. Panes stay square on every edge.
 - Remove project rules that round a Container, including its contained panel and decorative layers. Review Status, Error Summary and boxed Link Group overrides. Their radius hooks now round only the corners opposite the accent. [Corners and accents](styling.md#corners-and-accents)
 
-Skin Settings drops the retired Banner hook when reading old drafts, applied previews and CSS imports. It preserves the modal radius and other valid settings. Import and re-export older CSS before running `npm run tokens:check -- --settings ./studio-settings.css`.
+Remove the retired Banner hook from settings CSS and keep the modal radius. Validate the result with `npm run tokens:check -- --settings ./studio-settings.css`.
 
 ## Tokens
 
@@ -439,7 +439,7 @@ Source Serif 4 replaces the bundled Sentinel fonts in 2.0. The secondary stack i
 
 Classic replaces the static Inter files and TTF fallbacks with variable Inter 4.001. Its primary, body and heading stacks use `Inter, 'Inter Fallback', system-ui, sans-serif`. Check line breaks in tight layouts, since individual strings can get wider or narrower. Inter and Source Serif 4 now load by script. Remove preloads for old files. If you preload Classic's Latin face, use `inter/inter-latin-wght-normal.woff2` under the deployed font directory once for all weights.
 
-For an earlier 2.0 preview, refresh [the font files](../assets/fonts/README.md), rebuild tokens and deploy the CSS and fonts together. Air now serves Mona Sans at normal width even when a project sets `font-stretch`. Its five body styles from `body-xl` through `body-xs` use Mona Sans. Pull Quote keeps the secondary family. To restore the former serif body styles, set `--ff-body-role: var(--ff-secondary)` after Base. The Serif preset still changes headings.
+For an earlier 2.0 preview, refresh [the font files](../assets/fonts/README.md), rebuild tokens and deploy the CSS and fonts together. Air now serves Mona Sans at normal width even when a project sets `font-stretch`. Its five body styles from `body-xl` through `body-xs` use Mona Sans. Pull Quote keeps the secondary family. To restore the former serif body styles, set `--ff-body-role: var(--ff-secondary)` after Base.
 
 ### Component tokens
 

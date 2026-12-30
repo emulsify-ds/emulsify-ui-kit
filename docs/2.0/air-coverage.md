@@ -23,7 +23,7 @@ The checks used Chromium 156, its accessibility tree, live-region contents and k
 | Token Reference | Filter by heading and inspect component readers | Regenerate the readers for the moved Video control, heading styles, rich text, controls and disabled opacity. The palette and type values stay the same. |
 | Icon Browser | Filter for arrow and inspect the glyph list | The search and previous/next controls use kit components. Icons inherit color from the controls that use them. |
 | Colorway Builder | Focus and edit the name, view the specimen with mixed colorways | The specimen inherits the skin in each Container. Keep the editor chrome separate so a color edit does not recolor the controls. |
-| Skin Settings | Focus the preset selector and inspect the specimen | Keep the form controls and live preview separate. Step 97h had not landed at this revision and added no entries to this review. |
+| Skin Builder | Change the starting skin and try a slider, number field and reset | Apply edits to the live preview and its colorway Containers. Keep the editor controls separate. |
 
 ## Navigation and page controls
 

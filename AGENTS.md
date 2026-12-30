@@ -51,10 +51,11 @@ The CLI installs Air and all colorways by default. Use `--skin classic`, `--colo
 | `npm run fonts:sync` | [Sync WOFF2 faces](assets/fonts/README.md). |
 | `npm run test:rendered-contrast` | [Check text and form contrast](docs/styling.md#check-rendered-contrast) across skins and colorways. |
 | `npm run test:palette-reach` | Verify both test palettes in each colorway and variation. |
-| `npm run test:skin-settings` | Check page-applied snapshots, drafts, skin isolation and component links in Canvas and Docs. [Skin Settings](docs/styling.md#skin-settings) |
+| `npm run test:skin-builder` | Check edits, toolbar previews and downloads from Air and Classic. [Skin Builder](docs/styling.md#skin-builder) |
 | `npm run test:colorway-builder` | Check draft previews and rebuild the download. [Colorway Builder](docs/styling.md#colorway-builder) |
 | `npm run test:storybook-colorways` | Check Canvas and Docs first paint, URLs, skin switches and Air refraction. |
 | `npm run skin:list` | List installed skins and how the active skin was selected. |
+| `npm run skin:new -- --from harbor.skin.json` | Install a Skin Builder download, build its tokens and check the package. |
 | `npm run skin:check` | Check package metadata, inheritance, modules, and assets. |
 | `npm run skin:use none` | Set the configured skin to Structure only. [Skin commands](docs/styling.md#skins) |
 | `npm run colorway:new -- <name>` | Copy a colorway with `--from` or supply five colors with `--seeds`. |
@@ -70,7 +71,7 @@ Review Visual changes for each PR. Save inventory and computed style captures fo
 | Path | Purpose |
 | --- | --- |
 | `src/components/` | Component source, metadata, templates, styles, scripts, docs, stories, and the full and compact component indexes. |
-| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Storybook editors live in `colorway-builder/` and `skin-settings/`. The Twig namespace is `@base`. Reuse `@base/_editor-controls.twig` for initial and dynamic editor controls. |
+| `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. The Storybook editors live in `colorway-builder/` and `skin-builder/`. The Twig namespace is `@base`. Reuse `@base/_editor-controls.twig` for initial and dynamic editor controls. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | DTCG foundation sources, the neutral skin contract in `skin.tokens.json`, overlay loading, and the token build and checks. |
 | `src/colorways/` | The DTCG palette, named color role mappings, and their order and default. |

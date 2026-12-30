@@ -333,7 +333,7 @@ Base loads the vendored Normalize reset in `emulsify.components.structure` so it
 
 With layers enabled, choose **Structure only** from Storybook's **Skin** toolbar to preview without skin layers. Switch to **Classic** to restore the original design. The direct URL uses `?globals=skin:none`. Run `npm run a11y -- --skin none` and `npm run test:layout -- --skin none` to check the same preview.
 
-With `$layers: false`, the **Skin** toolbar and **Skin Settings** offer only the built skin. Storybook cannot remove skin rules from unlayered CSS. A link requesting another skin opens with the built skin, and importing settings for another skin prompts you to rebuild. **System** still uses the browser's colors. **Colorway Builder** keeps its own draft colors in the specimen.
+With `$layers: false`, the **Skin** toolbar and **Skin Builder** use the built skin as their only starting point. Storybook cannot remove skin rules from unlayered CSS. Rebuild to switch parents. **System** still uses the browser's colors. **Colorway Builder** keeps its own draft colors in the specimen.
 
 Restart Storybook after changing the switch or skin. For a static **Structure only** preview, run `EMULSIFY_SKIN=none npm run storybook-build`. Use `air` or `classic` for the other builds. The [cascade compatibility job](../.github/workflows/full-tests.yml) compares each preview with separately built CSS in [the unlayered preview check](../tests/cli/verify-unlayered.mjs). After an unlayered Air build, run `node tests/cli/verify-heading.mjs` to verify that H1 sizes and margins survive loading Base last.
 
@@ -356,7 +356,7 @@ After `npm run build`, run `node tests/cli/verify-structure.mjs` from the kit ro
 
 Name new hooks `--<block>-<property>[-<state>]` using the CSS property name. Read skin hooks with role fallbacks. Read structure hooks, such as widths, offsets, display, and size, with usable defaults that work without a skin. Gap, padding, and margin hooks belong in skin when their purpose is visual. Use them in structure when layout math depends on them, as with Teaser's overlapping media and content. Skin may set `gap`, `row-gap`, and `column-gap`.
 
-A component reads its own hooks with a fallback so values set on an ancestor can win. Use a private `--local-<block>-<name>` when a variant supplies the default or several selectors share it. Read it as `var(--<hook>, var(--local-<block>-<name>, <fallback>))`. Accordion uses this pattern for its rule color. Container declares `--content-width-*` once on `:root` in structure, so any ancestor can rescope the widths. A parent can set a child's hook in the appropriate layer, such as Announcement setting CTA's colors in skin or a component sizing its Icon in structure. Preserve existing hook spellings. The split contract records their exceptions.
+A component reads its own hooks with a fallback so values set on an ancestor can win. Use a private `--local-<block>-<name>` when a variant supplies the default or several selectors share it. Read it as `var(--<hook>, var(--local-<block>-<name>, <fallback>))`. Accordion uses this pattern for its rule color. Base declares Container’s `--content-width-*` defaults once on `:root` before the skin, so any ancestor can rescope the widths. A parent can set a child's hook in the appropriate layer, such as Announcement setting CTA's colors in skin or a component sizing its Icon in structure. Preserve existing hook spellings. The split contract records their exceptions.
 
 The contract checks slot paths, entry order, layer wrappers, kit skin completeness, and hook names across components and layouts. It compiles the kit with each skin and with none to check that rules stay within the kit's layers. Reserve `emulsify.platform` for projects. Storybook-only `sb-` styles can style Storybook directly. Core's Stylelint rule checks design declarations in structure and layout declarations in skin. Position decorative pseudo-elements in skin when needed. Avoid palette tokens and reserve `!important` for Base accessibility rules and [Icon’s forced colors rule](#cascade-layers). Give any lint disable a reason. Run `npm run components:index` so the Styling API shows each hook's layer and which skin modules read it. Update the component's Theming section with the behavior that structure preserves.
 
@@ -409,6 +409,7 @@ For authors and projects without the CLI, the kit includes local scripts for ins
 | --- | --- |
 | `npm run skin:list` | Show installed skins, their parents, and how Core selects the active skin. |
 | `npm run skin:new -- studio --extends classic` | Inherit Classic. Use `--copy classic` instead to copy the installed modules beside their slots, the library, asset list and token sources. Use `--label Studio` to set the display name. |
+| `npm run skin:new -- --from harbor.skin.json` | Create an inherited skin from a [Skin Builder](#skin-builder) download, regenerate tokens and check the skin. Append `--dry-run` to list the files first. |
 | `npm run skin:use studio` | Select Studio in project configuration and restart the dev build and Storybook. Use `none` for Structure only. |
 | `npm run skin:override -- cta --skin studio` | Copy the inherited CTA modules into `src/components/cta/skins/studio/` for editing. |
 | `npm run skin:clear -- cta --skin studio` | Write empty modules that leave CTA unstyled in Studio. |
@@ -439,9 +440,25 @@ For example, after creating Studio with `npm run skin:new -- studio --extends cl
 
 Run `npm run tokens:build` after editing the sources. It writes the resolved values to `src/base/skins/<skin>/_tokens-skin.scss`. If a project already has `src/skins/<skin>/base/_tokens-skin.scss`, the build updates that file in place. Keep only one copy. Base loads this generated module through its token slot, and Storybook switches the values with the skin. The Base Sass functions use the contract's fallbacks when no skin supplies values. `skin:new` runs the token build. With `--extends`, the new skin has an empty `tokens/` directory and just one module, the generated token stylesheet. [Token build setup for installed themes](../README.md#rebuild-tokens-in-an-installed-theme)
 
+Keep spacing, content widths and public hooks in the optional `settings` map in `src/skins/<skin>/skin.json`. For example, this child of Classic sets a reading width and a CTA fill.
+
+```json
+{
+  "name": "harbor",
+  "label": "Harbor",
+  "extends": "classic",
+  "settings": {
+    "--content-width": "50rem",
+    "--cta-background-color": "var(--clr-link)"
+  }
+}
+```
+
+Use CSS property names and string values that pass the [settings file rules](#skin-settings-files). Keep type, shape, motion, opacity and elevation in the token files. The child overrides its parent one property at a time. `npm run tokens:build` writes the resolved settings after the tokens in the same layer and repeats role-based hooks on each Container. `npm run skin:check` checks the map against the installed project.
+
 ### Type roles
 
-The `body-xl`, `body-l`, `body`, `body-s` and `body-xs` styles read `--ff-body-role`. The contract defaults to `--ff-secondary`, as Classic does. Air sets `font-family.body-role` to its body family, so Page Title subheadings, Jump Menu headings, Video captions and section introductions use Mona Sans. Pull Quote explicitly selects the secondary family. The Serif preset opts headings into Source Serif 4. To override just the five body styles within a section, set `--ff-body-role` on its wrapper.
+The `body-xl`, `body-l`, `body`, `body-s` and `body-xs` styles read `--ff-body-role`. The contract defaults to `--ff-secondary`, as Classic does. Air sets `font-family.body-role` to its body family, so Page Title subheadings, Jump Menu headings, Video captions and section introductions use Mona Sans. Pull Quote explicitly selects the secondary family. To override just the five body styles within a section, set `--ff-body-role` on its wrapper.
 
 Use `font-size('label')` for a short form label and `font-size('subhead')` for a compact section heading. Choose the semantic heading level from the page outline. **Base → Typography** shows both roles and the values for each skin.
 
@@ -470,7 +487,7 @@ Headings, CTA and tab labels, and the visible Search label use `hyphens: auto` a
 
 Keep the corners at both ends of a one-sided border square. In the Jump Menu list and bar, the current link has a straight marker and a separate keyboard focus ring. Stats Group keeps the top accent straight and Air rounds the bottom corners. Use logical corners for a leading accent so the square edge follows the text direction.
 
-These rules also apply with the **Rounded** preset and custom radius values in [Skin Settings](#skin-settings).
+These rules also apply to custom radius values in [Skin Builder](#skin-builder).
 
 | Surface | Corner treatment |
 | --- | --- |
@@ -524,7 +541,7 @@ Header and Footer center the supplied Logo in the branding row. The bundled `ass
 
 ### Glass hooks
 
-Set Air's hooks on an ancestor or in Skin Settings.
+Set Air's hooks on an ancestor or in [Skin Builder](#skin-builder).
 
 | Hook | Use |
 | --- | --- |
@@ -643,7 +660,7 @@ The ordinary blur, saturation, brightness and tint apply first. The mixin adds t
 
 ## Elevation
 
-Choose depth by the surface's purpose. [Base → Elevation](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/base-elevation--elevation) compares the five roles on white, on Waves, and in a dark section. Each role defaults to `none`. Skin Settings lists all five. The build emits the group once a skin or its parent sets a role. Classic inherits the neutral defaults and keeps its existing shadows. Structure only adds no shadow.
+Choose depth by the surface's purpose. [Base → Elevation](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/base-elevation--elevation) compares the five roles on white, on Waves, and in a dark section. Each role defaults to `none`. The build emits the group once a skin or its parent sets a role. Classic inherits the neutral defaults and keeps its existing shadows. Structure only adds no shadow.
 
 | Role | Use in Air |
 | --- | --- |
@@ -655,7 +672,7 @@ Choose depth by the surface's purpose. [Base → Elevation](https://emulsify-ds.
 
 Air's `glass.glass()` defaults to raised for regular, control, primary, photo and inverse glass, and flat for clear and media glass. Pass a named argument such as `$elevation: floating` for a menu. Use `@include glass.elevation(lifted)` when a surface needs only a depth change. A Teaser's `--teaser-box-shadow-hover` takes precedence over `--glass-shadow` while lifted.
 
-Edit `src/skins/<skin>/tokens/elevation.tokens.json` and run `npm run tokens:build`, or preview a CSS shadow list in Skin Settings. A role accepts `none` or one or more outer shadows. Use neutral black and adjust its opacity for each variation. Air's `light-dark()` pairs follow the local color scheme, so a dark section can sit inside a light page.
+Edit `src/skins/<skin>/tokens/elevation.tokens.json` and run `npm run tokens:build`, or change **Shadows** under **Depth** in Skin Builder. A role accepts `none` or one or more outer shadows. Use neutral black and adjust its opacity for each variation. Air's `light-dark()` pairs follow the local color scheme, so a dark section can sit inside a light page.
 
 ## Token tiers
 
@@ -789,33 +806,41 @@ A skin settings file is plain, unlayered CSS. Set skin tokens, space and section
 }
 ```
 
-Color hooks accept a role such as `var(--clr-link)` or a `color-mix()` that combines a role with another role, `transparent`, or `currentColor`. An alias declared only on `:root` resolves against System. Skin Settings repeats role-dependent hooks on `:where([data-component-colorway])` so each Container resolves them against its own roles, including nested light and dark sections. The checker accepts this final rule only when it repeats exactly those hooks. Import and re-export older root-only files to add it.
+Color hooks accept a role such as `var(--clr-link)` or a `color-mix()` that combines a role with another role, `transparent`, or `currentColor`. An alias declared only on `:root` resolves against System. Skin Builder repeats role-dependent hooks on `:where([data-component-colorway])` so each Container resolves them against its own roles, including nested light and dark sections. The checker accepts this final rule only when it repeats exactly those hooks.
 
-Run `npm run tokens:check -- --settings ./studio-settings.css` to validate the file. For a site, load the settings stylesheet alongside your compiled kit CSS. In Storybook, import the file into **Guides → Skin Settings**, then select **Apply to Storybook**. **Serif** uses serif headings, square corners, and roomy spacing. **Rounded** uses rounder corners and compact spacing. These samples work with the available skins and colorways. [Serif settings](../src/storybook/settings/serif.css) · [Rounded settings](../src/storybook/settings/rounded.css) · [Preview setup](../README.md#preview-colorways-in-storybook)
+Run `npm run tokens:check -- --settings ./studio-settings.css` to validate the file. Load it alongside the compiled CSS for its starting skin. Use this format when the site cannot rebuild its assets.
 
-Run `npm run a11y -- --settings serif` and `npm run test:layout -- --settings serif` to check a preset, or use `rounded` for the other sample. Browser checks select the preset on the page and apply it in the same tab before inspecting the story. Choose an installed skin for these checks.
+## Skin Builder
 
-## Skin Settings
+Open **Guides → Skin Builder**. Choose Air or Classic under **Start From** and give the new skin a name. For example, Harbor uses the folder `src/skins/harbor/`. Choose a name you have not installed. Switching parents in the builder or toolbar keeps shared edits, lists anything dropped and offers **Undo**. If you see a prompt to choose a skin, select an installed Air or Classic in the **Skin** toolbar. [Install and preview setup](../README.md#preview-colorways-in-storybook)
 
-Open **Guides → Skin Settings** and choose an installed skin. Set **Container Colorway** and **Container Colorway Variation** for the specimen, then edit type, shape, motion, and opacity under **Skin Tokens**. **Density** scales the spacing steps and adjusts section rhythm and widths. In **Skin and Component Hooks**, use **Filter Components and Hooks** and choose a **Hook Group**. The result count is announced as you filter. Tab to the component link or the matching fields to inspect the defaults and enter overrides. Clear a token or hook value to restore its default.
+Try a slider or enter an exact value. Each changed setting has a reset button showing the original value. Change a scale before editing its individual steps.
 
-Choose **Serif** or **Rounded** to start from a preset. Edits update the specimen and save a draft for that skin. **Apply to Storybook** takes a snapshot of the valid draft. Its status tells you when the draft and snapshot differ. Use the component link in the hooks panel to inspect the selected skin in the same tab.
-
-The snapshot follows the skin across Canvas, Docs, colorway switches and reloads in this tab. Switch to another skin to see its own settings. Switch back to restore the previous preview. **Structure only** stays free of settings. Colorway Builder has its own preview, which can run alongside skin settings.
-
-- **Clear preview** removes this skin’s applied snapshot and keeps its draft.
-- **Reset draft** restores the editor’s defaults for this skin. The last applied settings stay in effect until you clear or apply again.
-- Invalid edits and failed imports leave the last valid preview in place.
-
-The editor uses local storage for drafts and session storage for snapshots, keyed by Storybook directory and skin. If storage is blocked, it keeps changes in memory and warns you. Download your CSS before reloading. Local font files stay on the page.
-
-| Export | Use |
+| Group | What to try |
 | --- | --- |
-| **Copy Settings CSS** or **Download Settings CSS** | Apply the complete draft, including token, density, and hook overrides. |
-| **Download Skin Tokens** | Save explicitly edited skin tokens as a DTCG file in `src/skins/<skin>/tokens/` and run the token build. Density and hook edits go in the CSS file. |
-| **Download Figma ZIP** | Import Type, Shape and Space, and Motion as separate Figma Variables collections. The export uses the effective token and density values. |
+| **Type** | Choose fonts, then adjust text size and heading size to scale related sizes. Try a different bold weight or heading line height. [Preview project fonts](#preview-project-fonts). |
+| **Corners and Borders** | Compare four corner sizes and three border widths on controls and cards. |
+| **Spacing** | Scale the spacing steps together with **Base Gap**. Set section spacing and content width separately. |
+| **Depth** | Scale Air's four raised shadow roles from 0 to 200%. Classic starts at 0% and keeps its existing shadows until you change them. On Classic, the builder connects the installed Teaser’s shadow hooks to these roles. Air also offers glass blur, tint and color. |
+| **Motion** | Try hover, focus, movement, panels and entrances. Slide distance changes all three travel distances. |
+| **More Settings** | Search by name or choose a component. Pick a color role for a color hook so it follows the surrounding section. |
 
-Use **Import Settings** to open or paste a CSS settings file or DTCG token file. CSS restores the full draft. A token file updates its listed skin values in the current draft.
+Use **Page**, **Components** and **Forms** to move inside the live preview. Try the menu, buttons and form. Links and form submissions stay on the page. Change **Container Colorway** and **Container Colorway Variation** in the toolbar to see the same edits on other backgrounds.
+
+**Apply to Storybook** adds the snapshot by name to the Skin toolbar for this tab. Visit another story to try it. Editing continues in the builder and applying again updates the snapshot. **Remove Preview** keeps the draft saved in your browser. **Start Over** asks before clearing the draft. Your [Colorway Builder](#colorway-builder) preview is independent.
+
+Choose **Download** and put `harbor.skin.json` beside `package.json`. The file contains the folder name, display label, parent, kit version and only changed values, split into `tokens` and `settings`. Lengths display in pixels, durations in milliseconds and strengths in percentages. The file uses rem for type sizes, spacing, widths and corners and px for borders, blur and slide distances.
+
+With the starting skin and the [project scripts](../README.md#start-with-structure-only) installed, run these commands.
+
+```sh
+npm run skin:new -- --from harbor.skin.json
+npm run skin:use -- harbor
+```
+
+The first command refuses an existing name. It creates `src/skins/harbor/skin.json` and `src/skins/harbor/tokens/skin.tokens.json`, builds the [token module](#skin-tokens) and checks the skin. Keep the parent installed for the inherited modules. The second command selects Harbor. Restart the development build and Storybook.
+
+Use **Open a Skin** to resume a downloaded draft. **Other Formats** offers [settings CSS](#skin-settings-files) and a Figma ZIP with Type, Shape and Space, and Motion collections.
 
 ### Local fonts
 
@@ -823,19 +848,19 @@ The kit serves [local variable WOFF2 files](../assets/fonts/README.md) with `fon
 
 The Inter and Source Serif 4 faces declare separate ranges for Latin, extended Latin, Vietnamese, Greek, Cyrillic and extended Cyrillic. Inter also covers extended Greek. The browser requests matching ranges as text appears. Classic's decorative switch check and reorder handle use the system font. Local fallbacks match line metrics while the files load. Mona Sans and Inter use Arial or Liberation Sans, and Source Serif 4 uses Georgia. The stacks continue to generic families if the local faces are missing.
 
-After `npm run storybook-build`, run `npm run test:layout -- --report /tmp/layout.json`. The check compares rendered story text, form values and generated symbols with the declared Unicode ranges. It measures the encoded font response bodies on each cold Example, including preloads. The report lists each file, the total bytes and the limit. Repeat with `--skin classic` and `--settings serif`.
+After `npm run storybook-build`, run `npm run test:layout -- --report /tmp/layout.json`. The check compares rendered story text, form values and generated symbols with the declared Unicode ranges. It measures the encoded font response bodies on each cold Example, including preloads. The report lists each file, the total bytes and the limit. Repeat with `--skin classic`.
 
 | Example | Largest measured total | Budget with about 10% headroom |
 | --- | ---: | ---: |
-| Air without a Pull Quote or Serif headings | 137,252 bytes | 148 KiB |
-| Air with a Pull Quote or Serif headings | 259,612 bytes | 279 KiB |
+| Air without a Pull Quote | 137,252 bytes | 148 KiB |
+| Air with a Pull Quote | 259,612 bytes | 279 KiB |
 | Classic | 170,728 bytes | 184 KiB |
 
 If an Example introduces italics or another script, inspect the requests before changing its budget. The current Examples use Latin and load no italic file.
 
 #### Preview project fonts
 
-Under **Local Font Preview**, select a WOFF2, WOFF, TTF, or OTF file for body or headings. The font renders in the specimen in the current page. **Use These Font Stacks** saves the family names and fallbacks in the draft. Reloading clears the selected files.
+Under **Type → Local Font Preview**, select a WOFF2, WOFF, TTF, or OTF file for body or headings. The font renders in the specimen in the current page. **Use These Font Stacks** saves the family names and fallbacks in the draft. Reloading clears the selected files.
 
 Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` stacks, and the preload markup. Serve the fonts from your theme’s `assets/fonts/` directory and use the same public URL in CSS and the preload. In Drupal, attach the CSS library after Base through `*.libraries.yml` and add preloads with an `html_head` attachment. In WordPress, enqueue the child theme CSS after Base and use the `wp_preload_resources` filter for preloads.
 
@@ -843,7 +868,7 @@ Copy the generated `@font-face` rules with `font-display: swap`, the `--ff-*` st
 
 When axe requests a contrast review for a link with a gradient underline, `npm run a11y` checks its text against the painted background. The same contrast thresholds apply.
 
-Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers in Components, Layout, Examples and both editors at 1280 × 800. It checks the settled preview with reduced motion first. The default matrix covers Air, Classic and Structure only, both variations of every installed colorway on the default palette, and both System variations. It uses no settings preset.
+Build Storybook and run `npm run test:rendered-contrast`. It measures text, native form values and options, and Process List numbers in Components, Layout, Examples and both editors at 1280 × 800. It checks the settled preview with reduced motion first. The default matrix covers Air, Classic and Structure only, both variations of every installed colorway on the default palette, and both System variations.
 
 Full-page examples already contain multiple selections. The contrast and palette checks run them once per skin, palette and setting, even when filtering by colorway. Parity captures each full page once per viewport and also compares that rendering to any older dark baseline.
 
@@ -872,7 +897,7 @@ npm run storybook-build
 npm run test:rendered-contrast -- --skin air --colorway sea-salt --examples --report /tmp/air-contrast.json
 ```
 
-Use `--skin`, `--colorway`, `--variation` or a `--stories` regular expression to narrow the check. For local diagnosis only, select a test palette with `--palette` or a preset with `--settings`. Use `--storybook-dir` to check an existing build outside `.out`. Pair the rendered audit with `npm run a11y` for semantics, interactive variants, and targeted checks for overlapping text.
+Use `--skin`, `--colorway`, `--variation` or a `--stories` regular expression to narrow the check. For local diagnosis only, select a test palette with `--palette`. Use `--storybook-dir` to check an existing build outside `.out`. Pair the rendered audit with `npm run a11y` for semantics, interactive variants, and targeted checks for overlapping text.
 
 Run `npm run test:palette-reach` to check that both test palettes replace the original ramp colors in each light and dark mapping. The browser tests serve a private copy of the iframe with the fixture CSS already in the head. The public toolbar and static build stay unchanged. Use `--palette custom` or `--palette alternate` with the audit, layout, parity and reach scripts to isolate one fixture.
 
@@ -890,7 +915,7 @@ npm run storybook-build
 npm run test:parity -- --compare "$parity_dir/before.json.gz" --report "$parity_dir/report.json"
 ```
 
-The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. Use `--skin <name|none>`, `--colorway <name|system>`, `--variation <light|dark>`, `--palette <default|custom|alternate>` or `--settings <name>` to select a preview combination. Use the same settings for both captures.
+The check reads `.out` by default. Use `--storybook-dir` for a different build and add `--capture` to save the fresh capture during a comparison. It inspects computed styles under the story root in Components, Layout, and Examples at 1280 × 800 and 320 × 640, in light and dark, with reduced motion. The wide light run also forces hover and focus-visible on each focusable element and inspects that element and its descendants. Use `--skin <name|none>`, `--colorway <name|system>`, `--variation <light|dark>` or `--palette <default|custom|alternate>` to select a preview combination. Use the same settings for both captures.
 
 Treat any reported difference as a regression unless the step calls for it. Pass `--allow <file>` to accept specified changes. The file is a JSON array of entries with regular expressions for `story`, `element`, and `property`, and a short `reason`. All three patterns must match a difference. The report still includes allowed changes and their reasons. Add the comparison result and explain each expected change in the PR.
 

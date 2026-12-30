@@ -39,17 +39,24 @@ Full pages such as <a href="./?path=/story/examples-home--home" target="_top">Ho
 
 Open <a target="_top" href="./?path=/story/guides-colorway-builder--colorway-builder">Guides → Colorway Builder</a>. Name a new colorway, set five colors and compare the light and dark previews. Open **Contrast Details** to review any adjusted steps.
 
-**Apply to Storybook** adds a preview to the toolbar in this tab. **Remove Preview** restores the installed choices. **Download** saves a file for `src/colorways/`. Run `npm run tokens:build` and restart Storybook. Use **Open a Colorway** to resume a saved draft. Edit an installed colorway in its own file. Use **Skin Settings** for type, shape, spacing, motion, fonts and hooks.
+**Apply to Storybook** adds a preview to the toolbar in this tab. **Remove Preview** restores the installed choices. **Download** saves a file for `src/colorways/`. Run `npm run tokens:build` and restart Storybook. Use **Open a Colorway** to resume a saved draft. Edit an installed colorway in its own file.
 
 Run `npm run tokens:check -- --theme <file>` before loading a palette and its role remaps in a project. [Theme file format and setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#theme-files)
 
-## Skin Settings
+## Skin Builder
 
-Open <a target="_top" href="./?path=/story/guides-skin-settings--skin-settings">Guides → Skin Settings</a> and choose a skin. Try **Serif** or **Rounded** or edit the tokens, density and hooks. Your edits appear in the specimen first.
+Open <a target="_top" href="./?path=/story/guides-skin-builder--skin-builder">Guides → Skin Builder</a>. Start from Air or Classic and name your skin, for example Harbor. Try changing the heading font and rounding the corners. Scroll the preview to **Components** to try the buttons, tabs and menus. Change the colorway and variation in the toolbar.
 
-Choose **Apply to Storybook** to use that snapshot on every colorway in Canvas and Docs. Switch skins and return to see your snapshot again in this tab. **Structure only** stays free of settings. The page tells you when you have unapplied edits.
+Choose **Apply to Storybook** to add your skin to the toolbar in this tab. Try it on other pages, then apply again after edits. **Remove Preview** keeps your draft.
 
-**Clear preview** keeps your draft. **Reset draft** restores the skin defaults in the editor and leaves the applied snapshot in place. Neither changes your Colorway Builder preview.
+Choose **Download** and save `harbor.skin.json` beside your project's `package.json`. With the starting skin installed, run these commands and restart Storybook.
+
+```sh
+npm run skin:new -- --from harbor.skin.json
+npm run skin:use -- harbor
+```
+
+Use **Open a Skin** to continue from a download. **Other Formats** offers settings CSS and a Figma ZIP. [Skin Builder and project setup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/styling.md#skin-builder)
 
 ## Air and Classic
 

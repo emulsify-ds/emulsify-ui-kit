@@ -208,7 +208,7 @@ Add `src/tokens/brand.tokens.json` for project color and foundation overrides. P
 
 ### Preview colorways in Storybook
 
-Base installs **Guides → Colorway Builder** and **Guides → Skin Settings**. The kit requires Emulsify Core 5.0 or later. Add Skin, Container Colorway and Container Colorway Variation in `config/emulsify-core/storybook/preview.js`. Storybook reads the colorway labels, order and default from the generated tokens. With no installed names, the toolbar offers System.
+Base installs **Guides → Colorway Builder** and **Guides → Skin Builder**. The kit requires Emulsify Core 5.0 or later. Add Skin, Container Colorway and Container Colorway Variation in `config/emulsify-core/storybook/preview.js`. Storybook reads the colorway labels, order and default from the generated tokens. With no installed names, the toolbar offers System.
 
 For live draft choices, copy the kit’s [colorway-toolbar directory](config/emulsify-core/storybook/colorway-toolbar) into `config/emulsify-core/storybook/` alongside `main.js`. Keep its two files together. In `main.js`, import `fileURLToPath` from `node:url` and append `fileURLToPath(new URL('./colorway-toolbar/', import.meta.url))` to the existing `addons` array. The kit already includes this addon. Set `colorwayToolbar: true` in `preview.js` when using it. Without the addon, omit that option to keep Storybook’s built-in installed choices.
 
@@ -247,7 +247,16 @@ When auditing the Embed story in a starter, [serve its sample frames](docs/2.0/1
 
 Merge these annotations with any globals and decorators you already export. In **Guides → Colorway Builder**, name a new colorway and choose five seeds. Check both variations, then choose **Apply to Storybook** to try the snapshot in this tab. **Remove Preview** restores the installed choices. Choose **Download**, save `<name>.tokens.json` in `src/colorways/`, run `npm run tokens:build` and restart Storybook. Edit installed mappings in their own files.
 
-Open **Guides → Skin Settings** and choose a skin. Try **Serif**, **Rounded** or your own edits in the specimen. Choose **Apply to Storybook** to preview that snapshot in Canvas and Docs across every colorway in this tab. Switch skins in the toolbar to compare them. **Clear preview** removes only the selected skin's override and keeps the draft. [Colorway Builder](docs/styling.md#colorway-builder) · [Skin Settings](docs/styling.md#skin-settings)
+Open **Guides → Skin Builder**, start from Air or Classic and name your new skin, for example Harbor. Try a different heading font, corner size and spacing in the live preview. Choose **Apply to Storybook** to try Harbor on other pages in this tab. Use the toolbar to compare skins and colorways. **Remove Preview** keeps your draft.
+
+Choose **Download** and save `harbor.skin.json` beside `package.json`. With the [skin scripts](#start-with-structure-only) and the starting skin installed, run these two commands.
+
+```sh
+npm run skin:new -- --from harbor.skin.json
+npm run skin:use -- harbor
+```
+
+The first command creates `src/skins/harbor/`, builds its tokens and checks the skin. The second selects it. Restart the development build and Storybook. [Colorway Builder](docs/styling.md#colorway-builder) · [Skin Builder](docs/styling.md#skin-builder)
 
 ### Start with structure only
 
