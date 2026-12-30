@@ -56048,6 +56048,568 @@ exports[`Guides/Icon Browser IconBrowser 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Guides/Patterns/Examples/Actions Actions 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="half"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="sb-pattern-example"
+        >
+          <div
+            id="concert-draft"
+          >
+            <div
+              class="sb-pattern-example__row"
+            >
+              <h1
+                class="heading heading--h3"
+                data-heading-style="h3"
+              >
+                Spring concert
+              </h1>
+              <button
+                class="cta cta--primary"
+                data-cta-busy-label="Saving draft"
+                data-cta-variant="primary"
+                id="concert-save"
+                type="button"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Save draft
+                </span>
+              </button>
+              <div
+                class="action-menu js-action-menu"
+                data-action-menu-alignment="left"
+                data-action-menu-placement="below"
+              >
+                <div
+                  class="js-tooltip tooltip"
+                  data-tooltip-placement="start"
+                  data-tooltip-type="plain"
+                >
+                  <button
+                    aria-label="Actions for Spring concert"
+                    class="action-menu__toggle cta cta--secondary js-action-menu__toggle"
+                    data-cta-busy-label="Loading"
+                    data-cta-variant="secondary"
+                    popovertarget="concert-actions"
+                    type="button"
+                  >
+                    <span
+                      class="cta__label"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="action-menu__icon action-menu__icon--closed icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"
+                        />
+                      </svg>
+                      <svg
+                        aria-hidden="true"
+                        class="action-menu__icon action-menu__icon--open icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </span>
+                  </button>
+                  <div
+                    class="js-tooltip__panel tooltip__panel"
+                    id="concert-actions-hint"
+                    popover="hint"
+                  >
+                     Actions for Spring concert 
+                  </div>
+                </div>
+                <div
+                  aria-labelledby="concert-actions-heading"
+                  class="action-menu__card js-action-menu__card"
+                  id="concert-actions"
+                  popover="auto"
+                  role="group"
+                >
+                  <div
+                    class="action-menu__header"
+                  >
+                    <p
+                      class="action-menu__heading"
+                      id="concert-actions-heading"
+                    >
+                      Spring concert
+                    </p>
+                    <button
+                      aria-label="Close"
+                      class="action-menu__close cta cta--clean"
+                      data-cta-busy-label="Loading"
+                      data-cta-variant="clean"
+                      popovertarget="concert-actions"
+                      popovertargetaction="hide"
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      />
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <ul
+                    class="action-menu__list js-action-menu__list"
+                    role="list"
+                  >
+                    <li
+                      class="action-menu__item"
+                    >
+                      <button
+                        id="concert-ready"
+                        type="button"
+                      >
+                        <span
+                          class="action-menu__label"
+                        >
+                          Mark ready for review
+                        </span>
+                      </button>
+                    </li>
+                    <li
+                      class="action-menu__item"
+                    >
+                      <button
+                        id="concert-changes"
+                        type="button"
+                      >
+                        <span
+                          class="action-menu__label"
+                        >
+                          Request changes
+                        </span>
+                      </button>
+                    </li>
+                    <li
+                      class="action-menu__item"
+                      data-action-menu-highlight="true"
+                      data-action-menu-tone="danger"
+                    >
+                      <button
+                        id="concert-delete"
+                        type="button"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          class="action-menu__icon icon"
+                          focusable="false"
+                          viewBox="0 -960 960 960"
+                        >
+                          <path
+                            d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"
+                          />
+                        </svg>
+                        <span
+                          class="action-menu__label"
+                        >
+                          Delete draft
+                        </span>
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <section
+              class="container js-container"
+              data-align-container-intro="left"
+              data-component-alignment="center"
+              data-component-layout="stacked"
+              data-component-spacing="half"
+              data-component-style="none"
+              data-component-width="full"
+            >
+              <div
+                class="container__inner"
+              >
+                <div
+                  class="detail-list"
+                >
+                  <dl
+                    class="detail-list__list"
+                  >
+                     
+                    <div
+                      class="detail-list__item"
+                    >
+                      <dt
+                        class="detail-list__label"
+                      >
+                        <span
+                          class="detail-list__label-text"
+                        >
+                          Date
+                        </span>
+                      </dt>
+                      <dd
+                        class="detail-list__value"
+                      >
+                        Saturday, May 16
+                      </dd>
+                    </div>
+                    <div
+                      class="detail-list__item"
+                    >
+                      <dt
+                        class="detail-list__label"
+                      >
+                        <span
+                          class="detail-list__label-text"
+                        >
+                          Time
+                        </span>
+                      </dt>
+                      <dd
+                        class="detail-list__value"
+                      >
+                        Doors at 6 pm
+                      </dd>
+                      <dd
+                        class="detail-list__value"
+                      >
+                        Music at 7 pm
+                      </dd>
+                    </div>
+                    <div
+                      class="detail-list__item"
+                    >
+                      <dt
+                        class="detail-list__label"
+                      >
+                        <span
+                          class="detail-list__label-text"
+                        >
+                          Venue
+                        </span>
+                      </dt>
+                      <dd
+                        class="detail-list__value"
+                      >
+                        Riverside Hall
+                      </dd>
+                    </div>
+                    <div
+                      class="detail-list__item"
+                    >
+                      <dt
+                        class="detail-list__label"
+                      >
+                        <span
+                          class="detail-list__label-text"
+                        >
+                          Admission
+                        </span>
+                      </dt>
+                      <dd
+                        class="detail-list__value"
+                      >
+                        Free with a reservation
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div
+            aria-atomic="true"
+            aria-live="polite"
+            class="js-status status"
+            data-status-live="true"
+            id="concert-result"
+            role="status"
+          />
+          <div
+            hidden="hidden"
+            id="concert-undo"
+          >
+            <button
+              class="cta cta--secondary"
+              data-cta-busy-label="Loading"
+              data-cta-variant="secondary"
+              type="button"
+            >
+              <span
+                class="cta__label"
+              >
+                Undo delete
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Guides/Patterns/Examples/Navigation Navigation 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="half"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="sb-pattern-example"
+        >
+          <h1
+            class="heading heading--h3"
+            data-heading-style="h3"
+          >
+            Plan your museum visit
+          </h1>
+          <nav
+            aria-labelledby="visit-menu--heading"
+            class="base-menu js-jump-menu js-menu jump-menu"
+            data-jump-menu-base-class="jump-menu"
+            data-jump-menu-layout="bar"
+            data-jump-menu-levels="h2"
+            data-jump-menu-min-items="2"
+            data-jump-menu-source="#visit-guide"
+            data-jump-menu-sticky="true"
+            data-jump-menu-targets="headings"
+            data-jump-menu-width="full"
+            data-menu-scroll-start="start"
+            id="visit-menu"
+          >
+            <h2
+              class="heading jump-menu__heading jump-menu__heading--h5"
+              data-heading-style="h5"
+              id="visit-menu--heading"
+            >
+              On this page
+            </h2>
+            <div
+              class="base-menu__scroll-area jump-menu__scroll-area"
+            >
+              <button
+                aria-disabled="true"
+                class="base-menu__scroll-control cta cta--clean js-menu__scroll jump-menu__scroll-control"
+                data-cta-busy-label="Loading"
+                data-cta-variant="clean"
+                data-menu-scroll="previous"
+                disabled=""
+                hidden=""
+                type="button"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Show previous menu items
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="cta__icon icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+                  />
+                </svg>
+              </button>
+              <div
+                class="base-menu__scroller js-menu__scroller jump-menu__scroller"
+              >
+                <ul
+                  class="base-menu__list js-jump-menu__list js-menu__list jump-menu__menu-list jump-menu__menu-list--level-0"
+                  role="list"
+                >
+                  <li
+                    class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                  >
+                    <div
+                      class="base-menu__item-label jump-menu__item-label"
+                    >
+                      <a
+                        class="base-menu__link js-menu__link jump-menu__link"
+                        href="#opening-hours"
+                      >
+                        <span>
+                          <span
+                            class="base-menu__link-text jump-menu__link-text"
+                          >
+                            Opening hours
+                          </span>
+                        </span>
+                      </a>
+                    </div>
+                  </li>
+                  <li
+                    class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                  >
+                    <div
+                      class="base-menu__item-label jump-menu__item-label"
+                    >
+                      <a
+                        class="base-menu__link js-menu__link jump-menu__link"
+                        href="#admission"
+                      >
+                        <span>
+                          <span
+                            class="base-menu__link-text jump-menu__link-text"
+                          >
+                            Admission
+                          </span>
+                        </span>
+                      </a>
+                    </div>
+                  </li>
+                  <li
+                    class="base-menu__item jump-menu__item jump-menu__item--level-0"
+                  >
+                    <div
+                      class="base-menu__item-label jump-menu__item-label"
+                    >
+                      <a
+                        class="base-menu__link js-menu__link jump-menu__link"
+                        href="#getting-here"
+                      >
+                        <span>
+                          <span
+                            class="base-menu__link-text jump-menu__link-text"
+                          >
+                            Getting here
+                          </span>
+                        </span>
+                      </a>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-disabled="true"
+                class="base-menu__scroll-control cta cta--clean js-menu__scroll jump-menu__scroll-control"
+                data-cta-busy-label="Loading"
+                data-cta-variant="clean"
+                data-menu-scroll="next"
+                disabled=""
+                hidden=""
+                type="button"
+              >
+                <span
+                  class="cta__label"
+                >
+                  Show next menu items
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="cta__icon icon"
+                  focusable="false"
+                  viewBox="0 -960 960 960"
+                >
+                  <path
+                    d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </nav>
+          <div
+            class="container js-container"
+            data-align-container-intro="left"
+            data-component-alignment="center"
+            data-component-layout="stacked"
+            data-component-spacing="none"
+            data-component-style="none"
+            data-component-width="full"
+            id="visit-guide"
+          >
+            <div
+              class="container__inner"
+            >
+              <div
+                class="text"
+              >
+                 
+                <h2
+                  id="opening-hours"
+                  tabindex="-1"
+                >
+                  Opening hours
+                </h2>
+                <p>
+                  The museum opens at 10 am Tuesday through Sunday. The last entry is at 4 pm. The galleries close at 5 pm, but the courtyard stays open until sunset.
+                </p>
+                <h2
+                  id="admission"
+                  tabindex="-1"
+                >
+                  Admission
+                </h2>
+                <p>
+                  The permanent collection is free. Pick up a timed ticket for the special exhibition at the welcome desk. Members can go straight to the gallery.
+                </p>
+                <h2
+                  id="getting-here"
+                  tabindex="-1"
+                >
+                  Getting here
+                </h2>
+                <p>
+                  Take the number 8 bus to Museum Square. Follow the path through the courtyard for step-free access. Bike racks are beside the garden gate.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Guides/Skin Builder SkinBuilder 1`] = `
 <DocumentFragment>
   <div
