@@ -123,6 +123,7 @@ const paintedBackgrounds = {
 };
 const headerStory = 'components-header--header';
 const jumpMenuStory = 'components-navigation-jump-menu--jump-menu';
+const navigationPattern = 'guides-patterns-examples-navigation--navigation';
 const measuredDefaults = [
   elevationStory,
   gradientComparison,
@@ -2375,7 +2376,10 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   if (id === 'components-slider--slider' || id === 'components-table--table') {
     findings = await reviewOffscreenContrast(page, findings);
   }
-  if (skin === 'air' && (id === jumpMenuStory || id === locationsStory)) {
+  if (
+    skin === 'air' &&
+    [jumpMenuStory, locationsStory, navigationPattern].includes(id)
+  ) {
     findings = await reviewJumpMenuScrollContrast(page, findings);
   }
   if (id === 'components-offcanvas--offcanvas' && state === dialog) {
