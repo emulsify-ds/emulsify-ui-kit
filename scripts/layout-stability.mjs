@@ -17,7 +17,6 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { launch } from 'puppeteer';
 import {
-  applySettingsPreset,
   startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
@@ -35,7 +34,6 @@ const { values } = parseArgs({
     colorway: { type: 'string' },
     variation: { type: 'string' },
     palette: { type: 'string' },
-    settings: { type: 'string' },
   },
 });
 const globals = storybookGlobals(values);
@@ -499,7 +497,6 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
     if (example) await page.setCacheEnabled(false);
     await page.evaluateOnNewDocument(startLayoutObserver);
     await page.setRequestInterception(true);
-    await applySettingsPreset(page, baseUrl, values);
     if (args === rollingStats.args)
       await page.evaluateOnNewDocument(watchRollingStats);
     const url = new URL('/iframe.html', baseUrl);

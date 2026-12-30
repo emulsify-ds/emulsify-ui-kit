@@ -1,0 +1,10 @@
+/* emulsify-skin-settings: {"skin":"none","version":"2.0.0","settings":{}} */
+
+:root {
+  --space-24: 2rem;
+  --cta-color: var(--clr-link);
+}
+
+:where([data-component-colorway]) {
+  --cta-color: var(--clr-link);
+}

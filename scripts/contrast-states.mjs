@@ -24,11 +24,11 @@ export const statePreviews = [
     args: 'draft:default',
     state: 'colorway-builder',
   },
-  { id: 'guides-skin-settings--skin-settings', state: 'skin-settings' },
+  { id: 'guides-skin-builder--skin-builder', state: 'skin-builder' },
 ];
 
 /** Check that story args reached the actual preview before measuring it. */
-export async function prepareState(page, { state, settings }) {
+export async function prepareState(page, { state, skin }) {
   const visible = (selector) =>
     page.waitForSelector(`#storybook-root ${selector}`, { visible: true });
   if (state.startsWith('danger-')) {
@@ -76,18 +76,12 @@ export async function prepareState(page, { state, settings }) {
       await visible('.js-colorway-builder[data-ready] #colorway-builder-name');
       await visible('[data-colorway-builder-specimen=light] h3');
       break;
-    case 'skin-settings':
-      await visible('.js-skin-settings[data-ready] [data-skin-settings-skin]');
-      // Unlike other stories this editor shows its own draft.
-      if (settings && settings !== 'none') {
-        const name = settings[0].toUpperCase() + settings.slice(1);
-        const [selected] = await page.select(
-          '[data-skin-settings-preset]',
-          name,
-        );
-        if (selected !== name) throw new Error(`Missing ${name} preset`);
+    case 'skin-builder':
+      if (skin === 'none') await visible('[data-skin-builder-unavailable]');
+      else {
+        await visible(`[data-skin-parent="${skin}"][aria-pressed="true"]`);
+        await visible('[data-skin-builder-specimen] .heading');
       }
-      await visible('#skin-settings-specimen h3');
       break;
     default:
       throw new Error(`Unknown contrast state: ${state}`);

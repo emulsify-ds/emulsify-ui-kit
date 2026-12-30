@@ -35,17 +35,14 @@ import { createContrastMeter } from '../scripts/rendered-contrast-metrics.mjs';
 
 const { clip, edgeContrast, percentile, ratio, sample } = createContrastMeter();
 
-test('settings fixtures use the editor, never a preview URL global', () => {
-  for (const settings of ['none', 'serif', 'rounded']) {
-    assert.equal(
-      storybookGlobals({ skin: 'classic', variation: 'dark', settings }),
-      'skin:classic;colorwayVariation:dark',
-    );
-  }
-  assert.throws(() => storybookGlobals({ settings: 'custom' }), /--settings/u);
-  assert.throws(
-    () => storybookGlobals({ skin: 'none', settings: 'serif' }),
-    /installed skin/u,
+test('the preview URL encodes only public globals', () => {
+  assert.equal(
+    storybookGlobals({
+      skin: 'classic',
+      variation: 'dark',
+      palette: 'alternate',
+    }),
+    'skin:classic;colorwayVariation:dark',
   );
 });
 
@@ -218,9 +215,7 @@ test('contrast covers every selected Container mapping, both variations and Syst
   const cases = contrastCases(stories, colorways, {});
   for (const skin of ['air', 'classic', 'none']) {
     for (const { id } of stories) {
-      const views = cases.filter(
-        (c) => c.skin === skin && c.story === id && c.settings === 'none',
-      );
+      const views = cases.filter((c) => c.skin === skin && c.story === id);
       assert.equal(views.length, (colorways.length + 1) * 2);
       for (const variation of ['light', 'dark']) {
         const visible = views.filter((c) => c.variation === variation);
@@ -239,7 +234,7 @@ test('contrast covers every selected Container mapping, both variations and Syst
       }
     }
   }
-  assert.ok(cases.every(({ settings }) => settings === 'none'));
+  assert.ok(cases.every((entry) => !Object.hasOwn(entry, 'settings')));
   assert.deepEqual(
     paletteCases([], {}),
     ['light', 'dark'].map((variation) => ({
@@ -263,11 +258,11 @@ test('contrast checks each full page once per skin by default', () => {
   for (const id of fullPageStories) {
     const previews = cases.filter(({ story }) => story === id);
     assert.deepEqual(
-      previews.map(({ skin, palette, settings }) => [skin, palette, settings]),
+      previews.map(({ skin, palette }) => [skin, palette]),
       [
-        ['air', 'default', 'none'],
-        ['classic', 'default', 'none'],
-        ['none', 'default', 'none'],
+        ['air', 'default'],
+        ['classic', 'default'],
+        ['none', 'default'],
       ],
     );
   }
@@ -288,7 +283,6 @@ test('filtered contrast and palette reach retain locked pages and every section 
       story: home,
       skin: 'none',
       palette: 'default',
-      settings: 'none',
       ...frame,
     },
   ]);
@@ -386,7 +380,6 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
   const previews = contrastPreviews(stories).filter(({ example }) => example);
   const cases = contrastCases(previews, ['cast-iron'], {
     skin: 'air',
-    settings: 'none',
     colorway: 'cast-iron',
   });
   assert.deepEqual(
@@ -401,7 +394,6 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
       skin,
       colorway: 'system',
       palette: 'default',
-      settings: 'none',
     });
     for (const variation of ['light', 'dark']) {
       const variants = system.filter((c) => c.variation === variation);
@@ -434,7 +426,7 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
           'checked',
           'indeterminate',
           'colorway-builder',
-          'skin-settings',
+          'skin-builder',
         ],
       );
       assert.ok(
@@ -458,7 +450,6 @@ test('the CI sample keeps component states and both Search Results outcomes', ()
   for (const skin of ['air', 'classic', 'none']) {
     const edges = contrastCases(previews, ['cast-iron'], {
       skin,
-      settings: 'none',
       colorway: 'cast-iron',
       palette: 'default',
     }).filter((c) => c.edge);
@@ -538,7 +529,7 @@ test('Hero measures both photos and every texture on each distinct ground', () =
   ];
   const names = Object.keys(tokens.colorways);
   for (const skin of ['air', 'classic', 'none']) {
-    const cases = contrastCases(previews, names, { skin, settings: 'none' });
+    const cases = contrastCases(previews, names, { skin });
     const expected = [];
     for (const { palette, colorway } of paletteCases(names, {
       variation: 'light',

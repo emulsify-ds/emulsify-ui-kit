@@ -38,7 +38,6 @@ const usage = `Usage: npm run test:parity -- [--capture <file>] [--compare <file
   --colorway <name>      Request an installed colorway or system.
   --variation <mode>     Capture only light or dark (default both).
   --palette <name>       Use a test palette (custom or alternate).
-  --settings <preset>    Apply serif or rounded from Skin Settings (default none).
 `;
 
 async function outputPath(file) {
@@ -146,7 +145,6 @@ async function run() {
       colorway: { type: 'string' },
       variation: { type: 'string' },
       palette: { type: 'string' },
-      settings: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
   });
@@ -197,7 +195,6 @@ async function run() {
     colorway: values.colorway,
     variation: values.variation,
     palette: values.palette,
-    settings: values.settings,
     async mapCase(entry) {
       validateCapture({ version: 1, cases: [entry] });
       return { key: caseKey(entry), archive: await encodeCase(entry) };

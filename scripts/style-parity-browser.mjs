@@ -8,7 +8,6 @@ import { launch } from 'puppeteer';
 import { fullPageStories } from './full-page-examples.mjs';
 import { elementKey } from './style-parity-model.mjs';
 import {
-  applySettingsPreset,
   startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
@@ -295,7 +294,6 @@ async function captureStory(
     await page.emulateMediaFeatures([
       { name: 'prefers-reduced-motion', value: 'reduce' },
     ]);
-    await applySettingsPreset(page, baseUrl, values);
     await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout });
     await page.waitForFunction(
       () =>

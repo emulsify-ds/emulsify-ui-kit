@@ -518,8 +518,10 @@ test('tokens:check validates skin settings and keeps its audit modes exclusive',
   try {
     await writeFile(
       file,
-      settingsHeader +
-        ':root { --space-24: 2rem; --cta-color: var(--clr-link); }',
+      await readFile(
+        new URL('./fixtures/skin-settings.css', import.meta.url),
+        'utf8',
+      ),
     );
     const valid = check();
     assert.equal(valid.status, 0, valid.stderr);

@@ -32,7 +32,6 @@ import {
   tabsStory,
 } from './storybook-cases.mjs';
 import {
-  applySettingsPreset,
   startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
@@ -58,7 +57,6 @@ const { values } = parseArgs({
     colorway: { type: 'string' },
     variation: { type: 'string' },
     palette: { type: 'string' },
-    settings: { type: 'string' },
   },
 });
 const shard = checkShard(values.shard);
@@ -228,10 +226,13 @@ const colorwayBuilderReady = {
   variations: [null],
   ready: '.js-colorway-builder[data-ready]',
 };
-const skinSettingsStory = 'guides-skin-settings--skin-settings';
-const skinSettingsReady = {
+const skinBuilderStory = 'guides-skin-builder--skin-builder';
+const skinBuilderReady = {
   variations: [null],
-  ready: '.js-skin-settings[data-ready]',
+  ready:
+    skin === 'none'
+      ? '[data-skin-builder-unavailable]'
+      : '.js-skin-builder[data-ready] [data-skin-builder-controls]',
 };
 const motionStory = 'base-motion--motion';
 const motionPreview = { variations: [null] };
@@ -340,23 +341,18 @@ const storyStates = {
       label: `colorway builder with the ${panel} panel open`,
     })),
   ],
-  [skinSettingsStory]: [
-    { ...skinSettingsReady, label: 'skin settings loaded' },
+  [skinBuilderStory]: [
+    { ...skinBuilderReady, label: 'skin builder loaded' },
     {
-      ...skinSettingsReady,
-      label: 'skin settings at 320 CSS pixels',
+      ...skinBuilderReady,
+      label: 'skin builder at 320 CSS pixels',
       viewport: { width: 320, height: 800 },
     },
-    ...['Serif', 'Rounded'].map((preset) => ({
-      ...skinSettingsReady,
-      args: `preset:${preset}`,
-      label: `skin settings with the ${preset} preset`,
-    })),
-    ...['tokens', 'density', 'hooks', 'fonts'].map((panel) => ({
-      ...skinSettingsReady,
+    ...(skin === 'none' ? [] : ['more', 'fonts', 'formats']).map((panel) => ({
+      ...skinBuilderReady,
       args: `panel:${panel}`,
       viewport: { width: 320, height: 800 },
-      label: `skin settings with the ${panel} panel open`,
+      label: `skin builder with the ${panel} panel open`,
     })),
   ],
   'layout-container--container': [
@@ -2150,7 +2146,6 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
       ? [{ name: 'prefers-color-scheme', value: state.deviceScheme }]
       : []),
   ]);
-  await applySettingsPreset(page, baseUrl, selection);
   await page.goto(url.href, { waitUntil: 'networkidle2', timeout, signal });
   await waitForPreview(page, signal, true);
   await waitForPreviewGlobals(page, selection);
@@ -2453,13 +2448,13 @@ try {
         ...footerTextureStories,
         iconBrowserStory,
         colorwayBuilderStory,
-        skinSettingsStory,
+        skinBuilderStory,
         motionStory,
       ].includes(id),
   );
-  if (skin !== 'none' || (values.settings && values.settings !== 'none')) {
+  if (skin !== 'none') {
     // Any story can have an underlined link. Keep the page available for
-    // the painted check and apply settings in the same tab as the Axe scan.
+    // the painted check in the same tab as the Axe scan.
     variants.unshift(...defaults.map((id) => ({ id })));
   } else if (shard.first) {
     await lintReportAndExit(
