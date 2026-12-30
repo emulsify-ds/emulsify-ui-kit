@@ -1,5 +1,37 @@
 # Emulsify UI Kit 1.x → 2.0 migration guide
 
+## Upgrade in order
+
+Work on a branch in a copy of the theme. Keep the original site available for comparison.
+
+1. **Check [requirements](#requirements).** Save local edits and both tracked and untracked files. Select Node 26 in every build environment. If you have Core 4.6, run the [Storybook audit](#storybook) before changing dependencies.
+2. **Install with the CLI.** Follow the [1.x upgrade](#upgrade-an-existing-1x-drupal-project) through installation and script setup. Move the old kit files aside first. If you already have `emulsify.lock.json`, follow [Reinstall the kit](#reinstall-the-kit) instead. Review every file the CLI kept.
+3. **Reconnect shared styles.** Update [paths and namespaces](#paths-and-namespaces), then check [cascade layers](#cascade-layers) against the site's resets and parent styles. Decide which rules the kit should override.
+4. **[Choose a skin](#choose-a-skin) and [scope colors](#move-color-selection-to-container).** Start with Classic to keep Inter, Air for the new design or Structure only for your own styles. Set the page colorway and background explicitly if you need the old page colors.
+5. **Rebuild [tokens](#tokens).** Port custom colors and skin settings before replacing old variable names. Run `npm run tokens:build` and `npm run tokens:check`. Review [breakpoints](#breakpoints) and [layout](#layout) at narrow widths.
+6. **Port [components and props](#components).** Start with a real page. Update IDs, slots, attributes and behavior hooks in its templates, then apply the same changes to the other callers. Use the [index below](#breaking-change-index) to find replacements.
+7. **Update [Storybook](#storybook).** Match addons to Core, merge preview annotations and check saved story links. Repeat the audit, run `npm run build` and `npm run storybook-build`, then open the edited components in Canvas and Docs.
+8. **Deploy a test page.** Follow [Deploy the Drupal build](#deploy-the-drupal-build), [WordPress setup](../README.md#wordpress) or [Standalone Twig](#load-scripts-in-standalone-twig). Use the same directories and loader order as production.
+9. **[Check the result](#check-the-result).** Repeat the build from a clean checkout before replacing the running theme.
+
+## Breaking-change index
+
+| What your theme uses | Where to make changes |
+| --- | --- |
+| Older Node, Core, CLI or Drupal versions | [Requirements](#requirements) · [1.x files without a lock](#upgrade-an-existing-1x-drupal-project) · [Reinstalls](#reinstall-the-kit) |
+| Foundation imports, Twig namespaces, body scrolling or the old reset | [Base paths](#paths-and-namespaces) · [Cascade layers](#cascade-layers) · [Structure and skin partials](#structure-and-skin-partials) |
+| Inter by default, global colors, inherited hooks or skin overrides | [Skin choice](#choose-a-skin) · [Module locations](#move-skin-modules-beside-their-slots) · [Color sources and settings](#migrate-color-sources-and-skin-settings) · [Container](#move-color-selection-to-container) · [Air surfaces](#review-air-surfaces-and-shared-options) · [Corners](#update-corner-overrides) |
+| Old token scripts, variables and fonts | [Build](#tokens) · [Spacing](#spacing) · [Color roles](#color-roles) · [Surfaces and fields](#raised-surfaces-and-fields) · [Type](#typography-and-other-properties) · [Motion](#motion) · [Component tokens](#component-tokens) |
+| Grid and section presets, wrappers or classes | [Breakpoints](#breakpoints) · [Widths](#width-and-alignment) · [Layout spacing](#spacing-1) · [Composition](#classes-and-composition) |
+| Template paths, implicit variables, flags or unescaped markup | [Component IDs](#component-ids) · [Inputs](#template-inputs) · [Booleans](#boolean-props) · [Escaping](#escaping-markup-inputs) · [Media objects](#grouped-media-props) · [Translations](#translatable-labels) |
+| Global attributes, DOM selectors or behavior names | [Attributes and classes](#twig-attributes-and-classes) · [JavaScript hooks](#javascript-hooks) · [Once keys](#behavior-names-and-once-keys) |
+| Button, Link, Card, Text with Image or Call to Action | [CTA](#button-and-link--cta) · [Teaser](#card--teaser) · [Text with Media](#text-with-image--text-with-media) · [Callout](#call-to-action--callout) |
+| Typography, lists, media or embeds | [Heading, Text, Pull Quote and Code](#heading-text-pull-quote-and-code) · [Icon and List](#icon-and-list) · [Image and Video](#image-and-video) · [Media Box](#media-box-1) · [Gallery and Slider](#gallery-and-slider) · [Embed](#embed) · [Audio Player](#audio-player) |
+| Content sections, status or data displays | [Banner](#banner-1) · [Announcement](#announcement) · [Stats Group](#stats-group) · [Tags](#tags) · [Status](#status) · [Table](#table) · [Link Group](#link-group) |
+| Panels, forms or saved fragments | [Accordion](#accordion) · [Tabs](#tabs) · [Offcanvas](#offcanvas) · [Search](#search) · [Forms](#forms) |
+| Navigation and page headers | [Base](#base-navigation) · [Main](#main-navigation) · [Breadcrumbs](#breadcrumbs) · [Jump Menu](#jump-menu) · [Pager](#pager) · [Social](#social-navigation) · [Logo](#logo) · [Hero](#hero-1) · [Header](#header-1) · [Page Title](#page-title) |
+| Story URLs, addons, helpers, loaders or package registry configuration | [Storybook](#storybook) · [Drupal assets](#deploy-the-drupal-build) · [Standalone scripts](#load-scripts-in-standalone-twig) · [Removed files and helpers](#removed) |
+
 ## Requirements
 
 Use Node.js 26.13.0 or later for local builds, containers, CI and Storybook hosting. The 2.0 release requires Emulsify Core 5.0 or later and Emulsify CLI 2.6.0 or later. For prerelease builds, [install the pinned CLI and Core revision](../README.md#use-the-emulsify-cli). Check Core’s HTTPS commit in `package-lock.json` and the CLI revision in [pack-cli](../.github/actions/pack-cli/action.yml).
@@ -39,105 +71,6 @@ Banner's `--container-texture-color`, Announcement's `--announcement-accent`, an
 Audio Player's `--audio-player-control-color`, `--audio-player-progress-color`, and `--audio-player-waveform-color` and Slider's `--slider-gap` now also honor inherited values. Scope existing overrides to the players and sliders they should affect.
 
 An inherited `--offcanvas-modal-width` now overrides the width preset selected with `offcanvas__width`. Scope shared width overrides to the modals that should use them.
-
-### Storybook
-
-Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff/docs/migration-5x.md)
-
-1. If you declare a Storybook addon, also declare `storybook` at Core’s exact patch to avoid a second copy from peer resolution. Match directly declared Storybook packages, including [the Docs addon](../README.md#preview-colorways-in-storybook), to Core’s exact patch. Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
-2. Remove `--no-open` from `storybook dev`. Set toolbar defaults in `initialGlobals` and the starting viewport in `initialGlobals.viewport.value`. Move `parameters.options.storySort` to `storySorts` in the main configuration and `parameters.componentSubtitle` to `parameters.docs.subtitle`.
-3. Check existing story links, controls and Docs in both the dev server and the static build. For browser checks with npm 12, review [Chrome setup and install script approvals](../README.md#requirements).
-
-If you use Core’s Jest environment, set `testEnvironment` to `@emulsify/core/jest-environment-jsdom`. Core now supplies jsdom 31. Point test discovery and coverage at source files and exclude generated `components/`.
-
-Emulsify Core has applied the project preview's named annotations automatically since 4.6.0. If you added your project's `preview.js` to `previewAnnotations` in `extendConfig`, remove that registration so its decorators run once. Keep the exports in `preview.js`. [Core 4.6.0 release notes](https://github.com/emulsify-ds/emulsify-core/blob/v4.6.0/docs/releases/4.6.0.md)
-
-Repository Jest suites that use Twig or other test tools now live under `tests/components/` and `tests/layout/`. Run them from the kit repository with `npm test`.
-
-Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map the width control and colorway globals to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](storybook-conventions.md)
-
-Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Mark that root with `"storybook": true`. Example scripts and styles build under `dist/storybook/examples/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
-
-Guides → Patterns adds Actions, Forms, Loading and Progress, and Navigation alongside Disclosures, Empty States, Listing Pages and Notifications. Existing guide links still work. Each guide starts with a choice table and includes a live example. Examples contains only full pages. Use the Integration section in each component’s Docs for copyable Twig. Use Listing Page and Search Results for [listings](../src/storybook/guides/patterns/ListingPages.mdx). See [News Post](../src/storybook/examples/pages/news-post.twig) for a long article with a lead Media Box, a Jump Menu and copyable code samples.
-
-[Home](../src/storybook/examples/home.twig) keeps the `examples-home--home` story ID. It now recreates the sections of [emulsify.info](https://www.emulsify.info/) with the kit's gradients, textures and local colorways. The old campus menu and footer data have retired with Basic. To build a page shell, adapt the museum [header](../src/storybook/examples/pages/_page-header.twig) and [footer](../src/storybook/examples/pages/_page-footer.twig).
-
-Update bookmarks, embeds, and other links to renamed Storybook entries. Use labelled controls to reproduce previous views. Form Inputs has separate stories for each field family. The table includes IDs from 1.x and earlier 2.0 previews.
-
-| Previous entry ID or prefix | Current entry and control settings |
-| --- | --- |
-| `docs-cover--cover` | `welcome--docs` |
-| `pages-basic--basic`, `examples-basic--basic`, `examples-basic--docs` | Start with `examples-documentation-page--documentation-page` for the page frame and `components-forms-kitchen-sink-form--kitchen-sink-form` for a form. |
-| `examples-banner--color-block-gradient`, `examples-banner--color-block-gradient-with-texture` | `components-banner--banner` with Color Block, Brand Gradient set to Option 1 and Banner Texture set to None or Waves. Enable the secondary CTA for both actions. |
-| `examples-banner--overlay-gradient`, `examples-banner--overlay-gradient-with-texture` | `components-banner--banner` with Overlay, Brand Gradient set to Option 1 and Banner Texture set to None or Waves. Enable the secondary CTA for both actions. |
-| `examples-container--gradient`, `examples-container--gradient-with-texture`, `examples-container--gradient-contained` | `layout-container--container` with Brand Gradient set to Option 1. Enable Show Background Texture for Waves or select Contained for Container Style. |
-| `examples-tags--highlight` | `components-tags--tags` with `showColorAccents:!true`. The Family tag uses Highlight. |
-| `examples-teaser-grid--workshops`, `examples-teaser-grid--resources` | `components-teaser-examples--workshops` and `components-teaser-examples--resources` retain Width and Teaser Grid Columns. |
-| `examples-sections--docs` | Use the full pages in Examples and the Integration section in each component's Docs for Twig. |
-| `examples-sections--faq`, `examples-sections--faq-docs` | `components-accordion--accordion` with controls for expanding and collapsing all items. |
-| `examples-sections--features`, `examples-sections--features-docs` | `examples-home--home` shows Media Boxes in three-column grids. |
-| `examples-sections--contact`, `examples-sections--contact-docs` | Combine `components-text-with-media--text-with-media`, `components-detail-list--detail-list` and the text and email fields and textarea in Form Inputs. |
-| `examples-sections--newsletter-sign-up`, `examples-sections--newsletter-sign-up-docs` | Use `components-callout--callout` with one action and `components-forms-form-inputs--textfield` with Email selected and Required on. |
-| `examples-sections--logo-grid`, `examples-sections--logo-grid-docs` | See the client grid in `examples-home--home`. Use `components-logo--logo` for the artwork. |
-| `examples-sections--testimonials`, `examples-sections--testimonials-docs` | Use `components-pull-quote--pull-quote` with Bar and no image, and `components-slider--slider` with two slides per view, stacked controls and the current and total count. |
-| `examples-sections--article-list`, `examples-sections--article-list-docs` | `examples-listing-page--listing-page` shows linked cards and pagination. |
-| `examples-sections--empty-results`, `examples-sections--empty-results-docs` | `examples-search-results--search-results` with `args=noResults:!true`. See Guides → Patterns → Empty States. |
-| `examples-sections--not-found`, `examples-sections--404-page-docs`, `examples-sections--server-error`, `examples-sections--500-page-docs` | Compose a narrow `components-page-title--page-title` with an overline, Text, `components-forms-search--search` and `components-link-group--link-group` with Boxes. |
-| `pages-home--home` | `examples-home--home` |
-| `tokens-*` | `base-*`. Use the rows below for merged token topics. |
-| `tokens-colors--colors`, `base-colors--colors`, `base-colors--light`, `base-colors--dark` | `base-colors--cast-iron` shows both variations. Each named colorway has its own Base/Colors story. |
-| `tokens-type-faces--type-faces`, `tokens-type-scale--type-scale`, `tokens-line-height--line-height`, `base-type-faces--type-faces`, `base-type-scale--type-scale`, `base-line-height--line-height` | `base-typography--typography` |
-| `tokens-border-radius--border-radius`, `tokens-borders--borders`, `base-border-radius--border-radius`, `base-borders--borders` | `base-radius--radius` |
-| `tokens-sizes--sizes`, `base-sizes--sizes` | `base-spacing--spacing` |
-| `layout-container--contained` | `layout-container--container` with Container Style set to Contained |
-| `layout-grid--focus` | `layout-grid--grid` with Grid Type set to Focus |
-| `layout-place-holder--place-holder` | `layout-placeholder--placeholder` |
-| `components-accordion--bulk-controls` | `components-accordion--accordion` with Show Expand/Collapse Controls on |
-| `components-announcement--basic`, `components-announcement--light`, `components-announcement--dark`, `components-announcement--no-icon`, `components-announcement--dismissible` | `components-announcement--announcement`. Choose Announcement Type and dismissal for eligible notices. Select Container Colorway and Container Colorway Variation in the toolbar. Each type supplies a fixed icon. |
-| `components-aside--default`, `components-aside--split-actions`, `components-aside--embedded` | `components-aside--aside`. Choose Split for Actions Placement or Div for Aside Element. For the embedded example, also turn off Show Label and Show Actions. |
-| `components-media-audio-player--audio-player`, `components-audio-player--with-transcript`, `components-audio-player--no-java-script` | `components-audio-player--audio-player`. Turn on Show Transcript Link or turn off Enhance With JavaScript. |
-| `components-banner--video`, `components-banner--copy-only` | `components-banner--banner` with Media Type set to Video or None |
-| `components-call-to-action--call-to-action`, `components-callout--single-action` | `components-callout--callout`. Turn off Show Secondary CTA to preview one action. |
-| `components-cards--card-vertical`, `components-card--card-vertical`, `components-teaser--card` | `components-teaser--teaser` with Teaser Style set to Card |
-| `components-cards--card-horizontal`, `components-card--card-horizontal`, `components-teaser--inline` | `components-teaser--teaser` with Teaser Layout set to Inline. The former 2.0 preview also used the Spotlight style. |
-| `components-teaser--without-media` | `components-teaser--teaser` with Show Media off |
-| `components-button--*`, `components-typography-links--*`, `components-cta--*` story IDs | `components-cta--cta`. Use CTA Style, CTA Icon, Icon Position, CTA Element, or Open in New Tab to preview an action. Base styles plain text anchors. See `components-cta--docs` for caller attributes. |
-| `components-detail-list--default`, `components-detail-list--dark` | `components-detail-list--detail-list` with Container Colorway Variation set to Light or Dark |
-| `components-embed--map` | `components-embed--embed` with Embed Source set to Map and Aspect Ratio set to 4:3 |
-| `components-forms--forms`, `components-forms--textfields-examples` | `components-forms-kitchen-sink-form--kitchen-sink-form` shows a named form with all supported controls. Use `components-forms-form-inputs--textfield` for an isolated field. |
-| `components-forms--checkboxes` | `components-forms-form-inputs--checkbox` with Input Type set to Checkboxes |
-| `components-forms--radio-buttons` | `components-forms-form-inputs--radio` |
-| `components-forms--select-dropdowns` | `components-forms-form-inputs--select` |
-| `components-forms-form-input--form-input` | Choose a field family under `components-forms-form-inputs--*`. Use Input Type in Textfield, Checkbox, and Radio to select a variant. |
-| `components-header--compact` | `components-header--header` with Header Width set to Narrow |
-| `components-heading--heading`, `components-heading--docs` | `components-typography-heading--heading`, `components-typography-heading--docs` |
-| `components-typography--headings`, `components-heading--display`, `components-heading--linked` | `components-typography-heading--heading`. Choose Display for Heading Size or turn on Link Heading. |
-| `components-hero--background-video`, `components-hero--copy-only` | `components-hero--hero` with Media Type set to Video and Background Video on, or Media Type set to None |
-| `components-media-icons--icons`, `components-icons--icons`, `base-icons--library` | `components-icon--icon` lists the kit's SVGs. `guides-icon-browser--icon-browser` searches Google's Material Symbols. |
-| `components-icon--meaningful`, `components-icon--decorative` | `components-icon--icon`. See `components-icon--docs` for meaningful and decorative use. |
-| `components-media-image--image`, `components-image--figure`, `components-image--decorative` | `components-image--image`. Use Show Caption and Show Copyright for the figure. The Image docs and render tests cover decorative images. |
-| `components-link-group--boxes` | `components-link-group--link-group` with Link Group Display set to Boxes |
-| `components-list--list`, `components-list--docs` | `components-typography-list--list`, `components-typography-list--docs` |
-| `components-typography-list--unordered`, `components-typography-list--ordered`, `components-list--unordered`, `components-list--ordered`, `components-list--inline` | `components-typography-list--list`. Choose Unordered or Ordered for List Type, or choose Inline for List Style. |
-| `components-logo--linked` | `components-logo--logo` with Link to Home on |
-| `components-media-box--video` | `components-media-box--media-box` with Media Type set to Video |
-| `components-navigation-base--menu` | `components-navigation-main--main` (Base Navigation is internal) |
-| `components-navigation-main--compact` | `components-navigation-main--main` with Main Menu Width set to Narrow and Long Item Titles on |
-| `components-navigation-pager--basic`, `components-navigation-pager--with-next`, `components-navigation-pager--with-previous`, `components-navigation-pager--with-both`, `components-navigation-pager--with-first-and-last` | `components-navigation-pager--pager`. Use Show Next and Show Previous independently or together. Turn on Show First and Last to add both end links. |
-| `components-offcanvas--modal` | `components-offcanvas--offcanvas` with Offcanvas Type set to Modal |
-| `components-headers-page-title--*`, `components-page-title--with-breadcrumbs`, `components-page-title--with-media` | `components-page-title--page-title`. Use Show Breadcrumbs or Show Media, and tune the other content controls for the composition. |
-| `components-typography--blockquote`, `components-blockquote--bar-left`, `components-blockquote--bar-right`, `components-blockquote--quote-left` | `components-pull-quote--pull-quote` with Pull Quote Style set to Bar or Quote Mark |
-| `component-search--search`, `components-search--search`, `components-search--disclosure` | `components-forms-search--search`. For the disclosure, turn on Show Toggle and turn off Show Label. |
-| `components-stats-group--dark` | `components-stats-group--stats-group` with Container Colorway Variation set to Dark |
-| `components-status--status-examples`, `components-status--dismissible` | `components-status--status` with Dismissible off or on |
-| `components-typography--tables`, `components-table--wide` | `components-table--table`. Choose Table Preview → Wide for 14 columns or set Columns to 7 in Horizontal. |
-| `components-tabs--narrow` | `components-tabs--tabs` with Tabs Width set to Narrow, Show Heading and Show Introduction off, and Active Tab set to Building Access |
-| `components-tags--color-accents` | `components-tags--tags` with Show Color Accents on |
-| `components-text--text`, `components-text--docs` | `components-typography-text--text`, `components-typography-text--docs` |
-| `components-typography--random`, `components-text--inline-elements`, `components-text--single-element` | `components-typography-text--text` with Text Example set to Inline Elements or Single Element |
-| `components-text-with-image--text-with-image`, `components-text-with-image--image-right` | `components-text-with-media--text-with-media`. Set Media Type to Image. Choose Right for Media Alignment and Media for Text with Media Focus to preview the former right-aligned composition. |
-| `components-typography--code`, `components-typography--preformatted` | `components-code--code` |
-| `components-media-video--video-embed`, `components-media-video--video-html-5`, `components-video--video-embed`, `components-video--video-html-5` | `components-video--video` with Video Type set to Embed or HTML5 |
 
 ## Colorways and skins
 
@@ -1430,6 +1363,105 @@ With scripting enabled, Header, Main Navigation, Search, and Offcanvas paint the
 
 Supply one `page_title__heading` for the page's h1. Pass a rendered navigation trail through `page_title__breadcrumbs_content` when needed. Update styles targeting `.page-title__links`, `.page-title__overline-link`, or the automatic `.container--page-title` class to target the new action wrapper, overline CTA, or explicit Container modifiers.
 
+## Storybook
+
+Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/447c6f34899fcf1c78d295b4ca0e52e47d2b8dff/docs/migration-5x.md)
+
+1. If you declare a Storybook addon, also declare `storybook` at Core’s exact patch to avoid a second copy from peer resolution. Match directly declared Storybook packages, including [the Docs addon](../README.md#preview-colorways-in-storybook), to Core’s exact patch. Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
+2. Remove `--no-open` from `storybook dev`. Set toolbar defaults in `initialGlobals` and the starting viewport in `initialGlobals.viewport.value`. Move `parameters.options.storySort` to `storySorts` in the main configuration and `parameters.componentSubtitle` to `parameters.docs.subtitle`.
+3. Check existing story links, controls and Docs in both the dev server and the static build. For browser checks with npm 12, review [Chrome setup and install script approvals](../README.md#requirements).
+
+If you use Core’s Jest environment, set `testEnvironment` to `@emulsify/core/jest-environment-jsdom`. Core now supplies jsdom 31. Point test discovery and coverage at source files and exclude generated `components/`.
+
+Emulsify Core has applied the project preview's named annotations automatically since 4.6.0. If you added your project's `preview.js` to `previewAnnotations` in `extendConfig`, remove that registration so its decorators run once. Keep the exports in `preview.js`. [Core 4.6.0 release notes](https://github.com/emulsify-ds/emulsify-core/blob/v4.6.0/docs/releases/4.6.0.md)
+
+Repository Jest suites that use Twig or other test tools now live under `tests/components/` and `tests/layout/`. Run them from the kit repository with `npm test`.
+
+Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map the width control and colorway globals to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](storybook-conventions.md)
+
+Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Mark that root with `"storybook": true`. Example scripts and styles build under `dist/storybook/examples/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
+
+Guides → Patterns adds Actions, Forms, Loading and Progress, and Navigation alongside Disclosures, Empty States, Listing Pages and Notifications. Existing guide links still work. Each guide starts with a choice table and includes a live example. Examples contains only full pages. Use the Integration section in each component’s Docs for copyable Twig. Use Listing Page and Search Results for [listings](../src/storybook/guides/patterns/ListingPages.mdx). See [News Post](../src/storybook/examples/pages/news-post.twig) for a long article with a lead Media Box, a Jump Menu and copyable code samples.
+
+[Home](../src/storybook/examples/home.twig) keeps the `examples-home--home` story ID. It now recreates the sections of [emulsify.info](https://www.emulsify.info/) with the kit's gradients, textures and local colorways. The old campus menu and footer data have retired with Basic. To build a page shell, adapt the museum [header](../src/storybook/examples/pages/_page-header.twig) and [footer](../src/storybook/examples/pages/_page-footer.twig).
+
+Update bookmarks, embeds, and other links to renamed Storybook entries. Use labelled controls to reproduce previous views. Form Inputs has separate stories for each field family. The table includes IDs from 1.x and earlier 2.0 previews.
+
+| Previous entry ID or prefix | Current entry and control settings |
+| --- | --- |
+| `docs-cover--cover` | `welcome--docs` |
+| `pages-basic--basic`, `examples-basic--basic`, `examples-basic--docs` | Start with `examples-documentation-page--documentation-page` for the page frame and `components-forms-kitchen-sink-form--kitchen-sink-form` for a form. |
+| `examples-banner--color-block-gradient`, `examples-banner--color-block-gradient-with-texture` | `components-banner--banner` with Color Block, Brand Gradient set to Option 1 and Banner Texture set to None or Waves. Enable the secondary CTA for both actions. |
+| `examples-banner--overlay-gradient`, `examples-banner--overlay-gradient-with-texture` | `components-banner--banner` with Overlay, Brand Gradient set to Option 1 and Banner Texture set to None or Waves. Enable the secondary CTA for both actions. |
+| `examples-container--gradient`, `examples-container--gradient-with-texture`, `examples-container--gradient-contained` | `layout-container--container` with Brand Gradient set to Option 1. Enable Show Background Texture for Waves or select Contained for Container Style. |
+| `examples-tags--highlight` | `components-tags--tags` with `showColorAccents:!true`. The Family tag uses Highlight. |
+| `examples-teaser-grid--workshops`, `examples-teaser-grid--resources` | `components-teaser-examples--workshops` and `components-teaser-examples--resources` retain Width and Teaser Grid Columns. |
+| `examples-sections--docs` | Use the full pages in Examples and the Integration section in each component's Docs for Twig. |
+| `examples-sections--faq`, `examples-sections--faq-docs` | `components-accordion--accordion` with controls for expanding and collapsing all items. |
+| `examples-sections--features`, `examples-sections--features-docs` | `examples-home--home` shows Media Boxes in three-column grids. |
+| `examples-sections--contact`, `examples-sections--contact-docs` | Combine `components-text-with-media--text-with-media`, `components-detail-list--detail-list` and the text and email fields and textarea in Form Inputs. |
+| `examples-sections--newsletter-sign-up`, `examples-sections--newsletter-sign-up-docs` | Use `components-callout--callout` with one action and `components-forms-form-inputs--textfield` with Email selected and Required on. |
+| `examples-sections--logo-grid`, `examples-sections--logo-grid-docs` | See the client grid in `examples-home--home`. Use `components-logo--logo` for the artwork. |
+| `examples-sections--testimonials`, `examples-sections--testimonials-docs` | Use `components-pull-quote--pull-quote` with Bar and no image, and `components-slider--slider` with two slides per view, stacked controls and the current and total count. |
+| `examples-sections--article-list`, `examples-sections--article-list-docs` | `examples-listing-page--listing-page` shows linked cards and pagination. |
+| `examples-sections--empty-results`, `examples-sections--empty-results-docs` | `examples-search-results--search-results` with `args=noResults:!true`. See Guides → Patterns → Empty States. |
+| `examples-sections--not-found`, `examples-sections--404-page-docs`, `examples-sections--server-error`, `examples-sections--500-page-docs` | Compose a narrow `components-page-title--page-title` with an overline, Text, `components-forms-search--search` and `components-link-group--link-group` with Boxes. |
+| `pages-home--home` | `examples-home--home` |
+| `tokens-*` | `base-*`. Use the rows below for merged token topics. |
+| `tokens-colors--colors`, `base-colors--colors`, `base-colors--light`, `base-colors--dark` | `base-colors--cast-iron` shows both variations. Each named colorway has its own Base/Colors story. |
+| `tokens-type-faces--type-faces`, `tokens-type-scale--type-scale`, `tokens-line-height--line-height`, `base-type-faces--type-faces`, `base-type-scale--type-scale`, `base-line-height--line-height` | `base-typography--typography` |
+| `tokens-border-radius--border-radius`, `tokens-borders--borders`, `base-border-radius--border-radius`, `base-borders--borders` | `base-radius--radius` |
+| `tokens-sizes--sizes`, `base-sizes--sizes` | `base-spacing--spacing` |
+| `layout-container--contained` | `layout-container--container` with Container Style set to Contained |
+| `layout-grid--focus` | `layout-grid--grid` with Grid Type set to Focus |
+| `layout-place-holder--place-holder` | `layout-placeholder--placeholder` |
+| `components-accordion--bulk-controls` | `components-accordion--accordion` with Show Expand/Collapse Controls on |
+| `components-announcement--basic`, `components-announcement--light`, `components-announcement--dark`, `components-announcement--no-icon`, `components-announcement--dismissible` | `components-announcement--announcement`. Choose Announcement Type and dismissal for eligible notices. Select Container Colorway and Container Colorway Variation in the toolbar. Each type supplies a fixed icon. |
+| `components-aside--default`, `components-aside--split-actions`, `components-aside--embedded` | `components-aside--aside`. Choose Split for Actions Placement or Div for Aside Element. For the embedded example, also turn off Show Label and Show Actions. |
+| `components-media-audio-player--audio-player`, `components-audio-player--with-transcript`, `components-audio-player--no-java-script` | `components-audio-player--audio-player`. Turn on Show Transcript Link or turn off Enhance With JavaScript. |
+| `components-banner--video`, `components-banner--copy-only` | `components-banner--banner` with Media Type set to Video or None |
+| `components-call-to-action--call-to-action`, `components-callout--single-action` | `components-callout--callout`. Turn off Show Secondary CTA to preview one action. |
+| `components-cards--card-vertical`, `components-card--card-vertical`, `components-teaser--card` | `components-teaser--teaser` with Teaser Style set to Card |
+| `components-cards--card-horizontal`, `components-card--card-horizontal`, `components-teaser--inline` | `components-teaser--teaser` with Teaser Layout set to Inline. The former 2.0 preview also used the Spotlight style. |
+| `components-teaser--without-media` | `components-teaser--teaser` with Show Media off |
+| `components-button--*`, `components-typography-links--*`, `components-cta--*` story IDs | `components-cta--cta`. Use CTA Style, CTA Icon, Icon Position, CTA Element, or Open in New Tab to preview an action. Base styles plain text anchors. See `components-cta--docs` for caller attributes. |
+| `components-detail-list--default`, `components-detail-list--dark` | `components-detail-list--detail-list` with Container Colorway Variation set to Light or Dark |
+| `components-embed--map` | `components-embed--embed` with Embed Source set to Map and Aspect Ratio set to 4:3 |
+| `components-forms--forms`, `components-forms--textfields-examples` | `components-forms-kitchen-sink-form--kitchen-sink-form` shows a named form with all supported controls. Use `components-forms-form-inputs--textfield` for an isolated field. |
+| `components-forms--checkboxes` | `components-forms-form-inputs--checkbox` with Input Type set to Checkboxes |
+| `components-forms--radio-buttons` | `components-forms-form-inputs--radio` |
+| `components-forms--select-dropdowns` | `components-forms-form-inputs--select` |
+| `components-forms-form-input--form-input` | Choose a field family under `components-forms-form-inputs--*`. Use Input Type in Textfield, Checkbox, and Radio to select a variant. |
+| `components-header--compact` | `components-header--header` with Header Width set to Narrow |
+| `components-heading--heading`, `components-heading--docs` | `components-typography-heading--heading`, `components-typography-heading--docs` |
+| `components-typography--headings`, `components-heading--display`, `components-heading--linked` | `components-typography-heading--heading`. Choose Display for Heading Size or turn on Link Heading. |
+| `components-hero--background-video`, `components-hero--copy-only` | `components-hero--hero` with Media Type set to Video and Background Video on, or Media Type set to None |
+| `components-media-icons--icons`, `components-icons--icons`, `base-icons--library` | `components-icon--icon` lists the kit's SVGs. `guides-icon-browser--icon-browser` searches Google's Material Symbols. |
+| `components-icon--meaningful`, `components-icon--decorative` | `components-icon--icon`. See `components-icon--docs` for meaningful and decorative use. |
+| `components-media-image--image`, `components-image--figure`, `components-image--decorative` | `components-image--image`. Use Show Caption and Show Copyright for the figure. The Image docs and render tests cover decorative images. |
+| `components-link-group--boxes` | `components-link-group--link-group` with Link Group Display set to Boxes |
+| `components-list--list`, `components-list--docs` | `components-typography-list--list`, `components-typography-list--docs` |
+| `components-typography-list--unordered`, `components-typography-list--ordered`, `components-list--unordered`, `components-list--ordered`, `components-list--inline` | `components-typography-list--list`. Choose Unordered or Ordered for List Type, or choose Inline for List Style. |
+| `components-logo--linked` | `components-logo--logo` with Link to Home on |
+| `components-media-box--video` | `components-media-box--media-box` with Media Type set to Video |
+| `components-navigation-base--menu` | `components-navigation-main--main` (Base Navigation is internal) |
+| `components-navigation-main--compact` | `components-navigation-main--main` with Main Menu Width set to Narrow and Long Item Titles on |
+| `components-navigation-pager--basic`, `components-navigation-pager--with-next`, `components-navigation-pager--with-previous`, `components-navigation-pager--with-both`, `components-navigation-pager--with-first-and-last` | `components-navigation-pager--pager`. Use Show Next and Show Previous independently or together. Turn on Show First and Last to add both end links. |
+| `components-offcanvas--modal` | `components-offcanvas--offcanvas` with Offcanvas Type set to Modal |
+| `components-headers-page-title--*`, `components-page-title--with-breadcrumbs`, `components-page-title--with-media` | `components-page-title--page-title`. Use Show Breadcrumbs or Show Media, and tune the other content controls for the composition. |
+| `components-typography--blockquote`, `components-blockquote--bar-left`, `components-blockquote--bar-right`, `components-blockquote--quote-left` | `components-pull-quote--pull-quote` with Pull Quote Style set to Bar or Quote Mark |
+| `component-search--search`, `components-search--search`, `components-search--disclosure` | `components-forms-search--search`. For the disclosure, turn on Show Toggle and turn off Show Label. |
+| `components-stats-group--dark` | `components-stats-group--stats-group` with Container Colorway Variation set to Dark |
+| `components-status--status-examples`, `components-status--dismissible` | `components-status--status` with Dismissible off or on |
+| `components-typography--tables`, `components-table--wide` | `components-table--table`. Choose Table Preview → Wide for 14 columns or set Columns to 7 in Horizontal. |
+| `components-tabs--narrow` | `components-tabs--tabs` with Tabs Width set to Narrow, Show Heading and Show Introduction off, and Active Tab set to Building Access |
+| `components-tags--color-accents` | `components-tags--tags` with Show Color Accents on |
+| `components-text--text`, `components-text--docs` | `components-typography-text--text`, `components-typography-text--docs` |
+| `components-typography--random`, `components-text--inline-elements`, `components-text--single-element` | `components-typography-text--text` with Text Example set to Inline Elements or Single Element |
+| `components-text-with-image--text-with-image`, `components-text-with-image--image-right` | `components-text-with-media--text-with-media`. Set Media Type to Image. Choose Right for Media Alignment and Media for Text with Media Focus to preview the former right-aligned composition. |
+| `components-typography--code`, `components-typography--preformatted` | `components-code--code` |
+| `components-media-video--video-embed`, `components-media-video--video-html-5`, `components-video--video-embed`, `components-video--video-html-5` | `components-video--video` with Video Type set to Embed or HTML5 |
+
 ## Removed
 
 - Remove the old token-transformer output and direct imports of global component token properties. The shared Base build expands composite tokens and emits role properties. [Token migration tables](#tokens)
@@ -1437,3 +1469,9 @@ Supply one `page_title__heading` for the page's h1. Pass a rendered navigation t
 - Replace raw global `attributes` wiring and former JavaScript-only data selectors with explicit component props and static hook classes. [Twig and behavior migration](#twig-attributes-and-classes)
 - Replace the Button and Link SDCs, Twig includes, and Sass imports with CTA or the Base link styles. The Deprecated stories are removed. [CTA prop mappings](#button-and-link--cta)
 - Seed Storybook fixtures with `argsFromSchema()` and use `withStorybookContainer()` for previews that do not render their own section. These replace `mapDataToTwig()`, `controlData.yml`, and `withStorybookPadding()`.
+
+## Check the result
+
+- On a test deployment, check the Network panel for missing styles, fonts, images and scripts. Compare a real page with the original. Check narrow and wide layouts in light and dark, including any custom palette.
+- Use Tab, Shift+Tab, Enter, Space and Escape on the navigation and form controls. Follow a saved Accordion or Tabs link. Check visible focus, then reload without JavaScript and confirm you can still read the content.
+- Save the theme source, `project.emulsify.json`, `emulsify.lock.json` and `package-lock.json` together. In a fresh checkout run `npm ci`, rebuild and check tokens, then repeat both builds. Resolve unexpected generated changes before deploying.
