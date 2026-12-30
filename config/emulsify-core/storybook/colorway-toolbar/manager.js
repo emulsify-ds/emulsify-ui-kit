@@ -13,6 +13,19 @@ import { addons, types, useChannel, useGlobals } from 'storybook/manager-api';
 import { styled } from 'storybook/theming/emotion';
 
 const id = 'emulsify/colorways';
+const builders = new Set([
+  'guides-colorway-builder--colorway-builder',
+  'guides-skin-builder--skin-builder',
+]);
+
+// The builders supply their own controls. Leave the viewer's layout alone
+// everywhere else, including the story they visit on leaving the builder.
+addons.setConfig({
+  layoutCustomisations: {
+    showPanel: ({ storyId }, visible) => !builders.has(storyId) && visible,
+  },
+});
+
 const variations = [
   { value: 'light', title: 'Light' },
   { value: 'dark', title: 'Dark' },
@@ -37,10 +50,25 @@ const Trigger = styled.button({
     border: '1px solid currentColor',
     borderRadius: '50%',
   },
+  '&[name=skin]::before': {
+    borderRadius: 2,
+    background: 'linear-gradient(135deg, currentColor 50%, transparent 50%)',
+  },
   '&[name=colorwayVariation]::before': {
     background: 'linear-gradient(to right, currentColor 50%, transparent 50%)',
   },
   '&[aria-disabled=true]': { cursor: 'default', opacity: 0.6 },
+});
+
+const Explanation = styled.div({
+  position: 'fixed',
+  zIndex: 1000,
+  maxWidth: 'min(20rem, 98vw)',
+  padding: 8,
+  borderRadius: 4,
+  fontSize: 13,
+  background: 'CanvasText',
+  color: 'Canvas',
 });
 
 const Options = styled.select({
@@ -65,10 +93,26 @@ const Options = styled.select({
  * @returns {object} A named trigger and its list of options while open.
  */
 function Picker(props) {
-  const { name, label, options, current, onSelect, disabled } = props;
+  const { name, label, options, current, onSelect, disabled, explanation } =
+    props;
+  const [hint, setHint] = useState();
   const button = useRef();
   const [position, setPosition] = useState(null);
   const [highlight, setHighlight] = useState();
+
+  /** Explain why an unlayered build has a fixed choice of base. */
+  function showHint() {
+    if (!explanation) return;
+    const { bottom, left } = button.current.getBoundingClientRect();
+    setHint({
+      top: bottom + 4,
+      left: `min(${left}px, max(1vw, 99vw - 20rem))`,
+    });
+  }
+  /** Dismiss the hint independently of the listbox. */
+  function hideHint() {
+    setHint(null);
+  }
 
   /** Open just below the trigger without overflowing the manager viewport. */
   function open() {
@@ -132,8 +176,12 @@ function Picker(props) {
         ref: button,
         name,
         type: 'button',
-        'aria-label': label + ' ' + current.title,
-        title: label,
+        'aria-label': explanation ?? label + ' ' + current.title,
+        title: explanation ? undefined : label,
+        onFocus: showHint,
+        onBlur: hideHint,
+        onMouseEnter: showHint,
+        onMouseLeave: hideHint,
         'aria-haspopup': 'listbox',
         'aria-expanded': Boolean(position),
         'aria-disabled': disabled,
@@ -142,6 +190,7 @@ function Picker(props) {
          * @param {KeyboardEvent} event - Trigger key.
          */
         onKeyDown(event) {
+          if (event.key === 'Escape') hideHint();
           if (['ArrowUp', 'ArrowDown'].includes(event.key)) {
             event.preventDefault();
             open();
@@ -150,6 +199,12 @@ function Picker(props) {
       },
       current.title,
     ),
+    hint &&
+      !position &&
+      createPortal(
+        h(Explanation, { role: 'tooltip', style: hint }, explanation),
+        document.body,
+      ),
     position &&
       createPortal(
         h(
@@ -193,9 +248,18 @@ function Picker(props) {
  */
 function Colorways() {
   const [roster, setRoster] = useState();
+  const [skins, setSkins] = useState();
   const [globals, update, overrides, user] = useGlobals();
   const emit = useChannel(
     {
+      /**
+       * Keep the builder and the toolbar on the same skin.
+       * @param {object} next - Available skins and optional selection.
+       */
+      'emulsify:skins'(next) {
+        setSkins(next);
+        if (next.select) update({ skin: next.select });
+      },
       /** Select on Apply and restore the default on Remove.
        * @param {object} next - Tab choices.
        */
@@ -210,11 +274,15 @@ function Colorways() {
   useEffect(
     /** Request the roster when the manager mounts after the preview. */ () => {
       emit('emulsify:request-colorways');
+      emit('emulsify:request-skins');
     },
     [emit],
   );
 
-  if (!roster) return null;
+  if (!roster || !skins) return null;
+  const selectedSkin =
+    skins.options.find(({ value }) => value === globals.skin) ??
+    skins.options.find(({ value }) => value === skins.activeSkin);
   const active = roster.name && user.colorway === roster.name;
   const { colorway, colorwayVariation } = active ? user : globals;
   let current = roster.selected;
@@ -224,6 +292,23 @@ function Colorways() {
   return h(
     Fragment,
     null,
+    h(Picker, {
+      name: 'skin',
+      label: 'Preview an installed skin or the component structure.',
+      current: selectedSkin,
+      options: skins.options,
+      explanation: skins.unlayered
+        ? `Skin: ${selectedSkin.title}. Unlayered CSS fixes the base to ${skins.options[0].title}. Rebuild to change it.`
+        : undefined,
+      /**
+       * Store the viewer's selection separately from the applied file.
+       * @param {object} next - Skin chosen in the toolbar.
+       */
+      onSelect(next) {
+        emit('emulsify:select-skin', next.skin);
+        update(next);
+      },
+    }),
     h(Picker, {
       name: 'colorway',
       label: 'Container Colorway',
@@ -250,11 +335,11 @@ function Colorways() {
   );
 }
 
-/** Register after Storybook's own global tools so Skin stays first. */
+/** Keep the three appearance controls together in the toolbar. */
 function registerColorways() {
   addons.register(
     id,
-    /** Add both adjacent tools as a group. */ () => {
+    /** Register after the built-in tools. */ () => {
       addons.add(id, {
         type: types.TOOL,
         title: 'Container Colorway',

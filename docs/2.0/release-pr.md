@@ -24,7 +24,7 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 | Tags | Compare soft, outline and plain labels beside a CTA or inside a Teaser. Use the × to remove a filter. [Update border hooks and removal links](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#tags). |
 | Tabs | Align the heading, introduction and scrolling bar together. Air puts glass on the bar. Panels use the section’s colors. [Remove the display prop and update selectors](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#tabs). |
 | Accessibility | Try keyboard navigation, links into nested Tabs and Accordion panels, busy button announcements, reduced-motion fades and no-script views. CI checks motion in Chrome and exercises Offcanvas, Hero, Announcement, Date Picker and link underlines in Firefox. |
-| Docs and tooling | Explore seven full pages, component examples and Skin Settings in Storybook 11. Create a colorway from five seeds, preview it across stories and download its token file. Rebuild DTCG tokens with Style Dictionary. |
+| Docs and tooling | Explore seven full pages and component examples in Storybook 11. Start from Air or Classic in Skin Builder, preview a named skin and download its .skin.json file. Create a colorway from five seeds, preview it across stories and download its token file. Rebuild DTCG tokens with Style Dictionary. |
 
 ## Requirements
 

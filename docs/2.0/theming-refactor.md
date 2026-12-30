@@ -165,7 +165,7 @@ Colorway CSS can override the project's shared palette and target individual Con
 | Preview toolbar | Choose **Skin**, **Container Colorway** and **Container Colorway Variation**. Preserve Storybook's own tools. Remove Brand, Settings and Lens. |
 | Canvas and Docs | Change preview defaults from the toolbar. Pass values to the Container the story already renders, or use one real preview Container. Keep deliberate mixed examples, comparison pairs and gradients intact. Remove duplicate color and variation controls from stories, including Container's. |
 | Colorway Builder | Create a new colorway from five seeds, compare both variations, test a snapshot in this tab and download its own token file. Edit installed mappings in their source files. |
-| Skin Settings | Edit and test a draft, then **Apply to Storybook** or **Clear preview** here. Apply the validated settings across Canvas and Docs for that skin and every colorway. Preserve the draft on clear. |
+| Skin Builder | Start from Air or Classic, try a named draft across stories in this tab, then download a skin file. Removing the preview keeps the draft. |
 
 Use the kit's Twig components for both editors, including controls added after initial render. Reuse Container, Grid, Forms, Form Input, CTA, Disclosure, Heading, Text, Table and Status. Keep editor-specific orchestration in JavaScript.
 
@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [168 · Skin Builder](refinement-prompts.md#168-skin-builder) · `2.0/168-skin-builder` — Turn Skin Settings into a builder that starts from Air or Classic and downloads a new skin.
 - [ ] [169 · Patterns](refinement-prompts.md#169-patterns) · `2.0/169-patterns` — Add patterns for actions, forms, loading and navigation, and a quick way to choose on every page.
 - [ ] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` — Publish what has been verified, and script the screen-reader sessions.
 - [ ] [143 · Release candidates](refinement-prompts.md#143-release-candidates) · `2.0/143-release-candidates` — Follow Core's release branch and the CLI candidate, so the recheck tests what will publish.
@@ -385,3 +384,4 @@ Release the starters after Core 5.0.0, CLI 2.6.0 and kit 2.0.0.
 - [x] [165 · Visual tests](refinement-prompts.md#165-visual-tests) · `2.0/165-visual-tests` · [#383](https://github.com/emulsify-ds/emulsify-ui-kit/pull/383) — Compare [Storybook pictures](../testing.md#review-visual-changes) with the base in Playwright and publish a gallery.
 - [x] [166 · License](refinement-prompts.md#166-license) · `2.0/166-license` · [#385](https://github.com/emulsify-ds/emulsify-ui-kit/pull/385) — License the kit under GPL-2.0-or-later and [list third-party files and notices](../../README.md#license).
 - [x] [167 · Tooltip](refinement-prompts.md#167-tooltip) · `2.0/167-tooltip` · [#386](https://github.com/emulsify-ds/emulsify-ui-kit/pull/386) — Add plain hints and rich explanations, including a name for Action Menu’s icon-only button.
+- [x] [168 · Skin Builder](refinement-prompts.md#168-skin-builder) · `2.0/168-skin-builder` · [#387](https://github.com/emulsify-ds/emulsify-ui-kit/pull/387) — Start from Air or Classic in [Skin Builder](../styling.md#skin-builder), preview a draft and download an installable skin.

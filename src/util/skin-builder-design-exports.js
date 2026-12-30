@@ -2,8 +2,10 @@
  * @file Exports a skin's DTCG overrides and Figma variables from the settings editor.
  */
 
-import { shadowCss, shadowLayers } from './skin-token-values.js';
+import { shadowCss } from './skin-token-values.js';
 import { writeStoredZip } from './zip-store.js';
+
+export { exportSkinTokens } from './skin-file.js';
 
 /**
  * Serializes a token document for download.
@@ -12,28 +14,6 @@ import { writeStoredZip } from './zip-store.js';
  */
 function json(document) {
   return `${JSON.stringify(document, null, 2)}\n`;
-}
-
-/**
- * Writes edits that can be installed in the selected skin's tokens directory.
- * @param {object} overrides - Edited CSS custom properties.
- * @param {Array} reference - Editable skin token reference entries.
- * @returns {string} DTCG token file.
- */
-export function exportSkinTokens(overrides, reference) {
-  const result = {};
-  for (const { name, path, type, description } of reference) {
-    if (!Object.hasOwn(overrides, name)) continue;
-    let group = result;
-    for (const segment of path.slice(0, -1)) group = group[segment] ??= {};
-    group[path.at(-1)] = {
-      $type: type,
-      $value:
-        type === 'shadow' ? shadowLayers(overrides[name]) : overrides[name],
-      $description: description,
-    };
-  }
-  return json(result);
 }
 
 /**

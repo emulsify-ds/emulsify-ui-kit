@@ -2,7 +2,7 @@
  * @file Keep optional effects and preview media out of theme assets.
  */
 
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { listSkins, resolveActiveSkin } from '@emulsify/core/skins';
@@ -113,19 +113,6 @@ export function extendConfig(base, { env }) {
               ...(name === 'none' && { __EMULSIFY_STRUCTURE_ONLY__: true }),
             },
           };
-        },
-        writeBundle: {
-          order: 'post',
-          sequential: true,
-          handler({ dir }) {
-            // Keep opt-in presets out of Core's automatic dist CSS loader.
-            for (const path of [
-              'examples/settings/serif.css',
-              'examples/settings/rounded.css',
-            ]) {
-              rmSync(join(dir, path), { force: true });
-            }
-          },
         },
       },
     ],

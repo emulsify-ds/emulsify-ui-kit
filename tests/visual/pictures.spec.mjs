@@ -158,6 +158,15 @@ async function capture(page, url, shot, ready) {
     caret: 'hide',
     timeout: Math.max(1, deadline - Date.now()),
   };
+  if (shot.viewportTarget) {
+    // A full-page picture cannot show that the preview follows the controls.
+    await page
+      .locator(shot.viewportTarget)
+      .evaluate((element) =>
+        element.scrollIntoView({ block: 'end', behavior: 'instant' }),
+      );
+    return page.screenshot(options);
+  }
   if (shot.scope) {
     // Clip the example in document coordinates without scrolling Docs.
     options.clip = await page.locator(shot.scope).evaluate((element) => {

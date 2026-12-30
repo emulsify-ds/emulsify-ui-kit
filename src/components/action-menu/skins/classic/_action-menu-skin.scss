@@ -16,8 +16,11 @@
 
       border-color: var(--clr-border);
       border-radius: var(--r-md);
-      box-shadow: 0 space(8) space(20)
-        color-mix(in srgb, var(--clr-body) 12%, transparent);
+      box-shadow: var(
+        --el-floating,
+        0 space(8) space(20)
+          color-mix(in srgb, var(--clr-body) 12%, transparent)
+      );
 
       @media (width >= 30rem) {
         @include interaction.panel(popover);

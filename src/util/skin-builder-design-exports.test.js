@@ -1,5 +1,5 @@
 /**
- * @file Verifies Skin Settings token round-trips and native Figma exports.
+ * @file Verifies Skin Builder token round-trips and native Figma exports.
  * @jest-environment node
  */
 
@@ -7,7 +7,7 @@ import {
   exportSkinFigma,
   exportSkinTokens,
   importSkinTokens,
-} from './skin-settings-design-exports.js';
+} from './skin-builder-design-exports.js';
 
 const reference = [
   {

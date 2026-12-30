@@ -11,7 +11,8 @@ Tooltip names icon buttons and offers optional explanations with up to two actio
 CTA adds a danger tone and a small size.
 Choose Air or Classic, compose sections with colorways, gradients and media, and preview changes
 in Storybook 11. Colorway Builder turns five seeds into a new colorway. Preview it in this tab
-and download its token file for src/colorways.
+and download its token file for src/colorways. Skin Builder starts from Air or Classic.
+Download the changes as a .skin.json file and install it with skin:new --from and skin:use.
 Structure only keeps layout, System states and keyboard focus. A bare install omits skin scripts,
 fonts and textures. Keep the kit’s Vite extension and exclude preview media from deployment.
 Two agent guides and a generated component map walk through creating a skin and a colorway.

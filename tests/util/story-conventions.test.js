@@ -151,8 +151,8 @@ function variantArgs(args, argTypes, key, value) {
 
 const { templates, loadTemplate } = createTwigTestRenderer();
 mockStoryModules(templates);
-const { selectSpecimenColorway } =
-  await import('../../src/util/storybook-theming-specimen.js');
+const { initSkinPreview } =
+  await import('../../src/base/skin-builder/preview.js');
 
 test('Examples holds only full pages, locking colorways and keeping Skin available', async () => {
   const pages = [];
@@ -342,26 +342,62 @@ test('News Post links to every article heading and preserves the article excerpt
   ).toEqual(snippets);
 });
 
-test('editor colorway changes reuse the live specimen in a real Container', () => {
-  const render = loadTemplate('@base/colorway-builder/_specimen.twig');
-  const preview = document.createElement('div');
-  preview.innerHTML = render({ specimen_prefix: 'preview' });
-  const specimen = preview.querySelector('[data-colorway-builder-specimen]');
-  const field = specimen.querySelector('input');
-  field.value = 'local edit';
-
-  const initial = selectSpecimenColorway(specimen, 'cast-iron', 'light');
-  expect(initial).toBe(preview.firstElementChild);
-  const next = selectSpecimenColorway(specimen, 'blue-plate', 'dark');
-  expect(next).toBe(preview.firstElementChild);
-  expect(next).not.toBe(initial);
-  expect(
-    next.matches('.js-container[data-component-colorway="blue-plate dark"]'),
-  ).toBe(true);
-  expect(next.querySelector('input')).toBe(field);
-  expect(field.value).toBe('local edit');
-  expect(selectSpecimenColorway(specimen, 'blue-plate', 'dark')).toBe(next);
-});
+test.each([
+  ['cast-iron', 'light'],
+  ['blue-plate', 'dark'],
+])(
+  'Skin Builder has a live preview in a %s %s Container',
+  (colorway, colorwayVariation) => {
+    const render = loadTemplate('@base/skin-builder/_preview.twig');
+    const canvas = document.createElement('div');
+    const preview = document.createElement('div');
+    preview.dataset.skinBuilderPreview = '';
+    preview.innerHTML = render({ colorway, colorwayVariation });
+    canvas.append(preview);
+    document.body.append(canvas);
+    try {
+      initSkinPreview(canvas);
+      initSkinPreview(canvas);
+      const specimen = preview.querySelector('[data-skin-builder-specimen]');
+      expect(specimen.closest('.js-container').dataset.componentColorway).toBe(
+        colorway + ' ' + colorwayVariation,
+      );
+      const ids = [...preview.querySelectorAll('[id]')].map(({ id }) => id);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(specimen.querySelectorAll('.teaser')).toHaveLength(3);
+      expect(specimen.querySelectorAll('.action-menu')).toHaveLength(3);
+      const field = specimen.querySelector('#skin-preview-name');
+      field.value = 'local edit';
+      for (const part of ['page', 'components', 'forms']) {
+        preview
+          .querySelector('[data-skin-builder-jump="' + part + '"]')
+          .click();
+        expect(document.activeElement.id).toBe('skin-preview-' + part);
+      }
+      expect(field.value).toBe('local edit');
+      const sort = specimen.querySelector('[data-skin-builder-sort]');
+      sort.click();
+      expect(sort.closest('th').getAttribute('aria-sort')).toBe('descending');
+      expect(specimen.querySelector('tbody th').textContent.trim()).toBe(
+        'Wildlife',
+      );
+      for (const [selector, event] of [
+        ['a[href]', 'click'],
+        ['form', 'submit'],
+      ]) {
+        expect(
+          specimen
+            .querySelector(selector)
+            .dispatchEvent(
+              new Event(event, { bubbles: true, cancelable: true }),
+            ),
+        ).toBe(false);
+      }
+    } finally {
+      canvas.remove();
+    }
+  },
+);
 
 const storyFiles = [
   ...globSync('src/{components,layout}/**/*.stories.js', {

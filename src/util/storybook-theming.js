@@ -2,12 +2,14 @@
  * @file Applies the selected skin, colorway and tab previews across Storybook.
  */
 
-import components from '../components/components.json' with { type: 'json' };
-import tokens from '../base/tokens/tokens.json' with { type: 'json' };
 import {
-  readAppliedSettings,
-  skinSettingsChange,
-} from './skin-settings-file.js';
+  initialSkin,
+  parentSkin,
+  readSkinPreview,
+  skinOptions,
+  skinPreviewChange,
+  skinPreviewCss,
+} from './storybook-skin-preview.js';
 import {
   initialColorway,
   previewChange,
@@ -17,9 +19,10 @@ import {
 import { installedColorways } from './storybook-colorways.js';
 
 const removedRules = [];
-const settingsStyle = 'style[data-emulsify-settings]';
-const settingsGuide = 'guides-skin-settings--skin-settings';
+const previewStyle = 'style[data-emulsify-skin-preview]';
+const skinBuilder = 'guides-skin-builder--skin-builder';
 let observer;
+let subscriptions;
 let hideSkin = false;
 let hideColorways = false;
 
@@ -170,26 +173,17 @@ export function createStorybookTheming({
   unlayered = false,
   colorwayToolbar = false,
 } = {}) {
-  const skinItems = [];
+  const skinItems = skinOptions(activeSkin, skins, unlayered);
   const skinNames = new Set();
-  for (const { name, label } of [
-    ...skins,
-    { name: 'none', label: 'Structure only' },
-  ]) {
-    if (unlayered && name !== activeSkin) continue;
-    skinItems.push({ value: name, title: label });
-    skinNames.add(name);
-  }
+  for (const item of skinItems) skinNames.add(item.value);
   let useSystem;
   let selectedSkin;
-  let toolbarSkin;
-  let guideSkin;
   let storyId;
   let stopPreview;
   let pageVariation;
 
   /**
-   * Loads the selected skin or its applied Serif heading face before paint.
+   * Loads the selected skin and any changed heading face before paint.
    *
    * @param {object} context - The Storybook loader context.
    * @param {string} context.id - The story ID.
@@ -199,18 +193,24 @@ export function createStorybookTheming({
    * @returns {Promise<object>} Stylesheet to apply during the first render.
    */
   async function preloadSkin({ id, abortSignal, globals }) {
-    const skin = unlayered ? activeSkin : (globals.skin ?? activeSkin);
-    if (!skinNames.has(skin) || skin === 'none') return {};
+    const file = readSkinPreview();
+    const requested = parentSkin(globals.skin, file);
+    const skin = skinNames.has(requested) ? requested : activeSkin;
+    if (skin === 'none') return {};
     const loaded =
       skin === activeSkin
         ? {}
         : {
             emulsifySkin: { name: skin, css: await loadSkinStyles(skin) },
           };
-    if (abortSignal?.aborted || id === settingsGuide) return loaded;
+    if (abortSignal?.aborted || id === skinBuilder) return loaded;
 
-    const applied = readAppliedSettings(window, { tokens, components }, skin);
-    if (applied?.root['--ff-heading']?.includes('Source Serif 4')) {
+    if (
+      file &&
+      file.name === globals.skin &&
+      file.extends === skin &&
+      file.tokens['--ff-heading']?.includes('Source Serif 4')
+    ) {
       // A fallback heading can wrap to an extra line at narrow widths.
       // Alternate stylesheets register their faces after the built ones.
       if (loaded.emulsifySkin) await applySkin(skin, loaded.emulsifySkin.css);
@@ -219,7 +219,7 @@ export function createStorybookTheming({
          * Select the Latin face for the preview headings. Google starts
          * its Latin range at U+0000, which Chrome serializes as U+0.
          * @param {FontFace} face - Registered font.
-         * @returns {boolean} Whether this face matches the Serif preset.
+         * @returns {boolean} Whether this face matches the heading font.
          */
         (face) =>
           face.family === 'Source Serif 4' &&
@@ -256,7 +256,7 @@ export function createStorybookTheming({
 
     const style = document.createElement('style');
     style.dataset.emulsifySkin = skin;
-    head.insertBefore(style, head.querySelector(settingsStyle));
+    head.insertBefore(style, head.querySelector(previewStyle));
     try {
       const css = preloadedCss ?? (await loadSkinStyles(skin));
       // Changing the selection removes its stylesheet, even while it loads.
@@ -286,33 +286,35 @@ export function createStorybookTheming({
     applyColorwayPreview(readPreview());
   }
 
-  /** Keep the editor's specimen isolated from the snapshot used by other stories. */
-  function applySettings() {
+  /**
+   * Apply a preview only when selected. The builder paints its own draft.
+   * @param {object|null} file - Active snapshot, or null for a built skin.
+   */
+  function applySnapshot(file) {
     const { head } = document;
-    const current = head.querySelector(settingsStyle);
-    const file =
-      storyId === settingsGuide
-        ? undefined
-        : readAppliedSettings(window, { tokens, components }, toolbarSkin);
-    if (!file) {
+    const current = head.querySelector(previewStyle);
+    if (!file || storyId === skinBuilder) {
       current?.remove();
-      head.removeAttribute('data-emulsify-settings');
+      head.removeAttribute('data-emulsify-skin-preview');
       return;
     }
-    if (current?.textContent === file.css) return;
     const style = current ?? document.createElement('style');
-    style.dataset.emulsifySettings = file.skin;
-    style.textContent = file.css;
+    style.dataset.emulsifySkinPreview = file.name;
+    const css = skinPreviewCss(file);
+    if (style.textContent !== css) style.textContent = css;
     if (!current) head.append(style);
-    head.dataset.emulsifySettings = file.skin;
+    head.dataset.emulsifySkinPreview = file.name;
   }
 
   /**
-   * Applies the guide's specimen skin or the selected toolbar skin.
+   * Resolve the preview to its installed parent and layer the changes on top.
+   * @param {string} name - Requested toolbar selection.
    * @param {{name: string, css: string}} [loadedSkin] - Prefetched toolbar skin.
    */
-  function applyPreviewSkin(loadedSkin) {
-    const skin = guideSkin ?? toolbarSkin;
+  function applyPreviewSkin(name, loadedSkin) {
+    const file = readSkinPreview();
+    const requested = parentSkin(name, file);
+    const skin = skinNames.has(requested) ? requested : activeSkin;
     if (unlayered) {
       document.head.toggleAttribute('data-emulsify-system', useSystem);
     } else {
@@ -322,16 +324,17 @@ export function createStorybookTheming({
       skin,
       loadedSkin?.name === skin ? loadedSkin.css : undefined,
     );
+    applySnapshot(
+      file && file.name === name && file.extends === skin ? file : null,
+    );
   }
 
   /**
-   * Changes the guide specimen skin without changing Storybook globals.
-   * @param {CustomEvent} event - The skin selected by the guide.
+   * Apply even in a direct iframe with no Storybook manager.
+   * @param {CustomEvent} event - Builder selection.
    */
-  function applyGuideSkin(event) {
-    if (storyId !== settingsGuide || !skinNames.has(event.detail)) return;
-    guideSkin = event.detail;
-    applyPreviewSkin();
+  function onSkinChange(event) {
+    applyPreviewSkin(event.detail);
   }
 
   return {
@@ -341,12 +344,14 @@ export function createStorybookTheming({
         description: unlayered
           ? `Skin is fixed to ${skinItems[0].title} because this build uses unlayered CSS. Rebuild to change skins.`
           : 'Preview an installed skin or the component structure.',
-        toolbar: {
-          icon: 'paintbrush',
-          ...(unlayered && { title: skinItems[0].title }),
-          dynamicTitle: true,
-          items: skinItems,
-        },
+        toolbar: colorwayToolbar
+          ? undefined
+          : {
+              icon: 'paintbrush',
+              ...(unlayered && { title: skinItems[0].title }),
+              dynamicTitle: true,
+              items: skinItems,
+            },
       },
       colorway: {
         name: 'Container Colorway',
@@ -377,7 +382,7 @@ export function createStorybookTheming({
       },
     },
     initialGlobals: {
-      skin: activeSkin,
+      skin: initialSkin(activeSkin, skinNames),
       colorway: initialColorway(),
       colorwayVariation: 'light',
     },
@@ -400,12 +405,12 @@ export function createStorybookTheming({
       (Story, { id, globals, userGlobals = globals, storyGlobals, loaded }) => {
         const { colorway, skin } = globals;
         if (useSystem === undefined) {
-          window.addEventListener(previewChange, onPreviewChange);
-          window.addEventListener(skinSettingsChange, applySettings);
-          window.addEventListener(
-            'emulsify:skin-settings-skin-change',
-            applyGuideSkin,
-          );
+          // Hot reload can replace the preview annotations in the same frame.
+          subscriptions?.abort();
+          subscriptions = new AbortController();
+          const { signal } = subscriptions;
+          window.addEventListener(previewChange, onPreviewChange, { signal });
+          window.addEventListener(skinPreviewChange, onSkinChange, { signal });
         }
         const snapshot = readPreview();
         const active =
@@ -419,14 +424,9 @@ export function createStorybookTheming({
           !active &&
           (colorway === 'system' ||
             installedColorways.selected.value === 'system');
-        const nextToolbarSkin = skinNames.has(skin) ? skin : activeSkin;
-        if (storyId !== id || toolbarSkin !== nextToolbarSkin)
-          guideSkin = undefined;
-        toolbarSkin = nextToolbarSkin;
         storyId = id;
-        applyPreviewSkin(loaded?.emulsifySkin);
+        applyPreviewSkin(skin, loaded?.emulsifySkin);
         applyColorwayPreview(active);
-        applySettings();
         return Story();
       },
     ],

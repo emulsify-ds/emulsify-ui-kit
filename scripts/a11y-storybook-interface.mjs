@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import pa11y from 'pa11y';
 import { launch } from 'puppeteer';
 import { contrastRatio } from '../src/util/color.js';
-import { applySettingsPreset, storybookGlobals } from './storybook-globals.mjs';
+import { storybookGlobals } from './storybook-globals.mjs';
 
 const axePath = fileURLToPath(import.meta.resolve('axe-core/axe.min.js'));
 const welcomePath = './?path=/docs/welcome--docs';
@@ -84,7 +84,6 @@ async function checkDocsControls(page) {
  * @param {import('puppeteer').Browser} browser - Browser shared with the story audit.
  * @param {string} baseUrl - URL of the running Storybook.
  * @param {object} [options] - Options for Storybook stories embedded in Docs.
- * @param {string} [options.settings] - Optional preset to apply from Skin Settings.
  * @returns {Promise<boolean>} Whether every view passes.
  */
 export async function auditStorybookInterface(browser, baseUrl, options = {}) {
@@ -93,7 +92,6 @@ export async function auditStorybookInterface(browser, baseUrl, options = {}) {
   let failed = 0;
   try {
     await page.setViewport({ width: 1440, height: 1000 });
-    await applySettingsPreset(page, baseUrl, options);
     for (const { label, path, ready, search, controls } of views) {
       try {
         // Search opens inside the Welcome manager already on screen.

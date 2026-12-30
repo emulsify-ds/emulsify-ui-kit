@@ -33,8 +33,11 @@
     > .offcanvas__dialog:is([open], :popover-open, [inert]) {
     @include offcanvas-motion.popup;
 
-    box-shadow: 0 space(8) space(24)
-      color-mix(in srgb, var(--clr-background) 40%, transparent);
+    box-shadow: var(
+      --el-modal,
+      0 space(8) space(24)
+        color-mix(in srgb, var(--clr-background) 40%, transparent)
+    );
 
     &[data-offcanvas-type='pane'] {
       border-color: currentColor;

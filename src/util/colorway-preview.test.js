@@ -31,7 +31,7 @@ test('only the selected preview overrides the installed roster', () => {
   expect(config.initialGlobals.colorway).toBe(name);
   expect(config.globalTypes.colorway.toolbar).toBeUndefined();
   expect(config.globalTypes.colorwayVariation.toolbar).toBeUndefined();
-  expect(config.globalTypes.skin.toolbar).toBeDefined();
+  expect(config.globalTypes.skin.toolbar).toBeUndefined();
   expect(readPreview()).toEqual({ name, roles });
   rememberSelection(selected.value);
   expect(createStorybookTheming().initialGlobals.colorway).toBe(selected.value);
@@ -99,7 +99,7 @@ test('a locked page follows the active preview, then restores every authored sco
   document.body.innerHTML = `
     <section data-component-colorway="cast-iron light"></section>
     <section data-component-colorway="sea-salt dark" data-component-gradient="option-1"></section>
-    <section class="js-skin-settings" data-component-colorway="blue-plate light"></section>
+    <section class="js-skin-builder" data-skin-builder-specimen data-component-colorway="blue-plate light"></section>
     <section class="js-colorway-builder" data-component-colorway="light"></section>
   `;
   render(name, 'light');
@@ -113,10 +113,10 @@ test('a locked page follows the active preview, then restores every authored sco
   const [dark, light] = selectors();
   expect(document.querySelector(light)).toBe(document.body.children[0]);
   expect(document.querySelector(dark)).toBe(document.body.children[1]);
-  expect(document.querySelectorAll(light)).toHaveLength(1);
+  expect(document.querySelectorAll(light)).toHaveLength(2);
   render(name, 'dark');
   expect(sections()).toEqual(original);
-  expect(document.querySelectorAll(selectors()[0])).toHaveLength(2);
+  expect(document.querySelectorAll(selectors()[0])).toHaveLength(3);
   const sheet = document.querySelector(
     'style[data-emulsify-colorway-preview]',
   ).sheet;

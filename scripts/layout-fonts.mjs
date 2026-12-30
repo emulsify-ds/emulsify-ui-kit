@@ -4,7 +4,7 @@
 const budgets = { air: 148, serif: 279, classic: 184 };
 
 /** Count cold response bodies once per request, including preloads. */
-export async function measureFonts(page, { skin, settings }, issues) {
+export async function measureFonts(page, { skin }, issues) {
   const { files, quote, active } = await page.evaluate(() => ({
     active: document.head.dataset.emulsifySkin,
     files: performance
@@ -19,8 +19,7 @@ export async function measureFonts(page, { skin, settings }, issues) {
     quote: !!document.querySelector('#storybook-root .pull-quote'),
   }));
   const current = active ?? skin ?? 'air';
-  const key =
-    current === 'air' && (quote || settings === 'serif') ? 'serif' : current;
+  const key = current === 'air' && quote ? 'serif' : current;
   const limit = budgets[key] ? budgets[key] * 1024 : null;
   const bytes = files.reduce((sum, file) => sum + file.bytes, 0);
   if ((limit && !files.length) || files.some((file) => !file.bytes))

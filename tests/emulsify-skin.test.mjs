@@ -809,6 +809,180 @@ test('only a moving press label reads the settle curve', (t) => {
   }
 });
 
+const download = {
+  name: 'demo',
+  label: 'River delta',
+  extends: 'classic',
+  version: '2.0.0-beta.1',
+  tokens: {
+    '--ff-primary': 'Georgia, serif',
+    '--ff-body': 'Georgia, serif',
+    '--r-lg': '2rem',
+    '--el-raised': '0 1px 2px 0 light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 30%))',
+  },
+  settings: {
+    '--space-16': '1.25rem',
+    '--cta-background-color': 'var(--clr-link)',
+  },
+};
+
+test('skin:new --from previews and installs a download in a Classic-only theme', (t) => {
+  const root = fixture(t);
+  const file = 'demo.skin.json';
+  const args = ['new', '--from', file];
+  writeJson(root, file, download);
+  const preview = run(root, [...args, '--dry-run']);
+  assert.match(preview, /src\/skins\/demo\/skin\.json/u);
+  assert.match(preview, /src\/skins\/demo\/tokens\/skin\.tokens\.json/u);
+  assert.match(preview, /src\/base\/skins\/demo\/_tokens-skin\.scss/u);
+  assert.match(preview, /tokens:build and skin:check/u);
+  assert.ok(!exists(root, demo));
+  assert.ok(!exists(root, 'src/base/tokens/tokens.json'));
+  assert.ok(!exists(root, beside(classic, skinTokens)));
+  assert.match(run(root, args), /Checked 2 skin package/u);
+  const skin = readJson(root, join(demo, 'skin.json'));
+  assert.equal(skin.label, download.label);
+  assert.equal(skin.extends, 'classic');
+  assert.deepEqual(skin.settings, download.settings);
+  const source = readJson(root, join(demo, 'tokens/skin.tokens.json'));
+  assert.equal(source.radius.lg.$value, '2rem');
+  assert.equal(source.elevation.raised.$value[0].blur, '2px');
+  assert.ok(!source.space);
+  const css = read(root, beside(demo, skinTokens));
+  assert.match(css, /--ff-primary: Georgia, serif;/u);
+  assert.match(css, /--ff-heading: Inter,/u);
+  assert.match(css, /--r-lg: 2rem;/u);
+  assert.match(css, /--r-xl: 1\.25rem;/u);
+  assert.match(css, /--el-raised: 0 1px 2px 0 light-dark/u);
+  assert.match(css, /--space-16: 1\.25rem;/u);
+  assert.match(css, /--cta-background-color: var\(--clr-link\);/u);
+  assert.match(run(root, args, { status: 1 }), /already exists/u);
+  assert.equal(read(root, beside(demo, skinTokens)), css);
+  assert.match(run(root, ['list']), /Active skin: classic/u);
+  run(root, ['use', 'demo']);
+  assert.match(run(root, ['list']), /Active skin: demo/u);
+});
+
+test('skin:new --from rejects ambiguous commands and invalid downloads', (t) => {
+  const root = fixture(t);
+  const file = 'demo.skin.json';
+  const args = ['new', '--from', file];
+  run(root, [], { file: 'src/tokens/build-tokens.mjs' });
+  for (const extra of [
+    ['demo'],
+    ['--copy', 'classic'],
+    ['--extends', 'classic'],
+    ['--label', 'Test'],
+  ]) {
+    assert.match(run(root, [...args, ...extra], { status: 1 }), /Usage:/u);
+  }
+  for (const [patch, message] of [
+    [{ name: '../demo' }, /skin name/u],
+    [{ name: 'none' }, /skin name/u],
+    [{ label: 'A\nB' }, /single-line/u],
+    [{ extends: 'air' }, /installed starting skin/u],
+    [{ name: 'classic' }, /already exists/u],
+    [{ extra: {} }, /Unknown skin file field/u],
+    [{ version: 42 }, /version/u],
+    [{ tokens: { '--space-16': '1rem' } }, /Unknown skin token/u],
+    [{ tokens: { '--r-lg': 'red' } }, /valid dimension/u],
+    [{ tokens: { '--ff-heading': '"#{danger()}"' } }, /interpolation/u],
+    [{ settings: { '--cta-background-color': 'red' } }, /colour role/u],
+    [{ settings: { '--space-16': 12 } }, /serialize/u],
+  ]) {
+    writeJson(root, file, { ...download, ...patch });
+    assert.match(run(root, args, { status: 1 }), message);
+    assert.ok(!exists(root, demo));
+  }
+});
+
+test('a failed check after import rolls back the new package and token index', (t) => {
+  const root = fixture(t);
+  const file = 'demo.skin.json';
+  writeJson(root, file, download);
+  rmSync(join(root, 'assets/textures'), { recursive: true });
+  assert.match(
+    run(root, ['new', '--from', file], { status: 1 }),
+    /Missing asset/u,
+  );
+  assert.ok(!exists(root, demo));
+  assert.ok(!exists(root, beside(demo, skinTokens)));
+  assert.deepEqual(
+    Object.keys(readJson(root, 'src/base/tokens/tokens.json').skins),
+    ['classic'],
+  );
+});
+
+test('skin settings inherit, stay in the skin layer and rebind local color roles', (t) => {
+  const root = fixture(t);
+  const parent = join(classic, 'skin.json');
+  const settings = {
+    '--space-16': '1.25rem',
+    '--space-section': '3rem',
+    '--cta-background-color': 'var(--clr-link)',
+  };
+  writeJson(root, parent, { ...readJson(root, parent), settings });
+  run(root, ['new', 'demo', '--extends', 'classic']);
+  const child = join(demo, 'skin.json');
+  const changes = {
+    '--content-width': '80rem',
+    '--space-section': '4rem',
+    '--cta-background-color': 'var(--clr-highlight)',
+  };
+  writeJson(root, child, { ...readJson(root, child), settings: changes });
+  run(root, [], { file: 'src/tokens/build-tokens.mjs' });
+  run(root, ['check']);
+  const built = readJson(root, 'src/base/tokens/tokens.json');
+  assert.deepEqual(built.skins.classic.settings, settings);
+  assert.deepEqual(built.skins.demo.settings, { ...settings, ...changes });
+  const compile = (skin) =>
+    compileString("@use 'base/tokens-skin';", {
+      loadPaths: [join(root, 'src')],
+      importers: [createSkinImporter({ projectDir: root, skin })],
+    }).css;
+  const css = compile('demo');
+  assert.match(
+    css,
+    /@layer emulsify\.base\.skin \{[\s\S]+--r-md: .+;[\s\S]+--content-width: 80rem;/u,
+  );
+  assert.match(css, /--space-16: 1\.25rem;/u);
+  assert.match(css, /--space-section: 4rem;/u);
+  assert.match(
+    css,
+    /:where\(\[data-component-colorway\]\) \{\s*--cta-background-color: var\(--clr-highlight\);\s*\}/u,
+  );
+  assert.equal(css.match(/--cta-background-color:/gu).length, 2);
+  assert.doesNotMatch(compile('classic'), /--content-width:|--clr-highlight/u);
+  assert.doesNotMatch(compile('none'), /--space-section:/u);
+  run(root, ['new', 'copy', '--copy', 'demo']);
+  assert.deepEqual(
+    readJson(root, 'src/skins/copy/skin.json').settings,
+    changes,
+  );
+});
+
+test('skin:check and the build reject invalid settings before writing CSS', (t) => {
+  const root = fixture(t);
+  const file = 'src/tokens/build-tokens.mjs';
+  const path = join(classic, 'skin.json');
+  const metadata = readJson(root, path);
+  run(root, [], { file });
+  const css = read(root, beside(classic, skinTokens));
+  for (const settings of [
+    [],
+    { '--unknown': '2rem' },
+    { '--cta-background-color': '#123456' },
+    { '--space-16': '1rem; --clr-link: red' },
+    { '--space-16': '"#{2px + 1px}"' },
+    { '--r-md': '1rem' },
+  ]) {
+    writeJson(root, path, { ...metadata, settings });
+    assert.match(run(root, ['check'], { status: 1 }), /classic\/skin\.json/u);
+    assert.match(run(root, [], { file, status: 1 }), /classic\/skin\.json/u);
+    assert.equal(read(root, beside(classic, skinTokens)), css);
+  }
+});
+
 test('a child overrides one skin token without changing the inherited tokens', (t) => {
   const root = fixture(t);
   const build = 'src/tokens/build-tokens.mjs';

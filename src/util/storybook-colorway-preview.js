@@ -127,10 +127,10 @@ export function paintPreview({ name, roles }, pageVariation) {
   document.head.dataset.emulsifyColorwayPreview = name;
   document.head.insertBefore(
     style,
-    document.head.querySelector('style[data-emulsify-settings]'),
+    document.head.querySelector('style[data-emulsify-skin-preview]'),
   );
   const scope =
-    '[data-component-colorway]:not(.js-skin-settings, .js-colorway-builder, .js-skin-settings *, .js-colorway-builder *)';
+    '[data-component-colorway]:not(.js-colorway-builder, .js-colorway-builder *)';
   // Preserve locally chosen variations on ordinary stories. A locked page
   // follows the preview variation everywhere except its always-dark gradients.
   const filters = {

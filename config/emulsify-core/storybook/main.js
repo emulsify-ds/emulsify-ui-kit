@@ -13,6 +13,18 @@ function componentFolder({ title, importPath }) {
   return importPath.match(/\/components\/([^/]+)\//u)?.[1];
 }
 
+// The guides are discovered among Base stories. Give the tools a stable order
+// even when a renamed folder would otherwise move one past the Icon Browser.
+const tools = [
+  'Guides/Colorway Builder',
+  'Guides/Skin Builder',
+  'Guides/Icon Browser',
+];
+function toolRank({ title }) {
+  const index = tools.indexOf(title);
+  return index === -1 ? tools.length : index;
+}
+
 export default {
   addons: [
     '@storybook/addon-docs',
@@ -20,6 +32,11 @@ export default {
   ],
   storySorts: [
     (a, b) => {
+      if (
+        a.importPath.includes('/src/base/') &&
+        b.importPath.includes('/src/base/')
+      )
+        return toolRank(a) - toolRank(b);
       const left = componentFolder(a);
       const right = componentFolder(b);
       return left && right ? left.localeCompare(right, 'en') : 0;

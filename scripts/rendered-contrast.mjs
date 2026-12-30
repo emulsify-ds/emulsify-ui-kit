@@ -15,7 +15,6 @@ import {
   trackPreviewImages,
 } from './rendered-contrast-browser.mjs';
 import {
-  applySettingsPreset,
   startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
@@ -29,7 +28,7 @@ import {
 } from './palette-matrix.mjs';
 
 const usage =
-  'Usage: npm run test:rendered-contrast -- [--skin air|classic|none] [--colorway <name|system>] [--variation light|dark] [--palette default|custom|alternate] [--settings none|serif|rounded] [--examples] [--group pages|backgrounds|interactions] [--stories <regex>] [--shard i/n] [--report <file>] [--storybook-dir <dir>]';
+  'Usage: npm run test:rendered-contrast -- [--skin air|classic|none] [--colorway <name|system>] [--variation light|dark] [--palette default|custom|alternate] [--examples] [--group pages|backgrounds|interactions] [--stories <regex>] [--shard i/n] [--report <file>] [--storybook-dir <dir>]';
 const groups = new Set(['Components', 'Layout', 'Examples']);
 const viewport = { width: 1280, height: 800 };
 const timeout = 30_000;
@@ -109,7 +108,7 @@ async function loadPreview(page, baseUrl, scenario, phase) {
   return verifyPhoto;
 }
 
-async function createPreview(browser, baseUrl, scenario) {
+async function createPreview(browser) {
   // An independent context lets a worker close a stalled screenshot without
   // waiting for other workers' captures or blocking their next stories.
   const context = await browser.createBrowserContext();
@@ -121,7 +120,6 @@ async function createPreview(browser, baseUrl, scenario) {
     await page.setViewport(viewport);
     page.setDefaultTimeout(timeout);
 
-    await applySettingsPreset(page, baseUrl, scenario);
     return { context, page, waitForImages: trackPreviewImages(page) };
   } catch (error) {
     await context.close();
@@ -129,17 +127,9 @@ async function createPreview(browser, baseUrl, scenario) {
   }
 }
 
-/** An applied snapshot belongs to one skin on a single preview origin. */
-function settingsTab({ settings, skin, palette, moreContrast }) {
-  const tab =
-    settings === 'none' ? 'none' : [settings, skin, palette].join('/');
-  return moreContrast ? tab + '/more' : tab;
-}
-
 async function audit(browser, server, cases, allow) {
-  // Keep one tab per worker while each preset is active. Starting a fresh
-  // context at a boundary also keeps the default scans free of saved edits.
-  cases.sort((a, b) => settingsTab(a).localeCompare(settingsTab(b)));
+  // Start a fresh context when the increased-contrast preference changes.
+  cases.sort((a, b) => Number(!!a.moreContrast) - Number(!!b.moreContrast));
   const results = new Array(cases.length);
   const active = new Map();
   let next = 0;
@@ -147,7 +137,7 @@ async function audit(browser, server, cases, allow) {
   let lastCompleted = 0;
   async function worker() {
     let preview;
-    let tab;
+    let moreContrast;
     try {
       while (next < cases.length) {
         const index = next;
@@ -159,11 +149,11 @@ async function audit(browser, server, cases, allow) {
         };
         try {
           const baseUrl = server.urlFor(scenario.palette);
-          if (!preview || tab !== settingsTab(scenario)) {
+          if (!preview || moreContrast !== scenario.moreContrast) {
             await preview?.context.close();
-            tab = settingsTab(scenario);
+            moreContrast = scenario.moreContrast;
             preview = await phase('Opening browser context', () =>
-              createPreview(browser, baseUrl, scenario),
+              createPreview(browser),
             );
           }
           const { page, waitForImages } = preview;
@@ -251,7 +241,6 @@ function previewLabel({
   moreContrast,
   skin,
   palette,
-  settings,
   colorway,
   variation,
 }) {
@@ -267,7 +256,7 @@ function previewLabel({
   ]
     .filter(Boolean)
     .join(' ');
-  return `${label} (${skin}, ${palette}, ${colorway}/${variation}, settings ${settings})`;
+  return `${label} (${skin}, ${palette}, ${colorway}/${variation})`;
 }
 
 function printFindings(result, allow) {
@@ -391,7 +380,6 @@ async function run() {
       palette: { type: 'string' },
       colorway: { type: 'string' },
       variation: { type: 'string' },
-      settings: { type: 'string' },
       group: { type: 'string' },
       stories: { type: 'string' },
       examples: { type: 'boolean' },
@@ -406,9 +394,6 @@ async function run() {
   }
   storybookGlobals(values);
 
-  const examplesOnly =
-    values.examples ||
-    (!values.stories && values.settings && values.settings !== 'none');
   const pattern = values.stories ? new RegExp(values.stories, 'u') : null;
   const directory = values['storybook-dir'];
   const [{ entries }, tokens] = await Promise.all(
@@ -421,7 +406,7 @@ async function run() {
     ({ title, type }) => type === 'story' && groups.has(title.split('/')[0]),
   );
   const stories = contrastPreviews(allStories)
-    .filter(({ example }) => !examplesOnly || example)
+    .filter(({ example }) => !values.examples || example)
     .filter(
       (preview) => !values.group || contrastGroup(preview) === values.group,
     )

@@ -8,8 +8,10 @@ export function sampleOffsets(direction, properties) {
 
 // Offscreen captures can resize Chrome to 1px, moving a tab indicator,
 // collapsing Section or reparenting Main into the Header drawer mid-fade.
+// Skin Builder has two scrollports. Center each control in its own column
+// so the sticky preview cannot clip the focused Teaser links.
 export const viewportTargets =
-  '[role=tab], [data-menu-responsive-mode], .js-main-nav';
+  '[role=tab], [data-menu-responsive-mode], .js-main-nav, .js-skin-builder';
 
 // The glyph mask compares two screenshots. A moving underline between
 // captures would make background pixels count as text.

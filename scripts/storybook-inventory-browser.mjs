@@ -53,6 +53,18 @@ export function previewReady({ id, type }) {
     return false;
   if (type === 'docs')
     return Boolean(frame.querySelector('#storybook-docs .sbdocs-content > *'));
+  // The builders expose their controls in the preview, with no addon panel.
+  if (
+    [
+      'guides-colorway-builder--colorway-builder',
+      'guides-skin-builder--skin-builder',
+    ].includes(id)
+  )
+    return Boolean(
+      frame.querySelector(
+        '.js-colorway-builder[data-ready], .js-skin-builder[data-ready]',
+      ) && !document.querySelector('#storybook-panel-root'),
+    );
   return Boolean(
     frame.querySelector('#storybook-root > *') &&
     document.querySelector('#storybook-panel-root [role=tablist] [role=tab]'),
@@ -124,6 +136,16 @@ export function visibleFeatures(type) {
   }
   if (type === 'story') {
     const panel = document.querySelector('#storybook-panel-root');
+    if (
+      !panel &&
+      document
+        .querySelector('#storybook-preview-iframe')
+        .contentDocument.querySelector(
+          '.js-colorway-builder[data-ready], .js-skin-builder[data-ready]',
+        )
+    ) {
+      return { toolbar, tabs: [], controls: [] };
+    }
     const tabs = Array.from(
       panel.querySelectorAll(
         '[role=tablist][aria-label="Available addons"] [role=tab]',

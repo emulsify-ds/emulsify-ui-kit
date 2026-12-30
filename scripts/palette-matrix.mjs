@@ -63,18 +63,11 @@ export function paletteCases(colorways, values, { reach = false } = {}) {
 export function distinctPreviews(cases) {
   const seen = new Set();
   return cases.flatMap((preview) => {
-    const { story, args, skin, palette, settings, colorway } = preview;
+    const { story, args, skin, palette, colorway } = preview;
     const page = fullPageStories.includes(story);
     if (!page && !gradientPreview(story, args)?.singleVariation)
       return [preview];
-    const key = [
-      story,
-      args,
-      skin,
-      palette,
-      settings,
-      page ? null : colorway,
-    ].join('/');
+    const key = [story, args, skin, palette, page ? null : colorway].join('/');
     if (seen.has(key)) return [];
     seen.add(key);
     if (!page) return [preview];
@@ -129,16 +122,7 @@ export function contrastPreviews(stories) {
 
 /** Run the installed designs by default. Explicit overrides are local diagnostics. */
 export function contrastCases(stories, colorways, values) {
-  const [settings] = select('settings', values.settings ?? 'none', [
-    'none',
-    'serif',
-    'rounded',
-  ]);
-  const skins = select(
-    'skin',
-    values.skin,
-    settings === 'none' ? ['air', 'classic', 'none'] : ['air', 'classic'],
-  );
+  const skins = select('skin', values.skin, ['air', 'classic', 'none']);
   const choices = paletteCases(colorways, values);
   const cases = [];
   for (const skin of skins) {
@@ -152,7 +136,6 @@ export function contrastCases(stories, colorways, values) {
           ...(edge?.skins.includes(skin) && { edge: edge.selector }),
           skin,
           ...choice,
-          settings,
         });
       }
     }
@@ -173,7 +156,7 @@ export function contrastCases(stories, colorways, values) {
         ),
       ];
     // Banner's gradient cases already check both toolbar choices.
-    // Exercise the additional photos once per colorway and setting.
+    // Exercise the additional photos once per colorway.
     if (
       controls?.banner__style !== 'overlay' ||
       controls.banner__texture !== 'waves' ||

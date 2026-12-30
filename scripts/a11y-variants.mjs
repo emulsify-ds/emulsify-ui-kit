@@ -32,7 +32,6 @@ import {
   tabsStory,
 } from './storybook-cases.mjs';
 import {
-  applySettingsPreset,
   startPaletteServer,
   storybookGlobals,
   waitForPreviewGlobals,
@@ -58,7 +57,6 @@ const { values } = parseArgs({
     colorway: { type: 'string' },
     variation: { type: 'string' },
     palette: { type: 'string' },
-    settings: { type: 'string' },
   },
 });
 const shard = checkShard(values.shard);
@@ -228,10 +226,14 @@ const colorwayBuilderReady = {
   variations: [null],
   ready: '.js-colorway-builder[data-ready]',
 };
-const skinSettingsStory = 'guides-skin-settings--skin-settings';
-const skinSettingsReady = {
+const skinBuilderStory = 'guides-skin-builder--skin-builder';
+const skinSpecimen = '[data-skin-builder-specimen]';
+const skinBuilderReady = {
   variations: [null],
-  ready: '.js-skin-settings[data-ready]',
+  ready:
+    skin === 'none'
+      ? '[data-skin-builder-unavailable]'
+      : '.js-skin-builder[data-ready] [data-skin-builder-controls]',
 };
 const motionStory = 'base-motion--motion';
 const motionPreview = { variations: [null] };
@@ -340,23 +342,18 @@ const storyStates = {
       label: `colorway builder with the ${panel} panel open`,
     })),
   ],
-  [skinSettingsStory]: [
-    { ...skinSettingsReady, label: 'skin settings loaded' },
+  [skinBuilderStory]: [
+    { ...skinBuilderReady, label: 'skin builder loaded' },
     {
-      ...skinSettingsReady,
-      label: 'skin settings at 320 CSS pixels',
+      ...skinBuilderReady,
+      label: 'skin builder at 320 CSS pixels',
       viewport: { width: 320, height: 800 },
     },
-    ...['Serif', 'Rounded'].map((preset) => ({
-      ...skinSettingsReady,
-      args: `preset:${preset}`,
-      label: `skin settings with the ${preset} preset`,
-    })),
-    ...['tokens', 'density', 'hooks', 'fonts'].map((panel) => ({
-      ...skinSettingsReady,
+    ...(skin === 'none' ? [] : ['more', 'fonts', 'formats']).map((panel) => ({
+      ...skinBuilderReady,
       args: `panel:${panel}`,
       viewport: { width: 320, height: 800 },
-      label: `skin settings with the ${panel} panel open`,
+      label: `skin builder with the ${panel} panel open`,
     })),
   ],
   'layout-container--container': [
@@ -1271,6 +1268,26 @@ async function reviewRenderedSurfaceContrast(
   // footer can omit off-screen glass fills. Center each action row or
   // standalone CTA before capturing its ink and backdrop.
   const measurements = new Map();
+  if (extraScope === skinSpecimen) {
+    // The specimen scrolls independently of the settings. A document clip
+    // cannot reveal a tab or a footer link below its scrollport.
+    for (const target of selections) {
+      const inside = await page.$eval(
+        target,
+        (node, scope) => Boolean(node.closest(scope)),
+        skinSpecimen,
+      );
+      if (!inside) continue;
+      selections.delete(target);
+      const [painted] = await measureRenderedContrast(
+        page,
+        [target],
+        null,
+        'center',
+      );
+      if (painted) measurements.set(target, painted);
+    }
+  }
   if (
     extraScope === kitchenSinkBackgrounds ||
     (skin === 'air' && extraScope === textureSurface)
@@ -2150,7 +2167,6 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
       ? [{ name: 'prefers-color-scheme', value: state.deviceScheme }]
       : []),
   ]);
-  await applySettingsPreset(page, baseUrl, selection);
   await page.goto(url.href, { waitUntil: 'networkidle2', timeout, signal });
   await waitForPreview(page, signal, true);
   await waitForPreviewGlobals(page, selection);
@@ -2314,7 +2330,7 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
   if (id === elevationStory)
     requiredSurfaces.push('[data-component-texture="waves"] > .sb-elevation');
   if (id === homeStory) requiredSurfaces.push(...homeGradients);
-  // With Serif, Axe reports bgOverlap for the split Hero's photo credit.
+  // Axe can report bgOverlap for the split Hero's photo credit.
   // Require a complete measurement even when Axe can resolve the background.
   if (id === locationsStory)
     requiredSurfaces.push('.container--hero .image__credit');
@@ -2327,7 +2343,8 @@ async function audit(browser, page, baseUrl, { id, variation, state }, signal) {
       kitchenSinkBackgrounds,
     );
   }
-  const extraScope = paintedBackgrounds[id];
+  const extraScope =
+    id === skinBuilderStory ? skinSpecimen : paintedBackgrounds[id];
   if (
     id === heroStory ||
     id === tabsStory ||
@@ -2453,13 +2470,13 @@ try {
         ...footerTextureStories,
         iconBrowserStory,
         colorwayBuilderStory,
-        skinSettingsStory,
+        skinBuilderStory,
         motionStory,
       ].includes(id),
   );
-  if (skin !== 'none' || (values.settings && values.settings !== 'none')) {
+  if (skin !== 'none') {
     // Any story can have an underlined link. Keep the page available for
-    // the painted check and apply settings in the same tab as the Axe scan.
+    // the painted check in the same tab as the Axe scan.
     variants.unshift(...defaults.map((id) => ({ id })));
   } else if (shard.first) {
     await lintReportAndExit(

@@ -34,7 +34,7 @@
           "icons/*.twig",
           "motion/motion.twig",
           "reference/**",
-          "skin-settings/**",
+          "skin-builder/**",
           "tokens/tokens.json",
           "typography/*.twig"
         ]

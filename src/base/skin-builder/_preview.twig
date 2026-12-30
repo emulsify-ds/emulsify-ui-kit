@@ -1,0 +1,173 @@
+{% import '@base/_editor-controls.twig' as ui %}
+{% set preview__jumps_attributes = {class: bem('jumps', [], 'sb-skin-preview'), 'aria-label': 'Jump within preview'} %}
+<nav {{ add_attributes(preview__jumps_attributes) }}>
+  {% for part in ['page', 'components', 'forms'] %}
+    {{ ui.action(part|capitalize, {'data-skin-builder-jump': part, 'aria-controls': 'skin-preview-' ~ part}, 'clean') }}
+  {% endfor %}
+</nav>
+
+{% set preview__attributes = {class: bem('sb-skin-preview'), 'data-skin-builder-specimen': true} %}
+{% set preview__stack_attributes = {class: bem('stack', [], 'sb-skin-preview')} %}
+{% set preview__row_attributes = {class: bem('row', [], 'sb-skin-preview')} %}
+{% set preview %}
+  <div {{ add_attributes(preview__attributes) }}>
+    <div id="skin-preview-page" tabindex="-1">
+      {{ include('emulsify-ui-kit:header', {
+        header__id: 'skin-preview-header',
+        header__branding_content: '<strong>Field Notes</strong>',
+        header__items: [
+          {title: 'Explore', below: [{title: 'Landscapes', url: '#'}, {title: 'Night Sky', url: '#'}]},
+          {title: 'Workshops', url: '#'},
+          {title: 'Visit', url: '#'},
+        ],
+      }, {with_context: false, ignore_missing: true}) }}
+      {{ include('emulsify-ui-kit:hero', {
+        hero__id: 'skin-preview-hero',
+        hero__heading: 'Earth from Orbit', hero__heading_level: 3,
+        hero__text: 'See our planet through the eyes of astronauts.',
+        hero__image: {src: previewPhotos.aurora, width: 1600, height: 1067},
+        hero__ctas: [{content: 'View Gallery', url: '#'}, {content: 'Plan a Visit', url: '#'}],
+        hero__height: 'auto', hero__spacing: 'one', hero__alignment: 'left',
+      }, {with_context: false, ignore_missing: true}) }}
+      <div {{ add_attributes(preview__stack_attributes) }}>
+        {{ include('emulsify-ui-kit:heading', {
+          heading__content: 'A Closer Look', heading__level: 3, heading__modifiers: ['h1'],
+        }, {with_context: false, ignore_missing: true}) }}
+        {{ include('emulsify-ui-kit:text', {
+          text__formatted_content: '<p>Trace rivers, glaciers and dunes in our <a href="#">collection of satellite and astronaut photos</a>.</p>',
+          text__spacing: 'none', text__width: 'full',
+        }, {with_context: false, ignore_missing: true}) }}
+        {{ include('emulsify-ui-kit:pull-quote', {
+          pull_quote__quote: 'From this high up, a river looks like a line of silver thread.',
+          pull_quote__name: 'Gallery visitor', pull_quote__spacing: 'none', pull_quote__width: 'full',
+        }, {with_context: false, ignore_missing: true}) }}
+        {% set preview__cards_attributes = {class: bem('cards', [], 'sb-skin-preview')} %}
+        <div {{ add_attributes(preview__cards_attributes) }}>
+          {% for photo, title in {'amazon-river': 'Amazon River', 'patagonia': 'Patagonia', 'namib-dunes': 'Namib Dunes'} %}
+            {{ include('emulsify-ui-kit:teaser', {
+              teaser__heading: title, teaser__heading_level: 4, teaser__url: '#',
+              teaser__image: {src: previewPhotos[photo ~ '-thumb'], width: 600, height: 400, decorative: true},
+              teaser__style: 'card', teaser__id: 'skin-preview-' ~ photo,
+            }, {with_context: false, ignore_missing: true}) }}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div {{ add_attributes(preview__stack_attributes) }} id="skin-preview-components" tabindex="-1">
+      {% for size in ['default', 'small'] %}
+        <div {{ add_attributes(preview__row_attributes) }}>
+          {% for variant in ['primary', 'secondary', 'link', 'clean'] %}
+            {{ include('emulsify-ui-kit:cta', {
+              cta__text: variant|capitalize, cta__modifiers: [variant], cta__size: size, cta__url: '#',
+            }, {with_context: false, ignore_missing: true}) }}
+          {% endfor %}
+        </div>
+      {% endfor %}
+      {{ include('emulsify-ui-kit:tabs', {
+        tabs__id: 'skin-preview-tabs', tabs__heading: 'Plan Your Visit', tabs__heading_level: 3,
+        tabs__spacing: 'none', tabs__width: 'full',
+        tabs__items: [
+          {id: 'hours', label: 'Hours', content: 'Open Tuesday to Sunday, 10 a.m. to 5 p.m.'},
+          {id: 'tickets', label: 'Tickets', content: 'Admission is free for everyone.'},
+          {id: 'access', label: 'Access', content: 'Both entrances have step-free access.'},
+        ],
+      }, {with_context: false, ignore_missing: true}) }}
+      {{ include('emulsify-ui-kit:accordion', {
+        accordion__id: 'skin-preview-accordion', accordion__heading: 'Workshops', accordion__heading_level: 3,
+        accordion__spacing: 'none', accordion__width: 'full',
+        accordion__items: [
+          {id: 'booking', heading: 'How do I reserve a place?', content: 'Book online or ask at the front desk.'},
+          {id: 'equipment', heading: 'What should I bring?', content: 'We provide all materials, including cameras.'},
+        ],
+      }, {with_context: false, ignore_missing: true}) }}
+      {% set rows = [] %}
+      {% set headings = [{content: '<button type="button" data-skin-builder-sort>Workshop</button>', sort: 'ascending'}, 'Day'] %}
+      {% for name, day in {'Landscapes': 'Tuesday', 'Night Sky': 'Friday', 'Wildlife': 'Sunday'} %}
+        {% set menu -%}
+          {{ include('emulsify-ui-kit:action-menu', {
+            action_menu__id: 'skin-preview-actions-' ~ loop.index,
+            action_menu__label: 'Actions for ' ~ name, action_menu__heading: name,
+            action_menu__show_label: false, action_menu__variant: 'clean', action_menu__size: 'small',
+            action_menu__placement: 'beside', action_menu__alignment: 'right',
+            action_menu__items: [{text: 'View Details', url: '#'}, {text: 'Reserve a Place', url: '#'}],
+          }, {with_context: false, ignore_missing: true}) }}
+        {%- endset %}
+        {% set cells = [{content: name, header: true, scope: 'row'}, day] %}
+        {% if menu is not empty %}
+          {% if loop.first %}{% set headings = headings|merge(['Actions']) %}{% endif %}
+          {% set cells = cells|merge([menu]) %}
+        {% endif %}
+        {% set rows = rows|merge([{cells: cells}]) %}
+      {% endfor %}
+      {{ include('emulsify-ui-kit:table', {
+        table__caption: 'Weekly workshops', table__header: headings, table__rows: rows,
+      }, {with_context: false, ignore_missing: true}) }}
+    </div>
+
+    <div {{ add_attributes(preview__stack_attributes) }} id="skin-preview-forms" tabindex="-1">
+      {{ ui.heading('Book a Workshop', 3, 'skin-preview-booking') }}
+      {% set fields %}
+        {{ ui.field('skin-preview-name', 'Name', {}, {placeholder: 'Your name'}) }}
+        {{ ui.field('skin-preview-workshop', 'Workshop', {}, {type: 'select', options: [
+          {value: 'landscapes', label: 'Landscapes'}, {value: 'night', label: 'Night Sky'}, {value: 'wildlife', label: 'Wildlife'},
+        ]}) }}
+        {{ ui.field('skin-preview-reminder', 'Send a Reminder', {}, {type: 'checkbox', checked: true}) }}
+        {{ include('emulsify-ui-kit:form-input', {
+          form_input__id: 'skin-preview-session', form_input__name: 'session',
+          form_input__type: 'radios', form_input__label: 'Session',
+          form_input__options: [{value: 'am', label: 'Morning', checked: true}, {value: 'pm', label: 'Afternoon'}],
+        }, {with_context: false, ignore_missing: true}) }}
+        {{ include('emulsify-ui-kit:form-input', {
+          form_input__id: 'skin-preview-email', form_input__name: 'email',
+          form_input__label: 'Email Address', form_input__type: 'email',
+          form_input__error: 'Enter your email address to receive a reminder.',
+        }, {with_context: false, ignore_missing: true}) }}
+        {{ include('emulsify-ui-kit:cta', {
+          cta__element: 'button', cta__button_type: 'submit', cta__text: 'Reserve a Place', cta__modifiers: ['primary'],
+        }, {with_context: false, ignore_missing: true}) }}
+      {% endset %}
+      {{ include('emulsify-ui-kit:forms', {
+        forms__attributes: {'aria-labelledby': 'skin-preview-booking', novalidate: true}, forms__fields_content: fields,
+      }, {with_context: false, ignore_missing: true}) }}
+      {{ include('emulsify-ui-kit:tags', {
+        tags__items: [{title: 'Photography'}, {title: 'Beginner'}, {title: 'Free'}],
+      }, {with_context: false, ignore_missing: true}) }}
+      {{ include('emulsify-ui-kit:status', {
+        status__landmark_label: 'Booking messages', status__messages: {success: ['Your place is reserved.']},
+      }, {with_context: false, ignore_missing: true}) }}
+      {{ include('emulsify-ui-kit:announcement', {
+        announcement__id: 'skin-preview-notice', announcement__heading: 'New Evening Hours', announcement__heading_level: 3,
+        announcement__content: 'The gallery stays open until 8 p.m. on Fridays.', announcement__dismissible: true,
+        announcement__spacing: 'half', announcement__width: 'full',
+      }, {with_context: false, ignore_missing: true}) }}
+      {{ include('emulsify-ui-kit:stats-group', {
+        stats_group__items: [{metric: '36', description: 'Photographs'}, {metric: '12', description: 'Countries'}],
+        stats_group__grid_columns: 2, stats_group__spacing: 'none', stats_group__width: 'full',
+      }, {with_context: false, ignore_missing: true}) }}
+      {{ include('emulsify-ui-kit:loading', {
+        loading__style: 'bar', loading__label: 'Loading photographs', loading__show_label: true,
+      }, {with_context: false, ignore_missing: true}) }}
+      {{ include('emulsify-ui-kit:tooltip', {
+        tooltip__id: 'skin-preview-info', tooltip__type: 'rich', tooltip__label: 'About these photographs',
+        tooltip__heading: 'Image Credits', tooltip__content: 'Earth Science and Remote Sensing Unit, NASA Johnson Space Center.',
+      }, {with_context: false, ignore_missing: true}) }}
+      {{ include('emulsify-ui-kit:pager', {
+        pager__label: 'More photographs', pager__current: 1,
+        pager__items: {
+          pages: {'1': {href: '#'}, '2': {href: '#'}, '3': {href: '#'} },
+          next: {href: '#'},
+        },
+      }, {with_context: false, ignore_missing: true}) }}
+    </div>
+    {{ include('emulsify-ui-kit:footer', {
+      footer__text: 'Field Notes', footer__nav_label: 'Gallery links',
+      footer__legal_links: [{title: 'Accessibility', url: '#'}, {title: 'Privacy', url: '#'}],
+    }, {with_context: false, ignore_missing: true}) }}
+  </div>
+{% endset %}
+{{ include('@layout/container/container.twig', {
+  container__width: 'full', container__spacing: 'none', container__show_background: true,
+  container__colorway: colorway, container__colorway__variation: colorwayVariation,
+  container__content: preview,
+}, with_context: false) }}

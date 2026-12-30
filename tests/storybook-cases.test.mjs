@@ -85,6 +85,26 @@ test('the guide captures include the layers specimen and the custom draft panels
       waitForSelector.includes('[data-ready]'),
     ),
   );
+  const skins = pictures('guides-skin-builder--skin-builder');
+  assert.deepEqual(
+    skins.filter((shot) => shot.scope).map((shot) => shot.label),
+    [
+      'start',
+      'type',
+      'corners',
+      'spacing',
+      'depth',
+      'motion',
+      'more',
+      'try',
+      'project',
+    ],
+  );
+  assert.ok(
+    skins.some(
+      (shot) => shot.viewportTarget === '[data-skin-builder-action="download"]',
+    ),
+  );
 });
 
 test('narrow navigation pictures wait for their responsive states', () => {

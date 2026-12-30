@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use 'sass:meta';
 @use './tokens/maps';
 @use './typography/typography' as type;
@@ -34,6 +35,13 @@
 
 @include structure(base) {
   :root {
+    // Container loads after Base. Keep its defaults below the skin so an
+    // installed content width wins with layered and unlayered output.
+    --content-width-narrow: #{map.get(maps.$content-widths, 'narrow')};
+    --content-width: #{map.get(maps.$content-widths, 'default')};
+    --content-width-wide: #{map.get(maps.$content-widths, 'wide')};
+    --content-width-full: #{map.get(maps.$content-widths, 'full')};
+
     container-type: inline-size;
     /* stylelint-disable-next-line declaration-block-no-duplicate-properties -- Preserve width queries in browsers without scroll-state containers. */
     container-type: inline-size scroll-state;

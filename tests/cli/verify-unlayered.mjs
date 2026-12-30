@@ -165,23 +165,36 @@ try {
     'Docs',
     '#storybook-docs .docs-story .js-container .heading',
   );
-  for (const editor of ['colorway-builder', 'skin-settings']) {
-    const frame = await open('guides-' + editor + '--' + editor, stale);
-    await check(
-      frame,
-      editor,
-      '.js-' +
-        editor +
-        '[data-ready] [data-colorway-builder-specimen] .heading',
+  await check(
+    await open('guides-colorway-builder--colorway-builder', stale),
+    'colorway-builder',
+    '.js-colorway-builder[data-ready] [data-colorway-builder-specimen] .heading',
+  );
+  const builder = await open('guides-skin-builder--skin-builder', stale);
+  const available = built !== 'none';
+  await check(
+    builder,
+    'skin-builder',
+    available
+      ? '.js-skin-builder[data-ready] [data-skin-builder-specimen] .heading'
+      : '[data-skin-builder-unavailable]',
+  );
+  const startingSkins = await builder.$$eval(
+    '[data-skin-parent]:enabled',
+    (options) => options.map((item) => item.dataset.skinParent),
+  );
+  assert.deepEqual(startingSkins, available ? [built] : []);
+  if (available)
+    assert.ok(
+      await builder.$(
+        '[data-skin-parent="' + built + '"][aria-pressed="true"]',
+      ),
     );
-    if (editor === 'skin-settings') {
-      const choices = await frame.$$eval(
-        '[data-skin-settings-skin] option',
-        (options) => options.map((item) => item.value),
-      );
-      assert.deepEqual(choices, [built]);
-    }
-  }
+  else
+    assert.equal(
+      await builder.$('[data-skin-builder-controls]:not([hidden])'),
+      null,
+    );
 } finally {
   await browser?.close();
   await server.close();

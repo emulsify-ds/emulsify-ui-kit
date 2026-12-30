@@ -82,9 +82,9 @@ Keep checking accessible names, roles, focus, motion, contrast ratios and layout
 | `test:pointer-light` | Pointer tracking and contrast under the highlight hold. | PR | 2–3 min |
 | `test:storybook-colorways` | Canvas and Docs first paint, globals, URLs and skin switching agree. | PR | under 1 min |
 | `test:colorway-builder` | A draft previews across stories and its download rebuilds with matching roles. | PR | under 1 min |
-| `test:skin-settings` | Applied settings, drafts, skin isolation and component links work. | PR | under 1 min |
+| `test:skin-builder` | Start from Air and Classic, edit a draft, preview it across Storybook and download it. | PR | under 1 min |
 | `test:deep-links` | Copied URLs reveal nested Tabs and Accordion destinations and preserve history. | PR | under 1 min |
-| `test:rendered-contrast` | Actual text and control edges pass at rest, through interaction midpoints and when settled. | Full, three skins with the installed palette and no settings | See [group times](2.0/164/README.md) |
+| `test:rendered-contrast` | Actual text and control edges pass at rest, through interaction midpoints and when settled. | Full, three skins with the installed palette | See [group times](2.0/164/README.md) |
 | `test:palette-reach` | Both test palettes reach every installed mapping in light and dark. | Full | See [palette times](2.0/164/README.md) |
 | `test:render-cases` and `test:compare-render` | Export Twig.js cases and compare deployed PHP output, including strict Drupal schemas. | PR for Drupal 11.4 Air and WordPress, Full for Drupal 11.4 Structure only and Drupal 12 Air | 2–5 min with setup |
 | `test:visual` | The base and PR match or the reviewer approved the differences. | PR, three shards | Target 6 min cached, 12 min cold |
@@ -92,7 +92,7 @@ Keep checking accessible names, roles, focus, motion, contrast ratios and layout
 | `test:parity` | Computed styles and geometry match a saved build. | Local, [capture and compare](styling.md#check-computed-style-parity) | Depends on selection |
 | `test:storybook-inventory` | The sidebar, Controls and Docs match a saved build. | Local, [capture and compare](storybook-conventions.md#compare-storybook-builds) | Depends on build |
 
-The [starter checks](../.github/actions/install-starter/action.yml) pack the pinned CLI. The PR builds the Drupal starter with Air and all colorways, switches skins, removes unused assets and reinstalls. Full tests adds Classic, Structure only with System, individual and paired colorways, WordPress, standalone Twig and both editors in an essentials install. It upgrades an edited step 97 project and checks unlayered builds in all skins. `node scripts/verify-sdc.mjs` checks output paths and `node tests/cli/verify-structure.mjs` checks the built CSS.
+The [starter checks](../.github/actions/install-starter/action.yml) pack the pinned CLI. The PR builds the Drupal starter with Air and all colorways, switches skins, removes unused assets and reinstalls. Full tests adds Classic, Structure only with System, individual and paired colorways, WordPress, standalone Twig and both editors in an essentials install. The [editor check](../tests/cli/verify-editors.mjs) installs a real Skin Builder download from each parent and checks its compiled CSS. Full tests also upgrades an edited step 97 project and checks unlayered builds in all skins. `node scripts/verify-sdc.mjs` checks output paths and `node tests/cli/verify-structure.mjs` checks the built CSS.
 
 Pages builds Storybook, Release checks versioning, and Create tokens runs only on manual dispatch.
 

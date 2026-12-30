@@ -2,7 +2,7 @@
  * @file Check Colorway Builder edits against the browser's rendered Containers.
  */
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -11,6 +11,7 @@ import { startPaletteServer, storybookGlobals } from './storybook-globals.mjs';
 import {
   checkEditorAction,
   checkEditorFields,
+  downloadLinks,
   openGroup,
 } from './editor-checks.mjs';
 import { buildColorway } from '../tests/util/colorway-fixture.mjs';
@@ -28,38 +29,6 @@ const builder = 'guides-colorway-builder--colorway-builder';
 const action = (name) => `[data-colorway-builder-action="${name}"]`;
 const applied = 'head style[data-emulsify-colorway-preview]';
 const downloadPath = await mkdtemp(join(tmpdir(), 'colorway-builder-'));
-
-/** Chrome can create an empty placeholder before writing the actual file. */
-async function downloadLinks(page) {
-  const cdp = await page.createCDPSession();
-  await cdp.send('Browser.setDownloadBehavior', {
-    behavior: 'allow',
-    downloadPath,
-    eventsEnabled: true,
-  });
-  return async (button, name) => {
-    const done = Promise.withResolvers();
-    const timeout = setTimeout(
-      () => done.reject(new Error('No download: ' + name)),
-      10000,
-    );
-    const progress = ({ state }) => {
-      if (state !== 'inProgress') done.resolve(state);
-    };
-    cdp.on('Browser.downloadProgress', progress);
-    try {
-      const [state] = await Promise.all([
-        done.promise,
-        page.click(action(button)),
-      ]);
-      assert.equal(state, 'completed', name);
-      return readFile(join(downloadPath, name));
-    } finally {
-      clearTimeout(timeout);
-      cdp.off('Browser.downloadProgress', progress);
-    }
-  };
-}
 
 /** Compare every ordinary and inverse role with the actual build, not another
  * call to the editor's recipe. Chrome normalizes equivalent color syntaxes. */
@@ -244,7 +213,7 @@ async function exercise(page, baseUrl) {
     /Autumn Library/,
   );
   await page.waitForSelector(applied);
-  const download = await downloadLinks(page);
+  const download = await downloadLinks(page, downloadPath, action);
   const tokenFile = name + '.tokens.json';
   const source = JSON.parse(await download('download-tokens', tokenFile));
   assert.deepEqual(source.$extensions['org.emulsify'].seeds, seeds);

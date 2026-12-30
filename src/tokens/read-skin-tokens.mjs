@@ -35,6 +35,7 @@ export async function readSkinMetadata(directory = skinDirectory) {
       name === 'none' ||
       data?.name !== name ||
       (data.extends !== undefined && !skinName.test(data.extends)) ||
+      (data.settings !== undefined && !object(data.settings)) ||
       (data.hooks !== undefined && !Array.isArray(data.hooks))
     ) {
       throw new Error(`Invalid skin metadata in "${name}/skin.json".`);
@@ -45,6 +46,7 @@ export async function readSkinMetadata(directory = skinDirectory) {
         label: data.label || name,
         hooks: data.hooks ?? [],
         extends: data.extends,
+        ...(data.settings && { settings: data.settings }),
       },
     ]);
   }
@@ -127,6 +129,12 @@ export async function readSkinTokens(
 
     const parent = skins[name].extends;
     let values = parent ? await resolve(parent, [...chain, name]) : contract;
+    if (parent && skins[parent].settings) {
+      skins[name].settings = {
+        ...skins[parent].settings,
+        ...skins[name].settings,
+      };
+    }
     const tokenDir = new URL(`${name}/tokens/`, directory);
     const files = (await entries(tokenDir))
       .filter((entry) => entry.isFile() && entry.name.endsWith('.tokens.json'))

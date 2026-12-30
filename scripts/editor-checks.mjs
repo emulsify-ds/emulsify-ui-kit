@@ -3,6 +3,40 @@
  */
 
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+/** Chrome can create an empty placeholder before writing the actual file. */
+export async function downloadLinks(page, downloadPath, action) {
+  const cdp = await page.createCDPSession();
+  await cdp.send('Browser.setDownloadBehavior', {
+    behavior: 'allow',
+    downloadPath,
+    eventsEnabled: true,
+  });
+  return async (button, name) => {
+    const done = Promise.withResolvers();
+    const timeout = setTimeout(
+      () => done.reject(new Error('No download: ' + name)),
+      10000,
+    );
+    const progress = ({ state }) => {
+      if (state !== 'inProgress') done.resolve(state);
+    };
+    cdp.on('Browser.downloadProgress', progress);
+    try {
+      const [state] = await Promise.all([
+        done.promise,
+        page.click(action(button)),
+      ]);
+      assert.equal(state, 'completed', name);
+      return readFile(join(downloadPath, name));
+    } finally {
+      clearTimeout(timeout);
+      cdp.off('Browser.downloadProgress', progress);
+    }
+  };
+}
 
 /** Open a kit Disclosure or native fallback before interacting with its body. */
 export async function openGroup(page, selector) {
@@ -32,7 +66,7 @@ export async function openGroup(page, selector) {
 export async function checkEditorFields(page) {
   const problems = await page.evaluate(() => {
     const root = document.querySelector(
-      '.js-colorway-builder, .js-skin-settings',
+      '.js-colorway-builder, .js-skin-builder',
     );
     const ids = new Set();
     const errors = [];

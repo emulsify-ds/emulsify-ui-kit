@@ -36,11 +36,6 @@ const kitLayers = new Set([
 ]);
 const stylesheetSources = globSync('src/**/*.{scss,css}', { cwd: root })
   .map((path) => path.replaceAll('\\', '/'))
-  // Opt-in settings are intentionally unlayered. The settings tests check
-  // their allowed selectors and declarations separately.
-  .filter(
-    (path) => !/^src\/storybook\/settings\/(?:serif|rounded)\.css$/u.test(path),
-  )
   .sort();
 const isStorybookStyle = (path) => basename(path).startsWith('sb-');
 const isSkinStyle = (path) => path.includes('/skins/');
@@ -98,16 +93,8 @@ function checkPartial(path, layer, style, childHooks, errors) {
   }
 
   sheet.walkDecls((declaration) => {
-    const { prop, parent } = declaration;
+    const { prop } = declaration;
     if (!Object.hasOwn(style.customProperties, prop) || childHooks.has(prop)) {
-      return;
-    }
-    if (
-      path.endsWith('/_container-structure.scss') &&
-      /^--content-width(?:-(?:full|wide|narrow))?$/u.test(prop) &&
-      parent.type === 'rule' &&
-      parent.selector === ':root'
-    ) {
       return;
     }
     errors.push(

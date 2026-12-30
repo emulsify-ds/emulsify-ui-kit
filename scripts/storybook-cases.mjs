@@ -214,11 +214,11 @@ const desktop = ['air-light-1280'];
 const dark = ['air-dark-1280'];
 const narrow = ['air-light-390'];
 const builder = 'guides-colorway-builder--colorway-builder';
-const settings = 'guides-skin-settings--skin-settings';
+const skinBuilder = 'guides-skin-builder--skin-builder';
 const jumpReady = '.js-jump-menu[data-jump-menu-ready="true"]';
 const waitFor = {
   [builder]: '.js-colorway-builder[data-ready]',
-  [settings]: '.js-skin-settings[data-ready]',
+  [skinBuilder]: '.js-skin-builder[data-ready]',
   'guides-icon-browser--icon-browser':
     '.js-material-symbols-browser[data-ready]',
   'components-audio-player--audio-player':
@@ -250,6 +250,29 @@ const modal = { offcanvas__type: 'modal' };
 const visualCases = [
   ...fullPageStories.flatMap((id) =>
     pictures(id, ['Custom palette', {}, { palette: 'custom' }]),
+  ),
+  ...pictures(skinBuilder, [
+    'Preview beside last setting',
+    {},
+    { viewportTarget: '[data-skin-builder-action="download"]' },
+  ]),
+  ...pictures(
+    skinBuilder,
+    ...[
+      'start',
+      'type',
+      'corners',
+      'spacing',
+      'depth',
+      'motion',
+      'more',
+      'try',
+      'project',
+    ].map((panel) => [
+      panel,
+      { panel },
+      { scope: '.js-skin-builder [data-group="' + panel + '"]' },
+    ]),
   ),
   ...pictures(
     builder,
@@ -675,7 +698,6 @@ const visualCases = [
 ];
 
 const visualDefaults = {
-  [settings]: { args: 'preset:None' },
   [builder]: { args: 'draft:default' },
   'guides-theming--docs': {
     viewMode: 'docs',

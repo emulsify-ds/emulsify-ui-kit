@@ -475,6 +475,12 @@ function collectRuns(scope, includeDisabled, targets) {
         width = right - left,
       ) {
         if (!label?.trim()) return;
+        if (type === 'number') {
+          // The text mirror cannot see the native stepper. Sample the whole
+          // content box so the glyph probes can find even one end-aligned digit.
+          addRun(field, style, label, [bounds], kind);
+          return;
+        }
         Object.assign(mirror.style, {
           top: `${multiline ? top - field.scrollTop : top + (bottom - top - lineHeight) / 2}px`,
           left: `${x - (field.scrollLeft || 0)}px`,

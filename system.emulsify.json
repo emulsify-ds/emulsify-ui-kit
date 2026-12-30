@@ -43,7 +43,7 @@
             "icons/*.twig",
             "motion/motion.twig",
             "reference/**",
-            "skin-settings/**",
+            "skin-builder/**",
             "tokens/tokens.json",
             "typography/*.twig"
           ]
@@ -69,7 +69,7 @@
           "name": "base",
           "path": "./src/base",
           "destinationPath": "./src/base",
-          "description": "Shared Sass functions, mixins, base styles, and the Storybook Colorway Builder and Skin Settings guides."
+          "description": "Shared Sass functions, mixins, base styles, and the Storybook Colorway Builder and Skin Builder guides."
         },
         {
           "name": "layout",

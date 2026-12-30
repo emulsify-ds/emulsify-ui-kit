@@ -11,6 +11,7 @@ import { parseArgs } from 'node:util';
 import StyleDictionary from 'style-dictionary';
 import { colorwayLabel } from '../util/colorway-recipe.js';
 import { normalizeOverlayHooks } from '../util/overlay-hook-values.js';
+import { skinPackageRules } from '../util/skin-settings-file.js';
 import { writeThemeRules } from '../util/theme-file.js';
 import { readSkinTokens } from './read-skin-tokens.mjs';
 import { readTokenSource } from './read-token-source.mjs';
@@ -19,7 +20,11 @@ import {
   additionalColorwayRoles,
   deriveColorwayRoles,
 } from './colorway-role-defaults.mjs';
-import { addTokenReaders, readPublicTokenHooks } from './token-readers.mjs';
+import {
+  addTokenReaders,
+  publicTokenHooks,
+  readComponentIndex,
+} from './token-readers.mjs';
 
 const project = new URL('../../', import.meta.url);
 const { values: args } = parseArgs({
@@ -227,7 +232,7 @@ for (const token of allTokens) {
       ? `var(--ff-secondary, ${secondaryFontStack})`
       : (skinDefaults.get(token.path.join('.')) ?? value);
   // Resolve the default family where text is painted, so a scoped
-  // --ff-secondary override in a theme or Skin Settings still applies.
+  // --ff-secondary override in a theme or Skin Builder still applies.
   const fallback =
     variable === '--ff-body-role' ? `var(--ff-secondary, ${value})` : value;
   liveTypography[style][property] = variable
@@ -534,7 +539,8 @@ tokenReference.push({
   components: [],
 });
 
-const hooks = await readPublicTokenHooks(project, tokenReference);
+const components = await readComponentIndex(project);
+const hooks = publicTokenHooks(components, tokenReference);
 const reference = await addTokenReaders(
   project,
   [...tokenReference, ...hooks],
@@ -545,6 +551,21 @@ const scopedHooks = normalizeOverlayHooks(hookOverrides, {
   colorways,
 });
 const hookCss = scopedHooks ? writeThemeRules(scopedHooks) : '';
+
+// Validate every package before replacing any generated file.
+const skinRules = new Map();
+for (const [name, { settings }] of Object.entries(skins)) {
+  if (!settings) continue;
+  try {
+    const css = skinPackageRules(settings, {
+      tokens: { reference, skins },
+      components,
+    });
+    if (css) skinRules.set(name, css.replace(/^./gmu, '  $&'));
+  } catch (error) {
+    throw new Error(`Invalid settings in ${name}/skin.json. ${error.message}`);
+  }
+}
 
 async function writeSkinModule(name, source) {
   const beside = new URL(
@@ -573,7 +594,7 @@ async function writeSkinModule(name, source) {
     ({ source: group, prefix }) => {
       const entries = groupValues(group, cssValue, source);
       if (group === 'font-family') {
-        // A change to the body or secondary stack in Skin Settings should
+        // A change to the body or secondary stack in Skin Builder should
         // also update the five composite body styles that follow it.
         const role = skinSources.get(name)[group]['body-role'];
         const reference = referencedProperty(role.$value);
@@ -583,7 +604,7 @@ async function writeSkinModule(name, source) {
       if (group === 'motion') {
         const { motion } = skinSources.get(name);
         // A project using the original hook also follows structural changes
-        // made after the build, including previews in Skin Settings.
+        // made after the build, including previews in Skin Builder.
         if (motion.duration.$value === '{motion.duration-structural}')
           entries.duration = 'var(--mo-duration-structural)';
         // Leave inherited categories tied to the live duration and easing
@@ -635,6 +656,7 @@ async function writeSkinModule(name, source) {
           ]
         : []),
       '  }',
+      ...(skinRules.has(name) ? ['', skinRules.get(name)] : []),
       '}',
       '',
     ].join('\n'),

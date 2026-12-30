@@ -50,6 +50,8 @@ Rebuilding first removes stale generated colorway choices. Look for `Active skin
 
 ## 3. Choose a starting point
 
+With a [Skin Builder](../styling.md#skin-builder) file and its parent installed, run `npm run skin:new -- --from harbor.skin.json`, then `npm run skin:use -- harbor`. Edit spacing, widths and hooks in `skin.json` under `settings`.
+
 Replace `orchard` and `Orchard` throughout with a unique lowercase slug and a human label. For a distinct design or a bare install, create a fresh skin. This creates `src/skins/orchard/skin.json` and an empty tokens directory, then rebuilds the token modules.
 
 ```sh
