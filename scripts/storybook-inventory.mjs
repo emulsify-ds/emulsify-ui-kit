@@ -90,6 +90,16 @@ async function visit(page, baseUrl, entry) {
   }
 }
 
+export function checkSidebar(entries, sidebar) {
+  const visible = new Set(sidebar.map(({ id }) => id));
+  for (const { id, tags } of entries) {
+    const expected = tags?.includes('dev') ?? true;
+    if (visible.has(id) === expected) continue;
+    const problem = expected ? 'Missing' : 'Unexpected';
+    throw new Error(`${problem} sidebar item: ${id}`);
+  }
+}
+
 async function collect(directory) {
   const index = JSON.parse(
     await readFile(join(directory, 'index.json'), 'utf8'),
@@ -129,10 +139,7 @@ async function collect(directory) {
     }
     await Promise.all(Array.from({ length: 3 }, worker));
     if (!sidebar?.length) throw new Error('No sidebar items found');
-    const visible = new Set(sidebar.map(({ id }) => id));
-    const missing = Object.keys(entries).filter((id) => !visible.has(id));
-    if (missing.length)
-      throw new Error(`Missing sidebar items: ${missing.join(', ')}`);
+    checkSidebar(Object.values(index.entries), sidebar);
     return {
       sidebar,
       entries: Object.fromEntries(
