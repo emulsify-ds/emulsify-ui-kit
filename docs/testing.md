@@ -79,7 +79,7 @@ Keep checking accessible names, roles, focus, motion, contrast ratios and layout
 | `test:release` | Release notes, versioning and the proposed squash agree. | validate and Release | seconds |
 | `test:sass` | Sass assertions and invalid input cases compile or fail as expected. | validate | seconds |
 | `a11y` | Axe and painted checks cover default and interactive stories, variations, full pages, scope, manager and Docs. | PR, two shards each in Air and Classic, one Structure only | 5–10 min per job |
-| `test:layout` | CLS, console, media requests, overflow, font coverage and cold font bytes meet the limits. | PR in Air, Full in Classic and Structure only | 5–10 min |
+| `test:layout` | Checks CLS, console errors, media requests, overflow, font coverage and cold font bytes. Serving from `/emulsify-ui-kit/` catches asset URLs that would break on GitHub Pages. | PR in Air, Full in Classic and Structure only | 5–10 min |
 | `test:forced-colors` | Icons, boundaries and focus survive both forced color schemes. | Separate PR job in Air, with layout in Full | 1–2 min |
 | `test:text-spacing` | Increasing text spacing introduces no clipping. | Separate PR job in Air, with layout in Full | 1–2 min |
 | `test:states` | Hover, press, keyboard selection, menu and table interactions work. | PR, Chrome and Firefox | 3–10 min |
