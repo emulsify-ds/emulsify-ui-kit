@@ -252,7 +252,6 @@ Mark a step complete only after verifying it. The step links open the correspond
 
 R1–R6 remain postponed. See the [integration follow-ups](integration-checks.md#review-after-step-130) for the status of the 97l proposals and the new findings.
 
-- [ ] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` — Publish what has been verified, and script the screen-reader sessions.
 - [ ] [143 · Release candidates](refinement-prompts.md#143-release-candidates) · `2.0/143-release-candidates` — Follow Core's release branch and the CLI candidate, so the recheck tests what will publish.
 - [ ] [105 · Integration recheck](refinement-prompts.md#105-integration-recheck) · `2.0/105-integration-recheck-143` — Rerun the checks on the candidate after 143.
 
@@ -385,3 +384,4 @@ Release the starters after Core 5.0.0, CLI 2.6.0 and kit 2.0.0.
 - [x] [167 · Tooltip](refinement-prompts.md#167-tooltip) · `2.0/167-tooltip` · [#386](https://github.com/emulsify-ds/emulsify-ui-kit/pull/386) — Add plain hints and rich explanations, including a name for Action Menu’s icon-only button.
 - [x] [168 · Skin Builder](refinement-prompts.md#168-skin-builder) · `2.0/168-skin-builder` · [#387](https://github.com/emulsify-ds/emulsify-ui-kit/pull/387) — Start from Air or Classic in [Skin Builder](../styling.md#skin-builder), preview a draft and download an installable skin.
 - [x] [169 · Patterns](refinement-prompts.md#169-patterns) · `2.0/169-patterns` · [#388](https://github.com/emulsify-ds/emulsify-ui-kit/pull/388) — Compare choices and try live examples in eight [Patterns guides](../storybook-conventions.md#patterns).
+- [x] [142 · Accessibility status](refinement-prompts.md#142-accessibility-status) · `2.0/142-accessibility-status` · [#389](https://github.com/emulsify-ds/emulsify-ui-kit/pull/389) — Publish the evidence and limitations in Accessibility and script the [screen-reader sessions](screen-reader-sessions.md).

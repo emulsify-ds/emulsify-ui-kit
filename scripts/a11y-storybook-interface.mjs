@@ -34,6 +34,12 @@ const views = [
     ready: '.sbdocs-content h1',
   },
   {
+    label: 'Accessibility guide',
+    path: './iframe.html?id=guides-accessibility--docs&viewMode=docs',
+    ready: '.sb-a11y-matrix td',
+    auditContent: true,
+  },
+  {
     label: 'Banner Docs',
     path: './iframe.html?id=components-banner--docs&viewMode=docs',
     ready: '.sbdocs .docblock-argstable',
@@ -92,7 +98,14 @@ export async function auditStorybookInterface(browser, baseUrl, options = {}) {
   let failed = 0;
   try {
     await page.setViewport({ width: 1440, height: 1000 });
-    for (const { label, path, ready, search, controls } of views) {
+    for (const {
+      label,
+      path,
+      ready,
+      search,
+      controls,
+      auditContent,
+    } of views) {
       try {
         // Search opens inside the Welcome manager already on screen.
         if (path) {
@@ -111,14 +124,27 @@ export async function auditStorybookInterface(browser, baseUrl, options = {}) {
           });
         }
         await page.addScriptTag({ path: axePath });
-        const violations = await page.evaluate(async () => {
+        const violations = await page.evaluate(async (guide) => {
           await document.fonts.ready;
-          const { violations: contrastViolations } = await window.axe.run(
-            { exclude: ['#storybook-preview-iframe'] },
-            { runOnly: ['color-contrast'] },
-          );
-          return contrastViolations;
-        });
+          const result = guide
+            ? await window.axe.run('.sbdocs-content', {
+                runOnly: {
+                  type: 'tag',
+                  values: [
+                    'wcag2a',
+                    'wcag2aa',
+                    'wcag21a',
+                    'wcag21aa',
+                    'wcag22aa',
+                  ],
+                },
+              })
+            : await window.axe.run(
+                { exclude: ['#storybook-preview-iframe'] },
+                { runOnly: ['color-contrast'] },
+              );
+          return result.violations;
+        }, auditContent);
         if (controls) await checkDocsControls(page);
         if (violations.length) failed += 1;
         for (const { id, nodes } of violations) {
