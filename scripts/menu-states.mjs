@@ -145,6 +145,14 @@ async function mega(ctx, story, args) {
   );
   await escape(page, help);
 
+  if (story === 'header--header') {
+    const search = '.js-search__toggle';
+    await page.click(search);
+    await expanded(page, search, true);
+    assert.ok(await page.$('.js-search__input:focus'));
+    await escape(page, search);
+  }
+
   // Move the same items into the compact menu or Header drawer. The two
   // disclosure branches must remain independent and keep their child toggles.
   const viewport = page.viewport();
@@ -396,7 +404,11 @@ export async function checkMenus(ctx) {
   const viewport = page.viewport();
   await inline(ctx);
   await mega(ctx, 'navigation-main--main', 'main__submenu_layout:mega');
-  await mega(ctx, 'header--header', 'header__submenu_layout:mega');
+  await mega(
+    ctx,
+    'header--header',
+    'header__submenu_layout:mega;header__show_search:!true',
+  );
   await open('navigation-section--section');
   const branches = '.section [data-menu-toggle="submenu"]';
   await page.click(branches + '[aria-expanded="false"]');
