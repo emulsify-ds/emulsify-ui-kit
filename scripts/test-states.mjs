@@ -9,6 +9,7 @@ import { checkActionMenus } from './action-menu-states.mjs';
 import { checkMenus } from './menu-states.mjs';
 import { reportRecheck } from './report-recheck.mjs';
 import { checkTableStates } from './table-check.mjs';
+import { checkTooltips } from './tooltip-states.mjs';
 import {
   startPaletteServer,
   storybookGlobals,
@@ -647,6 +648,8 @@ async function run(baseUrl, coarse) {
         await checkTableStates(context);
       }
       await checkActionMenus(context, coarse);
+      await page.setViewport(viewport);
+      await checkTooltips(context, coarse);
       await page.setViewport(viewport);
     }
   } finally {

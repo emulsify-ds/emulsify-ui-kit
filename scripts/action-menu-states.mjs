@@ -241,7 +241,11 @@ async function share(ctx, coarse) {
 
 // Both pinned browsers support anchors. Exercise the same built component
 // without that enhancement by disabling both halves of its feature test.
-async function withoutAnchors(page, open) {
+export async function withoutAnchors(
+  page,
+  open,
+  selector = '.action-menu__card',
+) {
   const { identifier } = await page.evaluateOnNewDocument(() => {
     const supports = CSS.supports.bind(CSS);
     CSS.supports = (...args) =>
@@ -252,21 +256,21 @@ async function withoutAnchors(page, open) {
   } finally {
     await page.removeScriptToEvaluateOnNewDocument(identifier);
   }
-  await page.evaluate(() => {
+  await page.evaluate((selector) => {
     function removeAnchors(sheet) {
       for (let i = sheet.cssRules.length - 1; i >= 0; i -= 1) {
         const rule = sheet.cssRules[i];
         if (
           rule instanceof CSSSupportsRule &&
           rule.conditionText.includes('position-area') &&
-          rule.cssText.includes('.action-menu__card')
+          rule.cssText.includes(selector)
         )
           sheet.deleteRule(i);
         else if (rule instanceof CSSGroupingRule) removeAnchors(rule);
       }
     }
     for (const sheet of document.styleSheets) removeAnchors(sheet);
-  });
+  }, selector);
 }
 
 async function placement(button, beside, side, above = false) {

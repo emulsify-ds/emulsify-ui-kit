@@ -590,7 +590,8 @@
       ],
       "includes": [
         "cta",
-        "icon"
+        "icon",
+        "tooltip"
       ],
       "behavior": "emulsifyActionMenu",
       "docs": "src/components/action-menu/action-menu.docs.js",
@@ -16025,6 +16026,206 @@
           ]
         },
         "hooks": [],
+        "sharedClasses": []
+      }
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "description": "Names a control or explains it in a small popover.",
+      "group": "Components",
+      "status": "experimental",
+      "path": "src/components/tooltip",
+      "props": [
+        {
+          "name": "tooltip__actions",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Actions",
+          "description": "Up to two links or buttons after the explanation.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "tooltip__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra class names for the component.",
+          "required": false
+        },
+        {
+          "name": "tooltip__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the outermost element.",
+          "required": false
+        },
+        {
+          "name": "tooltip__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "tooltip"
+        },
+        {
+          "name": "tooltip__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "tooltip__heading",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Heading",
+          "description": "Optional title for a rich tooltip.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "tooltip__id",
+          "type": "string",
+          "title": "ID",
+          "description": "Unique ID of the popover on this page.",
+          "required": true
+        },
+        {
+          "name": "tooltip__label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Label",
+          "description": "Name of the info button and of a rich group without a heading.",
+          "required": false,
+          "default": "More information"
+        },
+        {
+          "name": "tooltip__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "tooltip__placement",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Placement",
+          "description": "Preferred side of the control. Start and end follow the writing direction.",
+          "required": false,
+          "enum": [
+            "above",
+            "below",
+            "start",
+            "end",
+            null
+          ],
+          "default": "above"
+        },
+        {
+          "name": "tooltip__text",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Text",
+          "description": "One short line of plain text for the control.",
+          "required": false
+        },
+        {
+          "name": "tooltip__type",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Type",
+          "description": "Show a short plain label or a rich explanation.",
+          "required": false,
+          "enum": [
+            "plain",
+            "rich",
+            null
+          ],
+          "default": "plain"
+        }
+      ],
+      "slots": [
+        {
+          "name": "tooltip__content",
+          "title": "Explanation",
+          "description": "Short rendered explanation for a rich tooltip. Not formatted."
+        },
+        {
+          "name": "tooltip__trigger_content",
+          "title": "Trigger",
+          "description": "One rendered button or, for plain text, a link. Not formatted."
+        }
+      ],
+      "includes": [
+        "cta"
+      ],
+      "behavior": "emulsifyTooltip",
+      "docs": "src/components/tooltip/tooltip.docs.js",
+      "styling": {
+        "block": "tooltip",
+        "elements": [
+          "tooltip__actions",
+          "tooltip__content",
+          "tooltip__heading",
+          "tooltip__panel",
+          "tooltip__trigger"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-tooltip-instant": [],
+          "data-tooltip-measuring": [],
+          "data-tooltip-placement": [
+            "above",
+            "below",
+            "end",
+            "start"
+          ],
+          "data-tooltip-positioned": [],
+          "data-tooltip-side": [
+            "above",
+            "below",
+            "left",
+            "right"
+          ],
+          "data-tooltip-type": [
+            "plain",
+            "rich"
+          ]
+        },
+        "customProperties": {},
+        "hooks": [
+          "js-tooltip",
+          "js-tooltip__panel"
+        ],
         "sharedClasses": []
       }
     },

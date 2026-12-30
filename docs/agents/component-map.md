@@ -768,6 +768,20 @@ Text with Media · [`src/components/text-with-media`](../../src/components/text-
 - **Data attributes** `data-component-display` (`side-by-side`, `spotlight`, `text-wrap`), `data-component-focus` (`equal`, `media`, `text`), `data-component-gradient` (`option-1`), `data-media-alignment` (`left`, `right`), `data-media-type` (`image`, `video`)
 - **Story IDs** `components-text-with-media--text-with-media`
 
+## tooltip
+
+Tooltip · [`src/components/tooltip`](../../src/components/tooltip)
+
+- **Slots** [`_tooltip-skin.scss`](../../src/components/tooltip/_tooltip-skin.scss)
+- **Structure** [`_tooltip-structure.scss`](../../src/components/tooltip/_tooltip-structure.scss)
+- **Modules for `air`** [`_tooltip-skin.scss`](../../src/components/tooltip/skins/air/_tooltip-skin.scss)
+- **Modules for `classic`** [`_tooltip-skin.scss`](../../src/components/tooltip/skins/classic/_tooltip-skin.scss)
+- **Block** `.tooltip`
+- **Elements** `.tooltip__actions`, `.tooltip__content`, `.tooltip__heading`, `.tooltip__panel`, `.tooltip__trigger`
+- **JavaScript hooks** `.js-tooltip`, `.js-tooltip__panel`
+- **Data attributes** `data-tooltip-instant`, `data-tooltip-measuring`, `data-tooltip-placement` (`above`, `below`, `end`, `start`), `data-tooltip-positioned`, `data-tooltip-side` (`above`, `below`, `left`, `right`), `data-tooltip-type` (`plain`, `rich`)
+- **Story IDs** `components-tooltip--tooltip`
+
 ## video
 
 Video · [`src/components/video`](../../src/components/video)

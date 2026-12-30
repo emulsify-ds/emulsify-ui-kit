@@ -1,0 +1,18 @@
+@use '../../../../base' as *;
+@use '../../tooltip-styles' as tooltip;
+
+@include skin {
+  @include tooltip.styles;
+
+  .tooltip:where([data-tooltip-type='rich']) > .tooltip__panel {
+    @include layer-surface;
+
+    border-color: var(--clr-border);
+    box-shadow: 0 space(8) space(20)
+      color-mix(in srgb, var(--clr-body) 12%, transparent);
+
+    @media (forced-colors: active) {
+      box-shadow: none;
+    }
+  }
+}

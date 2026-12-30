@@ -81,6 +81,37 @@ export const actionMenuExamples = [
   },
 ];
 
+export const tooltipExamples = [
+  {
+    name: 'Components/Tooltip: Icon Button',
+    args: { tooltipPreview: 'iconButton' },
+  },
+  {
+    name: 'Components/Tooltip: Described Button',
+    args: { tooltipPreview: 'describedButton' },
+  },
+  {
+    name: 'Components/Tooltip: Info Button',
+    args: { tooltipPreview: 'infoButton' },
+  },
+  {
+    name: 'Components/Tooltip: With Actions',
+    args: { tooltipPreview: 'withActions' },
+  },
+  {
+    name: 'Components/Tooltip: Table Header',
+    args: { tooltipPreview: 'tableHeader' },
+  },
+  {
+    name: 'Components/Tooltip: Near Edges',
+    args: { tooltipPreview: 'nearEdges' },
+  },
+  {
+    name: 'Components/Tooltip: Long Text',
+    args: { tooltipPreview: 'longText' },
+  },
+];
+
 export const tabNavigationExamples = [
   {
     name: 'Components/Navigation/Tab Navigation: Account',

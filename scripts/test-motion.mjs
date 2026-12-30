@@ -11,7 +11,11 @@ import {
   checkColdHeroEntrance,
   checkHeroEntrance,
 } from './entrance-check.mjs';
-import { loadingStory, rollingStats } from './storybook-cases.mjs';
+import {
+  loadingStory,
+  rollingStats,
+  tooltipStory,
+} from './storybook-cases.mjs';
 import { startPaletteServer, storybookGlobals } from './storybook-globals.mjs';
 
 // Pin the expected tempos independently of the CSS under test, in milliseconds.
@@ -1611,6 +1615,41 @@ async function checkActionMenu({ page, open, pair, skin }) {
   await page.setViewport(viewport);
 }
 
+async function checkTooltip({ page, open, pair, skin }) {
+  const button = '.js-tooltip button';
+  const panel = '.js-tooltip__panel';
+  const instantDismissal = await page.evaluate(
+    () => !CSS.supports('overlay: auto'),
+  );
+  for (const [type, name] of [
+    ['plain', 'describedButton'],
+    ['rich', 'withActions'],
+  ]) {
+    await open(tooltipStory, button, 'tooltipPreview:' + name);
+    if (type === 'rich') await page.focus(button);
+    await pair(
+      panel,
+      () => page.keyboard.press(type === 'rich' ? 'Enter' : 'Tab'),
+      () => page.keyboard.press('Escape'),
+      {
+        label: 'Tooltip ' + type,
+        instantDismissal,
+        properties: ['opacity', 'translate'],
+        duration: skin === 'air' ? air.feedback : 333,
+        reduced: ['opacity'],
+        self: true,
+        check: async (phase) => {
+          assert.equal(
+            await page.$eval(panel, (el) => el.matches(':popover-open')),
+            phase === 'enter',
+            type + ' ' + phase,
+          );
+        },
+      },
+    );
+  }
+}
+
 async function checkForms({ page, open, pair, reduced, skin }) {
   const fields = 'components-forms-form-inputs--';
   const key = (name) => () => page.keyboard.press(name);
@@ -2199,6 +2238,7 @@ async function checkRolling({ open, page, reduced, skin }) {
 // The cross-browser rows avoid Chromium-only APIs such as the native picker.
 const common = [
   ['Action Menu', checkActionMenu],
+  ['Plain and rich tooltips', checkTooltip],
   ['Offcanvas panes, modal, Gallery and Header drawer', checkOffcanvas],
   ['Hero first paint', checkHeroEntrance],
   [

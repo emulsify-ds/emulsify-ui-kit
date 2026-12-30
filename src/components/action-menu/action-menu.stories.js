@@ -22,7 +22,10 @@ import menu from './action-menu.twig';
 
 // The Action Menu install does not require Form Input.
 const fields = import.meta.env
-  ? import.meta.glob('../forms/form-input/form-input.twig', { eager: true })
+  ? import.meta.glob(
+      ['../forms/form-input/form-input.twig', '../tooltip/tooltip.js'],
+      { eager: true },
+    )
   : {};
 const formInput = fields['../forms/form-input/form-input.twig']?.default;
 

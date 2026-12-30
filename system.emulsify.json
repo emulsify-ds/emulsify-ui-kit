@@ -720,7 +720,7 @@
         {
           "name": "action-menu",
           "structure": "components",
-          "dependency": ["cta", "icon"]
+          "dependency": ["cta", "icon", "tooltip"]
         },
         {
           "name": "announcement",
@@ -983,6 +983,11 @@
           "name": "text-with-media",
           "structure": "components",
           "dependency": ["cta", "heading", "image", "text", "video"]
+        },
+        {
+          "name": "tooltip",
+          "structure": "components",
+          "dependency": ["cta"]
         },
         {
           "name": "video",

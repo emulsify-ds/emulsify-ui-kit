@@ -49,5 +49,6 @@
   "components/teaser/teaser.css": [96128, 38681, 14692],
   "components/text-with-media/text-with-media.css": [22242, 12715, 10017],
   "components/text/text.css": [17052, 16171, 7534],
+  "components/tooltip/tooltip.css": [10954, 7083, 2325],
   "components/video/video.css": [12934, 4270, 2422]
 }

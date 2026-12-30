@@ -1,6 +1,6 @@
 /** @file Check the visible Air glass in each built preview, including pseudo-elements. */
 import { checkStories } from './check-stories.mjs';
-import { megaMenus, openOverlay } from './contrast-overlays.mjs';
+import { megaMenus, openOverlay, tooltips } from './contrast-overlays.mjs';
 import { tabsStory } from './storybook-cases.mjs';
 
 function inspect({ skin, variation, more }, expected = {}, filters = {}) {
@@ -26,8 +26,11 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
       const dark =
         surface === 'media' || (surface === 'inverse' ? !scopeDark : scopeDark);
       const white = (amount) => `color(srgb 1 1 1 / ${amount}%)`;
-      // Language keeps its hover rims while the dropdown is expanded.
-      const highlighted = el.matches('.language__toggle[aria-expanded="true"]');
+      // Language stays highlighted while expanded. A plain tooltip holds
+      // keyboard focus on its trigger throughout the inspection.
+      const highlighted = el.matches(
+        '.language__toggle[aria-expanded="true"], [data-tooltip-type="plain"] > .cta:focus-visible',
+      );
       // The build folds the constant primary highlight to an sRGB literal.
       const top =
         surface === 'primary'
@@ -59,6 +62,7 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
     '.main-nav[data-menu-mode="inline"] .main-nav__item--level-0 > .main-nav__menu-list',
     '.main-nav[data-menu-mode="compact"] > .main-nav__toggle[aria-expanded="true"]:not([hidden]) + .main-nav__menu-list-wrapper',
     '.action-menu__card:popover-open',
+    '[data-tooltip-type="rich"] > .tooltip__panel:popover-open',
     '.language[data-language-display="dropdown"] > .language__menu-list-wrapper',
     '.offcanvas__dialog:is(:modal, :popover-open, [inert])',
     '.form-input__picker:modal',
@@ -120,12 +124,12 @@ function inspect({ skin, variation, more }, expected = {}, filters = {}) {
       (side) => parseFloat(style[`border${side}Width`]) > 0,
     );
     if (panel) {
-      if (el.matches('.action-menu__card')) {
+      if (el.matches('.action-menu__card, .tooltip__panel')) {
         const alpha = Number(
           style.backgroundColor.match(/(?:\/ |^rgba\(.+, )([\d.]+)\)$/u)?.[1] ??
             1,
         );
-        if (alpha < 0.86)
+        if (alpha < (el.matches('.tooltip__panel') ? 0.94 : 0.86))
           failures.push(label + ' needs denser glass for small text');
       }
       const count = el.dataset.offcanvasType === 'pane' ? 1 : 4;
@@ -688,15 +692,18 @@ await checkStories(
       },
       filters: { '.header::before': true, [panel]: true, ...children },
     })),
-    ...Object.entries(megaMenus).map(([overlay, { id, args, panel }]) => ({
-      id,
-      args,
-      prepare: async (page) => {
-        await openOverlay(page, { overlay });
-        await settlePanel(page);
-      },
-      filters: { [panel]: true },
-    })),
+    ...Object.entries({ ...megaMenus, ...tooltips }).map(
+      ([overlay, { id, args, panel }]) => ({
+        id,
+        args,
+        prepare: async (page) => {
+          await openOverlay(page, { overlay });
+          await settlePanel(page);
+        },
+        expected: overlay === 'tooltip-plain' ? { [panel]: '' } : {},
+        filters: { [panel]: overlay !== 'tooltip-plain' },
+      }),
+    ),
     {
       id: 'components-action-menu--action-menu',
       prepare: openPanel(

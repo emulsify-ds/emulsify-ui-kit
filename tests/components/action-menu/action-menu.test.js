@@ -214,3 +214,33 @@ test('omits a menu without usable actions even with a header', () => {
     }),
   ).toBeNull();
 });
+
+test('only icon buttons have a start hint and still target the card', () => {
+  expect(render().querySelector('.js-tooltip')).toBeNull();
+  const root = render({ action_menu__show_label: false });
+  const toggle = root.querySelector('.js-action-menu__toggle');
+  const hint = toggle.closest('.js-tooltip');
+  expect(hint.dataset.tooltipPlacement).toBe('start');
+  expect(hint.querySelector('[popover=hint]').textContent.trim()).toBe(
+    toggle.getAttribute('aria-label'),
+  );
+  expect(toggle.getAttribute('popovertarget')).toBe(
+    root.querySelector('.js-action-menu__card').id,
+  );
+});
+
+test('keeps the original native button without Tooltip installed', () => {
+  const { loadTemplate: load } = createTwigTestRenderer({
+    exclude: ['src/components/tooltip/tooltip.twig'],
+  });
+  document.body.innerHTML = load('emulsify-ui-kit:action-menu').render({
+    action_menu__id: 'fallback',
+    action_menu__items: [{ text: 'Copy' }],
+    action_menu__show_label: false,
+  });
+  const button = document.querySelector('button[popovertarget=fallback]');
+  expect(button.getAttribute('aria-label')).toBe('Actions');
+  expect(button.nextElementSibling.matches('#fallback[popover=auto]')).toBe(
+    true,
+  );
+});

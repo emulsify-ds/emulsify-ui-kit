@@ -23,6 +23,8 @@ Offer related actions in a card without crowding a page or a table row.
 
 Give the card a unique \`action_menu__id\`. Name its button in context with \`action_menu__label\`, for example “Actions for Chess”. The default is “Actions”.
 
+With Tooltip installed, an icon-only button shows its name on hover, keyboard focus or a long press. The plain hint prefers the inline start and stays hidden while the card is open. Without Tooltip the named button still opens the card.
+
 The three header parts are independent. Pass a short title in \`action_menu__heading\`, a line of context in \`action_menu__description\` and quick controls such as a read-only link and Copy button in the \`action_menu__header_content\` slot. The slot accepts rendered content without formatting. The title is a paragraph and names the group. Without a title the button’s label names the group. Omit all three parts to start with the actions on larger screens.
 
 \`\`\`twig

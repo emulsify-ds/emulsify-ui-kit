@@ -253,6 +253,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Teaser | Updated. Independent heading links grow an underline. Stretched cards respond to press. | Change paint directly without movement or pointer light. |
 | Text | Animated. Inline links sweep on hover or keyboard focus. | Keep the native underline. |
 | Text with Media | Still. The wrapper has no controls of its own. | CTA and Video own feedback. |
+| Tooltip | Plain and rich panels fade and travel 4px away from the control at feedback speed. Replacing one with another is immediate. | Fade only. Replacement stays immediate. |
 | Video | Updated. The poster fades when playback begins and controls change paint. | Fade the poster. Wait for a user request to play background media. |
 
 ### Surfaces and messages
@@ -854,7 +855,7 @@ Use `--examples` to run the CI contrast selection. It includes the full pages, S
 | --- | --- |
 | `pages` | Full pages, section states, CTA and Social edges, and the other component and layout previews |
 | `backgrounds` | Hero and Banner, including layered photos and textures |
-| `interactions` | Both Emergency actions, the open Action Menu card with ordinary and danger bands, Offcanvas pane and modal, Gallery viewer, date picker, searchable select, filtered tag suggestions, Search disclosure, Main submenu and compact panel, all four Status types, form states and both editors |
+| `interactions` | Both Emergency actions, plain hints and rich explanations over a photo, the open Action Menu card with ordinary and danger bands, Offcanvas pane and modal, Gallery viewer, date picker, searchable select, filtered tag suggestions, Search disclosure, Main submenu and compact panel, all four Status types, form states and both editors |
 
 The [overlay checks](../scripts/contrast-overlays.mjs) activate each trigger and measure inside the exposed surface. Form Input supplies the suggestions. Search itself opens a form. The [state fixtures](../scripts/contrast-states.mjs) cover error messages and read-only and disabled values. Checked and indeterminate marks must reach 3:1 against their fill. The report lists disabled values separately from threshold failures.
 

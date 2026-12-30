@@ -69,9 +69,9 @@ function formatComponentSummary(summary) {
   const lines = Object.entries(summary).map(([key, value]) => {
     const formatted =
       Array.isArray(value) && value.length
-        ? `[\n${value.map((entry) => `    ${JSON.stringify(entry)}`).join(',\n')}\n  ]`
+        ? `[\n${value.map((entry) => JSON.stringify(entry)).join(',\n')}\n]`
         : JSON.stringify(value);
-    return `  ${JSON.stringify(key)}: ${formatted}`;
+    return `${JSON.stringify(key)}:${formatted}`;
   });
   return `{\n${lines.join(',\n')}\n}\n`;
 }
@@ -317,7 +317,7 @@ export function generateComponentIndexes(root = process.cwd()) {
     [componentSummaryPath]: formatComponentSummary({
       version,
       componentIdFormat: data.componentIdFormat,
-      note: 'Choose a component here, then read its contract in components.json. Check which entries your theme has installed.',
+      note: 'Check installation. See components.json for contracts.',
       components: data.components.map(summarize),
       layouts: data.layouts.map(summarize),
     }),

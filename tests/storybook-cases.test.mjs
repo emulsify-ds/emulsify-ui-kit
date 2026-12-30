@@ -6,6 +6,7 @@ import { fullPageStories } from '../scripts/full-page-examples.mjs';
 import {
   componentPreviews,
   emptyResults,
+  tooltipStory,
   visualPreviews,
 } from '../scripts/storybook-cases.mjs';
 
@@ -114,11 +115,12 @@ test('open panels complement the closed controls in the same inventory', () => {
     'components-navigation-language--language',
     'components-navigation-main--main',
     'components-offcanvas--offcanvas',
+    tooltipStory,
   );
   const open = cases.filter(({ prepare }) => prepare);
   assert.deepEqual(
     new Set(open.map(({ prepare }) => prepare)),
-    new Set(['action', 'language', 'submenu', 'modal', 'pane']),
+    new Set(['action', 'language', 'submenu', 'modal', 'pane', 'tooltip']),
   );
   for (const { id, args } of open) {
     assert.ok(
@@ -128,6 +130,15 @@ test('open panels complement the closed controls in the same inventory', () => {
       id + ' ' + args,
     );
   }
+});
+
+test('each Tooltip preview opens and both types use the full comparison matrix', () => {
+  const open = pictures(tooltipStory).filter((item) => item.prepare);
+  assert.equal(open.length, 7);
+  assert.deepEqual(
+    open.filter((item) => !item.profiles).map(({ args }) => args),
+    [undefined, 'tooltipPreview:withActions'],
+  );
 });
 
 function index(...ids) {
