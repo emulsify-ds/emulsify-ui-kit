@@ -53,6 +53,7 @@ Use a clean checkout of `39bcaa5f77c10b41e7b1636e24a92d3ee2da63ee`. Follow the [
 | In Header, enable Search and the mega layout. Open Search with no menu open. | The input received focus, then Search closed and focus fell back to the page. Header closed the hidden disclosures that keep the mega columns exposed. Main immediately reopened them, which dismissed Search. Header now excludes those columns from panel coordination. The new Jest case failed before the fix and all 14 Header tests passed after it. The browser check opens Search, checks focus, then uses Escape. |
 | Reinstall over a 1.11.0 tree without a CLI file lock. Compare with a backup and a clean install. | The direct reinstall left 95 stale paths. The [migration guide](../migration-2.0.md#upgrade-an-existing-1x-drupal-project) covers the backup, readiness audit and clean replacement. The candidate CLI accepts the Storybook globs. The starter still needs the correct logo path. |
 | Load Container and Form Input on the same standalone page as ordinary deferred scripts. | Their generated bindings collided. Attachment stopped at `once ID must be a string`. Load the shim first, then use [module scripts](../../README.md#on-a-standalone-page). WordPress already registers these as modules. |
+| After the recheck, run `npm run storybook` and open Guides → Skin Builder. Step 105 checked the builders only in static builds. | Storybook served WebP files to Vite’s eager module imports. Only `skin-builder.stories.js` failed among 98 indexed files. [Step 170](refinement-prompts.md#170-skin-builder-in-development) uses relative URLs in development and loads bundled URLs in static builds. `npm run test:storybook-dev` imported all 98 files and opened both builders. Chrome and Firefox decoded the Hero and three card photos. |
 
 ## Candidate matrix
 
@@ -247,6 +248,7 @@ The first push with the Header fix passed all 18 PR jobs. The [report](https://g
 
 1. **Refresh and audit dependency locks.** Recheck the three `minimatch` advisories with published Core in R2. In separate starter changes, refresh the starter locks and rerun both audits, especially the standalone production tree. Repeat both Composer audits on compatible patched Drupal versions before reusing the fixtures. Record remaining affected paths and the release decision.
 2. **Exercise the documented starter on deployed pages.** In R1, turn the manual setup above into the indexed install path. In the starter work after 2.0, configure the defaults and automate the two deployed pages, including no-script fragments, global styles, dynamic chunks and both aggregation modes. Cover standalone module loading with a multi-component page. The deferred-script control reproduced the failure three times.
+3. **Route asset module requests through Vite in Core.** Pass module requests such as `/assets/images/example/gallery/aurora.webp?import&url` to Vite so every project can import assets in development. Keep serving ordinary image requests directly.
 
 ### Recommendation
 

@@ -24,6 +24,7 @@
 - The preview loads `once()` for Drupal behaviors and the copy helper for Base token stories. A native button with `class="js-copy-trigger"` and `data-usage` containing the code snippet enables copying and status feedback.
 - Reserve Examples for full pages. Home lives in `src/storybook/examples/home.twig` and the other templates in `src/storybook/examples/pages/`. Compose them from public component IDs and layout paths. The page files stay in Storybook and outside the install manifest. Show individual section states through component or layout Controls. Share [section args](../src/util/storybook-section-states.js) with [browser checks](../scripts/storybook-cases.mjs) when a state needs dedicated coverage.
 - Serve preview media from the Storybook origin. Use document-relative paths such as `./assets/video/flower.mp4` and `./embed/video.html` so they resolve on project sites. Integration examples in Docs can show external URLs as code.
+- Link to files in `assets/` by document-relative URL. Never import them directly into a story. The dev server answers `/assets` requests before Vite, so an import that works in a build can receive an image where the browser expects JavaScript. A lazy `import.meta.glob` can list installed files. Only resolve its bundled URLs in a build loader when a starter omits the static files. Run `npm run test:storybook-dev` to check imports and both builders.
 - Restart Storybook after adding a component because it discovers CSS at startup.
 
 ## Patterns

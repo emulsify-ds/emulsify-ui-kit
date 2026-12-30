@@ -127,6 +127,8 @@ jobs:
       - if: matrix.storybook
         run: npm run test:skin-builder
       - if: matrix.storybook
+        run: npm run test:storybook-dev
+      - if: matrix.storybook
         run: npm run test:deep-links
 
   drupal-render:
