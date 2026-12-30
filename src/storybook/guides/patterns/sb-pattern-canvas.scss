@@ -3,6 +3,14 @@
   white-space: normal;
 }
 
+@media (width < 36rem) {
+  // Reclaim part of Storybook's 40px Docs gutter for the three columns.
+  .sb-pattern-guide {
+    margin-inline: -1.5rem;
+    hyphens: auto;
+  }
+}
+
 .sb-pattern-guide table {
   table-layout: fixed;
   border-collapse: collapse;
@@ -25,8 +33,8 @@
   }
 
   @media (width < 36rem) {
-    th,
-    td {
+    tr th,
+    tr td {
       padding: 0.5rem 0.25rem;
     }
   }

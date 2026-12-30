@@ -1163,7 +1163,9 @@ const oppositeStories = Object.values(entries)
   .filter(
     ({ id, type, title }) =>
       type === 'story' &&
-      /^(Components|Layout|Examples)\//u.test(title) &&
+      /^(Components|Layout|Examples|Guides\/Patterns\/Examples)\//u.test(
+        title,
+      ) &&
       !fullPageStories.includes(id),
   )
   .map(({ id }) => id);

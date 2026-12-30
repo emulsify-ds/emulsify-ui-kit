@@ -14,6 +14,8 @@ import {
 } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { test } from 'node:test';
+import { toId } from 'storybook/internal/csf';
+import { loadCsf } from 'storybook/internal/csf-tools';
 import { marked } from 'marked';
 
 import { roleRamps, roleSteps } from '../src/util/colorway-recipe.js';
@@ -338,4 +340,120 @@ test('the agent walkthroughs use real commands, scripts and project paths', (t) 
       path,
     );
   }
+});
+
+test('patterns link to real components and stories and cover interactive choices', () => {
+  const folder = 'src/storybook/guides/patterns';
+  const { components, layouts } = JSON.parse(
+    read('src/components/components.json'),
+  );
+  const pages = globSync(folder + '/*.mdx', { cwd: root });
+  const destinations = new Map();
+  const examples = new Set();
+  const covered = new Set();
+
+  // Parse the same CSF as components:index. Do not depend on a previous .out build.
+  for (const fileName of globSync('src/**/*.stories.js', { cwd: root })) {
+    const { meta, stories } = loadCsf(read(fileName), {
+      fileName,
+      makeTitle: (title) => title,
+    }).parse();
+    for (const { id } of stories) destinations.set('/story/' + id, fileName);
+    if (meta.tags?.includes('autodocs')) {
+      destinations.set('/docs/' + toId(meta.title, 'docs'), fileName);
+    }
+    if (dirname(fileName) === folder) {
+      assert.ok(meta.tags?.includes('!dev'), fileName);
+      for (const { id } of stories) examples.add(id);
+    }
+  }
+  for (const file of pages) {
+    const title = read(file).match(/<Meta title="([^"]+)"/u)?.[1];
+    assert.ok(title, file);
+    destinations.set('/docs/' + toId(title, 'docs'), file);
+  }
+
+  const labels = { cta: 'CTA', main: 'Main Navigation' };
+  const linked = new Set();
+  for (const file of pages) {
+    const source = read(file);
+    const canvases = [
+      ...source.matchAll(/<PatternCanvas\b[^>]*\bstoryId="([^"]+)"/gu),
+    ];
+    assert.ok(
+      canvases.some(([, id]) => examples.has(id)),
+      file + ' needs a working example',
+    );
+    for (const [, id] of canvases) {
+      assert.ok(destinations.has('/story/' + id), file + ' embeds ' + id);
+      if (examples.has(id)) linked.add(id);
+    }
+    const template = canvases
+      .filter(([, id]) => examples.has(id))
+      .map(([, id]) =>
+        read(
+          destinations.get('/story/' + id).replace(/\.stories\.js$/u, '.twig'),
+        ),
+      )
+      .join('\n');
+    for (const [, name] of template.matchAll(/emulsify-ui-kit:([\w-]+)/gu)) {
+      assert.ok(
+        components.some((item) => item.name === name),
+        file + ' uses ' + name,
+      );
+    }
+    for (const [, route] of (source + template).matchAll(
+      /\?path=([^"'&#\s]+)/gu,
+    )) {
+      assert.ok(destinations.has(route), file + ' links to ' + route);
+    }
+    for (const [, route, label] of source.matchAll(
+      /<a\b[^>]*href="\.\/\?path=(\/docs\/(?:components|layout)-[^"]+)"[^>]*>([^<]+)<\/a>/gu,
+    )) {
+      const path = dirname(destinations.get(route));
+      const item = [...components, ...layouts].find(
+        (entry) => entry.path === path,
+      );
+      assert.ok(item, file + ' names ' + label);
+      assert.equal(
+        label,
+        labels[item.name] ?? item.title,
+        file + ' links to ' + path,
+      );
+      covered.add(item.name);
+    }
+  }
+  assert.deepEqual(linked, examples, 'Link every composition from a pattern');
+
+  // Behaviors also include decorative effects. Native controls and wrappers
+  // of Base Navigation and Offcanvas may have no behavior file of their own.
+  const exceptions = {
+    'audio-player':
+      'Playback and transcript choices belong to a media pattern.',
+    base: 'Internal navigation primitive with no standalone story.',
+    code: 'Copies a code sample within technical documentation.',
+    embed: 'The embedded provider owns the interactive content.',
+    gallery:
+      'Opens media in a viewer, outside the listing and disclosure tasks.',
+    hero: 'The behavior adds an entrance and pointer light.',
+    logo: 'An optional home link on the site identity.',
+    slider: 'Moves through slides in a media collection.',
+    'stats-group': 'The behavior animates numbers as they appear.',
+    video: 'Playback, captions and transcripts belong to a media pattern.',
+  };
+  const missing = components.filter(
+    ({ name, behavior, includes, path }) =>
+      !covered.has(name) &&
+      (behavior ||
+        includes.some((part) => ['base', 'offcanvas'].includes(part)) ||
+        /<(?:a|audio|button|details|dialog|form|iframe|input|select|textarea|video)\b/u.test(
+          read(path + '/' + name + '.twig'),
+        )),
+  );
+  for (const reason of Object.values(exceptions)) assert.ok(reason.trim());
+  assert.deepEqual(
+    missing.map(({ name }) => name).sort(),
+    Object.keys(exceptions).sort(),
+    'Link each interactive component or give a reason. Remove stale exceptions.',
+  );
 });
