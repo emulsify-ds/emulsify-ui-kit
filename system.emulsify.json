@@ -1032,8 +1032,7 @@
         {
           "name": "forms",
           "structure": "components",
-          "required": true,
-          "dependency": ["cta", "icon"],
+          "dependency": ["cta", "heading", "icon"],
           "npmDependencies": { "@github/combobox-nav": "^3.0.2" }
         },
         {
@@ -1060,12 +1059,11 @@
         {
           "name": "header",
           "structure": "components",
-          "dependency": ["cta", "forms/search", "logo", "navigation/base", "navigation/main", "offcanvas"]
+          "dependency": ["cta", "forms/search", "logo", "navigation/main", "offcanvas"]
         },
         {
           "name": "heading",
           "structure": "components",
-          "required": true,
           "dependency": []
         },
         {
@@ -1076,13 +1074,11 @@
         {
           "name": "icon",
           "structure": "components",
-          "required": true,
           "dependency": []
         },
         {
           "name": "image",
           "structure": "components",
-          "required": true,
           "dependency": []
         },
         {
@@ -1093,7 +1089,6 @@
         {
           "name": "list",
           "structure": "components",
-          "required": true,
           "dependency": ["icon"]
         },
         {
@@ -1114,19 +1109,17 @@
         {
           "name": "navigation/base",
           "structure": "components",
-          "required": true,
           "dependency": ["cta"]
         },
         {
           "name": "navigation/breadcrumbs",
           "structure": "components",
-          "required": true,
           "dependency": ["navigation/base"]
         },
         {
           "name": "navigation/jump-menu",
           "structure": "components",
-          "dependency": ["callout", "heading", "hero", "media-box", "navigation/base"]
+          "dependency": ["heading", "navigation/base"]
         },
         {
           "name": "navigation/language",
@@ -1136,13 +1129,11 @@
         {
           "name": "navigation/main",
           "structure": "components",
-          "required": true,
           "dependency": ["navigation/base"]
         },
         {
           "name": "navigation/pager",
           "structure": "components",
-          "required": true,
           "dependency": ["navigation/base"]
         },
         {
@@ -1153,7 +1144,6 @@
         {
           "name": "navigation/social",
           "structure": "components",
-          "required": true,
           "dependency": ["icon", "navigation/base"]
         },
         {
@@ -1169,7 +1159,7 @@
         {
           "name": "page-title",
           "structure": "components",
-          "dependency": ["cta", "heading", "image", "navigation/breadcrumbs"]
+          "dependency": ["cta", "heading"]
         },
         {
           "name": "process-list",
@@ -1194,19 +1184,17 @@
         {
           "name": "status",
           "structure": "components",
-          "required": true,
           "dependency": ["cta", "icon"]
         },
         {
           "name": "table",
           "structure": "components",
-          "required": true,
           "dependency": []
         },
         {
           "name": "tabs",
           "structure": "components",
-          "dependency": ["accordion", "cta", "heading", "media-box", "table", "teaser"]
+          "dependency": ["cta", "heading"]
         },
         {
           "name": "tags",
@@ -1216,13 +1204,11 @@
         {
           "name": "teaser",
           "structure": "components",
-          "required": true,
           "dependency": ["cta", "heading", "icon", "image", "text"]
         },
         {
           "name": "text",
           "structure": "components",
-          "required": true,
           "dependency": []
         },
         {
@@ -1238,7 +1224,6 @@
         {
           "name": "video",
           "structure": "components",
-          "required": true,
           "dependency": ["icon", "image"]
         }
       ]

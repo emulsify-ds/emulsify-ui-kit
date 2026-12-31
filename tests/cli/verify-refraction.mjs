@@ -41,10 +41,14 @@ for (const file of files) {
 
 if (air) {
   // Relative URLs resolve from the consuming sheet. These are one level apart.
-  assert.ok(references.has(`${root}/video/video.css#emulsify-lens`));
-  assert.ok(
-    references.has(`${root}/navigation/main/main.css#emulsify-lens-large`),
-  );
+  const samples =
+    process.env.STARTER_ESSENTIALS === 'true'
+      ? ['cta/cta.css', 'navigation/jump-menu/jump-menu.css']
+      : ['video/video.css', 'navigation/main/main.css'];
+  for (const [index, id] of [...filters].entries()) {
+    const reference = `${root}/${samples[index]}#${id}`;
+    assert.ok(references.has(reference), reference);
+  }
   const svg = readFileSync(asset, 'utf8');
   const ids = Array.from(
     svg.matchAll(/<filter\b[^>]*\bid="([^"]+)"/gu),

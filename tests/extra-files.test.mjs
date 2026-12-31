@@ -206,6 +206,52 @@ function runtimeIssues(variant, readSource = read) {
   return issues;
 }
 
+test('Base, Layout and standalone previews need no extra components', () => {
+  const { components, sources, general, resolve } = installSources(
+    manifest.variants[0],
+  );
+  const entries = new Map(
+    components.map(({ entry, directory }) => [
+      entry.name,
+      { entry, directory },
+    ]),
+  );
+  const issues = new Set();
+  for (const { entry } of components) {
+    assert.ok(!entry.required, entry.name + ' must be optional');
+    const names = new Set([entry.name]);
+    for (const name of names) {
+      for (const dependency of entries.get(name).entry.dependency)
+        names.add(dependency);
+    }
+    entries.get(entry.name).installed = Array.from(
+      names,
+      (name) => entries.get(name).directory + '/',
+    );
+  }
+  for (const file of sources) {
+    if (!/\.(js|twig|scss)$/.test(file) || file.endsWith('.test.js')) continue;
+    // Check both a nested component on its own and its parent folder.
+    const installs = general.has(file)
+      ? [[]]
+      : [...entries.values()]
+          .filter(({ directory }) => file.startsWith(directory + '/'))
+          .map(({ installed }) => installed);
+    if (!installs.length) continue;
+    for (const specifier of references(file, read(file))) {
+      const target = resolve(file, specifier);
+      if (!target?.startsWith('src/components/') || general.has(target))
+        continue;
+      if (
+        installs.some((paths) => !paths.some((path) => target.startsWith(path)))
+      ) {
+        issues.add(file + ' requires unavailable ' + target);
+      }
+    }
+  }
+  assert.deepEqual([...issues], []);
+});
+
 test('component dependencies match runtime Twig, Sass and JavaScript imports', () => {
   for (const variant of manifest.variants)
     assert.deepEqual(runtimeIssues(variant), []);
@@ -250,7 +296,7 @@ test('imports cannot make a tool mandatory or require another tool or component'
     'src/util/behaviors.js': "export * from './skin-builder.js';",
     [guide]: "import '../../util/colorway-builder.js'; // required",
     'src/base/icons/sb-icons.scss': "@use './sb-material-symbols';",
-    'src/base/icons/icons.twig':
+    'src/base/typography/link-underlines.twig':
       "{% include '@base/icons/material-symbols.twig' %}",
     'src/base/icons/material-symbols.twig':
       "{{ include('emulsify-ui-kit:hero') }}",
@@ -260,8 +306,8 @@ test('imports cannot make a tool mandatory or require another tool or component'
   assert.deepEqual(checkExtras(variant, (file) => edits[file] ?? '').sort(), [
     'colorway-builder: src/util/zip-store.js requires undeclared src/util/skin-builder.js',
     'icon-browser: src/base/icons/material-symbols.twig requires undeclared src/components/hero/hero.twig',
-    'src/base/icons/icons.twig requires optional file src/base/icons/material-symbols.twig',
     'src/base/icons/sb-icons.scss requires optional file src/base/icons/sb-material-symbols.scss',
+    'src/base/typography/link-underlines.twig requires optional file src/base/icons/material-symbols.twig',
     guide + ' requires optional file src/util/colorway-builder.js',
     'src/util/behaviors.js requires optional file src/util/skin-builder.js',
   ]);

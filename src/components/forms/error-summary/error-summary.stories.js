@@ -11,13 +11,9 @@ import {
 } from '../../../util/storybookContainer.js';
 import { createContainerWidthControls } from '../../../util/storybookContainerControls.js';
 import { loadFormInputIcons } from '../../../util/storybookFormInputIcons.js';
-import ctaTwig from '../../cta/cta.twig';
-import inputTwig from '../form-input/form-input.twig';
-import formTwig from '../forms.twig';
 import schema from './error-summary.component.yml';
 import docs from './error-summary.docs.js';
 import template from './error-summary.twig';
-import '../form-input/form-input.js';
 import './error-summary.js';
 
 const componentName = 'Error Summary';
@@ -26,31 +22,33 @@ const width = createContainerWidthControls({
   defaultWidth: 'narrow',
 });
 const fixture = argsFromSchema(schema.props);
-const fields = [
-  {
-    form_input__type: 'email',
-    form_input__label: 'Email address',
-    form_input__value: 'reader@example',
-    form_input__autocomplete: 'email',
-  },
-  {
-    form_input__type: 'radios',
-    form_input__label: 'Workshop session',
-    form_input__options: [
-      { value: 'morning', label: 'Morning' },
-      { value: 'afternoon', label: 'Afternoon' },
-    ],
-  },
-  {
-    form_input__type: 'tags',
-    form_input__label: 'Topics',
-    form_input__help: 'Add a topic or choose a suggestion.',
-    form_input__options: [
-      { value: 'bookbinding', label: 'Bookbinding' },
-      { value: 'printmaking', label: 'Printmaking' },
-    ],
-  },
-];
+
+// The kit adds enhanced fields. In a theme, every link still has a target.
+const [example] = Object.values(
+  import.meta.glob(
+    '/src/storybook/examples/components/error-summary.component.js',
+    { eager: true },
+  ),
+);
+
+function nativeForm(items) {
+  const [email, session, topics] = items;
+  return `<form aria-label="Workshop registration" method="dialog">
+    <p><label for="${email.target}">Email address</label>
+      <input id="${email.target}" type="email" autocomplete="email" value="reader@example" required aria-invalid="true" aria-describedby="${email.target}-error">
+      <span id="${email.target}-error">${email.message}</span></p>
+    <fieldset id="${session.target}" aria-describedby="${session.target}-error">
+      <legend>Workshop session</legend>
+      <label><input type="radio" name="session" value="morning" required> Morning</label>
+      <label><input type="radio" name="session" value="afternoon" required> Afternoon</label>
+      <p id="${session.target}-error">${session.message}</p>
+    </fieldset>
+    <p><label for="${topics.target}">Topics</label>
+      <input id="${topics.target}" required aria-invalid="true" aria-describedby="${topics.target}-error">
+      <span id="${topics.target}-error">${topics.message}</span></p>
+    <button type="submit">Save registration</button>
+  </form>`;
+}
 
 function renderPreview({
   error_summary__heading,
@@ -64,30 +62,8 @@ function renderPreview({
     error_summary__autofocus,
     error_summary__id: 'error-summary-preview',
   });
-  const controls = fixture.error_summary__items.map(
-    ({ message, target }, index) =>
-      inputTwig({
-        ...fields[index],
-        form_input__id: target,
-        form_input__name: target,
-        form_input__error: message,
-        form_input__required: true,
-      }),
-  );
-  const submit = ctaTwig({
-    cta__element: 'button',
-    cta__button_type: 'submit',
-    cta__modifiers: ['primary'],
-    cta__text: 'Save registration',
-  });
-
-  return (
-    summary +
-    formTwig({
-      forms__attributes: { 'aria-label': 'Workshop registration' },
-      forms__fields_content: controls.join('') + submit,
-    })
-  );
+  const form = example?.registrationForm ?? nativeForm;
+  return summary + form(fixture.error_summary__items);
 }
 
 export default {

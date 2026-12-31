@@ -14465,12 +14465,8 @@
         }
       ],
       "includes": [
-        "accordion",
         "cta",
-        "heading",
-        "media-box",
-        "table",
-        "teaser"
+        "heading"
       ],
       "behavior": "emulsifyTabs",
       "docs": "src/components/tabs/tabs.docs.js",

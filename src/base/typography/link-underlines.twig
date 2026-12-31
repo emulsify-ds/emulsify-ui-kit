@@ -4,12 +4,27 @@
   { heading: 'Wrapped', text: 'Explore the colors, spacing and type styles in the token reference', story: 'base-token-reference--token-reference' },
   { heading: 'Right to left', text: 'Motion', story: 'base-motion--motion', dir: 'rtl' },
 ] %}
+{# Only show Grow when the project has the clean CTA that implements it. #}
+{% set actions = [] %}
+{% for sample in link_underlines__samples %}
+  {% set action -%}
+    {{ include('emulsify-ui-kit:cta', {
+      cta__text: sample.text,
+      cta__url: './?path=/story/' ~ sample.story,
+      cta__modifiers: ['clean'],
+      cta__attributes: { target: '_top' },
+    }, {with_context: false, ignore_missing: true}) }}
+  {%- endset %}
+  {% if action is not empty %}
+    {% set actions = actions|merge([action]) %}
+  {% endif %}
+{% endfor %}
 {% set link_underlines__grid_attributes = { class: bem('sb-token-grid'), role: 'list' } %}
 {% set link_underlines__card_attributes = { class: bem('sb-token-card') } %}
 {% set content %}
   <h1>Link underlines</h1>
   <p>In Air or Classic, hover over each link or press Tab to focus it. Try the same links with reduced motion or Structure only to see them without animation.</p>
-  {% for effect in ['Sweep', 'Grow'] %}
+  {% for effect in (actions is empty ? ['Sweep'] : ['Sweep', 'Grow']) %}
     <h2>{{ effect }}</h2>
     {% if effect == 'Sweep' %}
       <p>Body links start underlined. The line shrinks toward the end of the text, then grows back from the start.</p>
@@ -30,12 +45,7 @@
               } %}
               <a {{ add_attributes(link_underlines__link_attributes) }}>{{ sample.text }}</a>
             {% else %}
-              {{ include('emulsify-ui-kit:cta', {
-                cta__text: sample.text,
-                cta__url: url,
-                cta__modifiers: ['clean'],
-                cta__attributes: { target: '_top' },
-              }, with_context: false) }}
+              {{ actions[loop.index0] }}
             {% endif %}
           </p>
         </li>

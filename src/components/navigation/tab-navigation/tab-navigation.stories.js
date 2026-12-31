@@ -3,7 +3,6 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
-import grid from '../../../layout/grid/grid.twig';
 import { argsFromSchema } from '../../../util/argsFromSchema.js';
 import {
   storybookContainerContext,
@@ -11,13 +10,6 @@ import {
 } from '../../../util/storybookContainer.js';
 import { createContainerWidthControls } from '../../../util/storybookContainerControls.js';
 import { loadStorybookIcons } from '../../../util/storybookIcons.js';
-import '../../cta/cta.js';
-import cta from '../../cta/cta.twig';
-import formElement from '../../forms/_form-element.twig';
-import formLabel from '../../forms/_form-label.twig';
-import input from '../../forms/_input.twig';
-import forms from '../../forms/forms.twig';
-import heading from '../../heading/heading.twig';
 import '../base/base.js';
 import schema from './tab-navigation.component.yml';
 import docs from './tab-navigation.docs.js';
@@ -27,86 +19,20 @@ const width = createContainerWidthControls({ componentName: schema.name });
 const fixture = argsFromSchema(schema.props);
 const content = fixture.tab_navigation__items;
 
-// The Tabs widget is optional in a theme that installs Tab Navigation.
-const comparison = import.meta.env
-  ? import.meta.glob(['../../tabs/tabs.twig', '../../tabs/tabs.js'], {
-      eager: true,
-    })
-  : {};
-const tabs = comparison['../../tabs/tabs.twig']?.default;
+// Only the kit ships the comparisons with Forms and Tabs.
+const [example] = Object.values(
+  import.meta.glob(
+    '/src/storybook/examples/components/tab-navigation.component.js',
+    { eager: true },
+  ),
+);
 const previews = {
   account: 'Account',
   content: 'Content',
   secondRow: 'Second Row',
   manyLinks: 'Many Links',
-  ...(tabs && { besideTabs: 'Beside Tabs' }),
+  ...(example && { besideTabs: 'Beside Tabs' }),
 };
-
-function accountForm() {
-  const id = 'password-reset-email';
-  const email = formElement({
-    label_display: 'before',
-    label: formLabel({
-      title: 'Email address',
-      form_label__attributes: { for: id },
-    }),
-    children: input({
-      input__attributes: { id, type: 'email', autocomplete: 'email' },
-    }),
-  });
-  return forms({
-    forms__attributes: {
-      'aria-label': 'Reset your password',
-      // The preview never submits an address to a server.
-      method: 'dialog',
-      style: 'max-inline-size: 28rem; margin: var(--space-24) auto 0',
-    },
-    forms__fields_content:
-      email +
-      cta({
-        cta__element: 'button',
-        cta__button_type: 'submit',
-        cta__text: 'Send reset link',
-        cta__modifiers: ['primary'],
-      }),
-  });
-}
-
-function besideTabs(navigation, alignment) {
-  const panels = {
-    View: 'Read the published article.',
-    Edit: 'Change the title or body of the article.',
-    Revisions: 'Compare the last two versions.',
-    Delete: 'Review the article before deleting it.',
-  };
-  const widget = tabs({
-    tabs__id: 'article-tasks',
-    tabs__label: 'Article tasks',
-    tabs__alignment: alignment,
-    tabs__width: 'full',
-    tabs__spacing: 'none',
-    tabs__active: 'edit',
-    tabs__items: content.map(({ title }) => ({
-      id: title.toLowerCase(),
-      label: title,
-      content: panels[title],
-    })),
-  });
-  const column = (title, bar) => {
-    const label = heading({
-      heading__level: 2,
-      heading__modifiers: ['h4'],
-      heading__attributes: { style: 'margin-block-end: var(--space-16)' },
-      heading__content: title,
-    });
-    return `<div>${label}${bar}</div>`;
-  };
-  return grid({
-    grid__columns: 2,
-    grid__content:
-      column('Tab Navigation', navigation) + column('Tabs', widget),
-  });
-}
 
 function render({ tabNavigationPreview: preview, tab_navigation__alignment }) {
   const props = {
@@ -124,7 +50,7 @@ function render({ tabNavigationPreview: preview, tab_navigation__alignment }) {
         { title: 'Reset your password', url: '/user/password', current: true },
       ],
     });
-    return navigation + accountForm();
+    return navigation + (example?.accountForm() ?? '');
   }
   if (preview === 'secondRow') {
     return template({
@@ -155,8 +81,8 @@ function render({ tabNavigationPreview: preview, tab_navigation__alignment }) {
     });
   }
   const navigation = template(props);
-  return preview === 'besideTabs' && tabs
-    ? besideTabs(navigation, tab_navigation__alignment)
+  return preview === 'besideTabs' && example
+    ? example.besideTabs(navigation, tab_navigation__alignment, content)
     : navigation;
 }
 

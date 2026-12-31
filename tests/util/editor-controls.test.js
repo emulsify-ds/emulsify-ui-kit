@@ -2,18 +2,14 @@
  * @file Both full and selective installs use the same editor field contracts.
  */
 
+import { globSync } from 'node:fs';
 import { createTwigTestRenderer } from '../helpers/twig.js';
 
 describe.each([false, true])(
   'optional editor components omitted: %s',
   (omit) => {
-    const { compileTemplate } = createTwigTestRenderer({
-      exclude: omit
-        ? [
-            'src/components/forms/form-input/form-input.twig',
-            'src/components/disclosure/disclosure.twig',
-          ]
-        : [],
+    const { compileTemplate, loadTemplate } = createTwigTestRenderer({
+      exclude: omit ? globSync('src/components/**/*.twig') : [],
     });
     const render = compileTemplate(`
     {% import '@base/_editor-controls.twig' as ui %}
@@ -32,6 +28,21 @@ describe.each([false, true])(
     {% endset %}
     {{ ui.group('Draft', contents, {'data-group': true}, true) }}
   `);
+
+    test('Base demos work with the installed components', () => {
+      const root = document.createElement('div');
+      root.innerHTML = loadTemplate('@base/motion/motion.twig').render({});
+      const replay = root.querySelector('button.js-motion-replay');
+      expect(replay.textContent.trim()).toBe('Replay timings');
+      expect(replay.getAttribute('aria-controls')).toBe('motion-timings');
+      expect(replay.classList.contains('cta')).toBe(!omit);
+      root.innerHTML = loadTemplate(
+        '@base/typography/link-underlines.twig',
+      ).render({});
+      expect(root.querySelectorAll('a[href]')).toHaveLength(omit ? 3 : 6);
+      expect(root.querySelectorAll('.cta')).toHaveLength(omit ? 0 : 3);
+      expect(root.textContent.includes('clean CTA')).toBe(!omit);
+    });
 
     test('renders the contrast matrix with row and column scopes', () => {
       const table = compileTemplate(

@@ -86,6 +86,8 @@ Air is the default skin for builds and Storybook. It uses Mona Sans, glass surfa
 
 The CLI records `system.skin` in `project.emulsify.json`. Use `emulsify skin list` to see available and installed skins, `emulsify skin use none` to disable the design, and `emulsify skin remove classic` to remove an inactive, unmodified Classic and its unshared assets.
 
+Base and Layout no longer install a default set of components. Select the components your templates use, or use `--all` to get every component. The CLI follows runtime dependencies and copies nested components with their parent. The public Storybook keeps its multi-component examples. Installed previews work without those examples.
+
 Install with `--colorways cast-iron,sea-salt` to limit named colorways. Omitting the flag installs all four. Use `--skin none --colorways none` for structure alone on System colors. Manage named colorways with `emulsify colorway list`, `emulsify colorway add blue-plate`, and `emulsify colorway remove blue-plate`. [Set up the token build](../README.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build` after installation and each colorway change.
 
 Each component’s `_<name>-skin.scss` is a slot that Emulsify Core 5.0 or later fills from `skins/<skin>/` beside it. Keep skin metadata, shared Sass and token sources in `src/skins/<skin>/`. Move local design changes into the corresponding modules in your own skin, and make it extend Classic when you want to keep its other styles.

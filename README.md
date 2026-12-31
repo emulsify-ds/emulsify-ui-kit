@@ -39,7 +39,7 @@ npm install --allow-git=root "@emulsify/core@$core"
 
 After the last npm install, check `package.json` and the root entry and Core `resolved` URL in `package-lock.json` against `$core`. npm 11 can turn the HTTPS URL into a GitHub shorthand or an SSH URL. Restore the full `git+https` URL with the pinned commit in those fields if needed, then run `npm ci --allow-git=root` and check that the lock stays unchanged.
 
-Choose the design, tools and guides when running `emulsify system install`. The `--all` flag selects every component. Choose Storybook extras separately.
+Choose the design, tools and guides when running `emulsify system install`. Base and Layout require no components. Choose components individually or use `--all` for the whole kit. CTA adds Icon. Tabs adds Heading, CTA and Icon. Installing a parent such as Forms also copies its nested components. Choose Storybook extras separately.
 
 | Install flags | Result |
 | --- | --- |
