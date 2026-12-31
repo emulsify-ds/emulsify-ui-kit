@@ -352,6 +352,8 @@ Component color overrides such as `--forms-control-border` and `--aside-backgrou
 
 ### Typography and other properties
 
+Classic’s H1 now reaches 48px on wide layouts, up from Normalize’s 32px at the default root size. Check line breaks in Page Title and remove workarounds for the smaller H1. Use `heading__level` for the page outline and `heading__modifiers: ['h4']` when an H1 needs the H4 size.
+
 | 1.x property | 2.0 property or Sass API |
 | --- | --- |
 | `--font-family-{key}` | `--ff-{key}` or `font-family($key)` |

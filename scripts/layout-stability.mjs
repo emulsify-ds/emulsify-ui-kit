@@ -65,9 +65,14 @@ const heroViewports = [
   // At 200% desktop zoom a 1280 × 800 window has half as many CSS pixels.
   { width: 640, height: 400, deviceScaleFactor: 2 },
 ];
+const checkType = ['air', 'classic'].includes(values.skin ?? 'air');
+const headingArgs = 'heading__level:1;headingSize:h4';
 const checks = [
   ...storyPreviews(stories),
   rollingStats,
+  ...(checkType
+    ? [{ id: 'components-typography-heading--heading', args: headingArgs }]
+    : []),
   {
     id: 'components-cta--cta',
     args: 'cta__element:button;ctaIcon:arrow-left;cta__icon_position:left',
@@ -123,6 +128,25 @@ for (const viewport of [...viewports, { width: 768, height: 768 }]) {
 }
 const threshold = 0.1;
 const clsAllowlist = {};
+
+// Compare the modifier to a regular H4 in the same sizing container.
+// Both must follow the skin's scale, even where the size is fluid.
+function checkHeadingSize() {
+  const heading = document.querySelector(
+    '#storybook-root h1.heading[data-heading-style="h4"]',
+  );
+  if (!heading) return ['Expected an H1 with the H4 modifier'];
+  const reference = document.createElement('h4');
+  reference.className = 'heading';
+  reference.dataset.headingStyle = 'h4';
+  heading.after(reference);
+  const expected = getComputedStyle(reference).fontSize;
+  const actual = getComputedStyle(heading).fontSize;
+  reference.remove();
+  return actual === expected
+    ? []
+    : [`H1 with the H4 modifier is ${actual}, expected H4's ${expected}`];
+}
 
 // CLS discounts recent input. Sample the following content on every frame
 // to catch a panel briefly pushing the page down while opening or closing.
@@ -553,6 +577,10 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
     for (const problem of await page.evaluate(checkFontCoverage))
       issues.add(problem);
     if (example) measurements.fonts = await measureFonts(page, values, issues);
+    if (args === headingArgs) {
+      for (const problem of await page.evaluate(checkHeadingSize))
+        issues.add(problem);
+    }
     if (openers.has(id)) {
       for (const problem of await page.evaluate(checkHero, args))
         issues.add(problem);
