@@ -51,6 +51,8 @@ Copy the example from a component’s **Integration** section. Use your theme’
 }, with_context: false) }}
 ```
 
+Run `emulsify component list --installed` to see what your theme has. The CLI also installs [a guide for agents](docs/agents/using-the-kit.md) at `docs/emulsify-ui-kit.md`, beside the skin and colorway guides.
+
 [Find installed components and their props](docs/existing-projects.md#use-installed-components) · [Choose components by task](docs/storybook-conventions.md#patterns)
 
 ### Drupal

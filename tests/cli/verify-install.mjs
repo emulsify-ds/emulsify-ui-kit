@@ -4,6 +4,7 @@
  */
 
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   existsSync,
@@ -73,6 +74,34 @@ function verifySource(path) {
 }
 for (const filename of ['components.json', 'components.summary.json']) {
   verifySource(join('src', 'components', filename));
+}
+
+// The indexes describe the whole kit. The CLI lists this theme's selection.
+const inventory = JSON.parse(
+  execFileSync('emulsify', ['component', 'list', '--json'], {
+    encoding: 'utf8',
+  }),
+);
+assert.deepEqual(
+  new Set(inventory.installed.map((name) => 'component:' + name)),
+  new Set(
+    lock.installedOwners.filter((owner) => owner.startsWith('component:')),
+  ),
+);
+for (const file of variant.files.filter(({ path }) =>
+  path.startsWith('./docs/agents/'),
+)) {
+  const path = join(file.destinationPath);
+  assert.deepEqual(lock.files[path]?.owners, ['file:' + file.name], path);
+  const source = readFileSync(join(kit, file.path), 'utf8');
+  assert.equal(
+    readFileSync(path, 'utf8'),
+    source.replaceAll(`'${manifest.name}:`, `'${project.machineName}:`),
+    path,
+  );
+}
+for (const path of ['AGENTS.md', 'CLAUDE.md']) {
+  assert.ok(!lock.files[path], path + ' belongs to the project');
 }
 
 // The starter owns its entry points. Installing the kit must only manage the

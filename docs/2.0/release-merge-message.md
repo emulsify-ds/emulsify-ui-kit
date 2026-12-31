@@ -28,7 +28,8 @@ Eight Patterns guides compare components and show them working together in live 
 The Accessibility guide links dated checks to their evidence and lists known limitations.
 Structure only keeps layout, System states and keyboard focus. A bare install omits skin scripts,
 fonts and textures. Keep the kit’s Vite extension and exclude preview media from deployment.
-Two agent guides and a generated component map walk through creating a skin and a colorway.
+Themes receive docs/emulsify-ui-kit.md and guides to creating skins and colorways.
+Run emulsify component list --installed to check which indexed components the project has.
 Emergency actions keep their text readable as focus and hover change. Accordion
 answers stay clear of the toggle’s focus ring. The optional Hero entrance plays once on cold
 loads and keeps the heading and media visible. Air and Classic fade panels and entrances with

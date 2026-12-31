@@ -124,6 +124,10 @@ test('the compact index matches the full index and the published usage guidance'
   );
   assert.equal(summary.version, index.version);
   assert.equal(summary.componentIdFormat, index.componentIdFormat);
+  for (const { note } of [index, summary]) {
+    assert.match(note, /whole kit/i);
+    assert.match(note, /emulsify component list --installed/);
+  }
   const fields = [
     'name',
     'title',

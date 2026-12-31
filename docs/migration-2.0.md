@@ -192,6 +192,8 @@ Rebuild Drupal caches. Test the deployed theme with `src/` absent. Check a real 
 
 Commit `emulsify.lock.json` alongside `project.emulsify.json`. The lock records the repository, checkout, installed selections and each file's owner and SHA-256 after the CLI rewrites component IDs. Keep the lock across `emulsify system detach`, then repeat the install with your chosen flags and checkout.
 
+After reinstalling, run `emulsify component list --installed`. The two indexes still describe the whole kit. The CLI adds [the theme guide](agents/using-the-kit.md) at `docs/emulsify-ui-kit.md`, with `docs/create-a-skin.md` and `docs/create-a-colorway.md` beside it. Review any local files at those paths. Add the guide’s opening instruction to your project’s agent instructions if you use them.
+
 **Reinstalling a preview with a default component set.** The CLI keeps your installed components. Installing only Base and Layout leaves optional component files at their previous revisions. Refresh the components you already use to pick up the new WebP, avatar and video paths. Check the saved list before the loop. Compare files the CLI keeps with its cached copies, including schemas changed by previous builds.
 
 ```sh

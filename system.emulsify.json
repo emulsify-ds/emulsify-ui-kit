@@ -488,6 +488,24 @@
           "description": "Compact index for choosing components and layout primitives."
         },
         {
+          "name": "using-the-kit",
+          "path": "./docs/agents/using-the-kit.md",
+          "destinationPath": "./docs/emulsify-ui-kit.md",
+          "description": "Find installed components, integrate them with Drupal and WordPress, and check theme changes."
+        },
+        {
+          "name": "create-a-skin",
+          "path": "./docs/agents/create-a-skin.md",
+          "destinationPath": "./docs/create-a-skin.md",
+          "description": "Create and verify a skin in the installed theme."
+        },
+        {
+          "name": "create-a-colorway",
+          "path": "./docs/agents/create-a-colorway.md",
+          "destinationPath": "./docs/create-a-colorway.md",
+          "description": "Build and check a colorway in the installed theme."
+        },
+        {
           "name": "configma",
           "path": "./config/configma.json",
           "destinationPath": "./config/configma.json",

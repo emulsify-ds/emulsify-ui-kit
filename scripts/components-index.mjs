@@ -286,7 +286,7 @@ export function generateComponentIndexes(root = process.cwd()) {
   const data = {
     version,
     componentIdFormat: '<theme machine name>:<name>',
-    note: 'Lists component and layout contracts, including their styling API. An installed theme may contain only some of these entries.',
+    note: 'Contracts and styling for the whole kit. Run emulsify component list --installed to check your theme.',
     components: [...paths.keys()]
       .sort()
       .map((name) => withStyling(components.get(paths.get(name)))),
@@ -317,7 +317,7 @@ export function generateComponentIndexes(root = process.cwd()) {
     [componentSummaryPath]: formatComponentSummary({
       version,
       componentIdFormat: data.componentIdFormat,
-      note: 'Check installation. See components.json for contracts.',
+      note: 'Whole kit. Check emulsify component list --installed. See components.json for contracts.',
       components: data.components.map(summarize),
       layouts: data.layouts.map(summarize),
     }),
