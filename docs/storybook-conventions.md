@@ -5,6 +5,7 @@
 - The standalone Storybook canvas supplies a main landmark. Set `parameters.hasPageMain: true` for a full-page story that renders its own main landmark.
 - Build Base token previews from `src/base/tokens/tokens.json` and use the copy controls in `src/util/_copy-usage.twig` for token examples.
 - Write stories without JSX. Omit the story for components marked `noUi: true`. Use the `autodocs` tag and source `parameters.docs` from the sibling `.docs.js` file. Match any status tag to the component’s YAML. Put standalone MDX pages under `src/storybook/` and prefix their stylesheets with `sb-` for Storybook-only output.
+- On component and layout Docs pages, show the title, subtitle and any status notice, then the live example. In the [kit preview](../config/emulsify-core/storybook/preview.js), keep `Primary` before `Description` so readers can try the component on the first screen. Follow the description with Controls and any additional stories.
 - Export one story per component or layout. Match its displayed name and ID suffix to the title’s final segment. Use the controls to show display options. Base, Teaser → Examples and the Form Inputs catalog can have multiple stories. Forms also has a Kitchen sink on backgrounds story that shows both variations together. Layout → Container has one extra story, Gradients, to compare None and Options 1–3 side by side with shared texture controls.
 - Teaser keeps its configurable story and groups content and layout examples under Teaser → Examples. Workshops and Resources share the grid partial used on News Post and expose width and column controls. Each example follows the toolbar unless the example deliberately combines several backgrounds.
 - Use `Components/Typography/Heading`, `Components/Typography/List` and `Components/Typography/Text` for the three typography stories. Typography groups them in the sidebar only. Keep their source in `src/components/heading`, `src/components/list` and `src/components/text`, with the schema group `Components`. Use the [new story and Docs IDs](migration-2.0.md#storybook) for links.
@@ -30,9 +31,9 @@
 
 ## Add a tool or guide
 
-The kit previews all three [Storybook tools](../README.md#choose-storybook-tools). In an installed project, run `emulsify extra add tools` for all three or `emulsify extra add skin-builder` for one. Restart Storybook.
+The kit previews all three [Storybook tools](existing-projects.md#choose-storybook-tools). In an installed project, run `emulsify extra add tools` for all three or `emulsify extra add skin-builder` for one. Restart Storybook.
 
-For an installed project, [choose a guide by install name](../README.md#choose-storybook-guides) or run `emulsify extra add guides` for all eight Patterns pages, Theming and Placement. [Enable Storybook and build](../README.md#3-enable-storybook-and-build). Core discovers MDX in the `examples` root with Docs enabled. [Check the live examples](#verify-installed-previews) in the browser after building.
+For an installed project, [choose a guide by install name](existing-projects.md#choose-storybook-guides) or run `emulsify extra add guides` for all eight Patterns pages, Theming and Placement. [Enable Storybook and build](existing-projects.md#3-enable-storybook-and-build). Core discovers MDX in the `examples` root with Docs enabled. [Check the live examples](#verify-installed-previews) in the browser after building.
 
 1. Add the story or MDX page, templates, styles, helpers and tests. Use an `sb-` stylesheet for optional styles so Base builds without the tool.
 2. In [system.emulsify.json](../system.emulsify.json), add an item to the variant’s `extras.items`. Set `name`, `label`, `description` and `group`. Use `tools`, `guides` or declare a new group in `extras.groups`. List the item’s `files` and `directories`, including files nested under shared folders. List required components in `dependency`. Declare shared files in every extra that uses them. For example, both builders list `src/base/utility/sb-builder-controls.scss` so their button rows keep their spacing when installed separately.
@@ -76,13 +77,13 @@ To check a branch, open **Actions → Deploy Emulsify site to Pages → Run work
 
 ## Verify installed previews
 
-The CLI installs `config/emulsify-core/storybook/kit/` for every project, including Structure only. The [two project files](../README.md#3-enable-storybook-and-build) load it when present and let Storybook start before the kit is installed. Keep project customizations alongside `kit/` so an update can refresh the shared files.
+The CLI installs `config/emulsify-core/storybook/kit/` for every project, including Structure only. The [two project files](existing-projects.md#3-enable-storybook-and-build) load it when present and let Storybook start before the kit is installed. Keep project customizations alongside `kit/` so an update can refresh the shared files.
 
 - [`kit/main.js`](../config/emulsify-core/storybook/kit/main.js) registers Docs and the toolbar addon. It keeps Core’s static directories for photos and other assets and serves the [local Embed frames](../config/emulsify-core/storybook/kit/embed/) under `/embed`.
 - [`kit/preview.js`](../config/emulsify-core/storybook/kit/preview.js) sets up the skin, colorway and variation controls, including draft previews. It reads the installed colorway names, order and default from generated tokens. Canvas supplies a `main` landmark unless a story sets `parameters.hasPageMain`. Docs manages its own landmarks.
 - The preview makes `Drupal.behaviors` and `once` available before direct story imports. It reads `project.platform` from `project.emulsify.json`. Core attaches behaviors for Drupal. For WordPress and standalone Twig, the preview loads the kit’s shim and attaches behaviors after render and when Controls replace the markup. The [site’s scripts](../README.md#load-component-behaviors-outside-drupal) load separately.
 
-In Canvas and Docs, switch skin and colorway, check Hero’s photo and play Embed. Open Accordion directly and use Enter to expand an item and Space to collapse it. Repeat after changing a control and returning from another story. For accessibility scans, [load axe inside the Embed frames](2.0/160/README.md#make-the-embed-story-testable).
+In Canvas and Docs, switch skin and colorway, check Hero’s photo and play Embed. Open Accordion directly and use Enter to expand an item and Space to collapse it. Repeat after changing a control and returning from another story. For accessibility scans, put Pa11y’s `axe.min.js` alongside both HTML files in the temporary build’s `embed/` directory. Load it with `<script src="./axe.min.js"></script>` inside each frame so axe can inspect its contents.
 
 ## Compare Storybook builds
 

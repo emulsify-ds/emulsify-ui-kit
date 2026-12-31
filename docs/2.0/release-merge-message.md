@@ -53,7 +53,8 @@ Emulsify Tools resolves all four Twig namespaces without the Components module.
 CI compares computed styles in Drupal and WordPress with Storybook. Put platform defaults
 in emulsify.platform. WordPress Button blocks keep their own fill.
 Follow Upgrade in order and the breaking-change index in docs/migration-2.0.md for 1.x.
-See Start from today's starters in README.md for Drupal, WordPress and standalone setup.
+Start with README.md for a new theme or docs/existing-projects.md for an older starter.
+Storybook shows live examples before the component description. See CONTRIBUTING.md for setup.
 Use the repository's DTCG tokens for 2.0. The Figma Community file still describes 1.x.
 
 BREAKING CHANGE: Use Node.js 26.13.0 or later, @emulsify/core ^5.0.0, Emulsify CLI 2.6.0 or later

@@ -55,7 +55,7 @@ Pass rendered markup through the \`footer__branding_content\`, \`footer__navigat
 
 ### Drupal
 
-In theme preprocess, collect each visible footer menu block's title and accessible links into a group. Use the [menu-tree preprocess in Base Navigation](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/navigation/base/base.docs.js) to turn the links into strings. Preserve the source blocks' access checks and cache metadata on the assembled render array. Prepare social links from a menu or theme settings. [Drupal menu-tree builder](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Menu%21MenuLinkTree.php/11.x)
+In theme preprocess, collect each visible footer menu block's title and accessible links into a group. Use the [menu-tree preprocess in Base Navigation](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/src/components/navigation/base/base.docs.js) to turn the links into strings. Preserve the source blocks' access checks and cache metadata on the assembled render array. Prepare social links from a menu or theme settings. [Drupal menu-tree builder](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Menu%21MenuLinkTree.php/11.x)
 
 Pass the groups and social links from preprocess to the page template. Convert caller attributes to a plain map and translate fixed text in the theme.
 

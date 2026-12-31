@@ -198,7 +198,7 @@ Both effects default to off. Print, the WordPress block editor and Structure onl
 
 #### Component motion audit
 
-The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structure only. Its [component list](../scripts/motion-coverage.mjs) must cover every entry in the index. **Updated** marks the changes in step 149. **Animated** marks existing feedback. **Still** identifies the owner of an embedded interaction or explains why there is no animation. A fade uses feedback timing under reduced motion. Focus, selection and accessibility state always update immediately.
+The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structure only. Its [component list](../scripts/motion-coverage.mjs) must cover every entry in the index. **Updated** marks motion revised for the 2.0 release. **Animated** marks existing feedback. **Still** identifies the owner of an embedded interaction or explains why there is no animation. A fade uses feedback timing under reduced motion. Focus, selection and accessibility state always update immediately.
 
 | Component | State change | Reduced motion |
 | --- | --- | --- |
@@ -258,7 +258,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 
 ### Surfaces and messages
 
-Each colorway defines `--clr-layer-1`, `--clr-layer-2`, `--clr-field-1`, and `--clr-field-2`. Use `layer-surface` to paint raised surfaces and `--clr-field` to paint form fields. The contextual roles start at step 1 on the page root and at each explicit colorway, and stop at step 2 inside raised surfaces. Use the body and heading roles for text and keep a visible border where a surface or control needs one.
+Each colorway defines `--clr-layer-1`, `--clr-layer-2`, `--clr-field-1`, and `--clr-field-2`. Use `layer-surface` to paint raised surfaces and `--clr-field` to paint form fields. The contextual roles start with the first pair on the page root and at each explicit colorway. Raised surfaces pass the second pair to their contents, even when nested. Use the body and heading roles for text and keep a visible border where a surface or control needs one.
 
 Set `--forms-control-border`, `--forms-background-color`, or `--forms-border-radius` on an ancestor to adjust the shared form frame skin. Use `--forms-padding` for padding within the field. Keep at least 3:1 contrast between the field boundary and the adjacent colors.
 
@@ -373,7 +373,7 @@ A component reads its own hooks with a fallback so values set on an ancestor can
 
 The contract checks slot paths, entry order, layer wrappers, kit skin completeness, and hook names across components and layouts. It compiles the kit with each skin and with none to check that rules stay within the kit's layers. Reserve `emulsify.platform` for projects. Storybook-only `sb-` styles can style Storybook directly. Core's Stylelint rule checks design declarations in structure and layout declarations in skin. Position decorative pseudo-elements in skin when needed. Avoid palette tokens and reserve `!important` for Base accessibility rules and [Icon’s forced colors rule](#cascade-layers). Give any lint disable a reason. Run `npm run components:index` so the Styling API shows each hook's layer and which skin modules read it. Update the component's Theming section with the behavior that structure preserves.
 
-`npm run test:contract` builds the production stylesheets in memory. The [component CSS budgets](../tests/fixtures/component-css-bytes.json) list maximum minified bytes before compression in Air, Classic and Structure only, in that order. The initial skin limits allow 10% growth. The Structure only column and its [Base, Layout and total limits](../tests/fixtures/structure-css-bytes.json) allow 3% over the [reviewed production files](2.0/159/README.md). The repository has all installed colorways. The bare Drupal starter has a separate Base and total limit because it has only System roles. Check for repeated state selectors before raising a limit. Review new and removed sheets alongside their budget entries.
+`npm run test:contract` builds the production stylesheets in memory. The [component CSS budgets](../tests/fixtures/component-css-bytes.json) list maximum minified bytes before compression in Air, Classic and Structure only, in that order. The initial skin limits allow 10% growth. The Structure only column and its [Base, Layout and total limits](../tests/fixtures/structure-css-bytes.json) allow 3% over the reviewed production files. The repository has all installed colorways. The bare Drupal starter has a separate Base and total limit because it has only System roles. Check for repeated state selectors before raising a limit. Review new and removed sheets alongside their budget entries.
 
 For a split, run `npm run validate`, `npm run a11y` and the [affected checks](testing.md#before-pushing) in one skin. Review the [visual comparison](testing.md#review-visual-changes), exercise hover and keyboard focus, and try the Structure only build in a disposable copy. Restore any styles lost to a change in cascade order. Capture [computed style parity](#check-computed-style-parity) for Core and Storybook upgrades.
 
@@ -383,7 +383,7 @@ The [Structure only contract](component-contract.md#what-belongs-in-structure-on
 
 Air is the default. It uses Mona Sans for headings and body type, Source Serif 4 for Pull Quote, and its own radius scale and glass surfaces. Classic pairs Inter with Source Serif 4 and Container textures. Each skin's `skin.json` lists the assets it owns. Each kit skin has a module for every slot. Project skins can supply only the modules they change and inherit the rest.
 
-The CLI installs Air by default. Use 2.6.0 or later at release and the [pinned build](../README.md#use-the-emulsify-cli) for prerelease tests. Pass `--skin classic` to `emulsify system install` for the 1.x design or `--skin none` to omit skin packages and assets. Combine it with `--colorways none` for structure only. [Install choices and token setup](../README.md#use-the-emulsify-cli)
+Emulsify CLI 2.6.0 or later installs Air by default. Pass `--skin classic` to `emulsify system install` for the 1.x design or `--skin none` to omit skin packages and assets. Combine it with `--colorways none` for structure only. [Install choices and token setup](../README.md#use-the-emulsify-cli)
 
 To switch a default install to Classic, first install its package and assets.
 
@@ -430,9 +430,9 @@ For authors and projects without the CLI, the kit includes local scripts for ins
 | `npm run skin:remove -- studio` | Delete an inactive package with no descendants, its modules beside slots and its unshared asset folders. Run `npm run tokens:build` afterwards. |
 | `npm run skin:check` | Check metadata, parents, assets, unmatched modules, duplicate locations and skin folders without packages. |
 
-Without `--skin`, override and clear edit the active package. Use the name found in the component index. For example, `base` selects Navigation Base and `--base` selects the shared Base stylesheet. Use `--dry-run` with commands that write or remove files. [Installed-theme scripts](../README.md#start-with-structure-only)
+Without `--skin`, override and clear edit the active package. Use the name found in the component index. For example, `base` selects Navigation Base and `--base` selects the shared Base stylesheet. Use `--dry-run` with commands that write or remove files. [Installed-theme scripts](existing-projects.md#start-with-structure-only)
 
-In a [layered build](#cascade-layers), the Storybook **Skin** toolbar shows installed packages by label and offers **Structure only**. It defaults to the configured skin, and `?globals=skin:studio` opens a story with Studio. The kit’s checks cover Air, Classic and Structure only. For custom skins, select the skin in the project and run the [installed theme checks](agents/create-a-skin.md). Add the installed theme's toolbar using Core's `virtual:emulsify-skins` module. [Preview setup](../README.md#preview-colorways-in-storybook)
+In a [layered build](#cascade-layers), the Storybook **Skin** toolbar shows installed packages by label and offers **Structure only**. It defaults to the configured skin, and `?globals=skin:studio` opens a story with Studio. The kit’s checks cover Air, Classic and Structure only. For custom skins, select the skin in the project and run the [installed theme checks](agents/create-a-skin.md). Add the installed theme's toolbar using Core's `virtual:emulsify-skins` module. [Preview setup](existing-projects.md#preview-colorways-in-storybook)
 
 ### Skin tokens
 
@@ -452,7 +452,7 @@ For example, after creating Studio with `npm run skin:new -- studio --extends cl
 }
 ```
 
-Run `npm run tokens:build` after editing the sources. It writes the resolved values to `src/base/skins/<skin>/_tokens-skin.scss`. If a project already has `src/skins/<skin>/base/_tokens-skin.scss`, the build updates that file in place. Keep only one copy. Base loads this generated module through its token slot, and Storybook switches the values with the skin. The Base Sass functions use the contract's fallbacks when no skin supplies values. `skin:new` runs the token build. With `--extends`, the new skin has an empty `tokens/` directory and just one module, the generated token stylesheet. [Token build setup for installed themes](../README.md#rebuild-tokens-in-an-installed-theme)
+Run `npm run tokens:build` after editing the sources. It writes the resolved values to `src/base/skins/<skin>/_tokens-skin.scss`. If a project already has `src/skins/<skin>/base/_tokens-skin.scss`, the build updates that file in place. Keep only one copy. Base loads this generated module through its token slot, and Storybook switches the values with the skin. The Base Sass functions use the contract's fallbacks when no skin supplies values. `skin:new` runs the token build. With `--extends`, the new skin has an empty `tokens/` directory and just one module, the generated token stylesheet. [Token build setup for installed themes](existing-projects.md#rebuild-tokens-in-an-installed-theme)
 
 Keep spacing, content widths and public hooks in the optional `settings` map in `src/skins/<skin>/skin.json`. For example, this child of Classic sets a reading width and a CTA fill.
 
@@ -540,7 +540,7 @@ Base applies `glass.light-scheme` and `glass.dark-scheme` at colorway boundaries
 
 `glass.glass()` marks that painter with the private, non-inheriting `--local-glass-surface` property. Run `npm run test:glass` against a static Storybook build to compare the computed inset shadows in both variations, check increased contrast and confirm that Classic and Structure only have no Air markers or rims.
 
-Media glass darkens the backdrop to 80% brightness before applying the 32% black tint so white icons remain readable over bright images. The hover tint is 40%. Add `glass.media-focus` to the control's focus-visible treatment to keep a dark and light ring over changing frames. `glass.paint()` supplies the recipe tint for a component hook fallback. Pass a complete custom tint as `$paint` and an opaque alternative as `$solid-paint` when a component exposes its own paint hook. Pass `$background-property: background` when a component hook accepts a complete CSS background. Pass `$shadow` when the component already offers its own shadow hook. Keep `--glass-shadow` in that hook’s fallback chain. Use `glass.hairline()` for thin lines on content surfaces. [Air recipe](2.0/theming-refactor.md#the-air-skin)
+Media glass darkens the backdrop to 80% brightness before applying the 32% black tint so white icons remain readable over bright images. The hover tint is 40%. Add `glass.media-focus` to the control's focus-visible treatment to keep a dark and light ring over changing frames. `glass.paint()` supplies the recipe tint for a component hook fallback. Pass a complete custom tint as `$paint` and an opaque alternative as `$solid-paint` when a component exposes its own paint hook. Pass `$background-property: background` when a component hook accepts a complete CSS background. Pass `$shadow` when the component already offers its own shadow hook. Keep `--glass-shadow` in that hook’s fallback chain. Use `glass.hairline()` for thin lines on content surfaces. [Air glass mixins](../src/skins/air/lib/_glass.scss)
 
 Contextual glass blurs when its nearest paint context enables blur. Textured and gradient Containers, and wrappers with media behind the controls, enable it with `glass.glass-context()`. A skin that paints a solid surface resets the context with `glass.glass-context(false)`. Over plain surfaces, contextual glass retains its tint, rims, and shadow. Choose `$backdrop: always` for controls or panels over changing content, such as floating menus. Check fixed or absolute descendants before applying the filter to their ancestor. A positioned host's decorative pseudo-element can paint the glass while keeping the descendants in their original containing block. [Where to use glass](design-decisions.md#use-glass-where-it-shows-something)
 
@@ -731,7 +731,7 @@ Keep project changes in `src/tokens/brand.tokens.json` so updates to the kit's s
 
 Run `npm run tokens:check` after building. It checks the standard text and link roles at 4.5:1 against the background, layers, and fields. It also checks text on error and the 3:1 border and focus pairs. Review textured surfaces and component states in Storybook too.
 
-Use **Base → Token Reference** to filter by name, tier, or component and copy token references. Skin entries show each installed skin's resolved value and the neutral fallback. The reference is also available in `tokens.json`. The usage list follows static Sass and CSS references in component styles and skin modules, including Base functions and mixins. A style can also inherit values from its ancestors. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+Use **Base → Token Reference** to filter by name, tier, or component and copy token references. Skin entries show each installed skin's resolved value and the neutral fallback. The reference is also available in `tokens.json`. The usage list follows static Sass and CSS references in component styles and skin modules, including Base functions and mixins. A style can also inherit values from its ancestors. [Rebuild tokens in an installed theme](existing-projects.md#rebuild-tokens-in-an-installed-theme)
 
 ## Installed colorways and the System fallback
 
@@ -743,7 +743,7 @@ Base supplies System colors and their inverse roles in `emulsify.tokens`, before
 
 The **Container Colorway** toolbar lists installed names in order, or System when there are none. **Container Colorway Variation** selects light or dark independently of **Skin**, including Structure only. Browser checks can also exercise System in a full installation with `--colorway system`. This hides the named colorway layer in the preview. Run `npm run test:layout -- --colorway system --variation dark` to check its dark appearance.
 
-To author colorways locally or work without the CLI, run `npm run colorway:new -- <name> [--from <colorway>]` to copy the role mapping from an installed colorway. Omitting `--from` uses the default. If needed, the command generates a starter palette from the Colorway Builder's default seeds. Run `npm run colorway:remove -- <names…>` to remove selected colorways. Omitting the names removes all installed colorways and the palette, leaving System. Both commands rebuild the tokens and component colorway metadata. Add `--dry-run` to see the planned changes. [Scripts for an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+To author colorways locally or work without the CLI, run `npm run colorway:new -- <name> [--from <colorway>]` to copy the role mapping from an installed colorway. Omitting `--from` uses the default. If needed, the command generates a starter palette from the Colorway Builder's default seeds. Run `npm run colorway:remove -- <names…>` to remove selected colorways. Omitting the names removes all installed colorways and the palette, leaving System. Both commands rebuild the tokens and component colorway metadata. Add `--dry-run` to see the planned changes. [Scripts for an installed theme](existing-projects.md#rebuild-tokens-in-an-installed-theme)
 
 A standalone colorway stores five ramps under `ramps` in its own file. A role can reference a step such as `{ramps.primary.700}`. The build qualifies it by filename (for example, `--pal-local-night-sky-primary-700`) and emits just the referenced steps after applying the project overlay. Status roles still use the shared palette. If the project has only System, the first standalone file uses the kit’s default status colors. The four bundled files keep their shared references.
 
@@ -785,13 +785,13 @@ A theme file is plain, unlayered CSS you can load alongside the kit in a site or
 
 Run `npm run tokens:check -- --theme src/tokens/studio.css` to validate the file and check contrast with its overrides applied to the built tokens. Run `npm run tokens:check -- --overlay src/tokens/studio.tokens.json` to build and check the matching DTCG overlay in a temporary directory. To inspect the overlay's generated files, use `npm run tokens:build -- --overlay src/tokens/studio.tokens.json --out <directory>`. This writes the token output to that directory. Omit `--out` to update your theme's generated files, including its Container Colorway names.
 
-In an installed project's `config/emulsify-core/storybook/preview.js`, load a permanent palette stylesheet with a side-effect import such as `import '../../../src/tokens/studio.css'`. Keep the [kit’s preview exports](../README.md#3-enable-storybook-and-build) alongside that import. They supply the toolbar globals, loaders and decorators.
+In an installed project's `config/emulsify-core/storybook/preview.js`, load a permanent palette stylesheet with a side-effect import such as `import '../../../src/tokens/studio.css'`. Keep the [kit’s preview exports](existing-projects.md#3-enable-storybook-and-build) alongside that import. They supply the toolbar globals, loaders and decorators.
 
 Use `?path=/story/components-tags--tags&args=showColorAccents:!true&globals=colorway:sea-salt;colorwayVariation:dark` to share the Tags story with the highlight color on the Family tag. A stale name falls back to your installed default. A section's own selection still wins and gradients stay dark. [Full-page examples](storybook-conventions.md#example-colorways) lock both colorway controls and let each section choose its colors.
 
 ## Colorway Builder
 
-In an installed theme, run `emulsify extra add colorway-builder` and restart Storybook. The kit’s own Storybook includes both [optional builders](../README.md#choose-storybook-tools).
+In an installed theme, run `emulsify extra add colorway-builder` and restart Storybook. The kit’s own Storybook includes both [optional builders](existing-projects.md#choose-storybook-tools).
 
 Open **Guides → Colorway Builder** to create one new colorway. To edit an installed one, change its `light` and `dark` mappings in `src/colorways/<name>.tokens.json`. Edit `src/colorways/palette.tokens.json` only for changes that should reach every mapping that references a shared step.
 
@@ -803,7 +803,7 @@ Open **Guides → Colorway Builder** to create one new colorway. To edit an inst
 
 The browser saves your draft locally when storage is available. **Start Over** asks before clearing it. **Open a Colorway** reads the downloaded token file or CSS with the editor’s metadata. It can recover one colorway from an earlier Builder draft or export. Review the recovered seeds and role choices before you apply them. [Migrate existing drafts](migration-2.0.md#move-color-selection-to-container)
 
-Under **Other Formats**, use **Download CSS** for the named variations once that name is installed. The CSS leaves other names alone. [Configure the Storybook toolbar](../README.md#preview-colorways-in-storybook)
+Under **Other Formats**, use **Download CSS** for the named variations once that name is installed. The CSS leaves other names alone. [Configure the Storybook toolbar](existing-projects.md#preview-colorways-in-storybook)
 
 Run `npm run test:colorway-builder` on a static build to exercise the editor and toolbar, rebuild the downloaded file in a temporary project and compare both variations with the preview, Heading, CTA and Home.
 
@@ -837,9 +837,9 @@ Run `npm run tokens:check -- --settings ./studio-settings.css` to validate the f
 
 ## Skin Builder
 
-In an installed theme, run `emulsify extra add skin-builder` and restart Storybook. Install Air or Classic first if you started from [Structure only](../README.md#start-with-structure-only).
+In an installed theme, run `emulsify extra add skin-builder` and restart Storybook. Install Air or Classic first if you started from [Structure only](existing-projects.md#start-with-structure-only).
 
-Open **Guides → Skin Builder**. Choose Air or Classic under **Start From** and give the new skin a name. For example, Harbor uses the folder `src/skins/harbor/`. Choose a name you have not installed. Switching parents in the builder or toolbar keeps shared edits, lists anything dropped and offers **Undo**. If you see a prompt to choose a skin, select an installed Air or Classic in the **Skin** toolbar. [Install and preview setup](../README.md#preview-colorways-in-storybook)
+Open **Guides → Skin Builder**. Choose Air or Classic under **Start From** and give the new skin a name. For example, Harbor uses the folder `src/skins/harbor/`. Choose a name you have not installed. Switching parents in the builder or toolbar keeps shared edits, lists anything dropped and offers **Undo**. If you see a prompt to choose a skin, select an installed Air or Classic in the **Skin** toolbar. [Install and preview setup](existing-projects.md#preview-colorways-in-storybook)
 
 Try a slider or enter an exact value. Each changed setting has a reset button showing the original value. Change a scale before editing its individual steps.
 
@@ -858,7 +858,7 @@ Use **Page**, **Components** and **Forms** to move inside the live preview. Try 
 
 Choose **Download** and put `harbor.skin.json` beside `package.json`. The file contains the folder name, display label, parent, kit version and only changed values, split into `tokens` and `settings`. Lengths display in pixels, durations in milliseconds and strengths in percentages. The file uses rem for type sizes, spacing, widths and corners and px for borders, blur and slide distances.
 
-With the starting skin and the [project scripts](../README.md#start-with-structure-only) installed, run these commands.
+With the starting skin and the [project scripts](existing-projects.md#start-with-structure-only) installed, run these commands.
 
 ```sh
 npm run skin:new -- --from harbor.skin.json

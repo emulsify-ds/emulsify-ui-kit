@@ -528,3 +528,25 @@ test('patterns link to real components and stories and cover interactive choices
     'Link each interactive component or give a reason. Remove stale exceptions.',
   );
 });
+
+test('public links avoid the release branch and pinned Core commits', () => {
+  // Scan source text too. Component Docs use template strings and MDX can
+  // contain HTML links that a Markdown parser won't see.
+  const result = spawnSync(
+    'git',
+    [
+      'grep',
+      '-nIiE',
+      '-e',
+      'https?://[^[:space:]]*/release-2[.]x',
+      '-e',
+      'emulsify-ds/emulsify-core/((blob|tree|commit|commits|raw)/)?[a-f0-9]{7,40}',
+      '--',
+      '.',
+      ':!docs/2.0',
+      ':!AGENTS.md',
+    ],
+    { cwd: root, encoding: 'utf8' },
+  );
+  assert.equal(result.status, 1, result.stderr || result.stdout);
+});

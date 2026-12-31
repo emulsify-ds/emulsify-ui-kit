@@ -81,7 +81,7 @@ Slider uses native scrolling, CSS Scroll Snap, and its own behavior. Installing 
 
 Form Input imports `@github/combobox-nav` at `^3.0.2` to handle keyboard navigation for tags and searchable selects. Both `forms` and `forms/form-input` declare the package because Forms installs its nested component. The published package has a standard MIT license and no runtime dependencies, framework peers, install scripts, or stylesheet. The Form Input module retains its MIT notice. Forms' separate behavior handles native range and file inputs with platform APIs. [Form Input documentation](../src/components/forms/form-input/form-input.docs.js)
 
-In the [candidate Drupal build](2.0/integration-checks.md#integration-after-step-143), Air’s Form Input script and stylesheet measured 28,117 and 79,475 bytes respectively. Forms contributed another 2,565 and 152,922 bytes. Measure production output in the target skin. Form Input ships with `combobox-nav.LICENSE.txt` so consuming builds carry the notice beside the component.
+In the Drupal integration check, Air’s Form Input script and stylesheet measured 28,117 and 79,475 bytes respectively. Forms contributed another 2,565 and 152,922 bytes. Measure production output in the target skin. Form Input ships with `combobox-nav.LICENSE.txt` so consuming builds carry the notice beside the component.
 
 ## Build limits in Emulsify Core 5
 

@@ -19,7 +19,7 @@ The two speech columns require a listening check with that reader, browser and o
 
 {status.releaseReview.pictures} A successful automated comparison only establishes which pictures changed.
 
-{status.releaseReview.speech} See the [session script and results](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/screen-reader-sessions.md#results). The table includes earlier checks where evidence is available.
+{status.releaseReview.speech} See the [session script and results](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/2.0/screen-reader-sessions.md#results). The table includes earlier checks where evidence is available.
 
 ### Component checks
 
@@ -75,7 +75,7 @@ On a small screen, scroll across the table to see all six checks. {status.notes}
 
 ### Automated checks
 
-Run `npm run a11y` to build and audit Storybook. Run the other browser checks against that build. Full tests run on merges and by request. See [Testing the UI Kit](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/testing.md#where-checks-run) for the commands and CI jobs.
+Run `npm run a11y` to build and audit Storybook. Run the other browser checks against that build. Full tests run on merges and by request. See [Testing the UI Kit](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/testing.md#where-checks-run) for the commands and CI jobs.
 
 {[...new Set(status.checks.map(check => check.when))].map(when => (
   <section key={when}>

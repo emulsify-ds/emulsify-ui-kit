@@ -1,5 +1,5 @@
 /**
- * @file Translate step-97 inputs without rewriting project files or foreign extensions.
+ * @file Translate legacy theme keys without rewriting project files or foreign extensions.
  */
 
 const legacyKeys = { themes: 'colorways', defaultTheme: 'defaultColorway' };
