@@ -20,7 +20,7 @@
         .form-input__control--floating *
       )
     ) {
-      @include field.frame;
+      @include field.frame($placeholder: true);
 
       min-block-size: 3rem;
 
@@ -44,7 +44,7 @@
 
       &:where(:has(> input:enabled:not([readonly]))) {
         @include interaction.highlight($focus: ':has(> input:focus-visible)') {
-          @include field.highlight;
+          @include field.highlight($placeholder: true);
         }
       }
 

@@ -21,7 +21,7 @@
   }
 
   :is(.form-input__control--contained, .form-input__control--floating) {
-    @include field.frame;
+    @include field.frame($placeholder: true);
 
     box-sizing: border-box;
     min-block-size: 3.625rem;
@@ -45,7 +45,7 @@
 
     &:where(:has(:is(input, textarea, select):enabled:not([readonly]))) {
       @include interaction.highlight($focus: ':has(:focus-visible)') {
-        @include field.highlight;
+        @include field.highlight($placeholder: true);
       }
     }
 
