@@ -62,25 +62,45 @@
       "$type": "dimension",
       "$description": "Sets the h5 font size."
     },
+    "h4-min": {
+      "$value": "{font-size.h4}",
+      "$type": "dimension",
+      "$description": "Sets the lower bound for the fluid H4 size."
+    },
     "h4": {
       "$value": "1.25rem",
       "$type": "dimension",
-      "$description": "Sets the h4 font size."
+      "$description": "Sets the upper bound for the fluid H4 size."
+    },
+    "h3-min": {
+      "$value": "{font-size.h3}",
+      "$type": "dimension",
+      "$description": "Sets the lower bound for the fluid H3 size."
     },
     "h3": {
       "$value": "1.5rem",
       "$type": "dimension",
-      "$description": "Sets the h3 font size."
+      "$description": "Sets the upper bound for the fluid H3 size."
+    },
+    "h2-min": {
+      "$value": "{font-size.h2}",
+      "$type": "dimension",
+      "$description": "Sets the lower bound for the fluid H2 size."
     },
     "h2": {
       "$value": "1.75rem",
       "$type": "dimension",
-      "$description": "Sets the h2 font size."
+      "$description": "Sets the upper bound for the fluid H2 size."
+    },
+    "h1-min": {
+      "$value": "{font-size.h1}",
+      "$type": "dimension",
+      "$description": "Sets the lower bound for the fluid H1 size."
     },
     "h1": {
       "$value": "2rem",
       "$type": "dimension",
-      "$description": "Sets the h1 font size."
+      "$description": "Sets the upper bound for the fluid H1 size."
     },
     "display": {
       "$value": "2.25rem",
@@ -2766,7 +2786,7 @@
         "$description": "Sets the font weight for the body xl type style."
       },
       "line-height": {
-        "$value": "{line-height.loose}",
+        "$value": "{line-height.normal}",
         "$type": "number",
         "$description": "Sets the line height for the body xl type style."
       },
@@ -2788,7 +2808,7 @@
         "$description": "Sets the font weight for the body l type style."
       },
       "line-height": {
-        "$value": "{line-height.loose}",
+        "$value": "{line-height.normal}",
         "$type": "number",
         "$description": "Sets the line height for the body l type style."
       },

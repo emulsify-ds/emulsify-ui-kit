@@ -50,16 +50,32 @@
       "$value": "1.3125rem",
       "$type": "dimension"
     },
+    "h4-min": {
+      "$value": "1.25rem",
+      "$type": "dimension"
+    },
     "h4": {
       "$value": "1.625rem",
+      "$type": "dimension"
+    },
+    "h3-min": {
+      "$value": "1.375rem",
       "$type": "dimension"
     },
     "h3": {
       "$value": "1.9375rem",
       "$type": "dimension"
     },
+    "h2-min": {
+      "$value": "1.75rem",
+      "$type": "dimension"
+    },
     "h2": {
       "$value": "2.3125rem",
+      "$type": "dimension"
+    },
+    "h1-min": {
+      "$value": "2.125rem",
       "$type": "dimension"
     },
     "h1": {

@@ -4,32 +4,33 @@
 @use '../../../../base/config';
 
 @include skin {
+  // As in Air, outrank Normalize's h1 even when unlayered Base loads last.
+  $ancestor: if(sass(config.$layers): null; else: html);
+
   :where(.heading) {
     color: var(--heading-color, var(--clr-heading));
   }
 
-  @each $size in (h1, h2, h3, h4, h5) {
-    :where(.heading[data-heading-style='#{$size}']) {
-      @include typography($size);
-    }
+  #{$ancestor} h1:where(.heading) {
+    margin: 0;
   }
 
-  :where(.heading[data-heading-style='h6']) {
+  #{$ancestor} :is(h1, h2, h3, h4, h5, h6):where(.heading) {
+    // H5 and H6 share a style. Larger levels change only the metrics.
     @include h5;
-  }
 
-  :where(.heading[data-heading-style='display']) {
-    @include h1;
-
-    & {
-      font-size: font-size('display');
+    @each $size in (h1, h2, h3, h4) {
+      &:where([data-heading-style='#{$size}']) {
+        @include typography($size, $from: h5);
+      }
     }
-  }
 
-  @if config.$layers {
-    // Normalize's type selector previously won over the Heading size.
-    h1:where(.heading) {
-      font-size: revert-layer;
+    &:where([data-heading-style='display']) {
+      @include h1;
+
+      & {
+        font-size: font-size('display');
+      }
     }
   }
 }

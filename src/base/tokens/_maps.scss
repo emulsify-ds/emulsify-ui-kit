@@ -82,9 +82,13 @@ $font-sizes: (
   'body': 1rem,
   'lead': 1.25rem,
   'h5': 1.125rem,
+  'h4-min': 1.25rem,
   'h4': 1.25rem,
+  'h3-min': 1.5rem,
   'h3': 1.5rem,
+  'h2-min': 1.75rem,
   'h2': 1.75rem,
+  'h1-min': 2rem,
   'h1': 2rem,
   'display': 2.25rem,
   'hero': 2.5rem,
@@ -217,7 +221,11 @@ $typography: (
     'font-family': var(--ff-primary, system-ui, sans-serif),
     'font-weight': var(--fw-primary-regular, 400),
     'line-height': var(--lh-h1, 1.5),
-    'font-size': var(--fs-h1, 2rem),
+    'font-size': clamp(
+        var(--fs-h1-min, 2rem),
+        1.45rem + 3.4cqi,
+        var(--fs-h1, 2rem)
+      ),
     'letter-spacing': var(--ls-h1, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -226,7 +234,11 @@ $typography: (
     'font-family': var(--ff-primary, system-ui, sans-serif),
     'font-weight': var(--fw-primary-bold, 700),
     'line-height': var(--lh-h1, 1.5),
-    'font-size': var(--fs-h1, 2rem),
+    'font-size': clamp(
+        var(--fs-h1-min, 2rem),
+        1.45rem + 3.4cqi,
+        var(--fs-h1, 2rem)
+      ),
     'letter-spacing': var(--ls-h1, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -235,7 +247,11 @@ $typography: (
     'font-family': var(--ff-primary, system-ui, sans-serif),
     'font-weight': var(--fw-primary-regular, 400),
     'line-height': var(--lh-h2, 1.5),
-    'font-size': var(--fs-h2, 1.75rem),
+    'font-size': clamp(
+        var(--fs-h2-min, 1.75rem),
+        1.3rem + 2.1cqi,
+        var(--fs-h2, 1.75rem)
+      ),
     'letter-spacing': var(--ls-h2, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -244,7 +260,11 @@ $typography: (
     'font-family': var(--ff-primary, system-ui, sans-serif),
     'font-weight': var(--fw-primary-bold, 700),
     'line-height': var(--lh-h2, 1.5),
-    'font-size': var(--fs-h2, 1.75rem),
+    'font-size': clamp(
+        var(--fs-h2-min, 1.75rem),
+        1.3rem + 2.1cqi,
+        var(--fs-h2, 1.75rem)
+      ),
     'letter-spacing': var(--ls-h2, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -253,7 +273,11 @@ $typography: (
     'font-family': var(--ff-primary, system-ui, sans-serif),
     'font-weight': var(--fw-primary-regular, 400),
     'line-height': var(--lh-h3, 1.5),
-    'font-size': var(--fs-h3, 1.5rem),
+    'font-size': clamp(
+        var(--fs-h3-min, 1.5rem),
+        1rem + 1.9cqi,
+        var(--fs-h3, 1.5rem)
+      ),
     'letter-spacing': var(--ls-h3, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -262,7 +286,11 @@ $typography: (
     'font-family': var(--ff-primary, system-ui, sans-serif),
     'font-weight': var(--fw-primary-bold, 700),
     'line-height': var(--lh-h3, 1.5),
-    'font-size': var(--fs-h3, 1.5rem),
+    'font-size': clamp(
+        var(--fs-h3-min, 1.5rem),
+        1rem + 1.9cqi,
+        var(--fs-h3, 1.5rem)
+      ),
     'letter-spacing': var(--ls-h3, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -271,7 +299,11 @@ $typography: (
     'font-family': var(--ff-primary, system-ui, sans-serif),
     'font-weight': var(--fw-primary-regular, 400),
     'line-height': var(--lh-h4, 1.5),
-    'font-size': var(--fs-h4, 1.25rem),
+    'font-size': clamp(
+        var(--fs-h4-min, 1.25rem),
+        1.05rem + 1cqi,
+        var(--fs-h4, 1.25rem)
+      ),
     'letter-spacing': var(--ls-h4, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -280,7 +312,11 @@ $typography: (
     'font-family': var(--ff-primary, system-ui, sans-serif),
     'font-weight': var(--fw-primary-bold, 700),
     'line-height': var(--lh-h4, 1.5),
-    'font-size': var(--fs-h4, 1.25rem),
+    'font-size': clamp(
+        var(--fs-h4-min, 1.25rem),
+        1.05rem + 1cqi,
+        var(--fs-h4, 1.25rem)
+      ),
     'letter-spacing': var(--ls-h4, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -496,7 +532,11 @@ $typography: (
     'font-family': var(--ff-secondary, system-ui, sans-serif),
     'font-weight': var(--fw-secondary-regular, 400),
     'line-height': var(--lh-normal, 1.5),
-    'font-size': var(--fs-h1, 2rem),
+    'font-size': clamp(
+        var(--fs-h1-min, 2rem),
+        1.45rem + 3.4cqi,
+        var(--fs-h1, 2rem)
+      ),
     'letter-spacing': var(--ls-0, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -505,7 +545,11 @@ $typography: (
     'font-family': var(--ff-secondary, system-ui, sans-serif),
     'font-weight': var(--fw-secondary-bold, 700),
     'line-height': var(--lh-normal, 1.5),
-    'font-size': var(--fs-h1, 2rem),
+    'font-size': clamp(
+        var(--fs-h1-min, 2rem),
+        1.45rem + 3.4cqi,
+        var(--fs-h1, 2rem)
+      ),
     'letter-spacing': var(--ls-0, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -514,7 +558,11 @@ $typography: (
     'font-family': var(--ff-secondary, system-ui, sans-serif),
     'font-weight': var(--fw-secondary-regular, 400),
     'line-height': var(--lh-normal, 1.5),
-    'font-size': var(--fs-h2, 1.75rem),
+    'font-size': clamp(
+        var(--fs-h2-min, 1.75rem),
+        1.3rem + 2.1cqi,
+        var(--fs-h2, 1.75rem)
+      ),
     'letter-spacing': var(--ls-0, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -523,7 +571,11 @@ $typography: (
     'font-family': var(--ff-secondary, system-ui, sans-serif),
     'font-weight': var(--fw-secondary-bold, 700),
     'line-height': var(--lh-normal, 1.5),
-    'font-size': var(--fs-h2, 1.75rem),
+    'font-size': clamp(
+        var(--fs-h2-min, 1.75rem),
+        1.3rem + 2.1cqi,
+        var(--fs-h2, 1.75rem)
+      ),
     'letter-spacing': var(--ls-0, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -532,7 +584,11 @@ $typography: (
     'font-family': var(--ff-secondary, system-ui, sans-serif),
     'font-weight': var(--fw-secondary-regular, 400),
     'line-height': var(--lh-normal, 1.5),
-    'font-size': var(--fs-h3, 1.5rem),
+    'font-size': clamp(
+        var(--fs-h3-min, 1.5rem),
+        1rem + 1.9cqi,
+        var(--fs-h3, 1.5rem)
+      ),
     'letter-spacing': var(--ls-0, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -541,7 +597,11 @@ $typography: (
     'font-family': var(--ff-secondary, system-ui, sans-serif),
     'font-weight': var(--fw-secondary-bold, 700),
     'line-height': var(--lh-normal, 1.5),
-    'font-size': var(--fs-h3, 1.5rem),
+    'font-size': clamp(
+        var(--fs-h3-min, 1.5rem),
+        1rem + 1.9cqi,
+        var(--fs-h3, 1.5rem)
+      ),
     'letter-spacing': var(--ls-0, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -550,7 +610,11 @@ $typography: (
     'font-family': var(--ff-secondary, system-ui, sans-serif),
     'font-weight': var(--fw-secondary-regular, 400),
     'line-height': var(--lh-normal, 1.5),
-    'font-size': var(--fs-h4, 1.25rem),
+    'font-size': clamp(
+        var(--fs-h4-min, 1.25rem),
+        1.05rem + 1cqi,
+        var(--fs-h4, 1.25rem)
+      ),
     'letter-spacing': var(--ls-0, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -559,7 +623,11 @@ $typography: (
     'font-family': var(--ff-secondary, system-ui, sans-serif),
     'font-weight': var(--fw-secondary-bold, 700),
     'line-height': var(--lh-normal, 1.5),
-    'font-size': var(--fs-h4, 1.25rem),
+    'font-size': clamp(
+        var(--fs-h4-min, 1.25rem),
+        1.05rem + 1cqi,
+        var(--fs-h4, 1.25rem)
+      ),
     'letter-spacing': var(--ls-0, 0),
     'text-transform': none,
     'text-decoration': none,
@@ -703,28 +771,44 @@ $typography: (
     'font-family': var(--ff-heading, system-ui, sans-serif),
     'font-weight': var(--fw-primary-bold, 700),
     'line-height': var(--lh-heading-h1, 1.5),
-    'font-size': var(--fs-h1, 2rem),
+    'font-size': clamp(
+        var(--fs-h1-min, 2rem),
+        1.45rem + 3.4cqi,
+        var(--fs-h1, 2rem)
+      ),
     'letter-spacing': var(--ls-h1, 0),
   ),
   'h2': (
     'font-family': var(--ff-heading, system-ui, sans-serif),
     'font-weight': var(--fw-primary-bold, 700),
     'line-height': var(--lh-heading-h2, 1.5),
-    'font-size': var(--fs-h2, 1.75rem),
+    'font-size': clamp(
+        var(--fs-h2-min, 1.75rem),
+        1.3rem + 2.1cqi,
+        var(--fs-h2, 1.75rem)
+      ),
     'letter-spacing': var(--ls-h2, 0),
   ),
   'h3': (
     'font-family': var(--ff-heading, system-ui, sans-serif),
     'font-weight': var(--fw-primary-bold, 700),
     'line-height': var(--lh-heading-h3, 1.5),
-    'font-size': var(--fs-h3, 1.5rem),
+    'font-size': clamp(
+        var(--fs-h3-min, 1.5rem),
+        1rem + 1.9cqi,
+        var(--fs-h3, 1.5rem)
+      ),
     'letter-spacing': var(--ls-h3, 0),
   ),
   'h4': (
     'font-family': var(--ff-heading, system-ui, sans-serif),
     'font-weight': var(--fw-primary-bold, 700),
     'line-height': var(--lh-heading-h4, 1.5),
-    'font-size': var(--fs-h4, 1.25rem),
+    'font-size': clamp(
+        var(--fs-h4-min, 1.25rem),
+        1.05rem + 1cqi,
+        var(--fs-h4, 1.25rem)
+      ),
     'letter-spacing': var(--ls-h4, 0),
   ),
   'h5': (
@@ -740,7 +824,7 @@ $typography: (
         var(--ff-secondary, system-ui, sans-serif)
       ),
     'font-weight': var(--fw-secondary-normal, 400),
-    'line-height': var(--lh-loose, 1.5),
+    'line-height': var(--lh-normal, 1.5),
     'font-size': var(--fs-lead, 1.25rem),
   ),
   'body-l': (
@@ -749,7 +833,7 @@ $typography: (
         var(--ff-secondary, system-ui, sans-serif)
       ),
     'font-weight': var(--fw-secondary-normal, 400),
-    'line-height': var(--lh-loose, 1.5),
+    'line-height': var(--lh-normal, 1.5),
     'font-size': var(--fs-lead, 1.25rem),
   ),
   'body': (

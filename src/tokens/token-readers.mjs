@@ -20,7 +20,7 @@ const functionCalls = new RegExp(
   'gu',
 );
 const includeCalls =
-  /@include\s+(?:[\w-]+\.)?(?:typography\(\s*(['"]?)(\$?[\w-]+)\1\s*\)|([\w-]+)(?=\s*[(;]))/gu;
+  /@include\s+(?:[\w-]+\.)?(?:typography\(\s*(['"]?)(\$?[\w-]+)\1\s*(?=[,)])|([\w-]+)(?=\s*[(;]))/gu;
 const eachList = /@each\s+([\w$,\s-]+?)\s+in\s*\(([^{}]+?)\)\s*\{/gu;
 const focusTokens = [
   '--clr-focus',
@@ -149,6 +149,10 @@ function styleReferences(source, typography, mixins, seen = new Set()) {
       names.add(`breakpoint.${key}`);
     } else {
       names.add(`--${sassFunctions[fn]}-${key}`);
+      // A size-only heading reads the same two bounds as its full type style.
+      if (fn === 'font-size' && /^h[1-4]$/u.test(key)) {
+        names.add(`--fs-${key}-min`);
+      }
     }
   }
   for (const [, , style, mixin] of scss.matchAll(includeCalls)) {

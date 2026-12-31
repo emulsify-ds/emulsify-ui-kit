@@ -9,6 +9,7 @@ import {
   storyPreviews,
 } from './storybook-cases.mjs';
 import { checkFontCoverage, measureFonts } from './layout-fonts.mjs';
+import { fullPageStories } from './full-page-examples.mjs';
 import { checkTableLayout } from './table-check.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -65,9 +66,14 @@ const heroViewports = [
   // At 200% desktop zoom a 1280 × 800 window has half as many CSS pixels.
   { width: 640, height: 400, deviceScaleFactor: 2 },
 ];
+const checkType = ['air', 'classic'].includes(values.skin ?? 'air');
+const headingArgs = 'heading__level:1;headingSize:h4';
 const checks = [
   ...storyPreviews(stories),
   rollingStats,
+  ...(checkType
+    ? [{ id: 'components-typography-heading--heading', args: headingArgs }]
+    : []),
   {
     id: 'components-cta--cta',
     args: 'cta__element:button;ctaIcon:arrow-left;cta__icon_position:left',
@@ -108,6 +114,17 @@ for (const viewport of [
     },
   );
 }
+// Desktop is already covered. Check phones and the breakpoint where a
+// split Hero gives its H1 only half the space available to headings below.
+const headingViewports = [
+  { width: 375, height: 812 },
+  { width: 768, height: 768 },
+];
+if (checkType) {
+  for (const id of fullPageStories) {
+    for (const viewport of headingViewports) checks.push({ id, viewport });
+  }
+}
 const tableStory = 'components-table--table';
 for (const viewport of [...viewports, { width: 768, height: 768 }]) {
   // The default horizontal preview already runs at 320 and 1280.
@@ -123,6 +140,64 @@ for (const viewport of [...viewports, { width: 768, height: 768 }]) {
 }
 const threshold = 0.1;
 const clsAllowlist = {};
+
+// Compare the modifier to a regular H4 in the same sizing container.
+// Both must follow the skin's scale, even where the size is fluid.
+function checkHeadingSize() {
+  const heading = document.querySelector(
+    '#storybook-root h1.heading[data-heading-style="h4"]',
+  );
+  if (!heading) return ['Expected an H1 with the H4 modifier'];
+  const reference = document.createElement('h4');
+  reference.className = 'heading';
+  reference.dataset.headingStyle = 'h4';
+  heading.after(reference);
+  const expected = getComputedStyle(reference).fontSize;
+  const actual = getComputedStyle(heading).fontSize;
+  reference.remove();
+  return actual === expected
+    ? []
+    : [`H1 with the H4 modifier is ${actual}, expected H4's ${expected}`];
+}
+
+// Runs in the preview after its fonts load. Include headings below the fold,
+// including linked headings, but skip closed menus and visually hidden labels.
+function checkPageHeadings() {
+  const root = document.getElementById('storybook-root');
+  const visible = (el) =>
+    el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+    getComputedStyle(el).clipPath !== 'inset(50%)';
+  const headings = [...root.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(
+    visible,
+  );
+  const problems = [];
+  const title = headings.find((el) => el.localName === 'h1');
+  if (!title) problems.push('Missing visible H1');
+  const size = (el) => parseFloat(getComputedStyle(el).fontSize);
+  const range = document.createRange();
+  for (const heading of headings) {
+    if (title && heading.localName === 'h2' && size(heading) > size(title))
+      problems.push(
+        `H1 (${size(title)}px) smaller than H2 “${heading.innerText.trim()}” (${size(heading)}px)`,
+      );
+
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!visible(node.parentElement)) continue;
+      for (const match of node.data.matchAll(/\p{L}+/gu)) {
+        const word = match[0];
+        if ([...word].length >= 14) continue;
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + word.length);
+        // The inserted hyphen can have its own rectangle on the same line.
+        const rects = range.getClientRects();
+        if (rects.length > 1 && rects[0].top !== rects[rects.length - 1].top)
+          problems.push(`${heading.localName} splits “${word}” across lines`);
+      }
+    }
+  }
+  return problems;
+}
 
 // CLS discounts recent input. Sample the following content on every frame
 // to catch a panel briefly pushing the page down while opening or closing.
@@ -553,6 +628,14 @@ async function measure(browser, baseUrl, { id, args, viewport }) {
     for (const problem of await page.evaluate(checkFontCoverage))
       issues.add(problem);
     if (example) measurements.fonts = await measureFonts(page, values, issues);
+    if (args === headingArgs) {
+      for (const problem of await page.evaluate(checkHeadingSize))
+        issues.add(problem);
+    }
+    if (example && checkType && [375, 768, 1280].includes(viewport.width)) {
+      for (const problem of await page.evaluate(checkPageHeadings))
+        issues.add(problem);
+    }
     if (openers.has(id)) {
       for (const problem of await page.evaluate(checkHero, args))
         issues.add(problem);

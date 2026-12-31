@@ -215,6 +215,14 @@ for (const [name, value] of Object.entries(groupValues('breakpoint'))) {
 
 const typography = {};
 const liveTypography = {};
+// Keep both bounds live on the text itself. A card can have a narrower
+// container and different type tokens than the page around it.
+const headingSizes = {
+  '--fs-h1': '1.45rem + 3.4cqi',
+  '--fs-h2': '1.3rem + 2.1cqi',
+  '--fs-h3': '1rem + 1.9cqi',
+  '--fs-h4': '1.05rem + 1cqi',
+};
 const skinDefaults = new Map(
   (defaultSkinTokens ?? [])
     .filter(({ path }) => path[0] === 'typography')
@@ -235,9 +243,15 @@ for (const token of allTokens) {
   // --ff-secondary override in a theme or Skin Builder still applies.
   const fallback =
     variable === '--ff-body-role' ? `var(--ff-secondary, ${value})` : value;
-  liveTypography[style][property] = variable
-    ? `var(${variable}, ${fallback})`
-    : value;
+  const live = variable ? `var(${variable}, ${fallback})` : value;
+  const preferred = headingSizes[variable];
+  if (preferred) {
+    const minimum = values.fontSizes[`${variable.slice('--fs-'.length)}-min`];
+    liveTypography[style][property] =
+      `clamp(var(${variable}-min, ${minimum}), ${preferred}, ${live})`;
+  } else {
+    liveTypography[style][property] = live;
+  }
 }
 
 function sassMap(entries, indent = '', numericKeys = false) {
@@ -247,6 +261,13 @@ function sassMap(entries, indent = '', numericKeys = false) {
       typeof value === 'object' ? sassMap(value, `${indent}  `) : value;
     const line = `${indent}  ${name}: ${property},`;
     if (line.length > 80 && typeof value === 'string') {
+      const clamp = /^clamp\((var\([^)]+\)), (.+), (var\([^)]+\))\)$/u.exec(
+        value,
+      );
+      if (clamp) {
+        const wrap = `\n${indent}      `;
+        return `${indent}  ${name}: clamp(${wrap}${clamp.slice(1).join(`,${wrap}`)}\n${indent}    ),`;
+      }
       // Keep long custom-property fallbacks readable in generated Sass.
       const reference = /^var\((--[\w-]+), (.*)\)$/u.exec(value);
       if (reference)

@@ -30,6 +30,11 @@
     }
   }
 
+  .page-title__heading {
+    // Heading already supplies the H1 family, weight, leading and tracking.
+    font-size: font-size('h1');
+  }
+
   .page-title__subheading {
     @include body-l;
   }

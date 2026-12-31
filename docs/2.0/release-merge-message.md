@@ -9,6 +9,8 @@ Action Menu opens a card with optional context, help and highlighted actions. Re
 program name to Edit. A separate Edit CTA can sit beside the trigger.
 Tooltip names icon buttons and offers optional explanations with up to two actions.
 CTA adds a danger tone and a small size.
+H1 through H4 scale with their container. Classic’s H1 reaches 48px and respects size modifiers.
+Headings keep short words together where space allows. Lead text uses a 1.5 line height.
 Choose Air or Classic, compose sections with colorways, gradients and media, and preview changes
 in Storybook 11. Colorway Builder turns five seeds into a new colorway. Preview it in this tab
 and download its token file for src/colorways. Skin Builder starts from Air or Classic.

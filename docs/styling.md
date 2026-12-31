@@ -91,12 +91,12 @@ The global stylesheet establishes a root query container for standalone componen
 | `space($px)` | Use the unitless keys 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, and 120. The function returns `var(--space-N, <rem>)` and raises a Sass error for an off-scale key. |
 | `target-size($px)` | Enforce a literal CSS pixel minimum that also scales with the root font. Use `target-size(24)` for `max(24px, 1.5rem)` or `target-size(48)` for `max(48px, 3rem)`. |
 | `breakpoint($breakpoint, $media: false)` | Use `sm` 360, `md` 768, `lg` 1024, `xl` 1280, or `xxl` 1440. The `md-down`, `lg-down`, and `xl-down` queries cap width 0.05rem below their named cutoff. Use `$media: true` for viewport queries. Unknown names raise a Sass error. |
-| `font-size($key)`, `font-family($key)`, `font-weight($key)`, `line-height($key)`, `letter-spacing($key)` | Use the keys from the generated maps. Each function returns the relevant custom property with a resolved fallback. |
+| `font-size($key)`, `font-family($key)`, `font-weight($key)`, `line-height($key)`, `letter-spacing($key)` | Use the keys from the generated maps. Each function returns the relevant custom property with a resolved fallback. For H1–H4, `font-size` returns the [fluid size](#type-roles). |
 | `numeric` | Request tabular lining figures for counters, times and other changing numbers. |
 | `wrap-label` | Hyphenate a heading or short label using the language of the text. Allow a last-resort break when a word still cannot fit. |
 | `icon-only-button` | Supply a generated `::before` icon in the block. Keep the native button text as its accessible name and show it in print and forced colors. |
 | `fluid-type($min-px, $max-px)` | Return a clamped size between two pixel values, interpolating from the `sm` to the `xl` viewport width. |
-| `typography($style)` | Emit a type style through the `--ff-*`, `--fs-*`, `--fw-*`, `--lh-*`, and `--ls-*` properties with resolved fallbacks. Text transform and decoration stay literal. Set color separately with a color role. |
+| `typography($style, $from: null)` | Pass `$from` to emit only the differences from a style already applied. Emit a type style through the `--ff-*`, `--fs-*`, `--fw-*`, `--lh-*`, and `--ls-*` properties with resolved fallbacks. Text transform and decoration stay literal. Set color separately with a color role. |
 | `formatted-text`, `formatted-text-structure` | Apply shared prose styles in `.text`, `.text-long`, `.ck-content`, and the scoped rich-text wrappers `.disclosure__text`, `.disclosure__excerpt`, `.offcanvas__text`, and `.process-list__text`. For split styles, use `formatted-text-structure` in structure and `formatted-text($include-structure: false)` in skin. The default call includes both. [Content area contract](prop-contracts.md#markup-props) |
 | `table-scroll`, `table-structure`, `table-styles` | Use `table-scroll` for a scroll wrapper and `table-structure` for table geometry. Both belong in structure. Use `table-styles($include-structure: false)` in skin for cells, borders, and stripes. The default `table-styles` call includes table geometry. |
 | `link-underline($transition: true, $pointer-only: false, $effect: sweep, $label: '&')` | [Sweep or grow a line](#link-underlines) under the link or its inline label. Pass `$pointer-only: true` to require hover capability for pointer feedback. The original `link-underline(false)` keeps a native line. |
@@ -459,7 +459,7 @@ Use CSS property names and string values that pass the [settings file rules](#sk
 
 ### Type roles
 
-The `body-xl`, `body-l`, `body`, `body-s` and `body-xs` styles read `--ff-body-role`. The contract defaults to `--ff-secondary`, as Classic does. Air sets `font-family.body-role` to its body family, so Page Title subheadings, Jump Menu headings, Video captions and section introductions use Mona Sans. Pull Quote explicitly selects the secondary family. To override just the five body styles within a section, set `--ff-body-role` on its wrapper.
+The `body-xl`, `body-l`, `body`, `body-s` and `body-xs` styles read `--ff-body-role`. The contract defaults to `--ff-secondary`, as Classic does. Air sets `font-family.body-role` to its body family, so Page Title subheadings, Jump Menu headings, Video captions and section introductions use Mona Sans. Lead text (`body-xl` and `body-l`) uses the normal line height of 1.5, giving 24px text a 36px line. Pull Quote explicitly selects the secondary family. To override just the five body styles within a section, set `--ff-body-role` on its wrapper.
 
 Use `font-size('label')` for a short form label and `font-size('subhead')` for a compact section heading. Choose the semantic heading level from the page outline. **Base → Typography** shows both roles and the values for each skin.
 
@@ -472,6 +472,15 @@ Use `font-size('label')` for a short form label and `font-size('subhead')` for a
 | `--fs-hero-min` | Minimum Hero heading size | h1 | 2.125rem | 2.125rem |
 | `--fs-hero-text-max` | Maximum Hero text size | lead | 1.25rem | 1.25rem |
 
+In Air and Classic, H1–H4 scale with the inline size of the nearest query container. A narrow card can use a smaller heading on a wide page. The existing size token caps each level. The neutral contract defaults each minimum to its matching maximum. Skin Builder’s Heading Size control scales both bounds. Linked titles on Air’s Teaser cards have a 24px floor at the default lead size to keep the link readable over active glass.
+
+| Style | Minimum in both skins | Preferred size | Maximum in both skins |
+| --- | --- | --- | --- |
+| H1 | `--fs-h1-min` 2.125rem | `1.45rem + 3.4cqi` | `--fs-h1` 3rem |
+| H2 | `--fs-h2-min` 1.75rem | `1.3rem + 2.1cqi` | `--fs-h2` 2.3125rem |
+| H3 | `--fs-h3-min` 1.375rem | `1rem + 1.9cqi` | `--fs-h3` 1.9375rem |
+| H4 | `--fs-h4-min` 1.25rem | `1.05rem + 1cqi` | `--fs-h4` 1.625rem |
+
 Use type tokens for the bounds of a fluid size. For example, Hero uses `clamp(font-size('hero-min'), 11cqi, font-size('hero'))`. A field uses `max(font-size('small'), 1em)` to keep larger inherited text. The skin contract test rejects literal font sizes in skin modules and shared skin libraries.
 
 #### Changing numbers
@@ -482,7 +491,7 @@ Apply `@include numeric;` to the element that displays the value. Stats Group me
 
 Set the correct `lang` on the document. Drupal and WordPress normally do this in the page template. Mark a language change on the element itself, for example `<h2 lang="de">Werkstattveranstaltungen</h2>`. A browser with a German dictionary can then break the compound at a natural point.
 
-Headings, CTA and tab labels, and the visible Search label use `hyphens: auto` and `overflow-wrap: break-word`. Linked headings inherit the same wrapping. Allow grid and flex items to shrink with `min-inline-size: 0` when a long word would otherwise widen the column. Body text keeps manual hyphenation. Test a long translation with and without dictionary support at 320 and 390 px, then repeat at 200% zoom.
+Headings, CTA and tab labels, and the visible Search label use `hyphens: auto` and `overflow-wrap: break-word`. Where supported, `hyphenate-limit-chars: 14 6 6` reserves automatic breaks for words of at least 14 characters and leaves six characters on each side. WebKit’s prefixed before and after limits also keep six characters on each side. A word wider than its entire line can still break as a last resort. Linked headings inherit the same wrapping. Allow grid and flex items to shrink with `min-inline-size: 0` when a long word would otherwise widen the column. Body text keeps manual hyphenation. Test a long translation with and without dictionary support at 320 and 390 px, then repeat at 200% zoom.
 
 ### Corners and accents
 

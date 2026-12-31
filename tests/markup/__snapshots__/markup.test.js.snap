@@ -8962,7 +8962,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            511 tokens
+            515 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -12043,7 +12043,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-lead skin sets the lead font size. container page-title pull-quote"
+              data-token-keywords="--fs-lead skin sets the lead font size. container page-title pull-quote teaser"
             >
               <button
                 aria-label="Copy --fs-lead"
@@ -12090,7 +12090,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by container, page-title, pull-quote.
+                Used by container, page-title, pull-quote, teaser.
               </p>
             </li>
             <li
@@ -12147,7 +12147,59 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-h4 skin sets the h4 font size. container disclosure form-input heading offcanvas placeholder process-list text"
+              data-token-keywords="--fs-h4-min skin sets the lower bound for the fluid h4 size. container disclosure form-input heading offcanvas placeholder process-list teaser text"
+            >
+              <button
+                aria-label="Copy --fs-h4-min"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--fs-h4-min)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --fs-h4-min
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the lower bound for the fluid H4 size.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    1.25rem
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    1.25rem
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    1.25rem
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by container, disclosure, form-input, heading, offcanvas, placeholder, process-list, teaser, text.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--fs-h4 skin sets the upper bound for the fluid h4 size. container disclosure form-input heading offcanvas placeholder process-list teaser text"
             >
               <button
                 aria-label="Copy --fs-h4"
@@ -12165,7 +12217,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Skin
               </strong>
               <p>
-                Sets the h4 font size.
+                Sets the upper bound for the fluid H4 size.
               </p>
               <dl>
                 <dt>
@@ -12194,12 +12246,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by container, disclosure, form-input, heading, offcanvas, placeholder, process-list, text.
+                Used by container, disclosure, form-input, heading, offcanvas, placeholder, process-list, teaser, text.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-h3 skin sets the h3 font size. container disclosure heading offcanvas process-list teaser text"
+              data-token-keywords="--fs-h3-min skin sets the lower bound for the fluid h3 size. container disclosure heading offcanvas process-list teaser text"
+            >
+              <button
+                aria-label="Copy --fs-h3-min"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--fs-h3-min)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --fs-h3-min
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the lower bound for the fluid H3 size.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    1.375rem
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    1.375rem
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    1.5rem
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by container, disclosure, heading, offcanvas, process-list, teaser, text.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--fs-h3 skin sets the upper bound for the fluid h3 size. container disclosure heading offcanvas process-list teaser text"
             >
               <button
                 aria-label="Copy --fs-h3"
@@ -12217,7 +12321,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Skin
               </strong>
               <p>
-                Sets the h3 font size.
+                Sets the upper bound for the fluid H3 size.
               </p>
               <dl>
                 <dt>
@@ -12251,7 +12355,59 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-h2 skin sets the h2 font size. container disclosure heading offcanvas process-list text"
+              data-token-keywords="--fs-h2-min skin sets the lower bound for the fluid h2 size. container disclosure heading offcanvas process-list text"
+            >
+              <button
+                aria-label="Copy --fs-h2-min"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--fs-h2-min)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --fs-h2-min
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the lower bound for the fluid H2 size.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    1.75rem
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    1.75rem
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    1.75rem
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by container, disclosure, heading, offcanvas, process-list, text.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--fs-h2 skin sets the upper bound for the fluid h2 size. container disclosure heading offcanvas process-list text"
             >
               <button
                 aria-label="Copy --fs-h2"
@@ -12269,7 +12425,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Skin
               </strong>
               <p>
-                Sets the h2 font size.
+                Sets the upper bound for the fluid H2 size.
               </p>
               <dl>
                 <dt>
@@ -12303,7 +12459,59 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-h1 skin sets the h1 font size. disclosure heading offcanvas page-title process-list stats-group text"
+              data-token-keywords="--fs-h1-min skin sets the lower bound for the fluid h1 size. disclosure heading offcanvas page-title process-list stats-group text"
+            >
+              <button
+                aria-label="Copy --fs-h1-min"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--fs-h1-min)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --fs-h1-min
+                </code>
+              </button>
+              <strong>
+                Skin
+              </strong>
+              <p>
+                Sets the lower bound for the fluid H1 size.
+              </p>
+              <dl>
+                <dt>
+                  Air
+                </dt>
+                <dd>
+                  <code>
+                    2.125rem
+                  </code>
+                </dd>
+                <dt>
+                  Classic
+                </dt>
+                <dd>
+                  <code>
+                    2.125rem
+                  </code>
+                </dd>
+                <dt>
+                  Neutral fallback
+                </dt>
+                <dd>
+                  <code>
+                    2rem
+                  </code>
+                </dd>
+              </dl>
+              <p>
+                Used by disclosure, heading, offcanvas, page-title, process-list, stats-group, text.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--fs-h1 skin sets the upper bound for the fluid h1 size. disclosure heading offcanvas page-title process-list stats-group text"
             >
               <button
                 aria-label="Copy --fs-h1"
@@ -12321,7 +12529,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 Skin
               </strong>
               <p>
-                Sets the h1 font size.
+                Sets the upper bound for the fluid H1 size.
               </p>
               <dl>
                 <dt>
@@ -13325,7 +13533,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--lh-normal skin sets the normal line height. accordion action-menu audio-player code cta disclosure footer form-input forms offcanvas placeholder process-list search tags text tooltip"
+              data-token-keywords="--lh-normal skin sets the normal line height. accordion action-menu audio-player code container cta disclosure footer form-input forms offcanvas page-title placeholder process-list pull-quote search tags text tooltip"
             >
               <button
                 aria-label="Copy --lh-normal"
@@ -13372,7 +13580,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, action-menu, audio-player, code, cta, disclosure, footer, form-input, forms, offcanvas, placeholder, process-list, search, tags, text, tooltip.
+                Used by accordion, action-menu, audio-player, code, container, cta, disclosure, footer, form-input, forms, offcanvas, page-title, placeholder, process-list, pull-quote, search, tags, text, tooltip.
               </p>
             </li>
             <li
@@ -19724,7 +19932,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    font-family: 'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif; font-weight: 400; line-height: 2; font-size: 1.5rem
+                    font-family: 'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif; font-weight: 400; line-height: 1.5; font-size: 1.5rem
                   </code>
                 </dd>
                 <dt>
@@ -19732,7 +19940,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    font-family: 'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif; font-weight: 400; line-height: 2; font-size: 1.5rem
+                    font-family: 'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif; font-weight: 400; line-height: 1.5; font-size: 1.5rem
                   </code>
                 </dd>
                 <dt>
@@ -19776,7 +19984,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    font-family: 'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif; font-weight: 400; line-height: 2; font-size: 1.5rem
+                    font-family: 'Mona Sans', 'Mona Sans Fallback', system-ui, sans-serif; font-weight: 400; line-height: 1.5; font-size: 1.5rem
                   </code>
                 </dd>
                 <dt>
@@ -19784,7 +19992,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dt>
                 <dd>
                   <code>
-                    font-family: 'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif; font-weight: 400; line-height: 2; font-size: 1.5rem
+                    font-family: 'Source Serif 4', 'Source Serif 4 Fallback', Georgia, serif; font-weight: 400; line-height: 1.5; font-size: 1.5rem
                   </code>
                 </dd>
                 <dt>
@@ -34402,6 +34610,28 @@ exports[`Base/Typography Typography 1`] = `
             class="sb-token-card"
           >
             <strong>
+              h4-min
+            </strong>
+            <code>
+              1.25rem
+            </code>
+            <button
+              aria-label="Copy var(--fs-h4-min)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--fs-h4-min)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--fs-h4-min)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
               h4
             </strong>
             <code>
@@ -34417,6 +34647,28 @@ exports[`Base/Typography Typography 1`] = `
                 class="sb-custom-property-name"
               >
                 var(--fs-h4)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              h3-min
+            </strong>
+            <code>
+              1.375rem
+            </code>
+            <button
+              aria-label="Copy var(--fs-h3-min)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--fs-h3-min)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--fs-h3-min)
               </code>
             </button>
           </li>
@@ -34446,6 +34698,28 @@ exports[`Base/Typography Typography 1`] = `
             class="sb-token-card"
           >
             <strong>
+              h2-min
+            </strong>
+            <code>
+              1.75rem
+            </code>
+            <button
+              aria-label="Copy var(--fs-h2-min)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--fs-h2-min)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--fs-h2-min)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
               h2
             </strong>
             <code>
@@ -34461,6 +34735,28 @@ exports[`Base/Typography Typography 1`] = `
                 class="sb-custom-property-name"
               >
                 var(--fs-h2)
+              </code>
+            </button>
+          </li>
+          <li
+            class="sb-token-card"
+          >
+            <strong>
+              h1-min
+            </strong>
+            <code>
+              2.125rem
+            </code>
+            <button
+              aria-label="Copy var(--fs-h1-min)"
+              class="js-copy-trigger sb-copy-trigger"
+              data-usage="var(--fs-h1-min)"
+              type="button"
+            >
+              <code
+                class="sb-custom-property-name"
+              >
+                var(--fs-h1-min)
               </code>
             </button>
           </li>
