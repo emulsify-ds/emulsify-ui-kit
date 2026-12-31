@@ -14,15 +14,15 @@
     aspect-ratio: 1600 / 1116;
   }
 
-  // The smaller, responsive aurora photo already has its original 3:2 crop
-  // in the half-width column on Home and on narrow pages.
+  // Reserve the responsive aurora photo's 3:2 frame before it loads, too.
+  // A bare auto would discard the dimensions supplied by the markup.
   &:where(.text-with-media__media img[srcset]) {
-    aspect-ratio: auto;
+    aspect-ratio: 3 / 2;
   }
 
   @container (inline-size <= 600px) {
     &:where([srcset][height='720']) {
-      aspect-ratio: auto;
+      aspect-ratio: 3 / 2;
     }
   }
 }
