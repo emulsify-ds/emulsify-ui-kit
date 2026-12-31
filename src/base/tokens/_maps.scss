@@ -824,7 +824,7 @@ $typography: (
         var(--ff-secondary, system-ui, sans-serif)
       ),
     'font-weight': var(--fw-secondary-normal, 400),
-    'line-height': var(--lh-loose, 1.5),
+    'line-height': var(--lh-normal, 1.5),
     'font-size': var(--fs-lead, 1.25rem),
   ),
   'body-l': (
@@ -833,7 +833,7 @@ $typography: (
         var(--ff-secondary, system-ui, sans-serif)
       ),
     'font-weight': var(--fw-secondary-normal, 400),
-    'line-height': var(--lh-loose, 1.5),
+    'line-height': var(--lh-normal, 1.5),
     'font-size': var(--fs-lead, 1.25rem),
   ),
   'body': (

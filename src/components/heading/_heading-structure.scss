@@ -2,9 +2,7 @@
 
 @include structure {
   :where(.heading) {
-    @include wrap-label;
-
-    // Let a grid or flex item shrink even when no dictionary break is available.
+    // Base wraps all six heading elements. Let grid and flex items shrink too.
     min-inline-size: 0;
     margin: 0;
   }

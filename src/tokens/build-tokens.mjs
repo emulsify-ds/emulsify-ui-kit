@@ -261,6 +261,11 @@ function sassMap(entries, indent = '', numericKeys = false) {
       typeof value === 'object' ? sassMap(value, `${indent}  `) : value;
     const line = `${indent}  ${name}: ${property},`;
     if (line.length > 80 && typeof value === 'string') {
+      const clamp = /^clamp\((var\([^)]+\)), (.+), (var\([^)]+\))\)$/u.exec(value);
+      if (clamp) {
+        const wrap = `\n${indent}      `;
+        return `${indent}  ${name}: clamp(${wrap}${clamp.slice(1).join(`,${wrap}`)}\n${indent}    ),`;
+      }
       // Keep long custom-property fallbacks readable in generated Sass.
       const reference = /^var\((--[\w-]+), (.*)\)$/u.exec(value);
       if (reference)

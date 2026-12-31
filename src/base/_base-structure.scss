@@ -45,6 +45,12 @@
     container-type: inline-size;
     /* stylelint-disable-next-line declaration-block-no-duplicate-properties -- Preserve width queries in browsers without scroll-state containers. */
     container-type: inline-size scroll-state;
+
+    // Headings and labels inherit this limit. At phone widths with zoom,
+    // WebKit can otherwise keep a syllable wider than its line.
+    @media (width < 14rem) {
+      -webkit-hyphenate-limit-lines: 2;
+    }
   }
 
   * {

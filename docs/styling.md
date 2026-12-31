@@ -459,7 +459,7 @@ Use CSS property names and string values that pass the [settings file rules](#sk
 
 ### Type roles
 
-The `body-xl`, `body-l`, `body`, `body-s` and `body-xs` styles read `--ff-body-role`. The contract defaults to `--ff-secondary`, as Classic does. Air sets `font-family.body-role` to its body family, so Page Title subheadings, Jump Menu headings, Video captions and section introductions use Mona Sans. Pull Quote explicitly selects the secondary family. To override just the five body styles within a section, set `--ff-body-role` on its wrapper.
+The `body-xl`, `body-l`, `body`, `body-s` and `body-xs` styles read `--ff-body-role`. The contract defaults to `--ff-secondary`, as Classic does. Air sets `font-family.body-role` to its body family, so Page Title subheadings, Jump Menu headings, Video captions and section introductions use Mona Sans. Lead text (`body-xl` and `body-l`) uses the normal line height of 1.5, giving 24px text a 36px line. Pull Quote explicitly selects the secondary family. To override just the five body styles within a section, set `--ff-body-role` on its wrapper.
 
 Use `font-size('label')` for a short form label and `font-size('subhead')` for a compact section heading. Choose the semantic heading level from the page outline. **Base → Typography** shows both roles and the values for each skin.
 
@@ -491,7 +491,7 @@ Apply `@include numeric;` to the element that displays the value. Stats Group me
 
 Set the correct `lang` on the document. Drupal and WordPress normally do this in the page template. Mark a language change on the element itself, for example `<h2 lang="de">Werkstattveranstaltungen</h2>`. A browser with a German dictionary can then break the compound at a natural point.
 
-Headings, CTA and tab labels, and the visible Search label use `hyphens: auto` and `overflow-wrap: break-word`. Linked headings inherit the same wrapping. Allow grid and flex items to shrink with `min-inline-size: 0` when a long word would otherwise widen the column. Body text keeps manual hyphenation. Test a long translation with and without dictionary support at 320 and 390 px, then repeat at 200% zoom.
+Headings, CTA and tab labels, and the visible Search label use `hyphens: auto` and `overflow-wrap: break-word`. Where supported, `hyphenate-limit-chars: 14 6 6` reserves automatic breaks for words of at least 14 characters and leaves six characters on each side. WebKit’s prefixed before and after limits also keep six characters on each side. A word wider than its entire line can still break as a last resort. Linked headings inherit the same wrapping. Allow grid and flex items to shrink with `min-inline-size: 0` when a long word would otherwise widen the column. Body text keeps manual hyphenation. Test a long translation with and without dictionary support at 320 and 390 px, then repeat at 200% zoom.
 
 ### Corners and accents
 

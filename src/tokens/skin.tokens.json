@@ -2786,7 +2786,7 @@
         "$description": "Sets the font weight for the body xl type style."
       },
       "line-height": {
-        "$value": "{line-height.loose}",
+        "$value": "{line-height.normal}",
         "$type": "number",
         "$description": "Sets the line height for the body xl type style."
       },
@@ -2808,7 +2808,7 @@
         "$description": "Sets the font weight for the body l type style."
       },
       "line-height": {
-        "$value": "{line-height.loose}",
+        "$value": "{line-height.normal}",
         "$type": "number",
         "$description": "Sets the line height for the body l type style."
       },

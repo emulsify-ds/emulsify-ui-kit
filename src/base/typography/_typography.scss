@@ -66,11 +66,9 @@
 @mixin wrap-label {
   hyphens: auto;
   overflow-wrap: break-word;
-
-  // At phone widths with zoom, WebKit can keep a syllable wider than its line.
-  @media (width < 14rem) {
-    -webkit-hyphenate-limit-lines: 2;
-  }
+  -webkit-hyphenate-limit-after: 6;
+  -webkit-hyphenate-limit-before: 6;
+  hyphenate-limit-chars: 14 6 6;
 }
 
 @mixin h1 {
