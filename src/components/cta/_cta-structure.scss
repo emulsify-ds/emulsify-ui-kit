@@ -3,6 +3,7 @@
 @include structure {
   .cta {
     display: inline-flex;
+    gap: var(--cta-gap, 0.5em);
     align-items: center;
     justify-content: center;
     box-sizing: border-box;

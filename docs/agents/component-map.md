@@ -212,7 +212,7 @@ Disclosure · [`src/components/disclosure`](../../src/components/disclosure)
 - **Modules for `classic`** [`_disclosure-skin.scss`](../../src/components/disclosure/skins/classic/_disclosure-skin.scss)
 - **Block** `.disclosure`
 - **Elements** `.disclosure__body`, `.disclosure__context`, `.disclosure__details`, `.disclosure__excerpt`, `.disclosure__icon`, `.disclosure__less`, `.disclosure__more`, `.disclosure__summary`, `.disclosure__text`
-- **CSS hooks** `--disclosure-color`, `--disclosure-color-hover`
+- **CSS hooks** `--disclosure-color`, `--disclosure-color-hover`, `--disclosure-padding-block-start`
 - **Data attributes** `data-disclosure-style` (`default`, `show-more`)
 - **Story IDs** `components-disclosure--disclosure`
 

@@ -8962,7 +8962,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            515 tokens
+            516 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -27077,9 +27077,18 @@ exports[`Base/Token Reference TokenReference 1`] = `
               <p>
                 Adjusts the cta gap.
               </p>
-              <code>
-                #{space(8)}
-              </code>
+              <ul>
+                <li>
+                  <code>
+                    #{space(8)}
+                  </code>
+                </li>
+                <li>
+                  <code>
+                    0.5em
+                  </code>
+                </li>
+              </ul>
               <p>
                 Used by cta.
               </p>
@@ -27257,6 +27266,35 @@ exports[`Base/Token Reference TokenReference 1`] = `
                   </code>
                 </li>
               </ul>
+              <p>
+                Used by disclosure.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--disclosure-padding-block-start hook adjusts the disclosure padding block start. disclosure"
+            >
+              <button
+                aria-label="Copy --disclosure-padding-block-start"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--disclosure-padding-block-start)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --disclosure-padding-block-start
+                </code>
+              </button>
+              <strong>
+                Hook
+              </strong>
+              <p>
+                Adjusts the disclosure padding block start.
+              </p>
+              <code>
+                0.5em
+              </code>
               <p>
                 Used by disclosure.
               </p>

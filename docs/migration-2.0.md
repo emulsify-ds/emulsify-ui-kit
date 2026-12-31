@@ -66,6 +66,8 @@ The Base stylesheet retains the scoped box sizing from Core's previous build. If
 
 Component stylesheets load `_<name>-structure.scss` and a `_<name>-skin.scss` slot. Keep loading their Sass entries as before. Import `src/layout/layout.scss` if your theme previously targeted Container's, Grid's, or Placeholder's old partials directly. Move layout and interaction rules into structure and project design into [skin modules beside the slots](#move-skin-modules-beside-their-slots). Find the public hooks and their layers in each component's Styling API. [Splitting a component](styling.md#splitting-a-component)
 
+Structure only provides a `0.5em` gap between CTA icons and labels (including Link Group), between Teaser detail labels and values, and above open Disclosure content. Check for duplicate margins in project CSS. Keep any `--cta-gap` overrides and set `--disclosure-padding-block-start` to adjust the space below a summary.
+
 Logo's header and footer variants now honor `--logo-max-width` inherited from an ancestor. If you set it on a broad wrapper, check the Logo width in both variants and scope the value to the intended area.
 
 Banner's `--container-texture-color`, Announcement's `--announcement-accent`, and Tags' `--tags-accent` now honor values inherited from an ancestor. Check the tint and contrast where your theme sets these on a broad wrapper. A custom color supplied in an individual tag's data still takes precedence.
@@ -1322,6 +1324,7 @@ Override `--accordion-rule-color` on the Accordion to customize its item rules. 
 
 ### Forms
 
+- Air keeps hints distinct from entered text on hover and keyboard focus. If your theme overrides the field fill, check the hint against it in both schemes at rest, on hover and on focus. Aim for at least 4.5:1 contrast.
 - Field and fieldset errors use the shared `circle-exclamation` icon. Advisory warnings keep `triangle-exclamation`.
 
 - `forms.component.yml` defines the Forms SDC. Use Kitchen Sink Form to preview all controls together and the Form Inputs stories to browse individual fields. Pass fields and actions through `forms__fields_content` when using the native wrapper. Keep the wrapper supplied by Drupal for Form API forms.

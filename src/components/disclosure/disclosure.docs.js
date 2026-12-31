@@ -111,6 +111,8 @@ The body transition needs \`::details-content\` and discrete transitions. It fol
 
 Structure only keeps the native target, focus ring, label alignment and arrow directions. State changes are immediate.
 
+Set \`--disclosure-padding-block-start\` to adjust the gap between the summary and the open body. It defaults to \`0.5em\` in both styles, including Structure only.
+
 ${componentStyling('disclosure')}
 
 ## Changes from 1.x
