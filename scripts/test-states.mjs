@@ -544,6 +544,30 @@ async function check(page, baseUrl, scenario, control) {
   return failures.length === 0;
 }
 
+/** An empty label and a screen-reader-only label must both leave the icon centered. */
+async function checkStructureIcons(page, baseUrl) {
+  const scenario = { skin: 'none', colorway: 'system', variation: 'light' };
+  for (const story of ['tooltip--tooltip', 'slider--slider']) {
+    await open(page, baseUrl, scenario, { story });
+    const offsets = await page.$$eval('.cta > .cta__icon', (icons) => {
+      const center = (element) => {
+        const { x, width } = element.getBoundingClientRect();
+        return x + width / 2;
+      };
+      return icons
+        .filter((icon) => icon.getClientRects().length)
+        .map((icon) => center(icon) - center(icon.parentElement));
+    });
+    assert.ok(offsets.length, `${story}: no visible icon buttons`);
+    for (const offset of offsets) {
+      assert.ok(
+        Math.abs(offset) < 1,
+        `${story}: icon off center by ${offset}px`,
+      );
+    }
+  }
+}
+
 /** Exercise the enhanced player without the package stylesheet. */
 async function checkWaveform(page, baseUrl) {
   for (const variation of ['light', 'dark']) {
@@ -645,7 +669,10 @@ async function run(baseUrl, coarse) {
     page.setDefaultTimeout(15000);
     if (!firefox && !coarse) {
       if (values.skin !== 'none') await checkPaint(page, baseUrl);
-      if (skins.includes('none')) await checkWaveform(page, baseUrl);
+      if (skins.includes('none')) {
+        await checkStructureIcons(page, baseUrl);
+        await checkWaveform(page, baseUrl);
+      }
     }
     for (const skin of skins) {
       const scenario = { skin, colorway: values.colorway, variation: 'dark' };

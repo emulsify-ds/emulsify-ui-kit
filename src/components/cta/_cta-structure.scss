@@ -2,8 +2,9 @@
 
 @include structure {
   .cta {
+    --local-cta-icon-size: #{space(20)};
+
     display: inline-flex;
-    gap: var(--cta-gap, 0.5em);
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
@@ -20,6 +21,19 @@
     // stylelint-disable-next-line order/order -- Keep generated focus selectors after the CTA reset.
     @include focus;
 
+    // A gap beside an empty or screen-reader-only label shifts the icon off center.
+    &:not(
+      :where(
+        :has(
+          .cta__label:empty,
+          .cta__text:empty,
+          .cta__label > .visually-hidden:only-child
+        )
+      )
+    ) {
+      gap: var(--cta-gap, 0.5em);
+    }
+
     &:where(a[href], button:enabled) {
       cursor: pointer;
     }
@@ -32,11 +46,7 @@
       --local-cta-icon-size: #{space(16)};
 
       &:is([data-cta-variant='primary'], [data-cta-variant='secondary']) {
-        min-block-size: target-size(32);
-
-        @media (pointer: coarse) {
-          min-block-size: target-size(44);
-        }
+        min-block-size: var(--local-cta-target, #{target-size(32)});
       }
     }
 
@@ -45,6 +55,10 @@
       @media (forced-colors: active) {
         border: 1px solid CanvasText;
       }
+    }
+
+    @media (pointer: coarse) {
+      --local-cta-target: #{target-size(44)};
     }
   }
 
@@ -57,8 +71,8 @@
   .cta__icon {
     display: block;
     flex: none;
-    inline-size: var(--local-cta-icon-size, #{space(20)});
-    block-size: var(--local-cta-icon-size, #{space(20)});
+    inline-size: var(--local-cta-icon-size);
+    block-size: var(--local-cta-icon-size);
     fill: currentColor;
   }
 
@@ -79,7 +93,7 @@
       box-sizing: border-box;
       inline-size: 1em;
       block-size: 1em;
-      margin: calc((var(--local-cta-icon-size, #{space(20)}) - 1em) / 2);
+      margin: calc((var(--local-cta-icon-size) - 1em) / 2);
     }
 
     &:has(> .cta__icon:first-child)::after {
