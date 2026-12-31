@@ -97,6 +97,14 @@ try {
       if (!sheets.some((path) => path?.endsWith('/platform/' + file + '.css')))
         errors.push(`Missing Drupal platform stylesheet: ${file}`);
     }
+  } else {
+    const styles = await cms.evaluate(
+      () =>
+        document.querySelector('#emulsify-platform-styles-inline-css')
+          ?.textContent,
+    );
+    if (!/@layer emulsify\.platform\s*\{[^}]*--wp--preset--/.test(styles))
+      errors.push('Missing WordPress global styles in the platform layer');
   }
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(

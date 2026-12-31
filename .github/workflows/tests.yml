@@ -168,27 +168,21 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: emulsify-ds/emulsify-wordpress
-          ref: '2.0.0'
+          ref: '2.1.0'
           path: .render-runtime/emulsify-wordpress
           persist-credentials: false
-      - name: Checkout WordPress URL and hook functions
+      - name: Checkout WordPress
         uses: actions/checkout@v7.0.1
         with:
           repository: WordPress/WordPress
           ref: '6.9'
           path: .render-runtime/wordpress
           persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            wp-includes/class-wp-hook.php
-            wp-includes/functions.php
-            wp-includes/kses.php
-            wp-includes/option.php
-            wp-includes/plugin.php
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
+          extensions: pdo_sqlite
           tools: composer:v2
           coverage: none
       - name: Cache Composer downloads
@@ -208,22 +202,28 @@ jobs:
         run: |
           npm ci
           npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
-      - name: Build WordPress assets and extract the documented directory filter
+      - name: Build Storybook and install the WordPress child theme
         run: |
+          npm run storybook-build
           EMULSIFY_PLATFORM=wordpress npm run build
-          awk '/^### WordPress asset directories$/ { section=1 }
-               section && /^```php$/ { snippet=1; next }
-               snippet && /^```$/ { exit }
-               snippet' docs/javascript.md > "$RUNNER_TEMP/wp-filter.php"
-          test -s "$RUNNER_TEMP/wp-filter.php"
+          bash tests/render/setup-wordpress.sh .render-runtime
       - name: Check frontend assets and render with Emulsify WordPress
         run: |
           php tests/render/wordpress.php \
-            "$PWD/.render-runtime/emulsify-wordpress" "$PWD/.render-runtime/wordpress" "$PWD" \
-            "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json" \
-            "$RUNNER_TEMP/wp-filter.php"
+            "$PWD/.render-runtime/emulsify-wordpress" "$PWD/.render-runtime/wordpress" \
+            "$PWD/.render-runtime/wordpress/wp-content/themes/kit" \
+            "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"
       - name: Compare with Twig.js
         run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"
+      - name: Compare a WordPress post with Storybook
+        run: |
+          web="$PWD/.render-runtime/wordpress"
+          export WORDPRESS_URL=http://127.0.0.1:8179
+          post=$(php tests/render/wordpress-post.php "$web")
+          php -S 127.0.0.1:8179 -t "$web" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node tests/render/compare-page.mjs wordpress "$WORDPRESS_URL/?p=$post" .out
       - name: Load pointer light from WordPress modules
         env:
           PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome

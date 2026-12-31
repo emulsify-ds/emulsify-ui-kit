@@ -13,12 +13,12 @@ use Twig\TwigFunction;
 
 require_once __DIR__ . '/markup-props.php';
 
-if ($argc !== 7) {
-    fwrite(STDERR, "Usage: php wordpress.php <parent-theme> <wordpress-source> <project> <cases.json> <results.json> <asset-filter.php>\n");
+if ($argc !== 6) {
+    fwrite(STDERR, "Usage: php wordpress.php <parent-theme> <wordpress-source> <project> <cases.json> <results.json>\n");
     exit(2);
 }
 
-[, $parent, $wordpress, $project, $casesPath, $resultsPath, $assetFilter] = $argv;
+[, $parent, $wordpress, $project, $casesPath, $resultsPath] = $argv;
 
 function get_stylesheet_directory(): string
 {
@@ -47,11 +47,18 @@ require $parent . '/vendor/autoload.php';
 define('ABSPATH', rtrim($wordpress, '/') . '/');
 define('WPINC', 'wp-includes');
 require ABSPATH . WPINC . '/plugin.php';
+require ABSPATH . WPINC . '/load.php';
+require ABSPATH . WPINC . '/cache.php';
 require ABSPATH . WPINC . '/functions.php';
 require ABSPATH . WPINC . '/kses.php';
 
+// Parent 2.1 caches component discovery. Keep transients in the core
+// object cache so the isolated Twig comparison never needs a database.
+wp_cache_init();
+wp_using_ext_object_cache(true);
+
 // Run the documented filter through the parent theme's frontend asset scanner.
-require $assetFilter;
+require $project . '/functions.php';
 $assets = [];
 add_filter('emulsify_theme_asset_files', static function (array $files, string $scope) use (&$assets): array {
     foreach ($files as $file) {
@@ -85,26 +92,13 @@ foreach ([
 
 $runtime = new EmulsifyTwig();
 $runtime->register();
-// The 2.0.0 loader resolves short IDs against registered roots. Navigation
-// and Forms each have components nested in a subdirectory.
-add_filter('emulsify_theme_project_component_roots', static function (array $roots) use ($project): array {
-    $roots[] = $project . '/src/components/navigation';
-    $roots[] = $project . '/src/components/forms';
-    return $roots;
-});
-$filesystem = new FilesystemLoader();
-// CLI installations register this namespace from the system manifest. The
-// source checkout also needs it when used directly as the test project.
-$filesystem->addPath($project . '/assets', 'assets');
-$loader = apply_filters('timber/loader/loader', $filesystem);
+$loader = apply_filters('timber/loader/loader', new FilesystemLoader());
 if (!$loader instanceof ProjectComponentLoader) {
     throw new RuntimeException('Expected the Emulsify project component loader.');
 }
 $twig = new Environment($loader, apply_filters('timber/twig/environment/options', []));
 foreach (apply_filters('timber/twig/functions', []) as $name => $settings) {
-    $callback = $settings['callable'];
-    unset($settings['callable']);
-    $twig->addFunction(new TwigFunction($name, $callback, $settings));
+    $twig->addFunction(new TwigFunction($name, $settings['callable'], $settings['options'] ?? []));
 }
 $twig = apply_filters('timber/twig', $twig);
 
