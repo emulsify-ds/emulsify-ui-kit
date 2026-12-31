@@ -59,6 +59,6 @@ snippet() {
 }
 {
   snippet '### WordPress asset directories' docs/javascript.md
-  snippet '#### WordPress' README.md
+  snippet '## Load scripts and styles' docs/wordpress.md
   snippet '### Platform defaults' docs/styling.md
 } > "$child/functions.php"
