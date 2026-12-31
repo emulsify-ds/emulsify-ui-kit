@@ -75,6 +75,21 @@ for (const filename of ['components.json', 'components.summary.json']) {
   verifySource(join('src', 'components', filename));
 }
 
+// The starter owns its entry points. Installing the kit must only manage the
+// setup beside them, including the toolbar addon and both Embed frames.
+const storybook = 'config/emulsify-core/storybook';
+for (const file of ['main.js', 'preview.js']) {
+  assert.ok(
+    !lock.files[join(storybook, file)],
+    file + ' belongs to the project',
+  );
+}
+for (const file of globSync(storybook + '/kit/**/*', { cwd: kit })) {
+  if (!statSync(join(kit, file)).isFile()) continue;
+  verifySource(file);
+  assert.deepEqual(lock.files[file].owners, ['directory:storybook-kit'], file);
+}
+
 const { selected: selectedExtras, installed: extraFiles } = verifyExtras(
   kit,
   variant,
