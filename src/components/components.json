@@ -2783,6 +2783,231 @@
       }
     },
     {
+      "name": "byline",
+      "title": "Byline",
+      "description": "Credits authors and shows publication details on articles, teasers and comments.",
+      "group": "Components",
+      "status": "experimental",
+      "path": "src/components/byline",
+      "props": [
+        {
+          "name": "byline__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra class names for the component.",
+          "required": false
+        },
+        {
+          "name": "byline__and_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Name conjunction",
+          "description": "Word before the last name in a list.",
+          "required": false,
+          "default": "and"
+        },
+        {
+          "name": "byline__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the outermost element.",
+          "required": false
+        },
+        {
+          "name": "byline__authors",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Authors",
+          "description": "Authors in credit order, each with a plain name and an optional link and picture.",
+          "required": false
+        },
+        {
+          "name": "byline__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "byline"
+        },
+        {
+          "name": "byline__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "byline__by_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Author prefix",
+          "description": "Word before the author names.",
+          "required": false,
+          "default": "By"
+        },
+        {
+          "name": "byline__date",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Publication date",
+          "description": "Publication time with a machine-readable datetime, a plain label and an optional permalink.",
+          "required": false
+        },
+        {
+          "name": "byline__details",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Details",
+          "description": "Short plain strings such as a reading time calculated by the site.",
+          "required": false
+        },
+        {
+          "name": "byline__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "byline__separator_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Name separator",
+          "description": "Punctuation between names before the final pair.",
+          "required": false,
+          "default": ","
+        },
+        {
+          "name": "byline__size",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Size",
+          "description": "Use small on comments and teasers.",
+          "required": false,
+          "enum": [
+            "default",
+            "small",
+            null
+          ],
+          "default": "default"
+        },
+        {
+          "name": "byline__updated",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Update date",
+          "description": "Last update with a machine-readable datetime and a plain label.",
+          "required": false
+        },
+        {
+          "name": "byline__updated_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Update prefix",
+          "description": "Word before the update date.",
+          "required": false,
+          "default": "Updated"
+        }
+      ],
+      "slots": [
+        {
+          "name": "byline__authors_content",
+          "title": "Author names",
+          "description": "Rendered names with their links and separators, without the prefix. Not formatted."
+        },
+        {
+          "name": "byline__date_content",
+          "title": "Publication date",
+          "description": "Rendered publication date in place of the date object. Not formatted."
+        },
+        {
+          "name": "byline__pictures_content",
+          "title": "Pictures",
+          "description": "Unlinked decorative pictures in place of the authors’ images. Not formatted."
+        }
+      ],
+      "includes": [
+        "image"
+      ],
+      "docs": "src/components/byline/byline.docs.js",
+      "styling": {
+        "block": "byline",
+        "elements": [
+          "byline__author",
+          "byline__authors",
+          "byline__body",
+          "byline__date",
+          "byline__dot",
+          "byline__item",
+          "byline__meta",
+          "byline__permalink",
+          "byline__pictures",
+          "byline__time",
+          "byline__updated"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-byline-size": [
+            "default",
+            "small"
+          ]
+        },
+        "customProperties": {
+          "--byline-color": "var(--clr-body)",
+          "--byline-outline-color": "var(--clr-background)"
+        },
+        "customPropertyLayers": {
+          "--byline-color": "skin",
+          "--byline-outline-color": "skin"
+        },
+        "customPropertySkins": {
+          "--byline-color": [
+            "air",
+            "classic"
+          ],
+          "--byline-outline-color": [
+            "air",
+            "classic"
+          ]
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
+    },
+    {
       "name": "callout",
       "title": "Callout",
       "description": "A section for a prominent next step with up to two calls to action.",

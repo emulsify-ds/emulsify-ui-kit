@@ -8962,7 +8962,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            516 tokens
+            518 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -8970,7 +8970,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
           >
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-100 palette sets the 100 step of the brand blue ramp. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status tab-navigation table tags teaser text text-with-media tooltip video"
+              data-token-keywords="--pal-brand-100 palette sets the 100 step of the brand blue ramp. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs byline callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status tab-navigation table tags teaser text text-with-media tooltip video"
             >
               <button
                 aria-label="Copy --pal-brand-100"
@@ -8994,7 +8994,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #e6f5fc
               </code>
               <p>
-                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tags, teaser, text, text-with-media, tooltip, video.
+                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, byline, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tags, teaser, text, text-with-media, tooltip, video.
               </p>
             </li>
             <li
@@ -9086,7 +9086,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion action-menu announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group loading main offcanvas pager process-list pull-quote search section slider social stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
+              data-token-keywords="--pal-brand-300 palette sets the 300 step of the brand blue ramp. accordion action-menu announcement aside audio-player back-to-top banner base byline callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group loading main offcanvas pager process-list pull-quote search section slider social stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
             >
               <button
                 aria-label="Copy --pal-brand-300"
@@ -9110,7 +9110,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #99d9f4
               </code>
               <p>
-                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
+                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, byline, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
               </p>
             </li>
             <li
@@ -9228,7 +9228,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-800 palette sets the 800 step of the brand blue ramp. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group loading main offcanvas pager process-list pull-quote search section slider social stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
+              data-token-keywords="--pal-brand-800 palette sets the 800 step of the brand blue ramp. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs byline callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group loading main offcanvas pager process-list pull-quote search section slider social stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
             >
               <button
                 aria-label="Copy --pal-brand-800"
@@ -9252,7 +9252,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #005f89
               </code>
               <p>
-                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
+                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, byline, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
               </p>
             </li>
             <li
@@ -9344,7 +9344,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-900 palette sets the 900 step of the brand blue ramp. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group logo main offcanvas pager process-list pull-quote search section slider social stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
+              data-token-keywords="--pal-brand-900 palette sets the 900 step of the brand blue ramp. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs byline callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group logo main offcanvas pager process-list pull-quote search section slider social stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
             >
               <button
                 aria-label="Copy --pal-brand-900"
@@ -9368,7 +9368,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #00405b
               </code>
               <p>
-                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, logo, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
+                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, byline, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, logo, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
               </p>
             </li>
             <li
@@ -9402,7 +9402,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-brand-1000 palette sets the 1000 step of the brand blue ramp. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group list loading logo main offcanvas page-title pager placeholder process-list pull-quote search section slider social stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
+              data-token-keywords="--pal-brand-1000 palette sets the 1000 step of the brand blue ramp. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs byline callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group list loading logo main offcanvas page-title pager placeholder process-list pull-quote search section slider social stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
             >
               <button
                 aria-label="Copy --pal-brand-1000"
@@ -9426,12 +9426,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #00202e
               </code>
               <p>
-                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, list, loading, logo, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
+                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, byline, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, list, loading, logo, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-accent-100 palette sets the 100 step of the accent orange ramp. accordion action-menu announcement aside audio-player back-to-top banner base callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status tab-navigation table tags teaser text text-with-media tooltip video"
+              data-token-keywords="--pal-accent-100 palette sets the 100 step of the accent orange ramp. accordion action-menu announcement aside audio-player back-to-top banner base byline callout code container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status tab-navigation table tags teaser text text-with-media tooltip video"
             >
               <button
                 aria-label="Copy --pal-accent-100"
@@ -9455,7 +9455,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #fff6e6
               </code>
               <p>
-                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tags, teaser, text, text-with-media, tooltip, video.
+                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, byline, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tags, teaser, text, text-with-media, tooltip, video.
               </p>
             </li>
             <li
@@ -10280,7 +10280,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-neutral-700 palette sets the 700 step of the neutral gray ramp. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tags teaser text text-with-media tooltip video"
+              data-token-keywords="--pal-neutral-700 palette sets the 700 step of the neutral gray ramp. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs byline callout code container cta disclosure embed error-summary footer form-input forms gallery header heading hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tags teaser text text-with-media tooltip video"
             >
               <button
                 aria-label="Copy --pal-neutral-700"
@@ -10304,7 +10304,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #212c31
               </code>
               <p>
-                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tags, teaser, text, text-with-media, tooltip, video.
+                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, byline, callout, code, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, heading, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tags, teaser, text, text-with-media, tooltip, video.
               </p>
             </li>
             <li
@@ -10335,7 +10335,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-neutral-900 palette sets the 900 step of the neutral gray ramp. accordion action-menu announcement aside audio-player back-to-top banner breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms header hero image jump-menu language list main offcanvas page-title pager placeholder process-list pull-quote search section stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
+              data-token-keywords="--pal-neutral-900 palette sets the 900 step of the neutral gray ramp. accordion action-menu announcement aside audio-player back-to-top banner breadcrumbs byline callout code container cta detail-list disclosure embed error-summary footer form-input forms header hero image jump-menu language list main offcanvas page-title pager placeholder process-list pull-quote search section stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
             >
               <button
                 aria-label="Copy --pal-neutral-900"
@@ -10359,7 +10359,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #101618
               </code>
               <p>
-                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, header, hero, image, jump-menu, language, list, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
+                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, breadcrumbs, byline, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, header, hero, image, jump-menu, language, list, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
               </p>
             </li>
             <li
@@ -10390,7 +10390,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--pal-white palette sets the white palette color. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group list logo main offcanvas page-title pager placeholder process-list pull-quote search section slider social stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
+              data-token-keywords="--pal-white palette sets the white palette color. accordion action-menu announcement aside audio-player back-to-top banner base breadcrumbs byline callout code container cta detail-list disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group list logo main offcanvas page-title pager placeholder process-list pull-quote search section slider social stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
             >
               <button
                 aria-label="Copy --pal-white"
@@ -10414,7 +10414,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 #ffffff
               </code>
               <p>
-                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, list, logo, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
+                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, base, breadcrumbs, byline, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, list, logo, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, slider, social, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
               </p>
             </li>
             <li
@@ -11578,7 +11578,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--ff-secondary skin sets the secondary font family. accordion banner container jump-menu page-title pull-quote video"
+              data-token-keywords="--ff-secondary skin sets the secondary font family. accordion banner byline container jump-menu page-title pull-quote video"
             >
               <button
                 aria-label="Copy --ff-secondary"
@@ -11625,7 +11625,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, banner, container, jump-menu, page-title, pull-quote, video.
+                Used by accordion, banner, byline, container, jump-menu, page-title, pull-quote, video.
               </p>
             </li>
             <li
@@ -11679,7 +11679,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--ff-body-role skin sets the family for the body-xl through body-xs type styles. accordion banner container jump-menu page-title pull-quote video"
+              data-token-keywords="--ff-body-role skin sets the family for the body-xl through body-xs type styles. accordion banner byline container jump-menu page-title pull-quote video"
             >
               <button
                 aria-label="Copy --ff-body-role"
@@ -11726,7 +11726,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, banner, container, jump-menu, page-title, pull-quote, video.
+                Used by accordion, banner, byline, container, jump-menu, page-title, pull-quote, video.
               </p>
             </li>
             <li
@@ -11835,7 +11835,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-x-small skin sets the x small font size. audio-player form-input language teaser video"
+              data-token-keywords="--fs-x-small skin sets the x small font size. audio-player byline form-input language teaser video"
             >
               <button
                 aria-label="Copy --fs-x-small"
@@ -11882,7 +11882,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by audio-player, form-input, language, teaser, video.
+                Used by audio-player, byline, form-input, language, teaser, video.
               </p>
             </li>
             <li
@@ -11939,7 +11939,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-small skin sets the small font size. accordion banner code cta form-input forms hero image jump-menu main pull-quote search stats-group tab-navigation teaser tooltip"
+              data-token-keywords="--fs-small skin sets the small font size. accordion banner byline code cta form-input forms hero image jump-menu main pull-quote search stats-group tab-navigation teaser tooltip"
             >
               <button
                 aria-label="Copy --fs-small"
@@ -11986,7 +11986,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, banner, code, cta, form-input, forms, hero, image, jump-menu, main, pull-quote, search, stats-group, tab-navigation, teaser, tooltip.
+                Used by accordion, banner, byline, code, cta, form-input, forms, hero, image, jump-menu, main, pull-quote, search, stats-group, tab-navigation, teaser, tooltip.
               </p>
             </li>
             <li
@@ -13129,7 +13129,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fw-primary-bold skin sets the primary bold font weight. accordion action-menu announcement back-to-top banner breadcrumbs callout code container cta detail-list disclosure error-summary footer form-input forms heading jump-menu language link-group main offcanvas page-title pager process-list pull-quote search section stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip"
+              data-token-keywords="--fw-primary-bold skin sets the primary bold font weight. accordion action-menu announcement back-to-top banner breadcrumbs byline callout code container cta detail-list disclosure error-summary footer form-input forms heading jump-menu language link-group main offcanvas page-title pager process-list pull-quote search section stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip"
             >
               <button
                 aria-label="Copy --fw-primary-bold"
@@ -13176,7 +13176,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, action-menu, announcement, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, heading, jump-menu, language, link-group, main, offcanvas, page-title, pager, process-list, pull-quote, search, section, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip.
+                Used by accordion, action-menu, announcement, back-to-top, banner, breadcrumbs, byline, callout, code, container, cta, detail-list, disclosure, error-summary, footer, form-input, forms, heading, jump-menu, language, link-group, main, offcanvas, page-title, pager, process-list, pull-quote, search, section, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip.
               </p>
             </li>
             <li
@@ -13279,7 +13279,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fw-secondary-normal skin sets the secondary normal font weight. accordion banner container jump-menu page-title pull-quote video"
+              data-token-keywords="--fw-secondary-normal skin sets the secondary normal font weight. accordion banner byline container jump-menu page-title pull-quote video"
             >
               <button
                 aria-label="Copy --fw-secondary-normal"
@@ -13326,7 +13326,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, banner, container, jump-menu, page-title, pull-quote, video.
+                Used by accordion, banner, byline, container, jump-menu, page-title, pull-quote, video.
               </p>
             </li>
             <li
@@ -13637,7 +13637,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--lh-loose skin sets the loose line height. accordion banner callout container jump-menu page-title pull-quote teaser text-with-media video"
+              data-token-keywords="--lh-loose skin sets the loose line height. accordion banner byline callout container jump-menu page-title pull-quote teaser text-with-media video"
             >
               <button
                 aria-label="Copy --lh-loose"
@@ -13684,7 +13684,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, banner, callout, container, jump-menu, page-title, pull-quote, teaser, text-with-media, video.
+                Used by accordion, banner, byline, callout, container, jump-menu, page-title, pull-quote, teaser, text-with-media, video.
               </p>
             </li>
             <li
@@ -15706,7 +15706,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration skin sets the default motion duration. accordion action-menu announcement audio-player back-to-top banner base code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group loading main offcanvas pager process-list search section slider social stats-group status tab-navigation tabs tags teaser tooltip video"
+              data-token-keywords="--mo-duration skin sets the default motion duration. accordion action-menu announcement audio-player back-to-top banner base byline code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group loading main offcanvas pager process-list search section slider social stats-group status tab-navigation tabs tags teaser tooltip video"
             >
               <button
                 aria-label="Copy --mo-duration"
@@ -15753,12 +15753,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, action-menu, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, tab-navigation, tabs, tags, teaser, tooltip, video.
+                Used by accordion, action-menu, announcement, audio-player, back-to-top, banner, base, byline, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, tab-navigation, tabs, tags, teaser, tooltip, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing skin sets the default motion easing curve. accordion action-menu announcement audio-player back-to-top banner base code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group loading main offcanvas pager search section slider social stats-group status tab-navigation tabs tags teaser tooltip video"
+              data-token-keywords="--mo-easing skin sets the default motion easing curve. accordion action-menu announcement audio-player back-to-top banner base byline code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group loading main offcanvas pager search section slider social stats-group status tab-navigation tabs tags teaser tooltip video"
             >
               <button
                 aria-label="Copy --mo-easing"
@@ -15805,12 +15805,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, action-menu, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, loading, main, offcanvas, pager, search, section, slider, social, stats-group, status, tab-navigation, tabs, tags, teaser, tooltip, video.
+                Used by accordion, action-menu, announcement, audio-player, back-to-top, banner, base, byline, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, loading, main, offcanvas, pager, search, section, slider, social, stats-group, status, tab-navigation, tabs, tags, teaser, tooltip, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-enter skin sets the easing curve for entrances. accordion action-menu audio-player back-to-top base code container cta disclosure footer form-input forms gallery hero jump-menu language main offcanvas pager process-list search section social stats-group tab-navigation tabs tags teaser tooltip video"
+              data-token-keywords="--mo-easing-enter skin sets the easing curve for entrances. accordion action-menu audio-player back-to-top base byline code container cta disclosure footer form-input forms gallery hero jump-menu language main offcanvas pager process-list search section social stats-group tab-navigation tabs tags teaser tooltip video"
             >
               <button
                 aria-label="Copy --mo-easing-enter"
@@ -15857,12 +15857,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, action-menu, audio-player, back-to-top, base, code, container, cta, disclosure, footer, form-input, forms, gallery, hero, jump-menu, language, main, offcanvas, pager, process-list, search, section, social, stats-group, tab-navigation, tabs, tags, teaser, tooltip, video.
+                Used by accordion, action-menu, audio-player, back-to-top, base, byline, code, container, cta, disclosure, footer, form-input, forms, gallery, hero, jump-menu, language, main, offcanvas, pager, process-list, search, section, social, stats-group, tab-navigation, tabs, tags, teaser, tooltip, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-easing-exit skin sets the easing curve for exits. accordion action-menu announcement audio-player back-to-top base code container cta disclosure footer form-input forms gallery jump-menu language main offcanvas pager search section social status tab-navigation tabs tags teaser tooltip video"
+              data-token-keywords="--mo-easing-exit skin sets the easing curve for exits. accordion action-menu announcement audio-player back-to-top base byline code container cta disclosure footer form-input forms gallery jump-menu language main offcanvas pager search section social status tab-navigation tabs tags teaser tooltip video"
             >
               <button
                 aria-label="Copy --mo-easing-exit"
@@ -15909,12 +15909,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, action-menu, announcement, audio-player, back-to-top, base, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, main, offcanvas, pager, search, section, social, status, tab-navigation, tabs, tags, teaser, tooltip, video.
+                Used by accordion, action-menu, announcement, audio-player, back-to-top, base, byline, code, container, cta, disclosure, footer, form-input, forms, gallery, jump-menu, language, main, offcanvas, pager, search, section, social, status, tab-navigation, tabs, tags, teaser, tooltip, video.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--mo-duration-feedback skin times hover and focus changes to color, shadows and opacity. accordion action-menu announcement audio-player back-to-top banner base code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group loading main offcanvas pager process-list search section slider social stats-group status tab-navigation tabs tags teaser tooltip video"
+              data-token-keywords="--mo-duration-feedback skin times hover and focus changes to color, shadows and opacity. accordion action-menu announcement audio-player back-to-top banner base byline code container cta disclosure footer form-input forms gallery header hero jump-menu language link-group loading main offcanvas pager process-list search section slider social stats-group status tab-navigation tabs tags teaser tooltip video"
             >
               <button
                 aria-label="Copy --mo-duration-feedback"
@@ -15961,7 +15961,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, action-menu, announcement, audio-player, back-to-top, banner, base, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, tab-navigation, tabs, tags, teaser, tooltip, video.
+                Used by accordion, action-menu, announcement, audio-player, back-to-top, banner, base, byline, code, container, cta, disclosure, footer, form-input, forms, gallery, header, hero, jump-menu, language, link-group, loading, main, offcanvas, pager, process-list, search, section, slider, social, stats-group, status, tab-navigation, tabs, tags, teaser, tooltip, video.
               </p>
             </li>
             <li
@@ -20059,7 +20059,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="typography.body-s type style combines the shared typography properties for this style. accordion banner jump-menu pull-quote"
+              data-token-keywords="typography.body-s type style combines the shared typography properties for this style. accordion banner byline jump-menu pull-quote"
             >
               <button
                 aria-label="Copy typography.body-s"
@@ -20106,12 +20106,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, banner, jump-menu, pull-quote.
+                Used by accordion, banner, byline, jump-menu, pull-quote.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="typography.body-xs type style combines the shared typography properties for this style. video"
+              data-token-keywords="typography.body-xs type style combines the shared typography properties for this style. byline video"
             >
               <button
                 aria-label="Copy typography.body-xs"
@@ -20158,7 +20158,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by video.
+                Used by byline, video.
               </p>
             </li>
             <li
@@ -20293,7 +20293,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-body role sets the body color in the active colorway variation. accordion action-menu announcement aside audio-player back-to-top banner breadcrumbs callout code container cta detail-list disclosure embed error-summary footer form-input forms header hero image jump-menu language list main offcanvas page-title pager placeholder process-list pull-quote search section stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
+              data-token-keywords="--clr-body role sets the body color in the active colorway variation. accordion action-menu announcement aside audio-player back-to-top banner breadcrumbs byline callout code container cta detail-list disclosure embed error-summary footer form-input forms header hero image jump-menu language list main offcanvas page-title pager placeholder process-list pull-quote search section stats-group status tab-navigation table tabs tags teaser text text-with-media tooltip video"
             >
               <button
                 aria-label="Copy --clr-body"
@@ -20376,7 +20376,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, breadcrumbs, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, header, hero, image, jump-menu, language, list, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
+                Used by accordion, action-menu, announcement, aside, audio-player, back-to-top, banner, breadcrumbs, byline, callout, code, container, cta, detail-list, disclosure, embed, error-summary, footer, form-input, forms, header, hero, image, jump-menu, language, list, main, offcanvas, page-title, pager, placeholder, process-list, pull-quote, search, section, stats-group, status, tab-navigation, table, tabs, tags, teaser, text, text-with-media, tooltip, video.
               </p>
             </li>
             <li
@@ -20645,7 +20645,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--clr-background role sets the background color in the active colorway variation. action-menu announcement aside audio-player back-to-top banner base callout container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tags teaser text text-with-media tooltip video"
+              data-token-keywords="--clr-background role sets the background color in the active colorway variation. action-menu announcement aside audio-player back-to-top banner base byline callout container cta disclosure embed error-summary footer form-input forms gallery header hero image jump-menu language link-group main offcanvas pager process-list pull-quote search section slider social stats-group status table tags teaser text text-with-media tooltip video"
             >
               <button
                 aria-label="Copy --clr-background"
@@ -20728,7 +20728,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by action-menu, announcement, aside, audio-player, back-to-top, banner, base, callout, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tags, teaser, text, text-with-media, tooltip, video.
+                Used by action-menu, announcement, aside, audio-player, back-to-top, banner, base, byline, callout, container, cta, disclosure, embed, error-summary, footer, form-input, forms, gallery, header, hero, image, jump-menu, language, link-group, main, offcanvas, pager, process-list, pull-quote, search, section, slider, social, stats-group, status, table, tags, teaser, text, text-with-media, tooltip, video.
               </p>
             </li>
             <li
@@ -26286,6 +26286,64 @@ exports[`Base/Token Reference TokenReference 1`] = `
               </code>
               <p>
                 Used by breadcrumbs.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--byline-color hook adjusts the byline color. byline"
+            >
+              <button
+                aria-label="Copy --byline-color"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--byline-color)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --byline-color
+                </code>
+              </button>
+              <strong>
+                Hook
+              </strong>
+              <p>
+                Adjusts the byline color.
+              </p>
+              <code>
+                var(--clr-body)
+              </code>
+              <p>
+                Used by byline.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--byline-outline-color hook adjusts the byline outline color. byline"
+            >
+              <button
+                aria-label="Copy --byline-outline-color"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--byline-outline-color)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --byline-outline-color
+                </code>
+              </button>
+              <strong>
+                Hook
+              </strong>
+              <p>
+                Adjusts the byline outline color.
+              </p>
+              <code>
+                var(--clr-background)
+              </code>
+              <p>
+                Used by byline.
               </p>
             </li>
             <li
@@ -86674,6 +86732,589 @@ exports[`src/components/banner/banner.component.yml schema args 1`] = `
       </div>
     </div>
   </section>
+</DocumentFragment>
+`;
+
+exports[`src/components/byline/byline.component.yml CMS attributes 1`] = `
+<DocumentFragment>
+  <div
+    class="byline contextual-region"
+    data-byline-size="default"
+    data-cms-region="provided"
+    id="cms-region"
+  >
+    <div
+      aria-hidden="true"
+      class="byline__pictures"
+    >
+      <img
+        alt=""
+        class="image"
+        height="300"
+        loading="lazy"
+        src="./assets/images/example/avatar-1.svg"
+        width="300"
+      />
+    </div>
+    <div
+      class="byline__body"
+    >
+      <div
+        class="byline__authors"
+      >
+        By 
+        <a
+          class="byline__author"
+          href="/authors/ada-brooks"
+        >
+          Ada Brooks
+        </a>
+         
+      </div>
+      <div
+        class="byline__meta"
+      >
+        <div
+          class="byline__date"
+        >
+           
+          <a
+            class="byline__permalink"
+            href="/news/autumn"
+          >
+            <time
+              class="byline__time"
+              datetime="2026-10-13"
+            >
+              13 October 2026
+            </time>
+          </a>
+        </div>
+        <span
+          class="byline__item"
+        >
+          <span
+            aria-hidden="true"
+            class="byline__dot"
+          />
+           Updated 
+          <time
+            class="byline__updated"
+            datetime="2026-10-16"
+          >
+            16 October 2026
+          </time>
+        </span>
+        <span
+          class="byline__item"
+        >
+          <span
+            aria-hidden="true"
+            class="byline__dot"
+          />
+           8 min read 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/byline/byline.component.yml base_class = renamed 1`] = `
+<DocumentFragment>
+  <div
+    class="renamed"
+    data-byline-size="default"
+  >
+    <div
+      aria-hidden="true"
+      class="renamed__pictures"
+    >
+      <img
+        alt=""
+        class="image"
+        height="300"
+        loading="lazy"
+        src="./assets/images/example/avatar-1.svg"
+        width="300"
+      />
+    </div>
+    <div
+      class="renamed__body"
+    >
+      <div
+        class="renamed__authors"
+      >
+        By 
+        <a
+          class="renamed__author"
+          href="/authors/ada-brooks"
+        >
+          Ada Brooks
+        </a>
+         
+      </div>
+      <div
+        class="renamed__meta"
+      >
+        <div
+          class="renamed__date"
+        >
+           
+          <a
+            class="renamed__permalink"
+            href="/news/autumn"
+          >
+            <time
+              class="renamed__time"
+              datetime="2026-10-13"
+            >
+              13 October 2026
+            </time>
+          </a>
+        </div>
+        <span
+          class="renamed__item"
+        >
+          <span
+            aria-hidden="true"
+            class="renamed__dot"
+          />
+           Updated 
+          <time
+            class="renamed__updated"
+            datetime="2026-10-16"
+          >
+            16 October 2026
+          </time>
+        </span>
+        <span
+          class="renamed__item"
+        >
+          <span
+            aria-hidden="true"
+            class="renamed__dot"
+          />
+           8 min read 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/byline/byline.component.yml blockname = parent 1`] = `
+<DocumentFragment>
+  <div
+    class="byline parent__byline"
+    data-byline-size="default"
+  >
+    <div
+      aria-hidden="true"
+      class="byline__pictures"
+    >
+      <img
+        alt=""
+        class="image"
+        height="300"
+        loading="lazy"
+        src="./assets/images/example/avatar-1.svg"
+        width="300"
+      />
+    </div>
+    <div
+      class="byline__body"
+    >
+      <div
+        class="byline__authors"
+      >
+        By 
+        <a
+          class="byline__author"
+          href="/authors/ada-brooks"
+        >
+          Ada Brooks
+        </a>
+         
+      </div>
+      <div
+        class="byline__meta"
+      >
+        <div
+          class="byline__date"
+        >
+           
+          <a
+            class="byline__permalink"
+            href="/news/autumn"
+          >
+            <time
+              class="byline__time"
+              datetime="2026-10-13"
+            >
+              13 October 2026
+            </time>
+          </a>
+        </div>
+        <span
+          class="byline__item"
+        >
+          <span
+            aria-hidden="true"
+            class="byline__dot"
+          />
+           Updated 
+          <time
+            class="byline__updated"
+            datetime="2026-10-16"
+          >
+            16 October 2026
+          </time>
+        </span>
+        <span
+          class="byline__item"
+        >
+          <span
+            aria-hidden="true"
+            class="byline__dot"
+          />
+           8 min read 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/byline/byline.component.yml byline__size = "default" 1`] = `
+<DocumentFragment>
+  <div
+    class="byline"
+    data-byline-size="default"
+  >
+    <div
+      aria-hidden="true"
+      class="byline__pictures"
+    >
+      <img
+        alt=""
+        class="image"
+        height="300"
+        loading="lazy"
+        src="./assets/images/example/avatar-1.svg"
+        width="300"
+      />
+    </div>
+    <div
+      class="byline__body"
+    >
+      <div
+        class="byline__authors"
+      >
+        By 
+        <a
+          class="byline__author"
+          href="/authors/ada-brooks"
+        >
+          Ada Brooks
+        </a>
+         
+      </div>
+      <div
+        class="byline__meta"
+      >
+        <div
+          class="byline__date"
+        >
+           
+          <a
+            class="byline__permalink"
+            href="/news/autumn"
+          >
+            <time
+              class="byline__time"
+              datetime="2026-10-13"
+            >
+              13 October 2026
+            </time>
+          </a>
+        </div>
+        <span
+          class="byline__item"
+        >
+          <span
+            aria-hidden="true"
+            class="byline__dot"
+          />
+           Updated 
+          <time
+            class="byline__updated"
+            datetime="2026-10-16"
+          >
+            16 October 2026
+          </time>
+        </span>
+        <span
+          class="byline__item"
+        >
+          <span
+            aria-hidden="true"
+            class="byline__dot"
+          />
+           8 min read 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/byline/byline.component.yml byline__size = "small" 1`] = `
+<DocumentFragment>
+  <div
+    class="byline"
+    data-byline-size="small"
+  >
+    <div
+      aria-hidden="true"
+      class="byline__pictures"
+    >
+      <img
+        alt=""
+        class="image"
+        height="300"
+        loading="lazy"
+        src="./assets/images/example/avatar-1.svg"
+        width="300"
+      />
+    </div>
+    <div
+      class="byline__body"
+    >
+      <div
+        class="byline__authors"
+      >
+        By 
+        <a
+          class="byline__author"
+          href="/authors/ada-brooks"
+        >
+          Ada Brooks
+        </a>
+         
+      </div>
+      <div
+        class="byline__meta"
+      >
+        <div
+          class="byline__date"
+        >
+           
+          <a
+            class="byline__permalink"
+            href="/news/autumn"
+          >
+            <time
+              class="byline__time"
+              datetime="2026-10-13"
+            >
+              13 October 2026
+            </time>
+          </a>
+        </div>
+        <span
+          class="byline__item"
+        >
+          <span
+            aria-hidden="true"
+            class="byline__dot"
+          />
+           Updated 
+          <time
+            class="byline__updated"
+            datetime="2026-10-16"
+          >
+            16 October 2026
+          </time>
+        </span>
+        <span
+          class="byline__item"
+        >
+          <span
+            aria-hidden="true"
+            class="byline__dot"
+          />
+           8 min read 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/byline/byline.component.yml byline__size = null 1`] = `
+<DocumentFragment>
+  <div
+    class="byline"
+    data-byline-size="default"
+  >
+    <div
+      aria-hidden="true"
+      class="byline__pictures"
+    >
+      <img
+        alt=""
+        class="image"
+        height="300"
+        loading="lazy"
+        src="./assets/images/example/avatar-1.svg"
+        width="300"
+      />
+    </div>
+    <div
+      class="byline__body"
+    >
+      <div
+        class="byline__authors"
+      >
+        By 
+        <a
+          class="byline__author"
+          href="/authors/ada-brooks"
+        >
+          Ada Brooks
+        </a>
+         
+      </div>
+      <div
+        class="byline__meta"
+      >
+        <div
+          class="byline__date"
+        >
+           
+          <a
+            class="byline__permalink"
+            href="/news/autumn"
+          >
+            <time
+              class="byline__time"
+              datetime="2026-10-13"
+            >
+              13 October 2026
+            </time>
+          </a>
+        </div>
+        <span
+          class="byline__item"
+        >
+          <span
+            aria-hidden="true"
+            class="byline__dot"
+          />
+           Updated 
+          <time
+            class="byline__updated"
+            datetime="2026-10-16"
+          >
+            16 October 2026
+          </time>
+        </span>
+        <span
+          class="byline__item"
+        >
+          <span
+            aria-hidden="true"
+            class="byline__dot"
+          />
+           8 min read 
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/byline/byline.component.yml schema args 1`] = `
+<DocumentFragment>
+  <div
+    class="byline"
+    data-byline-size="default"
+  >
+    <div
+      aria-hidden="true"
+      class="byline__pictures"
+    >
+      <img
+        alt=""
+        class="image"
+        height="300"
+        loading="lazy"
+        src="./assets/images/example/avatar-1.svg"
+        width="300"
+      />
+    </div>
+    <div
+      class="byline__body"
+    >
+      <div
+        class="byline__authors"
+      >
+        By 
+        <a
+          class="byline__author"
+          href="/authors/ada-brooks"
+        >
+          Ada Brooks
+        </a>
+         
+      </div>
+      <div
+        class="byline__meta"
+      >
+        <div
+          class="byline__date"
+        >
+           
+          <a
+            class="byline__permalink"
+            href="/news/autumn"
+          >
+            <time
+              class="byline__time"
+              datetime="2026-10-13"
+            >
+              13 October 2026
+            </time>
+          </a>
+        </div>
+        <span
+          class="byline__item"
+        >
+          <span
+            aria-hidden="true"
+            class="byline__dot"
+          />
+           Updated 
+          <time
+            class="byline__updated"
+            datetime="2026-10-16"
+          >
+            16 October 2026
+          </time>
+        </span>
+        <span
+          class="byline__item"
+        >
+          <span
+            aria-hidden="true"
+            class="byline__dot"
+          />
+           8 min read 
+        </span>
+      </div>
+    </div>
+  </div>
 </DocumentFragment>
 `;
 

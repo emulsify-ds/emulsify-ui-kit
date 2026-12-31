@@ -1000,6 +1000,11 @@
           "dependency": ["cta", "heading", "image", "text", "video"]
         },
         {
+          "name": "byline",
+          "structure": "components",
+          "dependency": ["image"]
+        },
+        {
           "name": "callout",
           "structure": "components",
           "dependency": ["cta", "heading", "text"]

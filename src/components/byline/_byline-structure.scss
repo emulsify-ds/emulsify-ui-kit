@@ -1,0 +1,71 @@
+@use '../../base' as *;
+
+@include structure {
+  .byline {
+    --local-byline-picture: 3rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em 0.75em;
+    align-items: center;
+    overflow-wrap: anywhere;
+
+    &[data-byline-size='small'] {
+      --local-byline-picture: 2rem;
+    }
+
+    a {
+      display: inline-block;
+      min-inline-size: target-size(24);
+      max-inline-size: 100%;
+      min-block-size: target-size(24);
+    }
+  }
+
+  .byline__pictures {
+    display: flex;
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+
+    img {
+      display: block;
+      inline-size: var(--local-byline-picture);
+      block-size: var(--local-byline-picture);
+      object-fit: cover;
+    }
+  }
+
+  .byline__body {
+    flex: 1 1 14.5rem;
+    min-inline-size: 0;
+  }
+
+  .byline__meta {
+    // Clip a leading dot on a wrapped line, leaving space for link focus.
+    overflow: clip;
+    overflow-clip-margin: 0.5em;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5em;
+    align-items: baseline;
+
+    > * {
+      min-inline-size: 0;
+    }
+  }
+
+  .byline__item {
+    position: relative;
+  }
+
+  .byline__dot {
+    position: absolute;
+    inset-inline-start: -1em;
+    inline-size: 0.5em;
+    text-align: center;
+
+    &::before {
+      content: '·';
+    }
+  }
+}

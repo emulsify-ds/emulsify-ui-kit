@@ -1,0 +1,35 @@
+@use '../../../../base' as *;
+
+@include skin {
+  .byline {
+    @include body-s;
+
+    color: var(--byline-color, var(--clr-body));
+
+    &[data-byline-size='small'] {
+      @include body-xs;
+    }
+  }
+
+  .byline__pictures {
+    > * + * {
+      margin-inline-start: calc(-0.25 * var(--local-byline-picture));
+    }
+
+    img {
+      border-radius: 50%;
+      outline: 2px solid var(--byline-outline-color, var(--clr-background));
+    }
+  }
+
+  .byline__authors {
+    font-weight: var(--fw-primary-bold);
+  }
+
+  .byline__date a {
+    @include link-underline($effect: grow);
+
+    color: inherit;
+    animation: none;
+  }
+}

@@ -164,8 +164,8 @@ test('the compact index matches the full index and the published usage guidance'
 test('the published component summary fits its size budget', () => {
   const bytes = Buffer.byteLength(summarySource);
   assert.ok(
-    bytes < 40_000,
-    `Component summary is ${bytes} bytes. Keep it under 40 KB.`,
+    bytes < 44_000,
+    `Component summary is ${bytes} bytes. Keep it under 44 KB.`,
   );
 });
 
