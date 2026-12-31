@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a problem with a component, a guide or an installation
+labels:
+  - '🐛  Bug'
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. For suspected vulnerabilities, follow the
+        [private reporting instructions](https://github.com/emulsify-ds/emulsify-ui-kit/security/policy).
+        Remove credentials, personal information and client data from examples and logs.
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+      description: Name the affected component, page or command. Include any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How can we reproduce it?
+      description: Give the shortest steps. Include a Storybook link and control settings, a Twig example or the exact command, as appropriate.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Where did you see it?
+      description: Include the kit version or commit and any settings that affect the result.
+      placeholder: |
+        Kit version or commit:
+        Storybook, Drupal, WordPress or standalone Twig:
+        Skin, colorway and light or dark mode:
+        Browser, device and assistive technology:
+        Node.js, Emulsify CLI and Core versions for build or install issues:
+    validations:
+      required: true

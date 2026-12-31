@@ -133,7 +133,7 @@ The Figma Community file covers 1.x. [Find the 2.0 token sources and link a fram
 
 [Emulsify](https://www.emulsify.info/) · [Twig conventions](docs/twig-conventions.md) · [JavaScript](docs/javascript.md) · [Component packages](docs/component-npm-packages.md)
 
-[Set up a checkout](AGENTS.md#setup-and-commands) · [Testing](docs/testing.md)
+To fix a bug or suggest a component, start with the [contribution guide](CONTRIBUTING.md). It explains how to work on the kit locally, [choose checks](docs/testing.md) and request a review. Read the [code of conduct](CODE_OF_CONDUCT.md) and [report security issues privately](SECURITY.md#reporting-a-vulnerability).
 
 [Component contract](docs/component-contract.md) · [Design decisions](docs/design-decisions.md) · [Release process](docs/releasing.md)
 
