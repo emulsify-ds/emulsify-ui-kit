@@ -31,12 +31,6 @@ composer require --no-interaction --no-progress --update-no-dev \
   "drupal/core-project-message:$version" "drupal/core-recipe-unpack:$version" \
   "${drush[@]}" 'drupal/emulsify:^7.3' 'drupal/emulsify_tools:2.2.2'
 
-php -r '
-  require "vendor/autoload.php";
-  printf("Drupal %s, PHP %s\n", Drupal::VERSION, PHP_VERSION);
-  if (!Composer\Semver\Semver::satisfies(Drupal::VERSION, $argv[1])) exit(1);
-' "$version"
-
 # shellcheck disable=SC2016 # PHP expands the variables.
 theme=$(php -r '
   $project = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR);
@@ -48,16 +42,13 @@ mkdir -p web/themes/custom
 cp -R "$starter" "web/themes/custom/$theme"
 theme_path="web/themes/custom/$theme"
 
-# shellcheck disable=SC2016 # PHP expands the variables.
-php -r '
-  require "vendor/autoload.php";
-  $info = Symfony\Component\Yaml\Yaml::parseFile($argv[1]);
-  $info["enforce_prop_schemas"] = true;
-  foreach (["components" => "components", "layout" => "dist/layout", "base" => "dist/base", "assets" => "assets"] as $name => $path) {
-    $info["components"]["namespaces"][$name] = [$path];
-  }
-  file_put_contents($argv[1], Symfony\Component\Yaml\Yaml::dump($info, 8));
-' "$theme_path/$theme.info.yml"
+php "$scripts/drupal-theme.php" "$theme" "$version"
+mkdir -p "$theme_path/templates/layout"
+{
+  echo '<main>'
+  sed "s/emulsify-ui-kit/$theme/g" "$scripts/components.twig"
+  echo '</main>'
+} > "$theme_path/templates/layout/page--front.html.twig"
 
 # Exercise the global library from the deployment guide in the empty starter.
 awk '/^### Deploy the Drupal build$/ { section=1 }
@@ -73,4 +64,6 @@ vendor/bin/drush site:install minimal --yes --quiet \
 vendor/bin/drush pm:install emulsify_tools --yes
 vendor/bin/drush theme:enable "$theme" --yes
 vendor/bin/drush config:set system.theme default "$theme" --yes
+# Keep the two overridden stylesheets identifiable on the live page.
+vendor/bin/drush config:set system.performance css.preprocess 0 --yes
 vendor/bin/drush cache:rebuild

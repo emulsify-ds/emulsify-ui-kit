@@ -157,7 +157,7 @@
 
   @include link-directions;
 
-  :where(a:not(.cta, [class*='__cta'])) {
+  :where(a:not(.cta, [class*='__cta'], .wp-element-button)) {
     &:where(:not(#{$custom}, #{$controls})) {
       @include plain-link($pointer-only);
     }

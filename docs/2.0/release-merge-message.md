@@ -50,6 +50,8 @@ CI compares the public API across revisions and flags undeclared breaking change
 Drupal projects can deploy generated components and shared assets without source files.
 Use Drupal 11.3 or later in 11.x or Drupal 12 with Emulsify 7.3 and Emulsify Tools 2.2.
 Emulsify Tools resolves all four Twig namespaces without the Components module.
+CI compares computed styles in Drupal and WordPress with Storybook. Put platform defaults
+in emulsify.platform. WordPress Button blocks keep their own fill.
 Follow Upgrade in order and the breaking-change index in docs/migration-2.0.md for 1.x.
 See Start from today's starters in README.md for Drupal, WordPress and standalone setup.
 Use the repository's DTCG tokens for 2.0. The Figma Community file still describes 1.x.
@@ -78,8 +80,11 @@ Guides, Base and Examples paths and saved story IDs. Heading, Text and List now 
 Components → Typography. Examples contains only full pages.
 
 BREAKING CHANGE: Move Search imports to forms/search and remove the old standalone directory. The
-search component ID stays the same. Register src/components/forms and src/components/navigation as
-component roots in Emulsify WordPress 2.0.0. Use Kitchen Sink Form and Form Inputs for previews.
+search component ID stays the same. Use Kitchen Sink Form and Form Inputs for previews.
+
+BREAKING CHANGE: Upgrade the Emulsify WordPress parent to 2.1.0 before removing the kit's filters
+for nested component roots and Timber helper options. Keep the asset directories filter and the
+behavior shim. Layer the global styles generated from theme.json in the child theme.
 
 BREAKING CHANGE: Replace 1.x token properties with Base roles and scales such as --clr-*,
 --space-* and --ff-*. Use component-local hooks for individual overrides.

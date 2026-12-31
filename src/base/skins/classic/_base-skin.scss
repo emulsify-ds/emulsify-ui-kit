@@ -31,7 +31,12 @@
   // Grid and inline-block links already have their own target boxes.
   @media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
     :where(
-      a[href]:not(.container__link, .detail-list__link, .section__heading__link)
+      a[href]:not(
+          .container__link,
+          .detail-list__link,
+          .section__heading__link,
+          .wp-element-button
+        )
     ) {
       --local-underline-clearance: 0.08em;
     }

@@ -1,0 +1,49 @@
+{# Exercise both H1 styles and both kinds of primary action in the active theme. #}
+<div id="main-content" tabindex="-1">
+  {{ include('emulsify-ui-kit:page-title', {
+    page_title__heading: 'Library programs',
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:heading', {
+    heading__level: 1,
+    heading__content: 'Repair workshop',
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:cta', {
+    cta__text: 'View events',
+    cta__url: '#events',
+    cta__modifiers: ['primary'],
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:cta', {
+    cta__element: 'button',
+    cta__text: 'Save event',
+    cta__modifiers: ['primary'],
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:accordion', {
+    accordion__id: 'workshop',
+    accordion__heading: 'Before you visit',
+    accordion__items: [{ id: 'supplies', heading: 'What should I bring?', content: 'Bring a book to mend.' }],
+  }, with_context: false) }}
+  {# Teaser uses container-relative type. Match its narrow story width. #}
+  {% set workshop %}
+    {{ include('emulsify-ui-kit:teaser', {
+      teaser__heading: 'More workshops',
+      teaser__heading_level: 3,
+      teaser__url: '#section-workshop',
+      teaser__show_media: false,
+    }, with_context: false) }}
+  {% endset %}
+  {{ include('@layout/container/container.twig', {
+    container__width: 'narrow',
+    container__attributes: { id: 'events' },
+    container__content: workshop,
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:search', {
+    search__label: 'Search this site',
+    search__action: '/search',
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:tags', {
+    tags__items: [{ title: 'Community', url: '#events', color: 'primary' }],
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:status', {
+    status__messages: { info: ['The library opens at 10 a.m.'] },
+  }, with_context: false) }}
+</div>

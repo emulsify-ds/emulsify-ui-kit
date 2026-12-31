@@ -56,7 +56,7 @@ Pass plain data and translate fixed labels using your theme's text domain. Repla
 } only %}
 ```
 
-Register the nested component roots, the shared and component asset directories and Timber’s helper options. Load the kit's behavior shim in the head before the component modules. [WordPress enqueue example](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Emulsify WordPress 2.1.0 resolves nested components and supplies Timber’s helper options. In the child theme, [register the asset directories and load the behavior shim](https://github.com/emulsify-ds/emulsify-ui-kit#wordpress) before the component modules. Put [WordPress global styles in the platform layer](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/styling.md#platform-defaults) so headings and links match Storybook.
 
 ## Use standalone Twig
 

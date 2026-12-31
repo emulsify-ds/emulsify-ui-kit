@@ -33,6 +33,8 @@ The release requires Node.js 26.13.0 or later, `@emulsify/core` `^5.0.0`, Emulsi
 
 Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. Emulsify Tools resolves the kit’s Twig namespaces. The Components module is optional on Drupal 11.
 
+WordPress sites use the Emulsify WordPress 2.1.0 parent and Timber 2.x. After upgrading the parent, [remove the kit’s two compatibility filters](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#component-ids). Keep the asset directories filter and behavior shim in the child theme.
+
 ## Breaking changes
 
 [Upgrade in order](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#upgrade-in-order) or look up a specific change in the [index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#breaking-change-index).
@@ -69,6 +71,7 @@ Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Em
 - [x] **175** — Air distinguishes field hints from entered text on hover and focus. Structure only separates CTA icons and Teaser details, and Disclosure adds space below its summary. Home and News Post replace placeholder artwork. Applied filters sit clear of the search banner. Welcome identifies the Figma file as 1.x.
 - [x] **176** — Base and Layout require no components. Select components with their runtime dependencies or use `--all`. The kit keeps utility tests and multi-component examples out of installs and ships under 1 MB of [sample media](../../README.md#license). [Refresh existing selections](../migration-2.0.md#reinstall-the-kit) to pick up the new paths.
 - [x] **177** — The kit installs [shared Storybook configuration](../storybook-conventions.md#verify-installed-previews) under `config/emulsify-core/storybook/kit/`. Projects keep their own `main.js` and `preview.js` and can load the setup on all three platforms.
+- [x] **178** — The render jobs apply the documented [platform defaults](../styling.md#platform-defaults) and compare computed styles on Drupal and WordPress pages with Storybook. WordPress also checks that its Button block keeps its fill.
 - [ ] **G3 · 165 → R1** — Maintainer review (H5). Review the [candidate gallery](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52685517527/artifacts/18216981304) from Full tests and record approval. Use [Visual changes](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/testing.md#review-visual-changes) to review individual pull requests. Record the result in Accessibility status.
 - [ ] **G4 · 142 → R1** — Maintainer review (H6). Run the [screen-reader sessions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/screen-reader-sessions.md) with VoiceOver in Safari on macOS and NVDA in Firefox on Windows. Record the results in Accessibility status.
 - [x] **G5 · R1** — [#392](https://github.com/emulsify-ds/emulsify-ui-kit/pull/392) added the indexed upgrade guide and recorded the H7 decision. The [Figma Community file](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/README.md#connecting-components-with-figma) stays labelled 1.x until synced. Use the 2.0 DTCG sources. Figma updates and Tokens Studio mapping checks remain outstanding ([#280](https://github.com/emulsify-ds/emulsify-ui-kit/pull/280)).
@@ -77,7 +80,7 @@ Drupal sites need Drupal 11.3 or later in the 11.x series, or Drupal 12, with Em
 
 ## After 2.0: the starters
 
-- [ ] **F6 · R4 and R5** — After kit 2.0.0, update both starters to Node 26, Core 5, the current token scripts and the [two Storybook files](../../README.md#3-enable-storybook-and-build). For Drupal, fix the logo, shared libraries, Twig paths and layered defaults. Test a deployed page without source. For WordPress, register nested roots, asset directories, the behavior shim and Timber options. Verify child overrides and prepare WP2. Test both with published packages.
+- [ ] **F6 · R4 and R5** — After kit 2.0.0, update both starters to Node 26, Core 5, the current token scripts and the [two Storybook files](../../README.md#3-enable-storybook-and-build). For Drupal, fix the logo, shared libraries, Twig paths and layered defaults. Test a deployed page without source. For WordPress, layer global styles, load the behavior shim and limit component assets to those used on the page. Verify child overrides and prepare WP2. Test both with published packages.
 
 ## Verification
 

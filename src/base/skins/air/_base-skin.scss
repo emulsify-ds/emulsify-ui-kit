@@ -57,7 +57,7 @@
     background-color: var(--clr-background);
   }
 
-  :where(a:not(.cta, [class*='__cta'])) {
+  :where(a:not(.cta, [class*='__cta'], .wp-element-button)) {
     text-underline-offset: 0.2em;
   }
 

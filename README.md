@@ -218,16 +218,7 @@ libraries-override:
 
 Deploy the theme with `components/`, `dist/base/`, `dist/layout/`, `dist/assets/`, `assets/` and `platform/`. Keep the built paths and the icons. Exclude `src/`, `dist/storybook/` and [sample media](docs/migration-2.0.md#deploy-the-drupal-build). Rebuild caches and try a real page with aggregation on and off.
 
-**WordPress.** Install the [Emulsify WordPress 2.0.0 parent](https://github.com/emulsify-ds/emulsify-wordpress) with Timber 2.x and activate the child. In the child’s `functions.php` register the two nested component roots so short IDs resolve. Add the [behavior shim, asset directories and Timber options](#wordpress) below to the same file. Keep the Twig sources and assets, and load the built entries as modules.
-
-
-```php
-add_filter('emulsify_theme_project_component_roots', static function (array $roots): array {
-    $roots[] = get_stylesheet_directory() . '/src/components/navigation';
-    $roots[] = get_stylesheet_directory() . '/src/components/forms';
-    return $roots;
-});
-```
+**WordPress.** Install the [Emulsify WordPress 2.1.0 parent](https://github.com/emulsify-ds/emulsify-wordpress/releases/tag/2.1.0) with Timber 2.x and activate the child. Keep the Twig sources and assets. In the child’s `functions.php`, [enqueue the behavior shim and register the asset directories](#wordpress), then [put the global styles in the platform layer](docs/styling.md#platform-defaults).
 
 **Standalone Twig.** Supply the [Twig loader and helpers](#standalone-twig) and load [the shim and module scripts](#on-a-standalone-page) in order. Ordinary deferred entries for Container and Form Input can overwrite each other's bindings and prevent the controls from responding.
 
@@ -312,21 +303,11 @@ add_filter(
 );
 ```
 
-With the Emulsify WordPress 2.0.0 parent and Timber 2.x, add this filter so Timber reads the helpers' Twig options. This preserves Twig autoescaping and lets the helpers emit their already escaped attribute markup. [Parent theme's Twig registration](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/includes/Runtime/Twig.php)
+Add the [platform layer code](docs/styling.md#platform-defaults) in the same file so WordPress’s global styles respect the kit’s headings and links. Check a link CTA and a core Button block together. Both should have a fill.
 
-```php
-add_filter( 'timber/twig/functions', static function ( array $functions ): array {
-  foreach ( array( 'bem', 'add_attributes' ) as $name ) {
-    foreach ( array( 'needs_context', 'is_safe' ) as $option ) {
-      if ( isset( $functions[ $name ][ $option ] ) ) {
-        $functions[ $name ]['options'][ $option ] ??= $functions[ $name ][ $option ];
-      }
-    }
-  }
+Parent 2.1.0 finds nested components and passes Twig helper options to Timber. If you still use 2.0.0, keep the [two compatibility filters](docs/migration-2.0.md#component-ids) until you upgrade the parent.
 
-  return $functions;
-}, 20 );
-```
+The parent loads every built component on every page, about 200 KB compressed for a full install. The next WordPress starter will load only the components a page uses.
 
 #### On a standalone page
 
