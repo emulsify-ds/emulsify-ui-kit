@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 
-test('checks nested components against source, including partials and assets', (t) => {
+function fixture(t) {
   const cwd = mkdtempSync(join(tmpdir(), 'verify-sdc-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const write = (file, contents = 'fixture') => {
@@ -88,6 +88,36 @@ test('checks nested components against source, including partials and assets', (
     write(`dist/${path}`);
   write('src/components/components.json');
   write('src/components/navigation/menu/notes.mdx');
+  return { cwd, write, verify, entry, files };
+}
+
+test('checks Lightning CSS variables within each built stylesheet', (t) => {
+  const { write, verify, entry } = fixture(t);
+  const references =
+    '.field{color:var(--lightningcss-light,red)var(--lightningcss-dark,blue)}';
+  write(
+    'dist/base/base.css',
+    references + ':root{--lightningcss-light:initial;--lightningcss-dark: }',
+  );
+  write('dist/layout/layout.css', '.grid{content:"var(--lightningcss-text)"}');
+  verify();
+
+  const partial =
+    '.field{--lightningcss-light:initial;/* --lightningcss-dark: */}';
+  for (const file of [
+    `components/${entry}.css`,
+    'dist/storybook/base/demo.css',
+    '.out/assets/preview.css',
+  ]) {
+    write(file, references + partial);
+    verify(`${file}: undefined --lightningcss-dark`);
+    write(file, '.field{color:var(--clr-body)}');
+  }
+  verify();
+});
+
+test('checks nested components against source, including partials and assets', (t) => {
+  const { cwd, write, verify, entry, files } = fixture(t);
   verify();
 
   for (const file of [...files, `${entry}.css`]) {

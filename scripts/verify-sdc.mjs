@@ -14,15 +14,21 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { basename, join, matchesGlob, sep } from 'node:path';
 
-// Resolve Core in the installed starter. Small projects without optional
-// behaviors need only the ordinary file checks.
+// Resolve Core in the installed starter, or in the kit for test fixtures.
+const project = createRequire(join(process.cwd(), 'package.json'));
+const core = createRequire(
+  project.resolve('@emulsify/core/package.json', {
+    paths: [process.cwd(), import.meta.dirname],
+  }),
+);
+const { parse } = core('postcss');
+const parseValue = core('postcss-value-parser');
 const source = 'src/components';
 const optional = ['teaser', 'stats-group'].some((id) =>
   existsSync(join(source, id, id + '.js')),
 );
 const omitted = new Set();
 if (optional) {
-  const project = createRequire(join(process.cwd(), 'package.json'));
   const { resolveActiveSkin, listSkins } = await import(
     pathToFileURL(project.resolve('@emulsify/core/skins'))
   );
@@ -167,6 +173,33 @@ for (const directory of ['dist', 'components']) {
     );
   }
 }
+
+// Lightning CSS can lower light-dark() to two adjacent var() fallbacks.
+// Without the generated switches both colors apply and invalidate the value.
+const missing = [];
+for (const file of globSync([
+  'components/**/*.css',
+  'dist/**/*.css',
+  '.out/**/*.css',
+])) {
+  const css = readFileSync(file, 'utf8');
+  if (!css.includes('--lightningcss-')) continue;
+  const declared = new Set();
+  const referenced = new Set();
+  parse(css, { from: file }).walkDecls(({ prop, value }) => {
+    if (prop.startsWith('--lightningcss-')) declared.add(prop);
+    if (!value.includes('--lightningcss-')) return;
+    parseValue(value).walk(({ type, value: fn, nodes }) => {
+      if (type !== 'function' || fn.toLowerCase() !== 'var') return;
+      const name = nodes.find((part) => part.type === 'word')?.value;
+      if (name?.startsWith('--lightningcss-')) referenced.add(name);
+    });
+  });
+  for (const name of referenced.difference(declared)) {
+    missing.push(`${file}: undefined ${name}`);
+  }
+}
+assert.ok(!missing.length, missing.join('\n'));
 console.log(
   `Verified ${schemas.length} single-directory components in components/.`,
 );

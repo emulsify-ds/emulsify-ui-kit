@@ -77,6 +77,12 @@ const controls = [
   },
   { story: 'forms-form-inputs--textfield', target: 'input[type=text]' },
   {
+    story: 'forms-form-inputs--textfield',
+    args: 'form_input__placeholder:Your name',
+    target: 'input[type=text]:placeholder-shown',
+    hint: true,
+  },
+  {
     story: 'forms-form-inputs--checkbox',
     args: 'inputType:checkboxes',
     target: 'input[type=checkbox]:enabled:not(:checked)',
@@ -187,10 +193,17 @@ async function sample(page, node, marker) {
 
 /** Ink is the paint on text-only controls. Teaser and choices paint on ::before. */
 async function appearance(page, node, control) {
-  const state = await node.evaluate((el, { card, pseudo, ink }) => {
+  const state = await node.evaluate((el, { card, pseudo, ink, hint }) => {
     const surface = card ? el.closest('.teaser') : el;
     const style = getComputedStyle(surface, pseudo);
     const ring = getComputedStyle(surface);
+    // A broken hint color can inherit the field ink and still pass contrast.
+    if (hint && getComputedStyle(el, '::placeholder').color === style.color) {
+      const state = el.matches(':hover') ? 'hover' : 'rest';
+      throw new Error(
+        `Hint matches typed text on ${el.matches(':focus') ? 'focus' : state}`,
+      );
+    }
     return {
       hover: el.matches(':hover'),
       focus: el.matches(':focus-visible'),
