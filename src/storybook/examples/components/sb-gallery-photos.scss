@@ -1,0 +1,28 @@
+// Keep the original frames in public examples. Rounding the resized photos
+// to whole pixels otherwise shifts the text below a long series of pictures.
+// Teaser sets its own crop.
+:where(img[src*='/example/gallery/']:not(.teaser__image)) {
+  &:where([height='719']) {
+    aspect-ratio: 1600 / 1065;
+  }
+
+  &:where([height='720']) {
+    aspect-ratio: 1600 / 1067;
+  }
+
+  &:where([height='753']) {
+    aspect-ratio: 1600 / 1116;
+  }
+
+  // The smaller, responsive aurora photo already has its original 3:2 crop
+  // in the half-width column on Home and on narrow pages.
+  &:where(.text-with-media__media img[srcset]) {
+    aspect-ratio: auto;
+  }
+
+  @container (inline-size <= 600px) {
+    &:where([srcset][height='720']) {
+      aspect-ratio: auto;
+    }
+  }
+}

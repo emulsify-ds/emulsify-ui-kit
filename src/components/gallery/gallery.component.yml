@@ -87,7 +87,7 @@ props:
             description: Intrinsic height of the thumbnail in pixels. Omit to use the image height.
             minimum: 1
       examples:
-        - - image__src: assets/images/example/basic-camera-image.png
+        - - image__src: assets/images/example/camera.webp
             image__alt: A film camera on a tripod
             image__width: 847
             image__height: 451

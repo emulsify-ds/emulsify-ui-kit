@@ -51,7 +51,7 @@ const photos = [
     file: 'namib-dunes',
     title: 'Linear dunes of the Namib Sand Sea',
     article: 'linear-dunes-namib-sand-sea-89136',
-    height: 1065,
+    height: 719,
     alt: 'Parallel sand ridges and their shadows in the Namib Desert',
     caption: 'Late sunlight traces the dunes of the Namib Sand Sea.',
   },
@@ -59,7 +59,7 @@ const photos = [
     file: 'caribbean',
     title: 'The Caribbean through the cupola',
     article: 'cupola-over-the-caribbean-147296',
-    height: 1067,
+    height: 720,
     alt: 'Turquoise shallows around the Bahamas framed by a space station window',
     caption: 'The Caribbean from the International Space Station cupola.',
   },
@@ -67,7 +67,7 @@ const photos = [
     file: 'patagonia',
     title: 'Glacial lakes in Patagonia',
     article: 'southern-patagonia-ice-field-83249',
-    height: 1065,
+    height: 719,
     alt: 'A band of white ice above blue lakes and rugged mountains in Patagonia',
     caption: 'The Southern Patagonia Ice Field crosses the Andes.',
   },
@@ -75,7 +75,7 @@ const photos = [
     file: 'amazon-river',
     title: 'The Amazon in sunglint',
     article: 'amazon-meanders-in-sunglint-92370',
-    height: 1065,
+    height: 719,
     alt: 'Bright bends of the Amazon River winding through dark forest',
     caption: 'Sunlight reflects off the Amazon and its former channels.',
   },
@@ -83,7 +83,7 @@ const photos = [
     file: 'aurora',
     title: 'Aurora over Central Asia',
     article: 'purple-haze-aurora',
-    height: 1067,
+    height: 720,
     alt: 'Green and purple aurora above the curved horizon and scattered city lights',
     caption: 'An aurora arcs over Central Asia.',
   },
@@ -91,7 +91,7 @@ const photos = [
     file: 'coatepeque',
     title: 'Lake Coatepeque’s volcanic basin',
     article: 'lake-coatepeque',
-    height: 1116,
+    height: 753,
     alt: 'Blue Lake Coatepeque surrounded by steep green slopes',
     caption: 'Lake Coatepeque fills part of a volcanic caldera in El Salvador.',
   },
@@ -99,7 +99,7 @@ const photos = [
     file: 'monterrey',
     title: 'Monterrey amid mountains',
     article: 'monterrey-amid-mountains',
-    height: 1067,
+    height: 720,
     alt: 'Monterrey’s pale city blocks between long green mountain ridges',
     caption: 'Monterrey meets the folded ridges of the Sierra Madre Oriental.',
   },
@@ -107,7 +107,7 @@ const photos = [
     file: 'mount-st-helens',
     title: 'The crater of Mount St. Helens',
     article: 'mount-st-helens-october-2008-36298',
-    height: 1067,
+    height: 720,
     alt: 'Mount St. Helens’ open crater above forest and rocky channels',
     caption: 'Mount St. Helens seen from orbit in October 2008.',
   },
@@ -121,10 +121,6 @@ const flowerVideo = {
       {
         src: './assets/video/flower.mp4',
         type: 'video/mp4',
-      },
-      {
-        src: './assets/video/flower.webm',
-        type: 'video/webm',
       },
     ],
     tracks: [
@@ -146,7 +142,7 @@ const mediaFixtures = photos
     media_box__spacing: 'none',
     media_box__image: {
       src: `${photoPath}/${file}.webp`,
-      width: 1600,
+      width: 1080,
       height: height,
       alt: alt,
       caption: caption,
@@ -169,7 +165,7 @@ const contentFixtures = {
       : {
           introduction: 'Explore photographs from orbit.',
           template: ({ file, height, alt, caption }) => `<figure>
-            <img src="${photoPath}/${file}.webp" alt="${alt}" width="1600" height="${height}">
+            <img src="${photoPath}/${file}.webp" alt="${alt}" width="1080" height="${height}">
             <figcaption>${caption} ${photoCredit}.</figcaption>
           </figure>`,
           items: photos,
@@ -189,7 +185,7 @@ const contentFixtures = {
       teaser__url: `https://science.nasa.gov/earth/earth-observatory/${article}/`,
       teaser__image: {
         src: `${photoPath}/${file}.webp`,
-        width: 1600,
+        width: 1080,
         height: height,
         alt: alt,
         credit: photoCredit,

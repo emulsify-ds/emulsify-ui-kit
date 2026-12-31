@@ -25,7 +25,7 @@
         hero__id: 'skin-preview-hero',
         hero__heading: 'Earth from Orbit', hero__heading_level: 3,
         hero__text: 'See our planet through the eyes of astronauts.',
-        hero__image: {src: previewPhotos.aurora, width: 1600, height: 1067},
+        hero__image: {src: previewPhotos.aurora, width: 1080, height: 720},
         hero__ctas: [{content: 'View Gallery', url: '#'}, {content: 'Plan a Visit', url: '#'}],
         hero__height: 'auto', hero__spacing: 'one', hero__alignment: 'left',
       }, {with_context: false, ignore_missing: true}) }}
@@ -46,7 +46,7 @@
           {% for photo, title in {'amazon-river': 'Amazon River', 'patagonia': 'Patagonia', 'namib-dunes': 'Namib Dunes'} %}
             {{ include('emulsify-ui-kit:teaser', {
               teaser__heading: title, teaser__heading_level: 4, teaser__url: '#',
-              teaser__image: {src: previewPhotos[photo ~ '-thumb'], width: 600, height: 400, decorative: true},
+              teaser__image: {src: previewPhotos[photo ~ '-thumb'], width: 360, height: 240, decorative: true},
               teaser__style: 'card', teaser__id: 'skin-preview-' ~ photo,
             }, {with_context: false, ignore_missing: true}) }}
           {% endfor %}

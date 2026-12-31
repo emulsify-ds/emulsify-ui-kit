@@ -197,7 +197,7 @@ props:
       description: Image data forwarded to Image.
       default: null
       examples:
-        - src: assets/images/example/basic-camera-image.png
+        - src: assets/images/example/camera.webp
           alt: A film camera on a tripod
           decorative: false
           srcset: null
@@ -216,7 +216,7 @@ props:
           title: Image source
           description: URL of the fallback image.
           minLength: 1
-          examples: [assets/images/example/basic-camera-image.png]
+          examples: [assets/images/example/camera.webp]
         alt:
           type: [string, 'null']
           title: Alternative text

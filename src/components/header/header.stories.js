@@ -81,9 +81,9 @@ export default {
               hero__heading: 'Library resources',
               hero__text: 'Explore the collection or plan a visit.',
               hero__image: {
-                src: 'assets/images/example/hero.jpg',
-                width: 1440,
-                height: 650,
+                src: 'assets/images/example/caribbean-hero.webp',
+                width: 1008,
+                height: 455,
                 alt: '',
               },
             })

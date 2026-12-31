@@ -100,7 +100,7 @@ $texture-url: '/assets/textures';
         )::before,
       .container[data-component-texture='contour'][data-component-style='contained']
         > .container__inner::before {
-        mask-image: url('#{$texture-url}/contour.webp');
+        mask-image: url('#{$texture-url}/contour.svg');
         mask-repeat: no-repeat;
         mask-position: center;
         mask-size: cover;

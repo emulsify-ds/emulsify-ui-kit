@@ -30,8 +30,6 @@ props:
       examples:
         - - src: ./assets/video/flower.mp4
             type: video/mp4
-          - src: ./assets/video/flower.webm
-            type: video/webm
       items:
         type: object
         required: [src]
@@ -114,7 +112,7 @@ props:
       title: Placeholder image URL
       description: Image URL for the play overlay. Falls back to the poster URL.
       default: null
-      examples: ['assets/images/example/basic-camera-image.png']
+      examples: ['assets/images/example/flower-poster.webp']
     video__placeholder_alt:
       type: [string, 'null']
       title: Placeholder alternative text

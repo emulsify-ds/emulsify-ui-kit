@@ -28,8 +28,8 @@ export function libraryItems(items, showHeading) {
       text_with_media__image: {
         src: './assets/images/example/gallery/aurora.webp',
         alt: 'An aurora above the curve of Earth, photographed from orbit by NASA.',
-        width: 1600,
-        height: 1067,
+        width: 1080,
+        height: 720,
       },
       text_with_media__ctas: [
         {

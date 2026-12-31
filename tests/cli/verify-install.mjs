@@ -45,6 +45,20 @@ for (const [path, { sha256 }] of Object.entries(lock.files)) {
   );
 }
 
+const samples = Object.keys(lock.files).filter(
+  (path) =>
+    /^assets\/(audio|video|images\/example)\//u.test(path) &&
+    !path.endsWith('.md'),
+);
+const bytes = samples.reduce((sum, path) => sum + statSync(path).size, 0);
+assert.ok(bytes < 1_000_000, `Installed sample media total ${bytes} bytes`);
+assert.deepEqual(
+  samples.filter((path) => /\.(mp4|webm)$/u.test(path)),
+  ['assets/video/flower.mp4'],
+);
+assert.ok(statSync('assets/video/flower.mp4').size < 300_000);
+console.log(`Verified ${samples.length} sample files (${bytes} bytes).`);
+
 const files = new Set();
 function verifySource(path) {
   assert.ok(readFileSync(path).equals(readFileSync(join(kit, path))), path);
@@ -102,7 +116,7 @@ if (skin === 'none') {
     );
   }
 } else {
-  for (const name of ['waves.png', 'contour.webp', 'dot-grid.svg']) {
+  for (const name of ['waves.png', 'contour.svg', 'dot-grid.svg']) {
     assert.ok(files.has(join('assets/textures', name)), name);
   }
 }

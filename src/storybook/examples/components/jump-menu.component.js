@@ -13,7 +13,7 @@ const locations = [
   {
     id: 'mount-st-helens',
     title: 'Mount St. Helens',
-    imageHeight: 1067,
+    imageHeight: 720,
     alt: 'A horseshoe-shaped volcanic crater with pale deposits along its flanks',
     description: 'The crater opens toward the forests north of the volcano.',
     source: 'mount-st-helens-october-2008-36298',
@@ -21,7 +21,7 @@ const locations = [
   {
     id: 'coatepeque',
     title: 'Lake Coatepeque',
-    imageHeight: 1116,
+    imageHeight: 753,
     alt: 'A blue lake in a circular caldera, surrounded by green hills',
     description: 'A lake fills this caldera in western El Salvador.',
     source: 'lake-coatepeque',
@@ -29,7 +29,7 @@ const locations = [
   {
     id: 'patagonia',
     title: 'Patagonia',
-    imageHeight: 1065,
+    imageHeight: 719,
     alt: 'A broad ice field feeds glaciers in valleys between dark mountain ridges',
     description: 'Glaciers flow out of the Southern Patagonia Ice Field.',
     source: 'southern-patagonia-ice-field-83249',
@@ -37,7 +37,7 @@ const locations = [
   {
     id: 'namib-dunes',
     title: 'Namib Dunes',
-    imageHeight: 1065,
+    imageHeight: 719,
     alt: 'Long, parallel ridges of orange sand in the Namib Sand Sea',
     description: 'Long dune crests run through the Namib Sand Sea.',
     source: 'linear-dunes-namib-sand-sea-89136',
@@ -78,7 +78,7 @@ export const sectionPreview = (template, fixture) =>
             media_box__text: `<p>${description} <a href="https://science.nasa.gov/earth/earth-observatory/${source}/">View the ${title} image record</a>.</p>`,
             media_box__image: {
               src: `assets/images/example/gallery/${id}.webp`,
-              width: 1600,
+              width: 1080,
               height: imageHeight,
               alt: alt,
               credit:

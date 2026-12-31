@@ -131,7 +131,7 @@ Drupal 11.5 and 12 validate prop names as Twig identifiers and reject a `Url` ob
 
 Treat the theme’s top-level `components/` as generated output. Before the first build, preserve any hand-written components in source control and move their sources into the configured source tree. Retire any post-build assembly step. If `components` is an old symbolic link, verify its target and remove only the link.
 
-Run `npm run build` and deploy `components/` as built. Each directory includes the component YAML, Twig, partials, compiled styles and scripts where present, and local assets. Keep `dist/base/`, `dist/layout/`, `dist/assets/` and any [shared chunks](component-npm-packages.md#build-limits-in-emulsify-core-5) at their built paths. Keep the theme files and `assets/` too. Twig reads individual icons from `@assets`. Exclude `src/`, `dist/storybook/` and any Core mirror status file from deployment. For Drupal and WordPress, also exclude preview media in the source assets tree (`assets/images/example/`, `assets/images/logo-text-white.svg`, `assets/audio/ball.*`, `assets/audio/waveform-demo.mp3` and `assets/video/flower.*`). Keep the individual icons.
+Run `npm run build` and deploy `components/` as built. Each directory includes the component YAML, Twig, partials, compiled styles and scripts where present, and local assets. Keep `dist/base/`, `dist/layout/`, `dist/assets/` and any [shared chunks](component-npm-packages.md#build-limits-in-emulsify-core-5) at their built paths. Keep the theme files and `assets/` too. Twig reads individual icons from `@assets`. Exclude `src/`, `dist/storybook/` and any Core mirror status file from deployment. For Drupal and WordPress, also exclude preview media in the source assets tree (`assets/images/example/`, `assets/images/logo-text-white.svg`, `assets/audio/waveform-demo.mp3`, `assets/video/flower.*` and `assets/video/README.md`). Keep the individual icons.
 
 The kit installs [its Vite extension](../config/emulsify-core/vite/plugins.js) in `config/emulsify-core/vite/plugins.js`. If you maintain that file, merge the kit’s plugin with your existing extensions. Refresh the manifest’s Storybook globs, rebuild tokens and make a clean build when changing skins. A bare `--skin none --colorways none` install keeps System roles, skips the rolling numerals script and includes no skin assets. See the [measured files](2.0/159/README.md).
 
@@ -189,6 +189,16 @@ Rebuild Drupal caches. Test the deployed theme with `src/` absent. Check a real 
 ### Reinstall the kit
 
 Commit `emulsify.lock.json` alongside `project.emulsify.json`. The lock records the repository, checkout, installed selections and each file's owner and SHA-256 after the CLI rewrites component IDs. Keep the lock across `emulsify system detach`, then repeat the install with your chosen flags and checkout.
+
+**Reinstalling a preview with a default component set.** The CLI keeps your installed components. Installing only Base and Layout leaves optional component files at their previous revisions. Refresh the components you already use to pick up the new WebP, avatar and video paths. Check the saved list before the loop. Compare files the CLI keeps with its cached copies, including schemas changed by previous builds.
+
+```sh
+node -p "require('./emulsify.lock.json').installedOwners.filter(name => name.startsWith('component:')).map(name => name.slice(10)).join('\n')" > installed-components.txt
+cat installed-components.txt
+while IFS= read -r component; do
+  emulsify component install "$component" --force --yes || break
+done < installed-components.txt
+```
 
 **Upgrading from step 97.** Keep the same system repository and change its checkout to the target revision. After installing, check `variant.structureImplementations` in `project.emulsify.json` against the system variant. Check that the `components`, `base` and `assets` roots retain their `storybook` lists so preview files stay out of deployed output. The candidate CLI recognizes these keys. Review the [relocated Sass imports](#move-skin-modules-beside-their-slots) and [colorway files](#migrate-color-sources-and-skin-settings) before rebuilding. Replace the old theme scripts with the [colorway and token scripts](../README.md#rebuild-tokens-in-an-installed-theme), then run the build and deployment checks above.
 
@@ -474,7 +484,7 @@ The container's `-top` and `-bottom` variants set the named edge and keep one un
 
 Keep grid items as direct children of `grid__content`. The heading, prefix, and suffix blocks render outside the tracks. Pass `grid__inner__attributes` for the inner element and `grid__attributes` for the outer element. The Grid Docs tab covers final-row alignment and the focus-column fallback.
 
-Set `container__texture` to `waves`, `blueprint`, `dot-grid`, or `contour` for a decorative background over the colorway background. The default is `none`. The CLI installs the texture files under `assets/textures/`. Copy the directory when migrating an installation by hand. The wave tile and blueprint grid are adapted from the Emulsify website. [Emulsify website texture source](https://github.com/emulsify-ds/emulsify-website/blob/main/src/styles/tailwind.css)
+Set `container__texture` to `waves`, `blueprint`, `dot-grid`, or `contour` for a decorative background over the colorway background. The default is `none`. The CLI installs the texture files under `assets/textures/`. Copy the directory when migrating an installation by hand. The `contour` option keeps its name and uses `contour.svg` in place of the old WebP. The wave tile and blueprint grid are adapted from the Emulsify website. [Emulsify website texture source](https://github.com/emulsify-ds/emulsify-website/blob/main/src/styles/tailwind.css)
 
 Update Placeholder story links from `layout-place-holder--place-holder` to `layout-placeholder--placeholder`. Use the Base/Placement guide for `grid-tracks()` and `grid-column()` examples.
 

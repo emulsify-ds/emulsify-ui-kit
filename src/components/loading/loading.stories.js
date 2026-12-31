@@ -67,8 +67,8 @@ function workshopGrid(indicator) {
           teaser__date: date,
           teaser__image: {
             src: `./assets/images/example/gallery/${image}-thumb.webp`,
-            width: 600,
-            height: 400,
+            width: 360,
+            height: 240,
             alt: '',
             decorative: true,
           },

@@ -26,69 +26,69 @@ const photoCredit =
 const photos = [
   {
     file: 'namib-dunes',
-    height: 1065,
+    height: 719,
     alt: 'Parallel sand ridges and their shadows in the Namib Desert',
     caption: 'Late sunlight traces the dunes of the Namib Sand Sea.',
   },
   {
     file: 'caribbean',
-    height: 1067,
+    height: 720,
     alt: 'Turquoise shallows around the Bahamas framed by a space station window',
     caption: 'The Caribbean from the International Space Station cupola.',
   },
   {
     file: 'patagonia',
-    height: 1065,
+    height: 719,
     alt: 'A band of white ice above blue lakes and rugged mountains in Patagonia',
     caption: 'The Southern Patagonia Ice Field crosses the Andes.',
   },
   {
     file: 'amazon-river',
-    height: 1065,
+    height: 719,
     alt: 'Bright bends of the Amazon River winding through dark forest',
     caption: 'Sunlight reflects off the Amazon and its former channels.',
   },
   {
     file: 'aurora',
-    height: 1067,
+    height: 720,
     alt: 'Green and purple aurora above the curved horizon and scattered city lights',
     caption: 'An aurora arcs over Central Asia.',
   },
   {
     file: 'coatepeque',
-    height: 1116,
-    thumbnailHeight: 419,
+    height: 753,
+    thumbnailHeight: 251,
     alt: 'Blue Lake Coatepeque surrounded by steep green slopes',
     caption: 'Lake Coatepeque fills part of a volcanic caldera in El Salvador.',
   },
   {
     file: 'monterrey',
-    height: 1067,
+    height: 720,
     alt: 'Monterrey’s pale city blocks between long green mountain ridges',
     caption: 'Monterrey meets the folded ridges of the Sierra Madre Oriental.',
   },
   {
     file: 'mount-st-helens',
-    height: 1067,
+    height: 720,
     alt: 'Mount St. Helens’ open crater above forest and rocky channels',
     caption: 'Mount St. Helens seen from orbit in October 2008.',
   },
 ];
 const galleryItems = photos.map(
-  ({ file, height, thumbnailHeight = 400, alt, caption }) => {
+  ({ file, height, thumbnailHeight = 240, alt, caption }) => {
     const full = `${photoPath}/${file}.webp`;
     const thumbnail = `${photoPath}/${file}-thumb.webp`;
     return {
       image__src: full,
-      image__srcset: `${thumbnail} 600w, ${full} 1600w`,
-      image__width: 1600,
+      image__srcset: `${thumbnail} 360w, ${full} 1080w`,
+      image__width: 1080,
       image__height: height,
       image__alt: alt,
       image__caption: caption,
       image__credit: photoCredit,
       thumbnail__src: thumbnail,
-      thumbnail__srcset: `${thumbnail} 600w`,
-      thumbnail__width: 600,
+      thumbnail__srcset: `${thumbnail} 360w`,
+      thumbnail__width: 360,
       thumbnail__height: thumbnailHeight,
     };
   },

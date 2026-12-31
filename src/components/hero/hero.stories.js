@@ -39,9 +39,9 @@ const imageFixture = {
   hero__id: null,
   hero__image: {
     ...fixture.hero__image,
-    src: 'assets/images/example/hero.jpg',
-    width: 1440,
-    height: 650,
+    src: 'assets/images/example/caribbean-hero.webp',
+    width: 1008,
+    height: 455,
   },
 };
 const videoFixture = {
@@ -49,7 +49,7 @@ const videoFixture = {
   hero__text: 'Visit the community garden and explore the seasonal displays.',
   hero__id: 'community-garden',
   hero__video: {
-    poster: 'assets/images/example/flower-poster.jpg',
+    poster: 'assets/images/example/flower-poster.webp',
     sources: [
       {
         src: './assets/video/flower.mp4',

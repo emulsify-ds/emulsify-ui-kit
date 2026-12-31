@@ -62,9 +62,9 @@
           "storybook": [
             "images/example/**",
             "images/logo-text-white.svg",
-            "audio/ball.*",
             "audio/waveform-demo.mp3",
-            "video/flower.*"
+            "video/flower.*",
+            "video/README.md"
           ]
         },
         {
@@ -501,28 +501,16 @@
           "description": "Nine-second chime for the Audio Player stories."
         },
         {
-          "name": "example-audio-mp3",
-          "path": "./assets/audio/ball.mp3",
-          "destinationPath": "./assets/audio/ball.mp3",
-          "description": "Bouncing-ball audio sample in MP3 format."
-        },
-        {
-          "name": "example-audio-ogg",
-          "path": "./assets/audio/ball.ogg",
-          "destinationPath": "./assets/audio/ball.ogg",
-          "description": "Bouncing-ball audio sample in Ogg format."
-        },
-        {
           "name": "example-flower-video-mp4",
           "path": "./assets/video/flower.mp4",
           "destinationPath": "./assets/video/flower.mp4",
           "description": "Flower video sample in MP4 format."
         },
         {
-          "name": "example-flower-video-webm",
-          "path": "./assets/video/flower.webm",
-          "destinationPath": "./assets/video/flower.webm",
-          "description": "Flower video sample in WebM format."
+          "name": "example-flower-attribution",
+          "path": "./assets/video/README.md",
+          "destinationPath": "./assets/video/README.md",
+          "description": "Source and license for the flower video and stills."
         },
         {
           "name": "example-flower-captions",
@@ -532,27 +520,27 @@
         },
         {
           "name": "example-camera-image",
-          "path": "./assets/images/example/basic-camera-image.png",
-          "destinationPath": "./assets/images/example/basic-camera-image.png",
-          "description": "Camera image for media examples."
+          "path": "./assets/images/example/camera.webp",
+          "destinationPath": "./assets/images/example/camera.webp",
+          "description": "Original camera illustration over the NASA photograph of the Namib dunes."
         },
         {
-          "name": "example-contact-portrait-one",
-          "path": "./assets/images/example/watch-Image.png",
-          "destinationPath": "./assets/images/example/watch-Image.png",
-          "description": "Portrait for contact options in the Forms previews."
+          "name": "example-contact-avatar-one",
+          "path": "./assets/images/example/avatar-1.svg",
+          "destinationPath": "./assets/images/example/avatar-1.svg",
+          "description": "Drawn avatar for contact options in the Forms previews."
         },
         {
-          "name": "example-contact-portrait-two",
-          "path": "./assets/images/example/watch-Image-1.png",
-          "destinationPath": "./assets/images/example/watch-Image-1.png",
-          "description": "Portrait for contact options in the Forms previews."
+          "name": "example-contact-avatar-two",
+          "path": "./assets/images/example/avatar-2.svg",
+          "destinationPath": "./assets/images/example/avatar-2.svg",
+          "description": "Drawn avatar for contact options in the Forms previews."
         },
         {
-          "name": "example-contact-portrait-three",
-          "path": "./assets/images/example/watch-Image-2.png",
-          "destinationPath": "./assets/images/example/watch-Image-2.png",
-          "description": "Portrait for contact options in the Forms previews."
+          "name": "example-contact-avatar-three",
+          "path": "./assets/images/example/avatar-3.svg",
+          "destinationPath": "./assets/images/example/avatar-3.svg",
+          "description": "Drawn avatar for contact options in the Forms previews."
         },
         {
           "name": "example-gallery-attribution",
@@ -562,9 +550,9 @@
         },
         {
           "name": "example-flower-poster",
-          "path": "./assets/images/example/flower-poster.jpg",
-          "destinationPath": "./assets/images/example/flower-poster.jpg",
-          "description": "Opening frame of the CC0 flower video for the Hero example."
+          "path": "./assets/images/example/flower-poster.webp",
+          "destinationPath": "./assets/images/example/flower-poster.webp",
+          "description": "Opening frame of the CC0 flower video."
         },
         {
           "name": "example-gallery-amazon-river-thumb",
@@ -664,9 +652,9 @@
         },
         {
           "name": "example-hero-image",
-          "path": "./assets/images/example/hero.jpg",
-          "destinationPath": "./assets/images/example/hero.jpg",
-          "description": "Photo for Hero examples."
+          "path": "./assets/images/example/caribbean-hero.webp",
+          "destinationPath": "./assets/images/example/caribbean-hero.webp",
+          "description": "Wide crop of NASA’s Caribbean photograph for Hero examples."
         },
         {
           "name": "example-logo",

@@ -57,8 +57,8 @@ export const Event = example({
   teaser__image: {
     src: 'assets/images/example/gallery/mount-st-helens-thumb.webp',
     alt: 'A satellite view of Mount St. Helens',
-    width: 600,
-    height: 400,
+    width: 360,
+    height: 240,
   },
 });
 
@@ -75,8 +75,8 @@ export const NewsPost = example({
   teaser__image: {
     src: 'assets/images/example/gallery/patagonia-thumb.webp',
     alt: 'Glacial lakes below the Patagonian ice field',
-    width: 600,
-    height: 400,
+    width: 360,
+    height: 240,
   },
 });
 
@@ -88,7 +88,7 @@ export const Profile = example({
   teaser__content: 'Eara runs workshops that make science easier to explore.',
   teaser__url: './?path=/story/examples-home--home',
   teaser__image: {
-    src: 'assets/images/example/watch-Image.png',
+    src: 'assets/images/example/avatar-1.svg',
     alt: '',
     decorative: true,
     width: 300,
@@ -120,8 +120,8 @@ export const SearchResult = example({
   teaser__image: {
     src: 'assets/images/example/gallery/aurora-thumb.webp',
     alt: 'A green aurora above Earth’s horizon',
-    width: 600,
-    height: 400,
+    width: 360,
+    height: 240,
   },
   teaser__meta: [
     { label: 'Type', value: 'Gallery' },
@@ -139,13 +139,13 @@ export const Resource = example({
   teaser__image: {
     src: 'assets/images/example/gallery/namib-dunes-thumb.webp',
     alt: 'Parallel sand dunes in the Namib Desert',
-    width: 600,
-    height: 400,
+    width: 360,
+    height: 240,
   },
   teaser__file: {
     url: 'assets/images/example/gallery/namib-dunes.webp',
     type: 'WebP',
-    size: '169 KB',
+    size: '105 KB',
   },
 });
 
@@ -161,8 +161,8 @@ function galleryImage(name, alt) {
   return {
     src: `assets/images/example/gallery/${name}-thumb.webp`,
     alt,
-    width: 600,
-    height: 400,
+    width: 360,
+    height: 240,
   };
 }
 
@@ -326,7 +326,7 @@ function renderOnBackgrounds({ colorway, colorwayVariation }) {
           teaser__content:
             'Eara runs workshops that make science easier to explore.',
           teaser__image: {
-            src: 'assets/images/example/watch-Image.png',
+            src: 'assets/images/example/avatar-1.svg',
             decorative: true,
             width: 300,
             height: 300,
@@ -428,7 +428,7 @@ export const Workshops = {
         teaser__content:
           'Learn to load film, set exposure, and compose a shot.',
         teaser__image: {
-          src: 'assets/images/example/basic-camera-image.png',
+          src: 'assets/images/example/camera.webp',
           alt: 'A film camera on a tripod',
         },
         teaser__meta: [{ label: 'Duration', value: '90 minutes' }],

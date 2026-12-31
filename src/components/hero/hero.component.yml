@@ -126,7 +126,7 @@ props:
           title: Image source
           description: URL of the fallback image.
           minLength: 1
-          examples: [assets/images/example/basic-camera-image.png]
+          examples: [assets/images/example/camera.webp]
         alt:
           type: [string, 'null']
           title: Alternative text
@@ -222,8 +222,6 @@ props:
           examples:
             - - src: ./assets/video/flower.mp4
                 type: video/mp4
-              - src: ./assets/video/flower.webm
-                type: video/webm
           items:
             type: object
             required: [src]
