@@ -12,7 +12,7 @@ import {
   parseColor,
   srgbToOklab,
   toHex,
-} from './color.js';
+} from '../../src/util/color.js';
 
 // Published direct linear-sRGB to OKLab conversion test vectors.
 // https://colorjs.io/tests/conversions.html

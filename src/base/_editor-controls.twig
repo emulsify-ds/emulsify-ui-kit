@@ -1,7 +1,7 @@
 {#
  # Shared controls for Storybook editors. Keep include() inside an output
  # expression so Core discovers the dependency when compiling the preview.
- # Use Forms elements and native details if optional components are absent.
+ # Use native controls if the project has no matching components.
  #}
 {% macro action(label, attrs, variant) %}
   {% set control -%}
@@ -57,52 +57,43 @@
   {% if control is not empty %}
     {{ control }}
   {% else %}
-    {# Use the same Forms elements as Form Input in essentials-only installs. #}
     {% set help_id = field.help ? id ~ '--description' : null %}
     {% set native = attrs|merge({
       id: id, name: name, autocomplete: autocomplete,
       'aria-describedby': (help_id ~ ' ' ~ attrs['aria-describedby'])|trim|default(null),
     }) %}
-    {% if type == 'select' %}
-      {% set fallback_options = [] %}
-      {% for option in options %}
-        {% set fallback_options = fallback_options|merge([option|merge({label: option.label|e})]) %}
-      {% endfor %}
-      {% set element -%}
-        {{ include('@components/forms/_select-element.twig', {
-          select__attributes: native, options: fallback_options,
-        }, with_context: false) }}
-      {%- endset %}
-    {% elseif type == 'textarea' %}
-      {% set element -%}
-        {{ include('@components/forms/_textarea.twig', {
-          textarea__attributes: native|merge({rows: field.rows, readonly: field.readonly ? true : null}),
-        }, with_context: false) }}
-      {%- endset %}
-    {% else %}
-      {% set element -%}
-        {{ include('@components/forms/_input.twig', {
-          input__attributes: native|merge({
-            type: type, value: field.value, placeholder: field.placeholder,
-            min: field.min, max: field.max, step: field.step, accept: field.accept,
-            checked: field.checked ? true : null,
-          }),
-        }, with_context: false) }}
-      {%- endset %}
-    {% endif %}
-    {% set position = type == 'checkbox' ? 'after' : 'before' %}
-    {% set caption -%}
-      {{ include('@components/forms/_form-label.twig', {
-        form_label__attributes: {for: id}, title: label|e, title_display: position,
-      }, with_context: false) }}
-    {%- endset %}
-    {% set wrapper = {
-      form_element__attributes: {class: ['form-type-' ~ type, 'js-form-type-' ~ type]},
-      label: caption, label_display: position, children: element,
-      description: {content: field.help|default('')|e, 'attributes': {id: help_id}},
-      description_display: 'after',
-    } %}
-    {{ include('@components/forms/_form-element.twig', wrapper, {with_context: false}) }}
+    <div>
+      {% set editor__label_attributes = {for: id} %}
+      <label {{ add_attributes(editor__label_attributes) }}>{{ label|e }}</label>
+      {% if type == 'select' %}
+        {% set editor__select_attributes = native %}
+        <select {{ add_attributes(editor__select_attributes) }}>
+          {% for option in options %}
+            {% set editor__option_attributes = {
+              value: option.value is same as('') ? true : option.value,
+              selected: option.selected ? true : null, disabled: option.disabled ? true : null,
+            } %}
+            <option {{ add_attributes(editor__option_attributes) }}>{{ option.label|e }}</option>
+          {% endfor %}
+        </select>
+      {% elseif type == 'textarea' %}
+        {% set editor__textarea_attributes = native|merge({
+          rows: field.rows, readonly: field.readonly ? true : null, placeholder: field.placeholder,
+        }) %}
+        <textarea {{ add_attributes(editor__textarea_attributes) }}>{{ field.value|default('')|e }}</textarea>
+      {% else %}
+        {% set editor__input_attributes = native|merge({
+          type: type, value: field.value, placeholder: field.placeholder,
+          min: field.min, max: field.max, step: field.step, accept: field.accept,
+          checked: field.checked ? true : null, readonly: field.readonly ? true : null,
+        }) %}
+        <input {{ add_attributes(editor__input_attributes) }} />
+      {% endif %}
+      {% if field.help %}
+        {% set editor__help_attributes = {id: help_id} %}
+        <div {{ add_attributes(editor__help_attributes) }}>{{ field.help|e }}</div>
+      {% endif %}
+    </div>
   {% endif %}
 {% endmacro %}
 

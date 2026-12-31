@@ -9,7 +9,7 @@
 | Docs | Use this heading order. `## Overview`, `## Anatomy & composition`, `## Variants`, `## Accessibility`, `## Content guidelines`, `## Integration`, `## Theming`, `## Changes from 1.x`. Include bulleted `### When to use` and `### When not to use` guidance under Overview, in that order. Include `### Testing checklist` under Accessibility and `### Drupal` and `### WordPress` under Integration. End Theming with the generated `### Styling API` from `componentStyling()`. Put component documentation in `.docs.js` and repository guides in `docs/`. Keep Twig imports out of `.docs.js`. |
 | Behavior JS | Follow [the JavaScript conventions](javascript.md). |
 | SCSS | Keep layout and behavior in the structure partial. Keep `_<name>-skin.scss` beside it as the slot. Supply `skins/<skin>/_<name>-skin.scss` relative to each slot for every kit skin. Apply the same rule to nested partials, layouts and Base. Follow [the styling conventions](styling.md#splitting-a-component). |
-| Global | Each `*.component.yml` has a unique basename. `system.emulsify.json` lists exactly the component directories and their actual include dependencies. Keep the full and compact component indexes in sync with the source. |
+| Global | Each `*.component.yml` has a unique basename. `system.emulsify.json` lists exactly the component directories and their runtime dependencies in Twig, Sass and JavaScript, including those of any nested components copied with a parent. Keep the full and compact component indexes in sync with the source. |
 
 `npm run test:contract` enforces every component and layout contract, including global metadata and manifest checks. The fixture at `tests/fixtures/1x-token-names.json` preserves the removed property names for the SCSS check.
 

@@ -3,7 +3,7 @@
  * @jest-environment node
  */
 
-import { writeStoredZip } from './zip-store.js';
+import { writeStoredZip } from '../../src/util/zip-store.js';
 
 test('writes a stored ZIP with matching local and central file records', () => {
   const file = 'Brand/Échantillon.json';

@@ -37668,7 +37668,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                   >
                     <option
                       data-option-description="Collections archivist"
-                      data-option-image="./assets/images/example/watch-Image.png"
+                      data-option-image="./assets/images/example/avatar-1.svg"
                       data-option-label="Avery Morgan"
                       value="avery-morgan"
                     >
@@ -37676,7 +37676,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                     </option>
                     <option
                       data-option-description="Community programs coordinator"
-                      data-option-image="./assets/images/example/watch-Image-1.png"
+                      data-option-image="./assets/images/example/avatar-2.svg"
                       data-option-label="Jordan Lee"
                       selected="selected"
                       value="jordan-lee"
@@ -37685,7 +37685,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkForm 1`] = `
                     </option>
                     <option
                       data-option-description="Book arts instructor"
-                      data-option-image="./assets/images/example/watch-Image-2.png"
+                      data-option-image="./assets/images/example/avatar-3.svg"
                       data-option-label="Sam Rivera"
                       value="sam-rivera"
                     >
@@ -39743,7 +39743,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkOnBackgrounds 1`] = `
                   >
                     <option
                       data-option-description="Collections archivist"
-                      data-option-image="./assets/images/example/watch-Image.png"
+                      data-option-image="./assets/images/example/avatar-1.svg"
                       data-option-label="Avery Morgan"
                       value="avery-morgan"
                     >
@@ -39751,7 +39751,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkOnBackgrounds 1`] = `
                     </option>
                     <option
                       data-option-description="Community programs coordinator"
-                      data-option-image="./assets/images/example/watch-Image-1.png"
+                      data-option-image="./assets/images/example/avatar-2.svg"
                       data-option-label="Jordan Lee"
                       selected="selected"
                       value="jordan-lee"
@@ -39760,7 +39760,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkOnBackgrounds 1`] = `
                     </option>
                     <option
                       data-option-description="Book arts instructor"
-                      data-option-image="./assets/images/example/watch-Image-2.png"
+                      data-option-image="./assets/images/example/avatar-3.svg"
                       data-option-label="Sam Rivera"
                       value="sam-rivera"
                     >
@@ -41809,7 +41809,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkOnBackgrounds 1`] = `
                   >
                     <option
                       data-option-description="Collections archivist"
-                      data-option-image="./assets/images/example/watch-Image.png"
+                      data-option-image="./assets/images/example/avatar-1.svg"
                       data-option-label="Avery Morgan"
                       value="avery-morgan"
                     >
@@ -41817,7 +41817,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkOnBackgrounds 1`] = `
                     </option>
                     <option
                       data-option-description="Community programs coordinator"
-                      data-option-image="./assets/images/example/watch-Image-1.png"
+                      data-option-image="./assets/images/example/avatar-2.svg"
                       data-option-label="Jordan Lee"
                       selected="selected"
                       value="jordan-lee"
@@ -41826,7 +41826,7 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkOnBackgrounds 1`] = `
                     </option>
                     <option
                       data-option-description="Book arts instructor"
-                      data-option-image="./assets/images/example/watch-Image-2.png"
+                      data-option-image="./assets/images/example/avatar-3.svg"
                       data-option-label="Sam Rivera"
                       value="sam-rivera"
                     >
@@ -42267,10 +42267,10 @@ exports[`Components/Teaser/Examples Event 1`] = `
               <img
                 alt="A satellite view of Mount St. Helens"
                 class="image teaser__image"
-                height="400"
+                height="240"
                 loading="lazy"
                 src="assets/images/example/gallery/mount-st-helens-thumb.webp"
-                width="600"
+                width="360"
               />
             </div>
             <div
@@ -42425,10 +42425,10 @@ exports[`Components/Teaser/Examples NewsPost 1`] = `
               <img
                 alt="Glacial lakes below the Patagonian ice field"
                 class="image teaser__image"
-                height="400"
+                height="240"
                 loading="lazy"
                 src="assets/images/example/gallery/patagonia-thumb.webp"
-                width="600"
+                width="360"
               />
             </div>
             <div
@@ -42560,10 +42560,10 @@ exports[`Components/Teaser/Examples OnBackgrounds 1`] = `
                   <img
                     alt="Glacial lakes in Patagonia"
                     class="image teaser__image"
-                    height="400"
+                    height="240"
                     loading="lazy"
                     src="assets/images/example/gallery/patagonia-thumb.webp"
-                    width="600"
+                    width="360"
                   />
                 </div>
                 <div
@@ -42619,10 +42619,10 @@ exports[`Components/Teaser/Examples OnBackgrounds 1`] = `
                   <img
                     alt="Dunes in the Namib Desert"
                     class="image teaser__image"
-                    height="400"
+                    height="240"
                     loading="lazy"
                     src="assets/images/example/gallery/namib-dunes-thumb.webp"
-                    width="600"
+                    width="360"
                   />
                 </div>
                 <div
@@ -42695,10 +42695,10 @@ exports[`Components/Teaser/Examples OnBackgrounds 1`] = `
                   <img
                     alt="Mount St. Helens from orbit"
                     class="image teaser__image"
-                    height="400"
+                    height="240"
                     loading="lazy"
                     src="assets/images/example/gallery/mount-st-helens-thumb.webp"
-                    width="600"
+                    width="360"
                   />
                 </div>
                 <div
@@ -42822,10 +42822,10 @@ exports[`Components/Teaser/Examples OnBackgrounds 1`] = `
                   <img
                     alt="The aurora above the Earth at night"
                     class="image teaser__image"
-                    height="400"
+                    height="240"
                     loading="lazy"
                     src="assets/images/example/gallery/aurora-thumb.webp"
-                    width="600"
+                    width="360"
                   />
                 </div>
                 <div
@@ -42923,10 +42923,10 @@ exports[`Components/Teaser/Examples OnBackgrounds 1`] = `
                   <img
                     alt="Dunes in the Namib Desert"
                     class="image teaser__image"
-                    height="400"
+                    height="240"
                     loading="lazy"
                     src="assets/images/example/gallery/namib-dunes-thumb.webp"
-                    width="600"
+                    width="360"
                   />
                 </div>
                 <div
@@ -42971,10 +42971,10 @@ exports[`Components/Teaser/Examples OnBackgrounds 1`] = `
                   <img
                     alt="Monterrey and the Sierra Madre from orbit"
                     class="image teaser__image"
-                    height="400"
+                    height="240"
                     loading="lazy"
                     src="assets/images/example/gallery/monterrey-thumb.webp"
-                    width="600"
+                    width="360"
                   />
                 </div>
                 <div
@@ -43079,10 +43079,10 @@ exports[`Components/Teaser/Examples OnBackgrounds 1`] = `
                   <img
                     alt="Mount St. Helens from orbit"
                     class="image teaser__image"
-                    height="400"
+                    height="240"
                     loading="lazy"
                     src="assets/images/example/gallery/mount-st-helens-thumb.webp"
-                    width="600"
+                    width="360"
                   />
                 </div>
                 <div
@@ -43295,7 +43295,7 @@ exports[`Components/Teaser/Examples OnBackgrounds 1`] = `
                     class="image teaser__image"
                     height="300"
                     loading="lazy"
-                    src="assets/images/example/watch-Image.png"
+                    src="assets/images/example/avatar-1.svg"
                     width="300"
                   />
                 </div>
@@ -43409,10 +43409,10 @@ exports[`Components/Teaser/Examples OnBackgrounds 1`] = `
                   <img
                     alt="A Caribbean reef from orbit"
                     class="image teaser__image"
-                    height="400"
+                    height="240"
                     loading="lazy"
                     src="assets/images/example/gallery/caribbean-thumb.webp"
-                    width="600"
+                    width="360"
                   />
                 </div>
                 <div
@@ -43488,7 +43488,7 @@ exports[`Components/Teaser/Examples Profile 1`] = `
                 class="image teaser__image"
                 height="300"
                 loading="lazy"
-                src="assets/images/example/watch-Image.png"
+                src="assets/images/example/avatar-1.svg"
                 width="300"
               />
             </div>
@@ -43666,10 +43666,10 @@ exports[`Components/Teaser/Examples Resource 1`] = `
               <img
                 alt="Parallel sand dunes in the Namib Desert"
                 class="image teaser__image"
-                height="400"
+                height="240"
                 loading="lazy"
                 src="assets/images/example/gallery/namib-dunes-thumb.webp"
-                width="600"
+                width="360"
               />
             </div>
             <div
@@ -43711,7 +43711,7 @@ exports[`Components/Teaser/Examples Resource 1`] = `
                     <span
                       class="teaser__link-text"
                     >
-                      Download Namib Sand Sea imagery (WebP, 169 KB)
+                      Download Namib Sand Sea imagery (WebP, 105 KB)
                     </span>
                   </span>
                 </a>
@@ -43891,10 +43891,10 @@ exports[`Components/Teaser/Examples SearchResult 1`] = `
               <img
                 alt="A green aurora above Earth’s horizon"
                 class="image teaser__image"
-                height="400"
+                height="240"
                 loading="lazy"
                 src="assets/images/example/gallery/aurora-thumb.webp"
-                width="600"
+                width="360"
               />
             </div>
             <div
@@ -44021,7 +44021,7 @@ exports[`Components/Teaser/Examples Workshops 1`] = `
                     alt="A film camera on a tripod"
                     class="image teaser__image"
                     loading="lazy"
-                    src="assets/images/example/basic-camera-image.png"
+                    src="assets/images/example/camera.webp"
                   />
                 </div>
                 <div
@@ -45649,12 +45649,12 @@ exports[`Examples/Event Page EventPage 1`] = `
                 <img
                   alt="Green and purple aurora above the curved horizon and scattered city lights"
                   class="image"
-                  height="1067"
+                  height="720"
                   loading="lazy"
                   sizes="(max-width: 72rem) 92vw, 72rem"
                   src="assets/images/example/gallery/aurora.webp"
-                  srcset="assets/images/example/gallery/aurora-thumb.webp 600w, assets/images/example/gallery/aurora.webp 1600w"
-                  width="1600"
+                  srcset="assets/images/example/gallery/aurora-thumb.webp 360w, assets/images/example/gallery/aurora.webp 1080w"
+                  width="1080"
                 />
                 <figcaption
                   class="image__caption"
@@ -46329,12 +46329,12 @@ exports[`Examples/Home home 1`] = `
                 alt=""
                 class="image"
                 fetchpriority="high"
-                height="650"
+                height="455"
                 loading="eager"
                 sizes="100vw"
-                src="./assets/images/example/hero.jpg"
-                srcset="./assets/images/example/hero.jpg 1440w"
-                width="1440"
+                src="./assets/images/example/caribbean-hero.webp"
+                srcset="./assets/images/example/caribbean-hero.webp 1008w"
+                width="1008"
               />
             </div>
           </section>
@@ -46957,12 +46957,12 @@ exports[`Examples/Home home 1`] = `
                       <img
                         alt=""
                         class="image"
-                        height="1067"
+                        height="720"
                         loading="lazy"
                         sizes="(min-width: 52rem) 46vw, 92vw"
                         src="./assets/images/example/gallery/aurora.webp"
-                        srcset="./assets/images/example/gallery/aurora-thumb.webp 600w, ./assets/images/example/gallery/aurora.webp 1600w"
-                        width="1600"
+                        srcset="./assets/images/example/gallery/aurora-thumb.webp 360w, ./assets/images/example/gallery/aurora.webp 1080w"
+                        width="1080"
                       />
                     </div>
                     <div
@@ -48566,12 +48566,12 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
                   alt="Turquoise Caribbean waters and islands seen through the space station’s cupola"
                   class="image"
                   fetchpriority="high"
-                  height="1067"
+                  height="720"
                   loading="eager"
                   sizes="100vw"
                   src="assets/images/example/gallery/caribbean.webp"
-                  srcset="assets/images/example/gallery/caribbean.webp 1600w"
-                  width="1600"
+                  srcset="assets/images/example/gallery/caribbean.webp 1080w"
+                  width="1080"
                 />
                 <figcaption
                   class="image__caption"
@@ -48794,10 +48794,10 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
                     <img
                       alt="A horseshoe-shaped volcanic crater above a pale, sparsely forested valley"
                       class="image"
-                      height="1067"
+                      height="720"
                       loading="lazy"
                       src="assets/images/example/gallery/mount-st-helens.webp"
-                      width="1600"
+                      width="1080"
                     />
                     <figcaption
                       class="image__caption"
@@ -48867,10 +48867,10 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
                     <img
                       alt="A dark blue crater lake surrounded by towns and small fields"
                       class="image"
-                      height="1116"
+                      height="753"
                       loading="lazy"
                       src="assets/images/example/gallery/coatepeque.webp"
-                      width="1600"
+                      width="1080"
                     />
                     <figcaption
                       class="image__caption"
@@ -48938,10 +48938,10 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
                     <img
                       alt="White glaciers extending from an ice field between dark mountain ridges"
                       class="image"
-                      height="1065"
+                      height="719"
                       loading="lazy"
                       src="assets/images/example/gallery/patagonia.webp"
-                      width="1600"
+                      width="1080"
                     />
                     <figcaption
                       class="image__caption"
@@ -49011,10 +49011,10 @@ exports[`Examples/Locations Page LocationsPage 1`] = `
                     <img
                       alt="Long parallel ridges of orange sand crossed by dark dune shadows"
                       class="image"
-                      height="1065"
+                      height="719"
                       loading="lazy"
                       src="assets/images/example/gallery/namib-dunes.webp"
-                      width="1600"
+                      width="1080"
                     />
                     <figcaption
                       class="image__caption"
@@ -49605,12 +49605,12 @@ exports[`Examples/News Post NewsPost 1`] = `
                     alt="Green and purple aurora above the curved horizon and scattered city lights"
                     class="image"
                     fetchpriority="high"
-                    height="1067"
+                    height="720"
                     loading="eager"
                     sizes="(max-width: 72rem) 92vw, 72rem"
                     src="assets/images/example/gallery/aurora.webp"
-                    srcset="assets/images/example/gallery/aurora-thumb.webp 600w, assets/images/example/gallery/aurora.webp 1600w"
-                    width="1600"
+                    srcset="assets/images/example/gallery/aurora-thumb.webp 360w, assets/images/example/gallery/aurora.webp 1080w"
+                    width="1080"
                   />
                   <figcaption
                     class="image__caption"
@@ -61899,12 +61899,12 @@ exports[`Guides/Skin Builder SkinBuilder 1`] = `
                         alt=""
                         class="image"
                         fetchpriority="high"
-                        height="1067"
+                        height="720"
                         loading="eager"
                         sizes="100vw"
                         src="./assets/images/example/gallery/aurora.webp"
-                        srcset="./assets/images/example/gallery/aurora.webp 1600w"
-                        width="1600"
+                        srcset="./assets/images/example/gallery/aurora.webp 1080w"
+                        width="1080"
                       />
                     </div>
                   </section>
@@ -61998,10 +61998,10 @@ exports[`Guides/Skin Builder SkinBuilder 1`] = `
                             <img
                               alt=""
                               class="image teaser__image"
-                              height="400"
+                              height="240"
                               loading="lazy"
                               src="./assets/images/example/gallery/amazon-river-thumb.webp"
-                              width="600"
+                              width="360"
                             />
                           </div>
                           <div
@@ -62044,10 +62044,10 @@ exports[`Guides/Skin Builder SkinBuilder 1`] = `
                             <img
                               alt=""
                               class="image teaser__image"
-                              height="400"
+                              height="240"
                               loading="lazy"
                               src="./assets/images/example/gallery/patagonia-thumb.webp"
-                              width="600"
+                              width="360"
                             />
                           </div>
                           <div
@@ -62090,10 +62090,10 @@ exports[`Guides/Skin Builder SkinBuilder 1`] = `
                             <img
                               alt=""
                               class="image teaser__image"
-                              height="400"
+                              height="240"
                               loading="lazy"
                               src="./assets/images/example/gallery/namib-dunes-thumb.webp"
-                              width="600"
+                              width="360"
                             />
                           </div>
                           <div
@@ -80756,7 +80756,7 @@ exports[`src/components/banner/banner.component.yml CMS attributes 1`] = `
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -80869,7 +80869,7 @@ exports[`src/components/banner/banner.component.yml banner__alignment = "center"
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -80982,7 +80982,7 @@ exports[`src/components/banner/banner.component.yml banner__alignment = "left" 1
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -81095,7 +81095,7 @@ exports[`src/components/banner/banner.component.yml banner__alignment = "right" 
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -81208,7 +81208,7 @@ exports[`src/components/banner/banner.component.yml banner__alignment = null 1`]
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -81322,7 +81322,7 @@ exports[`src/components/banner/banner.component.yml banner__colorway = "blue-pla
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -81436,7 +81436,7 @@ exports[`src/components/banner/banner.component.yml banner__colorway = "cast-iro
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -81550,7 +81550,7 @@ exports[`src/components/banner/banner.component.yml banner__colorway = "pilot-li
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -81664,7 +81664,7 @@ exports[`src/components/banner/banner.component.yml banner__colorway = "sea-salt
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -81777,7 +81777,7 @@ exports[`src/components/banner/banner.component.yml banner__colorway = null 1`] 
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -81891,7 +81891,7 @@ exports[`src/components/banner/banner.component.yml banner__colorway__variation 
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -82005,7 +82005,7 @@ exports[`src/components/banner/banner.component.yml banner__colorway__variation 
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -82118,7 +82118,7 @@ exports[`src/components/banner/banner.component.yml banner__colorway__variation 
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -82231,7 +82231,7 @@ exports[`src/components/banner/banner.component.yml banner__gradient = "none" 1`
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -82346,7 +82346,7 @@ exports[`src/components/banner/banner.component.yml banner__gradient = "option-1
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -82461,7 +82461,7 @@ exports[`src/components/banner/banner.component.yml banner__gradient = "option-2
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -82576,7 +82576,7 @@ exports[`src/components/banner/banner.component.yml banner__gradient = "option-3
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -82689,7 +82689,7 @@ exports[`src/components/banner/banner.component.yml banner__gradient = null 1`] 
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -82802,7 +82802,7 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 2 1`
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -82915,7 +82915,7 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 3 1`
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -83028,7 +83028,7 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 4 1`
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -83141,7 +83141,7 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 5 1`
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -83254,7 +83254,7 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = 6 1`
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -83367,7 +83367,7 @@ exports[`src/components/banner/banner.component.yml banner__heading_level = null
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -83480,7 +83480,7 @@ exports[`src/components/banner/banner.component.yml banner__image__fetchpriority
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -83594,7 +83594,7 @@ exports[`src/components/banner/banner.component.yml banner__image__fetchpriority
             fetchpriority="high"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -83708,7 +83708,7 @@ exports[`src/components/banner/banner.component.yml banner__image__fetchpriority
             fetchpriority="low"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -83821,7 +83821,7 @@ exports[`src/components/banner/banner.component.yml banner__image__fetchpriority
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -83934,7 +83934,7 @@ exports[`src/components/banner/banner.component.yml banner__media_type = "image"
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -84158,16 +84158,12 @@ exports[`src/components/banner/banner.component.yml banner__media_type = "video"
                 class="js-video__media video__media"
                 controls=""
                 playsinline=""
-                poster="assets/images/example/basic-camera-image.png"
+                poster="assets/images/example/flower-poster.webp"
                 preload="metadata"
               >
                 <source
                   src="./assets/video/flower.mp4"
                   type="video/mp4"
-                />
-                <source
-                  src="./assets/video/flower.webm"
-                  type="video/webm"
                 />
                 <track
                   default=""
@@ -84290,7 +84286,7 @@ exports[`src/components/banner/banner.component.yml banner__media_type = null 1`
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -84403,7 +84399,7 @@ exports[`src/components/banner/banner.component.yml banner__style = "color-block
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -84435,7 +84431,7 @@ exports[`src/components/banner/banner.component.yml banner__style = "overlay" 1`
         class="image"
         height="451"
         loading="eager"
-        src="assets/images/example/basic-camera-image.png"
+        src="assets/images/example/camera.webp"
         width="847"
       />
     </div>
@@ -84630,7 +84626,7 @@ exports[`src/components/banner/banner.component.yml banner__style = null 1`] = `
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -84743,7 +84739,7 @@ exports[`src/components/banner/banner.component.yml banner__texture = "blueprint
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -84856,7 +84852,7 @@ exports[`src/components/banner/banner.component.yml banner__texture = "contour" 
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -84969,7 +84965,7 @@ exports[`src/components/banner/banner.component.yml banner__texture = "dot-grid"
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -85081,7 +85077,7 @@ exports[`src/components/banner/banner.component.yml banner__texture = "none" 1`]
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -85194,7 +85190,7 @@ exports[`src/components/banner/banner.component.yml banner__texture = "waves" 1`
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -85307,7 +85303,7 @@ exports[`src/components/banner/banner.component.yml banner__texture = null 1`] =
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -85420,7 +85416,7 @@ exports[`src/components/banner/banner.component.yml banner__width = "content" 1`
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -85533,7 +85529,7 @@ exports[`src/components/banner/banner.component.yml banner__width = "full" 1`] =
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -85646,7 +85642,7 @@ exports[`src/components/banner/banner.component.yml banner__width = "narrow" 1`]
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -85759,7 +85755,7 @@ exports[`src/components/banner/banner.component.yml banner__width = "wide" 1`] =
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -85872,7 +85868,7 @@ exports[`src/components/banner/banner.component.yml banner__width = null 1`] = `
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -85985,7 +85981,7 @@ exports[`src/components/banner/banner.component.yml base_class = renamed 1`] = `
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -86098,7 +86094,7 @@ exports[`src/components/banner/banner.component.yml blockname = parent 1`] = `
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -86212,7 +86208,7 @@ exports[`src/components/banner/banner.component.yml renders the Banner color-blo
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -86327,7 +86323,7 @@ exports[`src/components/banner/banner.component.yml renders the Banner color-blo
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -86360,7 +86356,7 @@ exports[`src/components/banner/banner.component.yml renders the Banner overlay g
         class="image"
         height="451"
         loading="eager"
-        src="assets/images/example/basic-camera-image.png"
+        src="assets/images/example/camera.webp"
         width="847"
       />
     </div>
@@ -86476,7 +86472,7 @@ exports[`src/components/banner/banner.component.yml renders the Banner overlay g
         class="image"
         height="451"
         loading="eager"
-        src="assets/images/example/basic-camera-image.png"
+        src="assets/images/example/camera.webp"
         width="847"
       />
     </div>
@@ -86671,7 +86667,7 @@ exports[`src/components/banner/banner.component.yml schema args 1`] = `
             class="image"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -106336,7 +106332,7 @@ exports[`src/components/gallery/gallery.component.yml CMS attributes 1`] = `
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -106424,7 +106420,7 @@ exports[`src/components/gallery/gallery.component.yml CMS attributes 1`] = `
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -106524,7 +106520,7 @@ exports[`src/components/gallery/gallery.component.yml base_class = renamed 1`] =
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -106612,7 +106608,7 @@ exports[`src/components/gallery/gallery.component.yml base_class = renamed 1`] =
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -106712,7 +106708,7 @@ exports[`src/components/gallery/gallery.component.yml blockname = parent 1`] = `
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -106800,7 +106796,7 @@ exports[`src/components/gallery/gallery.component.yml blockname = parent 1`] = `
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -106901,7 +106897,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway = "blue-
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -106989,7 +106985,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway = "blue-
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -107090,7 +107086,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway = "cast-
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -107178,7 +107174,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway = "cast-
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -107279,7 +107275,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway = "pilot
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -107367,7 +107363,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway = "pilot
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -107468,7 +107464,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway = "sea-s
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -107556,7 +107552,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway = "sea-s
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -107656,7 +107652,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway = null 1
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -107744,7 +107740,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway = null 1
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -107845,7 +107841,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway__variati
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -107933,7 +107929,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway__variati
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -108034,7 +108030,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway__variati
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -108122,7 +108118,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway__variati
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -108222,7 +108218,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway__variati
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -108310,7 +108306,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__colorway__variati
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -108410,7 +108406,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = 2 1`] =
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -108498,7 +108494,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = 2 1`] =
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -108598,7 +108594,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = 3 1`] =
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -108686,7 +108682,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = 3 1`] =
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -108786,7 +108782,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = 4 1`] =
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -108874,7 +108870,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = 4 1`] =
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -108974,7 +108970,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = 5 1`] =
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -109062,7 +109058,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = 5 1`] =
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -109162,7 +109158,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = 6 1`] =
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -109250,7 +109246,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = 6 1`] =
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -109350,7 +109346,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = null 1`
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -109438,7 +109434,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__columns = null 1`
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -109538,7 +109534,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__heading_level = 2
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -109626,7 +109622,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__heading_level = 2
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -109726,7 +109722,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__heading_level = 3
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -109814,7 +109810,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__heading_level = 3
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -109914,7 +109910,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__heading_level = 4
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -110002,7 +109998,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__heading_level = 4
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -110102,7 +110098,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__heading_level = 5
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -110190,7 +110186,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__heading_level = 5
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -110290,7 +110286,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__heading_level = 6
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -110378,7 +110374,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__heading_level = 6
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -110478,7 +110474,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__heading_level = n
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -110566,7 +110562,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__heading_level = n
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -110666,7 +110662,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__image_ratio = "1:
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -110754,7 +110750,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__image_ratio = "1:
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -110854,7 +110850,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__image_ratio = "4:
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -110942,7 +110938,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__image_ratio = "4:
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -111042,7 +111038,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__image_ratio = "16
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -111130,7 +111126,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__image_ratio = "16
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -111230,7 +111226,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__image_ratio = "or
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -111318,7 +111314,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__image_ratio = "or
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -111418,7 +111414,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__image_ratio = nul
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -111506,7 +111502,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__image_ratio = nul
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -111606,7 +111602,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "four" 
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -111694,7 +111690,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "four" 
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -111794,7 +111790,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "four-b
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -111882,7 +111878,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "four-b
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -111982,7 +111978,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "four-t
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -112070,7 +112066,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "four-t
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -112170,7 +112166,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "half" 
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -112258,7 +112254,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "half" 
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -112358,7 +112354,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "half-b
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -112446,7 +112442,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "half-b
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -112546,7 +112542,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "half-t
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -112634,7 +112630,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "half-t
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -112734,7 +112730,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "none" 
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -112822,7 +112818,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "none" 
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -112922,7 +112918,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "none-b
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -113010,7 +113006,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "none-b
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -113110,7 +113106,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "none-t
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -113198,7 +113194,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "none-t
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -113298,7 +113294,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "one" 1
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -113386,7 +113382,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "one" 1
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -113486,7 +113482,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "one-bo
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -113574,7 +113570,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "one-bo
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -113674,7 +113670,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "one-to
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -113762,7 +113758,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "one-to
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -113862,7 +113858,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "quarte
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -113950,7 +113946,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "quarte
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -114050,7 +114046,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "quarte
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -114138,7 +114134,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "quarte
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -114238,7 +114234,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "quarte
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -114326,7 +114322,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "quarte
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -114426,7 +114422,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "three"
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -114514,7 +114510,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "three"
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -114614,7 +114610,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "three-
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -114702,7 +114698,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "three-
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -114802,7 +114798,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "three-
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -114890,7 +114886,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "three-
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -114990,7 +114986,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "two" 1
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -115078,7 +115074,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "two" 1
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -115178,7 +115174,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "two-bo
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -115266,7 +115262,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "two-bo
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -115366,7 +115362,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "two-to
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -115454,7 +115450,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = "two-to
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -115554,7 +115550,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = null 1`
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -115642,7 +115638,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__spacing = null 1`
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -115742,7 +115738,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__width = "content"
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -115830,7 +115826,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__width = "content"
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -115930,7 +115926,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__width = "full" 1`
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -116018,7 +116014,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__width = "full" 1`
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -116118,7 +116114,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__width = "narrow" 
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -116206,7 +116202,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__width = "narrow" 
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -116306,7 +116302,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__width = "wide" 1`
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -116394,7 +116390,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__width = "wide" 1`
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -116494,7 +116490,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__width = null 1`] 
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -116582,7 +116578,7 @@ exports[`src/components/gallery/gallery.component.yml gallery__width = null 1`] 
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -116682,7 +116678,7 @@ exports[`src/components/gallery/gallery.component.yml schema args 1`] = `
                         class="image"
                         height="451"
                         loading="lazy"
-                        src="assets/images/example/basic-camera-image.png"
+                        src="assets/images/example/camera.webp"
                         width="847"
                       />
                     </span>
@@ -116770,7 +116766,7 @@ exports[`src/components/gallery/gallery.component.yml schema args 1`] = `
                               class="image"
                               height="451"
                               loading="lazy"
-                              src="assets/images/example/basic-camera-image.png"
+                              src="assets/images/example/camera.webp"
                               width="847"
                             />
                             <figcaption
@@ -125784,7 +125780,7 @@ exports[`src/components/image/image.component.yml CMS attributes 1`] = `
       alt="A film camera on a tripod"
       class="image"
       loading="lazy"
-      src="assets/images/example/basic-camera-image.png"
+      src="assets/images/example/camera.webp"
     />
     <figcaption
       class="image__caption"
@@ -125813,7 +125809,7 @@ exports[`src/components/image/image.component.yml base_class = renamed 1`] = `
       alt="A film camera on a tripod"
       class="renamed"
       loading="lazy"
-      src="assets/images/example/basic-camera-image.png"
+      src="assets/images/example/camera.webp"
     />
     <figcaption
       class="renamed__caption"
@@ -125842,7 +125838,7 @@ exports[`src/components/image/image.component.yml blockname = parent 1`] = `
       alt="A film camera on a tripod"
       class="image parent__image"
       loading="lazy"
-      src="assets/images/example/basic-camera-image.png"
+      src="assets/images/example/camera.webp"
     />
     <figcaption
       class="image__caption"
@@ -125871,7 +125867,7 @@ exports[`src/components/image/image.component.yml image__fetchpriority = "auto" 
       alt="A film camera on a tripod"
       class="image"
       loading="lazy"
-      src="assets/images/example/basic-camera-image.png"
+      src="assets/images/example/camera.webp"
     />
     <figcaption
       class="image__caption"
@@ -125901,7 +125897,7 @@ exports[`src/components/image/image.component.yml image__fetchpriority = "high" 
       class="image"
       fetchpriority="high"
       loading="eager"
-      src="assets/images/example/basic-camera-image.png"
+      src="assets/images/example/camera.webp"
     />
     <figcaption
       class="image__caption"
@@ -125931,7 +125927,7 @@ exports[`src/components/image/image.component.yml image__fetchpriority = "low" 1
       class="image"
       fetchpriority="low"
       loading="lazy"
-      src="assets/images/example/basic-camera-image.png"
+      src="assets/images/example/camera.webp"
     />
     <figcaption
       class="image__caption"
@@ -125960,7 +125956,7 @@ exports[`src/components/image/image.component.yml image__fetchpriority = null 1`
       alt="A film camera on a tripod"
       class="image"
       loading="lazy"
-      src="assets/images/example/basic-camera-image.png"
+      src="assets/images/example/camera.webp"
     />
     <figcaption
       class="image__caption"
@@ -125989,7 +125985,7 @@ exports[`src/components/image/image.component.yml image__loading = "eager" 1`] =
       alt="A film camera on a tripod"
       class="image"
       loading="eager"
-      src="assets/images/example/basic-camera-image.png"
+      src="assets/images/example/camera.webp"
     />
     <figcaption
       class="image__caption"
@@ -126018,7 +126014,7 @@ exports[`src/components/image/image.component.yml image__loading = "lazy" 1`] = 
       alt="A film camera on a tripod"
       class="image"
       loading="lazy"
-      src="assets/images/example/basic-camera-image.png"
+      src="assets/images/example/camera.webp"
     />
     <figcaption
       class="image__caption"
@@ -126047,7 +126043,7 @@ exports[`src/components/image/image.component.yml image__loading = null 1`] = `
       alt="A film camera on a tripod"
       class="image"
       loading="lazy"
-      src="assets/images/example/basic-camera-image.png"
+      src="assets/images/example/camera.webp"
     />
     <figcaption
       class="image__caption"
@@ -126076,7 +126072,7 @@ exports[`src/components/image/image.component.yml schema args 1`] = `
       alt="A film camera on a tripod"
       class="image"
       loading="lazy"
-      src="assets/images/example/basic-camera-image.png"
+      src="assets/images/example/camera.webp"
     />
     <figcaption
       class="image__caption"
@@ -130512,7 +130508,7 @@ exports[`src/components/media-box/media-box.component.yml CMS attributes 1`] = `
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -130556,7 +130552,7 @@ exports[`src/components/media-box/media-box.component.yml base_class = renamed 1
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -130600,7 +130596,7 @@ exports[`src/components/media-box/media-box.component.yml blockname = parent 1`]
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -130645,7 +130641,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__colorway = 
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -130690,7 +130686,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__colorway = 
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -130735,7 +130731,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__colorway = 
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -130780,7 +130776,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__colorway = 
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -130824,7 +130820,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__colorway = 
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -130869,7 +130865,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__colorway__v
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -130914,7 +130910,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__colorway__v
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -130958,7 +130954,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__colorway__v
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131002,7 +130998,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131046,7 +131042,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131090,7 +131086,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131134,7 +131130,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131178,7 +131174,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131222,7 +131218,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__heading_lev
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131266,7 +131262,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__image__fetc
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131311,7 +131307,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__image__fetc
           class="image"
           fetchpriority="high"
           loading="eager"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131356,7 +131352,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__image__fetc
           class="image"
           fetchpriority="low"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131400,7 +131396,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__image__fetc
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131444,7 +131440,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__image__load
           alt="A film camera on a tripod"
           class="image"
           loading="eager"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131488,7 +131484,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__image__load
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131532,7 +131528,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__image__load
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131576,7 +131572,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131620,7 +131616,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131664,7 +131660,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131708,7 +131704,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131752,7 +131748,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131796,7 +131792,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131840,7 +131836,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131884,7 +131880,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131928,7 +131924,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -131972,7 +131968,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132016,7 +132012,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132060,7 +132056,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132104,7 +132100,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132148,7 +132144,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132192,7 +132188,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132236,7 +132232,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132280,7 +132276,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132324,7 +132320,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132368,7 +132364,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132412,7 +132408,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132456,7 +132452,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = "
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132500,7 +132496,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__spacing = n
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132544,7 +132540,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__type = "ima
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132621,7 +132617,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__type = null
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132665,7 +132661,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__aspe
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132709,7 +132705,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__aspe
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132753,7 +132749,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__aspe
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132797,7 +132793,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__aspe
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132841,7 +132837,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__aspe
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132885,7 +132881,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__type
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132929,7 +132925,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__type
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -132973,7 +132969,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__video__type
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -133017,7 +133013,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__width = "co
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -133061,7 +133057,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__width = "fu
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -133105,7 +133101,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__width = "na
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -133149,7 +133145,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__width = "wi
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -133193,7 +133189,7 @@ exports[`src/components/media-box/media-box.component.yml media_box__width = nul
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -133237,7 +133233,7 @@ exports[`src/components/media-box/media-box.component.yml schema args 1`] = `
           alt="A film camera on a tripod"
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
     </div>
@@ -157233,7 +157229,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml CMS attributes 1`] =
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157290,7 +157286,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml base_class = renamed
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157347,7 +157343,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml blockname = parent 1
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157405,7 +157401,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__colorway
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157463,7 +157459,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__colorway
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157521,7 +157517,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__colorway
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157579,7 +157575,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__colorway
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157636,7 +157632,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__colorway
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157694,7 +157690,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__colorway
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157752,7 +157748,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__colorway
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157809,7 +157805,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__colorway
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157866,7 +157862,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__gradient
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157926,7 +157922,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__gradient
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -157986,7 +157982,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__gradient
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158046,7 +158042,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__gradient
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158103,7 +158099,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__gradient
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158160,7 +158156,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__image_la
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158208,7 +158204,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__image_la
             class="image"
             height="300"
             loading="lazy"
-            src="assets/images/example/watch-Image.png"
+            src="assets/images/example/avatar-1.svg"
             width="300"
           />
         </div>
@@ -158274,7 +158270,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__image_la
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158331,7 +158327,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__style = 
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158388,7 +158384,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__style = 
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158445,7 +158441,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__style = 
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158502,7 +158498,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__width = 
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158559,7 +158555,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__width = 
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158616,7 +158612,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__width = 
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158673,7 +158669,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__width = 
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158730,7 +158726,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml pull_quote__width = 
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -158787,7 +158783,7 @@ exports[`src/components/pull-quote/pull-quote.component.yml schema args 1`] = `
               class="image"
               height="300"
               loading="lazy"
-              src="assets/images/example/watch-Image.png"
+              src="assets/images/example/avatar-1.svg"
               width="300"
             />
           </div>
@@ -177952,7 +177948,7 @@ exports[`src/components/teaser/teaser.component.yml CMS attributes 1`] = `
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -178057,7 +178053,7 @@ exports[`src/components/teaser/teaser.component.yml base_class = renamed 1`] = `
           alt="A film camera on a tripod"
           class="image renamed__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -178162,7 +178158,7 @@ exports[`src/components/teaser/teaser.component.yml blockname = parent 1`] = `
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -178267,7 +178263,7 @@ exports[`src/components/teaser/teaser.component.yml schema args 1`] = `
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -178372,7 +178368,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__element = "article" 
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -178477,7 +178473,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__element = "div" 1`] 
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -178582,7 +178578,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__element = null 1`] =
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -178687,7 +178683,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 2 1`
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -178792,7 +178788,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 3 1`
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -178897,7 +178893,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 4 1`
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -179002,7 +178998,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 5 1`
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -179107,7 +179103,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = 6 1`
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -179212,7 +179208,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__heading_level = null
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -179317,7 +179313,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -179423,7 +179419,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority
           class="image teaser__image"
           fetchpriority="high"
           loading="eager"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -179529,7 +179525,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority
           class="image teaser__image"
           fetchpriority="low"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -179634,7 +179630,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__fetchpriority
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -179739,7 +179735,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__loading = "ea
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="eager"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -179844,7 +179840,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__loading = "la
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -179949,7 +179945,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__image__loading = nul
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -180054,7 +180050,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__layout = "inline" 1`
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -180159,7 +180155,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__layout = "stacked" 1
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -180264,7 +180260,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__layout = null 1`] = 
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -180369,7 +180365,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__alignment = "
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -180474,7 +180470,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__alignment = "
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -180579,7 +180575,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__alignment = n
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -180684,7 +180680,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = "circ
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -180789,7 +180785,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = "land
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -180894,7 +180890,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = "port
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -180999,7 +180995,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = "squa
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -181104,7 +181100,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__media__shape = null 
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -181210,7 +181206,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "event" 1`]
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -181316,7 +181312,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "navigation
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -181428,7 +181424,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "profile" 1
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -181534,7 +181530,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "publicatio
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -181640,7 +181636,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = "result" 1`
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -181745,7 +181741,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__preset = null 1`] = 
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -181850,7 +181846,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "card" 1`] =
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -181955,7 +181951,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "framed" 1`]
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -182060,7 +182056,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "minimal" 1`
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -182165,7 +182161,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "postcard" 1
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -182270,7 +182266,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = "spotlight" 
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -182375,7 +182371,7 @@ exports[`src/components/teaser/teaser.component.yml teaser__style = null 1`] = `
           alt="A film camera on a tripod"
           class="image teaser__image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/camera.webp"
         />
       </div>
       <div
@@ -185306,7 +185302,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml CMS attrib
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -185371,7 +185367,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml base_class
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -185436,7 +185432,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml blockname 
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -185501,7 +185497,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml schema arg
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -185567,7 +185563,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -185633,7 +185629,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -185699,7 +185695,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -185765,7 +185761,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -185830,7 +185826,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -185896,7 +185892,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -185962,7 +185958,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186027,7 +186023,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186092,7 +186088,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186157,7 +186153,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186222,7 +186218,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186287,7 +186283,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186352,7 +186348,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186417,7 +186413,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186482,7 +186478,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186547,7 +186543,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186612,7 +186608,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186680,7 +186676,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186748,7 +186744,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186816,7 +186812,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186881,7 +186877,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -186946,7 +186942,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187011,7 +187007,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187076,7 +187072,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187141,7 +187137,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187206,7 +187202,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187271,7 +187267,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187336,7 +187332,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187402,7 +187398,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             fetchpriority="high"
             height="451"
             loading="eager"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187468,7 +187464,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             fetchpriority="low"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187533,7 +187529,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187598,7 +187594,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187663,7 +187659,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187728,7 +187724,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187793,7 +187789,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -187947,7 +187943,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188012,7 +188008,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188077,7 +188073,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188142,7 +188138,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188207,7 +188203,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188272,7 +188268,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188337,7 +188333,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188402,7 +188398,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188467,7 +188463,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188532,7 +188528,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188597,7 +188593,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188662,7 +188658,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188727,7 +188723,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188792,7 +188788,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188857,7 +188853,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188922,7 +188918,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -188987,7 +188983,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189052,7 +189048,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189117,7 +189113,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189182,7 +189178,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189247,7 +189243,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189312,7 +189308,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189377,7 +189373,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189442,7 +189438,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189507,7 +189503,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189572,7 +189568,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189637,7 +189633,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189702,7 +189698,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189767,7 +189763,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189832,7 +189828,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189897,7 +189893,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -189962,7 +189958,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -190027,7 +190023,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -190092,7 +190088,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -190157,7 +190153,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -190222,7 +190218,7 @@ exports[`src/components/text-with-media/text-with-media.component.yml text_with_
             class="image"
             height="451"
             loading="lazy"
-            src="assets/images/example/basic-camera-image.png"
+            src="assets/images/example/camera.webp"
             width="847"
           />
         </div>
@@ -190971,7 +190967,7 @@ exports[`src/components/video/video.component.yml CMS attributes 1`] = `
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -191058,7 +191054,7 @@ exports[`src/components/video/video.component.yml base_class = renamed 1`] = `
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play renamed__play"
@@ -191145,7 +191141,7 @@ exports[`src/components/video/video.component.yml blockname = parent 1`] = `
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -191215,10 +191211,6 @@ exports[`src/components/video/video.component.yml schema args 1`] = `
           src="./assets/video/flower.mp4"
           type="video/mp4"
         />
-        <source
-          src="./assets/video/flower.webm"
-          type="video/webm"
-        />
         <track
           default=""
           kind="captions"
@@ -191236,7 +191228,7 @@ exports[`src/components/video/video.component.yml schema args 1`] = `
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -191323,7 +191315,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "1:1" 1`
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -191410,7 +191402,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "4:3" 1`
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -191497,7 +191489,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "9:16" 1
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -191584,7 +191576,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = "16:9" 1
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -191671,7 +191663,7 @@ exports[`src/components/video/video.component.yml video__aspect_ratio = null 1`]
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -191758,7 +191750,7 @@ exports[`src/components/video/video.component.yml video__preload = "auto" 1`] = 
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -191845,7 +191837,7 @@ exports[`src/components/video/video.component.yml video__preload = "metadata" 1`
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -191932,7 +191924,7 @@ exports[`src/components/video/video.component.yml video__preload = "none" 1`] = 
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -192019,7 +192011,7 @@ exports[`src/components/video/video.component.yml video__preload = null 1`] = `
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -192093,7 +192085,7 @@ exports[`src/components/video/video.component.yml video__type = "embed" 1`] = `
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -192180,7 +192172,7 @@ exports[`src/components/video/video.component.yml video__type = "html5" 1`] = `
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"
@@ -192267,7 +192259,7 @@ exports[`src/components/video/video.component.yml video__type = null 1`] = `
           alt=""
           class="image"
           loading="lazy"
-          src="assets/images/example/basic-camera-image.png"
+          src="assets/images/example/flower-poster.webp"
         />
         <button
           class="js-video__play video__play"

@@ -20,10 +20,10 @@ hero:
       url: https://www.emulsify.info/docs/emulsify-drupal#standalone-for-prototyping-outside-of-a-drupal-install
   hero__media_type: image
   hero__image:
-    src: ./assets/images/example/hero.jpg
+    src: ./assets/images/example/caribbean-hero.webp
     decorative: true
-    width: 1440
-    height: 650
+    width: 1008
+    height: 455
   hero__width: wide
 
 collaboration:
@@ -76,10 +76,10 @@ episode:
   heading: What is Emulsify?
   image:
     src: ./assets/images/example/gallery/aurora.webp
-    srcset: ./assets/images/example/gallery/aurora-thumb.webp 600w, ./assets/images/example/gallery/aurora.webp 1600w
+    srcset: ./assets/images/example/gallery/aurora-thumb.webp 360w, ./assets/images/example/gallery/aurora.webp 1080w
     sizes: '(min-width: 52rem) 46vw, 92vw'
-    width: 1600
-    height: 1067
+    width: 1080
+    height: 720
     decorative: true
   url: https://www.youtube.com/watch?v=Yk_0fARuBas
   text: '<p>Watch the full episode at <a href="https://www.talkingdrupal.com/340">Talking Drupal #340 - Storybook</a>.</p>'

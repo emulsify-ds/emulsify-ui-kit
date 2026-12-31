@@ -13,9 +13,9 @@ import {
   moreFields,
   shadowDefaults,
   switchParent,
-} from './skin-builder-fields.js';
-import { validateSkinFile } from './skin-file.js';
-import { allowedProperties } from './skin-settings-file.js';
+} from '../../src/util/skin-builder-fields.js';
+import { validateSkinFile } from '../../src/util/skin-file.js';
+import { allowedProperties } from '../../src/util/skin-settings-file.js';
 
 const { tokens } = context;
 const contract = new Map(tokens.reference.map((token) => [token.name, token]));

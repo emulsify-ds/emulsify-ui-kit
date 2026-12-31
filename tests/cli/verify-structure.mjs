@@ -147,6 +147,7 @@ if (
     readFileSync('components/.emulsify-sdc-copies.json', 'utf8'),
   ).files;
   for (const name of ['teaser', 'stats-group']) {
+    if (partial && !existsSync(join('src/components', name))) continue;
     const file = name + '/' + name + '.component.yml';
     const bytes = readFileSync(join('components', file));
     assert.ok(

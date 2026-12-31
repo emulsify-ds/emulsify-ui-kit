@@ -101,10 +101,13 @@ async function expectManager(page, skin, selection, kind, docs = false) {
   const frame = await page.waitForFrame((candidate) =>
     candidate.url().includes('/iframe.html?'),
   );
-  await frame.waitForSelector(`head[data-emulsify-skin="${skin}"]`);
-  await frame.waitForSelector('head[data-emulsify-skin-preview]', {
-    hidden: kind !== 'draft',
-  });
+  // The head is always hidden. A draft and its parent can share a skin name,
+  // so wait for the preview attribute to change before reading the CTA.
+  const preview =
+    kind === 'draft'
+      ? '[data-emulsify-skin-preview]'
+      : ':not([data-emulsify-skin-preview])';
+  await frame.waitForSelector(`head[data-emulsify-skin="${skin}"]${preview}`);
   const root = docs ? '#storybook-docs' : '#storybook-root';
   const selector = `${root} [data-component-colorway="${selection}"] ${cta}`;
   await frame.waitForSelector(selector, { visible: true });

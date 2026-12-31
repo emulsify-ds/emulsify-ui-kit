@@ -184,8 +184,8 @@ runs:
         tar -czf "$RUNNER_TEMP/drupal-starter.tgz" \
           --exclude=node_modules --exclude=.out --exclude=.git --exclude=./src \
           --exclude=./assets/images/example --exclude=./assets/images/logo-text-white.svg \
-          --exclude='./assets/audio/ball.*' --exclude=./assets/audio/waveform-demo.mp3 \
-          --exclude='./assets/video/flower.*' \
+          --exclude=./assets/audio/waveform-demo.mp3 \
+          --exclude='./assets/video/flower.*' --exclude=./assets/video/README.md \
           --exclude=./dist/storybook --exclude=./dist/.emulsify-mirror-state.json \
           -C emulsify_drupal_starter .
     - name: Switch to Classic, build and remove Classic

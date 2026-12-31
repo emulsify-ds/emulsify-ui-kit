@@ -47,7 +47,7 @@ props:
       description: Image data forwarded to Image.
       default: null
       examples:
-        - src: assets/images/example/watch-Image.png
+        - src: assets/images/example/avatar-1.svg
           alt: ''
           srcset: null
           sizes: null
@@ -60,12 +60,12 @@ props:
           title: Image source
           description: URL of the fallback image.
           minLength: 1
-          examples: [assets/images/example/basic-camera-image.png]
+          examples: [assets/images/example/avatar-1.svg]
         alt:
           type: [string, 'null']
           title: Alternative text
           description: Describe the meaningful content or link purpose. Use an empty string for a decorative image.
-          examples: ['A film camera on a tripod']
+          examples: ['']
         srcset:
           type: [string, 'null']
           title: Source set

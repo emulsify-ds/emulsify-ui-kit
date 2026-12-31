@@ -88,7 +88,7 @@ In PHP Twig, an integrating template can embed both levels directly.
 {% endembed %}
 ```
 
-In Twig.js, capture the loop with `{% set panels %}` before rendering Tabs and pass it as `tabs__panels_content: panels`. This keeps block overrides at one level. See the [Tabs preview](../src/components/tabs/examples/_tabs-with-components.twig).
+In Twig.js, capture the loop with `{% set panels %}` before rendering Tabs and pass it as `tabs__panels_content: panels`. This keeps block overrides at one level. See the [Tabs preview](../src/storybook/examples/components/_tabs-with-components.twig).
 
 For Drupal Paragraphs, render the children in the parent slot with the parent ID. In the child template, embed the partial using the same item ID and print the formatted body field inside its body block. See the parent and child templates in [Tabs](../src/components/tabs/tabs.docs.js) and [Accordion](../src/components/accordion/accordion.docs.js).
 

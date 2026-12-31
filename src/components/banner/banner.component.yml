@@ -79,7 +79,7 @@ props:
       description: Image data forwarded to Image.
       default: null
       examples:
-        - src: assets/images/example/basic-camera-image.png
+        - src: assets/images/example/camera.webp
           alt: A film camera on a tripod
           decorative: false
           srcset: null
@@ -93,7 +93,7 @@ props:
           title: Image source
           description: URL of the fallback image.
           minLength: 1
-          examples: [assets/images/example/basic-camera-image.png]
+          examples: [assets/images/example/camera.webp]
         alt:
           type: [string, 'null']
           title: Alternative text
@@ -142,8 +142,6 @@ props:
         - sources:
             - src: ./assets/video/flower.mp4
               type: video/mp4
-            - src: ./assets/video/flower.webm
-              type: video/webm
           title: Bee on a flower
           tracks:
             - src: assets/video/flower.en.vtt
@@ -151,7 +149,7 @@ props:
               srclang: en
               label: English
               default: true
-          poster: assets/images/example/basic-camera-image.png
+          poster: assets/images/example/flower-poster.webp
       properties:
         sources:
           type: [array, 'null']
@@ -161,8 +159,6 @@ props:
           examples:
             - - src: ./assets/video/flower.mp4
                 type: video/mp4
-              - src: ./assets/video/flower.webm
-                type: video/webm
           items:
             type: object
             required: [src]

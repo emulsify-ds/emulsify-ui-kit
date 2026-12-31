@@ -24,7 +24,7 @@
             {{ include('emulsify-ui-kit:icon', {
               icon__name: name,
               icon__decorative: true,
-            }, with_context: false) }}
+            }, {with_context: false, ignore_missing: true}) }}
           </td>
         </tr>
       {% endfor %}

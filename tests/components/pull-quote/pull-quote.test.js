@@ -6,7 +6,7 @@ import { createTwigTestRenderer } from '../../helpers/twig.js';
 
 const { loadTemplate } = createTwigTestRenderer();
 const template = loadTemplate('emulsify-ui-kit:pull-quote');
-const imageSrc = 'assets/images/example/watch-Image.png';
+const imageSrc = 'assets/images/example/avatar-1.svg';
 
 function renderPullQuote(props = {}) {
   document.body.innerHTML = template.render({

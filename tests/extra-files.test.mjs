@@ -1,5 +1,5 @@
 /**
- * @file Check that each optional install has its own complete set of imports.
+ * @file Check runtime dependencies and the imports available to each install.
  */
 import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
@@ -22,9 +22,9 @@ const manifest = JSON.parse(read('system.emulsify.json'));
 
 const filesOf = (entry) => new Set(manifestFiles(root, entry).keys());
 
-function* references(file, source) {
+function* references(file, source, requiredOnly = true) {
   if (file.endsWith('.twig')) {
-    yield* twigIncludeReferences(source, { requiredOnly: true });
+    yield* twigIncludeReferences(source, { requiredOnly });
     for (const { tag, tokens } of twigExpressions(source)) {
       if (
         ['extends', 'use', 'import', 'from'].includes(tag) &&
@@ -55,7 +55,7 @@ function* references(file, source) {
   }
 }
 
-function checkExtras(variant, readSource = read) {
+function installSources(variant) {
   const roots = new Map(
     variant.structureImplementations.map(({ name, directory }) => [
       '@' + name,
@@ -113,6 +113,12 @@ function checkExtras(variant, readSource = read) {
     );
   }
 
+  return { components, general, extras, sources, resolve };
+}
+
+function checkExtras(variant, readSource = read) {
+  const { components, general, extras, sources, resolve } =
+    installSources(variant);
   const issues = [];
   for (const file of sources) {
     if (
@@ -154,6 +160,127 @@ function checkExtras(variant, readSource = read) {
   return issues;
 }
 
+// The CLI copies a whole directory, including any nested components. A file
+// belongs to its closest component, but its imports also travel with the parent.
+function runtimeIssues(variant, readSource = read) {
+  const { components, sources, resolve } = installSources(variant);
+  components.sort((a, b) => b.directory.length - a.directory.length);
+  const contains = (component, file) =>
+    file.startsWith(component.directory + '/');
+  const issues = [];
+  for (const component of components) {
+    const { name, dependency } = component.entry;
+    const used = new Map();
+    for (const file of sources) {
+      if (!contains(component, file)) continue;
+      if (
+        file.includes('/examples/') ||
+        /\.(stories|docs|test|spec)\./.test(file) ||
+        basename(file).startsWith('sb-')
+      )
+        continue;
+      if (
+        !file.endsWith('.twig') &&
+        !javascriptPattern.test(file) &&
+        !stylesheetPattern.test(file)
+      )
+        continue;
+      // Optional runtime includes still provide functionality (e.g. Tooltip
+      // in Action Menu). Optional preview imports never add a dependency.
+      for (const specifier of references(file, readSource(file), false)) {
+        const target = resolve(file, specifier);
+        if (!target || contains(component, target)) continue;
+        const owner = components.find((entry) => contains(entry, target));
+        if (owner) used.set(owner.entry.name, file);
+      }
+    }
+    for (const [target, file] of used) {
+      if (!dependency.includes(target))
+        issues.push(`${name}: missing ${target} used by ${file}`);
+    }
+    for (const target of dependency) {
+      if (!used.has(target))
+        issues.push(`${name}: unused runtime dependency ${target}`);
+    }
+  }
+  return issues;
+}
+
+test('Base, Layout and standalone previews need no extra components', () => {
+  const { components, sources, general, resolve } = installSources(
+    manifest.variants[0],
+  );
+  const entries = new Map(
+    components.map(({ entry, directory }) => [
+      entry.name,
+      { entry, directory },
+    ]),
+  );
+  const issues = new Set();
+  for (const { entry } of components) {
+    assert.ok(!entry.required, entry.name + ' must be optional');
+    const names = new Set([entry.name]);
+    for (const name of names) {
+      for (const dependency of entries.get(name).entry.dependency)
+        names.add(dependency);
+    }
+    entries.get(entry.name).installed = Array.from(
+      names,
+      (name) => entries.get(name).directory + '/',
+    );
+  }
+  for (const file of sources) {
+    if (!/\.(js|twig|scss)$/.test(file) || file.endsWith('.test.js')) continue;
+    // Check both a nested component on its own and its parent folder.
+    const installs = general.has(file)
+      ? [[]]
+      : [...entries.values()]
+          .filter(({ directory }) => file.startsWith(directory + '/'))
+          .map(({ installed }) => installed);
+    if (!installs.length) continue;
+    for (const specifier of references(file, read(file))) {
+      const target = resolve(file, specifier);
+      if (!target?.startsWith('src/components/') || general.has(target))
+        continue;
+      if (
+        installs.some((paths) => !paths.some((path) => target.startsWith(path)))
+      ) {
+        issues.add(file + ' requires unavailable ' + target);
+      }
+    }
+  }
+  assert.deepEqual([...issues], []);
+});
+
+test('component dependencies match runtime Twig, Sass and JavaScript imports', () => {
+  for (const variant of manifest.variants)
+    assert.deepEqual(runtimeIssues(variant), []);
+});
+
+test('nested components travel with their parent, preview imports do not', () => {
+  const variant = structuredClone(manifest.variants[0]);
+  const edits = {
+    'src/components/forms/search/search.twig':
+      "{{ include('emulsify-ui-kit:table') }}",
+    'src/components/cta/cta.js': "import '../table/table.js';",
+    'src/components/cta/cta.scss': "@use '../heading/heading-structure';",
+    'src/components/cta/cta.stories.js': "import '../accordion/accordion.js';",
+  };
+  variant.components
+    .find(({ name }) => name === 'cta')
+    .dependency.push('accordion');
+  const issues = runtimeIssues(variant, (file) =>
+    edits[file] ? read(file) + '\n' + edits[file] : read(file),
+  );
+  assert.deepEqual(issues.sort(), [
+    'cta: missing heading used by src/components/cta/cta.scss',
+    'cta: missing table used by src/components/cta/cta.js',
+    'cta: unused runtime dependency accordion',
+    'forms/search: missing table used by src/components/forms/search/search.twig',
+    'forms: missing table used by src/components/forms/search/search.twig',
+  ]);
+});
+
 test('general files and each extra can be installed independently', () => {
   for (const variant of manifest.variants)
     assert.deepEqual(checkExtras(variant), []);
@@ -169,7 +296,7 @@ test('imports cannot make a tool mandatory or require another tool or component'
     'src/util/behaviors.js': "export * from './skin-builder.js';",
     [guide]: "import '../../util/colorway-builder.js'; // required",
     'src/base/icons/sb-icons.scss': "@use './sb-material-symbols';",
-    'src/base/icons/icons.twig':
+    'src/base/typography/link-underlines.twig':
       "{% include '@base/icons/material-symbols.twig' %}",
     'src/base/icons/material-symbols.twig':
       "{{ include('emulsify-ui-kit:hero') }}",
@@ -179,8 +306,8 @@ test('imports cannot make a tool mandatory or require another tool or component'
   assert.deepEqual(checkExtras(variant, (file) => edits[file] ?? '').sort(), [
     'colorway-builder: src/util/zip-store.js requires undeclared src/util/skin-builder.js',
     'icon-browser: src/base/icons/material-symbols.twig requires undeclared src/components/hero/hero.twig',
-    'src/base/icons/icons.twig requires optional file src/base/icons/material-symbols.twig',
     'src/base/icons/sb-icons.scss requires optional file src/base/icons/sb-material-symbols.scss',
+    'src/base/typography/link-underlines.twig requires optional file src/base/icons/material-symbols.twig',
     guide + ' requires optional file src/util/colorway-builder.js',
     'src/util/behaviors.js requires optional file src/util/skin-builder.js',
   ]);

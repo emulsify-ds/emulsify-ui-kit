@@ -16,6 +16,8 @@ const { components, layouts } = JSON.parse(
   readFileSync(resolve(root, 'src/components/components.json'), 'utf8'),
 );
 const publicReferences = new Map([
+  // Tabs exposes this panel template for the documented panels slot.
+  ['@components/tabs/_tabs-panel.twig', 'tabs'],
   ...components.map(({ name }) => [`emulsify-ui-kit:${name}`, name]),
   ...layouts.map(({ name }) => [`@layout/${name}/${name}.twig`, name]),
 ]);

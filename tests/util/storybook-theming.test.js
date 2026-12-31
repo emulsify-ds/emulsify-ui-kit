@@ -2,7 +2,7 @@
  * @file Checks that the preview layer controls can be switched independently.
  */
 
-import tokens from '../base/tokens/tokens.json' with { type: 'json' };
+import tokens from '../../src/base/tokens/tokens.json' with { type: 'json' };
 import {
   applySkinPreview,
   clearSkinPreview,
@@ -10,8 +10,8 @@ import {
   initialSkin,
   selectSkin,
   rememberSkinSelection,
-} from './storybook-skin-preview.js';
-import { createStorybookTheming } from './storybook-theming.js';
+} from '../../src/util/storybook-skin-preview.js';
+import { createStorybookTheming } from '../../src/util/storybook-theming.js';
 
 const preview = {
   name: 'harbor',

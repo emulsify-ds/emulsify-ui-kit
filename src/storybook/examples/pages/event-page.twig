@@ -2,11 +2,11 @@
 {% set event_image %}
   {{ include('emulsify-ui-kit:image', {
     image__src: 'assets/images/example/gallery/aurora.webp',
-    image__srcset: 'assets/images/example/gallery/aurora-thumb.webp 600w, assets/images/example/gallery/aurora.webp 1600w',
+    image__srcset: 'assets/images/example/gallery/aurora-thumb.webp 360w, assets/images/example/gallery/aurora.webp 1080w',
     image__sizes: '(max-width: 72rem) 92vw, 72rem',
     image__alt: 'Green and purple aurora above the curved horizon and scattered city lights',
-    image__width: 1600,
-    image__height: 1067,
+    image__width: 1080,
+    image__height: 720,
     image__caption: 'An aurora seen from the International Space Station above Central Asia.',
     image__credit: 'Earth Science and Remote Sensing Unit, NASA Johnson Space Center',
   }, with_context: false) }}

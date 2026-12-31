@@ -11,7 +11,7 @@ import {
   skinPreviewCss,
   skinOptions,
   skinPreviewChange,
-} from './storybook-skin-preview.js';
+} from '../../src/util/storybook-skin-preview.js';
 
 const file = {
   name: 'harbor',

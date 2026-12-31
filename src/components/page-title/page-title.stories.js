@@ -9,13 +9,17 @@ import {
   createContainerWidthControls,
   gradientControl,
 } from '../../util/storybookContainerControls.js';
-import imageSchema from '../image/image.component.yml';
-import image from '../image/image.twig';
-import breadcrumbs from '../navigation/breadcrumbs/breadcrumbs.twig';
 import schema from './page-title.component.yml';
 import docs from './page-title.docs.js';
 import template from './page-title.twig';
 
+// Only the public kit ships the multi-component previews.
+const [example] = Object.values(
+  import.meta.glob(
+    '/src/storybook/examples/components/page-title.component.js',
+    { eager: true },
+  ),
+);
 const widthControls = createContainerWidthControls({
   componentName: 'Page Title',
   defaultWidth: schema.props.properties.page_title__width.default,
@@ -31,17 +35,6 @@ const actions = [
   { content: 'Browse titles', url: '/collections/film/titles' },
   { content: 'Plan a visit', url: '/visit' },
 ];
-const breadcrumbsItems = [
-  { text: 'Home', url: '/' },
-  { text: 'Collections', url: '/collections' },
-  { text: 'Explore the film collection' },
-];
-const mediaImage = {
-  ...argsFromSchema(imageSchema.props),
-  image__caption: 'A camera from the collection.',
-  image__credit: null,
-};
-
 export default {
   title: 'Components/Page Title',
   tags: ['autodocs'],
@@ -80,9 +73,9 @@ export default {
           ? actions.slice(0, showSecondaryCta ? 2 : 1)
           : [],
         page_title__breadcrumbs_content: showBreadcrumbs
-          ? breadcrumbs({ breadcrumbs__items: breadcrumbsItems })
+          ? example?.renderBreadcrumbs()
           : null,
-        page_title__media_content: showMedia ? image(mediaImage) : null,
+        page_title__media_content: showMedia ? example?.renderImage() : null,
       }),
     { context: storybookContainerContext },
   ),
@@ -93,9 +86,9 @@ export default {
     page_title__alignment,
     page_title__media_alignment,
     showOverline: true,
-    showBreadcrumbs: false,
+    ...(example && { showBreadcrumbs: false }),
     showSubheading: true,
-    showMedia: false,
+    ...(example && { showMedia: false }),
     showPrimaryCta: true,
     showSecondaryCta: true,
   },
@@ -134,21 +127,25 @@ export default {
       control: 'boolean',
       table: { category: 'Content' },
     },
-    showBreadcrumbs: {
-      name: 'Show Breadcrumbs',
-      control: 'boolean',
-      table: { category: 'Content' },
-    },
+    ...(example && {
+      showBreadcrumbs: {
+        name: 'Show Breadcrumbs',
+        control: 'boolean',
+        table: { category: 'Content' },
+      },
+    }),
     showSubheading: {
       name: 'Show Subheading',
       control: 'boolean',
       table: { category: 'Content' },
     },
-    showMedia: {
-      name: 'Show Media',
-      control: 'boolean',
-      table: { category: 'Content' },
-    },
+    ...(example && {
+      showMedia: {
+        name: 'Show Media',
+        control: 'boolean',
+        table: { category: 'Content' },
+      },
+    }),
     showPrimaryCta: {
       name: 'Show Primary CTA',
       control: 'boolean',

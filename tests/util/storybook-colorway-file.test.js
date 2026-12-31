@@ -2,12 +2,15 @@
  * @file Check portable drafts, legacy recovery, and malformed imports.
  */
 
-import { createColorway, defaultSeeds } from './colorway-recipe.js';
-import { exportBuilderCss } from './storybook-colorway-file.js';
+import {
+  createColorway,
+  defaultSeeds,
+} from '../../src/util/colorway-recipe.js';
+import { exportBuilderCss } from '../../src/util/storybook-colorway-file.js';
 import {
   exportDraft,
   importDraft,
-} from './storybook-colorway-builder-transfer.js';
+} from '../../src/util/storybook-colorway-builder-transfer.js';
 
 const settings = {
   name: 'canal',

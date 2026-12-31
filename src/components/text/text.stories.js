@@ -51,7 +51,7 @@ const tablesAndFigures = `
   </figure>
   <h3>Featured photograph</h3>
   <figure class="caption caption-img align-right">
-    <img src="./assets/images/example/gallery/coatepeque.webp" width="1600" height="1116" alt="Blue Lake Coatepeque surrounded by steep green slopes">
+    <img src="./assets/images/example/gallery/coatepeque.webp" width="1080" height="753" alt="Blue Lake Coatepeque surrounded by steep green slopes">
     <figcaption>Lake Coatepeque, El Salvador. Earth Science and Remote Sensing Unit, NASA Johnson Space Center.</figcaption>
   </figure>
   <p>Look for the rim of the volcanic caldera around the lake. Photographs from above help researchers observe landforms and compare changes in the surrounding slopes over time.</p>

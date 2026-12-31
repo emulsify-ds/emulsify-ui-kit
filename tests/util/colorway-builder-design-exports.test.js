@@ -3,11 +3,14 @@
  * @jest-environment node
  */
 
-import { createColorway, defaultSeeds } from './colorway-recipe.js';
+import {
+  createColorway,
+  defaultSeeds,
+} from '../../src/util/colorway-recipe.js';
 import {
   exportFigmaVariables,
   exportTokensStudio,
-} from './colorway-builder-design-exports.js';
+} from '../../src/util/colorway-builder-design-exports.js';
 /**
  * Read text files from ZIP local headers and check the store method.
  *

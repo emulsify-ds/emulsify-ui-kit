@@ -37,7 +37,7 @@ export default {
       }) =>
         imageTwig({
           ...imageFixture,
-          image__srcset: 'assets/images/example/basic-camera-image.png 847w',
+          image__srcset: 'assets/images/example/camera.webp 847w',
           image__sizes: '(min-width: 768px) 768px, 100vw',
           image__width: 847,
           image__height: 451,
