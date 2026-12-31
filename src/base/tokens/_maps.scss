@@ -249,7 +249,7 @@ $typography: (
     'line-height': var(--lh-h2, 1.5),
     'font-size': clamp(
         var(--fs-h2-min, 1.75rem),
-        1.3rem + 2.2cqi,
+        1.3rem + 2.1cqi,
         var(--fs-h2, 1.75rem)
       ),
     'letter-spacing': var(--ls-h2, 0),
@@ -262,7 +262,7 @@ $typography: (
     'line-height': var(--lh-h2, 1.5),
     'font-size': clamp(
         var(--fs-h2-min, 1.75rem),
-        1.3rem + 2.2cqi,
+        1.3rem + 2.1cqi,
         var(--fs-h2, 1.75rem)
       ),
     'letter-spacing': var(--ls-h2, 0),
@@ -560,7 +560,7 @@ $typography: (
     'line-height': var(--lh-normal, 1.5),
     'font-size': clamp(
         var(--fs-h2-min, 1.75rem),
-        1.3rem + 2.2cqi,
+        1.3rem + 2.1cqi,
         var(--fs-h2, 1.75rem)
       ),
     'letter-spacing': var(--ls-0, 0),
@@ -573,7 +573,7 @@ $typography: (
     'line-height': var(--lh-normal, 1.5),
     'font-size': clamp(
         var(--fs-h2-min, 1.75rem),
-        1.3rem + 2.2cqi,
+        1.3rem + 2.1cqi,
         var(--fs-h2, 1.75rem)
       ),
     'letter-spacing': var(--ls-0, 0),
@@ -784,7 +784,7 @@ $typography: (
     'line-height': var(--lh-heading-h2, 1.5),
     'font-size': clamp(
         var(--fs-h2-min, 1.75rem),
-        1.3rem + 2.2cqi,
+        1.3rem + 2.1cqi,
         var(--fs-h2, 1.75rem)
       ),
     'letter-spacing': var(--ls-h2, 0),

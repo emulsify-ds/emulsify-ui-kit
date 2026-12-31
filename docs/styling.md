@@ -477,7 +477,7 @@ In Air and Classic, H1–H4 scale with the inline size of the nearest query cont
 | Style | Minimum in both skins | Preferred size | Maximum in both skins |
 | --- | --- | --- | --- |
 | H1 | `--fs-h1-min` 2.125rem | `1.45rem + 3.4cqi` | `--fs-h1` 3rem |
-| H2 | `--fs-h2-min` 1.75rem | `1.3rem + 2.2cqi` | `--fs-h2` 2.3125rem |
+| H2 | `--fs-h2-min` 1.75rem | `1.3rem + 2.1cqi` | `--fs-h2` 2.3125rem |
 | H3 | `--fs-h3-min` 1.375rem | `1rem + 1.9cqi` | `--fs-h3` 1.9375rem |
 | H4 | `--fs-h4-min` 1.25rem | `1.05rem + 1cqi` | `--fs-h4` 1.625rem |
 

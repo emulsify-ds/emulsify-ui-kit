@@ -219,7 +219,7 @@ const liveTypography = {};
 // container and different type tokens than the page around it.
 const headingSizes = {
   '--fs-h1': '1.45rem + 3.4cqi',
-  '--fs-h2': '1.3rem + 2.2cqi',
+  '--fs-h2': '1.3rem + 2.1cqi',
   '--fs-h3': '1rem + 1.9cqi',
   '--fs-h4': '1.05rem + 1cqi',
 };
@@ -261,7 +261,9 @@ function sassMap(entries, indent = '', numericKeys = false) {
       typeof value === 'object' ? sassMap(value, `${indent}  `) : value;
     const line = `${indent}  ${name}: ${property},`;
     if (line.length > 80 && typeof value === 'string') {
-      const clamp = /^clamp\((var\([^)]+\)), (.+), (var\([^)]+\))\)$/u.exec(value);
+      const clamp = /^clamp\((var\([^)]+\)), (.+), (var\([^)]+\))\)$/u.exec(
+        value,
+      );
       if (clamp) {
         const wrap = `\n${indent}      `;
         return `${indent}  ${name}: clamp(${wrap}${clamp.slice(1).join(`,${wrap}`)}\n${indent}    ),`;
