@@ -96,7 +96,7 @@
   },
   "dependencies": {
     "@arraypress/waveform-player": "2.1.0",
-    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff",
+    "@emulsify/core": "git+https://github.com/emulsify-ds/emulsify-core.git#4a205b18a3ec8c66c7b4ed58ea0457908f0e7413",
     "@github/combobox-nav": "^3.0.2"
   },
   "devDependencies": {
@@ -113,7 +113,7 @@
     "@semantic-release/git": "^12.0.0",
     "@semantic-release/github": "^13.0.2",
     "@semantic-release/release-notes-generator": "^15.0.1",
-    "@storybook/addon-docs": "11.1.0",
+    "@storybook/addon-docs": "11.1.2",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "conventional-changelog-conventionalcommits": "^10.4.1",
@@ -125,7 +125,7 @@
     "react": "19.3.1",
     "sass-true": "^10.1.0",
     "semantic-release": "^26.0.3",
-    "storybook": "11.1.0",
+    "storybook": "11.1.2",
     "style-dictionary": "^5.8.0",
     "stylelint-config-clean-order": "10.0.0"
   },

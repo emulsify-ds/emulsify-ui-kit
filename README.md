@@ -17,18 +17,18 @@ Air is the default skin, with Mona Sans and glass surfaces. Choose Classic for t
 ## Requirements
 
 - Node.js 26.13.0 or later. The repository selects Node 26 LTS in `.nvmrc`.
-- Emulsify Core 5.0 or later at release. For prerelease builds, use the [pinned Core candidate](#use-the-emulsify-cli) and Storybook 11.1.0.
+- Emulsify Core 5.0 or later at release. For prerelease builds, use the [pinned Core candidate](#use-the-emulsify-cli) and Storybook 11.1.2.
 - For Drupal, use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. [Deploy the Drupal build](docs/migration-2.0.md#deploy-the-drupal-build)
 - Browsers that support Baseline Widely available features. [Browser support policy](AGENTS.md#browser-support)
 - Emulsify CLI 2.6.0 or later at release to install this system and rewrite component IDs. For prerelease builds, [build the pinned CLI](AGENTS.md#setup-and-commands).
 
-Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git dependencies so npm 12 can install the locked Core revision. For browser checks, install Chrome and set `PUPPETEER_EXECUTABLE_PATH` to its executable. With npm 12, each project controls which dependency install scripts can run. If you rely on Puppeteer to download Chrome, approve its installer in the project running the tests. [Core runtime setup](https://github.com/emulsify-ds/emulsify-core/blob/4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff/docs/migration-5x.md#upgrade-the-runtime)
+Until Core 5 ships, the kit’s project-level `.npmrc` allows direct Git dependencies so npm 12 can install the locked Core revision. For browser checks, install Chrome and set `PUPPETEER_EXECUTABLE_PATH` to its executable. With npm 12, each project controls which dependency install scripts can run. If you rely on Puppeteer to download Chrome, approve its installer in the project running the tests. [Core runtime setup](https://github.com/emulsify-ds/emulsify-core/blob/4a205b18a3ec8c66c7b4ed58ea0457908f0e7413/docs/migration-5x.md#upgrade-the-runtime)
 
 ## Get started
 
 ### Use the Emulsify CLI
 
-The examples below target the 2.0 release. Until R2 and R3, the kit pins [Core `4b79a96`](https://github.com/emulsify-ds/emulsify-core/commit/4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff) from `codex/release-5.0.0` and CI builds [CLI `ddbb317`](https://github.com/emulsify-ds/emulsify-cli/commit/ddbb317b66d418dba5e25f40b8127c53babf17ef). For a prerelease install, [build the same CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout.
+The examples below target the 2.0 release. Until R2 and R3, the kit pins [Core `4a205b1`](https://github.com/emulsify-ds/emulsify-core/commit/4a205b18a3ec8c66c7b4ed58ea0457908f0e7413) from `codex/release-5.0.0` and CI builds [CLI `ddbb317`](https://github.com/emulsify-ds/emulsify-cli/commit/ddbb317b66d418dba5e25f40b8127c53babf17ef). For a prerelease install, [build the same CLI locally](AGENTS.md#setup-and-commands), skip the global install and use the kit branch as the checkout.
 
 To install the same Core revision, export `KIT` to the absolute path of the kit checkout. In the starter, replace the Core install command below with these commands. The `--allow-git=root` flag lets npm 12 fetch this direct Git dependency for this install.
 
@@ -110,7 +110,7 @@ emulsify system install \
   --checkout 2.0.0 --all --yes
 npm install '@emulsify/core@^5.0.0'
 npm install -D 'style-dictionary@^5.8.0'
-npm install -D -E @drupal/once@1.0.1 storybook@11.1.0 @storybook/addon-docs@11.1.0
+npm install -D -E @drupal/once@1.0.1 storybook@11.1.2 @storybook/addon-docs@11.1.2
 npm pkg delete scripts.tokens:transform scripts.style-dictionary:build
 ```
 
@@ -257,8 +257,8 @@ Standalone Twig support is experimental in 2.0. Initialize the project with `emu
 
 - Twig 3 and a loader with the `components`, `layout`, `base`, and `assets` namespaces pointing to `src/components`, `src/layout`, `src/base`, and `assets`, respectively.
 - Resolution of `<machine-name>:<name>` to `<name>.twig` beside `<name>.component.yml`, including nested component directories. For example, `my_theme:main` resolves to `src/components/navigation/main/main.twig`.
-- An Emulsify Core-compatible `bem()` that builds the base class or `block__element`, appends `--modifier` classes and caller-supplied extras, and returns attributes that can be passed as the `class` value to `add_attributes()`. Core normalizes and deduplicates the resulting class tokens. [Core's BEM helper](https://github.com/emulsify-ds/emulsify-core/blob/4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff/src/extensions/twig/functions/bem.js)
-- An Emulsify Core-compatible `add_attributes()` that merges class values and serializes validated attribute names with escaped values. Core omits `null` attributes and empty class lists. For other attributes, `''` and `[]` serialize as empty quoted values. Return the resulting attribute markup as safe HTML so Twig does not escape it a second time. [Core's attribute helper](https://github.com/emulsify-ds/emulsify-core/blob/4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff/src/extensions/twig/functions/add-attributes.js) · [Attribute serialization](https://github.com/emulsify-ds/emulsify-core/blob/4b79a96e2e9ca5f2a72e22e56d146d8c4bf64fff/src/extensions/shared/attributes.js)
+- An Emulsify Core-compatible `bem()` that builds the base class or `block__element`, appends `--modifier` classes and caller-supplied extras, and returns attributes that can be passed as the `class` value to `add_attributes()`. Core normalizes and deduplicates the resulting class tokens. [Core's BEM helper](https://github.com/emulsify-ds/emulsify-core/blob/4a205b18a3ec8c66c7b4ed58ea0457908f0e7413/src/extensions/twig/functions/bem.js)
+- An Emulsify Core-compatible `add_attributes()` that merges class values and serializes validated attribute names with escaped values. Core omits `null` attributes and empty class lists. For other attributes, `''` and `[]` serialize as empty quoted values. Return the resulting attribute markup as safe HTML so Twig does not escape it a second time. [Core's attribute helper](https://github.com/emulsify-ds/emulsify-core/blob/4a205b18a3ec8c66c7b4ed58ea0457908f0e7413/src/extensions/twig/functions/add-attributes.js) · [Attribute serialization](https://github.com/emulsify-ds/emulsify-core/blob/4a205b18a3ec8c66c7b4ed58ea0457908f0e7413/src/extensions/shared/attributes.js)
 - The kit's behavior shim in the head before any built component or layout scripts. [Loading component behaviors](#load-component-behaviors-outside-drupal)
 
 ### Load component behaviors outside Drupal
@@ -430,7 +430,7 @@ Open Accordion directly, change its heading in Controls, switch stories and retu
 
 #### Enable Docs and preview changes
 
-To enable component Docs with the pinned Core draft, run `npm install -D -E storybook@11.1.0 @storybook/addon-docs@11.1.0`. Add `'@storybook/addon-docs'` to `configOverrides.addons` in `config/emulsify-core/storybook/main.js`. Keep the starter’s default export and any other addons. Match any Storybook packages your project declares to Core’s exact patch. [Upgrade an existing Storybook](docs/migration-2.0.md#storybook)
+To enable component Docs with the pinned Core draft, run `npm install -D -E storybook@11.1.2 @storybook/addon-docs@11.1.2`. Add `'@storybook/addon-docs'` to `configOverrides.addons` in `config/emulsify-core/storybook/main.js`. Keep the starter’s default export and any other addons. Match any Storybook packages your project declares to Core’s exact patch. [Upgrade an existing Storybook](docs/migration-2.0.md#storybook)
 
 Keep Core’s static directories when adding the [starter’s Embed frames and favicon](#3-enable-storybook-and-build).
 
