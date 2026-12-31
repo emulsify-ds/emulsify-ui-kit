@@ -57,6 +57,7 @@ test.each(globSync('**/*.twig', { cwd: examples }))(
     for (const landmark of ['header', 'main', 'main h1', 'footer']) {
       expect(page.querySelectorAll(landmark)).toHaveLength(1);
     }
+    expect(page.querySelector('.placeholder')).toBeNull();
 
     // Home has no Docs page. The remaining pages list their direct includes.
     if (file === 'home.twig') return;

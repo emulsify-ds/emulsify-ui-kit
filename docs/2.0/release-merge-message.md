@@ -8,7 +8,8 @@ Section Navigation, Slider, Tab Navigation and Tooltip.
 Action Menu opens a card with optional context, help and highlighted actions. Records links the
 program name to Edit. A separate Edit CTA can sit beside the trigger.
 Tooltip names icon buttons and offers optional explanations with up to two actions.
-CTA adds a danger tone and a small size.
+CTA adds a danger tone and a small size. Air keeps field hints distinct on hover and focus.
+Structure only spaces CTA icons and Teaser details. Disclosure separates its summary and body.
 H1 through H4 scale with their container. Classic’s H1 reaches 48px and respects size modifiers.
 Headings keep short words together where space allows. Lead text uses a 1.5 line height.
 Choose Air or Classic, compose sections with colorways, gradients and media, and preview changes

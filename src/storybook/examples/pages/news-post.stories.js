@@ -23,7 +23,7 @@ export default {
   parameters: {
     ...pageParameters,
     docs: pageDocs(
-      `A long-form [Emulsify blog post](${post.source}) with a lead photograph, section links, nine code samples and placeholders for the three original figures.`,
+      `A long-form [Emulsify blog post](${post.source}) with a lead photograph, section links, nine code samples and three diagrams.`,
       [
         'header',
         'page-title',
@@ -34,7 +34,6 @@ export default {
         'table',
         'list',
         'image',
-        'placeholder',
         'pull-quote',
         'heading',
         'tags',

@@ -46375,7 +46375,7 @@ exports[`Examples/Home home 1`] = `
                   class="grid__inner"
                 >
                   <div
-                    class="container js-container"
+                    class="container js-container sb-home-feature"
                     data-align-container-intro="left"
                     data-component-alignment="center"
                     data-component-layout="stacked"
@@ -46432,7 +46432,7 @@ exports[`Examples/Home home 1`] = `
                     </div>
                   </div>
                   <div
-                    class="container js-container"
+                    class="container js-container sb-home-feature"
                     data-align-container-intro="left"
                     data-component-alignment="center"
                     data-component-layout="stacked"
@@ -46489,7 +46489,7 @@ exports[`Examples/Home home 1`] = `
                     </div>
                   </div>
                   <div
-                    class="container js-container"
+                    class="container js-container sb-home-feature"
                     data-align-container-intro="left"
                     data-component-alignment="center"
                     data-component-layout="stacked"
@@ -46571,166 +46571,128 @@ exports[`Examples/Home home 1`] = `
                 <h2
                   class="container__heading"
                 >
-                  Client logos
+                  One system, many brands
                 </h2>
               </div>
-              <div
-                class="grid"
-                data-grid-alignment="left"
-                data-grid-columns="4"
-                data-grid-last-item-alignment="none"
-                data-grid-spacing="one"
-                data-grid-type="equal"
+              <ul
+                class="sb-home-marks"
+                role="list"
               >
-                <div
-                  class="grid__inner"
+                <li
+                  class="sb-home-mark"
                 >
-                  <div
-                    class="placeholder"
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    height="48"
+                    viewBox="0 0 48 48"
+                    width="48"
                   >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
+                    <path
+                      d="M24 3a21 21 0 1 0 21 21A17 17 0 0 1 24 3Zm8 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"
+                      fill-rule="evenodd"
+                    />
+                  </svg>
+                  <span>
+                    Moonweft
+                  </span>
+                </li>
+                <li
+                  class="sb-home-mark"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    height="48"
+                    viewBox="0 0 48 48"
+                    width="48"
                   >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
+                    <path
+                      d="M1 38 20 5l5 9-14 24Zm15 0 15-26 16 26H36l-5-9-5 9Z"
+                      fill-rule="evenodd"
+                    />
+                  </svg>
+                  <span>
+                    Hillstitch
+                  </span>
+                </li>
+                <li
+                  class="sb-home-mark"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    height="48"
+                    viewBox="0 0 48 48"
+                    width="48"
                   >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
+                    <path
+                      d="M22 43A20 20 0 0 1 2 23a20 20 0 0 1 20 20Zm4 0a20 20 0 0 1 20-20 20 20 0 0 1-20 20ZM24 3q15 13 0 26Q9 16 24 3Z"
+                      fill-rule="evenodd"
+                    />
+                  </svg>
+                  <span>
+                    Covefern
+                  </span>
+                </li>
+                <li
+                  class="sb-home-mark"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    height="48"
+                    viewBox="0 0 48 48"
+                    width="48"
                   >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
+                    <path
+                      d="M3 14 24 3l21 11-21 11Zm0 5 19 10v16L3 35Zm42 0L26 29v16l19-10Z"
+                      fill-rule="evenodd"
+                    />
+                  </svg>
+                  <span>
+                    Foldhaven
+                  </span>
+                </li>
+                <li
+                  class="sb-home-mark"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    height="48"
+                    viewBox="0 0 48 48"
+                    width="48"
                   >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
+                    <path
+                      d="M7 24a17 17 0 0 1 34 0ZM3 28h42v5H3Zm7 9h28v5H10Z"
+                      fill-rule="evenodd"
+                    />
+                  </svg>
+                  <span>
+                    Dayrill
+                  </span>
+                </li>
+                <li
+                  class="sb-home-mark"
+                >
+                  <svg
+                    aria-hidden="true"
+                    fill="currentColor"
+                    height="48"
+                    viewBox="0 0 48 48"
+                    width="48"
                   >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
-                  >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
-                  >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
-                  >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
-                  >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
-                  >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
-                  >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
-                  >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
-                  >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
-                  >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                  <div
-                    class="placeholder"
-                  >
-                    <span
-                      class="placeholder__content"
-                    >
-                       Client logo 
-                    </span>
-                  </div>
-                </div>
-              </div>
+                    <path
+                      d="M3 4h9v19l12 12 12-12V4h9v23L24 47 3 27Zm14 0h14v16l-7 7-7-7Z"
+                      fill-rule="evenodd"
+                    />
+                  </svg>
+                  <span>
+                    Loomvale
+                  </span>
+                </li>
+              </ul>
             </div>
           </section>
           <section
@@ -46770,7 +46732,7 @@ exports[`Examples/Home home 1`] = `
                   class="grid__inner"
                 >
                   <div
-                    class="container js-container"
+                    class="container js-container sb-home-feature"
                     data-align-container-intro="left"
                     data-component-alignment="center"
                     data-component-layout="stacked"
@@ -46827,7 +46789,7 @@ exports[`Examples/Home home 1`] = `
                     </div>
                   </div>
                   <div
-                    class="container js-container"
+                    class="container js-container sb-home-feature"
                     data-align-container-intro="left"
                     data-component-alignment="center"
                     data-component-layout="stacked"
@@ -46884,7 +46846,7 @@ exports[`Examples/Home home 1`] = `
                     </div>
                   </div>
                   <div
-                    class="container js-container"
+                    class="container js-container sb-home-feature"
                     data-align-container-intro="left"
                     data-component-alignment="center"
                     data-component-layout="stacked"
@@ -46992,15 +46954,16 @@ exports[`Examples/Home home 1`] = `
                     <div
                       class="text-with-media__media"
                     >
-                      <div
-                        class="placeholder"
-                      >
-                        <span
-                          class="placeholder__content"
-                        >
-                           Emulsify Drupal 
-                        </span>
-                      </div>
+                      <img
+                        alt=""
+                        class="image"
+                        height="1067"
+                        loading="lazy"
+                        sizes="(min-width: 52rem) 46vw, 92vw"
+                        src="./assets/images/example/gallery/aurora.webp"
+                        srcset="./assets/images/example/gallery/aurora-thumb.webp 600w, ./assets/images/example/gallery/aurora.webp 1600w"
+                        width="1600"
+                      />
                     </div>
                     <div
                       class="text-with-media__body"
@@ -47711,7 +47674,7 @@ exports[`Examples/Listing Page ListingPage 1`] = `
             data-align-container-intro="left"
             data-component-alignment="center"
             data-component-layout="stacked"
-            data-component-spacing="none"
+            data-component-spacing="none-bottom"
             data-component-style="none"
             data-component-width="wide"
           >
@@ -50501,16 +50464,21 @@ npm run a11y      # Build Storybook and run the Core accessibility check
                       <div
                         class="image__media"
                       >
-                        <div
-                          aria-hidden="true"
-                          class="placeholder"
+                         
+                        <ol
+                          class="sb-news-diagram"
+                          role="list"
                         >
-                          <span
-                            class="placeholder__content"
-                          >
-                             Emulsify + Storybook 
-                          </span>
-                        </div>
+                          <li>
+                            Twig and Sass
+                          </li>
+                          <li>
+                            Vite build
+                          </li>
+                          <li>
+                            Storybook preview
+                          </li>
+                        </ol>
                       </div>
                       <figcaption
                         class="image__caption"
@@ -50518,7 +50486,7 @@ npm run a11y      # Build Storybook and run the Core accessibility check
                         <span
                           class="image__caption-text"
                         >
-                          Emulsify + Storybook
+                          Emulsify previews each component in Storybook.
                         </span>
                       </figcaption>
                     </figure>
@@ -50602,16 +50570,21 @@ npm run a11y      # Build Storybook and run the Core accessibility check
                       <div
                         class="image__media"
                       >
-                        <div
-                          aria-hidden="true"
-                          class="placeholder"
+                         
+                        <ol
+                          class="sb-news-diagram"
+                          role="list"
                         >
-                          <span
-                            class="placeholder__content"
-                          >
-                             Shared Component Library Diagram 
-                          </span>
-                        </div>
+                          <li>
+                            Shared library
+                          </li>
+                          <li>
+                            Emulsify CLI
+                          </li>
+                          <li>
+                            Drupal and WordPress themes
+                          </li>
+                        </ol>
                       </div>
                       <figcaption
                         class="image__caption"
@@ -50619,7 +50592,7 @@ npm run a11y      # Build Storybook and run the Core accessibility check
                         <span
                           class="image__caption-text"
                         >
-                          Shared Component Library Diagram
+                          Both platforms render the same Twig components with their own data.
                         </span>
                       </figcaption>
                     </figure>
@@ -50814,16 +50787,21 @@ npm run a11y      # Build Storybook and run the Core accessibility check
                       <div
                         class="image__media"
                       >
-                        <div
-                          aria-hidden="true"
-                          class="placeholder"
+                         
+                        <ol
+                          class="sb-news-diagram"
+                          role="list"
                         >
-                          <span
-                            class="placeholder__content"
-                          >
-                             emulsify parent theme architecture 
-                          </span>
-                        </div>
+                          <li>
+                            Template request
+                          </li>
+                          <li>
+                            Check child theme
+                          </li>
+                          <li>
+                            Fall back to parent
+                          </li>
+                        </ol>
                       </div>
                       <figcaption
                         class="image__caption"
@@ -50831,7 +50809,7 @@ npm run a11y      # Build Storybook and run the Core accessibility check
                         <span
                           class="image__caption-text"
                         >
-                          emulsify parent theme architecture
+                          WordPress uses the parent template when the child has no override.
                         </span>
                       </figcaption>
                     </figure>
@@ -63794,7 +63772,7 @@ exports[`Welcome 1`] = `
                 <span
                   class="cta__label"
                 >
-                  Figma UI Kit
+                  Figma UI Kit (1.x)
                 </span>
                 <span
                   class="visually-hidden"

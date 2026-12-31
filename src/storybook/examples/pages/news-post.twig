@@ -55,12 +55,16 @@
             list__items: block.integrations,
           }, with_context: false) }}
         {% elseif block.figure is defined %}
-          {# The figure caption gives the visible placeholder its name. #}
+          {% set diagram %}
+            {% set news_post__diagram_attributes = { class: bem('sb-news-diagram'), role: 'list' } %}
+            <ol {{ add_attributes(news_post__diagram_attributes) }}>
+              {% for step in block.steps %}
+                <li>{{ step|e }}</li>
+              {% endfor %}
+            </ol>
+          {% endset %}
           {{ include('emulsify-ui-kit:image', {
-            image__media_content: include('@layout/placeholder/placeholder.twig', {
-              placeholder__text: block.figure,
-              placeholder__attributes: { 'aria-hidden': 'true' },
-            }, with_context: false),
+            image__media_content: diagram,
             image__caption: block.figure,
           }, with_context: false) }}
         {% elseif block.quote is defined %}
