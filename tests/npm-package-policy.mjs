@@ -8,6 +8,32 @@ import { javascriptPattern } from './npm-package-imports.mjs';
 
 const packageName = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/u;
 const tokenScript = 'src/tokens/build-tokens.mjs';
+// These dependencies belong to the project's Storybook setup. Keep them
+// scoped to their entry points, separate from deployed component packages.
+const kit = 'config/emulsify-core/storybook/kit';
+const previewModules = ['storybook/preview-api', 'virtual:emulsify-skins'];
+const storybookImports = new Map([
+  [`${kit}/main.js`, ['node:url']],
+  [
+    `${kit}/preview.js`,
+    [
+      ...previewModules,
+      'react',
+      // once 1.0.1 has an invalid package export for Vite.
+      '../../../../node_modules/@drupal/once/src/once.js',
+    ],
+  ],
+  [`${kit}/colorway-toolbar/preview.js`, previewModules],
+  [
+    `${kit}/colorway-toolbar/manager.js`,
+    [
+      'react',
+      'react-dom',
+      'storybook/manager-api',
+      'storybook/theming/emotion',
+    ],
+  ],
+]);
 const isMapping = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 const isInside = (file, directory) => file.startsWith(`${directory}/`);
@@ -292,6 +318,7 @@ export function checkNpmPackagePolicy(
   const runtimeImporters = new Map();
   for (const { file, kind, type, name, specifier } of imports) {
     if (type === 'local') continue;
+    if (storybookImports.get(file)?.includes(specifier)) continue;
     if (type === 'nonliteral') {
       issues.push(
         `${file}: use a literal module path so npm imports can be checked`,

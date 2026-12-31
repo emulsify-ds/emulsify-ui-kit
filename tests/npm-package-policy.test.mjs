@@ -114,6 +114,24 @@ test('allows Node built-ins in tests and the token build script', () => {
   assert.deepEqual(check(), []);
 });
 
+test('keeps the installed Storybook imports scoped to their entry points', () => {
+  const { imports, check } = setup();
+  const kit = 'config/emulsify-core/storybook/kit';
+  const scan = (file, source) =>
+    imports.push(...scanJavaScriptImports(parseJavaScript(source), file));
+  scan(kit + '/main.js', "import 'node:url'");
+  scan(kit + '/preview.js', "import 'react'; import 'virtual:emulsify-skins'");
+  assert.deepEqual(check(), []);
+  scan(kit + '/preview.js', "import 'node:url'; import 'swiper'");
+  scan('src/components/first/first.js', "import 'react'");
+  assert.deepEqual(check(), [
+    kit + '/preview.js: Node built-in node:url is unavailable here',
+    kit +
+      '/preview.js: npm package swiper is allowed only in an installable component',
+    'src/components/first/first.js: declare react in npmDependencies for first',
+  ]);
+});
+
 test('rejects Node built-ins in behavior JavaScript in either form', () => {
   const { imports, check } = setup();
   for (const specifier of ['node:fs', 'path']) {

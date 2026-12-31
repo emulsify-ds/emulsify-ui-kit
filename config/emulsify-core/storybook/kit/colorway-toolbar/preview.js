@@ -10,14 +10,14 @@ import {
   rememberSkinSelection,
   skinOptions,
   skinPreviewChange,
-} from '../../../../src/util/storybook-skin-preview.js';
-import { colorwayLabel } from '../../../../src/util/colorway-recipe.js';
+} from '../../../../../src/util/storybook-skin-preview.js';
+import { colorwayLabel } from '../../../../../src/util/colorway-recipe.js';
 import {
   previewChange,
   readPreview,
   rememberSelection,
-} from '../../../../src/util/storybook-colorway-preview.js';
-import { installedColorways } from '../../../../src/util/storybook-colorways.js';
+} from '../../../../../src/util/storybook-colorway-preview.js';
+import { installedColorways } from '../../../../../src/util/storybook-colorways.js';
 
 const channel = addons.getChannel();
 
