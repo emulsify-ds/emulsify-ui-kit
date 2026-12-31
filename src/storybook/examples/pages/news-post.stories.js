@@ -27,6 +27,7 @@ export default {
       [
         'header',
         'page-title',
+        'byline',
         'media-box',
         'jump-menu',
         'text',

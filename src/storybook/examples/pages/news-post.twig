@@ -128,7 +128,14 @@
 {% endset %}
 
 {% set byline %}
-  <p>{{ post.author|e }} · <time datetime="2026-10-13">13 October 2026</time></p>
+  {{ include('emulsify-ui-kit:byline', {
+    byline__authors: [{
+      name: post.author,
+      image: { src: './assets/images/example/avatar-1.svg', width: 300, height: 300 },
+    }],
+    byline__date: { datetime: '2026-10-13', label: '13 October 2026', url: post.source },
+    byline__details: ['10 min read'],
+  }, with_context: false) }}
 {% endset %}
 {% set page %}
   {{ include('@examples/examples/pages/_page-header.twig', {}, with_context: false) }}

@@ -49623,15 +49623,62 @@ exports[`Examples/News Post NewsPost 1`] = `
                     <div
                       class="page-title__description"
                     >
-                       
-                      <p>
-                        Callin Mullaney · 
-                        <time
-                          datetime="2026-10-13"
+                      <div
+                        class="byline"
+                        data-byline-size="default"
+                      >
+                        <div
+                          aria-hidden="true"
+                          class="byline__pictures"
                         >
-                          13 October 2026
-                        </time>
-                      </p>
+                          <img
+                            alt=""
+                            class="image"
+                            height="300"
+                            loading="lazy"
+                            src="./assets/images/example/avatar-1.svg"
+                            width="300"
+                          />
+                        </div>
+                        <div
+                          class="byline__body"
+                        >
+                          <div
+                            class="byline__authors"
+                          >
+                            By Callin Mullaney 
+                          </div>
+                          <div
+                            class="byline__meta"
+                          >
+                            <div
+                              class="byline__date"
+                            >
+                               
+                              <a
+                                class="byline__permalink"
+                                href="https://www.emulsify.info/blog/bringing-the-new-emulsify-foundation-to-wordpress"
+                              >
+                                <time
+                                  class="byline__time"
+                                  datetime="2026-10-13"
+                                >
+                                  13 October 2026
+                                </time>
+                              </a>
+                            </div>
+                            <span
+                              class="byline__item"
+                            >
+                              <span
+                                aria-hidden="true"
+                                class="byline__dot"
+                              />
+                               10 min read 
+                            </span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
