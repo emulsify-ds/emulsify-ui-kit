@@ -1,6 +1,6 @@
 # Create a colorway
 
-A colorway supplies named roles for light and dark. The [skin](create-a-skin.md) decides where to use them. Structure only has System roles and intentionally little paint. Judge the colors on a component that consumes them. The [component map](component-map.md) locates the hooks and stories.
+A colorway supplies named roles for light and dark. The [skin](create-a-skin.md) decides where to use them. Structure only has System roles and intentionally little paint. Judge the colors on a component that consumes them. Use the [installed indexes](create-a-skin.md#2-verify-the-project) for CSS hooks and [local Storybook](create-a-skin.md#7-exercise-states) for story IDs. Kit authors can also consult `docs/agents/component-map.md` and `docs/styling.md`.
 
 ## 1. Get five seeds
 
@@ -17,14 +17,14 @@ nvm use
 npm ci
 ```
 
-In an **installed theme**, start from the [Structure only install](../existing-projects.md#start-with-structure-only). Check Node 26.13 or later on the 26 line and inspect `package.json`.
+In an **installed theme**, check Node 26.13 or later on the 26 line and inspect `package.json`. A new project can start with `--skin none --colorways none`. Keep existing skins and colorways when adding a colorway to a working theme.
 
 ```sh
 nvm use 26
 npm pkg get scripts
 ```
 
-Add missing entries and replace a legacy starter `tokens:build` that calls `tokens:transform` and `style-dictionary:build`. Preserve equivalent project wrappers. Use the [installed token setup](../existing-projects.md#rebuild-tokens-in-an-installed-theme) and [two Storybook files](../existing-projects.md#3-enable-storybook-and-build).
+Add missing entries and replace a legacy starter `tokens:build` that calls `tokens:transform` and `style-dictionary:build`. Preserve equivalent project wrappers. Check that `main.js` and `preview.js` in `config/emulsify-core/storybook/` load the adjacent `kit/` setup.
 
 ```sh
 npm install -D 'style-dictionary@^5.8.0'
@@ -62,8 +62,8 @@ In an installed theme, run `emulsify extra add colorway-builder` and restart Sto
 
 1. Open **Guides → Colorway Builder**. Enter the slug and confirm its display label.
 2. Enter the five seeds. Review the adjustment notes, side-by-side previews and **Contrast Details**. Use **Fine-tune** to adjust individual roles if necessary.
-3. With the [toolbar addon](../existing-projects.md#preview-colorways-in-storybook), choose **Apply to Storybook**. Try both variations in a component and a full page. **Remove Preview** restores installed choices. A saved draft or preview is local to the browser.
-4. Choose **Download**. Save the tokens file under `src/colorways/` with the exact slug and `.tokens.json` suffix. Rebuild as below and restart Storybook. To revise the draft, use **Open a Colorway**. [Builder and exports](../styling.md#colorway-builder)
+3. Choose **Apply to Storybook**. Check the preview name in the **Container Colorway** toolbar. Try both variations in a component and a full page if available. **Remove Preview** restores installed choices. A saved draft or preview is local to the browser.
+4. Choose **Download**. Save the tokens file under `src/colorways/` with the exact slug and `.tokens.json` suffix. [Rebuild and test](#5-prove-it-works). To revise the draft, use **Open a Colorway**.
 
 ## 4. Read and adjust the recipe
 
@@ -79,7 +79,9 @@ Open `src/colorways/night-sky.tokens.json`. It contains local `ramps` plus `ligh
 
 The recipe moves a failing role to a nearby passing step and reports the variation, role, old and new steps. Save the adjustments with your results. Status colors use shared values. For a local change, edit the role reference in the named file and recheck both variations. A change to the shared palette can affect other colorways. Only referenced local steps enter the build.
 
-To customize the order or default, create or edit [the roster file](../../src/colorways/colorways.json) at that same path in your theme with `colorways` (an array of slugs) and `defaultColorway` (one of the slugs). See the [installed colorway settings](../styling.md#installed-colorways-and-the-system-fallback). Keep System at the root. Set the named colorway and variation through a Container or the section props that forward to it. Only Container emits `data-component-colorway`. Use `var(--clr-link)` and other roles in skin modules so components respond to the nearest section. [Scopes](../styling.md#container-colorways) · [Token tiers](../styling.md#token-tiers)
+To customize the order or default, create or edit `colorways.json` inside `src/colorways/`. Set `colorways` to an array of installed slugs and `defaultColorway` to one of those slugs.
+
+Keep System at the root. Set the named colorway and variation through a Container or the section props that forward to it. Only Container emits `data-component-colorway`. Use `var(--clr-link)` and other roles in [skin modules](create-a-skin.md#6-follow-one-slot-from-source-to-output) so components respond to the nearest section.
 
 ## 5. Prove it works
 
