@@ -48,16 +48,9 @@ mkdir -p web/themes/custom
 cp -R "$starter" "web/themes/custom/$theme"
 theme_path="web/themes/custom/$theme"
 
-# shellcheck disable=SC2016 # PHP expands the variables.
-php -r '
-  require "vendor/autoload.php";
-  $info = Symfony\Component\Yaml\Yaml::parseFile($argv[1]);
-  $info["enforce_prop_schemas"] = true;
-  foreach (["components" => "components", "layout" => "dist/layout", "base" => "dist/base", "assets" => "assets"] as $name => $path) {
-    $info["components"]["namespaces"][$name] = [$path];
-  }
-  file_put_contents($argv[1], Symfony\Component\Yaml\Yaml::dump($info, 8));
-' "$theme_path/$theme.info.yml"
+php "$scripts/drupal-theme.php" "$theme"
+mkdir -p "$theme_path/templates/layout"
+sed "s/emulsify-ui-kit/$theme/g" "$scripts/components.twig" > "$theme_path/templates/layout/page--front.html.twig"
 
 # Exercise the global library from the deployment guide in the empty starter.
 awk '/^### Deploy the Drupal build$/ { section=1 }
@@ -73,4 +66,6 @@ vendor/bin/drush site:install minimal --yes --quiet \
 vendor/bin/drush pm:install emulsify_tools --yes
 vendor/bin/drush theme:enable "$theme" --yes
 vendor/bin/drush config:set system.theme default "$theme" --yes
+# Keep the two overridden stylesheets identifiable on the live page.
+vendor/bin/drush config:set system.performance css.preprocess 0 --yes
 vendor/bin/drush cache:rebuild

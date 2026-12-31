@@ -49,6 +49,17 @@ runs:
     - name: Compare with Twig.js
       shell: bash
       run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/drupal-render.json"
+    - name: Compare the Drupal front page with the installed Storybook
+      shell: bash
+      env:
+        EMULSIFY_SKIN: ${{ env.STARTER_SKIN }}
+        PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+      run: |
+        web="$RUNNER_TEMP/drupal-site/web"
+        php -d zend.assertions=1 -d memory_limit=512M -S 127.0.0.1:8178 -t "$web" "$web/.ht.router.php" &
+        server=$!
+        trap 'kill "$server"' EXIT
+        node tests/render/compare-page.mjs drupal http://127.0.0.1:8178/ "$STARTER_DIRECTORY/.out"
     - name: Exercise core progress.js with the deployed Loading recipe
       env:
         PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
