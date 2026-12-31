@@ -11223,7 +11223,8 @@
         ],
         "hooks": [
           "--disclosure-color",
-          "--disclosure-color-hover"
+          "--disclosure-color-hover",
+          "--disclosure-padding-block-start"
         ],
         "jsHooks": [],
         "modifiers": [],

@@ -1,7 +1,51 @@
+@use '../../base' as *;
+
 .example {
   color: var(--clr-body);
   color-scheme: var(--clr-scheme);
   background-color: var(--clr-background);
+}
+
+// Stretch the contained surface and align each row's icons below the copy.
+.sb-home-feature,
+.sb-home-feature .container,
+.sb-home-feature .container__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sb-home-feature .container .container__inner {
+  grid-template-rows: 1fr auto;
+}
+
+.sb-home-marks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: space(8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sb-home-mark {
+  display: grid;
+  gap: space(8);
+  justify-items: center;
+  font-weight: font-weight('primary-bold');
+  color: var(--clr-heading);
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  svg {
+    inline-size: min(100%, #{space(48)});
+    block-size: auto;
+  }
+
+  span {
+    @include breakpoint('md-down') {
+      @include visually-hidden;
+    }
+  }
 }
 
 @media (forced-colors: active) {

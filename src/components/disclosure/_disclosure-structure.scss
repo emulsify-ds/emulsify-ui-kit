@@ -51,7 +51,12 @@ $summary-gap: 0.5em;
   }
 
   .disclosure__body {
+    padding-block-start: var(--disclosure-padding-block-start, 0.5em);
     padding-inline-start: calc($arrow-size + $summary-gap);
+  }
+
+  .disclosure__text > :first-child {
+    margin-block-start: 0;
   }
 
   .disclosure__details:not([open]) > .disclosure__summary > .disclosure__less,

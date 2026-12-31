@@ -42,6 +42,20 @@ collaboration:
       heading: Use the shared language of design tokens
       text: Improve efficiency and quality in the design and development process for designers and developers, making collaboration easier and more effective.
 
+marks:
+  - name: Moonweft
+    path: M24 3a21 21 0 1 0 21 21A17 17 0 0 1 24 3Zm8 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z
+  - name: Hillstitch
+    path: M1 38 20 5l5 9-14 24Zm15 0 15-26 16 26H36l-5-9-5 9Z
+  - name: Covefern
+    path: M22 43A20 20 0 0 1 2 23a20 20 0 0 1 20 20Zm4 0a20 20 0 0 1 20-20 20 20 0 0 1-20 20ZM24 3q15 13 0 26Q9 16 24 3Z
+  - name: Foldhaven
+    path: M3 14 24 3l21 11-21 11Zm0 5 19 10v16L3 35Zm42 0L26 29v16l19-10Z
+  - name: Dayrill
+    path: M7 24a17 17 0 0 1 34 0ZM3 28h42v5H3Zm7 9h28v5H10Z
+  - name: Loomvale
+    path: M3 4h9v19l12 12 12-12V4h9v23L24 47 3 27Zm14 0h14v16l-7 7-7-7Z
+
 consistency:
   id: consistency
   heading: Keep brand consistency across all of your websites (while maintaining accessibility)
@@ -60,7 +74,13 @@ consistency:
 
 episode:
   heading: What is Emulsify?
-  video: Emulsify Drupal
+  image:
+    src: ./assets/images/example/gallery/aurora.webp
+    srcset: ./assets/images/example/gallery/aurora-thumb.webp 600w, ./assets/images/example/gallery/aurora.webp 1600w
+    sizes: '(min-width: 52rem) 46vw, 92vw'
+    width: 1600
+    height: 1067
+    decorative: true
   url: https://www.youtube.com/watch?v=Yk_0fARuBas
   text: '<p>Watch the full episode at <a href="https://www.talkingdrupal.com/340">Talking Drupal #340 - Storybook</a>.</p>'
 

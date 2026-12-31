@@ -10,21 +10,24 @@
 
     {{ include('@examples/examples/_home-features.twig', { group: collaboration }, with_context: false) }}
 
-    {% set marks %}
-      {% for index in 1..16 %}
-        {{ include('@layout/placeholder/placeholder.twig', { placeholder__text: 'Client logo' }, with_context: false) }}
-      {% endfor %}
-    {% endset %}
     {% set logos %}
-      {{ include('@layout/grid/grid.twig', {
-        grid__columns: 4,
-        grid__content: marks,
-      }, with_context: false) }}
+      {% set home__marks_attributes = { class: bem('sb-home-marks'), role: 'list' } %}
+      {% set home__mark_attributes = { class: bem('sb-home-mark') } %}
+      <ul {{ add_attributes(home__marks_attributes) }}>
+        {% for mark in marks %}
+          <li {{ add_attributes(home__mark_attributes) }}>
+            <svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="currentColor">
+              <path fill-rule="evenodd" d="{{ mark.path|e('html_attr') }}"/>
+            </svg>
+            <span>{{ mark.name|e }}</span>
+          </li>
+        {% endfor %}
+      </ul>
     {% endset %}
     {{ include('@layout/container/container.twig', {
       container__element: 'section',
       container__id: 'clients',
-      container__heading: 'Client logos',
+      container__heading: 'One system, many brands',
       container__heading_level: 2,
       container__align_intro: 'center',
       container__width: 'wide',
@@ -37,7 +40,7 @@
 
     {{ include('@examples/examples/_home-features.twig', { group: consistency }, with_context: false) }}
 
-    {# Video's poster delays interaction, but its lazy iframe can still load on scroll. #}
+    {# Link to the episode so scrolling the page never loads a third-party player. #}
     {% set episode_links %}
       {{ episode.text }}
       {{ include('emulsify-ui-kit:cta', {
@@ -53,9 +56,7 @@
         text_with_media__heading: episode.heading,
         text_with_media__heading_level: 2,
         text_with_media__text: episode_links,
-        text_with_media__media_content: include('@layout/placeholder/placeholder.twig', {
-          placeholder__text: episode.video,
-        }, with_context: false),
+        text_with_media__image: episode.image,
       }, with_context: false) }}
     {% endset %}
     {{ include('@layout/container/container.twig', {

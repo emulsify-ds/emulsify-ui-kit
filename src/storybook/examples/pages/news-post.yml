@@ -80,7 +80,8 @@ sections:
           <p>The <code>platform</code> value is how Emulsify Core and Emulsify CLI know to load the WordPress adapter. The <code>generatedFrom</code> and <code>generatedFromVersion</code> fields record which starter release created the theme, which helps with future upgrades and support.</p>
           <p>One detail tends to surprise people, so it is worth saying plainly: Whisk ships no component library. Its <code>src/components</code> directory is an empty placeholder, and each project picks its own component system. <a href="https://www.emulsify.info/docs/supporting-projects/emulsify-cli/emulsify-cli-usage">Emulsify CLI</a> can install the system you choose.</p>
           <p>For more on what Vite and Storybook bring to the workflow, see <a href="https://www.emulsify.info/blog/a-new-foundation-for-emulsify">A New Foundation for Emulsify</a>.</p>
-      - figure: "Emulsify + Storybook"
+      - figure: Emulsify previews each component in Storybook.
+        steps: [Twig and Sass, Vite build, Storybook preview]
 
   - id: shared-component-library
     heading: "One component library for Drupal and WordPress"
@@ -90,7 +91,8 @@ sections:
           <p>The authoring layer is shared. Components use the same Twig syntax, the same <code>bem()</code> and <code>add_attributes()</code> helpers, and the same <code>switch</code> tags in Drupal, where Emulsify Tools 2.x provides them, and in WordPress, where the parent theme does. Both platforms also share EC4.x's Vite build, Storybook, and Sass conventions, and packaging the library as an <a href="https://www.emulsify.info/docs/supporting-projects/emulsify-cli/defining-a-custom-system">Emulsify system</a> with a Drupal variant and a WordPress variant lets Emulsify CLI install it into each project.</p>
           <p>What stays platform-specific is the data. Each CMS maps its own content into a component's variables: Drupal fields on one side, and Timber posts, ACF fields, or block attributes on the other. Namespaces are configured per platform as well, in the theme's <code>.info.yml</code> with Emulsify Tools 2.x and in <code>project.emulsify.json</code> on WordPress, so the same <code>@molecules/card/card.twig</code> include resolves in both.</p>
           <p>Portability takes some discipline. Keep Drupal-only Twig filters and <code>Drupal.behaviors</code> out of shared components, and pass them plain values rather than CMS objects.</p>
-      - figure: "Shared Component Library Diagram"
+      - figure: Both platforms render the same Twig components with their own data.
+        steps: [Shared library, Emulsify CLI, Drupal and WordPress themes]
       - quote: "With both platforms on EC4.x, one component library can now serve Drupal and WordPress projects alike."
 
   - id: parent-and-child
@@ -112,7 +114,8 @@ sections:
       - text: |-
           <p><code>Template: emulsify</code> tells WordPress to load Emulsify as the parent runtime. Your site should run on the generated child theme. The parent only needs to be active long enough to run the generator the first time.</p>
           <p>Resolution is child-first for templates, components, and built assets. Each one checks the child theme before the parent, so you can override a parent template or component by adding the matching file to your child theme. Runtime behavior is adjustable through WordPress filters the parent provides, which keeps project changes out of parent code.</p>
-      - figure: "emulsify parent theme architecture"
+      - figure: WordPress uses the parent template when the child has no override.
+        steps: [Template request, Check child theme, Fall back to parent]
       - text: |-
           <p>This is the same split Emulsify Drupal uses in 7.x, and that is deliberate: generate from Whisk, run on Emulsify, and build with EC4.x.</p>
 

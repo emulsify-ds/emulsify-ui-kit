@@ -51,6 +51,6 @@
   }
 
   .search__input {
-    @include field.control;
+    @include field.control($placeholder: true);
   }
 }

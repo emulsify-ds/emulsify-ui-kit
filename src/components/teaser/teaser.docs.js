@@ -147,7 +147,7 @@ Minimal inherits the containing surface. Framed paints the colorway's background
 
 Air and Classic ease the heading link’s color on hover and keyboard focus. With reduced motion the color changes immediately and the arrow stays still.
 
-Without the skin, Teaser keeps its responsive media and copy layout, stretched links, minimum targets, and visible focus treatment.
+Without the skin, Teaser keeps its responsive media and copy layout, stretched links, minimum targets, and visible focus treatment. A \`0.5em\` gap separates each metadata label from its value on the same line.
 
 Air draws Framed, Card, and Spotlight with regular glass and Postcard with inverse glass. A stretched Spotlight uses an opaque tint when CSS Anchor Positioning is unavailable. The Profile strip and text-only Postcard use the highlight role for their glow.
 

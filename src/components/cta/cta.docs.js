@@ -166,7 +166,7 @@ async function saveChanges(button, save) {
 
 CTA inherits colors from its surrounding \`data-component-colorway\`. To customize a particular instance, scope \`--cta-color\`, \`--cta-background-color\`, \`--cta-color-hover\`, and \`--cta-background-color-hover\` on that instance or on its wrapper. Use \`--cta-gap\` to space an icon and its label. Use \`--cta-padding\`, \`--cta-border-color\`, and \`--cta-border-radius\` for the primary and secondary styles. Check text, border, and focus contrast after changing these properties.
 
-Structure keeps alignment, the minimum target size, the visible keyboard focus ring, and disclosure visibility.
+Structure keeps alignment, the minimum target size, the visible keyboard focus ring, and disclosure visibility. The icon gap defaults to \`0.5em\` in Structure only. Air and Classic use the 8px spacing token.
 
 ${componentStyling('cta')}
 

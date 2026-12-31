@@ -38,7 +38,7 @@ $warning-ink: var(
   }
 }
 
-@mixin frame {
+@mixin frame($placeholder: false) {
   --local-forms-field-border: #{$border};
   --local-forms-field-fill: var(--forms-background-color, var(--clr-field-2));
 
@@ -55,11 +55,13 @@ $warning-ink: var(
 
   // On an empty field the hint and its fill must switch together. The
   // painted frame can be the input itself or a wrapper around the input.
-  &:where(:placeholder-shown, :has(:placeholder-shown)) {
-    @include state-transition(
-      (border-color, box-shadow, outline-offset),
-      $category: (feedback, spatial, feedback)
-    );
+  @if $placeholder {
+    &:where(:placeholder-shown, :has(:placeholder-shown)) {
+      @include state-transition(
+        (border-color, box-shadow, outline-offset),
+        $category: (feedback, spatial, feedback)
+      );
+    }
   }
 
   &:where(
@@ -83,7 +85,7 @@ $warning-ink: var(
 }
 
 // The boundary belongs to the input or to the frame around its label.
-@mixin highlight {
+@mixin highlight($placeholder: false) {
   @include state-enter(
     $press: (
       background-color,
@@ -100,18 +102,28 @@ $warning-ink: var(
   );
   background-color: $hover-fill;
 
-  &:where(:placeholder-shown, :has(:placeholder-shown)) {
-    @include state-enter(
-      $press: (
-        border-color,
-        box-shadow,
-        outline-offset,
-      )
-    );
+  @if $placeholder {
+    &:where(:placeholder-shown, :has(:placeholder-shown)) {
+      @include state-enter(
+        $press: (
+          border-color,
+          box-shadow,
+          outline-offset,
+        )
+      );
 
-    &::placeholder,
-    & :placeholder-shown::placeholder {
-      color: light-dark(placeholder-ink(70%), placeholder-ink(75%));
+      // Keep the resting fill with the 70% fallback for contrast in dark.
+      // A highlighted wrapper passes the same ink to its text field.
+      background-color: var(--local-forms-field-fill);
+
+      @supports (color: light-dark(white, black)) {
+        --local-forms-placeholder-ink: light-dark(
+          #{placeholder-ink(70%)},
+          #{placeholder-ink(75%)}
+        );
+
+        background-color: $hover-fill;
+      }
     }
   }
 }
@@ -126,7 +138,7 @@ $warning-ink: var(
 
 @mixin placeholder {
   &::placeholder {
-    color: placeholder-ink(70%);
+    color: var(--local-forms-placeholder-ink, #{placeholder-ink(70%)});
     opacity: 1;
   }
 }
@@ -160,11 +172,13 @@ $warning-ink: var(
   }
 }
 
-@mixin control {
-  @include frame;
+@mixin control($placeholder: false) {
+  @include frame($placeholder);
   @include interaction.press($properties: null);
 
-  @include placeholder;
+  @if $placeholder {
+    @include placeholder;
+  }
 
   min-block-size: 3rem;
   padding: var(--forms-padding, 0 0.875rem);
@@ -185,7 +199,7 @@ $warning-ink: var(
 
   &:where(:enabled:not([readonly])) {
     @include interaction.highlight {
-      @include highlight;
+      @include highlight($placeholder);
     }
   }
 

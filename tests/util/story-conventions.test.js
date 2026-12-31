@@ -261,9 +261,18 @@ test('Home composes the Emulsify sections in their own colorways', async () => {
     ).toBe(group);
   }
   expect(clients.dataset.componentTexture).toBe('blueprint');
-  expect(clients.querySelectorAll('.placeholder')).toHaveLength(16);
+  const marks = [...clients.querySelectorAll('.sb-home-mark')];
+  expect(marks).toHaveLength(6);
+  expect(new Set(marks.map((mark) => mark.textContent.trim())).size).toBe(6);
+  for (const mark of marks) {
+    expect(mark.textContent.trim()).not.toBe('');
+    expect(mark.querySelector('svg[aria-hidden=true] path[d]')).not.toBeNull();
+  }
   expect(consistency.dataset.componentTexture).toBe('dot-grid');
   expect(interview.dataset.componentTexture).toBe('waves');
+  expect(interview.querySelector('img').getAttribute('src')).toMatch(
+    /^\.\/assets\/images\/example\/gallery\/.+\.webp$/,
+  );
   // An iframe under a poster can still load a third-party player on scroll.
   expect(preview.querySelector('iframe, [src*="youtube"]')).toBeNull();
   expect(
@@ -315,10 +324,6 @@ test('News Post links to every article heading and preserves the article excerpt
   expect(points).toContain(
     article.querySelector('blockquote').textContent.trim(),
   );
-  expect(text('.placeholder')).toHaveLength(3);
-  expect(text('figure:has(.placeholder) figcaption')).toEqual(
-    text('.placeholder'),
-  );
   expect(article.querySelectorAll('thead th[scope="col"]')).toHaveLength(3);
   expect(article.querySelectorAll('tbody th[scope="row"]')).toHaveLength(7);
   const { sections: source, points: sourcePoints } = parseYaml(
@@ -328,6 +333,16 @@ test('News Post links to every article heading and preserves the article excerpt
     ),
   );
   expect(points).toEqual(sourcePoints.map(({ content }) => content));
+  const figures = source.flatMap(({ blocks }) =>
+    blocks.filter((block) => block.figure),
+  );
+  expect(figures).toHaveLength(3);
+  expect(text('figure:has(.sb-news-diagram) figcaption')).toEqual(
+    figures.map(({ figure }) => figure),
+  );
+  expect(text('.sb-news-diagram li')).toEqual(
+    figures.flatMap(({ steps }) => steps),
+  );
   const snippets = source.flatMap(({ blocks }) =>
     blocks.filter((block) => block.code).map((block) => block.code),
   );

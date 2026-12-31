@@ -3736,7 +3736,10 @@
             "var(--local-cta-hover-ink, var(--clr-heading))",
             "var(--local-cta-hover-ink, var(--clr-link-hover))"
           ],
-          "--cta-gap": "#{space(8)}",
+          "--cta-gap": [
+            "#{space(8)}",
+            "0.5em"
+          ],
           "--cta-padding": [
             "#{space(12)} #{space(24)}",
             "#{space(8)} #{space(16)}",
@@ -3750,7 +3753,7 @@
           "--cta-border-radius": "skin",
           "--cta-color": "skin",
           "--cta-color-hover": "skin",
-          "--cta-gap": "skin",
+          "--cta-gap": "structure",
           "--cta-padding": "skin"
         },
         "customPropertySkins": {
@@ -4237,11 +4240,13 @@
           "--disclosure-color-hover": [
             "color-mix(in srgb, var(--clr-link) 92%, var(--clr-background))",
             "var(--clr-link)"
-          ]
+          ],
+          "--disclosure-padding-block-start": "0.5em"
         },
         "customPropertyLayers": {
           "--disclosure-color": "skin",
-          "--disclosure-color-hover": "skin"
+          "--disclosure-color-hover": "skin",
+          "--disclosure-padding-block-start": "structure"
         },
         "customPropertySkins": {
           "--disclosure-color": [

@@ -82,7 +82,7 @@ Keep checking accessible names, roles, focus, motion, contrast ratios and layout
 | `test:layout` | Checks CLS, console errors, media requests, overflow, font coverage and cold font bytes. Serving from `/emulsify-ui-kit/` catches asset URLs that would break on GitHub Pages. Air and Classic also check H1 sizing modifiers and flag H2s larger than the page title or short words split in headings at 375, 768 and 1280px. | PR in Air, Full in Classic and Structure only | 5–10 min |
 | `test:forced-colors` | Icons, boundaries and focus survive both forced color schemes. | Separate PR job in Air, with layout in Full | 1–2 min |
 | `test:text-spacing` | Increasing text spacing introduces no clipping. | Separate PR job in Air, with layout in Full | 1–2 min |
-| `test:states` | Hover, press, keyboard selection, menu and table interactions work. | PR, Chrome and Firefox | 3–10 min |
+| `test:states` | Hover, press, keyboard selection, menu and table interactions work. Empty fields keep their hint distinct from typed text in Air. | PR, Chrome and Firefox | 3–10 min |
 | `test:motion` | Paired entrances, exits, reduced motion and still fallbacks behave correctly. | PR, Chrome and Firefox | 3–8 min |
 | `test:glass` | Air surfaces, controls, backdrop groups and fallbacks work without leaking into other skins. | PR, two shards | 4–7 min each |
 | `test:pointer-light` | Pointer tracking and contrast under the highlight hold. | PR | 2–3 min |
@@ -103,7 +103,7 @@ The [starter checks](../.github/actions/install-starter/action.yml) pack the pin
 
 Full tests uses the [README setup](../README.md#3-enable-storybook-and-build) to [open each tool and guide](../tests/cli/verify-guides.mjs) in Chrome, check the live examples and press **Save draft** in Actions. It [builds each guide alone](../tests/cli/build-guides.sh) with essentials, audits standalone projects with and without guides, and checks that Drupal Classic keeps guide assets out of its runtime files.
 
-The [editor check](../tests/cli/verify-editors.mjs) installs a real Skin Builder download from each parent and checks its compiled CSS. Full tests also verifies that an edited step 97 project keeps all three tools on upgrade, and checks unlayered builds in all skins. `node scripts/verify-sdc.mjs` checks output paths and `node tests/cli/verify-structure.mjs` checks the built CSS.
+The [editor check](../tests/cli/verify-editors.mjs) installs a real Skin Builder download from each parent and checks its compiled CSS. Full tests also verifies that an edited step 97 project keeps all three tools on upgrade, and checks unlayered builds in all skins. `node scripts/verify-sdc.mjs` checks output paths and rejects any stylesheet in `components/`, `dist/` or `.out/` that references a `--lightningcss-` variable without defining it. Run `node tests/cli/verify-structure.mjs` to check the built structure CSS.
 
 Pages builds Storybook, Release checks versioning, and Create tokens runs only on manual dispatch.
 

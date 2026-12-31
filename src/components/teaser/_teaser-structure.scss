@@ -104,6 +104,10 @@ $stretched-hover: ':has(.teaser__heading-link--stretched:hover)';
     flex-wrap: wrap;
   }
 
+  .teaser__meta-item {
+    column-gap: 0.5em;
+  }
+
   .teaser__labels {
     min-inline-size: 0;
     max-inline-size: 100%;

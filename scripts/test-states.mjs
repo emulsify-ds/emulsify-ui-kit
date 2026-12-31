@@ -77,6 +77,12 @@ const controls = [
   },
   { story: 'forms-form-inputs--textfield', target: 'input[type=text]' },
   {
+    story: 'forms-form-inputs--textfield',
+    args: 'form_input__placeholder:Your name',
+    target: 'input[type=text]:placeholder-shown',
+    hint: true,
+  },
+  {
     story: 'forms-form-inputs--checkbox',
     args: 'inputType:checkboxes',
     target: 'input[type=checkbox]:enabled:not(:checked)',
@@ -187,10 +193,17 @@ async function sample(page, node, marker) {
 
 /** Ink is the paint on text-only controls. Teaser and choices paint on ::before. */
 async function appearance(page, node, control) {
-  const state = await node.evaluate((el, { card, pseudo, ink }) => {
+  const state = await node.evaluate((el, { card, pseudo, ink, hint }) => {
     const surface = card ? el.closest('.teaser') : el;
     const style = getComputedStyle(surface, pseudo);
     const ring = getComputedStyle(surface);
+    // A broken hint color can inherit the field ink and still pass contrast.
+    if (hint && getComputedStyle(el, '::placeholder').color === style.color) {
+      const state = el.matches(':hover') ? 'hover' : 'rest';
+      throw new Error(
+        `Hint matches typed text on ${el.matches(':focus') ? 'focus' : state}`,
+      );
+    }
     return {
       hover: el.matches(':hover'),
       focus: el.matches(':focus-visible'),
@@ -531,6 +544,30 @@ async function check(page, baseUrl, scenario, control) {
   return failures.length === 0;
 }
 
+/** An empty label and a screen-reader-only label must both leave the icon centered. */
+async function checkStructureIcons(page, baseUrl) {
+  const scenario = { skin: 'none', colorway: 'system', variation: 'light' };
+  for (const story of ['tooltip--tooltip', 'slider--slider']) {
+    await open(page, baseUrl, scenario, { story });
+    const offsets = await page.$$eval('.cta > .cta__icon', (icons) => {
+      const center = (element) => {
+        const { x, width } = element.getBoundingClientRect();
+        return x + width / 2;
+      };
+      return icons
+        .filter((icon) => icon.getClientRects().length)
+        .map((icon) => center(icon) - center(icon.parentElement));
+    });
+    assert.ok(offsets.length, `${story}: no visible icon buttons`);
+    for (const offset of offsets) {
+      assert.ok(
+        Math.abs(offset) < 1,
+        `${story}: icon off center by ${offset}px`,
+      );
+    }
+  }
+}
+
 /** Exercise the enhanced player without the package stylesheet. */
 async function checkWaveform(page, baseUrl) {
   for (const variation of ['light', 'dark']) {
@@ -632,7 +669,10 @@ async function run(baseUrl, coarse) {
     page.setDefaultTimeout(15000);
     if (!firefox && !coarse) {
       if (values.skin !== 'none') await checkPaint(page, baseUrl);
-      if (skins.includes('none')) await checkWaveform(page, baseUrl);
+      if (skins.includes('none')) {
+        await checkStructureIcons(page, baseUrl);
+        await checkWaveform(page, baseUrl);
+      }
     }
     for (const skin of skins) {
       const scenario = { skin, colorway: values.colorway, variation: 'dark' };
