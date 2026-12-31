@@ -49,7 +49,7 @@ jobs:
           - { check: cascade compatibility, unlayered: true }
           - { check: upgrade (Drupal step 97), upgrade: true }
           - { check: drupal-render (Drupal 12), platform: drupal, skin: air, drupal: '12.0.*', php: '8.5' }
-          - { check: drupal-render (Structure only), platform: drupal, skin: none, colorways: none, drupal: '11.4.*', php: '8.4' }
+          - { check: drupal-render (Structure only), platform: drupal, skin: none, colorways: none, extras: theming-guide, drupal: '11.4.*', php: '8.4' }
           - { check: install (Drupal Classic), platform: drupal, skin: classic, extras: actions-guide }
           - { check: install (Drupal Cast Iron), platform: drupal, colorways: cast-iron }
           - { check: install (Drupal two colorways), platform: drupal, colorways: 'sea-salt,pilot-light' }

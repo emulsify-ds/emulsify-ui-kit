@@ -75,6 +75,12 @@
       ],
       "directories": [
         {
+          "name": "storybook-kit",
+          "path": "./config/emulsify-core/storybook/kit",
+          "destinationPath": "./config/emulsify-core/storybook/kit",
+          "description": "Shared Storybook addons, preview behavior and Embed frames. The project owns main.js and preview.js alongside this folder."
+        },
+        {
           "name": "base",
           "path": "./src/base",
           "destinationPath": "./src/base",

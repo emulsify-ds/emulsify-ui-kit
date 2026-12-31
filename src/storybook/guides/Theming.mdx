@@ -93,7 +93,11 @@ Open a colorway variation to compare a Teaser card, a text field, and an Offcanv
 <Unstyled>
   <TwigStory
     template={layersPreview}
-    args={{ colorways: Object.entries(tokens.colorways).map(([name, { label }]) => ({ name, label })) }}
+    args={{
+      colorways: Object.keys(tokens.colorways).length
+        ? Object.entries(tokens.colorways).map(([name, { label }]) => ({ name, label }))
+        : [{ name: '', label: 'System' }],
+    }}
   />
 </Unstyled>
 

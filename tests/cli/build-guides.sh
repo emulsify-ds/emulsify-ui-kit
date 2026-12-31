@@ -29,10 +29,9 @@ while read -r guide; do
     export STARTER_EXTRAS="$guide"
     emulsify system install --repository "$GITHUB_WORKSPACE" --checkout emulsify-ci-system --yes --extras "$guide"
     node "$checks/verify-install.mjs"
-    node "$checks/setup-storybook.mjs"
     npm run tokens:build
     npm run storybook-build
-    node --input-type=module < "$checks/verify-guides.mjs"
+    node --input-type=module < "$checks/verify-storybook.mjs"
   )
   echo '::endgroup::'
 done <<< "$guides"

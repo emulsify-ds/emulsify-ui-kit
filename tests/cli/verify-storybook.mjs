@@ -1,5 +1,5 @@
 /**
- * @file Open the installed tools and guides in the standalone Storybook.
+ * @file Exercise installed stories, Docs, tools and guides in the starter.
  * Run via stdin from the starter root to resolve Core and Puppeteer there.
  */
 import assert from 'node:assert/strict';
@@ -85,6 +85,30 @@ async function checkExample(page, id) {
   }
 }
 
+/** A successful build can still leave the live example without behaviors. */
+async function checkAccordion(page) {
+  const toggle =
+    '.js-accordion__toggle[data-once~="emulsify-accordion-toggle"]';
+  await page.waitForSelector(toggle, { visible: true });
+  await page.focus(toggle);
+  for (const [key, expanded] of [
+    ['Enter', true],
+    ['Space', false],
+  ]) {
+    await page.keyboard.press(key);
+    const state = await page.$eval(toggle, (button) => {
+      const panel = document.getElementById(
+        button.getAttribute('aria-controls'),
+      );
+      return [
+        button.getAttribute('aria-expanded'),
+        panel.hasAttribute('hidden'),
+      ];
+    });
+    assert.deepEqual(state, [String(expanded), !expanded], key);
+  }
+}
+
 async function checkPage(browser, id, selector) {
   assert.ok(entries[id], `Missing Storybook page ${id}`);
   const page = await browser.newPage();
@@ -96,7 +120,9 @@ async function checkPage(browser, id, selector) {
   try {
     const mode = entries[id].type;
     await page.goto(`${server.baseUrl}/iframe.html?viewMode=${mode}&id=${id}`);
-    if (selector) {
+    if (id.startsWith('components-accordion--')) {
+      await checkAccordion(page);
+    } else if (selector) {
       await page.waitForSelector(selector, { visible: true });
       await page.waitForNetworkIdle();
       if (id === 'guides-theming--docs' && !entries['examples-home--home']) {
@@ -122,8 +148,16 @@ try {
   browser = await launch({
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
-  const selection = process.env.STARTER_EXTRAS || 'all';
-  const extras = selection === 'all' ? Object.keys(pages) : [selection];
+  const essentials = process.env.STARTER_ESSENTIALS === 'true';
+  if (!essentials) {
+    await checkPage(browser, 'components-accordion--accordion');
+    await checkPage(browser, 'components-accordion--docs');
+  }
+  const selection = process.env.STARTER_EXTRAS || (essentials ? 'all' : '');
+  const extras =
+    selection === 'all'
+      ? Object.keys(pages)
+      : selection.split(',').filter(Boolean);
   for (const extra of extras) {
     assert.ok(Object.hasOwn(pages, extra), `Unknown extra ${extra}`);
     await checkPage(browser, ...pages[extra]);

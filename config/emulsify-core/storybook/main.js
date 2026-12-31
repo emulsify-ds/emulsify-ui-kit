@@ -5,6 +5,7 @@
 import { fileURLToPath } from 'node:url';
 import { listSkins, resolveActiveSkin } from '@emulsify/core/skins';
 import { compileString } from 'sass';
+import kit, { extendConfig as extendKitConfig } from './kit/main.js';
 
 // Keep discovery order, including Examples stored under a component such as
 // Teaser. Sort Typography as if its three stories shared a component folder.
@@ -26,10 +27,7 @@ function toolRank({ title }) {
 }
 
 export default {
-  addons: [
-    '@storybook/addon-docs',
-    fileURLToPath(new URL('./colorway-toolbar/', import.meta.url)),
-  ],
+  ...kit,
   storySorts: [
     (a, b) => {
       if (
@@ -49,7 +47,8 @@ const sourcePath = fileURLToPath(
 ).replaceAll('\\', '/');
 const componentRoots = ['base/', 'layout/', 'components/'];
 
-export function extendConfig(config, { env }) {
+export function extendConfig(baseConfig, { env }) {
+  const config = extendKitConfig(baseConfig);
   const storyGlobs = config.stories.filter((glob) => typeof glob === 'string');
   const componentStories = componentRoots.flatMap((root) =>
     storyGlobs.filter((glob) => glob.startsWith(`${sourcePath}${root}`)),
@@ -109,7 +108,6 @@ export function extendConfig(config, { env }) {
         from: `${sourcePath}components/components.summary.json`,
         to: '/components.summary.json',
       },
-      { from: `${sourcePath}storybook/static/embed`, to: '/embed' },
     ],
     stories: [
       // Storybook builds the sidebar from story discovery order. Keep Welcome

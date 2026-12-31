@@ -32,7 +32,7 @@
 
 The kit previews all three [Storybook tools](../README.md#choose-storybook-tools). In an installed project, run `emulsify extra add tools` for all three or `emulsify extra add skin-builder` for one. Restart Storybook.
 
-For an installed project, [choose a guide by install name](../README.md#choose-storybook-guides) or run `emulsify extra add guides` for all eight Patterns pages, Theming and Placement. [Enable Storybook and build](../README.md#3-enable-storybook-and-build). Core discovers MDX in the `examples` root with Docs enabled. A build can succeed even if live examples lack the behavior shim or WordPress and standalone lack the attachment decorator.
+For an installed project, [choose a guide by install name](../README.md#choose-storybook-guides) or run `emulsify extra add guides` for all eight Patterns pages, Theming and Placement. [Enable Storybook and build](../README.md#3-enable-storybook-and-build). Core discovers MDX in the `examples` root with Docs enabled. [Check the live examples](#verify-installed-previews) in the browser after building.
 
 1. Add the story or MDX page, templates, styles, helpers and tests. Use an `sb-` stylesheet for optional styles so Base builds without the tool.
 2. In [system.emulsify.json](../system.emulsify.json), add an item to the variant’s `extras.items`. Set `name`, `label`, `description` and `group`. Use `tools`, `guides` or declare a new group in `extras.groups`. List the item’s `files` and `directories`, including files nested under shared folders. List required components in `dependency`. Declare shared files in every extra that uses them. For example, both builders list `src/base/utility/sb-builder-controls.scss` so their button rows keep their spacing when installed separately.
@@ -76,7 +76,13 @@ To check a branch, open **Actions → Deploy Emulsify site to Pages → Run work
 
 ## Verify installed previews
 
-In [current starters](../README.md#start-from-todays-starters), register Docs, keep Core’s static asset directories and merge the preview annotations. WordPress and standalone need the [attachment decorator](../README.md#attach-preview-behaviors-outside-drupal). Check that the Hero image loads and that Accordion responds to Enter and Space on a direct visit, after a Controls change and in Docs.
+The CLI installs `config/emulsify-core/storybook/kit/` for every project, including Structure only. The [two project files](../README.md#3-enable-storybook-and-build) load it when present and let Storybook start before the kit is installed. Keep project customizations alongside `kit/` so an update can refresh the shared files.
+
+- [`kit/main.js`](../config/emulsify-core/storybook/kit/main.js) registers Docs and the toolbar addon. It keeps Core’s static directories for photos and other assets and serves the [local Embed frames](../config/emulsify-core/storybook/kit/embed/) under `/embed`.
+- [`kit/preview.js`](../config/emulsify-core/storybook/kit/preview.js) sets up the skin, colorway and variation controls, including draft previews. It reads the installed colorway names, order and default from generated tokens. Canvas supplies a `main` landmark unless a story sets `parameters.hasPageMain`. Docs manages its own landmarks.
+- The preview makes `Drupal.behaviors` and `once` available before direct story imports. It reads `project.platform` from `project.emulsify.json`. Core attaches behaviors for Drupal. For WordPress and standalone Twig, the preview loads the kit’s shim and attaches behaviors after render and when Controls replace the markup. The [site’s scripts](../README.md#load-component-behaviors-outside-drupal) load separately.
+
+In Canvas and Docs, switch skin and colorway, check Hero’s photo and play Embed. Open Accordion directly and use Enter to expand an item and Space to collapse it. Repeat after changing a control and returning from another story. For accessibility scans, [load axe inside the Embed frames](2.0/160/README.md#make-the-embed-story-testable).
 
 ## Compare Storybook builds
 

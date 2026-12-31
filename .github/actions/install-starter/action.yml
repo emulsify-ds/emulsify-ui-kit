@@ -10,6 +10,10 @@ runs:
     - name: Install starter
       shell: bash
       run: emulsify init "$STARTER_NAME" . --platform "$STARTER_PLATFORM" --yes
+    - name: Add the project's two Storybook files until the starters ship them
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: cp "$GITHUB_WORKSPACE"/tests/cli/storybook/{main,preview}.js config/emulsify-core/storybook/
     - name: Keep a clean standalone starter for individual guide installs
       if: env.STARTER_ESSENTIALS == 'true'
       working-directory: ${{ env.STARTER_DIRECTORY }}
@@ -33,6 +37,9 @@ runs:
       working-directory: ${{ env.STARTER_DIRECTORY }}
       shell: bash
       run: |
+        for file in main.js preview.js; do
+          cmp "$GITHUB_WORKSPACE/tests/cli/storybook/$file" "config/emulsify-core/storybook/$file"
+        done
         node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
         node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" "$STARTER_SKIN"
     - name: Add and remove the tools on a full standalone install
@@ -68,14 +75,11 @@ runs:
         console.log(specifier);
         NODE
         )"
-        packages=("@emulsify/core@$core_source" 'style-dictionary@^5.8.0')
-        if [[ "$STARTER_ESSENTIALS" == true ]]; then
-          version=$(node -p "require(process.env.GITHUB_WORKSPACE + '/package.json').devDependencies.storybook")
-          packages+=('@drupal/once@1.0.1' "storybook@$version" "@storybook/addon-docs@$version")
-          npm pkg delete scripts.tokens:transform scripts.style-dictionary:build
-        fi
+        version=$(node -p "require(process.env.GITHUB_WORKSPACE + '/package.json').devDependencies.storybook")
+        npm pkg delete scripts.tokens:transform scripts.style-dictionary:build
         # Starters don't inherit the kit's npm 12 permission for the Core Git pin.
-        npm install --allow-git=root --no-save "${packages[@]}"
+        npm install --allow-git=root --no-save "@emulsify/core@$core_source" 'style-dictionary@^5.8.0' \
+          '@drupal/once@1.0.1' "storybook@$version" "@storybook/addon-docs@$version"
     - name: Rebuild installed tokens and verify the selected sources
       working-directory: ${{ env.STARTER_DIRECTORY }}
       shell: bash
@@ -99,7 +103,7 @@ runs:
         node src/tokens/check-tokens.mjs
         npm run colorway:remove -- tide-pool
         node "$GITHUB_WORKSPACE/tests/cli/verify-tokens.mjs"
-    - name: Add Classic and enable the documented Storybook previews
+    - name: Add Classic for the Skin Builder checks
       if: env.STARTER_ESSENTIALS == 'true'
       working-directory: ${{ env.STARTER_DIRECTORY }}
       shell: bash
@@ -107,7 +111,6 @@ runs:
         emulsify skin add classic
         node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" air classic
         npm run tokens:build
-        node "$GITHUB_WORKSPACE/tests/cli/setup-storybook.mjs"
     - name: Audit standalone installs with and without guides
       if: env.STARTER_PLATFORM == 'none'
       working-directory: ${{ env.STARTER_DIRECTORY }}
@@ -121,20 +124,18 @@ runs:
           npm run build
           node "$GITHUB_WORKSPACE/scripts/verify-sdc.mjs"
           node "$GITHUB_WORKSPACE/tests/cli/verify-structure.mjs"
-          npm run storybook-build
+        elif [ "$STARTER_PLATFORM" = none ]; then
+          npm run build --if-present
         else
-          if [ "$STARTER_PLATFORM" = none ]; then
-            npm run build --if-present
-          else
-            npm run build
-          fi
-          npm run storybook-build --if-present
+          npm run build
         fi
-    - name: Open all tools and guides and exercise the Actions example
-      if: env.STARTER_ESSENTIALS == 'true'
+        npm run storybook-build
+    - name: Exercise Accordion in Canvas and Docs and check installed tools and guides
       working-directory: ${{ env.STARTER_DIRECTORY }}
+      env:
+        PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
       shell: bash
-      run: node --input-type=module < "$GITHUB_WORKSPACE/tests/cli/verify-guides.mjs"
+      run: node --input-type=module < "$GITHUB_WORKSPACE/tests/cli/verify-storybook.mjs"
     - name: Build each guide separately with essentials
       if: env.STARTER_ESSENTIALS == 'true'
       working-directory: ${{ env.STARTER_DIRECTORY }}

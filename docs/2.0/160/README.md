@@ -14,9 +14,11 @@ We prepared Storybook before handing over each theme. We matched Core's Storyboo
 
 ### Make the Embed story testable
 
-The bare starter lacked the local video frame. The first scan reported Embed and two Kitchen Sink stories out of 83. For preview builds, copy [both example pages](../../../src/storybook/static/embed) to `config/emulsify-core/storybook/embed/`. Put Pa11y's own `axe.min.js` there and load it with `<script src="./axe.min.js"></script>` in each frame so axe can inspect the frame contents. Resolve that file from the installed runner with `require.resolve('axe-core/axe.min.js', { paths: [require.resolve('pa11y')] })`. Keep this out of deployed theme assets.
+The bare starter lacked the local video frame. The first scan reported Embed and two Kitchen Sink stories out of 83. For the trial, we copied both example pages to `config/emulsify-core/storybook/embed/`. Since step 177, the [installed Storybook setup](../../../README.md#3-enable-storybook-and-build) serves [both pages](../../../config/emulsify-core/storybook/kit/embed/) directly.
 
-In `config/emulsify-core/storybook/main.js`, append the directory through the project extension. Preserve any existing extensions. Replacing `staticDirs` hid Teaser's example photo in the first trial. The second setup preserved Core’s static directories and served both images and frames.
+For an accessibility scan, put Pa11y's own `axe.min.js` alongside both pages in the temporary build’s `embed/` directory. Load it with `<script src="./axe.min.js"></script>` in each frame so axe can inspect the frame contents. Resolve that file from the installed runner with `require.resolve('axe-core/axe.min.js', { paths: [require.resolve('pa11y')] })`. Keep this out of deployed theme assets.
+
+Replacing `staticDirs` hid Teaser's example photo in the first trial. The second trial used the following extension to preserve Core’s static directories and serve both images and frames. The kit now supplies this extension.
 
 ```js
 import { fileURLToPath } from 'node:url';

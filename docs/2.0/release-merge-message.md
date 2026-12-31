@@ -18,6 +18,8 @@ and download its token file for src/colorways. Skin Builder starts from Air or C
 Download the changes as a .skin.json file and install it with skin:new --from and skin:use.
 Base and Layout require no components. Select components with their runtime dependencies
 or use --all. Installs omit utility tests and keep sample media under 1 MB.
+Load the installed Storybook setup from the project's main.js and preview.js.
+The kit supplies Docs, toolbar controls, Embed frames and preview behaviors on all three platforms.
 Choose --extras tools for Icon Browser and both builders or --extras guides for eight
 Patterns pages, Theming and Placement. Add one later with emulsify extra add and its name.
 CI imports every story file and checks both builders on the Storybook dev server.
