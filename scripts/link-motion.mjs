@@ -1,5 +1,5 @@
 /**
- * @file Sample the underlines painted by Text, Main Navigation and clean CTA links.
+ * @file Sample the underlines painted by Text, Main Navigation, clean CTA and Byline links.
  */
 import assert from 'node:assert/strict';
 
@@ -7,6 +7,8 @@ const text = '.text a[href="#visiting-hours"]';
 const main =
   '.js-main-nav .base-menu__link[href]:not([aria-current]) .base-menu__link-text';
 const clean = 'a.cta[data-cta-variant="clean"] .cta__label .cta__text';
+const author = '.byline__author';
+const permalink = '.byline__permalink';
 
 // Observe the actual effect in the preview. Matching keyframes alone could
 // still hide a discrete jump, and the effect can finish between driver calls.
@@ -134,7 +136,8 @@ async function checkPair(context, selector, lines, dir, read) {
       const state = await read(focus);
       if (lines > 1 && skin !== 'none' && !reduced)
         assert.ok(state.clone, label);
-      checkSize(context, state, selector === text, active, dir, label);
+      const sweep = selector === text || selector === author;
+      checkSize(context, state, sweep, active, dir, label);
     }
   }
 }
@@ -146,12 +149,17 @@ export async function checkLinkMotion(context) {
     ['components-typography-text--text', text],
     ['components-navigation-main--main', main],
     ['components-cta--cta', clean, 'ctaStyle:clean'],
+    ['components-byline--byline', author],
+    ['components-byline--byline', permalink],
   ]) {
     await open(story, selector, args);
     const sample = await page.evaluateHandle(observe, selector);
     const read = (focus) =>
       sample.evaluate((measure, key) => measure(key), focus);
-    for (const lines of [1, 2, 3])
+    // Byline uses a single inline-block target even when the name wraps.
+    const fragments =
+      selector === author || selector === permalink ? [1] : [1, 2, 3];
+    for (const lines of fragments)
       for (const dir of ['ltr', 'rtl'])
         await checkPair(context, selector, lines, dir, read);
     // Puppeteer's print and forced color emulation require Chromium.

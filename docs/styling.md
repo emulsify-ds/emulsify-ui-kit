@@ -210,6 +210,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Back to Top | Updated. The link appears on scroll and its label appears on hover or focus. | Fade the label and the scroll-state reveal. The observer fallback appears immediately to avoid a flash. Jump directly to the destination. |
 | Base Navigation | Updated. Scroll controls appear at either end of a long menu. | Fade controls. Clear them immediately for keyboard focus. |
 | Breadcrumbs | Animated. Base reveals scroll controls around the current page. | Fade controls. Navigation stays direct. |
+| Byline | Author links sweep their underline on hover or focus. A linked date keeps the surrounding ink and grows an underline. | Names keep a static underline. The date underline appears immediately on hover or focus. |
 | Callout | Still. The message has no toggle. | CTA handles actions. |
 | Banner | Still. Media and actions own their states. | Video and CTA handle feedback. |
 | Code | Updated. Toolbar controls and the copy result fade in. | Fade without movement. Announce the result immediately. |
