@@ -20,7 +20,7 @@ const functionCalls = new RegExp(
   'gu',
 );
 const includeCalls =
-  /@include\s+(?:[\w-]+\.)?(?:typography\(\s*(['"]?)(\$?[\w-]+)\1\s*\)|([\w-]+)(?=\s*[(;]))/gu;
+  /@include\s+(?:[\w-]+\.)?(?:typography\(\s*(['"]?)(\$?[\w-]+)\1\s*(?=[,)])|([\w-]+)(?=\s*[(;]))/gu;
 const eachList = /@each\s+([\w$,\s-]+?)\s+in\s*\(([^{}]+?)\)\s*\{/gu;
 const focusTokens = [
   '--clr-focus',

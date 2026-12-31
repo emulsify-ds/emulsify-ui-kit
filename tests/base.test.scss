@@ -246,7 +246,7 @@
         font-family: var(--ff-heading, system-ui, sans-serif);
         font-weight: var(--fw-primary-bold, 700);
         line-height: var(--lh-heading-h1, 1.5);
-        font-size: var(--fs-h1, 2rem);
+        font-size: clamp(var(--fs-h1-min, 2rem), 1.45rem + 3.4cqi, var(--fs-h1, 2rem));
         letter-spacing: var(--ls-h1, 0);
       }
     }

@@ -65,7 +65,9 @@ const scaleGroups = {
   '--fs-body': matching(
     /^--fs-(tiny|x-small|caption|small|body|lead|label|subhead|legend|required|hero-text-max)$/u,
   ),
-  '--fs-h1': matching(/^--fs-(h[1-5]|display|hero|hero-min|uber|colossus)$/u),
+  '--fs-h1': matching(
+    /^--fs-(h[1-5]|h[1-4]-min|display|hero|hero-min|uber|colossus)$/u,
+  ),
   '--lh-h1': matching(/^--lh-((heading-)?h[1-5]|display|hero|uber|colossus)$/u),
   '--space-16': matching(/^--space-\d+$/u),
   '--mo-distance-md': matching(/^--mo-distance-/u),

@@ -1,7 +1,14 @@
+@use 'sass:list';
+@use 'sass:map';
 @use '../tokens/maps' as *;
 @use '../utility/safe-map-get' as *;
 
 @function font-size($size) {
+  // A size-only override should scale exactly like its full type style.
+  @if list.index((h1, h2, h3, h4), $size) {
+    @return map.get($typography, $size, 'font-size');
+  }
+
   @return var(
     --fs-#{$size},
     safe-map-get($font-sizes, $size, 'font size', 'font-size')
@@ -37,11 +44,14 @@
 }
 
 // Composite styles carry typography only. Resolve color in the caller's colorway.
-@mixin typography($style) {
+// When a rule already sets a type style, emit only the differences.
+@mixin typography($style, $from: null) {
   $properties: safe-map-get($typography, $style, 'type style', 'typography');
 
   @each $property, $value in $properties {
-    #{$property}: $value;
+    @if not $from or map.get($typography, $from, $property) != $value {
+      #{$property}: $value;
+    }
   }
 }
 

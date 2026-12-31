@@ -93,6 +93,8 @@ test('linked sizes, gaps and times use editor units and preserve their proportio
   });
   expect(edit('--fs-h1', 72)).toMatchObject({
     '--fs-h5': '1.96875rem',
+    '--fs-h4-min': '1.875rem',
+    '--fs-h1-min': '3.1875rem',
     '--fs-h1': '4.5rem',
   });
   expect(edit('--lh-h1', 180)).toMatchObject({

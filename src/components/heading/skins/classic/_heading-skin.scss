@@ -16,14 +16,13 @@
   }
 
   #{$ancestor} :is(h1, h2, h3, h4, h5, h6):where(.heading) {
-    @each $size in (h1, h2, h3, h4, h5) {
-      &:where([data-heading-style='#{$size}']) {
-        @include typography($size);
-      }
-    }
+    // H5 and H6 share a style. Larger levels change only the metrics.
+    @include h5;
 
-    &:where([data-heading-style='h6']) {
-      @include h5;
+    @each $size in (h1, h2, h3, h4) {
+      &:where([data-heading-style='#{$size}']) {
+        @include typography($size, $from: h5);
+      }
     }
 
     &:where([data-heading-style='display']) {
