@@ -1,7 +1,7 @@
 {
 "version":"2.0.0",
 "componentIdFormat":"<theme machine name>:<name>",
-"note":"Check installation. See components.json for contracts.",
+"note":"Whole kit. Check emulsify component list --installed. See components.json for contracts.",
 "components":[
 {"name":"accordion","title":"Accordion","description":"A group of independently expandable panels with optional bulk controls.","group":"Components","status":"stable","path":"src/components/accordion","includes":["cta","heading","text"],"docs":"src/components/accordion/accordion.docs.js","whenToUse":["Group related questions and answers under headings readers can scan.","Let readers open several sections at once, such as borrowing and renewal instructions.","Offer Expand all and Collapse all when readers may need to read a longer set together."],"whenNotToUse":["Show essential instructions in Text so readers can see them immediately.","Use Process List for a sequence of steps or dated milestones that should stay visible.","Use Disclosures for a few short sections without their own headings.","Use Tabs when readers should switch between one panel at a time.","Use Offcanvas when a button needs to open a named dialog."]},
 {"name":"action-menu","title":"Action Menu","description":"Shows related actions in a card with an optional header.","group":"Components","status":"experimental","path":"src/components/action-menu","includes":["cta","icon","tooltip"],"docs":"src/components/action-menu/action-menu.docs.js","whenToUse":["Group row actions or sharing options."],"whenNotToUse":["Use Select for a value or Offcanvas for a form."]},

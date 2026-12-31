@@ -99,7 +99,7 @@ When updating the kit, pin the head of Core’s `codex/release-5.0.0` by HTTPS c
 
 Edit source. Regenerate `components/`, `dist/` and `.out/` through the build.
 
-In a theme, choose from `src/components/components.summary.json` and read the matching entry in `src/components/components.json` for props, slots, styling and docs. Check it is installed. Use `<theme machine name>:<name>`. [Example](README.md#use-installed-components)
+In a theme, [read the installed guide](docs/agents/using-the-kit.md) at `docs/emulsify-ui-kit.md`. Run `emulsify component list --installed`, choose from `src/components/components.summary.json` and read the matching entry in `src/components/components.json` for props, slots, styling and docs. Use `<theme machine name>:<name>`. [Example](README.md#use-installed-components)
 
 ## Component contract
 

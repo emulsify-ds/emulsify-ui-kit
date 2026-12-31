@@ -12,7 +12,7 @@ import {
   readFileSync,
   statSync,
 } from 'node:fs';
-import { dirname, relative, resolve, sep } from 'node:path';
+import { basename, dirname, relative, resolve, sep } from 'node:path';
 import { test } from 'node:test';
 import { toId } from 'storybook/internal/csf';
 import { loadCsf } from 'storybook/internal/csf-tools';
@@ -76,10 +76,15 @@ test('guide links resolve with matching case', () => {
       .sort()
       .map((file) => resolve(root, file)),
   ];
+  checkLinks(files);
+});
+
+function checkLinks(files, installed) {
   const documents = new Map();
   const read = (file) => {
     if (!documents.has(file)) {
-      documents.set(file, marked.lexer(readFileSync(file, 'utf8')));
+      const source = installed ? installed.get(file) : file;
+      documents.set(file, marked.lexer(readFileSync(source, 'utf8')));
     }
     return documents.get(file);
   };
@@ -95,7 +100,7 @@ test('guide links resolve with matching case', () => {
       const target = path
         ? resolve(dirname(source), decodeURIComponent(path))
         : source;
-      if (!existsWithExactCase(target)) {
+      if (installed ? !installed.has(target) : !existsWithExactCase(target)) {
         issues.push(`${label} has a missing path or mismatched case`);
       } else if (fragment && markdownPath.test(target)) {
         if (!headingAnchors(read(target)).has(decodeURIComponent(fragment))) {
@@ -106,7 +111,7 @@ test('guide links resolve with matching case', () => {
   }
 
   assert.equal(issues.length, 0, issues.join('\n'));
-});
+}
 
 test('the kit declares GPL version 2 or later and ships the version 2 text', () => {
   const read = (path) => readFileSync(resolve(root, path), 'utf8');
@@ -237,6 +242,38 @@ const guides = ['skin', 'colorway'].map((name) =>
 );
 const read = (path) => readFileSync(resolve(root, path), 'utf8');
 const orchard = 'tests/fixtures/orchard';
+
+test('the three theme guides can be read without the kit repository', () => {
+  const guide = read('docs/agents/using-the-kit.md');
+  assert.ok(guide.trimEnd().split('\n').length < 120);
+  assert.match(
+    guide.split('\n')[0],
+    /AGENTS\.md.*CLAUDE\.md.*docs\/emulsify-ui-kit\.md/,
+  );
+  const { variants } = JSON.parse(read('system.emulsify.json'));
+  for (const { files } of variants) {
+    // Resolve links from their installed paths, including the renamed entry point.
+    const installed = new Map(
+      files
+        .filter(({ path }) => path.startsWith('./docs/agents/'))
+        .map(({ path, destinationPath }) => [
+          resolve(root, destinationPath),
+          resolve(root, path),
+        ]),
+    );
+    assert.deepEqual(
+      installed,
+      new Map([
+        [
+          resolve(root, 'docs/emulsify-ui-kit.md'),
+          resolve(root, 'docs/agents/using-the-kit.md'),
+        ],
+        ...guides.map((file) => [resolve(root, 'docs', basename(file)), file]),
+      ]),
+    );
+    checkLinks(installed.keys(), installed);
+  }
+});
 
 test('the skin guide quotes the tested Orchard files and the real slot', () => {
   const examples = marked

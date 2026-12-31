@@ -193,6 +193,8 @@ Remove a guide with `emulsify extra remove navigation-guide`. Other guides keep 
 
 ## Use installed components
 
+The CLI installs [the theme guide](agents/using-the-kit.md) at `docs/emulsify-ui-kit.md` alongside `docs/create-a-skin.md` and `docs/create-a-colorway.md`. To point an agent there, copy the first instruction from the guide into your project’s `AGENTS.md` or `CLAUDE.md`. Your project owns both files.
+
 The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the project's machine name, such as `'my_theme:cta'`. Use the installed ID in your own templates.
 
 ```twig
@@ -202,7 +204,7 @@ The installer rewrites a source ID such as `'emulsify-ui-kit:cta'` to the projec
 }, with_context: false) }}
 ```
 
-In an installed theme, use `src/components/components.summary.json` to choose a component or layout. Then read its entry in `src/components/components.json` for props, slots, styling, and docs. For example, run `jq '.components[] | select(.name == "teaser")' src/components/components.json`. Both indexes list the full kit. Check the theme's source to see which entries are installed. [Published summary](https://emulsify-ds.github.io/emulsify-ui-kit/components.summary.json) · [Full component index](https://emulsify-ds.github.io/emulsify-ui-kit/components.json)
+In an installed theme, use `src/components/components.summary.json` to choose a component or layout. Then read its entry in `src/components/components.json` for props, slots, styling, and docs. For example, run `jq '.components[] | select(.name == "teaser")' src/components/components.json`. Both indexes list the full kit. Run `emulsify component list --installed` to see your selection. Check the component directory for nested components that came with a parent. [Published summary](https://emulsify-ds.github.io/emulsify-ui-kit/components.summary.json) · [Full component index](https://emulsify-ds.github.io/emulsify-ui-kit/components.json)
 
 In Storybook, browse Components and its Forms and Navigation subgroups, or find Container, Grid, and Placeholder under Layout. [Getting Started](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/docs/guides-getting-started--docs)
 

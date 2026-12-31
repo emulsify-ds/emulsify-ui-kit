@@ -103,6 +103,8 @@ The render jobs also open a Drupal page and a WordPress post in Chrome with each
 
 The [starter checks](../.github/actions/install-starter/action.yml) pack the pinned CLI. The PR builds the Drupal starter with Air and all colorways, switches skins, removes unused assets and reinstalls. Full tests adds Classic, Structure only with System and the Theming guide, individual and paired colorways, WordPress with Icon Browser alone and standalone Twig. Standalone essentials selects `--extras all`. The full standalone install starts without extras and checks that adding and removing `tools` restores the exact lockfile. Every install checks file ownership and excludes unselected extras.
 
+CI compares `emulsify component list --json` with the lock and checks that all three [theme guides](agents/using-the-kit.md) install with the project’s component IDs. The docs tests resolve links at the guides’ installed paths.
+
 CI adds the [two project files](existing-projects.md#3-enable-storybook-and-build) before installing the kit. The install checks verify that the CLI preserves them and installs the shared setup under `kit/`. The [Storybook check](../tests/cli/verify-storybook.mjs) opens the selected tools and guides in Chrome. On `--all` installs it also exercises Accordion with Enter and Space in Canvas and Docs.
 
 Full tests opens each tool and guide in standalone essentials, checks the live examples and presses **Save draft** in Actions. It [builds each guide alone](../tests/cli/build-guides.sh) with essentials, audits standalone projects with and without guides, and checks that Drupal Classic keeps guide assets out of its runtime files.

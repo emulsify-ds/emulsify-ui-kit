@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
   "componentIdFormat": "<theme machine name>:<name>",
-  "note": "Lists component and layout contracts, including their styling API. An installed theme may contain only some of these entries.",
+  "note": "Contracts and styling for the whole kit. Run emulsify component list --installed to check your theme.",
   "components": [
     {
       "name": "accordion",
