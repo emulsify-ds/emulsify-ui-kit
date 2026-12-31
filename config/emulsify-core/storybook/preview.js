@@ -3,7 +3,16 @@
  */
 
 import { createElement, Fragment } from 'react';
-import { DocsPage, useOf } from '@storybook/addon-docs/blocks';
+import {
+  Controls,
+  Description,
+  DocsPage,
+  Primary,
+  Stories,
+  Subtitle,
+  Title,
+  useOf,
+} from '@storybook/addon-docs/blocks';
 import componentIndex from '../../../src/components/components.json';
 import { componentStatusNotice } from '../../../src/util/component-docs.js';
 import { parameters as kitParameters } from './kit/preview.js';
@@ -15,12 +24,16 @@ export {
 } from './kit/preview.js';
 
 /**
- * Adds the maturity notice before Storybook's default Autodocs page.
+ * Show the live component before the integration and reference material.
  *
- * @returns {React.Element} The default Docs page with any status notice.
+ * @returns {React.Element} The component or layout page, or standard Autodocs.
  */
 function ComponentDocsPage() {
   const { preparedMeta } = useOf('meta', ['meta']);
+  if (!/^(Components|Layout)\//u.test(preparedMeta.title)) {
+    return createElement(DocsPage);
+  }
+
   const notice = componentStatusNotice(
     componentIndex.components,
     preparedMeta.parameters.fileName ?? '',
@@ -28,6 +41,8 @@ function ComponentDocsPage() {
   return createElement(
     Fragment,
     null,
+    createElement(Title),
+    createElement(Subtitle),
     notice &&
       createElement(
         'aside',
@@ -42,7 +57,10 @@ function ComponentDocsPage() {
         createElement('strong', null, notice.label),
         createElement('p', null, notice.description),
       ),
-    createElement(DocsPage),
+    createElement(Primary),
+    createElement(Description, { of: 'meta' }),
+    createElement(Controls),
+    createElement(Stories, { includePrimary: false }),
   );
 }
 
