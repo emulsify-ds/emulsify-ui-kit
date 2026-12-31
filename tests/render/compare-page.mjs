@@ -105,6 +105,9 @@ try {
     );
     if (!/@layer emulsify\.platform\s*\{[^}]*--wp--preset--/.test(styles))
       errors.push('Missing WordPress global styles in the platform layer');
+    const button = await measure(cms, '.wp-block-button .wp-element-button');
+    if (button.backgroundColor === 'rgba(0, 0, 0, 0)')
+      errors.push('WordPress core Button lost its background fill');
   }
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(
