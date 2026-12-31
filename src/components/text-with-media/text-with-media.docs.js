@@ -118,7 +118,7 @@ Map a block's heading and media metadata. Sanitize its copy in PHP with \`$conte
 
 The shared Container applies inherited color roles. Set \`--grid-spacing\` to customize the Side by Side gutter. Spotlight exposes these hooks on the wrapper or an ancestor.
 
-- \`--text-with-media-spotlight-overlap\` sets the shared width of the media and panel. It defaults to spacing steps 32, 48, and 64 at the medium, large, and extra-large container breakpoints and is capped at 12% of the content width.
+- \`--text-with-media-spotlight-overlap\` sets the shared width of the media and panel. It defaults to \`--space-32\`, \`--space-48\`, and \`--space-64\` at the medium, large, and extra-large container breakpoints and is capped at 12% of the content width.
 - \`--text-with-media-spotlight-background\` defaults to the current raised surface role, \`--clr-layer\`.
 - \`--text-with-media-spotlight-shadow\` defaults to a shadow mixed from the colorway's \`--clr-body\`.
 - \`--text-with-media-padding-spotlight\` adjusts the Spotlight panel padding and its default overlap. It follows the panel's responsive spacing when unset.

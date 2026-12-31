@@ -1,7 +1,7 @@
 {
   "name": "emulsify-ui-kit",
   "version": "2.0.0",
-  "description": "Emulsify UI Kit is the default Emulsify system that include design token integration with Figma.",
+  "description": "Twig components, design tokens and Storybook examples for Drupal, WordPress and standalone Twig projects.",
   "type": "module",
   "engines": {
     "node": ">=26.13.0"
@@ -9,8 +9,8 @@
   "scripts": {
     "a11y": "npm run storybook-build && node scripts/storybook-order.mjs && node scripts/a11y-variants.mjs",
     "api:baseline": "node scripts/api-manifest.mjs",
-    "audit": "sh -c 'node_modules/@emulsify/core/scripts/audit.js \"$@\"; status=$?; printf \"\\nAudit docs: https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md\\n\"; exit $status' --",
-    "audit:twig-stories": "sh -c 'node_modules/@emulsify/core/scripts/audit-twig-stories.js \"$@\"; status=$?; printf \"\\nMigration docs: https://github.com/emulsify-ds/emulsify-core/blob/codex/release-5.0.0/docs/migration-5x.md\\n\"; exit $status' --",
+    "audit": "sh -c 'node_modules/@emulsify/core/scripts/audit.js \"$@\"; status=$?; printf \"\\nAudit docs: https://github.com/emulsify-ds/emulsify-core/blob/main/docs/migration-5x.md\\n\"; exit $status' --",
+    "audit:twig-stories": "sh -c 'node_modules/@emulsify/core/scripts/audit-twig-stories.js \"$@\"; status=$?; printf \"\\nMigration docs: https://github.com/emulsify-ds/emulsify-core/blob/main/docs/migration-5x.md\\n\"; exit $status' --",
     "build": "npm run ensure-dist && vite build --config node_modules/@emulsify/core/config/vite/vite.config.js",
     "postbuild": "rm -f dist/.emulsify-mirror-state.json",
     "components:index": "node scripts/components-index.mjs",
@@ -78,8 +78,16 @@
     "type": "git",
     "url": "git+https://github.com/emulsify-ds/emulsify-ui-kit.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "emulsify",
+    "design-system",
+    "design-tokens",
+    "twig",
+    "storybook",
+    "drupal",
+    "wordpress"
+  ],
+  "author": "Emulsify UI Kit contributors",
   "license": "GPL-2.0-or-later",
   "bugs": {
     "url": "https://github.com/emulsify-ds/emulsify-ui-kit/issues"

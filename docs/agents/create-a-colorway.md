@@ -17,14 +17,14 @@ nvm use
 npm ci
 ```
 
-In an **installed theme**, start from the [Structure only install](../../README.md#start-with-structure-only). Check Node 26.13 or later on the 26 line and inspect `package.json`.
+In an **installed theme**, start from the [Structure only install](../existing-projects.md#start-with-structure-only). Check Node 26.13 or later on the 26 line and inspect `package.json`.
 
 ```sh
 nvm use 26
 npm pkg get scripts
 ```
 
-Add missing entries and replace a legacy starter `tokens:build` that calls `tokens:transform` and `style-dictionary:build`. Preserve equivalent project wrappers. Use the [installed token setup](../../README.md#rebuild-tokens-in-an-installed-theme) and [two Storybook files](../../README.md#3-enable-storybook-and-build).
+Add missing entries and replace a legacy starter `tokens:build` that calls `tokens:transform` and `style-dictionary:build`. Preserve equivalent project wrappers. Use the [installed token setup](../existing-projects.md#rebuild-tokens-in-an-installed-theme) and [two Storybook files](../existing-projects.md#3-enable-storybook-and-build).
 
 ```sh
 npm install -D 'style-dictionary@^5.8.0'
@@ -62,7 +62,7 @@ In an installed theme, run `emulsify extra add colorway-builder` and restart Sto
 
 1. Open **Guides → Colorway Builder**. Enter the slug and confirm its display label.
 2. Enter the five seeds. Review the adjustment notes, side-by-side previews and **Contrast Details**. Use **Fine-tune** to adjust individual roles if necessary.
-3. With the [toolbar addon](../../README.md#preview-colorways-in-storybook), choose **Apply to Storybook**. Try both variations in a component and a full page. **Remove Preview** restores installed choices. A saved draft or preview is local to the browser.
+3. With the [toolbar addon](../existing-projects.md#preview-colorways-in-storybook), choose **Apply to Storybook**. Try both variations in a component and a full page. **Remove Preview** restores installed choices. A saved draft or preview is local to the browser.
 4. Choose **Download**. Save the tokens file under `src/colorways/` with the exact slug and `.tokens.json` suffix. Rebuild as below and restart Storybook. To revise the draft, use **Open a Colorway**. [Builder and exports](../styling.md#colorway-builder)
 
 ## 4. Read and adjust the recipe

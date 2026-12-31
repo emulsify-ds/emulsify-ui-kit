@@ -320,7 +320,7 @@ test('only the documented guides install, each with its own example', () => {
     directory + 'Theming.mdx',
     directory + 'Placement.mdx',
   ]);
-  const readme = read('README.md');
+  const installation = read('docs/existing-projects.md');
   const { extras, structureImplementations } = manifest.variants[0];
   const project = JSON.parse(read('project.emulsify.json'));
   const examples = ({ name }) => name === 'examples';
@@ -333,7 +333,7 @@ test('only the documented guides install, each with its own example', () => {
     const docs = files.filter((path) => path.endsWith('.mdx'));
     assert.equal(docs.length, 1, item.name);
     assert.ok(pages.delete(docs[0]), docs[0]);
-    assert.ok(readme.includes('| `' + item.name + '` |'), item.name);
+    assert.ok(installation.includes('| `' + item.name + '` |'), item.name);
     if (docs[0].includes('/patterns/')) {
       const story = item.name.replace(/-guide$/u, '.stories.js');
       assert.ok(files.includes(directory + 'patterns/' + story), story);

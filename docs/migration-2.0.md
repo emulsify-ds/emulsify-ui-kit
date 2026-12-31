@@ -11,7 +11,7 @@ Work on a branch in a copy of the theme. Keep the original site available for co
 5. **Rebuild [tokens](#tokens).** Port custom colors and skin settings before replacing old variable names. Run `npm run tokens:build` and `npm run tokens:check`. Review [breakpoints](#breakpoints) and [layout](#layout) at narrow widths.
 6. **Port [components and props](#components).** Start with a real page. Update IDs, slots, attributes and behavior hooks in its templates, then apply the same changes to the other callers. Use the [index below](#breaking-change-index) to find replacements.
 7. **Update [Storybook](#storybook).** Match addons to Core, merge preview annotations and check saved story links. Repeat the audit, run `npm run build` and `npm run storybook-build`, then open the edited components in Canvas and Docs.
-8. **Deploy a test page.** Follow [Deploy the Drupal build](#deploy-the-drupal-build), [WordPress setup](../README.md#wordpress) or [Standalone Twig](#load-scripts-in-standalone-twig). Use the same directories and loader order as production.
+8. **Deploy a test page.** Follow [Deploy the Drupal build](#deploy-the-drupal-build), [WordPress setup](wordpress.md) or [Standalone Twig](#load-scripts-in-standalone-twig). Use the same directories and loader order as production.
 9. **[Check the result](#check-the-result).** Repeat the build from a clean checkout before replacing the running theme.
 
 ## Breaking-change index
@@ -34,9 +34,9 @@ Work on a branch in a copy of the theme. Keep the original site available for co
 
 ## Requirements
 
-Use Node.js 26.13.0 or later for local builds, containers, CI and Storybook hosting. The 2.0 release requires Emulsify Core 5.0 or later and Emulsify CLI 2.6.0 or later. For prerelease builds, [install the pinned CLI and Core revision](../README.md#use-the-emulsify-cli). Check Core’s HTTPS commit in `package-lock.json` and the CLI revision in [pack-cli](../.github/actions/pack-cli/action.yml).
+Use Node.js 26.13.0 or later for local builds, containers, CI and Storybook hosting. Use Emulsify Core 5.0.0 or later and Emulsify CLI 2.6.0 or later.
 
-[Start from today's starters](../README.md#start-from-todays-starters) lists the extra build and platform settings for Drupal, WordPress and standalone projects. When upgrading in place, keep your existing project and use its name in the examples.
+[Existing projects](existing-projects.md) covers the build and platform settings for Drupal, WordPress and standalone Twig. When upgrading in place, keep your existing project and use its name in the examples.
 
 For Drupal, use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. See [Deploy the Drupal build](#deploy-the-drupal-build) for the theme configuration.
 
@@ -44,7 +44,7 @@ For WordPress, use the [Emulsify WordPress 2.1.0 parent](https://github.com/emul
 
 The CLI rewrites component IDs to the project's machine name and installs `@arraypress/waveform-player` at `2.1.0` with Audio Player. If you copy source by hand, install `@arraypress/waveform-player@2.1.0` in your theme before building. [Component npm package guide](component-npm-packages.md)
 
-To rebuild tokens in an installed theme, add `style-dictionary` as a development dependency. [Theme token setup](../README.md#rebuild-tokens-in-an-installed-theme)
+To rebuild tokens in an installed theme, add `style-dictionary` as a development dependency. [Theme token setup](existing-projects.md#rebuild-tokens-in-an-installed-theme)
 
 Emulsify UI Kit 2.0 is distributed under GPL-2.0-or-later. [License text](../LICENSE)
 
@@ -92,11 +92,11 @@ The CLI records `system.skin` in `project.emulsify.json`. Use `emulsify skin lis
 
 Base and Layout no longer install a default set of components. Select the components your templates use, or use `--all` to get every component. The CLI follows runtime dependencies and copies nested components with their parent. The public Storybook keeps its multi-component examples. Installed previews work without those examples.
 
-Install with `--colorways cast-iron,sea-salt` to limit named colorways. Omitting the flag installs all four. Use `--skin none --colorways none` for structure alone on System colors. Manage named colorways with `emulsify colorway list`, `emulsify colorway add blue-plate`, and `emulsify colorway remove blue-plate`. [Set up the token build](../README.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build` after installation and each colorway change.
+Install with `--colorways cast-iron,sea-salt` to limit named colorways. Omitting the flag installs all four. Use `--skin none --colorways none` for structure alone on System colors. Manage named colorways with `emulsify colorway list`, `emulsify colorway add blue-plate`, and `emulsify colorway remove blue-plate`. [Set up the token build](existing-projects.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build` after installation and each colorway change.
 
 Each component’s `_<name>-skin.scss` is a slot that Emulsify Core 5.0 or later fills from `skins/<skin>/` beside it. Keep skin metadata, shared Sass and token sources in `src/skins/<skin>/`. Move local design changes into the corresponding modules in your own skin, and make it extend Classic when you want to keep its other styles.
 
-For projects using the kit scripts without the CLI, the former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. If you install by hand, include the [Storybook setup directory](../config/emulsify-core/storybook/kit/) and [enable it in the project](#storybook). [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-colorways-in-storybook)
+For projects using the kit scripts without the CLI, the former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. If you install by hand, include the [Storybook setup directory](../config/emulsify-core/storybook/kit/) and [enable it in the project](#storybook). [Skin packages and commands](styling.md#skins) · [Storybook controls](existing-projects.md#preview-colorways-in-storybook)
 
 ### Upgrade an existing 1.x Drupal project
 
@@ -104,7 +104,7 @@ A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differi
 
 1. Save the project, including any untracked customizations. Compare your installed files with the original 1.x tag to identify local edits. Reinstalling 1.11.0 from scratch can fail because its manifest lists a missing `assets/icons/twitter.svg`. Update the project’s Node version in `.nvmrc`, CI and the `engines.node` field of `package.json` if present, then select Node 26 locally. If you have Core 4.6, [run the Storybook readiness audit](#storybook) while the old files are still in place. Keep `project.emulsify.json` and run `emulsify system detach --yes` in the project root with the new CLI.
 2. Move the old kit files outside the project. For 1.11.0 these are the installed components under `src/components/`, `src/foundation/`, `src/layout/`, `src/tokens/`, `src/util/`, the kit icons under `assets/icons/`, `config/configma.json` and `config/sd.config.json`. Keep project-owned files separate. Check the old tag’s `system.emulsify.json` for the exact paths.
-3. Install into the existing project. These release commands select Air, all colorways and every component. Use `--extras tools` for the three [Storybook tools](../README.md#choose-storybook-tools), `--extras guides` for the ten [Storybook guides](../README.md#choose-storybook-guides) or `--extras all` for both groups. For prerelease testing, use the [pinned CLI, kit branch and Core revision](../README.md#use-the-emulsify-cli).
+3. Install into the existing project. These release commands select Air, all colorways and every component. Use `--extras tools` for the three [Storybook tools](existing-projects.md#choose-storybook-tools), `--extras guides` for the ten [Storybook guides](existing-projects.md#choose-storybook-guides) or `--extras all` for both groups.
 
    ```sh
    emulsify system install \
@@ -113,17 +113,15 @@ A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differi
    npm install '@emulsify/core@^5.0.0'
    ```
 
-4. Replace the starter’s old token scripts with the [installed token scripts and Style Dictionary](../README.md#rebuild-tokens-in-an-installed-theme). Remove `tokens:transform` and `style-dictionary:build` if they still reference the old files. Install the [Storybook, Docs and once packages](../README.md#2-install-the-kit-and-replace-the-build-tools) and [enable the shipped setup](#storybook).
+4. Replace the starter’s old token scripts with the [installed token scripts and Style Dictionary](existing-projects.md#rebuild-tokens-in-an-installed-theme). Remove `tokens:transform` and `style-dictionary:build` if they still reference the old files. Install the [Storybook, Docs and once packages](existing-projects.md#2-install-the-kit-and-replace-the-build-tools) and [enable the shipped setup](#storybook).
 5. Review any files the CLI kept. Port each customization into the new source, checking the updated component props and namespaces. For example, pass custom wrapper attributes through `accordion__attributes`. If a local edit must target the interactive element itself, port only that edit to the `accordion__inner_attributes` map inside `accordion.twig`. Leave the installed hashes in `emulsify.lock.json` intact.
 6. Repeat the [readiness audit](#storybook) with Core 5. Run `npm run tokens:build`, `npm run tokens:check`, `npm run build` and `npm run storybook-build`. Check the edited components in Storybook, then [deploy and test the Drupal page](#deploy-the-drupal-build). Commit the project changes, including both lockfiles and `project.emulsify.json`. An Air-only build can generate `src/base/tokens/tokens.json` differently from the two-skin source. Keep the CLI’s installed hash when reviewing that difference.
 
 The readiness audit scans Sass sources, including unused mixins. On an Air-only install it can flag Inter URLs in `src/base/typography/_webfonts.scss`. Check that every font URL in the compiled CSS resolves to a deployed file. Only Classic calls the Inter mixin in the bundled skins.
 
-For a prerelease Git install, compare the Core commit in the theme’s lockfile with the kit’s after the last npm install. npm 11 can save an HTTPS Git dependency as a GitHub shorthand and resolve it over SSH. Check that your CI runner can fetch the recorded URL before relying on the lockfile.
-
 ### Load scripts in standalone Twig
 
-Load the [behavior shim and compiled scripts](../README.md#on-a-standalone-page) in order. Use `type="module"` for the generated entries. Loading Form Input and Container together as ordinary deferred scripts can overwrite a shared global and stop behavior attachment with `once ID must be a string`.
+Load the [behavior shim and compiled scripts](standalone-twig.md) in order. Use `type="module"` for the generated entries. Loading Form Input and Container together as ordinary deferred scripts can overwrite a shared global and stop behavior attachment with `once ID must be a string`.
 
 ### Deploy the Drupal build
 
@@ -137,7 +135,7 @@ Treat the theme’s top-level `components/` as generated output. Before the firs
 
 Run `npm run build` and deploy `components/` as built. Each directory includes the component YAML, Twig, partials, compiled styles and scripts where present, and local assets. Keep `dist/base/`, `dist/layout/`, `dist/assets/` and any [shared chunks](component-npm-packages.md#build-limits-in-emulsify-core-5) at their built paths. Keep the theme files and `assets/` too. Twig reads individual icons from `@assets`. Exclude `src/`, `dist/storybook/` and any Core mirror status file from deployment. For Drupal and WordPress, also exclude preview media in the source assets tree (`assets/images/example/`, `assets/images/logo-text-white.svg`, `assets/audio/waveform-demo.mp3`, `assets/video/flower.*` and `assets/video/README.md`). Keep the individual icons.
 
-The kit installs [its Vite extension](../config/emulsify-core/vite/plugins.js) in `config/emulsify-core/vite/plugins.js`. If you maintain that file, merge the kit’s plugin with your existing extensions. Refresh the manifest’s Storybook globs, rebuild tokens and make a clean build when changing skins. A bare `--skin none --colorways none` install keeps System roles, skips the rolling numerals script and includes no skin assets. See the [measured files](2.0/159/README.md).
+The kit installs [its Vite extension](../config/emulsify-core/vite/plugins.js) in `config/emulsify-core/vite/plugins.js`. If you maintain that file, merge the kit’s plugin with your existing extensions. Refresh the manifest’s Storybook globs, rebuild tokens and make a clean build when changing skins. A bare `--skin none --colorways none` install keeps System roles, skips the rolling numerals script and includes no skin assets. See the [Structure only build limits](styling.md#splitting-a-component).
 
 **Hero and Teaser.** Pointer light defaults to off. When updating a preview install, keep the `type: module` overrides for both entries. Deploy the entire `dist/assets/` directory from the same build. In Air and skins based on Air, both entries import the preload helper even with pointer light off. Opting in also loads their shared pointer light chunk. Other builds omit Teaser’s script and the helper. Hero keeps its height observer. Use the generated SDC metadata for the selected skin. Themes that attach these scripts manually must also load them as modules.
 
@@ -204,9 +202,9 @@ while IFS= read -r component; do
 done < installed-components.txt
 ```
 
-**Upgrading from step 97.** Keep the same system repository and change its checkout to the target revision. After installing, check `variant.structureImplementations` in `project.emulsify.json` against the system variant. Check that the `components`, `base` and `assets` roots retain their `storybook` lists so preview files stay out of deployed output. The candidate CLI recognizes these keys. Review the [relocated Sass imports](#move-skin-modules-beside-their-slots) and [colorway files](#migrate-color-sources-and-skin-settings) before rebuilding. Replace the old theme scripts with the [colorway and token scripts](../README.md#rebuild-tokens-in-an-installed-theme), then run the build and deployment checks above.
+**Upgrading an early 2.0 installation.** Keep the same system repository and change its checkout to the target revision. After installing, check `variant.structureImplementations` in `project.emulsify.json` against the system variant. Check that the `components`, `base` and `assets` roots retain their `storybook` lists so preview files stay out of deployed output. Review the [relocated Sass imports](#move-skin-modules-beside-their-slots) and [colorway files](#migrate-color-sources-and-skin-settings) before rebuilding. Replace the old theme scripts with the [colorway and token scripts](existing-projects.md#rebuild-tokens-in-an-installed-theme), then run the build and deployment checks above.
 
-Omit `--extras` to keep the tools and guides tracked in `emulsify.lock.json`. For a step 97 upgrade, run `emulsify extra list` and check that Icon Browser, Skin Builder and Colorway Builder are still installed. Use `emulsify extra remove tools` if you no longer need them.
+Omit `--extras` to keep the tools and guides tracked in `emulsify.lock.json`. If the tools originally came with Base, run `emulsify extra list` and check that Icon Browser, Skin Builder and Colorway Builder are still installed. Use `emulsify extra remove tools` if you no longer need them.
 
 A reinstall updates unchanged files, restores missing ones and reports edited files with the cached copies to compare. It keeps the last installed hash for edits. A pre-existing file without a lock entry is protected unless it matches the incoming file. Preview a component reinstall with `emulsify component install cta --force --dry-run`. Even with `--force`, the CLI keeps local edits. Use `--discard-changes` only when you intend to replace those files.
 
@@ -216,19 +214,19 @@ If you copied the WordPress guides from an earlier 2.0 preview of [News Post](..
 
 ### Move skin modules beside their slots
 
-For a step 97 or 97l install, keep `emulsify.lock.json` and [reinstall the same system](#reinstall-the-kit) with the updated CLI and Core. The CLI moves tracked modules for the selected skins to the installed components, layouts and Base. It updates unchanged modules and restores missing ones. It moves an edited module with its contents and last installed hash intact. Untracked files and edited modules without an incoming match stay in place. If the destination already exists, the CLI preserves both files. Compare them, resolve the collision and retry. Core rejects two modules for the same slot and skin.
+If your skin modules still live under `src/skins/<skin>/components/`, keep `emulsify.lock.json` and [reinstall the same system](#reinstall-the-kit) with the updated CLI and Core. The CLI moves tracked modules for the selected skins to the installed components, layouts and Base. It updates unchanged modules and restores missing ones. It moves an edited module with its contents and last installed hash intact. Untracked files and edited modules without an incoming match stay in place. If the destination already exists, the CLI preserves both files. Compare them, resolve the collision and retry. Core rejects two modules for the same slot and skin.
 
 Review relative Sass loads in preserved edits. For example, Air’s Accordion moves from `src/skins/air/components/accordion/_accordion-skin.scss` to `src/components/accordion/skins/air/_accordion-skin.scss`. Change `@use '../../lib/glass';` to `@use '../../../../skins/air/lib/glass';` there. Its `@use '../../../../base' as *;` still works. Check the depth separately for each nested component.
 
-Project skins can keep modules in their packages. To move one using the [kit scripts](../README.md#start-with-structure-only), run `npm run skin:new -- studio-next --copy studio`. This creates a new skin with modules beside the installed slots and leaves Studio intact. Run `npm run skin:check`, select the copy with `npm run skin:use studio-next`, rebuild tokens and styles, and verify the result before retiring the original. The token build keeps an existing package’s `base/_tokens-skin.scss` in place. For new skins it writes `src/base/skins/<skin>/_tokens-skin.scss`. [Lookup and inheritance](styling.md#find-a-skin-module)
+Project skins can keep modules in their packages. To move one using the [kit scripts](existing-projects.md#start-with-structure-only), run `npm run skin:new -- studio-next --copy studio`. This creates a new skin with modules beside the installed slots and leaves Studio intact. Run `npm run skin:check`, select the copy with `npm run skin:use studio-next`, rebuild tokens and styles, and verify the result before retiring the original. The token build keeps an existing package’s `base/_tokens-skin.scss` in place. For new skins it writes `src/base/skins/<skin>/_tokens-skin.scss`. [Lookup and inheritance](styling.md#find-a-skin-module)
 
 ### Migrate color sources and skin settings
 
-Keep `emulsify.lock.json` when upgrading a step-97 install. The CLI moves the palette, named files and project mappings from `src/themes/` to `src/colorways/`, and moves `themes.json` to `colorways.json`. Resolve reported collisions before rebuilding. Without the CLI, move those files yourself. For older projects, take the sources from `src/tokens/`. Keep `palette.tokens.json` and one `<name>.tokens.json` per colorway.
+If your color sources still live under `src/themes/`, keep `emulsify.lock.json` during the upgrade. The CLI moves the palette, named files and project mappings from `src/themes/` to `src/colorways/`, and moves `themes.json` to `colorways.json`. Resolve reported collisions before rebuilding. Without the CLI, move those files yourself. For older projects, take the sources from `src/tokens/`. Keep `palette.tokens.json` and one `<name>.tokens.json` per colorway.
 
 Rename `themes` to `colorways` and `defaultTheme` to `defaultColorway` in the roster and the overlay's `$extensions["org.emulsify"]`. In the overlay, rename the top-level `themes` group to `colorways` and any `hooks.themes` under `org.emulsify` to `hooks.colorways`. Change references such as `{themes.sea-salt.light.body}` to `{colorways.sea-salt.light.body}`. Keep third-party keys such as Tokens Studio's `$themes`. The build reads old names with warnings and stops on conflicting inputs. It leaves project sources untouched.
 
-Replace `theme:new` and `theme:remove` with the [installed colorway scripts](../README.md#rebuild-tokens-in-an-installed-theme). The CLI accepts `--themes` and `emulsify theme` during migration. Run `npm run tokens:build` and update consumers of `tokens.json` to use `colorways`, `defaultColorway` and `colorwayRoleValues`. Point custom Twig imports at `@base/_colorways.twig`. Update section inputs and CSS selectors together.
+Replace `theme:new` and `theme:remove` with the [installed colorway scripts](existing-projects.md#rebuild-tokens-in-an-installed-theme). The CLI accepts `--themes` and `emulsify theme` during migration. Run `npm run tokens:build` and update consumers of `tokens.json` to use `colorways`, `defaultColorway` and `colorwayRoleValues`. Point custom Twig imports at `@base/_colorways.twig`. Update section inputs and CSS selectors together.
 
 ### Move color selection to Container
 
@@ -247,7 +245,7 @@ Use a name alone for light, a variation alone for the installed default, or neit
 
 Replace `data-component-theme` in CSS, exported role remaps and observers with `data-component-colorway`. Match the two tokens on the same Container, for example `[data-component-colorway~='sea-salt'][data-component-colorway~='dark']`. Remove attributes from hand-written page and component wrappers. Pass the inputs to Container instead.
 
-In Storybook, remove the Brand registration and `createContainerThemeControls()`. Replace `args=theme:sea-salt;themeVariation:dark` with `globals=colorway:sea-salt;colorwayVariation:dark` in links. Remove equivalent color defaults and argTypes from Docs and stories. Pass `{ context: storybookContainerContext }` to `renderTwig` so the preview uses the selection on its first frame. Actual section props still belong to the Twig template. [Preview setup](../README.md#preview-colorways-in-storybook)
+In Storybook, remove the Brand registration and `createContainerThemeControls()`. Replace `args=theme:sea-salt;themeVariation:dark` with `globals=colorway:sea-salt;colorwayVariation:dark` in links. Remove equivalent color defaults and argTypes from Docs and stories. Pass `{ context: storybookContainerContext }` to `renderTwig` so the preview uses the selection on its first frame. Actual section props still belong to the Twig template. [Preview setup](existing-projects.md#preview-colorways-in-storybook)
 
 To share a toolbar selection, link to a component or layout story such as `?path=/story/components-tags--tags&args=showColorAccents:!true`. [Full-page examples](storybook-conventions.md#example-colorways) now keep their authored section colors even when old links specify a different colorway. The Skin control still applies to the whole page. Installed component APIs are unchanged.
 
@@ -259,13 +257,13 @@ The support ramp and six roles are available to every skin. Existing custom colo
 
 For the optional builders, run `emulsify extra add colorway-builder skin-builder` and restart Storybook. You can pass either name on its own.
 
-Update bookmarks from `guides-theme-builder--theme-builder` to `guides-colorway-builder--colorway-builder`. [Colorway Builder](styling.md#colorway-builder) creates one new name from five seeds. Set up the [toolbar addon](../README.md#preview-colorways-in-storybook) for tab-local previews. Use **Open a Colorway** with an earlier Builder CSS or JSON export. Conversion takes one new or edited mapping and the compatible settings. Check the resulting colors and choose an unused slug before downloading. Old presets are retired.
+Update bookmarks from `guides-theme-builder--theme-builder` to `guides-colorway-builder--colorway-builder`. [Colorway Builder](styling.md#colorway-builder) creates one new name from five seeds. Set up the [toolbar addon](existing-projects.md#preview-colorways-in-storybook) for tab-local previews. Use **Open a Colorway** with an earlier Builder CSS or JSON export. Conversion takes one new or edited mapping and the compatible settings. Check the resulting colors and choose an unused slug before downloading. Old presets are retired.
 
 Theme files and Colorway Builder exports carry color only. Keep palette overrides on the root and color role remaps on named Container Colorway variations. For a site that cannot rebuild, put other overrides in a separate skin settings stylesheet. [Theme file format](styling.md#theme-files) · [Skin settings file format](styling.md#skin-settings-files)
 
 Type, shape, motion, opacity and elevation tokens belong to the skin. Their names, neutral fallbacks, and shared type style definitions are in `src/tokens/skin.tokens.json`. Move existing skin token values from `src/tokens/brand.tokens.json` to `src/skins/<skin>/tokens/*.tokens.json`, keeping their DTCG paths and types. Spacing, breakpoints, content widths and focus ring measurements remain foundation tokens. A skin can override spacing and content widths and set component hooks through the `settings` map in `skin.json`. A child's entries override its parent's by property. Run `npm run tokens:build` to regenerate every skin's token module. [Skin token overrides](styling.md#skin-tokens)
 
-To start from Air or Classic, open **Guides → Skin Builder** and download a new skin. Save the file at the project root. For example, run `npm run skin:new -- --from harbor.skin.json`, then `npm run skin:use -- harbor`. Keep the parent installed and restart the development build and Storybook. [Skin Builder](styling.md#skin-builder) · [Preview setup](../README.md#preview-colorways-in-storybook)
+To start from Air or Classic, open **Guides → Skin Builder** and download a new skin. Save the file at the project root. For example, run `npm run skin:new -- --from harbor.skin.json`, then `npm run skin:use -- harbor`. Keep the parent installed and restart the development build and Storybook. [Skin Builder](styling.md#skin-builder) · [Preview setup](existing-projects.md#preview-colorways-in-storybook)
 
 If a typography override relied on `--lh-normal`, `--lh-tight`, or `--ls-0` to change a primary heading or display style, set that style's own `--lh-*` or `--ls-*` token. Semantic h1–h5 styles take their leading from `--lh-heading-h1` through `--lh-heading-h5`. Classic keeps its existing leading and tracking values.
 
@@ -362,7 +360,7 @@ Save the Builder download at `src/colorways/<name>.tokens.json`. Keep its five l
 
 ### Raised surfaces and fields
 
-Each colorway variation defines `--clr-layer-1` and `--clr-layer-2` for raised surfaces, and `--clr-field-1` and `--clr-field-2` for form fields. Add all four roles to each variation of a custom colorway. Use `layer-surface` to paint a surface with `--clr-layer` and pass the second layer and field roles to its contents. Use `--clr-field` for field fills. Selecting a colorway starts both contextual roles at step 1.
+Each colorway variation defines `--clr-layer-1` and `--clr-layer-2` for raised surfaces, and `--clr-field-1` and `--clr-field-2` for form fields. Add all four roles to each variation of a custom colorway. Use `layer-surface` to paint a surface with `--clr-layer` and pass the second layer and field roles to its contents. Use `--clr-field` for field fills. Selecting a colorway resets both contextual roles to the first pair.
 
 Teaser's raised styles, Aside, contained Container, Offcanvas, Callout, Stats Group, Link Group boxes, Main Navigation flyouts, Text with Media Spotlight, and code blocks now use the layer colors. Forms and Search use contextual field fills. Choice tiles and pickers, the Search disclosure, and enhanced field popups use raised surfaces. Banner's Color Block panel uses the layer and field roles from its inverse variation.
 
@@ -504,7 +502,7 @@ Replace includes and embeds of component main templates with quoted IDs. In the 
 
 Keep paths for layout primitives, partials such as `@components/forms/_input.twig`, and Storybook-only templates. Keep the context isolated with `with_context: false` or `only`. Drupal now validates props on nested component IDs. Supply each required prop with the type declared in the schema.
 
-Emulsify WordPress 2.1.0 resolves nested components such as `'my_theme:main'`, `'my_theme:form-input'` and `'my_theme:search'` and supplies the Twig options for `bem` and `add_attributes`. After upgrading the parent, remove the kit’s old `emulsify_theme_project_component_roots` and `timber/twig/functions` callbacks from the child's `functions.php`. Preserve any project-specific registrations. Keep the [behavior shim](../README.md#wordpress) and [asset directories filter](javascript.md#wordpress-asset-directories).
+Emulsify WordPress 2.1.0 resolves nested components such as `'my_theme:main'`, `'my_theme:form-input'` and `'my_theme:search'` and supplies the Twig options for `bem` and `add_attributes`. After upgrading the parent, remove the kit’s old `emulsify_theme_project_component_roots` and `timber/twig/functions` callbacks from the child's `functions.php`. Preserve any project-specific registrations. Keep the [behavior shim](wordpress.md) and [asset directories filter](javascript.md#wordpress-asset-directories).
 
 ### Template inputs
 
@@ -1392,9 +1390,9 @@ Supply one `page_title__heading` for the page's h1. Pass a rendered navigation t
 
 ## Storybook
 
-Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/4a205b18a3ec8c66c7b4ed58ea0457908f0e7413/docs/migration-5x.md)
+Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/main/docs/migration-5x.md)
 
-1. Install [Storybook, the Docs addon and `@drupal/once`](../README.md#2-install-the-kit-and-replace-the-build-tools). Match directly declared Storybook packages to Core’s exact patch to avoid a second copy from peer resolution. Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
+1. Install [Storybook, the Docs addon and `@drupal/once`](existing-projects.md#2-install-the-kit-and-replace-the-build-tools). Match directly declared Storybook packages to Core’s exact patch to avoid a second copy from peer resolution. Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
 2. Remove `--no-open` from `storybook dev`. Set toolbar defaults in `initialGlobals` and the starting viewport in `initialGlobals.viewport.value`. Move `parameters.options.storySort` to `storySorts` in the main configuration and `parameters.componentSubtitle` to `parameters.docs.subtitle`.
 3. Check for `config/emulsify-core/storybook/kit/` after [reinstalling](#reinstall-the-kit). The CLI leaves the project’s `main.js` and `preview.js` beside it untouched. Use the two files below as a starting point.
 
@@ -1432,7 +1430,7 @@ Keep local addons, globals, loaders, decorators and parameters in the project fi
 
 Retire any previous copies of the kit toolbar and Embed pages once the new setup works. Remove duplicate Docs and toolbar registrations, theming code, preview behavior hooks and landmark wrappers. Keep the [site’s behavior setup](../README.md#load-component-behaviors-outside-drupal) in WordPress and standalone projects.
 
-Check existing story links, controls and Docs in the dev server and the static build. [Verify interactive previews](storybook-conventions.md#verify-installed-previews), including Accordion by keyboard. For browser checks with npm 12, review [Chrome setup and install script approvals](../README.md#requirements).
+Check existing story links, controls and Docs in the dev server and the static build. [Verify interactive previews](storybook-conventions.md#verify-installed-previews), including Accordion by keyboard. For browser checks with npm 12, review [Chrome setup and install script approvals](../CONTRIBUTING.md#verify-the-change).
 
 If you use Core’s Jest environment, set `testEnvironment` to `@emulsify/core/jest-environment-jsdom`. Core now supplies jsdom 31. Point test discovery and coverage at source files and exclude generated `components/`.
 
@@ -1444,7 +1442,7 @@ Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map
 
 Move custom Welcome pages and examples from `src/components/docs/` to `src/storybook/`. Use the project's `examples` structure implementation and `@examples` Twig namespace for shared example templates. Mark that root with `"storybook": true`. Example scripts and styles build under `dist/storybook/examples/`. Put standalone MDX documentation in `src/storybook/guides/` and load component docs from the adjacent `.docs.js`.
 
-To bring a guide into a theme, run `emulsify extra add actions-guide` or choose another [guide by install name](../README.md#choose-storybook-guides). Follow [Enable Storybook and build](../README.md#3-enable-storybook-and-build). Core discovers the MDX when Docs is enabled. A theme without guides can leave `src/storybook/` absent. Keep `dist/storybook/` out of the deployed theme.
+To bring a guide into a theme, run `emulsify extra add actions-guide` or choose another [guide by install name](existing-projects.md#choose-storybook-guides). Follow [Enable Storybook and build](existing-projects.md#3-enable-storybook-and-build). Core discovers the MDX when Docs is enabled. A theme without guides can leave `src/storybook/` absent. Keep `dist/storybook/` out of the deployed theme.
 
 Guides → Patterns adds Actions, Forms, Loading and Progress, and Navigation alongside Disclosures, Empty States, Listing Pages and Notifications. Existing guide links still work. Each guide starts with a choice table and includes a live example. Examples contains only full pages. Use the Integration section in each component’s Docs for copyable Twig. Use Listing Page and Search Results for [listings](../src/storybook/guides/patterns/ListingPages.mdx). See [News Post](../src/storybook/examples/pages/news-post.twig) for a long article with a lead Media Box, a Jump Menu and copyable code samples.
 

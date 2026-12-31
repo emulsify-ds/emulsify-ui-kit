@@ -235,7 +235,7 @@
           {
             "name": "guides",
             "label": "Guides",
-            "setup": "Enable Storybook and build: https://github.com/emulsify-ds/emulsify-ui-kit#3-enable-storybook-and-build"
+            "setup": "Enable Storybook and build: https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/existing-projects.md#3-enable-storybook-and-build"
           }
         ],
         "items": [

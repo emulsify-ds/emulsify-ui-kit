@@ -21,7 +21,7 @@ Keep the layout and positioning needed to read and operate the component. Preser
 
 Use System roles for legibility and feedback. Keep readable browser defaults and the Normalize resets. Put the type scale, decoration, shadows, radii, textures and motion in the skins. This includes transitions from packages, decorative script entries and properties used only to paint an effect. A control must still communicate its state with all of those removed.
 
-Check the [component review](2.0/159/README.md) and [build limits](styling.md#splitting-a-component). Test new interactive paths with `npm run test:states -- --skin none` and `npm run a11y -- --skin none`. Compare keyboard and pointer operation, names and states, and the no-script view in both schemes.
+Check the [build limits](styling.md#splitting-a-component). Test new interactive paths with `npm run test:states -- --skin none` and `npm run a11y -- --skin none`. Compare keyboard and pointer operation, names and states, and the no-script view in both schemes.
 
 ## Component status
 
@@ -38,7 +38,7 @@ Storybook reads maturity from the generated component index and shows a Docs not
 
 ## Public API baseline
 
-[The generated manifest](../tests/api/public-api.json) records the current 2.0 candidate. R6 refreshes it at the release commit to record the 2.0.0 API. Keep updating it alongside the source on later branches. Git retains the released version.
+[The generated manifest](../tests/api/public-api.json) records the public API. Refresh it for the release commit and update it alongside the source on later branches. Git retains the released version.
 
 | Scope | What the comparison checks |
 | --- | --- |
@@ -56,7 +56,7 @@ Review defaults, conditional schema rules, event payloads, Sass arguments, styli
 1. Edit the source, regenerate affected tokens and run `npm run components:index`. Run `npm run api:baseline` and review `git diff -- tests/api/public-api.json`. Commit the generated changes with the source.
 2. Run `npm run test:api` to check freshness. This runs in `npm run validate` too. A declaration never excuses a stale baseline.
 3. For a breaking change, write [migration notes](migration-2.0.md) and declare it in a PR commit. Use a header such as `feat(heading)!: rename the level prop` or a separate footer paragraph such as `BREAKING CHANGE: Pass heading__rank in place of heading__level.` Keep the declaration in the final merge message.
-4. To repeat the [public API step in validate](../.github/workflows/tests.yml) locally, check out the PR head and run `npm run test:api -- origin/release-2.x HEAD` with both histories available. It compares the committed manifests and reads only commits in the PR. The first run against a branch without a manifest establishes the baseline.
+4. To repeat the [public API step in validate](../.github/workflows/tests.yml) locally, check out the PR head and run `npm run test:api -- origin/main HEAD` with both histories available. Substitute the PR’s base branch if it differs from `main`. It compares the committed manifests and reads only commits in the PR. The first run against a branch without a manifest establishes the baseline.
 
 ## Refining a component
 

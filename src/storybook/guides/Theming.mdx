@@ -77,7 +77,7 @@ Air bends the edges of blurred glass automatically in supported browsers. The sk
 
 ## Use layers and fields
 
-Use `--clr-background` for the page or section. Use `layer-surface` for a raised surface such as a card or dialog and `--clr-field` for an input's fill. At a selected Container boundary, `--clr-layer` and `--clr-field` start at `--clr-layer-1` and `--clr-field-1`. The mixin paints the current layer and gives its contents the second layer and field roles. Further nesting stays at step 2. A new selection starts at step 1.
+Use `--clr-background` for the page or section. Use `layer-surface` for a raised surface such as a card or dialog and `--clr-field` for an input's fill. At a selected Container boundary, `--clr-layer` and `--clr-field` start at `--clr-layer-1` and `--clr-field-1`. The mixin paints the current layer and gives its contents the second layer and field roles. Nested surfaces keep the second pair of roles. A new colorway starts with the first pair.
 
 Use `--clr-body` and `--clr-heading` for text. Keep an edge such as a `--clr-border` border on a control or surface that needs a visible boundary.
 

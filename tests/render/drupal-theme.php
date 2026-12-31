@@ -18,13 +18,13 @@ if (!Semver::satisfies(Drupal::VERSION, $version)) {
 $path = "web/themes/custom/$theme";
 $file = "$path/$theme.info.yml";
 $info = Yaml::parseFile($file);
-$readme = file_get_contents(__DIR__ . '/../../README.md');
-$section = explode('#### 4. Wire the project to its platform', $readme, 2)[1];
+$guide = file_get_contents(__DIR__ . '/../../docs/existing-projects.md');
+$section = explode('### 4. Wire the project to its platform', $guide, 2)[1];
 
 // Use the same names, paths and cascade order as a project following the guide.
 $snippet = static function (string $start) use ($section): string {
   if (!preg_match('/^```\w+\n(' . preg_quote($start, '/') . '.*?)(?=^```)/ms', $section, $match)) {
-    throw new RuntimeException("Missing Drupal setup in README: $start");
+    throw new RuntimeException("Missing Drupal setup in docs/existing-projects.md: $start");
   }
   return $match[1];
 };

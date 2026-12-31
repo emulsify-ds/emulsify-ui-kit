@@ -2,26 +2,13 @@
 
 ## What this is
 
-Emulsify UI Kit ships Twig, Storybook and Drupal SDCs. Build with Emulsify Core and install via CLI for Drupal, WordPress or experimental standalone Twig. [System manifest](system.emulsify.json) · [Standalone Twig requirements](README.md#standalone-twig)
+Emulsify UI Kit ships Twig, Storybook and Drupal SDCs. Build with Emulsify Core and install via CLI for Drupal, WordPress or experimental standalone Twig. [System manifest](system.emulsify.json) · [Standalone Twig requirements](docs/standalone-twig.md)
 
 ## Setup and commands
 
-From the kit root, run `nvm use` to select Node 26 LTS from `.nvmrc` (minimum 26.13.0), then `npm ci`. For browser tests set `PUPPETEER_EXECUTABLE_PATH` to the Chrome executable. [npm 12 setup](README.md#requirements)
+From the kit root, run `nvm use` to select Node 26 LTS from `.nvmrc` (minimum 26.13.0), then `npm ci`. For browser tests set `PUPPETEER_EXECUTABLE_PATH` to the Chrome executable. [Browser setup](CONTRIBUTING.md#verify-the-change)
 
-At release use CLI 2.6.0 or later. [Install in today’s starters](README.md#start-from-todays-starters)
-
-Until R2 and R3, the kit pins Core’s `codex/release-5.0.0` head by HTTPS commit and CI builds the CLI candidate at `EMULSIFY_CLI_COMMIT` in [pack-cli](.github/actions/pack-cli/action.yml). After updating Core, run `npm run audit -- --fix` to align Storybook and Docs, then `npm install`. Verify the HTTPS commit in both package files. See the [candidate revisions, checks and open findings](docs/2.0/integration-checks.md#integration-after-step-143). The CLI reports the previous version, so leave `minimumCliVersion` unset until R3.
-
-To use the CI build in this shell, run these commands after `nvm use`.
-
-```sh
-pin=$(awk '/^ +EMULSIFY_CLI_COMMIT:/{print $2}' .github/actions/pack-cli/action.yml)
-scratch=$(mktemp -d)
-git clone https://github.com/emulsify-ds/emulsify-cli.git "$scratch/cli"
-(cd "$scratch/cli" && git checkout --detach "$pin" && npm ci && npm run build && npm pack --pack-destination "$scratch")
-npm install --prefix "$scratch/prefix" "$scratch"/emulsify-cli-*.tgz
-export PATH="$scratch/prefix/node_modules/.bin:$PATH"
-```
+Install with [Emulsify CLI 2.6.0 or later](README.md#use-the-emulsify-cli). [Existing projects](docs/existing-projects.md)
 
 Air and all colorways are the defaults. Choose [tools](README.md#choose-storybook-tools) with `--extras tools` or [guides](README.md#choose-storybook-guides) with `--extras guides`. Both are optional. Add one later with `emulsify extra add actions-guide`. [Choose a skin and colorways](README.md#use-the-emulsify-cli), configure the [project scripts](README.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build`. Keep `emulsify.lock.json`.
 
@@ -66,6 +53,31 @@ Air and all colorways are the defaults. Choose [tools](README.md#choose-storyboo
 | `npm run new:component -- <name>` | Scaffold a component, its render test, and its manifest entry. See the [scaffold options](docs/component-contract.md#refining-a-component). |
 
 Review Visual changes for each PR. Save inventory and computed style captures for Core and Storybook upgrades. Use the [testing guide](docs/testing.md) to choose local checks, read CI results and rerun a failed job. Add `full-tests` once when a PR changes skins, colors, motion or installs and is ready.
+
+## Prerelease setup (remove in R2)
+
+The kit’s `.npmrc` permits direct Git dependencies. Keep `minimumCliVersion` unset until the CLI reports 2.6.0. From the kit root, use the [CI revision](.github/actions/pack-cli/action.yml) in this shell in place of the published CLI.
+
+```sh
+export KIT="$PWD"
+pin=$(awk '/^ +EMULSIFY_CLI_COMMIT:/{print $2}' .github/actions/pack-cli/action.yml)
+scratch=$(mktemp -d)
+git clone https://github.com/emulsify-ds/emulsify-cli.git "$scratch/cli"
+(cd "$scratch/cli" && git checkout --detach "$pin" && npm ci && npm run build && npm pack --pack-destination "$scratch")
+npm install --prefix "$scratch/prefix" "$scratch"/emulsify-cli-*.tgz
+export PATH="$scratch/prefix/node_modules/.bin:$PATH"
+```
+
+In the starter, replace the named install with `emulsify system install --repository "$KIT" --checkout release-2.x --all --yes`. The named install resolves to 1.x until publication. Use the kit’s Core revision instead of the npm release. npm 12 needs `--allow-git=root` for this direct Git dependency.
+
+```sh
+core=$(node -p "require(process.env.KIT + '/package-lock.json').packages['node_modules/@emulsify/core'].resolved")
+npm install --allow-git=root "@emulsify/core@$core"
+```
+
+After the last install, check the Core entries in `package.json` and `package-lock.json`, including `resolved`. npm 11 may save a shorthand or SSH URL. Restore the full `git+https` URL and commit from `$core`, then run `npm ci --allow-git=root` and verify the lock stays unchanged.
+
+When updating the kit, pin the head of Core’s `codex/release-5.0.0` by HTTPS commit. Run `npm run audit -- --fix` to align Storybook and Docs, then `npm install` and check both package files as above.
 
 ## Directory map
 

@@ -62,9 +62,16 @@ function headingAnchors(document) {
   return anchors;
 }
 
+test('the README stays within 1,500 words', () => {
+  const words = readFileSync(resolve(root, 'README.md'), 'utf8')
+    .trim()
+    .split(/\s+/);
+  assert.ok(words.length <= 1500, `README.md has ${words.length} words`);
+});
+
 test('guide links resolve with matching case', () => {
   const files = [
-    agents,
+    ...globSync('*.md', { cwd: root }).map((file) => resolve(root, file)),
     ...globSync('docs/**/*.{md,mdx,markdown}', { cwd: root })
       .sort()
       .map((file) => resolve(root, file)),
@@ -127,7 +134,7 @@ test('the kit declares GPL version 2 or later and ships the version 2 text', () 
 });
 
 test('the install and upgrade guides show the Storybook files used in CI', () => {
-  for (const guide of ['README.md', 'docs/migration-2.0.md']) {
+  for (const guide of ['docs/existing-projects.md', 'docs/migration-2.0.md']) {
     const blocks = marked
       .lexer(readFileSync(resolve(root, guide), 'utf8'))
       .filter((token) => token.type === 'code' && token.lang === 'js')
@@ -520,4 +527,26 @@ test('patterns link to real components and stories and cover interactive choices
     Object.keys(exceptions).sort(),
     'Link each interactive component or give a reason. Remove stale exceptions.',
   );
+});
+
+test('public links avoid the release branch and pinned Core commits', () => {
+  // Scan source text too. Component Docs use template strings and MDX can
+  // contain HTML links that a Markdown parser won't see.
+  const result = spawnSync(
+    'git',
+    [
+      'grep',
+      '-nIiE',
+      '-e',
+      'https?://[^[:space:]]*/release-2[.]x',
+      '-e',
+      'emulsify-ds/emulsify-core/((blob|tree|commit|commits|raw)/)?[a-f0-9]{7,40}',
+      '--',
+      '.',
+      ':!docs/2.0',
+      ':!AGENTS.md',
+    ],
+    { cwd: root, encoding: 'utf8' },
+  );
+  assert.equal(result.status, 1, result.stderr || result.stdout);
 });

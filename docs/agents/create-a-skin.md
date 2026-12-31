@@ -15,7 +15,7 @@ nvm use
 npm ci
 ```
 
-In an **installed theme**, start with the [Structure only install](../../README.md#start-with-structure-only), a working Core build and the [two Storybook files](../../README.md#3-enable-storybook-and-build). [Verify the installed previews](../storybook-conventions.md#verify-installed-previews). Check for Node 26.13 or later on the 26 line, a lockfile and the scripts in `package.json`.
+In an **installed theme**, start with the [Structure only install](../existing-projects.md#start-with-structure-only), a working Core build and the [two Storybook files](../existing-projects.md#3-enable-storybook-and-build). [Verify the installed previews](../storybook-conventions.md#verify-installed-previews). Check for Node 26.13 or later on the 26 line, a lockfile and the scripts in `package.json`.
 
 ```sh
 nvm use 26

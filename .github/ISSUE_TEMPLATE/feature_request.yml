@@ -1,0 +1,34 @@
+name: Component or feature request
+description: Propose a component or a change to the kit
+labels:
+  - '🪄  Enhancement'
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [existing components](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/design-decisions.md#reuse-index)
+        and open issues for similar requests. Keep client and personal information out of examples.
+  - type: textarea
+    id: need
+    attributes:
+      label: What task should the kit support?
+      description: Who is trying to do what, and where do they get stuck?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How should it work?
+      description: Describe an example, including what someone sees or does. Note any keyboard, touch or screen reader needs.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried?
+      description: Which components, patterns or workarounds come close? What is missing?
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add sketches, Storybook links or platform details that help explain the request.
