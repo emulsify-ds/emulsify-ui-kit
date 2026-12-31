@@ -472,7 +472,7 @@ Use `font-size('label')` for a short form label and `font-size('subhead')` for a
 | `--fs-hero-min` | Minimum Hero heading size | h1 | 2.125rem | 2.125rem |
 | `--fs-hero-text-max` | Maximum Hero text size | lead | 1.25rem | 1.25rem |
 
-In Air and Classic, H1–H4 scale with the inline size of the nearest query container. A narrow card can use a smaller heading on a wide page. The existing size token caps each level. The neutral contract defaults each minimum to its matching maximum. Skin Builder’s Heading Size control scales both bounds.
+In Air and Classic, H1–H4 scale with the inline size of the nearest query container. A narrow card can use a smaller heading on a wide page. The existing size token caps each level. The neutral contract defaults each minimum to its matching maximum. Skin Builder’s Heading Size control scales both bounds. Linked titles on Air’s Teaser cards have a 24px floor at the default lead size to keep the link readable over active glass.
 
 | Style | Minimum in both skins | Preferred size | Maximum in both skins |
 | --- | --- | --- | --- |

@@ -357,6 +357,12 @@ $stretched: ':has(.teaser__heading-link--stretched)';
   }
 
   .teaser[data-teaser-style='card'] {
+    // Link ink on the active glass can fall below 4.5:1. Keep linked titles
+    // at least as large as lead text (24px) even in a narrow grid column.
+    .teaser__heading:has(.teaser__heading-link) {
+      font-size: max(#{font-size('lead')}, #{font-size('h4')});
+    }
+
     .teaser__image {
       border-start-start-radius: var(--local-teaser-radius);
       border-start-end-radius: var(--local-teaser-radius);

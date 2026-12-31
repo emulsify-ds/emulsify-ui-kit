@@ -12043,7 +12043,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-lead skin sets the lead font size. container page-title pull-quote"
+              data-token-keywords="--fs-lead skin sets the lead font size. container page-title pull-quote teaser"
             >
               <button
                 aria-label="Copy --fs-lead"
@@ -12090,7 +12090,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by container, page-title, pull-quote.
+                Used by container, page-title, pull-quote, teaser.
               </p>
             </li>
             <li
@@ -12147,7 +12147,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-h4-min skin sets the lower bound for the fluid h4 size. container disclosure form-input heading offcanvas process-list text"
+              data-token-keywords="--fs-h4-min skin sets the lower bound for the fluid h4 size. container disclosure form-input heading offcanvas placeholder process-list teaser text"
             >
               <button
                 aria-label="Copy --fs-h4-min"
@@ -12194,12 +12194,12 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by container, disclosure, form-input, heading, offcanvas, process-list, text.
+                Used by container, disclosure, form-input, heading, offcanvas, placeholder, process-list, teaser, text.
               </p>
             </li>
             <li
               class="sb-token-card"
-              data-token-keywords="--fs-h4 skin sets the upper bound for the fluid h4 size. container disclosure form-input heading offcanvas placeholder process-list text"
+              data-token-keywords="--fs-h4 skin sets the upper bound for the fluid h4 size. container disclosure form-input heading offcanvas placeholder process-list teaser text"
             >
               <button
                 aria-label="Copy --fs-h4"
@@ -12246,7 +12246,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
                 </dd>
               </dl>
               <p>
-                Used by container, disclosure, form-input, heading, offcanvas, placeholder, process-list, text.
+                Used by container, disclosure, form-input, heading, offcanvas, placeholder, process-list, teaser, text.
               </p>
             </li>
             <li

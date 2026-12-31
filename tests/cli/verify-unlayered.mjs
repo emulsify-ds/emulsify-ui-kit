@@ -29,9 +29,20 @@ function measure(node) {
   };
 }
 
-async function reference(page, skin) {
+async function reference(page, skin, frame, target) {
+  // Fluid headings in Docs and the builders can have a narrower query
+  // container than the canvas. Give the standalone CSS the same space.
+  const width = await frame.$eval(target, (node) => {
+    const ruler = document.createElement('div');
+    ruler.style.cssText =
+      'position:absolute;visibility:hidden;inline-size:100cqi';
+    node.before(ruler);
+    const size = ruler.getBoundingClientRect().width;
+    ruler.remove();
+    return size;
+  });
   await page.setContent(
-    '<main data-component-colorway="light"><h1 class="heading heading--h4" data-heading-style="h4">Heading</h1></main>',
+    `<main data-component-colorway="light" style="container-type:inline-size;inline-size:${width}px"><h1 class="heading heading--h4" data-heading-style="h4">Heading</h1></main>`,
   );
   for (const file of ['base.css', 'layout.css', 'heading.css']) {
     await page.addStyleTag({ path: join(references, skin, file) });
@@ -54,10 +65,10 @@ const server = await startPaletteServer('.out');
 let browser;
 try {
   browser = await launch();
+  const standalone = await browser.newPage();
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 900 });
-  const expected = {};
-  for (const skin of skins) expected[skin] = await reference(page, skin);
+  await standalone.setViewport(page.viewport());
 
   async function open(id, requested, mode, colorway = 'system') {
     const url = new URL(mode ? '/' : '/iframe.html', server.baseUrl);
@@ -102,20 +113,22 @@ try {
     const actual = await frame.$eval(target, measure);
     const skin = await frame.evaluate(() => document.head.dataset.emulsifySkin);
     console.log(built, surface, skin, actual);
+    const expected = await reference(standalone, skin, frame, target);
     assert.deepEqual(
       actual,
       surface === 'colorway-builder'
         ? {
-            ...expected[skin].named,
+            ...expected.named,
             body: createColorway({ name: 'preview' }).roles.light.body,
           }
-        : expected[skin].system,
+        : expected.system,
       surface + ' must match standalone ' + skin,
     );
     if (surface === 'colorway-builder') {
+      const probe = '#unlayered-system-probe';
       assert.deepEqual(
-        await frame.$eval('#unlayered-system-probe', measure),
-        expected[skin].system,
+        await frame.$eval(probe, measure),
+        (await reference(standalone, skin, frame, probe)).system,
       );
     }
     assert.equal(skin, built, surface + ' must use the built skin');
@@ -132,7 +145,10 @@ try {
     installedColorways.selected.value,
   );
   await named.waitForSelector(selector, { visible: true });
-  assert.deepEqual(await named.$eval(selector, measure), expected[built].named);
+  assert.deepEqual(
+    await named.$eval(selector, measure),
+    (await reference(standalone, built, named, selector)).named,
+  );
 
   const canvas = await open(heading, stale, 'story');
   await check(canvas, 'Canvas');
