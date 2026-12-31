@@ -126,6 +126,22 @@ test('the kit declares GPL version 2 or later and ships the version 2 text', () 
   );
 });
 
+test('the install and upgrade guides show the Storybook files used in CI', () => {
+  for (const guide of ['README.md', 'docs/migration-2.0.md']) {
+    const blocks = marked
+      .lexer(readFileSync(resolve(root, guide), 'utf8'))
+      .filter((token) => token.type === 'code' && token.lang === 'js')
+      .map((token) => token.text.trim());
+    for (const file of ['main.js', 'preview.js']) {
+      const path = resolve(root, 'tests/cli/storybook', file);
+      assert.ok(
+        blocks.includes(readFileSync(path, 'utf8').trim()),
+        `${guide} must show the tested Storybook ${file}`,
+      );
+    }
+  }
+});
+
 test('the testing guide covers every test script and a11y', () => {
   const { scripts } = JSON.parse(
     readFileSync(resolve(root, 'package.json'), 'utf8'),

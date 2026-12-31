@@ -80,7 +80,7 @@ Add `--extras navigation-guide` at install or run `emulsify extra add navigation
 | Guides → Theming | `theming-guide` |
 | Base → Placement | `placement-guide` |
 
-[Enable Storybook and build](#3-enable-storybook-and-build), then restart Storybook. Docs discovers the pages under `src/storybook/guides/`. The live examples need the behavior setup, including the attachment decorator outside Drupal. In Actions, press **Save draft** and check that the button shows its busy state.
+[Enable Storybook and build](#3-enable-storybook-and-build), then restart Storybook. Docs discovers the pages under `src/storybook/guides/`. In Actions, press **Save draft** and check that the button shows its busy state.
 
 Remove a guide with `emulsify extra remove navigation-guide`. Other guides keep their shared files. Welcome, Examples and the kit’s own project documentation stay in the public Storybook.
 
@@ -118,36 +118,39 @@ The CLI installs the components' npm dependencies. Match Storybook and Docs to t
 
 #### 3. Enable Storybook and build
 
-In `config/emulsify-core/storybook/`, add the [theming and behavior snippets](#preview-colorways-in-storybook) to `preview.js`. WordPress and standalone also need the [attachment decorator](#attach-preview-behaviors-outside-drupal). For the installed choices, use `createStorybookTheming({ skins })`. To apply drafts, copy the toolbar directory and enable the addon as described below. The static build can succeed without Docs or a working keyboard preview, so check both.
+The CLI installs the [Storybook setup](docs/storybook-conventions.md#verify-installed-previews) in `config/emulsify-core/storybook/kit/`. In a fresh starter, put these two files in `config/emulsify-core/storybook/`, alongside `kit/`. If they already load the kit, skip to the build commands. For custom files, [merge the setup with your own configuration](docs/migration-2.0.md#storybook).
 
-Register Docs in `main.js`. With the toolbar installed, replace the empty `configOverrides` declaration with this block. Keep `export default configOverrides`. For installed choices alone keep the import and use `addons: ['@storybook/addon-docs']`.
-
-```js
-import { fileURLToPath } from 'node:url';
-
-const configOverrides = {
-  addons: [
-    '@storybook/addon-docs',
-    fileURLToPath(new URL('./colorway-toolbar/', import.meta.url)),
-  ],
-};
-```
-
-Copy [Embed’s two HTML files](src/storybook/static/embed) into `config/emulsify-core/storybook/embed/`. Add this function to `main.js` in Drupal and WordPress. In standalone, **replace** the existing `extendConfig` function. Its filter drops the asset directories, so Teaser and Hero images and Embed video fail to load.
+**`main.js`**
 
 ```js
-export function extendConfig(config) {
-  return {
-    ...config,
-    staticDirs: [
-      ...(config.staticDirs ?? []),
-      { from: fileURLToPath(new URL('./embed/', import.meta.url)), to: '/embed' },
-    ],
-  };
-}
+/** @file Load the kit’s Storybook config when installed. */
+import { existsSync } from 'node:fs';
+
+const kit = existsSync(new URL('./kit/main.js', import.meta.url))
+  ? await import('./kit/main.js')
+  : {};
+
+export const extendConfig = kit.extendConfig ?? ((config) => config);
+export default { ...kit.default };
 ```
 
-Add `<link rel="icon" href="./favicon.svg">` to `preview-head.html` in the same directory. This prevents a missing favicon request on direct iframe visits. For accessibility scans, [load axe inside both frames](docs/2.0/160/README.md#make-the-embed-story-testable).
+**`preview.js`**
+
+```js
+/** @file Load the kit’s preview when installed. */
+const [kit = {}] = Object.values(
+  import.meta.glob('./kit/preview.js', { eager: true }),
+);
+
+export const globalTypes = kit.globalTypes ?? {};
+export const initialGlobals = kit.initialGlobals ?? {};
+export const loaders = kit.loaders ?? [];
+export const decorators = [...(kit.decorators ?? [])];
+export const parameters = { ...kit.parameters };
+export default parameters;
+```
+
+From the project root, build the tokens, theme and Storybook.
 
 ```sh
 npm run tokens:build
@@ -377,64 +380,9 @@ Add `src/tokens/brand.tokens.json` for project color and foundation overrides. P
 
 ### Preview colorways in Storybook
 
-The toolbar works with or without the [optional Storybook tools](#choose-storybook-tools). Add Skin, Container Colorway and Container Colorway Variation in `config/emulsify-core/storybook/preview.js`. Storybook reads the colorway labels, order and default from the generated tokens. With no installed names, the toolbar offers System.
+[Enable Storybook and build](#3-enable-storybook-and-build), then use **Skin**, **Container Colorway** and **Container Colorway Variation** in the toolbar. With no installed colorways, choose **System**. The toolbar works without the [optional tools](#choose-storybook-tools).
 
-For live draft choices, copy the kit’s [colorway-toolbar directory](config/emulsify-core/storybook/colorway-toolbar) into `config/emulsify-core/storybook/` alongside `main.js`. Keep its two files together. In `main.js`, import `fileURLToPath` from `node:url` and append `fileURLToPath(new URL('./colorway-toolbar/', import.meta.url))` to the existing `addons` array. The kit already includes this addon. Set `colorwayToolbar: true` in `preview.js` when using it. Without the addon, omit that option to keep Storybook’s built-in installed choices.
-
-```js
-import { createStorybookTheming } from '../../../src/util/storybook-theming.js';
-import * as skins from 'virtual:emulsify-skins';
-import { createElement } from 'react';
-
-const theming = createStorybookTheming({ skins, colorwayToolbar: true });
-export const { globalTypes, initialGlobals, loaders } = theming;
-export const decorators = [
-  ...theming.decorators,
-  (Story, { parameters, viewMode }) =>
-    viewMode === 'story' && !parameters.hasPageMain
-      ? createElement('main', null, Story())
-      : Story(),
-];
-```
-
-The last decorator gives a standalone Canvas story a main landmark. Set `parameters.hasPageMain` to `true` on stories that render their own `<main>`. If your project supplies this landmark, keep just one wrapper. Docs pages manage their own landmarks.
-
-For interactive stories, run `npm install -D -E @drupal/once@1.0.1` in the project. A Storybook iframe runs outside Drupal. Reserve its behavior registry before a direct story import. Core attaches the behaviors automatically for Drupal. Add these lines to the same preview file if your project does not already provide them.
-
-```js
-import once from '../../../node_modules/@drupal/once/src/once.js';
-import '../../../src/util/copy-usage.js';
-
-window.Drupal ??= {};
-window.Drupal.behaviors ??= {};
-window.once = once;
-```
-
-#### Attach preview behaviors outside Drupal
-
-For **WordPress and standalone only**, add this after the two snippets in `preview.js`. Core skips Drupal attachment on these platforms. The kit’s shim supplies the registry and attachment methods. Storybook’s effect runs after rendering, including when Controls replace the markup.
-
-```js
-import { useEffect } from 'storybook/preview-api';
-import '../../../src/util/behaviors.js';
-
-decorators.push((Story, { args }) => {
-  useEffect(() => {
-    window.Drupal.attachBehaviors();
-  }, [args]);
-  return Story();
-});
-```
-
-Open Accordion directly, change its heading in Controls, switch stories and return. Enter and Space should work each time and on its Docs page. This preview setup is separate from [loading scripts on the site](#load-component-behaviors-outside-drupal).
-
-#### Enable Docs and preview changes
-
-To enable component Docs with the pinned Core draft, run `npm install -D -E storybook@11.1.2 @storybook/addon-docs@11.1.2`. Add `'@storybook/addon-docs'` to `configOverrides.addons` in `config/emulsify-core/storybook/main.js`. Keep the starter’s default export and any other addons. Match any Storybook packages your project declares to Core’s exact patch. [Upgrade an existing Storybook](docs/migration-2.0.md#storybook)
-
-Keep Core’s static directories when adding the [starter’s Embed frames and favicon](#3-enable-storybook-and-build).
-
-Merge these annotations with any globals and decorators you already export. To try both builders, run `emulsify extra add colorway-builder skin-builder` in the project root and restart Storybook.
+To try both builders, run `emulsify extra add colorway-builder skin-builder` in the project root and restart Storybook.
 
 In **Guides → Colorway Builder**, name a new colorway and choose five seeds. Check both variations, then choose **Apply to Storybook** to try the snapshot in this tab. **Remove Preview** restores the installed choices. Choose **Download**, save `<name>.tokens.json` in `src/colorways/`, run `npm run tokens:build` and restart Storybook. Edit installed mappings in their own files.
 

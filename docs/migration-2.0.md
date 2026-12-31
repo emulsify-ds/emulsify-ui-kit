@@ -92,7 +92,7 @@ Install with `--colorways cast-iron,sea-salt` to limit named colorways. Omitting
 
 Each component’s `_<name>-skin.scss` is a slot that Emulsify Core 5.0 or later fills from `skins/<skin>/` beside it. Keep skin metadata, shared Sass and token sources in `src/skins/<skin>/`. Move local design changes into the corresponding modules in your own skin, and make it extend Classic when you want to keep its other styles.
 
-For projects using the kit scripts without the CLI, the former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. In Storybook, pass `{ skins }` to `createStorybookTheming()` using the `virtual:emulsify-skins` export. [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-colorways-in-storybook)
+For projects using the kit scripts without the CLI, the former `skin:remove` command is replaced by `skin:use none`, `skin:clear`, and `skin:remove <skin>`. Select `none` to build without skin CSS, clear individual modules to leave components unstyled, or remove an inactive package. If you install by hand, include the [Storybook setup directory](../config/emulsify-core/storybook/kit/) and [enable it in the project](#storybook). [Skin packages and commands](styling.md#skins) · [Storybook controls](../README.md#preview-colorways-in-storybook)
 
 ### Upgrade an existing 1.x Drupal project
 
@@ -109,7 +109,7 @@ A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differi
    npm install '@emulsify/core@^5.0.0'
    ```
 
-4. Replace the starter’s old token scripts with the [installed token scripts and Style Dictionary](../README.md#rebuild-tokens-in-an-installed-theme). Remove `tokens:transform` and `style-dictionary:build` if they still reference the old files. Merge the [Storybook preview annotations](../README.md#preview-colorways-in-storybook), including the `once()` setup for interactive stories. To open component Docs, install the matching Docs addon and register it in `config/emulsify-core/storybook/main.js`.
+4. Replace the starter’s old token scripts with the [installed token scripts and Style Dictionary](../README.md#rebuild-tokens-in-an-installed-theme). Remove `tokens:transform` and `style-dictionary:build` if they still reference the old files. Install the [Storybook, Docs and once packages](../README.md#2-install-the-kit-and-replace-the-build-tools) and [enable the shipped setup](#storybook).
 5. Review any files the CLI kept. Port each customization into the new source, checking the updated component props and namespaces. For example, pass custom wrapper attributes through `accordion__attributes`. If a local edit must target the interactive element itself, port only that edit to the `accordion__inner_attributes` map inside `accordion.twig`. Leave the installed hashes in `emulsify.lock.json` intact.
 6. Repeat the [readiness audit](#storybook) with Core 5. Run `npm run tokens:build`, `npm run tokens:check`, `npm run build` and `npm run storybook-build`. Check the edited components in Storybook, then [deploy and test the Drupal page](#deploy-the-drupal-build). Commit the project changes, including both lockfiles and `project.emulsify.json`. An Air-only build can generate `src/base/tokens/tokens.json` differently from the two-skin source. Keep the CLI’s installed hash when reviewing that difference.
 
@@ -1390,13 +1390,45 @@ Supply one `page_title__heading` for the page's h1. Pass a rendered navigation t
 
 Before upgrading from Core 4.6, run `npx --no-install emulsify-audit --storybook-11 --json` in the project. Repeat it after the upgrade. [Core 5 migration guide](https://github.com/emulsify-ds/emulsify-core/blob/4a205b18a3ec8c66c7b4ed58ea0457908f0e7413/docs/migration-5x.md)
 
-1. If you declare a Storybook addon, also declare `storybook` at Core’s exact patch to avoid a second copy from peer resolution. Match directly declared Storybook packages, including [the Docs addon](../README.md#preview-colorways-in-storybook), to Core’s exact patch. Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
+1. Install [Storybook, the Docs addon and `@drupal/once`](../README.md#2-install-the-kit-and-replace-the-build-tools). Match directly declared Storybook packages to Core’s exact patch to avoid a second copy from peer resolution. Check third-party addons for Storybook 11 support. Keep React and React DOM on the same major (18 or 19). Core supplies TypeScript 6.0 for Storybook. Regenerate the project’s npm lockfile.
 2. Remove `--no-open` from `storybook dev`. Set toolbar defaults in `initialGlobals` and the starting viewport in `initialGlobals.viewport.value`. Move `parameters.options.storySort` to `storySorts` in the main configuration and `parameters.componentSubtitle` to `parameters.docs.subtitle`.
-3. Check existing story links, controls and Docs in both the dev server and the static build. For browser checks with npm 12, review [Chrome setup and install script approvals](../README.md#requirements).
+3. Check for `config/emulsify-core/storybook/kit/` after [reinstalling](#reinstall-the-kit). The CLI leaves the project’s `main.js` and `preview.js` beside it untouched. Use the two files below as a starting point.
 
-For WordPress and standalone stories, [attach behaviors after each preview render](../README.md#attach-preview-behaviors-outside-drupal). Check Accordion by keyboard on initial load, after changing a control and in Docs.
+**`main.js`**
 
-For the standalone starter, replace the `extendConfig` filter that removes Core’s asset directories. A successful export can still leave photos and videos missing. [Starter preview configuration](../README.md#3-enable-storybook-and-build)
+```js
+/** @file Load the kit’s Storybook config when installed. */
+import { existsSync } from 'node:fs';
+
+const kit = existsSync(new URL('./kit/main.js', import.meta.url))
+  ? await import('./kit/main.js')
+  : {};
+
+export const extendConfig = kit.extendConfig ?? ((config) => config);
+export default { ...kit.default };
+```
+
+**`preview.js`**
+
+```js
+/** @file Load the kit’s preview when installed. */
+const [kit = {}] = Object.values(
+  import.meta.glob('./kit/preview.js', { eager: true }),
+);
+
+export const globalTypes = kit.globalTypes ?? {};
+export const initialGlobals = kit.initialGlobals ?? {};
+export const loaders = kit.loaders ?? [];
+export const decorators = [...(kit.decorators ?? [])];
+export const parameters = { ...kit.parameters };
+export default parameters;
+```
+
+Keep local addons, globals, loaders, decorators and parameters in the project files. Merge each list or object with the kit’s values. If you extend the main configuration, pass it through the kit’s `extendConfig` and preserve `staticDirs`. Remove the old standalone filter that drops Core’s asset directories.
+
+Retire any previous copies of the kit toolbar and Embed pages once the new setup works. Remove duplicate Docs and toolbar registrations, theming code, preview behavior hooks and landmark wrappers. Keep the [site’s behavior setup](../README.md#load-component-behaviors-outside-drupal) in WordPress and standalone projects.
+
+Check existing story links, controls and Docs in the dev server and the static build. [Verify interactive previews](storybook-conventions.md#verify-installed-previews), including Accordion by keyboard. For browser checks with npm 12, review [Chrome setup and install script approvals](../README.md#requirements).
 
 If you use Core’s Jest environment, set `testEnvironment` to `@emulsify/core/jest-environment-jsdom`. Core now supplies jsdom 31. Point test discovery and coverage at source files and exclude generated `components/`.
 

@@ -24,7 +24,7 @@ nvm use 26
 npm pkg get scripts
 ```
 
-Add missing entries and replace a legacy starter `tokens:build` that calls `tokens:transform` and `style-dictionary:build`. Preserve equivalent project wrappers. Use the [installed token setup](../../README.md#rebuild-tokens-in-an-installed-theme) and [Storybook preview setup](../../README.md#preview-colorways-in-storybook).
+Add missing entries and replace a legacy starter `tokens:build` that calls `tokens:transform` and `style-dictionary:build`. Preserve equivalent project wrappers. Use the [installed token setup](../../README.md#rebuild-tokens-in-an-installed-theme) and [two Storybook files](../../README.md#3-enable-storybook-and-build).
 
 ```sh
 npm install -D 'style-dictionary@^5.8.0'
