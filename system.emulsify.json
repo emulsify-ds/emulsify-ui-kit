@@ -262,15 +262,11 @@
               { "path": "src/base/utility/sb-builder-controls.scss" },
               { "path": "src/util/skin-builder.js" },
               { "path": "src/util/skin-builder-design-exports.js" },
-              { "path": "src/util/skin-builder-design-exports.test.js" },
               { "path": "src/util/skin-builder-fields.js" },
-              { "path": "src/util/skin-builder-fields.test.js" },
               { "path": "src/util/skin-builder-fonts.js" },
-              { "path": "src/util/skin-builder-fonts.test.js" },
               { "path": "src/util/storybook-download.js" },
               { "path": "src/util/storybook-theming-specimen.js" },
-              { "path": "src/util/zip-store.js" },
-              { "path": "src/util/zip-store.test.js" }
+              { "path": "src/util/zip-store.js" }
             ]
           },
           {
@@ -286,14 +282,11 @@
               { "path": "src/base/utility/sb-builder-controls.scss" },
               { "path": "src/util/colorway-builder.js" },
               { "path": "src/util/colorway-builder-design-exports.js" },
-              { "path": "src/util/colorway-builder-design-exports.test.js" },
               { "path": "src/util/storybook-colorway-builder-transfer.js" },
               { "path": "src/util/storybook-colorway-file.js" },
-              { "path": "src/util/storybook-colorway-file.test.js" },
               { "path": "src/util/storybook-download.js" },
               { "path": "src/util/storybook-theming-specimen.js" },
-              { "path": "src/util/zip-store.js" },
-              { "path": "src/util/zip-store.test.js" }
+              { "path": "src/util/zip-store.js" }
             ]
           },
           {

@@ -2,7 +2,7 @@
  * @file Checks the local font specimen, generated snippets, and draft updates.
  */
 
-import { initSkinBuilderFonts } from './skin-builder-fonts.js';
+import { initSkinBuilderFonts } from '../../src/util/skin-builder-fonts.js';
 
 const { jest } = import.meta;
 const bytes = new ArrayBuffer(12);

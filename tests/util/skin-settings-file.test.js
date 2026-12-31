@@ -2,11 +2,11 @@
  * @file Keep earlier portable CSS exports safe to read outside the builder.
  */
 
-import tokens from '../base/tokens/tokens.json' with { type: 'json' };
+import tokens from '../../src/base/tokens/tokens.json' with { type: 'json' };
 import {
   parseSkinSettingsFile,
   writeSkinSettingsFile,
-} from './skin-settings-file.js';
+} from '../../src/util/skin-settings-file.js';
 
 test('old Air files keep valid edits without replaying retired hooks', () => {
   const context = { tokens };

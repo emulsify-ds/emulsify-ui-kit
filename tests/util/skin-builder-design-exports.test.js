@@ -7,7 +7,7 @@ import {
   exportSkinFigma,
   exportSkinTokens,
   importSkinTokens,
-} from './skin-builder-design-exports.js';
+} from '../../src/util/skin-builder-design-exports.js';
 
 const reference = [
   {

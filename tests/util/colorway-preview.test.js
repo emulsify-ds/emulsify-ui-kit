@@ -1,17 +1,17 @@
 /**
  * @file Covers the tab-scoped colorway and restored page selections.
  */
-import { createColorway } from './colorway-recipe.js';
+import { createColorway } from '../../src/util/colorway-recipe.js';
 import {
   applyPreview,
   clearPreview,
   initialColorway,
   readPreview,
   rememberSelection,
-} from './storybook-colorway-preview.js';
-import { roleProperties } from './colorway-preview.js';
-import { installedColorways } from './storybook-colorways.js';
-import { createStorybookTheming } from './storybook-theming.js';
+} from '../../src/util/storybook-colorway-preview.js';
+import { roleProperties } from '../../src/util/colorway-preview.js';
+import { installedColorways } from '../../src/util/storybook-colorways.js';
+import { createStorybookTheming } from '../../src/util/storybook-theming.js';
 
 const { selected, items } = installedColorways;
 const name = 'arctic-bay';

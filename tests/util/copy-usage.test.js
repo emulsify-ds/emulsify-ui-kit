@@ -2,11 +2,11 @@
  * @file Verifies Copy Usage rendering and supported inputs.
  */
 
-import { createTwigTestRenderer } from '../../tests/helpers/twig.js';
-import { mockStoryModules } from '../../tests/helpers/storybook.js';
+import { createTwigTestRenderer } from '../helpers/twig.js';
+import { mockStoryModules } from '../helpers/storybook.js';
 
 mockStoryModules(createTwigTestRenderer().templates);
-await import('./copy-usage.js');
+await import('../../src/util/copy-usage.js');
 
 const { jest } = import.meta;
 

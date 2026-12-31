@@ -45,6 +45,12 @@ for (const [path, { sha256 }] of Object.entries(lock.files)) {
   );
 }
 
+assert.deepEqual(
+  globSync('src/util/**/*.{test,spec}.{js,mjs,cjs}'),
+  [],
+  'Utility tests belong in tests/util, outside the installed source',
+);
+
 const samples = Object.keys(lock.files).filter(
   (path) =>
     /^assets\/(audio|video|images\/example)\//u.test(path) &&

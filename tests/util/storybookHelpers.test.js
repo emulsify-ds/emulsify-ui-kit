@@ -2,13 +2,14 @@
  * @file Verifies StorybookHelpers rendering and supported inputs.
  */
 
-import { argsFromSchema } from './argsFromSchema.js';
-import { createTwigTestRenderer } from '../../tests/helpers/twig.js';
-import { mockStoryModules } from '../../tests/helpers/storybook.js';
+import { argsFromSchema } from '../../src/util/argsFromSchema.js';
+import { createTwigTestRenderer } from '../helpers/twig.js';
+import { mockStoryModules } from '../helpers/storybook.js';
 
 const { jest } = import.meta;
 mockStoryModules(createTwigTestRenderer().templates);
-const { withStorybookContainer } = await import('./storybookContainer.js');
+const { withStorybookContainer } =
+  await import('../../src/util/storybookContainer.js');
 
 describe('argsFromSchema', () => {
   test('uses the first example before the default and keeps falsy values', () => {
