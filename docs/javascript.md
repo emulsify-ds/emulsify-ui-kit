@@ -42,7 +42,9 @@ Open menus share a single document `pointerdown` listener in capture. An outside
 
 ### WordPress asset directories
 
-With the kit’s named roots, Core 5 writes shared styles and scripts to `dist/base/` and `dist/layout/`. The WordPress adapter keeps component styles in `dist/css/` and scripts in `dist/js/`. Register both pairs with the parent’s [asset loader](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/docs/asset-loading.md). Leave `dist/storybook/` out of both searches.
+With the kit’s named roots, Core 5 writes shared styles and scripts to `dist/base/` and `dist/layout/`. The WordPress adapter keeps component styles in `dist/css/` and scripts in `dist/js/`. Register both pairs with the [Emulsify WordPress 2.1.0 asset loader](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.1.0/docs/asset-loading.md). Leave `dist/storybook/` out of both searches.
+
+The parent enqueues every built component on every page, about 200 KB compressed for a full install. The next WordPress starter will load just the components each page uses. Keep the [behavior shim](../README.md#wordpress) ahead of component scripts and [layer the global styles](styling.md#platform-defaults).
 
 Add this filter in the child theme’s `functions.php`. Omit the opening PHP tag when pasting into existing PHP.
 

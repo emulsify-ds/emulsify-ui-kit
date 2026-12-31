@@ -340,7 +340,20 @@ Restart Storybook after changing the switch or skin. For a static **Structure on
 ### Platform defaults
 
 - **Emulsify Drupal.** The parent theme's `dist/css/theme/global.css` sets Pager anchors to `inline-block` and 24px minimums. Kit Pager gives them `inline-flex` and 32px minimums. Drupal's Normalize sets a transparent background on CTA anchors and reduces the form submit CTA from 18px to 16px. Load the parent defaults and Normalize in `emulsify.platform` to restore Pager and CTA styles. The native status message and populated View kept their styles in the test page.
-- **Emulsify WordPress.** The parent theme's `theme.json` generates element styles and root spacing. In the test page, those styles underlined a primary CTA and removed a Container's 32px vertical padding where the Container also used WordPress's block layout classes. The `h1` grew from 32px to about 44px and its vertical margins grew from about 21px to 30px. The parent already set heading color and family and the visited link color in the baseline. Layer the generated default element and layout rules in `emulsify.platform` to restore the kit's spacing, heading dimensions, and CTA treatment. The kit then supplies heading color, font family, link colors, and underline thickness. Layering the block library separately produced no further change in the test page.
+- **Emulsify WordPress 2.1.0.** WordPress generates unlayered global styles from the parent's `theme.json`. These can change heading sizes and fonts, remove Container padding and underline a link CTA. In the child theme's `functions.php`, replace both default enqueue callbacks with one that puts the same CSS in the first layer. Dequeuing the handle later can miss the footer callback.
+
+```php
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
+remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
+add_action( 'wp_enqueue_scripts', static function (): void {
+    $order = '@layer emulsify.platform, emulsify.tokens, emulsify.colorways, emulsify.base.structure, emulsify.base.skin, emulsify.components.structure, emulsify.components.skin, emulsify.utilities;';
+    wp_register_style( 'emulsify-platform-styles', false, array(), null );
+    wp_add_inline_style( 'emulsify-platform-styles', $order . '@layer emulsify.platform{' . wp_get_global_stylesheet() . '}' );
+    wp_enqueue_style( 'emulsify-platform-styles' );
+}, 1 );
+```
+
+Keep the block library enqueued. The kit excludes `.wp-element-button` from its link styles and background reset so a core Button keeps its fill. Check a post with both a Button block and a primary link CTA.
 
 ## Splitting a component
 

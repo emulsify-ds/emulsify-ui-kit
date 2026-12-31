@@ -84,7 +84,7 @@ Each `table__rows` item has `cells` and optional `attributes`. Pass text or a ce
 
 Print markup props and slots normally, with the runtime's autoescape. Component and layout templates never use `|raw` on a prop or slot. Pass a rendered field or processed text from Drupal. In WordPress, sanitize prose in PHP with `wp_kses_post()` and capture the sanitized value in an integrating Twig `{% set %}…{% endset %}` block. Emit the already sanitized value with `|raw` inside that capture so it is safe with either autoescape setting. In standalone Twig, use a site-approved HTML sanitizer before the same capture. Never mark a plain field value safe.
 
-Emulsify WordPress 2.0.0 enables HTML autoescape through Timber's environment-options filter. The Twig.js preview leaves autoescape off, so use sanitized or authored fixtures there too. [Emulsify WordPress Twig configuration](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.0.0/includes/Runtime/Twig.php#L21-L46)
+Emulsify WordPress 2.1.0 enables HTML autoescape through Timber's environment-options filter. The Twig.js preview leaves autoescape off, so use sanitized or authored fixtures there too. [Emulsify WordPress Twig configuration](https://github.com/emulsify-ds/emulsify-wordpress/blob/2.1.0/includes/Runtime/Twig.php#L47-L62)
 
 Annotate markup props, including nested members, with `contentMediaType: text/html` and `x-formatting-context: block`. Match the schema description, Twig input comment and component Docs to one of these sentences.
 

@@ -1,5 +1,5 @@
 {# Exercise both H1 styles and both kinds of primary action in the active theme. #}
-<main id="main-content" tabindex="-1">
+<div id="main-content" tabindex="-1">
   {{ include('emulsify-ui-kit:page-title', {
     page_title__heading: 'Library programs',
   }, with_context: false) }}
@@ -27,7 +27,7 @@
     {{ include('emulsify-ui-kit:teaser', {
       teaser__heading: 'More workshops',
       teaser__heading_level: 3,
-      teaser__url: '#workshop',
+      teaser__url: '#section-workshop',
       teaser__show_media: false,
     }, with_context: false) }}
   {% endset %}
@@ -46,4 +46,4 @@
   {{ include('emulsify-ui-kit:status', {
     status__messages: { info: ['The library opens at 10 a.m.'] },
   }, with_context: false) }}
-</main>
+</div>

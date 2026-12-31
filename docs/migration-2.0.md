@@ -40,6 +40,8 @@ Use Node.js 26.13.0 or later for local builds, containers, CI and Storybook host
 
 For Drupal, use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. See [Deploy the Drupal build](#deploy-the-drupal-build) for the theme configuration.
 
+For WordPress, use the [Emulsify WordPress 2.1.0 parent](https://github.com/emulsify-ds/emulsify-wordpress/releases/tag/2.1.0) with Timber 2.x. If you use the 2.0.0 parent, upgrade it before removing the two [component lookup and Twig helper workarounds](#component-ids).
+
 The CLI rewrites component IDs to the project's machine name and installs `@arraypress/waveform-player` at `2.1.0` with Audio Player. If you copy source by hand, install `@arraypress/waveform-player@2.1.0` in your theme before building. [Component npm package guide](component-npm-packages.md)
 
 To rebuild tokens in an installed theme, add `style-dictionary` as a development dependency. [Theme token setup](../README.md#rebuild-tokens-in-an-installed-theme)
@@ -59,6 +61,8 @@ Base leaves page sizing and scrolling to the browser. This removes `height`, `ma
 Kit CSS now uses the `emulsify.*` cascade layers. Unlayered project CSS overrides normal kit declarations regardless of selector specificity. Layered important declarations outrank unlayered important declarations. Set `$layers: false` in `src/base/_config.scss` and rebuild to emit unlayered CSS.
 
 Review platform and parent theme defaults now that they can take precedence over kit selectors. Place defaults that should yield to kit styles in `emulsify.platform`. Base sets the body font to the body token with system UI and sans-serif fallbacks. Remove integrations' Storybook-only body font overrides to see the same fallback stack as installed themes. [Layer order, compatibility switch, and platform CSS recipe](styling.md#cascade-layers)
+
+In a WordPress child theme, [layer the global styles](styling.md#platform-defaults) generated from `theme.json`. Otherwise, the parent can change heading fonts and sizes and underline link buttons. Check that a core Button block still has its fill. The kit leaves `.wp-element-button` links to WordPress.
 
 The Base stylesheet retains the scoped box sizing from Core's previous build. If a standalone Sass build picked up the old universal border-box reset, add that reset to your project CSS to keep it. Use the Base directory import for the public Sass mixins and functions and the Base stylesheet entry to emit CSS.
 
@@ -500,7 +504,7 @@ Replace includes and embeds of component main templates with quoted IDs. In the 
 
 Keep paths for layout primitives, partials such as `@components/forms/_input.twig`, and Storybook-only templates. Keep the context isolated with `with_context: false` or `only`. Drupal now validates props on nested component IDs. Supply each required prop with the type declared in the schema.
 
-With the Emulsify WordPress 2.0.0 parent theme, register `src/components/navigation` and `src/components/forms` as component roots so short IDs such as `'my_theme:main'`, `'my_theme:form-input'`, and `'my_theme:search'` resolve. [WordPress setup](../README.md#start-from-todays-starters)
+Emulsify WordPress 2.1.0 resolves nested components such as `'my_theme:main'`, `'my_theme:form-input'` and `'my_theme:search'` and supplies the Twig options for `bem` and `add_attributes`. After upgrading the parent, remove the kit’s old `emulsify_theme_project_component_roots` and `timber/twig/functions` callbacks from the child's `functions.php`. Preserve any project-specific registrations. Keep the [behavior shim](../README.md#wordpress) and [asset directories filter](javascript.md#wordpress-asset-directories).
 
 ### Template inputs
 
@@ -554,7 +558,7 @@ Update template inputs and integrations that used the 2.0 preview names. The bac
 
 ### Escaping markup inputs
 
-Markup props and slots use normal Twig autoescape. A plain HTML string in any of the following inputs is escaped in Drupal and Emulsify WordPress 2.0.0.
+Markup props and slots use normal Twig autoescape. A plain HTML string in any of the following inputs is escaped in Drupal and Emulsify WordPress 2.1.0.
 
 | Component | Inputs that formerly printed raw strings |
 | --- | --- |

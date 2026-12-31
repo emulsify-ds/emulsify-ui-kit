@@ -31,12 +31,6 @@ composer require --no-interaction --no-progress --update-no-dev \
   "drupal/core-project-message:$version" "drupal/core-recipe-unpack:$version" \
   "${drush[@]}" 'drupal/emulsify:^7.3' 'drupal/emulsify_tools:2.2.2'
 
-php -r '
-  require "vendor/autoload.php";
-  printf("Drupal %s, PHP %s\n", Drupal::VERSION, PHP_VERSION);
-  if (!Composer\Semver\Semver::satisfies(Drupal::VERSION, $argv[1])) exit(1);
-' "$version"
-
 # shellcheck disable=SC2016 # PHP expands the variables.
 theme=$(php -r '
   $project = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR);
@@ -48,9 +42,13 @@ mkdir -p web/themes/custom
 cp -R "$starter" "web/themes/custom/$theme"
 theme_path="web/themes/custom/$theme"
 
-php "$scripts/drupal-theme.php" "$theme"
+php "$scripts/drupal-theme.php" "$theme" "$version"
 mkdir -p "$theme_path/templates/layout"
-sed "s/emulsify-ui-kit/$theme/g" "$scripts/components.twig" > "$theme_path/templates/layout/page--front.html.twig"
+{
+  echo '<main>'
+  sed "s/emulsify-ui-kit/$theme/g" "$scripts/components.twig"
+  echo '</main>'
+} > "$theme_path/templates/layout/page--front.html.twig"
 
 # Exercise the global library from the deployment guide in the empty starter.
 awk '/^### Deploy the Drupal build$/ { section=1 }

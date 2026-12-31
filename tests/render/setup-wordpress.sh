@@ -39,7 +39,8 @@ jq --slurpfile system system.emulsify.json '
 cp tests/render/components.twig "$child/templates/"
 cat > "$child/templates/single-post.twig" <<'TWIG'
 {% extends '@templates/layouts/base.twig' %}
-{% block main %}
+{% block page_title %}{% endblock %}
+{% block content %}
   {% include '@templates/components.twig' only %}
   {{ post.content|raw }}
 {% endblock %}

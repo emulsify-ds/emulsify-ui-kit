@@ -101,7 +101,7 @@ Rendering the Form Input SDC attaches its component library, including the date 
 
 ### WordPress
 
-Pass Form Input its props from Timber and render it inside a Forms wrapper. With the Emulsify WordPress 2.0.0 parent theme, register Forms as a component root. Supply the field name expected by the submission handler. Use the same props in standalone Twig. [WordPress setup](https://github.com/emulsify-ds/emulsify-ui-kit#use-the-emulsify-cli)
+Pass Form Input its props from Timber and render it inside a Forms wrapper. Emulsify WordPress 2.1.0 resolves the nested Form Input component by its short ID. Supply the field name expected by the submission handler. Use the same props in standalone Twig. [WordPress setup](https://github.com/emulsify-ds/emulsify-ui-kit#wordpress)
 
 Load the behavior shim first, then enqueue the built Form Input script as a module on pages with enhanced fields.
 

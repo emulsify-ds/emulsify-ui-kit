@@ -77,7 +77,7 @@ Set \`search__action\` and \`search__input_name\` to match the search route. Whe
 
 ### WordPress
 
-Use the WordPress home URL as the action and set the query parameter to s. Translate the built-in field and submit labels in the theme. With the Emulsify WordPress 2.0.0 parent theme, register Forms as a component root. [WordPress setup](https://github.com/emulsify-ds/emulsify-ui-kit#use-the-emulsify-cli) · [Load component behaviors in WordPress](https://github.com/emulsify-ds/emulsify-ui-kit#load-component-behaviors-outside-drupal)
+Use the WordPress home URL as the action and set the query parameter to s. Translate the built-in field and submit labels in the theme. Emulsify WordPress 2.1.0 resolves Search inside Forms by its short ID. [WordPress setup](https://github.com/emulsify-ds/emulsify-ui-kit#wordpress)
 
 \`\`\`twig
 {{ include('emulsify-ui-kit:search', {

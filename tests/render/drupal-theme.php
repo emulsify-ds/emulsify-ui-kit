@@ -4,11 +4,17 @@
  * @file Applies the starter instructions to a disposable Drupal child theme.
  */
 
+use Composer\Semver\Semver;
 use Symfony\Component\Yaml\Yaml;
 
 require 'vendor/autoload.php';
 
-$theme = $argv[1];
+[, $theme, $version] = $argv;
+printf("Drupal %s, PHP %s\n", Drupal::VERSION, PHP_VERSION);
+if (!Semver::satisfies(Drupal::VERSION, $version)) {
+  throw new RuntimeException("Expected Drupal $version.");
+}
+
 $path = "web/themes/custom/$theme";
 $file = "$path/$theme.info.yml";
 $info = Yaml::parseFile($file);
