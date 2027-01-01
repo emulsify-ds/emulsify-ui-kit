@@ -28,6 +28,8 @@ Choose --extras tools for Icon Browser and both builders or --extras guides for 
 Patterns pages, Theming and Placement. Add one later with emulsify extra add and its name.
 The optional canvas extra adds seven experimental page building components for Drupal Canvas.
 Run emulsify extra add canvas before building a theme for a site with Canvas enabled.
+For standalone sites on PHP 8.2 or later with Twig 3, run emulsify extra add twig-adapter.
+One PHP file provides component lookup, four namespaces, bem() and add_attributes().
 CI imports every story file and checks both builders on the Storybook dev server.
 CI checks asset URLs under /emulsify-ui-kit/. Only the default branch publishes to GitHub Pages.
 Eight Patterns guides compare components and show them working together in live examples.

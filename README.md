@@ -1,6 +1,6 @@
 # Emulsify UI Kit 2.0
 
-Build a Drupal or WordPress theme from Twig components you can try in [Storybook](https://emulsify-ds.github.io/emulsify-ui-kit/). Designers can compare layouts and colors there, from a single button to a complete listing page. Developers can use the same templates for the preview and the site. Standalone Twig support is experimental.
+Build a Drupal theme, a WordPress theme or a standalone PHP site from Twig components you can try in [Storybook](https://emulsify-ds.github.io/emulsify-ui-kit/). Designers can compare layouts and colors there, from a single button to a complete listing page. Developers can use the same templates for the preview and the site.
 
 ![Three treatments of the same workshop card. Air has rounded corners and a shadow, Classic has a gray panel, and Structure only uses browser defaults.](docs/skins.webp)
 
@@ -65,7 +65,7 @@ Use the Emulsify WordPress 2.1.0 parent with Timber 2.x. Activate the child them
 
 ### Standalone Twig
 
-The build supplies templates and assets. Your application supplies Twig 3, a loader and two helpers. [Set up standalone Twig](docs/standalone-twig.md)
+With PHP 8.2 or later and Twig 3, run `emulsify extra add twig-adapter` for the loader and Twig helpers. [Run a complete PHP page](docs/standalone-twig.md)
 
 ### Load component behaviors outside Drupal
 
@@ -87,6 +87,7 @@ A **skin** sets type, shape, motion and surface treatments. A **colorway** suppl
 | System colors and layout without a skin | `--skin none --colorways none` |
 | Optional Storybook tools or guides | `--extras tools` or `--extras guides` |
 | Drupal Canvas page building | `--extras canvas` |
+| Standalone Twig loader and helpers | `--extras twig-adapter` |
 
 ### Start with structure only
 

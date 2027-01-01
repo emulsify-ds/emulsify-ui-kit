@@ -121,6 +121,8 @@ The readiness audit scans Sass sources, including unused mixins. On an Air-only 
 
 ### Load scripts in standalone Twig
 
+On PHP 8.2 or later with Twig 3, run `emulsify extra add twig-adapter` to replace a project’s component loader and its `bem()` and `add_attributes()` helpers. [Register the adapter](standalone-twig.md#use-the-adapter-in-an-application) before rendering. Remove duplicate helper registrations and regenerate any [cached component map](standalone-twig.md#cache-component-discovery) when the installed components change. Drupal and WordPress keep their own integrations.
+
 Load the [behavior shim and compiled scripts](standalone-twig.md) in order. Use `type="module"` for the generated entries. Loading Form Input and Container together as ordinary deferred scripts can overwrite a shared global and stop behavior attachment with `once ID must be a string`.
 
 ### Deploy the Drupal build

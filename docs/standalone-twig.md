@@ -1,24 +1,126 @@
 # Standalone Twig
 
-Standalone Twig support is experimental in 2.0. Initialize the project with `emulsify init` and `--platform none`, then run the same system install command from the new project's directory. A reference loader is planned for 2.1. For 2.0, your project supplies the following.
+UI Kit 2.0 supports **PHP 8.2 or later with Twig 3**. The optional [adapter](../src/adapters/twig/EmulsifyKit.php) is one PHP file. Drupal and WordPress themes already get these helpers from their platform integrations.
 
-- Twig 3 and a loader with the `components`, `layout`, `base`, and `assets` namespaces pointing to `src/components`, `src/layout`, `src/base`, and `assets`, respectively.
-- Resolution of `<machine-name>:<name>` to `<name>.twig` beside `<name>.component.yml`, including nested component directories. For example, `my_theme:main` resolves to `src/components/navigation/main/main.twig`.
-- An Emulsify Core-compatible `bem()` that builds the base class or `block__element`, appends `--modifier` classes and caller-supplied extras, and returns attributes that can be passed as the `class` value to `add_attributes()`. Core normalizes and deduplicates the resulting class tokens. [Core's BEM helper](https://github.com/emulsify-ds/emulsify-core/blob/main/src/extensions/twig/functions/bem.js)
-- An Emulsify Core-compatible `add_attributes()` that merges class values and serializes validated attribute names with escaped values. Core omits `null` attributes and empty class lists. For other attributes, `''` and `[]` serialize as empty quoted values. Return the resulting attribute markup as safe HTML so Twig does not escape it a second time. [Core's attribute helper](https://github.com/emulsify-ds/emulsify-core/blob/main/src/extensions/twig/functions/add-attributes.js) · [Attribute serialization](https://github.com/emulsify-ds/emulsify-core/blob/main/src/extensions/shared/attributes.js)
-- The kit's behavior shim in the head before any built component or layout scripts. [Loading component behaviors](#on-a-standalone-page)
+## Install the adapter
+
+Start with the [standalone quick start](../README.md#use-the-emulsify-cli) using `--platform none` and `--all`. Stop Storybook after building. For an existing starter, check its [build tools](existing-projects.md) first. If the starter kept its own menu icon, [check its viewBox](existing-projects.md#2-install-the-kit-and-replace-the-build-tools). Run these commands from the project root.
+
+```sh
+emulsify extra add twig-adapter
+composer require 'twig/twig:^3'
+```
+
+You can also select `--extras twig-adapter` during installation. Neither `--all` alone nor an ordinary component install adds the adapter. The example uses the project’s own machine name and the output of `npm run build`.
 
 ## On a standalone page
 
-Interactive components register through `Drupal.behaviors` and `once()`. Ordinary deferred entries for Container and Form Input can overwrite each other’s bindings and prevent the controls from responding.
+Save this as `index.php` in the project root. The regular script installs the behavior shim before any component registers a behavior. Load each built script as a module so entries keep their own bindings. Include the styles and scripts for the page’s components and their dependencies.
 
-Load the shim first as a regular script in the head. Load the generated scripts as modules so their local names stay separate. This example loads Container, Forms and Form Input. Use the URLs from your build and include only the components on the page.
+```php
+<?php
 
-```html
-<script src="/src/util/behaviors.js"></script>
-<script type="module" src="/dist/layout/container/container.js"></script>
-<script type="module" src="/dist/js/forms/forms.js"></script>
-<script type="module" src="/dist/js/forms/form-input/form-input.js"></script>
+use Emulsify\Twig\EmulsifyKit;
+use Twig\Environment;
+use Twig\Loader\ArrayLoader;
+
+require __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/src/adapters/twig/EmulsifyKit.php';
+
+$project = json_decode(file_get_contents(__DIR__ . '/project.emulsify.json'), true, flags: JSON_THROW_ON_ERROR);
+$name = $project['project']['machineName'];
+$twig = new Environment(new ArrayLoader(), ['autoescape' => 'html']);
+EmulsifyKit::register($twig, __DIR__, $name);
+
+$styles = ['base/base', 'layout/layout'];
+$scripts = ['layout/container/container'];
+foreach (['icon', 'heading', 'text', 'cta', 'navigation/base', 'navigation/main',
+          'offcanvas', 'header', 'hero', 'accordion', 'footer'] as $component) {
+    $path = $component . '/' . basename($component);
+    $styles[] = 'css/' . $path;
+    if (is_file(__DIR__ . '/dist/js/' . $path . '.js')) {
+        $scripts[] = 'js/' . $path;
+    }
+}
+?>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visit Harbor Library</title>
+  <?php foreach ($styles as $style): ?>
+    <link rel="stylesheet" href="/dist/<?= $style ?>.css">
+  <?php endforeach ?>
+  <script src="/src/util/behaviors.js"></script>
+  <?php foreach ($scripts as $script): ?>
+    <script type="module" src="/dist/<?= $script ?>.js"></script>
+  <?php endforeach ?>
+</head>
+<body>
+  <?= $twig->render("$name:header", [
+      'header__branding_content' => 'Harbor Library',
+      'header__items' => [
+          ['id' => 'visit', 'title' => 'Visit', 'url' => '#main-content'],
+          ['id' => 'faq', 'title' => 'Questions', 'url' => '#section-questions'],
+      ],
+  ]) ?>
+  <main id="main-content" tabindex="-1">
+    <?= $twig->render("$name:hero", [
+        'hero__heading' => 'Visit Harbor Library',
+        'hero__height' => 'auto',
+        'hero__text' => 'Find a quiet corner by the water.',
+        'hero__ctas' => [['content' => 'Plan your visit', 'url' => '#section-questions']],
+    ]) ?>
+    <?= $twig->render("$name:accordion", [
+        'accordion__id' => 'questions',
+        'accordion__heading' => 'Before you visit',
+        'accordion__items' => [
+            ['id' => 'hours', 'heading' => 'When are you open?', 'content' => 'Daily from 9 am to 6 pm.'],
+        ],
+    ]) ?>
+  </main>
+  <?= $twig->render("$name:footer", ['footer__text' => 'Harbor Library · 12 Pier Street']) ?>
+</body>
+</html>
 ```
 
-See the [quick start](../README.md#get-started) or [add the kit to an existing project](existing-projects.md).
+Start a local server from that same directory.
+
+```sh
+php -S 127.0.0.1:8185
+```
+
+Open [the page](http://127.0.0.1:8185/). Follow **Plan your visit**, then Tab to **When are you open?** Press Enter to reveal the hours and Space to close the answer. At phone width, check that **Menu** opens and Escape closes it. With JavaScript off, the answer stays readable. Stop the server with Ctrl+C.
+
+Use this server for local testing only. In production serve the built assets, the behavior shim and any public images. Keep templates, Composer files, caches and project configuration outside the public directory.
+
+## Use the adapter in an application
+
+Call `EmulsifyKit::register` on the application’s Twig environment before loading any templates. It keeps the application loader first and adds four namespaces.
+
+| Twig path | Project directory |
+| --- | --- |
+| `@components/` | `src/components/` |
+| `@layout/` | `src/layout/` |
+| `@base/` | `src/base/` |
+| `@assets/` | `assets/` |
+
+The loader resolves `<machine-name>:<component>` by the template beside each installed `*.component.yml`. For example, `harbor:main` finds `src/components/navigation/main/main.twig`. Pass plain data and use [the kit’s markup rules](prop-contracts.md#markup-props) for trusted HTML. Keep Twig HTML escaping enabled.
+
+The extension supplies `bem()` for block, element, modifier and extra classes, and `add_attributes()` for attribute maps. It normalizes and deduplicates classes, escapes attribute values once, and drops malformed names and inline event handlers. Only pass attribute maps you control. See the [Twig conventions](twig-conventions.md#root).
+
+## Cache component discovery
+
+Without a map, registration scans `src/components/` once per environment. For a site that creates an environment per request, run the following from the project root at deployment and after adding, removing or updating components. It saves only the installed names and relative paths.
+
+```sh
+php -r 'require "vendor/autoload.php"; require "src/adapters/twig/EmulsifyKit.php"; echo json_encode(Emulsify\Twig\EmulsifyKit::componentMap(__DIR__), JSON_THROW_ON_ERROR);' > component-map.json
+```
+
+Replace the registration line in the example with these two lines to skip the scan.
+
+```php
+$map = json_decode(file_get_contents(__DIR__ . '/component-map.json'), true, flags: JSON_THROW_ON_ERROR);
+EmulsifyKit::register($twig, __DIR__, $name, $map);
+```

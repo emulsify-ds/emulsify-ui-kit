@@ -60,12 +60,7 @@ Emulsify WordPress 2.1.0 resolves nested components and supplies Timber’s help
 
 ## Use standalone Twig
 
-Standalone Twig support is experimental in 2.0. Initialize with `--platform none` and install the kit. Your project supplies these pieces until a reference loader is available in 2.1.
-
-- Twig 3 with namespaces `components` for `src/components`, `layout` for `src/layout`, `base` for `src/base`, and `assets` for `assets`.
-- A loader for IDs in the form `<machine-name>:<name>`. Resolve each ID to the template beside `<name>.component.yml`, including nested components such as `src/components/navigation/main/main.twig`.
-- Core-compatible `bem()` and `add_attributes()`. The BEM helper generates block, element, and modifier classes, adds extra classes, and normalizes and deduplicates the resulting tokens. The attribute helper merges classes, validates attribute names, and escapes values. It omits `null` and empty class lists and prints `''` and `[]` as empty quoted values for other attributes. Return that escaped attribute markup as safe HTML. [BEM helper](https://github.com/emulsify-ds/emulsify-core/blob/main/src/extensions/twig/functions/bem.js) · [Attribute helper](https://github.com/emulsify-ds/emulsify-core/blob/main/src/extensions/twig/functions/add-attributes.js) · [Attribute serialization](https://github.com/emulsify-ds/emulsify-core/blob/main/src/extensions/shared/attributes.js)
-- The kit's behavior shim in the head, followed by built component and layout entries loaded with `type="module"` to keep their bindings separate. [Standalone script tag](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/standalone-twig.md)
+For PHP 8.2 or later with Twig 3, initialize with `--platform none` and install the kit. Run `emulsify extra add twig-adapter` for the component loader, four namespaces and the `bem()` and `add_attributes()` helpers. The [complete PHP example](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/standalone-twig.md) shows how to register the adapter, load the scripts and try the page by keyboard.
 
 ## Check the result
 

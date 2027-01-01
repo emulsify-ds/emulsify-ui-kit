@@ -16,9 +16,11 @@ Skip this if you already have a theme. Otherwise, choose a platform below and ru
 | --- | --- | --- |
 | Drupal, under `themes/custom/` | `emulsify init "Emulsify Drupal Starter" . --platform drupal --yes` | `cd emulsify_drupal_starter` |
 | WordPress, under `wp-content/themes/` | `emulsify init "Emulsify WordPress Starter" . --platform wordpress --yes` | `cd emulsify-wordpress-starter` |
-| Standalone Twig, experimental | `emulsify init "Emulsify Standalone Starter" . --platform none --yes` | `cd emulsify-standalone-starter` |
+| Standalone Twig | `emulsify init "Emulsify Standalone Starter" . --platform none --yes` | `cd emulsify-standalone-starter` |
 
 ### 2. Install the kit and replace the build tools
+
+If you use the older standalone starter, check `assets/icons/menu.svg`. The CLI keeps existing icons. On the original 32 × 32 menu icon, add `viewBox="0 0 32 32"` to the opening `<svg>` tag if it is missing. For a custom icon, use its own coordinates.
 
 Set `node-version` to 26 wherever CI selects Node, including `.github/workflows/contributors.yml` and `semantic-release.yml` in Drupal and standalone. Choose your [install flags](#use-the-emulsify-cli) before running these commands.
 
@@ -140,7 +142,7 @@ Deploy the theme with `components/`, `dist/base/`, `dist/layout/`, `dist/assets/
 
 **WordPress.** [Connect the theme to Timber](wordpress.md), register the asset directories and layer the global styles.
 
-**Standalone Twig.** [Supply the loader, helpers and behavior shim](standalone-twig.md).
+**Standalone Twig.** For PHP 8.2 or later and Twig 3, run `emulsify extra add twig-adapter`. [Register the adapter and load the behavior shim](standalone-twig.md).
 
 **Check your page.** Load a section with a heading, a link, an image and an Accordion. Check the network requests for missing files. Tab to a trigger and press Enter, then Space. Follow a link to an item, check visible focus, and reload without JavaScript to confirm the answers are readable. Repeat at 320px.
 
@@ -160,7 +162,8 @@ Run `emulsify system install` with no arguments for the interactive picker. For 
 | `--extras guides` | All ten [Storybook guides](#choose-storybook-guides) |
 | `--extras actions-guide,navigation-guide` | Two Patterns pages and their live examples |
 | `--extras canvas` | Seven experimental [Drupal Canvas wrappers](canvas.md) |
-| `--extras all` | All tools, guides and Drupal Canvas wrappers |
+| `--extras twig-adapter` | [Standalone Twig loader and helpers](standalone-twig.md) |
+| `--extras all` | All tools, guides, Drupal Canvas wrappers and the Twig adapter |
 | `--extras none` | No extras, even on reinstall |
 
 Use `--colorways cast-iron,sea-salt` for a subset, `--colorways all` for every colorway, or `--colorways none` for System colors. Run the token build after installation and after changing colorways. It regenerates the CSS tokens, schema choices and Twig defaults from the installed files.

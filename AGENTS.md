@@ -2,7 +2,7 @@
 
 ## What this is
 
-Emulsify UI Kit ships Twig, Storybook and Drupal SDCs. Build with Emulsify Core and install via CLI for Drupal, WordPress or experimental standalone Twig. [System manifest](system.emulsify.json) · [Standalone Twig requirements](docs/standalone-twig.md)
+Emulsify UI Kit ships Twig, Storybook and Drupal SDCs. Build with Emulsify Core and install via CLI for Drupal, WordPress or standalone Twig. [System manifest](system.emulsify.json) · [Standalone Twig with `--extras twig-adapter`](docs/standalone-twig.md)
 
 ## Setup and commands
 
