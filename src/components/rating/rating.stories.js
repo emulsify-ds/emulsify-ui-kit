@@ -36,12 +36,7 @@ function render({ preview, ...args }) {
     case 'large':
       return template({ ...props, rating__size: 'large' });
     case 'rtl':
-      return template({
-        ...props,
-        rating__attributes: { dir: 'rtl', lang: 'ar' },
-        rating__label: '٣٫٥ من ٥',
-        rating__count: '١٢٨ مراجعة',
-      });
+      return template({ ...props, rating__attributes: { dir: 'rtl' } });
     default:
       return template(props);
   }
