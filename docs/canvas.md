@@ -16,6 +16,10 @@ Install the experimental `canvas` extra to give editors seven choices under **Li
 3. Deploy the build and rebuild Drupal’s caches with `drush cr`. Check `/admin/appearance/component/status`. Look for the seven names below in the theme’s **Page building** group. If a name also appears under another theme, choose the one from your theme.
 4. In Canvas, choose a page template that uses this theme and has a **Page content** region. The test site initially used the Mercury template. Switching the default theme alone did not select our template for the page.
 
+## Existing placements
+
+The kit keeps the wrappers in [src/integrations/drupal-canvas/](../src/integrations/drupal-canvas/). The CLI still installs them in `src/components/canvas/` in your theme. Keep your theme’s machine name and `emulsify.lock.json` when updating. Rebuild and clear caches as above. The seven component IDs, input schemas and slot names are unchanged, so existing pages need no edits.
+
 ## Build a page
 
 | Add | What to edit |
@@ -34,9 +38,9 @@ Use the component menu to duplicate, move or delete a placement. Review the chan
 
 ## Adapt another component
 
-Start with [Callout](../src/components/canvas/canvas-callout/canvas-callout.component.yml) and the [Canvas SDC guide](https://project.pages.drupalcode.org/canvas/sdc-components/). In the kit, create a sibling folder named `canvas-<name>`. Use that basename for its schema, Twig, story and Docs files. In `system.emulsify.json` add the underlying component to the `canvas` extra’s dependencies. The extra already owns the directory.
+Start with [Callout](../src/integrations/drupal-canvas/canvas-callout/canvas-callout.component.yml) and the [Canvas SDC guide](https://project.pages.drupalcode.org/canvas/sdc-components/). In the kit, create a sibling folder named `canvas-<name>`. Use that basename for its schema, Twig, story and Docs files. In `system.emulsify.json` add the underlying component to the `canvas` extra’s dependencies. The extra owns this directory. Keep the wrapper out of the component list, indexes and public API baseline. Its story imports must resolve in both the repository and the theme.
 
-- Use a short name, `group: Page building` and `status: experimental`. Give each prop and slot a title and each required prop a valid example. Label every enum choice with `meta:enum`.
+- Use a short name, `group: Page building` and `status: experimental`. Offer three to eight fields. Use the placement UUID for identifiers. Give each prop and slot a title and each required prop a valid example. Label every enum choice with `meta:enum`.
 - Give formatted strings `contentMediaType: text/html` and `x-formatting-context: block` or `inline`. Forward the processed value directly. Never apply `raw` to a field. Reference `json-schema-definitions://canvas.module/image` for media.
 - Include the kit component with `with_context: false`. To reuse the output, capture `{{ include(...) }}` in a Twig block so Storybook discovers the dependency. Print each slot in the wrapper so Canvas can mark its drop target.
 - Run `npm run test:contract` and `npm run validate`. Rebuild in a test theme. Add, edit, reorder and remove placements in Canvas. Save and inspect the public HTML, including links, image alternatives and empty states.
@@ -46,7 +50,7 @@ Start with [Callout](../src/components/canvas/canvas-callout/canvas-callout.comp
 - These wrappers expose a small selection of options. Canvas does not enforce the suggested child types. Use Accordion Item inside Accordion and Card inside Card Grid. An item alone has no parent to manage its toggle.
 - On Canvas 1.14.2, replacing a Card image sometimes logged an `Element` error in Drupal’s `once.remove` during live preview updates. This affected detach handlers for autocomplete, navigation and CTA. The media selection still saved and the published page had no errors.
 - Existing placements keep a version of their inputs. Plan how to migrate those placements before changing a schema or removing the extra. Replace placements first, then run `emulsify extra remove canvas` and rebuild. Ordinary components stay installed. On the tested Canvas version, address the discovery errors below before deploying without the extra.
-- In Drupal builds with this extra the build sets `noUi: true` on Banner, Hero, List and Video in the generated metadata. They remain usable in Twig. Source schemas and ordinary installs stay unchanged. Verify discovery again after upgrading Canvas.
+- The extra’s [discovery rules](../src/integrations/drupal-canvas/sdc-discovery.json) set `noUi: true` on Banner, Hero, List and Video in the generated Drupal metadata. They remain usable in Twig. Source schemas and ordinary installs stay unchanged. Verify discovery again after upgrading Canvas.
 
 ## What Canvas can discover
 

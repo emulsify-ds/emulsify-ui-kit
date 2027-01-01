@@ -2,7 +2,7 @@
  * @file Adapt theme assets and Drupal metadata to the installed kit.
  */
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { listSkins, resolveActiveSkin } from '@emulsify/core/skins';
@@ -36,9 +36,24 @@ function omitScript(schema, component) {
   if (!Object.keys(overrides).length) delete schema.libraryOverrides;
 }
 
-// Canvas 1.14 aborts discovery on nested object schemas in these SDCs.
-// Keep the components renderable while opting them out of editor discovery.
-function hideFromCanvas(schema) {
+// An installed integration can keep specific SDCs out of editor discovery.
+function discoveryExclusions(projectDir) {
+  const files = globSync('src/components/*/sdc-discovery.json', {
+    cwd: projectDir,
+  });
+  return files.flatMap((file) => {
+    const { noUi } = JSON.parse(readFileSync(join(projectDir, file), 'utf8'));
+    if (
+      !Array.isArray(noUi) ||
+      noUi.some((id) => !/^[a-z][a-z0-9-]*$/u.test(id))
+    ) {
+      throw new Error(`Expected a list of component names in ${file}.`);
+    }
+    return noUi;
+  });
+}
+
+function hideFromEditor(schema) {
   schema.noUi = true;
 }
 
@@ -54,13 +69,9 @@ export function extendConfig(base, { env }) {
   const light = owner === 'air';
   const assets = base.build.rollupOptions.output.assetFileNames;
   const omitted = new Set();
-  const canvas = existsSync(
-    join(
-      projectDir,
-      'src/components/canvas/canvas-callout/canvas-callout.component.yml',
-    ),
-  );
-  if ((!light || canvas) && env.platform === 'drupal' && env.SDC) {
+  const drupal = env.platform === 'drupal' && env.SDC;
+  const hidden = drupal ? discoveryExclusions(projectDir) : [];
+  if (drupal && (!light || hidden.length)) {
     // Only edit the staged copy before Core records ownership. Rebuilding
     // after a skin change or extra removal restores the source metadata.
     const mirror = base.plugins.findIndex(
@@ -77,10 +88,8 @@ export function extendConfig(base, { env }) {
           for (const id of omitted) {
             updateMetadata(projectDir, dir, id, omitScript);
           }
-          if (canvas) {
-            for (const id of ['banner', 'hero', 'list', 'video']) {
-              updateMetadata(projectDir, dir, id, hideFromCanvas);
-            }
+          for (const id of hidden) {
+            updateMetadata(projectDir, dir, id, hideFromEditor);
           }
         },
       },

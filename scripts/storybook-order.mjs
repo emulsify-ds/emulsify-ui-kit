@@ -3,7 +3,7 @@
  */
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 
 const index = new URL('../.out/index.json', import.meta.url);
 const { entries } = JSON.parse(readFileSync(index, 'utf8'));
@@ -19,6 +19,18 @@ const expected = [
 ];
 
 assert.deepEqual(actual, expected, 'Storybook sidebar roots are out of order');
+const files = new Map();
+for (const { importPath, type } of Object.values(entries)) {
+  if (!files.has(importPath)) files.set(importPath, new Set());
+  files.get(importPath).add(type);
+}
+for (const file of globSync('src/integrations/**/*.stories.js')) {
+  assert.deepEqual(
+    files.get('./' + file.replaceAll('\\', '/')),
+    new Set(['story', 'docs']),
+    `Expected a story and Docs for ${file}`,
+  );
+}
 console.log(`Storybook sidebar order verified (${actual.join(', ')})`);
 
 const tools = [

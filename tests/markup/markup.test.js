@@ -80,11 +80,7 @@ function normalize(markup) {
 const fresh = (args) => JSON.parse(JSON.stringify(args));
 
 const componentSchemas = [
-  // Ordinary theme installs lack Canvas and its image schema. Exercise the
-  // extra through its stories below, outside the shared CMS render fixtures.
-  ...glob('src/components/**/*.component.yml').filter(
-    (file) => !file.startsWith('src/components/canvas/'),
-  ),
+  ...glob('src/components/**/*.component.yml'),
   ...glob('src/layout/*/*.yml').filter(
     (file) => basename(file, '.yml') === basename(dirname(file)),
   ),
@@ -780,8 +776,7 @@ test('empty search keeps the form and offers recovery actions in place of result
 });
 
 const storyFiles = [
-  ...glob('src/{base,storybook,util}/**/*.stories.js'),
-  ...glob('src/components/canvas/**/*.stories.js'),
+  ...glob('src/{base,integrations,storybook,util}/**/*.stories.js'),
   ...glob('src/components/**/examples/*.stories.js'),
   'src/components/forms/forms.stories.js',
 ];
@@ -835,7 +830,7 @@ for (const storyFile of storyFiles) {
         const args = fresh({ ...meta.args, ...story.args });
         const preview = () =>
           renderToStaticMarkup(render(args, { viewMode: 'story' }));
-        const markup = storyFile.startsWith('src/components/canvas/')
+        const markup = storyFile.startsWith('src/integrations/')
           ? checkIncludes(basename(dirname(storyFile)), preview)
           : preview();
         expect(markup).not.toContain(

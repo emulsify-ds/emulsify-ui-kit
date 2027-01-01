@@ -11,6 +11,7 @@ import kit, { extendConfig as extendKitConfig } from './kit/main.js';
 // Teaser. Sort Typography as if its three stories shared a component folder.
 function componentFolder({ title, importPath }) {
   if (title.startsWith('Components/Typography/')) return 'typography';
+  if (title.startsWith('Components/Page Building/')) return 'canvas';
   return importPath.match(/\/components\/([^/]+)\//u)?.[1];
 }
 
@@ -45,7 +46,7 @@ export default {
 const sourcePath = fileURLToPath(
   new URL('../../../src/', import.meta.url),
 ).replaceAll('\\', '/');
-const componentRoots = ['base/', 'layout/', 'components/'];
+const componentRoots = ['base/', 'layout/', 'components/', 'integrations/'];
 
 export function extendConfig(baseConfig, { env }) {
   const config = extendKitConfig(baseConfig);

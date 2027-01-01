@@ -226,6 +226,8 @@ for (const file of roots.flatMap((path) => {
     .map(({ parentPath, name }) => join(parentPath, name));
 }))
   files.add(relative('.', file));
+// The optional Canvas SDCs must only appear at their original theme paths.
+assert.ok(!existsSync('src/integrations/drupal-canvas'));
 // Repository pages and unselected editor wrappers never belong to an install.
 for (const root of ['src/storybook/', 'src/components/canvas/']) {
   const underRoot = (paths) =>

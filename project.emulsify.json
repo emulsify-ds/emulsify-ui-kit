@@ -21,6 +21,7 @@
         "storybook": [
           "components.json",
           "components.summary.json",
+          "*/sdc-discovery.json",
           "**/examples/**"
         ]
       },
@@ -46,6 +47,11 @@
       {
         "name": "examples",
         "directory": "./src/storybook/",
+        "storybook": true
+      },
+      {
+        "name": "drupal-canvas",
+        "directory": "./src/integrations/drupal-canvas/",
         "storybook": true
       }
     ]

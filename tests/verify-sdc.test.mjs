@@ -17,6 +17,7 @@ import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { load as parseYaml } from 'js-yaml';
 import { extendConfig } from '../config/emulsify-core/vite/plugins.js';
+import manifest from '../system.emulsify.json' with { type: 'json' };
 
 function fixture(t) {
   const cwd = mkdtempSync(join(tmpdir(), 'verify-sdc-'));
@@ -42,6 +43,7 @@ function fixture(t) {
   const entry = 'navigation/menu/menu';
   const files = [
     'box/box.component.yml',
+    'box/data.json',
     'box/box.twig',
     `${entry}.component.yml`,
     `${entry}.twig`,
@@ -60,10 +62,9 @@ function fixture(t) {
     JSON.stringify({
       variant: {
         structureImplementations: [
-          {
-            name: 'components',
-            storybook: ['components.json', 'components.summary.json'],
-          },
+          manifest.variants[0].structureImplementations.find(
+            ({ name }) => name === 'components',
+          ),
           {
             name: 'base',
             storybook: [
@@ -96,6 +97,7 @@ function fixture(t) {
   ])
     write(`dist/${path}`);
   write('src/components/components.json');
+  write('src/components/canvas/sdc-discovery.json');
   write('src/components/navigation/menu/notes.mdx');
   return { cwd, write, verify, entry, files };
 }
@@ -111,10 +113,13 @@ test('only the Canvas extra hides incompatible SDCs before Drupal mirrors them',
   for (const id of components) {
     write('src/' + path(id), readFileSync('src/' + path(id), 'utf8'));
   }
-  const canvas =
-    'src/components/canvas/canvas-callout/canvas-callout.component.yml';
+  const canvas = 'src/components/canvas/sdc-discovery.json';
+  const policy = readFileSync(
+    'src/integrations/drupal-canvas/sdc-discovery.json',
+    'utf8',
+  );
   for (const installed of [false, true, false]) {
-    if (installed) write(canvas);
+    if (installed) write(canvas, policy);
     else rmSync(join(cwd, canvas), { force: true });
     const mirror = { name: 'emulsify-mirror-components-to-root' };
     const plugins = [mirror];
@@ -191,6 +196,7 @@ test('checks nested components against source, including partials and assets', (
     'dist/storybook/base/notes.mdx',
     'dist/layout/src',
     'components/components.summary.json',
+    'components/canvas/sdc-discovery.json',
     'components/navigation/menu/sb-menu.css',
     'components/navigation/menu/notes.mdx',
     'components/src',

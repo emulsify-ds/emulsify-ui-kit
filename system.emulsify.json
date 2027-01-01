@@ -34,6 +34,7 @@
           "storybook": [
             "components.json",
             "components.summary.json",
+            "*/sdc-discovery.json",
             "**/examples/**"
           ]
         },
@@ -465,7 +466,12 @@
             "label": "Drupal Canvas",
             "description": "Build pages with seven experimental components for Drupal Canvas.",
             "dependency": ["accordion", "callout", "cta", "hero", "teaser", "text-with-media"],
-            "directories": [{ "path": "src/components/canvas" }]
+            "directories": [
+              {
+                "path": "src/integrations/drupal-canvas",
+                "destinationPath": "src/components/canvas"
+              }
+            ]
           }
         ]
       },

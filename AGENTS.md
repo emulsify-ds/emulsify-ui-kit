@@ -83,7 +83,8 @@ When updating the kit, pin the head of Core’s `codex/release-5.0.0` by HTTPS c
 
 | Path | Purpose |
 | --- | --- |
-| `src/components/` | Component source, metadata, templates, styles, scripts, docs, stories, and the full and compact component indexes. |
+| `src/components/` | Components and both indexes. |
+| `src/integrations/` | Optional [Drupal Canvas wrappers](docs/canvas.md). |
 | `src/base/` | Shared styles, Sass utilities, generated tokens, and Base stories. Declare [optional tools](docs/storybook-conventions.md#add-a-tool-or-guide) and their shared files in the system manifest. The Twig namespace is `@base`. Reuse `@base/_editor-controls.twig` for initial and dynamic editor controls. |
 | `src/layout/` | The container, grid, and placeholder layout primitives. Include these by path. |
 | `src/tokens/` | DTCG foundation sources, the neutral skin contract in `skin.tokens.json`, overlay loading, and the token build and checks. |

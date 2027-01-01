@@ -20,7 +20,13 @@ const root = join(import.meta.dirname, '..');
 const read = (file) => readFileSync(join(root, file), 'utf8');
 const manifest = JSON.parse(read('system.emulsify.json'));
 
-const filesOf = (entry) => new Set(manifestFiles(root, entry).keys());
+function filesOf(entry, installedSources) {
+  const files = manifestFiles(root, entry);
+  if (!installedSources) return new Set(files.keys());
+  for (const [source, destination] of files)
+    installedSources.set(destination, source);
+  return new Set(files.values());
+}
 
 function* references(file, source, requiredOnly = true) {
   if (file.endsWith('.twig')) {
@@ -55,7 +61,7 @@ function* references(file, source, requiredOnly = true) {
   }
 }
 
-function installSources(variant) {
+function installSources(variant, installedSources) {
   const roots = new Map(
     variant.structureImplementations.map(({ name, directory }) => [
       '@' + name,
@@ -69,10 +75,10 @@ function installSources(variant) {
       join(directory, basename(directory) + '.twig'),
     ]),
   );
-  const general = filesOf(variant);
+  const general = filesOf(variant, installedSources);
   const extras = variant.extras.items.map((item) => ({
     ...item,
-    paths: filesOf(item),
+    paths: filesOf(item, installedSources),
   }));
   const sources = new Set(general);
   for (const { paths, dependency = [] } of extras) {
@@ -123,9 +129,13 @@ function installSources(variant) {
   return { components, general, extras, sources, resolve };
 }
 
-function checkExtras(variant, readSource = read) {
-  const { components, general, extras, sources, resolve } =
-    installSources(variant);
+function checkExtras(variant, readSource = read, { installed = false } = {}) {
+  // Validate imports from both locations when the CLI relocates an extra.
+  const installedSources = installed ? new Map() : undefined;
+  const { components, general, extras, sources, resolve } = installSources(
+    variant,
+    installedSources,
+  );
   const issues = [];
   for (const file of sources) {
     if (
@@ -135,7 +145,8 @@ function checkExtras(variant, readSource = read) {
     )
       continue;
     const owners = extras.filter(({ paths }) => paths.has(file));
-    for (const specifier of references(file, readSource(file))) {
+    const source = readSource(installedSources?.get(file) ?? file);
+    for (const specifier of references(file, source)) {
       if (!specifier) continue;
       const target = resolve(file, specifier);
       if (!target) continue;
@@ -289,25 +300,46 @@ test('nested components travel with their parent, preview imports do not', () =>
 });
 
 test('general files and each extra can be installed independently', () => {
-  for (const variant of manifest.variants)
+  for (const variant of manifest.variants) {
     assert.deepEqual(checkExtras(variant), []);
+    assert.deepEqual(checkExtras(variant, read, { installed: true }), []);
+  }
 });
 
-test('the Canvas extra owns the page building files and their Storybook examples', () => {
-  for (const { extras } of manifest.variants) {
+test('the Canvas extra owns its sources and preserves installed paths', () => {
+  const path = 'src/integrations/drupal-canvas';
+  const destinationPath = 'src/components/canvas';
+  const expected = manifestFiles(root, {
+    directories: [{ path, destinationPath }],
+  });
+  const paths = new Set(expected.keys());
+  for (const variant of manifest.variants) {
+    const { extras } = variant;
     const canvas = extras.items.find(({ name }) => name === 'canvas');
     assert.equal(canvas?.group, 'page-building');
     assert.ok(extras.groups.some(({ name }) => name === canvas.group));
-    const paths = filesOf(canvas);
-    assert.deepEqual(
-      paths,
-      filesOf({ directories: [{ path: 'src/components/canvas' }] }),
-    );
+    assert.deepEqual(manifestFiles(root, canvas), expected);
+    assert.ok(paths.isDisjointFrom(filesOf(variant)));
     for (const item of extras.items) {
       if (item !== canvas)
         assert.ok(paths.isDisjointFrom(filesOf(item)), item.name);
     }
   }
+});
+
+test('a relative import in an extra must survive installation', () => {
+  const variant = manifest.variants[0];
+  const directory = 'integrations/drupal-canvas';
+  const story = 'canvas-card-grid/canvas-card-grid.stories.js';
+  const card = 'canvas-card/canvas-card.twig';
+  const source = (file) =>
+    file === `src/${directory}/${story}`
+      ? `import card from '../../../${directory}/${card}';`
+      : '';
+  assert.deepEqual(checkExtras(variant, source), []);
+  assert.deepEqual(checkExtras(variant, source, { installed: true }), [
+    `canvas: src/components/canvas/${story} requires undeclared src/${directory}/${card}`,
+  ]);
 });
 
 test('imports cannot make an extra mandatory or require another extra or component', () => {
@@ -332,7 +364,7 @@ test('imports cannot make an extra mandatory or require another extra or compone
   assert.deepEqual(checkExtras(variant, (file) => edits[file] ?? '').sort(), [
     'colorway-builder: src/util/zip-store.js requires undeclared src/util/skin-builder.js',
     'icon-browser: src/base/icons/material-symbols.twig requires undeclared src/components/hero/hero.twig',
-    'src/base/icons/icons.twig requires optional file src/components/canvas/canvas-callout/canvas-callout.twig',
+    'src/base/icons/icons.twig requires optional file src/integrations/drupal-canvas/canvas-callout/canvas-callout.twig',
     'src/base/icons/sb-icons.scss requires optional file src/base/icons/sb-material-symbols.scss',
     'src/base/typography/link-underlines.twig requires optional file src/base/icons/material-symbols.twig',
     guide + ' requires optional file src/util/colorway-builder.js',

@@ -8,8 +8,8 @@ import {
   storybookContainerContext,
   withStorybookContainer,
 } from '../../../util/storybookContainer.js';
-import '../../cta/cta.js';
-import '../../accordion/accordion.js';
+import '../../../components/cta/cta.js';
+import '../../../components/accordion/accordion.js';
 import item from '../canvas-accordion-item/canvas-accordion-item.twig';
 import schema from './canvas-accordion.component.yml';
 import docs from './canvas-accordion.docs.js';

@@ -125,7 +125,7 @@ Load the [behavior shim and compiled scripts](standalone-twig.md) in order. Use 
 
 ### Deploy the Drupal build
 
-If the site uses Drupal Canvas, [install the Canvas extra](canvas.md#add-the-extra) before enabling the theme. The seven experimental wrappers use the existing components. The build also hides four ordinary components from editor discovery on these sites. No action is needed on sites without Canvas.
+If the site uses Drupal Canvas, [install the Canvas extra](canvas.md#add-the-extra) before enabling the theme. The seven experimental wrappers use the existing components. The [move to an integration directory](canvas.md#existing-placements) preserves installed paths and existing placements. The build also hides four ordinary components from editor discovery on these sites. No action is needed on sites without Canvas.
 
 Enable Emulsify Tools. Its Twig loader reads the theme’s `components.namespaces` settings for all four namespaces below. Drupal 11 sites that use the Components module for their own namespaces can keep it.
 

@@ -1089,13 +1089,12 @@ function checkInstalledImports(manifest, packageJson) {
   ];
 }
 
-// Canvas wrappers are SDCs, with the same ID and Twig resolution rules, but
-// they install together as an extra and expose editor fields instead of BEM.
-const allSchemas = globSync(`**/*${schemaSuffix}`, {
-  cwd: componentRoot,
-}).sort();
-const isCanvas = (file) => posixPath(file).startsWith('canvas/');
-const schemas = allSchemas.filter((file) => !isCanvas(file));
+const schemas = globSync(`**/*${schemaSuffix}`, { cwd: componentRoot }).sort();
+// Integrations share the SDC namespace with components in an installed theme.
+const allSchemas = globSync(
+  `src/{components,integrations}/**/*${schemaSuffix}`,
+  { cwd: root },
+).sort();
 const components = Map.groupBy(schemas, (file) => dirname(file));
 const componentDirectories = new Set(components.keys());
 const layoutDirectories = globSync('*/', { cwd: layoutRoot }).sort();
@@ -1108,7 +1107,7 @@ const contractDirectories = new Set([
 const layoutName = (directory) => `layout/${posixPath(directory)}`;
 const componentTemplates = new Map(
   allSchemas.map((schema) => [
-    join(componentRoot, schema.replace(/\.component\.yml$/, '.twig')),
+    join(root, schema.replace(/\.component\.yml$/, '.twig')),
     `emulsify-ui-kit:${basename(schema, schemaSuffix)}`,
   ]),
 );
@@ -1130,9 +1129,10 @@ const twigIncludes = {
     ]),
   ),
   templates: new Set(
-    globSync('src/{base,components,layout,storybook,util}/**/*.twig', {
-      cwd: root,
-    }).map((file) => join(root, file)),
+    globSync(
+      'src/{base,components,integrations,layout,storybook,util}/**/*.twig',
+      { cwd: root },
+    ).map((file) => join(root, file)),
   ),
 };
 
@@ -1167,6 +1167,7 @@ test('global component contract', () => {
   assertNoIssues(checkGlobals(allSchemas, componentDirectories));
 });
 
+const canvasRoot = join(root, 'src/integrations/drupal-canvas');
 const canvasNames = [
   'accordion',
   'accordion-item',
@@ -1177,18 +1178,19 @@ const canvasNames = [
   'text-with-media',
 ];
 
-test('Canvas exposes only the editor wrappers', () => {
+test('Canvas preserves the seven SDC IDs used by existing placements', () => {
+  // Drupal derives the local part of each SDC ID from its schema basename.
   assert.deepEqual(
-    allSchemas.filter(isCanvas).map(posixPath).sort(),
+    globSync(`**/*${schemaSuffix}`, { cwd: canvasRoot }).map(posixPath).sort(),
     canvasNames
-      .map((name) => `canvas/canvas-${name}/canvas-${name}${schemaSuffix}`)
+      .map((name) => `canvas-${name}/canvas-${name}${schemaSuffix}`)
       .sort(),
   );
 });
 
 for (const name of canvasNames) {
   const prefix = 'canvas-' + name;
-  const folder = join(componentRoot, 'canvas', prefix);
+  const folder = join(canvasRoot, prefix);
   test('Canvas wrapper: ' + name, () => {
     assert.deepEqual(
       readdirSync(folder).sort(),

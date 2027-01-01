@@ -415,7 +415,7 @@ test.each([
 );
 
 const storyFiles = [
-  ...globSync('src/{components,layout}/**/*.stories.js', {
+  ...globSync('src/{components,integrations,layout}/**/*.stories.js', {
     cwd: root,
     exclude: ['**/examples/**'],
   }),
@@ -443,7 +443,7 @@ for (const file of storyFiles) {
     typographyStories.push([meta.title, file]);
   }
   const segment = meta.title.split('/').at(-1);
-  const canvas = file.startsWith('src/components/canvas/');
+  const canvas = file.startsWith('src/integrations/drupal-canvas/');
   const formInputs = file === formInputsFile;
   const teaserExamples = file === teaserExamplesFile;
   const name = meta.title.startsWith('Components/Navigation/')

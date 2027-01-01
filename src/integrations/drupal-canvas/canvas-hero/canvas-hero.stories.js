@@ -8,7 +8,7 @@ import {
   storybookContainerContext,
   withStorybookContainer,
 } from '../../../util/storybookContainer.js';
-import '../../hero/hero.js';
+import '../../../components/hero/hero.js';
 import schema from './canvas-hero.component.yml';
 import docs from './canvas-hero.docs.js';
 import template from './canvas-hero.twig';

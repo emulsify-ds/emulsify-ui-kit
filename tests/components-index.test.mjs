@@ -67,7 +67,7 @@ test('the component index matches the source', () => {
       getComponentEntries(variant)
         .map(({ directory }) => directory)
         .sort(),
-      'Index each component once and keep optional Canvas wrappers in their extra',
+      'Index each component in the manifest exactly once',
     );
   }
 });
