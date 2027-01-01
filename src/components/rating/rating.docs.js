@@ -15,7 +15,7 @@ Show how people rated a book, course or service. A score such as “3.5 out of 5
 
 ### When not to use
 
-- To ask for a score, use [Form Input](?path=/docs/components-forms-form-inputs--docs) with radio buttons.
+- To ask for a score, use [Form Input](?path=/docs/components-forms-form-inputs--docs) with \`form_input__type: 'radios'\` and \`form_input__style: 'stars'\`. [Try the star field](?path=/story/components-forms-form-inputs--radio&args=inputType:stars).
 - Use [Loading](?path=/docs/components-loading--docs) for progress toward a goal.
 
 ## Anatomy & composition

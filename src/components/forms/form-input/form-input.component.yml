@@ -45,8 +45,8 @@ props:
     form_input__style:
       type: [string, 'null']
       title: Choice style
-      description: Display style for checkbox and radio groups.
-      enum: [default, tiles, null]
+      description: Display style for checkbox and radio groups. Stars apply only to radios.
+      enum: [default, tiles, stars, null]
       default: default
     form_input__label:
       type: string

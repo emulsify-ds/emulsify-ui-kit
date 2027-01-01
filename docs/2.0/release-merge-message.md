@@ -6,6 +6,7 @@ Stats Group, Tags and Teaser. New experimental components include Action Menu, B
 Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading,
 Process List, Rating, Section Navigation, Slider, Tab Navigation and Tooltip.
 Rating shows a score in words. Air and Classic also fill stars to match the exact score.
+Form Input adds a stars style for radio groups. The arrow keys change the selected score.
 Byline credits authors and shows publication and update dates on articles, teasers and comments.
 Action Menu opens a card with optional context, help and highlighted actions. Records links the
 program name to Edit. A separate Edit CTA can sit beside the trigger.

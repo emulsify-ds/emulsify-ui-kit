@@ -3,7 +3,7 @@
  #
  # Props:
  # - form_input__type: Native control or choice group to render.
- # - form_input__style: Display style for checkbox and radio groups.
+ # - form_input__style: Display style for checkbox and radio groups. Stars apply only to radios.
  # - form_input__label: Text that identifies the control or choice group.
  # - form_input__label_style: Placement of a visible label. Floating supports text-like inputs and textareas. Contained also supports date and time inputs and selects.
  # - form_input__show_label: Whether the label or legend is visible.
@@ -107,6 +107,7 @@
       show_label: show_label,
       options: form_input__options|default([]),
       tiles: tiles,
+      stars: type == 'radios' and form_input__style == 'stars',
       required: form_input__required,
       disabled: form_input__disabled,
       required_label: required_label,

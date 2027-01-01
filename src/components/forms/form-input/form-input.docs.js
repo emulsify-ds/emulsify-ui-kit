@@ -21,6 +21,7 @@ Use [Error Summary](./?path=/docs/components-forms-error-summary--docs) to link 
 
 ### When not to use
 
+- Use [Rating](./?path=/docs/components-rating--docs) to show a score or review count. Use Form Input to collect a vote.
 - Use Forms to group several fields with submit and reset actions.
 - Use Search for a site query with its own search landmark and submit button.
 
@@ -48,6 +49,28 @@ Use Label Style in Textfield, Textarea, and Select to compare label placement, o
 
 The floating and contained layouts share the same tinted surface and keyboard focus treatment as the standard field. Choose a consistent layout for related fields, use a real visible label, and put essential instructions in persistent help below the field. [Mantine input examples](https://ui.mantine.dev/category/inputs/) · [Carbon form guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/form/guidelines)
 
+### Star ratings
+
+In **Radio**, set **Input Type** to **Stars**. Use one option per whole star, starting with one and increasing in reading order. Translate the legend and each option label. Leave every option unchecked for a first vote. To edit a vote, set \`checked: true\` on just that option.
+
+\`\`\`twig
+{{ include('my_theme:form-input', {
+  form_input__type: 'radios',
+  form_input__style: 'stars',
+  form_input__name: 'score',
+  form_input__label: 'Your rating',
+  form_input__options: [
+    { value: 1, label: '1 star' },
+    { value: 2, label: '2 stars' },
+    { value: 3, label: '3 stars' },
+    { value: 4, label: '4 stars' },
+    { value: 5, label: '5 stars' },
+  ],
+}, with_context: false) }}
+\`\`\`
+
+Tab enters or leaves the group. Arrow keys change the selection and Space chooses the focused star. The browser submits one value without JavaScript. The site validates and stores votes, computes the average and supplies any structured data.
+
 ## Accessibility
 
 Always provide a label. A hidden label or legend remains available to assistive technology. Supply a unique ID or a unique name for each field. Form Input associates help and errors with the control and marks server errors with \`aria-invalid\`. Read-only values remain part of a native submission. Validate submissions on the server, including the number of selected items in required checkbox groups.
@@ -58,6 +81,7 @@ In the date picker, arrow keys move by day or week, Home and End move within the
 
 ### Testing checklist
 
+- Tab to a star rating and use the arrow keys. Check that the radio names, checked state and focus ring follow the choice. With forced colors, compare the filled stars with the outlines.
 - Check that the label, help, and any error are announced with the control.
 - Check that the input type icon stays visible in high-contrast themes and is skipped by assistive technology.
 - Check floating labels on empty, focused, and filled fields. A long label should wrap without covering the input text.
@@ -118,6 +142,8 @@ Load the behavior shim first, then enqueue the built Form Input script as a modu
 ## Theming
 
 The field inherits color roles, color scheme, and the \`--forms-background-color\`, \`--forms-border-radius\`, and \`--forms-control-border\` hooks from Forms. In Classic, the text field and combobox use the contextual \`--clr-field\` fill and the suggestions and date and time picker use \`--clr-layer\`. In Air, fields use a solid \`--clr-field-2\` fill and suggestions and pickers use regular glass. Number fields inside the time picker use \`--clr-field-2\` and read \`--forms-padding\`.
+
+In Air and Classic, \`--form-input-inline-size-star\` sets the star size (default \`2rem\`). \`--form-input-color-star\` fills stars through the selected value (\`var(--clr-highlight)\`). \`--form-input-color-star-empty\` draws the remaining outlines (\`var(--clr-border)\`). Each target is at least 40px square. Structure only shows the radio buttons with their labels.
 
 The enhanced date and time picker fades in and out. Air scales it from 96% at the edge nearest its button. Classic slides it 4px. The combobox list fades and scales from 96% in both skins. With reduced motion only the fades run. Native pickers follow the browser’s settings.
 

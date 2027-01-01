@@ -12173,6 +12173,9 @@
           "data-form-input-reorder-label": [
             "Reorder @value"
           ],
+          "data-form-input-style": [
+            "stars"
+          ],
           "data-form-input-suggestions-label": [
             "Suggestions for @label"
           ],
@@ -12223,6 +12226,9 @@
           "handles": []
         },
         "hooks": [
+          "--form-input-color-star",
+          "--form-input-color-star-empty",
+          "--form-input-inline-size-star",
           "--forms-background-color",
           "--forms-border-radius",
           "--forms-control-border",
@@ -12687,6 +12693,7 @@
           "form_input__style": {
             "enum": [
               "default",
+              "stars",
               "tiles",
               null
             ],

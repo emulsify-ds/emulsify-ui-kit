@@ -33,6 +33,9 @@ const hookDescriptions = {
   '--rating-inline-size-star': 'Sets the width of one star in a score.',
   '--rating-color-star': 'Fills the earned portion of a score.',
   '--rating-color-star-empty': 'Outlines the unfilled stars in a score.',
+  '--form-input-inline-size-star': 'Sets the width of a star in a radio group.',
+  '--form-input-color-star': 'Fills stars up to the selected rating.',
+  '--form-input-color-star-empty': 'Outlines the remaining rating choices.',
   '--offcanvas-border-radius':
     'Applies only to centered modals. Edge panes stay square.',
   '--status-border-radius':

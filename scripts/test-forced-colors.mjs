@@ -2,6 +2,47 @@
 import { checkStories } from './check-stories.mjs';
 import { tabsStory } from './storybook-cases.mjs';
 
+// The ink is the same on both sides of the selection in forced colors.
+// Check that shape alone still shows which score the keyboard selected.
+async function chooseStars(page) {
+  const radios = '[data-form-input-style="stars"] input[type="radio"]';
+  const checked = await page.waitForSelector(radios + ':checked', {
+    visible: true,
+  });
+  await checked.focus();
+  for (const [key, score] of [
+    ['ArrowRight', 4],
+    ['ArrowLeft', 3],
+  ]) {
+    await page.keyboard.press(key);
+    await page.$$eval(
+      radios,
+      (inputs, score) => {
+        const current = inputs[score - 1];
+        if (!current.checked || current !== document.activeElement)
+          throw new Error(
+            'Expected focus and selection on ' + score + ' stars',
+          );
+        if (document.head.dataset.emulsifySkin === 'none') return;
+        const shapes = inputs.map(
+          (el) => getComputedStyle(el, '::before').maskImage,
+        );
+        if (
+          shapes.includes('none') ||
+          shapes[0] === shapes.at(-1) ||
+          shapes.some(
+            (shape, i) => shape !== (i < score ? shapes[0] : shapes.at(-1)),
+          )
+        )
+          throw new Error(
+            'Expected ' + score + ' filled stars followed by outlines',
+          );
+      },
+      score,
+    );
+  }
+}
+
 function inspect(scheme) {
   if (
     !matchMedia('(forced-colors: active)').matches ||
@@ -75,8 +116,11 @@ function inspect(scheme) {
   // These symbols use the background as ink. The UA can replace it with
   // Canvas, making the mask disappear even though the color is a system one.
   let masks = 0;
+  const starRadio = '[data-form-input-style="stars"] input[type="radio"]';
+  const maskedStars = new Set();
   for (const el of root.querySelectorAll(
-    '.form-item--warning-message, .teaser__date, .language__toggle, .language__link, .rating__stars, select, input[type=checkbox]:checked',
+    '.form-item--warning-message, .teaser__date, .language__toggle, .language__link, .rating__stars, select, input[type=checkbox]:checked, ' +
+      starRadio,
   )) {
     if (!visible(el)) continue;
     for (const pseudo of el.matches('select')
@@ -92,11 +136,18 @@ function inspect(scheme) {
         continue;
       masks += 1;
       const ink = style.backgroundColor;
-      const ground = el.matches('input:checked')
+      const ground = el.matches('input[type=checkbox]:checked')
         ? getComputedStyle(el, '::before').backgroundColor
         : canvas;
       if (!palette.has(ink) || ink === ground)
         failures.add(`${describe(el)}${pseudo} mask ink ${ink} on ${ground}`);
+      else if (
+        el.matches(starRadio) &&
+        pseudo === '::before' &&
+        parseFloat(style.width) > 0 &&
+        parseFloat(style.height) > 0
+      )
+        maskedStars.add(el);
     }
   }
 
@@ -118,7 +169,12 @@ function inspect(scheme) {
   )) {
     if (!visible(el) || el.matches(':disabled') || el.closest('[inert]'))
       continue;
-    if (el.matches('input:not([type="range"]), select, textarea')) {
+    // For star radios the visible mask is the boundary. Structure only
+    // still has a radio circle and must pass the normal border check.
+    if (
+      !maskedStars.has(el) &&
+      el.matches('input:not([type="range"]), select, textarea')
+    ) {
       const frame = el.closest(
         '.form-input__control--floating, .form-input__control--contained, .form-input__combobox',
       );
@@ -182,6 +238,11 @@ await checkStories(
     return result;
   },
   [
+    {
+      id: 'components-forms-form-inputs--radio',
+      args: 'inputType:stars',
+      prepare: chooseStars,
+    },
     {
       id: tabsStory,
       prepare: async (page) => {

@@ -541,6 +541,75 @@ test('uses accessible legends and connects descriptions for radio tiles', () => 
   ]);
 });
 
+const stars = {
+  form_input__type: 'radios',
+  form_input__style: 'stars',
+  form_input__name: 'score',
+  form_input__label: 'Your rating',
+  form_input__options: [
+    { value: 1, label: '1 star' },
+    { value: 2, label: '2 stars' },
+    { value: 3, label: '3 stars' },
+  ],
+};
+
+test('keeps a required rating as named radio buttons with a legend', () => {
+  const field = render({ ...stars, form_input__required: true });
+  const group = field.querySelector('fieldset[data-form-input-style="stars"]');
+  expect(group.querySelector('legend').textContent).toBe(
+    'Your rating (required)',
+  );
+  const radios = [...group.querySelectorAll('input[type=radio]')];
+  expect(radios.map((radio) => radio.labels[0].textContent)).toEqual([
+    '1 star',
+    '2 stars',
+    '3 stars',
+  ]);
+  expect(
+    radios.every((radio) => radio.required && radio.name === 'score'),
+  ).toBe(true);
+  expect(radios[0].validity.valueMissing).toBe(true);
+  radios[1].click();
+  expect(radios[0].validity.valueMissing).toBe(false);
+  expect(group.querySelector(':checked').value).toBe('2');
+});
+
+test('associates rating instructions and errors with every star', () => {
+  const field = render({
+    ...stars,
+    form_input__help: 'Choose one to three stars.',
+    form_input__error: 'Select a rating.',
+  });
+  for (const radio of field.querySelectorAll('input')) {
+    expect(radio.getAttribute('aria-invalid')).toBe('true');
+    expect(descriptionText(field, radio)).toEqual([
+      'Choose one to three stars.',
+      'Select a rating.',
+    ]);
+  }
+});
+
+test('disables the entire rating without dropping the selected value', () => {
+  const field = render({
+    ...stars,
+    form_input__disabled: true,
+    form_input__options: [
+      { value: 1, label: '1 star', checked: true },
+      { value: 2, label: '2 stars' },
+    ],
+  });
+  expect(field.querySelector('fieldset').disabled).toBe(true);
+  expect(field.querySelectorAll('input:disabled')).toHaveLength(2);
+  field.querySelector('input[value="2"]').click();
+  expect(field.querySelector(':checked').value).toBe('1');
+});
+
+test('ignores the stars style for independent checkboxes', () => {
+  const field = render({ ...stars, form_input__type: 'checkboxes' });
+  expect(field.querySelector('[data-form-input-style]')).toBeNull();
+  expect(field.querySelectorAll('input[type=checkbox]')).toHaveLength(3);
+});
+
 test('uses a required legend for checkbox groups and leaves each choice optional', () => {
   const group = render({
     form_input__type: 'checkboxes',

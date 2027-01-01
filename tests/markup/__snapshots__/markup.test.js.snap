@@ -8962,7 +8962,7 @@ exports[`Base/Token Reference TokenReference 1`] = `
             id="token-reference-status"
             role="status"
           >
-            521 tokens
+            524 tokens
           </p>
           <ul
             class="sb-token-grid"
@@ -27682,6 +27682,93 @@ exports[`Base/Token Reference TokenReference 1`] = `
               </ul>
               <p>
                 Used by footer.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--form-input-color-star hook fills stars up to the selected rating. form-input"
+            >
+              <button
+                aria-label="Copy --form-input-color-star"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--form-input-color-star)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --form-input-color-star
+                </code>
+              </button>
+              <strong>
+                Hook
+              </strong>
+              <p>
+                Fills stars up to the selected rating.
+              </p>
+              <code>
+                var(--clr-highlight)
+              </code>
+              <p>
+                Used by form-input.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--form-input-color-star-empty hook outlines the remaining rating choices. form-input"
+            >
+              <button
+                aria-label="Copy --form-input-color-star-empty"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--form-input-color-star-empty)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --form-input-color-star-empty
+                </code>
+              </button>
+              <strong>
+                Hook
+              </strong>
+              <p>
+                Outlines the remaining rating choices.
+              </p>
+              <code>
+                var(--clr-border)
+              </code>
+              <p>
+                Used by form-input.
+              </p>
+            </li>
+            <li
+              class="sb-token-card"
+              data-token-keywords="--form-input-inline-size-star hook sets the width of a star in a radio group. form-input"
+            >
+              <button
+                aria-label="Copy --form-input-inline-size-star"
+                class="js-copy-trigger sb-copy-trigger"
+                data-usage="var(--form-input-inline-size-star)"
+                type="button"
+              >
+                <code
+                  class="sb-custom-property-name"
+                >
+                  --form-input-inline-size-star
+                </code>
+              </button>
+              <strong>
+                Hook
+              </strong>
+              <p>
+                Sets the width of a star in a radio group.
+              </p>
+              <code>
+                2rem
+              </code>
+              <p>
+                Used by form-input.
               </p>
             </li>
             <li
@@ -105543,6 +105630,31 @@ exports[`src/components/forms/form-input/form-input.component.yml form_input__la
 `;
 
 exports[`src/components/forms/form-input/form-input.component.yml form_input__style = "default" 1`] = `
+<DocumentFragment>
+  <div
+    class="form-input"
+  >
+    <div
+      class="form-item form-type-text js-form-item js-form-type-text"
+    >
+      <label
+        class="form-item__label"
+        for="field"
+      >
+        Full name
+      </label>
+      <input
+        class="form-item__textfield"
+        id="field"
+        name="field"
+        type="text"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`src/components/forms/form-input/form-input.component.yml form_input__style = "stars" 1`] = `
 <DocumentFragment>
   <div
     class="form-input"
