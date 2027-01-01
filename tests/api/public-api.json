@@ -12173,6 +12173,9 @@
           "data-form-input-reorder-label": [
             "Reorder @value"
           ],
+          "data-form-input-style": [
+            "stars"
+          ],
           "data-form-input-suggestions-label": [
             "Suggestions for @label"
           ],
@@ -12223,6 +12226,9 @@
           "handles": []
         },
         "hooks": [
+          "--form-input-color-star",
+          "--form-input-color-star-empty",
+          "--form-input-inline-size-star",
           "--forms-background-color",
           "--forms-border-radius",
           "--forms-control-border",
@@ -12687,6 +12693,7 @@
           "form_input__style": {
             "enum": [
               "default",
+              "stars",
               "tiles",
               null
             ],
@@ -14029,6 +14036,136 @@
         "slots": [
           "process_list__items_content"
         ]
+      },
+      "rating": {
+        "block": "rating",
+        "dataAttributes": {
+          "data-rating-show-label": [
+            "false"
+          ],
+          "data-rating-size": [
+            "default",
+            "large",
+            "small"
+          ]
+        },
+        "elements": [
+          "rating__count",
+          "rating__label",
+          "rating__stars"
+        ],
+        "hooks": [
+          "--rating-color-star",
+          "--rating-color-star-empty",
+          "--rating-inline-size-star"
+        ],
+        "jsHooks": [],
+        "modifiers": [],
+        "props": {
+          "rating__additional_classes": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "rating__attributes": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "object"
+            ]
+          },
+          "rating__base_class": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "rating__blockname": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "rating__count": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "rating__label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "rating__max": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "integer"
+            ]
+          },
+          "rating__modifiers": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "rating__show_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "boolean"
+            ]
+          },
+          "rating__size": {
+            "enum": [
+              "default",
+              "large",
+              "small",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "rating__url": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "rating__value": {
+            "nullable": false,
+            "required": true,
+            "type": [
+              "number"
+            ]
+          }
+        },
+        "slots": []
       },
       "section": {
         "block": "section",

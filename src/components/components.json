@@ -5916,11 +5916,12 @@
             "null"
           ],
           "title": "Choice style",
-          "description": "Display style for checkbox and radio groups.",
+          "description": "Display style for checkbox and radio groups. Stars apply only to radios.",
           "required": false,
           "enum": [
             "default",
             "tiles",
+            "stars",
             null
           ],
           "default": "default"
@@ -6081,6 +6082,9 @@
           "data-form-input-reorder-label": [
             "Reorder @value"
           ],
+          "data-form-input-style": [
+            "stars"
+          ],
           "data-form-input-suggestions-label": [
             "Suggestions for @label"
           ],
@@ -6090,6 +6094,9 @@
           "data-option-label": []
         },
         "customProperties": {
+          "--form-input-color-star": "var(--clr-highlight)",
+          "--form-input-color-star-empty": "var(--clr-border)",
+          "--form-input-inline-size-star": "2rem",
           "--forms-background-color": [
             "var(--clr-field)",
             "var(--clr-field-2)"
@@ -6108,12 +6115,27 @@
           ]
         },
         "customPropertyLayers": {
+          "--form-input-color-star": "skin",
+          "--form-input-color-star-empty": "skin",
+          "--form-input-inline-size-star": "skin",
           "--forms-background-color": "skin",
           "--forms-border-radius": "skin",
           "--forms-control-border": "skin",
           "--forms-padding": "skin"
         },
         "customPropertySkins": {
+          "--form-input-color-star": [
+            "air",
+            "classic"
+          ],
+          "--form-input-color-star-empty": [
+            "air",
+            "classic"
+          ],
+          "--form-input-inline-size-star": [
+            "air",
+            "classic"
+          ],
           "--forms-background-color": [
             "air",
             "classic"
@@ -12014,6 +12036,192 @@
             "classic"
           ],
           "--pull-quote-text-color": [
+            "air",
+            "classic"
+          ]
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
+    },
+    {
+      "name": "rating",
+      "title": "Rating",
+      "description": "Shows a score in words and stars with an optional review count.",
+      "group": "Components",
+      "status": "experimental",
+      "path": "src/components/rating",
+      "props": [
+        {
+          "name": "rating__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra class names for the component.",
+          "required": false
+        },
+        {
+          "name": "rating__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the outermost element.",
+          "required": false
+        },
+        {
+          "name": "rating__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "rating"
+        },
+        {
+          "name": "rating__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "rating__count",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Review count",
+          "description": "Complete phrase giving the number of reviews.",
+          "required": false
+        },
+        {
+          "name": "rating__label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Score label",
+          "description": "Score in words, with optional @value and @max placeholders.",
+          "required": false,
+          "default": "@value out of @max"
+        },
+        {
+          "name": "rating__max",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Maximum",
+          "description": "Highest score and number of stars in the scale.",
+          "required": false,
+          "default": 5
+        },
+        {
+          "name": "rating__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "rating__show_label",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show score label",
+          "description": "Show the words alongside the stars.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "rating__size",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Size",
+          "description": "Size of the stars and text.",
+          "required": false,
+          "enum": [
+            "small",
+            "default",
+            "large",
+            null
+          ],
+          "default": "default"
+        },
+        {
+          "name": "rating__url",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Reviews URL",
+          "description": "Link the review count to this destination.",
+          "required": false
+        },
+        {
+          "name": "rating__value",
+          "type": "number",
+          "title": "Score",
+          "description": "Display this score between zero and the maximum, without rounding.",
+          "required": true
+        }
+      ],
+      "slots": [],
+      "includes": [],
+      "docs": "src/components/rating/rating.docs.js",
+      "styling": {
+        "block": "rating",
+        "elements": [
+          "rating__count",
+          "rating__label",
+          "rating__stars"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-rating-show-label": [
+            "false"
+          ],
+          "data-rating-size": [
+            "default",
+            "large",
+            "small"
+          ]
+        },
+        "customProperties": {
+          "--rating-color-star": "var(--clr-highlight)",
+          "--rating-color-star-empty": "var(--clr-border)",
+          "--rating-inline-size-star": "var(--local-rating-size, 1.5rem)"
+        },
+        "customPropertyLayers": {
+          "--rating-color-star": "skin",
+          "--rating-color-star-empty": "skin",
+          "--rating-inline-size-star": "skin"
+        },
+        "customPropertySkins": {
+          "--rating-color-star": [
+            "air",
+            "classic"
+          ],
+          "--rating-color-star-empty": [
+            "air",
+            "classic"
+          ],
+          "--rating-inline-size-star": [
             "air",
             "classic"
           ]

@@ -4,13 +4,14 @@ Emulsify UI Kit 2.0 brings one Twig component library to Drupal, WordPress and e
 
 ## What's new
 
-The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 54 components (38 stable, 16 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 24 additions.
+The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 55 components (38 stable, 17 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 25 additions.
 
 - New stable components include Aside, Detail List, Embed, Hero, Page Title, Stats Group, Tags and Teaser.
-- New experimental components include Action Menu, Back to Top, Byline, Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List, Section Navigation, Slider, Tab Navigation and Tooltip.
+- New experimental components include Action Menu, Back to Top, Byline, Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List, Rating, Section Navigation, Slider, Tab Navigation and Tooltip.
 
 | Area | What to try |
 | --- | --- |
+| Rating | Compare 3.5 out of 5 in Air, Classic and Structure only. In Form Inputs, open Radio, choose Stars and change the score with the arrow keys. |
 | Byline | Choose Three Authors in Preview. Tab through the names and publication date, then compare the default and small sizes. |
 | Tooltip | Focus the icon-only Action Menu button for its name. Try the rich info button for an explanation and two actions. |
 | Actions | Open the three-dot button in Records. The card names the program and explains each action. Delete has its own band. The program name links to Edit. To keep Edit visible elsewhere, put a separate CTA beside the button. Try the small size and danger tone. |
@@ -76,6 +77,7 @@ WordPress sites use the Emulsify WordPress 2.1.0 parent and Timber 2.x. After up
 - [x] **179** — Start with the [quick start](../../README.md#get-started), see live examples before component descriptions and use the [contribution guide](../../CONTRIBUTING.md) to propose changes.
 - [x] **180** — Install [the theme guide](../agents/using-the-kit.md) with the skin and colorway guides. Use `emulsify component list --installed` to distinguish installed components from the full indexes. CI builds [CLI `694dac0`](https://github.com/emulsify-ds/emulsify-cli/commit/694dac0e38d363f98057b1cee30298babf74a892).
 - [x] **181** — Add [Byline](../../src/components/byline/byline.docs.js) for articles, teasers and comments. [News Post](../../src/storybook/examples/pages/news-post.twig) places it in the Page Title description.
+- [x] **182** — Show a score with [Rating](../../src/components/rating/rating.docs.js) and collect votes with the [Form Input](../../src/components/forms/form-input/form-input.docs.js) stars style. Both work without JavaScript.
 - [ ] **G3 · 165 → R1** — Maintainer review (H5). Review the [candidate gallery](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52685517527/artifacts/18216981304) from Full tests and record approval. Use [Visual changes](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/testing.md#review-visual-changes) to review individual pull requests. Record the result in Accessibility status.
 - [ ] **G4 · 142 → R1** — Maintainer review (H6). Run the [screen-reader sessions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/screen-reader-sessions.md) with VoiceOver in Safari on macOS and NVDA in Firefox on Windows. Record the results in Accessibility status.
 - [x] **G5 · R1** — [#392](https://github.com/emulsify-ds/emulsify-ui-kit/pull/392) added the indexed upgrade guide and recorded the H7 decision. The [Figma Community file](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/README.md#connecting-components-with-figma) stays labelled 1.x until synced. Use the 2.0 DTCG sources. Figma updates and Tokens Studio mapping checks remain outstanding ([#280](https://github.com/emulsify-ds/emulsify-ui-kit/pull/280)).

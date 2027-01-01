@@ -948,6 +948,11 @@ const storyStates = {
   ],
   'components-forms-form-inputs--radio': [
     {
+      label: 'star rating',
+      args: 'inputType:stars',
+      expected: ':has([data-form-input-style="stars"] input[type="radio"])',
+    },
+    {
       label: 'radio tiles',
       args: 'inputType:radio-tiles',
       expected: ':has(.form-item--tiles input[type="radio"])',

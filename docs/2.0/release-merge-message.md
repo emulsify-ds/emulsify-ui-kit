@@ -1,10 +1,12 @@
 feat!: release emulsify ui kit 2.0
 
-Emulsify UI Kit now ships 54 components (38 stable, 16 experimental) and 3 layouts, with 24
+Emulsify UI Kit now ships 55 components (38 stable, 17 experimental) and 3 layouts, with 25
 additions since 1.11.0. New stable components include Aside, Detail List, Embed, Hero, Page Title,
 Stats Group, Tags and Teaser. New experimental components include Action Menu, Back to Top, Byline,
 Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading,
-Process List, Section Navigation, Slider, Tab Navigation and Tooltip.
+Process List, Rating, Section Navigation, Slider, Tab Navigation and Tooltip.
+Rating shows a score in words. Air and Classic also fill stars to match the exact score.
+Form Input adds a stars style for radio groups. The arrow keys change the selected score.
 Byline credits authors and shows publication and update dates on articles, teasers and comments.
 Action Menu opens a card with optional context, help and highlighted actions. Records links the
 program name to Edit. A separate Edit CTA can sit beside the trigger.

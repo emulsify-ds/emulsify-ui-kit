@@ -1,0 +1,10 @@
+@use '../../../../base' as *;
+@use '../../rating-paint';
+
+@include skin {
+  @include rating-paint.score(
+    var(--rating-inline-size-star, var(--local-rating-size, 1.5rem)),
+    var(--rating-color-star, var(--clr-highlight)),
+    var(--rating-color-star-empty, var(--clr-border))
+  );
+}

@@ -84,6 +84,9 @@ export const componentPreviews = [
   ...states.bylineExamples
     .slice(1)
     .map((state) => preview('components-byline--byline', state)),
+  ...states.ratingExamples
+    .slice(1)
+    .map((state) => preview('components-rating--rating', state)),
   ...states.tabNavigationExamples.map((state) =>
     preview('components-navigation-tab-navigation--tab-navigation', state),
   ),
@@ -404,10 +407,11 @@ const visualCases = [
     ],
     ['Switch', { inputType: 'switch' }],
   ),
-  ...pictures('components-forms-form-inputs--radio', [
-    'Radio Tiles',
-    { inputType: 'radio-tiles' },
-  ]),
+  ...pictures(
+    'components-forms-form-inputs--radio',
+    ['Radio Tiles', { inputType: 'radio-tiles' }],
+    ['Stars', { inputType: 'stars' }],
+  ),
   ...pictures(
     'components-forms-form-inputs--select',
     ['Searchable Select', { form_input__searchable: true }, editor],

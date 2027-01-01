@@ -285,9 +285,9 @@ Form Input · [`src/components/forms/form-input`](../../src/components/forms/for
 - **Elements** `.form-input__combobox`, `.form-input__combobox-contact`, `.form-input__combobox-contact-description`, `.form-input__combobox-contact-image`, `.form-input__combobox-contact-name`, `.form-input__combobox-handle`, `.form-input__combobox-input`, `.form-input__combobox-move`, `.form-input__combobox-option`, `.form-input__combobox-option-group`, `.form-input__combobox-option-heading`, `.form-input__combobox-options`, `.form-input__combobox-remove`, `.form-input__combobox-reorder`, `.form-input__combobox-selected-option`, `.form-input__combobox-validation`, `.form-input__combobox-value`, `.form-input__combobox-value-label`, `.form-input__combobox-values`, `.form-input__control`, `.form-input__password-toggle`, `.form-input__picker`, `.form-input__picker-actions`, `.form-input__picker-arrow`, `.form-input__picker-button`, `.form-input__picker-day`, `.form-input__picker-grid`, `.form-input__picker-heading`, `.form-input__picker-month`, `.form-input__picker-nav`, `.form-input__picker-number`, `.form-input__picker-status`, `.form-input__picker-time`, `.form-input__picker-time-field`, `.form-input__picker-trigger`
 - **Modifiers** `.form-input__control--contained`, `.form-input__control--floating`, `.form-input__control--password-reveal`, `.form-input__picker-arrow--next`, `.form-input__picker-arrow--previous`, `.form-input__picker-button--apply`, `.form-input__picker-time-field--hour`, `.form-input__picker-time-field--minute`, `.form-input__picker-time-field--second`
 - **Shared classes** `.form-item--tiles`, `.form-radios`, `.icon`, `.visually-hidden`
-- **CSS hooks** `--forms-background-color`, `--forms-border-radius`, `--forms-control-border`, `--forms-padding`
+- **CSS hooks** `--form-input-color-star`, `--form-input-color-star-empty`, `--form-input-inline-size-star`, `--forms-background-color`, `--forms-border-radius`, `--forms-control-border`, `--forms-padding`
 - **JavaScript hooks** `.js-form-input__combobox`, `.js-form-input__editor`, `.js-form-input__password-field`, `.js-form-input__password-source`, `.js-form-input__password-toggle`, `.js-form-input__picker`, `.js-form-input__picker-apply`, `.js-form-input__picker-cancel`, `.js-form-input__picker-day`, `.js-form-input__picker-field`, `.js-form-input__picker-grid`, `.js-form-input__picker-hour`, `.js-form-input__picker-minute`, `.js-form-input__picker-month`, `.js-form-input__picker-next`, `.js-form-input__picker-previous`, `.js-form-input__picker-second`, `.js-form-input__picker-source`, `.js-form-input__picker-status`, `.js-form-input__picker-trigger`
-- **Data attributes** `data-form-input-added-label` (`Added @value.`), `data-form-input-dragging`, `data-form-input-drop-target`, `data-form-input-entering`, `data-form-input-hide-password-label`, `data-form-input-invalid-label`, `data-form-input-move-earlier-label` (`Move earlier`), `data-form-input-move-later-label` (`Move later`), `data-form-input-moved-label` (`@value moved to position @position of @total.`), `data-form-input-multiple`, `data-form-input-option-current`, `data-form-input-password-visible`, `data-form-input-picker-ready`, `data-form-input-placement` (`down`, `up`), `data-form-input-remove-label` (`Remove @value`), `data-form-input-removed-label` (`Removed @value.`), `data-form-input-removing`, `data-form-input-reorder-group-label` (`Reorder tags`), `data-form-input-reorder-label` (`Reorder @value`), `data-form-input-suggestions-label` (`Suggestions for @label`), `data-form-input-tags`, `data-option-description`, `data-option-image`, `data-option-label`
+- **Data attributes** `data-form-input-added-label` (`Added @value.`), `data-form-input-dragging`, `data-form-input-drop-target`, `data-form-input-entering`, `data-form-input-hide-password-label`, `data-form-input-invalid-label`, `data-form-input-move-earlier-label` (`Move earlier`), `data-form-input-move-later-label` (`Move later`), `data-form-input-moved-label` (`@value moved to position @position of @total.`), `data-form-input-multiple`, `data-form-input-option-current`, `data-form-input-password-visible`, `data-form-input-picker-ready`, `data-form-input-placement` (`down`, `up`), `data-form-input-remove-label` (`Remove @value`), `data-form-input-removed-label` (`Removed @value.`), `data-form-input-removing`, `data-form-input-reorder-group-label` (`Reorder tags`), `data-form-input-reorder-label` (`Reorder @value`), `data-form-input-style` (`stars`), `data-form-input-suggestions-label` (`Suggestions for @label`), `data-form-input-tags`, `data-option-description`, `data-option-image`, `data-option-label`
 - **Story IDs** `components-forms-form-inputs--textfield`, `components-forms-form-inputs--checkbox`, `components-forms-form-inputs--radio`, `components-forms-form-inputs--textarea`, `components-forms-form-inputs--select`, `components-forms-form-inputs--range`, `components-forms-form-inputs--color`, `components-forms-form-inputs--file`
 
 ## forms
@@ -581,6 +581,20 @@ Pull Quote · [`src/components/pull-quote`](../../src/components/pull-quote)
 - **CSS hooks** `--pull-quote-accent-color`, `--pull-quote-border-radius`, `--pull-quote-column-gap`, `--pull-quote-text-color`
 - **Data attributes** `data-pull-quote-image` (`avatar`, `portrait`), `data-pull-quote-style` (`bar`, `quote-mark`)
 - **Story IDs** `components-pull-quote--pull-quote`
+
+## rating
+
+Rating · [`src/components/rating`](../../src/components/rating)
+
+- **Slots** [`_rating-skin.scss`](../../src/components/rating/_rating-skin.scss)
+- **Structure** [`_rating-structure.scss`](../../src/components/rating/_rating-structure.scss)
+- **Modules for `air`** [`_rating-skin.scss`](../../src/components/rating/skins/air/_rating-skin.scss)
+- **Modules for `classic`** [`_rating-skin.scss`](../../src/components/rating/skins/classic/_rating-skin.scss)
+- **Block** `.rating`
+- **Elements** `.rating__count`, `.rating__label`, `.rating__stars`
+- **CSS hooks** `--rating-color-star`, `--rating-color-star-empty`, `--rating-inline-size-star`
+- **Data attributes** `data-rating-show-label` (`false`), `data-rating-size` (`default`, `large`, `small`)
+- **Story IDs** `components-rating--rating`
 
 ## search
 

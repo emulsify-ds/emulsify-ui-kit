@@ -45,6 +45,7 @@ const checkboxTypes = {
 const radioTypes = {
   radios: 'Radios',
   'radio-tiles': 'Radio Tiles',
+  stars: 'Stars',
 };
 const choices = [
   {
@@ -82,6 +83,15 @@ const samples = {
   switch: { form_input__checked: true },
   checkboxes: { form_input__options: choices },
   radios: { form_input__options: choices },
+  stars: {
+    form_input__options: [
+      { value: '1', label: '1 star' },
+      { value: '2', label: '2 stars' },
+      { value: '3', label: '3 stars', checked: true },
+      { value: '4', label: '4 stars' },
+      { value: '5', label: '5 stars' },
+    ],
+  },
   select: { form_input__options: selectOptions },
   tags: {
     form_input__options: examples.tags,
@@ -249,11 +259,12 @@ function preview(
       withStorybookContainer(({ inputType, contactOptions, ...args }) => {
         const variant =
           labels && Object.hasOwn(labels, inputType) ? inputType : defaultType;
-        const type =
+        const { type = variant, style = 'default' } =
           {
-            'checkbox-tiles': 'checkboxes',
-            'radio-tiles': 'radios',
-          }[variant] ?? variant;
+            'checkbox-tiles': { type: 'checkboxes', style: 'tiles' },
+            'radio-tiles': { type: 'radios', style: 'tiles' },
+            stars: { type: 'radios', style: 'stars' },
+          }[variant] ?? {};
         const props = Object.fromEntries(
           Object.entries(args).filter(([prop]) =>
             Object.hasOwn(argTypes, prop),
@@ -262,9 +273,12 @@ function preview(
         const showContacts =
           type === 'select' && props.form_input__searchable && contactOptions;
 
+        const variantLabel =
+          variant === 'stars' ? 'Your rating' : showContacts ? 'Contact' : null;
+
         return formInputTwig({
           ...fixture,
-          ...samples[type],
+          ...(samples[variant] ?? samples[type]),
           ...props,
           ...(type === 'select' &&
             props.form_input__multiple && {
@@ -272,15 +286,15 @@ function preview(
             }),
           ...(showContacts && { form_input__options: examples.contacts }),
           form_input__label:
-            showContacts && props.form_input__label === label
-              ? 'Contact'
+            variantLabel && props.form_input__label === label
+              ? variantLabel
               : props.form_input__label ||
                 (type === 'text'
                   ? fixture.form_input__label
                   : labels?.[variant]) ||
                 label,
           form_input__type: type,
-          form_input__style: type === variant ? 'default' : 'tiles',
+          form_input__style: style,
           form_input__name: 'input-preview',
         });
       }),

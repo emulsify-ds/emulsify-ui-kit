@@ -3,8 +3,23 @@
 @use '../../../../../base' as *;
 @use '../../../../../skins/air/lib/form-field' as field;
 @use '../../../../../skins/air/lib/interaction';
+@use '../../star-choices' as *;
 
 @include skin {
+  [data-form-input-style='stars'] {
+    @include star-choices(
+      var(--form-input-inline-size-star, 2rem),
+      var(--form-input-color-star, var(--clr-highlight)),
+      var(--form-input-color-star-empty, var(--clr-border))
+    ) {
+      &:enabled {
+        @include interaction.highlight {
+          background-color: color-mix(in srgb, var(--clr-link) 7%, transparent);
+        }
+      }
+    }
+  }
+
   :where(.form-input__control) {
     > input {
       // Preserve icon clearance over the shared field padding in this layer.

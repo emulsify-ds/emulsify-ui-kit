@@ -1,0 +1,83 @@
+@use '../../base' as *;
+@use '../../base/utility/stars';
+
+@mixin score($size, $filled, $empty) {
+  .rating {
+    @include body-s;
+
+    &[data-rating-size='small'] {
+      --local-rating-size: 1rem;
+      @include body-xs;
+    }
+
+    &[data-rating-size='large'] {
+      --local-rating-size: 2rem;
+      @include body;
+    }
+  }
+
+  .rating__label {
+    font-weight: var(--fw-primary-bold);
+  }
+
+  // Keep the words visible in print and wherever the stars cannot be drawn.
+  @media screen {
+    @supports (mask-image: linear-gradient(black, black)) {
+      [data-rating-show-label='false'] > .rating__label {
+        @include visually-hidden;
+      }
+
+      :where([dir='rtl' i]) {
+        --local-rating-direction: -1;
+      }
+
+      :where([dir='ltr' i]) {
+        --local-rating-direction: 1;
+      }
+
+      .rating__stars {
+        transform: scaleX(var(--local-rating-direction, 1));
+        display: grid;
+        flex: none;
+        aspect-ratio: var(--local-rating-max);
+        inline-size: calc(#{$size} * var(--local-rating-max));
+        max-inline-size: 100%;
+
+        // Clip the paint, keeping the masks aligned even if the row shrinks.
+        &::before,
+        &::after {
+          content: '';
+          grid-area: 1 / 1;
+          mask-repeat: round no-repeat;
+          mask-size: calc(100% / var(--local-rating-max)) 100%;
+        }
+
+        &::before {
+          background-color: $empty;
+          mask-image: stars.mask();
+        }
+
+        &::after {
+          background-color: $filled;
+          clip-path: inset(
+            0
+              calc(
+                100% - 100% * var(--local-rating-value) /
+                  var(--local-rating-max)
+              )
+              0 0
+          );
+          mask-image: stars.mask(true);
+        }
+
+        @media (forced-colors: active) {
+          &::before,
+          &::after {
+            forced-color-adjust: none;
+            background-color: CanvasText;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,14 @@
 @use '../../../base' as *;
 
 @include structure {
+  [data-form-input-style='stars'] .form-radios {
+    display: flex;
+    flex-wrap: wrap;
+
+    // Clear the legend when a star's focus ring extends beyond its target.
+    padding-block-start: space(8);
+  }
+
   :where(.form-input__control) {
     --form-input-icon-inset: #{space(12)};
     --form-input-icon-text-inset: #{space(40)};

@@ -27,6 +27,7 @@ const dedicated = [
   'main',
   'offcanvas',
   'process-list',
+  'rating',
   'search',
   'section',
   'slider',

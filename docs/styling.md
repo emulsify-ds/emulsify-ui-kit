@@ -241,6 +241,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Pager | Updated. Link ink and press feedback distinguish the page actions. | Change paint directly. |
 | Process List | Each item rises once on first render. Start items 60ms apart, with the sixth and later items starting together at 300ms. | Fade all items together. |
 | Pull Quote | Still. The quotation and citation have no state. | Read immediately. |
+| Rating | The review count link sweeps its underline on hover or focus. The score stays still. | The link keeps a static underline. |
 | Search | Updated. The search panel opens from its trigger and closes on Escape. | Fade the panel and move focus directly. |
 | Section Navigation | Updated. Nested lists open and close with their indicators. | Fade the list without turning the icon. |
 | Slider | Animated. Arrows and dots scroll to a slide. Selection follows direct scrolling. | Snap to the selected slide. |
