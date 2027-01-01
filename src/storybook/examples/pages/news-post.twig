@@ -137,6 +137,22 @@
     byline__details: ['10 min read'],
   }, with_context: false) }}
 {% endset %}
+{% set comment_fields %}
+  {{ include('emulsify-ui-kit:form-input', {
+    form_input__type: 'textarea',
+    form_input__id: 'news-reply',
+    form_input__name: 'comment',
+    form_input__label: 'Your comment',
+    form_input__rows: 4,
+    form_input__help: 'Posting is disabled in this preview.',
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:cta', {
+    cta__element: 'button',
+    cta__button_type: 'submit',
+    cta__text: 'Post comment',
+    cta__attributes: { disabled: true },
+  }, with_context: false) }}
+{% endset %}
 {% set page %}
   {{ include('@examples/examples/pages/_page-header.twig', {}, with_context: false) }}
   {% set news_post__main_attributes = { id: 'main-content', tabindex: '-1' } %}
@@ -173,6 +189,18 @@
         grid__column_focus: 2,
         grid__content: columns,
       }, with_context: false),
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:comments', {
+      comments__heading: 'Discussion',
+      comments__count: '4 comments',
+      comments__items: post.comments,
+      comments__form_heading: 'Join the discussion',
+      comments__form_content: include('emulsify-ui-kit:forms', {
+        forms__attributes: { 'aria-label': 'Join the discussion' },
+        forms__fields_content: comment_fields,
+      }, with_context: false),
+      comments__width: 'narrow',
+      comments__spacing: 'none-top',
     }, with_context: false) }}
     {{ include('emulsify-ui-kit:link-group', {
       link_group__nav_label: 'Get involved',

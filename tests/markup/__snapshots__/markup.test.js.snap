@@ -52641,6 +52641,507 @@ npm run develop
               </div>
             </div>
           </div>
+          <section
+            class="container js-container"
+            data-align-container-intro="left"
+            data-component-alignment="center"
+            data-component-layout="stacked"
+            data-component-spacing="none-top"
+            data-component-style="none"
+            data-component-width="narrow"
+          >
+            <div
+              class="container__inner"
+            >
+              <div
+                class="comments"
+              >
+                <div
+                  class="comments__header"
+                >
+                  <h2
+                    class="comments__heading heading"
+                    data-heading-style="h2"
+                  >
+                    Discussion
+                  </h2>
+                  <span
+                    class="comments__count"
+                  >
+                    4 comments
+                  </span>
+                </div>
+                <div
+                  class="comments__thread"
+                >
+                  <ol
+                    class="comments__list"
+                    role="list"
+                  >
+                    <li
+                      class="comments__branch"
+                    >
+                      <article
+                        aria-label="Comment by Jo Reed"
+                        class="comments__item"
+                        id="comment-12"
+                      >
+                        <div
+                          class="comments__credit"
+                        >
+                          <div
+                            class="byline comments__byline"
+                            data-byline-size="small"
+                          >
+                            <div
+                              aria-hidden="true"
+                              class="byline__pictures"
+                            >
+                              <img
+                                alt=""
+                                class="image"
+                                height="300"
+                                loading="lazy"
+                                src="./assets/images/example/avatar-2.svg"
+                                width="300"
+                              />
+                            </div>
+                            <div
+                              class="byline__body"
+                            >
+                              <div
+                                class="byline__authors"
+                              >
+                                By Jo Reed 
+                              </div>
+                              <div
+                                class="byline__meta"
+                              >
+                                <div
+                                  class="byline__date"
+                                >
+                                   
+                                  <a
+                                    class="byline__permalink"
+                                    href="#comment-12"
+                                  >
+                                    <time
+                                      class="byline__time"
+                                      datetime="2026-10-14T09:15:00"
+                                    >
+                                      14 October at 9:15 am
+                                    </time>
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          class="container js-container"
+                          data-align-container-intro="left"
+                          data-component-alignment="center"
+                          data-component-layout="stacked"
+                          data-component-spacing="none"
+                          data-component-style="none"
+                          data-component-width="full"
+                        >
+                          <div
+                            class="container__inner"
+                          >
+                            <div
+                              class="comments__text text"
+                            >
+                              <p>
+                                We have a Teaser in our Drupal library. Can we use the same Twig file for a news card in WordPress?
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          class="comments__links"
+                        >
+                          <a
+                            aria-label="Reply to Jo Reed"
+                            class="cta cta--link"
+                            data-cta-size="small"
+                            data-cta-variant="link"
+                            href="#news-reply"
+                          >
+                            <span
+                              class="cta__label"
+                            >
+                              <span
+                                class="cta__text"
+                              >
+                                Reply
+                              </span>
+                            </span>
+                          </a>
+                        </div>
+                      </article>
+                      <ol
+                        class="comments__list"
+                        role="list"
+                      >
+                        <li
+                          class="comments__branch"
+                        >
+                          <article
+                            aria-label="Comment by Mina Patel"
+                            class="comments__item"
+                            id="comment-13"
+                          >
+                            <div
+                              class="comments__credit"
+                            >
+                              <div
+                                class="byline comments__byline"
+                                data-byline-size="small"
+                              >
+                                <div
+                                  aria-hidden="true"
+                                  class="byline__pictures"
+                                >
+                                  <img
+                                    alt=""
+                                    class="image"
+                                    height="300"
+                                    loading="lazy"
+                                    src="./assets/images/example/avatar-3.svg"
+                                    width="300"
+                                  />
+                                </div>
+                                <div
+                                  class="byline__body"
+                                >
+                                  <div
+                                    class="byline__authors"
+                                  >
+                                    By Mina Patel 
+                                  </div>
+                                  <div
+                                    class="byline__meta"
+                                  >
+                                    <div
+                                      class="byline__date"
+                                    >
+                                       
+                                      <a
+                                        class="byline__permalink"
+                                        href="#comment-13"
+                                      >
+                                        <time
+                                          class="byline__time"
+                                          datetime="2026-10-14T10:20:00"
+                                        >
+                                          14 October at 10:20 am
+                                        </time>
+                                      </a>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <span
+                                class="comments__badge"
+                              >
+                                Editor
+                              </span>
+                            </div>
+                            <div
+                              class="container js-container"
+                              data-align-container-intro="left"
+                              data-component-alignment="center"
+                              data-component-layout="stacked"
+                              data-component-spacing="none"
+                              data-component-style="none"
+                              data-component-width="full"
+                            >
+                              <div
+                                class="container__inner"
+                              >
+                                <div
+                                  class="comments__text text"
+                                >
+                                  <p>
+                                    Yes. Map the post title, link and excerpt to the props your Teaser expects. The 
+                                    <a
+                                      href="#shared-component-library"
+                                    >
+                                      shared library example
+                                    </a>
+                                     shows how the pieces fit together.
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                            <div
+                              class="comments__links"
+                            >
+                              <a
+                                aria-label="Reply to Mina Patel"
+                                class="cta cta--link"
+                                data-cta-size="small"
+                                data-cta-variant="link"
+                                href="#news-reply"
+                              >
+                                <span
+                                  class="cta__label"
+                                >
+                                  <span
+                                    class="cta__text"
+                                  >
+                                    Reply
+                                  </span>
+                                </span>
+                              </a>
+                            </div>
+                          </article>
+                        </li>
+                      </ol>
+                    </li>
+                    <li
+                      class="comments__branch"
+                    >
+                      <article
+                        aria-label="Comment by Leo Park"
+                        class="comments__item"
+                        id="comment-14"
+                      >
+                        <div
+                          class="comments__credit"
+                        >
+                          <div
+                            class="byline comments__byline"
+                            data-byline-size="small"
+                          >
+                            <div
+                              class="byline__body"
+                            >
+                              <div
+                                class="byline__authors"
+                              >
+                                By Leo Park 
+                              </div>
+                              <div
+                                class="byline__meta"
+                              >
+                                <div
+                                  class="byline__date"
+                                >
+                                   
+                                  <a
+                                    class="byline__permalink"
+                                    href="#comment-14"
+                                  >
+                                    <time
+                                      class="byline__time"
+                                      datetime="2026-10-14T14:30:00"
+                                    >
+                                      14 October at 2:30 pm
+                                    </time>
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          class="container js-container"
+                          data-align-container-intro="left"
+                          data-component-alignment="center"
+                          data-component-layout="stacked"
+                          data-component-spacing="none"
+                          data-component-style="none"
+                          data-component-width="full"
+                        >
+                          <div
+                            class="container__inner"
+                          >
+                            <div
+                              class="comments__text text"
+                            >
+                              <p>
+                                The diagram helped me see which files belong in the child theme. I had been looking for our components in the parent.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          class="comments__links"
+                        >
+                          <a
+                            aria-label="Reply to Leo Park"
+                            class="cta cta--link"
+                            data-cta-size="small"
+                            data-cta-variant="link"
+                            href="#news-reply"
+                          >
+                            <span
+                              class="cta__label"
+                            >
+                              <span
+                                class="cta__text"
+                              >
+                                Reply
+                              </span>
+                            </span>
+                          </a>
+                        </div>
+                      </article>
+                    </li>
+                    <li
+                      class="comments__branch"
+                    >
+                      <article
+                        aria-label="Comment by Sam Rivera"
+                        class="comments__item"
+                        id="comment-15"
+                      >
+                        <div
+                          class="comments__credit"
+                        >
+                          <div
+                            class="byline comments__byline"
+                            data-byline-size="small"
+                          >
+                            <div
+                              class="byline__body"
+                            >
+                              <div
+                                class="byline__authors"
+                              >
+                                By Sam Rivera 
+                              </div>
+                              <div
+                                class="byline__meta"
+                              >
+                                <div
+                                  class="byline__date"
+                                >
+                                   
+                                  <a
+                                    class="byline__permalink"
+                                    href="#comment-15"
+                                  >
+                                    <time
+                                      class="byline__time"
+                                      datetime="2026-10-15T08:45:00"
+                                    >
+                                      15 October at 8:45 am
+                                    </time>
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          class="container js-container"
+                          data-align-container-intro="left"
+                          data-component-alignment="center"
+                          data-component-layout="stacked"
+                          data-component-spacing="none"
+                          data-component-style="none"
+                          data-component-width="full"
+                        >
+                          <div
+                            class="container__inner"
+                          >
+                            <div
+                              class="comments__text text"
+                            >
+                              <p>
+                                We tried the same card with a long headline on both sites. One fix in the shared template took care of both.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          class="comments__links"
+                        >
+                          <a
+                            aria-label="Reply to Sam Rivera"
+                            class="cta cta--link"
+                            data-cta-size="small"
+                            data-cta-variant="link"
+                            href="#news-reply"
+                          >
+                            <span
+                              class="cta__label"
+                            >
+                              <span
+                                class="cta__text"
+                              >
+                                Reply
+                              </span>
+                            </span>
+                          </a>
+                        </div>
+                      </article>
+                    </li>
+                  </ol>
+                </div>
+                <div
+                  class="comments__form"
+                >
+                  <h3
+                    class="comments__heading comments__heading--h4 heading"
+                    data-heading-style="h4"
+                  >
+                    Join the discussion
+                  </h3>
+                  <form
+                    aria-label="Join the discussion"
+                    class="forms"
+                  >
+                    <div
+                      class="form-input"
+                    >
+                      <div
+                        class="form-item form-type-textarea js-form-item js-form-type-textarea"
+                      >
+                        <label
+                          class="form-item__label"
+                          for="news-reply"
+                        >
+                          Your comment
+                        </label>
+                        <div>
+                          <textarea
+                            aria-describedby="news-reply--description"
+                            class="form-item__textarea form-item__textfield"
+                            id="news-reply"
+                            name="comment"
+                            rows="4"
+                          />
+                        </div>
+                        <div
+                          class="description form-item__description"
+                          id="news-reply--description"
+                        >
+                           Posting is disabled in this preview. 
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      class="cta"
+                      data-cta-busy-label="Loading"
+                      data-cta-variant="primary"
+                      disabled=""
+                      type="submit"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Post comment
+                      </span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
           <div
             class="container container--link-group container--with-bg js-container"
             data-align-container-intro="left"
