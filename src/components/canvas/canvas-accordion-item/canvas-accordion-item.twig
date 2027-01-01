@@ -1,0 +1,31 @@
+{#
+ # Add a question and answer to an Accordion.
+ #
+ # Props:
+ # - heading: Question on the toggle.
+ # - answer: Formatted answer supplied by Canvas.
+ # - background: None, light or dark.
+ #}
+
+{# Canvas gives each placement a UUID, even when the same question appears twice. #}
+{% set item %}
+  {{ include('@components/accordion/_accordion-item.twig', {
+    accordion__id: 'canvas',
+    accordion__item__id: canvas_uuid,
+    accordion__item__heading: heading,
+    accordion__item__heading_level: 3,
+    accordion__item__content: answer,
+  }, with_context: false) }}
+{% endset %}
+
+{% if background in ['light', 'dark'] %}
+  {{ include('@layout/container/container.twig', {
+    container__width: 'full',
+    container__spacing: 'none',
+    container__show_background: true,
+    container__colorway__variation: background,
+    container__content: item,
+  }, with_context: false) }}
+{% else %}
+  {{ item }}
+{% endif %}

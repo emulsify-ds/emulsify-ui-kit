@@ -1,0 +1,39 @@
+{#
+ # Group related cards in a responsive grid.
+ #
+ # Props:
+ # - heading: Heading for the collection.
+ # - columns: Maximum number of cards in a row.
+ # - background: None, light or dark.
+ #
+ # Slots:
+ # - cards: Cards in reading order.
+ #}
+
+{# Print the slot here so Canvas can mark where editors can drop cards. #}
+{% set collection %}
+  {% block cards %}{{ cards }}{% endblock %}
+{% endset %}
+
+{# Grid hides empty children. Leave Canvas's empty drop target outside it
+   until the first Card adds its required heading. #}
+{% set grid = collection %}
+{% if collection|striptags|trim is not empty %}
+  {% set column_count = { two: 2, three: 3, four: 4 } %}
+  {% set grid %}
+    {{ include('@layout/grid/grid.twig', {
+      grid__columns: column_count[columns]|default(3),
+      grid__content: collection,
+    }, with_context: false) }}
+  {% endset %}
+{% endif %}
+
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__heading: heading,
+  container__width: 'wide',
+  container__spacing: 'two',
+  container__show_background: background in ['light', 'dark'],
+  container__colorway__variation: background in ['light', 'dark'] ? background : null,
+  container__content: grid,
+}, with_context: false) }}

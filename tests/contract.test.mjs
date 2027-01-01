@@ -52,6 +52,7 @@ import {
   checkTwigIncludes,
   checkTwigPortability,
   twigExpressions,
+  twigIncludeReferences,
 } from './twig-portability.mjs';
 import { checkTwigUrls } from './twig-urls.mjs';
 
@@ -1088,7 +1089,13 @@ function checkInstalledImports(manifest, packageJson) {
   ];
 }
 
-const schemas = globSync(`**/*${schemaSuffix}`, { cwd: componentRoot }).sort();
+// Canvas wrappers are SDCs, with the same ID and Twig resolution rules, but
+// they install together as an extra and expose editor fields instead of BEM.
+const allSchemas = globSync(`**/*${schemaSuffix}`, {
+  cwd: componentRoot,
+}).sort();
+const isCanvas = (file) => posixPath(file).startsWith('canvas/');
+const schemas = allSchemas.filter((file) => !isCanvas(file));
 const components = Map.groupBy(schemas, (file) => dirname(file));
 const componentDirectories = new Set(components.keys());
 const layoutDirectories = globSync('*/', { cwd: layoutRoot }).sort();
@@ -1100,7 +1107,7 @@ const contractDirectories = new Set([
 ]);
 const layoutName = (directory) => `layout/${posixPath(directory)}`;
 const componentTemplates = new Map(
-  schemas.map((schema) => [
+  allSchemas.map((schema) => [
     join(componentRoot, schema.replace(/\.component\.yml$/, '.twig')),
     `emulsify-ui-kit:${basename(schema, schemaSuffix)}`,
   ]),
@@ -1157,8 +1164,114 @@ for (const directory of layoutDirectories) {
 }
 
 test('global component contract', () => {
-  assertNoIssues(checkGlobals(schemas, componentDirectories));
+  assertNoIssues(checkGlobals(allSchemas, componentDirectories));
 });
+
+const canvasNames = [
+  'accordion',
+  'accordion-item',
+  'callout',
+  'card',
+  'card-grid',
+  'hero',
+  'text-with-media',
+];
+
+test('Canvas exposes only the editor wrappers', () => {
+  assert.deepEqual(
+    allSchemas.filter(isCanvas).map(posixPath).sort(),
+    canvasNames
+      .map((name) => `canvas/canvas-${name}/canvas-${name}${schemaSuffix}`)
+      .sort(),
+  );
+});
+
+for (const name of canvasNames) {
+  const prefix = 'canvas-' + name;
+  const folder = join(componentRoot, 'canvas', prefix);
+  test('Canvas wrapper: ' + name, () => {
+    assert.deepEqual(
+      readdirSync(folder).sort(),
+      ['component.yml', 'docs.js', 'stories.js', 'twig'].map(
+        (suffix) => prefix + '.' + suffix,
+      ),
+      'Keep styles and behavior in the underlying component',
+    );
+    const file = join(folder, prefix + schemaSuffix);
+    const schema = parseYaml(read(file));
+    assert.equal(schema.$schema, schemaUrl);
+    assert.equal(schema.status, 'experimental');
+    assert.equal(schema.group, 'Page building');
+    assert.equal(schema.name.toLowerCase(), name.replaceAll('-', ' '));
+    assert.ok(isTitleCase(schema.name));
+    assert.ok(!schema.noUi && !schema.libraryOverrides);
+    const { properties, required = [] } = schema.props;
+    const props = Object.keys(properties);
+    const slots = Object.keys(schema.slots ?? {});
+    assert.ok(props.length >= 3 && props.length <= 8);
+    assert.deepEqual(properties.background?.enum, ['none', 'light', 'dark']);
+    if (['hero', 'text-with-media', 'card'].includes(name))
+      assert.ok(properties.image, 'Offer a Canvas image');
+    if (['accordion', 'card-grid'].includes(name))
+      assert.ok(slots.length, 'Provide a slot for nested placements');
+    for (const slot of slots) {
+      assert.ok(isText(schema.slots[slot].title), slot);
+      assert.ok(!props.includes(slot), slot);
+    }
+    for (const field of required) {
+      assert.ok(nonemptyArray(properties[field]?.examples), field);
+    }
+    const local = {};
+    for (const [field, prop] of Object.entries(properties)) {
+      assert.ok(isText(prop.title), field);
+      assert.doesNotMatch(field, /__|^id$|^canvas_uuid$/u);
+      if (field === 'image') {
+        assert.equal(
+          prop.$ref,
+          'json-schema-definitions://canvas.module/image',
+        );
+        continue;
+      }
+      local[field] = prop;
+      if (prop.enum) {
+        for (const option of prop.enum)
+          assert.ok(isText(prop['meta:enum']?.[option]), `${field}: ${option}`);
+      }
+      if (prop.contentMediaType === 'text/html') {
+        assert.equal(prop.type, 'string');
+        assert.ok(
+          ['block', 'inline'].includes(prop['x-formatting-context']),
+          field,
+        );
+      }
+    }
+    // Canvas resolves the image reference in Drupal. Validate every local
+    // example and default with the same validator as the included components.
+    const checks = createPropChecks([[file, { properties: local }]]);
+    assertNoIssues(checks.samples().issues);
+
+    const issues = [];
+    const issue = (message) => issues.push(message);
+    const twigFile = join(folder, prefix + '.twig');
+    const twig = read(twigFile);
+    const names = [...props, ...slots];
+    checkTwig(twig, names, issue);
+    checkTwigInputs(twig, [...names, 'canvas_uuid'], issue, slots);
+    assert.ok(
+      [...twigIncludeReferences(twig, { requiredOnly: true })].some((target) =>
+        /^(?:emulsify-ui-kit:|@components\/|@layout\/)/u.test(target),
+      ),
+      'Render the kit component or layout',
+    );
+    checkRawMarkup(twig, posixPath(relative(root, twigFile)), issue);
+    checkTwigAttributes(twig, new Set(props), issue);
+    const story = prefix + '.stories.js';
+    const program = parseProgram(read(join(folder, story)), story, issue);
+    if (program)
+      checkStories(program, prefix + '.docs.js', schema.status, issue);
+    assertNoIssues(issues);
+  });
+}
 
 test('the CLI installs every bundled icon at its Twig path', () => {
   const { variants } = readJson(join(root, 'system.emulsify.json'));

@@ -61,6 +61,15 @@ test('the component index matches the source', () => {
     read(componentIndexPath) === generated[componentIndexPath],
     'Run npm run components:index to refresh the component index.',
   );
+  for (const variant of manifest.variants) {
+    assert.deepEqual(
+      components.map(({ path }) => path).sort(),
+      getComponentEntries(variant)
+        .map(({ directory }) => directory)
+        .sort(),
+      'Index each component once and keep optional Canvas wrappers in their extra',
+    );
+  }
 });
 
 test('the skin author’s map covers the current component and layout sources', () => {

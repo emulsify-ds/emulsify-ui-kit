@@ -80,7 +80,11 @@ function normalize(markup) {
 const fresh = (args) => JSON.parse(JSON.stringify(args));
 
 const componentSchemas = [
-  ...glob('src/components/**/*.component.yml'),
+  // Ordinary theme installs lack Canvas and its image schema. Exercise the
+  // extra through its stories below, outside the shared CMS render fixtures.
+  ...glob('src/components/**/*.component.yml').filter(
+    (file) => !file.startsWith('src/components/canvas/'),
+  ),
   ...glob('src/layout/*/*.yml').filter(
     (file) => basename(file, '.yml') === basename(dirname(file)),
   ),
@@ -184,6 +188,23 @@ function enumCases(args, props) {
   });
 }
 
+function checkIncludes(name, render) {
+  const includes = [];
+  activeIncludes = includes;
+  let markup;
+  try {
+    markup = render();
+  } finally {
+    activeIncludes = undefined;
+  }
+  for (const { component } of includes)
+    includePairs.add(`${name} → ${component}`);
+  includeCount += includes.length;
+  if (includes.length)
+    expect(includes.map(checkProps.include).filter(Boolean)).toEqual([]);
+  return markup;
+}
+
 for (const [schemaFile, schema] of schemas) {
   const name = basename(dirname(schemaFile));
   const args = argsFromSchema(schema);
@@ -206,20 +227,9 @@ for (const [schemaFile, schema] of schemas) {
       : {};
 
   function renderCase(label, props, validateIncludes = false, comparison) {
-    const includes = [];
-    if (!isLayout && validateIncludes) activeIncludes = includes;
-    let markup;
-    try {
-      markup = normalize(template(fresh(props)));
-    } finally {
-      activeIncludes = undefined;
-    }
-    for (const { component } of includes) {
-      includePairs.add(`${name} → ${component}`);
-    }
-    includeCount += includes.length;
-    if (includes.length)
-      expect(includes.map(checkProps.include).filter(Boolean)).toEqual([]);
+    const render = () => normalize(template(fresh(props)));
+    const markup =
+      !isLayout && validateIncludes ? checkIncludes(name, render) : render();
     if (renderCases && (!isLayout || comparison?.includeLayout)) {
       const inputs = systemRenderer ? systemProps(props, schema) : props;
       const output = systemRenderer
@@ -771,6 +781,7 @@ test('empty search keeps the form and offers recovery actions in place of result
 
 const storyFiles = [
   ...glob('src/{base,storybook,util}/**/*.stories.js'),
+  ...glob('src/components/canvas/**/*.stories.js'),
   ...glob('src/components/**/examples/*.stories.js'),
   'src/components/forms/forms.stories.js',
 ];
@@ -822,9 +833,11 @@ for (const storyFile of storyFiles) {
       }
       test(name, () => {
         const args = fresh({ ...meta.args, ...story.args });
-        const markup = renderToStaticMarkup(
-          render(args, { viewMode: 'story' }),
-        );
+        const preview = () =>
+          renderToStaticMarkup(render(args, { viewMode: 'story' }));
+        const markup = storyFile.startsWith('src/components/canvas/')
+          ? checkIncludes(basename(dirname(storyFile)), preview)
+          : preview();
         expect(markup).not.toContain(
           'An error occurred whilst rendering Twig story',
         );

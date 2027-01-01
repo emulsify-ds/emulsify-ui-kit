@@ -1,5 +1,5 @@
 /**
- * @file Keep optional effects and preview media out of theme assets.
+ * @file Adapt theme assets and Drupal metadata to the installed kit.
  */
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -7,9 +7,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { listSkins, resolveActiveSkin } from '@emulsify/core/skins';
 
-// Keep the source SDC intact for the next skin switch. Drupal attaches a
-// script named explicitly in libraryOverrides even if the entry is absent.
-function omitScript(projectDir, dir, component) {
+function updateMetadata(projectDir, dir, component, update) {
   const file = join(dir, 'components', component, component + '.component.yml');
   if (!existsSync(file)) return;
   const project = createRequire(join(projectDir, 'package.json'));
@@ -17,6 +15,12 @@ function omitScript(projectDir, dir, component) {
     'js-yaml',
   );
   const schema = yaml.load(readFileSync(file, 'utf8'));
+  update(schema, component);
+  writeFileSync(file, yaml.dump(schema));
+}
+
+// Drupal attaches scripts named in libraryOverrides even when omitted.
+function omitScript(schema, component) {
   const overrides = schema.libraryOverrides;
   if (!overrides) return;
   if (overrides.js) {
@@ -30,7 +34,12 @@ function omitScript(projectDir, dir, component) {
     if (!overrides.dependencies.length) delete overrides.dependencies;
   }
   if (!Object.keys(overrides).length) delete schema.libraryOverrides;
-  writeFileSync(file, yaml.dump(schema));
+}
+
+// Canvas 1.14 aborts discovery on nested object schemas in these SDCs.
+// Keep the components renderable while opting them out of editor discovery.
+function hideFromCanvas(schema) {
+  schema.noUi = true;
 }
 
 /** Configure only theme builds. Storybook can switch between installed skins. */
@@ -45,9 +54,15 @@ export function extendConfig(base, { env }) {
   const light = owner === 'air';
   const assets = base.build.rollupOptions.output.assetFileNames;
   const omitted = new Set();
-  if (!light && env.platform === 'drupal' && env.SDC) {
-    // Update the staged schema after the Twig copy, before Core records
-    // ownership. A later build can then restore it when switching skins.
+  const canvas = existsSync(
+    join(
+      projectDir,
+      'src/components/canvas/canvas-callout/canvas-callout.component.yml',
+    ),
+  );
+  if ((!light || canvas) && env.platform === 'drupal' && env.SDC) {
+    // Only edit the staged copy before Core records ownership. Rebuilding
+    // after a skin change or extra removal restores the source metadata.
     const mirror = base.plugins.findIndex(
       (plugin) => plugin?.name === 'emulsify-mirror-components-to-root',
     );
@@ -59,7 +74,14 @@ export function extendConfig(base, { env }) {
       writeBundle: {
         sequential: true,
         handler({ dir }) {
-          for (const id of omitted) omitScript(projectDir, dir, id);
+          for (const id of omitted) {
+            updateMetadata(projectDir, dir, id, omitScript);
+          }
+          if (canvas) {
+            for (const id of ['banner', 'hero', 'list', 'video']) {
+              updateMetadata(projectDir, dir, id, hideFromCanvas);
+            }
+          }
         },
       },
     });

@@ -146,11 +146,11 @@ Deploy the theme with `components/`, `dist/base/`, `dist/layout/`, `dist/assets/
 
 ## Use the Emulsify CLI
 
-Run `emulsify system install` with no arguments for the interactive picker. For a scripted install, add the flags below to `emulsify system install emulsify-ui-kit --yes`. Base and Layout require no components. Choose components individually or use `--all` for the whole kit. CTA adds Icon. Tabs adds Heading, CTA and Icon. Installing a parent such as Forms also copies its nested components. Choose Storybook extras separately.
+Run `emulsify system install` with no arguments for the interactive picker. For a scripted install, add the flags below to `emulsify system install emulsify-ui-kit --yes`. Base and Layout require no components. Choose components individually or use `--all` for the whole kit. CTA adds Icon. Tabs adds Heading, CTA and Icon. Installing a parent such as Forms also copies its nested components. Choose extras separately.
 
 | Install flags | Result |
 | --- | --- |
-| First install with no flags below | Air, all four colorways and no optional tools or guides |
+| First install with no flags below | Air, all four colorways and no extras |
 | `--skin classic` | Classic with Inter and all four colorways |
 | `--skin none --colorways none` | Structure only, using System colors with no bundled fonts or textures |
 | `--colorways cast-iron` | Air with only Cast Iron |
@@ -159,8 +159,9 @@ Run `emulsify system install` with no arguments for the interactive picker. For 
 | `--extras skin-builder,colorway-builder` | Both builders |
 | `--extras guides` | All ten [Storybook guides](#choose-storybook-guides) |
 | `--extras actions-guide,navigation-guide` | Two Patterns pages and their live examples |
-| `--extras all` | All three tools and all ten guides |
-| `--extras none` | No tools or guides, even on reinstall |
+| `--extras canvas` | Seven experimental [Drupal Canvas wrappers](canvas.md) |
+| `--extras all` | All tools, guides and Drupal Canvas wrappers |
+| `--extras none` | No extras, even on reinstall |
 
 Use `--colorways cast-iron,sea-salt` for a subset, `--colorways all` for every colorway, or `--colorways none` for System colors. Run the token build after installation and after changing colorways. It regenerates the CSS tokens, schema choices and Twig defaults from the installed files.
 

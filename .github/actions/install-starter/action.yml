@@ -42,6 +42,17 @@ runs:
         done
         node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
         node "$GITHUB_WORKSPACE/tests/cli/verify-skin-modules.mjs" "$STARTER_SKIN"
+    - name: Add and remove Canvas on a default Drupal install
+      if: env.STARTER_PLATFORM == 'drupal' && env.STARTER_SKIN == 'air' && env.STARTER_COLORWAYS == 'all' && env.STARTER_EXTRAS == ''
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: |
+        cp emulsify.lock.json "$RUNNER_TEMP/before-canvas.lock.json"
+        emulsify extra add canvas
+        STARTER_EXTRAS=canvas node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
+        emulsify extra remove canvas
+        cmp "$RUNNER_TEMP/before-canvas.lock.json" emulsify.lock.json
+        node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
     - name: Add and remove the tools on a full standalone install
       if: env.STARTER_PLATFORM == 'none' && env.STARTER_ESSENTIALS == 'false'
       working-directory: ${{ env.STARTER_DIRECTORY }}

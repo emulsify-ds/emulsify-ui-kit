@@ -57,7 +57,7 @@ Run `emulsify component list --installed` to see what your theme has. The CLI al
 
 ### Drupal
 
-Use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. Enable the theme and [deploy the generated Single Directory Components and shared assets](docs/migration-2.0.md#deploy-the-drupal-build). The kit hasn’t been tested with Drupal Canvas yet.
+Use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. Enable the theme and [deploy the generated Single Directory Components and shared assets](docs/migration-2.0.md#deploy-the-drupal-build). For [Drupal Canvas](docs/canvas.md), add seven experimental page building components with `emulsify extra add canvas` before enabling the theme.
 
 ### WordPress
 
@@ -85,7 +85,8 @@ A **skin** sets type, shape, motion and surface treatments. A **colorway** suppl
 | Classic with Inter | `--skin classic` |
 | Only Cast Iron and Sea Salt | `--colorways cast-iron,sea-salt` |
 | System colors and layout without a skin | `--skin none --colorways none` |
-| Optional Storybook tools or guides | `--extras tools`, `--extras guides` or `--extras all` |
+| Optional Storybook tools or guides | `--extras tools` or `--extras guides` |
+| Drupal Canvas page building | `--extras canvas` |
 
 ### Start with structure only
 

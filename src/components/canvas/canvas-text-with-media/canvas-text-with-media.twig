@@ -1,0 +1,19 @@
+{#
+ # Pair a photograph with a section of text.
+ #
+ # Props:
+ # - heading: Title of this section.
+ # - body: Formatted text supplied by Canvas.
+ # - image: Image and alternative text from the media library.
+ # - side: Show the photo on the left or right on wide screens.
+ # - background: None, light or dark.
+ #}
+
+{{ include('emulsify-ui-kit:text-with-media', {
+  text_with_media__heading: heading,
+  text_with_media__text: body,
+  text_with_media__image: image,
+  text_with_media__media_alignment: side,
+  text_with_media__show_background: background in ['light', 'dark'],
+  text_with_media__colorway__variation: background in ['light', 'dark'] ? background : null,
+}, with_context: false) }}
