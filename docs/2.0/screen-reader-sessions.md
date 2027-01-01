@@ -1,6 +1,6 @@
 # Screen-reader sessions for 2.0
 
-Use the same release candidate for two sessions. Run checks 1–44 in order with each pairing. Reserve the second pass for another day.
+Use the same release candidate for two sessions. Run checks 1–45 in order with each pairing. Reserve the second pass for another day.
 
 ## Set up each session
 
@@ -11,7 +11,7 @@ Before the session, check out the candidate on the test machine, use Node 26 and
 
 Read the content as well as tabbing through the controls. Press Enter on links and Enter or Space on buttons. Listen for meaning. Words and their order can differ by reader. Record what was spoken, where focus went and any missed or duplicate output. Keep test data local. Sample links can illustrate a destination without serving a page.
 
-Allow **109 minutes for each session**. Use five minutes for setup, 94 minutes for checks and ten minutes for notes and breaks. At each time limit log unfinished steps for the second pass. Stop at 109 minutes.
+Allow **111 minutes for each session**. Use five minutes for setup, 96 minutes for checks and ten minutes for notes and breaks. At each time limit log unfinished steps for the second pass. Stop at 111 minutes.
 
 ## Component checks
 
@@ -63,6 +63,7 @@ The last column maps the 29 original screen-reader checks and related follow-ups
 | 42 | [Teaser](http://localhost:6006/iframe.html?id=components-teaser-examples--event&viewMode=story) | 2 | Read the event date. Tab through [Resource](http://localhost:6006/iframe.html?id=components-teaser-examples--resource&viewMode=story) and [Profile](http://localhost:6006/iframe.html?id=components-teaser-examples--profile&viewMode=story). | June 12, 2027. The download identifies Namib Sand Sea imagery, WebP and 169 KB. Email, Call and Projects each include Eara Mclusky. Each independent action follows its linked heading. | 213, 290 |
 | 43 | [Tooltip](http://localhost:6006/iframe.html?id=components-tooltip--tooltip&viewMode=story) | 2 | Focus the icon and [described button](http://localhost:6006/iframe.html?id=components-tooltip--tooltip&viewMode=story&args=tooltipPreview:describedButton). Open [With Actions](http://localhost:6006/iframe.html?id=components-tooltip--tooltip&viewMode=story&args=tooltipPreview:withActions), Tab into the group and press Escape. | Download schedule once. Save followed by Save a copy to your calendar. About the Namib dunes expands, then Namib Sand Sea, View photo and Close. Escape returns to the collapsed trigger. | — |
 | 44 | [Video](http://localhost:6006/iframe.html?id=components-video--video&viewMode=story&args=video__type:html5;video__show_placeholder:!true) | 3 | Tab to Play video. Activate and explore playback and any captions. Repeat with [Embed](http://localhost:6006/iframe.html?id=components-video--video&viewMode=story&args=video__type:embed;video__show_placeholder:!true). | Covered controls stay skipped. Focus reaches Bee on a flower player or its named wrapper. Playback controls have names. Check captions with a captioned source in the second pass. | 295 |
+| 45 | [Byline · Three Authors](http://localhost:6006/iframe.html?id=components-byline--byline&viewMode=story&args=preview:three) | 2 | Read the byline, then Tab through the links. | By Ada Brooks, Jo Silva and Lin Chen, 13 October 2026, Updated 16 October 2026, 8 min read. Pictures and dots stay silent. Each name and the publication date get one tab stop in reading order. | — |
 
 ## Second pass
 
@@ -101,4 +102,6 @@ Copy these tables for the release candidate. Fill one row for each pairing, then
 | --- | --- | --- | --- | --- |
 | — | A | Not run | — | — |
 | — | B | Not run | — | — |
+| 45 · Byline | A | Not run | — | — |
+| 45 · Byline | B | Not run | — | — |
 

@@ -141,6 +141,20 @@ Breadcrumbs · [`src/components/navigation/breadcrumbs`](../../src/components/na
 - **CSS hooks** `--breadcrumbs-color`, `--breadcrumbs-font-weight-current`, `--breadcrumbs-gap`
 - **Story IDs** `components-navigation-breadcrumbs--breadcrumbs`
 
+## byline
+
+Byline · [`src/components/byline`](../../src/components/byline)
+
+- **Slots** [`_byline-skin.scss`](../../src/components/byline/_byline-skin.scss)
+- **Structure** [`_byline-structure.scss`](../../src/components/byline/_byline-structure.scss)
+- **Modules for `air`** [`_byline-skin.scss`](../../src/components/byline/skins/air/_byline-skin.scss)
+- **Modules for `classic`** [`_byline-skin.scss`](../../src/components/byline/skins/classic/_byline-skin.scss)
+- **Block** `.byline`
+- **Elements** `.byline__author`, `.byline__authors`, `.byline__body`, `.byline__date`, `.byline__dot`, `.byline__item`, `.byline__meta`, `.byline__permalink`, `.byline__pictures`, `.byline__time`, `.byline__updated`
+- **CSS hooks** `--byline-color`, `--byline-outline-color`
+- **Data attributes** `data-byline-size` (`default`, `small`)
+- **Story IDs** `components-byline--byline`
+
 ## callout
 
 Callout · [`src/components/callout`](../../src/components/callout)

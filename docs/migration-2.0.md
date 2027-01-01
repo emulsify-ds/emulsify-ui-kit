@@ -772,6 +772,7 @@ The Slider props and `slider__slides_content` slot still apply. Update custom ma
 - **Form Input** is experimental in 2.0. It renders an individual labelled field or choice group, with optional help and validation feedback. [Forms](#forms)
 - **Gallery** is experimental in 2.0. It presents image collections as a thumbnail grid with larger views powered by Offcanvas. [Gallery](../src/components/gallery/gallery.docs.js)
 - **Page Title** (stable) supplies the page’s main heading with optional breadcrumbs, a lead, and media. [Page Title](#page-title)
+- **Byline** is experimental in 2.0. Pass authors in `byline__authors`, publication and update dates in `byline__date` and `byline__updated`, and short details such as reading time in `byline__details`. Set `byline__size` to `small` for teasers and comments. For rendered CMS fields, use `byline__pictures_content`, `byline__authors_content` and `byline__date_content`. Leave “By” out of the names slot. [Byline](../src/components/byline/byline.docs.js)
 - **Stats Group** (stable) presents labelled metrics and optional trends. [Stats Group](#stats-group)
 - **Tags** (stable) groups topic labels or links, including removable links for applied filters. [Tags](#tags)
 - **Slider** is experimental in 2.0. It presents rendered items in a native scroll-snapping row with optional arrows, pager, loop, and autoplay. It uses a local behavior and adds no npm package. [Slider](../src/components/slider/slider.docs.js)
@@ -822,6 +823,10 @@ The component Docs tab now calls this section **Integration**. The **Drupal** an
 | `banner__video.play_label` | Play video |
 | `banner__video.unsupported_text` | Your browser does not support HTML video. |
 | `base__submenu_label` | submenu |
+| `byline__and_label` | and |
+| `byline__by_label` | By |
+| `byline__separator_label` | `,` |
+| `byline__updated_label` | Updated |
 | `code__label` | Code sample |
 | `code__copy_label` | Copy |
 | `code__copied_label` | Copied |

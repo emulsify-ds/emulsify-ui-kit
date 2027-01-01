@@ -81,6 +81,14 @@ export const actionMenuExamples = [
   },
 ];
 
+export const bylineExamples = [
+  { name: 'Components/Byline: One Author', args: { preview: 'one' } },
+  { name: 'Components/Byline: Three Authors', args: { preview: 'three' } },
+  { name: 'Components/Byline: No Picture', args: { preview: 'text' } },
+  { name: 'Components/Byline: Small', args: { preview: 'small' } },
+  { name: 'Components/Byline: Long Names', args: { preview: 'long' } },
+];
+
 export const tooltipExamples = [
   {
     name: 'Components/Tooltip: Icon Button',

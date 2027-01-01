@@ -1,0 +1,12 @@
+{% if display_submitted %}
+  {% set picture = author_picture|default([])|render %}
+  {% with { attributes: author_attributes } %}
+    {{ include('emulsify-ui-kit:byline', {
+      byline__attributes: attributes.toArray(),
+      byline__pictures_content: picture|striptags('<img>') matches '/<img[[:space:]>]/i' ? picture : null,
+      byline__authors_content: author_name|render,
+      byline__date_content: date|render,
+      byline__by_label: 'By'|t,
+    }, with_context: false) }}
+  {% endwith %}
+{% endif %}

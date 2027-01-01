@@ -11202,6 +11202,253 @@
         },
         "slots": []
       },
+      "byline": {
+        "block": "byline",
+        "dataAttributes": {
+          "data-byline-size": [
+            "default",
+            "small"
+          ]
+        },
+        "elements": [
+          "byline__author",
+          "byline__authors",
+          "byline__body",
+          "byline__date",
+          "byline__dot",
+          "byline__item",
+          "byline__meta",
+          "byline__permalink",
+          "byline__pictures",
+          "byline__time",
+          "byline__updated"
+        ],
+        "hooks": [
+          "--byline-color",
+          "--byline-outline-color"
+        ],
+        "jsHooks": [],
+        "modifiers": [],
+        "props": {
+          "byline__additional_classes": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "byline__and_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "byline__attributes": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "object"
+            ]
+          },
+          "byline__authors": {
+            "items": {
+              "nullable": false,
+              "properties": {
+                "image": {
+                  "nullable": true,
+                  "properties": {
+                    "height": {
+                      "nullable": true,
+                      "required": false,
+                      "type": [
+                        "integer"
+                      ]
+                    },
+                    "src": {
+                      "nullable": false,
+                      "required": true,
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "width": {
+                      "nullable": true,
+                      "required": false,
+                      "type": [
+                        "integer"
+                      ]
+                    }
+                  },
+                  "required": false,
+                  "type": [
+                    "object"
+                  ]
+                },
+                "name": {
+                  "nullable": false,
+                  "required": true,
+                  "type": [
+                    "string"
+                  ]
+                },
+                "url": {
+                  "nullable": true,
+                  "required": false,
+                  "type": [
+                    "string"
+                  ]
+                }
+              },
+              "type": [
+                "object"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "byline__base_class": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "byline__blockname": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "byline__by_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "byline__date": {
+            "nullable": true,
+            "properties": {
+              "datetime": {
+                "nullable": false,
+                "required": true,
+                "type": [
+                  "string"
+                ]
+              },
+              "label": {
+                "nullable": false,
+                "required": true,
+                "type": [
+                  "string"
+                ]
+              },
+              "url": {
+                "nullable": true,
+                "required": false,
+                "type": [
+                  "string"
+                ]
+              }
+            },
+            "required": false,
+            "type": [
+              "object"
+            ]
+          },
+          "byline__details": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "byline__modifiers": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "byline__separator_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "byline__size": {
+            "enum": [
+              "default",
+              "small",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "byline__updated": {
+            "nullable": true,
+            "properties": {
+              "datetime": {
+                "nullable": false,
+                "required": true,
+                "type": [
+                  "string"
+                ]
+              },
+              "label": {
+                "nullable": false,
+                "required": true,
+                "type": [
+                  "string"
+                ]
+              }
+            },
+            "required": false,
+            "type": [
+              "object"
+            ]
+          },
+          "byline__updated_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "slots": [
+          "byline__authors_content",
+          "byline__date_content",
+          "byline__pictures_content"
+        ]
+      },
       "disclosure": {
         "block": "disclosure",
         "dataAttributes": {

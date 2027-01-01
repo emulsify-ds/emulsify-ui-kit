@@ -81,6 +81,9 @@ export const componentPreviews = [
   ...states.actionMenuExamples.map((state) =>
     preview('components-action-menu--action-menu', state),
   ),
+  ...states.bylineExamples
+    .slice(1)
+    .map((state) => preview('components-byline--byline', state)),
   ...states.tabNavigationExamples.map((state) =>
     preview('components-navigation-tab-navigation--tab-navigation', state),
   ),
