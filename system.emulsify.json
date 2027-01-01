@@ -236,6 +236,11 @@
             "name": "guides",
             "label": "Guides",
             "setup": "Enable Storybook and build: https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/existing-projects.md#3-enable-storybook-and-build"
+          },
+          {
+            "name": "page-building",
+            "label": "Page building",
+            "setup": "Set up Drupal Canvas: https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/canvas.md"
           }
         ],
         "items": [
@@ -453,6 +458,14 @@
               { "path": "src/storybook/guides/Placement.mdx" },
               { "path": "src/storybook/guides/sb-placement.scss" }
             ]
+          },
+          {
+            "name": "canvas",
+            "group": "page-building",
+            "label": "Drupal Canvas",
+            "description": "Build pages with seven experimental components for Drupal Canvas.",
+            "dependency": ["accordion", "callout", "cta", "hero", "teaser", "text-with-media"],
+            "directories": [{ "path": "src/components/canvas" }]
           }
         ]
       },

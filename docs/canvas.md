@@ -1,12 +1,60 @@
 # Drupal Canvas
 
+Install the experimental `canvas` extra to give editors seven choices under **Library → Page building**. Each one translates editor fields into inputs for an existing component. The underlying components supply the markup, styles and behaviour.
+
+## Add the extra
+
+1. Use a Drupal theme with the kit’s [project setup](existing-projects.md) and [Drupal build](migration-2.0.md#deploy-the-drupal-build). Enable Emulsify Tools and Drupal Canvas. On a site already running Canvas, build with the extra **before** enabling the theme. Otherwise four ordinary components can [interrupt discovery](#what-canvas-can-discover).
+2. From the theme directory run the commands below. For a first install replace the first command with `emulsify system install emulsify-ui-kit --extras canvas --yes`. The CLI installs the components these wrappers use. Neither a default install nor `--all` alone selects the extra.
+
+   ```sh
+   emulsify extra add canvas
+   npm run tokens:build
+   npm run build
+   ```
+
+3. Deploy the build and rebuild Drupal’s caches with `drush cr`. Check `/admin/appearance/component/status`. Look for the seven names below in the theme’s **Page building** group. If a name also appears under another theme, choose the one from your theme.
+4. In Canvas, choose a page template that uses this theme and has a **Page content** region. The test site initially used the Mercury template. Switching the default theme alone did not select our template for the page.
+
+## Build a page
+
+| Add | What to edit |
+| --- | --- |
+| Hero | Give the page one main title. Pick an image from the media library and place it beside or behind the introduction. |
+| Callout | Format the message. Supply both link text and a destination for an action. |
+| Text with Media | Write a heading and formatted text. Choose an image with alternative text and its position on wider screens. |
+| Accordion | Name the section. Enable the optional controls to open and close all answers. |
+| Accordion Item | Drop one into **Accordion items** per question. Format the answer. |
+| Card Grid | Add a heading and choose a maximum of two, three or four columns. |
+| Card | Drop it into **Cards**. Supply a heading, summary, image and optional destination. |
+
+**Background** defaults to **None**, which inherits the surrounding colors. **Light** and **Dark** use the installed default colorway or System. The editor never needs a palette name.
+
+Use the component menu to duplicate, move or delete a placement. Review the changes, publish the page and check it signed out. Tab to each question, open it with Enter and close it with Space. Canvas passes the placement’s `canvas_uuid` to Twig. The item partial uses `accordion-canvas--<uuid>` for the item and appends `--panel` for its answer. A duplicate gets a new UUID. Moving it preserves the link between button and answer.
+
+## Adapt another component
+
+Start with [Callout](../src/components/canvas/canvas-callout/canvas-callout.component.yml) and the [Canvas SDC guide](https://project.pages.drupalcode.org/canvas/sdc-components/). In the kit, create a sibling folder named `canvas-<name>`. Use that basename for its schema, Twig, story and Docs files. In `system.emulsify.json` add the underlying component to the `canvas` extra’s dependencies. The extra already owns the directory.
+
+- Use a short name, `group: Page building` and `status: experimental`. Give each prop and slot a title and each required prop a valid example. Label every enum choice with `meta:enum`.
+- Give formatted strings `contentMediaType: text/html` and `x-formatting-context: block` or `inline`. Forward the processed value directly. Never apply `raw` to a field. Reference `json-schema-definitions://canvas.module/image` for media.
+- Include the kit component with `with_context: false`. To reuse the output, capture `{{ include(...) }}` in a Twig block so Storybook discovers the dependency. Print each slot in the wrapper so Canvas can mark its drop target.
+- Run `npm run test:contract` and `npm run validate`. Rebuild in a test theme. Add, edit, reorder and remove placements in Canvas. Save and inspect the public HTML, including links, image alternatives and empty states.
+
+## Limits
+
+- These wrappers expose a small selection of options. Canvas does not enforce the suggested child types. Use Accordion Item inside Accordion and Card inside Card Grid. An item alone has no parent to manage its toggle.
+- On Canvas 1.14.2, replacing a Card image sometimes logged an `Element` error in Drupal’s `once.remove` during live preview updates. This affected detach handlers for autocomplete, navigation and CTA. The media selection still saved and the published page had no errors.
+- Existing placements keep a version of their inputs. Plan how to migrate those placements before changing a schema or removing the extra. Replace placements first, then run `emulsify extra remove canvas` and rebuild. Ordinary components stay installed. On the tested Canvas version, address the discovery errors below before deploying without the extra.
+- In Drupal builds with this extra the build sets `noUi: true` on Banner, Hero, List and Video in the generated metadata. They remain usable in Twig. Source schemas and ordinary installs stay unchanged. Verify discovery again after upgrading Canvas.
+
 ## What Canvas can discover
 
 On 1 January 2027 we tested the full kit at `d70d7f02` with Drupal CMS 2.3.2, Drupal 11.5.1, Canvas 1.14.2, Emulsify 7.3.1 and Emulsify Tools 2.2.2. None of the 56 general-purpose components was available for editors to place directly.
 
 Four components stopped discovery during cache rebuild. We ran Canvas’s `SingleDirectoryComponentDiscovery::checkRequirements()` separately for each discovered SDC so one exception could not hide the other results. With those four excluded from discovery we checked **Appearance → Components → Status** (`/admin/appearance/component/status`) in the installed theme. Base Navigation already opts out. Of the 51 rejections, 39 lacked field widgets, 11 had examples Canvas read as arrays where it expected other types, and one required list lacked a minimum length.
 
-The table records the first validation stage that stopped each component. An example error can mask a missing widget at the next stage. These results describe the [Canvas editor’s requirements](https://project.pages.drupalcode.org/canvas/sdc-components/), not whether Drupal can render the SDC.
+The table records the first validation stage that stopped each component. An example error can mask a missing widget at the next stage. These results describe the [Canvas editor’s requirements](https://project.pages.drupalcode.org/canvas/sdc-components/). Drupal can still render these SDCs in Twig.
 
 | Component | Reason |
 | --- | --- |

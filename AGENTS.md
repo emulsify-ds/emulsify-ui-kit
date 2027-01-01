@@ -10,7 +10,7 @@ From the kit root, run `nvm use` to select Node 26 LTS from `.nvmrc` (minimum 26
 
 Install with [Emulsify CLI 2.6.0 or later](README.md#use-the-emulsify-cli). [Existing projects](docs/existing-projects.md)
 
-Air and all colorways are the defaults. Choose [tools](README.md#choose-storybook-tools) with `--extras tools` or [guides](README.md#choose-storybook-guides) with `--extras guides`. Both are optional. Add one later with `emulsify extra add actions-guide`. [Choose a skin and colorways](README.md#use-the-emulsify-cli), configure the [project scripts](README.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build`. Keep `emulsify.lock.json`.
+Air and all colorways are the defaults. Choose [tools](README.md#choose-storybook-tools) with `--extras tools` or [guides](README.md#choose-storybook-guides) with `--extras guides`. Use `--extras canvas` for [Drupal Canvas](docs/canvas.md). Add one later with `emulsify extra add actions-guide`. [Choose a skin and colorways](README.md#use-the-emulsify-cli), configure the [project scripts](README.md#rebuild-tokens-in-an-installed-theme) and run `npm run tokens:build`. Keep `emulsify.lock.json`.
 
 | Command | Use |
 | --- | --- |

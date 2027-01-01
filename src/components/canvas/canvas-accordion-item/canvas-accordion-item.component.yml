@@ -1,0 +1,28 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Accordion Item
+description: Add a question and its answer inside an Accordion.
+group: Page building
+status: experimental
+props:
+  type: object
+  required: [heading, answer, background]
+  properties:
+    heading:
+      type: string
+      title: Question
+      examples: ['Where does the walk start?']
+    answer:
+      type: string
+      title: Answer
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples: ['<p>Meet at the <strong>visitor centre</strong> by the lake.</p>']
+    background:
+      type: string
+      title: Background
+      enum: [none, light, dark]
+      meta:enum:
+        none: None
+        light: Light
+        dark: Dark
+      examples: [none]

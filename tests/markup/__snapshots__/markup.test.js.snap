@@ -42494,6 +42494,847 @@ exports[`Components/Forms/Kitchen Sink Form KitchenSinkOnBackgrounds 1`] = `
 </DocumentFragment>
 `;
 
+exports[`Components/Page Building/Accordion Accordion 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="none"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="two"
+          data-component-style="none"
+          data-component-width="content"
+          id="section-visit"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="container__intro"
+            >
+              <h2
+                class="container__heading"
+              >
+                Before your visit
+              </h2>
+            </div>
+            <div
+              class="accordion js-accordion"
+            >
+              <div
+                class="accordion__items"
+              >
+                <div
+                  class="accordion__item js-accordion__item"
+                  id="accordion-canvas--meeting-point"
+                >
+                  <h3
+                    class="accordion__item__heading accordion__item__heading--h5 accordion__item__heading--static heading js-accordion__static-heading"
+                    data-heading-style="h5"
+                  >
+                    Where does the walk start?
+                  </h3>
+                  <h3
+                    class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
+                    data-heading-style="h5"
+                  >
+                    <button
+                      aria-controls="accordion-canvas--meeting-point--panel"
+                      aria-expanded="false"
+                      class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
+                      data-cta-busy-label="Loading"
+                      data-cta-close-on-escape="false"
+                      data-cta-collapse="until-found"
+                      data-cta-expanded="false"
+                      data-cta-variant="clean"
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Where does the walk start?
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                        />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    class="accordion__item__panel js-accordion__panel"
+                    hidden="until-found"
+                    id="accordion-canvas--meeting-point--panel"
+                  >
+                    <div
+                      class="accordion__item__panel__inner"
+                    >
+                      <div
+                        class="accordion__item__panel__text"
+                      >
+                        <p>
+                          Meet at the 
+                          <strong>
+                            visitor centre
+                          </strong>
+                           by the lake.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="accordion__item js-accordion__item"
+                  id="accordion-canvas--duration"
+                >
+                  <h3
+                    class="accordion__item__heading accordion__item__heading--h5 accordion__item__heading--static heading js-accordion__static-heading"
+                    data-heading-style="h5"
+                  >
+                    How long is the walk?
+                  </h3>
+                  <h3
+                    class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
+                    data-heading-style="h5"
+                  >
+                    <button
+                      aria-controls="accordion-canvas--duration--panel"
+                      aria-expanded="false"
+                      class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
+                      data-cta-busy-label="Loading"
+                      data-cta-close-on-escape="false"
+                      data-cta-collapse="until-found"
+                      data-cta-expanded="false"
+                      data-cta-variant="clean"
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        How long is the walk?
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                        />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    class="accordion__item__panel js-accordion__panel"
+                    hidden="until-found"
+                    id="accordion-canvas--duration--panel"
+                  >
+                    <div
+                      class="accordion__item__panel__inner"
+                    >
+                      <div
+                        class="accordion__item__panel__text"
+                      >
+                        <p>
+                          Allow two hours, including a stop to watch the birds.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Page Building/Accordion Item AccordionItem 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="none"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="two"
+          data-component-style="none"
+          data-component-width="content"
+          id="section-walk"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="container__intro"
+            >
+              <h2
+                class="container__heading"
+              >
+                Before your visit
+              </h2>
+            </div>
+            <div
+              class="accordion js-accordion"
+            >
+              <div
+                class="accordion__items"
+              >
+                <div
+                  class="accordion__item js-accordion__item"
+                  id="accordion-canvas--start"
+                >
+                  <h3
+                    class="accordion__item__heading accordion__item__heading--h5 accordion__item__heading--static heading js-accordion__static-heading"
+                    data-heading-style="h5"
+                  >
+                    Where does the walk start?
+                  </h3>
+                  <h3
+                    class="accordion__item__heading accordion__item__heading--h5 heading js-accordion__toggle-heading"
+                    data-heading-style="h5"
+                  >
+                    <button
+                      aria-controls="accordion-canvas--start--panel"
+                      aria-expanded="false"
+                      class="accordion__item__cta accordion__item__cta--clean cta js-accordion__toggle js-cta"
+                      data-cta-busy-label="Loading"
+                      data-cta-close-on-escape="false"
+                      data-cta-collapse="until-found"
+                      data-cta-expanded="false"
+                      data-cta-variant="clean"
+                      type="button"
+                    >
+                      <span
+                        class="cta__label"
+                      >
+                        Where does the walk start?
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        class="cta__icon icon"
+                        focusable="false"
+                        viewBox="0 -960 960 960"
+                      >
+                        <path
+                          d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                        />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    class="accordion__item__panel js-accordion__panel"
+                    hidden="until-found"
+                    id="accordion-canvas--start--panel"
+                  >
+                    <div
+                      class="accordion__item__panel__inner"
+                    >
+                      <div
+                        class="accordion__item__panel__text"
+                      >
+                        <p>
+                          Meet at the 
+                          <strong>
+                            visitor centre
+                          </strong>
+                           by the lake.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Page Building/Callout Callout 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="none"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="content"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="callout"
+            >
+              <div
+                class="callout__copy"
+              >
+                <h2
+                  class="callout__heading heading"
+                  data-heading-style="h2"
+                >
+                  Plan your visit
+                </h2>
+                <div
+                  class="callout__text"
+                >
+                  <p>
+                    Reserve a place on our guided walk.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="callout__actions"
+              >
+                <a
+                  class="cta cta--primary"
+                  data-cta-variant="primary"
+                  href="#map"
+                >
+                  <span
+                    class="cta__label"
+                  >
+                    See the trail map
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Page Building/Card Card 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="one"
+      data-component-style="none"
+      data-component-width="narrow"
+    >
+      <div
+        class="container__inner"
+      >
+        <article
+          class="teaser"
+          data-teaser-layout="stacked"
+          data-teaser-media-alignment="right"
+          data-teaser-media-shape="landscape"
+          data-teaser-style="card"
+        >
+          <div
+            class="teaser__inner"
+          >
+            <div
+              class="teaser__media"
+              data-teaser-media="plain-image"
+            >
+              <img
+                alt="Sunlight reflected in winding channels between forested islands"
+                class="image teaser__image"
+                height="719"
+                loading="lazy"
+                src="./assets/images/example/gallery/amazon-river.webp"
+                width="1080"
+              />
+            </div>
+            <div
+              class="teaser__content"
+            >
+              <h3
+                class="heading teaser__heading teaser__heading--h4"
+                data-heading-style="h4"
+              >
+                 
+                <a
+                  class="teaser__heading-link"
+                  href="#amazon"
+                >
+                  <span
+                    class="teaser__heading-text"
+                  >
+                    The Amazon River
+                  </span>
+                </a>
+              </h3>
+              <div
+                class="teaser__summary-wrapper"
+              >
+                <p
+                  class="teaser__summary"
+                >
+                  Follow the bends of the river through the rainforest.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Page Building/Card Grid CardGrid 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="none"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="two"
+          data-component-style="none"
+          data-component-width="wide"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="container__intro"
+            >
+              <h2
+                class="container__heading"
+              >
+                Explore the landscape
+              </h2>
+            </div>
+            <div
+              class="grid"
+              data-grid-alignment="left"
+              data-grid-columns="3"
+              data-grid-last-item-alignment="none"
+              data-grid-spacing="one"
+              data-grid-type="equal"
+            >
+              <div
+                class="grid__inner"
+              >
+                <article
+                  class="teaser"
+                  data-teaser-layout="stacked"
+                  data-teaser-media-alignment="right"
+                  data-teaser-media-shape="landscape"
+                  data-teaser-style="card"
+                >
+                  <div
+                    class="teaser__inner"
+                  >
+                    <div
+                      class="teaser__media"
+                      data-teaser-media="plain-image"
+                    >
+                      <img
+                        alt="Sunlight reflected in winding channels between forested islands"
+                        class="image teaser__image"
+                        height="719"
+                        loading="lazy"
+                        src="./assets/images/example/gallery/amazon-river.webp"
+                        width="1080"
+                      />
+                    </div>
+                    <div
+                      class="teaser__content"
+                    >
+                      <h3
+                        class="heading teaser__heading teaser__heading--h4"
+                        data-heading-style="h4"
+                      >
+                         
+                        <a
+                          class="teaser__heading-link"
+                          href="#amazon"
+                        >
+                          <span
+                            class="teaser__heading-text"
+                          >
+                            The Amazon River
+                          </span>
+                        </a>
+                      </h3>
+                      <div
+                        class="teaser__summary-wrapper"
+                      >
+                        <p
+                          class="teaser__summary"
+                        >
+                          Follow the bends of the river through the rainforest.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="teaser"
+                  data-teaser-layout="stacked"
+                  data-teaser-media-alignment="right"
+                  data-teaser-media-shape="landscape"
+                  data-teaser-style="card"
+                >
+                  <div
+                    class="teaser__inner"
+                  >
+                    <div
+                      class="teaser__media"
+                      data-teaser-media="plain-image"
+                    >
+                      <img
+                        alt="A porthole framing turquoise waters"
+                        class="image teaser__image"
+                        height="720"
+                        loading="lazy"
+                        src="./assets/images/example/gallery/caribbean.webp"
+                        width="1080"
+                      />
+                    </div>
+                    <div
+                      class="teaser__content"
+                    >
+                      <h3
+                        class="heading teaser__heading teaser__heading--h4"
+                        data-heading-style="h4"
+                      >
+                         
+                        <a
+                          class="teaser__heading-link"
+                          href="#caribbean"
+                        >
+                          <span
+                            class="teaser__heading-text"
+                          >
+                            The Caribbean
+                          </span>
+                        </a>
+                      </h3>
+                      <div
+                        class="teaser__summary-wrapper"
+                      >
+                        <p
+                          class="teaser__summary"
+                        >
+                          See the islands from the International Space Station.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="teaser"
+                  data-teaser-layout="stacked"
+                  data-teaser-media-alignment="right"
+                  data-teaser-media-shape="landscape"
+                  data-teaser-style="card"
+                >
+                  <div
+                    class="teaser__inner"
+                  >
+                    <div
+                      class="teaser__media"
+                      data-teaser-media="plain-image"
+                    >
+                      <img
+                        alt="Blue water inside the rim of a crater"
+                        class="image teaser__image"
+                        height="753"
+                        loading="lazy"
+                        src="./assets/images/example/gallery/coatepeque.webp"
+                        width="1080"
+                      />
+                    </div>
+                    <div
+                      class="teaser__content"
+                    >
+                      <h3
+                        class="heading teaser__heading teaser__heading--h4"
+                        data-heading-style="h4"
+                      >
+                         
+                        <a
+                          class="teaser__heading-link"
+                          href="#lake"
+                        >
+                          <span
+                            class="teaser__heading-text"
+                          >
+                            Lake Coatepeque
+                          </span>
+                        </a>
+                      </h3>
+                      <div
+                        class="teaser__summary-wrapper"
+                      >
+                        <p
+                          class="teaser__summary"
+                        >
+                          Find out how a volcanic eruption shaped this lake.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Page Building/Hero Hero 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="none"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <section
+          class="container container--hero js-container js-hero"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="two"
+          data-component-style="none"
+          data-component-width="wide"
+          data-hero-alignment="left"
+          data-hero-height="auto"
+          data-hero-layout="split"
+          data-hero-media-alignment="right"
+          data-hero-media-position="center"
+          data-hero-media-type="image"
+        >
+          <div
+            class="container__inner"
+            data-component-spacing="two"
+          >
+            <div
+              class="hero"
+            >
+              <div
+                class="hero__content"
+              >
+                <h1
+                  class="heading hero__heading hero__heading--display"
+                  data-heading-style="display"
+                >
+                  Woodland discovery day
+                </h1>
+                <div
+                  class="hero__text"
+                >
+                  <p>
+                    Explore the park after sunset.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="hero__media"
+          >
+            <img
+              alt="A purple aurora above the horizon"
+              class="image"
+              fetchpriority="high"
+              height="720"
+              loading="eager"
+              sizes="100vw"
+              src="./assets/images/example/gallery/aurora.webp"
+              srcset="./assets/images/example/gallery/aurora.webp 1080w"
+              width="1080"
+            />
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Components/Page Building/Text with Media TextWithMedia 1`] = `
+<DocumentFragment>
+  <div
+    data-emulsify-twig-story=""
+  >
+    <div
+      class="container container--with-bg js-container"
+      data-align-container-intro="left"
+      data-component-alignment="center"
+      data-component-bg="true"
+      data-component-colorway="cast-iron light"
+      data-component-layout="stacked"
+      data-component-spacing="none"
+      data-component-style="none"
+      data-component-width="full"
+    >
+      <div
+        class="container__inner"
+      >
+        <div
+          class="container js-container"
+          data-align-container-intro="left"
+          data-component-alignment="center"
+          data-component-layout="stacked"
+          data-component-spacing="one"
+          data-component-style="none"
+          data-component-width="content"
+        >
+          <div
+            class="container__inner"
+          >
+            <div
+              class="text-with-media"
+              data-component-display="side-by-side"
+              data-component-focus="equal"
+              data-media-alignment="left"
+              data-media-type="image"
+            >
+              <div
+                class="text-with-media__header"
+              >
+                <h2
+                  class="heading text-with-media__heading text-with-media__heading--h2"
+                  data-heading-style="h2"
+                >
+                  Along the river
+                </h2>
+              </div>
+              <div
+                class="text-with-media__media"
+              >
+                <img
+                  alt="Sunlight on a winding stretch of the Amazon River"
+                  class="image"
+                  height="719"
+                  loading="lazy"
+                  src="./assets/images/example/gallery/amazon-river.webp"
+                  width="1080"
+                />
+              </div>
+              <div
+                class="text-with-media__body"
+              >
+                <div
+                  class="text-with-media__text"
+                >
+                  <p>
+                    Follow the riverside trail through a forest of ancient oaks.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
 exports[`Components/Teaser/Examples Event 1`] = `
 <DocumentFragment>
   <div

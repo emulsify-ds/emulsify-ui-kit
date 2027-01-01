@@ -1,0 +1,30 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Accordion
+description: Group related questions and let visitors open each answer.
+group: Page building
+status: experimental
+props:
+  type: object
+  required: [heading, background]
+  properties:
+    heading:
+      type: string
+      title: Heading
+      examples: [Before your visit]
+    show_controls:
+      type: boolean
+      title: Show buttons to open and close all answers
+      examples: [false]
+    background:
+      type: string
+      title: Background
+      enum: [none, light, dark]
+      meta:enum:
+        none: None
+        light: Light
+        dark: Dark
+      examples: [none]
+slots:
+  items:
+    title: Accordion items
+    description: Add one Accordion Item for each question and answer.

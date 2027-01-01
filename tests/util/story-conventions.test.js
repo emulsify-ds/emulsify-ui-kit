@@ -443,6 +443,7 @@ for (const file of storyFiles) {
     typographyStories.push([meta.title, file]);
   }
   const segment = meta.title.split('/').at(-1);
+  const canvas = file.startsWith('src/components/canvas/');
   const formInputs = file === formInputsFile;
   const teaserExamples = file === teaserExamplesFile;
   const name = meta.title.startsWith('Components/Navigation/')
@@ -469,6 +470,7 @@ for (const file of storyFiles) {
             ? ['Container', 'Gradients']
             : [segment];
     expect(names.sort()).toEqual(expected);
+    if (canvas) expect(meta.title).toBe('Components/Page Building/' + segment);
     if (formInputs) expect(meta.title).toBe('Components/Forms/Form Inputs');
     if (teaserExamples) expect(meta.title).toBe('Components/Teaser/Examples');
   });
@@ -590,7 +592,16 @@ for (const file of storyFiles) {
             `language__display:${values.language__display};currentLanguage:${link.hreflang}`,
           );
         }
-        if (file === containerFile && exportName === 'Gradients') {
+        if (canvas) {
+          // The toolbar sets the outer preview. A background chosen by a
+          // Canvas editor adds a local variation of the installed default.
+          const scopes = [colorway + ' ' + colorwayVariation];
+          if (['light', 'dark'].includes(values.background))
+            scopes.push(defaultColorway + ' ' + values.background);
+          expect(
+            [...selected].map((scope) => scope.dataset.componentColorway),
+          ).toEqual(scopes);
+        } else if (file === containerFile && exportName === 'Gradients') {
           expect(Object.keys(argTypes)).toEqual([
             'container__show_texture',
             'container__texture',

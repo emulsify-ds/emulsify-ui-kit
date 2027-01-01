@@ -1,0 +1,33 @@
+{#
+ # Introduce a destination inside a Card Grid.
+ #
+ # Props:
+ # - heading: Title of the destination.
+ # - summary: Short description of the destination.
+ # - image: Image selected in Canvas.
+ # - link_url: Destination of the heading link.
+ # - background: None, light or dark.
+ #}
+
+{% set card %}
+  {{ include('emulsify-ui-kit:teaser', {
+    teaser__heading: heading,
+    teaser__heading_level: 3,
+    teaser__content: summary,
+    teaser__image: image,
+    teaser__url: link_url,
+    teaser__style: 'card',
+  }, with_context: false) }}
+{% endset %}
+
+{% if background in ['light', 'dark'] %}
+  {{ include('@layout/container/container.twig', {
+    container__width: 'full',
+    container__spacing: 'none',
+    container__show_background: true,
+    container__colorway__variation: background,
+    container__content: card,
+  }, with_context: false) }}
+{% else %}
+  {{ card }}
+{% endif %}

@@ -1,0 +1,34 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Card
+description: Introduce a destination with a heading, a summary and an image.
+group: Page building
+status: experimental
+props:
+  type: object
+  required: [heading, background]
+  properties:
+    heading:
+      type: string
+      title: Heading
+      examples: [The Amazon River]
+    summary:
+      type: string
+      title: Summary
+      examples: [Follow the bends of the river through the rainforest.]
+    image:
+      type: object
+      title: Image
+      $ref: json-schema-definitions://canvas.module/image
+    link_url:
+      type: string
+      title: Destination
+      format: uri-reference
+    background:
+      type: string
+      title: Background
+      enum: [none, light, dark]
+      meta:enum:
+        none: None
+        light: Light
+        dark: Dark
+      examples: [none]

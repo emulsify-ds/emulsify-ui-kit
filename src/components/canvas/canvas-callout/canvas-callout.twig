@@ -1,0 +1,18 @@
+{#
+ # Invite visitors to take one next step.
+ #
+ # Props:
+ # - heading: Heading for the invitation.
+ # - body: Formatted message supplied by Canvas.
+ # - link_text: Label for the optional action.
+ # - link_url: Destination for the action.
+ # - background: None, light or dark.
+ #}
+
+{{ include('emulsify-ui-kit:callout', {
+  callout__heading: heading,
+  callout__text: body,
+  callout__ctas: link_text and link_url ? [{ content: link_text, url: link_url }] : [],
+  callout__show_background: background in ['light', 'dark'],
+  callout__colorway__variation: background in ['light', 'dark'] ? background : null,
+}, with_context: false) }}
