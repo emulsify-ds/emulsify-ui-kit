@@ -1,0 +1,56 @@
+{#
+ # Shows a score in words and stars with an optional review count.
+ #
+ # Props:
+ # - rating__value: Display this score between zero and the maximum, without rounding.
+ # - rating__max: Highest score and number of stars in the scale.
+ # - rating__label: Score in words, with optional @value and @max placeholders.
+ # - rating__show_label: Show the words alongside the stars.
+ # - rating__count: Complete phrase giving the number of reviews.
+ # - rating__url: Link the review count to this destination.
+ # - rating__size: Size of the stars and text.
+ # - rating__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - rating__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - rating__modifiers: BEM modifiers for the component.
+ # - rating__additional_classes: Extra class names for the component.
+ # - rating__attributes: Plain map of caller attributes for the outermost element.
+ #}
+{% import '@base/_url.twig' as urls %}
+
+{# Only put numbers in the custom properties, even when the caller skips schema validation. #}
+{% set highest = rating__max|default(0) matches '/^[1-9][0-9]*$/' ? rating__max : 5 %}
+{% set score = rating__value matches '/^[0-9]+([.][0-9]+)?([eE][+-]?[0-9]+)?$/' ? min(rating__value, highest) : 0 %}
+{% set label = rating__label|default('')|trim|default('@value out of @max')|replace({'@value': score, '@max': highest}) %}
+{% set rating__base_class = rating__base_class|default('rating') %}
+{% set rating__attributes = rating__attributes|default([]) %}
+
+{% set rating__classes = rating__attributes.class|default([]) %}
+{% if rating__classes is not iterable %}
+  {% set rating__classes = [rating__classes] %}
+{% endif %}
+{% set rating__classes = rating__additional_classes|default([])|merge(rating__classes)|merge(rating__blockname ? [rating__base_class] : []) %}
+{% set rating__attributes = rating__attributes|merge({
+  class: bem(rating__base_class, rating__modifiers, rating__blockname, rating__classes),
+  'data-rating-size': rating__size in ['small', 'large'] ? rating__size : 'default',
+  'data-rating-show-label': rating__show_label is same as(false) ? 'false' : null,
+}) %}
+{% set rating__stars_attributes = {
+  class: bem('stars', [], rating__base_class),
+  'aria-hidden': 'true',
+  style: '--local-rating-value: ' ~ score ~ '; --local-rating-max: ' ~ highest,
+} %}
+{% set rating__label_attributes = { class: bem('label', [], rating__base_class) } %}
+<span {{ add_attributes(rating__attributes) }}>
+  <span {{ add_attributes(rating__stars_attributes) }}></span>
+  <span {{ add_attributes(rating__label_attributes) }}>{{ label|e }}</span>
+  {% if rating__count|default('')|trim is not empty %}
+    {% set url = rating__url|default('')|trim %}
+    {% set rating__count_attributes = { class: bem('count', [], rating__base_class) } %}
+    {% if urls.is_safe(url, ['http', 'https']) == 'safe' %}
+      {% set rating__count_attributes = rating__count_attributes|merge({ href: url }) %}
+      <a {{ add_attributes(rating__count_attributes) }}>{{ rating__count|e }}</a>
+    {% else %}
+      <span {{ add_attributes(rating__count_attributes) }}>{{ rating__count|e }}</span>
+    {% endif %}
+  {% endif %}
+</span>

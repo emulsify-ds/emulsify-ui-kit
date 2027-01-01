@@ -1182,6 +1182,11 @@
           "dependency": ["image"]
         },
         {
+          "name": "rating",
+          "structure": "components",
+          "dependency": []
+        },
+        {
           "name": "slider",
           "structure": "components",
           "dependency": ["cta", "icon"]

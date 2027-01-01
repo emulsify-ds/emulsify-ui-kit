@@ -76,7 +76,7 @@ function inspect(scheme) {
   // Canvas, making the mask disappear even though the color is a system one.
   let masks = 0;
   for (const el of root.querySelectorAll(
-    '.form-item--warning-message, .teaser__date, .language__toggle, .language__link, select, input[type=checkbox]:checked',
+    '.form-item--warning-message, .teaser__date, .language__toggle, .language__link, .rating__stars, select, input[type=checkbox]:checked',
   )) {
     if (!visible(el)) continue;
     for (const pseudo of el.matches('select')

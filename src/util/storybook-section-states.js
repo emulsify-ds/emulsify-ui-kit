@@ -89,6 +89,16 @@ export const bylineExamples = [
   { name: 'Components/Byline: Long Names', args: { preview: 'long' } },
 ];
 
+export const ratingExamples = [
+  { name: 'Components/Rating: Average', args: { preview: 'average' } },
+  { name: 'Components/Rating: Zero', args: { preview: 'zero' } },
+  { name: 'Components/Rating: Two', args: { preview: 'two' } },
+  { name: 'Components/Rating: Full', args: { preview: 'full' } },
+  { name: 'Components/Rating: Small', args: { preview: 'small' } },
+  { name: 'Components/Rating: Large', args: { preview: 'large' } },
+  { name: 'Components/Rating: Right to Left', args: { preview: 'rtl' } },
+];
+
 export const tooltipExamples = [
   {
     name: 'Components/Tooltip: Icon Button',

@@ -582,6 +582,20 @@ Pull Quote · [`src/components/pull-quote`](../../src/components/pull-quote)
 - **Data attributes** `data-pull-quote-image` (`avatar`, `portrait`), `data-pull-quote-style` (`bar`, `quote-mark`)
 - **Story IDs** `components-pull-quote--pull-quote`
 
+## rating
+
+Rating · [`src/components/rating`](../../src/components/rating)
+
+- **Slots** [`_rating-skin.scss`](../../src/components/rating/_rating-skin.scss)
+- **Structure** [`_rating-structure.scss`](../../src/components/rating/_rating-structure.scss)
+- **Modules for `air`** [`_rating-skin.scss`](../../src/components/rating/skins/air/_rating-skin.scss)
+- **Modules for `classic`** [`_rating-skin.scss`](../../src/components/rating/skins/classic/_rating-skin.scss)
+- **Block** `.rating`
+- **Elements** `.rating__count`, `.rating__label`, `.rating__stars`
+- **CSS hooks** `--rating-color-star`, `--rating-color-star-empty`, `--rating-inline-size-star`
+- **Data attributes** `data-rating-show-label` (`false`), `data-rating-size` (`default`, `large`, `small`)
+- **Story IDs** `components-rating--rating`
+
 ## search
 
 Search · [`src/components/forms/search`](../../src/components/forms/search)

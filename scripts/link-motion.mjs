@@ -1,5 +1,5 @@
 /**
- * @file Sample the underlines painted by Text, Main Navigation, clean CTA and Byline links.
+ * @file Sample the underlines painted by Text, Main Navigation, clean CTA and metadata links.
  */
 import assert from 'node:assert/strict';
 
@@ -8,6 +8,7 @@ const main =
   '.js-main-nav .base-menu__link[href]:not([aria-current]) .base-menu__link-text';
 const clean = 'a.cta[data-cta-variant="clean"] .cta__label .cta__text';
 const author = '.byline__author';
+const reviews = 'a.rating__count';
 const permalink = '.byline__permalink';
 
 // Observe the actual effect in the preview. Matching keyframes alone could
@@ -136,7 +137,7 @@ async function checkPair(context, selector, lines, dir, read) {
       const state = await read(focus);
       if (lines > 1 && skin !== 'none' && !reduced)
         assert.ok(state.clone, label);
-      const sweep = selector === text || selector === author;
+      const sweep = [text, author, reviews].includes(selector);
       checkSize(context, state, sweep, active, dir, label);
     }
   }
@@ -151,14 +152,16 @@ export async function checkLinkMotion(context) {
     ['components-cta--cta', clean, 'ctaStyle:clean'],
     ['components-byline--byline', author],
     ['components-byline--byline', permalink],
+    ['components-rating--rating', reviews],
   ]) {
     await open(story, selector, args);
     const sample = await page.evaluateHandle(observe, selector);
     const read = (focus) =>
       sample.evaluate((measure, key) => measure(key), focus);
-    // Byline uses a single inline-block target even when the name wraps.
-    const fragments =
-      selector === author || selector === permalink ? [1] : [1, 2, 3];
+    // Metadata links use a single box even when their text wraps.
+    const fragments = [author, permalink, reviews].includes(selector)
+      ? [1]
+      : [1, 2, 3];
     for (const lines of fragments)
       for (const dir of ['ltr', 'rtl'])
         await checkPair(context, selector, lines, dir, read);

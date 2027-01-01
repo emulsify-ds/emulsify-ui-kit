@@ -30,6 +30,9 @@ const focusTokens = [
 ];
 const sectionTokens = ['--space-section', '--space-32', 'breakpoint.md'];
 const hookDescriptions = {
+  '--rating-inline-size-star': 'Sets the width of one star in a score.',
+  '--rating-color-star': 'Fills the earned portion of a score.',
+  '--rating-color-star-empty': 'Outlines the unfilled stars in a score.',
   '--offcanvas-border-radius':
     'Applies only to centered modals. Edge panes stay square.',
   '--status-border-radius':

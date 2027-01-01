@@ -4,13 +4,14 @@ Emulsify UI Kit 2.0 brings one Twig component library to Drupal, WordPress and e
 
 ## What's new
 
-The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 54 components (38 stable, 16 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 24 additions.
+The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/src/components/components.json) lists 55 components (38 stable, 17 experimental) and 3 layouts — Container, Grid and Placeholder. Compared with 1.11.0, the last 1.x tag, there are 25 additions.
 
 - New stable components include Aside, Detail List, Embed, Hero, Page Title, Stats Group, Tags and Teaser.
-- New experimental components include Action Menu, Back to Top, Byline, Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List, Section Navigation, Slider, Tab Navigation and Tooltip.
+- New experimental components include Action Menu, Back to Top, Byline, Disclosure, Error Summary, Footer, Form Input, Gallery, Jump Menu, Language Navigation, Loading, Process List, Rating, Section Navigation, Slider, Tab Navigation and Tooltip.
 
 | Area | What to try |
 | --- | --- |
+| Rating | Compare 3.5 out of 5 in Air, Classic and Structure only. Tab to the review count. |
 | Byline | Choose Three Authors in Preview. Tab through the names and publication date, then compare the default and small sizes. |
 | Tooltip | Focus the icon-only Action Menu button for its name. Try the rich info button for an explanation and two actions. |
 | Actions | Open the three-dot button in Records. The card names the program and explains each action. Delete has its own band. The program name links to Edit. To keep Edit visible elsewhere, put a separate CTA beside the button. Try the small size and danger tone. |

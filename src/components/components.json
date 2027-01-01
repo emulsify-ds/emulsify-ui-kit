@@ -12023,6 +12023,192 @@
       }
     },
     {
+      "name": "rating",
+      "title": "Rating",
+      "description": "Shows a score in words and stars with an optional review count.",
+      "group": "Components",
+      "status": "experimental",
+      "path": "src/components/rating",
+      "props": [
+        {
+          "name": "rating__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra class names for the component.",
+          "required": false
+        },
+        {
+          "name": "rating__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the outermost element.",
+          "required": false
+        },
+        {
+          "name": "rating__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "rating"
+        },
+        {
+          "name": "rating__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "rating__count",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Review count",
+          "description": "Complete phrase giving the number of reviews.",
+          "required": false
+        },
+        {
+          "name": "rating__label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Score label",
+          "description": "Score in words, with optional @value and @max placeholders.",
+          "required": false,
+          "default": "@value out of @max"
+        },
+        {
+          "name": "rating__max",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Maximum",
+          "description": "Highest score and number of stars in the scale.",
+          "required": false,
+          "default": 5
+        },
+        {
+          "name": "rating__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "rating__show_label",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show score label",
+          "description": "Show the words alongside the stars.",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "rating__size",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Size",
+          "description": "Size of the stars and text.",
+          "required": false,
+          "enum": [
+            "small",
+            "default",
+            "large",
+            null
+          ],
+          "default": "default"
+        },
+        {
+          "name": "rating__url",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Reviews URL",
+          "description": "Link the review count to this destination.",
+          "required": false
+        },
+        {
+          "name": "rating__value",
+          "type": "number",
+          "title": "Score",
+          "description": "Display this score between zero and the maximum, without rounding.",
+          "required": true
+        }
+      ],
+      "slots": [],
+      "includes": [],
+      "docs": "src/components/rating/rating.docs.js",
+      "styling": {
+        "block": "rating",
+        "elements": [
+          "rating__count",
+          "rating__label",
+          "rating__stars"
+        ],
+        "modifiers": [],
+        "dataAttributes": {
+          "data-rating-show-label": [
+            "false"
+          ],
+          "data-rating-size": [
+            "default",
+            "large",
+            "small"
+          ]
+        },
+        "customProperties": {
+          "--rating-color-star": "var(--clr-highlight)",
+          "--rating-color-star-empty": "var(--clr-border)",
+          "--rating-inline-size-star": "var(--local-rating-size, 1.5rem)"
+        },
+        "customPropertyLayers": {
+          "--rating-color-star": "skin",
+          "--rating-color-star-empty": "skin",
+          "--rating-inline-size-star": "skin"
+        },
+        "customPropertySkins": {
+          "--rating-color-star": [
+            "air",
+            "classic"
+          ],
+          "--rating-color-star-empty": [
+            "air",
+            "classic"
+          ],
+          "--rating-inline-size-star": [
+            "air",
+            "classic"
+          ]
+        },
+        "hooks": [],
+        "sharedClasses": []
+      }
+    },
+    {
       "name": "search",
       "title": "Search",
       "description": "A labelled search form with a submit button and an optional disclosure.",
