@@ -9,5 +9,7 @@ mkdir -p "$target/templates" "$target/js"
 for template in "$recipes"/*/*.html.twig; do
   sed "s/emulsify-ui-kit/$theme/g" "$template" > "$target/templates/$(basename "$template")"
 done
-sed -e '1d' -e "s/my_theme_/${theme}_/g" "$recipes/tab-navigation/preprocess.php" >> "$target/$theme.theme"
+for preprocess in "$recipes"/*/preprocess.php; do
+  sed -e '1d' -e "s/my_theme_/${theme}_/g" "$preprocess" >> "$target/$theme.theme"
+done
 cp "$recipes/loading/progress.js" "$target/js/progress.js"

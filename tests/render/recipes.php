@@ -17,7 +17,7 @@ $xpath = static function (string $html): DOMXPath {
   return new DOMXPath($document);
 };
 
-foreach (['table', 'loading', 'tab-navigation', 'action-menu', 'byline'] as $recipe) {
+foreach (['table', 'loading', 'tab-navigation', 'action-menu', 'byline', 'comments'] as $recipe) {
   (static function () use ($recipe, $render, $xpath): void {
     require __DIR__ . "/recipes/$recipe/check.php";
   })();

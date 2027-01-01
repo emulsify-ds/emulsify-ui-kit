@@ -210,6 +210,7 @@ for (const component of [
   'navigation/tab-navigation',
   'action-menu',
   'byline',
+  'comments',
 ]) {
   const name = component.split('/').at(-1);
   test(`${name} documents the Drupal recipe installed by the render fixture`, async () => {

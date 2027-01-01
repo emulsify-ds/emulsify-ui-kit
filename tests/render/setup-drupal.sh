@@ -61,7 +61,7 @@ bash "$scripts/install-recipes.sh" "$theme_path"
 vendor/bin/drush site:install minimal --yes --quiet \
   --db-url='sqlite://default/files/.ht.sqlite' \
   --account-pass="$(php -r 'echo bin2hex(random_bytes(16));')"
-vendor/bin/drush pm:install emulsify_tools --yes
+vendor/bin/drush pm:install emulsify_tools comment --yes
 vendor/bin/drush theme:enable "$theme" --yes
 vendor/bin/drush config:set system.theme default "$theme" --yes
 # Keep the two overridden stylesheets identifiable on the live page.
