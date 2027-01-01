@@ -39,7 +39,29 @@ function colorwayScopes(markup) {
   );
 }
 
+// PHP and Twig.js trim indentation differently before icons, leading
+// containers and labelled fields. Preserve spaces between words and links.
+function withoutIndentation(markup) {
+  const walker = document.createTreeWalker(markup, NodeFilter.SHOW_TEXT);
+  const spaces = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (
+      node.data === ' ' &&
+      (node.nextSibling?.localName === 'svg' ||
+        (!node.previousSibling && node.nextSibling?.localName === 'div') ||
+        (node.previousSibling?.localName === 'label' &&
+          node.nextSibling?.localName === 'input')) &&
+      !node.parentElement?.closest('pre, textarea, style, script')
+    )
+      spaces.push(node);
+  }
+  for (const node of spaces) node.remove();
+  return markup;
+}
+
 export function compareRenderResults(casesFile, resultsFile, normalize) {
+  const strict = process.env.EMULSIFY_RENDER_STRICT === '1';
   const cases = JSON.parse(readFileSync(casesFile, 'utf8'));
   const results = JSON.parse(readFileSync(resultsFile, 'utf8'));
   if (
@@ -54,6 +76,7 @@ export function compareRenderResults(casesFile, resultsFile, normalize) {
   const differences = [];
   const expectedEscapes = [];
   const markupFailures = [];
+  let indentation = 0;
   for (const [
     index,
     { component, label, html, expectedPhpHtml },
@@ -74,6 +97,16 @@ export function compareRenderResults(casesFile, resultsFile, normalize) {
     const expected = expectedPhpHtml ?? html;
     if (actual !== expected) {
       if (
+        strict &&
+        expectedPhpHtml === undefined &&
+        withoutIndentation(actualMarkup).isEqualNode(
+          withoutIndentation(normalize(expected)),
+        )
+      ) {
+        indentation += 1;
+        continue;
+      }
+      if (
         expected.includes('data-component-colorway') ||
         actual.includes('data-component-colorway')
       ) {
@@ -89,7 +122,7 @@ export function compareRenderResults(casesFile, resultsFile, normalize) {
       differences.push(
         `| ${component} | ${label.replaceAll('|', '&#124;')} | ${offset} | <code>${excerpt}</code> | <code>${rendered}</code> |`,
       );
-      if (expectedPhpHtml !== undefined) {
+      if (strict || expectedPhpHtml !== undefined) {
         markupFailures.push(
           `${component} (${label}) at character ${offset}: expected ${excerpt}, rendered ${rendered}`,
         );
@@ -100,8 +133,16 @@ export function compareRenderResults(casesFile, resultsFile, normalize) {
   }
 
   const directMatches =
-    cases.length - differences.length - expectedEscapes.length;
-  const total = `${directMatches}/${cases.length} PHP renders match Twig.js directly. ${expectedEscapes.length} expected escaping differences.`;
+    cases.length - differences.length - expectedEscapes.length - indentation;
+  const total = [
+    `${directMatches}/${cases.length} PHP renders match Twig.js directly.`,
+    `${expectedEscapes.length} expected escaping differences.`,
+    ...(strict
+      ? [
+          `${indentation} indentation differences. ${differences.length} unexpected differences.`,
+        ]
+      : []),
+  ].join(' ');
   console.info(total);
   if (expectedEscapes.length) {
     console.info(`Expected PHP escaping:\n- ${expectedEscapes.join('\n- ')}`);

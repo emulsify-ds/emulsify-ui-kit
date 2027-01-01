@@ -53,17 +53,19 @@ runs:
         emulsify extra remove canvas
         cmp "$RUNNER_TEMP/before-canvas.lock.json" emulsify.lock.json
         node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
-    - name: Add and remove the tools on a full standalone install
+    - name: Add and remove tools and the Twig adapter on a full standalone install
       if: env.STARTER_PLATFORM == 'none' && env.STARTER_ESSENTIALS == 'false'
       working-directory: ${{ env.STARTER_DIRECTORY }}
       shell: bash
       run: |
-        cp emulsify.lock.json "$RUNNER_TEMP/before-tools.lock.json"
-        emulsify extra add tools
-        STARTER_EXTRAS=tools node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
-        emulsify extra remove tools
-        cmp "$RUNNER_TEMP/before-tools.lock.json" emulsify.lock.json
-        node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
+        cp emulsify.lock.json "$RUNNER_TEMP/before-extras.lock.json"
+        for selection in tools twig-adapter; do
+          emulsify extra add "$selection"
+          STARTER_EXTRAS="$selection" node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
+          emulsify extra remove "$selection"
+          cmp "$RUNNER_TEMP/before-extras.lock.json" emulsify.lock.json
+          node "$GITHUB_WORKSPACE/tests/cli/verify-install.mjs"
+        done
     - name: Install starter dependencies and pinned Emulsify Core
       working-directory: ${{ env.STARTER_DIRECTORY }}
       shell: bash

@@ -202,6 +202,20 @@ jobs:
         run: |
           npm ci
           npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
+      - name: Test the standalone adapter with only Twig 3
+        run: |
+          plain="$RUNNER_TEMP/plain-twig"
+          mkdir "$plain"
+          composer --working-dir="$plain" require 'twig/twig:^3' --no-interaction --no-progress --prefer-dist
+          php tests/adapters/twig.php "$plain/vendor/autoload.php"
+          php tests/render/standalone.php "$plain/vendor/autoload.php" "$PWD" \
+            "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/standalone-render.json"
+      - name: Compare standalone Twig with Twig.js
+        env:
+          EMULSIFY_RENDER_STRICT: '1'
+        run: |
+          echo '# Standalone Twig' >> "$GITHUB_STEP_SUMMARY"
+          npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/standalone-render.json"
       - name: Build Storybook and install the WordPress child theme
         run: |
           npm run storybook-build
@@ -213,8 +227,10 @@ jobs:
             "$PWD/.render-runtime/emulsify-wordpress" "$PWD/.render-runtime/wordpress" \
             "$PWD/.render-runtime/wordpress/wp-content/themes/kit" \
             "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"
-      - name: Compare with Twig.js
-        run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"
+      - name: Compare WordPress with Twig.js
+        run: |
+          echo '# Emulsify WordPress' >> "$GITHUB_STEP_SUMMARY"
+          npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"
       - name: Compare a WordPress post with Storybook
         run: |
           web="$PWD/.render-runtime/wordpress"
