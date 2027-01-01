@@ -159709,11 +159709,13 @@ exports[`src/components/rating/rating.component.yml CMS attributes 1`] = `
     />
     <span
       class="rating__label"
+      dir="auto"
     >
       3.5 out of 5
     </span>
     <a
       class="rating__count"
+      dir="auto"
       href="#reviews"
     >
       128 reviews
@@ -159735,11 +159737,13 @@ exports[`src/components/rating/rating.component.yml base_class = renamed 1`] = `
     />
     <span
       class="renamed__label"
+      dir="auto"
     >
       3.5 out of 5
     </span>
     <a
       class="renamed__count"
+      dir="auto"
       href="#reviews"
     >
       128 reviews
@@ -159761,11 +159765,13 @@ exports[`src/components/rating/rating.component.yml blockname = parent 1`] = `
     />
     <span
       class="rating__label"
+      dir="auto"
     >
       3.5 out of 5
     </span>
     <a
       class="rating__count"
+      dir="auto"
       href="#reviews"
     >
       128 reviews
@@ -159787,11 +159793,13 @@ exports[`src/components/rating/rating.component.yml rating__size = "default" 1`]
     />
     <span
       class="rating__label"
+      dir="auto"
     >
       3.5 out of 5
     </span>
     <a
       class="rating__count"
+      dir="auto"
       href="#reviews"
     >
       128 reviews
@@ -159813,11 +159821,13 @@ exports[`src/components/rating/rating.component.yml rating__size = "large" 1`] =
     />
     <span
       class="rating__label"
+      dir="auto"
     >
       3.5 out of 5
     </span>
     <a
       class="rating__count"
+      dir="auto"
       href="#reviews"
     >
       128 reviews
@@ -159839,11 +159849,13 @@ exports[`src/components/rating/rating.component.yml rating__size = "small" 1`] =
     />
     <span
       class="rating__label"
+      dir="auto"
     >
       3.5 out of 5
     </span>
     <a
       class="rating__count"
+      dir="auto"
       href="#reviews"
     >
       128 reviews
@@ -159865,11 +159877,13 @@ exports[`src/components/rating/rating.component.yml rating__size = null 1`] = `
     />
     <span
       class="rating__label"
+      dir="auto"
     >
       3.5 out of 5
     </span>
     <a
       class="rating__count"
+      dir="auto"
       href="#reviews"
     >
       128 reviews
@@ -159891,11 +159905,13 @@ exports[`src/components/rating/rating.component.yml schema args 1`] = `
     />
     <span
       class="rating__label"
+      dir="auto"
     >
       3.5 out of 5
     </span>
     <a
       class="rating__count"
+      dir="auto"
       href="#reviews"
     >
       128 reviews

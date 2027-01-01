@@ -39,13 +39,14 @@
   'aria-hidden': 'true',
   style: '--local-rating-value: ' ~ score ~ '; --local-rating-max: ' ~ highest,
 } %}
-{% set rating__label_attributes = { class: bem('label', [], rating__base_class) } %}
+{# A translated phrase can read in a different direction from the star row. #}
+{% set rating__label_attributes = { class: bem('label', [], rating__base_class), dir: 'auto' } %}
 <span {{ add_attributes(rating__attributes) }}>
   <span {{ add_attributes(rating__stars_attributes) }}></span>
   <span {{ add_attributes(rating__label_attributes) }}>{{ label|e }}</span>
   {% if rating__count|default('')|trim is not empty %}
     {% set url = rating__url|default('')|trim %}
-    {% set rating__count_attributes = { class: bem('count', [], rating__base_class) } %}
+    {% set rating__count_attributes = { class: bem('count', [], rating__base_class), dir: 'auto' } %}
     {% if urls.is_safe(url, ['http', 'https']) == 'safe' %}
       {% set rating__count_attributes = rating__count_attributes|merge({ href: url }) %}
       <a {{ add_attributes(rating__count_attributes) }}>{{ rating__count|e }}</a>

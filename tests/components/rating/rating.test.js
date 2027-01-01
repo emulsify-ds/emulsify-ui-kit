@@ -61,6 +61,18 @@ test('keeps the localized score in reading order when only the stars are visible
   expect(link.textContent).toBe('12 Bewertungen');
 });
 
+test('lets each phrase set its reading direction independently of the stars', () => {
+  const root = render({
+    rating__attributes: { dir: 'rtl' },
+    rating__value: 3.5,
+    rating__count: '128 reviews',
+    rating__url: '#reviews',
+  });
+  expect(root.dir).toBe('rtl');
+  expect(root.querySelector('.rating__label').dir).toBe('auto');
+  expect(root.querySelector('.rating__count').dir).toBe('auto');
+});
+
 test('treats the words as text and drops an unsafe destination', () => {
   const root = render({
     rating__value: 2,
