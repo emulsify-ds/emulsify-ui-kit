@@ -11449,6 +11449,277 @@
           "byline__pictures_content"
         ]
       },
+      "comments": {
+        "block": "comments",
+        "dataAttributes": {},
+        "elements": [
+          "comments__badge",
+          "comments__branch",
+          "comments__byline",
+          "comments__closed",
+          "comments__count",
+          "comments__credit",
+          "comments__empty",
+          "comments__form",
+          "comments__header",
+          "comments__item",
+          "comments__links",
+          "comments__list",
+          "comments__notice",
+          "comments__parent",
+          "comments__text",
+          "comments__thread"
+        ],
+        "hooks": [
+          "--comments-scroll-margin-block-start"
+        ],
+        "jsHooks": [],
+        "modifiers": [],
+        "props": {
+          "comments__additional_classes": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "comments__attributes": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "object"
+            ]
+          },
+          "comments__base_class": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__blockname": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__by_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__closed": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__colorway": {
+            "enum": [
+              "blue-plate",
+              "cast-iron",
+              "pilot-light",
+              "sea-salt",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__colorway__variation": {
+            "enum": [
+              "dark",
+              "light",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__comment_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__container__modifiers": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "comments__count": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__empty": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__form_heading": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__heading": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__heading_level": {
+            "enum": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "integer"
+            ]
+          },
+          "comments__id": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "comments__items": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "object"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "comments__modifiers": {
+            "items": {
+              "nullable": false,
+              "type": [
+                "string"
+              ]
+            },
+            "nullable": true,
+            "required": false,
+            "type": [
+              "array"
+            ]
+          },
+          "comments__reply_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__reply_to_label": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__show_background": {
+            "nullable": true,
+            "required": false,
+            "type": [
+              "boolean"
+            ]
+          },
+          "comments__spacing": {
+            "enum": [
+              "four",
+              "four-bottom",
+              "four-top",
+              "half",
+              "half-bottom",
+              "half-top",
+              "none",
+              "none-bottom",
+              "none-top",
+              "one",
+              "one-bottom",
+              "one-top",
+              "quarter",
+              "quarter-bottom",
+              "quarter-top",
+              "three",
+              "three-bottom",
+              "three-top",
+              "two",
+              "two-bottom",
+              "two-top",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          },
+          "comments__width": {
+            "enum": [
+              "content",
+              "full",
+              "narrow",
+              "wide",
+              null
+            ],
+            "nullable": true,
+            "required": false,
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "slots": [
+          "comments__form_content",
+          "comments__items_content",
+          "comments__pager_content"
+        ]
+      },
       "disclosure": {
         "block": "disclosure",
         "dataAttributes": {

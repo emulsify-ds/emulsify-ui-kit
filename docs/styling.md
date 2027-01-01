@@ -214,6 +214,7 @@ The [motion suite](../scripts/test-motion.mjs) exercises both skins and Structur
 | Callout | Still. The message has no toggle. | CTA handles actions. |
 | Banner | Still. Media and actions own their states. | Video and CTA handle feedback. |
 | Code | Updated. Toolbar controls and the copy result fade in. | Fade without movement. Announce the result immediately. |
+| Comments | Reply links sweep their underline on hover or focus. Byline handles linked dates. The target outline appears immediately. | Reply links keep a static underline. Dates and targets change immediately. |
 | CTA | Animated. Hover, focus, press, release and busy state give feedback. | Set press paint immediately and keep the busy indicator static. |
 | Detail List | Still. The labels and values are reading content. | Links keep their focus cues. |
 | Disclosure | Updated. The native disclosure folds where supported and fades elsewhere. | Fade the content and keep the indicator still. |

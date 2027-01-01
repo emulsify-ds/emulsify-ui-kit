@@ -277,6 +277,35 @@ guides:
   - label: 1.x to 2.x upgrade guide
     url: https://github.com/emulsify-ds/emulsify-wordpress/blob/main/docs/upgrading-1x-to-2x.md
 
+# Fictional discussion for the preview.
+comments:
+  - id: comment-12
+    author:
+      name: Jo Reed
+      image: { src: './assets/images/example/avatar-2.svg', width: 300, height: 300 }
+    date: { datetime: '2026-10-14T09:15:00', label: '14 October at 9:15 am', url: '#comment-12' }
+    content: <p>We have a Teaser in our Drupal library. Can we use the same Twig file for a news card in WordPress?</p>
+    reply_url: '#news-reply'
+    items:
+      - id: comment-13
+        author:
+          name: Mina Patel
+          image: { src: './assets/images/example/avatar-3.svg', width: 300, height: 300 }
+        date: { datetime: '2026-10-14T10:20:00', label: '14 October at 10:20 am', url: '#comment-13' }
+        badge: Editor
+        content: <p>Yes. Map the post title, link and excerpt to the props your Teaser expects. The <a href="#shared-component-library">shared library example</a> shows how the pieces fit together.</p>
+        reply_url: '#news-reply'
+  - id: comment-14
+    author: { name: Leo Park }
+    date: { datetime: '2026-10-14T14:30:00', label: '14 October at 2:30 pm', url: '#comment-14' }
+    content: <p>The diagram helped me see which files belong in the child theme. I had been looking for our components in the parent.</p>
+    reply_url: '#news-reply'
+  - id: comment-15
+    author: { name: Sam Rivera }
+    date: { datetime: '2026-10-15T08:45:00', label: '15 October at 8:45 am', url: '#comment-15' }
+    content: <p>We tried the same card with a long headline on both sites. One fix in the shared template took care of both.</p>
+    reply_url: '#news-reply'
+
 invitations:
   - label: Emulsify WordPress on GitHub
     url: https://github.com/emulsify-ds/emulsify-wordpress

@@ -30,6 +30,8 @@ const focusTokens = [
 ];
 const sectionTokens = ['--space-section', '--space-32', 'breakpoint.md'];
 const hookDescriptions = {
+  '--comments-scroll-margin-block-start':
+    'Leaves room above a linked comment for a sticky header.',
   '--rating-inline-size-star': 'Sets the width of one star in a score.',
   '--rating-color-star': 'Fills the earned portion of a score.',
   '--rating-color-star-empty': 'Outlines the unfilled stars in a score.',

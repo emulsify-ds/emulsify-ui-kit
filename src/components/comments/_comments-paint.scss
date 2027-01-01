@@ -1,0 +1,33 @@
+@use '../../base' as *;
+
+@mixin discussion($line) {
+  .comments__count,
+  .comments__notice {
+    @include body-s;
+  }
+
+  .comments__badge {
+    @include body-xs;
+
+    padding: space(4) space(8);
+    border-radius: var(--r-sm);
+    font-weight: var(--fw-primary-bold);
+    color: var(--clr-heading);
+    background-color: var(--clr-layer-1);
+  }
+
+  .comments__list .comments__list::before,
+  .comments .indented::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: var(--local-comments-line, block);
+    border-inline-start: var(--bw-sm) solid $line;
+  }
+
+  .comments__item:target {
+    border-radius: var(--r-sm);
+    outline-color: var(--clr-focus);
+  }
+}

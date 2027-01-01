@@ -1,0 +1,6 @@
+@use '../../../../base' as *;
+@use '../../comments-paint';
+
+@include skin {
+  @include comments-paint.discussion(var(--clr-border));
+}

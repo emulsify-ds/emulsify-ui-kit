@@ -8,6 +8,7 @@ const main =
   '.js-main-nav .base-menu__link[href]:not([aria-current]) .base-menu__link-text';
 const clean = 'a.cta[data-cta-variant="clean"] .cta__label .cta__text';
 const author = '.byline__author';
+const reply = '.comments__links a[data-cta-variant="link"] .cta__text';
 const reviews = 'a.rating__count';
 const permalink = '.byline__permalink';
 
@@ -137,7 +138,7 @@ async function checkPair(context, selector, lines, dir, read) {
       const state = await read(focus);
       if (lines > 1 && skin !== 'none' && !reduced)
         assert.ok(state.clone, label);
-      const sweep = [text, author, reviews].includes(selector);
+      const sweep = [text, author, reply, reviews].includes(selector);
       checkSize(context, state, sweep, active, dir, label);
     }
   }
@@ -152,6 +153,7 @@ export async function checkLinkMotion(context) {
     ['components-cta--cta', clean, 'ctaStyle:clean'],
     ['components-byline--byline', author],
     ['components-byline--byline', permalink],
+    ['components-comments--comments', reply],
     ['components-rating--rating', reviews],
   ]) {
     await open(story, selector, args);

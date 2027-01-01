@@ -1,0 +1,31 @@
+{{ attach_library('core/components.emulsify-ui-kit--comments') }}
+{% set picture = user_picture|default([])|render %}
+{% set mark %}
+  <mark class="hidden" data-comment-timestamp="{{ new_indicator_timestamp }}"></mark>
+{% endset %}
+{% set body %}
+  <div{{ content_attributes }}>
+    {{ title_prefix }}
+    {% if title %}<h3{{ title_attributes }}>{{ title }}</h3>{% endif %}
+    {{ title_suffix }}
+    {{ content|without('links') }}
+  </div>
+{% endset %}
+{% set links %}{{ permalink }}{{ content.links }}{% endset %}
+{{ include('@components/comments/_comment.twig', {
+  comments__item: {
+    id: attributes.id,
+    author: { name: comment.getAuthorName() },
+    content: body,
+    notice: status == 'unpublished' ? 'Awaiting moderation'|t : null,
+  },
+  comments__item__attributes: attributes.addClass('js-comment').toArray(),
+  comments__item__pictures_content: picture|striptags('<img>') matches '/<img[[:space:]>]/i' ? picture : null,
+  comments__item__authors_content: author,
+  comments__item__date_content: created,
+  comments__item__parent_content: parent|striptags,
+  comments__item__mark_content: mark,
+  comments__item__links_content: links,
+  comments__by_label: 'By'|t,
+  comments__comment_label: 'Comment by @name'|t,
+}, with_context: false) }}

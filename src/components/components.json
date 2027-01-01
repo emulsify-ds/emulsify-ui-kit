@@ -3603,6 +3603,373 @@
       }
     },
     {
+      "name": "comments",
+      "title": "Comments",
+      "description": "Shows a discussion with replies, a pager and a comment form.",
+      "group": "Components",
+      "status": "experimental",
+      "path": "src/components/comments",
+      "props": [
+        {
+          "name": "comments__additional_classes",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Additional classes",
+          "description": "Extra class names for the component.",
+          "required": false
+        },
+        {
+          "name": "comments__attributes",
+          "type": [
+            "object",
+            "null"
+          ],
+          "title": "Attributes",
+          "description": "Plain map of caller attributes for the outermost element.",
+          "required": false
+        },
+        {
+          "name": "comments__base_class",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Base class",
+          "description": "Replaces the component’s own BEM classes for theme styling.",
+          "required": false,
+          "default": "comments"
+        },
+        {
+          "name": "comments__blockname",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Parent block",
+          "description": "Nests the component under a parent BEM block and retains its base class.",
+          "required": false
+        },
+        {
+          "name": "comments__by_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Author prefix",
+          "description": "Word before the author name.",
+          "required": false,
+          "default": "By"
+        },
+        {
+          "name": "comments__closed",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Closed message",
+          "description": "Message when replies are closed. Supplying it hides the form and reply actions.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "comments__colorway",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway",
+          "description": "Installed colorway name. Omit both colorway props to inherit the surrounding colors.",
+          "required": false,
+          "enum": [
+            "cast-iron",
+            "sea-salt",
+            "blue-plate",
+            "pilot-light",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "comments__colorway__variation",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Colorway variation",
+          "description": "Light or dark. A name alone uses light. A variation alone uses the installed default or System.",
+          "required": false,
+          "enum": [
+            "light",
+            "dark",
+            null
+          ],
+          "default": null
+        },
+        {
+          "name": "comments__comment_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Comment label",
+          "description": "Accessible name of a comment. Replace @name with the author’s name.",
+          "required": false,
+          "default": "Comment by @name"
+        },
+        {
+          "name": "comments__container__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Wrapper modifiers",
+          "description": "BEM modifier names for the container.",
+          "required": false
+        },
+        {
+          "name": "comments__count",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Count",
+          "description": "Complete phrase for the number of comments, including replies.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "comments__empty",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Empty message",
+          "description": "Message when there are no comments.",
+          "required": false,
+          "default": "No comments yet."
+        },
+        {
+          "name": "comments__form_heading",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Form heading",
+          "description": "Heading above the form. Use an empty string if the form includes its own heading.",
+          "required": false,
+          "default": "Leave a comment"
+        },
+        {
+          "name": "comments__heading",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Heading",
+          "description": "Heading above the discussion.",
+          "required": false,
+          "default": "Comments"
+        },
+        {
+          "name": "comments__heading_level",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "title": "Heading level",
+          "description": "Semantic rank of the discussion heading.",
+          "required": false,
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            null
+          ],
+          "default": 2
+        },
+        {
+          "name": "comments__id",
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "title": "Anchor suffix",
+          "description": "Stable page-unique suffix for the section anchor.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "comments__items",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Comments",
+          "description": "Comments in reading order. Each item can have its own list of replies.",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "comments__modifiers",
+          "type": [
+            "array",
+            "null"
+          ],
+          "title": "Modifiers",
+          "description": "BEM modifiers for the component.",
+          "required": false
+        },
+        {
+          "name": "comments__reply_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Reply label",
+          "description": "Visible text of the reply link.",
+          "required": false,
+          "default": "Reply"
+        },
+        {
+          "name": "comments__reply_to_label",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Reply to label",
+          "description": "Accessible name of the reply link. Replace @name with the author’s name.",
+          "required": false,
+          "default": "Reply to @name"
+        },
+        {
+          "name": "comments__show_background",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Show background",
+          "description": "Paint the active colorway's background on the outer wrapper.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "comments__spacing",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Spacing",
+          "description": "Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.",
+          "required": false,
+          "enum": [
+            "none",
+            "quarter",
+            "half",
+            "one",
+            "two",
+            "three",
+            "four",
+            "none-top",
+            "quarter-top",
+            "half-top",
+            "one-top",
+            "two-top",
+            "three-top",
+            "four-top",
+            "none-bottom",
+            "quarter-bottom",
+            "half-bottom",
+            "one-bottom",
+            "two-bottom",
+            "three-bottom",
+            "four-bottom",
+            null
+          ],
+          "default": "one"
+        },
+        {
+          "name": "comments__width",
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Width",
+          "description": "Maximum inline size of the inner wrapper.",
+          "required": false,
+          "enum": [
+            "narrow",
+            "content",
+            "wide",
+            "full",
+            null
+          ],
+          "default": "narrow"
+        }
+      ],
+      "slots": [
+        {
+          "name": "comments__form_content",
+          "title": "Comment form",
+          "description": "Complete form with its actions and hidden fields. Not formatted."
+        },
+        {
+          "name": "comments__items_content",
+          "title": "Rendered comments",
+          "description": "Rendered discussion in place of the items. Not formatted."
+        },
+        {
+          "name": "comments__pager_content",
+          "title": "Pager",
+          "description": "Page navigation after the discussion. Not formatted."
+        }
+      ],
+      "includes": [
+        "byline",
+        "cta",
+        "heading",
+        "text"
+      ],
+      "docs": "src/components/comments/comments.docs.js",
+      "styling": {
+        "block": "comments",
+        "elements": [
+          "comments__badge",
+          "comments__branch",
+          "comments__byline",
+          "comments__closed",
+          "comments__count",
+          "comments__credit",
+          "comments__empty",
+          "comments__form",
+          "comments__header",
+          "comments__item",
+          "comments__links",
+          "comments__list",
+          "comments__notice",
+          "comments__parent",
+          "comments__text",
+          "comments__thread"
+        ],
+        "modifiers": [],
+        "dataAttributes": {},
+        "customProperties": {
+          "--comments-scroll-margin-block-start": "8rem"
+        },
+        "customPropertyLayers": {
+          "--comments-scroll-margin-block-start": "structure"
+        },
+        "hooks": [],
+        "sharedClasses": [
+          "visually-hidden"
+        ]
+      }
+    },
+    {
       "name": "cta",
       "title": "Call to Action",
       "description": "Presents a navigation link or an action with an optional decorative icon.",

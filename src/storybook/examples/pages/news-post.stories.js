@@ -23,7 +23,7 @@ export default {
   parameters: {
     ...pageParameters,
     docs: pageDocs(
-      `A long-form [Emulsify blog post](${post.source}) with a lead photograph, section links, nine code samples and three diagrams.`,
+      `A long-form [Emulsify blog post](${post.source}) with a lead photograph, section links, nine code samples and three diagrams. In the sample discussion, dates link to individual comments and Reply moves focus to the comment field. The preview never publishes a comment.`,
       [
         'header',
         'page-title',
@@ -39,6 +39,10 @@ export default {
         'heading',
         'tags',
         'link-group',
+        'comments',
+        'forms',
+        'form-input',
+        'cta',
         'teaser',
         'footer',
         'container',

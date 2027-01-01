@@ -89,6 +89,20 @@ export const bylineExamples = [
   { name: 'Components/Byline: Long Names', args: { preview: 'long' } },
 ];
 
+export const commentsExamples = [
+  { name: 'Components/Comments: Thread', args: { preview: 'thread' } },
+  { name: 'Components/Comments: No Comments', args: { preview: 'empty' } },
+  { name: 'Components/Comments: Closed', args: { preview: 'closed' } },
+  {
+    name: 'Components/Comments: Awaiting Moderation',
+    args: { preview: 'moderation' },
+  },
+  {
+    name: 'Components/Comments: Five Levels at 320px',
+    args: { preview: 'deep' },
+  },
+];
+
 export const ratingExamples = [
   { name: 'Components/Rating: Average', args: { preview: 'average' } },
   { name: 'Components/Rating: Zero', args: { preview: 'zero' } },
