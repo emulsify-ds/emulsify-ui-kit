@@ -15,6 +15,7 @@ const dedicated = [
   'base',
   'breadcrumbs',
   'byline',
+  'comments',
   'cta',
   'disclosure',
   'form-input',
