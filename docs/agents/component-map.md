@@ -186,6 +186,20 @@ Code · [`src/components/code`](../../src/components/code)
 - **Data attributes** `data-code-collapse-label` (`Show fewer lines`), `data-code-copied-label` (`Copied`), `data-code-copy-failed-label` (`Copy failed`), `data-code-copy-state` (`copied`, `failed`), `data-code-expand-label` (`Show all lines`), `data-code-expanded`
 - **Story IDs** `components-code--code`
 
+## comments
+
+Comments · [`src/components/comments`](../../src/components/comments)
+
+- **Slots** [`_comments-skin.scss`](../../src/components/comments/_comments-skin.scss)
+- **Structure** [`_comments-structure.scss`](../../src/components/comments/_comments-structure.scss)
+- **Modules for `air`** [`_comments-skin.scss`](../../src/components/comments/skins/air/_comments-skin.scss)
+- **Modules for `classic`** [`_comments-skin.scss`](../../src/components/comments/skins/classic/_comments-skin.scss)
+- **Block** `.comments`
+- **Elements** `.comments__badge`, `.comments__branch`, `.comments__byline`, `.comments__closed`, `.comments__count`, `.comments__credit`, `.comments__empty`, `.comments__form`, `.comments__header`, `.comments__item`, `.comments__links`, `.comments__list`, `.comments__notice`, `.comments__parent`, `.comments__text`, `.comments__thread`
+- **Shared classes** `.visually-hidden`
+- **CSS hooks** `--comments-scroll-margin-block-start`
+- **Story IDs** `components-comments--comments`
+
 ## cta
 
 Call to Action · [`src/components/cta`](../../src/components/cta)

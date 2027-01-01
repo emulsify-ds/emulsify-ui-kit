@@ -428,12 +428,14 @@ test('accessibility status covers controls and links each result to evidence', (
     'touch',
   ];
   assert.deepEqual(Object.keys(status.columns), methods);
-  // Image and Detail List link from partials. Loading reports progress.
+  // Comments, Image and Detail List link from partials. Loading reports progress.
   const names = components
     .filter(
       (component) =>
         interactive(component) ||
-        ['image', 'detail-list', 'loading'].includes(component.name),
+        ['comments', 'image', 'detail-list', 'loading'].includes(
+          component.name,
+        ),
     )
     .map(({ name }) => name);
   assert.deepEqual(Object.keys(status.components).sort(), names.sort());

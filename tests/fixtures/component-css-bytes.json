@@ -9,6 +9,7 @@
   "components/byline/byline.css": [3660, 3250, 1100],
   "components/callout/callout.css": [5604, 1572, 495],
   "components/code/code.css": [9685, 3545, 1962],
+  "components/comments/comments.css": [2620, 2620, 1680],
   "components/cta/cta.css": [23721, 8312, 2362],
   "components/detail-list/detail-list.css": [2036, 1865, 1352],
   "components/disclosure/disclosure.css": [15838, 14395, 5331],

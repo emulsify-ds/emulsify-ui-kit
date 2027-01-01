@@ -116,6 +116,18 @@ let includeCount = 0;
 
 const markupProbe = '<em>Markup & text</em>';
 const markupProbes = {
+  comments: {
+    comments__items: [
+      {
+        id: 'comment-1',
+        author: { name: 'Jen' },
+        content: markupProbe,
+        items: [
+          { id: 'comment-2', author: { name: 'Sam' }, content: markupProbe },
+        ],
+      },
+    ],
+  },
   disclosure: {
     disclosure__summary: 'Markup probe',
     disclosure__style: 'show-more',

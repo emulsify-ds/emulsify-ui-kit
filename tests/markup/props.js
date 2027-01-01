@@ -54,6 +54,22 @@ export function markupPropPaths(schema, props) {
   }
 
   visit(schema, props, []);
+
+  // The public schema leaves the recursive comment objects open. Only their
+  // formatted bodies are trusted markup in these fixtures, at every depth.
+  function visitComments(items, path) {
+    for (const [index, item] of items.entries()) {
+      const entry = [...path, index];
+      visit({ contentMediaType: 'text/html' }, item.content, [
+        ...entry,
+        'content',
+      ]);
+      if (item.items) visitComments(item.items, [...entry, 'items']);
+    }
+  }
+  if (props.comments__items) {
+    visitComments(props.comments__items, ['comments__items']);
+  }
   return [...paths.values()];
 }
 

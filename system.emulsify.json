@@ -1015,6 +1015,11 @@
           "dependency": ["icon"]
         },
         {
+          "name": "comments",
+          "structure": "components",
+          "dependency": ["byline", "cta", "heading", "text"]
+        },
+        {
           "name": "cta",
           "structure": "components",
           "dependency": ["icon"]
