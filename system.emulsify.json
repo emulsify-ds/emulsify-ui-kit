@@ -241,6 +241,11 @@
             "name": "page-building",
             "label": "Page building",
             "setup": "Set up Drupal Canvas: https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/canvas.md"
+          },
+          {
+            "name": "adapters",
+            "label": "Adapters",
+            "setup": "Set up plain Twig: https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/standalone-twig.md"
           }
         ],
         "items": [
@@ -466,6 +471,13 @@
             "description": "Build pages with seven experimental components for Drupal Canvas.",
             "dependency": ["accordion", "callout", "cta", "hero", "teaser", "text-with-media"],
             "directories": [{ "path": "src/components/canvas" }]
+          },
+          {
+            "name": "twig-adapter",
+            "group": "adapters",
+            "label": "Twig adapter",
+            "description": "Load components and register bem() and add_attributes() in plain PHP with Twig 3.",
+            "files": [{ "path": "src/adapters/twig/EmulsifyKit.php" }]
           }
         ]
       },

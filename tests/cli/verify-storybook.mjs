@@ -158,7 +158,7 @@ try {
     await checkPage(browser, 'components-accordion--docs');
   }
   // verify-install checked these owners against the requested names, groups
-  // or "all". Exercise every installed extra, including all seven wrappers.
+  // or "all". Exercise each extra that has a preview, including all seven wrappers.
   const { installedOwners } = JSON.parse(
     await readFile('emulsify.lock.json', 'utf8'),
   );
@@ -168,7 +168,7 @@ try {
   if (process.env.STARTER_EXTRAS === 'all')
     assert.deepEqual(
       new Set(extras),
-      new Set([...Object.keys(pages), 'canvas']),
+      new Set([...Object.keys(pages), 'canvas', 'twig-adapter']),
     );
   const canvas = Object.values(entries).filter(
     ({ importPath, type }) =>
@@ -190,7 +190,7 @@ try {
     );
   }
   for (const extra of extras) {
-    if (extra === 'canvas') continue;
+    if (extra === 'canvas' || extra === 'twig-adapter') continue;
     assert.ok(Object.hasOwn(pages, extra), `Unknown extra ${extra}`);
     await checkPage(browser, ...pages[extra]);
   }

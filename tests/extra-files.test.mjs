@@ -293,6 +293,21 @@ test('general files and each extra can be installed independently', () => {
     assert.deepEqual(checkExtras(variant), []);
 });
 
+test('the Twig adapter is one optional file with no component dependencies', () => {
+  const path = 'src/adapters/twig/EmulsifyKit.php';
+  for (const variant of manifest.variants) {
+    const { items, groups } = variant.extras;
+    const adapter = items.find(({ name }) => name === 'twig-adapter');
+    assert.equal(adapter?.group, 'adapters');
+    assert.ok(groups.some(({ name }) => name === adapter.group));
+    assert.deepEqual(adapter.dependency ?? [], []);
+    assert.deepEqual(manifestFiles(root, adapter), new Map([[path, path]]));
+    for (const entry of [variant, ...items]) {
+      if (entry !== adapter) assert.ok(!filesOf(entry).has(path));
+    }
+  }
+});
+
 test('the Canvas extra owns the page building files and their Storybook examples', () => {
   for (const { extras } of manifest.variants) {
     const canvas = extras.items.find(({ name }) => name === 'canvas');
