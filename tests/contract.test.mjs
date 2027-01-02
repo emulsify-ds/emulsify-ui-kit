@@ -263,6 +263,43 @@ function checkValueSchemas(properties, issue) {
   }
 }
 
+function checkCanvasFields(schema, issue) {
+  const canvas = schema.thirdPartySettings?.emulsify_tools?.canvas;
+  if (canvas === undefined) return;
+
+  const { properties = {}, required = [] } = schema.props ?? {};
+  const supplied = new Set(Object.keys(canvas.values ?? {}));
+  if (canvas.id !== undefined) supplied.add(canvas.id);
+  for (const field of canvas.fields ?? []) {
+    if (isText(field)) {
+      supplied.add(field);
+      continue;
+    }
+    if (!isMapping(field) || Object.keys(field).length !== 1) {
+      issue('each Canvas field must name one prop');
+      continue;
+    }
+    const [[name, changes]] = Object.entries(field);
+    supplied.add(name);
+    const items = properties[name]?.items?.properties ?? {};
+    for (const key of Object.keys(changes?.item ?? {})) {
+      if (!Object.hasOwn(items, key))
+        issue(`unknown Canvas item property ${name}[].${key}`);
+    }
+  }
+  for (const name of supplied) {
+    if (!Object.hasOwn(properties, name)) issue(`unknown Canvas prop ${name}`);
+  }
+  for (const name of canvas.slots ?? []) {
+    if (!Object.hasOwn(schema.slots ?? {}, name))
+      issue(`unknown Canvas slot ${name}`);
+  }
+  for (const name of required) {
+    if (!supplied.has(name))
+      issue(`Canvas needs a field, value or ID for required prop ${name}`);
+  }
+}
+
 function checkSchema(source, block, file, issue, needsBehaviorLibraries) {
   let schema;
   const empty = { props: [], slots: [] };
@@ -291,6 +328,7 @@ function checkSchema(source, block, file, issue, needsBehaviorLibraries) {
   if (!isMapping(slots)) issue('slots must be a mapping');
   checkBooleanProps(schema.props, '', issue);
   checkValueSchemas(props, issue);
+  checkCanvasFields(schema, issue);
   checkBaseClass(isMapping(props) ? props : {}, block, issue);
   for (const [name, definition] of Object.entries(
     isMapping(props) ? props : {},

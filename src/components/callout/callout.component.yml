@@ -162,3 +162,17 @@ props:
       type: [object, 'null']
       title: Attributes
       description: Additional HTML attributes for the outer container.
+
+# What editors fill in when they place this in Drupal Canvas.
+thirdPartySettings:
+  emulsify_tools:
+    canvas:
+      fields:
+        - callout__heading
+        - callout__text
+        - callout__ctas:
+            item:
+              content: { title: Link text }
+              url: { title: Link, format: uri-reference }
+        - callout__show_background
+        - callout__colorway__variation

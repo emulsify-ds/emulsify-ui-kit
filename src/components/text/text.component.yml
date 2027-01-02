@@ -132,3 +132,9 @@ slots:
   text__formatted_content:
     title: Formatted content
     description: Rendered rich text that replaces text__content; formatted like Text.
+
+# What editors fill in when they place this in Drupal Canvas.
+thirdPartySettings:
+  emulsify_tools:
+    canvas:
+      fields: [text__content]

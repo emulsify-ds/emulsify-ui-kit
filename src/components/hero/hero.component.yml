@@ -398,3 +398,20 @@ slots:
   hero__media_content:
     title: Media content
     description: Composed media replacing the built-in image or video. Not formatted.
+
+# What editors fill in when they place this in Drupal Canvas.
+thirdPartySettings:
+  emulsify_tools:
+    canvas:
+      fields:
+        - hero__heading
+        - hero__text
+        - hero__ctas:
+            item:
+              content: { title: Link text }
+              url: { title: Link, format: uri-reference }
+        - hero__image
+        - hero__layout
+        - hero__show_background
+        - hero__colorway__variation
+      values: { hero__height: auto }

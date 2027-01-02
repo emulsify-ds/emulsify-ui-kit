@@ -98,3 +98,9 @@ slots:
   disclosure__body_content:
     title: Body content
     description: Rendered content, such as other components; not formatted.
+
+# What editors fill in when they place this in Drupal Canvas.
+thirdPartySettings:
+  emulsify_tools:
+    canvas:
+      fields: [disclosure__summary, disclosure__content, disclosure__open]

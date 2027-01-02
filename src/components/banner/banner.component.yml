@@ -312,3 +312,9 @@ slots:
   banner__media_caption_content:
     title: Media caption
     description: Optional visible caption related to the rendered media. Not formatted.
+
+# What editors fill in when they place this in Drupal Canvas.
+thirdPartySettings:
+  emulsify_tools:
+    canvas:
+      fields: [banner__heading, banner__text, banner__image]

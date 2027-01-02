@@ -176,3 +176,11 @@ slots:
   accordion__items_content:
     title: Items content
     description: Composed disclosures, typically rendered through the Accordion item partial. Not formatted.
+
+# What editors fill in when they place this in Drupal Canvas.
+thirdPartySettings:
+  emulsify_tools:
+    canvas:
+      fields: [accordion__heading, accordion__text, accordion__show_background, accordion__colorway__variation]
+      slots: [accordion__items_content]
+      id: accordion__id

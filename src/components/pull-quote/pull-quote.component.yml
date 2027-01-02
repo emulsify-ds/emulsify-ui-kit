@@ -169,3 +169,9 @@ slots:
   pull_quote__image_content:
     title: Image content
     description: Replaces the image props with rendered image markup. Not formatted.
+
+# What editors fill in when they place this in Drupal Canvas.
+thirdPartySettings:
+  emulsify_tools:
+    canvas:
+      fields: [pull_quote__quote, pull_quote__name, pull_quote__subtitle, pull_quote__image]
