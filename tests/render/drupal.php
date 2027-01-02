@@ -123,7 +123,7 @@ try {
       $html = isset($case['template'])
         ? \Drupal::service('twig')->render($case['template'], $props)
         : $render($name, $props);
-      $results[] = ['component' => $name, 'label' => $label, 'html' => $html];
+      $results[] = ['component' => $name, 'label' => $label, 'drupalTheme' => $theme, 'html' => $html];
     }
     catch (Throwable $failure) {
       $messages = [];
