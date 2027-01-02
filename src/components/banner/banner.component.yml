@@ -54,6 +54,7 @@ props:
           icon:
             type: [string, 'null']
           icon_position:
+            type: [string, 'null']
             enum: [left, right, null]
     banner__alignment:
       type: [string, 'null']
@@ -192,6 +193,7 @@ props:
               src:
                 type: string
               kind:
+                type: [string, 'null']
                 enum:
                   [captions, subtitles, descriptions, chapters, metadata, null]
               srclang:

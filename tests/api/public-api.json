@@ -5543,8 +5543,11 @@
                     ]
                   },
                   "items": {
-                    "$ref": "#/properties/list__items",
-                    "required": false
+                    "nullable": true,
+                    "required": false,
+                    "type": [
+                      "array"
+                    ]
                   },
                   "modifiers": {
                     "items": {
