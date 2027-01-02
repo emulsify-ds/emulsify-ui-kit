@@ -47,12 +47,15 @@ async function select(page, label, value) {
   await item.click();
 }
 
+const colorway = (item, mode) =>
+  item.value === 'system' ? mode : item.value + ' ' + mode;
+
 /** Wait for the expected Twig output, then check first paint and the settled scope. */
 async function expectFrame(page, item, mode, skin, firstPaint = false) {
   const frame = await page.waitForFrame((candidate) =>
     candidate.url().includes('/iframe.html?'),
   );
-  const expected = item.value === 'system' ? mode : item.value + ' ' + mode;
+  const expected = colorway(item, mode);
   await page.waitForFunction(
     (prefix) => window.__kitPaints?.at(-1)?.startsWith(prefix),
     {},
@@ -87,6 +90,27 @@ async function expectPreview(...args) {
   const frame = await expectFrame(...args);
   const scopes = await frame.$$('.js-container');
   assert.equal(scopes.length, 1, 'Use just one Container for the preview');
+  return frame;
+}
+
+/** CTA Docs has one toolbar-controlled Container per story, in Twig-first order. */
+async function expectCtaDocs(page, item, mode, skin, firstPaint = false) {
+  const frame = await expectFrame(page, item, mode, skin, firstPaint);
+  const expected = colorway(item, mode);
+  await frame.waitForSelector(
+    `#story--components-cta--react-inner .js-container[data-component-colorway="${expected}"] button.cta`,
+  );
+  const previews = await frame.$$eval('.js-container', (nodes) =>
+    nodes.map((node) => [
+      node.closest('[id^="story--"]').id,
+      node.dataset.componentColorway,
+      getComputedStyle(node).colorScheme,
+    ]),
+  );
+  assert.deepEqual(previews, [
+    ['story--components-cta--cta--primary-inner', expected, mode],
+    ['story--components-cta--react-inner', expected, mode],
+  ]);
   return frame;
 }
 
@@ -273,7 +297,7 @@ try {
   await select(page, 'Preview an installed skin', 'air');
   await expectPreview(page, second, 'light', 'air');
   await open('docs/components-cta--docs', direct);
-  const docs = await expectPreview(page, first, 'dark', 'classic', true);
+  const docs = await expectCtaDocs(page, first, 'dark', 'classic', true);
   await docs.waitForSelector('#storybook-docs .docblock-argstable');
   const controls = await docs.$$eval(
     '#storybook-docs .docblock-argstable tr',
@@ -282,7 +306,7 @@ try {
   assert.ok(controls.length > 1, 'Check the rendered Docs controls');
   assert.doesNotMatch(controls.join(' '), /theme|colorway/iu);
   await select(page, 'Container Colorway Variation', 'light');
-  await expectPreview(page, first, 'light', 'classic');
+  await expectCtaDocs(page, first, 'light', 'classic');
   await open(
     'story/components-banner--banner',
     'colorway:retired;colorwayVariation:removed;skin:retired;brand:retired;lens:off',
