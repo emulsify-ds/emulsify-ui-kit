@@ -98,7 +98,8 @@
       text-underline-offset: 0.2em;
     }
 
-    &:disabled {
+    &:disabled,
+    &:where(a[aria-disabled='true']:not([href])) {
       @include glass.disabled-shadow;
 
       opacity: var(--op-60);

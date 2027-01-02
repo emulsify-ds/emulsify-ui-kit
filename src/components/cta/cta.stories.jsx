@@ -23,6 +23,7 @@ export default {
   render: (values, context) => {
     const cta = valuesForCta(values);
     const props = {
+      attributes: cta.cta__attributes,
       busy: cta.cta__busy,
       text: cta.cta__text,
       url: cta.cta__url,
@@ -39,7 +40,7 @@ export default {
       <StorybookContainer context={context}>
         {props.element === 'button' ? (
           <form>
-            <CTA {...props} />
+            <CTA key={Boolean(props.attributes?.disabled)} {...props} />
           </form>
         ) : (
           <CTA {...props} />

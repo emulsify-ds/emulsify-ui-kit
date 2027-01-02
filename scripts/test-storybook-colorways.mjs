@@ -117,7 +117,7 @@ async function expectCtaDocs(page, item, mode, skin, firstPaint = false) {
 
 // Check what Storybook actually displays. React docgen can add unwanted
 // controls even when the story source declares only curated argTypes.
-const appearance = ['APPEARANCE', 'CTA Style', 'Tone', 'Size', 'CTA Icon'];
+const appearance = ['APPEARANCE', 'CTA Style', 'Size', 'CTA Icon'];
 const sharedRows = ['CONTENT', 'Text', 'BEHAVIOR', 'CTA Element'];
 const linkControls = [...appearance, ...sharedRows, 'Open in New Tab'];
 
@@ -204,7 +204,6 @@ async function checkBusy(page, frame) {
   assert.deepEqual(await controlLabels(page), [
     'APPEARANCE',
     'CTA Style',
-    'Tone',
     'Size',
     'Icon Position',
     ...sharedRows,
@@ -229,6 +228,49 @@ async function checkBusy(page, frame) {
       (node) =>
         document.activeElement === node && !node.querySelector('.cta__icon'),
     ),
+  );
+}
+
+/** Disabled must stop activation on both kinds of CTA, including after Busy. */
+async function checkDisabled(page, frame) {
+  const style = '#control-ctaStyle';
+  const button = '#storybook-root form button.cta';
+  await page.select('#control-cta__button_type', 'Submit');
+  await page.$eval('#control-busy', (input) => input.click());
+  await frame.waitForSelector(button + '[type=submit][data-cta-busy]');
+  await page.select(style, 'Disabled');
+  await page.waitForSelector('#control-busy', { hidden: true });
+  await page.waitForSelector('#control-ctaIcon');
+  const action = await frame.waitForSelector(
+    button + '[type=submit]:disabled:not([data-cta-busy])',
+  );
+  assert.ok(
+    await action.evaluate((node) => {
+      node.focus();
+      node.click();
+      return (
+        document.activeElement !== node && !node.hasAttribute('data-cta-busy')
+      );
+    }),
+  );
+  await page.select(style, 'Primary');
+  await page.waitForSelector('#control-busy');
+  await frame.waitForSelector(button + ':enabled:not([data-cta-busy])');
+
+  await page.select('#control-cta__element', 'Link');
+  await page.waitForSelector('#control-cta__open_in_new_tab');
+  await page.$eval('#control-cta__open_in_new_tab', (input) => input.click());
+  const link = '#storybook-root a.cta';
+  await frame.waitForSelector(link + '[href][target=_blank]');
+  await page.select(style, 'Disabled');
+  await page.waitForSelector('#control-cta__open_in_new_tab', { hidden: true });
+  await frame.waitForSelector(
+    link + '[role=link][aria-disabled=true]:not([href]):not([target])',
+  );
+  assert.deepEqual(await controlLabels(page), [...appearance, ...sharedRows]);
+  await page.select(style, 'Primary');
+  await frame.waitForSelector(
+    link + '[href][target=_blank]:not([aria-disabled])',
   );
 }
 
@@ -272,6 +314,7 @@ async function checkCtaControls(page, open, globals) {
       story,
     );
     await checkBusy(page, frame);
+    await checkDisabled(page, frame);
   }
 }
 

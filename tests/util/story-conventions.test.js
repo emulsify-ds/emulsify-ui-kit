@@ -498,16 +498,21 @@ for (const file of storyFiles) {
           ? story.parameters.controls.include
           : Object.keys(args);
         expect(Object.keys(argTypes).sort()).toEqual([...controls].sort());
-        if (file === ctaFile) {
-          expect(argTypes.hasIcon).toEqual({
+        const hidden =
+          file === ctaFile ? ['hasIcon', 'activeElement', 'cta__tone'] : [];
+        for (const key of hidden) {
+          expect(argTypes[key]).toEqual({
             control: false,
             table: { disable: true },
           });
-          expect(args.hasIcon).toBe(false);
         }
-        const visible = controls.filter(
-          (key) => file !== ctaFile || key !== 'hasIcon',
-        );
+        if (file === ctaFile) {
+          expect(args.hasIcon).toBe(false);
+          expect(args.activeElement).toBe(args.cta__element);
+          expect(args.cta__tone).toBe('default');
+          expect(argTypes.ctaStyle.options).toContain('disabled');
+        }
+        const visible = controls.filter((key) => !hidden.includes(key));
         const order = Object.keys(argTypes)
           .filter((key) => visible.includes(key))
           .map((key) => categories.indexOf(argTypes[key].table?.category));
@@ -554,6 +559,12 @@ for (const file of storyFiles) {
       });
 
       const variants = [['defaults', args]];
+      if (file === ctaFile) {
+        variants.push([
+          'danger button',
+          { ...args, cta__element: 'button', cta__tone: 'danger' },
+        ]);
+      }
       for (const colorway of Object.keys(colorways)) {
         for (const colorwayVariation of ['light', 'dark']) {
           variants.push([
@@ -593,6 +604,11 @@ for (const file of storyFiles) {
         expect(selected.length).toBeGreaterThan(0);
         for (const scope of selected)
           expect(scope.classList.contains('js-container')).toBe(true);
+        if (file === ctaFile && values.cta__tone === 'danger') {
+          expect(
+            preview.content.querySelector('button.cta')?.dataset.ctaTone,
+          ).toBe('danger');
+        }
         if (meta.title === 'Components/Navigation/Language') {
           const link = preview.content.querySelector('a[hreflang]');
           const { searchParams } = new URL(

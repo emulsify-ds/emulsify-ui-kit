@@ -12,6 +12,7 @@ const styleLabels = {
   secondary: 'Secondary',
   link: 'Link',
   clean: 'Clean',
+  disabled: 'Disabled',
 };
 const iconLabels = { none: 'None' };
 for (const name of iconNames) {
@@ -28,15 +29,6 @@ export const argTypes = {
     name: 'CTA Style',
     control: { type: 'select', labels: styleLabels },
     options: Object.keys(styleLabels),
-    table: appearance,
-  },
-  cta__tone: {
-    name: 'Tone',
-    control: {
-      type: 'select',
-      labels: { default: 'Default', danger: 'Danger' },
-    },
-    options: ['default', 'danger'],
     table: appearance,
   },
   cta__size: {
@@ -76,12 +68,12 @@ export const argTypes = {
   cta__open_in_new_tab: {
     name: 'Open in New Tab',
     control: 'boolean',
-    if: { arg: 'cta__element', eq: 'a' },
+    if: { arg: 'activeElement', eq: 'a' },
     table: behavior,
   },
   busy: {
     ...busyControl,
-    if: { arg: 'cta__element', eq: 'button' },
+    if: { arg: 'activeElement', eq: 'button' },
   },
   cta__button_type: {
     name: 'Button Type',
@@ -90,7 +82,10 @@ export const argTypes = {
     if: { arg: 'cta__element', eq: 'button' },
     table: behavior,
   },
+  // Keep the danger examples addressable by URL without a Tone control.
+  cta__tone: { control: false, table: { disable: true } },
   // A Storybook condition can test only one argument.
+  activeElement: { control: false, table: { disable: true } },
   hasIcon: { control: false, table: { disable: true } },
 };
 
@@ -137,7 +132,7 @@ function previewRequest(canvas, position) {
    */
   function request(event) {
     const action = event.target.closest('button.cta');
-    if (!action || event.defaultPrevented) return;
+    if (!action || action.disabled || event.defaultPrevented) return;
     event.preventDefault();
     if (button) return;
     button = action;
@@ -169,20 +164,24 @@ export function withCta(Story, context) {
   const [, updateArgs] = useArgs();
   const {
     ctaIcon,
+    ctaStyle,
+    activeElement,
     cta__element: element,
     busy,
     hasIcon,
     cta__icon_position: position,
   } = context.unmappedArgs;
-  const button = element === 'button';
+  const active = ctaStyle === 'disabled' ? 'disabled' : element;
+  const button = active === 'button';
   const showPosition = ctaIcon !== 'none' || (button && busy);
   useEffect(
-    /** Include the position for both an icon and a busy indicator. */
+    /** Keep conditional controls in sync when the style or element changes. */
     () => {
+      if (activeElement !== active) updateArgs({ activeElement: active });
       if (!button && busy) updateArgs({ busy: false });
       if (showPosition !== hasIcon) updateArgs({ hasIcon: showPosition });
     },
-    [button, busy, hasIcon, showPosition],
+    [active, activeElement, button, busy, hasIcon, showPosition],
   );
   useEffect(
     /**
@@ -216,6 +215,7 @@ export function createCtaStory(props) {
     cta__open_in_new_tab: defaults.cta__open_in_new_tab,
     cta__button_type: defaults.cta__button_type,
     busy: false,
+    activeElement: defaults.cta__element,
     hasIcon: false,
   };
 
@@ -225,9 +225,10 @@ export function createCtaStory(props) {
    * @returns {object} CTA values keyed by the shared schema.
    */
   function valuesForCta(values) {
-    const busy = values.cta__element === 'button' && values.busy === true;
-    const opensNewTab =
-      values.cta__element === 'a' && values.cta__open_in_new_tab;
+    const disabled = values.ctaStyle === 'disabled';
+    const button = values.cta__element === 'button';
+    const busy = !disabled && button && values.busy === true;
+    const opensNewTab = !disabled && !button && values.cta__open_in_new_tab;
     return {
       ...defaults,
       cta__text:
@@ -242,8 +243,17 @@ export function createCtaStory(props) {
       cta__icon_position:
         values.cta__icon_position ?? defaults.cta__icon_position,
       cta__open_in_new_tab: opensNewTab,
-      cta__url: opensNewTab ? 'https://example.com/' : defaults.cta__url,
-      cta__modifiers: [values.ctaStyle],
+      cta__url: disabled
+        ? ''
+        : opensNewTab
+          ? 'https://example.com/'
+          : defaults.cta__url,
+      cta__modifiers: [disabled ? 'primary' : values.ctaStyle],
+      cta__attributes: disabled
+        ? button
+          ? { disabled: true }
+          : { role: 'link', 'aria-disabled': 'true' }
+        : defaults.cta__attributes,
       // Busy uses the existing icon slot for the spinner, even from None.
       cta__icon: busy
         ? defaults.cta__icon
