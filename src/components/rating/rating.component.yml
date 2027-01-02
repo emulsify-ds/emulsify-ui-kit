@@ -1,0 +1,81 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Rating
+description: Shows a score in words and stars with an optional review count.
+group: Components
+status: experimental
+props:
+  type: object
+  required: [rating__value]
+  properties:
+    rating__value:
+      type: number
+      title: Score
+      description: Display this score between zero and the maximum, without rounding.
+      examples: [3.5]
+    rating__max:
+      type: [integer, 'null']
+      title: Maximum
+      description: Highest score and number of stars in the scale.
+      minimum: 1
+      default: 5
+    rating__label:
+      type: [string, 'null']
+      title: Score label
+      description: 'Score in words, with optional @value and @max placeholders.'
+      default: '@value out of @max'
+    rating__show_label:
+      type: [boolean, 'null']
+      title: Show score label
+      description: Show the words alongside the stars.
+      default: true
+    rating__count:
+      type: [string, 'null']
+      title: Review count
+      description: Complete phrase giving the number of reviews.
+      examples: ['128 reviews']
+    rating__url:
+      type: [string, 'null']
+      title: Reviews URL
+      description: Link the review count to this destination.
+      examples: ['#reviews']
+    rating__size:
+      type: [string, 'null']
+      title: Size
+      description: Size of the stars and text.
+      enum: [small, default, large, null]
+      default: default
+    rating__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: rating
+    rating__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    rating__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    rating__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    rating__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.

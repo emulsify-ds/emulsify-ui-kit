@@ -1,52 +1,246 @@
 name: Tests
 on:
   pull_request:
-    types: [ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: tests-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+env:
+  PUPPETEER_SKIP_DOWNLOAD: 'true'
+  PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
 jobs:
-  visual-regression:
+  validate:
+    # The release PR already has Full tests on its source branch.
+    if: github.base_ref != 'main' || github.head_ref != 'release-2.x' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
+    outputs:
+      docs: ${{ steps.scope.outputs.docs }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v2
-        # Check whether components were changed.
-        # Then below, we can only run steps if there's something to test.
-      - uses: dorny/paths-filter@v2
-        id: component_changes
+      - uses: actions/checkout@v7.0.1
         with:
-          filters: |
-            components:
-              - 'components/**'
-      - name: Setup Node
-        if: steps.component_changes.outputs.components == 'true'
-        uses: actions/setup-node@v2
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
         with:
-          node-version: 24
-      - name: Install dependencies
-        if: steps.component_changes.outputs.components == 'true'
-        run: npm ci
-      - name: Build storybook
-        if: steps.component_changes.outputs.components == 'true'
-        run: npm run storybook-build
-      - name: Run Percy Tests
-        if: steps.component_changes.outputs.components == 'true'
-        run: npm run visreg-ci
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Identify Markdown-only changes outside Storybook
+        id: scope
         env:
-          PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
-  cli-verification:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git diff --no-renames --name-only -z "$BASE...$HEAD" > "$RUNNER_TEMP/paths"
+          docs=true
+          while IFS= read -r -d '' path; do
+            if [[ "$path" == src/* || "$path" != *.md ]]; then docs=false; fi
+          done < "$RUNNER_TEMP/paths"
+          echo "docs=$docs" >> "$GITHUB_OUTPUT"
+      - run: npm ci
+      - name: Check generated files
+        run: |
+          npm run tokens:build
+          npm run components:index
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git status --short
+            git diff
+            echo "::error::Run npm run tokens:build and npm run components:index, then commit the generated files."
+            exit 1
+          fi
+      - run: npm run validate
+      - name: Compare the public API and check the PR commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: npm run test:api -- "$BASE" "$HEAD"
+      - run: npm run tokens:check -- --theme tests/fixtures/palettes/custom.css
+      - run: npm run tokens:check -- --theme tests/fixtures/palettes/alternate.css
+      - run: npm run storybook-build
+      - run: node scripts/storybook-order.mjs
+      - run: node scripts/verify-sdc.mjs
+
+  browser:
+    needs: validate
+    if: needs.validate.outputs.docs != 'true'
+    name: ${{ matrix.check }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { check: a11y (Air 1/2), audit: '--skin air --shard 1/2' }
+          - { check: a11y (Air 2/2), audit: '--skin air --shard 2/2' }
+          - { check: a11y (Classic 1/2), audit: '--skin classic --shard 1/2' }
+          - { check: a11y (Classic 2/2), audit: '--skin classic --shard 2/2' }
+          - { check: a11y (Structure only), audit: '--skin none' }
+          - { check: layout (Air), layout: true }
+          - { check: forced colors and text spacing (Air), preferences: true }
+          - { check: states, headed: 'test:states' }
+          - { check: motion, headed: 'test:motion' }
+          - { check: glass (1/2), headed: 'test:glass -- --shard 1/2' }
+          - { check: glass (2/2), headed: 'test:glass -- --shard 2/2' }
+          - { check: pointer light, headed: 'test:pointer-light' }
+          - { check: Firefox, firefox: true }
+          - { check: Storybook and deep links, storybook: true }
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - if: matrix.audit
+        run: npm run a11y -- ${{ matrix.audit }}
+      - if: ${{ !matrix.audit }}
+        run: npm run storybook-build
+      - if: matrix.headed
+        env:
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a npm run ${{ matrix.headed }}
+      - if: matrix.preferences
+        run: npm run test:forced-colors -- --skin air
+      - if: matrix.preferences
+        run: npm run test:text-spacing -- --skin air
+      - if: matrix.layout
+        uses: ./.github/actions/layout
+        with:
+          skin: air
+      - if: matrix.firefox
+        run: npx puppeteer browsers install firefox
+      - if: matrix.firefox
+        run: env -u PUPPETEER_EXECUTABLE_PATH EMULSIFY_TEST_HEADED=1 xvfb-run -a npm run test:motion -- --browser firefox
+      - if: matrix.firefox
+        run: env -u PUPPETEER_EXECUTABLE_PATH EMULSIFY_TEST_HEADED=1 xvfb-run -a npm run test:states -- --browser firefox
+      - if: matrix.storybook
+        run: node scripts/test-patterns.mjs "$RUNNER_TEMP/patterns"
+      - if: matrix.storybook
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pattern-tables
+          path: ${{ runner.temp }}/patterns
+          if-no-files-found: error
+      - if: matrix.storybook
+        run: npm run test:storybook-colorways
+      - if: matrix.storybook
+        run: npm run test:colorway-builder
+      - if: matrix.storybook
+        run: npm run test:skin-builder
+      - if: matrix.storybook
+        run: npm run test:storybook-dev
+      - if: matrix.storybook
+        run: npm run test:deep-links
+
+  drupal-render:
+    needs: validate
+    if: needs.validate.outputs.docs != 'true'
+    runs-on: ubuntu-latest
+    env:
+      STARTER_PLATFORM: drupal
+      STARTER_NAME: Emulsify Drupal Starter
+      STARTER_DIRECTORY: emulsify_drupal_starter
+      STARTER_SKIN: air
+      STARTER_COLORWAYS: all
+      STARTER_ESSENTIALS: 'false'
+      COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: ./.github/actions/install-starter
+      - uses: ./.github/actions/render-drupal
+        with:
+          drupal: '11.4.*'
+          php: '8.4'
+  wordpress-render:
+    needs: validate
+    if: needs.validate.outputs.docs != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
-      - name: Setup Node
-        uses: actions/setup-node@v2
+        uses: actions/checkout@v7.0.1
+      - name: Checkout the starter's parent theme release
+        uses: actions/checkout@v7.0.1
         with:
-          node-version: 24
-      - name: Install CLI
-        run: npm install -g @emulsify/cli
-      - name: Install starter
-        run: emulsify init "Emulsify Drupal Starter" . --platform drupal
-      - name: Install system and all components
+          repository: emulsify-ds/emulsify-wordpress
+          ref: '2.1.0'
+          path: .render-runtime/emulsify-wordpress
+          persist-credentials: false
+      - name: Checkout WordPress
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: WordPress/WordPress
+          ref: '6.9'
+          path: .render-runtime/wordpress
+          persist-credentials: false
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite
+          tools: composer:v2
+          coverage: none
+      - name: Cache Composer downloads
+        uses: actions/cache@v6.1.0
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}
+          key: ${{ runner.os }}-wordpress-render-${{ hashFiles('.render-runtime/emulsify-wordpress/composer.lock') }}
+      - name: Install the parent theme runtime
+        working-directory: .render-runtime/emulsify-wordpress
+        run: composer install --no-dev --no-interaction --no-progress --prefer-dist
+      - name: Setup Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Export Twig.js cases
         run: |
-          cd emulsify_drupal_starter
-          emulsify system install --repository https://github.com/emulsify-ds/compound.git --checkout ${{ github.head_ref }}
-          emulsify component install --all
+          npm ci
+          npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
+      - name: Build Storybook and install the WordPress child theme
+        run: |
+          npm run storybook-build
+          EMULSIFY_PLATFORM=wordpress npm run build
+          bash tests/render/setup-wordpress.sh .render-runtime
+      - name: Check frontend assets and render with Emulsify WordPress
+        run: |
+          php tests/render/wordpress.php \
+            "$PWD/.render-runtime/emulsify-wordpress" "$PWD/.render-runtime/wordpress" \
+            "$PWD/.render-runtime/wordpress/wp-content/themes/kit" \
+            "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"
+      - name: Compare with Twig.js
+        run: npm run test:compare-render -- "$RUNNER_TEMP/render-cases.json" "$RUNNER_TEMP/wordpress-render.json"
+      - name: Compare a WordPress post with Storybook
+        run: |
+          web="$PWD/.render-runtime/wordpress"
+          export WORDPRESS_URL=http://127.0.0.1:8179
+          post=$(php tests/render/wordpress-post.php "$web")
+          php -S 127.0.0.1:8179 -t "$web" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node tests/render/compare-page.mjs wordpress "$WORDPRESS_URL/?p=$post" .out
+      - name: Load pointer light from WordPress modules
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+          EMULSIFY_TEST_HEADED: '1'
+        run: xvfb-run -a node tests/render/pointer-light.mjs . dist/js "$RUNNER_TEMP/wordpress-render.json"
+
+  passed:
+    name: Checks passed
+    if: always() && needs.validate.result != 'skipped'
+    needs: [validate, browser, drupal-render, wordpress-render]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every selected job
+        env:
+          VALIDATE: ${{ needs.validate.result }}
+          EXPECTED: ${{ needs.validate.outputs.docs == 'true' && 'skipped' || 'success' }}
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          test "$VALIDATE" = success
+          jq -e --arg expected "$EXPECTED" 'all(del(.validate)[]; .result == $expected)' <<< "$RESULTS"

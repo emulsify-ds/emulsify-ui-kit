@@ -1,0 +1,163 @@
+name: Visual changes
+run-name: "${{ github.event.label && 'Visual review' || 'Visual comparison' }} for PR #${{ github.event.number }} against ${{ github.event.pull_request.base.sha }}"
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  # A fork's pull_request token cannot remove labels. The only target job
+  # runs a fixed API call without checking out or running any PR code.
+  pull_request_target:
+    types: [synchronize]
+permissions:
+  contents: read
+concurrency:
+  # Label changes must never cancel a capture or another kind of review.
+  group: visual-${{ github.event_name }}-${{ github.event.number }}-${{ github.event.label && (github.event.label.name == 'visual-approved' && 'review' || github.run_id) || 'capture' }}
+  cancel-in-progress: true
+env:
+  PUPPETEER_SKIP_DOWNLOAD: 'true'
+  PR: ${{ github.event.number }}
+  BASE: ${{ github.event.pull_request.base.sha }}
+  HEAD: ${{ github.event.pull_request.head.sha }}
+jobs:
+  reset:
+    name: Clear previous visual approval
+    if: >-
+      github.event.action == 'synchronize' &&
+      contains(github.event.pull_request.labels.*.name, 'visual-approved') &&
+      (github.base_ref != 'main' || github.head_ref != 'release-2.x' || github.event.pull_request.head.repo.full_name != github.repository) &&
+      ((github.event_name == 'pull_request') == (github.event.pull_request.head.repo.full_name == github.repository))
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Remove the label only from this push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")
+          if jq -e --arg head "$HEAD" '.head.sha == $head and any(.labels[]; .name == "visual-approved")' <<< "$pr"; then
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/visual-approved" --silent
+          fi
+
+  compare:
+    name: Compare pictures (${{ matrix.shard }}/3)
+    if: >-
+      github.event_name == 'pull_request' && !github.event.label &&
+      (github.base_ref != 'main' || github.head_ref != 'release-2.x' || github.event.pull_request.head.repo.full_name != github.repository)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ env.HEAD }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run storybook-build
+      - uses: ./.github/actions/visual
+        with:
+          base: ${{ env.BASE }}
+          shard: ${{ matrix.shard }}
+
+  report:
+    name: Merge visual report
+    needs: compare
+    runs-on: ubuntu-latest
+    outputs:
+      changes: ${{ steps.summary.outputs.changes }}
+      url: ${{ steps.report.outputs.artifact-url }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ env.HEAD }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: comparison-shard-*
+          path: comparisons
+          merge-multiple: true
+      - run: npx playwright merge-reports --reporter html comparisons
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+      - id: summary
+        run: node tests/visual/summary.mjs comparisons
+      - uses: actions/upload-artifact@v7.0.2
+        id: report
+        with:
+          name: visual-report-${{ github.run_attempt }}-${{ steps.summary.outputs.changes }}
+          path: playwright-report
+          if-no-files-found: error
+      - name: Link the Playwright report
+        env:
+          URL: ${{ steps.report.outputs.artifact-url }}
+        run: echo "[Download the HTML report]($URL)" >> "$GITHUB_STEP_SUMMARY"
+
+  review:
+    # An unrelated label must not post a skipped check with the required name.
+    name: ${{ github.event_name == 'pull_request' && (!github.event.label || github.event.label.name == 'visual-approved') && 'Visual changes' || 'No visual review requested' }}
+    needs: [reset, compare, report]
+    if: >-
+      always() && github.event_name == 'pull_request' &&
+      (!github.event.label || github.event.label.name == 'visual-approved') &&
+      (github.base_ref != 'main' || github.head_ref != 'release-2.x' || github.event.pull_request.head.repo.full_name != github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pull-requests: read
+    steps:
+      - name: Require a complete report and approval of any changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event.action }}
+          RESET: ${{ needs.reset.result }}
+          COMPARE: ${{ needs.compare.result }}
+          REPORT: ${{ needs.report.result }}
+          CHANGES: ${{ needs.report.outputs.changes }}
+          URL: ${{ needs.report.outputs.url }}
+        shell: bash
+        run: |
+          approved=false
+          if [[ "$EVENT" == labeled || "$EVENT" == unlabeled ]]; then
+            # Read only Actions metadata. Never run or unpack PR files for approval.
+            repo="repos/$GITHUB_REPOSITORY"
+            pr=$(gh api "$repo/pulls/$PR")
+            jq -e --arg head "$HEAD" --arg base "$BASE" '.head.sha == $head and .base.sha == $base' <<< "$pr"
+            run=$(gh api "$repo/actions/runs?event=pull_request&head_sha=$HEAD&per_page=100" |
+              jq -er --arg title "Visual comparison for PR #$PR against $BASE" '
+                [.workflow_runs[] | select(.path == ".github/workflows/visual.yml" and .display_title == $title)]
+                | max_by(.id).id // error("No comparison for this PR and base commit")')
+            gh api "$repo/actions/runs/$run/jobs" |
+              jq -e 'any(.jobs[]; .name == "Merge visual report" and .conclusion == "success") or error("Wait for a successful report before reviewing")'
+            artifact=$(gh api "$repo/actions/runs/$run/artifacts?per_page=100" |
+              jq -er '[.artifacts[] | select(.name | test("^visual-report-[0-9]+-[0-9]+$"))]
+                | max_by(.id) | select(.expired == false) | [.id, .name] | @tsv')
+            CHANGES=${artifact##*-}
+            URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run/artifacts/${artifact%%$'\t'*}"
+            if [[ "$EVENT" == labeled ]] && jq -e 'any(.labels[]; .name == "visual-approved")' <<< "$pr"; then
+              approved=true
+            fi
+          elif [[ ( "$RESET" != skipped && "$RESET" != success ) || "$COMPARE" != success || "$REPORT" != success ]]; then
+            echo "::error::The visual check did not finish. Check the failed job before reviewing."
+            exit 1
+          fi
+          if [[ ! "$CHANGES" =~ ^[0-9]+$ || -z "$URL" ]]; then
+            echo "::error::The visual report is missing or incomplete."
+            exit 1
+          fi
+          echo "[Download the HTML report]($URL) to review $CHANGES visual changes." >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$CHANGES" != 0 && "$approved" != true ]]; then
+            echo "::error::Review the $CHANGES visual changes at $URL and apply visual-approved to accept them."
+            exit 1
+          fi

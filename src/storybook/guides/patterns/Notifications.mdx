@@ -1,0 +1,81 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import PatternCanvas from './PatternCanvas.component.js';
+
+<Meta title="Guides/Patterns/Notifications" />
+
+<main className="sb-pattern-guide">
+
+# Notifications
+
+Give people the right message for a change to their work, a service or a form.
+
+## Choose at a Glance
+
+<table aria-label="Choose at a Glance">
+  <thead>
+    <tr>
+      <th scope="col">You Want To</th>
+      <th scope="col">Use</th>
+      <th scope="col">Not For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Confirm a save or explain a failure</th>
+      <td><a href="./?path=/docs/components-status--docs" target="_top">Status</a></td>
+      <td>An editorial notice</td>
+    </tr>
+    <tr>
+      <th scope="row">Publish a temporary service change</th>
+      <td><a href="./?path=/docs/components-announcement--docs" target="_top">Announcement</a></td>
+      <td>One person's results</td>
+    </tr>
+    <tr>
+      <th scope="row">Point to problems after submission</th>
+      <td><a href="./?path=/docs/components-forms-error-summary--docs" target="_top">Error Summary</a></td>
+      <td>An unrelated server message</td>
+    </tr>
+    <tr>
+      <th scope="row">Explain how to fix one answer</th>
+      <td><a href="./?path=/docs/components-forms-form-inputs--docs" target="_top">Form Input</a></td>
+      <td>A problem with the whole service</td>
+    </tr>
+    <tr>
+      <th scope="row">Promote an ongoing next step</th>
+      <td><a href="./?path=/docs/components-callout--docs" target="_top">Callout</a></td>
+      <td>Urgent warnings</td>
+    </tr>
+    <tr>
+      <th scope="row">Show a task in progress</th>
+      <td><a href="./?path=/docs/components-loading--docs" target="_top">Loading</a></td>
+      <td>The final outcome</td>
+    </tr>
+  </tbody>
+</table>
+
+## Report the Outcome Once
+
+The kit has no toast. Put Status near the action and let people read it at their own pace. For an update in place, create the live region before the message arrives. Info and Success announce politely. Reserve Warning and Error for changes that need immediate attention. If the task takes time, follow <a href="./?path=/docs/guides-patterns-loading-and-progress--docs" target="_top">Loading and Progress</a>.
+
+## Show People What to Fix
+
+An error never goes in a <a href="./?path=/docs/components-tooltip--docs" target="_top">Tooltip</a>. After a failed submission, focus Error Summary, list errors in form order and link each one to its field. Repeat the same correction beside the field and keep the answers. Keep these errors out of the general message list so people hear each correction in context.
+
+## Separate a Notice From a Receipt
+
+Put a site-wide Announcement before <a href="./?path=/docs/components-header--docs" target="_top">Header</a> or a local one beside the affected content. Publish the most important notice first. Keep emergency instructions visible. Here everyone needs the pool closure dates, but only the person who booked a lesson gets a receipt. Dismiss the confirmation and the notice stays in place.
+
+<PatternCanvas storyId="guides-patterns-examples-notifications--notifications" title="Pool closure notice and dismissible lesson confirmation" />
+
+## Check Before You Ship
+
+- Read each message without its icon or color. Does it still explain what happened?
+- Check that a live update announces once without moving focus.
+- Dismiss a message by keyboard and check where focus lands.
+- Confirm an expired notice disappears and an emergency notice cannot be dismissed.
+
+## Drupal and WordPress
+
+In Drupal, pass `message_list` to Status from `status-messages.html.twig`. Keep field errors with the form. In WordPress, group outcome messages by type in PHP and translate their labels. For both platforms, let the publishing system decide when and where a notice appears.
+
+</main>

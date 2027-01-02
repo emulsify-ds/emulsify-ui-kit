@@ -1,0 +1,120 @@
+@use '../../base' as *;
+
+// Keep the two skins' label geometry and contrast choices together.
+@mixin tag-labels($yellow) {
+  :where([data-component-colorway]):has(.tags) {
+    --local-tags-highlight-tint-dark: 28%;
+    --local-tags-strength: 16%;
+    --local-tags-hover: 8%;
+
+    &:where(
+      [data-component-colorway~='blue-plate'][data-component-colorway~='dark']
+    ) {
+      // Leave enough contrast for the hover fill and the press wash together.
+      --local-tags-highlight-tint-dark: 9%;
+      --local-tags-strength: 8%;
+      --local-tags-hover: 5%;
+    }
+  }
+
+  .tags {
+    gap: var(--tags-gap, #{space(8)});
+  }
+
+  .tags__link {
+    --local-tags-ink: var(
+      --tags-accent,
+      var(--local-tags-accent, var(--clr-body))
+    );
+    --local-tags-fill: color-mix(
+      in srgb,
+      var(--local-tags-ink) var(--local-tags-tint, 8%),
+      var(--clr-background)
+    );
+    @include typography('primary-caption-bold');
+
+    padding: var(--tags-padding, 0 #{space(8)});
+    border-radius: var(--tags-border-radius, var(--r-sm));
+    color: var(--tags-foreground, var(--clr-body));
+    background-color: var(--tags-background, var(--local-tags-fill));
+
+    &:where(
+      [data-tag-color],
+      [data-tag-custom-color],
+      [data-tag-status]:not([data-tag-status='neutral'])
+    ) {
+      --local-tags-tint: var(--local-tags-strength, 16%);
+    }
+
+    &[data-tag-color='primary'] {
+      --local-tags-accent: var(--clr-primary);
+    }
+
+    &[data-tag-color='dark'] {
+      --local-tags-accent: var(--clr-secondary);
+    }
+
+    &[data-tag-color='yellow'] {
+      --local-tags-accent: #{$yellow};
+    }
+
+    &[data-tag-color='green'] {
+      --local-tags-accent: var(--clr-success);
+    }
+
+    &[data-tag-color='highlight'] {
+      --local-tags-accent: var(--clr-highlight);
+      --local-tags-tint: 14%;
+
+      @container style(--clr-scheme: dark) {
+        --local-tags-tint: var(--local-tags-highlight-tint-dark, 28%);
+      }
+    }
+
+    @each $type, $role in $status-accents {
+      @if $type != 'neutral' {
+        &[data-tag-status='#{$type}'] {
+          @include status-accent($type, '--local-tags-accent');
+        }
+      }
+    }
+  }
+
+  [data-tags-style='removable'] .tags__link {
+    padding-inline-end: 0;
+  }
+
+  .tags__remove {
+    border-radius: inherit;
+    color: inherit;
+  }
+
+  [data-tags-appearance='outline'] .tags__link {
+    --local-tags-fill: transparent;
+
+    border: var(--bw-sm) solid var(--tags-border-color, var(--clr-border));
+  }
+
+  [data-tags-appearance='plain'] .tags__link {
+    --local-tags-fill: transparent;
+
+    padding: 0;
+
+    &::before {
+      content: '';
+      flex: none;
+      inline-size: space(4);
+      block-size: space(4);
+      border-radius: 50%;
+      background-color: var(--local-tags-ink);
+    }
+  }
+}
+
+@mixin tag-highlight {
+  background-color: color-mix(
+    in srgb,
+    currentcolor var(--local-tags-hover, 8%),
+    var(--tags-background, var(--local-tags-fill))
+  );
+}

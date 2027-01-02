@@ -1,0 +1,121 @@
+{#
+ # Shows a discussion with replies, a pager and a comment form.
+ #
+ # Props:
+ # - comments__heading: Heading above the discussion.
+ # - comments__heading_level: Semantic rank of the discussion heading.
+ # - comments__count: Complete phrase for the number of comments, including replies.
+ # - comments__items: Comments in reading order. Each item can have its own list of replies.
+ # - comments__empty: Message when there are no comments.
+ # - comments__closed: Message when replies are closed. Supplying it hides the form and reply actions.
+ # - comments__form_heading: Heading above the form. Use an empty string if the form includes its own heading.
+ # - comments__by_label: Word before the author name.
+ # - comments__comment_label: Accessible name of a comment. Replace @name with the author’s name.
+ # - comments__reply_label: Visible text of the reply link.
+ # - comments__reply_to_label: Accessible name of the reply link. Replace @name with the author’s name.
+ # - comments__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - comments__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - comments__modifiers: BEM modifiers for the component.
+ # - comments__additional_classes: Extra class names for the component.
+ # - comments__attributes: Plain map of caller attributes for the outermost element.
+ # - comments__width: Maximum inline size of the inner wrapper.
+ # - comments__colorway: Installed colorway name. Omit both colorway props to inherit the surrounding colors.
+ # - comments__colorway__variation: Light or dark. A name alone uses light. A variation alone uses the installed default or System.
+ # - comments__show_background: Paint the active colorway's background on the outer wrapper.
+ # - comments__spacing: Section padding multiplier. An edge variant applies that multiplier to the named edge, with normal padding on the opposite edge.
+ # - comments__id: Stable page-unique suffix for the section anchor.
+ # - comments__container__modifiers: BEM modifier names for the container.
+ #
+ # Slots:
+ # - comments__items_content: Rendered discussion in place of the items. Not formatted.
+ # - comments__pager_content: Page navigation after the discussion. Not formatted.
+ # - comments__form_content: Complete form with its actions and hidden fields. Not formatted.
+ #}
+
+{% set comments__base_class = comments__base_class|default('comments') %}
+{% set comments__attributes = comments__attributes|default([]) %}
+
+{% set level = comments__heading_level in [2, 3, 4, 5, 6] ? comments__heading_level : 2 %}
+{% set heading = comments__heading|default('Comments') %}
+{% set closed = comments__closed|default('')|trim %}
+{% set rendered %}{% block comments__items_content %}{{ comments__items_content }}{% endblock %}{% endset %}
+{% set pager %}{% block comments__pager_content %}{{ comments__pager_content }}{% endblock %}{% endset %}
+{% set form %}
+  {% if not closed %}
+    {% block comments__form_content %}{{ comments__form_content }}{% endblock %}
+  {% endif %}
+{% endset %}
+
+{% set comments__body_markup %}
+  {% set comments__inner_attributes = {
+    class: bem(comments__base_class, comments__modifiers, comments__blockname, comments__additional_classes|default([])|merge(comments__blockname ? [comments__base_class] : [])),
+  } %}
+  <div {{ add_attributes(comments__inner_attributes) }}>
+    {% set comments__header_attributes = { class: bem('header', [], comments__base_class) } %}
+    <div {{ add_attributes(comments__header_attributes) }}>
+      {{ include('emulsify-ui-kit:heading', {
+        heading__content: heading|e,
+        heading__level: level,
+        heading__blockname: comments__base_class,
+      }, with_context: false) }}
+      {% if comments__count|default('')|trim is not empty %}
+        {% set comments__count_attributes = { class: bem('count', [], comments__base_class) } %}
+        <span {{ add_attributes(comments__count_attributes) }}>{{ comments__count|e }}</span>
+      {% endif %}
+    </div>
+
+    {% if rendered|trim is not empty or comments__items %}
+      {% set comments__thread_attributes = { class: bem('thread', [], comments__base_class) } %}
+      <div {{ add_attributes(comments__thread_attributes) }}>
+        {% if rendered|trim is not empty %}
+          {{ rendered }}
+        {% else %}
+          {{ include('@components/comments/_list.twig', {
+            comments__base_class: comments__base_class,
+            comments__items: comments__items,
+            comments__closed: closed,
+            comments__by_label: comments__by_label,
+            comments__comment_label: comments__comment_label,
+            comments__reply_label: comments__reply_label,
+            comments__reply_to_label: comments__reply_to_label,
+          }, with_context: false) }}
+        {% endif %}
+      </div>
+      {{ pager }}
+    {% else %}
+      {% set comments__empty_attributes = { class: bem('empty', [], comments__base_class) } %}
+      <p {{ add_attributes(comments__empty_attributes) }}>{{ comments__empty|default('No comments yet.')|e }}</p>
+    {% endif %}
+
+    {% if closed %}
+      {% set comments__closed_attributes = { class: bem('closed', [], comments__base_class) } %}
+      <p {{ add_attributes(comments__closed_attributes) }}>{{ closed|e }}</p>
+    {% elseif form|trim is not empty %}
+      {% set comments__form_attributes = { class: bem('form', [], comments__base_class) } %}
+      <div {{ add_attributes(comments__form_attributes) }}>
+        {% if comments__form_heading is not same as('') %}
+          {{ include('emulsify-ui-kit:heading', {
+            heading__content: comments__form_heading|default('Leave a comment')|e,
+            heading__level: min(level + 1, 6),
+            heading__modifiers: ['h4'],
+            heading__blockname: comments__base_class,
+          }, with_context: false) }}
+        {% endif %}
+        {{ form }}
+      </div>
+    {% endif %}
+  </div>
+{% endset %}
+
+{{ include('@layout/container/container.twig', {
+  container__element: 'section',
+  container__attributes: comments__attributes,
+  container__width: comments__width|default('narrow'),
+  container__colorway: comments__colorway,
+  container__colorway__variation: comments__colorway__variation,
+  container__show_background: comments__show_background,
+  container__spacing: comments__spacing,
+  container__id: comments__id,
+  container__modifiers: comments__container__modifiers,
+  container__content: comments__body_markup,
+}, with_context: false) }}

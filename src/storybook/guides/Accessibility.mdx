@@ -1,0 +1,134 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import index from '../../components/components.summary.json';
+import status from './accessibility-status.json';
+import './sb-accessibility.scss';
+
+<Meta title="Guides/Accessibility" />
+
+# Accessibility
+
+Follow the [accessibility baseline](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/AGENTS.md#accessibility-baseline) and use native HTML for headings, lists, links, and buttons.
+
+## Status
+
+Start with the evidence for your component. **Verified** means the linked report recorded a pass for the example shown, on the date of that report. Older examples may have changed. **Not yet verified** means we have no result for that pairing. Follow an **Issue** link for steps to reproduce the problem.
+
+The two speech columns require a listening check with that reader, browser and operating system. Keyboard results include scripted key presses. Forced colors results include browser emulation. Zoom requires 400% browser zoom and touch requires a physical device. A narrow viewport, simulated swipe or accessibility tree alone cannot establish those results.
+
+### 2.0 release review
+
+{status.releaseReview.pictures} A successful automated comparison only establishes which pictures changed.
+
+{status.releaseReview.speech} See the [session script and results](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/2.0/screen-reader-sessions.md#results). The table includes earlier checks where evidence is available.
+
+### Component checks
+
+On a small screen, scroll across the table to see all six checks. {status.notes}
+
+<div className="sb-a11y-matrix" tabIndex={0} role="region" aria-label="Component checks, scroll for more columns">
+  <table>
+    <caption>Recorded checks by component and testing method</caption>
+    <thead>
+      <tr>
+        <th scope="col">Component</th>
+        {Object.values(status.columns).map(label => <th key={label} scope="col">{label}</th>)}
+      </tr>
+    </thead>
+    {['stable', 'experimental'].map(group => (
+      <tbody key={group}>
+        <tr><th scope="rowgroup" colSpan={7}>{group === 'stable' ? 'Stable' : 'Experimental'}</th></tr>
+        {index.components.filter(item => item.status === group && status.components[item.name]).map(({name, title}) => (
+          <tr key={name}>
+            <th scope="row">{title}</th>
+            {Object.entries(status.columns).map(([method, label]) => {
+              const report = status.components[name][method];
+              const finding = status.evidence[report];
+              if (!finding) return <td key={method}>Not yet verified</td>;
+              const result = finding.issue ? 'Issue' : 'Verified';
+              return (
+                <td key={method}>
+                  <a href={`https://github.com/emulsify-ds/emulsify-ui-kit/pull/${report}`} aria-label={`${result} ${finding.date}, ${title}, ${label}, ${finding.scope}`}>
+                    {result} <time dateTime={finding.date}>{finding.date}</time>
+                  </a>
+                  <small aria-hidden="true">{finding.scope}</small>
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+</div>
+
+### Other spoken evidence
+
+{status.otherSpeech.map(({pr, text}) => <p key={pr}>{text} <a href={`https://github.com/emulsify-ds/emulsify-ui-kit/pull/${pr}`}>Report #{pr}</a></p>)}
+
+### Known limitations
+
+<ul>
+  {status.limitations.map(({component, text, pr}) => (
+    <li key={component}><strong>{component}</strong> — {text} {pr && <a href={`https://github.com/emulsify-ds/emulsify-ui-kit/pull/${pr}`}>Report #{pr}</a>}</li>
+  ))}
+</ul>
+
+### Automated checks
+
+Run `npm run a11y` to build and audit Storybook. Run the other browser checks against that build. Full tests run on merges and by request. See [Testing the UI Kit](https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/testing.md#where-checks-run) for the commands and CI jobs.
+
+{[...new Set(status.checks.map(check => check.when))].map(when => (
+  <section key={when}>
+    <h4>{when}</h4>
+    <ul>
+      {status.checks.filter(check => check.when === when).map(({command, coverage}) => (
+        <li key={command}><code>npm run {command}</code> — {coverage}</li>
+      ))}
+    </ul>
+  </section>
+))}
+
+## Start in the component docs
+
+Open the component's Docs tab and find the Testing checklist under Accessibility. It lists the expected roles, names, keyboard commands, and content requirements. Exercise the component's variants and the combination of components in a page story. Use the browser's isolated story view or the Drupal page when testing focus and reflow.
+
+## Test with the browser and assistive technology
+
+1. Use Tab and Shift+Tab to follow the focus order. Check visible focus, activate controls with the keyboard, and use arrow keys or Escape where the component's pattern calls for them. Check where focus goes after closing a dialog or dismissing a message.
+2. Use a screen reader to check the heading outline, landmarks, link and button names, instructions, and state changes. Exercise controls with the same inputs you expect on the Drupal page.
+3. At 400% zoom, verify that content remains readable and usable. A viewport 1280 CSS pixels wide at 400% zoom is equivalent to 320 CSS pixels for reflow. Check clipped labels and page-level horizontal overflow. Purpose-built scroll regions such as a data table should remain operable. [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
+4. In light and dark, measure contrast for text, controls, and focus indicators. Check hover, selected, and disabled states. Confirm meaning is available through text, shape, or semantics when colors differ.
+5. Test reduced motion and JavaScript disabled. Check the available content and controls in the consuming Drupal theme, including attachments and AJAX behavior where relevant.
+
+## Show status without relying on color
+
+Choose a status based on the attention a message needs. Use words that describe the state. Draw the status icon in the body or heading color and pair it with a readable label. Use the accent role for a stripe, tint, or other decoration.
+
+<div className="sb-status-key" role="region" aria-label="Status labels and icons" tabIndex={0}>
+  <table>
+    <thead>
+      <tr><th scope="col">Status</th><th scope="col">Label</th><th scope="col">Icon</th><th scope="col">Accent role</th><th scope="col">Attention</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Neutral</th><td>Neutral</td><td>None</td><td>None</td><td>Low</td></tr>
+      <tr><th scope="row">Info</th><td>Information</td><td><code>circle-info</code></td><td><code>--clr-info</code></td><td>Low</td></tr>
+      <tr><th scope="row">Success</th><td>Success</td><td><code>circle-check</code></td><td><code>--clr-success</code></td><td>Low</td></tr>
+      <tr><th scope="row">Warning</th><td>Warning</td><td><code>triangle-exclamation</code></td><td><code>--clr-warning</code></td><td>Medium</td></tr>
+      <tr><th scope="row">Error</th><td>Error</td><td><code>circle-exclamation</code></td><td><code>--clr-error</code></td><td>High</td></tr>
+    </tbody>
+  </table>
+</div>
+
+Keep status indicators to five or six in one view. Check text at 4.5:1 and status icons at 3:1 against the surface they sit on.
+
+Use Status for platform messages, such as Drupal's messages block. Use `role="alert"` for warning or error feedback inserted after an action, when it needs immediate attention. Use `role="status"` for routine updates. Use Tags for states attached to content and Forms for feedback associated with a field.
+
+<a href="./?path=/docs/components-status--docs" target="_top">Status</a> · <a href="./?path=/docs/components-tags--docs" target="_top">Tags</a> · <a href="./?path=/docs/components-forms-kitchen-sink-form--docs" target="_top">Forms</a>
+
+## Publish editorial announcements
+
+Use Announcement for a scheduled or published notice about a time-sensitive change. Place it before the Header when it applies across the site, or beside the affected content when its scope is narrower. Keep it in the document reading order without a live region.
+
+Normal uses an information circle. Important uses a warning triangle and the visible Important label. Emergency uses an exclamation circle, the visible Emergency label, and `--clr-on-error` on `--clr-error`. Offer dismissal for Normal or Important when people can safely hide the message. Keep Emergency visible until it expires or an editor removes it.
+
+<a href="./?path=/docs/components-announcement--docs" target="_top">Announcement</a>

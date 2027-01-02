@@ -1,0 +1,100 @@
+// Air skin for Slider.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
+
+@include skin {
+  .slider__heading,
+  .slider__text {
+    margin-block: 0 space(16);
+  }
+
+  .slider {
+    .slider__slider {
+      --local-slider-gap: #{space(40)};
+
+      gap: space(16) space(8);
+    }
+
+    .slider__viewport {
+      color: inherit;
+      background-color: var(
+        --slider-viewport-background,
+        var(--clr-background)
+      );
+    }
+
+    :is(.slider__control, .slider__toggle) {
+      @include interaction.press-surface(control);
+      @include glass.glass(
+        control,
+        $paint: var(--cta-background-color, #{glass.paint(control)}),
+        $solid-paint: var(--cta-background-color, var(--clr-background))
+      );
+      @include glass.inset-control-edge;
+
+      inline-size: max(44px, 2.75rem);
+      block-size: max(44px, 2.75rem);
+      border-radius: var(--slider-border-radius-control, var(--r-md));
+      color: var(--cta-color, var(--clr-heading));
+
+      &:enabled {
+        @include interaction.highlight {
+          @include glass.glass-hover(
+            control,
+            $paint: var(
+                --cta-background-color-hover,
+                #{glass.paint(control, $hover: true)}
+              ),
+            $solid-paint: var(
+                --cta-background-color-hover,
+                var(--cta-background-color, var(--clr-background))
+              )
+          );
+
+          color: var(--cta-color-hover, var(--clr-heading));
+        }
+      }
+
+      &:disabled {
+        @include glass.disabled-shadow;
+      }
+    }
+
+    .slider__pager--current-total {
+      @include numeric;
+    }
+
+    .slider__pager-dot {
+      @include interaction.press;
+
+      border-radius: 50%;
+      color: var(--slider-color-pager-dot, var(--clr-border));
+
+      &::before {
+        box-sizing: border-box;
+        inline-size: 0.375rem;
+        block-size: 0.375rem;
+        border-width: 1px;
+        border-radius: var(--r-sm);
+        background-color: currentcolor;
+      }
+
+      &[aria-current] {
+        color: var(--slider-color-pager-dot, var(--clr-link));
+
+        &::before {
+          inline-size: space(16);
+          block-size: 0.375rem;
+        }
+      }
+    }
+
+    @include motion-safe {
+      .slider__viewport:not([data-slider-parking]) {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+}

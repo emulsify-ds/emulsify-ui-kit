@@ -1,0 +1,100 @@
+@use '../../base' as *;
+
+@include structure {
+  .comments,
+  .comments__thread,
+  .comments__branch,
+  .comments__list,
+  .comments .indented,
+  .comments__item,
+  .comments__form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: space(24);
+    overflow-wrap: anywhere;
+  }
+
+  .comments__header,
+  .comments__credit,
+  .comments__links,
+  .comments__links .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(8) space(16);
+    align-items: center;
+  }
+
+  .comments__header {
+    align-items: baseline;
+  }
+
+  .comments__byline {
+    flex: 1 1 10rem;
+    flex-wrap: nowrap;
+    min-inline-size: 0;
+  }
+
+  // The item gap separates the credit, formatted text and actions.
+  .comments__text > :first-child {
+    margin-block-start: 0;
+  }
+
+  .comments__text > :last-child {
+    margin-block-end: 0;
+  }
+
+  .comments__list,
+  .comments__links .links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .comments__item {
+    scroll-margin-block-start: var(--comments-scroll-margin-block-start, 8rem);
+    gap: space(8);
+
+    &:target {
+      outline: 2px solid;
+      outline-offset: space(4);
+    }
+  }
+
+  // Keep all replies in reading order, but only indent three times.
+  .comments__list .comments__list,
+  .comments .indented {
+    position: relative;
+    padding-inline-start: min(32px, 6cqi);
+  }
+
+  .comments__list
+    .comments__list
+    .comments__list
+    .comments__list
+    .comments__list,
+  .comments .indented .indented .indented .indented {
+    --local-comments-line: none;
+
+    padding-inline-start: 0;
+  }
+
+  .comments__links a {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
+  }
+
+  .comments__empty,
+  .comments__notice,
+  .comments__closed {
+    margin: 0;
+  }
+
+  // A platform can move its form directly under any comment.
+  .comments :where(form, fieldset, input, select, textarea, button) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+}

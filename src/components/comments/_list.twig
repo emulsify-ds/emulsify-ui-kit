@@ -1,0 +1,21 @@
+{# Keep each reply list inside the parent list item at every depth. #}
+{% set labels = {
+  comments__base_class: comments__base_class,
+  comments__closed: comments__closed,
+  comments__by_label: comments__by_label,
+  comments__comment_label: comments__comment_label,
+  comments__reply_label: comments__reply_label,
+  comments__reply_to_label: comments__reply_to_label,
+} %}
+{% set comments__list_attributes = { class: bem('list', [], comments__base_class), role: 'list' } %}
+<ol {{ add_attributes(comments__list_attributes) }}>
+  {% for item in comments__items %}
+    {% set comments__branch_attributes = { class: bem('branch', [], comments__base_class) } %}
+    <li {{ add_attributes(comments__branch_attributes) }}>
+      {{ include('@components/comments/_comment.twig', labels|merge({ comments__item: item }), with_context: false) }}
+      {% if item.items %}
+        {{ include('@components/comments/_list.twig', labels|merge({ comments__items: item.items }), with_context: false) }}
+      {% endif %}
+    </li>
+  {% endfor %}
+</ol>

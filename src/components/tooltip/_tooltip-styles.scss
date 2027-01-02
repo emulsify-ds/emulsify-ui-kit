@@ -1,0 +1,110 @@
+@use '../../base' as *;
+
+// Only the rich surface differs between skins.
+@mixin styles {
+  .tooltip__panel {
+    @include typography('primary-caption-default');
+  }
+
+  .tooltip[data-tooltip-type='plain'] > .tooltip__panel {
+    padding: calc(#{space(4)} + #{space(2)}) calc(#{space(8)} + #{space(2)});
+    border: 0;
+    border-radius: var(--r-sm);
+    color: var(--clr-background);
+    background-color: var(--clr-body);
+  }
+
+  .tooltip[data-tooltip-type='rich'] > .tooltip__panel {
+    padding: space(16);
+    border-radius: var(--r-md);
+    color: var(--clr-body);
+  }
+
+  .tooltip__heading {
+    @include typography('primary-small-bold');
+
+    + .tooltip__content {
+      margin-block-start: space(4);
+    }
+  }
+
+  .tooltip__actions:not(:first-child) {
+    margin-block-start: space(12);
+  }
+
+  @media (forced-colors: active) {
+    .tooltip[data-tooltip-type] > .tooltip__panel {
+      border: 1px solid CanvasText;
+      color: CanvasText;
+      background-color: Canvas;
+    }
+  }
+
+  @supports selector(:popover-open) {
+    // Start 4px toward the trigger, following the actual side after a flip.
+    $distance: var(--mo-distance-sm, #{space(4)});
+    $offset: var(--local-tooltip-offset, 0 #{$distance});
+
+    .tooltip__panel {
+      @include state-transition(
+        (opacity, translate, display, overlay),
+        $category: feedback,
+        $allow-discrete: true
+      );
+
+      &[data-tooltip-side='below'] {
+        --local-tooltip-offset: 0 calc(-1 * #{$distance});
+      }
+
+      &[data-tooltip-side='left'] {
+        --local-tooltip-offset: #{$distance} 0;
+      }
+
+      &[data-tooltip-side='right'] {
+        --local-tooltip-offset: calc(-1 * #{$distance}) 0;
+      }
+
+      &:popover-open {
+        @include state-enter;
+        @include transition-start($opacity: 0, $translate: $offset);
+      }
+
+      &:not(:popover-open),
+      &[data-tooltip-measuring] {
+        opacity: 0;
+
+        @include motion-safe {
+          translate: $offset;
+        }
+      }
+
+      &[data-tooltip-instant],
+      &[data-tooltip-measuring] {
+        transition: none;
+      }
+    }
+
+    // A native disclosure still responds without the measuring behavior.
+    @media (scripting: none) {
+      .tooltip[data-tooltip-placement='below'] {
+        --local-tooltip-offset: 0 calc(-1 * #{$distance});
+      }
+
+      .tooltip[data-tooltip-placement='start'] {
+        --local-tooltip-offset: #{$distance} 0;
+      }
+
+      .tooltip[data-tooltip-placement='end'] {
+        --local-tooltip-offset: calc(-1 * #{$distance}) 0;
+      }
+
+      :where([dir='rtl' i]) .tooltip[data-tooltip-placement='start'] {
+        --local-tooltip-offset: calc(-1 * #{$distance}) 0;
+      }
+
+      :where([dir='rtl' i]) .tooltip[data-tooltip-placement='end'] {
+        --local-tooltip-offset: #{$distance} 0;
+      }
+    }
+  }
+}

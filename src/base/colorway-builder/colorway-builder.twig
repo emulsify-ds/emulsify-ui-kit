@@ -1,0 +1,102 @@
+{% import '@base/_editor-controls.twig' as ui %}
+{% set builder__attributes = {class: bem('sb-colorway-builder', ['create'], '', ['js-colorway-builder'])} %}
+{% set builder__actions_attributes = {class: bem('actions', [], 'sb-colorway-builder')} %}
+<section {{ add_attributes(builder__attributes) }} aria-label="Colorway Builder">
+  {% set controls %}
+    {{ ui.heading('Name', 1, 'colorway-builder-heading') }}
+    {% set builder__name_attributes = {class: bem('name', [], 'sb-colorway-builder')} %}
+    <div {{ add_attributes(builder__name_attributes) }}>
+      {{ ui.field('colorway-builder-name', 'Colorway Name', {
+        maxlength: 100, required: true, spellcheck: 'false', 'aria-describedby': 'colorway-builder-label',
+      }, {placeholder: 'night-sky'}) }}
+      <p id="colorway-builder-label" role="status">Use lowercase letters, numbers and hyphens. Start with a letter.</p>
+    </div>
+
+    {{ ui.heading('Colors', 2, 'colorway-builder-colors') }}
+    {% set builder__seeds_attributes = {class: bem('seeds', [], 'sb-colorway-builder')} %}
+    <div {{ add_attributes(builder__seeds_attributes) }}>
+      {% for seed in seeds %}
+        {% set id = 'colorway-builder-' ~ seed.family %}
+        {% set builder__seed_attributes = {class: bem('seed', [], 'sb-colorway-builder')} %}
+        <div {{ add_attributes(builder__seed_attributes) }}>
+          {{ ui.field(id ~ '-picker', seed.label, {'data-picker': seed.family, 'aria-describedby': id ~ '-help'}, {type: 'color', value: seed.value}) }}
+          {{ ui.field(id ~ '-seed', seed.label ~ ' Value', {
+            'data-seed': seed.family, spellcheck: 'false', required: true,
+            'aria-describedby': id ~ '-help ' ~ id ~ '-note',
+          }, {value: seed.value}) }}
+          <p id="{{ id }}-help">{{ seed.help }}</p>
+          <p id="{{ id }}-note" data-seed-note="{{ seed.family }}" role="status"></p>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% set tuning %}
+      <p>Choose a role, then change its light or dark step. A step that fails contrast moves to the nearest passing step.</p>
+      {% set fields %}
+        {{ ui.field('colorway-builder-role', 'Color Role', {}, {type: 'select', options: roles}) }}
+        {% for variation in variations %}
+          {{ ui.field('colorway-builder-' ~ variation ~ '-step', variation|capitalize ~ ' Step', {'data-step': variation}, {type: 'select', options: steps}) }}
+        {% endfor %}
+      {% endset %}
+      {{ ui.grid(fields, 3) }}
+      <p role="status" data-tuning-note></p>
+    {% endset %}
+    {{ ui.group('Fine-tune Roles', tuning, {'data-colorway-builder-tuning': true}) }}
+    {% set matrix %}
+      <p>Text needs 4.5:1 against its surface. Borders, focus and decorative highlights need 3:1.</p>
+      <ul data-adjustments hidden></ul>
+      {{ ui.table([{label: 'Draft'}], pairs) }}
+    {% endset %}
+    {{ ui.group('Contrast Details', matrix, {'data-colorway-builder-contrast': true}) }}
+  {% endset %}
+  {{ include('emulsify-ui-kit:forms', {
+    forms__attributes: {class: ['sb-colorway-builder__controls'], 'data-colorway-builder-controls': true, 'aria-labelledby': 'colorway-builder-heading'},
+    forms__fields_content: controls,
+  }, {with_context: false}) }}
+
+  <section aria-labelledby="colorway-builder-preview">
+    {{ ui.heading('Preview', 2, 'colorway-builder-preview') }}
+    {% set builder__views_attributes = {class: bem('views', [], 'sb-colorway-builder')} %}
+    <div {{ add_attributes(builder__views_attributes) }}>
+      {% for variation in variations %}
+        {{ include('@base/colorway-builder/_preview.twig', {variation: variation}, {with_context: false}) }}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="colorway-builder-try">
+    {{ ui.heading('Try It in Storybook', 2, 'colorway-builder-try') }}
+    <p>Try this colorway across stories and pages in this tab. Apply again to see later edits.</p>
+    <div {{ add_attributes(builder__actions_attributes) }}>
+      {{ ui.action('Apply to Storybook', {'data-colorway-builder-action': 'apply'}, 'primary') }}
+      {{ ui.action('Remove Preview', {'data-colorway-builder-action': 'clear'}) }}
+    </div>
+    {{ ui.live({'data-colorway-builder-preview-status': true}) }}
+  </section>
+
+  <section aria-labelledby="colorway-builder-project">
+    {{ ui.heading('Use It in Your Project', 2, 'colorway-builder-project') }}
+    <div {{ add_attributes(builder__actions_attributes) }}>
+      {{ ui.action('Download', {'data-colorway-builder-action': 'download-tokens'}, 'primary') }}
+    </div>
+    <p>Save <code data-filename>your-name.tokens.json</code> in <code>src/colorways/</code>. Build the tokens, then restart Storybook.</p>
+    <pre><code>npm run tokens:build
+npm run storybook</code></pre>
+    {% set formats %}
+      <div {{ add_attributes(builder__actions_attributes) }}>
+        {{ ui.action('Download CSS', {'data-colorway-builder-action': 'download-css'}) }}
+        {{ ui.action('Download Figma ZIP', {'data-colorway-builder-action': 'download-figma'}) }}
+        {{ ui.action('Download Tokens Studio JSON', {'data-colorway-builder-action': 'download-studio'}) }}
+      </div>
+    {% endset %}
+    {{ ui.group('Other Formats', formats, {'data-colorway-builder-exports': true}) }}
+    {{ ui.live({'data-colorway-builder-transfer-status': true}) }}
+    <div {{ add_attributes(builder__actions_attributes) }}>
+      {{ ui.field('colorway-builder-file', 'Open a Colorway', {'data-colorway-builder-file': true}, {
+        type: 'file', accept: '.json,.css,application/json,text/css',
+      }) }}
+      {{ ui.action('Start Over', {'data-colorway-builder-action': 'reset'}) }}
+    </div>
+    {{ ui.live({'data-colorway-builder-draft-status': true}) }}
+  </section>
+</section>

@@ -1,0 +1,61 @@
+{# Render trusted player markup or generate a native video or titled iframe from safe URLs. #}
+{% import '@base/_url.twig' as urls %}
+
+{% if video__media_markup|trim is not empty %}
+  {% set video__media_attributes = {
+    class: bem('media', ['slotted'], video__base_class, ['js-video__media']),
+  } %}
+  <div {{ add_attributes(video__media_attributes) }}>{{ video__media_markup }}</div>
+{% elseif video__type == 'embed' %}
+  {% set video__embed_url = video__embed_url|default('')|trim %}
+  {% if urls.is_safe(video__embed_url, ['http', 'https']) == 'safe' %}
+    {% set video__embed_attributes = {
+      class: bem('media', [], video__base_class, ['js-video__media']),
+      src: video__embed_url,
+      title: video__title,
+      loading: 'lazy',
+    } %}
+    <iframe {{ add_attributes(video__embed_attributes) }} allowfullscreen></iframe>
+  {% endif %}
+{% else %}
+  {% set sources = [] %}
+  {% for source in video__sources|default([]) %}
+    {% set source_url = source.src|default('')|trim %}
+    {% if urls.is_safe(source_url, ['http', 'https']) == 'safe' %}
+      {% set sources = sources|merge([{src: source_url, type: source.type|default(null)}]) %}
+    {% endif %}
+  {% endfor %}
+  {% if sources is not empty %}
+    {% set poster = video__poster|default('')|trim %}
+    {% set video__media_attributes = {
+      class: bem('media', [], video__base_class, ['js-video__media']),
+      'aria-label': video__title,
+      poster: urls.is_safe(poster, ['http', 'https']) == 'safe' ? poster : null,
+      preload: video__preload in ['none', 'auto'] ? video__preload : 'metadata',
+    } %}
+    <video {{ add_attributes(video__media_attributes) }} controls playsinline{% if video__background %} muted{% endif %}{% if video__loop is same as(true) %} loop{% endif %}>
+      {% for source in sources %}
+        {% set video__source_attributes = {
+          class: bem('', [], video__base_class),
+          src: source.src,
+          type: source.type,
+        } %}
+        <source {{ add_attributes(video__source_attributes) }}>
+      {% endfor %}
+      {% for track in video__tracks|default([]) %}
+        {% set track_url = track.src|default('')|trim %}
+        {% if urls.is_safe(track_url, ['http', 'https']) == 'safe' %}
+          {% set video__track_attributes = {
+            class: bem('', [], video__base_class),
+            src: track_url,
+            kind: track.kind|default('captions'),
+            srclang: track.srclang|default(null),
+            label: track.label|default(null),
+          } %}
+          <track {{ add_attributes(video__track_attributes) }}{% if track.default is same as(true) %} default{% endif %}>
+        {% endif %}
+      {% endfor %}
+      {{- video__unsupported_text|default('Your browser does not support HTML video.') -}}
+    </video>
+  {% endif %}
+{% endif %}

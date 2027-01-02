@@ -1,0 +1,7 @@
+@use '../../../../base' as *;
+
+@include skin {
+  :where(.heading) {
+    color: var(--heading-color, var(--clr-heading));
+  }
+}

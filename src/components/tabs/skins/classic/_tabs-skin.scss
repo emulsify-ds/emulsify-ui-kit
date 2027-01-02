@@ -1,0 +1,38 @@
+// Classic keeps a square bar and a short selection mark without a tile.
+@use '../../../../base' as *;
+@use '../../../../base/utility/tab-bar' as *;
+@use '../../tabs-motion';
+
+@include skin {
+  @include tabs-motion.overflow;
+  @include tabs-motion.motion($panel-duration: calc(var(--mo-duration) / 2));
+
+  @include tab-accent(
+    '.tabs__nav',
+    '.tabs__tab[aria-selected="true"]',
+    var(--tabs-border-color-selected, var(--clr-link))
+  );
+
+  .tabs__nav {
+    @include tab-bar(var(--tabs-border-color, var(--clr-border)));
+
+    background-color: var(--clr-layer);
+  }
+
+  .tabs__tab.cta {
+    @include tab-tile;
+
+    color: var(--tabs-color, var(--clr-body));
+
+    &:not([aria-selected='true']):is(:hover, :focus-visible) {
+      background-color: var(
+        --tabs-background-color-hover,
+        color-mix(in srgb, var(--clr-body) 9%, transparent)
+      );
+    }
+
+    &[aria-selected='true'] {
+      color: var(--tabs-color, var(--clr-link));
+    }
+  }
+}

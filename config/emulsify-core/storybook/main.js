@@ -1,23 +1,122 @@
-// Pass an empty configOverrides by default.
-const configOverrides = {};
+/**
+ * @file Configures Storybook story discovery and documentation.
+ */
 
-// Uncomment the following section to override the default Emulsify Core configuration.
-// Doing so is a complete override so no configuration from Emulsify Core's main.js will be inherited.
-// See https://storybook.js.org/docs/7/configure for details.
-// const configOverrides = {
-//   stories: [
-//     '../../../../src/**/*.stories.@(js|jsx|ts|tsx)',
-//   ],
-//   addons: [
-//     '../../../@storybook/addon-a11y',
-//     '../../../@storybook/addon-links',
-//     '../../../@storybook/addon-essentials',
-//     '../../../@storybook/addon-themes',
-//     '../../../@storybook/addon-styling-webpack'
-//   ],
-//   docs: {
-//     autodocs: true,
-//   },
-// };
+import { fileURLToPath } from 'node:url';
+import { listSkins, resolveActiveSkin } from '@emulsify/core/skins';
+import { compileString } from 'sass';
+import kit, { extendConfig as extendKitConfig } from './kit/main.js';
 
-export { configOverrides };
+// Keep discovery order, including Examples stored under a component such as
+// Teaser. Sort Typography as if its three stories shared a component folder.
+function componentFolder({ title, importPath }) {
+  if (title.startsWith('Components/Typography/')) return 'typography';
+  return importPath.match(/\/components\/([^/]+)\//u)?.[1];
+}
+
+// The guides are discovered among Base stories. Give the tools a stable order
+// even when a renamed folder would otherwise move one past the Icon Browser.
+const tools = [
+  'Guides/Colorway Builder',
+  'Guides/Skin Builder',
+  'Guides/Icon Browser',
+];
+function toolRank({ title }) {
+  const index = tools.indexOf(title);
+  return index === -1 ? tools.length : index;
+}
+
+export default {
+  ...kit,
+  storySorts: [
+    (a, b) => {
+      if (
+        a.importPath.includes('/src/base/') &&
+        b.importPath.includes('/src/base/')
+      )
+        return toolRank(a) - toolRank(b);
+      const left = componentFolder(a);
+      const right = componentFolder(b);
+      return left && right ? left.localeCompare(right, 'en') : 0;
+    },
+  ],
+};
+
+const sourcePath = fileURLToPath(
+  new URL('../../../src/', import.meta.url),
+).replaceAll('\\', '/');
+const componentRoots = ['base/', 'layout/', 'components/'];
+
+export function extendConfig(baseConfig, { env }) {
+  const config = extendKitConfig(baseConfig);
+  const storyGlobs = config.stories.filter((glob) => typeof glob === 'string');
+  const componentStories = componentRoots.flatMap((root) =>
+    storyGlobs.filter((glob) => glob.startsWith(`${sourcePath}${root}`)),
+  );
+  const hasClassic = listSkins(env.projectDir).some(
+    ({ name }) => name === 'classic',
+  );
+  const classicIsActive = resolveActiveSkin(env.projectDir).name === 'classic';
+  // Ask Sass for the actual switch. Without layers the preview cannot
+  // remove the named mappings, so restore System on each colorway scope.
+  const { css: systemStyles } = compileString(
+    `@use 'sass:meta';
+     @use 'base/config';
+     @if not config.$layers {
+       head[data-emulsify-system] ~ body {
+         @include meta.load-css('base/tokens/system-theme');
+       }
+     }`,
+    { loadPaths: [sourcePath] },
+  );
+  const classicFontBase = classicIsActive
+    ? './dist/assets/fonts/inter'
+    : './assets/fonts/inter';
+
+  return {
+    ...config,
+    previewHead(head) {
+      let html = config.previewHead(head);
+      if (systemStyles) {
+        html += `<style data-emulsify-unlayered>${systemStyles}</style>`;
+      }
+      if (!hasClassic || (systemStyles && !classicIsActive)) return html;
+      return `${html}
+<script>
+  (() => {
+    const skin = new URLSearchParams(location.search).get('globals')
+      ?.split(';').find((entry) => entry.startsWith('skin:'))?.slice(5);
+    if (!${Boolean(systemStyles)} && (skin ? skin !== 'classic' : !${classicIsActive})) return;
+
+    const font = document.createElement('link');
+    font.rel = 'preload';
+    font.as = 'font';
+    font.type = 'font/woff2';
+    font.crossOrigin = 'anonymous';
+    font.href = '${classicFontBase}/inter-latin-wght-normal.woff2';
+    document.head.append(font);
+  })();
+</script>`;
+    },
+    staticDirs: [
+      ...(config.staticDirs ?? []),
+      {
+        from: `${sourcePath}components/components.json`,
+        to: '/components.json',
+      },
+      {
+        from: `${sourcePath}components/components.summary.json`,
+        to: '/components.summary.json',
+      },
+    ],
+    stories: [
+      // Storybook builds the sidebar from story discovery order. Keep Welcome
+      // first and discover example pages after the component stories.
+      `${sourcePath}storybook/welcome/Welcome.mdx`,
+      `${sourcePath}storybook/guides/**/*.mdx`,
+      `${sourcePath}storybook/guides/patterns/*.stories.js`,
+      ...componentStories,
+      `${sourcePath}storybook/examples/**/*.stories.@(js|jsx|ts|tsx)`,
+    ],
+  };
+}

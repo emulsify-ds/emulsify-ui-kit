@@ -1,0 +1,30 @@
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+@use '../../tooltip-styles' as tooltip;
+
+@include skin {
+  @include tooltip.styles;
+
+  .tooltip[data-tooltip-type='rich'] > .tooltip__panel {
+    // On a photo, use the same dense ground as the Action Menu card.
+    $ground: var(--local-tooltip-ground, var(--clr-background));
+
+    @include layer-surface($background-color: null);
+    @include glass.glass(
+      regular,
+      always,
+      $elevation: floating,
+      $paint: glass.paint(regular, $tint: $ground, $minimum-opacity: 94%),
+      $solid-paint: $ground
+    );
+    @include glass.glass-group;
+    @include glass.edge;
+
+    @supports (color: light-dark(white, black)) {
+      --local-tooltip-ground: light-dark(
+        var(--clr-background),
+        color-mix(in srgb, var(--clr-background) 92%, black)
+      );
+    }
+  }
+}

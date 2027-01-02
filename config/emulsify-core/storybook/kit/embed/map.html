@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Library neighborhood map</title>
+    <style>
+      body {
+        margin: 0;
+        background: #eeeee2;
+      }
+
+      h1 {
+        position: absolute;
+        overflow: hidden;
+        inline-size: 1px;
+        block-size: 1px;
+        margin: 0;
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      svg {
+        display: block;
+        inline-size: 100%;
+        block-size: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Library neighborhood map</h1>
+      <svg
+        viewBox="0 0 800 600"
+        role="img"
+        aria-labelledby="map-title"
+        aria-describedby="map-description"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <title id="map-title">Library neighborhood</title>
+        <desc id="map-description">
+          The public library is on the north side of Main Street near the
+          footbridge. The neighborhood park is east of the library.
+        </desc>
+        <rect width="800" height="600" fill="#eeeee2" />
+        <path
+          d="M90-30C225 110 42 195 113 322c30 54 91 162 19 308"
+          fill="none"
+          stroke="#9dcad8"
+          stroke-width="126"
+        />
+        <g fill="#dadacc">
+          <path
+            d="M246 134h120v122H246zM383 134h93v122h-93zM502 134h87v122h-87z"
+          />
+          <path
+            d="M246 371h120v137H246zM383 371h176v62H383zM383 453h176v55H383zM589 371h150v137H589z"
+          />
+        </g>
+        <path d="M633 134h126v122H633z" fill="#c9debb" />
+        <path
+          d="M662 216c48-35 15-46 51-63"
+          fill="none"
+          stroke="#f3f2e8"
+          stroke-width="7"
+        />
+        <g fill="none" stroke="#fffdf4" stroke-width="12">
+          <path
+            d="M225 100v496m156-492v181m224-178v188m-38 53v252M227 273h573M214 534h586"
+          />
+        </g>
+        <path d="M192 321h608" fill="none" stroke="#fdfcf3" stroke-width="42" />
+        <path
+          d="M38 321h170"
+          fill="none"
+          stroke="#416477"
+          stroke-width="5"
+          stroke-dasharray="8 7"
+        />
+        <path
+          d="M449 293c-11-8-54-39-54-71a54 54 0 1 1 108 0c0 32-43 63-54 71z"
+          fill="#155461"
+        />
+        <path d="M427 222h44v27h-44zm-6-3 28-17 28 17z" fill="#fff" />
+        <g fill="#172f32" font-family="system-ui, sans-serif" font-weight="700">
+          <text x="696" y="207" text-anchor="middle" font-size="32">Park</text>
+          <text x="449" y="332" text-anchor="middle" font-size="29">
+            Library
+          </text>
+          <text x="614" y="332" text-anchor="middle" font-size="28">
+            Main Street
+          </text>
+        </g>
+        <rect x="26" y="24" width="457" height="64" rx="9" fill="#fcfbf5" />
+        <text
+          x="46"
+          y="67"
+          fill="#172f32"
+          font-family="system-ui, sans-serif"
+          font-weight="700"
+          font-size="37"
+        >
+          Library neighborhood
+        </text>
+      </svg>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{# Original geometric study for this story, licensed with the UI Kit. #}
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+  <rect width="1200" height="800" fill="var(--clr-deep)"/>
+  {% for ring in 0..29 %}
+    <ellipse cx="{{ 885 + ring * 3 }}" cy="400" rx="{{ 400 - ring * 12 }}" ry="{{ 590 - ring * 14 }}"
+      transform="rotate({{ ring * 4 - 35 }} 930 400)" fill="none" stroke-width="6"
+      stroke="{{ ring < 15 ? 'var(--clr-highlight)' : 'var(--clr-signal)' }}"/>
+  {% endfor %}
+</svg>

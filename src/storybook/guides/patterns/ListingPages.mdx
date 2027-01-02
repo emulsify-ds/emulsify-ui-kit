@@ -1,0 +1,98 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import PatternCanvas from './PatternCanvas.component.js';
+
+<Meta title="Guides/Patterns/Listing Pages" />
+
+<main className="sb-pattern-guide">
+
+# Listing Pages
+
+Help people narrow a collection, compare the results and act on the right records.
+
+## Choose at a Glance
+
+<table aria-label="Choose at a Glance">
+  <thead>
+    <tr>
+      <th scope="col">You Want To</th>
+      <th scope="col">Use</th>
+      <th scope="col">Not For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Filter by several criteria</th>
+      <td><a href="./?path=/docs/components-forms-kitchen-sink-form--docs" target="_top">Forms</a> with <a href="./?path=/docs/components-forms-form-inputs--docs" target="_top">Form Input</a></td>
+      <td>Browsing site sections</td>
+    </tr>
+    <tr>
+      <th scope="row">Free up space around filters</th>
+      <td><a href="./?path=/docs/components-disclosure--docs" target="_top">Disclosure</a></td>
+      <td>Hiding the result count</td>
+    </tr>
+    <tr>
+      <th scope="row">Remove an active filter</th>
+      <td>Removable <a href="./?path=/docs/components-tags--docs" target="_top">Tags</a></td>
+      <td>Entering a new filter</td>
+    </tr>
+    <tr>
+      <th scope="row">Browse summaries and photos</th>
+      <td><a href="./?path=/docs/components-teaser--docs" target="_top">Teaser</a> in a <a href="./?path=/docs/layout-grid--docs" target="_top">Grid</a></td>
+      <td>Comparing individual fields</td>
+    </tr>
+    <tr>
+      <th scope="row">Show who wrote each article and when</th>
+      <td><a href="./?path=/docs/components-byline--docs" target="_top">Byline</a></td>
+      <td>Author biographies</td>
+    </tr>
+    <tr>
+      <th scope="row">Sort and select records</th>
+      <td><a href="./?path=/docs/components-table--docs" target="_top">Table</a></td>
+      <td>An editorial gallery</td>
+    </tr>
+    <tr>
+      <th scope="row">Act on a single record</th>
+      <td><a href="./?path=/docs/components-action-menu--docs" target="_top">Action Menu</a></td>
+      <td>A change to all selected rows</td>
+    </tr>
+    <tr>
+      <th scope="row">Move between result pages</th>
+      <td><a href="./?path=/docs/components-navigation-pager--docs" target="_top">Pager</a></td>
+      <td>Jumping to a section on this page</td>
+    </tr>
+  </tbody>
+</table>
+
+## Keep the Query Intact
+
+Keep results visible while people edit filters. Start the Filters disclosure open and offer **Apply**. Show the count and name active filters in plain language. Removing one filter should keep the search, sort and other filters, then return to page one. After an update in place, announce the new count once through a persistent <a href="./?path=/docs/components-status--docs" target="_top">Status</a>. For no matches, see <a href="./?path=/docs/guides-patterns-empty-states--docs" target="_top">Empty States</a>.
+
+## Choose Cards or Rows
+
+Show enough of each event to help people decide which one to open, as in the <a href="./?path=/docs/examples-listing-page--docs" target="_top">Listing Page example</a>. For keyword matches, use the result preset shown in <a href="./?path=/docs/examples-search-results--docs" target="_top">Search Results</a>. When readers need to compare the same fields across records, use rows instead. The page supplies the sorted data. Table marks the current column and direction.
+
+## Manage Records on Any Screen
+
+Choose **Program** to reverse the order. Check rows and use the **Publish selected** <a href="./?path=/docs/components-cta--docs" target="_top">CTA</a>, or open an individual row’s actions. These changes stay in the preview. On a phone, scroll the table sideways to reach the actions. The card docks at the bottom so the scroll region cannot clip it.
+
+<PatternCanvas storyId="guides-patterns-examples-listing-pages--listing-pages" title="Sort programs and publish one or several records" />
+
+## Check Before You Ship
+
+- Remove one filter and verify the others survive pagination.
+- Check that a screen reader announces the sort direction only on the sorted header.
+- Select a row, reverse the sort and verify the selection stays with the record.
+- Open the last row’s menu by keyboard and close it with Escape.
+- At phone width, reach every column without scrolling the whole page sideways.
+
+## Drupal and WordPress
+
+### Drupal Views
+
+Keep the View wrapper and its `js-view-dom-id-*` class so AJAX can replace the display. Use the exposed form, a result summary in the header and the View’s pager. Build removal URLs from Facets Summary or the allowed exposed input. Announce the updated count with `Drupal.announce()` after replacement. For records, preserve the sort links, bulk form and rendered operations.
+
+### WordPress Archives
+
+Apply validated values to the front-end main query with `pre_get_posts`. Keep the search term in the GET form’s `s` field. Localize the total from `$wp_query->found_posts`. Build removal links with `get_pagenum_link(1, false)` and `remove_query_arg()`. Preserve active filters in `paginate_links()` and map the links to Pager data.
+
+</main>

@@ -1,0 +1,6 @@
+@use '../../../../base' as *;
+@use '../../loading-styles';
+
+@include skin {
+  @include loading-styles.indicator;
+}

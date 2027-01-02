@@ -1,0 +1,111 @@
+menu_items:
+  - title: Docs
+    url: https://www.emulsify.info/docs
+  - title: Blog
+    url: https://www.emulsify.info/blog
+
+hero:
+  hero__heading: Build Beautiful Design Systems with Ease
+  hero__heading_level: 1
+  hero__id: home-introduction
+  hero__height: full
+  hero__colorway: sea-salt
+  hero__gradient: option-1
+  hero__texture: waves
+  hero__text: Emulsify is an open-source toolset that helps designers and developers create design systems for your Drupal website.
+  hero__ctas:
+    - content: Install Drupal theme
+      url: https://www.emulsify.info/docs/emulsify-drupal
+    - content: Standalone installation
+      url: https://www.emulsify.info/docs/emulsify-drupal#standalone-for-prototyping-outside-of-a-drupal-install
+  hero__media_type: image
+  hero__image:
+    src: ./assets/images/example/caribbean-hero.webp
+    decorative: true
+    width: 1008
+    height: 455
+  hero__width: wide
+
+collaboration:
+  id: collaboration
+  heading: Make and implement design systems in Drupal together
+  colorway: blue-plate
+  gradient: option-1
+  cards:
+    - icon: link
+      heading: Develop a component-based product experience
+      text: A component-based product experience allows for greater efficiency and improved quality in the design and development process.
+    - icon: star-solid
+      heading: Create a fully customized Drupal theme from scratch
+      text: Creating from scratch allows you to tailor your design system to your specific needs. This is useful when you have strict branding guidelines or must create a unique user experience.
+    - icon: tag
+      heading: Use the shared language of design tokens
+      text: Improve efficiency and quality in the design and development process for designers and developers, making collaboration easier and more effective.
+
+marks:
+  - name: Moonweft
+    path: M24 3a21 21 0 1 0 21 21A17 17 0 0 1 24 3Zm8 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z
+  - name: Hillstitch
+    path: M1 38 20 5l5 9-14 24Zm15 0 15-26 16 26H36l-5-9-5 9Z
+  - name: Covefern
+    path: M22 43A20 20 0 0 1 2 23a20 20 0 0 1 20 20Zm4 0a20 20 0 0 1 20-20 20 20 0 0 1-20 20ZM24 3q15 13 0 26Q9 16 24 3Z
+  - name: Foldhaven
+    path: M3 14 24 3l21 11-21 11Zm0 5 19 10v16L3 35Zm42 0L26 29v16l19-10Z
+  - name: Dayrill
+    path: M7 24a17 17 0 0 1 34 0ZM3 28h42v5H3Zm7 9h28v5H10Z
+  - name: Loomvale
+    path: M3 4h9v19l12 12 12-12V4h9v23L24 47 3 27Zm14 0h14v16l-7 7-7-7Z
+
+consistency:
+  id: consistency
+  heading: Keep brand consistency across all of your websites (while maintaining accessibility)
+  colorway: sea-salt
+  texture: dot-grid
+  cards:
+    - icon: copy
+      heading: Get brand consistency, efficiently
+      text: Guidelines and components establish a cohesive web presence, even with unique department and school expressions. Emulsify provides tools and frameworks for new or updated websites, ensuring brand consistency is done efficiently.
+    - icon: language
+      heading: Let departments and schools express themselves
+      text: Give clear guidelines to departments, schools, and other entities on how to express themselves while staying true to your brand. Find a balance between individuality and consistency to maintain a cohesive brand image.
+    - icon: circle-check
+      heading: Include everyone with high accessibility standards
+      text: Early identification and addressing potential accessibility issues create a more accessible experience for everyone, including users with disabilities who may struggle with inaccessible websites.
+
+episode:
+  heading: What is Emulsify?
+  image:
+    src: ./assets/images/example/gallery/aurora.webp
+    srcset: ./assets/images/example/gallery/aurora-thumb.webp 360w, ./assets/images/example/gallery/aurora.webp 1080w
+    sizes: '(min-width: 52rem) 46vw, 92vw'
+    width: 1080
+    height: 720
+    decorative: true
+  url: https://www.youtube.com/watch?v=Yk_0fARuBas
+  text: '<p>Watch the full episode at <a href="https://www.talkingdrupal.com/340">Talking Drupal #340 - Storybook</a>.</p>'
+
+callout:
+  callout__id: try-emulsify
+  callout__width: wide
+  callout__alignment: center
+  callout__colorway: pilot-light
+  callout__colorway__variation: dark
+  callout__show_background: true
+  callout__heading: Ready to build your beautiful design system?
+  callout__heading_level: 2
+  callout__ctas:
+    - content: Try Emulsify Today
+      url: https://www.emulsify.info/docs
+
+footer:
+  footer__id: example-footer
+  footer__branding_content: '<p>Emulsify is a product of <a href="https://www.fourkitchens.com">Four Kitchens</a></p>'
+  footer__text: Our team creates digital experiences that delight, scale, and deliver measurable results. If you need help creating a design system, the Web Chefs have you covered.
+  footer__social_items:
+    - title: GitHub
+      url: https://github.com/emulsify-ds
+    - title: Slack
+      url: https://join.slack.com/t/emulsify/shared_invite/zt-1ujfwwcvr-ynvUPkEgWYuaby~wPaHt8g
+    - title: Figma
+      url: https://www.figma.com/community/file/1141071510618977331/emulsify-ui-kit-beta
+  footer__legal_text: Emulsify is a registered trademark of Four Kitchens.

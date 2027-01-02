@@ -1,0 +1,82 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Loading
+description: Shows a wait or a measurable percentage of a task.
+group: Components
+status: experimental
+props:
+  type: object
+  properties:
+    loading__style:
+      type: [string, 'null']
+      title: Style
+      description: Show a turning arc, orbit, changing dash or progress bar.
+      enum: [arc, orbit, dash, bar, null]
+      default: arc
+    loading__label:
+      type: [string, 'null']
+      title: Label
+      description: Accessible name describing what is loading.
+      default: Loading
+    loading__show_label:
+      type: [boolean, 'null']
+      title: Show label
+      description: Show the name below the ring or above the bar.
+      default: false
+    loading__size:
+      type: [string, 'null']
+      title: Size
+      description: Set the ring diameter or bar thickness.
+      enum: [small, medium, large, null]
+      default: medium
+    loading__value:
+      type: [number, 'null']
+      title: Value
+      description: Percentage complete for a bar. Omit for unknown progress.
+      minimum: 0
+      maximum: 100
+      default: null
+    loading__show_value:
+      type: [boolean, 'null']
+      title: Show value
+      description: Print the percentage above a bar with known progress.
+      default: false
+    loading__message:
+      type: [string, 'null']
+      title: Message
+      description: Describe the current operation below the bar.
+      default: null
+    loading__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: loading
+    loading__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    loading__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    loading__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    loading__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.

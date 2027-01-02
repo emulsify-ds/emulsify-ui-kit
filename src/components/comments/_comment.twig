@@ -1,0 +1,86 @@
+{#
+ # Renders one comment. The list owns its replies.
+ #
+ # Props:
+ # - comments__item: A stable id, author with a plain name, date, content and optional badge, notice, reply_url and reply_attributes.
+ # - comments__item.content: Rich text, formatted like Text. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+ # - comments__item__attributes: Plain map of caller attributes for the article.
+ # - comments__base_class: BEM block shared with the section.
+ # - comments__closed: Closed message that suppresses replies.
+ # - comments__by_label: Word before the author name.
+ # - comments__comment_label: Accessible name of a comment. Replace @name with the author’s name.
+ # - comments__reply_label: Visible text of the reply link.
+ # - comments__reply_to_label: Accessible name of the reply link. Replace @name with the author’s name.
+ #
+ # Slots:
+ # - comments__item__pictures_content: Decorative author picture. Not formatted.
+ # - comments__item__authors_content: Rendered name for Byline. Not formatted.
+ # - comments__item__date_content: Rendered date for Byline. Not formatted.
+ # - comments__item__parent_content: Context about the parent for screen readers. Not formatted.
+ # - comments__item__mark_content: Read status and contextual markup. Not formatted.
+ # - comments__item__links_content: Rendered actions in place of the reply link. Not formatted.
+ #}
+{% import '@base/_url.twig' as urls %}
+{% set comments__base_class = comments__base_class|default('comments') %}
+{% set author = comments__item.author %}
+{% set comment_name = comments__comment_label|default('Comment by @name')|replace({'@name': author.name}) %}
+{% set comments__item__attributes = comments__item__attributes|default([]) %}
+{% set classes = comments__item__attributes.class|default([]) %}
+{% set comments__item_attributes = comments__item__attributes|merge({
+  class: bem('item', [], comments__base_class, classes is iterable ? classes : [classes]),
+  id: comments__item.id,
+  'aria-label': comment_name,
+}) %}
+<article {{ add_attributes(comments__item_attributes) }}>
+  {{ comments__item__mark_content }}
+  {% if comments__item__parent_content %}
+    {% set comments__parent_attributes = { class: bem('parent', [], comments__base_class, ['visually-hidden']) } %}
+    <div {{ add_attributes(comments__parent_attributes) }}>{{ comments__item__parent_content }}</div>
+  {% endif %}
+  {% set comments__credit_attributes = { class: bem('credit', [], comments__base_class) } %}
+  <div {{ add_attributes(comments__credit_attributes) }}>
+    {{ include('emulsify-ui-kit:byline', {
+      byline__authors: [author],
+      byline__date: comments__item.date,
+      byline__size: 'small',
+      byline__blockname: comments__base_class,
+      byline__by_label: comments__by_label|default('By'),
+      byline__pictures_content: comments__item__pictures_content,
+      byline__authors_content: comments__item__authors_content,
+      byline__date_content: comments__item__date_content,
+    }, with_context: false) }}
+    {% if comments__item.badge %}
+      {% set comments__badge_attributes = { class: bem('badge', [], comments__base_class) } %}
+      <span {{ add_attributes(comments__badge_attributes) }}>{{ comments__item.badge|e }}</span>
+    {% endif %}
+  </div>
+  {% if comments__item.notice %}
+    {% set comments__notice_attributes = { class: bem('notice', [], comments__base_class) } %}
+    <p {{ add_attributes(comments__notice_attributes) }}>{{ comments__item.notice|e }}</p>
+  {% endif %}
+  {{ include('emulsify-ui-kit:text', {
+    text__content: comments__item.content,
+    text__blockname: comments__base_class,
+    text__width: 'full',
+    text__spacing: 'none',
+  }, with_context: false) }}
+  {% set reply_url = comments__item.reply_url|default('')|trim %}
+  {% if comments__item__links_content or (not comments__closed and urls.is_safe(reply_url, ['http', 'https']) == 'safe') %}
+    {% set comments__links_attributes = { class: bem('links', [], comments__base_class) } %}
+    <div {{ add_attributes(comments__links_attributes) }}>
+      {% if comments__item__links_content %}
+        {{ comments__item__links_content }}
+      {% else %}
+        {{ include('emulsify-ui-kit:cta', {
+          cta__text: comments__reply_label|default('Reply'),
+          cta__url: reply_url,
+          cta__modifiers: ['link'],
+          cta__size: 'small',
+          cta__attributes: comments__item.reply_attributes|default([])|merge({
+            'aria-label': comments__reply_to_label|default('Reply to @name')|replace({'@name': author.name}),
+          }),
+        }, with_context: false) }}
+      {% endif %}
+    </div>
+  {% endif %}
+</article>

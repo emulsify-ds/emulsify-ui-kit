@@ -1,0 +1,59 @@
+name: Build and verify all unlayered skins
+description: Build and verify all unlayered skins
+runs:
+  using: composite
+  steps:
+    - name: Disable cascade layers
+      shell: bash
+      run: |
+        node --input-type=module <<'NODE'
+        import { readFileSync, writeFileSync } from 'node:fs';
+        const path = 'src/base/_config.scss';
+        const source = readFileSync(path, 'utf8');
+        const defaultSetting = /^\$layers:\s*true\s*!default;$/m;
+        if (!defaultSetting.test(source)) {
+          throw new Error('Missing default $layers setting in ' + path);
+        }
+        writeFileSync(path, source.replace(defaultSetting, '$layers: false !default;'));
+        NODE
+    - name: Build and verify unlayered CSS
+      env:
+        PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+      shell: bash
+      run: |
+        check_unlayered_css() {
+          node --input-type=module - "$@" <<'NODE'
+        import { globSync, readFileSync } from 'node:fs';
+        import { parse } from 'postcss-scss';
+        const layered = [];
+        for (const directory of process.argv.slice(2)) {
+          const files = globSync(`${directory}/**/*.css`);
+          if (!files.length) throw new Error('No compiled CSS found in ' + directory);
+          for (const file of files) {
+            parse(readFileSync(file, 'utf8'), { from: file }).walkAtRules(/^layer$/i, (rule) => {
+              layered.push(`${file}:${rule.source.start.line}`);
+            });
+          }
+          console.log(`Scanned ${files.length} CSS files in ${directory}`);
+        }
+        if (layered.length) throw new Error('Unexpected @layer rules in ' + layered.join(', '));
+        NODE
+        }
+        for skin in air classic none; do
+          EMULSIFY_SKIN="$skin" npm run build
+          check_unlayered_css dist components
+          node tests/cli/verify-structure.mjs --unlayered
+          mkdir -p "$RUNNER_TEMP/reference/$skin"
+          cp dist/base/base.css dist/layout/layout.css components/heading/heading.css "$RUNNER_TEMP/reference/$skin/"
+        done
+        # Keep Air last for the Base load-order check below.
+        for skin in none classic air; do
+          EMULSIFY_SKIN="$skin" npm run storybook-build
+          check_unlayered_css dist components .out
+          node tests/cli/verify-unlayered.mjs "$skin" "$RUNNER_TEMP/reference"
+        done
+    - name: Verify Air Heading sizes with Base loaded last
+      env:
+        PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+      shell: bash
+      run: node tests/cli/verify-heading.mjs

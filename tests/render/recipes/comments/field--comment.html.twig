@@ -1,0 +1,10 @@
+{{ include('emulsify-ui-kit:comments', {
+  comments__attributes: attributes.toArray(),
+  comments__heading: label_hidden ? 'Comments'|t : label,
+  comments__empty: 'No comments yet.'|t,
+  comments__closed: element['#items'].status == 1 ? 'Comments are closed.'|t : null,
+  comments__form_heading: 'Leave a comment'|t,
+  comments__items_content: comments|without('pager')|render,
+  comments__pager_content: comments.pager|default([])|render,
+  comments__form_content: comment_form|render,
+}, with_context: false) }}

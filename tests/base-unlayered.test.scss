@@ -1,0 +1,43 @@
+@use 'true' as test with (
+  $terminal-output: false
+);
+@use '../src/base/config' with (
+  $layers: false
+);
+@use '../src/base' as base;
+
+@include test.describe('unlayered compatibility') {
+  @include test.it('emits rules directly when layers are disabled') {
+    @include test.assert {
+      @include test.output {
+        @include base.layer(tokens) {
+          :root {
+            --probe: 1;
+          }
+        }
+        @include base.structure {
+          .probe {
+            display: block;
+          }
+        }
+        @include base.skin(base) {
+          body {
+            color: currentcolor;
+          }
+        }
+      }
+
+      @include test.expect {
+        :root {
+          --probe: 1;
+        }
+        .probe {
+          display: block;
+        }
+        body {
+          color: currentcolor;
+        }
+      }
+    }
+  }
+}

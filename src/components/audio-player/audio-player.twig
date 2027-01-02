@@ -1,34 +1,116 @@
 {#
-/**
- * Available Variables:
- * audio_content - An array with the audio file(s) to be played. This is an array
-   to support multiple formats.
- * preload - Determines if the audio file should be loaded on page load. This is the
-   audio equivilant of lazy load. Defaults to 'none'.
- * autoplay - Whether the audio should automatically play. Defaults to false.
- * loop - Plays the audio in a loop. Defaults to false.
- * muted - Mutes audio. Defaults to false.
- * no_download - Disallows users from downloading the audio file.
- */
-#}
+ # Interactive audio waveform with native playback as a fallback and an optional transcript link.
+ #
+ # Props:
+ # - audio_player__sources: Ordered audio URLs or source objects for different formats.
+ # - audio_player__label: Accessible name distinguishing this audio player.
+ # - audio_player__waveform_style: Visual style of the waveform.
+ # - audio_player__show_play_button: Show the separate play and pause button beside the waveform.
+ # - audio_player__show_info: Show the recording information and any time or volume controls beneath the waveform.
+ # - audio_player__show_time: Show current and total time when the info row is visible.
+ # - audio_player__show_hover_time: Show a time preview when a pointer hovers over the waveform.
+ # - audio_player__title: Recording title in the info row. Defaults to the player label when omitted.
+ # - audio_player__artist: Creator or performer credited in the info row.
+ # - audio_player__play_label: Accessible name of the play control while playback is paused.
+ # - audio_player__pause_label: Accessible name of the play control while audio is playing.
+ # - audio_player__seek_label: Accessible name of the waveform seek slider.
+ # - audio_player__seek_value_label: Spoken time format with %1$s for the current time and %2$s for the total time.
+ # - audio_player__mute_label: Accessible name of the mute toggle when a recording starts muted.
+ # - audio_player__volume_label: Accessible name of the volume slider when a recording starts muted.
+ # - audio_player__error_text: Message announced and shown if the recording cannot load.
+ # - audio_player__preload: Browser loading hint for the audio file.
+ # - audio_player__loop: Repeat playback after a listener starts it.
+ # - audio_player__muted: Start with the audio muted.
+ # - audio_player__no_download: Hide the download option where the browser supports it and omit the fallback file link.
+ # - audio_player__transcript_url: Link to an equivalent written description or transcript.
+ # - audio_player__transcript_label: Optional specific label for the transcript link.
+ # - audio_player__unsupported_text: Text for browsers without the audio player when downloads are disabled.
+ # - audio_player__fallback_link_text: Text of the source link in browsers without the audio player.
+ # - audio_player__blockname: Optional parent BEM block name.
+ # - audio_player__modifiers: BEM modifiers for the player wrapper.
+ # - audio_player__additional_classes: Additional classes for the player wrapper.
+ # - audio_player__base_class: Optional BEM base class for the component.
+ # - audio_player__attributes: Attributes for the player wrapper.
+ #}
+{% import '@base/_url.twig' as urls %}
+{% set audio_player__base_class = audio_player__base_class|default('audio-player') %}
+{% set sources = [] %}
+{% for source in audio_player__sources|default([]) %}
+  {% set source_url = (source is iterable ? source.src : source)|default('')|trim %}
+  {% if urls.is_safe(source_url, ['http', 'https']) == 'safe' %}
+    {% set sources = sources|merge([{src: source_url, type: source.type|default(null)}]) %}
+  {% endif %}
+{% endfor %}
 
-{% set audio_player__base_class = 'audio-player' %}
-{% set audio_player__modifiers = audio_player__modifiers|default([]) %}
-{% set additional_attributes = additional_attributes|default() %}
+{% set transcript_url = audio_player__transcript_url|default('')|trim %}
+{% if urls.is_safe(transcript_url, ['http', 'https']) != 'safe' %}
+  {% set transcript_url = null %}
+{% endif %}
 
-<div {{ bem(audio_player__base_class, audio_player__blockname, audio_player__modifiers)}} {{ add_attributes(additional_attributes) }}>
-  <audio {{ bem('player', [], audio_player__base_class) }} controls 
-    preload="{{preload|default('none')}}" 
-    {{ (autoplay) ? 'autoplay' : ''}}
-    {{ (loop) ? 'loop' : ''}}
-    {{ (muted) ? 'muted' : ''}}
-    {% if no_download %} controlsList="nodownload"{% endif %}>
-    {% for audio_file in audio_content %}
-      <source src="{{ audio_file }}" type="audio/{{ audio_file|split('.')|last }}">
-    {% endfor %}
-    <p>Your browser doesn't support HTML5 audio.</p> 
-    {% if not no_download %}
-      <p>Here is a <a href={{ audio_content|first }}>link to the audio</a> instead.</p>
+{% if sources or transcript_url %}
+  {% set audio_player__attributes = audio_player__attributes|default([]) %}
+  {% set audio_player__classes = audio_player__attributes.class|default([]) %}
+  {% if audio_player__classes is not iterable %}
+    {% set audio_player__classes = [audio_player__classes] %}
+  {% endif %}
+  {% set audio_player__classes = audio_player__additional_classes|default([])|merge(audio_player__classes)|merge(audio_player__blockname ? [audio_player__base_class] : [])|merge(['js-audio-player']) %}
+  {% set show_play_button = audio_player__show_play_button is defined and audio_player__show_play_button is not same as(null) ? audio_player__show_play_button : true %}
+  {% set show_info = audio_player__show_info is defined and audio_player__show_info is not same as(null) ? audio_player__show_info : true %}
+  {% set show_time = audio_player__show_time is defined and audio_player__show_time is not same as(null) ? audio_player__show_time : true %}
+  {% set show_hover_time = audio_player__show_hover_time is defined and audio_player__show_hover_time is not same as(null) ? audio_player__show_hover_time : true %}
+  {% set audio_player__attributes = audio_player__attributes|merge({
+    class: bem(audio_player__base_class, audio_player__modifiers, audio_player__blockname, audio_player__classes),
+    'data-audio-player-waveform-style': audio_player__waveform_style|default('mirror'),
+    'data-audio-player-show-play-button': show_play_button ? 'true' : 'false',
+    'data-audio-player-show-info': show_info ? 'true' : 'false',
+    'data-audio-player-show-time': show_time ? 'true' : 'false',
+    'data-audio-player-show-hover-time': show_hover_time ? 'true' : 'false',
+    'data-audio-player-title': audio_player__title|default(null),
+    'data-audio-player-artist': audio_player__artist|default(null),
+    'data-audio-player-play-label': audio_player__play_label|default('Play'),
+    'data-audio-player-pause-label': audio_player__pause_label|default('Pause'),
+    'data-audio-player-seek-label': audio_player__seek_label|default('Seek'),
+    'data-audio-player-seek-value-label': audio_player__seek_value_label|default('%1$s of %2$s'),
+    'data-audio-player-mute-label': audio_player__mute_label|default('Mute'),
+    'data-audio-player-volume-label': audio_player__volume_label|default('Volume'),
+    'data-audio-player-error-text': audio_player__error_text|default('Unable to load audio'),
+  }) %}
+
+  <div {{ add_attributes(audio_player__attributes) }}>
+    {% if sources %}
+      {% set audio_player__waveform_attributes = {
+        class: bem('waveform', [], audio_player__base_class, ['js-audio-player__waveform']),
+      } %}
+      <div {{ add_attributes(audio_player__waveform_attributes) }}>
+        {% set audio_player__player_attributes = {
+          class: bem('player', [], audio_player__base_class, ['js-audio-player__audio']),
+          'aria-label': audio_player__label|default('Audio player'),
+          preload: audio_player__preload in ['none', 'metadata', 'auto'] ? audio_player__preload : 'none',
+        } %}
+        <audio {{ add_attributes(audio_player__player_attributes) }} controls{% if audio_player__loop is same as(true) %} loop{% endif %}{% if audio_player__muted is same as(true) %} muted{% endif %}{% if audio_player__no_download is same as(true) %} controlslist="nodownload"{% endif %}>
+          {% for source in sources %}
+            {% set audio_player__source_attributes = {
+              class: bem('', [], audio_player__base_class, ['js-audio-player__source']),
+              src: source.src,
+              type: source.type ?: null,
+            } %}
+            <source {{ add_attributes(audio_player__source_attributes) }}>
+          {% endfor %}
+          {% if audio_player__no_download is same as(true) %}
+            <p>{{ audio_player__unsupported_text|default('Your browser does not support audio playback.') }}</p>
+          {% else %}
+            {% set audio_player__download_attributes = { class: bem('', [], audio_player__base_class), href: sources[0].src } %}
+            <a {{ add_attributes(audio_player__download_attributes) }}>{{ audio_player__fallback_link_text|default('Your browser does not support audio playback. Open the audio file.') }}</a>
+          {% endif %}
+        </audio>
+      </div>
     {% endif %}
-  </audio>
-</div>
+    {% if transcript_url %}
+      {% set audio_player__transcript_attributes = {
+        class: bem('transcript', [], audio_player__base_class),
+        href: transcript_url,
+      } %}
+      <a {{ add_attributes(audio_player__transcript_attributes) }}>{{ audio_player__transcript_label|default('Read the transcript') }}</a>
+    {% endif %}
+  </div>
+{% endif %}

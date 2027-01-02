@@ -1,0 +1,70 @@
+@use '../spacing/space' as *;
+@use '../utility/accessibility' as *;
+@use 'typography' as *;
+
+@mixin table-scroll {
+  @include focus;
+
+  scroll-padding-inline: space(8);
+  overflow-x: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+@mixin table-structure {
+  border-collapse: collapse;
+  inline-size: 100%;
+  text-align: start;
+
+  > caption {
+    caption-side: bottom;
+    text-align: start;
+  }
+
+  > :where(thead, tbody, tfoot) > tr > :is(td, th) {
+    // Keep cell contents separate in the absence of the skin.
+    padding: 0.25rem 0.5rem;
+    text-align: start;
+    vertical-align: top;
+  }
+}
+
+@mixin table-styles($include-structure: true) {
+  @if $include-structure {
+    @include table-structure;
+  }
+
+  color: var(--clr-body);
+
+  > caption {
+    padding-block: space(8);
+  }
+
+  > :where(thead, tbody, tfoot) > tr > :is(td, th) {
+    padding: var(--table-padding, #{space(12)});
+    border: var(--bw-sm) solid var(--table-border-color, var(--clr-border));
+  }
+
+  > :where(thead, tbody, tfoot) > tr > th {
+    font-weight: font-weight('primary-bold');
+  }
+
+  > thead {
+    background-color: var(
+      --table-header-background,
+      color-mix(in srgb, var(--clr-primary) 12%, var(--clr-background))
+    );
+  }
+
+  > tbody > tr:nth-child(even) {
+    background-color: var(
+      --table-stripe-background,
+      color-mix(in srgb, var(--clr-primary) 6%, var(--clr-background))
+    );
+  }
+
+  > tfoot {
+    border-block-start: space(2) solid
+      var(--table-border-color, var(--clr-border));
+  }
+}

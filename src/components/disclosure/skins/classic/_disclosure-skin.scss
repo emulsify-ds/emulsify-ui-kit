@@ -1,0 +1,36 @@
+@use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
+@use '../../disclosure-motion';
+
+@include skin {
+  @include disclosure-motion.motion;
+
+  .disclosure__summary {
+    @include interaction.press;
+
+    font-weight: font-weight('primary-medium');
+    color: var(--disclosure-color, var(--clr-body));
+
+    &:hover {
+      > span {
+        text-decoration: underline;
+      }
+
+      > .disclosure__icon {
+        color: var(--disclosure-color-hover, var(--clr-link));
+      }
+    }
+  }
+
+  .disclosure__icon {
+    @include state-transition(rotate, $category: spatial);
+  }
+
+  .disclosure__details[open] > .disclosure__summary > .disclosure__icon {
+    @include state-enter;
+  }
+
+  :where(.disclosure__text, .disclosure__excerpt) {
+    @include formatted-text($include-structure: false);
+  }
+}

@@ -1,0 +1,118 @@
+@use '../../base' as *;
+@use '../../base/motion/motion-mixins' as motion;
+
+// Keyframes start when the skin applies, even if layout has already run.
+// Backwards fill covers the stagger without hiding copy when animations are off.
+@mixin entrance {
+  $duration: motion-duration(entrance);
+  $step: 120ms;
+  $window: calc(#{$duration} + #{$step * 2});
+  $distance: var(--mo-distance-lg, #{space(16)});
+
+  @media screen {
+    .container--hero[data-hero-entrance]:not(
+        :where(.editor-styles-wrapper, .editor-styles-wrapper *)
+      ) {
+      .hero__heading {
+        @include motion-safe {
+          --motion-slide-distance: #{$distance};
+
+          animation: motion-slide-in-from-bottom $duration $motion-easing-enter
+            backwards;
+        }
+      }
+
+      // Leave the scrim, captions and the video toggle in place.
+      > .hero__media :is(img, .video__media),
+      > .hero__media > :is(svg, canvas) {
+        @include motion.reduced-fade(hero-media-fade);
+        @include motion-safe {
+          --motion-expand-scale: 1.06;
+
+          animation: motion-expand-in $window $motion-easing-enter backwards;
+        }
+      }
+
+      @include motion-safe {
+        .hero__text,
+        .hero__actions {
+          --local-hero-progress: max(
+            var(--local-hero-skip, 0),
+            var(--local-hero-reveal, 1)
+          );
+
+          translate: 0 calc($distance * (1 - var(--local-hero-progress)));
+          opacity: var(--local-hero-progress);
+          animation: hero-reveal $duration $motion-easing-enter backwards;
+        }
+
+        // Hold the final state if focus leaves during the stagger.
+        .hero__content {
+          --local-hero-skip: 0;
+
+          transition: --local-hero-skip 0s $window allow-discrete;
+
+          &:focus-within {
+            --local-hero-skip: 1;
+
+            transition: none;
+          }
+        }
+
+        .hero__text {
+          animation-delay: $step;
+        }
+
+        .hero__actions {
+          animation-delay: $step * 2;
+        }
+
+        &[data-hero-layout='split'] > .hero__media {
+          overflow: clip;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero__text,
+        .hero__actions {
+          @include transition(opacity, $category: feedback);
+          @include state-enter;
+          @include transition-start($opacity: 0);
+        }
+
+        // End the fade on focus. Blurring must never restart it.
+        .hero__content:focus-within :is(.hero__text, .hero__actions) {
+          transition: none;
+        }
+      }
+    }
+    @include motion-safe {
+      // Register the initial value so a late stylesheet cannot animate the
+      // focus override from an empty value during a cold start.
+      @property --local-hero-skip {
+        inherits: true;
+        initial-value: 0;
+        syntax: '<number>';
+      }
+
+      @property --local-hero-reveal {
+        inherits: false;
+        initial-value: 1;
+        syntax: '<number>';
+      }
+
+      @keyframes hero-reveal {
+        from {
+          --local-hero-reveal: 0;
+        }
+      }
+    }
+
+    // Keep the media painted even at the start of the reduced fade.
+    @keyframes hero-media-fade {
+      from {
+        opacity: 0.6;
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+// Classic styles Placeholder.
+
+@use '../../../../base' as *;
+
+@include skin {
+  .placeholder {
+    padding: clamp(#{space(16)}, 5cqi, #{space(48)});
+    border: var(--bw-md) dashed currentColor;
+    color: var(--clr-body);
+    text-align: center;
+
+    &__content {
+      font-size: font-size('h4');
+      line-height: line-height('normal');
+    }
+  }
+}

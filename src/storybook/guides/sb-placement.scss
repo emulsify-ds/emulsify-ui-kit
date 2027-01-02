@@ -1,0 +1,27 @@
+@use '../../base' as *;
+
+.sb-placement {
+  container-type: inline-size;
+
+  &__tracks {
+    @include grid-tracks;
+  }
+
+  &__description,
+  &__illustration {
+    padding: space(16);
+    border: var(--bw-sm) solid var(--clr-border);
+    color: var(--clr-body);
+    overflow-wrap: anywhere;
+    color-scheme: var(--clr-scheme);
+    background-color: var(--clr-background);
+  }
+
+  &__description {
+    @include grid-column(5);
+  }
+
+  &__illustration {
+    @include grid-column(7, $start: 6);
+  }
+}

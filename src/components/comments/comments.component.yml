@@ -1,0 +1,232 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Comments
+description: Shows a discussion with replies, a pager and a comment form.
+group: Components
+status: experimental
+props:
+  type: object
+  properties:
+    comments__heading:
+      type: [string, 'null']
+      title: Heading
+      description: Heading above the discussion.
+      default: Comments
+    comments__heading_level:
+      type: [integer, 'null']
+      title: Heading level
+      description: Semantic rank of the discussion heading.
+      default: 2
+      enum: [2, 3, 4, 5, 6, null]
+    comments__count:
+      type: [string, 'null']
+      title: Count
+      description: Complete phrase for the number of comments, including replies.
+      default: null
+      examples: [3 comments]
+    comments__items:
+      type: [array, 'null']
+      title: Comments
+      description: Comments in reading order. Each item can have its own list of replies.
+      items:
+        type: object
+      default: []
+      examples:
+        - - id: comment-12
+            author:
+              name: Jo Reed
+              image: { src: ./assets/images/example/avatar-1.svg, width: 300, height: 300 }
+            date: { datetime: '2026-05-08', label: 8 May 2026, url: '#comment-12' }
+            content: '<p>Can we bring our own seeds to the garden exchange?</p>'
+            reply_url: '#comment-body'
+            items:
+              - id: comment-13
+                author:
+                  name: Mina Patel
+                  image: { src: ./assets/images/example/avatar-2.svg, width: 300, height: 300 }
+                badge: Organizer
+                date: { datetime: '2026-05-09', label: 9 May 2026, url: '#comment-13' }
+                content: '<p>Yes. Please label each packet with the variety and the year you saved it.</p>'
+                reply_url: '#comment-body'
+          - id: comment-14
+            author:
+              name: Leo Park
+              image: { src: ./assets/images/example/avatar-3.svg, width: 300, height: 300 }
+            date: { datetime: '2026-05-10', label: 10 May 2026, url: '#comment-14' }
+            content: '<p>I have extra envelopes for anyone who needs them.</p>'
+            reply_url: '#comment-body'
+    comments__empty:
+      type: [string, 'null']
+      title: Empty message
+      description: Message when there are no comments.
+      default: No comments yet.
+    comments__closed:
+      type: [string, 'null']
+      title: Closed message
+      description: Message when replies are closed. Supplying it hides the form and reply actions.
+      default: null
+    comments__form_heading:
+      type: [string, 'null']
+      title: Form heading
+      description: Heading above the form. Use an empty string if the form includes its own heading.
+      default: Leave a comment
+    comments__by_label:
+      type: [string, 'null']
+      title: Author prefix
+      description: Word before the author name.
+      default: By
+    comments__comment_label:
+      type: [string, 'null']
+      title: Comment label
+      description: Accessible name of a comment. Replace @name with the author’s name.
+      default: Comment by @name
+    comments__reply_label:
+      type: [string, 'null']
+      title: Reply label
+      description: Visible text of the reply link.
+      default: Reply
+    comments__reply_to_label:
+      type: [string, 'null']
+      title: Reply to label
+      description: Accessible name of the reply link. Replace @name with the author’s name.
+      default: Reply to @name
+    comments__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: comments
+    comments__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    comments__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    comments__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    comments__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.
+    comments__width:
+      type:
+        - string
+        - 'null'
+      title: Width
+      description: Maximum inline size of the inner wrapper.
+      enum:
+        - narrow
+        - content
+        - wide
+        - full
+        - null
+      default: narrow
+    comments__colorway:
+      type:
+        - string
+        - 'null'
+      title: Colorway
+      description: >-
+        Installed colorway name. Omit both colorway props to inherit the
+        surrounding colors.
+      enum:
+        - cast-iron
+        - sea-salt
+        - blue-plate
+        - pilot-light
+        - null
+      default: null
+    comments__colorway__variation:
+      type:
+        - string
+        - 'null'
+      title: Colorway variation
+      description: >-
+        Light or dark. A name alone uses light. A variation alone uses the
+        installed default or System.
+      enum:
+        - light
+        - dark
+        - null
+      default: null
+    comments__show_background:
+      type:
+        - boolean
+        - 'null'
+      title: Show background
+      description: Paint the active colorway's background on the outer wrapper.
+      default: false
+    comments__spacing:
+      type:
+        - string
+        - 'null'
+      title: Spacing
+      description: >-
+        Section padding multiplier. An edge variant applies that multiplier to
+        the named edge, with normal padding on the opposite edge.
+      default: one
+      enum:
+        - none
+        - quarter
+        - half
+        - one
+        - two
+        - three
+        - four
+        - none-top
+        - quarter-top
+        - half-top
+        - one-top
+        - two-top
+        - three-top
+        - four-top
+        - none-bottom
+        - quarter-bottom
+        - half-bottom
+        - one-bottom
+        - two-bottom
+        - three-bottom
+        - four-bottom
+        - null
+    comments__id:
+      type:
+        - string
+        - integer
+        - 'null'
+      title: Anchor suffix
+      description: Stable page-unique suffix for the section anchor.
+      default: null
+    comments__container__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Wrapper modifiers
+      description: BEM modifier names for the container.
+      items:
+        type: string
+slots:
+  comments__items_content:
+    title: Rendered comments
+    description: Rendered discussion in place of the items. Not formatted.
+  comments__pager_content:
+    title: Pager
+    description: Page navigation after the discussion. Not formatted.
+  comments__form_content:
+    title: Comment form
+    description: Complete form with its actions and hidden fields. Not formatted.

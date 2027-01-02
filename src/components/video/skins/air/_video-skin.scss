@@ -1,0 +1,136 @@
+// Air skin for Video.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
+
+@include skin {
+  .video__player,
+  .video__placeholder {
+    @include glass.glass-context;
+
+    background-color: var(--video-backdrop, black);
+  }
+
+  .video__placeholder {
+    @include state-transition((opacity, visibility), $category: feedback);
+
+    &:not([data-video-dismissed]) {
+      @include state-enter;
+    }
+  }
+
+  .video__player {
+    border-radius: var(--r-lg);
+  }
+
+  .video__play-icon {
+    @include state-transition(background-color, $category: feedback);
+    @include glass.glass(
+      media,
+      always,
+      $paint: var(--video-background-color-play, #{glass.paint(media)}),
+      $solid-paint: var(--video-background-color-play, black)
+    );
+    @include glass.inset-control-edge(glass.control-edge(white));
+
+    inline-size: max(72px, 4.5rem);
+    block-size: max(72px, 4.5rem);
+    border-radius: var(--video-border-radius-play, var(--r-md));
+    color: var(--video-color-play, white);
+
+    .video__play:focus-visible & {
+      @include glass.media-focus;
+    }
+
+    @include interaction.states using ($state) {
+      .video__play#{$state} & {
+        @include state-enter;
+        @include glass.glass-hover(
+          media,
+          $paint: var(
+              --video-background-color-play-hover,
+              #{glass.paint(media, $hover: true)}
+            ),
+          $solid-paint: var(
+              --video-background-color-play-hover,
+              var(--video-background-color-play, black)
+            )
+        );
+      }
+    }
+  }
+
+  .video__toggle {
+    @include interaction-transition(background-color, $category: feedback);
+    @include glass.glass(media, always);
+
+    min-inline-size: max(44px, 2.75rem);
+    min-block-size: max(44px, 2.75rem);
+    padding: space(8);
+    border-color: glass.control-edge(white);
+    border-radius: var(--r-md);
+    color: white;
+
+    &:focus-visible {
+      @include glass.media-focus;
+    }
+
+    @include interaction.highlight {
+      @include glass.glass-hover(media);
+    }
+
+    @include icon-only-button {
+      &::before {
+        content: '';
+        display: block;
+        inline-size: space(16);
+        block-size: space(16);
+        margin-inline: auto;
+        background-color: currentcolor;
+        clip-path: polygon(18% 0, 100% 50%, 18% 100%);
+      }
+
+      [data-video-playing] &::before {
+        clip-path: polygon(
+          12% 0,
+          37% 0,
+          37% 100%,
+          63% 100%,
+          63% 0,
+          88% 0,
+          88% 100%,
+          12% 100%
+        );
+      }
+    }
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+      color: CanvasText;
+    }
+
+    @media print {
+      color: CanvasText;
+      color-scheme: light;
+    }
+  }
+
+  .video__figcaption {
+    @include body-xs;
+
+    gap: space(4) space(16);
+    padding-block-start: space(8);
+    color: var(--video-color-caption, var(--clr-body));
+  }
+
+  .video__credit {
+    font: inherit;
+    color: var(--video-color-credit, var(--clr-secondary));
+  }
+
+  .video__play:where(:active) .video__play-icon,
+  .video__toggle:where(:active) {
+    @include interaction.glass-press(media);
+  }
+}

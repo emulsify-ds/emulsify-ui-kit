@@ -1,0 +1,37 @@
+// Air skin for Image.
+
+@use '../../../../base' as *;
+
+@include skin {
+  :where(img.image, .image__media img):not(:where(.logo img, .teaser img)) {
+    border-radius: var(--r-lg);
+  }
+
+  // Full sections and the edge-to-edge slots keep square media. Nested
+  // Containers make their own width decision.
+  @scope (
+    .container[data-component-width='full'],
+    .container > :not(.container__inner, .container)
+  ) to (.container) {
+    :where(img.image, .image__media img) {
+      border-radius: 0;
+    }
+  }
+
+  .image__caption {
+    margin-block-start: space(12);
+    font-size: font-size('caption');
+    color: var(
+      --image-color-caption,
+      var(
+        --local-image-color-caption,
+        color-mix(in srgb, var(--clr-body) 80%, var(--clr-background))
+      )
+    );
+
+    // A Gallery dialog can extend beyond its Container over a dark System page.
+    :where(.gallery__offcanvas dialog:modal) & {
+      --local-image-color-caption: var(--clr-body);
+    }
+  }
+}

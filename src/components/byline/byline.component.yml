@@ -1,0 +1,150 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Byline
+description: Credits authors and shows publication details on articles, teasers and comments.
+group: Components
+status: experimental
+props:
+  type: object
+  properties:
+    byline__authors:
+      type: [array, 'null']
+      title: Authors
+      description: Authors in credit order, each with a plain name and an optional link and picture.
+      items:
+        type: object
+        additionalProperties: false
+        required: [name]
+        properties:
+          name:
+            type: string
+            minLength: 1
+          url:
+            type: [string, 'null']
+          image:
+            type: [object, 'null']
+            additionalProperties: false
+            required: [src]
+            properties:
+              src:
+                type: string
+              width:
+                type: [integer, 'null']
+              height:
+                type: [integer, 'null']
+      examples:
+        - - name: Ada Brooks
+            url: /authors/ada-brooks
+            image:
+              src: ./assets/images/example/avatar-1.svg
+              width: 300
+              height: 300
+    byline__date:
+      type: [object, 'null']
+      title: Publication date
+      description: Publication time with a machine-readable datetime, a plain label and an optional permalink.
+      additionalProperties: false
+      required: [datetime, label]
+      properties:
+        datetime:
+          type: string
+        label:
+          type: string
+        url:
+          type: [string, 'null']
+      examples:
+        - datetime: '2026-10-13'
+          label: 13 October 2026
+          url: /news/autumn
+    byline__updated:
+      type: [object, 'null']
+      title: Update date
+      description: Last update with a machine-readable datetime and a plain label.
+      additionalProperties: false
+      required: [datetime, label]
+      properties:
+        datetime:
+          type: string
+        label:
+          type: string
+      examples:
+        - datetime: '2026-10-16'
+          label: 16 October 2026
+    byline__details:
+      type: [array, 'null']
+      title: Details
+      description: Short plain strings such as a reading time calculated by the site.
+      items:
+        type: string
+      examples:
+        - - 8 min read
+    byline__size:
+      type: [string, 'null']
+      title: Size
+      description: Use small on comments and teasers.
+      enum: [default, small, null]
+      default: default
+    byline__by_label:
+      type: [string, 'null']
+      title: Author prefix
+      description: Word before the author names.
+      default: By
+    byline__updated_label:
+      type: [string, 'null']
+      title: Update prefix
+      description: Word before the update date.
+      default: Updated
+    byline__separator_label:
+      type: [string, 'null']
+      title: Name separator
+      description: Punctuation between names before the final pair.
+      default: ','
+    byline__and_label:
+      type: [string, 'null']
+      title: Name conjunction
+      description: Word before the last name in a list.
+      default: and
+    byline__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: byline
+    byline__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    byline__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    byline__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    byline__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.
+slots:
+  byline__pictures_content:
+    title: Pictures
+    description: Unlinked decorative pictures in place of the authors’ images. Not formatted.
+  byline__authors_content:
+    title: Author names
+    description: Rendered names with their links and separators, without the prefix. Not formatted.
+  byline__date_content:
+    title: Publication date
+    description: Rendered publication date in place of the date object. Not formatted.

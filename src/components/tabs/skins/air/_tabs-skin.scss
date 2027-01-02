@@ -1,0 +1,61 @@
+// Air keeps nested controls on the section's own colorway.
+@use '../../../../base' as *;
+@use '../../../../base/utility/tab-bar' as *;
+@use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
+@use '../../tabs-motion';
+
+@include skin {
+  @include tabs-motion.overflow;
+  @include tabs-motion.motion;
+
+  @include tab-accent(
+    '.tabs__nav',
+    '.tabs__tab[aria-selected="true"]',
+    var(--tabs-border-color-selected, var(--clr-link)),
+    var(
+      --tabs-background-color-selected,
+      color-mix(in srgb, var(--clr-link) 10%, var(--clr-layer))
+    )
+  );
+
+  .container[data-component-background-media] .tabs {
+    @include glass.glass-context;
+  }
+
+  .tabs__nav {
+    @include tab-bar(
+      var(--tabs-border-color, #{glass.hairline()}),
+      var(--r-md)
+    );
+
+    // One flat glass surface for the whole scroller. Sibling panels remain
+    // in the section's context, including controls over a photo or texture.
+    @include glass.glass(
+      regular,
+      $paint: glass.paint(regular, $tint: var(--clr-layer)),
+      $solid-paint: var(--clr-layer),
+      $elevation: flat
+    );
+    @include glass.glass-group;
+  }
+
+  .tabs__tab.cta {
+    @include tab-tile(var(--r-sm));
+
+    color: var(--tabs-color, var(--clr-body));
+
+    &:not([aria-selected='true']) {
+      @include interaction.highlight {
+        background-color: var(
+          --tabs-background-color-hover,
+          color-mix(in srgb, var(--clr-body) 9%, transparent)
+        );
+      }
+    }
+
+    &[aria-selected='true'] {
+      color: var(--tabs-color, var(--clr-link));
+    }
+  }
+}

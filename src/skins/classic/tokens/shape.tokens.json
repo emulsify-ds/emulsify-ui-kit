@@ -1,0 +1,34 @@
+{
+  "radius": {
+    "sm": {
+      "$value": "0.25rem",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "0.625rem",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "1.25rem",
+      "$type": "dimension"
+    },
+    "xl": {
+      "$value": "{radius.lg}",
+      "$type": "dimension"
+    }
+  },
+  "border": {
+    "sm": {
+      "$value": "1px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "2px",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "5px",
+      "$type": "dimension"
+    }
+  }
+}

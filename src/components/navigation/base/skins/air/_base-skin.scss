@@ -1,0 +1,144 @@
+// Air skin for Navigation Base.
+
+@use '../../../../../base' as *;
+@use '../../../../../skins/air/lib/glass';
+@use '../../../../../skins/air/lib/interaction';
+
+@use '../../base-motion';
+
+$scroll-surface: var(
+  --base-scroll-control-background,
+  var(--local-base-scroll-surface, var(--clr-background))
+);
+
+@include skin {
+  @include base-motion.exit;
+
+  // Clear a disappearing overlay immediately when a link gains focus.
+  .base-menu__scroll-area:has(> .base-menu__scroller:focus-within)
+    > .base-menu__scroll-control {
+    transition: none;
+  }
+
+  .base-menu[data-menu-scroll-state]:not([data-menu-scroll-state='none']) {
+    > .base-menu__scroll-area > .base-menu__scroller > .base-menu__list,
+    > .base-menu__panel
+      > .base-menu__scroll-area
+      > .base-menu__scroller
+      > .base-menu__list {
+      // Jump Menu paints the surface once, on the bar behind the scrollport.
+      background-color: var(
+        --base-scroll-control-background,
+        var(--local-base-scroll-list-surface, #{$scroll-surface})
+      );
+    }
+  }
+
+  // Clip the row to the same clear area Base reserves for keyboard focus.
+  // A button at its scroll limit stays visible until focus leaves it.
+  .base-menu__scroll-area:has(
+    > .base-menu__scroll-control:is([aria-disabled='false'], :focus)
+  ) {
+    --local-base-scroll-clip-start: 0px;
+    --local-base-scroll-clip-end: 0px;
+
+    &:has(> [data-menu-scroll='previous']:is([aria-disabled='false'], :focus)) {
+      --local-base-scroll-clip-start: #{space(40)};
+    }
+
+    &:has(> [data-menu-scroll='next']:is([aria-disabled='false'], :focus)) {
+      --local-base-scroll-clip-end: #{space(40)};
+    }
+
+    > .base-menu__scroller {
+      clip-path: inset(
+        0 var(--local-base-scroll-clip-end) 0
+          var(--local-base-scroll-clip-start)
+      );
+    }
+
+    &[data-menu-scroll-direction='rtl'] > .base-menu__scroller {
+      clip-path: inset(
+        0 var(--local-base-scroll-clip-start) 0
+          var(--local-base-scroll-clip-end)
+      );
+    }
+  }
+
+  .base-menu__scroll-control.cta {
+    --local-base-scroll-control-paint: #{glass.paint(
+        control,
+        $tint: $scroll-surface
+      )};
+    @include interaction.press-surface(control);
+
+    @include glass.glass(
+      control,
+      always,
+      $paint: var(
+          --cta-background-color,
+          var(--local-base-scroll-control-paint)
+        ),
+      $solid-paint: var(--cta-background-color, #{$scroll-surface})
+    );
+
+    // Leave a pixel between the stroke and letters clipped by the scrollport.
+    @include glass.inset-control-edge($offset: -2px);
+    @include state-transition(
+      (opacity, visibility, background-color, box-shadow),
+      $category: feedback
+    );
+
+    border-radius: var(--r-md);
+    color: var(--cta-color, var(--clr-heading));
+    opacity: 0;
+    background-image: var(--base-background-image-scroll-control, none);
+
+    .cta__icon {
+      fill: currentColor;
+    }
+
+    &[aria-disabled='false'] {
+      @include interaction.highlight {
+        @include glass.glass-hover(
+          control,
+          $paint: var(
+              --cta-background-color,
+              #{glass.paint(control, $hover: true, $tint: $scroll-surface)}
+            )
+        );
+      }
+    }
+
+    &:focus {
+      @include state-enter;
+
+      opacity: 1;
+    }
+
+    @media (forced-colors: active) {
+      color: ButtonText;
+      background: ButtonFace;
+    }
+
+    @media print {
+      background-image: none;
+    }
+  }
+
+  @each $side, $direction in (start: previous, end: next) {
+    .base-menu:is(
+      [data-menu-scroll-state='#{$side}'],
+      [data-menu-scroll-state='both']
+    ) {
+      > .base-menu__scroll-area,
+      > .base-menu__panel > .base-menu__scroll-area {
+        > .base-menu__scroll-control[data-menu-scroll='#{$direction}'] {
+          @include state-enter;
+
+          opacity: 1;
+        }
+      }
+    }
+  }
+}

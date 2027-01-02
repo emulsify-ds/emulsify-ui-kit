@@ -1,0 +1,29 @@
+@use '../../../../../base' as *;
+@use '../../../../../base/utility/tab-bar' as bar;
+@use '../../../../../skins/classic/lib/interaction';
+@use '../../tab-navigation-styles' as navigation;
+
+@include skin {
+  @include navigation.links;
+
+  .tab-navigation--primary {
+    --base-scroll-control-background: var(--clr-layer);
+
+    @include bar.tab-bar(var(--clr-border), $gap: null);
+
+    background-color: var(--clr-layer);
+  }
+
+  .tab-navigation__link {
+    @include interaction.press(
+      $properties: (
+        color,
+        background-color,
+      )
+    );
+
+    &:not([aria-current]):is(:hover, :focus-visible) {
+      @include navigation.highlight;
+    }
+  }
+}

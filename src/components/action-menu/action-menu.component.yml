@@ -1,0 +1,167 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Action Menu
+description: Shows related actions in a card with an optional header.
+group: Components
+status: experimental
+libraryOverrides:
+  dependencies: [core/drupal, core/once]
+props:
+  type: object
+  required: [action_menu__id]
+  properties:
+    action_menu__id:
+      type: string
+      title: ID
+      description: Unique ID of this action card on the page.
+      pattern: '^\S+$'
+      examples: ['article-actions']
+    action_menu__items:
+      type: [array, object, 'null']
+      title: Actions
+      description: Actions with a label and optional help, or one rendered link or button each. Highlighted actions come last.
+      examples:
+        - - text: Duplicate
+            url: /articles/1/duplicate
+            icon: copy
+          - text: Delete
+            url: /articles/1/delete
+            icon: delete
+            tone: danger
+            highlight: true
+      items:
+        type: object
+        properties:
+          text:
+            type: [string, 'null']
+            title: Label
+            description: Short verb phrase naming the action.
+          description:
+            type: [string, 'null']
+            title: Description
+            description: Help text after the label of an action built from data.
+          url:
+            type: [string, 'null']
+            title: Destination
+            description: Link URL. Omit it for a button.
+          button_type:
+            type: [string, 'null']
+            title: Button type
+            description: Native type for a button.
+            enum: [button, submit, reset, null]
+          attributes:
+            type: [object, 'null']
+            title: Attributes
+            description: Plain map of attributes for the link or button.
+          icon:
+            type: [string, 'null']
+            title: Icon
+            description: Optional decorative icon before the label.
+          content:
+            type: [string, array, object, 'null']
+            title: Rendered action
+            description: Markup, not formatted. Pass a render array or sanitized markup marked safe; plain strings are escaped.
+            contentMediaType: text/html
+            x-formatting-context: block
+          tone:
+            type: [string, 'null']
+            title: Tone
+            description: Use danger for a destructive action.
+            enum: [default, danger, null]
+          highlight:
+            type: [boolean, 'null']
+            title: Highlight
+            description: Place the action in a separate band after the ordinary actions.
+            default: false
+    action_menu__label:
+      type: [string, 'null']
+      title: Label
+      description: Accessible name of the button that shows the actions.
+      default: Actions
+    action_menu__show_label:
+      type: [boolean, 'null']
+      title: Show label
+      description: Show the label beside the button icon.
+      default: true
+    action_menu__icon:
+      type: [string, 'null']
+      title: Icon
+      description: Optional button icon before the label or on its own.
+      default: null
+    action_menu__heading:
+      type: [string, 'null']
+      title: Heading
+      description: Short title naming what the actions affect.
+      default: null
+    action_menu__description:
+      type: [string, 'null']
+      title: Description
+      description: Short line of context before the actions.
+      default: null
+    action_menu__close_label:
+      type: [string, 'null']
+      title: Close label
+      description: Name of the close button on a docked card.
+      default: Close
+    action_menu__placement:
+      type: [string, 'null']
+      title: Placement
+      description: Open below the button or beside it where space permits.
+      enum: [below, beside, null]
+      default: below
+    action_menu__variant:
+      type: [string, 'null']
+      title: CTA variant
+      description: CTA style for the button.
+      enum: [secondary, primary, clean, null]
+      default: secondary
+    action_menu__size:
+      type: [string, 'null']
+      title: CTA size
+      description: Size of the button.
+      enum: [default, small, null]
+      default: default
+    action_menu__alignment:
+      type: [string, 'null']
+      title: Alignment
+      description: Open toward the inline end (left) or inline start (right).
+      enum: [left, right, null]
+      default: left
+    action_menu__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: action-menu
+    action_menu__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    action_menu__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    action_menu__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    action_menu__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.
+slots:
+  action_menu__header_content:
+    title: Header content
+    description: Rendered content below the heading and description. Not formatted.

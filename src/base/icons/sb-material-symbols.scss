@@ -1,0 +1,42 @@
+@use '../' as *;
+
+.sb-material-symbols__controls,
+.sb-material-symbols__pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(8);
+  align-items: end;
+}
+
+.sb-material-symbols__controls {
+  gap: space(16);
+  margin-block-start: space(24);
+}
+
+.sb-material-symbols__search {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin-block-end: 0;
+}
+
+.sb-material-symbols__status {
+  margin-block: space(16);
+  color: var(--clr-secondary);
+}
+
+.sb-material-symbols__glyph {
+  direction: ltr;
+  display: inline-block;
+  font-family: 'Material Symbols Outlined', sans-serif;
+  font-size: space(24);
+  font-feature-settings: 'liga';
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+  white-space: nowrap;
+  visibility: hidden;
+
+  .sb-material-symbols[data-ready] & {
+    visibility: visible;
+  }
+}

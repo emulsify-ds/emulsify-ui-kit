@@ -1,0 +1,15 @@
+@use 'motion-mixins' as motion;
+
+// Share the turn, but keep each component's keyframe name and drawing local.
+// A busy CTA has an open border; Loading has a round-ended SVG stroke.
+@mixin turn($name) {
+  @include motion.motion-safe {
+    @keyframes #{$name} {
+      to {
+        rotate: 1turn;
+      }
+    }
+
+    animation: $name 1s linear infinite;
+  }
+}

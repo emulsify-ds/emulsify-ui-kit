@@ -1,0 +1,17 @@
+// Classic styles Tags.
+
+@use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
+@use '../../tag-labels' as *;
+
+@include skin {
+  @include tag-labels(var(--clr-warning));
+
+  :is(a.tags__link, .tags__remove) {
+    @include interaction.press($properties: background-color);
+
+    &:is(:hover, :focus-visible) {
+      @include tag-highlight;
+    }
+  }
+}

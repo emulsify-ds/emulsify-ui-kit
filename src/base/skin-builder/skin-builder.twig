@@ -1,0 +1,92 @@
+{% import '@base/_editor-controls.twig' as ui %}
+{% set builder__attributes = {class: bem('sb-skin-builder', [], '', ['js-skin-builder']), 'data-current-skin': selectedSkin, 'data-variation': colorwayVariation, 'data-fixed-skin': fixedSkin, 'data-panel': panel} %}
+{% set builder__actions_attributes = {class: bem('actions', [], 'sb-colorway-builder')} %}
+<section {{ add_attributes(builder__attributes) }} aria-label="Skin Builder">
+  {% if not available %}
+    <div data-skin-builder-unavailable>
+      {{ ui.heading('Start From', 1, 'skin-builder-start') }}
+      <p>Choose Air or Classic in the Skin toolbar to build a skin. If neither is installed, add one to your project first.</p>
+    </div>
+  {% else %}
+    {% set controls %}
+      <section data-group="start" aria-labelledby="skin-builder-start">
+        {{ ui.heading('Start From', 1, 'skin-builder-start') }}
+        <div data-parents>
+          {% for parent in parents %}
+            <button type="button" data-skin-parent="{{ parent.name }}" aria-pressed="{{ parent.selected ? 'true' : 'false' }}"{% if not parent.available %} disabled{% endif %}>
+              <span aria-hidden="true">Aa</span>
+              <strong>{{ parent.title }}</strong>
+              <small>{{ parent.available ? parent.note : 'Unavailable' }}</small>
+            </button>
+          {% endfor %}
+        </div>
+        {{ ui.live({'data-skin-builder-status': true}) }}
+        <div data-undo hidden>{{ ui.action('Undo', {'data-skin-builder-action': 'undo'}, 'clean') }}</div>
+        {{ ui.field('skin-builder-name', 'Skin Name', {
+          maxlength: 80, required: true, 'aria-describedby': 'skin-builder-folder',
+        }, {placeholder: 'Harbor'}) }}
+        <p id="skin-builder-folder" role="status"></p>
+      </section>
+
+      {% for group in groups %}
+        <section data-group="{{ group.id }}" aria-labelledby="skin-builder-{{ group.id }}">
+          {{ ui.heading(group.label, 2, 'skin-builder-' ~ group.id) }}
+          {% for field in group.fields %}{{ ui.setting(field) }}{% endfor %}
+          {% if group.id == 'type' %}{{ include('@base/skin-builder/_local-fonts.twig', {}, with_context: false) }}{% endif %}
+        </section>
+      {% endfor %}
+
+      {% set more %}
+        {{ ui.field('skin-builder-search', 'Search Settings', {'data-skin-search': true}, {type: 'search', placeholder: 'Try button or radius'}) }}
+        {{ ui.field('skin-builder-component', 'Component or Group', {'data-skin-group': true}, {type: 'select'}) }}
+        {{ ui.live({'data-skin-results': true}) }}
+        <div data-more-fields></div>
+      {% endset %}
+      <div data-group="more">{{ ui.group('More Settings', more, {'data-skin-builder-more': true}) }}</div>
+      <section data-group="try" aria-labelledby="skin-builder-try">
+        {{ ui.heading('Try It in Storybook', 2, 'skin-builder-try') }}
+        <p>Apply your skin to stories in this tab and apply again after edits.</p>
+        <div {{ add_attributes(builder__actions_attributes) }}>
+          {{ ui.action('Apply to Storybook', {'data-skin-builder-action': 'apply'}, 'primary') }}
+          {{ ui.action('Remove Preview', {'data-skin-builder-action': 'clear'}) }}
+        </div>
+        {{ ui.live({'data-skin-builder-preview-status': true}) }}
+      </section>
+      <section data-group="project" aria-labelledby="skin-builder-project">
+        {{ ui.heading('Use It in Your Project', 2, 'skin-builder-project') }}
+        <div {{ add_attributes(builder__actions_attributes) }}>
+          {{ ui.action('Download', {'data-skin-builder-action': 'download'}, 'primary') }}
+        </div>
+        <div data-install hidden>
+          <p>Save <code data-filename></code> in your project root and run these commands.</p>
+          <pre><code data-commands></code></pre>
+        </div>
+        {{ ui.live({'data-skin-builder-transfer-status': true}) }}
+        {% set exports %}
+          <div {{ add_attributes(builder__actions_attributes) }}>
+            {{ ui.action('Download Settings CSS', {'data-skin-builder-action': 'download-css'}) }}
+            {{ ui.action('Download Figma ZIP', {'data-skin-builder-action': 'download-figma'}) }}
+          </div>
+        {% endset %}
+        {{ ui.group('Other Formats', exports, {'data-skin-builder-exports': true}) }}
+        {{ ui.field('skin-builder-file', 'Open a Skin', {'data-skin-builder-file': true}, {type: 'file', accept: '.json,application/json'}) }}
+        {{ ui.action('Start Over', {'data-skin-builder-action': 'reset'}, 'clean') }}
+      </section>
+    {% endset %}
+    {{ include('emulsify-ui-kit:forms', {
+      forms__attributes: {'data-skin-builder-controls': true, 'aria-label': 'Skin settings'},
+      forms__fields_content: controls,
+    }, with_context: false) }}
+    <div data-skin-builder-dock>
+      <a href="#skin-builder-end" data-skip>Skip Preview</a>
+      <section data-skin-builder-preview aria-labelledby="skin-preview-heading" tabindex="0">
+        {{ ui.heading('Preview', 2, 'skin-preview-heading') }}
+        {{ include('@base/skin-builder/_preview.twig', {
+          colorway: colorway, colorwayVariation: colorwayVariation, previewPhotos: previewPhotos,
+        }, with_context: false) }}
+      </section>
+    </div>
+    <div tabindex="-1" id="skin-builder-end"></div>
+  {% endif %}
+</section>
+

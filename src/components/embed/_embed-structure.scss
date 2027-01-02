@@ -1,0 +1,33 @@
+@use '../../base' as *;
+
+@include structure {
+  .embed {
+    margin: 0;
+  }
+
+  .embed__media {
+    aspect-ratio: 16 / 9;
+    inline-size: 100%;
+
+    &[data-embed-ratio='4-3'] {
+      aspect-ratio: 4 / 3;
+    }
+
+    &[data-embed-ratio='1-1'] {
+      aspect-ratio: 1;
+    }
+
+    &[data-embed-ratio='custom'] {
+      aspect-ratio: var(--embed-aspect-ratio, 16 / 9);
+    }
+
+    :is(iframe, embed, object) {
+      @include focus;
+
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      border: 0;
+    }
+  }
+}

@@ -6,61 +6,708 @@
     {
       "name": "components",
       "description": "Components commonly used in higher-level components"
+    },
+    {
+      "name": "base",
+      "description": "Global styles, generated tokens, and shared Sass utilities."
+    },
+    {
+      "name": "layout",
+      "description": "Container, grid, and placeholder layout primitives."
+    },
+    {
+      "name": "assets",
+      "description": "Twig namespace for bundled icons and other assets."
+    },
+    {
+      "name": "examples",
+      "description": "Optional Storybook guides and their examples."
     }
   ],
   "variants": [
     {
-      "platform": "drupal",
+      "platform": "drupal || wordpress || none",
       "structureImplementations": [
         {
           "name": "components",
-          "directory": "./src/components/"
+          "directory": "./src/components/",
+          "storybook": [
+            "components.json",
+            "components.summary.json",
+            "**/examples/**"
+          ]
+        },
+        {
+          "name": "base",
+          "directory": "./src/base/",
+          "storybook": [
+            "_editor-controls.twig",
+            "colorway-builder/**",
+            "elevation/elevation.twig",
+            "icons/*.twig",
+            "motion/motion.twig",
+            "reference/**",
+            "skin-builder/**",
+            "tokens/tokens.json",
+            "typography/*.twig"
+          ]
+        },
+        {
+          "name": "layout",
+          "directory": "./src/layout/"
+        },
+        {
+          "name": "assets",
+          "directory": "./assets/",
+          "storybook": [
+            "images/example/**",
+            "images/logo-text-white.svg",
+            "audio/waveform-demo.mp3",
+            "video/flower.*",
+            "video/README.md"
+          ]
+        },
+        {
+          "name": "examples",
+          "directory": "./src/storybook/",
+          "storybook": true
         }
       ],
       "directories": [
         {
-          "name": "foundation",
-          "path": "./src/foundation",
-          "destinationPath": "./src/foundation",
-          "description": "Contains foundational sass functions for all components."
+          "name": "storybook-kit",
+          "path": "./config/emulsify-core/storybook/kit",
+          "destinationPath": "./config/emulsify-core/storybook/kit",
+          "description": "Shared Storybook addons, preview behavior and Embed frames. The project owns main.js and preview.js alongside this folder."
+        },
+        {
+          "name": "base",
+          "path": "./src/base",
+          "destinationPath": "./src/base",
+          "description": "Shared Sass functions, mixins, base styles and Storybook examples. Choose optional tools separately."
         },
         {
           "name": "layout",
           "path": "./src/layout",
           "destinationPath": "./src/layout",
-          "description": "Contains base layout components"
+          "description": "Installs the container, grid, and placeholder layout primitives."
         },
         {
           "name": "tokens",
           "path": "./src/tokens",
           "destinationPath": "./src/tokens",
-          "description": "Contains all the token stories"
+          "description": "DTCG foundation sources, the skin token contract, and the token build and checks."
         },
         {
           "name": "util",
           "path": "./src/util",
           "destinationPath": "./src/util",
-          "description": "Various helper scripts for constructing stories"
+          "description": "Storybook helpers, theme-file tools, the behaviors shim for projects without Drupal, and runtime modules bundled by their importing component. Only Hero and Teaser share a runtime helper. They load pointer-light.js on demand. Core doesn't build this directory by itself."
         }
       ],
+      "skins": {
+        "default": "air",
+        "moduleDirectory": "skins",
+        "items": [
+          {
+            "name": "air",
+            "label": "Air",
+            "description": "Mona Sans, a violet support palette and glass surfaces.",
+            "path": "src/skins/air",
+            "destinationPath": "src/skins/air",
+            "assets": {
+              "directories": [
+                {
+                  "path": "assets/air",
+                  "destinationPath": "assets/air"
+                },
+                {
+                  "path": "assets/fonts/mona-sans",
+                  "destinationPath": "assets/fonts/mona-sans"
+                },
+                {
+                  "path": "assets/fonts/source-serif-4",
+                  "destinationPath": "assets/fonts/source-serif-4"
+                },
+                {
+                  "path": "assets/textures",
+                  "destinationPath": "assets/textures"
+                }
+              ]
+            }
+          },
+          {
+            "name": "classic",
+            "label": "Classic",
+            "description": "The Emulsify UI Kit 1.x design: Inter, Source Serif 4 and the original component styles.",
+            "path": "src/skins/classic",
+            "destinationPath": "src/skins/classic",
+            "assets": {
+              "directories": [
+                {
+                  "path": "assets/fonts/inter",
+                  "destinationPath": "assets/fonts/inter"
+                },
+                {
+                  "path": "assets/fonts/source-serif-4",
+                  "destinationPath": "assets/fonts/source-serif-4"
+                },
+                {
+                  "path": "assets/textures",
+                  "destinationPath": "assets/textures"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "colorways": {
+        "files": [
+          {
+            "path": "src/colorways/palette.tokens.json",
+            "destinationPath": "src/colorways/palette.tokens.json",
+            "legacyDestinationPath": "src/themes/palette.tokens.json"
+          },
+          {
+            "path": "src/colorways/colorways.json",
+            "destinationPath": "src/colorways/colorways.json",
+            "legacyDestinationPath": "src/themes/themes.json"
+          }
+        ],
+        "items": [
+          {
+            "name": "cast-iron",
+            "label": "Cast Iron",
+            "description": "The default colorway with a white light surface and a charcoal dark surface.",
+            "files": [
+              {
+                "path": "src/colorways/cast-iron.tokens.json",
+                "destinationPath": "src/colorways/cast-iron.tokens.json",
+                "legacyDestinationPath": "src/themes/cast-iron.tokens.json"
+              }
+            ]
+          },
+          {
+            "name": "sea-salt",
+            "label": "Sea Salt",
+            "description": "A quieter blue colorway with cool surfaces.",
+            "files": [
+              {
+                "path": "src/colorways/sea-salt.tokens.json",
+                "destinationPath": "src/colorways/sea-salt.tokens.json",
+                "legacyDestinationPath": "src/themes/sea-salt.tokens.json"
+              }
+            ]
+          },
+          {
+            "name": "blue-plate",
+            "label": "Blue Plate",
+            "description": "Soft blue and deep blue surfaces for feature sections.",
+            "files": [
+              {
+                "path": "src/colorways/blue-plate.tokens.json",
+                "destinationPath": "src/colorways/blue-plate.tokens.json",
+                "legacyDestinationPath": "src/themes/blue-plate.tokens.json"
+              }
+            ]
+          },
+          {
+            "name": "pilot-light",
+            "label": "Pilot Light",
+            "description": "Warm cream and navy surfaces with orange accents.",
+            "files": [
+              {
+                "path": "src/colorways/pilot-light.tokens.json",
+                "destinationPath": "src/colorways/pilot-light.tokens.json",
+                "legacyDestinationPath": "src/themes/pilot-light.tokens.json"
+              }
+            ]
+          }
+        ],
+        "rebuild": "npm run tokens:build"
+      },
+      "extras": {
+        "groups": [
+          {
+            "name": "tools",
+            "label": "Tools"
+          },
+          {
+            "name": "guides",
+            "label": "Guides",
+            "setup": "Enable Storybook and build: https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/existing-projects.md#3-enable-storybook-and-build"
+          }
+        ],
+        "items": [
+          {
+            "name": "icon-browser",
+            "group": "tools",
+            "label": "Icon Browser",
+            "description": "Find a Material Symbol, open its SVG and copy the Twig include.",
+            "dependency": ["cta", "forms", "heading", "list"],
+            "directories": [
+              { "path": "src/util/material-symbols" }
+            ],
+            "files": [
+              { "path": "src/base/icons/icons.stories.js" },
+              { "path": "src/base/icons/material-symbols.twig" },
+              { "path": "src/base/icons/sb-material-symbols.scss" },
+              { "path": "src/util/material-symbols-browser.js" }
+            ]
+          },
+          {
+            "name": "skin-builder",
+            "group": "tools",
+            "label": "Skin Builder",
+            "description": "Preview and download a skin based on Air or Classic.",
+            "dependency": ["forms"],
+            "directories": [
+              { "path": "src/base/skin-builder" }
+            ],
+            "files": [
+              { "path": "src/base/utility/sb-builder-controls.scss" },
+              { "path": "src/util/skin-builder.js" },
+              { "path": "src/util/skin-builder-design-exports.js" },
+              { "path": "src/util/skin-builder-fields.js" },
+              { "path": "src/util/skin-builder-fonts.js" },
+              { "path": "src/util/storybook-download.js" },
+              { "path": "src/util/storybook-theming-specimen.js" },
+              { "path": "src/util/zip-store.js" }
+            ]
+          },
+          {
+            "name": "colorway-builder",
+            "group": "tools",
+            "label": "Colorway Builder",
+            "description": "Create, test and download a colorway from five colors.",
+            "dependency": ["forms"],
+            "directories": [
+              { "path": "src/base/colorway-builder" }
+            ],
+            "files": [
+              { "path": "src/base/utility/sb-builder-controls.scss" },
+              { "path": "src/util/colorway-builder.js" },
+              { "path": "src/util/colorway-builder-design-exports.js" },
+              { "path": "src/util/storybook-colorway-builder-transfer.js" },
+              { "path": "src/util/storybook-colorway-file.js" },
+              { "path": "src/util/storybook-download.js" },
+              { "path": "src/util/storybook-theming-specimen.js" },
+              { "path": "src/util/zip-store.js" }
+            ]
+          },
+          {
+            "name": "actions-guide",
+            "group": "guides",
+            "label": "Actions",
+            "description": "Choose actions for a record, including save, delete and undo.",
+            "dependency": ["action-menu", "cta", "detail-list", "heading", "status", "tooltip"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/Actions.mdx" },
+              { "path": "src/storybook/guides/patterns/actions.stories.js" },
+              { "path": "src/storybook/guides/patterns/actions.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "disclosures-guide",
+            "group": "guides",
+            "label": "Disclosures",
+            "description": "Choose how to reveal details, help and actions.",
+            "dependency": ["cta", "disclosure", "forms", "forms/form-input", "heading", "tooltip"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/Disclosures.mdx" },
+              { "path": "src/storybook/guides/patterns/disclosures.stories.js" },
+              { "path": "src/storybook/guides/patterns/disclosures.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "empty-states-guide",
+            "group": "guides",
+            "label": "Empty States",
+            "description": "Help people get started or recover when there are no results.",
+            "dependency": ["cta", "heading", "table"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/EmptyStates.mdx" },
+              { "path": "src/storybook/guides/patterns/empty-states.stories.js" },
+              { "path": "src/storybook/guides/patterns/empty-states.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "forms-guide",
+            "group": "guides",
+            "label": "Forms",
+            "description": "Group fields, explain requirements and show how to correct errors.",
+            "dependency": ["cta", "forms", "forms/error-summary", "forms/form-input", "status"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/Forms.mdx" },
+              { "path": "src/storybook/guides/patterns/forms.stories.js" },
+              { "path": "src/storybook/guides/patterns/forms.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "listing-pages-guide",
+            "group": "guides",
+            "label": "Listing Pages",
+            "description": "Combine sorting, selection and actions in a list of records.",
+            "dependency": ["action-menu", "cta", "heading", "status", "table", "tooltip"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/ListingPages.mdx" },
+              { "path": "src/storybook/guides/patterns/listing-pages.stories.js" },
+              { "path": "src/storybook/guides/patterns/listing-pages.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "loading-and-progress-guide",
+            "group": "guides",
+            "label": "Loading and Progress",
+            "description": "Show a wait, report progress and help people recover after failure.",
+            "dependency": ["cta", "loading", "status"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/LoadingAndProgress.mdx" },
+              { "path": "src/storybook/guides/patterns/loading-and-progress.stories.js" },
+              { "path": "src/storybook/guides/patterns/loading-and-progress.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "navigation-guide",
+            "group": "guides",
+            "label": "Navigation",
+            "description": "Choose navigation for a site, section, record or page.",
+            "dependency": ["heading", "navigation/base", "navigation/jump-menu", "text"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/Navigation.mdx" },
+              { "path": "src/storybook/guides/patterns/navigation.stories.js" },
+              { "path": "src/storybook/guides/patterns/navigation.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "notifications-guide",
+            "group": "guides",
+            "label": "Notifications",
+            "description": "Choose how to announce a change or report an error.",
+            "dependency": ["announcement", "cta", "status"],
+            "files": [
+              { "path": "src/storybook/guides/patterns/Notifications.mdx" },
+              { "path": "src/storybook/guides/patterns/notifications.stories.js" },
+              { "path": "src/storybook/guides/patterns/notifications.twig" },
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/patterns/PatternCanvas.component.js" },
+              { "path": "src/storybook/guides/patterns/renderPattern.component.js" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-canvas.scss" },
+              { "path": "src/storybook/guides/patterns/sb-pattern-example.css" }
+            ]
+          },
+          {
+            "name": "theming-guide",
+            "group": "guides",
+            "label": "Theming",
+            "description": "Preview colorways, skins and layers in Storybook.",
+            "dependency": ["forms/form-input", "offcanvas", "teaser"],
+            "files": [
+              { "path": "src/storybook/guides/GuideLinks.component.js" },
+              { "path": "src/storybook/guides/Theming.mdx" },
+              { "path": "src/storybook/guides/layers-preview.twig" },
+              { "path": "src/storybook/guides/sb-layers.scss" }
+            ]
+          },
+          {
+            "name": "placement-guide",
+            "group": "guides",
+            "label": "Placement",
+            "description": "Position content on a twelve-track grid with the Base mixins.",
+            "files": [
+              { "path": "src/storybook/guides/Placement.mdx" },
+              { "path": "src/storybook/guides/sb-placement.scss" }
+            ]
+          }
+        ]
+      },
       "files": [
+        {
+          "name": "kit-build",
+          "path": "./config/emulsify-core/vite/plugins.js",
+          "destinationPath": "./config/emulsify-core/vite/plugins.js",
+          "description": "Keep preview media and skin-specific scripts out of builds that do not need them."
+        },
+        {
+          "name": "emulsify-skin",
+          "path": "./scripts/emulsify-skin.mjs",
+          "destinationPath": "./scripts/emulsify-skin.mjs",
+          "description": "Lists, creates, selects, edits, removes, and checks skin packages."
+        },
+        {
+          "name": "emulsify-colorway",
+          "path": "./scripts/emulsify-colorway.mjs",
+          "destinationPath": "./scripts/emulsify-colorway.mjs",
+          "description": "Creates colorways from five seeds or an installed mapping, removes colorways and rebuilds the tokens."
+        },
+        {
+          "name": "components-index",
+          "path": "./src/components/components.json",
+          "destinationPath": "./src/components/components.json",
+          "description": "Component index for integrators and coding agents."
+        },
+        {
+          "name": "components-summary",
+          "path": "./src/components/components.summary.json",
+          "destinationPath": "./src/components/components.summary.json",
+          "description": "Compact index for choosing components and layout primitives."
+        },
+        {
+          "name": "using-the-kit",
+          "path": "./docs/agents/using-the-kit.md",
+          "destinationPath": "./docs/emulsify-ui-kit.md",
+          "description": "Find installed components, integrate them with Drupal and WordPress, and check theme changes."
+        },
+        {
+          "name": "create-a-skin",
+          "path": "./docs/agents/create-a-skin.md",
+          "destinationPath": "./docs/create-a-skin.md",
+          "description": "Create and verify a skin in the installed theme."
+        },
+        {
+          "name": "create-a-colorway",
+          "path": "./docs/agents/create-a-colorway.md",
+          "destinationPath": "./docs/create-a-colorway.md",
+          "description": "Build and check a colorway in the installed theme."
+        },
         {
           "name": "configma",
           "path": "./config/configma.json",
           "destinationPath": "./config/configma.json",
-          "description": "Figma configuration file"
+          "description": "Figma links for Base token and component stories."
         },
         {
-          "name": "sd.config",
-          "path": "./config/sd.config.json",
-          "destinationPath": "./config/sd.config.json",
-          "description": "Style Dictionary configuration"
+          "name": "example-audio-chime",
+          "path": "./assets/audio/waveform-demo.mp3",
+          "destinationPath": "./assets/audio/waveform-demo.mp3",
+          "description": "Nine-second chime for the Audio Player stories."
+        },
+        {
+          "name": "example-flower-video-mp4",
+          "path": "./assets/video/flower.mp4",
+          "destinationPath": "./assets/video/flower.mp4",
+          "description": "Flower video sample in MP4 format."
+        },
+        {
+          "name": "example-flower-attribution",
+          "path": "./assets/video/README.md",
+          "destinationPath": "./assets/video/README.md",
+          "description": "Source and license for the flower video and stills."
+        },
+        {
+          "name": "example-flower-captions",
+          "path": "./assets/video/flower.en.vtt",
+          "destinationPath": "./assets/video/flower.en.vtt",
+          "description": "English WebVTT captions for the flower video examples."
+        },
+        {
+          "name": "example-camera-image",
+          "path": "./assets/images/example/camera.webp",
+          "destinationPath": "./assets/images/example/camera.webp",
+          "description": "Original camera illustration over the NASA photograph of the Namib dunes."
+        },
+        {
+          "name": "example-contact-avatar-one",
+          "path": "./assets/images/example/avatar-1.svg",
+          "destinationPath": "./assets/images/example/avatar-1.svg",
+          "description": "Drawn avatar for contact options in the Forms previews."
+        },
+        {
+          "name": "example-contact-avatar-two",
+          "path": "./assets/images/example/avatar-2.svg",
+          "destinationPath": "./assets/images/example/avatar-2.svg",
+          "description": "Drawn avatar for contact options in the Forms previews."
+        },
+        {
+          "name": "example-contact-avatar-three",
+          "path": "./assets/images/example/avatar-3.svg",
+          "destinationPath": "./assets/images/example/avatar-3.svg",
+          "description": "Drawn avatar for contact options in the Forms previews."
+        },
+        {
+          "name": "example-gallery-attribution",
+          "path": "./assets/images/example/gallery/README.md",
+          "destinationPath": "./assets/images/example/gallery/README.md",
+          "description": "Source, rights, and credits for the Gallery photos."
+        },
+        {
+          "name": "example-flower-poster",
+          "path": "./assets/images/example/flower-poster.webp",
+          "destinationPath": "./assets/images/example/flower-poster.webp",
+          "description": "Opening frame of the CC0 flower video."
+        },
+        {
+          "name": "example-gallery-amazon-river-thumb",
+          "path": "./assets/images/example/gallery/amazon-river-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/amazon-river-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-amazon-river",
+          "path": "./assets/images/example/gallery/amazon-river.webp",
+          "destinationPath": "./assets/images/example/gallery/amazon-river.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-aurora-thumb",
+          "path": "./assets/images/example/gallery/aurora-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/aurora-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-aurora",
+          "path": "./assets/images/example/gallery/aurora.webp",
+          "destinationPath": "./assets/images/example/gallery/aurora.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-caribbean-thumb",
+          "path": "./assets/images/example/gallery/caribbean-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/caribbean-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-caribbean",
+          "path": "./assets/images/example/gallery/caribbean.webp",
+          "destinationPath": "./assets/images/example/gallery/caribbean.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-coatepeque-thumb",
+          "path": "./assets/images/example/gallery/coatepeque-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/coatepeque-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-coatepeque",
+          "path": "./assets/images/example/gallery/coatepeque.webp",
+          "destinationPath": "./assets/images/example/gallery/coatepeque.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-monterrey-thumb",
+          "path": "./assets/images/example/gallery/monterrey-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/monterrey-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-monterrey",
+          "path": "./assets/images/example/gallery/monterrey.webp",
+          "destinationPath": "./assets/images/example/gallery/monterrey.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-mount-st-helens-thumb",
+          "path": "./assets/images/example/gallery/mount-st-helens-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/mount-st-helens-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-mount-st-helens",
+          "path": "./assets/images/example/gallery/mount-st-helens.webp",
+          "destinationPath": "./assets/images/example/gallery/mount-st-helens.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-namib-dunes-thumb",
+          "path": "./assets/images/example/gallery/namib-dunes-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/namib-dunes-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-namib-dunes",
+          "path": "./assets/images/example/gallery/namib-dunes.webp",
+          "destinationPath": "./assets/images/example/gallery/namib-dunes.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-gallery-patagonia-thumb",
+          "path": "./assets/images/example/gallery/patagonia-thumb.webp",
+          "destinationPath": "./assets/images/example/gallery/patagonia-thumb.webp",
+          "description": "Gallery example thumbnail."
+        },
+        {
+          "name": "example-gallery-patagonia",
+          "path": "./assets/images/example/gallery/patagonia.webp",
+          "destinationPath": "./assets/images/example/gallery/patagonia.webp",
+          "description": "Gallery example photograph."
+        },
+        {
+          "name": "example-hero-image",
+          "path": "./assets/images/example/caribbean-hero.webp",
+          "destinationPath": "./assets/images/example/caribbean-hero.webp",
+          "description": "Wide crop of NASA’s Caribbean photograph for Hero examples."
+        },
+        {
+          "name": "example-logo",
+          "path": "./assets/images/logo-text.svg",
+          "destinationPath": "./assets/images/logo-text.svg",
+          "description": "Default artwork for the Logo example."
+        },
+        {
+          "name": "example-logo-monochrome",
+          "path": "./assets/images/logo-text-monochrome.svg",
+          "destinationPath": "./assets/images/logo-text-monochrome.svg",
+          "description": "Scheme-aware artwork for the Header and Footer examples."
+        },
+        {
+          "name": "icon-attribution",
+          "path": "./assets/icons/README.md",
+          "destinationPath": "./assets/icons/README.md",
+          "description": "Source and license information for the installed icons."
+        },
+        {
+          "name": "icon-material-symbols-license",
+          "path": "./assets/icons/LICENSE-Material-Symbols.txt",
+          "destinationPath": "./assets/icons/LICENSE-Material-Symbols.txt",
+          "description": "Apache License 2.0 text for the Material Symbols artwork."
         },
         {
           "name": "icon-angle-down",
           "path": "./assets/icons/angle-down.svg",
           "destinationPath": "./assets/icons/angle-down.svg",
           "description": "Icon - Angle Down"
+        },
+        {
+          "name": "icon-arrow-down",
+          "path": "./assets/icons/arrow-down.svg",
+          "destinationPath": "./assets/icons/arrow-down.svg",
+          "description": "Icon - Arrow Down"
         },
         {
           "name": "icon-arrow-left",
@@ -73,6 +720,18 @@
           "path": "./assets/icons/arrow-right.svg",
           "destinationPath": "./assets/icons/arrow-right.svg",
           "description": "Icon - Arrow Right"
+        },
+        {
+          "name": "icon-arrow-up",
+          "path": "./assets/icons/arrow-up.svg",
+          "destinationPath": "./assets/icons/arrow-up.svg",
+          "description": "Icon - Arrow Up"
+        },
+        {
+          "name": "icon-calendar",
+          "path": "./assets/icons/calendar.svg",
+          "destinationPath": "./assets/icons/calendar.svg",
+          "description": "Icon - Calendar"
         },
         {
           "name": "icon-chevron-down",
@@ -93,10 +752,28 @@
           "description": "Icon - Chevron Right"
         },
         {
+          "name": "icon-circle-check",
+          "path": "./assets/icons/circle-check.svg",
+          "destinationPath": "./assets/icons/circle-check.svg",
+          "description": "Icon - Circle Check"
+        },
+        {
+          "name": "icon-circle-exclamation",
+          "path": "./assets/icons/circle-exclamation.svg",
+          "destinationPath": "./assets/icons/circle-exclamation.svg",
+          "description": "Icon - Circle Exclamation"
+        },
+        {
           "name": "icon-circle-info",
           "path": "./assets/icons/circle-info.svg",
           "destinationPath": "./assets/icons/circle-info.svg",
           "description": "Icon - Circle Info"
+        },
+        {
+          "name": "icon-clock",
+          "path": "./assets/icons/clock.svg",
+          "destinationPath": "./assets/icons/clock.svg",
+          "description": "Icon - Clock"
         },
         {
           "name": "icon-facebook",
@@ -141,130 +818,433 @@
           "description": "Icon - Triangle Exclamation"
         },
         {
-          "name": "icon-twitter",
-          "path": "./assets/icons/twitter.svg",
-          "destinationPath": "./assets/icons/twitter.svg",
-          "description": "Icon - Twitter"
+          "name": "icon-x",
+          "path": "./assets/icons/x.svg",
+          "destinationPath": "./assets/icons/x.svg",
+          "description": "Icon - X"
+        },
+        {
+          "name": "icon-close",
+          "path": "./assets/icons/close.svg",
+          "destinationPath": "./assets/icons/close.svg",
+          "description": "Icon - Close"
+        },
+        {
+          "name": "icon-open-in-full",
+          "path": "./assets/icons/open-in-full.svg",
+          "destinationPath": "./assets/icons/open-in-full.svg",
+          "description": "Larger-image action icon."
+        },
+        {
+          "name": "icon-pause",
+          "path": "./assets/icons/pause.svg",
+          "destinationPath": "./assets/icons/pause.svg",
+          "description": "Icon - Pause"
+        },
+        {
+          "name": "icon-play",
+          "path": "./assets/icons/play.svg",
+          "destinationPath": "./assets/icons/play.svg",
+          "description": "Icon - Play"
+        },
+        {
+          "name": "icon-search",
+          "path": "./assets/icons/search.svg",
+          "destinationPath": "./assets/icons/search.svg",
+          "description": "Icon - Search"
+        },
+        {
+          "name": "icon-xmark",
+          "path": "./assets/icons/xmark.svg",
+          "destinationPath": "./assets/icons/xmark.svg",
+          "description": "Icon - Xmark"
+        },
+        {
+          "name": "icon-call",
+          "path": "./assets/icons/call.svg",
+          "destinationPath": "./assets/icons/call.svg",
+          "description": "Icon - Call"
+        },
+        {
+          "name": "icon-download",
+          "path": "./assets/icons/download.svg",
+          "destinationPath": "./assets/icons/download.svg",
+          "description": "Icon - Download"
+        },
+        {
+          "name": "icon-language",
+          "path": "./assets/icons/language.svg",
+          "destinationPath": "./assets/icons/language.svg",
+          "description": "Icon - Language"
+        },
+        {
+          "name": "icon-link",
+          "path": "./assets/icons/link.svg",
+          "destinationPath": "./assets/icons/link.svg",
+          "description": "Icon - Link"
+        },
+        {
+          "name": "icon-location",
+          "path": "./assets/icons/location.svg",
+          "destinationPath": "./assets/icons/location.svg",
+          "description": "Icon - Location"
+        },
+        {
+          "name": "icon-lock",
+          "path": "./assets/icons/lock.svg",
+          "destinationPath": "./assets/icons/lock.svg",
+          "description": "Icon - Lock"
+        },
+        {
+          "name": "icon-mail",
+          "path": "./assets/icons/mail.svg",
+          "destinationPath": "./assets/icons/mail.svg",
+          "description": "Icon - Mail"
+        },
+        {
+          "name": "icon-tag",
+          "path": "./assets/icons/tag.svg",
+          "destinationPath": "./assets/icons/tag.svg",
+          "description": "Icon - Tag"
+        },
+        {
+          "name": "icon-check",
+          "path": "./assets/icons/check.svg",
+          "destinationPath": "./assets/icons/check.svg",
+          "description": "Icon - Check"
+        },
+        {
+          "name": "icon-copy",
+          "path": "./assets/icons/copy.svg",
+          "destinationPath": "./assets/icons/copy.svg",
+          "description": "Icon - Copy"
+        },
+        {
+          "name": "icon-edit",
+          "path": "./assets/icons/edit.svg",
+          "destinationPath": "./assets/icons/edit.svg",
+          "description": "Icon - Edit"
+        },
+        {
+          "name": "icon-delete",
+          "path": "./assets/icons/delete.svg",
+          "destinationPath": "./assets/icons/delete.svg",
+          "description": "Icon - Delete"
+        },
+        {
+          "name": "icon-share",
+          "path": "./assets/icons/share.svg",
+          "destinationPath": "./assets/icons/share.svg",
+          "description": "Icon - Share"
+        },
+        {
+          "name": "icon-more",
+          "path": "./assets/icons/more.svg",
+          "destinationPath": "./assets/icons/more.svg",
+          "description": "Icon - More"
+        },
+        {
+          "name": "icon-trending-down",
+          "path": "./assets/icons/trending-down.svg",
+          "destinationPath": "./assets/icons/trending-down.svg",
+          "description": "Icon - Trending Down"
+        },
+        {
+          "name": "icon-trending-flat",
+          "path": "./assets/icons/trending-flat.svg",
+          "destinationPath": "./assets/icons/trending-flat.svg",
+          "description": "Icon - Trending Flat"
+        },
+        {
+          "name": "icon-trending-up",
+          "path": "./assets/icons/trending-up.svg",
+          "destinationPath": "./assets/icons/trending-up.svg",
+          "description": "Icon - Trending Up"
         }
       ],
       "components": [
         {
           "name": "accordion",
           "structure": "components",
-          "dependency": ["button", "container", "icons", "typography"]
+          "dependency": ["cta", "heading", "text"]
+        },
+        {
+          "name": "action-menu",
+          "structure": "components",
+          "dependency": ["cta", "icon", "tooltip"]
         },
         {
           "name": "announcement",
           "structure": "components",
-          "dependency": ["button", "icons", "typography"]
+          "dependency": ["cta", "icon", "heading"]
+        },
+        {
+          "name": "aside",
+          "structure": "components",
+          "dependency": ["cta", "detail-list"]
         },
         {
           "name": "audio-player",
           "structure": "components",
+          "dependency": [],
+          "npmDependencies": { "@arraypress/waveform-player": "2.1.0" }
+        },
+        {
+          "name": "back-to-top",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "banner",
+          "structure": "components",
+          "dependency": ["cta", "heading", "image", "text", "video"]
+        },
+        {
+          "name": "byline",
+          "structure": "components",
+          "dependency": ["image"]
+        },
+        {
+          "name": "callout",
+          "structure": "components",
+          "dependency": ["cta", "heading", "text"]
+        },
+        {
+          "name": "code",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "comments",
+          "structure": "components",
+          "dependency": ["byline", "cta", "heading", "text"]
+        },
+        {
+          "name": "cta",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "detail-list",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "disclosure",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "embed",
+          "structure": "components",
           "dependency": []
         },
         {
-          "name": "blockquote",
+          "name": "footer",
           "structure": "components",
-          "dependency": ["typography"]
-        },
-        {
-          "name": "button",
-          "structure": "components",
-          "required": true,
-          "dependency": ["icons"]
-        },
-        {
-          "name": "card",
-          "structure": "components",
-          "required": true,
-          "dependency": ["link", "image", "typography"]
+          "dependency": ["logo", "navigation/base", "navigation/social"]
         },
         {
           "name": "forms",
           "structure": "components",
-          "required": true,
+          "dependency": ["cta", "heading", "icon"],
+          "npmDependencies": { "@github/combobox-nav": "^3.0.2" }
+        },
+        {
+          "name": "forms/error-summary",
+          "structure": "components",
+          "dependency": ["heading", "icon"]
+        },
+        {
+          "name": "forms/form-input",
+          "structure": "components",
+          "dependency": ["forms", "icon"],
+          "npmDependencies": { "@github/combobox-nav": "^3.0.2" }
+        },
+        {
+          "name": "forms/search",
+          "structure": "components",
+          "dependency": ["cta"]
+        },
+        {
+          "name": "gallery",
+          "structure": "components",
+          "dependency": ["icon", "image", "media-box", "offcanvas"]
+        },
+        {
+          "name": "header",
+          "structure": "components",
+          "dependency": ["cta", "forms/search", "logo", "navigation/main", "offcanvas"]
+        },
+        {
+          "name": "heading",
+          "structure": "components",
           "dependency": []
         },
         {
-          "name": "icons",
+          "name": "hero",
           "structure": "components",
-          "required": true,
+          "dependency": ["cta", "heading", "image", "text", "video"]
+        },
+        {
+          "name": "icon",
+          "structure": "components",
           "dependency": []
         },
         {
           "name": "image",
           "structure": "components",
-          "required": true,
           "dependency": []
         },
         {
-          "name": "link",
+          "name": "link-group",
           "structure": "components",
-          "required": true,
-          "dependency": []
+          "dependency": ["cta", "navigation/base"]
         },
         {
-          "name": "lists",
+          "name": "list",
           "structure": "components",
-          "required": true,
+          "dependency": ["icon"]
+        },
+        {
+          "name": "loading",
+          "structure": "components",
           "dependency": []
         },
         {
           "name": "logo",
           "structure": "components",
-          "dependency": ["link", "image"]
+          "dependency": ["image"]
         },
         {
           "name": "media-box",
           "structure": "components",
-          "dependency": ["container", "image", "video"]
+          "dependency": ["image", "video"]
         },
         {
-          "name": "navigation",
+          "name": "navigation/base",
           "structure": "components",
-          "required": true,
-          "dependency": ["button", "link", "list", "icons"]
+          "dependency": ["cta"]
+        },
+        {
+          "name": "navigation/breadcrumbs",
+          "structure": "components",
+          "dependency": ["navigation/base"]
+        },
+        {
+          "name": "navigation/jump-menu",
+          "structure": "components",
+          "dependency": ["heading", "navigation/base"]
+        },
+        {
+          "name": "navigation/language",
+          "structure": "components",
+          "dependency": ["navigation/base"]
+        },
+        {
+          "name": "navigation/main",
+          "structure": "components",
+          "dependency": ["navigation/base"]
+        },
+        {
+          "name": "navigation/pager",
+          "structure": "components",
+          "dependency": ["navigation/base"]
+        },
+        {
+          "name": "navigation/section",
+          "structure": "components",
+          "dependency": ["heading", "navigation/base"]
+        },
+        {
+          "name": "navigation/social",
+          "structure": "components",
+          "dependency": ["icon", "navigation/base"]
+        },
+        {
+          "name": "navigation/tab-navigation",
+          "structure": "components",
+          "dependency": ["navigation/base"]
+        },
+        {
+          "name": "offcanvas",
+          "structure": "components",
+          "dependency": ["cta"]
+        },
+        {
+          "name": "page-title",
+          "structure": "components",
+          "dependency": ["cta", "heading"]
+        },
+        {
+          "name": "process-list",
+          "structure": "components",
+          "dependency": ["heading"]
+        },
+        {
+          "name": "pull-quote",
+          "structure": "components",
+          "dependency": ["image"]
+        },
+        {
+          "name": "rating",
+          "structure": "components",
+          "dependency": []
+        },
+        {
+          "name": "slider",
+          "structure": "components",
+          "dependency": ["cta", "icon"]
+        },
+        {
+          "name": "stats-group",
+          "structure": "components",
+          "dependency": ["icon"]
         },
         {
           "name": "status",
           "structure": "components",
-          "required": true,
-          "dependency": []
+          "dependency": ["cta", "icon"]
         },
         {
-          "name": "tables",
+          "name": "table",
           "structure": "components",
-          "required": true,
           "dependency": []
         },
         {
           "name": "tabs",
           "structure": "components",
-          "dependency": ["button", "container"]
+          "dependency": ["cta", "heading"]
+        },
+        {
+          "name": "tags",
+          "structure": "components",
+          "dependency": ["icon"]
+        },
+        {
+          "name": "teaser",
+          "structure": "components",
+          "dependency": ["cta", "heading", "icon", "image", "text"]
         },
         {
           "name": "text",
           "structure": "components",
-          "required": true,
-          "dependency": ["container"]
-        },
-        {
-          "name": "text-with-image",
-          "structure": "components",
-          "dependency": ["container", "image", "link", "typography"]
-        },
-        {
-          "name": "typography",
-          "structure": "components",
-          "required": true,
           "dependency": []
+        },
+        {
+          "name": "text-with-media",
+          "structure": "components",
+          "dependency": ["cta", "heading", "image", "text", "video"]
+        },
+        {
+          "name": "tooltip",
+          "structure": "components",
+          "dependency": ["cta"]
         },
         {
           "name": "video",
           "structure": "components",
-          "required": true,
-          "dependency": []
+          "dependency": ["icon", "image"]
         }
       ]
     }

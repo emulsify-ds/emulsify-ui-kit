@@ -1,0 +1,28 @@
+@use '../../../base' as *;
+
+@include structure {
+  .breadcrumbs__list {
+    align-items: center;
+  }
+
+  .breadcrumbs__item {
+    display: flex;
+    gap: space(8);
+    align-items: center;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .breadcrumbs__link {
+    @include focus;
+
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
+  }
+
+  .breadcrumbs__separator {
+    flex: none;
+  }
+}

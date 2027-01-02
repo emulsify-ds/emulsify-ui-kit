@@ -1,0 +1,103 @@
+// Air skin for Forms.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/form-field' as field;
+@use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
+
+@include skin {
+  :where(.form-item__select, .form-select, .form-item select) {
+    @include field.control;
+
+    &:where([multiple], [size]:not([size='1'])) {
+      padding: space(8);
+    }
+  }
+
+  // Options inherit from the native picker. Keep the placement signal
+  // on the panel that owns the transform.
+  @property --local-forms-picker-origin {
+    inherits: false;
+    syntax: '*';
+  }
+
+  @supports (appearance: base-select) {
+    :where(.form-item__select, .form-select, .form-item select):where(
+      :not([multiple], [size])
+    ) {
+      @include interaction.panel(
+        picker,
+        $origin: var(--local-forms-picker-origin)
+      );
+
+      &::picker(select) {
+        --local-forms-picker-origin: var(--local-forms-picker-edge, top);
+        @include glass.glass(regular, always, $elevation: floating);
+        @include glass.edge(var(--forms-control-border, #{glass.hairline()}));
+
+        padding: 0.375rem;
+        border-width: var(--bw-sm);
+        border-radius: var(--r-lg);
+        color: var(--clr-body);
+      }
+
+      &::picker-icon {
+        @include state-transition(
+          (background-color, rotate),
+          $category: (feedback, spatial)
+        );
+
+        content: '';
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        background-color: var(--clr-heading);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m5 8 5 5 5-5'/%3E%3C/svg%3E")
+          center / contain no-repeat;
+
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          background-color: ButtonText;
+        }
+      }
+
+      &:open::picker-icon {
+        @include state-enter;
+
+        @include motion-safe {
+          rotate: 180deg;
+        }
+      }
+
+      optgroup:not(:first-child) {
+        border-block-start-color: var(--clr-border);
+      }
+
+      option {
+        @include state-transition(
+          (background-color, border-color),
+          $category: feedback
+        );
+
+        border-inline-start-width: var(--bw-md);
+        color: var(--clr-body);
+
+        &:enabled {
+          @include field.option(':checked');
+        }
+
+        &:checked {
+          font-weight: font-weight('primary-bold');
+        }
+
+        &:disabled {
+          color: var(--clr-secondary);
+        }
+
+        &::checkmark {
+          font-weight: font-weight('primary-bold');
+          color: var(--clr-link);
+        }
+      }
+    }
+  }
+}

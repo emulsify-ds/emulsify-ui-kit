@@ -1,0 +1,41 @@
+{
+  "name": "air",
+  "label": "Air",
+  "description": "Mona Sans, a violet support palette and glass surfaces.",
+  "assets": [
+    "assets/air",
+    "assets/fonts/mona-sans",
+    "assets/fonts/source-serif-4",
+    "assets/textures"
+  ],
+  "hooks": [
+    {
+      "name": "--glass-blur",
+      "type": "dimension",
+      "default": ["10px on controls", "14px on panels"],
+      "description": "Set the backdrop blur radius. Use 0 with 100% tint opacity for a solid surface."
+    },
+    {
+      "name": "--glass-saturation",
+      "type": "dimension",
+      "default": "160%",
+      "description": "Set the saturation of colors behind the glass."
+    },
+    {
+      "name": "--glass-opacity",
+      "type": "dimension",
+      "default": ["66% in light", "88% in dark"],
+      "description": "Set the regular tint opacity as a percentage."
+    },
+    {
+      "name": "--glass-hover-tint",
+      "type": "dimension",
+      "default": ["8% in light", "12% in dark"],
+      "description": "Set the percentage of link color mixed into regular, control and clear glass on hover and keyboard focus."
+    },
+    {
+      "name": "--glass-shadow",
+      "description": "Replace the inset rims, glow and outer shadow together. To change only depth, edit --el-flat for joined surfaces, --el-raised for cards, --el-lifted for hover and focus, --el-floating for menus or --el-modal for dialogs."
+    }
+  ]
+}

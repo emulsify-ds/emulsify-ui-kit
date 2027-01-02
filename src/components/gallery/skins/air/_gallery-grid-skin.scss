@@ -1,0 +1,87 @@
+// Air skin for Gallery.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/glass';
+@use '../../../../skins/air/lib/interaction';
+
+@include skin {
+  .gallery__offcanvas > .offcanvas__trigger {
+    // The photo covers the button's own paint. Press its visible affordance too.
+    @include interaction.press(
+      media,
+      $target: ' .gallery__expand',
+      $properties: null
+    );
+
+    border-radius: var(--r-md);
+  }
+
+  .gallery__thumbnail {
+    border-radius: var(--r-md);
+
+    img {
+      @include state-transition(
+        (filter, scale),
+        $category: (feedback, spatial)
+      );
+
+      // The thumbnail already clips the image, including while it scales.
+      border-radius: 0;
+    }
+
+    @include interaction.states using ($state) {
+      .offcanvas__trigger#{$state} & img {
+        @include state-enter;
+
+        filter: brightness(0.78);
+
+        @include motion-safe {
+          scale: 1.04;
+        }
+      }
+    }
+  }
+
+  .gallery__expand {
+    @include state-transition(
+      (opacity, background-color, box-shadow),
+      $category: (feedback, feedback, spatial)
+    );
+    @include glass.glass(
+      media,
+      always,
+      $paint: var(--gallery-background-color-expand, #{glass.paint(media)}),
+      $solid-paint: var(--gallery-background-color-expand, black)
+    );
+    @include glass.inset-control-edge(glass.control-edge(white));
+
+    inline-size: max(44px, 2.75rem);
+    block-size: max(44px, 2.75rem);
+    border-radius: var(--gallery-border-radius-expand, var(--r-md));
+    color: var(--gallery-color-expand, white);
+    color-scheme: var(--clr-scheme);
+
+    .offcanvas__trigger:focus-visible & {
+      @include glass.media-focus;
+    }
+
+    @include interaction.states using ($state) {
+      .offcanvas__trigger#{$state} & {
+        @include state-enter(
+          $press: (
+            opacity,
+            background-color,
+            box-shadow,
+          )
+        );
+        @include glass.glass-hover(
+          media,
+          $paint: var(
+              --gallery-background-color-expand,
+              #{glass.paint(media, $hover: true)}
+            )
+        );
+      }
+    }
+  }
+}

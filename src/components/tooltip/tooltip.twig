@@ -1,0 +1,105 @@
+{#
+ # Names a control or explains it in a small popover.
+ #
+ # Props:
+ # - tooltip__id: Unique ID of the popover on this page.
+ # - tooltip__type: Show a short plain label or a rich explanation.
+ # - tooltip__placement: Preferred side of the control. Start and end follow the writing direction.
+ # - tooltip__text: One short line of plain text for the control.
+ # - tooltip__label: Name of the info button and of a rich group without a heading.
+ # - tooltip__heading: Optional title for a rich tooltip.
+ # - tooltip__actions: Up to two links or buttons after the explanation.
+ # - tooltip__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - tooltip__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - tooltip__modifiers: BEM modifiers for the component.
+ # - tooltip__additional_classes: Extra class names for the component.
+ # - tooltip__attributes: Plain map of caller attributes for the outermost element.
+ #
+ # Slots:
+ # - tooltip__trigger_content: One rendered button or, for plain text, a link. Not formatted.
+ # - tooltip__content: Short rendered explanation for a rich tooltip. Not formatted.
+ #}
+{% import '@base/_url.twig' as urls %}
+{% set rich = tooltip__type == 'rich' %}
+{% set label = tooltip__label|default('More information') %}
+{% set heading = tooltip__heading|default('')|trim %}
+{% set trigger -%}
+  {%- block tooltip__trigger_content -%}{{ tooltip__trigger_content }}{%- endblock -%}
+{%- endset %}
+{% set explanation -%}
+  {%- block tooltip__content -%}{{ tooltip__content }}{%- endblock -%}
+{%- endset %}
+{% set actions = [] %}
+{% for item in tooltip__actions|default([]) %}
+  {% set url = item.url|default('')|trim %}
+  {% if actions|length < 2 and item.text|default('')|trim and (not url or urls.is_safe(url, ['http', 'https', 'mailto', 'tel']) == 'safe') %}
+    {% set actions = actions|merge([item]) %}
+  {% endif %}
+{% endfor %}
+
+{% if not tooltip__id or (rich ? (not heading and explanation is empty and actions is empty) : (not tooltip__text|default('')|trim or trigger is empty)) %}
+  {{ trigger }}
+{% else %}
+  {% set tooltip__base_class = tooltip__base_class|default('tooltip') %}
+  {% set tooltip__attributes = tooltip__attributes|default([]) %}
+  {% set classes = tooltip__attributes.class|default([]) %}
+  {% set classes = classes is iterable ? classes : [classes] %}
+  {% set classes = tooltip__additional_classes|default([])|merge(classes)|merge(['js-tooltip'])|merge(tooltip__blockname ? [tooltip__base_class] : []) %}
+  {% set tooltip__attributes = tooltip__attributes|merge({
+    class: bem(tooltip__base_class, tooltip__modifiers|default([]), tooltip__blockname|default(''), classes),
+    'data-tooltip-type': rich ? 'rich' : 'plain',
+    'data-tooltip-placement': tooltip__placement in ['below', 'start', 'end'] ? tooltip__placement : 'above',
+  }) %}
+  <div {{ add_attributes(tooltip__attributes) }}>
+    {% if trigger is not empty %}
+      {{ trigger }}
+    {% else %}
+      {{ include('emulsify-ui-kit:cta', {
+        cta__element: 'button',
+        cta__modifiers: ['clean'],
+        cta__size: 'small',
+        cta__icon: 'circle-info',
+        cta__additional_classes: [tooltip__base_class ~ '__trigger'],
+        cta__attributes: { 'aria-label': label, popovertarget: tooltip__id },
+      }, with_context: false) }}
+    {% endif %}
+    {% set tooltip__panel_attributes = {
+      class: bem('panel', [], tooltip__base_class, ['js-tooltip__panel']),
+      id: tooltip__id,
+      popover: rich ? 'auto' : 'hint',
+      role: rich ? 'group' : null,
+      'aria-labelledby': rich and heading ? tooltip__id ~ '-heading' : null,
+      'aria-label': rich and not heading ? label : null,
+    } %}
+    <div {{ add_attributes(tooltip__panel_attributes) }}>
+      {% if rich %}
+        {% if heading %}
+          {% set tooltip__heading_attributes = { class: bem('heading', [], tooltip__base_class), id: tooltip__id ~ '-heading' } %}
+          <p {{ add_attributes(tooltip__heading_attributes) }}>{{ heading|e('html', null, true) }}</p>
+        {% endif %}
+        {% if explanation is not empty %}
+          {% set tooltip__content_attributes = { class: bem('content', [], tooltip__base_class) } %}
+          <div {{ add_attributes(tooltip__content_attributes) }}>{{ explanation }}</div>
+        {% endif %}
+        {% if actions is not empty %}
+          {% set tooltip__actions_attributes = { class: bem('actions', [], tooltip__base_class) } %}
+          <div {{ add_attributes(tooltip__actions_attributes) }}>
+            {% for action in actions %}
+              {{ include('emulsify-ui-kit:cta', {
+                cta__element: action.url|default('')|trim ? 'a' : 'button',
+                cta__text: action.text,
+                cta__url: action.url,
+                cta__button_type: action.button_type,
+                cta__attributes: action['attributes'],
+                cta__modifiers: ['clean'],
+                cta__size: 'small',
+              }, with_context: false) }}
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% else %}
+        {{ tooltip__text|e('html', null, true) }}
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

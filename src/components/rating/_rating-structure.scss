@@ -1,0 +1,23 @@
+@use '../../base' as *;
+
+@include structure {
+  .rating {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25em 0.5em;
+    align-items: center;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .rating__stars {
+    display: none;
+  }
+
+  a.rating__count {
+    display: flex;
+    align-items: center;
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
+  }
+}

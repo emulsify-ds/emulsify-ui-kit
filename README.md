@@ -1,129 +1,151 @@
-[![Emulsify Design System](https://user-images.githubusercontent.com/409903/170579210-327abcdd-2c98-4922-87bb-36446a4cc013.svg)](https://www.emulsify.info/)
+# Emulsify UI Kit 2.0
 
-# Emulsify UI kit vision
+Build a Drupal or WordPress theme from Twig components you can try in [Storybook](https://emulsify-ds.github.io/emulsify-ui-kit/). Designers can compare layouts and colors there, from a single button to a complete listing page. Developers can use the same templates for the preview and the site. Standalone Twig support is experimental.
 
-The Emulsify UI Kit is a tool for designers and front-end engineers to build high-quality user interfaces effectively and efficiently while maintaining WCAG 2.2 AA standards and project performance goals.
+![Three treatments of the same workshop card. Air has rounded corners and a shadow, Classic has a gray panel, and Structure only uses browser defaults.](docs/skins.webp)
 
-The Emulsify UI Kit gives users access to a library of prebuilt tokens and components that follow accessibility best practices and are easy to customize. The components in the kit are fully responsive, carefully designed, and can be implemented for modification in every project.
+[Upgrade from 1.x](docs/migration-2.0.md#upgrade-in-order) · [Add the kit to an existing project](docs/existing-projects.md) · [Contribute](#contributing-to-this-ui-kit)
 
-## The goals of the Emulsify UI Kit are to
+## Get started
 
-- Create efficiency in the user interface design process
-- Establish consistency in user interface design
-- Maintain high accessibility standards
+### Requirements
 
-The Emulsify UI Kit has two distinct building blocks: the Figma and the code repo. These two items are kept in alignment for a seamless experience.
-
-## What the Emulsify UI Kit is not
-
-- Handcuffs. If using the kit is a barrier to a successful project, do what you need to for your project to be successful and provide feedback on why the kit was a barrier.
-- A "default" visual design. Your visual design work should be tailor-made for each of your clients.
-
-## There are two parts of this UI Kit
-
-- [Figma UI Kit](https://www.figma.com/community/file/1141071510618977331)
-- [Storybook](emulsify-ds.github.io/emulsify-ui-kit/)
-
-## Two ways to get started
+Use Node.js 26.13.0 or later, Git and a [supported browser](AGENTS.md#browser-support). This quick start targets UI Kit 2.0.0 and starters that include Emulsify Core 5.0.0 and the kit’s token scripts. For a starter with Core 4 or without `tokens:build`, follow [Start from today’s starters](#start-from-todays-starters) instead.
 
 ### Use the Emulsify CLI
 
-Instructions to come. TKTK
+Install the CLI once.
 
-### Deploy to Netlify
-
-This will make your own copy of the repo and push the code to Netlify, where you can review the UI kit.
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/emulsify-ds/emulsify-ui-kit)
-
-## Connecting components with Figma
-
-First, get your own copy of the [Emulsify UI kit](https://www.figma.com/community/file/1141071510618977331) from the Figma community.
-
-The strength of this UI kit leans on its connection with Figma via [Tokens Studio](https://tokens.studio/).
-
-To connect the Figma file with your code, [see the instructions in the Tokens Studio documentation](https://docs.tokens.studio/sync/github).
-
-## Creating a component
-
-A complete component meets the following criteria:
-
-1. Design tokens are defined as their own set in Figma, in the Token Studio plugin, and they use references to values defined in `semantic` as much as possible.
-2. The component has an independent frame in Figma.
-3. The component's CSS file uses the generated design tokens as much as possible. See button example below.
-4. A component's story connects to the corresponding Figma frame, defined in `.storybook/configma.json`.
-5. The component passes WCAG 2 AA.
-
-## Example component
-
-The [button component](https://emulsify-ds.github.io/emulsify-ui-kit/?path=/story/components-button--button) serves as an example of how variables are used to connect Figma with the code.
-
-```css
-.button {
-  background-color: var(--button-color-bkg);
-  padding: var(--button-padding-y) var(--button-padding-x);
-  color: var(--button-color-label);
-  border-radius: var(--button-radius);
-  border: var(--button-border-width-border) solid var(--button-border-color);
-  font-size: var(--font-size-small);
-  font-weight: var(--button-font-weight-label);
-  text-transform: var(--button-text-case);
-  text-decoration: none;
-
-  &:hover,
-  &.button--hover {
-    background-color: var(--button-color-bkg-hover);
-    padding: var(--button-padding-y-hover) var(--button-padding-x-hover);
-    border: var(--button-border-width-border-hover) solid var(
-        --button-border-color-hover
-      );
-    color: var(--button-color-label-hover);
-    text-decoration: underline;
-    text-transform: var(--button-text-case);
-  }
-
-  &:focus,
-  &.button--focus {
-    padding: var(--button-padding-y-focus) var(--button-padding-x-focus);
-    color: var(--button-color-label-focus);
-    border: var(--button-border-width-border-focus) solid var(
-        --button-border-color-focus
-      );
-    outline: var(--button-border-width-outline-focus) solid var(
-        --button-color-outline-focus
-      );
-    text-transform: var(--button-text-case);
-  }
-}
+```sh
+npm install -g @emulsify/cli@2.6.0
 ```
 
-### Naming tokens
+Choose **one** command. Each creates a theme called Harbor in a new `harbor` directory.
 
-See [this whiteboard](https://www.figma.com/file/l6MIPQCewbIJoKvZpxhAwr/Token-Naming?node-id=0%3A1&t=5IaZF2ZNEoruxEld-1) that outlines the preferred naming convention for design tokens.
+| Platform | Where to start | Create the theme |
+| --- | --- | --- |
+| Drupal | Your site’s `themes/custom/` | `emulsify init Harbor . --platform drupal --yes` |
+| WordPress | `wp-content/themes/` | `emulsify init Harbor . --platform wordpress --yes` |
+| Standalone Twig | An empty directory | `emulsify init Harbor . --platform none --yes` |
 
-### Connecting a component's story to the corresponding Figma frame
+Enter the theme and install the components. For a different skin or a smaller install, [choose the flags](#theme-the-project) before running the install command.
 
-1. In Figma, select the frame to share and activate the Share button (in the upper right hand corner).
-2. In the share modal make sure that "Link to selected frame" is checked and activate "Copy link".
-3. Open `.storybook/configma.json` and confirm the following:
-4. Using this example: `https://www.figma.com/file/[FIGMA_FILE_ID]/[FIGMA_FILE_NAME]?node-id=[NODE_ID]`
-5. Confirm that `url` has the correct `FIGMA_FILE_ID` and `FIGMA_FILE_NAME`.
-6. Add your component name to the file as a key with the `NODE_ID` being the value.
-7. Import `configma.json` into your story.
-8. In the parameters of your story, include `figma.$KEY` as shown below.
-
-```js
-Button.parameters = {
-  design: {
-    type: 'figma',
-    url: figma.url + figma.button,
-  },
-};
+```sh
+cd harbor
+emulsify system install emulsify-ui-kit --all --yes
+npm run tokens:build
+npm run build
+npm run storybook
 ```
+
+Open `http://localhost:6006/`, choose **Components → Accordion** and open an item with Enter. In **Docs**, try the live example and scroll down for the Twig and controls. Stop Storybook with Ctrl+C. Commit `project.emulsify.json`, `emulsify.lock.json` and `package-lock.json` together so the CLI can preserve edits on reinstall.
+
+### Use installed components
+
+Copy the example from a component’s **Integration** section. Use your theme’s machine name in the component ID. For Harbor, a link to the events page looks like this.
+
+```twig
+{{ include('harbor:cta', {
+  cta__text: 'View events',
+  cta__url: '/events',
+}, with_context: false) }}
+```
+
+Run `emulsify component list --installed` to see what your theme has. The CLI also installs [a guide for agents](docs/agents/using-the-kit.md) at `docs/emulsify-ui-kit.md`, beside the skin and colorway guides.
+
+[Find installed components and their props](docs/existing-projects.md#use-installed-components) · [Choose components by task](docs/storybook-conventions.md#patterns)
+
+### Drupal
+
+Use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2 or later. Enable the theme and [deploy the generated Single Directory Components and shared assets](docs/migration-2.0.md#deploy-the-drupal-build). With Emulsify Tools 2.3, editors can [place 12 of the kit’s components in Drupal Canvas](docs/canvas.md).
+
+### WordPress
+
+Use the Emulsify WordPress 2.1.0 parent with Timber 2.x. Activate the child theme and [check its styles and scripts](docs/wordpress.md).
+
+### Standalone Twig
+
+The build supplies templates and assets. Your application supplies Twig 3, a loader and two helpers. [Set up standalone Twig](docs/standalone-twig.md)
+
+### Load component behaviors outside Drupal
+
+Load the kit’s behavior shim before the component scripts. In WordPress, [enqueue it from the child theme](docs/wordpress.md#load-scripts-and-styles).
+
+#### On a standalone page
+
+[Load the shim and module scripts in order](docs/standalone-twig.md#on-a-standalone-page).
+
+## Theme the project
+
+A **skin** sets type, shape, motion and surface treatments. A **colorway** supplies light and dark colors for a section. Add these options to `emulsify system install`. Keep `--all` for every component. For an interactive choice of components, run `emulsify system install` without a system name or flags.
+
+| To get | Install flags |
+| --- | --- |
+| Air with Mona Sans and all four colorways | Default |
+| Classic with Inter | `--skin classic` |
+| Only Cast Iron and Sea Salt | `--colorways cast-iron,sea-salt` |
+| System colors and layout without a skin | `--skin none --colorways none` |
+| Optional Storybook tools or guides | `--extras tools`, `--extras guides` or `--extras all` |
+
+### Start with structure only
+
+Keep layout, focus indicators, keyboard behavior and accessible fallbacks. Supply your own typography and finishes. [Build a skin](docs/agents/create-a-skin.md) · [Create a colorway](docs/agents/create-a-colorway.md)
+
+### Preview colorways in Storybook
+
+Use **Skin**, **Container Colorway** and **Container Colorway Variation** in the toolbar. To use the same colors on your site, [choose a colorway for a section](docs/existing-projects.md#choose-colors-for-a-section).
+
+#### Choose Storybook tools
+
+Add Icon Browser, Skin Builder or Colorway Builder with `emulsify extra add tools` for all three or [install one tool](docs/existing-projects.md#choose-storybook-tools). Restart Storybook.
+
+#### Choose Storybook guides
+
+[Choose among ten guides](docs/existing-projects.md#choose-storybook-guides) or run `emulsify extra add guides` for all of them, including eight Patterns pages with working examples.
+
+### Rebuild tokens in an installed theme
+
+After a change, run `npm run tokens:build` and `npm run tokens:check`, then rebuild the theme. [Install the token scripts](docs/existing-projects.md#rebuild-tokens-in-an-installed-theme) · [Styling and tokens](docs/styling.md)
+
+### Connecting components with Figma
+
+The Figma Community file covers 1.x. [Find the 2.0 token sources and link a frame](docs/existing-projects.md#connecting-components-with-figma).
+
+## Start from today's starters
+
+[Existing projects](docs/existing-projects.md) covers older starters and custom themes. Keep your lockfile and check local changes before reinstalling.
+
+### 1. Create one project
+
+[Choose a starter and enter its directory](docs/existing-projects.md#1-create-one-project). Skip this if you already have a theme.
+
+### 2. Install the kit and replace the build tools
+
+[Update Node, Core and the build scripts](docs/existing-projects.md#2-install-the-kit-and-replace-the-build-tools) if your starter still uses Core 4.
+
+### 3. Enable Storybook and build
+
+[Connect the kit to an existing Storybook](docs/existing-projects.md#3-enable-storybook-and-build) with two configuration files.
+
+### 4. Wire the project to its platform
+
+[Load the built assets and check a page](docs/existing-projects.md#4-wire-the-project-to-its-platform). Try the Accordion with a keyboard, then reload with JavaScript off and check that the answer is still readable.
 
 ## Contributing to this UI Kit
 
-To come. TKTK
+[Emulsify](https://www.emulsify.info/) · [Twig conventions](docs/twig-conventions.md) · [JavaScript](docs/javascript.md) · [Component packages](docs/component-npm-packages.md)
+
+To fix a bug or suggest a component, start with the [contribution guide](CONTRIBUTING.md). It explains how to work on the kit locally, [choose checks](docs/testing.md) and request a review. Read the [code of conduct](CODE_OF_CONDUCT.md) and [report security issues privately](SECURITY.md#reporting-a-vulnerability).
+
+[Component contract](docs/component-contract.md) · [Design decisions](docs/design-decisions.md) · [Release process](docs/releasing.md)
+
+## License
+
+Emulsify UI Kit is free software. You can redistribute it and change it under the terms of the GNU General Public License, version 2 or, at your option, any later version. [GPL-2.0-or-later](LICENSE)
+
+### Third-party files and notices
+
+See [asset sources, licenses and credits](docs/asset-sources.md) before reusing artwork, fonts, sample media or bundled code.
 
 ### Contributors
 

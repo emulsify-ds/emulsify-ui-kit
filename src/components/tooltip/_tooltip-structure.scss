@@ -1,0 +1,125 @@
+@use '../../base' as *;
+
+@include structure {
+  .tooltip {
+    display: inline-flex;
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  .tooltip > .tooltip__trigger {
+    min-inline-size: target-size(32);
+    min-block-size: target-size(32);
+
+    @media (pointer: coarse) {
+      min-inline-size: target-size(44);
+      min-block-size: target-size(44);
+    }
+  }
+
+  .tooltip__panel {
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: min(15rem, 100vw - 16px);
+    max-block-size: calc(100dvh - 16px);
+    border: 1px solid CanvasText;
+    color: CanvasText;
+    text-align: start;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    background-color: Canvas;
+  }
+
+  .tooltip[data-tooltip-type='rich'] > .tooltip__panel {
+    // The fixed containing block excludes a visible scrollbar. 100vw does not.
+    min-inline-size: min(16rem, var(--local-tooltip-span, 100%) - 16px);
+    max-inline-size: min(20rem, 100% - 16px);
+  }
+
+  .tooltip__heading {
+    margin: 0;
+  }
+
+  .tooltip__content {
+    > :first-child {
+      margin-block-start: 0;
+    }
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .tooltip__actions {
+    display: flex;
+    gap: space(16);
+    align-items: center;
+  }
+
+  @supports not selector(:popover-open) {
+    // Keep the explanation available inline when disclosure is unavailable.
+    .tooltip > .tooltip__trigger,
+    .tooltip[data-tooltip-type='plain'] > .tooltip__panel {
+      display: none;
+    }
+  }
+
+  // The wrapper takes its size from its one control. Scope its anchor so
+  // identical rows in a table always open beside their own control.
+  @supports (position-area: block-start) and
+    (position-try-fallbacks: flip-block) and (anchor-scope: --tooltip) {
+    .tooltip {
+      anchor-name: --tooltip;
+      anchor-scope: --tooltip;
+    }
+
+    @position-try --tooltip-above {
+      position-area: block-start;
+    }
+
+    .tooltip__panel {
+      inset: auto;
+      position-anchor: --tooltip;
+      position-area: block-start;
+      position-try-fallbacks: flip-block;
+
+      // Try the other side before scrolling a tall explanation. In each
+      // candidate area 100% is the space between the control and the edge.
+      max-block-size: max(50dvh - anchor-size(height) / 2 - 16px, 100% - 16px);
+      margin: 8px;
+    }
+
+    :where(.tooltip[data-tooltip-placement='below']) > .tooltip__panel {
+      position-area: block-end;
+    }
+
+    .tooltip:where(
+        [data-tooltip-placement='start'],
+        [data-tooltip-placement='end']
+      )
+      > .tooltip__panel {
+      // Keep the minimum when the candidate area is narrow so the browser
+      // tries the opposite side before it moves the explanation above.
+      --local-tooltip-span: 100vw;
+
+      position-area: inline-start;
+      position-try-fallbacks:
+        flip-inline,
+        --tooltip-above,
+        --tooltip-above flip-block;
+    }
+
+    .tooltip:where([data-tooltip-placement='end']) > .tooltip__panel {
+      position-area: inline-end;
+    }
+  }
+
+  .tooltip > .tooltip__panel[data-tooltip-positioned] {
+    inset: var(--local-tooltip-top) auto auto var(--local-tooltip-left);
+    position-area: none;
+    max-block-size: var(--local-tooltip-height, calc(100dvh - 16px));
+    margin: 0;
+  }
+}

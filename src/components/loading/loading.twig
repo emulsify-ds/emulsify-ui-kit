@@ -1,0 +1,103 @@
+{#
+ # Shows a wait or a measurable percentage of a task.
+ #
+ # Props:
+ # - loading__style: Show a turning arc, orbit, changing dash or progress bar.
+ # - loading__label: Accessible name describing what is loading.
+ # - loading__show_label: Show the name below the ring or above the bar.
+ # - loading__size: Set the ring diameter or bar thickness.
+ # - loading__value: Percentage complete for a bar. Omit for unknown progress.
+ # - loading__show_value: Print the percentage above a bar with known progress.
+ # - loading__message: Describe the current operation below the bar.
+ # - loading__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - loading__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - loading__modifiers: BEM modifiers for the component.
+ # - loading__additional_classes: Extra class names for the component.
+ # - loading__attributes: Plain map of caller attributes for the outermost element.
+ #}
+{% set loading__base_class = loading__base_class|default('loading') %}
+{% set loading__attributes = loading__attributes|default([]) %}
+{% set loading__classes = loading__attributes.class|default([]) %}
+{% if loading__classes is not iterable %}
+  {% set loading__classes = [loading__classes] %}
+{% endif %}
+{% set loading__classes = loading__additional_classes|default([])|merge(loading__classes)|merge(loading__blockname ? [loading__base_class] : []) %}
+{% set style = loading__style in ['orbit', 'dash', 'bar'] ? loading__style : 'arc' %}
+{% set label = loading__label|default('')|trim|default('Loading') %}
+{% set loading__attributes = loading__attributes|merge({
+  class: bem(loading__base_class, loading__modifiers, loading__blockname, loading__classes),
+  'data-loading-style': style,
+  'data-loading-size': loading__size in ['small', 'large'] ? loading__size : 'medium',
+  'data-loading-show-label': loading__show_label ? 'true' : null,
+}) %}
+<div {{ add_attributes(loading__attributes) }}>
+  {% if style == 'bar' %}
+    {% set bar_id = loading__attributes.id|default('loading-' ~ label|url_encode) %}
+    {# Accept zero, but never put arbitrary input into the inline style. #}
+    {% set known = loading__value is defined and loading__value is not null and loading__value matches '/^[0-9]+([.][0-9]+)?$/' and loading__value <= 100 %}
+    {% set loading__label_attributes = {
+      class: bem('label', [], loading__base_class),
+      id: bar_id ~ '-label',
+    } %}
+    <div {{ add_attributes(loading__label_attributes) }}>{{ label }}</div>
+    {% set loading__percentage_attributes = {
+      class: bem('percentage', [], loading__base_class),
+      'aria-hidden': 'true',
+    } %}
+    <div {{ add_attributes(loading__percentage_attributes) }}>{% if known and loading__show_value %}{{ loading__value }}%{% endif %}</div>
+    {% set loading__track_attributes = {
+      class: bem('track', [], loading__base_class),
+      role: 'progressbar',
+      'aria-labelledby': bar_id ~ '-label',
+      'aria-describedby': bar_id ~ '-message',
+      'aria-valuenow': known ? loading__value ~ '' : null,
+      'aria-valuemin': known ? '0' : null,
+      'aria-valuemax': known ? '100' : null,
+    } %}
+    <div {{ add_attributes(loading__track_attributes) }}>
+      {% set loading__fill_attributes = {
+        class: bem('fill', [], loading__base_class),
+        style: known ? '--loading-value: ' ~ loading__value ~ '%' : null,
+      } %}
+      <div {{ add_attributes(loading__fill_attributes) }}></div>
+    </div>
+    {% set loading__message_attributes = {
+      class: bem('message', [], loading__base_class),
+      id: bar_id ~ '-message',
+    } %}
+    <div {{ add_attributes(loading__message_attributes) }}>{{ loading__message }}</div>
+  {% else %}
+    {% set loading__ring_attributes = {
+      class: bem('ring', [], loading__base_class),
+      viewBox: '0 0 32 32',
+      focusable: 'false',
+      role: 'progressbar',
+      'aria-label': label,
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': '3',
+    } %}
+    <svg {{ add_attributes(loading__ring_attributes) }}>
+      {% if style != 'arc' %}
+        {% set loading__rail_attributes = {
+          class: bem('rail', [], loading__base_class),
+          cx: 16, cy: 16, r: style == 'orbit' ? 10 : 14,
+        } %}
+        <circle {{ add_attributes(loading__rail_attributes) }} />
+      {% endif %}
+      {% set loading__stroke_attributes = {
+        class: bem('stroke', [], loading__base_class),
+        cx: 16, cy: 16, r: 14,
+        pathLength: 100,
+        'stroke-dasharray': style == 'arc' ? '25 75' : '16 84',
+        'stroke-linecap': 'round',
+      } %}
+      <circle {{ add_attributes(loading__stroke_attributes) }} />
+    </svg>
+    {% set loading__label_attributes = {
+      class: bem('label', [], loading__base_class),
+      'aria-hidden': 'true',
+    } %}
+    <div {{ add_attributes(loading__label_attributes) }}>{{ label }}</div>
+  {% endif %}
+</div>

@@ -1,0 +1,37 @@
+@use '../../../../base' as *;
+@use '../../cta-options';
+
+@include skin {
+  .cta {
+    @include cta-options.appearance;
+
+    gap: var(--cta-gap, #{space(8)});
+    color: var(--cta-color, var(--local-cta-ink, var(--clr-link)));
+
+    &:is([data-cta-variant='primary'], [data-cta-variant='secondary']) {
+      padding: var(--cta-padding, #{space(8)} #{space(16)});
+      border: var(--bw-sm) solid var(--cta-border-color, currentColor);
+      border-radius: var(--cta-border-radius, var(--r-md));
+      text-decoration: none;
+    }
+
+    &[data-cta-variant='primary'] {
+      color: var(--cta-color, var(--local-cta-ink, var(--clr-background)));
+      background-color: var(--cta-background-color, var(--clr-link));
+    }
+
+    &:where(a[href], button:enabled:not([data-cta-busy])) {
+      &:is(:hover, :focus-visible) {
+        text-decoration: underline;
+      }
+
+      &:active {
+        text-decoration-thickness: 0.15em;
+      }
+    }
+
+    &:disabled {
+      opacity: var(--op-60);
+    }
+  }
+}

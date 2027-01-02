@@ -1,0 +1,8 @@
+// Classic styles Icon.
+@use '../../../../base' as *;
+
+@include skin {
+  :where(.icon) {
+    --local-icon-size: #{space(24)};
+  }
+}

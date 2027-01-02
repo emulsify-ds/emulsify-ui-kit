@@ -1,0 +1,58 @@
+// Classic styles Main Navigation.
+
+@use '../../../../../base' as *;
+@use '../../mega';
+@use '../../../../../skins/classic/lib/interaction';
+
+@include skin {
+  @include mega.panel;
+
+  :where(.js-main-nav) {
+    .base-menu__link {
+      @include interaction.press;
+
+      color: var(--main-color-link, var(--clr-link));
+      text-decoration: none;
+
+      &[aria-current='page'] {
+        font-weight: font-weight('primary-bold');
+      }
+    }
+
+    .base-menu__toggle.cta {
+      border-radius: var(--r-sm);
+      color: var(--clr-link);
+      background: var(--base-menu-toggle-background, transparent);
+
+      &:is(:hover, :focus-visible) {
+        background: color-mix(
+          in srgb,
+          var(--clr-link) 10%,
+          var(--clr-background)
+        );
+      }
+    }
+  }
+
+  .main-nav__link {
+    &:where(:hover, :focus-visible) {
+      color: var(--main-color-link-hover, var(--clr-link-hover));
+    }
+  }
+
+  [data-menu-mode='inline'] .main-nav__menu-list--level-1 {
+    @include layer-surface($background-color: null);
+
+    border: var(--bw-sm) solid var(--main-border-color-panel, var(--clr-border));
+    color: inherit;
+    background: var(--main-nav-panel-background, var(--clr-layer));
+
+    &:not([data-menu-mega]) {
+      border-radius: var(--main-border-radius-panel, var(--r-sm));
+    }
+  }
+
+  .main-nav:not([data-menu-mode='inline']) li > .main-nav__menu-list {
+    border-inline-start: var(--bw-sm) solid var(--clr-border);
+  }
+}

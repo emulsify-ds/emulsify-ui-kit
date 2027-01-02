@@ -1,0 +1,40 @@
+// Classic styles Pager.
+
+@use '../../../../../base' as *;
+@use '../../../../../skins/classic/lib/interaction';
+
+@include skin {
+  .pager__items {
+    color: var(--pager-color, var(--clr-body));
+  }
+
+  .pager__item--ellipsis {
+    padding-inline: space(8);
+  }
+
+  .pager__link {
+    @include numeric;
+    @include interaction.press($properties: null);
+
+    padding-inline: space(4);
+    border-radius: var(--pager-border-radius, var(--r-sm));
+
+    &[aria-current='page'] {
+      border-color: var(--pager-border-color-current, var(--clr-link));
+      font-weight: var(
+        --pager-font-weight-current,
+        #{font-weight('primary-bold')}
+      );
+    }
+
+    @include motion-safe {
+      transition:
+        color motion-duration(feedback) $motion-easing-exit,
+        box-shadow motion-duration(spatial) $motion-easing;
+
+      &:where(:hover, :focus-visible) {
+        transition-timing-function: $motion-easing-enter, $motion-easing;
+      }
+    }
+  }
+}

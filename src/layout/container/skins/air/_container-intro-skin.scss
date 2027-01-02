@@ -1,0 +1,35 @@
+// Air skin for Container.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/interaction';
+
+@include skin {
+  .container__overline {
+    @include overline;
+  }
+
+  .container__heading {
+    color: var(--clr-heading);
+  }
+
+  @each $level, $style in (2: 'h2', 3: 'h3', 4: 'h4', 5: 'h5', 6: 'h5') {
+    h#{$level}.container__heading {
+      @include typography($style);
+    }
+  }
+
+  .container__subheading {
+    @include body-l;
+  }
+
+  .container__link {
+    @include interaction-transition(color, $category: feedback);
+
+    color: var(--clr-link);
+    text-decoration: underline;
+
+    @include interaction.highlight {
+      color: var(--clr-link-hover);
+    }
+  }
+}

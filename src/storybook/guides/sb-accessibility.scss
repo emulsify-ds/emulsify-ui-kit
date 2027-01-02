@@ -1,0 +1,108 @@
+.sbdocs-content :is(.sb-status-key, .sb-a11y-matrix) {
+  overflow: auto;
+  color: CanvasText;
+
+  // Match Storybook's light Docs theme even when the canvas prefers dark.
+  color-scheme: light;
+
+  &:focus-visible,
+  a:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 2px;
+  }
+
+  table {
+    border-spacing: 0;
+  }
+
+  tr :is(th, td) {
+    padding: 0.625rem;
+    border-block-end: 1px solid
+      color-mix(in srgb, currentcolor 20%, transparent);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  @media (width < 36rem) {
+    // Reclaim some of the Docs gutter for a row heading and one full result.
+    margin-inline: -1.5rem;
+  }
+}
+
+.sb-a11y-matrix {
+  scroll-padding-inline-start: 9rem;
+  max-block-size: 70vh;
+
+  table {
+    display: table;
+    table-layout: fixed;
+    border-collapse: separate;
+    inline-size: 100%;
+    min-inline-size: 59rem;
+    line-height: 1.45;
+    text-align: start;
+  }
+
+  caption {
+    max-inline-size: calc(100vw - 5rem);
+    padding-block-end: 0.75rem;
+    font-weight: 600;
+    text-align: start;
+  }
+
+  tr :is(th, td) {
+    overflow-wrap: anywhere;
+  }
+
+  th {
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  th[scope='row'],
+  thead th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    border-inline-end: 1px solid
+      color-mix(in srgb, currentcolor 20%, transparent);
+  }
+
+  th[scope='rowgroup'] {
+    background: color-mix(in srgb, CanvasText 10%, Canvas);
+  }
+
+  small {
+    display: block;
+    font-size: 0.875em;
+  }
+
+  time {
+    white-space: nowrap;
+  }
+
+  // At high zoom, leave the short viewport free for reading the cells.
+  @media (height >= 32rem) {
+    scroll-padding-block-start: 8rem;
+
+    thead th {
+      position: sticky;
+      z-index: 1;
+      inset-block-start: 0;
+    }
+
+    thead th:first-child {
+      z-index: 2;
+    }
+  }
+
+  @media (width < 28rem) {
+    table {
+      min-inline-size: 55rem;
+    }
+
+    th[scope='row'],
+    thead th:first-child {
+      inline-size: 7.75rem;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+.sb-pattern-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16, 1rem);
+  /* Keep focus outlines inside the preview, even on full-width fields. */
+  margin-inline: 1rem;
+}
+
+.sb-pattern-example__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12, 0.75rem);
+}
+
+/* Keep the two actions together when the heading font finishes loading. */
+@container (width < 22rem) {
+  .sb-pattern-example__row > h1:has(+ .cta) {
+    min-inline-size: min(100%, 10rem);
+  }
+}

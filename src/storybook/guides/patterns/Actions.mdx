@@ -1,0 +1,90 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import PatternCanvas from './PatternCanvas.component.js';
+
+<Meta title="Guides/Patterns/Actions" />
+
+<main className="sb-pattern-guide">
+
+# Actions
+
+Help people spot the next step, find other actions for a record and recover from a mistake.
+
+## Choose at a Glance
+
+<table aria-label="Choose at a Glance">
+  <thead>
+    <tr>
+      <th scope="col">You Want To</th>
+      <th scope="col">Use</th>
+      <th scope="col">Not For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Lead with one action, such as Save draft</th>
+      <td>Primary <a href="./?path=/docs/components-cta--docs" target="_top">CTA</a></td>
+      <td>Several equally prominent choices</td>
+    </tr>
+    <tr>
+      <th scope="row">Keep an alternative such as Preview in view</th>
+      <td>Secondary <a href="./?path=/docs/components-cta--docs" target="_top">CTA</a></td>
+      <td>A row of rarely used tools</td>
+    </tr>
+    <tr>
+      <th scope="row">Offer a quiet action such as Cancel</th>
+      <td>Clean <a href="./?path=/docs/components-cta--docs" target="_top">CTA</a></td>
+      <td>The main task</td>
+    </tr>
+    <tr>
+      <th scope="row">Warn that an action removes work</th>
+      <td><a href="./?path=/docs/components-cta--docs" target="_top">CTA</a> with danger tone</td>
+      <td>Explaining the consequences by color alone</td>
+    </tr>
+    <tr>
+      <th scope="row">Fit more than three actions in a view</th>
+      <td><a href="./?path=/docs/components-action-menu--docs" target="_top">Action Menu</a> for the extras</td>
+      <td>Choosing a field value</td>
+    </tr>
+    <tr>
+      <th scope="row">Show an icon button’s name</th>
+      <td><a href="./?path=/docs/components-tooltip--docs" target="_top">Tooltip</a></td>
+      <td>The button’s accessible name</td>
+    </tr>
+    <tr>
+      <th scope="row">Report success or explain a failure</th>
+      <td><a href="./?path=/docs/components-status--docs" target="_top">Status</a></td>
+      <td>Work still in progress</td>
+    </tr>
+  </tbody>
+</table>
+
+## Lead With One Action
+
+Give the view one primary CTA. Use a link to go somewhere and a button to change something here. When there are more than three actions, keep the primary one visible and group the rest in an Action Menu. Name each icon-only button for its record, such as “Actions for Spring concert”. A plain Tooltip shows that name on hover or focus.
+
+## Make Deletion Reversible
+
+Prefer moving a record to the trash and offering Undo. For permanent deletion, name the record, explain what will disappear and offer **Cancel** and **Delete record**. Give Delete the danger tone and put initial focus on Cancel. The kit has no confirmation dialog. Use the platform’s confirmation or a modal <a href="./?path=/docs/components-offcanvas--docs" target="_top">Offcanvas</a>.
+
+## Show the Outcome
+
+Set the CTA busy while a save runs so a second press cannot submit it twice. Clear busy on success and failure. Keep a Status message near the action with the result or a way to try again. See <a href="./?path=/docs/guides-patterns-loading-and-progress--docs" target="_top">Loading and Progress</a> for longer jobs.
+
+## Try a Draft
+
+The actions sit beside the <a href="./?path=/docs/components-typography-heading--docs" target="_top">Heading</a>, above the event’s <a href="./?path=/docs/components-detail-list--docs" target="_top">Detail List</a>. Save the concert draft, then open the menu and choose **Delete draft**. Focus moves to **Undo delete** so you can restore the record. This example simulates saving and keeps changes in the preview.
+
+<PatternCanvas storyId="guides-patterns-examples-actions--actions" title="Save, review or delete a concert draft" />
+
+## Check Before You Ship
+
+- Can you pick out the primary action without opening the menu?
+- Can you tell which record each button affects with a screen reader?
+- Does a slow save accept only one submission and announce the result?
+- Can you cancel or undo deletion with the keyboard and keep your place?
+
+## Drupal and WordPress
+
+In Drupal, pass the rendered operation links to Action Menu so dialog attributes survive. In WordPress, check capabilities before listing actions and verify authorization again when handling the request. Keep an edit link on the record title if editing is the most frequent task.
+
+</main>

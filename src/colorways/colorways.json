@@ -1,0 +1,9 @@
+{
+  "colorways": [
+    "cast-iron",
+    "sea-salt",
+    "blue-plate",
+    "pilot-light"
+  ],
+  "defaultColorway": "cast-iron"
+}

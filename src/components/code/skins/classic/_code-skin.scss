@@ -1,0 +1,65 @@
+// Classic styles Code.
+@use '../../../../base' as *;
+
+@include skin {
+  .code {
+    @include layer-surface(var(--code-background-color, var(--clr-layer)));
+
+    border: thin solid var(--code-border-color, var(--clr-border));
+    border-radius: var(--code-border-radius, var(--r-sm));
+    color: var(--code-color, var(--clr-body));
+  }
+
+  .code__pre {
+    margin-block: space(16);
+    padding-inline: space(16);
+    line-height: line-height('normal');
+  }
+
+  .code__toolbar:not([hidden]) {
+    gap: space(8);
+    padding: space(8) space(12);
+    border-block-end: var(--bw-sm) solid var(--clr-border);
+  }
+
+  // Copy and its result share one fade. Only the button changes paint.
+  .code__button:not([hidden]),
+  .code__status {
+    @include state-transition(opacity, $category: feedback);
+
+    font-size: font-size('small');
+  }
+
+  .code__button:is(:hover, :focus-visible),
+  .code__status:not(:empty) {
+    @include state-enter;
+  }
+
+  .code__button:not([hidden]),
+  .code__status:not(:empty) {
+    padding: space(4) space(8);
+    border: var(--bw-sm) solid var(--clr-border);
+    border-radius: var(--r-sm);
+    background: var(--clr-layer);
+  }
+
+  .code__button:not([hidden]) {
+    gap: space(4);
+    font-family: inherit;
+    line-height: line-height('tight');
+    color: var(--clr-link);
+
+    &:hover {
+      border-color: currentcolor;
+      text-decoration: underline;
+    }
+
+    @include motion-safe {
+      transition-property: opacity, border-color;
+    }
+  }
+
+  .code__status:not(:empty) {
+    color: var(--clr-body);
+  }
+}

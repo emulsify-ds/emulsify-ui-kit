@@ -1,0 +1,25 @@
+// Match Air's Table and List treatments in rich text, even in partial installs.
+@use '../../../base/typography/formatted-text' as base;
+@use 'glass';
+
+@mixin table-colors($header) {
+  > :where(thead, tbody, tfoot) > tr > :is(td, th),
+  > tfoot {
+    border-color: var(--table-border-color, #{glass.hairline()});
+  }
+
+  > thead {
+    background-color: $header;
+  }
+}
+
+// Take the roles from each consumer so its token reference includes them.
+@mixin accents($marker, $header) {
+  :where(#{base.$editorial-table}) {
+    @include table-colors(var(--table-header-background, #{$header}));
+  }
+
+  :where(ul, ol):not([data-list-style]) > li::marker {
+    color: $marker;
+  }
+}

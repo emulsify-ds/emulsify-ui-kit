@@ -1,0 +1,17 @@
+// Air styles Tags.
+
+@use '../../../../base' as *;
+@use '../../../../skins/air/lib/interaction';
+@use '../../tag-labels' as *;
+
+@include skin {
+  @include tag-labels(var(--clr-signal));
+
+  :is(a.tags__link, .tags__remove) {
+    @include interaction.press($properties: background-color);
+
+    @include interaction.highlight {
+      @include tag-highlight;
+    }
+  }
+}

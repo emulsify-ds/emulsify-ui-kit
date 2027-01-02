@@ -1,0 +1,82 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import PatternCanvas from './PatternCanvas.component.js';
+
+<Meta title="Guides/Patterns/Disclosures" />
+
+<main className="sb-pattern-guide">
+
+# Disclosures
+
+Let people open optional details while keeping everything they need to finish the task in view.
+
+## Choose at a Glance
+
+<table aria-label="Choose at a Glance">
+  <thead>
+    <tr>
+      <th scope="col">You Want To</th>
+      <th scope="col">Use</th>
+      <th scope="col">Not For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Reveal a short answer in place</th>
+      <td><a href="./?path=/docs/components-disclosure--docs" target="_top">Disclosure</a></td>
+      <td>Required instructions</td>
+    </tr>
+    <tr>
+      <th scope="row">Expand several topics with headings</th>
+      <td><a href="./?path=/docs/components-accordion--docs" target="_top">Accordion</a></td>
+      <td>A sequence to follow in order</td>
+    </tr>
+    <tr>
+      <th scope="row">Switch between related views</th>
+      <td><a href="./?path=/docs/components-tabs--docs" target="_top">Tabs</a></td>
+      <td>Comparing two panels side by side</td>
+    </tr>
+    <tr>
+      <th scope="row">Explain a control in a few words</th>
+      <td><a href="./?path=/docs/components-tooltip--docs" target="_top">Tooltip</a></td>
+      <td>Help people need to keep open</td>
+    </tr>
+    <tr>
+      <th scope="row">Offer actions on a record</th>
+      <td><a href="./?path=/docs/components-action-menu--docs" target="_top">Action Menu</a></td>
+      <td>Reading a longer explanation</td>
+    </tr>
+    <tr>
+      <th scope="row">Open a task in a named dialog</th>
+      <td><a href="./?path=/docs/components-offcanvas--docs" target="_top">Offcanvas</a></td>
+      <td>A short aside in the page</td>
+    </tr>
+  </tbody>
+</table>
+
+## Keep the Answer Close
+
+Label a Disclosure with the question it answers. People can keep the answer open while they type. Use Show More after an excerpt. For several questions with headings, use Accordion and offer **Expand all** if readers may need to scan every answer. Choose Tabs when seeing one panel at a time makes sense, such as opening hours by location.
+
+## Decide What Can Cover the Page
+
+A Tooltip gives a hint that can disappear when focus moves. An Action Menu opens a list of things to do, then closes after a choice. Use an Offcanvas pane for a longer task such as setting filters. Choose a modal when people need to make a decision before returning to the page.
+
+## Help Someone Find a Pickup Code
+
+The <a href="./?path=/docs/components-forms-form-inputs--docs" target="_top">Form Input</a> keeps the six-digit rule visible. Open the Disclosure for directions to the code, or press the information button beside the title for an optional explanation of library holds.
+
+<PatternCanvas storyId="guides-patterns-examples-disclosures--disclosures" title="Find a library pickup code with optional help" />
+
+## Check Before You Ship
+
+- Finish the task without opening any optional help.
+- Open and close each control with the keyboard and check its announced state.
+- Try Find in page and a direct link to a collapsed answer.
+- Disable JavaScript and confirm the answers are still available.
+- Press Escape in a dialog and check that focus returns to its button.
+
+## Drupal and WordPress
+
+In Drupal, pass rendered help fields to Disclosure so formatters and cache metadata survive. In WordPress, sanitize rich text with `wp_kses_post()` before passing it to the template. In both, pass composed components through `disclosure__body_content` so they keep their own formatting. Give each fragment target a stable, unique ID.
+
+</main>

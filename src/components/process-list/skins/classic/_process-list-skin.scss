@@ -1,0 +1,19 @@
+// Classic skin for Process List.
+
+@use '../../../../base' as *;
+@use '../../process-list-paint';
+
+@include skin {
+  @include process-list-paint.steps(
+    var(--clr-border),
+    var(--process-list-border-inline-start-color, var(--clr-border)),
+    var(--process-list-color-marker, var(--clr-link))
+  );
+
+  @media screen and (forced-colors: none) {
+    [data-process-list-style='numbered'] > li > .process-list__marker {
+      color: var(--process-list-color-marker, var(--clr-background));
+      background-color: var(--clr-link);
+    }
+  }
+}

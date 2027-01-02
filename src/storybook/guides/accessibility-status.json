@@ -1,0 +1,433 @@
+{
+  "releaseReview": {
+    "pictures": "The candidate picture review is pending.",
+    "speech": "The release sessions with VoiceOver and Safari on macOS and NVDA and Firefox on Windows are pending."
+  },
+  "columns": {
+    "voiceOver": "VoiceOver with Safari on macOS",
+    "nvda": "NVDA with Firefox on Windows",
+    "keyboard": "Keyboard",
+    "forcedColors": "Forced colors",
+    "zoom": "400% zoom",
+    "touch": "Touch"
+  },
+  "components": {
+    "accordion": {
+      "keyboard": 272,
+      "forcedColors": 353
+    },
+    "action-menu": {
+      "keyboard": 375,
+      "forcedColors": 375,
+      "zoom": 375
+    },
+    "announcement": {
+      "keyboard": 230,
+      "forcedColors": 230,
+      "zoom": 230
+    },
+    "audio-player": {
+      "keyboard": 221
+    },
+    "back-to-top": {
+      "keyboard": 252,
+      "forcedColors": 252,
+      "zoom": 252
+    },
+    "base": {
+      "keyboard": 240
+    },
+    "breadcrumbs": {
+      "keyboard": 260,
+      "forcedColors": 260,
+      "zoom": 260
+    },
+    "byline": {},
+    "code": {
+      "keyboard": 258,
+      "forcedColors": 258
+    },
+    "comments": {},
+    "cta": {
+      "keyboard": 348
+    },
+    "detail-list": {
+      "keyboard": 220
+    },
+    "disclosure": {
+      "keyboard": 246,
+      "forcedColors": 246,
+      "zoom": 246
+    },
+    "embed": {},
+    "error-summary": {
+      "keyboard": 257,
+      "forcedColors": 257,
+      "zoom": 257
+    },
+    "footer": {},
+    "form-input": {
+      "voiceOver": 238,
+      "keyboard": 238,
+      "zoom": 238
+    },
+    "forms": {
+      "voiceOver": 238,
+      "keyboard": 238,
+      "zoom": 238
+    },
+    "gallery": {
+      "keyboard": 271
+    },
+    "header": {
+      "keyboard": 366,
+      "forcedColors": 367,
+      "zoom": 366
+    },
+    "heading": {},
+    "hero": {},
+    "image": {},
+    "jump-menu": {
+      "keyboard": 260,
+      "forcedColors": 260,
+      "zoom": 260
+    },
+    "language": {
+      "keyboard": 252,
+      "forcedColors": 252,
+      "zoom": 252
+    },
+    "link-group": {
+      "keyboard": 240
+    },
+    "loading": {},
+    "logo": {
+      "forcedColors": 367
+    },
+    "main": {
+      "keyboard": 366,
+      "zoom": 366
+    },
+    "offcanvas": {
+      "keyboard": 220,
+      "forcedColors": 361
+    },
+    "pager": {
+      "keyboard": 240
+    },
+    "rating": {},
+    "search": {
+      "keyboard": 348
+    },
+    "section": {
+      "keyboard": 249,
+      "forcedColors": 249,
+      "zoom": 249
+    },
+    "slider": {
+      "keyboard": 273
+    },
+    "social": {
+      "keyboard": 240
+    },
+    "stats-group": {
+      "forcedColors": 353
+    },
+    "status": {
+      "forcedColors": 244
+    },
+    "tab-navigation": {
+      "keyboard": 373,
+      "forcedColors": 373,
+      "zoom": 373
+    },
+    "table": {
+      "keyboard": 368,
+      "forcedColors": 368,
+      "zoom": 375
+    },
+    "tabs": {
+      "keyboard": 371,
+      "forcedColors": 353
+    },
+    "tags": {
+      "keyboard": 370,
+      "forcedColors": 370,
+      "zoom": 255
+    },
+    "teaser": {
+      "keyboard": 253,
+      "forcedColors": 254,
+      "zoom": 254
+    },
+    "tooltip": {
+      "keyboard": 386
+    },
+    "video": {
+      "keyboard": 224
+    }
+  },
+  "evidence": {
+    "220": {
+      "date": "2026-11-29",
+      "scope": "Linked values and dialog focus"
+    },
+    "221": {
+      "date": "2026-11-30",
+      "scope": "Play, pause and seek"
+    },
+    "224": {
+      "date": "2026-12-01",
+      "scope": "Player activation"
+    },
+    "230": {
+      "date": "2026-12-02",
+      "scope": "Dismiss button"
+    },
+    "238": {
+      "date": "2026-12-05",
+      "scope": "Searchable Tags and Contact only"
+    },
+    "240": {
+      "date": "2026-12-06",
+      "scope": "Navigation links and disclosures"
+    },
+    "244": {
+      "date": "2026-12-06",
+      "scope": "Status messages"
+    },
+    "246": {
+      "date": "2026-12-06",
+      "scope": "Both summary styles"
+    },
+    "249": {
+      "date": "2026-12-06",
+      "scope": "Root and branch controls"
+    },
+    "252": {
+      "date": "2026-12-06",
+      "scope": "Language choices and return link"
+    },
+    "253": {
+      "date": "2026-12-06",
+      "scope": "Preset links"
+    },
+    "254": {
+      "date": "2026-12-06",
+      "scope": "Card layouts"
+    },
+    "255": {
+      "date": "2026-12-06",
+      "scope": "Removal links before the redesign"
+    },
+    "257": {
+      "date": "2026-12-07",
+      "scope": "Summary and destinations"
+    },
+    "258": {
+      "date": "2026-12-07",
+      "scope": "Expand and collapse"
+    },
+    "260": {
+      "date": "2026-12-07",
+      "scope": "Scroll controls"
+    },
+    "271": {
+      "date": "2026-12-07",
+      "scope": "Thumbnail and focus return"
+    },
+    "272": {
+      "date": "2026-12-07",
+      "scope": "Item and bulk controls"
+    },
+    "273": {
+      "date": "2026-12-08",
+      "scope": "Slides and playback"
+    },
+    "348": {
+      "date": "2026-12-21",
+      "scope": "Busy buttons"
+    },
+    "353": {
+      "date": "2026-12-22",
+      "scope": "Icons and focus"
+    },
+    "361": {
+      "date": "2026-12-24",
+      "scope": "Pane and modal edges"
+    },
+    "366": {
+      "date": "2026-12-25",
+      "scope": "Compact menu and focus return"
+    },
+    "367": {
+      "date": "2026-12-25",
+      "scope": "Black logo on a black canvas",
+      "issue": true
+    },
+    "368": {
+      "date": "2026-12-26",
+      "scope": "Records"
+    },
+    "370": {
+      "date": "2026-12-26",
+      "scope": "Removable labels"
+    },
+    "371": {
+      "date": "2026-12-27",
+      "scope": "Tab bar"
+    },
+    "373": {
+      "date": "2026-12-28",
+      "scope": "Both rows and overflow"
+    },
+    "375": {
+      "date": "2026-12-28",
+      "scope": "Action cards and Records"
+    },
+    "386": {
+      "date": "2026-12-29",
+      "scope": "Dismissal with Escape"
+    }
+  },
+  "otherSpeech": [
+    {
+      "pr": 348,
+      "text": "Call to Action and Search. Orca 43.1 with Firefox ESR on Linux spoke “Loading” once per busy button in each of two runs, including repeated presses."
+    },
+    {
+      "pr": 391,
+      "text": "The integration recheck reproduced the busy announcement with Orca 43.1 and Firefox ESR 153.9 on Debian 12. Repeated key presses added no speech."
+    },
+    {
+      "pr": 373,
+      "text": "Tab Navigation. VoiceOver with Chrome distinguished the current parent link from the current page in the second row."
+    },
+    {
+      "pr": 374,
+      "text": "Action Menu. VoiceOver with Chrome announced the Share button’s state and three actions. This recording predates the card redesign."
+    }
+  ],
+  "limitations": [
+    {
+      "component": "Header and Logo",
+      "text": "A black logo can disappear against a black forced-color canvas. Check your logo on both system backgrounds.",
+      "pr": 367
+    },
+    {
+      "component": "Loading",
+      "text": "Safari exposed a value of 50 in its inspector for a wait with no known total. Confirm what VoiceOver actually says before relying on it.",
+      "pr": 372
+    },
+    {
+      "component": "Header and Offcanvas",
+      "text": "In Safari and Firefox, a wheel gesture over the backdrop can scroll the page behind a modal. Check focus containment and return separately from scroll position.",
+      "pr": 228
+    },
+    {
+      "component": "Accordion and Tabs",
+      "text": "Safari before 26.2 cannot reveal a hidden match with Find. Open the control or link to the item by ID.",
+      "pr": 272
+    },
+    {
+      "component": "Accordion on Drupal",
+      "text": "An unlayered Normalize stylesheet collapsed the answers without JavaScript in the deployed test. Use the documented library overrides.",
+      "pr": 348
+    },
+    {
+      "component": "Forms and Form Input",
+      "text": "Firefox uses native date and time fields. Testing those fields does not cover the enhanced picker in Safari and Chromium.",
+      "pr": 269
+    },
+    {
+      "component": "Breadcrumbs, Jump Menu and Slider",
+      "text": "Desktop touch emulation cannot confirm native swiping in WebKit or, for Slider, Firefox. Check on a touch device.",
+      "pr": 273
+    },
+    {
+      "component": "Audio Player, Video and Embed",
+      "text": "Media controls vary by browser and provider. Test focus, playback, captions and transcripts inside the player separately. Headless Firefox stalled after loading video metadata, so confirm playback on desktop.",
+      "pr": 274
+    },
+    {
+      "component": "Table and Jump Menu",
+      "text": "Without JavaScript, a scrolling table lacks its enhanced tab stop and region name. An automatically generated Jump Menu needs a script to collect headings. Supply links for a static menu."
+    },
+    {
+      "component": "Tooltip",
+      "text": "Plain hints stay hidden without JavaScript. Disabled controls may never receive focus or hover. Keep required instructions and errors visible beside the control."
+    },
+    {
+      "component": "Announcement",
+      "text": "Remembered dismissals depend on browser storage. A returning visitor may see the notice briefly while the script checks storage, or see it again when storage is blocked."
+    }
+  ],
+  "checks": [
+    {
+      "when": "Pull requests",
+      "command": "validate",
+      "coverage": "Token contrast, component contracts and unit tests check expected markup and behavior before browser tests."
+    },
+    {
+      "when": "Pull requests",
+      "command": "a11y",
+      "coverage": "Pa11y and axe cover stories, selected interactions and full pages in all three skins. Checks include painted contrast, colorway scopes, the Accessibility guide and contrast in the manager and sample Docs pages. Check embedded documents separately."
+    },
+    {
+      "when": "Pull requests",
+      "command": "test:states",
+      "coverage": "Keyboard selection, focus, hover, press, menus and table interactions. Chrome runs the broad set. Firefox repeats selected interactions."
+    },
+    {
+      "when": "Pull requests",
+      "command": "test:motion",
+      "coverage": "Entrances, exits, reduced motion and still fallbacks in Chrome, plus selected cases in Firefox."
+    },
+    {
+      "when": "Pull requests",
+      "command": "test:deep-links",
+      "coverage": "URLs reveal targets in nested Accordion and Tabs panels and preserve browser history."
+    },
+    {
+      "when": "Pull requests",
+      "command": "test:glass",
+      "coverage": "Air controls, backdrop groups and fallbacks stay within their skin."
+    },
+    {
+      "when": "Pull requests",
+      "command": "test:pointer-light",
+      "coverage": "Pointer tracking preserves text contrast under the highlight."
+    },
+    {
+      "when": "Pull requests",
+      "command": "test:visual",
+      "coverage": "Reviewers compare screenshots against the base branch. A match says nothing about focus order or speech."
+    },
+    {
+      "when": "Air on pull requests, Classic and Structure only in Full tests",
+      "command": "test:layout",
+      "coverage": "Layout shifts, overflow, font coverage, console errors and media requests."
+    },
+    {
+      "when": "Air on pull requests, Classic and Structure only in Full tests",
+      "command": "test:forced-colors",
+      "coverage": "Chrome emulates light and dark contrast themes to check icons, masked symbols, field borders and keyboard focus."
+    },
+    {
+      "when": "Air on pull requests, Classic and Structure only in Full tests",
+      "command": "test:text-spacing",
+      "coverage": "Increased line, paragraph, letter and word spacing at 1280px and 390px reveals new clipping. Check overlap by hand."
+    },
+    {
+      "when": "Full tests",
+      "command": "test:rendered-contrast",
+      "coverage": "Painted text and control edges at rest, halfway through transitions and after settling across the installed colorways and skins."
+    },
+    {
+      "when": "Full tests",
+      "command": "test:palette-reach",
+      "coverage": "Both test palettes reach each installed colorway in light and dark."
+    }
+  ],
+  "notes": "Base Navigation is checked through the menus that use it. The two VoiceOver results come from one session on searchable Tags and Contact. Other fields still need a listening check."
+}

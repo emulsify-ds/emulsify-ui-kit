@@ -1,0 +1,36 @@
+{#
+ # A panel paired with one item in a Tabs list.
+ #
+ # Props:
+ # - tabs__id: Stable suffix of the parent tab set.
+ # - tabs__base_class: Parent BEM base class.
+ # - tabs__panel__id: The matching item's ID.
+ # - tabs__panel__label: The matching item's label for the no-script heading.
+ # - tabs__panel__heading_level: Heading level for the no-script view.
+ # - tabs__panel__selected: Whether this panel is initially visible.
+ # - tabs__panel__content: Unformatted fallback content.
+ #
+ # Slots:
+ # - tabs__panel__body_content: Composed panel content, left unformatted.
+ #}
+{%- set tabs__base_class = tabs__base_class|default('tabs') %}
+{% set level = tabs__panel__heading_level in [2, 3, 4, 5, 6] ? tabs__panel__heading_level : 2 %}
+{% set id_pattern = '/^[A-Za-z0-9][A-Za-z0-9_-]*$/' %}
+{% set tabs_id = tabs__id|default('')|trim %}
+{% set tabs__panel_attributes = { class: bem('panel', [], tabs__base_class, ['js-tabs__panel']) } %}
+{% if tabs_id matches id_pattern and tabs__panel__id|default('') matches id_pattern %}
+  {% set widget_id = 'tabs-' ~ tabs_id %}
+  {% set tabs__panel_attributes = tabs__panel_attributes|merge({
+    id: widget_id ~ ':panel:' ~ tabs__panel__id,
+    role: 'tabpanel',
+    'aria-labelledby': widget_id ~ ':tab:' ~ tabs__panel__id,
+    tabindex: tabs__panel__selected ? '0' : null,
+    hidden: tabs__panel__selected ? null : 'until-found',
+  }) %}
+{% endif %}
+<div {{ add_attributes(tabs__panel_attributes) }}>
+  {% set tabs__panel_heading_attributes = { class: bem('panel-heading', [], tabs__base_class) } %}
+  <h{{ level }} {{ add_attributes(tabs__panel_heading_attributes) }}>{{ tabs__panel__label|e('html', null, true) }}</h{{ level }}>
+  {% block tabs__panel__body_content %}{{ tabs__panel__body_content ?? tabs__panel__content }}{% endblock %}
+
+</div>

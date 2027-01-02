@@ -1,0 +1,140 @@
+{#
+ # Credits authors and shows publication details on articles, teasers and comments.
+ #
+ # Props:
+ # - byline__authors: Authors in credit order, each with a plain name and an optional link and picture.
+ # - byline__date: Publication time with a machine-readable datetime, a plain label and an optional permalink.
+ # - byline__updated: Last update with a machine-readable datetime and a plain label.
+ # - byline__details: Short plain strings such as a reading time calculated by the site.
+ # - byline__size: Use small on comments and teasers.
+ # - byline__by_label: Word before the author names.
+ # - byline__updated_label: Word before the update date.
+ # - byline__separator_label: Punctuation between names before the final pair.
+ # - byline__and_label: Word before the last name in a list.
+ # - byline__base_class: Replaces the component’s own BEM classes for theme styling.
+ # - byline__blockname: Nests the component under a parent BEM block and retains its base class.
+ # - byline__modifiers: BEM modifiers for the component.
+ # - byline__additional_classes: Extra class names for the component.
+ # - byline__attributes: Plain map of caller attributes for the outermost element.
+ #
+ # Slots:
+ # - byline__pictures_content: Unlinked decorative pictures in place of the authors’ images. Not formatted.
+ # - byline__authors_content: Rendered names with their links and separators, without the prefix. Not formatted.
+ # - byline__date_content: Rendered publication date in place of the date object. Not formatted.
+ #}
+
+{% import '@base/_url.twig' as urls %}
+
+{% set byline__base_class = byline__base_class|default('byline') %}
+{% set byline__authors = byline__authors|default([]) %}
+{% set names %}
+  {% block byline__authors_content %}
+    {% if byline__authors_content|default('')|trim is not empty %}
+      {{ byline__authors_content }}
+    {% else %}
+      {% for author in byline__authors %}
+        {% set url = author.url|default('')|trim %}
+        {% if urls.is_safe(url, ['http', 'https']) == 'safe' %}
+          {% set byline__author_attributes = { class: bem('author', [], byline__base_class), href: url } %}
+          <a {{ add_attributes(byline__author_attributes) }}>{{ author.name|e }}</a>
+        {%- else %}
+          {{ author.name|e }}
+        {%- endif -%}
+        {% if not loop.last -%}
+          {% if loop.revindex == 2 %} {{ byline__and_label|default('and')|e }} {% else %}{{ byline__separator_label|default(',')|e }} {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endblock %}
+{% endset %}
+
+{% set published %}
+  {% block byline__date_content %}
+    {% if byline__date_content|default('')|trim is not empty %}
+      {{ byline__date_content }}
+    {% elseif byline__date.label|default('')|trim is not empty and byline__date.datetime|default('')|trim is not empty %}
+      {% set byline__time_attributes = { class: bem('time', [], byline__base_class), datetime: byline__date.datetime } %}
+      {% set time %}<time {{ add_attributes(byline__time_attributes) }}>{{ byline__date.label|e }}</time>{% endset %}
+      {% set url = byline__date.url|default('')|trim %}
+      {% if urls.is_safe(url, ['http', 'https']) == 'safe' %}
+        {% set byline__permalink_attributes = { class: bem('permalink', [], byline__base_class), href: url } %}
+        <a {{ add_attributes(byline__permalink_attributes) }}>{{ time }}</a>
+      {% else %}
+        {{ time }}
+      {% endif %}
+    {% endif %}
+  {% endblock %}
+{% endset %}
+
+{% set has_names = names|trim is not empty %}
+{% set has_date = published|trim is not empty %}
+{% if has_names or has_date %}
+  {% set pictures %}
+    {% block byline__pictures_content %}
+      {% if byline__pictures_content|default('')|trim is not empty %}
+        {{ byline__pictures_content }}
+      {% else %}
+        {% for author in byline__authors %}
+          {% if author.image.src|default('')|trim is not empty %}
+            {{ include('emulsify-ui-kit:image', {
+              image__src: author.image.src,
+              image__width: author.image.width,
+              image__height: author.image.height,
+              image__decorative: true,
+            }, with_context: false) }}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    {% endblock %}
+  {% endset %}
+
+  {% set byline__attributes = byline__attributes|default([]) %}
+  {% set byline__classes = byline__attributes.class|default([]) %}
+  {% if byline__classes is not iterable %}
+    {% set byline__classes = [byline__classes] %}
+  {% endif %}
+  {% set byline__classes = byline__additional_classes|default([])|merge(byline__classes)|merge(byline__blockname ? [byline__base_class] : []) %}
+  {% set byline__attributes = byline__attributes|merge({
+    class: bem(byline__base_class, byline__modifiers, byline__blockname, byline__classes),
+    'data-byline-size': byline__size|default('default'),
+  }) %}
+  {% set byline__body_attributes = { class: bem('body', [], byline__base_class) } %}
+  {% set byline__item_attributes = { class: bem('item', [], byline__base_class) } %}
+  {% set byline__dot_attributes = { class: bem('dot', [], byline__base_class), 'aria-hidden': 'true' } %}
+  {% set dot %}<span {{ add_attributes(byline__dot_attributes) }}></span>{% endset %}
+  {% set has_update = byline__updated.label|default('')|trim is not empty and byline__updated.datetime|default('')|trim is not empty %}
+  <div {{ add_attributes(byline__attributes) }}>
+    {% if has_names and pictures|trim is not empty %}
+      {% set byline__pictures_attributes = { class: bem('pictures', [], byline__base_class), 'aria-hidden': 'true' } %}
+      <div {{ add_attributes(byline__pictures_attributes) }}>{{ pictures }}</div>
+    {% endif %}
+    <div {{ add_attributes(byline__body_attributes) }}>
+      {% if has_names %}
+        {% set byline__authors_attributes = { class: bem('authors', [], byline__base_class) } %}
+        <div {{ add_attributes(byline__authors_attributes) }}>{{ byline__by_label|default('By')|e }} {{ names }}</div>
+      {% endif %}
+      {% if has_date or has_update or byline__details %}
+        {% set byline__meta_attributes = { class: bem('meta', [], byline__base_class) } %}
+        <div {{ add_attributes(byline__meta_attributes) }}>
+          {% if has_date %}
+            {% set byline__date_attributes = { class: bem('date', [], byline__base_class) } %}
+            <div {{ add_attributes(byline__date_attributes) }}>{{ published }}</div>
+          {% endif %}
+          {% if has_update %}
+            {% set byline__updated_attributes = { class: bem('updated', [], byline__base_class), datetime: byline__updated.datetime } %}
+            <span {{ add_attributes(byline__item_attributes) }}>
+              {% if has_date %}{{ dot }}{% endif %}
+              {{ byline__updated_label|default('Updated')|e }} <time {{ add_attributes(byline__updated_attributes) }}>{{ byline__updated.label|e }}</time>
+            </span>
+          {% endif %}
+          {% for detail in byline__details|default([]) %}
+            <span {{ add_attributes(byline__item_attributes) }}>
+              {% if has_date or has_update or not loop.first %}{{ dot }}{% endif %}
+              {{ detail|e }}
+            </span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

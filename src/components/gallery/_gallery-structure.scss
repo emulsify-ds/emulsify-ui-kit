@@ -1,0 +1,21 @@
+@use '../../base' as *;
+
+@include structure {
+  .gallery {
+    --gallery-image-ratio: 4 / 3;
+
+    min-inline-size: 0;
+
+    &[data-gallery-image-ratio='1:1'] {
+      --gallery-image-ratio: 1;
+    }
+
+    &[data-gallery-image-ratio='16:9'] {
+      --gallery-image-ratio: 16 / 9;
+    }
+
+    &[data-gallery-image-ratio='original'] {
+      --gallery-image-ratio: auto;
+    }
+  }
+}

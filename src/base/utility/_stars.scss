@@ -1,0 +1,10 @@
+// Keep the silhouette identical on both sides of a fractional star.
+@function mask($filled: false) {
+  $fill: none;
+
+  @if $filled {
+    $fill: black;
+  }
+
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='#{$fill}' stroke='black' stroke-width='1.8' stroke-linejoin='round' d='M12 2 15 8.5 22 9.3 16.8 14.2 18.2 21 12 17.5 5.8 21 7.2 14.2 2 9.3 9 8.5Z'/%3E%3C/svg%3E");
+}

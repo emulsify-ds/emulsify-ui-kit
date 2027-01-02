@@ -1,0 +1,37 @@
+@use '../../../../base' as *;
+@use '../../../../skins/classic/lib/interaction';
+@use '../../action-menu-styles' as actions;
+
+@include skin {
+  .action-menu__item > :is(a, button):is(:hover, :focus-visible) {
+    @include actions.hover;
+  }
+  @include actions.card(var(--clr-border)) {
+    @include interaction.press;
+  }
+
+  @supports selector(:popover-open) {
+    .action-menu__card {
+      @include layer-surface(var(--clr-layer));
+
+      border-color: var(--clr-border);
+      border-radius: var(--r-md);
+      box-shadow: var(
+        --el-floating,
+        0 space(8) space(20)
+          color-mix(in srgb, var(--clr-body) 12%, transparent)
+      );
+
+      @media (width >= 30rem) {
+        @include interaction.panel(popover);
+      }
+    }
+
+    .action-menu:has(> .action-menu__card:popover-open)
+      .action-menu__toggle[data-cta-variant='clean'] {
+      border-radius: var(--cta-border-radius, var(--r-sm));
+      outline: var(--bw-sm) solid currentColor;
+      outline-offset: calc(-1 * var(--bw-sm));
+    }
+  }
+}

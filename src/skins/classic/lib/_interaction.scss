@@ -1,0 +1,42 @@
+@use '../../../base/motion/motion-mixins' as motion;
+
+// Keep Classic's existing depth and darken only the paint.
+@mixin press($options...) {
+  @include motion.press-feedback(rgb(0 0 0 / 8%), $options...);
+}
+
+// Menus become inert only after a real open, so attachment never plays an exit.
+@mixin panel($kind: menu) {
+  $dialog: $kind == dialog;
+  $open: if(sass($dialog): '[open]'; else: ':not([hidden])');
+  $shown: ':is(#{$open}, [inert])';
+  $closed: '[inert]';
+  @if $kind == popover {
+    $shown: '';
+    $open: ':popover-open';
+    $closed: ':not(:popover-open)';
+  }
+
+  $slide: 0 calc(-1 * var(--mo-distance-sm, 0.25rem));
+
+  &#{$shown} {
+    @include motion.state-transition(
+      (opacity, translate, display, overlay),
+      $allow-discrete: true,
+      $category: structural
+    );
+  }
+
+  &#{$open} {
+    @include motion.state-enter;
+    @include motion.transition-start($opacity: 0, $translate: $slide);
+  }
+
+  &#{$closed} {
+    opacity: 0;
+
+    @include motion.motion-safe {
+      translate: $slide;
+    }
+  }
+}

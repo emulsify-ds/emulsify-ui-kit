@@ -1,0 +1,195 @@
+@use '../../base' as *;
+@use 'action-menu-placement' as placement;
+
+// Hide Close and the stand-in title outside the dock, including the inline fallback.
+@mixin hide-dock {
+  .action-menu__header--dock,
+  .action-menu__heading--fallback,
+  .action-menu__card .action-menu__close {
+    display: none;
+  }
+}
+
+@include structure {
+  @include placement.placement;
+
+  .action-menu {
+    display: inline-flex;
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  .action-menu__toggle {
+    &[aria-label] {
+      --cta-padding: 0;
+
+      min-inline-size: target-size(44);
+      min-block-size: target-size(44);
+
+      @media (pointer: fine) {
+        &[data-cta-size='small'] {
+          min-inline-size: target-size(32);
+          min-block-size: target-size(32);
+        }
+      }
+    }
+
+    .cta__label {
+      display: inline-flex;
+      gap: inherit;
+      align-items: center;
+    }
+
+    .action-menu__icon--open {
+      display: none;
+    }
+
+    .action-menu:has(> .action-menu__card:popover-open) & {
+      .action-menu__icon--open {
+        display: block;
+      }
+
+      .action-menu__icon--closed {
+        display: none;
+      }
+    }
+  }
+
+  .action-menu__icon {
+    flex: none;
+    inline-size: space(20);
+    block-size: space(20);
+  }
+
+  .action-menu__card {
+    --local-action-menu-axis: 27px;
+
+    border: var(--bw-sm, 1px) solid currentColor;
+    color: CanvasText;
+    overflow-wrap: anywhere;
+    background-color: Canvas;
+
+    // Without a header, align to the first action's center. Allow for
+    // the 1px edge, 8px list inset and half the target height.
+    &:has(> .action-menu__header--dock) {
+      --local-action-menu-axis: 33px;
+    }
+
+    &:has(
+      > .action-menu__header--dock
+        + ul
+        > li:first-child
+        .action-menu__description
+    ) {
+      --local-action-menu-axis: 41px;
+    }
+  }
+
+  .action-menu__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: space(12) space(20);
+    border-block-end: var(--bw-sm, 1px) solid currentColor;
+  }
+
+  .action-menu__heading,
+  .action-menu__description {
+    margin: 0;
+  }
+
+  .action-menu__header > :is(.action-menu__description, .action-menu__content) {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+  }
+
+  :is(
+      .action-menu__description,
+      .action-menu__heading:not(.action-menu__heading--fallback)
+    )
+    ~ .action-menu__content {
+    margin-block-start: space(8);
+  }
+
+  .action-menu__card .action-menu__close {
+    grid-column: 2;
+    grid-row: 1;
+    min-inline-size: target-size(44);
+    min-block-size: target-size(44);
+  }
+
+  .action-menu__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .action-menu__item {
+    &:first-child:not([data-action-menu-highlight]) {
+      padding-block-start: space(8);
+    }
+
+    &:last-child:not([data-action-menu-highlight]) {
+      padding-block-end: space(8);
+    }
+
+    & + .action-menu__item[data-action-menu-highlight] {
+      border-block-start: var(--bw-sm, 1px) solid currentColor;
+    }
+
+    > :is(a, button) {
+      --focus-offset: -4px;
+
+      display: flex;
+      gap: space(12);
+      align-items: center;
+      box-sizing: border-box;
+      inline-size: 100%;
+      min-block-size: target-size(48);
+      padding: space(12) space(20);
+      text-align: start;
+      overflow-wrap: anywhere;
+      white-space: normal;
+
+      &:has(> .action-menu__description) {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        row-gap: 0;
+        align-content: center;
+        min-block-size: target-size(64);
+
+        > .action-menu__icon {
+          grid-row: 1;
+        }
+
+        > :is(.action-menu__label, .action-menu__description) {
+          grid-column: 1 / -1;
+        }
+
+        > .action-menu__icon
+          ~ :is(.action-menu__label, .action-menu__description) {
+          grid-column: 2;
+        }
+      }
+    }
+  }
+
+  @media (width >= 30rem) {
+    @include hide-dock;
+  }
+
+  @media (forced-colors: active) {
+    .action-menu__header,
+    .action-menu__item[data-action-menu-highlight] {
+      border-color: CanvasText;
+    }
+  }
+
+  @supports not selector(:popover-open) {
+    @include hide-dock;
+
+    .action-menu .action-menu__toggle {
+      display: none;
+    }
+  }
+}

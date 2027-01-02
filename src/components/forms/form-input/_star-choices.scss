@@ -1,0 +1,65 @@
+@use '../../../base' as *;
+@use '../../../base/utility/stars';
+
+// Leave labelled radios in print and in browsers without masks or :has().
+@mixin star-choices($size, $filled, $empty) {
+  @supports (mask-image: linear-gradient(black, black)) and
+    selector(:has(~ :checked)) {
+    @media screen {
+      .form-radios {
+        gap: 0;
+      }
+
+      label {
+        @include visually-hidden;
+      }
+
+      // Paint the native input so it keeps its entire hit area and focus ring.
+      input[type='radio'] {
+        inline-size: max(target-size(40), $size);
+        block-size: max(target-size(40), $size);
+
+        &::before {
+          inline-size: $size;
+          block-size: $size;
+          border: 0;
+          border-radius: 0;
+          background-color: var(--local-form-input-star-ink, #{$empty});
+          mask: stars.mask() center / contain no-repeat;
+        }
+
+        &::after {
+          content: none;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+        }
+
+        @content;
+
+        @media (forced-colors: active) {
+          --clr-focus: CanvasText;
+          --local-form-input-star-ink: CanvasText;
+
+          forced-color-adjust: none;
+
+          &:disabled {
+            --local-form-input-star-ink: GrayText;
+
+            opacity: 1;
+          }
+        }
+      }
+
+      // DOM order follows the scale in both writing directions.
+      .form-type-radio:has(> :checked, ~ .form-type-radio > :checked) {
+        --local-form-input-star-ink: #{$filled};
+
+        > input::before {
+          mask-image: stars.mask(true);
+        }
+      }
+    }
+  }
+}

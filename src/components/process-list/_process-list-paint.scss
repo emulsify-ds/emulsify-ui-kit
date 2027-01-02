@@ -1,0 +1,106 @@
+@use '../../base' as *;
+
+@mixin steps($hairline, $line, $marker) {
+  $size: var(--local-step-size, 3rem);
+  $offset: var(--local-step-offset, 0px);
+
+  :where(.process-list__text) {
+    @include formatted-text($include-structure: false);
+  }
+
+  [data-process-list-style='numbered'] > li > .process-list__text {
+    padding: space(16);
+    border: var(--bw-sm) solid $hairline;
+    border-radius: var(--r-md);
+    background-color: var(--clr-layer-1);
+  }
+
+  .process-list__date,
+  .process-list__marker {
+    @include h4;
+    @include numeric;
+  }
+
+  .process-list__date {
+    color: var(--clr-heading);
+  }
+
+  .process-list__marker {
+    border-radius: 50%;
+    line-height: 1;
+    color: $marker;
+    background-color: currentcolor;
+  }
+
+  // The grid's named marker track stays put when the date and body swap.
+  .process-list__item::before {
+    content: '';
+    position: absolute;
+    inset-block: calc($offset + $size) calc(-1.5rem - $offset);
+    inset-inline: 0;
+    grid-column: m / span 1;
+    inline-size: var(--bw-md);
+    margin-inline: auto;
+    background-color: $line;
+  }
+
+  [data-process-list-style='timeline'] > li {
+    --local-step-size: 0.75rem;
+    --local-step-offset: 0.5rem;
+  }
+
+  .process-list__item:last-child::before {
+    display: none;
+  }
+
+  [data-process-list-style='timeline'] > li:last-child::before {
+    inset-block-end: 0;
+    display: block;
+    mask-image: linear-gradient(black, transparent);
+  }
+
+  @media screen {
+    .process-list__item {
+      @include slide-in(
+        'bottom',
+        4,
+        $delay: var(--local-process-list-delay, 0ms),
+        $category: entrance
+      );
+
+      // The last delay also applies to any remaining items.
+      @each $step in 2, 3, 4, 5, 6 {
+        &:nth-child(n + #{$step}) {
+          --local-process-list-delay: #{($step - 1) * 60ms};
+        }
+      }
+    }
+  }
+
+  @container steps (min-width: 0) {
+    // Bridge the gap between the centered markers, in either direction.
+    .process-list__item::before {
+      inset-block: calc(($size - var(--bw-md)) / 2) auto;
+      inset-inline: calc(50% + $size / 2) auto;
+      grid-column: auto;
+      inline-size: calc(100% + 1rem - $size);
+      block-size: var(--bw-md);
+    }
+
+    [data-process-list-style='timeline'] > li:last-child::before {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active), print {
+    .process-list__item::before {
+      border: var(--bw-sm) solid CanvasText;
+    }
+
+    .process-list__marker {
+      border: var(--bw-md) solid CanvasText;
+      color: CanvasText;
+      background-color: Canvas;
+    }
+  }
+}

@@ -1,0 +1,11 @@
+@use '../../base' as *;
+
+@include structure {
+  :where(.heading) {
+    @include wrap-label;
+
+    // Let a grid or flex item shrink even when no dictionary break is available.
+    min-inline-size: 0;
+    margin: 0;
+  }
+}

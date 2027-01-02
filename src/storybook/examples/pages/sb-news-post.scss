@@ -1,0 +1,42 @@
+@use '../../../base' as *;
+
+.sb-news-diagram {
+  display: grid;
+  gap: space(24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: space(12);
+    border: 1px solid var(--clr-border);
+    font-size: font-size('small');
+    text-align: center;
+    overflow-wrap: anywhere;
+    background-color: var(--clr-layer);
+  }
+
+  li + li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(0px - #{space(16)});
+    rotate: 45deg;
+    inline-size: space(8);
+    block-size: space(8);
+    border-block-end: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+
+    @include breakpoint('sm') {
+      inset-block-start: auto;
+      inset-inline-start: calc(0px - #{space(16)});
+      rotate: -45deg;
+    }
+  }
+
+  @include breakpoint('sm') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

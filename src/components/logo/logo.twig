@@ -1,29 +1,55 @@
 {#
- # Available variables:
- # - logo__url
- # - output_image_tag: Whether or not to output an <img> tag instead of a <picture> tag.
- # - image_src: path to image file
- # - image_alt: alt text on image
-#}
-
+ # A logo image with a text alternative and an optional destination.
+ #
+ # Props:
+ # - logo__src: Public image URL for the logo.
+ # - logo__alt: Brand name for a static logo or destination name for a linked logo.
+ # - logo__url: URL of the page the logo links to, when present.
+ # - logo__width: Intrinsic image width in pixels.
+ # - logo__height: Intrinsic image height in pixels.
+ # - logo__blockname: Optional parent BEM block name.
+ # - logo__modifiers: BEM modifiers for the logo wrapper.
+ # - logo__additional_classes: Additional classes for the logo wrapper.
+ # - logo__base_class: Optional BEM base class for the component.
+ # - logo__attributes: Attributes for the logo wrapper.
+ #}
+{% import '@base/_url.twig' as urls %}
 {% set logo__base_class = logo__base_class|default('logo') %}
+{% set logo_src = logo__src|default('')|trim %}
+{% set logo_alt = logo__alt|default('')|trim %}
+{% if urls.is_safe(logo_src, ['http', 'https']) == 'safe' and logo_alt %}
+  {% set logo_url = logo__url|default('')|trim %}
+  {% if urls.is_safe(logo_url, ['http', 'https']) != 'safe' %}
+    {% set logo_url = null %}
+  {% endif %}
 
-{% set logo__attributes = {
-  class: bem(logo__base_class, logo__modifiers, logo__blockname),
-} %}
+  {% set logo__attributes = logo__attributes|default([]) %}
+  {% set logo__classes = logo__attributes.class|default([]) %}
+  {% if logo__classes is not iterable %}
+    {% set logo__classes = [logo__classes] %}
+  {% endif %}
+  {% set logo__classes = logo__additional_classes|default([])|merge(logo__classes)|merge(logo__blockname ? [logo__base_class] : []) %}
+  {% set logo__attributes = logo__attributes|merge({
+    class: bem(logo__base_class, logo__modifiers, logo__blockname, logo__classes),
+  }) %}
 
-<div {{ add_attributes(logo__attributes) }}>
-	{% embed "@components/link/link.twig" with {
-    link__base_class: 'logo__link',
-    link__url: logo__url|default('/'),
-  } %}
-		{% block link__content %}
-			{% include "@components/image/responsive-image.twig" with {
-        output_image_tag: true,
-        image__src: image_src|default(directory ? '/' ~ directory ~ '/assets/images/logo.png' : 'logo.png'),
-        image__alt: image_alt|default('Logo'),
-        responsive_image_blockname: 'logo',
-      } %}
-		{% endblock %}
-	{% endembed %}
-</div>
+  {% set logo_image %}
+    {{ include('emulsify-ui-kit:image', {
+      image__src: logo_src,
+      image__alt: logo_alt,
+      image__width: logo__width|default(null),
+      image__height: logo__height|default(null),
+      image__loading: 'eager',
+      image__blockname: logo__base_class,
+    }, with_context: false) }}
+  {% endset %}
+
+  <div {{ add_attributes(logo__attributes) }}>
+    {% if logo_url %}
+      {% set logo__link_attributes = { class: bem('link', [], logo__base_class), href: logo_url } %}
+      <a {{ add_attributes(logo__link_attributes) }}>{{ logo_image }}</a>
+    {% else %}
+      {{ logo_image }}
+    {% endif %}
+  </div>
+{% endif %}

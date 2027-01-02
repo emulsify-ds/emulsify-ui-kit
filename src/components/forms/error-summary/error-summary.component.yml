@@ -1,0 +1,97 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Error Summary
+description: Lists validation errors and links to the fields that need attention.
+group: Components/Forms
+status: experimental
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once
+props:
+  type: object
+  required: [error_summary__items]
+  properties:
+    error_summary__heading:
+      type: [string, 'null']
+      title: Heading
+      description: Plain-text heading that names the error summary.
+      default: There is a problem
+    error_summary__heading_level:
+      type: [integer, 'null']
+      title: Heading level
+      description: Semantic rank for the heading.
+      enum: [2, 3, 4, 5, 6, null]
+      default: 2
+    error_summary__text:
+      type: [string, 'null']
+      title: Text
+      description: Optional plain-text introduction before the list.
+      default: null
+    error_summary__items:
+      type: array
+      title: Errors
+      description: Validation messages and the IDs of the fields they link to.
+      items:
+        type: object
+        required: [message, target]
+        properties:
+          message:
+            type: string
+            description: Plain-text error message shown as the link text.
+            minLength: 1
+          target:
+            type: string
+            description: ID of the field or group, without the leading hash.
+            minLength: 1
+      examples:
+        - - message: Enter an email address in the format name@example.com.
+            target: error-summary-email
+          - message: Choose a workshop session.
+            target: error-summary-session
+          - message: Add at least one topic.
+            target: error-summary-topics
+    error_summary__autofocus:
+      type: [boolean, 'null']
+      title: Autofocus
+      description: Whether the summary receives focus when its behavior attaches.
+      default: true
+    error_summary__id:
+      type: [string, 'null']
+      title: ID
+      description: Stable page-unique ID for the region and its heading reference.
+      default: null
+    error_summary__base_class:
+      type:
+        - string
+        - 'null'
+      title: Base class
+      description: Replaces the component’s own BEM classes for theme styling.
+      default: error-summary
+    error_summary__blockname:
+      type:
+        - string
+        - 'null'
+      title: Parent block
+      description: Nests the component under a parent BEM block and retains its base class.
+    error_summary__modifiers:
+      type:
+        - array
+        - 'null'
+      title: Modifiers
+      description: BEM modifiers for the component.
+      items:
+        type: string
+    error_summary__additional_classes:
+      type:
+        - array
+        - 'null'
+      title: Additional classes
+      description: Extra class names for the component.
+      items:
+        type: string
+    error_summary__attributes:
+      type:
+        - object
+        - 'null'
+      title: Attributes
+      description: Plain map of caller attributes for the outermost element.

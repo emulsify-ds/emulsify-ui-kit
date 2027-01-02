@@ -1,0 +1,52 @@
+{# Place the rendered media and its optional link inside the figure or on their own. #}
+{% import '@base/_url.twig' as urls %}
+
+{% set image__url = image__url|default('')|trim %}
+{% set image__has_link = not image__decorative and urls.is_safe(image__url, ['http', 'https']) == 'safe' %}
+{% set image__media_attributes = image__has_link ? [] : image__attributes %}
+{% set image__media_classes = image__has_link ? [] : image__classes %}
+
+{% set image__media %}
+  {% if image__media_markup|trim is not empty %}
+    {% set image__media_attributes = image__media_attributes|merge({
+      class: bem('media', [], image__base_class, image__media_classes),
+    }) %}
+    <div {{ add_attributes(image__media_attributes) }}>{{ image__media_markup }}</div>
+  {% else %}
+    {% set image__has_picture = image__sources is not empty %}
+    {% set image__img %}
+      {{ include('@components/image/_image.twig', image__fallback|merge({
+        image__base_class: image__base_class,
+        image__decorative: image__decorative,
+        image__attributes: image__has_picture ? [] : image__media_attributes,
+        image__classes: image__has_picture ? [] : image__media_classes,
+      }), with_context: false) }}
+    {% endset %}
+
+    {% if image__img|trim is not empty %}
+      {% if image__has_picture %}
+        {{ include('@components/image/_picture.twig', {
+          image__base_class: image__base_class,
+          image__attributes: image__media_attributes,
+          image__classes: image__media_classes,
+          image__sources: image__sources,
+          image__img: image__img,
+        }, with_context: false) }}
+      {% else %}
+        {{ image__img }}
+      {% endif %}
+    {% endif %}
+  {% endif %}
+{% endset %}
+
+{% if image__media|trim is not empty %}
+  {% if image__has_link %}
+    {% set image__link_attributes = image__attributes|merge({
+      class: bem('link', [], image__base_class, image__classes),
+      href: image__url,
+    }) %}
+    <a {{ add_attributes(image__link_attributes) }}>{{ image__media }}</a>
+  {% else %}
+    {{ image__media }}
+  {% endif %}
+{% endif %}

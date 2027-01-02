@@ -1,0 +1,10 @@
+// Air skin for Logo.
+
+@use '../../../../base' as *;
+
+@include skin {
+  // Keep the home link usable when the artwork shrinks in a compact header.
+  .logo__link {
+    min-block-size: max(44px, 2.75rem);
+  }
+}

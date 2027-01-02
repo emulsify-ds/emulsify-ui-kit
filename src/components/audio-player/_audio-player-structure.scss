@@ -1,0 +1,182 @@
+/*! @license @arraypress/waveform-player
+ * MIT License
+ *
+ * Copyright (c) 2025-2026 ArrayPress Limited
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+@use '../../base' as *;
+@use 'waveform';
+
+@include structure {
+  .audio-player {
+    // Distinguish the played part of the canvas with the user's system color.
+    --local-audio-player-progress-color: Highlight;
+
+    display: grid;
+    gap: space(4);
+  }
+
+  .audio-player__waveform,
+  .audio-player__player {
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  :is(
+    .audio-player__waveform,
+    .audio-player__player,
+    .audio-player__transcript
+  ),
+  .audio-player__waveform
+    :is(
+      .waveform-btn,
+      .waveform-container,
+      .waveform-ctrl,
+      .waveform-volume-slider
+    ) {
+    @include focus;
+  }
+
+  .audio-player__transcript {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-inline-size: target-size(24);
+    min-block-size: target-size(24);
+  }
+
+  // Only lay out the controls the behavior enables. Air and Classic add the
+  // package's own stylesheet, including its theme and motion.
+  :where(.audio-player__waveform) {
+    @include waveform.dimensions;
+
+    .waveform-body {
+      // Leave room for the seek slider's focus ring above the recording title.
+      display: flex;
+      flex-direction: column;
+      gap: space(4);
+    }
+
+    .waveform-track,
+    .waveform-info {
+      display: flex;
+      gap: space(8);
+      align-items: center;
+    }
+
+    .waveform-btn {
+      --wfp-btn-size: #{space(40)};
+
+      flex-shrink: 0;
+      width: var(--wfp-btn-size);
+      height: var(--wfp-btn-size);
+      padding: 0;
+
+      > span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      svg {
+        fill: currentcolor;
+      }
+    }
+
+    .waveform-surface,
+    .waveform-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .waveform-surface,
+    .waveform-container {
+      position: relative;
+    }
+
+    canvas {
+      touch-action: pan-y;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .waveform-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .waveform-mute[aria-pressed='false'] .waveform-icon-muted,
+    .waveform-mute[aria-pressed='true'] .waveform-icon-volume {
+      display: none;
+    }
+
+    .waveform-error {
+      position: absolute;
+      inset: 0;
+    }
+
+    .waveform-error,
+    .waveform-hover-time {
+      color: CanvasText;
+      background: Canvas;
+    }
+
+    .waveform-hover-time,
+    .waveform-seek-handle {
+      pointer-events: none;
+      position: absolute;
+      opacity: 0;
+    }
+
+    .waveform-hover-time {
+      transform: translateX(-50%);
+    }
+
+    .waveform-seek-handle {
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: CanvasText;
+
+      &.is-visible {
+        opacity: 1;
+      }
+    }
+
+    .waveform-info {
+      flex-wrap: wrap;
+    }
+
+    .waveform-title,
+    .waveform-artist {
+      overflow-wrap: anywhere;
+    }
+
+    .waveform-ctrl {
+      min-inline-size: target-size(24);
+      min-block-size: target-size(24);
+    }
+
+    .waveform-volume-slider {
+      min-block-size: target-size(24);
+    }
+  }
+}

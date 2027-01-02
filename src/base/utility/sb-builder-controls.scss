@@ -1,0 +1,19 @@
+@use '../spacing/space' as *;
+
+// Both builders use these controls, even when installed separately.
+.sb-colorway-builder__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: min(space(12), 1rem);
+  margin-block: min(space(12), 1rem);
+
+  > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+}
+
+.sb-colorway-builder__fallback-group > summary {
+  cursor: pointer;
+  min-block-size: target-size(24);
+}

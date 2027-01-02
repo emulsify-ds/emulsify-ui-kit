@@ -1,0 +1,41 @@
+{% set email_error = 'Enter an email address like alex@example.org.' %}
+{% set fields %}
+  {{ include('emulsify-ui-kit:error-summary', {
+    error_summary__id: 'contact-errors',
+    error_summary__items: [{ message: email_error, target: 'contact-email' }],
+    error_summary__autofocus: false,
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:form-input', {
+    form_input__type: 'text',
+    form_input__name: 'contact-name',
+    form_input__label: 'Name',
+    form_input__autocomplete: 'name',
+    form_input__value: 'Alex Chen',
+  }, with_context: false) }}
+  {{ include('emulsify-ui-kit:form-input', {
+    form_input__type: 'email',
+    form_input__name: 'contact-email',
+    form_input__id: 'contact-email',
+    form_input__label: 'Email address',
+    form_input__autocomplete: 'email',
+    form_input__value: 'alex',
+    form_input__required: true,
+    form_input__error: email_error,
+    form_input__help: 'We’ll send your application receipt here.',
+  }, with_context: false) }}
+  {% set contact__row_attributes = { class: ['sb-pattern-example__row'] } %}
+  <div {{ add_attributes(contact__row_attributes) }}>
+    {{ include('emulsify-ui-kit:cta', {
+      cta__element: 'button',
+      cta__button_type: 'submit',
+      cta__text: 'Check details',
+      cta__modifiers: ['primary'],
+    }, with_context: false) }}
+    {{ include('emulsify-ui-kit:status', { status__live: true }, with_context: false) }}
+  </div>
+{% endset %}
+{{ include('emulsify-ui-kit:forms', {
+  forms__attributes: { 'aria-label': 'Contact details', novalidate: true },
+  forms__additional_classes: ['sb-pattern-example'],
+  forms__fields_content: fields,
+}, with_context: false) }}
