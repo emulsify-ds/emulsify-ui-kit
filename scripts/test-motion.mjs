@@ -1895,6 +1895,11 @@ async function checkPress({ open, page, skin, reduced }) {
   const move = skin === 'air' && !reduced;
   const landing = move && (await settleEasing(page, '.cta'));
   const effects = await button.evaluateHandle((el) => {
+    // Measure the press and release on their own. Starting the request
+    // also transitions the button from hover to its busy colors.
+    el.addEventListener('click', (event) => event.preventDefault(), {
+      once: true,
+    });
     const transitions = [];
     el.addEventListener('transitionrun', (event) => {
       const effect = event.target
@@ -1945,6 +1950,14 @@ async function checkPress({ open, page, skin, reduced }) {
       );
     }
   }
+
+  // Activate the demo as well and check that the hover paint returns.
+  await button.click();
+  await page.waitForSelector('button.cta[data-cta-busy]');
+  await page.waitForSelector('button.cta:not([data-cta-busy])');
+  await paint(page);
+  await settle(page, '.cta');
+  assert.deepEqual(await read(), before, skin + ' after loading');
 }
 
 /** Check the indicator itself, including the properties of its reduced loop. */

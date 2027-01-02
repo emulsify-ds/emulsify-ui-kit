@@ -137,7 +137,7 @@ function previewRequest(canvas, position) {
    */
   function request(event) {
     const action = event.target.closest('button.cta');
-    if (!action) return;
+    if (!action || event.defaultPrevented) return;
     event.preventDefault();
     if (button) return;
     button = action;
