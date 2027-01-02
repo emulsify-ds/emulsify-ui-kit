@@ -236,6 +236,11 @@
             "name": "guides",
             "label": "Guides",
             "setup": "Enable Storybook and build: https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/existing-projects.md#3-enable-storybook-and-build"
+          },
+          {
+            "name": "react",
+            "label": "React (experimental)",
+            "setup": "Run npm install react@19 react-dom@19. For TypeScript, run npm install -D @types/react@19 @types/react-dom@19. See https://github.com/emulsify-ds/emulsify-ui-kit/blob/main/docs/react.md"
           }
         ],
         "items": [
@@ -452,6 +457,37 @@
             "files": [
               { "path": "src/storybook/guides/Placement.mdx" },
               { "path": "src/storybook/guides/sb-placement.scss" }
+            ]
+          },
+          {
+            "name": "icon-react",
+            "group": "react",
+            "label": "Icon",
+            "description": "Add the experimental React Icon and its story beside the Twig version.",
+            "dependency": ["icon"],
+            "files": [
+              { "path": "src/components/icon/icon.component.jsx" },
+              { "path": "src/components/icon/icon.stories.jsx" },
+              { "path": "src/components/icon/icon.types.d.ts" },
+              { "path": "src/util/react/attributes.js" },
+              { "path": "src/util/react/storybook.js" }
+            ]
+          },
+          {
+            "name": "cta-react",
+            "group": "react",
+            "label": "CTA",
+            "description": "Add the experimental React CTA, its story and the Icon it renders.",
+            "dependency": ["cta", "icon"],
+            "files": [
+              { "path": "src/components/cta/cta.component.jsx" },
+              { "path": "src/components/cta/cta.stories.jsx" },
+              { "path": "src/components/cta/cta.types.d.ts" },
+              { "path": "src/components/icon/icon.component.jsx" },
+              { "path": "src/components/icon/icon.types.d.ts" },
+              { "path": "src/util/react/attributes.js" },
+              { "path": "src/util/react/storybook.js" },
+              { "path": "src/util/react/use-behavior.js" }
             ]
           }
         ]

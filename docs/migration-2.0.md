@@ -104,7 +104,7 @@ A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differi
 
 1. Save the project, including any untracked customizations. Compare your installed files with the original 1.x tag to identify local edits. Reinstalling 1.11.0 from scratch can fail because its manifest lists a missing `assets/icons/twitter.svg`. Update the project’s Node version in `.nvmrc`, CI and the `engines.node` field of `package.json` if present, then select Node 26 locally. If you have Core 4.6, [run the Storybook readiness audit](#storybook) while the old files are still in place. Keep `project.emulsify.json` and run `emulsify system detach --yes` in the project root with the new CLI.
 2. Move the old kit files outside the project. For 1.11.0 these are the installed components under `src/components/`, `src/foundation/`, `src/layout/`, `src/tokens/`, `src/util/`, the kit icons under `assets/icons/`, `config/configma.json` and `config/sd.config.json`. Keep project-owned files separate. Check the old tag’s `system.emulsify.json` for the exact paths.
-3. Install into the existing project. These release commands select Air, all colorways and every component. Use `--extras tools` for the three [Storybook tools](existing-projects.md#choose-storybook-tools), `--extras guides` for the ten [Storybook guides](existing-projects.md#choose-storybook-guides) or `--extras all` for both groups.
+3. Install into the existing project. These release commands select Air, all colorways and every component. Use `--extras tools` for the three [Storybook tools](existing-projects.md#choose-storybook-tools), `--extras guides` for the ten [Storybook guides](existing-projects.md#choose-storybook-guides) or `--extras tools,guides` for both groups. `--extras all` also selects the [React extras](react.md).
 
    ```sh
    emulsify system install \
@@ -208,7 +208,7 @@ done < installed-components.txt
 
 **Upgrading an early 2.0 installation.** Keep the same system repository and change its checkout to the target revision. After installing, check `variant.structureImplementations` in `project.emulsify.json` against the system variant. Check that the `components`, `base` and `assets` roots retain their `storybook` lists so preview files stay out of deployed output. Review the [relocated Sass imports](#move-skin-modules-beside-their-slots) and [colorway files](#migrate-color-sources-and-skin-settings) before rebuilding. Replace the old theme scripts with the [colorway and token scripts](existing-projects.md#rebuild-tokens-in-an-installed-theme), then run the build and deployment checks above.
 
-Omit `--extras` to keep the tools and guides tracked in `emulsify.lock.json`. If the tools originally came with Base, run `emulsify extra list` and check that Icon Browser, Skin Builder and Colorway Builder are still installed. Use `emulsify extra remove tools` if you no longer need them.
+Omit `--extras` to keep the extras tracked in `emulsify.lock.json`. If the tools originally came with Base, run `emulsify extra list` and check that Icon Browser, Skin Builder and Colorway Builder are still installed. Use `emulsify extra remove tools` if you no longer need them.
 
 A reinstall updates unchanged files, restores missing ones and reports edited files with the cached copies to compare. It keeps the last installed hash for edits. A pre-existing file without a lock entry is protected unless it matches the incoming file. Preview a component reinstall with `emulsify component install cta --force --dry-run`. Even with `--force`, the CLI keeps local edits. Use `--discard-changes` only when you intend to replace those files.
 
@@ -1458,6 +1458,8 @@ If you use Core’s Jest environment, set `testEnvironment` to `@emulsify/core/j
 Emulsify Core has applied the project preview's named annotations automatically since 4.6.0. If you added your project's `preview.js` to `previewAnnotations` in `extendConfig`, remove that registration so its decorators run once. Keep the exports in `preview.js`. [Core 4.6.0 release notes](https://github.com/emulsify-ds/emulsify-core/blob/v4.6.0/docs/releases/4.6.0.md)
 
 Repository Jest suites that use Twig or other test tools now live under `tests/components/` and `tests/layout/`. Run them from the kit repository with `npm test`.
+
+The default install keeps the existing Twig story IDs and adds no JSX. To try [React 19](react.md), run `emulsify extra add react` and `npm install react@19 react-dom@19`. The experimental Icon and CTA stories appear after Twig on each Docs page. They share the schema, styles and behavior. Keep JSX stories in `<name>.stories.jsx`. A bare `<name>.jsx` can replace the deployed script.
 
 Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map the width control and colorway globals to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](storybook-conventions.md)
 

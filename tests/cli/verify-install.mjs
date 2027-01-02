@@ -125,6 +125,11 @@ const { selected: selectedExtras, installed: extraFiles } = verifyExtras(
   lock,
   extras,
 );
+assert.deepEqual(
+  new Set(globSync('src/**/*.jsx')),
+  new Set([...extraFiles].filter((file) => file.endsWith('.jsx'))),
+  'Only selected extras install JSX',
+);
 // Motion, the Icon gallery and non-Drupal behaviors work without tools.
 for (const path of [
   'src/base/_editor-controls.twig',

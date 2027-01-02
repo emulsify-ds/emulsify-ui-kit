@@ -77,9 +77,11 @@ runs:
         )"
         version=$(node -p "require(process.env.GITHUB_WORKSPACE + '/package.json').devDependencies.storybook")
         npm pkg delete scripts.tokens:transform scripts.style-dictionary:build
+        react=()
+        if [[ "${STARTER_EXTRAS:-}" == all ]]; then react=(react@19 react-dom@19); fi
         # Starters don't inherit the kit's npm 12 permission for the Core Git pin.
         npm install --allow-git=root --no-save "@emulsify/core@$core_source" 'style-dictionary@^5.8.0' \
-          '@drupal/once@1.0.1' "storybook@$version" "@storybook/addon-docs@$version"
+          '@drupal/once@1.0.1' "storybook@$version" "@storybook/addon-docs@$version" "${react[@]}"
     - name: Rebuild installed tokens and verify the selected sources
       working-directory: ${{ env.STARTER_DIRECTORY }}
       shell: bash
@@ -129,8 +131,16 @@ runs:
         else
           npm run build
         fi
-        npm run storybook-build
-    - name: Exercise Accordion in Canvas and Docs and check installed tools and guides
+    - name: Compare CMS builds with and without the React extras
+      if: env.STARTER_PLATFORM != 'none' && env.STARTER_SKIN == 'air' && env.STARTER_COLORWAYS == 'all'
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: node "$GITHUB_WORKSPACE/tests/cli/verify-react.mjs"
+    - name: Build installed Storybook
+      working-directory: ${{ env.STARTER_DIRECTORY }}
+      shell: bash
+      run: npm run storybook-build
+    - name: Exercise Accordion in Canvas and Docs and check installed extras
       working-directory: ${{ env.STARTER_DIRECTORY }}
       env:
         PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome

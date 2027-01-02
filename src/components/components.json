@@ -4249,6 +4249,11 @@
       ],
       "behavior": "emulsifyCta",
       "docs": "src/components/cta/cta.docs.js",
+      "react": {
+        "component": "src/components/cta/cta.component.jsx",
+        "story": "src/components/cta/cta.stories.jsx",
+        "status": "experimental"
+      },
       "styling": {
         "block": "cta",
         "elements": [
@@ -8284,6 +8289,11 @@
       "slots": [],
       "includes": [],
       "docs": "src/components/icon/icon.docs.js",
+      "react": {
+        "component": "src/components/icon/icon.component.jsx",
+        "story": "src/components/icon/icon.stories.jsx",
+        "status": "experimental"
+      },
       "styling": {
         "block": "icon",
         "elements": [],

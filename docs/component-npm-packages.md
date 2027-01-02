@@ -10,6 +10,8 @@ The Emulsify CLI copies component source into the consumer's theme. The theme's 
 
 If install directories nest, every entry whose directory contains the importing file declares the package. The CLI follows `dependency` to install other components and their packages. A component that only depends on another component has no declaration to repeat. Variant directories and files have no `npmDependencies` field.
 
+Only files installed by the [React extras](react.md) may import `react` or `react-dom` in kit component code. List `npm install react@19 react-dom@19` in the `react` group’s setup line. Leave both packages out of Icon’s and CTA’s `npmDependencies`. The CLI would otherwise install React even for projects using only Twig.
+
 ## What the kit lists
 
 The kit's root `package.json` lists `@emulsify/core` and the runtime packages declared by components in `system.emulsify.json`. Installed projects keep their starter's own `package.json`. The CLI adds the packages required by the components they choose.

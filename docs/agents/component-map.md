@@ -214,7 +214,7 @@ Call to Action · [`src/components/cta`](../../src/components/cta)
 - **CSS hooks** `--cta-background-color`, `--cta-background-color-hover`, `--cta-border-color`, `--cta-border-radius`, `--cta-color`, `--cta-color-hover`, `--cta-gap`, `--cta-padding`
 - **JavaScript hooks** `.js-cta`, `.js-cta__button`
 - **Data attributes** `data-cta-busy` (`true`), `data-cta-busy-label` (`Loading`), `data-cta-close-on-escape` (`false`, `true`), `data-cta-collapse` (`hidden`, `until-found`), `data-cta-enable-on-attach` (`true`), `data-cta-expanded` (`false`, `true`), `data-cta-previous-disabled`, `data-cta-size` (`small`), `data-cta-tone` (`danger`), `data-cta-variant` (`clean`, `link`, `primary`, `secondary`)
-- **Story IDs** `components-cta--cta`
+- **Story IDs** `components-cta--cta`, `components-cta--react`
 
 ## detail-list
 
@@ -392,7 +392,7 @@ Icon · [`src/components/icon`](../../src/components/icon)
 - **Modules for `classic`** [`_icon-skin.scss`](../../src/components/icon/skins/classic/_icon-skin.scss)
 - **Block** `.icon`
 - **CSS hooks** `--icon-size`
-- **Story IDs** `components-icon--icon`
+- **Story IDs** `components-icon--icon`, `components-icon--react`
 
 ## image
 

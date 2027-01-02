@@ -150,7 +150,7 @@ Run `emulsify system install` with no arguments for the interactive picker. For 
 
 | Install flags | Result |
 | --- | --- |
-| First install with no flags below | Air, all four colorways and no optional tools or guides |
+| First install with no flags below | Air, all four colorways and no extras |
 | `--skin classic` | Classic with Inter and all four colorways |
 | `--skin none --colorways none` | Structure only, using System colors with no bundled fonts or textures |
 | `--colorways cast-iron` | Air with only Cast Iron |
@@ -159,8 +159,9 @@ Run `emulsify system install` with no arguments for the interactive picker. For 
 | `--extras skin-builder,colorway-builder` | Both builders |
 | `--extras guides` | All ten [Storybook guides](#choose-storybook-guides) |
 | `--extras actions-guide,navigation-guide` | Two Patterns pages and their live examples |
-| `--extras all` | All three tools and all ten guides |
-| `--extras none` | No tools or guides, even on reinstall |
+| `--extras react` | Experimental [React versions of Icon and CTA](react.md). Run `npm install react@19 react-dom@19`. |
+| `--extras all` | All three tools, all ten guides and both React extras |
+| `--extras none` | No extras, even on reinstall |
 
 Use `--colorways cast-iron,sea-salt` for a subset, `--colorways all` for every colorway, or `--colorways none` for System colors. Run the token build after installation and after changing colorways. It regenerates the CSS tokens, schema choices and Twig defaults from the installed files.
 

@@ -1,5 +1,5 @@
 /**
- * @file Exercise installed stories, Docs, tools and guides in the starter.
+ * @file Exercise installed stories, Docs and optional extras in the starter.
  * Run via stdin from the starter root to resolve Core and Puppeteer there.
  */
 import assert from 'node:assert/strict';
@@ -25,6 +25,8 @@ const pages = {
     '.js-colorway-builder[data-ready]',
   ],
   'placement-guide': ['base-placement--docs', '.sb-placement__tracks'],
+  'icon-react': ['components-icon--react', '.icon'],
+  'cta-react': ['components-cta--react', '.cta'],
   'theming-guide': ['guides-theming--docs', '.sb-layers .teaser'],
 };
 for (const pattern of [

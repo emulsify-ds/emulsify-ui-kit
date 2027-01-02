@@ -102,6 +102,7 @@ Run `npm run lint` to check documentation. The [component scaffold](component-co
 ## Build and attach
 
 - Use `*.stories.js`, `*.docs.js`, `*.component.js`, `*.min.js`, or `*.test.js` for component files that stay out of the Vite JavaScript build. Treat other component `.js` files as Drupal assets. A leading underscore excludes SCSS partials only.
+- For an optional [React version](react.md), use `<name>.component.jsx` and `<name>.stories.jsx`. Core skips both in the Drupal and WordPress builds. Use `useBehavior()` to load the existing behavior after a browser render and detach it on unmount.
 
 Use `once()` for initialization on initial page loads and Drupal AJAX attachments. Before importing a package into a behavior or stylesheet, follow the [component npm package guide](component-npm-packages.md).
 

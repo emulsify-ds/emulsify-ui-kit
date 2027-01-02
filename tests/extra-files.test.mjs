@@ -137,7 +137,8 @@ function checkExtras(variant, readSource = read) {
         .split('/')
         .includes(variant.skins.moduleDirectory);
       if (!skinModule && general.has(target)) continue;
-      if (!owners.length && extras.some(({ paths }) => paths.has(target))) {
+      const optional = extras.some(({ paths }) => paths.has(target));
+      if (!owners.length && optional) {
         issues.push(file + ' requires optional file ' + target);
       }
       // A shared helper must work when each owner is selected alone.
@@ -145,6 +146,7 @@ function checkExtras(variant, readSource = read) {
         if (paths.has(target)) continue;
         if (
           !skinModule &&
+          !optional &&
           sources.has(target) &&
           components.some(
             ({ entry, directory }) =>
@@ -163,7 +165,7 @@ function checkExtras(variant, readSource = read) {
 // The CLI copies a whole directory, including any nested components. A file
 // belongs to its closest component, but its imports also travel with the parent.
 function runtimeIssues(variant, readSource = read) {
-  const { components, sources, resolve } = installSources(variant);
+  const { components, extras, sources, resolve } = installSources(variant);
   components.sort((a, b) => b.directory.length - a.directory.length);
   const contains = (component, file) =>
     file.startsWith(component.directory + '/');
@@ -173,6 +175,7 @@ function runtimeIssues(variant, readSource = read) {
     const used = new Map();
     for (const file of sources) {
       if (!contains(component, file)) continue;
+      if (extras.some(({ paths }) => paths.has(file))) continue;
       if (
         file.includes('/examples/') ||
         /\.(stories|docs|test|spec)\./.test(file) ||
@@ -311,6 +314,41 @@ test('imports cannot make a tool mandatory or require another tool or component'
     guide + ' requires optional file src/util/colorway-builder.js',
     'src/util/behaviors.js requires optional file src/util/skin-builder.js',
   ]);
+});
+
+test('each React version installs with its own component, story and types', () => {
+  const { extras } = manifest.variants[0];
+  const { setup } = extras.groups.find(({ name }) => name === 'react');
+  assert.match(setup, /react@19\b/);
+  assert.match(setup, /react-dom@19\b/);
+  const items = extras.items.filter(({ group }) => group === 'react');
+  const components = globSync('src/components/**/*.component.jsx', {
+    cwd: root,
+  });
+  assert.ok(components.length);
+  for (const file of components) {
+    const name = basename(file, '.component.jsx');
+    const item = items.find((extra) => extra.name === name + '-react');
+    assert.ok(item?.dependency.includes(name), file);
+    const paths = filesOf(item);
+    for (const suffix of ['component.jsx', 'stories.jsx', 'types.d.ts']) {
+      const expected = join(dirname(file), name + '.' + suffix);
+      assert.ok(paths.has(expected), expected);
+    }
+  }
+});
+
+test('installing a Twig dependency does not install its React files', () => {
+  const variant = structuredClone(manifest.variants[0]);
+  const cta = variant.extras.items.find(({ name }) => name === 'cta-react');
+  const icon = 'src/components/icon/icon.component.jsx';
+  cta.files = cta.files.filter(({ path }) => path !== icon);
+  assert.ok(
+    checkExtras(variant).includes(
+      'cta-react: src/components/cta/cta.component.jsx requires undeclared ' +
+        icon,
+    ),
+  );
 });
 
 test('only the documented guides install, each with its own example', () => {

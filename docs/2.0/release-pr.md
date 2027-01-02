@@ -11,6 +11,7 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 
 | Area | What to try |
 | --- | --- |
+| React 19 | Try the experimental [Icon and CTA versions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/react.md) with `emulsify extra add react` and `npm install react@19 react-dom@19`. Each Docs page shows Twig then React. Default installs omit JSX. `--extras all` includes React. |
 | Drupal Canvas | [Place the kit’s components](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/canvas.md) with Emulsify Tools 2.3. Add a picture and link to Hero, drop two Disclosures into an Accordion and try the published page signed out. |
 | Comments | In News Post, follow a date to its comment and choose Reply to reach the field. Try five levels of replies at 320px in Comments. |
 | Rating | Compare 3.5 out of 5 in Air, Classic and Structure only. In Form Inputs, open Radio, choose Stars and change the score with the arrow keys. |
@@ -83,6 +84,7 @@ WordPress sites use the Emulsify WordPress 2.1.0 parent and Timber 2.x. After up
 - [x] **182** — Show a score with [Rating](../../src/components/rating/rating.docs.js) and collect votes with the [Form Input](../../src/components/forms/form-input/form-input.docs.js) stars style. Both work without JavaScript.
 - [x] **183** — Add [Comments](../../src/components/comments/comments.docs.js) for threaded discussions with a CMS form and pager. [News Post](../../src/storybook/examples/pages/news-post.twig) shows three comments and a reply.
 - [x] **184-c** — Give nested values explicit types and list the [Drupal Canvas fields](../canvas.md) in each component’s own schema. CI checks that Canvas offers exactly 12 components after a cache rebuild.
+- [x] **186** — Compare all 28 [React](../react.md) renders with Twig, check busy state through hydration and unmount, and verify that adding the extras leaves Drupal and WordPress build output unchanged.
 - [ ] **G3 · 165 → R1** — Maintainer review (H5). Review the [candidate gallery](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52685517527/artifacts/18216981304) from Full tests and record approval. Use [Visual changes](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/testing.md#review-visual-changes) to review individual pull requests. Record the result in Accessibility status.
 - [ ] **G4 · 142 → R1** — Maintainer review (H6). Run the [screen-reader sessions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/screen-reader-sessions.md) with VoiceOver in Safari on macOS and NVDA in Firefox on Windows. Record the results in Accessibility status.
 - [x] **G5 · R1** — [#392](https://github.com/emulsify-ds/emulsify-ui-kit/pull/392) added the indexed upgrade guide and recorded the H7 decision. The [Figma Community file](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/README.md#connecting-components-with-figma) stays labelled 1.x until synced. Use the 2.0 DTCG sources. Figma updates and Tokens Studio mapping checks remain outstanding ([#280](https://github.com/emulsify-ds/emulsify-ui-kit/pull/280)).
