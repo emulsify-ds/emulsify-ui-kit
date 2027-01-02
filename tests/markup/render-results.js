@@ -3,12 +3,7 @@
  */
 
 import { appendFileSync, readFileSync } from 'node:fs';
-
-export function serializeMarkup(markup) {
-  const template = document.createElement('template');
-  template.content.append(markup.cloneNode(true));
-  return template.innerHTML;
-}
+import { serializeMarkup } from './normalize.js';
 
 function firstDifference(expected, actual) {
   let index = 0;

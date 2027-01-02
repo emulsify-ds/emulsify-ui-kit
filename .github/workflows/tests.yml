@@ -202,6 +202,8 @@ jobs:
         run: |
           npm ci
           npm run test:render-cases -- "$RUNNER_TEMP/render-cases.json"
+      - name: Compare React with Twig.js and check hydration
+        run: npm run test:react -- "$RUNNER_TEMP/render-cases.json"
       - name: Build Storybook and install the WordPress child theme
         run: |
           npm run storybook-build

@@ -64,6 +64,7 @@
     "visual:gallery": "node tests/visual/run.mjs --gallery",
     "test:rendered-contrast": "node scripts/rendered-contrast.mjs",
     "test:release": "node --test tests/release.test.mjs",
+    "test:react": "node tests/render/react.mjs",
     "test:render-cases": "node scripts/render-cases.mjs export",
     "test:sass": "node --test tests/sass.test.mjs",
     "colorway:new": "node ./scripts/emulsify-colorway.mjs new",

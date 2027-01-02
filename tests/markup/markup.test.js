@@ -25,7 +25,8 @@ import {
 } from '../helpers/storybook.js';
 import { createTwigTestRenderer } from '../helpers/twig.js';
 import { createPropChecks, markupPropPaths } from './props.js';
-import { compareRenderResults, serializeMarkup } from './render-results.js';
+import { compareRenderResults } from './render-results.js';
+import { normalize, serializeMarkup } from './normalize.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const glob = (patterns) => globSync(patterns, { cwd: root }).sort();
@@ -38,43 +39,6 @@ const { templates, loadTemplate, compileTemplate } = createTwigTestRenderer({
     activeIncludes?.push(include);
   },
 });
-
-// These snapshots capture Storybook's Twig.js markup, including Core's
-// cleaning of class names. Verify caller classes such as Tailwind utilities
-// in Drupal, which preserves classes as given.
-function normalize(markup) {
-  const template = document.createElement('template');
-  template.innerHTML = markup;
-
-  for (const element of template.content.querySelectorAll('*')) {
-    const attributes = element
-      .getAttributeNames()
-      .sort()
-      .map((name) => [
-        name,
-        name === 'class'
-          ? element.getAttribute(name).trim().split(/\s+/u).sort().join(' ')
-          : element.getAttribute(name),
-      ]);
-
-    for (const [name] of attributes) element.removeAttribute(name);
-    for (const [name, value] of attributes) element.setAttribute(name, value);
-  }
-
-  const text = document.createTreeWalker(
-    template.content,
-    NodeFilter.SHOW_TEXT,
-  );
-  const whitespace = [];
-  while (text.nextNode()) {
-    const node = text.currentNode;
-    if (node.parentElement?.closest('pre, textarea, style, script')) continue;
-    if (/^\s*\n\s*$/u.test(node.data)) whitespace.push(node);
-    else node.data = node.data.replace(/\s+/gu, ' ');
-  }
-  for (const node of whitespace) node.remove();
-  return template.content;
-}
 
 // Twig's set tag writes back to the passed context.
 const fresh = (args) => JSON.parse(JSON.stringify(args));
