@@ -14,6 +14,7 @@ export default {
     '^(.*\\.woff2)\\?url$': '$1',
   },
   transform: {
+    'src/util/storybookIcons\\.js$': '<rootDir>/tests/markup/vite-glob.cjs',
     'src/components/.*\\.stories\\.js$': '<rootDir>/tests/markup/vite-glob.cjs',
     '\\.(codepoints|woff2|css)$': '<rootDir>/tests/helpers/vite-asset.cjs',
   },

@@ -3,13 +3,17 @@
  */
 
 import { renderTwig } from '@emulsify/core/storybook';
-import { argTypes, controls, createCtaStory } from '../../util/storybookCta.js';
+import {
+  argTypes,
+  controls,
+  createCtaStory,
+  withCta,
+} from '../../util/storybookCta.js';
 import {
   storybookContainerContext,
   withStorybookContainer,
 } from '../../util/storybookContainer.js';
-import { loadStorybookIcons } from '../../util/storybookIcons.js';
-import { syncBusy } from '../../util/storybookBusy.js';
+import { iconNames, loadStorybookIcons } from '../../util/storybookIcons.js';
 import './cta.js';
 import schema from './cta.component.yml';
 import docs from './cta.docs.js';
@@ -28,7 +32,8 @@ const preview = renderTwig(
 export default {
   title: 'Components/CTA',
   tags: ['autodocs'],
-  loaders: [() => loadStorybookIcons(['arrow-left', 'arrow-right'])],
+  loaders: [() => loadStorybookIcons(iconNames)],
+  decorators: [withCta],
   parameters: { docs, controls },
   args,
   argTypes,
@@ -36,4 +41,4 @@ export default {
   render: (values, context) => preview(values, context),
 };
 
-export const CTA = { name: 'Twig', afterEach: syncBusy };
+export const CTA = { name: 'Twig' };

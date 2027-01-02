@@ -34,7 +34,7 @@ After a dependency change, run `npm ci`, `npm ls --all` and `npm run test:contra
 
 Installed stories, docs, and tests can use relative imports, `@emulsify/core` and its subpaths, and the packages declared by their component. Tests can also import Node built-ins. Keep suites that need additional test tools under the repo's `tests/` directory.
 
-Keep Base and Layout runtime imports local, including Sass built-ins. The `src/util/` helpers can also import Emulsify Core. The token build is a Node script with its own development dependency setup. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+Keep Base and Layout runtime imports local, including Sass built-ins. The `src/util/` helpers can also import Emulsify Core. The [CTA story helper](../src/util/storybookCta.js) uses `storybook/preview-api` from the project’s Storybook setup for conditional controls and the busy demo. The token build is a Node script with its own development dependency setup. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
 
 ## Worked example
 

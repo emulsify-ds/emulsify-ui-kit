@@ -1,23 +1,53 @@
-/** @file Preview the experimental React Icon with the kit's SVG artwork. */
+/** @file Preview every installed SVG with the experimental React Icon. */
 
-import { argsFromSchema } from '../../util/argsFromSchema.js';
-import schema from './icon.component.yml';
+import { iconNames } from '../../util/storybookIcons.js';
 import { StorybookContainer } from '../../util/react/storybook.js';
 import { Icon } from './icon.component.jsx';
 import docs from './icon.docs.js';
 
-const { icon__name, icon__title } = argsFromSchema(schema.props);
-
 export default {
   title: 'Components/Icon',
   tags: ['autodocs', 'experimental'],
-  parameters: { docs },
-  render: (args, context) => (
+  parameters: { docs, controls: { disable: true } },
+  render: (_, context) => (
     <StorybookContainer context={context}>
-      <Icon {...args} />
+      <section className="sb-icon-gallery">
+        <h1>Icons</h1>
+        <p>
+          The Icon component renders the installed SVG files in{' '}
+          <code>assets/icons/</code>. Select a filename to copy its JSX.
+        </p>
+        <table className="sb-icon-table">
+          <caption>Icons in assets/icons</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Preview</th>
+            </tr>
+          </thead>
+          <tbody>
+            {iconNames.map((name) => (
+              <tr key={name}>
+                <th scope="row">
+                  <button
+                    type="button"
+                    className="sb-copy-trigger js-copy-trigger"
+                    data-usage={`<Icon name="${name}" decorative />`}
+                    aria-label={`Copy ${name}`}
+                  >
+                    <code className="sb-custom-property-name">{name}</code>
+                  </button>
+                </th>
+                <td className="sb-icon-table__preview">
+                  <Icon name={name} decorative />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
     </StorybookContainer>
   ),
-  args: { name: icon__name, title: icon__title },
 };
 
 export const React = {
@@ -25,7 +55,7 @@ export const React = {
     docs: {
       description: {
         story:
-          'This React version is experimental. Set a title for a meaningful icon or leave it empty for a decorative icon.',
+          'This React version is experimental. Select a filename to copy the JSX for a decorative icon.',
       },
     },
   },

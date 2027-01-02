@@ -86,7 +86,7 @@ These estimates use job durations on hosted runners, including setup. Jobs in th
 | `test:motion` | Paired entrances, exits, reduced motion and still fallbacks behave correctly. | PR, Chrome and Firefox | 3–8 min |
 | `test:glass` | Air surfaces, controls, backdrop groups and fallbacks work without leaking into other skins. | PR, two shards | 4–7 min each |
 | `test:pointer-light` | Pointer tracking and contrast under the highlight hold. | PR | 2–3 min |
-| `test:storybook-colorways` | Canvas and Docs first paint, globals, URLs and skin switching agree. Check CTA’s grouped controls in Twig, React and Docs. | PR | under 1 min |
+| `test:storybook-colorways` | Canvas and Docs first paint, globals, URLs and skin switching agree. Check both Icon tables, CTA’s grouped controls, busy spacing and keyboard focus. | PR | under 1 min |
 | `test:colorway-builder` | A draft previews across stories and its download rebuilds with matching roles. | PR | under 1 min |
 | `test:skin-builder` | Start from Air and Classic, edit a draft, preview it across Storybook and download it. | PR | under 1 min |
 | `test:storybook-dev` | Every indexed file imports through Vite. Both builders open without console or request errors and their images decode. | PR | under 1 min |

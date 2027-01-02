@@ -14,6 +14,7 @@ const reactPackages = new Set(['react', 'react-dom']);
 const kit = 'config/emulsify-core/storybook/kit';
 const previewModules = ['storybook/preview-api', 'virtual:emulsify-skins'];
 const storybookImports = new Map([
+  ['src/util/storybookCta.js', ['storybook/preview-api']],
   [`${kit}/main.js`, ['node:url']],
   [
     `${kit}/preview.js`,

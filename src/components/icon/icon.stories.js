@@ -8,21 +8,17 @@ import {
   storybookContainerContext,
   withStorybookContainer,
 } from '../../util/storybookContainer.js';
+import { iconNames } from '../../util/storybookIcons.js';
 import docs from './icon.docs.js';
-
-const assets = import.meta.glob('/assets/icons/*.svg');
-const icons = Object.keys(assets)
-  .map((path) => path.split('/').at(-1).slice(0, -4))
-  .sort();
 
 export default {
   title: 'Components/Icon',
   tags: ['autodocs'],
-  parameters: { docs },
+  parameters: { docs, controls: { disable: true } },
   render: renderTwig(
-    withStorybookContainer(() => gallery({ icons })),
+    withStorybookContainer(() => gallery({ icons: iconNames })),
     { context: storybookContainerContext },
   ),
 };
 
-export const Icon = {};
+export const Icon = { name: 'Twig' };

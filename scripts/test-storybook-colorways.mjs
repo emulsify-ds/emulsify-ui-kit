@@ -2,6 +2,7 @@
  * @file Exercise the real Storybook manager and the first frame of each preview.
  */
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { launch } from 'puppeteer';
 import { fullPageStories } from './full-page-examples.mjs';
 import { highlightTags } from './storybook-cases.mjs';
@@ -126,6 +127,111 @@ async function controlLabels(page, table = 'table:has(#control-ctaStyle)') {
   );
 }
 
+const icons = readdirSync('assets/icons')
+  .filter((file) => file.endsWith('.svg'))
+  .map((file) => file.slice(0, -4))
+  .sort();
+
+/** Verify the real gallery artwork and the code each filename copies. */
+async function checkIconTables(page, open, globals) {
+  await open('docs/components-icon--docs', globals);
+  const frame = await page.waitForFrame((candidate) =>
+    candidate.url().includes('/iframe.html?'),
+  );
+  for (const story of ['icon', 'react']) {
+    const label = await page.waitForSelector(
+      `[data-item-id="components-icon--${story}"]`,
+    );
+    assert.equal(
+      await label.evaluate((node) => node.innerText),
+      story === 'icon' ? 'Twig' : 'React',
+    );
+    const rows = `[id^="story--components-icon--${story}"] .sb-icon-table tbody tr`;
+    await frame.waitForFunction(
+      (selector, count) =>
+        document.querySelectorAll(selector + ' svg path').length === count,
+      {},
+      rows,
+      icons.length,
+    );
+    const entries = await frame.$$eval(rows, (nodes) =>
+      nodes.map((node) => {
+        const button = node.querySelector('.js-copy-trigger');
+        return [button.textContent.trim(), button.dataset.usage];
+      }),
+    );
+    assert.deepEqual(
+      entries.map(([name]) => name),
+      icons,
+    );
+    for (const [name, code] of entries) {
+      if (story === 'icon') assert.ok(code.includes(`icon__name: '${name}'`));
+      else assert.equal(code, `<Icon name="${name}" decorative />`);
+    }
+  }
+}
+
+/** Compare the busy slot with an actual icon, then activate the mounted button. */
+async function checkBusy(page, frame) {
+  const button = '#storybook-root form button.cta';
+  const width = await frame.$eval(button, (node) => node.offsetWidth);
+  const toggle = () => page.$eval('#control-busy', (input) => input.click());
+  await toggle();
+  await page.waitForSelector('#control-ctaIcon', { hidden: true });
+  await frame.waitForSelector(button + '[data-cta-busy]');
+  await toggle();
+  await page.waitForSelector('#control-ctaIcon');
+  assert.equal(
+    await page.$eval('#control-ctaIcon', (input) => input.value),
+    'Calendar',
+  );
+  await page.select('#control-ctaIcon', 'None');
+  await page.waitForSelector('#control-cta__icon_position', { hidden: true });
+  await frame.waitForSelector(button + ':not(:has(.cta__icon))');
+  await toggle();
+  await page.waitForSelector('#control-cta__icon_position');
+  await page.select('#control-cta__icon_position', 'Left');
+  await frame.waitForSelector(
+    button + '[data-cta-busy] > .cta__icon:first-child',
+  );
+  assert.deepEqual(
+    await frame.$eval(button, (node) => {
+      const indicator = getComputedStyle(node, '::after');
+      return [node.offsetWidth, indicator.position, indicator.order];
+    }),
+    [width, 'static', '-1'],
+  );
+  assert.deepEqual(await controlLabels(page), [
+    'APPEARANCE',
+    'CTA Style',
+    'Tone',
+    'Size',
+    'Icon Position',
+    ...sharedRows,
+    'Button Type',
+    'Busy',
+  ]);
+  await toggle();
+  await page.waitForSelector('#control-cta__icon_position', { hidden: true });
+  const action = await frame.waitForSelector(
+    button + ':not([data-cta-busy]):not(:has(.cta__icon))',
+  );
+  await action.focus();
+  await page.keyboard.press('Enter');
+  await frame.waitForFunction(
+    () =>
+      document.querySelector('#storybook-root form [role=status]')
+        ?.textContent === 'Loading',
+  );
+  await frame.waitForSelector(button + ':not([data-cta-busy])');
+  assert.ok(
+    await action.evaluate(
+      (node) =>
+        document.activeElement === node && !node.querySelector('.cta__icon'),
+    ),
+  );
+}
+
 async function checkCtaControls(page, open, globals) {
   for (const story of ['cta', 'react']) {
     await open('story/components-cta--' + story, globals);
@@ -138,7 +244,19 @@ async function checkCtaControls(page, open, globals) {
     );
     await page.waitForSelector('#control-cta__open_in_new_tab');
     assert.deepEqual(await controlLabels(page), linkControls, story);
-    await page.select('#control-ctaIcon', 'Arrow Left');
+    const options = await page.$$eval('#control-ctaIcon option', (nodes) =>
+      nodes.map((node) => node.value),
+    );
+    assert.deepEqual(options, [
+      'Choose option...',
+      'None',
+      ...icons.map((name) =>
+        name
+          .replaceAll(/[-_]/gu, ' ')
+          .replaceAll(/\b[a-z]/gu, (letter) => letter.toUpperCase()),
+      ),
+    ]);
+    await page.select('#control-ctaIcon', 'Calendar');
     await page.waitForSelector('#control-cta__icon_position');
     await page.select('#control-cta__element', 'Button');
     await page.waitForSelector('#control-busy');
@@ -153,6 +271,7 @@ async function checkCtaControls(page, open, globals) {
       [...appearance, 'Icon Position', ...sharedRows, 'Button Type', 'Busy'],
       story,
     );
+    await checkBusy(page, frame);
   }
 }
 
@@ -338,6 +457,7 @@ try {
   await expectPreview(page, second, 'light', 'none');
   await select(page, 'Preview an installed skin', 'air');
   await expectPreview(page, second, 'light', 'air');
+  await checkIconTables(page, open, direct);
   await checkCtaControls(page, open, direct);
   await open('docs/components-cta--docs', direct);
   const docs = await expectCtaDocs(page, first, 'dark', 'classic', true);

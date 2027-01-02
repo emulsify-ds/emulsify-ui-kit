@@ -1,6 +1,18 @@
 /**
- * @file Preloads inline SVGs before Storybook renders their Twig templates.
+ * @file Lists installed SVGs and preloads inline artwork for Twig stories.
  */
+
+const assets = import.meta.glob('/assets/icons/*.svg');
+export const iconNames = Object.keys(assets)
+  .map(
+    /**
+     * Derive the shared gallery and picker keys from the installed files.
+     * @param {string} path - Installed SVG path.
+     * @returns {string} Icon name without its extension.
+     */
+    (path) => path.split('/').at(-1).slice(0, -4),
+  )
+  .sort();
 
 /**
  * Waits for the requested icons to enter Core's Twig source cache.

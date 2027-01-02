@@ -39,6 +39,10 @@ const navigationNames = {
 };
 const formInputsFile = 'src/components/forms/form-input/form-input.stories.js';
 const ctaFile = 'src/components/cta/cta.stories.js';
+const twigIds = new Map([
+  [ctaFile, 'components-cta--cta'],
+  ['src/components/icon/icon.stories.js', 'components-icon--icon'],
+]);
 const containerFile = 'src/layout/container/container.stories.js';
 const kitchenSinkFile = 'src/components/forms/forms.stories.js';
 const formInputStories = [
@@ -468,7 +472,7 @@ for (const file of storyFiles) {
           ? [segment, 'Kitchen sink on backgrounds']
           : file === containerFile
             ? ['Container', 'Gradients']
-            : [file === ctaFile ? 'Twig' : segment];
+            : [twigIds.has(file) ? 'Twig' : segment];
     expect(names.sort()).toEqual(expected);
     if (formInputs) expect(meta.title).toBe('Components/Forms/Form Inputs');
     if (teaserExamples) expect(meta.title).toBe('Components/Teaser/Examples');
@@ -485,9 +489,7 @@ for (const file of storyFiles) {
 
       test('keeps the public Storybook ID', () => {
         expect(toId(meta.title, storyName)).toBe(
-          file === ctaFile
-            ? 'components-cta--cta'
-            : toId(meta.title, story.name ?? storyName),
+          twigIds.get(file) ?? toId(meta.title, story.name ?? storyName),
         );
       });
 
@@ -496,22 +498,33 @@ for (const file of storyFiles) {
           ? story.parameters.controls.include
           : Object.keys(args);
         expect(Object.keys(argTypes).sort()).toEqual([...controls].sort());
-        const order = Object.values(argTypes).map(({ table }) =>
-          categories.indexOf(table?.category),
+        if (file === ctaFile) {
+          expect(argTypes.hasIcon).toEqual({
+            control: false,
+            table: { disable: true },
+          });
+          expect(args.hasIcon).toBe(false);
+        }
+        const visible = controls.filter(
+          (key) => file !== ctaFile || key !== 'hasIcon',
         );
+        const order = Object.keys(argTypes)
+          .filter((key) => visible.includes(key))
+          .map((key) => categories.indexOf(argTypes[key].table?.category));
         expect(order).not.toContain(-1);
         expect(order).toEqual(
           [...order].sort((first, second) => first - second),
         );
         // Storybook's Controls panel groups rows in the order it sees the args.
-        const argsOrder = controls.map((key) =>
+        const argsOrder = visible.map((key) =>
           categories.indexOf(argTypes[key].table?.category),
         );
         expect(argsOrder).toEqual(
           [...argsOrder].sort((first, second) => first - second),
         );
 
-        for (const [key, definition] of Object.entries(argTypes)) {
+        for (const key of visible) {
+          const definition = argTypes[key];
           expect(definition.table?.disable).not.toBe(true);
           expect(controlType(definition)).toEqual(expect.any(String));
           expect(isTitleCase(definition.name)).toBe(true);
