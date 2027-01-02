@@ -109,9 +109,16 @@ for (const schema of schemas) {
   }
 }
 
+// Core excludes React source, generated types and MDX from both output trees.
+const sourceOnly = /\.(?:component\.jsx|stories\.jsx|types\.d\.ts|mdx)$/iu;
+
 // Include nested Twig partials and owned assets, excluding Storybook fixtures.
 for (const file of globSync('*/**/*', { cwd: source })) {
-  if (/\.(?:js|scss|mdx)$/iu.test(file) || storybookOnly('components', file))
+  if (
+    /\.(?:js|scss)$/iu.test(file) ||
+    sourceOnly.test(file) ||
+    storybookOnly('components', file)
+  )
     continue;
   if (lstatSync(join(source, file)).isFile()) requireFile(file);
 }
@@ -150,7 +157,7 @@ for (const directory of ['dist', 'components']) {
     const parts = file.split(sep);
     const output = join(directory, file);
     assert.ok(
-      !parts.includes('src') && !/\.mdx$/iu.test(file),
+      !parts.includes('src') && !sourceOnly.test(file),
       `Source in output: ${output}`,
     );
     const root = directory === 'dist' ? parts.shift() : 'components';

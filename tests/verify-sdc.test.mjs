@@ -88,6 +88,9 @@ function fixture(t) {
     write(`dist/${path}`);
   write('src/components/components.json');
   write('src/components/navigation/menu/notes.mdx');
+  write(`src/components/${entry}.component.jsx`);
+  write(`src/components/${entry}.stories.jsx`);
+  write(`src/components/${entry}.types.d.ts`);
   return { cwd, write, verify, entry, files };
 }
 
@@ -145,6 +148,10 @@ test('checks nested components against source, including partials and assets', (
     'components/components.summary.json',
     'components/navigation/menu/sb-menu.css',
     'components/navigation/menu/notes.mdx',
+    `components/${entry}.component.jsx`,
+    `components/${entry}.stories.jsx`,
+    `components/${entry}.types.d.ts`,
+    'dist/assets/menu.component.jsx',
     'components/src',
   ]) {
     write(path.endsWith('/src') ? `${path}/file.css` : path);
