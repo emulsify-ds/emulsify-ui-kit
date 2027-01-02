@@ -20,6 +20,15 @@
   {% if icon__source starts with '<svg' %}
     {% set icon__parts = icon__source|split('>', 2) %}
     {% set icon__view_box = icon__parts[0]|split('viewBox="', 2)[1]|default('')|split('"', 2)|first %}
+    {# Some installed SVGs use a fixed viewport instead of a viewBox. #}
+    {% if not icon__view_box %}
+      {% set width = icon__parts[0]|split(' width="', 2)[1]|default('')|split('"', 2)|first %}
+      {% set height = icon__parts[0]|split(' height="', 2)[1]|default('')|split('"', 2)|first %}
+      {% set dimension = '/^[0-9]+([.][0-9]+)?$/' %}
+      {% if width matches dimension and height matches dimension and width > 0 and height > 0 %}
+        {% set icon__view_box = '0 0 ' ~ width ~ ' ' ~ height %}
+      {% endif %}
+    {% endif %}
     {% set icon__attributes = icon__attributes|default([]) %}
     {% set icon__title = icon__title|default(icon__attributes['aria-label']|default('')) %}
     {% set icon__decorative = icon__decorative is same as(true) or icon__title is empty %}
@@ -34,7 +43,7 @@
     {% set icon__classes = icon__additional_classes|default([])|merge(icon__classes)|merge(icon__blockname ? [icon__base_class] : []) %}
     {% set icon__attributes = icon__attributes|merge({
       class: bem(icon__base_class, icon__modifiers, icon__blockname, icon__classes),
-      viewBox: icon__view_box,
+      viewBox: icon__view_box|default(null),
       focusable: 'false',
       role: icon__decorative ? null : icon__role|default('img'),
       'aria-hidden': icon__decorative ? 'true' : null,

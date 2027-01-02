@@ -9,7 +9,7 @@ export default {
     component: `
 ## Overview
 
-Icon renders an SVG glyph from the UI Kit's icon assets. Both Icon stories preview the installed SVGs in \`assets/icons/\` using the selected colorway's link color. Select a filename in **Twig** to copy its include or in the optional **React** story to copy its JSX. The same icons are available in **CTA Icon**.
+Icon renders an SVG glyph from the UI Kit's icon assets. Both Icon stories preview the installed SVGs in \`assets/icons/\` using the selected colorway's link color. Select a filename in **Twig** to copy its include or in the optional **React** story to copy its JSX. The same icons are available in **CTA Icon**. Use lowercase filenames that start with a letter or digit and contain only letters, digits, hyphens and underscores before the extension. Both renderers use the SVG’s viewBox or derive one from numeric width and height.
 
 ### When to use
 

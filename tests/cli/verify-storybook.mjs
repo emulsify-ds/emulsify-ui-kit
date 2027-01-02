@@ -3,7 +3,7 @@
  * Run via stdin from the starter root to resolve Core and Puppeteer there.
  */
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { launch } from 'puppeteer';
 
 const core = import.meta.resolve('@emulsify/core/package.json');
@@ -111,6 +111,40 @@ async function checkAccordion(page) {
   }
 }
 
+/** Validate the starter's own artwork alongside icons installed by the kit. */
+async function checkIcons(page) {
+  const names = (await readdir('assets/icons'))
+    .filter((file) => /^[a-z0-9][a-z0-9_-]*\.svg$/u.test(file))
+    .map((file) => file.slice(0, -4))
+    .sort();
+  const tables = await page.$$eval('#storybook-docs .sb-icon-table', (nodes) =>
+    nodes.map((table) =>
+      [...table.tBodies[0].rows].map((row) => {
+        const svg = row.querySelector('svg');
+        const path = svg?.querySelector('path');
+        return {
+          name: row.querySelector('code').textContent.trim(),
+          viewBox: svg?.getAttribute('viewBox'),
+          d: path?.getAttribute('d'),
+          transform: path?.getAttribute('transform'),
+          fill: path?.getAttribute('fill'),
+          fillRule: path?.getAttribute('fill-rule'),
+        };
+      }),
+    ),
+  );
+  assert.equal(tables.length, 2);
+  const [twig, react] = tables;
+  assert.deepEqual(
+    twig.map((icon) => icon.name),
+    names,
+  );
+  for (const icon of twig) {
+    assert.ok(icon.viewBox && icon.d, `Missing drawing for ${icon.name}`);
+  }
+  assert.deepEqual(react, twig);
+}
+
 async function checkPage(browser, id, selector) {
   assert.ok(entries[id], `Missing Storybook page ${id}`);
   const page = await browser.newPage();
@@ -128,6 +162,7 @@ async function checkPage(browser, id, selector) {
       await page.waitForSelector(selector, { visible: true });
       await page.waitForNetworkIdle();
       const component = id.match(/^components-(icon|cta)--docs$/u)?.[1];
+      if (component === 'icon') await checkIcons(page);
       if (component) {
         const prefix = `story--components-${component}--`;
         assert.deepEqual(

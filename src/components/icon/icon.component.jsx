@@ -28,9 +28,18 @@ export function Icon({
 }) {
   if (!/^[a-z0-9][a-z0-9_-]*$/u.test(name)) return null;
   const source = icons[`../../../assets/icons/${name}.svg`];
-  const viewBox = source?.match(/viewBox="([^"]+)"/u)?.[1];
-  const path = source?.match(/<path\s+d="([^"]+)"/u)?.[1];
-  if (!viewBox || !path) return null;
+  const root = source?.match(/<svg\b[^>]*>/u)?.[0];
+  const path = source?.match(/<path\b[^>]*>/u)?.[0];
+  const d = path?.match(/\sd="([^"]+)"/u)?.[1];
+  if (!root || !d) return null;
+
+  let viewBox = root.match(/\sviewBox="([^"]+)"/u)?.[1];
+  if (!viewBox) {
+    const width = root.match(/\swidth="(\d+(?:\.\d+)?)"/u)?.[1];
+    const height = root.match(/\sheight="(\d+(?:\.\d+)?)"/u)?.[1];
+    if (Number(width) > 0 && Number(height) > 0)
+      viewBox = `0 0 ${width} ${height}`;
+  }
 
   const label = title || attributes?.['aria-label'];
   const hidden = decorative === true || !label;
@@ -59,7 +68,12 @@ export function Icon({
     >
       {!hidden && <title id={titleId}>{label}</title>}
       {!hidden && desc && <desc id={descId}>{desc}</desc>}
-      <path d={path} />
+      <path
+        d={d}
+        fill={path.match(/\sfill="([^"]+)"/u)?.[1]}
+        fillRule={path.match(/\sfill-rule="([^"]+)"/u)?.[1]}
+        transform={path.match(/\stransform="([^"]+)"/u)?.[1]}
+      />
     </svg>
   );
 }

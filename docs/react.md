@@ -2,7 +2,7 @@
 
 Icon and CTA have experimental React 19 versions alongside Twig. Open either component’s Storybook Docs page to compare them. Twig comes first. Both stories use the same Container, skin and colorway.
 
-**Icon → Twig** and **Icon → React** show the same table of installed SVGs. Select a filename to copy its Twig include or JSX. Adding an SVG to `assets/icons/` also adds it to **CTA Icon** in both CTA stories.
+**Icon → Twig** and **Icon → React** show the same table of installed SVGs. Select a filename to copy its Twig include or JSX. Adding an SVG with a valid [Icon name](../src/components/icon/icon.component.yml) to `assets/icons/` also adds it to **CTA Icon** in both CTA stories. Use a single path and set a `viewBox` or numeric `width` and `height`.
 
 **CTA → Twig** and **CTA → React** start as links with the same Appearance, Content and Behavior controls. Choose **Disabled** under **CTA Style** to preview a link without a destination or a disabled button. Switch back to **Primary** to try the interactive controls.
 

@@ -12,6 +12,14 @@ export const iconNames = Object.keys(assets)
      */
     (path) => path.split('/').at(-1).slice(0, -4),
   )
+  .filter(
+    /**
+     * Only offer names the Icon schema and both renderers accept.
+     * @param {string} name - Filename without its extension.
+     * @returns {boolean} Whether the name is valid.
+     */
+    (name) => /^[a-z0-9][a-z0-9_-]*$/u.test(name),
+  )
   .sort();
 
 /**

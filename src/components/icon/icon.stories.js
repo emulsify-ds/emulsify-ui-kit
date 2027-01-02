@@ -8,12 +8,13 @@ import {
   storybookContainerContext,
   withStorybookContainer,
 } from '../../util/storybookContainer.js';
-import { iconNames } from '../../util/storybookIcons.js';
+import { iconNames, loadStorybookIcons } from '../../util/storybookIcons.js';
 import docs from './icon.docs.js';
 
 export default {
   title: 'Components/Icon',
   tags: ['autodocs'],
+  loaders: [() => loadStorybookIcons(iconNames)],
   parameters: { docs, controls: { disable: true } },
   render: renderTwig(
     withStorybookContainer(() => gallery({ icons: iconNames })),
