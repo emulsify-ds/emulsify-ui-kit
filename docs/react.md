@@ -1,6 +1,8 @@
 # React versions of Icon and CTA
 
-Icon and CTA have experimental React 19 versions alongside Twig. Open either component’s Storybook Docs page to compare them. Twig comes first. Try the React CTA with Enter or Space to hear the busy announcement. Both stories use the same Container, skin and colorway.
+Icon and CTA have experimental React 19 versions alongside Twig. Open either component’s Storybook Docs page to compare them. Twig comes first. Both stories use the same Container, skin and colorway.
+
+Choose **CTA → Twig** or **CTA → React**. Both start as a link and use the same Appearance, Content and Behavior controls. Choose an icon to reveal **Icon Position**. Switch **CTA Element** to **Button** for **Button Type** and **Busy**. In the React story, press Enter or Space on the button to try the busy announcement.
 
 ## Add them to a Drupal or WordPress theme
 

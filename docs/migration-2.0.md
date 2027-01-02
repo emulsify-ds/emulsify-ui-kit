@@ -1459,7 +1459,7 @@ Emulsify Core has applied the project preview's named annotations automatically 
 
 Repository Jest suites that use Twig or other test tools now live under `tests/components/` and `tests/layout/`. Run them from the kit repository with `npm test`.
 
-The default install keeps the existing Twig story IDs and adds no JSX. To try [React 19](react.md), run `emulsify extra add react` and `npm install react@19 react-dom@19`. The experimental Icon and CTA stories appear after Twig on each Docs page. They share the schema, styles and behavior. Keep JSX stories in `<name>.stories.jsx`. A bare `<name>.jsx` can replace the deployed script.
+The default install keeps the existing Twig story IDs and adds no JSX. To try [React 19](react.md), run `emulsify extra add react` and `npm install react@19 react-dom@19`. The experimental Icon and CTA stories appear after Twig on each Docs page. CTA’s original story is now labeled **Twig**. Its URL and grouped controls stay the same in **CTA → Twig**, and **CTA → React** offers the same controls. They share the schema, styles and behavior. Keep JSX stories in `<name>.stories.jsx`. A bare `<name>.jsx` can replace the deployed script.
 
 Replace JSX decorators in `.stories.js` with Twig render callbacks. Sections map the width control and colorway globals to their own props. For other components and layouts, pass a `withStorybookContainer()` callback to `renderTwig()` and map component args inside the callback. [Storybook conventions](storybook-conventions.md)
 

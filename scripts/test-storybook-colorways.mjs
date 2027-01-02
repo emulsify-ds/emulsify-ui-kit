@@ -98,7 +98,7 @@ async function expectCtaDocs(page, item, mode, skin, firstPaint = false) {
   const frame = await expectFrame(page, item, mode, skin, firstPaint);
   const expected = colorway(item, mode);
   await frame.waitForSelector(
-    `#story--components-cta--react-inner .js-container[data-component-colorway="${expected}"] button.cta`,
+    `#story--components-cta--react-inner .js-container[data-component-colorway="${expected}"] a.cta`,
   );
   const previews = await frame.$$eval('.js-container', (nodes) =>
     nodes.map((node) => [
@@ -112,6 +112,48 @@ async function expectCtaDocs(page, item, mode, skin, firstPaint = false) {
     ['story--components-cta--react-inner', expected, mode],
   ]);
   return frame;
+}
+
+// Check what Storybook actually displays. React docgen can add unwanted
+// controls even when the story source declares only curated argTypes.
+const appearance = ['APPEARANCE', 'CTA Style', 'Tone', 'Size', 'CTA Icon'];
+const sharedRows = ['CONTENT', 'Text', 'BEHAVIOR', 'CTA Element'];
+const linkControls = [...appearance, ...sharedRows, 'Open in New Tab'];
+
+async function controlLabels(page, table = 'table:has(#control-ctaStyle)') {
+  return page.$$eval(table + ' tbody tr', (rows) =>
+    rows.map((row) => row.cells[0].innerText.split('\n').at(-1)),
+  );
+}
+
+async function checkCtaControls(page, open, globals) {
+  for (const story of ['cta', 'react']) {
+    await open('story/components-cta--' + story, globals);
+    const label = await page.waitForSelector(
+      `[data-item-id="components-cta--${story}"]`,
+    );
+    assert.equal(
+      await label.evaluate((node) => node.innerText),
+      story === 'cta' ? 'Twig' : 'React',
+    );
+    await page.waitForSelector('#control-cta__open_in_new_tab');
+    assert.deepEqual(await controlLabels(page), linkControls, story);
+    await page.select('#control-ctaIcon', 'Arrow Left');
+    await page.waitForSelector('#control-cta__icon_position');
+    await page.select('#control-cta__element', 'Button');
+    await page.waitForSelector('#control-busy');
+    const frame = await page.waitForFrame((candidate) =>
+      candidate.url().includes('/iframe.html?'),
+    );
+    await frame.waitForSelector(
+      '#storybook-root form button.cta svg.cta__icon',
+    );
+    assert.deepEqual(
+      await controlLabels(page),
+      [...appearance, 'Icon Position', ...sharedRows, 'Button Type', 'Busy'],
+      story,
+    );
+  }
 }
 
 /** Read the page frame and all local selections in document order. */
@@ -296,15 +338,12 @@ try {
   await expectPreview(page, second, 'light', 'none');
   await select(page, 'Preview an installed skin', 'air');
   await expectPreview(page, second, 'light', 'air');
+  await checkCtaControls(page, open, direct);
   await open('docs/components-cta--docs', direct);
   const docs = await expectCtaDocs(page, first, 'dark', 'classic', true);
-  await docs.waitForSelector('#storybook-docs .docblock-argstable');
-  const controls = await docs.$$eval(
-    '#storybook-docs .docblock-argstable tr',
-    (rows) => rows.map((r) => r.cells[0].innerText),
-  );
-  assert.ok(controls.length > 1, 'Check the rendered Docs controls');
-  assert.doesNotMatch(controls.join(' '), /theme|colorway/iu);
+  const table = '#storybook-docs .docblock-argstable';
+  await docs.waitForSelector(table);
+  assert.deepEqual(await controlLabels(docs, table), linkControls, 'CTA Docs');
   await select(page, 'Container Colorway Variation', 'light');
   await expectCtaDocs(page, first, 'light', 'classic');
   await open(

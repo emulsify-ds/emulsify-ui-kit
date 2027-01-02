@@ -1,37 +1,69 @@
-/** @file Try the experimental React CTA and its keyboard-operated busy state. */
+/** @file Try the experimental React CTA with the same controls as Twig. */
 
-import { argsFromSchema } from '../../util/argsFromSchema.js';
-import schema from './cta.component.yml';
+import { useEffect, useState } from 'react';
+import { argTypes, controls, createCtaStory } from '../../util/storybookCta.js';
 import { StorybookContainer } from '../../util/react/storybook.js';
 import { CTA } from './cta.component.jsx';
+import schema from './cta.component.yml';
 import docs from './cta.docs.js';
 
-/** Simulate a short request through the same busy events used by Twig. */
-function request({ currentTarget: button }) {
-  function setBusy(busy) {
-    button.dispatchEvent(
-      new CustomEvent('emulsify:set-busy', { detail: { busy } }),
-    );
+const { args, valuesForCta } = createCtaStory(schema.props);
+
+// A simulated request must not clear a Busy value set in Controls.
+function ButtonExample({ busy, ...props }) {
+  const [pending, setPending] = useState(false);
+  useEffect(() => {
+    if (!pending) return;
+    const timeout = window.setTimeout(() => setPending(false), 1800);
+    return () => window.clearTimeout(timeout);
+  }, [pending]);
+
+  function request(event) {
+    event.preventDefault();
+    setPending(true);
   }
-  setBusy(true);
-  window.setTimeout(() => setBusy(false), 1800);
+
+  return (
+    <form>
+      <CTA
+        {...props}
+        busy={busy || pending}
+        attributes={{ onClick: request }}
+      />
+    </form>
+  );
 }
 
 export default {
   title: 'Components/CTA',
   tags: ['autodocs', 'experimental'],
-  parameters: { docs },
-  render: (args, context) => (
-    <StorybookContainer context={context}>
-      <CTA
-        {...args}
-        element="button"
-        modifiers={['primary']}
-        attributes={{ onClick: request }}
-      />
-    </StorybookContainer>
-  ),
-  args: { text: argsFromSchema(schema.props).cta__text },
+  parameters: { docs, controls },
+  args,
+  argTypes,
+  render: (values, context) => {
+    const cta = valuesForCta(values);
+    const props = {
+      text: cta.cta__text,
+      url: cta.cta__url,
+      element: cta.cta__element,
+      buttonType: cta.cta__button_type,
+      modifiers: cta.cta__modifiers,
+      tone: cta.cta__tone,
+      size: cta.cta__size,
+      icon: cta.cta__icon,
+      iconPosition: cta.cta__icon_position,
+      openInNewTab: cta.cta__open_in_new_tab,
+    };
+    return (
+      <StorybookContainer context={context}>
+        {props.element === 'button' ? (
+          <ButtonExample {...props} busy={values.busy} />
+        ) : (
+          <CTA {...props} />
+        )}
+      </StorybookContainer>
+    );
+  },
 };
 
 export const React = {
@@ -39,7 +71,7 @@ export const React = {
     docs: {
       description: {
         story:
-          'This React version is experimental. Press Enter or Space on the button to try the busy state.',
+          'This React version is experimental. Choose Button under CTA Element, then press Enter or Space to try the busy state.',
       },
     },
   },

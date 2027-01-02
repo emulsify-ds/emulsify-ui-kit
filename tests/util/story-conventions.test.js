@@ -38,6 +38,7 @@ const navigationNames = {
   Social: 'Social Navigation',
 };
 const formInputsFile = 'src/components/forms/form-input/form-input.stories.js';
+const ctaFile = 'src/components/cta/cta.stories.js';
 const containerFile = 'src/layout/container/container.stories.js';
 const kitchenSinkFile = 'src/components/forms/forms.stories.js';
 const formInputStories = [
@@ -467,7 +468,7 @@ for (const file of storyFiles) {
           ? [segment, 'Kitchen sink on backgrounds']
           : file === containerFile
             ? ['Container', 'Gradients']
-            : [segment];
+            : [file === ctaFile ? 'Twig' : segment];
     expect(names.sort()).toEqual(expected);
     if (formInputs) expect(meta.title).toBe('Components/Forms/Form Inputs');
     if (teaserExamples) expect(meta.title).toBe('Components/Teaser/Examples');
@@ -482,9 +483,11 @@ for (const file of storyFiles) {
       const args = { ...meta.args, ...story.args };
       const argTypes = { ...meta.argTypes, ...story.argTypes };
 
-      test('uses the displayed name in the Storybook ID', () => {
+      test('keeps the public Storybook ID', () => {
         expect(toId(meta.title, storyName)).toBe(
-          toId(meta.title, story.name ?? storyName),
+          file === ctaFile
+            ? 'components-cta--cta'
+            : toId(meta.title, story.name ?? storyName),
         );
       });
 
