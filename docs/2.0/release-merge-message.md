@@ -27,7 +27,7 @@ The kit supplies Docs, toolbar controls, Embed frames and preview behaviors on a
 Choose --extras tools for Icon Browser and both builders or --extras guides for eight
 Patterns pages, Theming and Placement. Add one later with emulsify extra add and its name.
 The optional canvas extra adds seven experimental page building components for Drupal Canvas.
-Run emulsify extra add canvas before building a theme for a site with Canvas enabled.
+The theme works with or without the extra. CI rebuilds caches with Canvas enabled.
 CI imports every story file and checks both builders on the Storybook dev server.
 CI checks asset URLs under /emulsify-ui-kit/. Only the default branch publishes to GitHub Pages.
 Eight Patterns guides compare components and show them working together in live examples.
@@ -140,6 +140,9 @@ Buttons default to type button, so specify submit when needed. A disclosure CTA 
 BREAKING CHANGE: Replace Card with Teaser and the former Call to Action section with Callout.
 Split Typography into Heading, Text, Pull Quote and Code. Use singular Icon, List and Table names
 and consolidate Image and Video variants through their schemas.
+
+BREAKING CHANGE: List now checks children.items as an array or null. Validate nested entries
+in the application. Existing templates still work.
 
 BREAKING CHANGE: Rename Text with Image to Text with Media. Use text-with-media for the ID and
 classes and text_with_media__ for props and slots. Change image focus to media. Stacked content

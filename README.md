@@ -57,7 +57,7 @@ Run `emulsify component list --installed` to see what your theme has. The CLI al
 
 ### Drupal
 
-Use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. Enable the theme and [deploy the generated Single Directory Components and shared assets](docs/migration-2.0.md#deploy-the-drupal-build). For [Drupal Canvas](docs/canvas.md), add seven experimental page building components with `emulsify extra add canvas` before enabling the theme.
+Use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. Enable the theme and [deploy the generated Single Directory Components and shared assets](docs/migration-2.0.md#deploy-the-drupal-build). The theme works on [Drupal Canvas](docs/canvas.md) sites with or without the extra. Run `emulsify extra add canvas` if editors need seven experimental page building components.
 
 ### WordPress
 

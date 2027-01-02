@@ -11,7 +11,7 @@ The [component index](https://github.com/emulsify-ds/emulsify-ui-kit/blob/releas
 
 | Area | What to try |
 | --- | --- |
-| Drupal Canvas | Install the [Canvas extra](../canvas.md) before enabling the theme. Place all seven experimental wrappers from Page building and move two Accordion Items. Check the published page signed out. |
+| Drupal Canvas | Enable the theme with or without the [Canvas extra](../canvas.md). Check component status after rebuilding caches. With the extra, place all seven experimental wrappers from Page building, move two Accordion Items and check the published page signed out. |
 | Comments | In News Post, follow a date to its comment and choose Reply to reach the field. Try five levels of replies at 320px in Comments. |
 | Rating | Compare 3.5 out of 5 in Air, Classic and Structure only. In Form Inputs, open Radio, choose Stars and change the score with the arrow keys. |
 | Byline | Choose Three Authors in Preview. Tab through the names and publication date, then compare the default and small sizes. |
@@ -49,6 +49,7 @@ WordPress sites use the Emulsify WordPress 2.1.0 parent and Timber 2.x. After up
 - [Update container queries](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#breakpoints), [layout inputs](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#layout), [component IDs](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#component-ids) and [template props and slots](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#template-inputs).
 - [Pass safe markup](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#escaping-markup-inputs), [group media inputs](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#grouped-media-props) and [update behavior selectors](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#javascript-hooks).
 - [Replace Button and Link with CTA](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#button-and-link--cta), [Card with Teaser](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#card--teaser) and [Call to Action with Callout](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#call-to-action--callout). [Update Storybook links](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/migration-2.0.md#storybook).
+- List now checks `children.items` as an array or `null`. Validate nested entries in the application. Existing Twig calls still work.
 
 ## Before merging
 
@@ -82,6 +83,7 @@ WordPress sites use the Emulsify WordPress 2.1.0 parent and Timber 2.x. After up
 - [x] **182** — Show a score with [Rating](../../src/components/rating/rating.docs.js) and collect votes with the [Form Input](../../src/components/forms/form-input/form-input.docs.js) stars style. Both work without JavaScript.
 - [x] **183** — Add [Comments](../../src/components/comments/comments.docs.js) for threaded discussions with a CMS form and pager. [News Post](../../src/storybook/examples/pages/news-post.twig) shows three comments and a reply.
 - [x] **184** — Add the optional [Drupal Canvas wrappers](../canvas.md). Check discovery, editing, publishing and keyboard operation on a Drupal CMS site.
+- [x] **184-a** — Give nested schema values explicit types. Check [Canvas discovery](../canvas.md#what-canvas-can-discover) with and without the extra and rebuild Drupal caches in CI.
 - [ ] **G3 · 165 → R1** — Maintainer review (H5). Review the [candidate gallery](https://github.com/emulsify-ds/emulsify-ui-kit/actions/runs/52685517527/artifacts/18216981304) from Full tests and record approval. Use [Visual changes](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/testing.md#review-visual-changes) to review individual pull requests. Record the result in Accessibility status.
 - [ ] **G4 · 142 → R1** — Maintainer review (H6). Run the [screen-reader sessions](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/docs/2.0/screen-reader-sessions.md) with VoiceOver in Safari on macOS and NVDA in Firefox on Windows. Record the results in Accessibility status.
 - [x] **G5 · R1** — [#392](https://github.com/emulsify-ds/emulsify-ui-kit/pull/392) added the indexed upgrade guide and recorded the H7 decision. The [Figma Community file](https://github.com/emulsify-ds/emulsify-ui-kit/blob/release-2.x/README.md#connecting-components-with-figma) stays labelled 1.x until synced. Use the 2.0 DTCG sources. Figma updates and Tokens Studio mapping checks remain outstanding ([#280](https://github.com/emulsify-ds/emulsify-ui-kit/pull/280)).

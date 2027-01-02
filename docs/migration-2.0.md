@@ -125,7 +125,7 @@ Load the [behavior shim and compiled scripts](standalone-twig.md) in order. Use 
 
 ### Deploy the Drupal build
 
-If the site uses Drupal Canvas, [install the Canvas extra](canvas.md#add-the-extra) before enabling the theme. The seven experimental wrappers use the existing components. The build also hides four ordinary components from editor discovery on these sites. No action is needed on sites without Canvas.
+Drupal Canvas sites can enable the theme with or without the [Canvas extra](canvas.md#add-the-extra). Install it only to offer the seven experimental page building components. If you used an earlier preview, update the component schemas and `config/emulsify-core/vite/plugins.js` together. Rebuild and deploy the theme, then run `drush cache:rebuild`. The build leaves component visibility unchanged.
 
 Enable Emulsify Tools. Its Twig loader reads the theme’s `components.namespaces` settings for all four namespaces below. Drupal 11 sites that use the Components module for their own namespaces can keep it.
 
@@ -1066,7 +1066,8 @@ The CLI installs Pull Quote as `pull-quote`. It owns a section with content widt
 - For meaningful icons, set `icon__decorative: false` and supply a title. Set a distinct `icon__id` per rendered instance to derive stable title and description IDs. For decorative icons, use `icon__decorative: true`.
 - The kit's interface SVGs use Material Symbols artwork under their existing filenames. Review custom sizing against the redrawn symbols. The Video placeholder play icon and navigation submenu chevrons use 32 px SVG boxes to account for the artwork's padding. Find source and license information in [the icon provenance file](../assets/icons/README.md).
 - Change `@components/lists/list.twig` to the List component ID. Change `@components/lists/_list-item.twig` to `@components/list/_list-item.twig`. Rename `list__addition_classes` to `list__additional_classes`. `list__content` and `list__item__content` remain available for embeds.
-- Pass list entries as `{ content, children? }` objects. A nested list goes in `children` with its own `type`, `items`, and optional `modifiers`. Standalone lists show native markers by default. Scoped navigation lists retain their marker-free treatment.
+- Pass list entries as text or `{ content, children? }` objects. A nested list goes in `children` with its own `type`, `items`, and optional `modifiers`. Standalone lists show native markers by default. Scoped navigation lists retain their marker-free treatment.
+- The schema now declares `list__items[].children.items` as an array or `null` instead of referring back to `list__items`. Drupal checks the array but no longer validates each nested entry. Pass the same text or objects at every depth and validate nested data in the application. Existing templates still work.
 - Set `list__icon` on an unordered list to use a shared icon. An item's `icon` overrides it and `icon_label` adds text for a meaningful icon. Set `list__icon_status` to assign a status color. Ordered lists keep their numbers.
 
 ### Image and Video
