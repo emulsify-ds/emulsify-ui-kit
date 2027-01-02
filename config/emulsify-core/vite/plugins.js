@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { listSkins, resolveActiveSkin } from '@emulsify/core/skins';
 
-function updateMetadata(projectDir, dir, component, update) {
+function updateMetadata(projectDir, dir, component) {
   const file = join(dir, 'components', component, component + '.component.yml');
   if (!existsSync(file)) return;
   const project = createRequire(join(projectDir, 'package.json'));
@@ -15,7 +15,7 @@ function updateMetadata(projectDir, dir, component, update) {
     'js-yaml',
   );
   const schema = yaml.load(readFileSync(file, 'utf8'));
-  update(schema, component);
+  omitScript(schema, component);
   writeFileSync(file, yaml.dump(schema));
 }
 
@@ -36,12 +36,6 @@ function omitScript(schema, component) {
   if (!Object.keys(overrides).length) delete schema.libraryOverrides;
 }
 
-// Canvas 1.14 aborts discovery on nested object schemas in these SDCs.
-// Keep the components renderable while opting them out of editor discovery.
-function hideFromCanvas(schema) {
-  schema.noUi = true;
-}
-
 /** Configure only theme builds. Storybook can switch between installed skins. */
 export function extendConfig(base, { env }) {
   const { projectDir } = env;
@@ -54,15 +48,9 @@ export function extendConfig(base, { env }) {
   const light = owner === 'air';
   const assets = base.build.rollupOptions.output.assetFileNames;
   const omitted = new Set();
-  const canvas = existsSync(
-    join(
-      projectDir,
-      'src/components/canvas/canvas-callout/canvas-callout.component.yml',
-    ),
-  );
-  if ((!light || canvas) && env.platform === 'drupal' && env.SDC) {
+  if (!light && env.platform === 'drupal' && env.SDC) {
     // Only edit the staged copy before Core records ownership. Rebuilding
-    // after a skin change or extra removal restores the source metadata.
+    // after a skin change restores the source metadata.
     const mirror = base.plugins.findIndex(
       (plugin) => plugin?.name === 'emulsify-mirror-components-to-root',
     );
@@ -74,14 +62,7 @@ export function extendConfig(base, { env }) {
       writeBundle: {
         sequential: true,
         handler({ dir }) {
-          for (const id of omitted) {
-            updateMetadata(projectDir, dir, id, omitScript);
-          }
-          if (canvas) {
-            for (const id of ['banner', 'hero', 'list', 'video']) {
-              updateMetadata(projectDir, dir, id, hideFromCanvas);
-            }
-          }
+          for (const id of omitted) updateMetadata(projectDir, dir, id);
         },
       },
     });

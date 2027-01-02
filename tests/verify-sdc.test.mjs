@@ -7,16 +7,12 @@ import { spawnSync } from 'node:child_process';
 import {
   mkdirSync,
   mkdtempSync,
-  readFileSync,
   rmSync,
-  symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
-import { load as parseYaml } from 'js-yaml';
-import { extendConfig } from '../config/emulsify-core/vite/plugins.js';
 
 function fixture(t) {
   const cwd = mkdtempSync(join(tmpdir(), 'verify-sdc-'));
@@ -99,45 +95,6 @@ function fixture(t) {
   write('src/components/navigation/menu/notes.mdx');
   return { cwd, write, verify, entry, files };
 }
-
-test('only the Canvas extra hides incompatible SDCs before Drupal mirrors them', (t) => {
-  const { cwd, write } = fixture(t);
-  symlinkSync(resolve('node_modules'), join(cwd, 'node_modules'), 'dir');
-  symlinkSync(resolve('src/skins'), join(cwd, 'src/skins'), 'dir');
-  const incompatible = ['banner', 'hero', 'list', 'video'];
-  const components = [...incompatible, 'callout'];
-  const path = (id) => `components/${id}/${id}.component.yml`;
-  const source = (id) => readFileSync(join(cwd, 'src', path(id)), 'utf8');
-  for (const id of components) {
-    write('src/' + path(id), readFileSync('src/' + path(id), 'utf8'));
-  }
-  const canvas =
-    'src/components/canvas/canvas-callout/canvas-callout.component.yml';
-  for (const installed of [false, true, false]) {
-    if (installed) write(canvas);
-    else rmSync(join(cwd, canvas), { force: true });
-    const mirror = { name: 'emulsify-mirror-components-to-root' };
-    const plugins = [mirror];
-    extendConfig(
-      { plugins, build: { rollupOptions: { output: {} } } },
-      { env: { projectDir: cwd, platform: 'drupal', SDC: true } },
-    );
-    for (const id of components) write(path(id), source(id));
-    for (const plugin of plugins.slice(0, plugins.indexOf(mirror))) {
-      plugin.writeBundle.handler({ dir: cwd });
-    }
-    for (const id of components) {
-      assert.equal(source(id), readFileSync('src/' + path(id), 'utf8'));
-      const expected = parseYaml(source(id));
-      if (installed && incompatible.includes(id)) expected.noUi = true;
-      assert.deepEqual(
-        parseYaml(readFileSync(join(cwd, path(id)), 'utf8')),
-        expected,
-        id,
-      );
-    }
-  }
-});
 
 test('checks Lightning CSS variables within each built stylesheet', (t) => {
   const { write, verify, entry } = fixture(t);
