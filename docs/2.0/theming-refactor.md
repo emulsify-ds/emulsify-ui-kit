@@ -401,3 +401,4 @@ Release the starters after Core 5.0.0, CLI 2.6.0 and kit 2.0.0.
 - [x] 182 · Rating · `2.0/182-rating` — Show a score in stars and words with [Rating](../../src/components/rating/rating.docs.js). Ask for one with [Form Input](../../src/components/forms/form-input/form-input.docs.js) radios.
 - [x] 183 · Comments · `2.0/183-comments` — Show a discussion, nested replies and the site’s form with [Comments](../../src/components/comments/comments.docs.js). [News Post](../../src/storybook/examples/pages/news-post.twig) shows three comments and a reply.
 - [x] 184-c · Drupal Canvas · `2.0/184-c-canvas-fields` — Replace 184 and 184-a with [field lists on 12 components](../canvas.md). Give nested values explicit types and check which components Canvas offers after a cache rebuild.
+- [x] 186 · React · `2.0/186-react` — Offer [Icon and CTA](../react.md) as experimental React 19 extras. Generate props from the schemas and compare each render with Twig.

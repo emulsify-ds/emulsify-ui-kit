@@ -10,6 +10,8 @@ The Emulsify CLI copies component source into the consumer's theme. The theme's 
 
 If install directories nest, every entry whose directory contains the importing file declares the package. The CLI follows `dependency` to install other components and their packages. A component that only depends on another component has no declaration to repeat. Variant directories and files have no `npmDependencies` field.
 
+Only files installed by the [React extras](react.md) may import `react` or `react-dom` in kit component code. List `npm install react@19 react-dom@19` in the `react` group’s setup line. Leave both packages out of Icon’s and CTA’s `npmDependencies`. The CLI would otherwise install React even for projects using only Twig.
+
 ## What the kit lists
 
 The kit's root `package.json` lists `@emulsify/core` and the runtime packages declared by components in `system.emulsify.json`. Installed projects keep their starter's own `package.json`. The CLI adds the packages required by the components they choose.
@@ -32,7 +34,7 @@ After a dependency change, run `npm ci`, `npm ls --all` and `npm run test:contra
 
 Installed stories, docs, and tests can use relative imports, `@emulsify/core` and its subpaths, and the packages declared by their component. Tests can also import Node built-ins. Keep suites that need additional test tools under the repo's `tests/` directory.
 
-Keep Base and Layout runtime imports local, including Sass built-ins. The `src/util/` helpers can also import Emulsify Core. The token build is a Node script with its own development dependency setup. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
+Keep Base and Layout runtime imports local, including Sass built-ins. The `src/util/` helpers can also import Emulsify Core. The [CTA story helper](../src/util/storybookCta.js) uses `storybook/preview-api` from the project’s Storybook setup for conditional controls and the busy demo. The token build is a Node script with its own development dependency setup. [Rebuild tokens in an installed theme](../README.md#rebuild-tokens-in-an-installed-theme)
 
 ## Worked example
 

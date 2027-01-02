@@ -109,6 +109,7 @@ Component changes span the source, schema, docs, stories, and install manifest. 
 
 ## Context pointers
 
+- [React 19 extras](docs/react.md). Regenerate types with `npm run react:types`.
 - Theming. [Create a skin](docs/agents/create-a-skin.md) or [create a colorway](docs/agents/create-a-colorway.md).
 - Twig. Read the [Twig conventions](docs/twig-conventions.md) before changing a template or wiring a component into a theme.
 - Props and slots. Read the [shared prop contracts](docs/prop-contracts.md) before defining inputs, rendering markup, or composing components.

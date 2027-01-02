@@ -2,7 +2,7 @@
 
 @include structure {
   .cta {
-    --local-cta-icon-size: #{space(20)};
+    --local-cta-icon: #{space(20)};
 
     display: inline-flex;
     align-items: center;
@@ -38,15 +38,16 @@
       cursor: pointer;
     }
 
-    &:disabled {
+    &:disabled,
+    &:where(a[aria-disabled='true']:not([href])) {
       cursor: not-allowed;
     }
 
     &[data-cta-size='small'] {
-      --local-cta-icon-size: #{space(16)};
+      --local-cta-icon: #{space(16)};
 
       &:is([data-cta-variant='primary'], [data-cta-variant='secondary']) {
-        min-block-size: var(--local-cta-target, #{target-size(32)});
+        min-block-size: var(--local-cta-min, #{target-size(32)});
       }
     }
 
@@ -58,7 +59,7 @@
     }
 
     @media (pointer: coarse) {
-      --local-cta-target: #{target-size(44)};
+      --local-cta-min: #{target-size(44)};
     }
   }
 
@@ -71,8 +72,8 @@
   .cta__icon {
     display: block;
     flex: none;
-    inline-size: var(--local-cta-icon-size);
-    block-size: var(--local-cta-icon-size);
+    inline-size: var(--local-cta-icon);
+    block-size: var(--local-cta-icon);
     fill: currentColor;
   }
 
@@ -80,10 +81,6 @@
     cursor: progress;
 
     // Keep the icon's flex slot and order, including its original gap.
-    > .cta__icon {
-      display: none;
-    }
-
     &::after {
       pointer-events: none;
       content: '◌' / '';
@@ -93,7 +90,7 @@
       box-sizing: border-box;
       inline-size: 1em;
       block-size: 1em;
-      margin: calc((var(--local-cta-icon-size) - 1em) / 2);
+      margin: calc((var(--local-cta-icon) - 1em) / 2);
     }
 
     &:has(> .cta__icon:first-child)::after {
@@ -117,6 +114,7 @@
     }
   }
 
+  .cta[data-cta-busy] > .cta__icon,
   .js-cta[hidden] {
     display: none;
   }

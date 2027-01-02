@@ -154,9 +154,10 @@ test('the compact index matches the full index and the published usage guidance'
     );
     assert.deepEqual(
       entries,
-      index[collection].map((entry) =>
-        Object.fromEntries(fields.map((field) => [field, entry[field]])),
-      ),
+      index[collection].map((entry) => ({
+        ...Object.fromEntries(fields.map((field) => [field, entry[field]])),
+        ...(entry.react && { react: entry.react }),
+      })),
     );
   }
 });
@@ -209,6 +210,12 @@ root.dataset.fixtureState = 'closed';
     [`${directory}/fixture.stories.js`]: `
 export default { title: 'Fixtures/Grouped Items' };
 export const WrappedLinks = { name: 'Shorter label' };
+`,
+    [`${directory}/fixture.component.jsx`]:
+      'export function Fixture() { return <div />; }',
+    [`${directory}/fixture.stories.jsx`]: `
+export default { title: 'Fixtures/Grouped Items', tags: ['autodocs', 'experimental'] };
+export const React = { render: () => <Fixture /> };
 `,
     [`${directory}/fixture.scss`]: `
 .fixture {
@@ -270,6 +277,16 @@ Set \\\`--fixture-inset\\\` on the root to change the inset.
   const {
     components: [fixtureSummary],
   } = JSON.parse(fixtureIndexes[componentSummaryPath]);
+  assert.deepEqual(fixture[0].react, {
+    component: `${directory}/fixture.component.jsx`,
+    story: `${directory}/fixture.stories.jsx`,
+    status: 'experimental',
+  });
+  assert.deepEqual(fixtureSummary.react, fixture[0].react);
+  assert.match(
+    fixtureIndexes[componentMapPath],
+    /fixtures-grouped-items--react/,
+  );
   assert.deepEqual(fixtureSummary.whenToUse, [
     'Demonstrate public styling in a fixture.',
     'Provide a second use case.',

@@ -33,7 +33,8 @@
       );
     }
 
-    &:disabled {
+    &:disabled,
+    &:where(a[aria-disabled='true']:not([href])) {
       opacity: var(--op-60);
     }
 

@@ -18,7 +18,11 @@ const profiles = [
 
 export function pictures(index) {
   const stories = Object.values(index.entries).filter(
-    ({ type, id }) => type === 'story' || id === 'guides-theming--docs',
+    // React uses the Twig story's markup and styles. Compare its HTML in CI.
+    ({ type, id, importPath }) =>
+      (type === 'story' &&
+        !(id.endsWith('--react') && importPath?.endsWith('.stories.jsx'))) ||
+      id === 'guides-theming--docs',
   );
   return visualPreviews(stories).flatMap((preview) => {
     const defaults = fullPageStories.includes(preview.id)

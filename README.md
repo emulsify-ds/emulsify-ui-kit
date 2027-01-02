@@ -85,7 +85,8 @@ A **skin** sets type, shape, motion and surface treatments. A **colorway** suppl
 | Classic with Inter | `--skin classic` |
 | Only Cast Iron and Sea Salt | `--colorways cast-iron,sea-salt` |
 | System colors and layout without a skin | `--skin none --colorways none` |
-| Optional Storybook tools or guides | `--extras tools`, `--extras guides` or `--extras all` |
+| Optional Storybook tools or guides | `--extras tools` or `--extras guides` |
+| Experimental [React 19 versions of Icon and CTA](docs/react.md) | `--extras react`, or `--extras all` for all three groups |
 
 ### Start with structure only
 

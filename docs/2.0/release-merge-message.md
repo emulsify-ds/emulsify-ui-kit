@@ -26,6 +26,10 @@ Load the installed Storybook setup from the project's main.js and preview.js.
 The kit supplies Docs, toolbar controls, Embed frames and preview behaviors on all three platforms.
 Choose --extras tools for Icon Browser and both builders or --extras guides for eight
 Patterns pages, Theming and Placement. Add one later with emulsify extra add and its name.
+Try experimental React 19 versions of Icon and CTA with emulsify extra add react and
+npm install react@19 react-dom@19. The default install omits JSX. --extras all includes it.
+Each component shares its schema, styles and Docs page. CI compares React markup with Twig
+and checks that both Drupal and WordPress build the same files with or without the extras.
 CI imports every story file and checks both builders on the Storybook dev server.
 CI checks asset URLs under /emulsify-ui-kit/. Only the default branch publishes to GitHub Pages.
 Eight Patterns guides compare components and show them working together in live examples.

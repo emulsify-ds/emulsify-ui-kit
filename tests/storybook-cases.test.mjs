@@ -12,6 +12,22 @@ import {
 
 const pictures = (...ids) => visualPreviews(ids.map((id) => ({ id })));
 
+test('a React sibling adds no pictures and preserves every Twig picture', () => {
+  const twig = {
+    type: 'story',
+    id: 'components-cta--cta',
+    importPath: './cta.stories.js',
+  };
+  const react = {
+    type: 'story',
+    id: 'components-cta--react',
+    importPath: './cta.stories.jsx',
+  };
+  const previous = { entries: { [twig.id]: twig } };
+  const current = { entries: { ...previous.entries, [react.id]: react } };
+  assert.deepEqual(select(current, previous), select(previous, previous));
+});
+
 test('the visual inventory keeps each shared control state once', () => {
   const ids = new Set(componentPreviews.map(({ id }) => id));
   const cases = pictures(...ids);

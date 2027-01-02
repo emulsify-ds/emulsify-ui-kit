@@ -33,6 +33,21 @@ test('renders the icon inline with its viewBox and keeps decorative icons hidden
   expect(icon.querySelector('use, title, desc')).toBeNull();
 });
 
+test.each([
+  ['width="26" height="28"', '0 0 26 28'],
+  ['height="18" width="24.5"', '0 0 24.5 18'],
+  ['width="100%" height="28"', null],
+  ['width="0" height="24"', null],
+  ['width="32"', null],
+])(
+  'derives a missing viewBox only from fixed dimensions (%s)',
+  (size, expected) => {
+    source.mockReturnValueOnce(`<svg ${size}><path d="M0 0h1"/></svg>`);
+    const icon = renderIcon({ icon__name: 'example' });
+    expect(icon.getAttribute('viewBox')).toBe(expected);
+  },
+);
+
 test('references stable title and description IDs from the instance prop', () => {
   const icon = renderIcon({
     icon__name: 'circle-info',

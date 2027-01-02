@@ -7,9 +7,14 @@ import jsdocPlugin from 'eslint-plugin-jsdoc';
 import emulsifyCoreConfig from '../../node_modules/@emulsify/core/config/eslint.config.js';
 
 export default defineConfig(
-  emulsifyCoreConfig,
+  // Apply the Core JavaScript rules and JSX parser to the React extras too.
+  emulsifyCoreConfig.map((config) =>
+    config.name === 'emulsify-core-config'
+      ? { ...config, files: [...config.files, '**/*.jsx'] }
+      : config,
+  ),
   {
-    files: ['**/*.{js,mjs,cjs}'],
+    files: ['**/*.{js,mjs,cjs,jsx}'],
     ignores: ['**/*.min.js'],
     plugins: { jsdoc: jsdocPlugin },
     rules: {
@@ -17,8 +22,8 @@ export default defineConfig(
     },
   },
   {
-    files: ['src/{components,layout,util}/**/*.{js,mjs,cjs}'],
-    ignores: ['**/*.{stories,docs,test,min}.{js,mjs,cjs}'],
+    files: ['src/{components,layout,util}/**/*.{js,mjs,cjs,jsx}'],
+    ignores: ['**/*.{stories,docs,test,min}.{js,mjs,cjs,jsx}'],
     rules: {
       'jsdoc/require-jsdoc': [
         'error',

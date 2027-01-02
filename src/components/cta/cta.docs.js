@@ -45,7 +45,11 @@ For a destination in Air or Classic, the **Link** underline sweeps out and back.
 
 Set \`cta__element: 'button'\` and pass the controlled region’s ID in \`cta__controls\` for a disclosure. By default, render the region visible in the same document. The button appears when the behavior attaches and the region starts collapsed. Set \`cta__expanded: true\` to start open. Accordion passes \`cta__attributes: { hidden: false }\` to render the toggle from first paint with \`aria-expanded\` based on \`cta__expanded\`. When opting into this markup, render the controlled region in the matching state and provide a readable fallback without JavaScript.
 
-Choose **Button** under **CTA Element** to try **Busy**. Set \`cta__busy: true\` for work already in progress when the server renders the button. Pass a translated \`cta__busy_label\` (default “Loading”). Links and spans ignore both props.
+Choose **Disabled** under **CTA Style** to preview an unavailable primary action. A button gets the native \`disabled\` attribute. A link keeps its label and \`role="link"\`, sets \`aria-disabled="true"\` and omits the destination. To try **Busy** or **Open in New Tab**, switch back to an enabled style.
+
+**CTA Icon** lists the installed SVGs from the Icon table. Choose **Button** under **CTA Element** to try **Busy**. The preview hides the icon picker while loading and keeps **Icon Position** available even when the selection was **None**. Turn off **Busy** to restore the icon, then press Enter or Space on the button to simulate a short request.
+
+Set \`cta__busy: true\` for work already in progress when the server renders the button. Pass a translated \`cta__busy_label\` (default “Loading”). Links and spans ignore both props.
 
 A busy button keeps its name, focus and size. The progress indicator replaces the icon or follows the label. Structure always shows a static indicator. Air and Classic rotate it once a second unless reduced motion is on. A server-rendered busy button starts disabled until its behavior can block repeat activation.
 

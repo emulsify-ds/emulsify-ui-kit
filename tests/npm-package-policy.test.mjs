@@ -128,8 +128,34 @@ test('keeps the installed Storybook imports scoped to their entry points', () =>
     kit + '/preview.js: Node built-in node:url is unavailable here',
     kit +
       '/preview.js: npm package swiper is allowed only in an installable component',
-    'src/components/first/first.js: declare react in npmDependencies for first',
+    'src/components/first/first.js: only React extras can import react',
   ]);
+});
+
+test('React packages are scoped to the files installed by React extras', () => {
+  const { variant, imports, declare, check } = setup();
+  const component = 'src/components/first/first.component.jsx';
+  const hook = 'src/util/react/use-behavior.js';
+  const story = 'src/components/first/first.stories.jsx';
+  variant.extras = {
+    items: [
+      { group: 'react', files: [{ path: component }, { path: hook }] },
+      { group: 'tools', files: [{ path: story }] },
+    ],
+  };
+  const scan = (file, source) =>
+    imports.push(...scanJavaScriptImports(parseJavaScript(source, file), file));
+  scan(hook, "import { useEffect } from 'react'");
+  scan(component, "import 'react-dom/client'");
+  assert.deepEqual(check(), []);
+  scan(story, "import 'react'");
+  scan(component, "import 'swiper'");
+  assert.deepEqual(check(), [
+    `${story}: only React extras can import react`,
+    `${component}: declare swiper in npmDependencies for first`,
+  ]);
+  declare('first', 'react', '^19');
+  assert.match(check().join(), /keep react in the React extra setup/);
 });
 
 test('rejects Node built-ins in behavior JavaScript in either form', () => {

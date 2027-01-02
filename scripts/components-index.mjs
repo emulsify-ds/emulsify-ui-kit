@@ -178,7 +178,13 @@ export function generateComponentIndexes(root = process.cwd()) {
     const isExample = file.includes('/examples/');
     if (file === component.docs) {
       styling.docs = read(file);
-    } else if (file.endsWith('.stories.js')) {
+    } else if (file === `${component.path}/${component.name}.component.jsx`) {
+      component.react = {
+        component: file,
+        story: `${component.path}/${component.name}.stories.jsx`,
+        status: 'experimental',
+      };
+    } else if (/\.stories\.jsx?$/u.test(file)) {
       // Read IDs without running the stories or requiring a Storybook build.
       const { stories } = loadCsf(read(file), {
         fileName: file,
@@ -209,6 +215,7 @@ export function generateComponentIndexes(root = process.cwd()) {
         });
       }
     } else if (
+      !file.endsWith('.d.ts') &&
       !/\.(?:stories|docs|test|spec|min|component)\.[^.]+$/.test(file)
     ) {
       const script = parseJavaScript(read(file), file);
@@ -301,6 +308,7 @@ export function generateComponentIndexes(root = process.cwd()) {
     path,
     includes,
     docs,
+    react,
   }) => ({
     name,
     title,
@@ -310,6 +318,7 @@ export function generateComponentIndexes(root = process.cwd()) {
     path,
     includes,
     docs,
+    react,
     ...overviewUsage(stylingSources.get(path).docs, docs),
   });
   return {

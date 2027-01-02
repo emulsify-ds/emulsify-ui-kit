@@ -86,13 +86,14 @@ These estimates use job durations on hosted runners, including setup. Jobs in th
 | `test:motion` | Paired entrances, exits, reduced motion and still fallbacks behave correctly. | PR, Chrome and Firefox | 3–8 min |
 | `test:glass` | Air surfaces, controls, backdrop groups and fallbacks work without leaking into other skins. | PR, two shards | 4–7 min each |
 | `test:pointer-light` | Pointer tracking and contrast under the highlight hold. | PR | 2–3 min |
-| `test:storybook-colorways` | Canvas and Docs first paint, globals, URLs and skin switching agree. | PR | under 1 min |
+| `test:storybook-colorways` | Canvas and Docs first paint, globals, URLs and skin switching agree. Check both Icon tables, CTA’s grouped controls, busy spacing and keyboard focus. | PR | under 1 min |
 | `test:colorway-builder` | A draft previews across stories and its download rebuilds with matching roles. | PR | under 1 min |
 | `test:skin-builder` | Start from Air and Classic, edit a draft, preview it across Storybook and download it. | PR | under 1 min |
 | `test:storybook-dev` | Every indexed file imports through Vite. Both builders open without console or request errors and their images decode. | PR | under 1 min |
 | `test:deep-links` | Copied URLs reveal nested Tabs and Accordion destinations and preserve history. | PR | under 1 min |
 | `test:rendered-contrast` | Actual text and control edges pass at rest, through interaction midpoints and when settled. | Full, three skins with the installed palette | 5–20 min per group or shard |
 | `test:palette-reach` | Both test palettes reach every installed mapping in light and dark. | Full | 9–13 min per palette |
+| `test:react` | Compare every [React](react.md) version with its Twig.js cases. Hydrate CTA without Drupal and check busy state through rerender and unmount. | PR WordPress render |
 | `test:render-cases` and `test:compare-render` | Export Twig.js cases and compare deployed PHP output, including strict Drupal schemas. | PR for Drupal 11.4 Air and WordPress, Full for Drupal 11.4 Structure only and Drupal 12 Air | 2–5 min with setup |
 | `test:visual` | The base and PR match or the reviewer approved the differences. | PR, three shards | Target 6 min cached, 12 min cold |
 | `visual:gallery` | All snapshots are available side by side. | Full and local | One capture per picture |
@@ -102,6 +103,10 @@ These estimates use job durations on hosted runners, including setup. Jobs in th
 Each Drupal render job uses Emulsify Tools 2.3.0. The comparison checks Drupal’s `data-component-id` attributes against the installed theme and known components, then compares the shared markup with Twig.js. After the page checks, CI enables [Drupal Canvas](canvas.md), rebuilds caches and checks that the deployed theme offers exactly the 12 expected components.
 
 The render jobs also open a Drupal page and a WordPress post in Chrome with each parent theme’s CSS and the documented [platform setup](styling.md#platform-defaults). The [page comparison](../tests/render/compare-page.mjs) uses System colors in light mode and checks computed font family, size, color, background, text decoration and padding against Storybook. It covers Page Title, Heading, link and button CTAs, Accordion, Teaser, Search, Tags and Status. WordPress also checks that its own Button block keeps its fill. If a comparison fails, check the loaded stylesheets and their layer order first.
+
+To compare locally, run `npm run test:render-cases -- /tmp/render-cases.json`, then `npm run test:react -- /tmp/render-cases.json`. The comparison uses the markup snapshots’ normalization. React 19 may serialize `hidden="until-found"` as `hidden=""` on the same element. The behavior restores the value in the browser. Shared Docs pages show Twig first. React stories reuse the Twig visuals.
+
+The [React starter check](../tests/cli/verify-react.mjs) adds the React group to a built theme, compares all deployed bytes on Drupal and WordPress, then removes it and checks the original lockfile. It skips Core’s mirror timestamp file.
 
 The [starter checks](../.github/actions/install-starter/action.yml) pack the pinned CLI. The PR builds the Drupal starter with Air and all colorways, switches skins, removes unused assets and reinstalls. Full tests adds Classic, Structure only with System and the Theming guide, individual and paired colorways, WordPress with Icon Browser alone and standalone Twig. Standalone essentials selects `--extras all`. The full standalone install starts without extras and checks that adding and removing `tools` restores the exact lockfile. Every install checks file ownership and excludes unselected extras.
 

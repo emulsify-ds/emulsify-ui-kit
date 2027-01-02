@@ -38,6 +38,11 @@ const navigationNames = {
   Social: 'Social Navigation',
 };
 const formInputsFile = 'src/components/forms/form-input/form-input.stories.js';
+const ctaFile = 'src/components/cta/cta.stories.js';
+const twigIds = new Map([
+  [ctaFile, 'components-cta--cta'],
+  ['src/components/icon/icon.stories.js', 'components-icon--icon'],
+]);
 const containerFile = 'src/layout/container/container.stories.js';
 const kitchenSinkFile = 'src/components/forms/forms.stories.js';
 const formInputStories = [
@@ -467,7 +472,7 @@ for (const file of storyFiles) {
           ? [segment, 'Kitchen sink on backgrounds']
           : file === containerFile
             ? ['Container', 'Gradients']
-            : [segment];
+            : [twigIds.has(file) ? 'Twig' : segment];
     expect(names.sort()).toEqual(expected);
     if (formInputs) expect(meta.title).toBe('Components/Forms/Form Inputs');
     if (teaserExamples) expect(meta.title).toBe('Components/Teaser/Examples');
@@ -482,9 +487,9 @@ for (const file of storyFiles) {
       const args = { ...meta.args, ...story.args };
       const argTypes = { ...meta.argTypes, ...story.argTypes };
 
-      test('uses the displayed name in the Storybook ID', () => {
+      test('keeps the public Storybook ID', () => {
         expect(toId(meta.title, storyName)).toBe(
-          toId(meta.title, story.name ?? storyName),
+          twigIds.get(file) ?? toId(meta.title, story.name ?? storyName),
         );
       });
 
@@ -493,22 +498,38 @@ for (const file of storyFiles) {
           ? story.parameters.controls.include
           : Object.keys(args);
         expect(Object.keys(argTypes).sort()).toEqual([...controls].sort());
-        const order = Object.values(argTypes).map(({ table }) =>
-          categories.indexOf(table?.category),
-        );
+        const hidden =
+          file === ctaFile ? ['hasIcon', 'activeElement', 'cta__tone'] : [];
+        for (const key of hidden) {
+          expect(argTypes[key]).toEqual({
+            control: false,
+            table: { disable: true },
+          });
+        }
+        if (file === ctaFile) {
+          expect(args.hasIcon).toBe(false);
+          expect(args.activeElement).toBe(args.cta__element);
+          expect(args.cta__tone).toBe('default');
+          expect(argTypes.ctaStyle.options).toContain('disabled');
+        }
+        const visible = controls.filter((key) => !hidden.includes(key));
+        const order = Object.keys(argTypes)
+          .filter((key) => visible.includes(key))
+          .map((key) => categories.indexOf(argTypes[key].table?.category));
         expect(order).not.toContain(-1);
         expect(order).toEqual(
           [...order].sort((first, second) => first - second),
         );
         // Storybook's Controls panel groups rows in the order it sees the args.
-        const argsOrder = controls.map((key) =>
+        const argsOrder = visible.map((key) =>
           categories.indexOf(argTypes[key].table?.category),
         );
         expect(argsOrder).toEqual(
           [...argsOrder].sort((first, second) => first - second),
         );
 
-        for (const [key, definition] of Object.entries(argTypes)) {
+        for (const key of visible) {
+          const definition = argTypes[key];
           expect(definition.table?.disable).not.toBe(true);
           expect(controlType(definition)).toEqual(expect.any(String));
           expect(isTitleCase(definition.name)).toBe(true);
@@ -538,6 +559,12 @@ for (const file of storyFiles) {
       });
 
       const variants = [['defaults', args]];
+      if (file === ctaFile) {
+        variants.push([
+          'danger button',
+          { ...args, cta__element: 'button', cta__tone: 'danger' },
+        ]);
+      }
       for (const colorway of Object.keys(colorways)) {
         for (const colorwayVariation of ['light', 'dark']) {
           variants.push([
@@ -577,6 +604,11 @@ for (const file of storyFiles) {
         expect(selected.length).toBeGreaterThan(0);
         for (const scope of selected)
           expect(scope.classList.contains('js-container')).toBe(true);
+        if (file === ctaFile && values.cta__tone === 'danger') {
+          expect(
+            preview.content.querySelector('button.cta')?.dataset.ctaTone,
+          ).toBe('danger');
+        }
         if (meta.title === 'Components/Navigation/Language') {
           const link = preview.content.querySelector('a[hreflang]');
           const { searchParams } = new URL(
