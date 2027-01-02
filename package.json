@@ -31,6 +31,7 @@
     "prettier": "prettier --config ./config/emulsify-core/prettierrc.config.json --ignore-path ./config/emulsify-core/.prettierignore --ignore-unknown \"./src/**/*.{js,yml,scss,md}\" \"./tests/{components,layout}/**/*.js\"",
     "prettier-fix": "prettier --config ./config/emulsify-core/prettierrc.config.json --ignore-path ./config/emulsify-core/.prettierignore --write --ignore-unknown \"./src/**/*.{js,yml,scss,md}\" \"./tests/{components,layout}/**/*.js\"",
     "semantic-release": "semantic-release",
+    "react:types": "node scripts/react-props.mjs",
     "skin:check": "node ./scripts/emulsify-skin.mjs check",
     "skin:clear": "node ./scripts/emulsify-skin.mjs clear",
     "skin:list": "node ./scripts/emulsify-skin.mjs list",
@@ -49,7 +50,7 @@
     "test:storybook-colorways": "node scripts/test-storybook-colorways.mjs",
     "test:storybook-dev": "node scripts/test-storybook-dev.mjs",
     "test:storybook-inventory": "node scripts/storybook-inventory.mjs",
-    "test:contract": "node --test tests/component-css.test.mjs tests/components-index.test.mjs tests/contract.test.mjs tests/core-package-policy.test.mjs tests/docs.test.mjs tests/extra-files.test.mjs tests/emulsify-skin.test.mjs tests/emulsify-colorway.test.mjs tests/npm-package-imports.test.mjs tests/npm-package-policy.test.mjs tests/page-styles.test.mjs tests/rendered-contrast.test.mjs tests/colorway-builder.test.mjs tests/scaffold.test.mjs tests/split-styles.test.mjs tests/storybook-cases.test.mjs tests/storybook-inventory.test.mjs tests/stylelint-structure-skin.test.mjs tests/style-parity.test.mjs tests/theme-file.test.mjs tests/token-overlay.test.mjs tests/twig-reference-patterns.test.mjs tests/twig-urls.test.mjs tests/verify-sdc.test.mjs",
+    "test:contract": "node --test tests/react-props.test.mjs tests/component-css.test.mjs tests/components-index.test.mjs tests/contract.test.mjs tests/core-package-policy.test.mjs tests/docs.test.mjs tests/extra-files.test.mjs tests/emulsify-skin.test.mjs tests/emulsify-colorway.test.mjs tests/npm-package-imports.test.mjs tests/npm-package-policy.test.mjs tests/page-styles.test.mjs tests/rendered-contrast.test.mjs tests/colorway-builder.test.mjs tests/scaffold.test.mjs tests/split-styles.test.mjs tests/storybook-cases.test.mjs tests/storybook-inventory.test.mjs tests/stylelint-structure-skin.test.mjs tests/style-parity.test.mjs tests/theme-file.test.mjs tests/token-overlay.test.mjs tests/twig-reference-patterns.test.mjs tests/twig-urls.test.mjs tests/verify-sdc.test.mjs",
     "test:deep-links": "node scripts/test-deep-links.mjs",
     "test:forced-colors": "node scripts/test-forced-colors.mjs",
     "test:text-spacing": "node scripts/test-text-spacing.mjs",
@@ -94,7 +95,7 @@
   },
   "homepage": "https://github.com/emulsify-ds/emulsify-ui-kit#readme",
   "lint-staged": {
-    "{src,tests}/**/*.js": [
+    "{src,tests}/**/*.{js,jsx}": [
       "npm run lint-js -- --fix",
       "prettier --config ./config/emulsify-core/prettierrc.config.json --ignore-path ./config/emulsify-core/.prettierignore --write"
     ],

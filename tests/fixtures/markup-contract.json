@@ -39,6 +39,38 @@
       "issue": "example.stories.js: missing required file"
     }
   ],
+  "reactFiles": [
+    {
+      "name": "accepts a component and story pair",
+      "files": ["example.component.jsx", "example.stories.jsx", "example.js"]
+    },
+    {
+      "name": "rejects a JSX entry that would replace the Drupal script",
+      "files": ["example.jsx"],
+      "issue": "build entry collisions"
+    },
+    {
+      "name": "rejects a misnamed JSX story",
+      "files": ["wrong.stories.jsx"],
+      "issue": "name the React files"
+    },
+    {
+      "name": "requires a React story alongside the component",
+      "files": ["example.component.jsx"],
+      "issue": "example.stories.jsx: missing React sibling"
+    }
+  ],
+  "reactProps": [
+    {
+      "name": "accepts schema names, defaults and aliases for React props",
+      "source": "export function Example({ openInNewTab = false, variant, className: classes, children }) { return <span>{children}</span>; }"
+    },
+    {
+      "name": "rejects a React prop outside the schema",
+      "source": "export function Example({ unknown }) { return <span>{unknown}</span>; }",
+      "issue": "React prop unknown has no matching schema prop or slot"
+    }
+  ],
   "drupalAssets": [
     {
       "name": "allows same-name assets and ignores Storybook files and partials",
@@ -46,6 +78,9 @@
         "example.scss",
         "example.js",
         "example.stories.js",
+        "example.stories.jsx",
+        "example.component.jsx",
+        "example.types.d.ts",
         "example.docs.js",
         "_panel.scss",
         "more/_detail.scss",
@@ -801,6 +836,19 @@
     }
   ],
   "storyStatus": [
+    {
+      "name": "the React story uses the shared docs and describes its experimental status",
+      "source": "import docs from './fixture.docs.js'; export default {tags:['autodocs','experimental'], parameters:{docs}}; export const React={parameters:{docs:{description:{story:'Experimental React version.'}}},render:()=> <span/>};",
+      "status": "experimental",
+      "react": true
+    },
+    {
+      "name": "the React story description warns readers",
+      "source": "import docs from './fixture.docs.js'; export default {tags:['autodocs','experimental'], parameters:{docs}}; export const React={render:()=> <span/>};",
+      "status": "experimental",
+      "react": true,
+      "issue": "describe the React story as experimental"
+    },
     {
       "name": "accepts the experimental status tag",
       "source": "import docs from './fixture.docs.js'; export default { tags: ['autodocs', 'experimental'], parameters: { docs } };",

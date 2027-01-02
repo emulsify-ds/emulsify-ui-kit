@@ -18,6 +18,9 @@ import { pathToFileURL } from 'node:url';
 import { load as parseYaml } from 'js-yaml';
 import scss from 'postcss-scss';
 import parseValue from 'postcss-value-parser';
+import { toId } from 'storybook/internal/csf';
+import { loadCsf } from 'storybook/internal/csf-tools';
+import { reactProps } from '../scripts/react-props.mjs';
 import { readTokenSource } from '../src/tokens/read-token-source.mjs';
 import { componentStyling } from '../src/util/component-docs.js';
 import { createPropChecks } from './markup/props.js';
@@ -408,7 +411,7 @@ function parseProgram(source, file, issue) {
   }
 }
 
-function checkStories(program, docsFile, status, issue) {
+function checkStories(program, docsFile, status, issue, react = false) {
   const bindings = new Map();
   const docImports = new Set();
   for (const statement of program.body) {
@@ -507,11 +510,59 @@ function checkStories(program, docsFile, status, issue) {
   if (!usesDocs(property(property(meta, 'parameters'), 'docs'))) {
     issue(`source parameters.docs from ${docsFile}`);
   }
+  if (react) {
+    const storyDocs = property(
+      property(bindings.get('React'), 'parameters'),
+      'docs',
+    );
+    const description = property(property(storyDocs, 'description'), 'story');
+    if (!/\bexperimental\b/i.test(resolveBinding(description)?.value ?? ''))
+      issue('describe the React story as experimental');
+    return;
+  }
   for (const [node] of walkJavaScript(program)) {
     if (node.type === 'JSXElement' || node.type === 'JSXFragment') {
       issue('render the Twig story without JSX');
       break;
     }
+  }
+}
+
+function checkReactStory(path, twigFile, reactFile, issue) {
+  const parse = (fileName) =>
+    loadCsf(read(join(path, fileName)), {
+      fileName,
+      makeTitle: (title) => title,
+    }).parse();
+  const { meta: twig } = parse(twigFile);
+  const { meta, stories } = parse(reactFile);
+  if (!meta.title || meta.title !== twig.title)
+    issue(`use the same Storybook title as ${twigFile}`);
+  if (
+    stories.length !== 1 ||
+    stories[0].exportName !== 'React' ||
+    stories[0].id !== toId(twig.title, 'React')
+  )
+    issue('export a single React story with the --react ID');
+}
+
+function checkReactProps(program, schema, block, issue) {
+  const component = program.body.find(
+    ({ type, declaration }) =>
+      type === 'ExportNamedDeclaration' &&
+      declaration?.type === 'FunctionDeclaration',
+  )?.declaration;
+  const props = component?.params[0];
+  if (props?.type !== 'ObjectPattern') {
+    issue('destructure the schema props on the exported React component');
+    return;
+  }
+  const allowed = reactProps(schema, block);
+  for (const { key, computed } of props.properties) {
+    const name = key?.name ?? key?.value;
+    if (!key || computed) issue('name each React prop explicitly');
+    else if (!allowed.has(name))
+      issue(`React prop ${name} has no matching schema prop or slot`);
   }
 }
 
@@ -817,7 +868,25 @@ function checkComponentFile(file, issue) {
 const storyFilePattern = /\.stories\.[cm]?[jt]sx?$/;
 const isBehaviorScript = (file) =>
   javascriptPattern.test(file) &&
-  !/\.(?:stories|docs|test|spec)\.[^.]+$/.test(file);
+  !/\.(?:stories|docs|test|spec)\.[^.]+$/.test(file) &&
+  !/\.(?:component\.jsx|d\.ts)$/u.test(file);
+
+function checkReactFiles(files, name, record) {
+  const component = `${name}.component.jsx`;
+  const story = `${name}.stories.jsx`;
+  for (const file of files) {
+    if (file.endsWith('.jsx') && file !== component && file !== story)
+      record(
+        file,
+        `name the React files ${component} and ${story} to avoid build entry collisions`,
+      );
+  }
+  if (files.includes(component) !== files.includes(story))
+    record(
+      files.includes(component) ? story : component,
+      'missing React sibling',
+    );
+}
 
 function checkStoryFiles(files, story, noUi, record) {
   if (noUi) {
@@ -889,6 +958,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
   const expectedTwig = `${name}.twig`;
   const docs = `${name}.docs.js`;
   const stories = `${name}.stories.js`;
+  const reactStory = `${name}.stories.jsx`;
   const isComponent = expectedSchema.endsWith(schemaSuffix);
   const hasBehavior = files.some(isBehaviorScript);
   for (const file of [expectedSchema, expectedTwig, docs]) {
@@ -920,6 +990,7 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
     }
   }
   const recordFile = (file, message) => record(file)(message);
+  checkReactFiles(files, name, recordFile);
   checkStoryFiles(
     files,
     stories,
@@ -958,6 +1029,16 @@ function checkComponent(path, schemas, expectedSchema, componentDirectories) {
         checkNavigationLandmarks(source, issue);
     } else if (file.endsWith('.scss')) {
       checkScss(source, join(path, file), issue);
+    } else if (file === `${name}.component.jsx` || file === reactStory) {
+      const program = parseProgram(source, file, issue);
+      if (!program) continue;
+      if (file === reactStory) {
+        checkStories(program, docs, 'experimental', issue, true);
+        if (files.includes(stories))
+          checkReactStory(path, stories, file, issue);
+      } else if (metadata) {
+        checkReactProps(program, metadata, name.replaceAll('-', '_'), issue);
+      }
     } else if (file === stories || file === docs || isBehaviorScript(file)) {
       const program = parseProgram(source, file, issue);
       if (!program) continue;
@@ -1487,7 +1568,7 @@ test('only Container writes a colorway scope', () => {
   assert.deepEqual(owners.map(posixPath), [
     'src/layout/container/container.twig',
   ]);
-  for (const file of globSync('src/**/*.js', { cwd: root })) {
+  for (const file of globSync('src/**/*.{js,jsx}', { cwd: root })) {
     if (file.endsWith('.test.js')) continue;
     assert.doesNotMatch(
       read(join(root, file)),
@@ -1607,7 +1688,9 @@ test('component Overviews name alternatives from the reuse index', () => {
 
 test('Storybook titles and main wrappers follow the story contract', () => {
   const issues = [];
-  for (const file of globSync('src/**/*.stories.js', { cwd: root }).sort()) {
+  for (const file of globSync('src/**/*.stories.{js,jsx}', {
+    cwd: root,
+  }).sort()) {
     const issue = (message) => issues.push(`${posixPath(file)}: ${message}`);
     const program = parseProgram(read(join(root, file)), file, issue);
     if (program) {
@@ -1812,6 +1895,26 @@ test('markup contract fixtures', async (context) => {
       checkStoryFiles(files, 'example.stories.js', noUi, (file, issue) =>
         record(`${file}: ${issue}`),
       ),
+    reactFiles: ({ files }, record) =>
+      checkReactFiles(files, 'example', (file, issue) =>
+        record(`${file}: ${issue}`),
+      ),
+    reactProps: ({ source }, record) =>
+      checkReactProps(
+        parseJavaScript(source, 'example.component.jsx'),
+        {
+          props: {
+            properties: {
+              example__open_in_new_tab: {},
+              example__style: {},
+              example__additional_classes: {},
+            },
+          },
+          slots: { example__content: {} },
+        },
+        'example',
+        record,
+      ),
     drupalAssets: ({ files, overrides }, record) =>
       checkDrupalAssets(files, 'example', overrides, (file, issue) =>
         record(`${file}: ${issue}`),
@@ -1846,12 +1949,13 @@ test('markup contract fixtures', async (context) => {
           ),
     storyMain: ({ source }, record) =>
       checkStoryMain(parseJavaScript(source, 'fixture.stories.js'), record),
-    storyStatus: ({ source, status }, record) =>
+    storyStatus: ({ source, status, react }, record) =>
       checkStories(
         parseJavaScript(source, 'fixture.stories.js'),
         'fixture.docs.js',
         status,
         record,
+        react,
       ),
     behavior: ({ source, allowJumpMenuSource }, record) =>
       checkBehaviorSelectors(parseJavaScript(source, 'fixture.js'), record, {

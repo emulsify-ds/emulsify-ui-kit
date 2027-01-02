@@ -472,7 +472,7 @@ test('patterns link to real components and stories and cover interactive choices
   const covered = new Set();
 
   // Parse the same CSF as components:index. Do not depend on a previous .out build.
-  for (const fileName of globSync('src/**/*.stories.js', { cwd: root })) {
+  for (const fileName of globSync('src/**/*.stories.{js,jsx}', { cwd: root })) {
     const { meta, stories } = loadCsf(read(fileName), {
       fileName,
       makeTitle: (title) => title,

@@ -8,6 +8,7 @@ import { javascriptPattern } from './npm-package-imports.mjs';
 
 const packageName = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/u;
 const tokenScript = 'src/tokens/build-tokens.mjs';
+const reactPackages = new Set(['react', 'react-dom']);
 // These dependencies belong to the project's Storybook setup. Keep them
 // scoped to their entry points, separate from deployed component packages.
 const kit = 'config/emulsify-core/storybook/kit';
@@ -98,6 +99,10 @@ function checkDeclarations(
       issues.push(`${entry.name}: npmDependencies must be an object`);
     }
     for (const [name, range] of Object.entries(packages)) {
+      if (reactPackages.has(name)) {
+        issues.push(`${entry.name}: keep ${name} in the React extra setup`);
+        continue;
+      }
       if (name.length > 214 || !packageName.test(name)) {
         issues.push(
           `${entry.name}: invalid npm package name ${JSON.stringify(name)}`,
@@ -218,7 +223,7 @@ function closestComponentDirectory(owners) {
   );
 }
 
-function checkRuntimeUtilImports(components, imports, sourceFiles) {
+function checkRuntimeUtilImports(components, imports, sourceFiles, reactFiles) {
   const issues = [];
   const importsByFile = new Map();
   // These two module entries have a deployed chunk check in both CMS jobs.
@@ -264,8 +269,12 @@ function checkRuntimeUtilImports(components, imports, sourceFiles) {
   }
 
   const componentFiles = Map.groupBy(
-    [...importsByFile.keys()].filter((file) =>
-      isInside(file, 'src/components'),
+    // React versions are not CMS entry points. Keep their edges in the graph
+    // so any deployed script that imports them still gets checked.
+    [...importsByFile.keys()].filter(
+      (file) =>
+        isInside(file, 'src/components') &&
+        !(file.endsWith('.component.jsx') && reactFiles.has(file)),
     ),
     (file) =>
       closestComponentDirectory(
@@ -315,6 +324,16 @@ export function checkNpmPackagePolicy(
     components.push(...entries.filter(({ directory }) => directory));
   }
 
+  // Extra groups supply setup instructions instead of component dependencies.
+  const reactFiles = new Set(
+    variants
+      .flatMap((variant) => mappings(variant.extras?.items))
+      .filter((item) => item.group === 'react')
+      .flatMap((item) => mappings(item.files))
+      .flatMap(({ path }) =>
+        typeof path === 'string' ? [normalize(path)] : [],
+      ),
+  );
   const runtimeImporters = new Map();
   for (const { file, kind, type, name, specifier } of imports) {
     if (type === 'local') continue;
@@ -339,6 +358,11 @@ export function checkNpmPackagePolicy(
     }
 
     if (file === tokenScript && name === 'style-dictionary') continue;
+    if (reactPackages.has(name)) {
+      if (!reactFiles.has(file))
+        issues.push(`${file}: only React extras can import ${name}`);
+      continue;
+    }
     const storySupport =
       ['story', 'docs', 'test'].includes(kind) &&
       ['src/components', 'src/base', 'src/layout'].some((root) =>
@@ -384,6 +408,6 @@ export function checkNpmPackagePolicy(
   }
   return [
     ...issues,
-    ...checkRuntimeUtilImports(components, imports, sourceFiles),
+    ...checkRuntimeUtilImports(components, imports, sourceFiles, reactFiles),
   ];
 }
