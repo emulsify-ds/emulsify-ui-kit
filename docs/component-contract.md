@@ -13,6 +13,10 @@
 
 `npm run test:contract` enforces every component and layout contract, including global metadata and manifest checks. The fixture at `tests/fixtures/1x-token-names.json` preserves the removed property names for the SCSS check.
 
+Declare a `type` on every nested property, array item and map value, even when `enum` or `oneOf` limits its values. Do not use local `$ref` targets beginning with `#`. Drupal Canvas reads each prop separately during discovery.
+
+To offer a component in [Drupal Canvas](canvas.md), list the editor fields under `thirdPartySettings.emulsify_tools.canvas`. Use existing props and slots. Cover every required prop with a field, a fixed value or the placement ID.
+
 Link each alternative in the [reuse index](design-decisions.md#reuse-index). In each linked component's Overview, name an alternative and explain when its markup or interaction fits better.
 
 ## What belongs in Structure only

@@ -57,7 +57,7 @@ Run `emulsify component list --installed` to see what your theme has. The CLI al
 
 ### Drupal
 
-Use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. Enable the theme and [deploy the generated Single Directory Components and shared assets](docs/migration-2.0.md#deploy-the-drupal-build). The kit hasn’t been tested with Drupal Canvas yet.
+Use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2 or later. Enable the theme and [deploy the generated Single Directory Components and shared assets](docs/migration-2.0.md#deploy-the-drupal-build). With Emulsify Tools 2.3, editors can [place 12 of the kit’s components in Drupal Canvas](docs/canvas.md).
 
 ### WordPress
 
