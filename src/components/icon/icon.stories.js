@@ -21,4 +21,4 @@ export default {
   ),
 };
 
-export const Icon = { name: 'Twig' };
+export const Icon = { name: 'Twig', parameters: { emulsifyPrimaryOnly: true } };

@@ -127,6 +127,16 @@ async function checkPage(browser, id, selector) {
     } else if (selector) {
       await page.waitForSelector(selector, { visible: true });
       await page.waitForNetworkIdle();
+      const component = id.match(/^components-(icon|cta)--docs$/u)?.[1];
+      if (component) {
+        const prefix = `story--components-${component}--`;
+        assert.deepEqual(
+          await page.$$eval('#storybook-docs .js-container', (nodes) =>
+            nodes.map((node) => node.closest('[id^="story--"]').id),
+          ),
+          [`${prefix}${component}--primary-inner`, `${prefix}react-inner`],
+        );
+      }
       if (id === 'guides-theming--docs' && !entries['examples-home--home']) {
         await checkMissingLink(page, 'Home');
       }
@@ -163,6 +173,14 @@ try {
   for (const extra of extras) {
     assert.ok(Object.hasOwn(pages, extra), `Unknown extra ${extra}`);
     await checkPage(browser, ...pages[extra]);
+    if (extra === 'icon-react' || extra === 'cta-react') {
+      const name = extra.split('-')[0];
+      await checkPage(
+        browser,
+        `components-${name}--docs`,
+        `#story--components-${name}--react-inner .js-container`,
+      );
+    }
   }
 } finally {
   await browser?.close();

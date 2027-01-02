@@ -47,5 +47,12 @@ if (settings.project.platform !== 'drupal') {
 export const parameters = {
   ...(unlayered && { unlayeredSkin: skins.activeSkin }),
   actions: { argTypesRegex: '^on[A-Z].*' },
+  // Autodocs in installed themes repeats the primary story under Stories
+  // when there is a second story. Twig already appears above Controls.
+  docs: {
+    stories: {
+      filter: (story) => !story.parameters.emulsifyPrimaryOnly,
+    },
+  },
   layout: 'fullscreen',
 };

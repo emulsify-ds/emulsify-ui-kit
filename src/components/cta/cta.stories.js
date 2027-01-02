@@ -41,4 +41,4 @@ export default {
   render: (values, context) => preview(values, context),
 };
 
-export const CTA = { name: 'Twig' };
+export const CTA = { name: 'Twig', parameters: { emulsifyPrimaryOnly: true } };
