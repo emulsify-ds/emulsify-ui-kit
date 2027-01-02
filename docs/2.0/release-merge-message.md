@@ -26,8 +26,6 @@ Load the installed Storybook setup from the project's main.js and preview.js.
 The kit supplies Docs, toolbar controls, Embed frames and preview behaviors on all three platforms.
 Choose --extras tools for Icon Browser and both builders or --extras guides for eight
 Patterns pages, Theming and Placement. Add one later with emulsify extra add and its name.
-The optional canvas extra adds seven experimental page building components for Drupal Canvas.
-Run emulsify extra add canvas before building a theme for a site with Canvas enabled.
 CI imports every story file and checks both builders on the Storybook dev server.
 CI checks asset URLs under /emulsify-ui-kit/. Only the default branch publishes to GitHub Pages.
 Eight Patterns guides compare components and show them working together in live examples.
@@ -55,8 +53,11 @@ Air uses Mona Sans for body styles and keeps Source Serif 4 for Pull Quote. The 
 tracks font bytes and script coverage. Contract checks limit component CSS bytes in each skin.
 CI compares the public API across revisions and flags undeclared breaking changes.
 Drupal projects can deploy generated components and shared assets without source files.
-Use Drupal 11.3 or later in 11.x or Drupal 12 with Emulsify 7.3 and Emulsify Tools 2.2.
+Use Drupal 11.3 or later in 11.x or Drupal 12 with Emulsify 7.3 and Emulsify Tools 2.2 or later.
 Emulsify Tools resolves all four Twig namespaces without the Components module.
+With Emulsify Tools 2.3, editors can place 12 of the kit’s components in Drupal Canvas.
+Each component lists its editor fields. Nested values declare their types. CI rebuilds
+Drupal’s caches with Canvas enabled and checks which components editors can place.
 CI compares computed styles in Drupal and WordPress with Storybook. Put platform defaults
 in emulsify.platform. WordPress Button blocks keep their own fill.
 Follow Upgrade in order and the breaking-change index in docs/migration-2.0.md for 1.x.
@@ -140,6 +141,9 @@ Buttons default to type button, so specify submit when needed. A disclosure CTA 
 BREAKING CHANGE: Replace Card with Teaser and the former Call to Action section with Callout.
 Split Typography into Heading, Text, Pull Quote and Code. Use singular Icon, List and Table names
 and consolidate Image and Video variants through their schemas.
+
+BREAKING CHANGE: List now checks children.items as an array or null. Validate nested entries
+in the application. Existing Twig calls still work.
 
 BREAKING CHANGE: Rename Text with Image to Text with Media. Use text-with-media for the ID and
 classes and text_with_media__ for props and slots. Change image focus to media. Stacked content

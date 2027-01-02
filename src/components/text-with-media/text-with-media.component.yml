@@ -222,6 +222,7 @@ props:
               src:
                 type: string
               kind:
+                type: [string, 'null']
                 enum:
                   [captions, subtitles, descriptions, chapters, metadata, null]
               srclang:
@@ -381,3 +382,15 @@ slots:
   text_with_media__media_content:
     title: Media content
     description: Rendered media to use in place of the generated image or video. Not formatted.
+
+# What editors fill in when they place this in Drupal Canvas.
+thirdPartySettings:
+  emulsify_tools:
+    canvas:
+      fields:
+        - text_with_media__heading
+        - text_with_media__text
+        - text_with_media__image
+        - text_with_media__media_alignment
+        - text_with_media__show_background
+        - text_with_media__colorway__variation

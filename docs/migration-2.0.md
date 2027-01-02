@@ -38,7 +38,7 @@ Use Node.js 26.13.0 or later for local builds, containers, CI and Storybook host
 
 [Existing projects](existing-projects.md) covers the build and platform settings for Drupal, WordPress and standalone Twig. When upgrading in place, keep your existing project and use its name in the examples.
 
-For Drupal, use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2. See [Deploy the Drupal build](#deploy-the-drupal-build) for the theme configuration.
+For Drupal, use Drupal 11.3 or later in the 11.x series, or Drupal 12, with Emulsify 7.3 and Emulsify Tools 2.2 or later. Use 2.3 for [Drupal Canvas](canvas.md). See [Deploy the Drupal build](#deploy-the-drupal-build) for the theme configuration.
 
 For WordPress, use the [Emulsify WordPress 2.1.0 parent](https://github.com/emulsify-ds/emulsify-wordpress/releases/tag/2.1.0) with Timber 2.x. If you use the 2.0.0 parent, upgrade it before removing the two [component lookup and Twig helper workarounds](#component-ids).
 
@@ -104,7 +104,7 @@ A 1.11.0 install has no `emulsify.lock.json`. The new CLI protects every differi
 
 1. Save the project, including any untracked customizations. Compare your installed files with the original 1.x tag to identify local edits. Reinstalling 1.11.0 from scratch can fail because its manifest lists a missing `assets/icons/twitter.svg`. Update the project’s Node version in `.nvmrc`, CI and the `engines.node` field of `package.json` if present, then select Node 26 locally. If you have Core 4.6, [run the Storybook readiness audit](#storybook) while the old files are still in place. Keep `project.emulsify.json` and run `emulsify system detach --yes` in the project root with the new CLI.
 2. Move the old kit files outside the project. For 1.11.0 these are the installed components under `src/components/`, `src/foundation/`, `src/layout/`, `src/tokens/`, `src/util/`, the kit icons under `assets/icons/`, `config/configma.json` and `config/sd.config.json`. Keep project-owned files separate. Check the old tag’s `system.emulsify.json` for the exact paths.
-3. Install into the existing project. These release commands select Air, all colorways and every component. Use `--extras tools` for the three [Storybook tools](existing-projects.md#choose-storybook-tools), `--extras guides` for the ten [Storybook guides](existing-projects.md#choose-storybook-guides) or `--extras canvas` for [Drupal Canvas](canvas.md). The `--extras all` selection includes all three groups.
+3. Install into the existing project. These release commands select Air, all colorways and every component. Use `--extras tools` for the three [Storybook tools](existing-projects.md#choose-storybook-tools), `--extras guides` for the ten [Storybook guides](existing-projects.md#choose-storybook-guides) or `--extras all` for both groups.
 
    ```sh
    emulsify system install \
@@ -125,7 +125,7 @@ Load the [behavior shim and compiled scripts](standalone-twig.md) in order. Use 
 
 ### Deploy the Drupal build
 
-If the site uses Drupal Canvas, [install the Canvas extra](canvas.md#add-the-extra) before enabling the theme. The seven experimental wrappers use the existing components. The build also hides four ordinary components from editor discovery on these sites. No action is needed on sites without Canvas.
+**Drupal Canvas.** Use Emulsify Tools 2.3 to [offer the kit’s own components](canvas.md). If you tried the earlier `canvas` extra, save the content, remove its placements from every page and disable the seven page building components under **Appearance → Components** before removing the extra. Update the schemas and `config/emulsify-core/vite/plugins.js` together, rebuild and deploy the theme, then run `drush cache:rebuild`. Turn any previously disabled kit components back on under **Appearance → Components**. Recreate the placements using the kit components. Use Disclosure for each Accordion Item. Card, Card Grid and **Expand all** are unavailable.
 
 Enable Emulsify Tools. Its Twig loader reads the theme’s `components.namespaces` settings for all four namespaces below. Drupal 11 sites that use the Components module for their own namespaces can keep it.
 
@@ -208,7 +208,7 @@ done < installed-components.txt
 
 **Upgrading an early 2.0 installation.** Keep the same system repository and change its checkout to the target revision. After installing, check `variant.structureImplementations` in `project.emulsify.json` against the system variant. Check that the `components`, `base` and `assets` roots retain their `storybook` lists so preview files stay out of deployed output. Review the [relocated Sass imports](#move-skin-modules-beside-their-slots) and [colorway files](#migrate-color-sources-and-skin-settings) before rebuilding. Replace the old theme scripts with the [colorway and token scripts](existing-projects.md#rebuild-tokens-in-an-installed-theme), then run the build and deployment checks above.
 
-Omit `--extras` to keep the extras tracked in `emulsify.lock.json`. If the tools originally came with Base, run `emulsify extra list` and check that Icon Browser, Skin Builder and Colorway Builder are still installed. Use `emulsify extra remove tools` if you no longer need them.
+Omit `--extras` to keep the tools and guides tracked in `emulsify.lock.json`. If the tools originally came with Base, run `emulsify extra list` and check that Icon Browser, Skin Builder and Colorway Builder are still installed. Use `emulsify extra remove tools` if you no longer need them.
 
 A reinstall updates unchanged files, restores missing ones and reports edited files with the cached copies to compare. It keeps the last installed hash for edits. A pre-existing file without a lock entry is protected unless it matches the incoming file. Preview a component reinstall with `emulsify component install cta --force --dry-run`. Even with `--force`, the CLI keeps local edits. Use `--discard-changes` only when you intend to replace those files.
 
@@ -1066,7 +1066,8 @@ The CLI installs Pull Quote as `pull-quote`. It owns a section with content widt
 - For meaningful icons, set `icon__decorative: false` and supply a title. Set a distinct `icon__id` per rendered instance to derive stable title and description IDs. For decorative icons, use `icon__decorative: true`.
 - The kit's interface SVGs use Material Symbols artwork under their existing filenames. Review custom sizing against the redrawn symbols. The Video placeholder play icon and navigation submenu chevrons use 32 px SVG boxes to account for the artwork's padding. Find source and license information in [the icon provenance file](../assets/icons/README.md).
 - Change `@components/lists/list.twig` to the List component ID. Change `@components/lists/_list-item.twig` to `@components/list/_list-item.twig`. Rename `list__addition_classes` to `list__additional_classes`. `list__content` and `list__item__content` remain available for embeds.
-- Pass list entries as `{ content, children? }` objects. A nested list goes in `children` with its own `type`, `items`, and optional `modifiers`. Standalone lists show native markers by default. Scoped navigation lists retain their marker-free treatment.
+- Pass list entries as text or `{ content, children? }` objects. A nested list goes in `children` with its own `type`, `items`, and optional `modifiers`. Standalone lists show native markers by default. Scoped navigation lists retain their marker-free treatment.
+- The schema now declares `list__items[].children.items` as an array or `null`. Drupal checks the array but no longer checks each nested entry. Pass the same text or objects at every depth and validate nested entries in the application. Existing Twig calls still work.
 - Set `list__icon` on an unordered list to use a shared icon. An item's `icon` overrides it and `icon_label` adds text for a meaningful icon. Set `list__icon_status` to assign a status color. Ordered lists keep their numbers.
 
 ### Image and Video

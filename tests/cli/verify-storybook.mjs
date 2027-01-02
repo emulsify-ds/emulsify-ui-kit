@@ -3,7 +3,6 @@
  * Run via stdin from the starter root to resolve Core and Puppeteer there.
  */
 import assert from 'node:assert/strict';
-import { globSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { launch } from 'puppeteer';
 
@@ -121,10 +120,7 @@ async function checkPage(browser, id, selector) {
   try {
     const mode = entries[id].type;
     await page.goto(`${server.baseUrl}/iframe.html?viewMode=${mode}&id=${id}`);
-    if (
-      id.startsWith('components-accordion--') ||
-      id.startsWith('components-page-building-accordion')
-    ) {
+    if (id.startsWith('components-accordion--')) {
       await checkAccordion(page);
     } else if (selector) {
       await page.waitForSelector(selector, { visible: true });
@@ -157,40 +153,12 @@ try {
     await checkPage(browser, 'components-accordion--accordion');
     await checkPage(browser, 'components-accordion--docs');
   }
-  // verify-install checked these owners against the requested names, groups
-  // or "all". Exercise every installed extra, including all seven wrappers.
-  const { installedOwners } = JSON.parse(
-    await readFile('emulsify.lock.json', 'utf8'),
-  );
-  const extras = installedOwners
-    .filter((owner) => owner.startsWith('extra:'))
-    .map((owner) => owner.slice('extra:'.length));
-  if (process.env.STARTER_EXTRAS === 'all')
-    assert.deepEqual(
-      new Set(extras),
-      new Set([...Object.keys(pages), 'canvas']),
-    );
-  const canvas = Object.values(entries).filter(
-    ({ importPath, type }) =>
-      type === 'story' && importPath.startsWith('./src/components/canvas/'),
-  );
-  const sources = globSync('src/components/canvas/**/*.stories.js');
-  assert.equal(sources.length > 0, extras.includes('canvas'));
-  assert.deepEqual(
-    canvas.map(({ importPath }) => importPath.slice(2)).sort(),
-    sources.sort(),
-    'Expect one story per installed Canvas wrapper',
-  );
-  for (const { id } of canvas) {
-    await checkPage(browser, id, '#storybook-root :is(h1, h2, h3)');
-    await checkPage(
-      browser,
-      id.split('--')[0] + '--docs',
-      '.docs-story :is(h1, h2, h3)',
-    );
-  }
+  const selection = process.env.STARTER_EXTRAS || (essentials ? 'all' : '');
+  const extras =
+    selection === 'all'
+      ? Object.keys(pages)
+      : selection.split(',').filter(Boolean);
   for (const extra of extras) {
-    if (extra === 'canvas') continue;
     assert.ok(Object.hasOwn(pages, extra), `Unknown extra ${extra}`);
     await checkPage(browser, ...pages[extra]);
   }

@@ -2,7 +2,7 @@
 
 | Area | Rule |
 | --- | --- |
-| Files | A directory under `src/components/` with a `*.component.yml` is a component. [Canvas wrappers](#canvas-wrappers) have a separate contract. Name `<name>.component.yml`, `<name>.twig`, `<name>.docs.js`, and `<name>.stories.js` after that directory. The layout primitives follow the same contract with `<name>.yml` in `src/layout/<name>/`. `<name>.scss`, `<name>.js`, `<name>.test.js`, and `_partials` are optional. |
+| Files | A directory under `src/components/` with a `*.component.yml` is a component. Name `<name>.component.yml`, `<name>.twig`, `<name>.docs.js`, and `<name>.stories.js` after that directory. The layout primitives follow the same contract with `<name>.yml` in `src/layout/<name>/`. `<name>.scss`, `<name>.js`, `<name>.test.js`, and `_partials` are optional. |
 | Schema | Set `$schema` to `https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json`. Set a title-case `name`, a platform-neutral `description`, and the `group` for the directory. Use `Components/Navigation` for Navigation, `Components/Forms` for Forms and its children, `Components` for other components, and `Layout` for layout primitives. Set maturity using the [component status policy](#component-status). Give every prop `type`, `title`, and `description`. Provide `examples`, `default`, or `enum` for each prop except `*__base_class`, `*__blockname`, `*__modifiers`, `*__additional_classes`, and `*__attributes`. Omit `data:` keys. Use distinct prop and slot names and declare a prop for each entry in `required`. |
 | Twig | Start with a `{# … #}` comment containing a one-line summary and a `Props:` section. Add `Slots:` when the schema declares slots. Give each prop and slot its own ` # - <name>: <description>` line using the schema description. Follow the [Twig conventions](twig-conventions.md). |
 | Stories | Follow [the Storybook conventions](storybook-conventions.md). |
@@ -13,13 +13,11 @@
 
 `npm run test:contract` enforces every component and layout contract, including global metadata and manifest checks. The fixture at `tests/fixtures/1x-token-names.json` preserves the removed property names for the SCSS check.
 
+Declare a `type` on every nested property, array item and map value, even when `enum` or `oneOf` limits its values. Do not use local `$ref` targets beginning with `#`. Drupal Canvas reads each prop separately during discovery.
+
+To offer a component in [Drupal Canvas](canvas.md), list the editor fields under `thirdPartySettings.emulsify_tools.canvas`. Use existing props and slots. Cover every required prop with a field, a fixed value or the placement ID.
+
 Link each alternative in the [reuse index](design-decisions.md#reuse-index). In each linked component's Overview, name an alternative and explain when its markup or interaction fits better.
-
-## Canvas wrappers
-
-The [Drupal Canvas extra](canvas.md) owns `src/components/canvas/` and declares its component dependencies under `page-building`. Keep these editor wrappers out of the component list, generated indexes and public API baseline. Each `canvas-<name>/` contains its experimental SDC schema, Twig template, Docs and story. Include the underlying component for its markup, styling and behavior.
-
-Use the group `Page building` and a short editor-facing name. Give each wrapper three to eight plain fields, title each prop and slot, label options with `meta:enum` and supply valid examples for required props. Use Canvas’s image reference and formatting context for rich text. Use the placement UUID for identifiers. Canvas provides it to the template.
 
 ## What belongs in Structure only
 

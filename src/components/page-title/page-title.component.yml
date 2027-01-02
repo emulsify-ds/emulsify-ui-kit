@@ -149,3 +149,9 @@ slots:
   page_title__media_content:
     title: Media
     description: Optional composed image or video. Supply an alternative for meaningful media. Not formatted.
+
+# What editors fill in when they place this in Drupal Canvas.
+thirdPartySettings:
+  emulsify_tools:
+    canvas:
+      fields: [page_title__heading, page_title__overline, page_title__subheading]

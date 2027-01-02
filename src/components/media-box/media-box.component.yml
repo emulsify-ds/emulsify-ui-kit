@@ -264,6 +264,7 @@ props:
               src:
                 type: string
               kind:
+                type: [string, 'null']
                 enum:
                   [captions, subtitles, descriptions, chapters, metadata, null]
               srclang:
@@ -375,3 +376,9 @@ slots:
   media_box__media_content:
     title: Media content
     description: Complete media markup, including any caption and credit, to replace the image or video generated from props. Not formatted.
+
+# What editors fill in when they place this in Drupal Canvas.
+thirdPartySettings:
+  emulsify_tools:
+    canvas:
+      fields: [media_box__image, media_box__caption]

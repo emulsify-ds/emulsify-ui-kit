@@ -52,7 +52,6 @@ import {
   checkTwigIncludes,
   checkTwigPortability,
   twigExpressions,
-  twigIncludeReferences,
 } from './twig-portability.mjs';
 import { checkTwigUrls } from './twig-urls.mjs';
 
@@ -248,6 +247,59 @@ function checkBooleanProps(schema, parent, issue) {
     checkBooleanProps(branch, parent, issue);
 }
 
+// Canvas reads each prop in isolation. Start at the definitions, since
+// constraints on the whole props object can refine an already typed prop.
+function checkValueSchemas(properties, issue) {
+  for (const [name, prop] of Object.entries(properties)) {
+    if (!isMapping(prop)) issue(`${name} needs a type`);
+  }
+  for (const [path, value] of markupPropDefinitions({ properties })) {
+    const { type, $ref } = value;
+    if (typeof $ref === 'string' && $ref.startsWith('#')) {
+      issue(`${path} must declare its type without a local $ref (${$ref})`);
+    } else if (!(isText(type) || (nonemptyArray(type) && type.every(isText)))) {
+      issue(`${path} needs a type`);
+    }
+  }
+}
+
+function checkCanvasFields(schema, issue) {
+  const canvas = schema.thirdPartySettings?.emulsify_tools?.canvas;
+  if (canvas === undefined) return;
+
+  const { properties = {}, required = [] } = schema.props ?? {};
+  const supplied = new Set(Object.keys(canvas.values ?? {}));
+  if (canvas.id !== undefined) supplied.add(canvas.id);
+  for (const field of canvas.fields ?? []) {
+    if (isText(field)) {
+      supplied.add(field);
+      continue;
+    }
+    if (!isMapping(field) || Object.keys(field).length !== 1) {
+      issue('each Canvas field must name one prop');
+      continue;
+    }
+    const [[name, changes]] = Object.entries(field);
+    supplied.add(name);
+    const items = properties[name]?.items?.properties ?? {};
+    for (const key of Object.keys(changes?.item ?? {})) {
+      if (!Object.hasOwn(items, key))
+        issue(`unknown Canvas item property ${name}[].${key}`);
+    }
+  }
+  for (const name of supplied) {
+    if (!Object.hasOwn(properties, name)) issue(`unknown Canvas prop ${name}`);
+  }
+  for (const name of canvas.slots ?? []) {
+    if (!Object.hasOwn(schema.slots ?? {}, name))
+      issue(`unknown Canvas slot ${name}`);
+  }
+  for (const name of required) {
+    if (!supplied.has(name))
+      issue(`Canvas needs a field, value or ID for required prop ${name}`);
+  }
+}
+
 function checkSchema(source, block, file, issue, needsBehaviorLibraries) {
   let schema;
   const empty = { props: [], slots: [] };
@@ -275,14 +327,12 @@ function checkSchema(source, block, file, issue, needsBehaviorLibraries) {
   if (!isMapping(props)) issue('props.properties must be a mapping');
   if (!isMapping(slots)) issue('slots must be a mapping');
   checkBooleanProps(schema.props, '', issue);
+  checkValueSchemas(props, issue);
+  checkCanvasFields(schema, issue);
   checkBaseClass(isMapping(props) ? props : {}, block, issue);
   for (const [name, definition] of Object.entries(
     isMapping(props) ? props : {},
   )) {
-    const type = definition?.type;
-    if (!(isText(type) || (nonemptyArray(type) && type.every(isText)))) {
-      issue(`${name} needs a type`);
-    }
     for (const field of ['title', 'description']) {
       if (!isText(definition?.[field])) issue(`${name} needs a ${field}`);
     }
@@ -1089,13 +1139,7 @@ function checkInstalledImports(manifest, packageJson) {
   ];
 }
 
-// Canvas wrappers are SDCs, with the same ID and Twig resolution rules, but
-// they install together as an extra and expose editor fields instead of BEM.
-const allSchemas = globSync(`**/*${schemaSuffix}`, {
-  cwd: componentRoot,
-}).sort();
-const isCanvas = (file) => posixPath(file).startsWith('canvas/');
-const schemas = allSchemas.filter((file) => !isCanvas(file));
+const schemas = globSync(`**/*${schemaSuffix}`, { cwd: componentRoot }).sort();
 const components = Map.groupBy(schemas, (file) => dirname(file));
 const componentDirectories = new Set(components.keys());
 const layoutDirectories = globSync('*/', { cwd: layoutRoot }).sort();
@@ -1107,7 +1151,7 @@ const contractDirectories = new Set([
 ]);
 const layoutName = (directory) => `layout/${posixPath(directory)}`;
 const componentTemplates = new Map(
-  allSchemas.map((schema) => [
+  schemas.map((schema) => [
     join(componentRoot, schema.replace(/\.component\.yml$/, '.twig')),
     `emulsify-ui-kit:${basename(schema, schemaSuffix)}`,
   ]),
@@ -1164,114 +1208,8 @@ for (const directory of layoutDirectories) {
 }
 
 test('global component contract', () => {
-  assertNoIssues(checkGlobals(allSchemas, componentDirectories));
+  assertNoIssues(checkGlobals(schemas, componentDirectories));
 });
-
-const canvasNames = [
-  'accordion',
-  'accordion-item',
-  'callout',
-  'card',
-  'card-grid',
-  'hero',
-  'text-with-media',
-];
-
-test('Canvas exposes only the editor wrappers', () => {
-  assert.deepEqual(
-    allSchemas.filter(isCanvas).map(posixPath).sort(),
-    canvasNames
-      .map((name) => `canvas/canvas-${name}/canvas-${name}${schemaSuffix}`)
-      .sort(),
-  );
-});
-
-for (const name of canvasNames) {
-  const prefix = 'canvas-' + name;
-  const folder = join(componentRoot, 'canvas', prefix);
-  test('Canvas wrapper: ' + name, () => {
-    assert.deepEqual(
-      readdirSync(folder).sort(),
-      ['component.yml', 'docs.js', 'stories.js', 'twig'].map(
-        (suffix) => prefix + '.' + suffix,
-      ),
-      'Keep styles and behavior in the underlying component',
-    );
-    const file = join(folder, prefix + schemaSuffix);
-    const schema = parseYaml(read(file));
-    assert.equal(schema.$schema, schemaUrl);
-    assert.equal(schema.status, 'experimental');
-    assert.equal(schema.group, 'Page building');
-    assert.equal(schema.name.toLowerCase(), name.replaceAll('-', ' '));
-    assert.ok(isTitleCase(schema.name));
-    assert.ok(!schema.noUi && !schema.libraryOverrides);
-    const { properties, required = [] } = schema.props;
-    const props = Object.keys(properties);
-    const slots = Object.keys(schema.slots ?? {});
-    assert.ok(props.length >= 3 && props.length <= 8);
-    assert.deepEqual(properties.background?.enum, ['none', 'light', 'dark']);
-    if (['hero', 'text-with-media', 'card'].includes(name))
-      assert.ok(properties.image, 'Offer a Canvas image');
-    if (['accordion', 'card-grid'].includes(name))
-      assert.ok(slots.length, 'Provide a slot for nested placements');
-    for (const slot of slots) {
-      assert.ok(isText(schema.slots[slot].title), slot);
-      assert.ok(!props.includes(slot), slot);
-    }
-    for (const field of required) {
-      assert.ok(nonemptyArray(properties[field]?.examples), field);
-    }
-    const local = {};
-    for (const [field, prop] of Object.entries(properties)) {
-      assert.ok(isText(prop.title), field);
-      assert.doesNotMatch(field, /__|^id$|^canvas_uuid$/u);
-      if (field === 'image') {
-        assert.equal(
-          prop.$ref,
-          'json-schema-definitions://canvas.module/image',
-        );
-        continue;
-      }
-      local[field] = prop;
-      if (prop.enum) {
-        for (const option of prop.enum)
-          assert.ok(isText(prop['meta:enum']?.[option]), `${field}: ${option}`);
-      }
-      if (prop.contentMediaType === 'text/html') {
-        assert.equal(prop.type, 'string');
-        assert.ok(
-          ['block', 'inline'].includes(prop['x-formatting-context']),
-          field,
-        );
-      }
-    }
-    // Canvas resolves the image reference in Drupal. Validate every local
-    // example and default with the same validator as the included components.
-    const checks = createPropChecks([[file, { properties: local }]]);
-    assertNoIssues(checks.samples().issues);
-
-    const issues = [];
-    const issue = (message) => issues.push(message);
-    const twigFile = join(folder, prefix + '.twig');
-    const twig = read(twigFile);
-    const names = [...props, ...slots];
-    checkTwig(twig, names, issue);
-    checkTwigInputs(twig, [...names, 'canvas_uuid'], issue, slots);
-    assert.ok(
-      [...twigIncludeReferences(twig, { requiredOnly: true })].some((target) =>
-        /^(?:emulsify-ui-kit:|@components\/|@layout\/)/u.test(target),
-      ),
-      'Render the kit component or layout',
-    );
-    checkRawMarkup(twig, posixPath(relative(root, twigFile)), issue);
-    checkTwigAttributes(twig, new Set(props), issue);
-    const story = prefix + '.stories.js';
-    const program = parseProgram(read(join(folder, story)), story, issue);
-    if (program)
-      checkStories(program, prefix + '.docs.js', schema.status, issue);
-    assertNoIssues(issues);
-  });
-}
 
 test('the CLI installs every bundled icon at its Twig path', () => {
   const { variants } = readJson(join(root, 'system.emulsify.json'));
@@ -1475,6 +1413,37 @@ test('forwarded media props use grouped objects with supported keys', () => {
     ).map((message) => `${posixPath(relative(root, file))}: ${message}`);
   });
   assertNoIssues(issues);
+});
+
+test('nested values need their own types even inside alternatives and maps', () => {
+  const issues = [];
+  checkValueSchemas(
+    {
+      rows: {
+        type: 'array',
+        items: {
+          oneOf: [
+            { type: 'string' },
+            {
+              type: 'object',
+              properties: {
+                kind: { enum: ['a', 'b'] },
+                children: { type: 'array', $ref: '#/properties/rows' },
+                labels: { type: 'object', additionalProperties: {} },
+              },
+            },
+          ],
+        },
+      },
+    },
+    (message) => issues.push(message),
+  );
+  assert.deepEqual(issues, [
+    'rows[] needs a type',
+    'rows[].kind needs a type',
+    'rows[].children must declare its type without a local $ref (#/properties/rows)',
+    'rows[].labels.* needs a type',
+  ]);
 });
 
 test('boolean prop checks include nested properties and mixed types', () => {

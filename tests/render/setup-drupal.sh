@@ -29,7 +29,7 @@ cd "$site"
 composer require --no-interaction --no-progress --update-no-dev \
   "drupal/core-recommended:$version" "drupal/core-composer-scaffold:$version" \
   "drupal/core-project-message:$version" "drupal/core-recipe-unpack:$version" \
-  "${drush[@]}" 'drupal/emulsify:^7.3' 'drupal/emulsify_tools:2.2.2'
+  "${drush[@]}" 'drupal/emulsify:^7.3' 'drupal/emulsify_tools:2.3.0'
 
 # shellcheck disable=SC2016 # PHP expands the variables.
 theme=$(php -r '

@@ -75,3 +75,12 @@ runs:
         EMULSIFY_TEST_HEADED: '1'
       shell: bash
       run: xvfb-run -a node tests/render/pointer-light.mjs "$RUNNER_TEMP/drupal-starter" components "$RUNNER_TEMP/drupal-render.json"
+    - name: Check the components Drupal Canvas offers after a cache rebuild
+      shell: bash
+      run: |
+        cd "$RUNNER_TEMP/drupal-site"
+        composer require --no-interaction --no-progress --update-no-dev 'drupal/canvas:^1.14'
+        drush=(php -d memory_limit=512M vendor/drush/drush/drush.php)
+        "${drush[@]}" pm:install canvas --yes
+        "${drush[@]}" cache:rebuild
+        "${drush[@]}" php:script --script-path="$GITHUB_WORKSPACE/tests/render" canvas

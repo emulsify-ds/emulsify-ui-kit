@@ -75,7 +75,6 @@ function verifySource(path) {
 for (const filename of ['components.json', 'components.summary.json']) {
   verifySource(join('src', 'components', filename));
 }
-verifySource('config/emulsify-core/vite/plugins.js');
 
 // The indexes describe the whole kit. The CLI lists this theme's selection.
 const inventory = JSON.parse(
@@ -226,12 +225,10 @@ for (const file of roots.flatMap((path) => {
     .map(({ parentPath, name }) => join(parentPath, name));
 }))
   files.add(relative('.', file));
-// Repository pages and unselected editor wrappers never belong to an install.
-for (const root of ['src/storybook/', 'src/components/canvas/']) {
-  const underRoot = (paths) =>
-    new Set([...paths].filter((path) => path.startsWith(root)));
-  assert.deepEqual(underRoot(files), underRoot(extraFiles), root);
-}
+// Repository pages such as Welcome and Examples never belong to an install.
+const storybookFiles = (paths) =>
+  new Set([...paths].filter((path) => path.startsWith('src/storybook/')));
+assert.deepEqual(storybookFiles(files), storybookFiles(extraFiles));
 for (const path of extraFiles) files.add(path);
 const include =
   /(?:\{%-?\s*(?:include|embed)\s+|\binclude\s*\(\s*)(['"])([\w-]+):([\w-]+)\1/g;

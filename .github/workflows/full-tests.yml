@@ -51,7 +51,7 @@ jobs:
           - { check: drupal-render (Drupal 12), platform: drupal, skin: air, drupal: '12.0.*', php: '8.5' }
           - { check: drupal-render (Structure only), platform: drupal, skin: none, colorways: none, extras: theming-guide, drupal: '11.4.*', php: '8.4' }
           - { check: install (Drupal Classic), platform: drupal, skin: classic, extras: actions-guide }
-          - { check: install (Drupal Cast Iron), platform: drupal, colorways: cast-iron, extras: canvas }
+          - { check: install (Drupal Cast Iron), platform: drupal, colorways: cast-iron }
           - { check: install (Drupal two colorways), platform: drupal, colorways: 'sea-salt,pilot-light' }
           - { check: install (WordPress), platform: wordpress, extras: icon-browser }
           - { check: install (standalone), platform: none }

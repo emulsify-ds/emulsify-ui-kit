@@ -154,3 +154,9 @@ props:
       title: Attributes
       description: Extra HTML attributes for the outer section.
   required: [announcement__heading, announcement__content]
+
+# What editors fill in when they place this in Drupal Canvas.
+thirdPartySettings:
+  emulsify_tools:
+    canvas:
+      fields: [announcement__heading, announcement__content, announcement__type]

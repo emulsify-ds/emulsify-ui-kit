@@ -12,6 +12,7 @@ props:
       description: Text items or objects with content, attributes, classes, modifiers, icons, and a nested list.
       default: []
       items:
+        type: [string, object]
         oneOf:
           - type: string
           - type: object
@@ -42,7 +43,8 @@ props:
                 type: [object, 'null']
                 properties:
                   items:
-                    $ref: '#/properties/list__items'
+                    type: [array, 'null']
+                    description: The same text items or objects as List items.
                   type:
                     type: [string, 'null']
                     enum: [ul, ol, null]

@@ -39,6 +39,25 @@ function colorwayScopes(markup) {
   );
 }
 
+// Drupal adds the SDC plugin ID to component attributes. Check it against
+// the installed theme and the component cases before comparing shared HTML.
+function checkDrupalIds(markup, result, ids) {
+  const { component, label, drupalTheme } = result;
+  // Some components emit no attributes. Hero always forwards its own.
+  if (
+    component === 'hero' &&
+    !markup.querySelector(`[data-component-id="${drupalTheme}:hero"]`)
+  )
+    throw new Error(`Hero (${label}) lost its Drupal component ID`);
+
+  for (const element of markup.querySelectorAll('[data-component-id]')) {
+    const id = element.dataset.componentId;
+    if (!ids.has(id))
+      throw new Error(`${component} (${label}): unexpected SDC ID ${id}`);
+    element.removeAttribute('data-component-id');
+  }
+}
+
 export function compareRenderResults(casesFile, resultsFile, normalize) {
   const cases = JSON.parse(readFileSync(casesFile, 'utf8'));
   const results = JSON.parse(readFileSync(resultsFile, 'utf8'));
@@ -51,6 +70,12 @@ export function compareRenderResults(casesFile, resultsFile, normalize) {
     throw new Error('Expected one PHP result per Twig.js render case.');
   }
 
+  const theme = results[0]?.drupalTheme;
+  const drupalIds = new Set(
+    cases
+      .filter((entry) => !entry.template)
+      .map(({ component }) => `${theme}:${component}`),
+  );
   const differences = [];
   const expectedEscapes = [];
   const markupFailures = [];
@@ -62,6 +87,7 @@ export function compareRenderResults(casesFile, resultsFile, normalize) {
     if (
       result?.component !== component ||
       result?.label !== label ||
+      result?.drupalTheme !== theme ||
       typeof html !== 'string' ||
       typeof result.html !== 'string'
     ) {
@@ -70,6 +96,7 @@ export function compareRenderResults(casesFile, resultsFile, normalize) {
       );
     }
     const actualMarkup = normalize(result.html);
+    if (theme) checkDrupalIds(actualMarkup, result, drupalIds);
     const actual = serializeMarkup(actualMarkup);
     const expected = expectedPhpHtml ?? html;
     if (actual !== expected) {
