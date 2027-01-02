@@ -22,6 +22,7 @@ props:
           values:
             type: array
             items:
+              type: [string, number, object]
               oneOf:
                 - type: [string, number]
                 - type: object

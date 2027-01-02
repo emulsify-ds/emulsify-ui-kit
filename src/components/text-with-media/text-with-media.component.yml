@@ -222,6 +222,7 @@ props:
               src:
                 type: string
               kind:
+                type: [string, 'null']
                 enum:
                   [captions, subtitles, descriptions, chapters, metadata, null]
               srclang:

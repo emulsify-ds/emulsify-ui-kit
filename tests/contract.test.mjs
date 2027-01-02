@@ -247,6 +247,22 @@ function checkBooleanProps(schema, parent, issue) {
     checkBooleanProps(branch, parent, issue);
 }
 
+// Canvas reads each prop in isolation. Start at the definitions, since
+// constraints on the whole props object can refine an already typed prop.
+function checkValueSchemas(properties, issue) {
+  for (const [name, prop] of Object.entries(properties)) {
+    if (!isMapping(prop)) issue(`${name} needs a type`);
+  }
+  for (const [path, value] of markupPropDefinitions({ properties })) {
+    const { type, $ref } = value;
+    if (typeof $ref === 'string' && $ref.startsWith('#')) {
+      issue(`${path} must declare its type without a local $ref (${$ref})`);
+    } else if (!(isText(type) || (nonemptyArray(type) && type.every(isText)))) {
+      issue(`${path} needs a type`);
+    }
+  }
+}
+
 function checkSchema(source, block, file, issue, needsBehaviorLibraries) {
   let schema;
   const empty = { props: [], slots: [] };
@@ -274,14 +290,11 @@ function checkSchema(source, block, file, issue, needsBehaviorLibraries) {
   if (!isMapping(props)) issue('props.properties must be a mapping');
   if (!isMapping(slots)) issue('slots must be a mapping');
   checkBooleanProps(schema.props, '', issue);
+  checkValueSchemas(props, issue);
   checkBaseClass(isMapping(props) ? props : {}, block, issue);
   for (const [name, definition] of Object.entries(
     isMapping(props) ? props : {},
   )) {
-    const type = definition?.type;
-    if (!(isText(type) || (nonemptyArray(type) && type.every(isText)))) {
-      issue(`${name} needs a type`);
-    }
     for (const field of ['title', 'description']) {
       if (!isText(definition?.[field])) issue(`${name} needs a ${field}`);
     }
@@ -1362,6 +1375,37 @@ test('forwarded media props use grouped objects with supported keys', () => {
     ).map((message) => `${posixPath(relative(root, file))}: ${message}`);
   });
   assertNoIssues(issues);
+});
+
+test('nested values need their own types even inside alternatives and maps', () => {
+  const issues = [];
+  checkValueSchemas(
+    {
+      rows: {
+        type: 'array',
+        items: {
+          oneOf: [
+            { type: 'string' },
+            {
+              type: 'object',
+              properties: {
+                kind: { enum: ['a', 'b'] },
+                children: { type: 'array', $ref: '#/properties/rows' },
+                labels: { type: 'object', additionalProperties: {} },
+              },
+            },
+          ],
+        },
+      },
+    },
+    (message) => issues.push(message),
+  );
+  assert.deepEqual(issues, [
+    'rows[] needs a type',
+    'rows[].kind needs a type',
+    'rows[].children must declare its type without a local $ref (#/properties/rows)',
+    'rows[].labels.* needs a type',
+  ]);
 });
 
 test('boolean prop checks include nested properties and mixed types', () => {
