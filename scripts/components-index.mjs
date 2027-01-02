@@ -101,9 +101,6 @@ export function generateComponentIndexes(root = process.cwd()) {
     'src/components/tags/_tag-labels.scss',
   ]).map(read);
   for (const file of schemas) {
-    // Canvas installs as one extra. Its editor wrappers have no separate
-    // component command, styling API or entry in the kit's public indexes.
-    if (file.startsWith(`${componentRoot}/canvas/`)) continue;
     const isLayout = file.startsWith(`${layoutRoot}/`);
     const name = basename(file, isLayout ? '.yml' : schemaSuffix);
     const path = dirname(file);

@@ -84,13 +84,6 @@ function installSources(variant) {
     for (const file of paths) {
       general.delete(file);
       sources.add(file);
-      if (file.endsWith('.component.yml')) {
-        const name = basename(file, '.component.yml');
-        ids.set(
-          manifest.name + ':' + name,
-          join(dirname(file), name + '.twig'),
-        );
-      }
     }
   }
   // Any component can be installed without tools, including the Icon story.
@@ -293,24 +286,7 @@ test('general files and each extra can be installed independently', () => {
     assert.deepEqual(checkExtras(variant), []);
 });
 
-test('the Canvas extra owns the page building files and their Storybook examples', () => {
-  for (const { extras } of manifest.variants) {
-    const canvas = extras.items.find(({ name }) => name === 'canvas');
-    assert.equal(canvas?.group, 'page-building');
-    assert.ok(extras.groups.some(({ name }) => name === canvas.group));
-    const paths = filesOf(canvas);
-    assert.deepEqual(
-      paths,
-      filesOf({ directories: [{ path: 'src/components/canvas' }] }),
-    );
-    for (const item of extras.items) {
-      if (item !== canvas)
-        assert.ok(paths.isDisjointFrom(filesOf(item)), item.name);
-    }
-  }
-});
-
-test('imports cannot make an extra mandatory or require another extra or component', () => {
+test('imports cannot make a tool mandatory or require another tool or component', () => {
   // Simulate edits without changing any kit files. Include a guide in the
   // general copy to exercise MDX alongside the installed source formats.
   const guide = 'src/storybook/guides/GettingStarted.mdx';
@@ -320,8 +296,6 @@ test('imports cannot make an extra mandatory or require another extra or compone
     'src/util/behaviors.js': "export * from './skin-builder.js';",
     [guide]: "import '../../util/colorway-builder.js'; // required",
     'src/base/icons/sb-icons.scss': "@use './sb-material-symbols';",
-    'src/base/icons/icons.twig':
-      "{{ include('emulsify-ui-kit:canvas-callout') }}",
     'src/base/typography/link-underlines.twig':
       "{% include '@base/icons/material-symbols.twig' %}",
     'src/base/icons/material-symbols.twig':
@@ -332,7 +306,6 @@ test('imports cannot make an extra mandatory or require another extra or compone
   assert.deepEqual(checkExtras(variant, (file) => edits[file] ?? '').sort(), [
     'colorway-builder: src/util/zip-store.js requires undeclared src/util/skin-builder.js',
     'icon-browser: src/base/icons/material-symbols.twig requires undeclared src/components/hero/hero.twig',
-    'src/base/icons/icons.twig requires optional file src/components/canvas/canvas-callout/canvas-callout.twig',
     'src/base/icons/sb-icons.scss requires optional file src/base/icons/sb-material-symbols.scss',
     'src/base/typography/link-underlines.twig requires optional file src/base/icons/material-symbols.twig',
     guide + ' requires optional file src/util/colorway-builder.js',
